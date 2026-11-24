@@ -331,8 +331,11 @@ class expMigrationAdmin
                           'lock' => '', 'problem' => '' );
         try
         {
-            $report = expMigrationStatus::report( array( 'runs' => 1 ) );
-            $summary = self::summary( $report ) + $summary;
+            $summary = self::cachedSummary() + $summary;
+            // who holds the lock and the run going on are read each time: both are files, no query
+            $lock = expMigrationLock::installation();
+            $holder = $lock->isLocked() ? $lock->holder() : null;
+            $summary['lock'] = !empty( $holder ) ? expMigrationLock::describe( $holder ) : '';
             $job = expMigrationJob::running();
             $summary['running'] = $job ? array( 'id' => $job['id'], 'kind' => $job['kind'], 'user' => $job['user'], 'started' => (int)$job['started'] ) : null;
         }
@@ -341,6 +344,65 @@ class expMigrationAdmin
             $summary['problem'] = $e->getMessage();
         }
         return array( 'result' => $summary );
+    }
+
+    /**
+     * The counts of the dashboard block (summary() of expMigrationStatus::report()), kept in the cache for
+     * migration.ini [AdminSettings] DashboardSummaryTTL seconds. The report detects the state of every kernel upgrade
+     * step, hundreds of queries, which no page of the dashboard should pay on each view. The cached counts are used only
+     * while the record is as it was (summaryKey(): a run or a migration recorded since makes them new at once), so
+     * only a change the record does not see (a deploy that brings a new step) waits for the time to pass. Setup >
+     * Migrations reads the status itself, never this. 0 seconds: no cache.
+     *
+     * @return array pending, failed, orphans, total, ready, run, lock
+     */
+    public static function cachedSummary()
+    {
+        $compute = function () {
+            return self::summary( expMigrationStatus::report( array( 'runs' => 1 ) ) );
+        };
+        $ttl = (int)eZINI::instance( 'migration.ini' )->variable( 'AdminSettings', 'DashboardSummaryTTL' );
+        if ( $ttl <= 0 )
+            return $compute();
+        $key = self::summaryKey();
+        $file = eZClusterFileHandler::instance( eZSys::cacheDirectory() . '/admin-summary/migration.json' );
+        $result = $file->processCache(
+            function ( $path, $mtime, $key ) {
+                $data = json_decode( (string)@file_get_contents( $path ), true );
+                if ( !is_array( $data ) || !isset( $data['key'] ) || $data['key'] !== $key || !isset( $data['summary'] ) || !is_array( $data['summary'] ) )
+                    return new eZClusterFileFailure( 1, 'the migration record changed' );
+                return $data['summary'];
+            },
+            function ( $path, $key ) use ( $compute ) {
+                $summary = $compute();
+                return array( 'content' => $summary, 'scope' => 'admin-summary', 'datatype' => 'application/json',
+                              'binarydata' => json_encode( array( 'key' => $key, 'summary' => $summary ) ) );
+            },
+            $ttl, null, $key );
+        return is_array( $result ) ? $result : $compute();
+    }
+
+    /**
+     * What the cached dashboard counts depend on: the kernel's version and, per table of the record, its rows by
+     * state with their latest times. Two small queries; '' parts when the tables are not there.
+     *
+     * @return string
+     */
+    public static function summaryKey()
+    {
+        $parts = array( class_exists( 'ExponentialSDK' ) ? (string)ExponentialSDK::version() : '' );
+        try
+        {
+            $db = eZDB::instance();
+            if ( expMigrationRecord::exists( $db ) === true && expMigrationRecord::runTableExists( $db ) === true )
+                foreach ( array( expMigrationRecord::TABLE, expMigrationRecord::RUN_TABLE ) as $table )
+                    $parts[] = $db->arrayQuery( "SELECT state, COUNT(*) AS n, MAX(started_at) AS s, MAX(finished_at) AS f FROM $table GROUP BY state ORDER BY state" );
+        }
+        catch ( Throwable $e )
+        {
+            $parts[] = 'error';
+        }
+        return md5( json_encode( $parts ) );
     }
 
     /**

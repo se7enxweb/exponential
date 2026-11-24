@@ -366,11 +366,7 @@ class expStaticAdmin
             $summary['enabled'] = expStaticTarget::enabled();
             $summary['can_setup'] = self::canDoAll( 'setup' );
             foreach ( self::readableTargets() as $target )
-            {
-                $o = self::overview( $target );
-                $summary['targets'][] = array( 'id' => $o['id'], 'name' => $o['name'], 'stale' => $o['stale'], 'last_run' => $o['last_run'],
-                                               'pending_build' => $o['pending_build'], 'job' => $o['job'] );
-            }
+                $summary['targets'][] = self::summaryRow( $target );
             $summary['invite'] = !$summary['targets'] && expStaticTarget::ids() === array();
         }
         catch ( Throwable $e )
@@ -378,6 +374,89 @@ class expStaticAdmin
             $summary['problem'] = $e->getMessage();
         }
         return array( 'result' => $summary );
+    }
+
+    /**
+     * A target as the dashboard block lists it: the latest run, the stale pages and the job going on, read each time
+     * (the database, a file), and whether a build waits to be published, which needs git in the target's folder and
+     * is kept in the cache for staticcache.ini [StaticPublishSettings] DashboardSummaryTTL seconds while the latest
+     * run, the job and the folder's git index and HEAD are as they were. overview() (Setup > Static publishing)
+     * reads everything itself, never this.
+     *
+     * @param expStaticTarget $target
+     * @return array id, name, stale, last_run, pending_build, job
+     */
+    public static function summaryRow( expStaticTarget $target )
+    {
+        $publisher = self::publisher( $target );
+        $db = null;
+        try
+        {
+            $db = eZDB::instance();
+        }
+        catch ( Throwable $e )
+        {
+        }
+        $runs = expStaticStatus::runs( $db, $target->id(), 1 );
+        $stale = 0;
+        foreach ( expStaticStatus::pages( $db, $target->id() ) as $page )
+            if ( !empty( $page['stale'] ) )
+                $stale++;
+        $job = expStaticJob::running( $publisher->workDirectory(), $target->id() );
+        return array( 'id' => $target->id(), 'name' => $target->name() !== '' ? $target->name() : $target->id(), 'stale' => $stale,
+                      'last_run' => $runs ? $runs[0] : null, 'pending_build' => self::pendingBuild( $target, $publisher, $runs ? $runs[0] : null, $job ),
+                      'job' => $job );
+    }
+
+    /**
+     * Whether a build of the target waits to be published (as overview() tells it), from the cache while what it
+     * depends on is unchanged.
+     *
+     * @param expStaticTarget $target
+     * @param expStaticPublisher $publisher
+     * @param array|null $lastRun
+     * @param mixed $job
+     * @return bool
+     */
+    protected static function pendingBuild( expStaticTarget $target, $publisher, $lastRun, $job )
+    {
+        $checkout = $publisher->checkoutDirectory();
+        $compute = function () use ( $target, $publisher, $checkout ) {
+            $state = array( 'repository' => false, 'uncommitted' => 0 );
+            try
+            {
+                $state = $publisher->repository()->state() + $state;
+            }
+            catch ( Throwable $e )
+            {
+            }
+            if ( (int)$state['uncommitted'] > 0 )
+                return true;
+            return empty( $state['repository'] ) && expStaticManifest::load( rtrim( $checkout . '/' . $target->folder(), '/' ) ) !== null;
+        };
+        $ini = eZINI::instance( 'staticcache.ini' );
+        $ttl = $ini->hasVariable( 'StaticPublishSettings', 'DashboardSummaryTTL' ) ? (int)$ini->variable( 'StaticPublishSettings', 'DashboardSummaryTTL' ) : 0;
+        if ( $ttl <= 0 )
+            return $compute();
+        $stamps = array();
+        foreach ( array( '.git/index', '.git/HEAD', '.git/packed-refs' ) as $name )
+            $stamps[$name] = @filemtime( $checkout . '/' . $name ) ?: 0;
+        $key = md5( json_encode( array( $checkout, $lastRun, $job, $stamps ) ) );
+        $file = eZClusterFileHandler::instance( eZSys::cacheDirectory() . '/admin-summary/staticpublish-' . $target->id() . '.json' );
+        $result = $file->processCache(
+            function ( $path, $mtime, $key ) {
+                $data = json_decode( (string)@file_get_contents( $path ), true );
+                if ( !is_array( $data ) || !isset( $data['key'] ) || $data['key'] !== $key || !isset( $data['pending_build'] ) )
+                    return new eZClusterFileFailure( 1, 'the target changed' );
+                return array( 'pending_build' => (bool)$data['pending_build'] );
+            },
+            function ( $path, $key ) use ( $compute ) {
+                $pending = (bool)$compute();
+                return array( 'content' => array( 'pending_build' => $pending ), 'scope' => 'admin-summary', 'datatype' => 'application/json',
+                              'binarydata' => json_encode( array( 'key' => $key, 'pending_build' => $pending ) ) );
+            },
+            $ttl, null, $key );
+        return is_array( $result ) && isset( $result['pending_build'] ) ? (bool)$result['pending_build'] : $compute();
     }
 
     // ------------------------------------------------------------------ the wizard

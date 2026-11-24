@@ -25518,7 +25518,7 @@ e4f73ed30441a2d629e9a03af598050c  kernel/classes/mailpreferences/expmailpreferen
 c98fcef51c957d1c64d795ff2da47c30  kernel/classes/mailpreferences/expmailsuppression.php
 4c4ff0da584de7f44811f740434175e1  kernel/classes/mailpreferences/expmailtoken.php
 3b3547c2957f4a2399506a6de05c5699  kernel/classes/migration/expmigration.php
-55002b5e32f60d189c8e02ae05806808  kernel/classes/migration/expmigrationadmin.php
+9b2ec0b24cbc14b24310b191ba9957c3  kernel/classes/migration/expmigrationadmin.php
 b9a30a660ee03260ef169edd5dad58b4  kernel/classes/migration/expmigrationafterrun.php
 fd5cae89c8aa1da0079312c196c0b0e6  kernel/classes/migration/expmigrationcaption.php
 d168ada19575ab3502436a5f013ac64b  kernel/classes/migration/expmigrationcheck.php
@@ -25709,7 +25709,7 @@ b7aa15a0a5fb4f008bb145ce6267a37c  kernel/classes/shopaccounthandlers/ezusershopa
 7158451e9e1bea1966be6c5926f118c2  kernel/classes/spreadsheet/expspreadsheetexception.php
 784aa6f5876bb5ca5d12f45299edef18  kernel/classes/spreadsheet/expspreadsheetreader.php
 3d056be3be97986a465ef674cd615f9e  kernel/classes/spreadsheet/expspreadsheetwriter.php
-5d526700a16762cfbc583bbebf4367cd  kernel/classes/staticpublish/expstaticadmin.php
+77f22fab127e11871f49d83e1f924609  kernel/classes/staticpublish/expstaticadmin.php
 9f89c1dc604cfab64d0710a92d260ecb  kernel/classes/staticpublish/expstaticassetcollector.php
 ac13887d39f58a9401149f53f378e86a  kernel/classes/staticpublish/expstaticbuild.php
 78c3518e01cca78b7477d3a8b2f7cd05  kernel/classes/staticpublish/expstaticbuildsignature.php
@@ -25811,7 +25811,7 @@ db01749d43797cb195a44fad8511aea4  kernel/classes/upgrade/expupgradebasestep.php
 887288554f373c0e3309cf3dcf7b4a54  kernel/classes/upgrade/expupgradecomposer.php
 f32e5c9ced19378ae45cab2e980662a4  kernel/classes/upgrade/expupgradecontext.php
 7345d98b55be90282eb99450410536c1  kernel/classes/upgrade/expupgradefinishstep.php
-40f00678849c999f571a4d8adc4f285e  kernel/classes/upgrade/expupgradegit.php
+cb3fdd4dcec474185b4ad94053ddb888  kernel/classes/upgrade/expupgradegit.php
 50322945130ef8b052b873e5c5575cb9  kernel/classes/upgrade/expupgradelock.php
 aa972cdb030e7d20263d7f010ca1c95a  kernel/classes/upgrade/expupgraderecord.php
 06aa91febd94800d7d122368fd33e110  kernel/classes/upgrade/expupgraderegistry.php
@@ -27831,7 +27831,7 @@ ba6e66cae9f5129ae41b55cec743f423  settings/logfile.ini
 f38064dccc9974bbc272bd49a25b4a96  settings/mailpreferences.ini
 c1f0320332dab25bd13faf6ea46c6a74  settings/membermanagement.ini
 84339f71f3bb8790ba8acb4969b75cfe  settings/menu.ini
-e3d712d03b9a8b2596ecbe61f2fbd2ad  settings/migration.ini
+d10f5d6ed391b8a5e1285bc639953fdc  settings/migration.ini
 1ea7a5a7f850ed6ab09c189e4c9eaa40  settings/mime.ini
 409f9d6ffd0d2b030179c0d01f0a0e00  settings/module.ini
 3ae9f2ad8f986a9acce088d9bff7b10a  settings/notification.ini
@@ -27856,7 +27856,7 @@ b75d6cc4813cbfb205d287d31c50890a  settings/setup.ini
 52dd1a738a1a703bfd45ac4eae0fbcba  settings/smarty.ini
 16959b1c9cb408528496ee6aeabe3a64  settings/soap.ini
 6f619e35e9ab075d6bfac58736897d8a  settings/solr.ini
-1ac5d15e70ea624e67a74dcdd0493900  settings/staticcache.ini
+de2bfb26ee405c417a394b87ad5a1575  settings/staticcache.ini
 d4db8f52a92806d9486a1cd58e595a09  settings/subitems.ini
 977e56784d1ea230cb7bdb18665defdf  settings/subitemscolumns.ini
 d991cf1227c1908a98f4ca754bae65c1  settings/syscard.ini
@@ -31739,3 +31739,4 @@ d7864b3105fa2a872bf1b63317edc157  tests/tests/lib/ezdb/libsql/live/expRqliteLive
 a5dc829fdb371186e55ad5d2a06ea273  tests/tests/kernel/classes/help/expHelpPageDateTest.php
 e8a786105c447a238e05ac17a1dfb355  tests/tests/lib/ezdb/expDBLikeEscapeTest.php
 0a229e447cedb6a6312ef63c6193bcdc  tests/tests/lib/ezdb/expDBLimitOffsetIntegersTest.php
+1ebc20297ef84c89bf087ae4c51372aa  tests/tests/kernel/classes/upgrade/expUpgradeGitTest.php
