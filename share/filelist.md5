@@ -326,7 +326,7 @@ bbaf8a3648252c445900da0976d68858  bin/startup/rhel/ezasynchronouspublisher
 48b0a8f89e5095abc1f6a0e056fd3108  bin/startup/rhel/ezasynchronouspublisher.defaults
 b974dde24700fd18ba9d30714509893a  composer.dev.json
 7e531407fc8efd6cf497d4260dd8897c  composer.dev.lock
-cab3a6d4c487d053c84112c04143355f  composer.json
+f83f51e789edfd2f72b042db4396ba2f  composer.json
 c6a8ab130bde48b99099f2ddac0c1720  composer.json.dist
 493b236b88d569268b7381a695b9b22a  config.env.php.example
 41291f5ed06ef9f1031d746a24f7c112  config.php-RECOMMENDED
@@ -3612,7 +3612,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-4402527b3ec085814e939f1732dd68f7  doc/changelogs/6.0/6.0.15.md
+d2ebecf119372ef8973579cbb61eaa9d  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -27299,10 +27299,10 @@ cb00203f753364ef5deb1ab8fd4b90ec  lib/ezdb/classes/ezdb.php
 318449e8ce2227e0188c755167e7cece  lib/ezdb/classes/ezdbquerycache.php
 99c3359017655e38dd2900a8a09c982b  lib/ezdb/classes/ezdbtool.php
 f23bc6203fe8986719ddb0ba848d9cb6  lib/ezdb/classes/ezmysqlcharset.php
-dbe216a38e95222f789554504cf2fd38  lib/ezdb/classes/ezmysqlidb.php
+a28a89fc0a5558b71c9614db8600962e  lib/ezdb/classes/ezmysqlidb.php
 1294af6ed556779b6624f3decf5476d4  lib/ezdb/classes/eznulldb.php
-215f0e14c51c78ad2a05a289e99607ad  lib/ezdb/classes/ezpostgresqldb.php
-79adfaa222f7a02b2f5abbf0ed3259cd  lib/ezdb/classes/ezsqlite3db.php
+8fa9339c622e47604feae09be7039bcf  lib/ezdb/classes/ezpostgresqldb.php
+a0e152e0954441a1a82d3e5e079a84b0  lib/ezdb/classes/ezsqlite3db.php
 8de2833250fe99e27233516b9af41c27  lib/ezdbschema/classes/expclickhouseschema.php
 a1148e1a871658c38a4db6cf518b76e8  lib/ezdbschema/classes/expmonetdbschema.php
 9561fc6ac0e0eed841ab406e0b80ac4e  lib/ezdbschema/classes/expmongoschema.php
@@ -31657,3 +31657,4 @@ b9d08b351eba6310eb7a68d1fa0f8914  lib/ezdb/classes/exprqliteconnection.php
 8397e1fcc41abe2965d33855ab3b9c32  tests/tests/lib/ezdb/libsql/expRqliteConnectionTest.php
 d7864b3105fa2a872bf1b63317edc157  tests/tests/lib/ezdb/libsql/live/expRqliteLiveTest.php
 a5dc829fdb371186e55ad5d2a06ea273  tests/tests/kernel/classes/help/expHelpPageDateTest.php
+ec85bd31c3a0dcb413a907008c3f7e84  tests/tests/lib/ezdb/expDBLimitOffsetIntegersTest.php
