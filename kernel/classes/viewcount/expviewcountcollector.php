@@ -376,7 +376,8 @@ class expViewCountCollector
 
     private static function ensureDir( $dir )
     {
-        return is_dir( $dir ) || @mkdir( $dir, 0775, true ) || is_dir( $dir );
+        // the mode of the installation's settings and limits (eZDir::directoryPermission(), EZP_DIR_MODE_MAX)
+        return is_dir( $dir ) || eZDir::mkdir( $dir, false, true ) || is_dir( $dir );
     }
 
     /**
