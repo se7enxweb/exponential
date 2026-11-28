@@ -119,6 +119,10 @@ class expDataConnections
             'filemaker' => array( 'label' => 'Claris FileMaker Server (ODBC)', 'kind' => 'relational', 'ez' => '', 'pdo' => array( 'odbc' ), 'port' => 2399, 'file' => false, 'class' => 'expODBCDB', 'odbc_dialect' => 'filemaker' ),
             'exasol' => array( 'label' => 'Exasol (ODBC)', 'kind' => 'relational', 'ez' => '', 'pdo' => array( 'odbc' ), 'port' => 8563, 'file' => false, 'class' => 'expODBCDB', 'odbc_dialect' => 'exasol' ),
             'ingres' => array( 'label' => 'Actian Ingres (ODBC)', 'kind' => 'relational', 'ez' => '', 'pdo' => array( 'odbc' ), 'port' => 0, 'file' => false, 'class' => 'expODBCDB', 'odbc_dialect' => 'ingres' ),
+            // the Java databases: H2 and HyperSQL through psqlODBC (their PostgreSQL servers), Derby through IBM's Db2 ODBC driver (DRDA)
+            'h2' => array( 'label' => 'H2 Database (ODBC)', 'kind' => 'relational', 'ez' => '', 'pdo' => array( 'odbc' ), 'port' => 5435, 'file' => false, 'class' => 'expODBCDB', 'odbc_dialect' => 'h2' ),
+            'hsqldb' => array( 'label' => 'HyperSQL / HSQLDB (ODBC)', 'kind' => 'relational', 'ez' => '', 'pdo' => array( 'odbc' ), 'port' => 9001, 'file' => false, 'class' => 'expODBCDB', 'odbc_dialect' => 'hsqldb' ),
+            'derby' => array( 'label' => 'Apache Derby (ODBC)', 'kind' => 'relational', 'ez' => '', 'pdo' => array( 'odbc' ), 'port' => 1527, 'file' => false, 'class' => 'expODBCDB', 'odbc_dialect' => 'derby' ),
         );
     }
 
@@ -175,7 +179,8 @@ class expDataConnections
                 'why' => $why,
                 // not run against a server of its own here: the managed PostgreSQL services
                 'untested' => in_array( $key, array( 'sqlserver', 'neon', 'supabase', 'aurorapostgresql', 'turso', 'ase',
-                                                     'snowflake', 'bigquery', 'databricks', 'teradata', 'openedge', 'filemaker', 'exasol', 'ingres' ), true ),
+                                                     'snowflake', 'bigquery', 'databricks', 'teradata', 'openedge', 'filemaker', 'exasol', 'ingres',
+                                                     'h2', 'hsqldb', 'derby' ), true ),
             );
         }
         return $engines;

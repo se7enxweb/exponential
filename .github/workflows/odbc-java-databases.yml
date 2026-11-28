@@ -1,0 +1,137 @@
+# The Java databases among the ODBC platforms (expODBCPlatforms: h2, hsqldb, derby) against servers in a Java
+# container: H2 and HyperSQL through PostgreSQL's ODBC driver (psqlODBC) on their PostgreSQL servers, Apache Derby
+# through IBM's Db2 ODBC and CLI driver on its DRDA network server. The same live tests as the other platforms
+# (tests/tests/lib/ezdb/odbc/live/expODBCPlatformsLiveTest.php), over PDO_ODBC and PHP's odbc extension.
+name: ODBC Java databases
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'lib/ezdb/classes/expodbcplatforms.php'
+      - 'lib/ezdb/classes/expodbcdb.php'
+      - 'kernel/classes/datatable/expodbcplatformreader.php'
+      - 'tests/tests/lib/ezdb/odbc/live/expODBCPlatformsLiveTest.php'
+      - '.github/workflows/odbc-java-databases.yml'
+
+permissions:
+  contents: read
+
+env:
+  CI_COMPOSER_FILE: composer-ci.json
+  H2_VERSION: '2.3.232'
+  HSQLDB_VERSION: '2.7.4'
+  DERBY_VERSION: '10.17.1.0'
+
+jobs:
+  java:
+    name: ${{ matrix.platform }} (${{ matrix.layer }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [ h2, hsqldb, derby ]
+        layer: [ pdo_odbc, odbc ]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Start the server
+        run: |
+          mkdir -p "$RUNNER_TEMP/java"
+          cd "$RUNNER_TEMP/java"
+          maven=https://repo1.maven.org/maven2
+          case "${{ matrix.platform }}" in
+            h2)
+              curl -fsSL -o h2.jar "$maven/com/h2database/h2/$H2_VERSION/h2-$H2_VERSION.jar"
+              docker run --name javadb -d -p 127.0.0.1:5435:5435 -v "$PWD:/opt/db" -w /opt/db eclipse-temurin:21-jre \
+                java -cp /opt/db/h2.jar org.h2.tools.Server -pg -pgAllowOthers -pgPort 5435 -ifNotExists -baseDir /opt/db/data ;;
+            hsqldb)
+              curl -fsSL -o hsqldb.jar "$maven/org/hsqldb/hsqldb/$HSQLDB_VERSION/hsqldb-$HSQLDB_VERSION.jar"
+              docker run --name javadb -d -p 127.0.0.1:9001:9001 -v "$PWD:/opt/db" -w /opt/db eclipse-temurin:21-jre \
+                java -cp /opt/db/hsqldb.jar org.hsqldb.server.Server --database.0 file:/opt/db/data/exptest --dbname.0 exptest --port 9001 ;;
+            derby)
+              for jar in derby derbynet derbyshared derbytools derbyclient; do
+                curl -fsSL -o "$jar.jar" "$maven/org/apache/derby/$jar/$DERBY_VERSION/$jar-$DERBY_VERSION.jar"
+              done
+              docker run --name javadb -d -p 127.0.0.1:1527:1527 -v "$PWD:/opt/db" -w /opt/db/data -e DERBY_OPTS= eclipse-temurin:21-jre \
+                sh -c 'mkdir -p /opt/db/data && java -Dderby.system.home=/opt/db/data -cp "/opt/db/*" org.apache.derby.drda.NetworkServerControl start -h 0.0.0.0 -p 1527 -noSecurityManager' ;;
+          esac
+
+      - name: Install unixODBC and the ODBC driver
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y unixodbc unixodbc-dev odbcinst
+          case "${{ matrix.platform }}" in
+            h2|hsqldb)
+              sudo apt-get -o Acquire::Retries=3 install -y odbc-postgresql ;;
+            derby)
+              mkdir -p "$RUNNER_TEMP/clidriver"
+              curl -fsSL -o "$RUNNER_TEMP/cli.tar.gz" https://public.dhe.ibm.com/ibmdl/export/pub/software/data/db2/drivers/odbc_cli/linuxx64_odbc_cli.tar.gz
+              tar xzf "$RUNNER_TEMP/cli.tar.gz" -C "$RUNNER_TEMP"
+              printf '[IBM DB2 ODBC DRIVER]\nDriver=%s\n' "$RUNNER_TEMP/clidriver/lib/libdb2o.so" | sudo tee -a /etc/odbcinst.ini
+              echo "LD_LIBRARY_PATH=$RUNNER_TEMP/clidriver/lib" >> "$GITHUB_ENV" ;;
+          esac
+          odbcinst -q -d
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, pdo, pdo_odbc, odbc, pdo_sqlite, sqlite3, pcntl, posix, zip
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        run: |
+          cp composer.json "${CI_COMPOSER_FILE}"
+          for attempt in 1 2 3; do
+            COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb && break
+            [ "$attempt" = 3 ] && exit 1
+            sleep $((attempt * 15))
+          done
+          php bin/php/ezpgenerateautoloads.php -s -e
+
+      - name: Wait for the server and prepare it
+        run: |
+          case "${{ matrix.platform }}" in
+            h2)
+              dsn='odbc:Driver={PostgreSQL Unicode};Server=127.0.0.1;Port=5435;Database=exptest;UseServerSidePrepare=0;BoolsAsChar=0'
+              sql='SELECT 1'; user=sa; pw=sa ;;
+            hsqldb)
+              dsn='odbc:Driver={PostgreSQL Unicode};Server=127.0.0.1;Port=9001;Database=exptest;UseServerSidePrepare=0'
+              sql='VALUES (1)'; user=SA; pw='' ;;
+            derby)
+              # the database is made over JDBC (ij), since a DRDA client cannot pass create=true
+              docker exec javadb sh -c 'cd /opt/db/data && printf "connect '"'"'jdbc:derby://localhost:1527/exptest;create=true;user=exp;password=exp'"'"';\nexit;\n" | java -cp "/opt/db/*" org.apache.derby.tools.ij' || true
+              dsn='odbc:Driver={IBM DB2 ODBC DRIVER};Hostname=127.0.0.1;Port=1527;Database=exptest;Protocol=TCPIP'
+              sql='VALUES 1'; user=exp; pw=exp ;;
+          esac
+          for i in $(seq 1 60); do
+            if php -r '$p = new PDO($argv[1], $argv[2], $argv[3] === "" ? null : $argv[3]); $p->query($argv[4]); echo "ready\n";' "$dsn" "$user" "$pw" "$sql"; then exit 0; fi
+            sleep 3
+          done
+          docker logs --tail 80 javadb
+          echo "::error::the server did not answer"; exit 1
+
+      - name: Run the platform tests
+        env:
+          EXP_TEST_ODBC_LAYER: ${{ matrix.layer }}
+          EXP_TEST_ODBC_PLATFORM_H2: ${{ matrix.platform == 'h2' && 'Server=127.0.0.1;Port=5435;Database=exptest' || '' }}
+          EXP_TEST_ODBC_PLATFORM_H2_USER: sa
+          EXP_TEST_ODBC_PLATFORM_H2_PASSWORD: sa
+          EXP_TEST_ODBC_PLATFORM_HSQLDB: ${{ matrix.platform == 'hsqldb' && 'Server=127.0.0.1;Port=9001;Database=exptest' || '' }}
+          EXP_TEST_ODBC_PLATFORM_HSQLDB_USER: SA
+          EXP_TEST_ODBC_PLATFORM_DERBY: ${{ matrix.platform == 'derby' && 'Hostname=127.0.0.1;Port=1527;Database=exptest' || '' }}
+          EXP_TEST_ODBC_PLATFORM_DERBY_USER: exp
+          EXP_TEST_ODBC_PLATFORM_DERBY_PASSWORD: exp
+        run: |
+          php vendor/bin/phpunit --colors=always tests/tests/lib/ezdb/odbc/expODBCJavaDatabasesTest.php
+          php vendor/bin/phpunit --colors=always --display-skipped --log-junit "$RUNNER_TEMP/platforms.xml" tests/tests/lib/ezdb/odbc/live/expODBCPlatformsLiveTest.php
+
+      - name: Server log on failure
+        if: failure()
+        run: docker logs --tail 200 javadb

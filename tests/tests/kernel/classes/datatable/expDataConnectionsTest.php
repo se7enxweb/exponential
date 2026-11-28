@@ -215,7 +215,8 @@ class expDataConnectionsTest extends PHPUnit\Framework\TestCase
                                   'cockroachdb', 'yugabytedb', 'spanner', 'neon', 'supabase', 'aurorapostgresql',
                                   'alloydb', 'timescaledb', 'citus', 'questdb', 'materialize', 'risingwave', 'cratedb', 'db2', 'informix',
                                   'cassandra', 'scylladb', 'libsql', 'turso', 'couchbase', 'couchdb', 'monetdb', 'clickhouse', 'hana', 'ase',
-                                  'snowflake', 'bigquery', 'databricks', 'teradata', 'openedge', 'filemaker', 'exasol', 'ingres' ),
+                                  'snowflake', 'bigquery', 'databricks', 'teradata', 'openedge', 'filemaker', 'exasol', 'ingres',
+                                  'h2', 'hsqldb', 'derby' ),
                            array_keys( $engines ) );
         foreach ( $engines as $key => $engine )
         {

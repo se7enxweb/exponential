@@ -28,7 +28,7 @@ require_once __DIR__ . '/expODBCTestKit.php';
 #[\PHPUnit\Framework\Attributes\Group('odbc')]
 class expODBCPlatformsTest extends PHPUnit\Framework\TestCase
 {
-    const PLATFORMS = array( 'snowflake', 'bigquery', 'databricks', 'teradata', 'openedge', 'filemaker', 'exasol', 'ingres' );
+    const PLATFORMS = array( 'snowflake', 'bigquery', 'databricks', 'teradata', 'openedge', 'filemaker', 'exasol', 'ingres', 'h2', 'hsqldb', 'derby' );
 
     private $saved;
 

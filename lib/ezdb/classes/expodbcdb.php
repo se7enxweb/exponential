@@ -29,7 +29,7 @@
  *
  *   Dialect           sqlserver, postgresql, mysql, sqlite, oracle, msaccess or generic; for data table connections
  *                     and imports also the platforms of expODBCPlatforms: snowflake, bigquery, databricks, teradata,
- *                     openedge, filemaker, exasol, ingres
+ *                     openedge, filemaker, exasol, ingres, h2, hsqldb, derby
  *   Driver            the ODBC driver's name in odbcinst.ini (Linux) or the ODBC administrator (Windows); empty: the
  *                     dialect's usual one (defaultDriver())
  *   DataSourceName    a DSN of odbc.ini instead of Driver and the server settings
@@ -47,7 +47,8 @@ class expODBCDB extends expPDODB
 {
     /** The dialects this driver writes SQL for */
     const ODBC_DIALECTS = array( 'sqlserver', 'postgresql', 'mysql', 'sqlite', 'oracle', 'msaccess', 'generic',
-                                 'snowflake', 'bigquery', 'databricks', 'teradata', 'openedge', 'filemaker', 'exasol', 'ingres' );
+                                 'snowflake', 'bigquery', 'databricks', 'teradata', 'openedge', 'filemaker', 'exasol', 'ingres',
+                                 'h2', 'hsqldb', 'derby' );
 
     /**
      * The dialects a site can be installed on over ODBC: SQL Server and Db2 on their own drivers with ODBC as the

@@ -171,6 +171,9 @@ class expDataTableDescriber
             case 'filemaker':
             case 'exasol':
             case 'ingres':
+            case 'h2':
+            case 'hsqldb':
+            case 'derby':
                 // the ODBC platforms: their catalogue, else SQLColumns (expODBCDB::platformColumns())
                 $columns = array();
                 foreach ( $db instanceof expODBCDB ? (array)$db->platformColumns( $table ) : array() as $name => $column )

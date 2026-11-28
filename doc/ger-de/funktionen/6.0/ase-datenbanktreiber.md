@@ -22,14 +22,16 @@ melden Sie, was Sie finden.
 5. [Wie das SQL des Kernels zu dem von ASE wird](#wie-das-sql-des-kernels-zu-dem-von-ase-wird)
 6. [Was gehen sollte und was nicht](#was-gehen-sollte-und-was-nicht)
 7. [Datentabellen-Verbindungen](#datentabellen-verbindungen)
-8. [Tests](#tests)
+8. [Sybase ASE vor SAP: 15.0 und 15.5](#sybase-ase-vor-sap-150-und-155)
+9. [Tests](#tests)
 
 ## Unterstützte Server und PHP
 
 | | Unterstützt | Warum |
 |---|---|---|
 | ASE 16.0, 15.7 | dafür geschrieben, ungetestet | `MERGE`, `int`-Identity-Spalten und `hash()` brauchen 15.7 |
-| ASE 15.5 und älter | nein | kein `MERGE`; der Treiber meldet sie als nicht unterstützt |
+| Sybase ASE 15.5, 15.0 (vor SAP) | nur Datentabellen, dafür geschrieben, ungetestet | das Sybase-Profil: kein `MERGE`, keine `int`-Identity-Spalten; siehe [Sybase ASE vor SAP](#sybase-ase-vor-sap-150-und-155) |
+| ASE 12.5 und älter | nein | kein `BIGINT`, kein `UNITEXT`; der Treiber meldet sie als nicht unterstützt |
 | PHP 8.0 bis 8.5 mit `pdo_dblib` (FreeTDS) | dafür geschrieben | TDS 5.0, UTF-8 |
 | PHP mit `PDO_ODBC` und dem ODBC-Treiber von FreeTDS oder dem ASE-ODBC-Treiber von SAP | dafür geschrieben | `[ASESettings] Layer=pdo_odbc` |
 
@@ -66,6 +68,7 @@ Layer=auto
 | `ReconnectOnLoss` | `enabled`: eine verlorene Verbindung außerhalb einer Transaktion wird neu geöffnet |
 | `InListChunkSize` | Werte je `IN`-Liste (1.000) |
 | `EmptyStringSpace` | `enabled`: ein Wert aus genau einem Leerzeichen wird als `''` gelesen (siehe unten) |
+| `Profile` | `auto` (nach der Version des Servers), `ase` (15.7, 16.0) oder `sybase` (15.0, 15.5) |
 
 Jede Verbindung sendet zuerst `set quoted_identifier on`, `set chained off` (Autocommit; eine Transaktion ist
 `BEGIN TRANSACTION` bis `COMMIT`), `set textsize 2147483647`, `set ansinull on` und `set string_rtruncation off`.
@@ -156,6 +159,29 @@ Database=legacy
 User=reader
 Secret=env:LEGACY_DB_PASSWORD
 ```
+
+## Sybase ASE vor SAP: 15.0 und 15.5
+
+Sybase ASE 15.0 (2005) und 15.5 (2010) erschienen, bevor SAP Sybase kaufte. Sie sind ein Profil dieses Treibers
+(`expSybaseDialect`), für Datentabellen-Verbindungen und das Lesen einer alten Datenbank, nicht für eine Site.
+`[ASESettings] Profile=auto` (Standard) nimmt es für einen Server älter als 15.7, `Profile=sybase` erzwingt es. Bei einer
+Datentabellen-Verbindung ist es die Option `profile` (`Profile=sybase` in einer Gruppe `[Connection_*]`);
+`Engine=sybase` ist dieselbe Engine wie `ase`.
+
+| | ASE 15.7, 16.0 | Sybase-Profil (15.0, 15.5) |
+|---|---|---|
+| Upsert (`sqlUpsert()`) | `MERGE` | `IF EXISTS (SELECT 1 ... ) UPDATE ... ELSE INSERT ...` in einem Batch |
+| Zählschlüssel | `INT IDENTITY` | `NUMERIC(10,0) IDENTITY` |
+| `timestamp`, `datetime` | `BIGDATETIME` | `DATETIME` (1/300 Sekunde) |
+| MD5 | `hash(x, 'md5')` | ebenso ab 15.0.2; auf 15.0 und 15.0.1 `expDBUnsupportedException` |
+
+Seiten (`TOP`), `#temporäre` Tabellen, `UNITEXT`/`UNIVARCHAR` und der Rest sind wie oben. Zwei Schreiber, die denselben
+Upsert gleichzeitig ausführen, finden womöglich beide keine Zeile; dann weist der Primärschlüssel den zweiten Insert
+ab, kein Schreibvorgang geht still verloren. ASE 12.5 und älter sind nicht abgedeckt (kein `BIGINT`, kein `UNITEXT`,
+kein `TOP` vor 12.5.3).
+
+**Stand: geschrieben, nicht gegen einen Server getestet**, aus demselben Grund wie der Rest des Treibers: SAP
+veröffentlicht kein Container-Image irgendeiner ASE-Version. Tests ohne Datenbank: `tests/tests/lib/ezdb/ase/expSybaseTest.php`.
 
 ## Tests
 

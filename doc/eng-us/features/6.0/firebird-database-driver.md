@@ -62,6 +62,7 @@ opens the file itself (embedded) or through the local server.
 | `DeadlockRetryWait` | milliseconds before the first retry, doubled, tripled ... for the next (50) |
 | `ReconnectOnLoss` | `enabled`: a lost connection outside a transaction is opened again (persistent Velocity workers) |
 | `InListChunkSize` | values per `IN` list (1,500, the limit of Firebird 4) |
+| `Profile` | `auto` (Firebird, or InterBase when the server says it is InterBase), `firebird` or `interbase` (see [InterBase](#interbase)) |
 
 A failed connection's message never holds the password.
 
@@ -172,9 +173,50 @@ Secret=env:ERP_DB_PASSWORD
 
 ## InterBase
 
-InterBase is not supported. Its SQL parted from Firebird's long ago: no `IDENTITY` or `OFFSET ... FETCH`, no
-`CRYPT_HASH()`, no global temporary tables of this kind, other catalogue columns, and its own client library, which
-pdo_firebird is not built against. The driver reports an InterBase server as unsupported.
+Embarcadero InterBase 2017 and 2020 are a profile of this driver, for [data table](data-tables.md) connections and
+`exp:odbc:import`-style reading, **not for a site database**. InterBase and Firebird share their origin (InterBase 6.0,
+2000) and the wire protocol of that time, so the driver, its transport and most of its rewrites stay the same.
+InterBase lacks too much of what the kernel needs from SQL for a site:
+
+- no bit operators (`BIN_AND()`, `BIN_OR()`), which the language and permission masks of every content query use;
+- no context variables, so the id of the last insert can only be read from a generator, which other connections move
+  too;
+- no `MERGE` or `UPDATE OR INSERT`, no `CRYPT_HASH()` (MD5), no `LIST()`, no `DATEDIFF()`/`DATEADD()`.
+
+So the installer and the setup wizard do not offer InterBase. The profile does this instead (`expInterBaseDialect`,
+`expInterBaseSchema`):
+
+| | Firebird | InterBase profile |
+|---|---|---|
+| paging | `OFFSET m ROWS FETCH NEXT n ROWS ONLY` | `ROWS m+1 TO m+n` |
+| `FOR UPDATE` | `FOR UPDATE WITH LOCK` | `FOR UPDATE` |
+| counted key | sequence and trigger with context variables | `CREATE GENERATOR` and a trigger with `GEN_ID()`; `lastSerialID()` reads `GEN_ID(S_<table>, 0)` |
+| `bigint`, text, binary | `BIGINT`, `BLOB SUB_TYPE TEXT`, `BLOB SUB_TYPE BINARY` | `NUMERIC(18,0)`, `BLOB SUB_TYPE 1`, `BLOB SUB_TYPE 0` |
+| descriptions (index names, text marks) | `COMMENT ON` | `UPDATE` of `RDB$DESCRIPTION` in the system tables |
+| upsert, group concat, unix time, MD5, bit masks | yes | `expDBUnsupportedException` |
+
+The profile is chosen with `[FirebirdSettings] Profile=interbase`, or by `Profile=auto` (the default) when the server
+version says InterBase. A data table connection takes `Engine=interbase`:
+
+```ini
+[Connection_ib]
+Name=Old ERP (InterBase)
+Engine=interbase
+Server=ib.example.com
+Port=3050
+Database=/data/erp.ib
+User=SYSDBA
+Secret=env:ERP_IB_PASSWORD
+```
+
+**Client library.** pdo_firebird must reach the InterBase server. The Firebird client library speaks the old wire
+protocol that InterBase also speaks, but whether a Firebird 3, 4 or 5 client connects to InterBase 2017 or 2020 has not
+been tested: InterBase 2020's over-the-wire encryption, when it is on, is not understood by a Firebird client. Turn it
+off for the connection, or build pdo_firebird against InterBase's own client library (`libgds`).
+
+**Status: written, not tested against a server.** Embarcadero publishes no container image of InterBase, and the
+developer edition is a download behind a registration. The profile is covered by DB-less tests
+(`tests/tests/lib/ezdb/firebird/expInterBaseTest.php`).
 
 ## Tests
 
