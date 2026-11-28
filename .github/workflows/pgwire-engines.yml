@@ -1,0 +1,145 @@
+name: PostgreSQL wire engines
+
+# The databases of the PostgreSQL wire protocol that run in a container, one leg each: the live tests of the
+# driver (testsuite pgwire-live, filtered to the engine) and, for the engines that hold a site (AlloyDB Omni,
+# TimescaleDB, Citus), a whole site installed with install.php and its front page and admin login rendered.
+# QuestDB, Materialize, RisingWave and CrateDB hold data tables: their legs run the live tests only.
+# CockroachDB, YugabyteDB and the Spanner emulator run in the pgwire job of phpunit.yml.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'lib/ezdb/classes/exppostgresqlwire*.php'
+      - 'lib/ezdb/classes/ezpostgresqldb.php'
+      - 'lib/ezdbschema/classes/ezpgsqlschema.php'
+      - 'tests/tests/lib/ezdb/pgwire/**'
+      - '.github/workflows/pgwire-engines.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: false
+
+env:
+  COMPOSER_ROOT_VERSION: dev-main
+  CI_COMPOSER_FILE: composer.ci-phpunit.json
+
+jobs:
+  engine:
+    name: ${{ matrix.label }} (PHP 8.5)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { engine: alloydb, label: 'AlloyDB Omni', port: 5432, user: postgres, database: exp_pgwire_test, install: true,
+              run: 'docker run -d --name db --memory 4g --memory-swap 4g -p 5432:5432 -e POSTGRES_HOST_AUTH_METHOD=trust google/alloydbomni:latest' }
+          - { engine: timescaledb, label: 'TimescaleDB', port: 5432, user: postgres, database: exp_pgwire_test, install: true,
+              run: 'docker run -d --name db -p 5432:5432 -e POSTGRES_HOST_AUTH_METHOD=trust timescale/timescaledb:latest-pg17' }
+          - { engine: citus, label: 'Citus', port: 5432, user: postgres, database: exp_pgwire_test, install: true,
+              run: 'docker run -d --name db -p 5432:5432 -e POSTGRES_HOST_AUTH_METHOD=trust citusdata/citus:latest' }
+          - { engine: questdb, label: 'QuestDB', port: 8812, user: admin, database: qdb, password: quest, install: false,
+              run: 'docker run -d --name db -p 8812:8812 questdb/questdb:latest' }
+          - { engine: materialize, label: 'Materialize', port: 6875, user: materialize, database: exp_pgwire_test, install: false,
+              run: 'docker run -d --name db -p 6875:6875 materialize/materialized:latest' }
+          - { engine: risingwave, label: 'RisingWave', port: 4566, user: root, database: exp_pgwire_test, install: false,
+              run: 'docker run -d --name db -p 4566:4566 risingwavelabs/risingwave:latest single_node' }
+          - { engine: cratedb, label: 'CrateDB', port: 5432, user: crate, database: doc, install: false,
+              run: 'docker run -d --name db -p 5432:5432 -e CRATE_HEAP_SIZE=1g crate:latest -Cdiscovery.type=single-node' }
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Start ${{ matrix.label }}
+        run: ${{ matrix.run }}
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, xsl, curl, zlib, pdo, pgsql, pdo_pgsql, pdo_sqlite, sqlite3, pcntl, posix, zip
+          ini-values: memory_limit=1G
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        run: |
+          cp composer.json "${CI_COMPOSER_FILE}"
+          for attempt in 1 2 3; do
+            COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb && break
+            [ "$attempt" = 3 ] && exit 1
+            sleep $((attempt * 15))
+          done
+          php bin/php/ezpgenerateautoloads.php -s -e
+
+      - name: Wait for the server and make the test database
+        env:
+          PGPASSWORD: ${{ matrix.password }}
+        run: |
+          conn="host=127.0.0.1 port=${{ matrix.port }} user=${{ matrix.user }} sslmode=disable"
+          case "${{ matrix.engine }}" in
+            questdb) first=qdb ;; materialize) first=materialize ;; risingwave) first=dev ;; cratedb) first=doc ;; *) first=postgres ;;
+          esac
+          for i in $(seq 1 100); do psql "$conn dbname=$first" -Atc 'SELECT 1' >/dev/null 2>&1 && break; sleep 3; done
+          psql "$conn dbname=$first" -Atc 'SELECT version()' || { docker logs --tail 60 db; exit 1; }
+          case "${{ matrix.engine }}" in
+            alloydb|timescaledb|citus|materialize|risingwave)
+              psql "$conn dbname=$first" -c 'CREATE DATABASE exp_pgwire_test' ;;
+          esac
+          case "${{ matrix.engine }}" in
+            alloydb|timescaledb|citus) psql "$conn dbname=$first" -c 'CREATE DATABASE exponential' ;;
+          esac
+          if [ "${{ matrix.engine }}" = citus ]; then
+            for d in exp_pgwire_test exponential; do psql "$conn dbname=$d" -c 'CREATE EXTENSION IF NOT EXISTS citus'; done
+          fi
+          if [ "${{ matrix.engine }}" = timescaledb ]; then
+            for d in exp_pgwire_test exponential; do psql "$conn dbname=$d" -c 'CREATE EXTENSION IF NOT EXISTS timescaledb'; done
+          fi
+
+      - name: Run the live tests
+        run: |
+          P=$(echo "${{ matrix.engine }}" | tr a-z A-Z)
+          export EXP_TEST_PGWIRE_${P}_HOST=127.0.0.1 EXP_TEST_PGWIRE_${P}_PORT=${{ matrix.port }} \
+                 EXP_TEST_PGWIRE_${P}_USER=${{ matrix.user }} EXP_TEST_PGWIRE_${P}_DATABASE=${{ matrix.database }} \
+                 EXP_TEST_PGWIRE_${P}_PASSWORD='${{ matrix.password }}'
+          case "${{ matrix.engine }}" in
+            alloydb) filter=expAlloyDBLiveTest ;; timescaledb) filter=expTimescaleDBLiveTest ;; citus) filter=expCitusLiveTest ;;
+            questdb) filter=expQuestDBLiveTest ;; materialize) filter=expMaterializeLiveTest ;; risingwave) filter=expRisingWaveLiveTest ;;
+            cratedb) filter=expCrateDBLiveTest ;;
+          esac
+          php vendor/bin/phpunit --colors=always --fail-on-skipped --testsuite pgwire-live --filter "$filter"
+
+      # The whole site: the kernel schema and data, the package, the siteaccesses, then the front page and the admin
+      # login through PHP's built-in server
+      - name: Install a site on ${{ matrix.label }}
+        if: matrix.install
+        run: |
+          mkdir -p settings/override
+          printf '<?php /* #?ini charset="utf-8"?\n[ManualSettings]\nBuildOnInstall=disabled\n*/ ?>\n' > settings/override/exphelp.ini.append.php
+          php bin/php/install.php --db=${{ matrix.engine }} --db-host=127.0.0.1 --db-port=${{ matrix.port }} --db-user=${{ matrix.user }} \
+            --db-name=exponential --db-sslmode=disable --apply --password=Ci-PgWire-2026 --no-crontab
+          php -S 127.0.0.1:8080 -t . index.php >var/log/php-server.log 2>&1 &
+          sleep 2
+          code=$(curl -s -o front.html -w '%{http_code}' http://127.0.0.1:8080/)
+          echo "front page: $code"; head -c 600 front.html
+          test "$code" = 200
+          code=$(curl -s -o admin.html -w '%{http_code}' http://127.0.0.1:8080/admin/user/login)
+          echo "admin login: $code"
+          test "$code" = 200
+
+      - name: Logs
+        if: failure()
+        run: |
+          docker logs --tail 80 db || true
+          tail -n 200 var/log/error.log var/log/setup.log var/log/php-server.log 2>/dev/null || true
+
+      - name: Clean up
+        if: always()
+        run: |
+          rm -f "${CI_COMPOSER_FILE}" "${CI_COMPOSER_FILE%.json}.lock"
+          docker rm -f db || true

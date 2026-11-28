@@ -232,7 +232,8 @@ class expPostgreSQLWireProfile
                 'connect_attempts' => 3, 'connect_wait_ms' => 500, 'connect_timeout' => 10, 'replica_check' => 'in_recovery',
                 'notes' => array( 'AlloyDB Omni is a container (google/alloydbomni); AlloyDB on Google Cloud is reached through the Auth Proxy or with sslmode=require',
                                   'version() says PostgreSQL: the extension google_columnar_engine tells AlloyDB',
-                                  'A read pool instance is in recovery without a WAL receiver of its own' ),
+                                  'A read pool instance is in recovery without a WAL receiver of its own',
+                                  'AlloyDB Omni ends connections when memory runs low; in a container with swap it reads the host\'s memory: give it --memory with an equal --memory-swap' ),
             ),
             'timescaledb' => array(
                 'label' => 'TimescaleDB', 'alias' => 'timescaledb', 'aliases' => array( 'timescale', 'tigerdata' ),
