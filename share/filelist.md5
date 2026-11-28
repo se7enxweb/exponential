@@ -27302,7 +27302,7 @@ f23bc6203fe8986719ddb0ba848d9cb6  lib/ezdb/classes/ezmysqlcharset.php
 a28a89fc0a5558b71c9614db8600962e  lib/ezdb/classes/ezmysqlidb.php
 1294af6ed556779b6624f3decf5476d4  lib/ezdb/classes/eznulldb.php
 8fa9339c622e47604feae09be7039bcf  lib/ezdb/classes/ezpostgresqldb.php
-a0e152e0954441a1a82d3e5e079a84b0  lib/ezdb/classes/ezsqlite3db.php
+68492e59bd942c00ca590ed0a709af56  lib/ezdb/classes/ezsqlite3db.php
 8de2833250fe99e27233516b9af41c27  lib/ezdbschema/classes/expclickhouseschema.php
 a1148e1a871658c38a4db6cf518b76e8  lib/ezdbschema/classes/expmonetdbschema.php
 9561fc6ac0e0eed841ab406e0b80ac4e  lib/ezdbschema/classes/expmongoschema.php

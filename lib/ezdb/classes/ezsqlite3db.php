@@ -912,7 +912,8 @@ class eZSQLite3DB extends eZDBInterface
             }
             else if ( $offset !== false and is_numeric( $offset ) and $offset > 0 )
             {
-                $sql .= "\nLIMIT $offset, 18446744073709551615"; // 2^64-1
+                // SQLite: a negative limit is no limit; 2^64-1, as MySQL writes it, is out of its integer range
+                $sql .= "\nLIMIT -1 OFFSET $offset";
             }
 
             // The accumulator counts every statement, as the MySQL and PostgreSQL drivers do: the debug output's
