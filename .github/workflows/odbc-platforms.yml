@@ -102,10 +102,16 @@ jobs:
               dsn='odbc:Driver={Simba Spark ODBC Driver};Host=127.0.0.1;Port=10000;SparkServerType=3;ThriftTransport=1;AuthMech=2;SSL=0'
               sql='CREATE DATABASE IF NOT EXISTS exptest'; user=spark; pw='' ;;
           esac
-          for i in $(seq 1 120); do
-            if php -r '$p = new PDO($argv[1], $argv[2], $argv[3] === "" ? null : $argv[3]); $p->exec($argv[4]); echo "ready\n";' "$dsn" "$user" "$pw" "$sql" 2>/dev/null; then exit 0; fi
+          # "ready" on the output decides, not the exit code: the Simba Spark driver crashes PHP at shutdown, after
+          # the statement ran (segmentation fault, measured with 2.9.1); Exasol's database starts minutes after its
+          # container says "All stages finished"
+          for i in $(seq 1 240); do
+            out=$(php -r 'try { $p = new PDO($argv[1], $argv[2], $argv[3] === "" ? null : $argv[3]); $p->exec($argv[4]); echo "ready\n"; } catch (Exception $e) { echo $e->getMessage(), "\n"; }' "$dsn" "$user" "$pw" "$sql" 2>&1)
+            if echo "$out" | grep -q '^ready$'; then echo "ready after $i tries"; exit 0; fi
+            [ $((i % 24)) = 0 ] && echo "try $i: $out"
             sleep 5
           done
+          echo "last answer: $out"
           docker logs --tail 80 exasoldb 2>/dev/null || docker logs --tail 80 spark
           echo "::error::the server did not answer"; exit 1
 
@@ -121,7 +127,13 @@ jobs:
           EXP_TEST_ODBC_PLATFORM_DATABRICKS_NO_MERGE: '1'
         run: |
           php vendor/bin/phpunit --colors=always --filter expODBCPlatformsTest tests/tests/lib/ezdb/odbc/expODBCPlatformsTest.php
-          php vendor/bin/phpunit --colors=always --display-skipped --log-junit "$RUNNER_TEMP/platforms.xml" tests/tests/lib/ezdb/odbc/live/expODBCPlatformsLiveTest.php
+          # the JUnit report decides for the live tests: the Simba Spark driver can crash PHP at shutdown after
+          # PHPUnit has written it
+          php vendor/bin/phpunit --colors=always --display-skipped --log-junit "$RUNNER_TEMP/platforms.xml" tests/tests/lib/ezdb/odbc/live/expODBCPlatformsLiveTest.php || echo "phpunit exit code $?"
+          test -s "$RUNNER_TEMP/platforms.xml"
+          grep -o '<testsuite name="expODBCPlatformsLiveTest"[^>]*>' "$RUNNER_TEMP/platforms.xml" | head -1
+          grep -q '<testsuite name="expODBCPlatformsLiveTest"[^>]* failures="0" errors="0"' "$RUNNER_TEMP/platforms.xml"
+          ! grep -qE '<testsuite name="expODBCPlatformsLiveTest"[^>]* (tests|assertions)="0"' "$RUNNER_TEMP/platforms.xml"
 
       - name: Server log on failure
         if: failure()
