@@ -217,7 +217,7 @@ a99f95dd0196c0752d279cda73078d84  bin/php/ezwebinupgrade.php
 3f68d477c3ae4afa9d4513c59a084fd9  bin/php/frankenphp.php
 2bf2f0e6e3dafee7232596d4e3937bee  bin/php/i18n.php
 e4e5a5e9f65cd8f42323b653a152439d  bin/php/ini.php
-078c5f060b1f1d76d78093040f13d4af  bin/php/install.php
+ecb5f1f3721946f4f3a9cbc3f35a169b  bin/php/install.php
 f697eeec2a6fe364ac62feff76673996  bin/php/installcrontab.php
 f5773e8f312c969b9080b83fe1ae4ac3  bin/php/kickstarter.php
 d480f36c84716affe53b3e064d52e58c  bin/php/mailbounces.php
@@ -7177,7 +7177,7 @@ de9ca1cccd8c2ee8addd4af5cfa2f3c5  doc/eng-us/features/6.0/second-factor-on-other
 a3c9e2957fb512acbbbb3f7ecbf57df4  doc/eng-us/features/6.0/siteaccess-host-and-language-matching.md
 fe1c6abb641c7c1556cdce16bb86142c  doc/eng-us/features/6.0/smarty-templates.md
 784cbc15d1de89c345943913993e388c  doc/eng-us/features/6.0/soap-client-tls.md
-7b97f1b3ce11ca07f233e466f4606b1c  doc/eng-us/features/6.0/sqlite-database.md
+4b8b006a7dbe7f68bdaa730c09aa98b9  doc/eng-us/features/6.0/sqlite-database.md
 f7e78da3046405b76a94e6f06a88525b  doc/eng-us/features/6.0/sqlite-dfs-cluster.md
 935ec6788e61b1717356146c44579111  doc/eng-us/features/6.0/static-cache-generator.md
 87bd2ea6ccbc920155f53d87cb8a61d2  doc/eng-us/features/6.0/static-publishing.md
@@ -17323,7 +17323,7 @@ b11a1cfe5de18bae37f762fc4deab69f  doc/ger-de/funktionen/6.0/smarty-templates.md
 048b85449fe4f1d1f763247b12b53ae7  doc/ger-de/funktionen/6.0/soap-client-tls.md
 c622d935f4e14bd1f509b16f2c08c311  doc/ger-de/funktionen/6.0/sortierung-der-bestellliste.md
 3634aad45a547c83ee364727590014f0  doc/ger-de/funktionen/6.0/spaltenorientierte-datenbanken.md
-b3dec6f213166b30c7fea996f485cb01  doc/ger-de/funktionen/6.0/sqlite-datenbank.md
+917991a439b8296bd9f2ca49bde82efe  doc/ger-de/funktionen/6.0/sqlite-datenbank.md
 8028b67878ab3fc13569c51b91f0f620  doc/ger-de/funktionen/6.0/sqlite-dfs-cluster.md
 4585ca572191483a19c48897dd985efc  doc/ger-de/funktionen/6.0/standard-extension-auslieferung.md
 a4b2787b5f4888427cd0d4441ac16470  doc/ger-de/funktionen/6.0/standardwerte-einer-sauberen-installation.md
@@ -27003,7 +27003,7 @@ df68e5e07841432d9e6e51b23e5ae234  kernel/setup/steps/ezstep_data.php
 b8dc42a702c3dba1f852d8706fa5ae14  kernel/setup/steps/ezstep_database_init.php
 1eb7cf0835903b23ffeeda25b7e8bf6a  kernel/setup/steps/ezstep_email_settings.php
 d252c1fdbb70b34ee56f05351fb1ad10  kernel/setup/steps/ezstep_final.php
-79e4b58362c1038990d7f15c8227fe98  kernel/setup/steps/ezstep_installer.php
+9340a505df588f3767533f618203b830  kernel/setup/steps/ezstep_installer.php
 354ef133bd7fb328e3e815febc5e6530  kernel/setup/steps/ezstep_language_options.php
 0b0e15cf920388c3361a4778b61018b5  kernel/setup/steps/ezstep_package_language_options.php
 15a86df69632da17559f29833414bdfc  kernel/setup/steps/ezstep_registration.php
@@ -27217,7 +27217,7 @@ f23bc6203fe8986719ddb0ba848d9cb6  lib/ezdb/classes/ezmysqlcharset.php
 dbe216a38e95222f789554504cf2fd38  lib/ezdb/classes/ezmysqlidb.php
 1294af6ed556779b6624f3decf5476d4  lib/ezdb/classes/eznulldb.php
 215f0e14c51c78ad2a05a289e99607ad  lib/ezdb/classes/ezpostgresqldb.php
-a147f13de397d24784e35ba27dcd9f51  lib/ezdb/classes/ezsqlite3db.php
+518a2bc217b42f999d2c0a52aa65a0de  lib/ezdb/classes/ezsqlite3db.php
 8de2833250fe99e27233516b9af41c27  lib/ezdbschema/classes/expclickhouseschema.php
 a1148e1a871658c38a4db6cf518b76e8  lib/ezdbschema/classes/expmonetdbschema.php
 ac6df8d4565b779eff3ff9c41b2da301  lib/ezdbschema/classes/expmongoschema.php
@@ -29053,7 +29053,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-0cf72a81518ca293022d6cb9b657e311  tests/test-map.json
+533924d67adaaf0f204c9decf61c92f6  tests/test-map.json
 9917402d25f8419adb652d9a634bac4a  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -31552,5 +31552,6 @@ e5570b157981b5730f611cbaa0610965  tests/tests/lib/ezdb/pgwire/live/expTimescaleD
 9d08b3162a90e69d2ad8f6024d0dce3c  lib/ezdb/classes/expd1db.php
 b9d08b351eba6310eb7a68d1fa0f8914  lib/ezdb/classes/exprqliteconnection.php
 5a6cb678dba79fcc2581d536acebe71f  lib/ezdb/classes/exprqlitedb.php
-54d659ef2e4b6185cd455c8dc2805c74  tests/tests/lib/ezdb/eZSQLite3CipherAndLiteFSTest.php
+270d96c5a228e7de293069f7eff50504  tests/tests/lib/ezdb/eZSQLite3CipherAndLiteFSTest.php
 8397e1fcc41abe2965d33855ab3b9c32  tests/tests/lib/ezdb/libsql/expRqliteConnectionTest.php
+d7864b3105fa2a872bf1b63317edc157  tests/tests/lib/ezdb/libsql/live/expRqliteLiveTest.php
