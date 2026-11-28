@@ -97,6 +97,14 @@ class expODBCPlatformsLiveTest extends PHPUnit\Framework\TestCase
         return $this->db;
     }
 
+    /**
+     * The columns of the test table, in the order expDataTableSchema::fromDefinition() gives them: by name.
+     */
+    private function assertColumns( array $names, $message )
+    {
+        $this->assertSame( array( 'id', 'score', 'title' ), $names, $message );
+    }
+
     /** A table of the test: id (key), title, score */
     private function makeTable( $prefix = 'exp_pl_' )
     {
@@ -149,7 +157,7 @@ class expODBCPlatformsLiveTest extends PHPUnit\Framework\TestCase
         list( $table, $schema ) = $this->makeTable();
         $this->assertContains( $table, array_keys( $this->db->eZTableList() ) );
         $columns = expDataTableDescriber::columns( $this->db, $table );
-        $this->assertSame( array( 'id', 'title', 'score' ), array_keys( $columns ), json_encode( $columns ) );
+        $this->assertColumns( array_keys( $columns ), json_encode( $columns ) );
         $again = expDataTableSchema::plan( $schema, $this->db );
         $this->assertSame( 'none', $again['tables'][$table]['action'], json_encode( $again['tables'][$table] ) );
     }
@@ -223,7 +231,7 @@ class expODBCPlatformsLiveTest extends PHPUnit\Framework\TestCase
         $reader = new expODBCPlatformReader( $this->db, 'live', array( $table => array( 'id' ) ) );
         $this->assertContains( $table, $reader->tables() );
         $description = $reader->table( $table );
-        $this->assertSame( array( 'id', 'title', 'score' ), array_keys( $description['fields'] ), json_encode( $description ) );
+        $this->assertColumns( array_keys( $description['fields'] ), json_encode( $description ) );
         $this->assertSame( array( 'id' ), $description['primary'] );
         $prefix = 'imp' . substr( md5( uniqid( '', true ) ), 0, 4 ) . '_';
         $this->tables[] = $prefix . $table;
