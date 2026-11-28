@@ -7,7 +7,7 @@ name: ODBC Java databases
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ main, 'odbc/**' ]
     paths:
       - 'lib/ezdb/classes/expodbcplatforms.php'
       - 'lib/ezdb/classes/expodbcdb.php'
