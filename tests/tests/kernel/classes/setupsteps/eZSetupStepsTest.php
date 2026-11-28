@@ -315,6 +315,27 @@ class eZSetupStepsTest extends PHPUnit\Framework\TestCase
         $_POST = array();
     }
 
+    public function testDatabaseChoicePageGroupsEveryDatabaseOnceInTheProjectOrder()
+    {
+        $step = $this->step( 'eZStepDatabaseChoice', array( 'database_extensions' => array( 'found' => array( 'mysqli', 'pgsql', 'mongodb', 'sqlite3' ) ) ) );
+        $step->display();
+        $list = array_column( $this->variable( 'database_list' ), 'type' );
+        $groups = $this->variable( 'database_groups' );
+        $grouped = array();
+        foreach ( $groups as $group )
+            foreach ( $group['databases'] as $database )
+                $grouped[] = $database['type'];
+        $this->assertSame( count( $list ), count( $grouped ), 'every database in one group only' );
+        $this->assertEqualsCanonicalizing( $list, $grouped, 'the groups hold the list, nothing more' );
+        $this->assertSame( 'recommended', $groups[0]['identifier'] );
+        $this->assertSame( array( 'sqlite3', 'pgsql' ), array_column( $groups[0]['databases'], 'type' ), 'SQLite, then PostgreSQL' );
+        $tested = array_values( array_intersect( array_column( $groups[1]['databases'], 'type' ), array( 'mongodb', 'mysqli' ) ) );
+        $this->assertSame( array( 'mongodb', 'mysqli' ), $tested, 'MongoDB before MariaDB / MySQL' );
+        $this->assertSame( 'pgsql', $groups[0]['databases'][1]['choice']['extension'] );
+        $this->assertSame( 'several', $groups[0]['databases'][1]['choice']['cluster'] );
+        $this->assertSame( 'sqlite3', $list[0], 'the list itself keeps its order' );
+    }
+
     public function testDatabaseChoicePageListsTheDefaultFirst()
     {
         $step = $this->step( 'eZStepDatabaseChoice', array( 'database_extensions' => array( 'found' => array( 'mongodb', 'mysqli', 'sqlite3' ) ),

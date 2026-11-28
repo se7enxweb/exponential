@@ -343,3 +343,244 @@ p.setup_field_note { margin: 6px 0 0; font-size: 13px; color: var(--wz-muted); m
 /* form rows: the label level with the top of its field, the hint under the field */
 fieldset td { vertical-align: top; padding: 3px 12px 3px 0; }
 fieldset td > label.textfield { display: inline-block; padding-top: 8px; }
+
+/*
+ * Choose database system (setup/init/database_choice.tpl): the databases in
+ * groups by how proven their support is, each a card with its name, the PHP
+ * extension and the level, and a native <details> with what it supports.
+ * Colours only from the --dbc-* tokens, which have dark values below.
+ */
+:root {
+  --dbc-surface: #ffffff;
+  --dbc-surface-alt: #f6f7f9;
+  --dbc-ink: #1f2430;
+  --dbc-muted: #4f5765;
+  --dbc-line: #dfe3e9;
+  --dbc-shadow: rgba(16, 24, 40, 0.06);
+  --dbc-focus: #c2410c;
+  --dbc-selected: #fff4ec;
+  --dbc-selected-line: #e0651f;
+  --dbc-code: #eef0f3;
+  --dbc-recommended: #1d7a46;
+  --dbc-recommended-tint: #eef8f2;
+  --dbc-recommended-text: #145a33;
+  --dbc-tested: #2458a6;
+  --dbc-tested-tint: #eef3fb;
+  --dbc-tested-text: #1c4683;
+  --dbc-compatible: #a06a00;
+  --dbc-compatible-tint: #fdf6e7;
+  --dbc-compatible-text: #6e4800;
+  --dbc-experimental: #6b7280;
+  --dbc-experimental-tint: #f3f4f6;
+  --dbc-experimental-text: #3f4652;
+  --dbc-radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --dbc-surface: #1b212c;
+    --dbc-surface-alt: #222a37;
+    --dbc-ink: #e8ebf0;
+    --dbc-muted: #b3bbc7;
+    --dbc-line: #364052;
+    --dbc-shadow: rgba(0, 0, 0, 0.35);
+    --dbc-focus: #ff9a5c;
+    --dbc-selected: #33251b;
+    --dbc-selected-line: #f58a4b;
+    --dbc-code: #2b3443;
+    --dbc-recommended: #4cc483;
+    --dbc-recommended-tint: #16261d;
+    --dbc-recommended-text: #93e3b6;
+    --dbc-tested: #6ea2ef;
+    --dbc-tested-tint: #162236;
+    --dbc-tested-text: #b0cdf8;
+    --dbc-compatible: #e0ad4a;
+    --dbc-compatible-tint: #2a2314;
+    --dbc-compatible-text: #f2d290;
+    --dbc-experimental: #a7afbd;
+    --dbc-experimental-tint: #232831;
+    --dbc-experimental-text: #d3d8e0;
+  }
+}
+:root[data-theme="dark"] {
+  --dbc-surface: #1b212c;
+  --dbc-surface-alt: #222a37;
+  --dbc-ink: #e8ebf0;
+  --dbc-muted: #b3bbc7;
+  --dbc-line: #364052;
+  --dbc-shadow: rgba(0, 0, 0, 0.35);
+  --dbc-focus: #ff9a5c;
+  --dbc-selected: #33251b;
+  --dbc-selected-line: #f58a4b;
+  --dbc-code: #2b3443;
+  --dbc-recommended: #4cc483;
+  --dbc-recommended-tint: #16261d;
+  --dbc-recommended-text: #93e3b6;
+  --dbc-tested: #6ea2ef;
+  --dbc-tested-tint: #162236;
+  --dbc-tested-text: #b0cdf8;
+  --dbc-compatible: #e0ad4a;
+  --dbc-compatible-tint: #2a2314;
+  --dbc-compatible-text: #f2d290;
+  --dbc-experimental: #a7afbd;
+  --dbc-experimental-tint: #232831;
+  --dbc-experimental-text: #d3d8e0;
+}
+
+div.dbc-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+div.dbc-head h1 { margin: 0; }
+p.dbc-count {
+  margin: 0;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--wz-muted);
+  background: var(--wz-soft);
+  border: 1px solid var(--wz-line);
+}
+p.dbc-intro { margin: 10px 0 0; font-size: 14px; color: var(--wz-muted); max-width: 60em; }
+
+div.dbc {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 18px 0;
+  padding: 14px;
+  color: var(--dbc-ink);
+  background: var(--dbc-surface-alt);
+  border: 1px solid var(--dbc-line);
+  border-radius: calc(var(--dbc-radius) + 4px);
+}
+fieldset.dbc-group {
+  --dbc-accent: var(--dbc-tested);
+  --dbc-tint: var(--dbc-tested-tint);
+  --dbc-accent-text: var(--dbc-tested-text);
+  min-width: 0;
+  margin: 0;
+  padding: 0 12px 12px;
+  background: var(--dbc-tint);
+  border: 1px solid var(--dbc-line);
+  border-top: 4px solid var(--dbc-accent);
+  border-radius: var(--dbc-radius);
+}
+fieldset.dbc-group-recommended { --dbc-accent: var(--dbc-recommended); --dbc-tint: var(--dbc-recommended-tint); --dbc-accent-text: var(--dbc-recommended-text); }
+fieldset.dbc-group-compatible { --dbc-accent: var(--dbc-compatible); --dbc-tint: var(--dbc-compatible-tint); --dbc-accent-text: var(--dbc-compatible-text); }
+fieldset.dbc-group-experimental { --dbc-accent: var(--dbc-experimental); --dbc-tint: var(--dbc-experimental-tint); --dbc-accent-text: var(--dbc-experimental-text); }
+
+legend.dbc-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 2px 0;
+  float: left;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dbc-accent-text);
+}
+legend.dbc-legend + * { clear: both; }
+span.dbc-legend-count {
+  min-width: 22px;
+  padding: 0 7px;
+  border-radius: 99px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--dbc-accent-text);
+  background: var(--dbc-surface);
+  border: 1px solid var(--dbc-accent);
+}
+p.dbc-group-note { clear: both; margin: 2px 0 10px; padding-top: 2px; font-size: 13px; color: var(--dbc-muted); }
+
+ul.dbc-list {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  align-items: start;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li.dbc-item {
+  margin: 0;
+  padding: 0;
+  background: var(--dbc-surface);
+  border: 1px solid var(--dbc-line);
+  border-left: 3px solid var(--dbc-accent);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px var(--dbc-shadow);
+}
+li.dbc-item:has(input.dbc-radio:checked) {
+  background: var(--dbc-selected);
+  border-color: var(--dbc-selected-line);
+  box-shadow: 0 0 0 1px var(--dbc-selected-line);
+}
+div.dbc-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px 4px; }
+input.dbc-radio { flex: none; margin: 3px 0 0; }
+input.dbc-radio:focus-visible { outline: 3px solid var(--dbc-focus); outline-offset: 2px; }
+label.dbc-label { display: flex; flex-direction: column; gap: 3px; min-width: 0; color: var(--dbc-ink); }
+span.dbc-name { font-size: 15px; font-weight: 650; line-height: 1.3; }
+span.dbc-badge {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 7px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  vertical-align: 1px;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  color: var(--dbc-recommended-text);
+  background: var(--dbc-recommended-tint);
+  border: 1px solid var(--dbc-recommended);
+}
+span.dbc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12.5px; color: var(--dbc-muted); }
+span.dbc-ext {
+  padding: 0 6px;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--dbc-ink);
+  background: var(--dbc-code);
+}
+span.dbc-level { font-weight: 600; color: var(--dbc-accent-text); }
+
+details.dbc-details { padding: 0 12px 8px 38px; font-size: 13px; }
+details.dbc-details summary {
+  display: inline-block;
+  padding: 1px 4px;
+  margin-left: -4px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--dbc-accent-text);
+  list-style: none;
+}
+details.dbc-details summary::-webkit-details-marker { display: none; }
+details.dbc-details summary::before { content: "\25B8"; display: inline-block; width: 1em; }
+details.dbc-details[open] summary::before { content: "\25BE"; }
+details.dbc-details summary:focus-visible { outline: 3px solid var(--dbc-focus); outline-offset: 1px; }
+dl.dbc-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 9em) minmax(0, 1fr);
+  gap: 3px 10px;
+  margin: 6px 0 2px;
+  padding: 8px 10px;
+  color: var(--dbc-ink);
+  background: var(--dbc-surface-alt);
+  border: 1px solid var(--dbc-line);
+  border-radius: 6px;
+}
+dl.dbc-facts dt { font-weight: 600; color: var(--dbc-muted); }
+dl.dbc-facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+  ul.dbc-list { grid-template-columns: 1fr; }
+  details.dbc-details { padding-left: 12px; }
+  dl.dbc-facts { grid-template-columns: 1fr; }
+  dl.dbc-facts dd { margin-bottom: 4px; }
+}

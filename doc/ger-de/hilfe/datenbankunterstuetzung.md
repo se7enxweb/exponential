@@ -485,6 +485,14 @@ installieren alle drei SQL Server, PostgreSQL, MariaDB/MySQL und Db2 (`--db=odbc
 installieren nur der Kickstarter und `exp:install`. MS Access, Spanner, ClickHouse, Cassandra und ScyllaDB, Couchbase
 und CouchDB sind keine Site-Datenbanken und haben keinen Eintrag in den Installern.
 
+Die Seite „Datenbanksystem wählen“ des Setup-Assistenten gruppiert die angebotenen Datenbanken nach den Stufen dieser
+Seite: Empfohlen (SQLite, PostgreSQL); Ganze Site, in der CI getestet; Ganze Site, kompatibler Dienst (Turso, Cloudflare D1, Neon,
+Supabase, Aurora PostgreSQL, Xpand, Aurora MySQL: dieselbe Engine, der Dienst nicht live getestet); Nur Datentabellen /
+experimentell. Jede Datenbank hat ein Feld mit den öffentlich bekannten Datenbanken und Diensten, die sie umfasst,
+ihrer Cluster-Unterstützung und den getesteten Versionen. Die Seite liest diese Angaben aus `settings/setup.ini`
+(`[DatabaseChoiceSettings]` und ein `[DatabaseChoice_<type>]` je Datenbank); ändern Sie sie dort und auf dieser Seite
+gemeinsam.
+
 Der Setup-Assistent führt die Datenbanken in dieser Reihenfolge auf (seit dem 27. November 2026): MariaDB / MySQL
 Improved, PostgreSQL, SQLite (vorausgewählt, daher oben), MongoDB und Oracle; direkt unter Oracle Microsoft SQL Server,
 SQL Server über ODBC, Firebird und DuckDB; dann die Datenbanken des MySQL- und des PostgreSQL-Protokolls; dann jede

@@ -466,6 +466,13 @@ MariaDB/MySQL and Db2 (`--db=odbc` with `--db-dialect`). SAP ASE is installed by
 MS Access, Spanner, ClickHouse, Cassandra and ScyllaDB, Couchbase and CouchDB are not site databases and have no
 installer entry.
 
+The setup wizard's page "Choose database system" groups the databases it offers by the levels of this page:
+Recommended (SQLite, PostgreSQL); Full site, tested in CI; Full site, compatible service (Turso, Cloudflare D1, Neon, Supabase,
+Aurora PostgreSQL, Xpand, Aurora MySQL: the same engine, the service not tested live); Data tables only /
+experimental. Each database has a panel with the public databases and services it covers, its cluster support and
+the versions tested. The page reads these facts from `settings/setup.ini` (`[DatabaseChoiceSettings]` and one
+`[DatabaseChoice_<type>]` per database); change them there and on this page together.
+
 The setup wizard lists the databases in this order (since 27 November 2026): MariaDB / MySQL Improved, PostgreSQL,
 SQLite (preselected, so shown first), MongoDB and Oracle; right below Oracle Microsoft SQL Server, SQL Server over ODBC,
 Firebird and DuckDB; then the MySQL and PostgreSQL protocol databases; then every database added later (Db2, Informix,

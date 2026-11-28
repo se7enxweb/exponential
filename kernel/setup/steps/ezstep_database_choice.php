@@ -205,6 +205,57 @@ class eZStepDatabaseChoice extends eZStepInstaller
                       'preferred_missing' => true );
     }
 
+    /**
+     * The databases of the page grouped by how proven their support is (setup.ini [DatabaseChoiceSettings]
+     * GroupList), each group in the order of DisplayOrder, every database with what [DatabaseChoice_<type>] says of
+     * it under 'choice' (group, level, extension, cluster, versions, tested, covers, same_engine). Every database of
+     * $databaseList is in exactly one group: one of no known group goes in the last; empty groups are left out.
+     * Display only: the list itself, its order and the preselected choice stay as display() makes them.
+     *
+     * @param array $databaseList entries of eZSetupDatabaseMap()
+     * @return array of array( 'identifier' => string, 'databases' => array )
+     */
+    static function databaseGroups( array $databaseList )
+    {
+        $ini = eZINI::instance( 'setup.ini' );
+        $groupList = $ini->hasVariable( 'DatabaseChoiceSettings', 'GroupList' ) ? array_values( array_filter( (array)$ini->variable( 'DatabaseChoiceSettings', 'GroupList' ), 'strlen' ) ) : array();
+        if ( count( $groupList ) == 0 )
+            $groupList = array( 'recommended', 'tested', 'compatible', 'experimental' );
+        $order = $ini->hasVariable( 'DatabaseChoiceSettings', 'DisplayOrder' ) ? array_values( (array)$ini->variable( 'DatabaseChoiceSettings', 'DisplayOrder' ) ) : array();
+        $keys = array( 'group' => 'Group', 'level' => 'Level', 'extension' => 'Extension', 'cluster' => 'Cluster',
+                       'versions' => 'Versions', 'tested' => 'Tested', 'covers' => 'Covers', 'same_engine' => 'SameEngine' );
+
+        $grouped = array_fill_keys( $groupList, array() );
+        $lastGroup = $groupList[count( $groupList ) - 1];
+        foreach ( array_values( $databaseList ) as $position => $database )
+        {
+            $type = isset( $database['type'] ) ? (string)$database['type'] : '';
+            $section = 'DatabaseChoice_' . $type;
+            $choice = array();
+            foreach ( $keys as $key => $setting )
+            {
+                $value = $ini->hasVariable( $section, $setting ) ? trim( (string)$ini->variable( $section, $setting ) ) : '';
+                $choice[$key] = ( $value === '-' ) ? '' : $value;
+            }
+            if ( !isset( $grouped[$choice['group']] ) )
+                $choice['group'] = $lastGroup;
+            $database['choice'] = $choice;
+            $index = array_search( $type, $order, true );
+            $grouped[$choice['group']][] = array( 'sort' => array( $index === false ? PHP_INT_MAX : $index, $position ),
+                                                  'database' => $database );
+        }
+
+        $groups = array();
+        foreach ( $grouped as $identifier => $entries )
+        {
+            if ( count( $entries ) == 0 )
+                continue;
+            usort( $entries, function ( $a, $b ) { return $a['sort'] <=> $b['sort']; } );
+            $groups[] = array( 'identifier' => $identifier, 'databases' => array_column( $entries, 'database' ) );
+        }
+        return $groups;
+    }
+
     function init()
     {
         $databaseMap = eZSetupDatabaseMap();
@@ -367,6 +418,7 @@ class eZStepDatabaseChoice extends eZStepInstaller
         }
 
         $this->Tpl->setVariable( 'database_list', $databaseList );
+        $this->Tpl->setVariable( 'database_groups', self::databaseGroups( $databaseList ) );
         $this->Tpl->setVariable( 'database_info', $databaseInfo );
         $this->Tpl->setVariable( 'available_databases', $availableDatabases );
         $this->Tpl->setVariable( 'preferred_database', $databaseMap[$preferred] );

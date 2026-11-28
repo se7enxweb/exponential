@@ -6,3 +6,7 @@
 {"PostgreSQL, MariaDB or MySQL >= 4.1 are required for unicode support in Exponential."|i18n("design/standard/setup/init")|wash}
 <p></p>
 {"More information about Exponential and unicode support can be found %1."|i18n("design/standard/setup/init",,array(concat( '<a href="https://exponential.earth" target="_blank">', "here"|i18n("design/standard/setup/init", 'link to unicode info'), '</a>' ) ) )}
+<p></p>
+{"The databases are grouped by how proven their support is. Open Features and versions under a database to see which public databases and services it covers, its cluster support and the versions tested."|i18n("design/standard/setup/init")}
+<p></p>
+{"Some databases hold data tables but not a site: ClickHouse, Google Cloud Spanner, Apache Cassandra, ScyllaDB, Couchbase and Apache CouchDB. Connect them under Setup, Data tables after the installation."|i18n("design/standard/setup/init")}

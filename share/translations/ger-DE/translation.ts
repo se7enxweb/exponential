@@ -56383,6 +56383,154 @@ Der Vorgabecode wurde aus den grundlegenen Parametern erstellt, die Sie ausgewä
 <context>
     <name>design/standard/setup/init</name>
     <message>
+        <source>Driver tested live, whole site not yet verified</source>
+        <translation>Treiber live getestet, ganze Site noch nicht geprüft</translation>
+    </message>
+    <message>
+        <source>%1 detected on this server</source>
+        <translation>%1 auf diesem Server erkannt</translation>
+    </message>
+    <message>
+        <source>Recommended</source>
+        <translation>Empfohlen</translation>
+    </message>
+    <message>
+        <source>Full site, tested in CI</source>
+        <translation>Ganze Site, in der CI getestet</translation>
+    </message>
+    <message>
+        <source>Full site, compatible service (same engine)</source>
+        <translation>Ganze Site, kompatibler Dienst (gleiche Engine)</translation>
+    </message>
+    <message>
+        <source>Data tables only / experimental</source>
+        <translation>Nur Datentabellen / experimentell</translation>
+    </message>
+    <message>
+        <source>The default, and the recommended database server.</source>
+        <translation>Die Voreinstellung und der empfohlene Datenbankserver.</translation>
+    </message>
+    <message>
+        <source>A whole site installs and runs; tested in the project&apos;s CI or measured live.</source>
+        <translation>Eine ganze Site wird installiert und läuft; in der CI des Projekts getestet oder live gemessen.</translation>
+    </message>
+    <message>
+        <source>A managed service of an engine tested above; the service itself is not tested live.</source>
+        <translation>Ein verwalteter Dienst einer oben getesteten Engine; der Dienst selbst ist nicht live getestet.</translation>
+    </message>
+    <message>
+        <source>Not tested against a server. Databases that hold data tables only are connected after the installation.</source>
+        <translation>Nicht gegen einen Server getestet. Datenbanken, die nur Datentabellen aufnehmen, werden nach der Installation verbunden.</translation>
+    </message>
+    <message>
+        <source>Default, no database server</source>
+        <translation>Voreinstellung, kein Datenbankserver</translation>
+    </message>
+    <message>
+        <source>Recommended database server</source>
+        <translation>Empfohlener Datenbankserver</translation>
+    </message>
+    <message>
+        <source>Full site, tested</source>
+        <translation>Ganze Site, getestet</translation>
+    </message>
+    <message>
+        <source>Full site, supported</source>
+        <translation>Ganze Site, unterstützt</translation>
+    </message>
+    <message>
+        <source>Same engine, service not tested live</source>
+        <translation>Gleiche Engine, Dienst nicht live getestet</translation>
+    </message>
+    <message>
+        <source>Experimental, not tested against a server</source>
+        <translation>Experimentell, nicht gegen einen Server getestet</translation>
+    </message>
+    <message>
+        <source>DFS cluster, any number of web servers</source>
+        <translation>DFS-Cluster, beliebig viele Webserver</translation>
+    </message>
+    <message>
+        <source>DFS cluster on one machine</source>
+        <translation>DFS-Cluster auf einer Maschine</translation>
+    </message>
+    <message>
+        <source>Web servers share the database, no DFS backend</source>
+        <translation>Webserver teilen die Datenbank, kein DFS-Backend</translation>
+    </message>
+    <message>
+        <source>One web server, no DFS backend yet</source>
+        <translation>Ein Webserver, noch kein DFS-Backend</translation>
+    </message>
+    <message>
+        <source>none (plain PHP)</source>
+        <translation>keine (reines PHP)</translation>
+    </message>
+    <message>
+        <source>Features and versions</source>
+        <translation>Funktionen und Versionen</translation>
+    </message>
+    <message>
+        <source>Covers</source>
+        <translation>Umfasst</translation>
+    </message>
+    <message>
+        <source>Same engine, untested</source>
+        <translation>Gleiche Engine, ungetestet</translation>
+    </message>
+    <message>
+        <source>Site</source>
+        <translation>Site</translation>
+    </message>
+    <message>
+        <source>Installs; not tested against a server</source>
+        <translation>Wird installiert; nicht gegen einen Server getestet</translation>
+    </message>
+    <message>
+        <source>The whole site: content, administration, users</source>
+        <translation>Die ganze Site: Inhalte, Administration, Benutzer</translation>
+    </message>
+    <message>
+        <source>Cluster</source>
+        <translation>Clusterbetrieb</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Suche</translation>
+    </message>
+    <message>
+        <source>The built-in search engine</source>
+        <translation>Die eingebaute Suchmaschine</translation>
+    </message>
+    <message>
+        <source>Data tables</source>
+        <translation>Datentabellen</translation>
+    </message>
+    <message>
+        <source>Yes, in the site&apos;s database</source>
+        <translation>Ja, in der Datenbank der Site</translation>
+    </message>
+    <message>
+        <source>Versions</source>
+        <translation>Versionen</translation>
+    </message>
+    <message>
+        <source>Tested</source>
+        <translation>Getestet</translation>
+    </message>
+    <message>
+        <source>Not tested live</source>
+        <translation>Nicht live getestet</translation>
+    </message>
+    <message>
+        <source>The databases are grouped by how proven their support is. Open Features and versions under a database to see which public databases and services it covers, its cluster support and the versions tested.</source>
+        <translation>Die Datenbanken sind danach gruppiert, wie erprobt ihre Unterstützung ist. Öffnen Sie Funktionen und Versionen unter einer Datenbank, um zu sehen, welche öffentlich bekannten Datenbanken und Dienste sie umfasst, wie sie im Cluster läuft und welche Versionen getestet sind.</translation>
+    </message>
+    <message>
+        <source>Some databases hold data tables but not a site: ClickHouse, Google Cloud Spanner, Apache Cassandra, ScyllaDB, Couchbase and Apache CouchDB. Connect them under Setup, Data tables after the installation.</source>
+        <translation>Manche Datenbanken nehmen Datentabellen auf, aber keine Site: ClickHouse, Google Cloud Spanner, Apache Cassandra, ScyllaDB, Couchbase und Apache CouchDB. Verbinden Sie sie nach der Installation unter Setup, Datentabellen.</translation>
+    </message>
+    <message>
         <source>DuckDB keeps the whole database in one file, in the directory %directory of this installation. It needs no server, user or password, but PHP&apos;s FFI extension with ffi.enable=true and the libduckdb library ([DuckDBSettings] Library in site.ini). The file is created if it does not exist.</source>
         <translation>DuckDB hält die gesamte Datenbank in einer Datei im Verzeichnis %directory dieser Installation. Es benötigt keinen Server, Benutzer oder Passwort, aber die PHP-Erweiterung FFI mit ffi.enable=true und die Bibliothek libduckdb ([DuckDBSettings] Library in site.ini). Die Datei wird angelegt, falls sie nicht existiert.</translation>
     </message>
