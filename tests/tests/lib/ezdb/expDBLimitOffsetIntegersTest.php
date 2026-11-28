@@ -120,7 +120,8 @@ class expDBLimitOffsetIntegersTest extends PHPUnit\Framework\TestCase
 
         $ids = function ( array $params ) use ( $db )
         {
-            return array_map( 'intval', $db->arrayQuery( 'SELECT id FROM k1_rows ORDER BY id', $params + array( 'column' => 'id' ) ) );
+            // array_values(): the driver keys a page of rows from its offset
+            return array_values( array_map( 'intval', $db->arrayQuery( 'SELECT id FROM k1_rows ORDER BY id', $params + array( 'column' => 'id' ) ) ) );
         };
         $this->assertSame( array( 2, 3 ), $ids( array( 'limit' => '2', 'offset' => '1' ) ) );
         // SQLite refuses a fraction in LIMIT ("datatype mismatch"); written as an integer it is 2
