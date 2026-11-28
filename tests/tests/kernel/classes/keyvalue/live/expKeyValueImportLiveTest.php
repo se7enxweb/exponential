@@ -97,7 +97,8 @@ class expKeyValueImportLiveTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'user:1', 'Ann', 37, 'Zürich' ), array( $users[0]['doc_id'], $users[0]['name'], (int)$users[0]['age'], $users[0]['city'] ) );
         $session = $target->arrayQuery( 'SELECT cart, paid FROM kv_session' )[0];
         $this->assertSame( array( '[1,2]', 1 ), array( $session['cart'], (int)$session['paid'] ) );
-        $this->assertSame( '["a","b"]', $target->arrayQuery( 'SELECT value FROM kv_tags' )[0]['value'] );
+        // value is a reserved word of the import engine (expAccessImport::RESERVED): the column is value_
+        $this->assertSame( '["a","b"]', $target->arrayQuery( 'SELECT value_ FROM kv_tags' )[0]['value_'] );
         $client->command( 'FLUSHDB' );
     }
 
@@ -200,8 +201,9 @@ class expKeyValueImportLiveTest extends PHPUnit\Framework\TestCase
             $result = expAccessImport::run( $reader, $target, array( 'prefix' => 'rv_' ) );
             $this->assertTrue( $result['ok'], json_encode( $result ) );
             $this->assertSame( array( 1100, 1100 ), array( $result['tables']['orders']['read'], $result['tables']['orders']['written'] ) );
-            $row = $target->arrayQuery( "SELECT doc_id, Company, Freight, Lines FROM rv_orders WHERE doc_id = 'orders/8-A'" )[0];
-            $this->assertSame( array( 'companies/1', 2.0, '[{"Product":"p8"}]' ), array( $row['Company'], (float)$row['Freight'], $row['Lines'] ) );
+            // the import engine writes the column names in lower case (Company becomes company)
+            $row = $target->arrayQuery( "SELECT doc_id, company, freight, lines FROM rv_orders WHERE doc_id = 'orders/8-A'" )[0];
+            $this->assertSame( array( 'companies/1', 2.0, '[{"Product":"p8"}]' ), array( $row['company'], (float)$row['freight'], $row['lines'] ) );
         }
         finally
         {
