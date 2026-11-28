@@ -8,9 +8,20 @@ more platforms as dialects. Each one is reached through the vendor's own ODBC dr
 make and fill tables) and `exp:odbc:import`, which copies their tables into the site's database or into another
 connection. **They are not site databases.** Warehouses do not handle the many small transactions a site makes.
 
-**Status: written, being tested.** The SQL each dialect writes is covered by DB-less tests
-(`tests/tests/lib/ezdb/odbc/expODBCPlatformsTest.php`). Tests against real servers are under way. Until a platform's
-row below says otherwise, treat it as untested against a server.
+**Status.** The SQL each dialect writes is covered by DB-less tests (`tests/tests/lib/ezdb/odbc/expODBCPlatformsTest.php`).
+Measured against servers on 2026-11-28 in the GitHub workflow "ODBC platforms" (`.github/workflows/odbc-platforms.yml`,
+the live tests `tests/tests/lib/ezdb/odbc/live/expODBCPlatformsLiveTest.php`: connect, a data table connection, rows and
+paging, text, upsert, an import):
+
+| Platform | Server | ODBC driver | Result |
+|---|---|---|---|
+| Exasol | Exasol 2026.1.2 (`exasol/docker-db`) | Exasol ODBC 25.2.3 | data tables and import: 6 tests, 39 assertions, on PDO_ODBC and PHP's odbc extension |
+| Databricks (the dialect) | Apache Spark 3.5.3 Thrift server | Simba Spark ODBC 2.9.1 (Databricks' driver) | data tables and import on PHP's odbc extension: 6 tests, 36 assertions; `MERGE` needs Delta tables, which a plain Spark server has not, so the upsert test is skipped there. Under PDO_ODBC the driver crashes PHP (segmentation fault): use the odbc extension |
+| Snowflake, BigQuery, Databricks SQL Warehouse | none: each needs an account | | not tested against a server |
+| Teradata, OpenEdge, FileMaker, Ingres | none: licences or registered downloads | | not tested against a server |
+
+Two things were found on the way: Exasol's driver 25.2 refuses `ENCODING=UTF-8` in the connection string as a syntax
+error (the dialect no longer adds it; the driver speaks UTF-8), and the Simba Spark driver needs the odbc extension.
 
 ## Contents
 

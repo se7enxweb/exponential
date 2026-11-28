@@ -9,9 +9,21 @@ abfragen, Tabellen anlegen und füllen) und `exp:odbc:import`, das ihre Tabellen
 andere Verbindung kopiert. **Keine Site-Datenbanken:** Warehouses sind nicht für die vielen kleinen Transaktionen
 einer Site gebaut.
 
-**Stand: geschrieben, im Test.** Das SQL jedes Dialekts prüfen Tests ohne Datenbank
-(`tests/tests/lib/ezdb/odbc/expODBCPlatformsTest.php`). Tests gegen echte Server laufen noch. Solange es nicht anders
-dasteht, gilt eine Plattform als nicht gegen einen Server getestet.
+**Stand.** Das SQL jedes Dialekts prüfen Tests ohne Datenbank (`tests/tests/lib/ezdb/odbc/expODBCPlatformsTest.php`).
+Gegen Server gemessen am 28.11.2026 im GitHub-Workflow „ODBC platforms“ (`.github/workflows/odbc-platforms.yml`, die
+Live-Tests `tests/tests/lib/ezdb/odbc/live/expODBCPlatformsLiveTest.php`: verbinden, eine Datentabellen-Verbindung,
+Zeilen und Seiten, Text, Upsert, ein Import):
+
+| Plattform | Server | ODBC-Treiber | Ergebnis |
+|---|---|---|---|
+| Exasol | Exasol 2026.1.2 (`exasol/docker-db`) | Exasol ODBC 25.2.3 | Datentabellen und Import: 6 Tests, 39 Zusicherungen, über PDO_ODBC und PHPs odbc-Erweiterung |
+| Databricks (der Dialekt) | Apache-Spark-3.5.3-Thrift-Server | Simba Spark ODBC 2.9.1 (der Treiber von Databricks) | Datentabellen und Import über PHPs odbc-Erweiterung: 6 Tests, 36 Zusicherungen; `MERGE` braucht Delta-Tabellen, die ein einfacher Spark-Server nicht hat, daher wird der Upsert-Test dort übersprungen. Unter PDO_ODBC bringt der Treiber PHP zum Absturz (Speicherzugriffsfehler): die odbc-Erweiterung nehmen |
+| Snowflake, BigQuery, Databricks SQL Warehouse | keiner: jede braucht ein Konto | | nicht gegen einen Server getestet |
+| Teradata, OpenEdge, FileMaker, Ingres | keiner: Lizenzen oder registrierte Downloads | | nicht gegen einen Server getestet |
+
+Zwei Dinge fanden sich dabei: Exasols Treiber 25.2 lehnt `ENCODING=UTF-8` in der Verbindungszeichenfolge als
+Syntaxfehler ab (der Dialekt setzt es nicht mehr; der Treiber spricht UTF-8), und der Simba-Spark-Treiber braucht die
+odbc-Erweiterung.
 
 ## Eine Verbindung
 
