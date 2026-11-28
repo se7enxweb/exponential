@@ -17,7 +17,7 @@
  */
 
 foreach ( array( 'expsqlserverlexer', 'expsqlserverdialect', 'expdbsqlhelpers', 'expdbunsupportedexception', 'expmsaccessdialect',
-                 'expodbcnativeconnection', 'exppdodb', 'expodbcdb', 'expmsaccessdb' ) as $file )
+                 'expodbcnativeconnection', 'exppdodb', 'expodbcplatforms', 'expodbcdb', 'expmsaccessdb' ) as $file )
     require_once dirname( __DIR__, 5 ) . '/lib/ezdb/classes/' . $file . '.php';
 
 class expODBCTestKit

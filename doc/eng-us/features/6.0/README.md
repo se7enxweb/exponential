@@ -105,6 +105,8 @@ nginx with PHP-FPM keep working as before.
   for CockroachDB, YugabyteDB, Spanner (PGAdapter), Neon, Supabase and Aurora; what works and what does not per database
 - [ODBC driver](odbc-database-driver.md): `expODBCDB` for any database with an ODBC driver, the SQL dialect in the
   settings; what works per dialect (SQL Server, PostgreSQL, MariaDB, SQLite) on PDO_ODBC and PHP's odbc extension
+- [ODBC platforms](odbc-platforms.md): Snowflake, BigQuery, Databricks, Teradata, OpenEdge, FileMaker, Exasol and Ingres
+  through their vendors' ODBC drivers for data tables and `exp:odbc:import`
 - [Firebird driver](firebird-database-driver.md): `expFirebirdDB` for Firebird 4 and 5 over pdo_firebird of PHP 8.4
   and later; a whole site, how the kernel's SQL is rewritten, what works and what does not
 - [MS Access support](ms-access-support.md): `exp:access:import` (MDBTools on Linux, the Access ODBC driver on

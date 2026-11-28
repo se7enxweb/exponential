@@ -214,7 +214,8 @@ class expDataConnectionsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'sqlite', 'mysql', 'postgresql', 'oracle', 'sqlserver', 'mongodb', 'odbc', 'msaccess', 'firebird', 'duckdb',
                                   'cockroachdb', 'yugabytedb', 'spanner', 'neon', 'supabase', 'aurorapostgresql',
                                   'alloydb', 'timescaledb', 'citus', 'questdb', 'materialize', 'risingwave', 'cratedb', 'db2', 'informix',
-                                  'cassandra', 'scylladb', 'libsql', 'turso', 'couchbase', 'couchdb', 'monetdb', 'clickhouse', 'hana', 'ase' ),
+                                  'cassandra', 'scylladb', 'libsql', 'turso', 'couchbase', 'couchdb', 'monetdb', 'clickhouse', 'hana', 'ase',
+                                  'snowflake', 'bigquery', 'databricks', 'teradata', 'openedge', 'filemaker', 'exasol', 'ingres' ),
                            array_keys( $engines ) );
         foreach ( $engines as $key => $engine )
         {

@@ -197,6 +197,9 @@ ConnectionString=SSLmode=require
 und bringt sie auf Stand, über den Schema-Handler des Dialekts (MySQL, PostgreSQL, SQLite) oder eigene Anweisungen
 (SQL Server, Oracle, MS Access).
 
+Snowflake, BigQuery, Databricks, Teradata, OpenEdge, FileMaker, Exasol und Ingres haben eigene Dialekte für
+Datentabellen und Importe: siehe [ODBC-Plattformen](odbc-plattformen.md).
+
 ## Tests
 
 `tests/tests/lib/ezdb/odbc/` (ohne Datenbank, Testsuite `odbc`) und `.../odbc/live/` (Testsuite `odbc-live`;

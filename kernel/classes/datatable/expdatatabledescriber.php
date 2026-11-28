@@ -163,6 +163,19 @@ class expDataTableDescriber
                     $columns[(string)$column['name']] = array( 'type' => strtolower( (string)$column['type'] ), 'nullable' => (string)$column['nullable'] === '1',
                                                                'default' => $column['default'] !== null ? preg_replace( '/^DEFAULT\s+/i', '', trim( (string)$column['default'] ) ) : null );
                 return $columns;
+            case 'snowflake':
+            case 'bigquery':
+            case 'databricks':
+            case 'teradata':
+            case 'openedge':
+            case 'filemaker':
+            case 'exasol':
+            case 'ingres':
+                // the ODBC platforms: their catalogue, else SQLColumns (expODBCDB::platformColumns())
+                $columns = array();
+                foreach ( $db instanceof expODBCDB ? (array)$db->platformColumns( $table ) : array() as $name => $column )
+                    $columns[strtolower( (string)$name )] = array( 'type' => $column['type'], 'nullable' => $column['nullable'], 'default' => $column['default'] );
+                return $columns;
             case 'msaccess':
                 // SQLColumns: Access's catalogue is not readable through ODBC
                 $access = method_exists( $db, 'tableColumns' ) ? $db->tableColumns( $table ) : null;
