@@ -192,7 +192,7 @@ class ezpRestDbConfigTest extends PHPUnit\Framework\TestCase
             $this->assertCount( 2, $directories );
             foreach ( $directories as $directory )
             {
-                $this->assertStringStartsWith( eZSys::rootDir() . '/', $directory );
+                $this->assertStringStartsWith( dirname( __DIR__, 5 ) . '/kernel/private/', $directory );
                 $this->assertTrue( is_dir( $directory ), "$directory is not a directory" );
             }
             $this->assertStringEndsWith( '/kernel/private/rest/classes/po_maps/', $directories[0] );

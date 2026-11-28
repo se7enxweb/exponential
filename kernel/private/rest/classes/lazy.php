@@ -134,15 +134,19 @@ class ezpRestPoConfig implements ezcBaseConfigurationInitializer
 
     /**
      * The directories holding the persistent-object definitions of the REST layer and of OAuth, as absolute
-     * paths below the installation root: they do not depend on the working directory of the process.
+     * paths: they do not depend on the working directory of the process.
+     *
+     * Taken from this file's own location, not from eZSys::rootDir(): that one is worked out from the working
+     * directory the first time it is asked, so a process that starts elsewhere (a cronjob, a console command, a
+     * test) gets the wrong root. __DIR__ is also right when the kernel runs from the engine archive.
      *
      * @return string[]
      */
     public static function definitionDirectories()
     {
-        $root = eZSys::rootDir();
-        return array( $root . '/kernel/private/rest/classes/po_maps/',
-                      $root . '/kernel/private/oauth/classes/persistentobjects/' );
+        $private = dirname( __DIR__, 2 ); // kernel/private
+        return array( $private . '/rest/classes/po_maps/',
+                      $private . '/oauth/classes/persistentobjects/' );
     }
 }
 ezpRestDbConfig::registerCallbacks();
