@@ -385,4 +385,18 @@ class expMySQLWireProfileTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'mysql', expMySQLWireProfile::detect( '8.0.33', '4.1.8-b16342f', array( 'sql_dialect' => null ) ) );
         $this->assertSame( '+00:00', expMySQLWireProfile::get( 'oceanbase' )['session_time_zone'] );
     }
+
+    /** MW-12: Dolt refuses the name shared unquoted (Exponential Layouts' explayouts_layout.shared): it gets backticks */
+    public function testDoltQuotesTheWordShared()
+    {
+        $this->assertSame( 'SELECT id FROM explayouts_layout WHERE `shared` = 1 AND l.`shared` = 1',
+                           self::one( 'dolt', 'SELECT id FROM explayouts_layout WHERE shared = 1 AND l.shared = 1' ) );
+        $this->assertSame( "UPDATE t SET `shared` = 0, name = 'shared, not shared' WHERE `shared` = 1",
+                           self::one( 'dolt', "UPDATE t SET shared = 0, name = 'shared, not shared' WHERE `shared` = 1" ) );
+        $this->assertSame( 'INSERT INTO t (id, `shared`, shared_by, is_shared) VALUES (1, 0, 2, 3)',
+                           self::one( 'dolt', 'INSERT INTO t (id, shared, shared_by, is_shared) VALUES (1, 0, 2, 3)' ) );
+        $this->assertStringContainsString( '`shared` int', self::one( 'dolt', 'CREATE TABLE t ( id int NOT NULL, shared int NOT NULL default 0, PRIMARY KEY (id) )' ) );
+        $this->assertSame( 'SELECT id FROM t WHERE shared = 1', self::one( 'mysql', 'SELECT id FROM t WHERE shared = 1' ) );
+        $this->assertSame( 'SELECT @shared, 1', expMySQLWireProfile::quoteReservedWords( 'SELECT @shared, 1', array( 'shared' ) ) );
+    }
 }

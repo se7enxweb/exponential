@@ -44,6 +44,13 @@ class expMySQLWireProfile
     const CASE_INSENSITIVE_COLLATION = 'utf8mb4_general_ci';
 
     /**
+     * Words a profile's parser takes as reserved where MySQL takes them as names: the driver writes them in backticks
+     * when they stand unquoted in a statement. Dolt 2.7 refuses `shared` unquoted (Exponential Layouts' column
+     * explayouts_layout.shared), also as t.shared.
+     */
+    const RESERVED_WORDS = array( 'dolt' => array( 'shared' ) );
+
+    /**
      * The facts of each profile.
      *
      * - label, driver, implementation (DatabaseImplementation), port: names and the usual port
@@ -73,6 +80,8 @@ class expMySQLWireProfile
      *   Manticore Search): the driver adds ASC
      * - session_time_zone: the time zone a new connection sets ('' keeps the server's); OceanBase's own is +08:00
      *   whatever the host's, so UNIX_TIMESTAMP() of a date would be eight hours off
+     * - session_variables: name => value a new connection sets (Percona XtraDB Cluster: an invisible primary key for a
+     *   table made without one, which sql_require_primary_key and pxc_strict_mode would refuse)
      *
      * @return array name => facts
      */
@@ -89,7 +98,7 @@ class expMySQLWireProfile
             'rename_table' => true, 'change_column_type' => true, 'delete_order_limit' => true, 'xa' => true,
             'optimize_table' => true, 'checksum_table' => true, 'unix_timestamp_2038' => true, 'create_database' => true,
             'failover_read_only' => false, 'transactions' => true, 'primary_key_required' => false,
-            'order_direction_required' => false, 'session_time_zone' => '',
+            'order_direction_required' => false, 'session_time_zone' => '', 'session_variables' => array(),
         );
 
         return array(
@@ -155,6 +164,10 @@ class expMySQLWireProfile
                 'measured' => true,
                 'isolation_levels' => array( 'READ UNCOMMITTED', 'READ COMMITTED', 'REPEATABLE READ' ),
                 'table_locks' => 'none', 'named_locks' => false, 'xa' => false, 'primary_key_required' => true,
+                // sql_require_primary_key is ON (measured on 8.4.11): a site package's table made without a primary
+                // key gets MySQL's invisible one (my_row_id), hidden from SHOW COLUMNS and information_schema
+                'session_variables' => array( 'sql_generate_invisible_primary_key' => 'ON',
+                                              'show_gipk_in_create_table_and_information_schema' => 'OFF' ),
             ) + $mysql,
             // Dolt: a MySQL-compatible database with Git's versioning of the data (a branch per staging database);
             // REPEATABLE READ only, no XA, no OPTIMIZE/CHECKSUM TABLE; the default collation is utf8mb4_0900_bin
@@ -319,6 +332,8 @@ class expMySQLWireProfile
     public static function rewriteStatement( $profile, $sql, array $options = array() )
     {
         $sql = (string)$sql;
+        if ( isset( self::RESERVED_WORDS[$profile] ) )
+            $sql = self::quoteReservedWords( $sql, self::RESERVED_WORDS[$profile] );
         // most statements are data: they go as they are, without a look past their first word
         if ( !preg_match( '/^\s*(CREATE|ALTER|RENAME|OPTIMIZE|BEGIN|SELECT|\()/i', $sql, $first ) )
             return array( $sql );
@@ -389,6 +404,46 @@ class expMySQLWireProfile
             return array( rtrim( substr( $trimmed, 0, -strlen( $m[0] ) ) ) );
 
         return array( $sql );
+    }
+
+    /**
+     * The statement with each of the words in backticks where it stands unquoted as a name (alone or after a dot),
+     * outside strings and quoted names. A statement that does not hold any of them comes back as it is.
+     *
+     * @param string $sql
+     * @param string[] $words lower case
+     * @return string
+     */
+    public static function quoteReservedWords( $sql, array $words )
+    {
+        $found = false;
+        foreach ( $words as $word )
+            if ( stripos( $sql, $word ) !== false )
+                $found = true;
+        if ( !$found )
+            return $sql;
+        $out = '';
+        $length = strlen( $sql );
+        for ( $i = 0; $i < $length; ++$i )
+        {
+            $c = $sql[$i];
+            if ( $c === "'" || $c === '"' || $c === '`' )
+            {
+                $end = self::skipQuoted( $sql, $i );
+                $out .= substr( $sql, $i, $end - $i + 1 );
+                $i = $end;
+                continue;
+            }
+            if ( ( ctype_alpha( $c ) || $c === '_' ) && ( $i === 0 || !preg_match( '/[\w@$]/', $sql[$i - 1] ) ) )
+            {
+                preg_match( '/\G\w+/', $sql, $m, 0, $i );
+                $out .= in_array( strtolower( $m[0] ), $words, true ) ? '`' . $m[0] . '`' : $m[0];
+                $i += strlen( $m[0] ) - 1;
+                continue;
+            }
+            $out .= $c;
+        }
+        return $out;
     }
 
     /**

@@ -193,6 +193,10 @@ class expMySQLWireDB extends eZMySQLiDB
         $facts = expMySQLWireProfile::get( $this->Profile );
         if ( $facts['session_time_zone'] !== '' )
             $this->rawQuery( $connection, "SET time_zone = '" . $facts['session_time_zone'] . "'" );
+        // the session variables of the profile (Percona XtraDB Cluster: invisible primary keys); a server or user that
+        // refuses one keeps its own value
+        foreach ( $facts['session_variables'] as $name => $value )
+            $this->rawQuery( $connection, 'SET SESSION ' . $name . ' = ' . $value );
 
         $level = expMySQLWireProfile::isolationLevel( $this->Profile, $this->WireSettings['IsolationLevel'] );
         if ( $level !== null )
