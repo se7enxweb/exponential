@@ -365,4 +365,21 @@ class expMySQLWireProfileTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'SELECT id FROM t LOCK IN SHARE MODE', self::one( 'percona', 'SELECT id FROM t LOCK IN SHARE MODE' ) );
         $this->assertSame( 'none', expMySQLWireProfile::get( 'pxc' )['table_locks'], 'LOCK TABLES and GET_LOCK() are refused in strict mode' );
     }
+
+    /** MW-11: Manticore refuses an ORDER BY item without a direction; it is recognised by its VERSION() alone */
+    public function testManticoreOrderDirectionsAndDetection()
+    {
+        $this->assertSame( 'SELECT id, name FROM t ORDER BY id ASC', self::one( 'manticore', 'SELECT id, name FROM t ORDER BY id' ) );
+        $this->assertSame( 'SELECT id FROM t ORDER BY n DESC, id ASC LIMIT 1 OFFSET 2',
+                           self::one( 'manticore', 'SELECT id FROM t ORDER BY n DESC, id LIMIT 1 OFFSET 2' ) );
+        $this->assertSame( "SELECT id FROM t ORDER BY n DESC, id ASC\nLIMIT 1, 1",
+                           self::one( 'manticore', "SELECT id FROM t ORDER BY n DESC, id\nLIMIT 1, 1 " ) );
+        $this->assertSame( "SELECT id FROM t WHERE a = 'ORDER BY x' ORDER BY a ASC",
+                           self::one( 'manticore', "SELECT id FROM t WHERE a = 'ORDER BY x' ORDER BY a" ) );
+        $this->assertSame( 'SELECT id FROM t ORDER BY id ASC', self::one( 'manticore', 'SELECT id FROM t ORDER BY id FOR UPDATE' ) );
+        $this->assertSame( 'SELECT id FROM t ORDER BY id', self::one( 'mysql', 'SELECT id FROM t ORDER BY id' ) );
+        $this->assertSame( 'manticore', expMySQLWireProfile::detect(
+            '32.1.3 9d4cd4df2@26112010 (columnar 14.5.8 12f86b4@26111616) (knn 14.5.8 12f86b4@26111616)', 'git branch HEAD (no branch)' ) );
+        $this->assertTrue( expMySQLWireProfile::get( 'dolt' )['binary_default_collation'], 'Dolt 8.0.31 defaults to utf8mb4_0900_bin' );
+    }
 }

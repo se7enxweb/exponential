@@ -40,8 +40,10 @@ class expMySQLWireLiveTest extends PHPUnit\Framework\TestCase
     public static function profiles()
     {
         $profiles = array();
+        // the site databases; the analytical and search ones (level datatable) are in expMySQLWireDataTableLiveTest
         foreach ( array_keys( expMySQLWireTestKit::LIVE ) as $profile )
-            $profiles[$profile] = array( $profile );
+            if ( expMySQLWireProfile::get( $profile )['level'] === 'site' )
+                $profiles[$profile] = array( $profile );
         return $profiles;
     }
 
@@ -153,6 +155,10 @@ class expMySQLWireLiveTest extends PHPUnit\Framework\TestCase
     {
         $db = $this->connect( $profile );
         $text = "Grüße \u{1F600} 中文 'quoted' \\ back";
+        // the kernel's connection charset is utf8 (utf8mb3), as on MySQL itself: a server that keeps it so (Percona,
+        // XtraDB Cluster, Dolt) takes no 4-byte character; TiDB, Vitess and SingleStore store them anyway
+        if ( in_array( strtolower( (string)$this->scalar( 'SELECT @@character_set_connection' ) ), array( 'utf8', 'utf8mb3' ), true ) )
+            $text = "Grüße 中文 'quoted' \\ back";
         $db->query( "INSERT INTO expmw_t (name, code, body) VALUES ('Admin', 'a1', '" . $db->escapeString( $text ) . "')" );
         $this->assertSame( $text, $this->scalar( "SELECT body FROM expmw_t WHERE code = 'a1'" ) );
         $this->assertSame( '1', (string)$this->scalar( "SELECT COUNT(*) FROM expmw_t WHERE name = 'admin'" ), 'columns compare without case, as on MySQL' );

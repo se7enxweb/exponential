@@ -188,6 +188,12 @@ class expMySQLWireDB extends eZMySQLiDB
      */
     protected function setUpSession( $connection )
     {
+        // a server whose own time zone is not the host's (OceanBase: +08:00) gets the session time zone of the profile,
+        // so UNIX_TIMESTAMP() and FROM_UNIXTIME() of a date count as on MySQL in a UTC container
+        $facts = expMySQLWireProfile::get( $this->Profile );
+        if ( $facts['session_time_zone'] !== '' )
+            $this->rawQuery( $connection, "SET time_zone = '" . $facts['session_time_zone'] . "'" );
+
         $level = expMySQLWireProfile::isolationLevel( $this->Profile, $this->WireSettings['IsolationLevel'] );
         if ( $level !== null )
             $this->rawQuery( $connection, "SET SESSION TRANSACTION ISOLATION LEVEL $level" );

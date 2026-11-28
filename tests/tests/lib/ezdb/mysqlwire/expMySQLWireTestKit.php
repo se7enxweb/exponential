@@ -162,6 +162,12 @@ class expMySQLWireTestKit
         $base = array( 'server' => $live['host'], 'port' => $live['port'], 'user' => $live['user'], 'password' => $live['password'] );
         try
         {
+            // a server without databases (Manticore: the tables are global) is reached under the name it answers to
+            if ( !expMySQLWireProfile::get( $profile )['create_database'] && $profile === expMySQLWireProfile::MANTICORE )
+            {
+                $db = new $class( self::parameters( array( 'database' => 'Manticore' ) + $base ) );
+                return $db->isConnected() ? $db : "The $profile server does not answer";
+            }
             $server = new $class( self::parameters( array( 'database' => null ) + $base ) );
             if ( !$server->isConnected() )
                 return "The $profile server does not answer";

@@ -69,6 +69,10 @@ class expMySQLWireProfile
      *   driver sends none and each statement stands alone)
      * - primary_key_required: a table without a primary key takes no writes (Percona XtraDB Cluster in strict mode)
      * - share_lock none: neither a shared lock nor FOR UPDATE is taken; the clause is left out
+     * - order_direction_required: an ORDER BY item without ASC or DESC is refused ("no sort order defined",
+     *   Manticore Search): the driver adds ASC
+     * - session_time_zone: the time zone a new connection sets ('' keeps the server's); OceanBase's own is +08:00
+     *   whatever the host's, so UNIX_TIMESTAMP() of a date would be eight hours off
      *
      * @return array name => facts
      */
@@ -85,6 +89,7 @@ class expMySQLWireProfile
             'rename_table' => true, 'change_column_type' => true, 'delete_order_limit' => true, 'xa' => true,
             'optimize_table' => true, 'checksum_table' => true, 'unix_timestamp_2038' => true, 'create_database' => true,
             'failover_read_only' => false, 'transactions' => true, 'primary_key_required' => false,
+            'order_direction_required' => false, 'session_time_zone' => '',
         );
 
         return array(
@@ -136,31 +141,35 @@ class expMySQLWireProfile
                 'label' => 'Amazon Aurora MySQL', 'driver' => 'expAuroraMySQLDB', 'implementation' => 'aurora', 'port' => 3306,
                 'measured' => false, 'failover_read_only' => true,
             ) + $mysql,
-            // Percona Server for MySQL: MySQL with Percona's additions; nothing the kernel uses differs
+            // Percona Server for MySQL (measured on 8.4.11-12): MySQL with Percona's additions; nothing the kernel uses
+            // differs
             self::PERCONA => array(
                 'label' => 'Percona Server', 'driver' => 'expPerconaDB', 'implementation' => 'percona', 'port' => 3306,
-                'measured' => false,
+                'measured' => true,
             ) + $mysql,
-            // Percona XtraDB Cluster (Galera): with pxc_strict_mode=ENFORCING (the default) LOCK TABLES, GET_LOCK(),
-            // XA and SERIALIZABLE are refused, and a table without a primary key takes no writes
+            // Percona XtraDB Cluster (Galera, measured on 8.4.11-12.1, one node): with pxc_strict_mode=ENFORCING (the
+            // default) LOCK TABLES, GET_LOCK(), XA and SERIALIZABLE are refused, and a table without a primary key
+            // takes no writes
             self::PXC => array(
                 'label' => 'Percona XtraDB Cluster', 'driver' => 'expPerconaXtraDBClusterDB', 'implementation' => 'pxc', 'port' => 3306,
-                'measured' => false,
+                'measured' => true,
                 'isolation_levels' => array( 'READ UNCOMMITTED', 'READ COMMITTED', 'REPEATABLE READ' ),
                 'table_locks' => 'none', 'named_locks' => false, 'xa' => false, 'primary_key_required' => true,
             ) + $mysql,
             // Dolt: a MySQL-compatible database with Git's versioning of the data (a branch per staging database);
-            // REPEATABLE READ only, no XA, no OPTIMIZE/CHECKSUM TABLE
+            // REPEATABLE READ only, no XA, no OPTIMIZE/CHECKSUM TABLE; the default collation is utf8mb4_0900_bin
+            // (measured on Dolt 1.x, server version 8.0.31), so a table gets a case-insensitive one
             self::DOLT => array(
                 'label' => 'Dolt', 'driver' => 'expDoltDB', 'implementation' => 'dolt', 'port' => 3306,
-                'measured' => false,
+                'measured' => true, 'binary_default_collation' => true,
                 'isolation_levels' => array( 'REPEATABLE READ' ),
                 'table_locks' => 'named', 'xa' => false, 'optimize_table' => false, 'checksum_table' => false,
             ) + $mysql,
-            // OceanBase in MySQL mode (Community Edition 4.x): distributed; the default isolation is READ COMMITTED
+            // OceanBase in MySQL mode (Community Edition 4.x, measured on 4.4.2.1, a user of the tenant: root@test):
+            // distributed; the default isolation is READ COMMITTED; the server's time zone is +08:00
             self::OCEANBASE => array(
                 'label' => 'OceanBase (MySQL mode)', 'driver' => 'expOceanBaseDB', 'implementation' => 'oceanbase', 'port' => 2881,
-                'measured' => false,
+                'measured' => true, 'session_time_zone' => '+00:00',
                 'isolation_levels' => array( 'READ COMMITTED', 'REPEATABLE READ', 'SERIALIZABLE' ),
                 'default_isolation' => 'READ COMMITTED',
                 'table_locks' => 'named', 'auto_increment' => 'cached', 'xa' => false, 'optimize_table' => false,
@@ -197,7 +206,7 @@ class expMySQLWireProfile
                 'table_locks' => 'none', 'named_locks' => false, 'share_lock' => 'none', 'fulltext' => 'native',
                 'auto_increment' => 'unique', 'rename_table' => false, 'change_column_type' => false,
                 'delete_order_limit' => false, 'xa' => false, 'optimize_table' => false, 'checksum_table' => false,
-                'create_database' => false,
+                'create_database' => false, 'order_direction_required' => true,
             ) + $mysql,
         );
     }
@@ -278,7 +287,9 @@ class expMySQLWireProfile
             return self::STARROCKS;
         if ( stripos( $comment, 'Doris' ) !== false || stripos( $version, 'Doris' ) !== false )
             return self::DORIS;
-        if ( stripos( $comment, 'Manticore' ) !== false || stripos( $version, 'Manticore' ) !== false )
+        // Manticore's VERSION() names its libraries: "32.1.3 9d4cd4df2@26112010 (columnar 14.5.8 ...) (knn ...)"
+        if ( stripos( $comment, 'Manticore' ) !== false || stripos( $version, 'Manticore' ) !== false
+             || preg_match( '/\((?:columnar|secondary|knn|embeddings|buddy) v?\d/i', $version ) )
             return self::MANTICORE;
         if ( !empty( $variables['dolt_version'] ) || stripos( $comment, 'Dolt' ) !== false || stripos( $version, 'Dolt' ) !== false )
             return self::DOLT;
@@ -310,7 +321,8 @@ class expMySQLWireProfile
             return array( $sql );
         $facts = self::get( $profile );
         if ( ( strtoupper( $first[1] ) === 'SELECT' || $first[1] === '(' ) && stripos( $sql, 'SHARE' ) === false
-             && ( $facts['share_lock'] !== 'none' || stripos( $sql, 'FOR UPDATE' ) === false ) )
+             && ( $facts['share_lock'] !== 'none' || stripos( $sql, 'FOR UPDATE' ) === false )
+             && ( !$facts['order_direction_required'] || stripos( $sql, 'ORDER' ) === false ) )
             return array( $sql );
         $trimmed = rtrim( trim( $sql ), ';' );
         if ( $trimmed === '' )
@@ -351,6 +363,13 @@ class expMySQLWireProfile
         if ( preg_match( '/^BEGIN\s+WORK$/i', $trimmed ) )
             return array( 'BEGIN' );
 
+        if ( $facts['order_direction_required'] && preg_match( '/^(SELECT|\()/i', $trimmed ) )
+        {
+            $ordered = self::orderDirections( $trimmed );
+            if ( $ordered !== $trimmed )
+                $sql = $trimmed = $ordered;
+        }
+
         // a SELECT that takes a shared lock
         if ( preg_match( '/^(SELECT|\()/i', $trimmed ) && preg_match( '/\s(LOCK\s+IN\s+SHARE\s+MODE|FOR\s+SHARE)$/i', $trimmed, $m ) )
         {
@@ -367,6 +386,53 @@ class expMySQLWireProfile
             return array( rtrim( substr( $trimmed, 0, -strlen( $m[0] ) ) ) );
 
         return array( $sql );
+    }
+
+    /**
+     * The SELECT with ASC after each item of its ORDER BY that names no direction (the last ORDER BY outside
+     * parentheses and quotes; it ends at LIMIT, OPTION, FACET, FOR or the end).
+     *
+     * @param string $sql
+     * @return string
+     */
+    public static function orderDirections( $sql )
+    {
+        // the last ORDER BY at depth 0
+        $depth = 0;
+        $at = -1;
+        $length = strlen( $sql );
+        for ( $i = 0; $i < $length; ++$i )
+        {
+            $c = $sql[$i];
+            if ( $c === "'" || $c === '"' || $c === '`' )
+            {
+                $i = self::skipQuoted( $sql, $i );
+                continue;
+            }
+            if ( $c === '(' )
+                ++$depth;
+            else if ( $c === ')' )
+                --$depth;
+            else if ( $depth === 0 && ( $c === 'O' || $c === 'o' ) && preg_match( '/\GORDER\s+BY\s/i', $sql, $m, 0, $i )
+                      && ( $i === 0 || !preg_match( '/\w/', $sql[$i - 1] ) ) )
+                $at = $i + strlen( $m[0] );
+        }
+        if ( $at < 0 )
+            return $sql;
+        $rest = substr( $sql, $at );
+        $end = strlen( $rest );
+        if ( preg_match( '/\s(LIMIT|OPTION|FACET|FOR)\s/i', $rest, $m, PREG_OFFSET_CAPTURE ) )
+            $end = $m[0][1];
+        $items = self::splitTopLevel( substr( $rest, 0, $end ), ',' );
+        foreach ( $items as $n => $item )
+        {
+            if ( trim( $item ) !== '' && !preg_match( '/\s(ASC|DESC)\s*$/i', $item ) )
+            {
+                preg_match( '/\s*$/', $item, $trailing );
+                $items[$n] = rtrim( $item ) . ' ASC' . $trailing[0];
+            }
+        }
+        return substr( $sql, 0, $at ) . implode( ',', $items ) . substr( $rest, $end );
     }
 
     /**
