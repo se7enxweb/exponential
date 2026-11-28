@@ -32,7 +32,8 @@ jobs:
         include:
           - { platform: exasol, layer: pdo_odbc }
           - { platform: exasol, layer: odbc }
-          - { platform: databricks, layer: pdo_odbc }
+          # the Simba Spark ODBC driver 2.9.1 crashes PHP under PDO_ODBC (segmentation fault in the first statement
+          # of the live tests, measured 2026-11-28): Databricks runs on PHP's odbc extension
           - { platform: databricks, layer: odbc }
 
     steps:
@@ -96,7 +97,7 @@ jobs:
         run: |
           case "${{ matrix.platform }}" in
             exasol)
-              dsn='odbc:Driver={EXAODBC};EXAHOST=127.0.0.1:8563;SSLCertificate=SSL_VERIFY_NONE;ENCODING=UTF-8'
+              dsn='odbc:Driver={EXAODBC};EXAHOST=127.0.0.1:8563;SSLCertificate=SSL_VERIFY_NONE'
               sql='CREATE SCHEMA IF NOT EXISTS EXPTEST'; user=sys; pw=exasol ;;
             databricks)
               dsn='odbc:Driver={Simba Spark ODBC Driver};Host=127.0.0.1;Port=10000;SparkServerType=3;ThriftTransport=1;AuthMech=2;SSL=0'
@@ -132,7 +133,8 @@ jobs:
           php vendor/bin/phpunit --colors=always --display-skipped --log-junit "$RUNNER_TEMP/platforms.xml" tests/tests/lib/ezdb/odbc/live/expODBCPlatformsLiveTest.php || echo "phpunit exit code $?"
           test -s "$RUNNER_TEMP/platforms.xml"
           grep -o '<testsuite name="expODBCPlatformsLiveTest"[^>]*>' "$RUNNER_TEMP/platforms.xml" | head -1
-          grep -q '<testsuite name="expODBCPlatformsLiveTest"[^>]* failures="0" errors="0"' "$RUNNER_TEMP/platforms.xml"
+          grep -qE '<testsuite name="expODBCPlatformsLiveTest"[^>]* errors="0"' "$RUNNER_TEMP/platforms.xml"
+          grep -qE '<testsuite name="expODBCPlatformsLiveTest"[^>]* failures="0"' "$RUNNER_TEMP/platforms.xml"
           ! grep -qE '<testsuite name="expODBCPlatformsLiveTest"[^>]* (tests|assertions)="0"' "$RUNNER_TEMP/platforms.xml"
 
       - name: Server log on failure
