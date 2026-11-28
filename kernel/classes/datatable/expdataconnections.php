@@ -72,7 +72,7 @@ class expDataConnections
             'mongodb' => array( 'label' => 'MongoDB', 'kind' => 'document', 'ez' => 'mongodb', 'pdo' => array(), 'port' => 27017, 'file' => false ),
             'odbc' => array( 'label' => 'ODBC (any driver)', 'kind' => 'relational', 'ez' => '', 'pdo' => array( 'odbc' ), 'port' => 0, 'file' => false, 'class' => 'expODBCDB' ),
             'msaccess' => array( 'label' => 'Microsoft Access (ODBC)', 'kind' => 'relational', 'ez' => '', 'pdo' => array( 'odbc' ), 'port' => 0, 'file' => true, 'class' => 'expMSAccessDB' ),
-            'firebird' => array( 'label' => 'Firebird', 'kind' => 'relational', 'ez' => 'firebird', 'pdo' => array( 'firebird' ), 'port' => 3050, 'file' => false ),
+            'firebird' => array( 'label' => 'Firebird / InterBase', 'kind' => 'relational', 'ez' => 'firebird', 'pdo' => array( 'firebird' ), 'port' => 3050, 'file' => false ),
             // expDuckDBDB: one DuckDB file, through PHP's FFI extension and libduckdb
             'duckdb' => array( 'label' => 'DuckDB', 'kind' => 'relational', 'ez' => 'duckdb', 'pdo' => array(), 'port' => 0, 'file' => true ),
             // the databases of the PostgreSQL wire protocol (expPostgreSQLWireDB), through PHP's pgsql extension
@@ -244,7 +244,7 @@ class expDataConnections
                 $options = array();
                 foreach ( array( 'Charset' => 'charset', 'Socket' => 'socket', 'DSN' => 'dsn', 'Dialect' => 'dialect', 'Driver' => 'driver',
                                  'ODBCDriver' => 'odbc_driver', 'ODBCDataSourceName' => 'odbc_dsn', 'ConnectionString' => 'connection_string', 'Layer' => 'layer', 'Consistency' => 'consistency',
-                                 'SSL' => 'ssl', 'SSLCA' => 'ssl_ca', 'ScanConsistency' => 'scan_consistency' ) as $key => $option )
+                                 'SSL' => 'ssl', 'SSLCA' => 'ssl_ca', 'ScanConsistency' => 'scan_consistency', 'Profile' => 'profile' ) as $key => $option )
                     if ( isset( $values[$key] ) && trim( (string)$values[$key] ) !== '' )
                         $options[$option] = trim( (string)$values[$key] );
                 $declared[$id] = self::normalize( array(
@@ -290,7 +290,22 @@ class expDataConnections
             $clean['profile'] = expMySQLWireProfile::normalizeName( $engine );
             $engine = 'mysql';
         }
-        if ( isset( $clean['profile'] ) && ( !class_exists( 'expMySQLWireProfile' )
+        // InterBase through the Firebird driver, Sybase ASE before 15.7 through the SAP ASE driver: a profile of the driver
+        if ( $engine === 'interbase' )
+        {
+            $engine = 'firebird';
+            $clean['profile'] = 'interbase';
+        }
+        $driverProfiles = array( 'firebird' => array( 'auto', 'firebird', 'interbase' ), 'fb' => array( 'auto', 'firebird', 'interbase' ),
+                                 'ase' => array( 'auto', 'ase', 'sybase' ), 'sybase' => array( 'auto', 'ase', 'sybase' ), 'sapase' => array( 'auto', 'ase', 'sybase' ) );
+        if ( isset( $clean['profile'] ) && isset( $driverProfiles[$engine] ) )
+        {
+            if ( !in_array( strtolower( $clean['profile'] ), $driverProfiles[$engine], true ) )
+                unset( $clean['profile'] );
+            else
+                $clean['profile'] = strtolower( $clean['profile'] );
+        }
+        elseif ( isset( $clean['profile'] ) && ( !class_exists( 'expMySQLWireProfile' )
              || !in_array( expMySQLWireProfile::normalizeName( $clean['profile'] ), expMySQLWireProfile::names(), true ) ) )
             unset( $clean['profile'] );
         elseif ( isset( $clean['profile'] ) )
@@ -303,7 +318,7 @@ class expDataConnections
             $engine = 'sqlserver';
         if ( $engine === 'access' )
             $engine = 'msaccess';
-        if ( $engine === 'fb' || $engine === 'interbase' )
+        if ( $engine === 'fb' )
             $engine = 'firebird';
         if ( $engine === 'scylla' )
             $engine = 'scylladb';
@@ -623,10 +638,12 @@ class expDataConnections
             $plan['implementation'] = $engine['ez'];
             if ( $c['engine'] === 'mongodb' )
                 $parameters['charset'] = 'utf-8';
-            // SAP HANA and SAP ASE: the driver's settings of the connection's options
+            // SAP HANA, SAP ASE (Profile=sybase: ASE 15.0 and 15.5) and Firebird (Profile=interbase): the driver's
+            // settings of the connection's options
             $own = array( 'hana' => array( 'odbc_driver' => 'Driver', 'layer' => 'Layer', 'tenant' => 'TenantDatabase', 'encrypt' => 'Encrypt',
                                            'connection_string' => 'ConnectionString' ),
-                          'ase' => array( 'odbc_driver' => 'ODBCDriver', 'layer' => 'Layer' ) );
+                          'ase' => array( 'odbc_driver' => 'ODBCDriver', 'layer' => 'Layer', 'profile' => 'Profile' ),
+                          'firebird' => array( 'profile' => 'Profile' ) );
             if ( isset( $own[$c['engine']] ) )
             {
                 $settings = array();

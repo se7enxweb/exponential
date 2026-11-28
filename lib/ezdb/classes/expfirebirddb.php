@@ -37,6 +37,11 @@
  *    (expFirebirdDialect::errorCategory()). A single statement outside a transaction that loses a deadlock is sent
  *    again; a lost connection outside a transaction is opened again.
  *
+ * InterBase (2017 and later) is a profile of this driver: [FirebirdSettings] Profile=interbase, or Profile=auto (the
+ * default) and a server that says it is InterBase. Its statements go through expInterBaseDialect (paging as ROWS,
+ * no bit operators, MD5, upsert or group concat) and its new ids are the generators' current values; the level is
+ * data table connections and imports, not a site database.
+ *
  * Not here: read replicas, LOCK TABLES (lock() opens a transaction), creating a database (createDatabase(): Firebird
  * makes a database with CREATE DATABASE outside any connection, e.g. isql, or the container's FIREBIRD_DATABASE).
  */
@@ -56,6 +61,7 @@ class expFirebirdDB extends eZDBInterface
         'DeadlockRetryWait' => 50,
         'ReconnectOnLoss' => 'enabled',
         'InListChunkSize' => 1500,
+        'Profile' => 'auto',
     );
 
     /** @var expFirebirdTransport|null */
@@ -88,6 +94,10 @@ class expFirebirdDB extends eZDBInterface
     /** @var string|null the category of the last error */
     public $ErrorCategory = null;
 
+    /** @var string the dialect class of the profile: expFirebirdDialect, or expInterBaseDialect (Profile=interbase, or
+     *  Profile=auto and an InterBase server) */
+    public $Dialect = 'expFirebirdDialect';
+
     /**
      * Connects: the [DatabaseSettings] parameters of eZDB::instance(), and optionally 'firebird' => array(
      * <[FirebirdSettings] names> => value ) over site.ini's [FirebirdSettings], and 'firebird_transport' => an
@@ -100,6 +110,7 @@ class expFirebirdDB extends eZDBInterface
     {
         parent::__construct( $parameters );
         $this->Settings = self::settings( isset( $parameters['firebird'] ) && is_array( $parameters['firebird'] ) ? $parameters['firebird'] : array() );
+        $this->Dialect = self::dialectClass( $this->Settings['Profile'] );
         if ( isset( $parameters['firebird_transport'] ) && $parameters['firebird_transport'] instanceof expFirebirdTransport )
             $this->Transport = $parameters['firebird_transport'];
         else
@@ -156,6 +167,28 @@ class expFirebirdDB extends eZDBInterface
     }
 
     /**
+     * The dialect class of a profile: firebird (Firebird 4 and 5), interbase (InterBase 2017 and later, data
+     * tables and imports), or auto (Firebird's until the server says it is InterBase).
+     *
+     * @param string $profile
+     * @return string
+     */
+    public static function dialectClass( $profile )
+    {
+        return strtolower( trim( (string)$profile ) ) === expInterBaseDialect::PROFILE ? 'expInterBaseDialect' : 'expFirebirdDialect';
+    }
+
+    /**
+     * Whether the connection speaks to InterBase (Profile=interbase).
+     *
+     * @return bool
+     */
+    public function isInterBase()
+    {
+        return $this->Dialect === 'expInterBaseDialect';
+    }
+
+    /**
      * The connection settings for the transport.
      *
      * @return array
@@ -186,9 +219,19 @@ class expFirebirdDB extends eZDBInterface
         $this->KnownTables = null;
         if ( $this->ServerInfo === null )
         {
-            $this->ServerInfo = expFirebirdDialect::describeVersion( $this->Transport->serverVersion() );
+            $version = $this->Transport->serverVersion();
+            // Profile=auto: an InterBase server gets the InterBase profile
+            if ( strtolower( trim( (string)$this->Settings['Profile'] ) ) === 'auto' )
+            {
+                $probe = expInterBaseDialect::describeVersion( $version );
+                if ( strpos( $probe['name'], 'InterBase' ) === 0 )
+                    $this->Dialect = 'expInterBaseDialect';
+            }
+            $dialect = $this->Dialect;
+            $this->ServerInfo = $dialect::describeVersion( $version );
             if ( !$this->ServerInfo['supported'] )
-                eZDebug::writeWarning( $this->ServerInfo['name'] . ' (' . $this->ServerInfo['string'] . ') is not supported: Firebird 4.0 or later is needed', __CLASS__ );
+                eZDebug::writeWarning( $this->ServerInfo['name'] . ' (' . $this->ServerInfo['string'] . ') is not supported: '
+                                     . ( $this->isInterBase() ? 'InterBase 2017 or later is needed' : 'Firebird 4.0 or later is needed (InterBase: Profile=interbase)' ), __CLASS__ );
         }
         return true;
     }
@@ -244,7 +287,8 @@ class expFirebirdDB extends eZDBInterface
      */
     public function prepareStatement( $sql )
     {
-        return expFirebirdDialect::rewrite( $sql );
+        $dialect = $this->Dialect;
+        return $dialect::rewrite( $sql );
     }
 
     /**
@@ -344,7 +388,7 @@ class expFirebirdDB extends eZDBInterface
                 $sequence = expFirebirdSchema::objectName( 'S_', $dropped );
                 $found = $this->Transport->run( expFirebirdDialect::existsQuery( 'SEQUENCE', $sequence ) );
                 if ( $found !== false && $found['rows'] )
-                    $this->Transport->run( 'DROP SEQUENCE ' . $sequence );
+                    $this->Transport->run( ( $this->isInterBase() ? 'DROP GENERATOR ' : 'DROP SEQUENCE ' ) . $sequence );
             }
         }
         eZDBQueryCache::noteWrite( $this, $sql );
@@ -410,7 +454,8 @@ class expFirebirdDB extends eZDBInterface
             if ( isset( $params['column'] ) && ( is_numeric( $params['column'] ) || is_string( $params['column'] ) ) )
                 $column = is_string( $params['column'] ) ? strtolower( $params['column'] ) : $params['column'];
         }
-        $paged = expFirebirdDialect::applyLimit( expFirebirdDialect::rewrite( $sql ), $limit, $offset );
+        $dialect = $this->Dialect;
+        $paged = $dialect::applyLimit( $dialect::rewrite( $sql ), $limit, $offset );
         if ( $paged === null )
             return array();
         $result = $this->execute( $paged, 'arrayQuery', true );
@@ -445,6 +490,16 @@ class expFirebirdDB extends eZDBInterface
     {
         if ( !$this->IsConnected )
             return false;
+        if ( $this->isInterBase() )
+        {
+            // no context variables in InterBase: the generator's current value (any connection's last id)
+            if ( $table === false || $table === null || $table === '' || !class_exists( 'expFirebirdSchema' ) )
+                return false;
+            $result = $this->Transport->run( expInterBaseDialect::lastIdQuery( expFirebirdSchema::objectName( 'S_', trim( (string)$table, '`" ' ) ) ) );
+            if ( $result === false || !isset( $result['rows'][0]['id'] ) )
+                return false;
+            return (int)$result['rows'][0]['id'];
+        }
         $name = self::ID_CONTEXT;
         if ( $table !== false && $table !== null && $table !== '' )
             $name .= '.' . expFirebirdDialect::upper( trim( (string)$table, '`" ' ) );
@@ -607,17 +662,20 @@ class expFirebirdDB extends eZDBInterface
 
     function md5( $str )
     {
-        return expFirebirdDialect::md5( $str );
+        $dialect = $this->Dialect;
+        return $dialect::md5( $str );
     }
 
     function bitAnd( $arg1, $arg2 )
     {
-        return expFirebirdDialect::bitAnd( $arg1, $arg2 );
+        $dialect = $this->Dialect;
+        return $dialect::bitAnd( $arg1, $arg2 );
     }
 
     function bitOr( $arg1, $arg2 )
     {
-        return expFirebirdDialect::bitOr( $arg1, $arg2 );
+        $dialect = $this->Dialect;
+        return $dialect::bitOr( $arg1, $arg2 );
     }
 
     function generateSQLINStatement( $elements, $columnName = '', $not = false, $unique = true, $type = false )
@@ -634,6 +692,40 @@ class expFirebirdDB extends eZDBInterface
     public function sqlLiteral( $value )
     {
         return expFirebirdDialect::literal( $value );
+    }
+
+    // the portable helpers: Firebird's through expDBSQLHelpers, InterBase's from its dialect
+
+    public function sqlLimit( $sql, $limit, $offset = 0 )
+    {
+        if ( !$this->isInterBase() )
+            return parent::sqlLimit( $sql, $limit, $offset );
+        return expInterBaseDialect::applyLimit( $sql, $limit, $offset );
+    }
+
+    public function sqlForUpdate( $sql )
+    {
+        return $this->isInterBase() ? expInterBaseDialect::forUpdate( $sql ) : parent::sqlForUpdate( $sql );
+    }
+
+    public function sqlUpsert( $table, array $row, array $keyColumns, $updateColumns = null )
+    {
+        return $this->isInterBase() ? expInterBaseDialect::upsert( $table, $row, $keyColumns, $updateColumns ) : parent::sqlUpsert( $table, $row, $keyColumns, $updateColumns );
+    }
+
+    public function sqlGroupConcat( $expression, $separator = ',', $orderBy = null )
+    {
+        return $this->isInterBase() ? expInterBaseDialect::groupConcat( $expression, $separator, $orderBy ) : parent::sqlGroupConcat( $expression, $separator, $orderBy );
+    }
+
+    public function sqlUnixTimestamp( $expression = null )
+    {
+        return $this->isInterBase() ? expInterBaseDialect::unixTimestamp( $expression ) : parent::sqlUnixTimestamp( $expression );
+    }
+
+    public function sqlFromUnixTimestamp( $expression )
+    {
+        return $this->isInterBase() ? expInterBaseDialect::fromUnixTimestamp( $expression ) : parent::sqlFromUnixTimestamp( $expression );
     }
 
     // ------------------------------------------------------------------ relations

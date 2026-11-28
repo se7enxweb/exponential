@@ -202,7 +202,9 @@ class expDataTableSchema
                 return expMSAccessDialect::createTable( $table, $definition, $db instanceof expODBCDB ? $db->ansi92() : true );
             case 'firebird':
                 // statement by statement: a trigger's body holds semicolons, which a split of the SQL text would cut
-                $handler = new expFirebirdSchema( array( 'instance' => $db instanceof expFirebirdDB ? $db : expKernelTableSchema::nullDB() ) );
+                // InterBase (the driver's InterBase profile): generators and triggers without context variables
+                $class = $db instanceof expFirebirdDB && $db->isInterBase() ? 'expInterBaseSchema' : 'expFirebirdSchema';
+                $handler = new $class( array( 'instance' => $db instanceof expFirebirdDB ? $db : expKernelTableSchema::nullDB() ) );
                 return $handler->generateTableSQLList( $table, $definition, array(), false );
             case 'db2':
             case 'informix':

@@ -9,9 +9,11 @@
  * @package tests
  */
 
-foreach ( array( 'expsqlserverlexer', 'expdbsqlhelpers', 'expfirebirddialect', 'expfirebirdtransport', 'expfirebirdpdotransport', 'expfirebirddb' ) as $file )
+foreach ( array( 'expsqlserverlexer', 'expdbsqlhelpers', 'expdbunsupportedexception', 'expfirebirddialect', 'expinterbasedialect', 'expfirebirdtransport',
+                 'expfirebirdpdotransport', 'expfirebirddb' ) as $file )
     require_once dirname( __DIR__, 5 ) . '/lib/ezdb/classes/' . $file . '.php';
 require_once dirname( __DIR__, 5 ) . '/lib/ezdbschema/classes/expfirebirdschema.php';
+require_once dirname( __DIR__, 5 ) . '/lib/ezdbschema/classes/expinterbaseschema.php';
 
 /**
  * A transport that records every statement and answers from rules: the first rule whose pattern matches gives the

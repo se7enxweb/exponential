@@ -29,6 +29,9 @@
  *  - Text: an empty string is stored by ASE as one space in a variable length column; a value of exactly one space
  *    is read back as ''.
  *  - No read replicas, no application locks (sp_getapplock is SQL Server's).
+ *  - Sybase ASE 15.0 and 15.5 (before SAP): [ASESettings] Profile=sybase, or Profile=auto and a server older than
+ *    15.7, uses expSybaseDialect (upsert without MERGE, NUMERIC identity columns, DATETIME) for data table
+ *    connections and imports.
  *
  * Untested against a server: no SAP ASE could be had for the tests of this driver (see expASEDialect).
  */
@@ -49,7 +52,11 @@ class expASEDB extends expSQLServerDB
         'ReconnectOnLoss' => 'enabled',
         'InListChunkSize' => 1000,
         'EmptyStringSpace' => 'enabled',
+        'Profile' => 'auto',
     );
+
+    /** @var string the dialect class of the profile: expASEDialect, or expSybaseDialect (ASE 15.0 and 15.5) */
+    public $Dialect = 'expASEDialect';
 
     /**
      * Connects: the [DatabaseSettings] parameters of eZDB::instance(), and optionally 'ase' => array( <[ASESettings]
@@ -143,11 +150,28 @@ class expASEDB extends expSQLServerDB
             if ( $result === false || !isset( $result['sets'][0][0] ) )
                 return false;
             $row = $result['sets'][0][0];
-            $this->ServerInfo = expASEDialect::describeVersion( $row['version'] ) + array( 'spid' => (int)$row['spid'], 'rcsi' => false );
+            $profile = strtolower( trim( (string)$this->Settings['Profile'] ) );
+            $info = expSybaseDialect::describeVersion( $row['version'] );
+            // Profile=sybase, or Profile=auto and a server before 15.7: Sybase ASE 15.0 and 15.5
+            if ( $profile === expSybaseDialect::PROFILE || ( $profile === 'auto' && expSybaseDialect::needsProfile( $info ) ) )
+                $this->Dialect = 'expSybaseDialect';
+            else
+                $info = expASEDialect::describeVersion( $row['version'] ) + array( 'patch' => $info['patch'] );
+            $this->ServerInfo = $info + array( 'spid' => (int)$row['spid'], 'rcsi' => false );
             if ( !$this->ServerInfo['supported'] )
                 eZDebug::writeWarning( $this->ServerInfo['name'] . ' is not supported: ' . $this->ServerInfo['note'], __CLASS__ );
         }
         return true;
+    }
+
+    /**
+     * Whether the connection uses the Sybase profile (ASE 15.0 and 15.5).
+     *
+     * @return bool
+     */
+    public function isSybase()
+    {
+        return $this->Dialect === 'expSybaseDialect';
     }
 
     function databaseName()
@@ -380,6 +404,8 @@ class expASEDB extends expSQLServerDB
 
     function md5( $str )
     {
+        if ( $this->isSybase() && is_array( $this->ServerInfo ) )
+            return expSybaseDialect::md5ForVersion( $str, array( $this->ServerInfo['major'], $this->ServerInfo['minor'], $this->ServerInfo['patch'] ) );
         return expASEDialect::md5( $str );
     }
 
@@ -409,7 +435,8 @@ class expASEDB extends expSQLServerDB
 
     public function sqlUpsert( $table, array $row, array $keyColumns, $updateColumns = null )
     {
-        return expASEDialect::upsert( $table, $row, $keyColumns, $updateColumns );
+        $dialect = $this->Dialect;
+        return $dialect::upsert( $table, $row, $keyColumns, $updateColumns );
     }
 
     public function sqlGroupConcat( $expression, $separator = ',', $orderBy = null )

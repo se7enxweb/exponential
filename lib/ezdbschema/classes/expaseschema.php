@@ -11,7 +11,8 @@
  * The schema handler of SAP Adaptive Server Enterprise (expASEDB): the database-independent schema (.dba) as ASE
  * DDL, and an ASE database read back into that schema.
  *
- * Types: int INT, bigint BIGINT, tinyint/smallint SMALLINT, auto_increment INT IDENTITY, varchar(n) and char(n)
+ * Types (Sybase profile, ASE 15.0 and 15.5: NUMERIC(10,0) IDENTITY and DATETIME): int INT, bigint BIGINT,
+ * tinyint/smallint SMALLINT, auto_increment INT IDENTITY, varchar(n) and char(n)
  * UNIVARCHAR(n) (UNITEXT past 4,000 characters), text and longtext UNITEXT, float REAL, double DOUBLE PRECISION,
  * decimal DECIMAL, timestamp/datetime BIGDATETIME, date DATE, time TIME, blob/longblob IMAGE. Text is Unicode
  * (UTF-16 in the database) whatever the server's character set.
@@ -32,9 +33,32 @@ class expASESchema extends eZDBSchemaInterface
     /** @var string[] notes of the last generation */
     public $Notes = array();
 
+    /** @var string|null the profile given to the constructor ('profile' => 'sybase' or 'ase'); null: the driver's */
+    public $Profile = null;
+
+    public function __construct( $params )
+    {
+        parent::__construct( $params );
+        if ( isset( $params['profile'] ) && in_array( $params['profile'], array( 'ase', expSybaseDialect::PROFILE ), true ) )
+            $this->Profile = $params['profile'];
+    }
+
     function schemaType()
     {
         return 'ase';
+    }
+
+    /**
+     * Whether the tables are made for Sybase ASE 15.0 or 15.5 (the driver's Sybase profile, or the parameter
+     * 'profile' => 'sybase'): NUMERIC(10,0) identity columns and DATETIME.
+     *
+     * @return bool
+     */
+    function isSybase()
+    {
+        if ( $this->Profile !== null )
+            return $this->Profile === expSybaseDialect::PROFILE;
+        return $this->DBInstance instanceof expASEDB && $this->DBInstance->isSybase();
     }
 
     function schemaName()
@@ -73,7 +97,7 @@ class expASESchema extends eZDBSchemaInterface
             case 'mediumint':
                 return 'INT';
             case 'auto_increment':
-                return 'INT IDENTITY';
+                return $this->isSybase() ? expSybaseDialect::IDENTITY_TYPE : 'INT IDENTITY';
             case 'bigint':
                 return 'BIGINT';
             case 'tinyint':
@@ -96,7 +120,7 @@ class expASESchema extends eZDBSchemaInterface
                 return 'DECIMAL(' . ( preg_match( '/^\s*\d+\s*(,\s*\d+\s*)?$/', (string)$length ) ? preg_replace( '/\s+/', '', (string)$length ) : '18,0' ) . ')';
             case 'timestamp':
             case 'datetime':
-                return 'BIGDATETIME';
+                return $this->isSybase() ? 'DATETIME' : 'BIGDATETIME';
             case 'date':
                 return 'DATE';
             case 'time':

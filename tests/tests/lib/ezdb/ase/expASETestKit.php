@@ -9,7 +9,7 @@
  */
 
 foreach ( array( 'expsqlserverlexer', 'expdbsqlhelpers', 'expdbunsupportedexception', 'expsqlserverdialect', 'expsqlservererrormap', 'expsqlservertransport',
-                 'expsqlserverpdotransport', 'expsqlserverdb', 'expasedialect', 'expasepdotransport', 'expasedb' ) as $file )
+                 'expsqlserverpdotransport', 'expsqlserverdb', 'expasedialect', 'expsybasedialect', 'expasepdotransport', 'expasedb' ) as $file )
     require_once dirname( __DIR__, 5 ) . '/lib/ezdb/classes/' . $file . '.php';
 require_once dirname( __DIR__, 5 ) . '/lib/ezdbschema/classes/expaseschema.php';
 
