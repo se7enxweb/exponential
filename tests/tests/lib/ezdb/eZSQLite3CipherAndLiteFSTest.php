@@ -149,6 +149,13 @@ class eZSQLite3CipherAndLiteFSTest extends PHPUnit\Framework\TestCase
         $this->assertStringEndsWith( '.writer-queue', $path );
         $this->assertNotSame( $path, eZSQLite3DB::lockFilePath( '/srv/b/site.db', 'writer-queue' ), 'two databases of one name' );
         $this->assertDirectoryExists( $this->dir . '/locks' );
+
+        // a LiteFS mount (a .lag file) without the setting: var/sqlite-locks, never the mount
+        ezpINIHelper::setINISetting( 'site.ini', 'DatabaseSettings', 'SQLiteLockDirectory', '' );
+        file_put_contents( $this->dir . '/.lag', "0\n" );
+        $path = eZSQLite3DB::lockFilePath( $this->dir . '/site.db', 'writer-lock' );
+        $this->assertStringStartsWith( eZSQLite3DB::LITEFS_LOCK_DIRECTORY . '/site.db-', $path );
+        unlink( $this->dir . '/.lag' );
     }
 
     /** SCL-06 */

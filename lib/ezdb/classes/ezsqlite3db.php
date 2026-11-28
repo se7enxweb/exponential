@@ -126,6 +126,9 @@ class eZSQLite3DB extends eZDBInterface
      */
     const STORAGE_DIRECTORY = 'var/storage/sqlite3';
 
+    /// The lock files' directory of a database in a LiteFS mount, when SQLiteLockDirectory is empty
+    const LITEFS_LOCK_DIRECTORY = 'var/sqlite-locks';
+
     /**
      * The range of an integer column: SQLite stores INTEGER as a signed 64-bit number, the range of a PHP
      * integer here (eZDBInterface::clampInteger()).
@@ -288,7 +291,8 @@ class eZSQLite3DB extends eZDBInterface
 
     /**
      * The lock file of the writer gate or queue: next to the database (<database>.writer-lock), or in
-     * [DatabaseSettings] SQLiteLockDirectory when set (a database in a LiteFS mount: the mount holds databases only).
+     * [DatabaseSettings] SQLiteLockDirectory when set. A database in a LiteFS mount gets var/sqlite-locks without the
+     * setting: the mount holds databases only, and one other file created there stops LiteFS creating journals.
      *
      * @param string $path the database file
      * @param string $suffix writer-lock or writer-queue
@@ -303,6 +307,10 @@ class eZSQLite3DB extends eZDBInterface
             if ( $ini->hasVariable( 'DatabaseSettings', 'SQLiteLockDirectory' ) )
                 $dir = trim( (string)$ini->variable( 'DatabaseSettings', 'SQLiteLockDirectory' ) );
         }
+        // A LiteFS mount (its .lag file is in every mount) holds databases only: creating any other file there fails
+        // with EIO, and LiteFS then refuses to create the database's own journal until it is mounted again
+        if ( $dir === '' && is_file( dirname( $path ) . '/.lag' ) )
+            $dir = self::LITEFS_LOCK_DIRECTORY;
         if ( $dir === '' )
             return $path . '.' . $suffix;
         if ( !is_dir( $dir ) )
