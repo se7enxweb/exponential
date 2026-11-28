@@ -191,3 +191,19 @@ public key, and each reader paging through more than one page of a stand-in serv
 ```bash
 php vendor/bin/phpunit tests/tests/kernel/classes/cloudnosql/expCloudNoSQLReadersTest.php
 ```
+
+The live tests (`tests/tests/kernel/classes/cloudnosql/live/expCloudNoSQLImportLiveTest.php`) run against the
+emulators, each skipped without its URL:
+
+```bash
+EXP_TEST_DYNAMODB_URL=http://127.0.0.1:8000 EXP_TEST_COSMOSDB_URL=http://127.0.0.1:8081 \
+EXP_TEST_FIRESTORE_URL=http://127.0.0.1:8080 EXP_TEST_DATASTORE_URL=http://127.0.0.1:8081 EXP_TEST_DATASTORE_PROJECT=exp-live \
+php vendor/bin/phpunit tests/tests/kernel/classes/cloudnosql/live/
+```
+
+Measured on 2026-11-28 with PHP 8.5 (podman): DynamoDB Local 3.3.2 (1,200 items over several `Scan` pages), the
+Cosmos DB emulator `vnext-preview` with the API for NoSQL over HTTP (250 documents read by the feed), and the
+Firestore (130 documents) and Datastore (120 entities by cursor) emulators of google-cloud-cli: every record imported,
+4 tests, 402 assertions. The Firestore emulator lists collections only for its admin: without credentials the reader
+sends its token (`Bearer owner`). A Datastore kind becomes a table of a lower-case name (`Order` is `order`). The
+services themselves (AWS, Google Cloud, Azure) were not reached; they answer the same API with credentials.

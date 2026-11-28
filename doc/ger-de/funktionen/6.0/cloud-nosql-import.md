@@ -194,3 +194,20 @@ geprüft mit seinem öffentlichen Schlüssel, und jeder Leser über mehr als ein
 ```bash
 php vendor/bin/phpunit tests/tests/kernel/classes/cloudnosql/expCloudNoSQLReadersTest.php
 ```
+
+Die Live-Tests (`tests/tests/kernel/classes/cloudnosql/live/expCloudNoSQLImportLiveTest.php`) laufen gegen die
+Emulatoren; jeder wird ohne seine URL übersprungen:
+
+```bash
+EXP_TEST_DYNAMODB_URL=http://127.0.0.1:8000 EXP_TEST_COSMOSDB_URL=http://127.0.0.1:8081 \
+EXP_TEST_FIRESTORE_URL=http://127.0.0.1:8080 EXP_TEST_DATASTORE_URL=http://127.0.0.1:8081 EXP_TEST_DATASTORE_PROJECT=exp-live \
+php vendor/bin/phpunit tests/tests/kernel/classes/cloudnosql/live/
+```
+
+Gemessen am 28.11.2026 mit PHP 8.5 (podman): DynamoDB Local 3.3.2 (1.200 Einträge über mehrere `Scan`-Seiten), der
+Cosmos-DB-Emulator `vnext-preview` mit der API für NoSQL über HTTP (250 Dokumente über den Feed gelesen) und die
+Emulatoren von Firestore (130 Dokumente) und Datastore (120 Entitäten per Cursor) aus google-cloud-cli: jeder Datensatz
+importiert, 4 Tests, 402 Zusicherungen. Der Firestore-Emulator listet Sammlungen nur seinem Administrator auf: ohne
+Zugangsdaten sendet der Leser dessen Token (`Bearer owner`). Eine Datastore-Art wird eine Tabelle mit kleingeschriebenem
+Namen (`Order` wird `order`). Die Dienste selbst (AWS, Google Cloud, Azure) wurden nicht erreicht; sie beantworten
+dieselbe API mit Zugangsdaten.
