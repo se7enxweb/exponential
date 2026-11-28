@@ -210,6 +210,24 @@ token as the connection's secret, and the options `url` (instead of the server a
 the schema planner, the describer and the table lists treat them as SQLite. Both engines are in `Engines[]` by default;
 `turso` is marked untested.
 
+## rqlite and Cloudflare D1
+
+Two more SQLite services use the same driver code with their own transport. The SQL, the schema and `databaseName()`
+(`sqlite`) are the SQLite driver's; md5 of a literal and `BIT_OR`/`BIT_AND` are rewritten as for libSQL, and MySQL's
+`MOD( a, b )` is written as `((a) % (b))`.
+
+- **rqlite** (`DatabaseImplementation=rqlite`, `expRqliteDB`): distributed SQLite over Raft. `Server` and `Port` (4001)
+  name any node of the cluster (a follower forwards writes to the leader), `User` and `Password` its basic auth,
+  `[RqliteSettings] Level` the read consistency (`weak` by default). Every statement is one request to `/db/request`.
+- **Cloudflare D1** (`DatabaseImplementation=d1`, `expD1DB`): `Server` is the account id, `Database` the database id,
+  `Password` an API token with D1 edit permission (or `CLOUDFLARE_API_TOKEN`). Every statement is one request to
+  Cloudflare's REST API (`/raw`), which is rate-limited per account.
+
+Neither has interactive transactions. `BEGIN`, `COMMIT` and `ROLLBACK` are kept as a state in the transport only: every
+statement commits on its own as it runs, and a `ROLLBACK` cannot take back what ran before it (a warning is logged).
+A failed publish can therefore leave half of its rows behind. rqlite has no `md5()` of a column. Both are listed in
+the setup wizard and in `kickstart.ini`; the levels they reached are in the database verification results.
+
 ## How it is built
 
 | File | What |

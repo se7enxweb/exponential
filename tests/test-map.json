@@ -3394,10 +3394,17 @@
     ],
     "lib/ezdb/classes/explibsql*.php": [
       "tests/tests/lib/ezdb/libsql/expLibSQLConnectionTest.php",
-      "tests/tests/lib/ezdb/libsql/expLibSQLDBTest.php"
+      "tests/tests/lib/ezdb/libsql/expLibSQLDBTest.php",
+      "tests/tests/lib/ezdb/libsql/expRqliteConnectionTest.php"
     ],
     "lib/ezdb/classes/exptursodb.php": [
       "tests/tests/lib/ezdb/libsql/expLibSQLDBTest.php"
+    ],
+    "lib/ezdb/classes/exprqlite*.php": [
+      "tests/tests/lib/ezdb/libsql/expRqliteConnectionTest.php"
+    ],
+    "lib/ezdb/classes/expd1*.php": [
+      "tests/tests/lib/ezdb/libsql/expRqliteConnectionTest.php"
     ],
     "lib/ezdb/classes/expcouchsqllexer.php": [
       "tests/tests/lib/ezdb/couch/expCouchbaseDialectTest.php",

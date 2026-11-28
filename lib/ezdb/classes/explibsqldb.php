@@ -269,7 +269,7 @@ class expLibSQLDB extends eZSQLite3DB
      */
     public static function rewriteFunctions( $sql )
     {
-        $sql = (string)$sql;
+        $sql = self::rewriteMod( (string)$sql );
         if ( stripos( $sql, 'BIT_' ) === false || !preg_match( '/\bBIT_(?:OR|AND)\s*\(/i', $sql ) )
             return $sql;
         $out = '';
@@ -290,6 +290,78 @@ class expLibSQLDB extends eZSQLite3DB
             $offset = $close + 1;
         }
         return $out . substr( $sql, $offset );
+    }
+
+    /**
+     * MySQL's MOD( a, b ), which the SQLite driver registers in PHP and a server built without SQLite's math functions
+     * (rqlite) does not know, as SQLite's operator: ((a) % (b)), NULL for a zero divisor as MySQL answers (pure).
+     *
+     * @param string $sql
+     * @return string
+     */
+    public static function rewriteMod( $sql )
+    {
+        $sql = (string)$sql;
+        if ( stripos( $sql, 'MOD' ) === false || !preg_match( '/(?<![\w.])MOD\s*\(/i', $sql ) )
+            return $sql;
+        $out = '';
+        $offset = 0;
+        while ( preg_match( '/(?<![\w.])MOD\s*\(/i', $sql, $m, PREG_OFFSET_CAPTURE, $offset ) )
+        {
+            $start = $m[0][1];
+            $open = $start + strlen( $m[0][0] );
+            $close = self::closingParenthesis( $sql, $open );
+            if ( $close === null )
+                break;
+            $arguments = self::splitArguments( substr( $sql, $open, $close - $open ) );
+            if ( count( $arguments ) !== 2 )
+            {
+                $out .= substr( $sql, $offset, $open - $offset );
+                $offset = $open;
+                continue;
+            }
+            $out .= substr( $sql, $offset, $start - $offset ) . '((' . self::rewriteMod( $arguments[0] ) . ') % (' . self::rewriteMod( $arguments[1] ) . '))';
+            $offset = $close + 1;
+        }
+        return $out . substr( $sql, $offset );
+    }
+
+    /**
+     * The arguments of a function call, split at the commas outside parentheses and quotes (pure).
+     *
+     * @param string $text
+     * @return array
+     */
+    protected static function splitArguments( $text )
+    {
+        $parts = array();
+        $depth = 0;
+        $quote = null;
+        $current = '';
+        for ( $i = 0, $n = strlen( $text ); $i < $n; $i++ )
+        {
+            $c = $text[$i];
+            if ( $quote !== null )
+            {
+                if ( $c === $quote )
+                    $quote = null;
+            }
+            elseif ( $c === "'" || $c === '"' )
+                $quote = $c;
+            elseif ( $c === '(' )
+                $depth++;
+            elseif ( $c === ')' )
+                $depth--;
+            elseif ( $c === ',' && $depth === 0 )
+            {
+                $parts[] = trim( $current );
+                $current = '';
+                continue;
+            }
+            $current .= $c;
+        }
+        $parts[] = trim( $current );
+        return $parts;
     }
 
     /**

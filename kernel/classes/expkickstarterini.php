@@ -48,6 +48,8 @@ class expKickstarterIni
                 'citus'       => 'Citus / Azure Cosmos DB for PostgreSQL (pgsql)',
                 'libsql'      => 'libSQL server, sqld (SQLite over HTTP, curl)',
                 'turso'       => 'Turso (libSQL over HTTPS, curl)',
+                'rqlite'      => 'rqlite (distributed SQLite over HTTP, curl; no interactive transactions)',
+                'd1'          => 'Cloudflare D1 (SQLite over Cloudflare\'s REST API, curl; no interactive transactions)',
                 'monetdb'     => 'MonetDB (no PHP extension needed)',
             ),
         ),

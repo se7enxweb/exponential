@@ -168,6 +168,20 @@ function eZSetupDatabaseMap()
                                     'required_version' => '3.33',
                                     'has_demo_data' => false,
                                     'supports_unicode' => true ),
+                  // expRqliteDB: the SQLite driver over an rqlite cluster's HTTP API (curl); no interactive transactions
+                  'rqlite' => array( 'type' => 'rqlite',
+                                     'driver' => 'rqlite', 'php_extension' => 'libsql',
+                                     'name' => 'rqlite',
+                                     'required_version' => '3.33',
+                                     'has_demo_data' => false,
+                                     'supports_unicode' => true ),
+                  // expD1DB: Cloudflare D1 over Cloudflare's REST API (an API token); no interactive transactions
+                  'd1' => array( 'type' => 'd1',
+                                 'driver' => 'd1', 'php_extension' => 'libsql',
+                                 'name' => 'Cloudflare D1',
+                                 'required_version' => '3.33',
+                                 'has_demo_data' => false,
+                                 'supports_unicode' => true ),
                   // expMonetDBDB in the kernel: a MonetDB server, over MAPI in plain PHP (no extension: the wizard lists
                   // it last whenever PHP may open a socket, eZStepDatabaseChoice::typesWithoutExtension())
                   'monetdb' => array( 'type' => 'monetdb',

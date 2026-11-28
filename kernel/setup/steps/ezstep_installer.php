@@ -462,7 +462,7 @@ class eZStepInstaller
         // MySQL: if the user provided a database name, connect directly to it.
         // This avoids any attempt to select the system 'mysql' database and
         // means SHOW DATABASES / root access is not required.
-        if ( ( in_array( eZSetupDatabaseFamily( $this->PersistenceList['database_info']['type'] ), array( 'mysql', 'mysqli', 'sqlserver', 'firebird', 'duckdb', 'db2', 'informix', 'libsql', 'turso', 'hana', 'ase', 'monetdb' ) ) || eZSetupIsMySQLFamily( $this->PersistenceList['database_info']['type'] ) ) and
+        if ( ( in_array( eZSetupDatabaseFamily( $this->PersistenceList['database_info']['type'] ), array( 'mysql', 'mysqli', 'sqlserver', 'firebird', 'duckdb', 'db2', 'informix', 'libsql', 'turso', 'rqlite', 'd1', 'hana', 'ase', 'monetdb' ) ) || eZSetupIsMySQLFamily( $this->PersistenceList['database_info']['type'] ) ) and
              ( $dbParameters['database'] == '' or $dbParameters['database'] === false ) and
              !empty( $databaseInfo['dbname'] ) )
         {
@@ -525,7 +525,7 @@ class eZStepInstaller
                 $reason = str_replace( (string)$dbParameters['password'], '***', $reason );
             eZLog::write( "eZStepInstaller: connecting with driver '$dbDriver' failed: " . preg_replace( '/\s+/', ' ', $reason ), 'setup.log' );
             // libSQL and Turso: the page says why (the server's answer; the token is never in it)
-            if ( in_array( $this->PersistenceList['database_info']['type'], array( 'libsql', 'turso' ), true ) )
+            if ( in_array( $this->PersistenceList['database_info']['type'], array( 'libsql', 'turso', 'rqlite', 'd1' ), true ) )
                 $this->PersistenceList['database_info']['connect_error'] = mb_substr( preg_replace( '/\s+/', ' ', $reason ), 0, 300 );
             $result['error_code'] = self::DB_ERROR_CONNECTION_FAILED;
             return $result;
@@ -793,7 +793,7 @@ class eZStepInstaller
      */
     static function databasePassword( array $databaseInfo )
     {
-        if ( isset( $databaseInfo['type'] ) && in_array( $databaseInfo['type'], array( 'libsql', 'turso' ), true )
+        if ( isset( $databaseInfo['type'] ) && in_array( $databaseInfo['type'], array( 'libsql', 'turso', 'rqlite', 'd1' ), true )
              && !empty( $databaseInfo['libsql_token_sealed'] ) )
         {
             $token = expSetupSecret::unseal( $databaseInfo['libsql_token_sealed'], self::LIBSQL_TOKEN_PURPOSE );
@@ -924,7 +924,7 @@ class eZStepInstaller
                                       'url' => false,
                                       'number' => self::DB_ERROR_CONNECTION_FAILED );
                 }
-                else if ( in_array( $errorInfo['database_info']['type'], array( 'libsql', 'turso' ), true ) )
+                else if ( in_array( $errorInfo['database_info']['type'], array( 'libsql', 'turso', 'rqlite', 'd1' ), true ) )
                 {
                     $reason = isset( $errorInfo['database_info']['connect_error'] ) ? (string)$errorInfo['database_info']['connect_error'] : '';
                     // the general text, then the server's own answer (the token is never in it)

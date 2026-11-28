@@ -218,6 +218,26 @@ Auth-Token als Secret der Verbindung, und die Optionen `url` (statt Server und P
 SQLite-Tabellen auf dem Server: der Schema-Planer, der Beschreiber und die Tabellenlisten behandeln sie als SQLite.
 Beide Engines stehen standardmäßig in `Engines[]`; `turso` ist als ungetestet markiert.
 
+## rqlite und Cloudflare D1
+
+Zwei weitere SQLite-Dienste verwenden denselben Treibercode mit eigenem Transport. SQL, Schema und `databaseName()`
+(`sqlite`) sind die des SQLite-Treibers; md5 eines Literals und `BIT_OR`/`BIT_AND` werden wie bei libSQL umgeschrieben,
+MySQLs `MOD( a, b )` wird zu `((a) % (b))`.
+
+- **rqlite** (`DatabaseImplementation=rqlite`, `expRqliteDB`): verteiltes SQLite über Raft. `Server` und `Port` (4001)
+  nennen einen beliebigen Knoten des Clusters (ein Follower leitet Schreibzugriffe an den Leader weiter), `User` und
+  `Password` dessen Basic-Auth, `[RqliteSettings] Level` die Lesekonsistenz (Standard `weak`). Jede Anweisung ist eine
+  Anfrage an `/db/request`.
+- **Cloudflare D1** (`DatabaseImplementation=d1`, `expD1DB`): `Server` ist die Konto-ID, `Database` die Datenbank-ID,
+  `Password` ein API-Token mit D1-Schreibrecht (oder `CLOUDFLARE_API_TOKEN`). Jede Anweisung ist eine Anfrage an die
+  REST-API von Cloudflare (`/raw`), die pro Konto begrenzt ist.
+
+Keiner der beiden kennt interaktive Transaktionen. `BEGIN`, `COMMIT` und `ROLLBACK` werden nur als Zustand im Transport
+geführt: Jede Anweisung wird sofort einzeln festgeschrieben, und ein `ROLLBACK` kann nicht zurücknehmen, was vorher lief
+(eine Warnung wird protokolliert). Eine fehlgeschlagene Veröffentlichung kann daher die Hälfte ihrer Zeilen
+hinterlassen. rqlite kennt kein `md5()` einer Spalte. Beide stehen im Setup-Assistenten und in `kickstart.ini`; die
+erreichten Stufen stehen in den Ergebnissen der Datenbankprüfung.
+
 ## Wie er gebaut ist
 
 | Datei | Was |

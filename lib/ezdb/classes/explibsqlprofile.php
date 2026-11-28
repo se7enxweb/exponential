@@ -13,6 +13,8 @@
  *  - libsql: a libSQL server of one's own (sqld, the libsql-server container), plain HTTP on port 8080 by default,
  *    an auth token only when the server is started with one (--auth-jwt-key-file).
  *  - turso: Turso's cloud (libsql://<database>-<organisation>.turso.io), HTTPS on 443, a database token always.
+ *  - rqlite: an rqlite cluster (expRqliteDB, its own transport), HTTP on 4001, basic auth when the cluster has users.
+ *  - d1: Cloudflare D1 (expD1DB, its own transport) through Cloudflare's REST API, an API token always.
  *
  * The settings are site.ini [LibSQLSettings]; the 'libsql' parameters of the driver (the installer's) replace them.
  *
@@ -36,6 +38,12 @@ class expLibSQLProfile
                                'token_required' => false, 'tested' => true ),
             'turso' => array( 'name' => 'turso', 'label' => 'Turso', 'port' => '443', 'tls' => true,
                               'token_required' => true, 'tested' => false ),
+            // expRqliteDB: an rqlite node (any node of the cluster), HTTP on 4001, basic auth when the cluster has users
+            'rqlite' => array( 'name' => 'rqlite', 'label' => 'rqlite', 'port' => '4001', 'tls' => false,
+                               'token_required' => false, 'tested' => false ),
+            // expD1DB: Cloudflare D1 through Cloudflare's REST API, an API token always
+            'd1' => array( 'name' => 'd1', 'label' => 'Cloudflare D1', 'port' => '443', 'tls' => true,
+                           'token_required' => true, 'tested' => false ),
         );
     }
 
@@ -113,7 +121,9 @@ class expLibSQLProfile
             return $settings['AuthToken'];
         if ( (string)$password !== '' )
             return (string)$password;
-        foreach ( $profile['name'] === 'turso' ? array( 'TURSO_AUTH_TOKEN', 'LIBSQL_AUTH_TOKEN' ) : array( 'LIBSQL_AUTH_TOKEN' ) as $name )
+        $names = array( 'turso' => array( 'TURSO_AUTH_TOKEN', 'LIBSQL_AUTH_TOKEN' ), 'd1' => array( 'CLOUDFLARE_API_TOKEN' ),
+                        'rqlite' => array( 'RQLITE_PASSWORD' ) );
+        foreach ( isset( $names[$profile['name']] ) ? $names[$profile['name']] : array( 'LIBSQL_AUTH_TOKEN' ) as $name )
         {
             $value = getenv( $name );
             if ( is_string( $value ) && $value !== '' )
@@ -124,8 +134,8 @@ class expLibSQLProfile
 
     /**
      * Whether the settings ask for the embedded file mode ([LibSQLSettings] Mode=file): the database is a local file,
-     * opened by PHP's sqlite3 like an SQLite site's (libSQL's file format is SQLite's), with no server. Turso is always
-     * remote (pure).
+     * opened by PHP's sqlite3 like an SQLite site's (libSQL's file format is SQLite's), with no server. Turso, rqlite
+     * and D1 are always remote (pure).
      *
      * @param array $profile from apply()
      * @return bool
@@ -133,6 +143,6 @@ class expLibSQLProfile
     public static function embedded( array $profile )
     {
         $settings = isset( $profile['settings'] ) ? $profile['settings'] : self::DEFAULTS;
-        return $profile['name'] !== 'turso' && in_array( strtolower( (string)$settings['Mode'] ), array( 'file', 'embedded' ), true );
+        return $profile['name'] === 'libsql' && in_array( strtolower( (string)$settings['Mode'] ), array( 'file', 'embedded' ), true );
     }
 }

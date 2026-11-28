@@ -518,6 +518,17 @@ class expLibSQLConnection
     }
 
     /**
+     * The auth header lines of a request: the token as a Bearer token ('' for none). expRqliteConnection sends basic
+     * auth instead.
+     *
+     * @return array
+     */
+    protected function authHeaders()
+    {
+        return $this->Token !== '' ? array( 'Authorization: Bearer ' . $this->Token ) : array();
+    }
+
+    /**
      * Sends one HTTP request: curl with keep-alive when PHP has it, else PHP's HTTP stream wrapper.
      *
      * @param string $method GET or POST
@@ -531,8 +542,8 @@ class expLibSQLConnection
         $headers = array( 'Accept: application/json' );
         if ( $body !== null )
             $headers[] = 'Content-Type: application/json';
-        if ( $this->Token !== '' )
-            $headers[] = 'Authorization: Bearer ' . $this->Token;
+        foreach ( $this->authHeaders() as $line )
+            $headers[] = $line;
         $start = microtime( true );
         if ( $this->UseCurl && function_exists( 'curl_init' ) )
         {

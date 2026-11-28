@@ -78,7 +78,7 @@ class eZStepDatabaseInit extends eZStepInstaller
 
         // libSQL and Turso: the page's own fields (the server or the embedded file, TLS, the CA file, the auth token),
         // checked before the connection test below
-        if ( in_array( $this->PersistenceList['database_info']['type'], array( 'libsql', 'turso' ), true )
+        if ( in_array( $this->PersistenceList['database_info']['type'], array( 'libsql', 'turso', 'rqlite', 'd1' ), true )
              && $this->Http->hasPostVariable( 'eZSetupLibSQLPage' ) )
         {
             if ( !$this->readLibSQLFields() )
@@ -150,7 +150,7 @@ class eZStepDatabaseInit extends eZStepInstaller
         // Db2 and Informix the same: the login is tested against the named database
         // libSQL and Turso the same: the server holds the one database the name stands for
         // SAP HANA the same: the database is the schema (made when it does not exist); SAP ASE as SQL Server
-        if ( ( in_array( eZSetupDatabaseFamily( $databaseInfo['type'] ), array( 'mysql', 'mysqli', 'pgsql', 'oci8', 'sqlserver', 'firebird', 'duckdb', 'db2', 'informix', 'libsql', 'turso', 'hana', 'ase', 'monetdb' ) ) || eZSetupIsMySQLFamily( $databaseInfo['type'] ) ) &&
+        if ( ( in_array( eZSetupDatabaseFamily( $databaseInfo['type'] ), array( 'mysql', 'mysqli', 'pgsql', 'oci8', 'sqlserver', 'firebird', 'duckdb', 'db2', 'informix', 'libsql', 'turso', 'rqlite', 'd1', 'hana', 'ase', 'monetdb' ) ) || eZSetupIsMySQLFamily( $databaseInfo['type'] ) ) &&
              !empty( $databaseInfo['dbname'] ) )
         {
             $this->PersistenceList['database_info_available'] = array( $databaseInfo['dbname'] );
@@ -251,7 +251,7 @@ class eZStepDatabaseInit extends eZStepInstaller
                 $this->PersistenceList['database_info']['postgresql_wire'] = $options;
             }
             // libSQL and Turso: the server's URL and TLS ([LibSQLSettings] of the site); the token is the Password
-            if ( isset( $this->PersistenceList['database_info']['type'] ) && in_array( $this->PersistenceList['database_info']['type'], array( 'libsql', 'turso' ), true ) )
+            if ( isset( $this->PersistenceList['database_info']['type'] ) && in_array( $this->PersistenceList['database_info']['type'], array( 'libsql', 'turso', 'rqlite', 'd1' ), true ) )
             {
                 $options = array();
                 foreach ( array( 'URL', 'TLS', 'Mode', 'CAFile' ) as $key )
@@ -356,13 +356,13 @@ class eZStepDatabaseInit extends eZStepInstaller
         $this->Tpl->setVariable( 'db_not_empty', $dbNotEmpty );
         $this->Tpl->setVariable( 'database_directory', $databaseInfo['type'] == 'duckdb' ? expDuckDBDB::STORAGE_DIRECTORY : eZSQLite3DB::STORAGE_DIRECTORY );
         // libSQL and Turso: the page's own fields, never the token itself (only whether one is kept)
-        if ( in_array( $databaseInfo['type'], array( 'libsql', 'turso' ), true ) )
+        if ( in_array( $databaseInfo['type'], array( 'libsql', 'turso', 'rqlite', 'd1' ), true ) )
         {
             $setupIni = eZINI::instance( 'setup.ini' );
             $libsql = isset( $databaseInfo['libsql'] ) && is_array( $databaseInfo['libsql'] ) ? $databaseInfo['libsql'] : array();
             $defaultMode = $setupIni->hasVariable( 'DatabaseSettings', 'DefaultMode_libsql' ) ? $setupIni->variable( 'DatabaseSettings', 'DefaultMode_libsql' ) : 'remote';
             $defaultFile = $setupIni->hasVariable( 'DatabaseSettings', 'DefaultFile_libsql' ) ? $setupIni->variable( 'DatabaseSettings', 'DefaultFile_libsql' ) : self::LIBSQL_DEFAULT_FILE_NAME;
-            $mode = $databaseInfo['type'] === 'turso' ? 'remote' : ( isset( $libsql['Mode'] ) ? $libsql['Mode'] : $defaultMode );
+            $mode = in_array( $databaseInfo['type'], array( 'turso', 'rqlite', 'd1' ), true ) ? 'remote' : ( isset( $libsql['Mode'] ) ? $libsql['Mode'] : $defaultMode );
             $this->Tpl->setVariable( 'libsql', array(
                 'mode' => $mode === 'file' ? 'file' : 'remote',
                 'url' => isset( $libsql['URL'] ) ? $libsql['URL'] : '',
@@ -398,7 +398,7 @@ class eZStepDatabaseInit extends eZStepInstaller
             return $this->Http->hasPostVariable( $name ) ? trim( (string)$this->Http->postVariable( $name ) ) : '';
         };
         $turso = $info['type'] === 'turso';
-        $mode = !$turso && $post( 'eZSetupLibSQLMode' ) === 'file' ? 'file' : 'remote';
+        $mode = !in_array( $info['type'], array( 'turso', 'rqlite', 'd1' ), true ) && $post( 'eZSetupLibSQLMode' ) === 'file' ? 'file' : 'remote';
         $settings = array( 'Mode' => $mode );
         $info['libsql_problem'] = '';
         unset( $info['connect_error'] );

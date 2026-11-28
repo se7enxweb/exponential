@@ -260,7 +260,7 @@ class expLibSQLConnectionTest extends PHPUnit\Framework\TestCase
     /** LC-11 */
     public function testProfiles()
     {
-        $this->assertSame( array( 'libsql', 'turso' ), array_keys( expLibSQLProfile::all() ) );
+        $this->assertSame( array( 'libsql', 'turso', 'rqlite', 'd1' ), array_keys( expLibSQLProfile::all() ) );
         $this->assertNull( expLibSQLProfile::get( 'mysql' ) );
         $libsql = expLibSQLProfile::apply( expLibSQLProfile::get( 'libsql' ), array() );
         $turso = expLibSQLProfile::apply( expLibSQLProfile::get( 'TURSO' ), array() );
