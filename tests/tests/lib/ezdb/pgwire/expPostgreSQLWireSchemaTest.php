@@ -104,6 +104,57 @@ class expPostgreSQLWireSchemaTest extends PHPUnit\Framework\TestCase
         $this->assertStringStartsWith( "SELECT setval('exp_t_id_seq'", end( $inserts ) );
     }
 
+    public function testPostgreSQLWithExtensionsUnchanged()
+    {
+        // AlloyDB, TimescaleDB and Citus are PostgreSQL: the same DDL
+        foreach ( array( 'alloydb', 'timescaledb', 'citus' ) as $profile )
+            $this->assertSame( $this->sql( false ), $this->sql( $profile ), $profile );
+    }
+
+    public function testDatabasesWithoutSequences()
+    {
+        // QuestDB: no sequences, keys, indexes, lengths, defaults or NOT NULL
+        $sql = $this->sql( 'questdb' );
+        $this->assertCount( 1, $sql );
+        $this->assertStringContainsString( 'id long,', $sql[0] );
+        $this->assertStringContainsString( 'name varchar,', $sql[0] );
+        $this->assertStringContainsString( 'flag int,', $sql[0] );
+        $this->assertStringNotContainsString( 'DEFAULT', $sql[0] );
+        $this->assertStringNotContainsString( 'NOT NULL', $sql[0] );
+        $this->assertStringNotContainsString( 'PRIMARY KEY', $sql[0] );
+
+        // Materialize: no sequences, keys or unique indexes; a plain index
+        $sql = $this->sql( 'materialize' );
+        $this->assertCount( 2, $sql );
+        $this->assertStringContainsString( 'id bigint,', $sql[0] );
+        $this->assertStringContainsString( 'name character varying(255) DEFAULT', $sql[0] );
+        $this->assertStringNotContainsString( 'PRIMARY KEY', $sql[0] );
+        $this->assertSame( 'CREATE INDEX exp_t_flag ON exp_t ( flag, "group" )', $sql[1] );
+
+        // RisingWave: the key in CREATE TABLE, no lengths, no unique index
+        $sql = $this->sql( 'risingwave' );
+        $this->assertCount( 2, $sql );
+        $this->assertStringContainsString( 'id bigint NOT NULL', $sql[0] );
+        $this->assertStringContainsString( "\n  PRIMARY KEY ( id )", $sql[0] );
+        $this->assertStringNotContainsString( '(255)', $sql[0] );
+        $this->assertStringNotContainsString( 'nextval', $sql[0] );
+
+        // CrateDB: the key in CREATE TABLE, no CREATE INDEX at all
+        $sql = $this->sql( 'cratedb' );
+        $this->assertCount( 1, $sql );
+        $this->assertStringContainsString( 'id bigint NOT NULL', $sql[0] );
+        $this->assertStringContainsString( "\n  PRIMARY KEY ( id )", $sql[0] );
+
+        $schema = new eZPgsqlSchema( array( 'instance' => null ) );
+        foreach ( array( 'questdb', 'materialize', 'risingwave', 'cratedb' ) as $profile )
+        {
+            $inserts = $schema->generateTableInsertSQLList( 'exp_t', self::table(), array( 'fields' => array( 'id', 'name' ), 'rows' => array( array( 1, 'a' ) ) ),
+                                                            array( 'wire_profile' => $profile ), false );
+            foreach ( $inserts as $statement )
+                $this->assertStringNotContainsString( 'setval', $statement, $profile );
+        }
+    }
+
     public static function defaults()
     {
         return array(

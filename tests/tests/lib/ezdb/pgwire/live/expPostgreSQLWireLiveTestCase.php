@@ -1,7 +1,8 @@
 <?php
 /**
  * The live checks every database of the PostgreSQL wire protocol passes, against a server named by
- * EXP_TEST_PGWIRE_<PROFILE>_HOST, _PORT, _USER, _PASSWORD and _DATABASE (PROFILE: COCKROACHDB, YUGABYTEDB, SPANNER);
+ * EXP_TEST_PGWIRE_<PROFILE>_HOST, _PORT, _USER, _PASSWORD and _DATABASE (PROFILE: COCKROACHDB, YUGABYTEDB, SPANNER, ALLOYDB, TIMESCALEDB, CITUS, QUESTDB, MATERIALIZE,
+ * RISINGWAVE, CRATEDB);
  * a test class per database extends it and names its profile. Without a server the tests skip.
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -152,7 +153,14 @@ abstract class expPostgreSQLWireLiveTestCase extends PHPUnit\Framework\TestCase
         $rows = $this->db->arrayQuery( 'SELECT version()' );
         $this->assertNotEmpty( $rows );
         $detected = expPostgreSQLWireProfile::detect( reset( $rows[0] ) );
-        $this->assertSame( static::PROFILE === 'spanner' ? 'postgresql' : static::PROFILE, $detected );
+        $profile = $this->db->wireProfile();
+        $this->assertSame( ( static::PROFILE === 'spanner' || $profile['extension'] !== '' ) ? 'postgresql' : static::PROFILE, $detected );
+        if ( $profile['extension'] !== '' )
+        {
+            // AlloyDB, TimescaleDB, Citus: version() says PostgreSQL, the extension tells which
+            $extensions = array_column( (array)$this->db->arrayQuery( 'SELECT extname FROM pg_extension' ), 'extname' );
+            $this->assertSame( static::PROFILE, expPostgreSQLWireProfile::detectExtension( $extensions ), implode( ', ', $extensions ) );
+        }
     }
 
     public function testSchemaDataAndNewIds()
@@ -264,7 +272,9 @@ abstract class expPostgreSQLWireLiveTestCase extends PHPUnit\Framework\TestCase
     {
         $p = static::parameters();
         expDataConnections::setConnections( array( 'pgwiretest' => array( 'identifier' => 'pgwiretest', 'engine' => static::PROFILE, 'server' => $p['server'],
-                                                                         'port' => $p['port'], 'database' => $p['database'], 'user' => $p['user'] ) ) );
+                                                                         'port' => $p['port'], 'database' => $p['database'], 'user' => $p['user'],
+                                                                         // a server with a password: the secret is the variable of the test
+                                                                         'secret' => $p['password'] !== '' ? 'env:EXP_TEST_PGWIRE_' . strtoupper( static::PROFILE ) . '_PASSWORD' : '' ) ) );
         // the site's database of the test: the connection of the test itself (a persistent class asks which it is)
         $saved = array_key_exists( 'eZDBGlobalInstance', $GLOBALS ) ? array( $GLOBALS['eZDBGlobalInstance'] ) : null;
         eZDB::setInstance( $this->db );

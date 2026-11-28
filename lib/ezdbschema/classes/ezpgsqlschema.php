@@ -120,7 +120,7 @@ class eZPgsqlSchema extends eZDBSchemaInterface
         $profile = $this->wireProfile();
         if ( $profile && $profile['catalog'] === 'information_schema' )
             return (array)$this->DBInstance->arrayQuery( "SELECT table_name AS \"Name\" FROM information_schema.tables"
-                                                       . " WHERE table_schema = 'public' AND table_type = 'BASE TABLE' ORDER BY table_name" );
+                                                       . " WHERE table_schema = '" . $profile['table_schema'] . "' AND table_type = 'BASE TABLE' ORDER BY table_name" );
         return (array)$this->DBInstance->arrayQuery( eZPgsqlSchema::SHOW_TABLES_QUERY );
     }
 
@@ -137,9 +137,9 @@ class eZPgsqlSchema extends eZDBSchemaInterface
         if ( $profile && $profile['catalog'] === 'information_schema' )
         {
             $name = $this->DBInstance->escapeString( $table );
-            return (array)$this->DBInstance->arrayQuery( "SELECT column_name AS attname, spanner_type AS format_type, column_default AS \"default\","
+            return (array)$this->DBInstance->arrayQuery( "SELECT column_name AS attname, " . ( $profile['name'] === 'spanner' ? 'spanner_type' : 'data_type' ) . " AS format_type, column_default AS \"default\","
                                                        . " CASE WHEN is_nullable = 'NO' THEN 't' ELSE 'f' END AS attnotnull"
-                                                       . " FROM information_schema.columns WHERE table_schema = 'public' AND table_name = '$name'"
+                                                       . " FROM information_schema.columns WHERE table_schema = '" . $profile['table_schema'] . "' AND table_name = '$name'"
                                                        . " ORDER BY ordinal_position" );
         }
         $resultArray = $this->DBInstance->arrayQuery( str_replace( '<<tablename>>', $table, eZPgsqlSchema::FETCH_TABLE_OID_QUERY ) );
@@ -149,7 +149,8 @@ class eZPgsqlSchema extends eZDBSchemaInterface
     }
 
     /**
-     * The indexes of a table from information_schema.indexes and index_columns (Spanner): the primary key as PRIMARY.
+     * The indexes of a table from information_schema.indexes and index_columns (Spanner): the primary key as PRIMARY;
+     * none for QuestDB and CrateDB.
      *
      * @param string $table
      * @param array $params
@@ -158,12 +159,16 @@ class eZPgsqlSchema extends eZDBSchemaInterface
      */
     protected function informationSchemaIndexes( $table, $params )
     {
+        $profile = $this->wireProfile();
+        // QuestDB and CrateDB have no information_schema.indexes (QuestDB no keys, CrateDB indexes every column)
+        if ( !$profile || $profile['name'] !== 'spanner' )
+            return array();
         $name = $this->DBInstance->escapeString( $table );
         $indexes = array();
         $rows = (array)$this->DBInstance->arrayQuery( "SELECT i.index_name, i.index_type, i.is_unique, c.column_name, c.ordinal_position"
                                                     . " FROM information_schema.indexes i JOIN information_schema.index_columns c"
                                                     . " ON c.table_schema = i.table_schema AND c.table_name = i.table_name AND c.index_name = i.index_name"
-                                                    . " WHERE i.table_schema = 'public' AND i.table_name = '$name' AND c.ordinal_position IS NOT NULL"
+                                                    . " WHERE i.table_schema = '" . $profile['table_schema'] . "' AND i.table_name = '$name' AND c.ordinal_position IS NOT NULL"
                                                     . " ORDER BY i.index_name, c.ordinal_position" );
         foreach ( $rows as $row )
         {
@@ -742,25 +747,31 @@ class eZPgsqlSchema extends eZDBSchemaInterface
             if ( $profile )
                 $pgType = expPostgreSQLWireProfile::mapType( $profile, $pgType );
             $sql_def .= $pgType;
-            if ( $lengthSupported and isset( $def['length'] ) && $def['length'] )
+            // RisingWave and QuestDB take no length (varchar(255)); QuestDB no DEFAULT and no NOT NULL either
+            if ( $lengthSupported and isset( $def['length'] ) && $def['length'] && ( !$profile || $profile['type_length'] ) )
             {
                 $sql_def .= "({$def['length']})";
             }
             if ( $add_default_not_null )
             {
-                $defaultDef = eZPGSQLSchema::generateDefaultDef( false, false, $def, $params );
+                $defaultDef = ( !$profile || $profile['column_defaults'] ) ? eZPGSQLSchema::generateDefaultDef( false, false, $def, $params ) : '';
                 if ( $defaultDef )
                 {
                     $sql_def .= ( $diffFriendly ? "\n    " : " " );
                     $sql_def .= rtrim( $defaultDef );
                 }
-                $nullDef = eZPGSQLSchema::generateNullDef( false, false, $def, $params );
+                $nullDef = ( !$profile || $profile['not_null'] ) ? eZPGSQLSchema::generateNullDef( false, false, $def, $params ) : '';
                 if ( $nullDef )
                 {
                     $sql_def .= ( $diffFriendly ? "\n    " : " " );
                     $sql_def .= trim( $nullDef );
                 }
             }
+        }
+        else if ( ( $profile = $this->wireProfile( $params ) ) && $profile['sequences'] === 'none' )
+        {
+            // no sequences (QuestDB, Materialize, RisingWave, CrateDB): a plain 64-bit column, the writer gives the id
+            $sql_def .= expPostgreSQLWireProfile::mapType( $profile, 'bigint' ) . ( $profile['primary_key'] ? ( $diffFriendly ? "\n    " : " " ) . "NOT NULL" : '' );
         }
         else if ( ( $profile = $this->wireProfile( $params ) ) && $profile['sequences'] === 'bit_reversed' )
         {
@@ -1040,11 +1051,16 @@ class eZPgsqlSchema extends eZDBSchemaInterface
 
         // First we need to check if we use auto increment fields as
         // sequences need to exist before we use them
+        $profile = $this->wireProfile( $params );
         foreach ( $table_def['fields'] as $field_name => $field_def )
         {
-            if ( $field_def['type'] == 'auto_increment' && ( $profile = $this->wireProfile( $params ) ) && $profile['sequences'] === 'bit_reversed' )
+            if ( $field_def['type'] == 'auto_increment' && $profile && $profile['sequences'] === 'bit_reversed' )
             {
                 $arrays['sequences'][] = "CREATE SEQUENCE IF NOT EXISTS {$table}_{$field_name}_seq BIT_REVERSED_POSITIVE" . ( $withClosure ? ';' : '' );
+            }
+            else if ( $field_def['type'] == 'auto_increment' && $profile && $profile['sequences'] === 'none' )
+            {
+                // no sequences: the column is a plain bigint
             }
             else if ( $field_def['type'] == 'auto_increment' )
             {
@@ -1067,7 +1083,10 @@ class eZPgsqlSchema extends eZDBSchemaInterface
         // CockroachDB, YugabyteDB and Spanner: the primary key belongs in CREATE TABLE. Added afterwards it replaces
         // CockroachDB's hidden rowid key, rewrites a YugabyteDB table, and Spanner does not take it at all.
         $inlinePrimaryKey = ( $profile = $this->wireProfile( $params ) ) && $profile['inline_primary_key'];
-        if ( $inlinePrimaryKey )
+        // QuestDB and Materialize have no keys at all, QuestDB and CrateDB no CREATE INDEX: those are left out
+        $withPrimaryKey = !$profile || $profile['primary_key'];
+        $withIndexes = !$profile || $profile['secondary_indexes'];
+        if ( $inlinePrimaryKey && $withPrimaryKey )
         {
             foreach ( $table_def['indexes'] as $index_name => $index_def )
             {
@@ -1082,14 +1101,15 @@ class eZPgsqlSchema extends eZDBSchemaInterface
 
         foreach ( $table_def['indexes'] as $index_name => $index_def )
         {
-            if ( $index_def['type'] != 'primary' )
+            // Materialize has plain indexes only
+            if ( $index_def['type'] != 'primary' && $withIndexes && ( $index_def['type'] != 'unique' || !$profile || $profile['unique_indexes'] ) )
             {
                 $arrays['indexes'][] = eZPgsqlSchema::generateAddIndexSql( $table, $index_name, $index_def, $params, $withClosure );
             }
         }
         foreach ( $table_def['indexes'] as $index_name => $index_def )
         {
-            if ( $index_def['type'] == 'primary' && !$inlinePrimaryKey )
+            if ( $index_def['type'] == 'primary' && !$inlinePrimaryKey && $withPrimaryKey )
             {
                 $arrays['constraints'][] = eZPgsqlSchema::generateAddIndexSql( $table, $index_name, $index_def, $params, $withClosure );
             }

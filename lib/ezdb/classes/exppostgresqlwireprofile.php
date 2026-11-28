@@ -30,6 +30,11 @@
  *    Supavisor pooler is transaction mode on port 6543 and session mode on 5432; TLS is required. Not tested live.
  *  - aurorapostgresql: Amazon Aurora PostgreSQL. The cluster endpoint is the writer, the reader endpoint the replicas; a
  *    failover drops every connection (57P01, 08006); a reader is in recovery but has no WAL receiver. Not tested live.
+ *  - alloydb, timescaledb, citus: PostgreSQL with Google's storage and columnar engine (AlloyDB Omni, AlloyDB), the
+ *    timescaledb extension, or the citus extension (Citus, and Azure Cosmos DB for PostgreSQL, which is Citus).
+ *    version() says PostgreSQL; the extension tells which (detectExtension()). Site databases.
+ *  - questdb, materialize, risingwave, cratedb: analytical and streaming databases that speak the protocol, with
+ *    no sequences (ids come from the writer), no locks and few or no transactions. Data-table connections only.
  *
  * @since 6.0.15
  */
@@ -75,7 +80,14 @@ class expPostgreSQLWireProfile
      * statements sent again after 40001); connect_attempts; connect_wait_ms (doubled per attempt); connect_timeout
      * (seconds); pooler (none, or the mode the host or port says); replica_check (wal_receiver: the replica must be
      * streaming; in_recovery: a replica in recovery is enough); version_pattern (finds the version in version());
-     * types (standard type => this database's type, where it differs); notes.
+     * types (standard type => this database's type, where it differs); notes; extension (the extension that tells
+     * this database from PostgreSQL, where version() does not); primary_key (keys exist at all); secondary_indexes
+     * (CREATE INDEX of plain and unique indexes); transactions (BEGIN ... ROLLBACK undoes the writes); delete
+     * (DELETE exists); unique_indexes (CREATE UNIQUE INDEX); type_length (varchar(255)); column_defaults (DEFAULT
+     * of a column); not_null (NOT NULL of a column); table_schema (the schema of the tables, where the catalog is
+     * information_schema); limit_syntax (postgresql: LIMIT ... OFFSET; questdb: LIMIT lo, hi); standard_strings (a
+     * backslash is a character, whatever the server reports). Sequences: sql, bit_reversed, or none (no sequences: an auto_increment column is a plain
+     * bigint, and its value comes from the writer).
      *
      * @return array
      */
@@ -115,6 +127,18 @@ class expPostgreSQLWireProfile
             'version_pattern' => '/^PostgreSQL ([0-9][0-9.]*)/',
             'types' => array(),
             'notes' => array(),
+            'extension' => '',
+            'primary_key' => true,
+            'secondary_indexes' => true,
+            'transactions' => true,
+            'delete' => true,
+            'table_schema' => 'public',
+            'limit_syntax' => 'postgresql',
+            'standard_strings' => false,
+            'unique_indexes' => true,
+            'type_length' => true,
+            'column_defaults' => true,
+            'not_null' => true,
         );
         $profiles = array(
             'postgresql' => array(
@@ -199,6 +223,91 @@ class expPostgreSQLWireProfile
                 'notes' => array( 'A failover drops every connection: outside a transaction the driver connects again and repeats the statement',
                                   'A reader has no WAL receiver (storage-level replication): pg_is_in_recovery() is what tells a reader',
                                   'IAM authentication: the token is the password, and it expires after 15 minutes' ),
+            ),
+            // PostgreSQL itself with an extension or a storage layer of its own: version() says PostgreSQL, the
+            // extension tells which (detectExtension())
+            'alloydb' => array(
+                'label' => 'AlloyDB (Omni or Google Cloud)', 'alias' => 'alloydb', 'aliases' => array( 'alloydbomni', 'alloy' ),
+                'port' => 5432, 'user' => 'postgres', 'extension' => 'google_columnar_engine',
+                'connect_attempts' => 3, 'connect_wait_ms' => 500, 'connect_timeout' => 10, 'replica_check' => 'in_recovery',
+                'notes' => array( 'AlloyDB Omni is a container (google/alloydbomni); AlloyDB on Google Cloud is reached through the Auth Proxy or with sslmode=require',
+                                  'version() says PostgreSQL: the extension google_columnar_engine tells AlloyDB',
+                                  'A read pool instance is in recovery without a WAL receiver of its own' ),
+            ),
+            'timescaledb' => array(
+                'label' => 'TimescaleDB', 'alias' => 'timescaledb', 'aliases' => array( 'timescale', 'tigerdata' ),
+                'port' => 5432, 'user' => 'postgres', 'extension' => 'timescaledb',
+                'notes' => array( 'PostgreSQL with the timescaledb extension: the kernel\'s tables stay ordinary tables',
+                                  'A data table can be made a hypertable afterwards (create_hypertable()); its primary key must then hold the time column' ),
+            ),
+            // Azure Cosmos DB for PostgreSQL is Citus as a managed service: user citus, database citus, TLS required
+            'citus' => array(
+                'label' => 'Citus (and Azure Cosmos DB for PostgreSQL)', 'alias' => 'citus',
+                'aliases' => array( 'citusdata', 'cosmosdbpostgresql', 'cosmosdb-postgresql' ),
+                'port' => 5432, 'user' => 'postgres', 'extension' => 'citus',
+                'connect_attempts' => 3, 'connect_wait_ms' => 500, 'connect_timeout' => 10,
+                'notes' => array( 'The kernel\'s tables are local tables of the coordinator; distributing one needs a distribution column (create_distributed_table())',
+                                  'Azure Cosmos DB for PostgreSQL is Citus: user citus, database citus, sslmode=require',
+                                  'CREATE DATABASE is not sent to the workers: make the database and its extensions on every node' ),
+            ),
+            // analytical and streaming databases that speak the protocol: data-table connections, not a site
+            'questdb' => array(
+                'label' => 'QuestDB', 'alias' => 'questdb', 'aliases' => array(),
+                'port' => 8812, 'user' => 'admin', 'database' => 'qdb', 'level' => 'datatable',
+                'lock' => self::LOCK_NONE, 'advisory_locks' => false, 'temp_tables' => 'none',
+                'primary_key' => false, 'secondary_indexes' => false, 'unique_indexes' => false, 'alter_table_only' => false, 'index_method' => '',
+                'catalog' => 'information_schema', 'limit_syntax' => 'questdb', 'standard_strings' => true,
+                'type_length' => false, 'column_defaults' => false, 'not_null' => false,
+                'sequences' => 'none', 'currval' => false, 'returning' => false, 'md5' => false, 'transactional_ddl' => false,
+                'transactions' => false, 'delete' => false, 'for_update' => false, 'limit_all' => false, 'replica_check' => 'none',
+                'version_pattern' => '/^PostgreSQL ([0-9][0-9.]*).*QuestDB/',
+                'types' => array( 'text' => 'varchar', 'smallint' => 'short', 'int2' => 'short', 'int4' => 'int', 'integer' => 'int',
+                                  'bigint' => 'long', 'int8' => 'long', 'real' => 'float', 'double precision' => 'double',
+                                  'character varying' => 'varchar', 'char' => 'varchar', 'character' => 'varchar',
+                                  'numeric' => 'double', 'decimal' => 'double' ),
+                'notes' => array( 'No primary keys, unique constraints, sequences or DELETE: rows are appended; ids come from the writer',
+                                  'Indexes only on SYMBOL columns: the schema writes none',
+                                  'A time-series store: tables, inserts, updates and queries, no transactions' ),
+            ),
+            'materialize' => array(
+                'label' => 'Materialize', 'alias' => 'materialize', 'aliases' => array( 'materialized' ),
+                'port' => 6875, 'user' => 'materialize', 'database' => 'materialize', 'level' => 'datatable',
+                'lock' => self::LOCK_NONE, 'advisory_locks' => false,
+                'primary_key' => false, 'unique_indexes' => false, 'alter_table_only' => false, 'index_method' => '',
+                'sequences' => 'none', 'currval' => false, 'returning' => false, 'md5' => true, 'transactional_ddl' => false,
+                'transactions' => false, 'for_update' => false, 'limit_all' => false, 'replica_check' => 'none',
+                'version_pattern' => '/\(Materialize v?([0-9][0-9.]*)\)/',
+                'notes' => array( 'No primary keys, unique constraints or sequences in tables: ids come from the writer',
+                                  'An index is an arrangement kept in memory by a cluster, not a B-tree',
+                                  'A transaction either reads or writes, never both: the driver sends no BEGIN, every statement stands alone' ),
+            ),
+            'risingwave' => array(
+                'label' => 'RisingWave', 'alias' => 'risingwave', 'aliases' => array(),
+                'port' => 4566, 'user' => 'root', 'database' => 'dev', 'level' => 'datatable',
+                'lock' => self::LOCK_NONE, 'advisory_locks' => false, 'temp_tables' => 'none',
+                'inline_primary_key' => true, 'named_primary_key' => false, 'alter_table_only' => false, 'index_method' => '',
+                'unique_indexes' => false, 'type_length' => false,
+                'sequences' => 'none', 'currval' => false, 'returning' => true, 'md5' => true, 'transactional_ddl' => false,
+                'transactions' => false, 'for_update' => false, 'limit_all' => false, 'replica_check' => 'none',
+                // a write is visible to the next read only when it is flushed
+                'session' => array( 'SET RW_IMPLICIT_FLUSH TO true' ),
+                'version_pattern' => '/-RisingWave-([0-9][0-9.]*)/',
+                'notes' => array( 'No sequences or SERIAL: ids come from the writer',
+                                  'No read-write transactions: BEGIN is accepted and does nothing',
+                                  'RW_IMPLICIT_FLUSH is set on every connection, so a read sees the write before it' ),
+            ),
+            'cratedb' => array(
+                'label' => 'CrateDB', 'alias' => 'cratedb', 'aliases' => array( 'crate' ),
+                'port' => 5432, 'user' => 'crate', 'database' => 'doc', 'level' => 'datatable',
+                'lock' => self::LOCK_NONE, 'advisory_locks' => false, 'temp_tables' => 'none',
+                'inline_primary_key' => true, 'named_primary_key' => false, 'secondary_indexes' => false, 'alter_table_only' => false,
+                'index_method' => '', 'catalog' => 'information_schema', 'table_schema' => 'doc',
+                'sequences' => 'none', 'currval' => false, 'returning' => true, 'md5' => false, 'transactional_ddl' => false,
+                'transactions' => false, 'for_update' => false, 'limit_all' => false, 'replica_check' => 'none',
+                'version_pattern' => '/^CrateDB ([0-9][0-9.]*)/',
+                'notes' => array( 'No sequences or transactions: ids come from the writer, BEGIN and COMMIT are accepted and do nothing',
+                                  'Every column is indexed; CREATE INDEX does not exist',
+                                  'A row is found by its primary key at once, by a query after the table is refreshed (refresh_interval, 1s)' ),
             ),
         );
         foreach ( $profiles as $name => $profile )
@@ -462,6 +571,30 @@ class expPostgreSQLWireProfile
             return 'cockroachdb';
         if ( preg_match( '/-YB-[0-9]/', $versionText ) )
             return 'yugabytedb';
+        if ( stripos( $versionText, 'CrateDB' ) === 0 )
+            return 'cratedb';
+        if ( preg_match( '/-RisingWave-[0-9]/', $versionText ) )
+            return 'risingwave';
+        if ( preg_match( '/\(Materialize v?[0-9]/', $versionText ) )
+            return 'materialize';
+        if ( preg_match( '/,\s*QuestDB\s*$/', $versionText ) )
+            return 'questdb';
+        return 'postgresql';
+    }
+
+    /**
+     * The profile that the installed extensions of a database tell, where version() says only PostgreSQL:
+     * timescaledb, citus, alloydb (google_columnar_engine), or postgresql.
+     *
+     * @param string[] $extensions the names of pg_extension
+     * @return string
+     */
+    public static function detectExtension( array $extensions )
+    {
+        $extensions = array_map( 'strtolower', array_map( 'strval', $extensions ) );
+        foreach ( self::all() as $name => $profile )
+            if ( $profile['extension'] !== '' && in_array( $profile['extension'], $extensions, true ) )
+                return $name;
         return 'postgresql';
     }
 

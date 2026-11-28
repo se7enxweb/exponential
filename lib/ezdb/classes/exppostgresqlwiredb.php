@@ -432,11 +432,17 @@ class expPostgreSQLWireDB extends eZPostgreSQLDB
      */
     function beginQuery()
     {
+        // no transactions (QuestDB, RisingWave, CrateDB accept BEGIN and do nothing; Materialize refuses a
+        // transaction that reads and writes): every statement stands alone
+        if ( !$this->Profile['transactions'] )
+            return true;
         return $this->query( 'BEGIN' );
     }
 
     function commitQuery()
     {
+        if ( !$this->Profile['transactions'] )
+            return true;
         return $this->query( 'COMMIT' );
     }
 
@@ -444,7 +450,43 @@ class expPostgreSQLWireDB extends eZPostgreSQLDB
     {
         if ( !$this->DBConnection )
             return false;
+        if ( !$this->Profile['transactions'] )
+            return true;
         return @pg_query( $this->DBConnection, 'ROLLBACK' );
+    }
+
+    /**
+     * Whether an insert must give the serial column its value: where the database has no sequences (QuestDB,
+     * Materialize, RisingWave, CrateDB), as for ClickHouse.
+     *
+     * @param string $table
+     * @param string $column
+     * @return bool
+     */
+    public function serialIDNeedsValue( $table, $column )
+    {
+        return $this->Profile['sequences'] === 'none';
+    }
+
+    /**
+     * The next id of a serial column without a sequence: its maximum plus one, never less than the last one this
+     * connection handed out (one writer of new rows at a time). lastSerialID() returns it afterwards.
+     *
+     * @param string $table
+     * @param string $column
+     * @return int|false
+     */
+    public function nextSerialID( $table, $column = 'id' )
+    {
+        if ( !preg_match( '/^[A-Za-z_][A-Za-z0-9_]*$/', (string)$table ) || !preg_match( '/^[A-Za-z_][A-Za-z0-9_]*$/', (string)$column ) )
+            return false;
+        $rows = $this->arrayQuery( "SELECT max($column) AS m FROM $table" );
+        $key = strtolower( (string)$table );
+        $id = ( isset( $rows[0]['m'] ) ? (int)$rows[0]['m'] : 0 ) + 1;
+        if ( isset( $this->LastInsertIds[$key] ) && $this->LastInsertIds[$key] >= $id )
+            $id = $this->LastInsertIds[$key] + 1;
+        $this->LastInsertIds[$key] = $id;
+        return $id;
     }
 
     function lastSerialID( $table = false, $column = 'id' )
@@ -557,8 +599,52 @@ class expPostgreSQLWireDB extends eZPostgreSQLDB
         return " md5( $str ) ";
     }
 
+    /**
+     * QuestDB's LIMIT: LIMIT <offset>, <offset + limit> instead of LIMIT ... OFFSET; the rows keep their offset as
+     * keys, as eZPostgreSQLDB::arrayQuery() gives them.
+     */
+    function arrayQuery( $sql, $params = array(), $server = false )
+    {
+        if ( $this->Profile['limit_syntax'] !== 'questdb' || !is_array( $params ) || ( !isset( $params['limit'] ) && !isset( $params['offset'] ) ) )
+            return parent::arrayQuery( $sql, $params, $server );
+        $limit = isset( $params['limit'] ) && is_numeric( $params['limit'] ) ? (int)$params['limit'] : -1;
+        $offset = isset( $params['offset'] ) && is_numeric( $params['offset'] ) ? (int)$params['offset'] : 0;
+        unset( $params['limit'], $params['offset'] );
+        $rows = parent::arrayQuery( $this->questLimit( $sql, $limit, $offset ), $params, $server );
+        if ( !is_array( $rows ) || $offset <= 0 )
+            return $rows;
+        $keyed = array();
+        foreach ( array_values( $rows ) as $i => $row )
+            $keyed[$i + $offset] = $row;
+        return $keyed;
+    }
+
+    /**
+     * @param string $sql
+     * @param int $limit -1 for none
+     * @param int $offset
+     * @return string
+     */
+    protected function questLimit( $sql, $limit, $offset )
+    {
+        if ( $offset <= 0 )
+            return $limit >= 0 ? "$sql\nLIMIT $limit" : $sql;
+        return "$sql\nLIMIT $offset, " . ( $limit >= 0 ? $offset + $limit : '9223372036854775807' );
+    }
+
+    function escapeString( $str )
+    {
+        // QuestDB takes a backslash as a character and does not say so (standard_conforming_strings): only the
+        // quote is doubled
+        if ( !$this->Profile['standard_strings'] )
+            return parent::escapeString( $str );
+        return str_replace( array( "\0", "'" ), array( '', "''" ), (string)$str );
+    }
+
     public function sqlLimit( $sql, $limit, $offset = 0 )
     {
+        if ( $this->Profile['limit_syntax'] === 'questdb' )
+            return $this->questLimit( $sql, ( $limit === false || $limit === null ) ? -1 : (int)$limit, (int)$offset );
         $sql = parent::sqlLimit( $sql, $limit, $offset );
         // Spanner has no LIMIT ALL: an offset without a limit takes the largest number
         if ( $sql !== null && !$this->Profile['limit_all'] )
@@ -589,6 +675,25 @@ class expPostgreSQLWireDB extends eZPostgreSQLDB
         if ( $this->UseSlaveServer )
             $this->ReplicaPinned = true;
         return $this->query( $createTableQuery, $server );
+    }
+
+    /**
+     * The tables from information_schema where the database has no real pg_class (QuestDB, CrateDB); no sequences
+     * where it has none.
+     */
+    function relationList( $relationType = eZDBInterface::RELATION_TABLE )
+    {
+        if ( $relationType == eZDBInterface::RELATION_SEQUENCE && $this->Profile['sequences'] === 'none' )
+            return array();
+        if ( $this->Profile['catalog'] !== 'information_schema' || !in_array( $this->Profile['name'], array( 'questdb', 'cratedb' ), true ) )
+            return parent::relationList( $relationType );
+        if ( $relationType != eZDBInterface::RELATION_TABLE )
+            return array();
+        if ( !$this->isConnected() )
+            return array();
+        return $this->arrayQuery( "SELECT table_name FROM information_schema.tables WHERE table_schema = '"
+                                . $this->escapeString( $this->Profile['table_schema'] ) . "' AND table_type = 'BASE TABLE'",
+                                  array( 'column' => 'table_name' ) );
     }
 
     function databaseServerVersion()

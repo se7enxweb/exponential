@@ -27,7 +27,8 @@ class expPostgreSQLWireProfileTest extends PHPUnit\Framework\TestCase
     public function testEveryProfileIsThere()
     {
         $all = expPostgreSQLWireProfile::all();
-        $this->assertSame( array( 'postgresql', 'cockroachdb', 'yugabytedb', 'spanner', 'neon', 'supabase', 'aurorapostgresql' ), array_keys( $all ) );
+        $this->assertSame( array( 'postgresql', 'cockroachdb', 'yugabytedb', 'spanner', 'neon', 'supabase', 'aurorapostgresql',
+                                  'alloydb', 'timescaledb', 'citus', 'questdb', 'materialize', 'risingwave', 'cratedb' ), array_keys( $all ) );
         foreach ( $all as $name => $profile )
         {
             $this->assertSame( $name, $profile['name'] );
@@ -43,6 +44,26 @@ class expPostgreSQLWireProfileTest extends PHPUnit\Framework\TestCase
         $this->assertFalse( $all['supabase']['live_tested'] );
         $this->assertFalse( $all['aurorapostgresql']['live_tested'] );
         $this->assertSame( 'datatable', $all['spanner']['level'] );
+        // PostgreSQL with an extension of its own holds a site; the analytical and streaming databases data tables
+        foreach ( array( 'alloydb', 'timescaledb', 'citus' ) as $name )
+        {
+            $this->assertSame( 'site', $all[$name]['level'], $name );
+            $this->assertNotSame( '', $all[$name]['extension'], $name );
+            $this->assertSame( 'sql', $all[$name]['sequences'], $name );
+        }
+        foreach ( array( 'questdb', 'materialize', 'risingwave', 'cratedb' ) as $name )
+        {
+            $this->assertSame( 'datatable', $all[$name]['level'], $name );
+            $this->assertSame( 'none', $all[$name]['sequences'], $name );
+            $this->assertSame( expPostgreSQLWireProfile::LOCK_NONE, $all[$name]['lock'], $name );
+            $this->assertFalse( $all[$name]['currval'], $name );
+        }
+        $this->assertFalse( $all['questdb']['primary_key'] );
+        $this->assertFalse( $all['questdb']['delete'] );
+        $this->assertFalse( $all['materialize']['primary_key'] );
+        $this->assertFalse( $all['cratedb']['secondary_indexes'] );
+        $this->assertFalse( $all['risingwave']['transactions'] );
+        $this->assertTrue( $all['postgresql']['primary_key'] && $all['postgresql']['transactions'] && $all['postgresql']['delete'] );
     }
 
     public static function aliases()
@@ -53,6 +74,10 @@ class expPostgreSQLWireProfileTest extends PHPUnit\Framework\TestCase
             array( 'spannerpg', 'spanner' ), array( 'pgadapter', 'spanner' ), array( ' neon ', 'neon' ), array( 'neondb', 'neon' ),
             array( 'supabase', 'supabase' ), array( 'aurorapostgresql', 'aurorapostgresql' ), array( 'aurora-postgresql', 'aurorapostgresql' ),
             array( 'postgresql', 'postgresql' ),
+            array( 'alloydb', 'alloydb' ), array( 'alloydbomni', 'alloydb' ), array( 'timescale', 'timescaledb' ), array( 'tigerdata', 'timescaledb' ),
+            array( 'citus', 'citus' ), array( 'cosmosdb-postgresql', 'citus' ), array( 'cosmosdbpostgresql', 'citus' ),
+            array( 'questdb', 'questdb' ), array( 'materialized', 'materialize' ), array( 'risingwave', 'risingwave' ),
+            array( 'crate', 'cratedb' ), array( 'cratedb', 'cratedb' ),
         );
     }
 
@@ -77,7 +102,9 @@ class expPostgreSQLWireProfileTest extends PHPUnit\Framework\TestCase
     {
         $ini = file_get_contents( __DIR__ . '/../../../../../settings/site.ini' );
         $classes = array( 'cockroachdb' => 'expCockroachDB', 'yugabytedb' => 'expYugabyteDB', 'spanner' => 'expSpannerPGDB',
-                          'neon' => 'expNeonDB', 'supabase' => 'expSupabaseDB', 'aurorapostgresql' => 'expAuroraPostgreSQLDB' );
+                          'neon' => 'expNeonDB', 'supabase' => 'expSupabaseDB', 'aurorapostgresql' => 'expAuroraPostgreSQLDB',
+                          'alloydb' => 'expAlloyDB', 'timescaledb' => 'expTimescaleDB', 'citus' => 'expCitusDB', 'questdb' => 'expQuestDB',
+                          'materialize' => 'expMaterializeDB', 'risingwave' => 'expRisingWaveDB', 'cratedb' => 'expCrateDB' );
         foreach ( expPostgreSQLWireProfile::names() as $name => $aliases )
         {
             if ( $name === 'postgresql' )
@@ -195,7 +222,22 @@ class expPostgreSQLWireProfileTest extends PHPUnit\Framework\TestCase
             'yugabytedb' => array( 'yugabytedb', 'PostgreSQL 15.12-YB-2.25.2.0-b0 on x86_64-pc-linux-gnu, compiled by clang version 19.1.0, 64-bit', '15.12-YB-2.25.2.0', array( '15', '12' ) ),
             'pgadapter' => array( 'postgresql', 'PostgreSQL 14.1', '14.1', array( '14', '1' ) ),
             'postgresql' => array( 'postgresql', 'PostgreSQL 17.2 (Debian 17.2-1.pgdg120+1) on x86_64-pc-linux-gnu', '17.2', array( '17', '2' ) ),
+            // what the servers answered (2026-11-28)
+            'alloydb' => array( 'postgresql', 'PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by Debian clang version 12.0.1, 64-bit', '16.14', array( '16', '14' ) ),
+            'questdb' => array( 'questdb', 'PostgreSQL 12.3, compiled by Visual C++ build 1914, 64-bit, QuestDB', '12.3', array( '12', '3' ) ),
+            'materialize' => array( 'materialize', 'PostgreSQL 9.5 on x86_64-unknown-linux-gnu (Materialize 26.52.0)', '26.52.0', array( '26', '52', '0' ) ),
+            'risingwave' => array( 'risingwave', 'PostgreSQL 13.14.0-RisingWave-3.1.2 (f9581c23dac51d91996f9976d6ba490f0b86a4fe)', '3.1.2', array( '3', '1', '2' ) ),
+            'cratedb' => array( 'cratedb', 'CrateDB 6.5.1 (built 62722e3/NA, Linux 5.14.0 amd64, OpenJDK 64-Bit Server VM 26.0.2.1+1)', '6.5.1', array( '6', '5', '1' ) ),
         );
+    }
+
+    public function testDetectExtension()
+    {
+        $this->assertSame( 'timescaledb', expPostgreSQLWireProfile::detectExtension( array( 'plpgsql', 'timescaledb' ) ) );
+        $this->assertSame( 'citus', expPostgreSQLWireProfile::detectExtension( array( 'plpgsql', 'citus_columnar', 'citus' ) ) );
+        $this->assertSame( 'alloydb', expPostgreSQLWireProfile::detectExtension( array( 'plpgsql', 'google_ml_integration', 'google_columnar_engine' ) ) );
+        $this->assertSame( 'postgresql', expPostgreSQLWireProfile::detectExtension( array( 'plpgsql', 'pgcrypto' ) ) );
+        $this->assertSame( 'postgresql', expPostgreSQLWireProfile::detectExtension( array() ) );
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('versions')]
