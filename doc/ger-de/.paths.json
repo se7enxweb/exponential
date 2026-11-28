@@ -3586,6 +3586,7 @@
     "funktionen/6.0/modulueberschreibung-durch-extensions.md": "features/6.0/extension-module-override.md",
     "funktionen/6.0/mongodb-datenbankunterstuetzung.md": "features/6.0/mongodb-database-support.md",
     "funktionen/6.0/mongodb-dfs-cluster.md": "features/6.0/mongodb-dfs-cluster.md",
+    "funktionen/6.0/mongodb-wire-datenbanken.md": "features/6.0/mongodb-wire-databases.md",
     "funktionen/6.0/ms-access-unterstuetzung.md": "features/6.0/ms-access-support.md",
     "funktionen/6.0/mysql-wire-datenbanken.md": "features/6.0/mysql-wire-databases.md",
     "funktionen/6.0/oberster-knoten-des-inhaltsbaums-im-admin.md": "features/6.0/admin-content-tree-top-node.md",
