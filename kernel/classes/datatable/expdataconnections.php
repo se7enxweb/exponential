@@ -19,7 +19,8 @@
  * through ODBC (expODBCDB; the SQL dialect in the options), MS Access through ODBC (expMSAccessDB; the file in one of
  * the SQLiteDirectories), Apache Cassandra and ScyllaDB (expCassandraDB, expScyllaDB; Database is the keyspace),
  * Couchbase (expCouchbaseDB; Database is bucket.scope) and Apache CouchDB (expCouchDBDB; Database is the CouchDB
- * database); a server may be remote. The password is the name of a secret of the kernel's secret store (expSecrets).
+ * database), and as import sources only Amazon DynamoDB, Google Firestore and Datastore and Azure Cosmos DB
+ * (expCloudNoSQLSources); a server may be remote. The password is the name of a secret of the kernel's secret store (expSecrets).
  *
  *   $db = expDataConnections::db( 'archive' );          // an eZDBInterface of its own, one per connection and request
  *   $result = expDataConnections::test( 'archive' );    // ok, engine, version, tables, ms, error (secrets masked)
@@ -127,6 +128,12 @@ class expDataConnections
             'riak' => array( 'label' => 'Riak KV (import source)', 'kind' => 'keyvalue', 'ez' => '', 'pdo' => array(), 'port' => 8098, 'file' => false, 'source' => 'exp:riak:import' ),
             'rethinkdb' => array( 'label' => 'RethinkDB (import source)', 'kind' => 'document', 'ez' => '', 'pdo' => array(), 'port' => 28015, 'file' => false, 'source' => 'exp:rethinkdb:import' ),
             'ravendb' => array( 'label' => 'RavenDB (import source)', 'kind' => 'document', 'ez' => '', 'pdo' => array(), 'port' => 8080, 'file' => false, 'source' => 'exp:ravendb:import' ),
+            // the cloud document databases over their HTTP APIs (PHP's curl extension): import sources only, read by
+            // their import commands (expCloudNoSQLSources); they open no database
+            'dynamodb' => array( 'label' => 'Amazon DynamoDB (import source)', 'kind' => 'document', 'ez' => '', 'pdo' => array(), 'port' => 443, 'file' => false, 'source' => 'expDynamoDBReader' ),
+            'firestore' => array( 'label' => 'Google Cloud Firestore (import source)', 'kind' => 'document', 'ez' => '', 'pdo' => array(), 'port' => 443, 'file' => false, 'source' => 'expFirestoreReader' ),
+            'datastore' => array( 'label' => 'Google Cloud Datastore (import source)', 'kind' => 'document', 'ez' => '', 'pdo' => array(), 'port' => 443, 'file' => false, 'source' => 'expDatastoreReader' ),
+            'cosmosdb' => array( 'label' => 'Azure Cosmos DB for NoSQL (import source)', 'kind' => 'document', 'ez' => '', 'pdo' => array(), 'port' => 443, 'file' => false, 'source' => 'expCosmosDBReader' ),
         );
     }
 
@@ -167,10 +174,16 @@ class expDataConnections
             // an ODBC engine also opens through PHP's odbc extension
             $viaClass = !empty( $type['class'] ) && ( $pdoDriver !== '' || ( class_exists( 'expODBCNativeConnection' ) && expODBCNativeConnection::available() ) );
             $why = '';
+            // an import source: PHP's curl extension is all it takes
+            $viaSource = !empty( $type['source'] ) && extension_loaded( 'curl' );
             if ( !in_array( $key, $enabled, true ) )
                 $why = 'switched off in datatable.ini [ConnectionSettings] Engines[]';
             elseif ( !empty( $type['source'] ) )
-                $why = 'an import source, read by ' . $type['source'] . '; not a database for data tables';
+                // a key-value store names its import command (exp:redis:import ...) and is never opened; a cloud
+                // document database names its reader, which curl is all it takes for
+                $why = strncmp( (string)$type['source'], 'exp:', 4 ) === 0
+                    ? 'an import source, read by ' . $type['source'] . '; not a database for data tables'
+                    : ( $viaSource ? '' : 'no driver on this server (curl)' );
             elseif ( !empty( $type['class'] ) && !$viaClass )
                 $why = 'no driver on this server (pdo_odbc or the odbc extension)';
             elseif ( !$viaEZ && $pdoDriver === '' && empty( $type['class'] ) )
@@ -179,13 +192,14 @@ class expDataConnections
             $engines[$key] = $type + array(
                 'enabled' => in_array( $key, $enabled, true ),
                 'available' => $why === '',
-                'via' => !empty( $type['class'] ) ? ( $viaClass ? 'odbc' : '' ) : ( $viaEZ ? 'ez' : ( $pdoDriver !== '' ? 'pdo' : '' ) ),
-                'handler' => !empty( $type['class'] ) ? ( $viaClass ? $type['class'] : '' ) : ( $viaEZ ? $handler : ( $pdoDriver !== '' ? 'expPDODB' : '' ) ),
+                'via' => !empty( $type['source'] ) ? ( $viaSource ? 'http' : '' ) : ( !empty( $type['class'] ) ? ( $viaClass ? 'odbc' : '' ) : ( $viaEZ ? 'ez' : ( $pdoDriver !== '' ? 'pdo' : '' ) ) ),
+                'handler' => !empty( $type['source'] ) ? ( $viaSource ? $type['source'] : '' ) : ( !empty( $type['class'] ) ? ( $viaClass ? $type['class'] : '' ) : ( $viaEZ ? $handler : ( $pdoDriver !== '' ? 'expPDODB' : '' ) ) ),
                 'pdo_driver' => $pdoDriver,
                 'why' => $why,
                 // not run against a server of its own here: the managed PostgreSQL services
                 'untested' => in_array( $key, array( 'sqlserver', 'neon', 'supabase', 'aurorapostgresql', 'turso', 'ase',
-                                                     'snowflake', 'bigquery', 'databricks', 'teradata', 'openedge', 'filemaker', 'exasol', 'ingres' ), true ),
+                                                     'snowflake', 'bigquery', 'databricks', 'teradata', 'openedge', 'filemaker', 'exasol', 'ingres',
+                                                     'dynamodb', 'firestore', 'datastore', 'cosmosdb' ), true ),
             );
         }
         return $engines;
@@ -588,6 +602,14 @@ class expDataConnections
             $plan['error'] = $engine['label'] . ': ' . $engine['why'];
             return $plan;
         }
+        if ( !empty( $engine['source'] ) )
+        {
+            $plan['via'] = 'http';
+            $plan['implementation'] = $engine['source'];
+            $plan['error'] = $engine['label'] . ' is read by an import, not opened as a database: ./console '
+                           . expCloudNoSQLSources::engines()[$c['engine']]['command'] . ' --source=' . $c['identifier'];
+            return $plan;
+        }
         if ( $password === null && $c['secret'] !== '' )
         {
             $password = expSecrets::get( $c['secret'] );
@@ -782,6 +804,13 @@ class expDataConnections
         }
         $result['engine'] = $c['engine'];
         $started = microtime( true );
+        // an import source: its collections are listed instead
+        if ( class_exists( 'expCloudNoSQLSources' ) && expCloudNoSQLSources::isSource( $c['engine'] ) )
+        {
+            $result = array_merge( $result, array( 'via' => 'http' ), expCloudNoSQLSources::test( $c, $password ) );
+            $result['ms'] = (int)round( ( microtime( true ) - $started ) * 1000 );
+            return $result;
+        }
         if ( $c['origin'] === 'site' )
         {
             $db = eZDB::instance();

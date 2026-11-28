@@ -3439,6 +3439,21 @@
       "tests/tests/lib/ezdb/couch/expCouchDBDBTest.php",
       "tests/tests/kernel/classes/couch/expCouchReadersTest.php"
     ],
+    "kernel/classes/cloudnosql/*.php": [
+      "tests/tests/kernel/classes/cloudnosql/expCloudNoSQLReadersTest.php"
+    ],
+    "kernel/private/classes/commands/expcosmosdbimport.php": [
+      "tests/tests/kernel/classes/cloudnosql/expCloudNoSQLReadersTest.php"
+    ],
+    "kernel/private/classes/commands/expdatastoreimport.php": [
+      "tests/tests/kernel/classes/cloudnosql/expCloudNoSQLReadersTest.php"
+    ],
+    "kernel/private/classes/commands/expdynamodbimport.php": [
+      "tests/tests/kernel/classes/cloudnosql/expCloudNoSQLReadersTest.php"
+    ],
+    "kernel/private/classes/commands/expfirestoreimport.php": [
+      "tests/tests/kernel/classes/cloudnosql/expCloudNoSQLReadersTest.php"
+    ],
     "lib/ezdbschema/classes/expcouch*schema.php": [
       "tests/tests/lib/ezdb/couch/expCouchbaseDBTest.php",
       "tests/tests/lib/ezdb/couch/expCouchDBDBTest.php"
