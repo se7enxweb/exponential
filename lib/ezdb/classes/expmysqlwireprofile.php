@@ -263,7 +263,8 @@ class expMySQLWireProfile
      *
      * @param string $version SELECT VERSION()
      * @param string $versionComment SELECT @@version_comment
-     * @param array $variables more answers, when asked: 'aurora_version', 'memsql_version', 'dolt_version', 'wsrep_on'
+     * @param array $variables more answers, when asked: 'aurora_version', 'memsql_version', 'dolt_version', 'wsrep_on',
+     *        'sql_dialect'
      *        (null: the server does not know it)
      * @return string a profile name
      */
@@ -283,7 +284,9 @@ class expMySQLWireProfile
             return self::AURORA;
         if ( stripos( $version, 'OceanBase' ) !== false || stripos( $comment, 'OceanBase' ) !== false )
             return self::OCEANBASE;
-        if ( stripos( $comment, 'StarRocks' ) !== false || stripos( $version, 'StarRocks' ) !== false )
+        // StarRocks 4 says only "4.1.8-b16342f" in @@version_comment; its session variable sql_dialect is StarRocks
+        if ( stripos( $comment, 'StarRocks' ) !== false || stripos( $version, 'StarRocks' ) !== false
+             || ( isset( $variables['sql_dialect'] ) && stripos( (string)$variables['sql_dialect'], 'StarRocks' ) !== false ) )
             return self::STARROCKS;
         if ( stripos( $comment, 'Doris' ) !== false || stripos( $version, 'Doris' ) !== false )
             return self::DORIS;

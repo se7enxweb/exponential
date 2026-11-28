@@ -294,7 +294,7 @@ class expMySQLWireDB extends eZMySQLiDB
             return null;
         $row = array_values( $row );
         $variables = array();
-        foreach ( array( 'aurora_version', 'memsql_version', 'dolt_version', 'wsrep_on' ) as $name )
+        foreach ( array( 'aurora_version', 'memsql_version', 'dolt_version', 'wsrep_on', 'sql_dialect' ) as $name )
         {
             $value = $this->rawRow( $this->DBWriteConnection, "SELECT @@$name" );
             $variables[$name] = $value !== null ? reset( $value ) : null;

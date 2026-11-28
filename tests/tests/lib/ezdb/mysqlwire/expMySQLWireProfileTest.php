@@ -381,5 +381,8 @@ class expMySQLWireProfileTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'manticore', expMySQLWireProfile::detect(
             '32.1.3 9d4cd4df2@26112010 (columnar 14.5.8 12f86b4@26111616) (knn 14.5.8 12f86b4@26111616)', 'git branch HEAD (no branch)' ) );
         $this->assertTrue( expMySQLWireProfile::get( 'dolt' )['binary_default_collation'], 'Dolt 8.0.31 defaults to utf8mb4_0900_bin' );
+        $this->assertSame( 'starrocks', expMySQLWireProfile::detect( '8.0.33', '4.1.8-b16342f', array( 'sql_dialect' => 'StarRocks' ) ) );
+        $this->assertSame( 'mysql', expMySQLWireProfile::detect( '8.0.33', '4.1.8-b16342f', array( 'sql_dialect' => null ) ) );
+        $this->assertSame( '+00:00', expMySQLWireProfile::get( 'oceanbase' )['session_time_zone'] );
     }
 }
