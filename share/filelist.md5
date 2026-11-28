@@ -12,6 +12,7 @@ a65c763ef0340e232cfe8c274f56fca0  .github/FUNDING.yml
 615b46b2d4c1115974bae173147c099f  .github/scripts/ci_health_report.py
 83ebb7a0d04f421bdff8ef89b268e003  .github/workflows/ci-health.yml
 dcd2c18968f0d52e402cd003ab6e2c67  .github/workflows/codeql.yml
+5ff67476f795bc3bbb7511fdeb91d26c  .github/workflows/mongowire.yml
 81a01e8f2324adf60d73d749b8396dba  .github/workflows/mysqlwire-engines.yml
 ae7e2ed631182f7180278f4953795ccb  .github/workflows/performance.yml
 a49360c2c2a7e2e3255d200daef17d3b  .github/workflows/phpunit.yml
@@ -30,7 +31,7 @@ da08b7036fa3ea877d5b1208eeb18149  CONTRIBUTING.md
 0ac54ae6428b5fa6560b94faa152100f  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 fec8e184c046898f71a24fa2008c767f  autoload.php
-a382741a803459ad7dd1f4a3a56818b8  autoload/ezp_kernel.php
+1532a2cfe17c3fcaa9b3133543e22a87  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -218,7 +219,7 @@ a99f95dd0196c0752d279cda73078d84  bin/php/ezwebinupgrade.php
 3f68d477c3ae4afa9d4513c59a084fd9  bin/php/frankenphp.php
 2bf2f0e6e3dafee7232596d4e3937bee  bin/php/i18n.php
 e4e5a5e9f65cd8f42323b653a152439d  bin/php/ini.php
-3fbd47313194ba082e5508bae1f24972  bin/php/install.php
+84c774010e4bf115e2c212c60b669930  bin/php/install.php
 f697eeec2a6fe364ac62feff76673996  bin/php/installcrontab.php
 f5773e8f312c969b9080b83fe1ae4ac3  bin/php/kickstarter.php
 d480f36c84716affe53b3e064d52e58c  bin/php/mailbounces.php
@@ -3596,7 +3597,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-0efa6533475e98ff199475424b52dc9f  doc/changelogs/6.0/6.0.15.md
+d7819f0d4ae3fdd12f5f800e1e43daad  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -7115,6 +7116,7 @@ edf63d0c3d2620ae2f29a5a96f1c6fa1  doc/eng-us/features/6.0/moderation.md
 572060f2ace6a44b07cdaec2a772a43a  doc/eng-us/features/6.0/modern-password-change.md
 ea8c1dcde3c78272a0c84e406dd377d5  doc/eng-us/features/6.0/mongodb-database-support.md
 43eb9edddbd9d2c729d83050685b781a  doc/eng-us/features/6.0/mongodb-dfs-cluster.md
+ee9843c684eec035fb280f607a0fb7c2  doc/eng-us/features/6.0/mongodb-wire-databases.md
 188caab4158120d87f4013256f600b02  doc/eng-us/features/6.0/ms-access-support.md
 3bd8e093800aafdb91540e9466fa4756  doc/eng-us/features/6.0/multi-site-ini-overrides.md
 8c507b215068aeb519298aebe32659da  doc/eng-us/features/6.0/multi-site-log-and-cache-paths.md
@@ -8631,7 +8633,7 @@ ff468b8e02ccdb0729605357e6a63157  doc/eng-us/help/database-administrators/the-da
 62012bfcd6f730d0e61f3f6a5a6cedee  doc/eng-us/help/database-administrators/the-dba-schema-format.md
 f85e926222be76f7c7824babb37ab731  doc/eng-us/help/database-administrators/troubleshooting-database-errors.md
 af3f48bcdd35b6e2d502eaabd70ed791  doc/eng-us/help/database-administrators/upgrades-and-sql-update-files.md
-3591a175c86d9374813041c6b6ea4ae7  doc/eng-us/help/database-support.md
+2c579ee4a383146da57266b125ecb956  doc/eng-us/help/database-support.md
 9839872697178f8aa366d091c7a02b2c  doc/eng-us/help/default-administrator-password.md
 2ddd3cd22544975c86c9b217d2ddfe49  doc/eng-us/help/demo-mode-faq.md
 dac637795aab4d352c9738272efd804c  doc/eng-us/help/demo-mode.md
@@ -13698,7 +13700,7 @@ b77698c6eee8d107b3fef578dca0ea27  doc/ger-de/.examples/descriptions/39-url-map-i
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-e451e04a530ee0ebb74222314d3d86d0  doc/ger-de/.paths.json
+32a3d8f257d857cce858c430159da671  doc/ger-de/.paths.json
 58fbb842a08662c14cc5994f33594857  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 25d910b62226fc69ff96814718b5979d  doc/ger-de/DISTRIBUTIONS.md
@@ -17274,6 +17276,7 @@ ebd05b7548344cb496f08ecce8fc702c  doc/ger-de/funktionen/6.0/moderne-passwortaend
 298bb86f3a6c50d18a8fd5252f6d84ec  doc/ger-de/funktionen/6.0/modulueberschreibung-durch-extensions.md
 b3edb037382b4ddf1dba6c6c491c41db  doc/ger-de/funktionen/6.0/mongodb-datenbankunterstuetzung.md
 5cd14f4f8fc482ab2989f3cd0b7d9dba  doc/ger-de/funktionen/6.0/mongodb-dfs-cluster.md
+d1cb9e09539b80e7d1e6d3de24056ddd  doc/ger-de/funktionen/6.0/mongodb-wire-datenbanken.md
 d9b6fd20cd30660408fa3ad3b1472e78  doc/ger-de/funktionen/6.0/ms-access-unterstuetzung.md
 1f38435807703b8fdd4efba8510243a4  doc/ger-de/funktionen/6.0/mysql-wire-datenbanken.md
 a0bd58357b09d6587778742acec9e033  doc/ger-de/funktionen/6.0/oberster-knoten-des-inhaltsbaums-im-admin.md
@@ -18551,7 +18554,7 @@ c12fde09d2b2903b72ee39a69d679a4a  doc/ger-de/hilfe/datenbankadministratoren/tabe
 5eb104f19225af7f4917a6e2a8c016e0  doc/ger-de/hilfe/datenbankadministratoren/upgrades-und-sql-update-dateien.md
 0b448d4a2328dede7b623ac5bf777188  doc/ger-de/hilfe/datenbankadministratoren/zeichensaetze-und-sortierfolgen.md
 3db1ede61ace04f667926b567c1cfedc  doc/ger-de/hilfe/datenbankadministratoren/zwischen-engines-wechseln.md
-f361d9ed7733c1e45ea1f2bff249a94b  doc/ger-de/hilfe/datenbankunterstuetzung.md
+0b025a80fffa3ce7a0d4a159e960940f  doc/ger-de/hilfe/datenbankunterstuetzung.md
 fdd16416b208a5e6077cc28a44e0d6e5  doc/ger-de/hilfe/demomodus-faq.md
 1a8d6bbe231add07ca0c71af36155e2d  doc/ger-de/hilfe/demomodus.md
 1aab9903fa9180953148e48e18a3a17f  doc/ger-de/hilfe/designer/README.md
@@ -25019,7 +25022,7 @@ f9fd19d5ca053c89e0fc0f4ecdeefbea  kernel/classes/expinstalltimezone.php
 ea2ac584c29921333e5bcd36e889d4d4  kernel/classes/expkernelservices.php
 7690004efd3e6ded067a772ed7d75f4e  kernel/classes/expkernelservicescope.php
 54db65369ebf636106b8bce99d723936  kernel/classes/expkickstarter.php
-0c29b79a817e6a7f21a8cffe30a4888e  kernel/classes/expkickstarterini.php
+444b42e5222a4d611ce9c94d1d11df52  kernel/classes/expkickstarterini.php
 62c7d643204f1f1f5741e2da8f7acd9f  kernel/classes/explinkcheck.php
 0e7f961116e0722f10ded1ecd4ccdd35  kernel/classes/explovestack.php
 ef6cb5a7dce04db68d46316fb119f31f  kernel/classes/expmaintenance.php
@@ -26966,7 +26969,7 @@ f992962ffb9d244f229a771b7aac1792  kernel/setup/expradhealth.php
 20d19e4c6c386a4751b600fa8fac28e2  kernel/setup/extensions.php
 391d37b4620a6745a2bd442560d6484d  kernel/setup/ezsetup.php
 433e78c97aa0c3fcafabd033470f397c  kernel/setup/ezsetup_summary.php
-57185da020cfde90d594f0b6e565ac9b  kernel/setup/ezsetupcommon.php
+c15b47a977c0f350f85e34c0deac34b2  kernel/setup/ezsetupcommon.php
 38297052a8fa01c39f6209d85873376c  kernel/setup/ezsetupfunctioncollection.php
 999d5b394368b0aa34d61ef681142354  kernel/setup/ezsetuptests.php
 f61e6339faf21fad7164647b5a7070e7  kernel/setup/function_definition.php
@@ -27004,7 +27007,7 @@ a68e192e5fb5d5603eaad6dcb7a7f097  kernel/setup/steps/ezstep_database_choice.php
 b8dc42a702c3dba1f852d8706fa5ae14  kernel/setup/steps/ezstep_database_init.php
 1eb7cf0835903b23ffeeda25b7e8bf6a  kernel/setup/steps/ezstep_email_settings.php
 d252c1fdbb70b34ee56f05351fb1ad10  kernel/setup/steps/ezstep_final.php
-9340a505df588f3767533f618203b830  kernel/setup/steps/ezstep_installer.php
+b5ea9ab1afbd14e05314980ca4b9cf37  kernel/setup/steps/ezstep_installer.php
 354ef133bd7fb328e3e815febc5e6530  kernel/setup/steps/ezstep_language_options.php
 0b0e15cf920388c3361a4778b61018b5  kernel/setup/steps/ezstep_package_language_options.php
 15a86df69632da17559f29833414bdfc  kernel/setup/steps/ezstep_registration.php
@@ -27182,10 +27185,14 @@ bddc6083ec376758ec2b54514331632d  lib/ezdb/classes/expclickhousedb.php
 d24666ee463d329e56d79ccab42e3928  lib/ezdb/classes/expclickhousedialect.php
 3eb9c5bd5e4ab4a165e2bb72659a06c4  lib/ezdb/classes/expclickhousehttp.php
 77caed9863481da63d2b05e2dc3cc13e  lib/ezdb/classes/expcockroachdb.php
+8703d984e0c202f7800bfc963ba677db  lib/ezdb/classes/expcosmosmongodb.php
+07f67a2a6bc83f485c7d9c9ea6367c0c  lib/ezdb/classes/expcosmosvcoredb.php
 d3b3cc96820c0e4630d0f05e27fc21bf  lib/ezdb/classes/expdbinlist.php
 13493200fa1e3c5cb49613ca1b0bb108  lib/ezdb/classes/expdbunsupportedexception.php
+fc6ae08351f129941dccc240b8bcf5de  lib/ezdb/classes/expdocumentdb.php
 0fc8dc7875341cabefecf813c67ee821  lib/ezdb/classes/expdoltdb.php
 b3b8903d9422debfef67565d2725ea8b  lib/ezdb/classes/expdorisdb.php
+456bb9873f0dde765a36007842eae61b  lib/ezdb/classes/expferretdb.php
 b4feca53c1a1550f85b69bfaa8caeab6  lib/ezdb/classes/explibsqlconnection.php
 0747141d026e17b38627a0b68cafac69  lib/ezdb/classes/explibsqldb.php
 4a617a0dfa85427ecd1f59da7a3a0944  lib/ezdb/classes/explibsqlprofile.php
@@ -27194,7 +27201,8 @@ c9bc962a2135164dcdec2ba64adcd226  lib/ezdb/classes/expmanticoredb.php
 eb2b45bde670ca431269a9a1029316cf  lib/ezdb/classes/expmonetdbdb.php
 6971b2da2e0ceb61a2af132ea5573f6a  lib/ezdb/classes/expmonetdbdialect.php
 19d3e7c858fde68d35caf56c5130efbf  lib/ezdb/classes/expmonetdbmapi.php
-a162439dfcb945c46a4f863817de574a  lib/ezdb/classes/expmongodb.php
+197a32d14db063597769ce7f1f934ecf  lib/ezdb/classes/expmongodb.php
+9953ea9c3e9064c4ad61bfb235d1560b  lib/ezdb/classes/expmongowireprofile.php
 82dacdc47ff2d6c14cd326158ac73770  lib/ezdb/classes/expmsaccessdb.php
 0495ea859056918e7ff81852975f3d0e  lib/ezdb/classes/expmsaccessdialect.php
 e5eaa5e86c41bd1d62765ef7b3b980f2  lib/ezdb/classes/expmysqlwiredb.php
@@ -27228,7 +27236,7 @@ dbe216a38e95222f789554504cf2fd38  lib/ezdb/classes/ezmysqlidb.php
 79adfaa222f7a02b2f5abbf0ed3259cd  lib/ezdb/classes/ezsqlite3db.php
 8de2833250fe99e27233516b9af41c27  lib/ezdbschema/classes/expclickhouseschema.php
 a1148e1a871658c38a4db6cf518b76e8  lib/ezdbschema/classes/expmonetdbschema.php
-ac6df8d4565b779eff3ff9c41b2da301  lib/ezdbschema/classes/expmongoschema.php
+9561fc6ac0e0eed841ab406e0b80ac4e  lib/ezdbschema/classes/expmongoschema.php
 f523c567ac0aa2e12b3d911dcb49ec4d  lib/ezdbschema/classes/ezdbschema.php
 def9593c25997ce85b9c0340b343f14f  lib/ezdbschema/classes/ezdbschemachecker.php
 0c1f993e74e6303a470564c81007e2bd  lib/ezdbschema/classes/ezdbschemainterface.php
@@ -27629,7 +27637,7 @@ cff22610bddd02e8cf7795f65a6e682f  openspec/specs/admin/search-suggestions/spec.m
 b30a45607707aac28b209398030287b4  phpcs.xml.dist
 6c02e4e777784dc458582238e073cb10  phpstan-baseline.neon
 76e999f56db020c395b560bbca127e8f  phpstan.neon.dist
-50606b2d4f89f6654c638be1d089c891  phpunit.xml
+6f7abb6426ed529521b2082c924b66a4  phpunit.xml
 c981f3e6ff32017cd87f4b02adc3dfa9  robots.txt
 80009f76b1b56385601f4e610872f8d2  runcronjobs.php
 17f0220e8e577b7bf95ffbea6f562fd2  schemas/translation/ts.rng
@@ -27692,10 +27700,10 @@ ed3939b3ee8263c326063584d635acc9  settings/requestclassifier.ini
 f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
 fab0b95424f1f85dc539d73f65d8b92c  settings/rest.ini
 0e25e6140fca0aab71d94cdb05352146  settings/secrets.ini
-36b32c0073a47ebaf28aa42a3e7f4967  settings/setup.ini
+a33b1e97659098af8545e19d2bb60318  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
 536ebb4ea06f8573c443632e889207d9  settings/shopaccount.ini
-bd61b72fe08e5114b78f9dd0345cb5aa  settings/site.ini
+e2feda8806c33d53b019e4778c8fc014  settings/site.ini
 6ab42322e9bd79fffa4d3ff3e7876b61  settings/siteaccess/mysite/override.ini.append
 2f9737c378b44049bb74006cdbae6bb9  settings/siteaccess/mysite/site.ini.append
 459570c4f6e440a4f8fdc53cc37675b2  settings/siteaccess/plain/override.ini.append
@@ -30201,9 +30209,9 @@ cf8be805ae4c110abc4bbd547249a7e8  tests/tests/kernel/classes/setup/SetupContentF
 4c3b47e36328450f0c870c0e04f48c27  tests/tests/kernel/classes/setup/SetupWizardGuardTest.php
 ff16951947f561095e82a782732322f0  tests/tests/kernel/classes/setup/SiteInstallerContentRootLookupTest.php
 c9d7f04ca55c0d534e3521802d1dafdc  tests/tests/kernel/classes/setup/expComposerKernelRequirementsTest.php
-0e78d27ec9abb38a9282e1855d8da10e  tests/tests/kernel/classes/setupsteps/eZSetupCheckFunctionsTest.php
+9ffd143e40189988616105f7b0dd3533  tests/tests/kernel/classes/setupsteps/eZSetupCheckFunctionsTest.php
 d51526ae21e250767031d78014d6101a  tests/tests/kernel/classes/setupsteps/eZSetupStepTestHelper.php
-2c1dba380b3098499209443c53653548  tests/tests/kernel/classes/setupsteps/eZSetupStepsTest.php
+7d3931076388e6e4e3dcbef7e90d2423  tests/tests/kernel/classes/setupsteps/eZSetupStepsTest.php
 34e4df0b59c0edca6965f591f0c23e90  tests/tests/kernel/classes/setupsteps/eZStepInstallerTest.php
 ec981e9fe7bb2ce62d42a30253a179d1  tests/tests/kernel/classes/shop/eZCurrencyConverterRoundingTest.php
 267a5d25f057b7bf16b43121114ebac9  tests/tests/kernel/classes/shop/eZVATManagerUserCountryTest.php
@@ -30848,6 +30856,8 @@ ffb2e96684d7f3e0f4fb2a262d6ccb38  tests/tests/lib/ezdb/mongodb/expMongoDBEscapeS
 9f0de1d8ffad17d1c48d5f1a403cff83  tests/tests/lib/ezdb/mongodb/sevenxMongoDBAdapterTest.php
 e88a8be5f0a7515c331a4377a1bc95e2  tests/tests/lib/ezdb/mongodb/sevenxMongoDBIntegrationTest.php
 79532c4f656b21f148701db946e38be2  tests/tests/lib/ezdb/mongodb/stubs.php
+7fac74603bf36d53ade6f5cce82f8e9c  tests/tests/lib/ezdb/mongowire/expMongoWireProfileTest.php
+61e181542b0d8ea0942d8dd479fd631b  tests/tests/lib/ezdb/mongowire/live/expMongoWireLiveTest.php
 03deb32c952d0b11d9c6e90d1803bf91  tests/tests/lib/ezdb/mysqlwire/expMySQLWireDBTest.php
 534f3b28e6fbfafac1df5e5803aeb02b  tests/tests/lib/ezdb/mysqlwire/expMySQLWireProfileTest.php
 4f3509414ad2545e2d11742ff7537d67  tests/tests/lib/ezdb/mysqlwire/expMySQLWireTestKit.php
