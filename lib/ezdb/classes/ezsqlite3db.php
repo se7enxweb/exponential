@@ -157,6 +157,159 @@ class eZSQLite3DB extends eZDBInterface
         return eZDir::path( array( self::STORAGE_DIRECTORY, $fileName ) );
     }
 
+    /**
+     * The SQLCipher key of the database, from [DatabaseSettings] SQLiteEncryptionKey; '' for none (an unencrypted
+     * file). The setting names where the key is, so that it is never written into site.ini itself:
+     *
+     *  - env:NAME     the environment variable NAME of the PHP process (the web server's pool, Velocity's envvars)
+     *  - file:/path   the first line of a file only the site's user can read
+     *  - secret:NAME  secrets.ini [SecretSettings] Secrets[NAME] (an INI file outside the repository; the secret store's
+     *                 table cannot hold it: it is in the database the key opens)
+     *  - x'<64 hex>'  a raw 256-bit key, as SQLCipher's PRAGMA key takes it
+     *
+     * Anything else is the passphrase itself (discouraged: site.ini is not a secret).
+     *
+     * @return string
+     */
+    public static function encryptionKey()
+    {
+        if ( !class_exists( 'eZINI' ) )
+            return '';
+        $ini = eZINI::instance();
+        if ( !$ini->hasVariable( 'DatabaseSettings', 'SQLiteEncryptionKey' ) )
+            return '';
+        return self::resolveEncryptionKey( (string)$ini->variable( 'DatabaseSettings', 'SQLiteEncryptionKey' ) );
+    }
+
+    /**
+     * The key a SQLiteEncryptionKey value names (see encryptionKey()); '' when it names nothing that is there.
+     *
+     * @param string $value
+     * @return string
+     */
+    public static function resolveEncryptionKey( $value )
+    {
+        $value = trim( (string)$value );
+        if ( $value === '' )
+            return '';
+        if ( strncmp( $value, 'env:', 4 ) === 0 )
+        {
+            $key = getenv( substr( $value, 4 ) );
+            return is_string( $key ) ? $key : '';
+        }
+        if ( strncmp( $value, 'file:', 5 ) === 0 )
+        {
+            $text = @file_get_contents( substr( $value, 5 ) );
+            return $text === false ? '' : rtrim( (string)strtok( $text, "\n" ), "\r" );
+        }
+        if ( strncmp( $value, 'secret:', 7 ) === 0 )
+        {
+            $secrets = eZINI::instance( 'secrets.ini' );
+            $list = $secrets->hasVariable( 'SecretSettings', 'Secrets' ) ? (array)$secrets->variable( 'SecretSettings', 'Secrets' ) : array();
+            $name = substr( $value, 7 );
+            return isset( $list[$name] ) ? (string)$list[$name] : '';
+        }
+        return $value;
+    }
+
+    /**
+     * The PRAGMA key statement of a key: a raw key x'<hex>' as it is, a passphrase quoted (pure).
+     *
+     * @param string $key
+     * @return string
+     */
+    public static function keyPragma( $key )
+    {
+        if ( preg_match( "/^x'[0-9a-f]{64}(?:[0-9a-f]{32})?'$/i", $key ) )
+            return 'PRAGMA key = "' . $key . '"';
+        return "PRAGMA key = '" . str_replace( "'", "''", $key ) . "'";
+    }
+
+    /**
+     * Opens an encrypted database (SQLCipher): the key as the first statement, then a check that PHP's sqlite3 is
+     * SQLCipher (PRAGMA cipher_version answers) and that the key opens the file. False with ErrorMessage set when the
+     * setting names a key that is not there, PHP's SQLite is not SQLCipher, or the key is wrong; true without a key.
+     *
+     * @param SQLite3 $connection
+     * @return bool
+     */
+    protected function applyEncryptionKey( $connection )
+    {
+        $setting = '';
+        if ( class_exists( 'eZINI' ) )
+        {
+            $ini = eZINI::instance();
+            $setting = $ini->hasVariable( 'DatabaseSettings', 'SQLiteEncryptionKey' ) ? trim( (string)$ini->variable( 'DatabaseSettings', 'SQLiteEncryptionKey' ) ) : '';
+        }
+        if ( $setting === '' )
+            return true;
+        $key = self::resolveEncryptionKey( $setting );
+        if ( $key === '' )
+        {
+            $this->ErrorMessage = 'SQLiteEncryptionKey names no key (' . preg_replace( '/^(env|file|secret):.*$/', '$1:...', $setting ) . ' is empty or missing)';
+            return false;
+        }
+        @$connection->exec( self::keyPragma( $key ) );
+        $cipher = @$connection->querySingle( 'PRAGMA cipher_version' );
+        if ( !is_string( $cipher ) || $cipher === '' )
+        {
+            $this->ErrorMessage = 'SQLiteEncryptionKey is set, but PHP\'s sqlite3 is not SQLCipher (PRAGMA cipher_version answers nothing): the database is not opened';
+            return false;
+        }
+        if ( @$connection->querySingle( 'SELECT count(*) FROM sqlite_master' ) === false )
+        {
+            $this->ErrorMessage = 'SQLCipher could not open the database with the key of SQLiteEncryptionKey (a wrong key, or a file that is not encrypted)';
+            return false;
+        }
+        $this->CipherVersion = $cipher;
+        return true;
+    }
+
+    /** @var string SQLCipher's version when the database is encrypted, '' otherwise */
+    public $CipherVersion = '';
+
+    /**
+     * The node LiteFS names as the primary while this node holds a read-only replica of the database (the first line
+     * of the .primary file LiteFS keeps in its mount); '' on the primary, or for a file not in a LiteFS mount.
+     *
+     * @return string
+     */
+    public function liteFSPrimary()
+    {
+        $path = self::filePath( (string)$this->DB );
+        if ( $path === ':memory:' || $path === '' )
+            return '';
+        $file = dirname( $path ) . '/.primary';
+        clearstatcache( true, $file );
+        if ( !is_file( $file ) )
+            return '';
+        return trim( (string)strtok( (string)@file_get_contents( $file ), "\n" ) );
+    }
+
+    /**
+     * The lock file of the writer gate or queue: next to the database (<database>.writer-lock), or in
+     * [DatabaseSettings] SQLiteLockDirectory when set (a database in a LiteFS mount: the mount holds databases only).
+     *
+     * @param string $path the database file
+     * @param string $suffix writer-lock or writer-queue
+     * @return string
+     */
+    public static function lockFilePath( $path, $suffix )
+    {
+        $dir = '';
+        if ( class_exists( 'eZINI' ) )
+        {
+            $ini = eZINI::instance();
+            if ( $ini->hasVariable( 'DatabaseSettings', 'SQLiteLockDirectory' ) )
+                $dir = trim( (string)$ini->variable( 'DatabaseSettings', 'SQLiteLockDirectory' ) );
+        }
+        if ( $dir === '' )
+            return $path . '.' . $suffix;
+        if ( !is_dir( $dir ) )
+            @mkdir( $dir, 0775, true );
+        return rtrim( $dir, '/' ) . '/' . basename( $path ) . '-' . substr( md5( $path ), 0, 8 ) . '.' . $suffix;
+    }
+
     /*!
      \private
      Opens a new connection to a SQLite database and returns the connection
@@ -210,6 +363,15 @@ class eZSQLite3DB extends eZDBInterface
             {
                 $connection = new SQLite3( $fullPath );
                 $error = $connection->lastErrorCode();
+                // SQLCipher: the key before any other statement ([DatabaseSettings] SQLiteEncryptionKey)
+                if ( $error === 0 && $fullPath !== ':memory:' && !$this->applyEncryptionKey( $connection ) )
+                {
+                    $openError = $this->ErrorMessage;
+                    $connection->close();
+                    $connection = false;
+                    $error = 26;   // SQLITE_NOTADB
+                    break;
+                }
                 if ( $error !== 0 && $this->OutputSQL )
                 {
                     eZDebug::writeDebug( "SQLite3 error code: $error - " . $connection->lastErrorMsg(), __METHOD__ );
@@ -648,6 +810,13 @@ class eZSQLite3DB extends eZDBInterface
         if ( !$this->IsConnected || $this->InSQLTransaction || $this->TransactionCounter > 0 )
             return (bool)$this->query( $sql );
 
+        // A LiteFS replica is read-only: a write that may be left out is left out, not an error
+        if ( ( $primary = $this->liteFSPrimary() ) !== '' )
+        {
+            eZDebug::writeNotice( "Left out on a LiteFS replica of $primary: $sql", __METHOD__ );
+            return false;
+        }
+
         $this->DBConnection->busyTimeout( self::SKIPPABLE_WRITE_WAIT_MS );
         $result = @$this->DBConnection->exec( $this->rewriteJoinedUpdate( $sql ) );
         $code = $this->DBConnection->lastErrorCode();
@@ -1015,7 +1184,7 @@ class eZSQLite3DB extends eZDBInterface
         $path = self::filePath( $this->DB );
         if ( $path === ':memory:' || $path === '' )
             return false;
-        $lock = $path . '.writer-lock';
+        $lock = self::lockFilePath( $path, 'writer-lock' );
         $fh = @fopen( $lock, 'c' );
         if ( !$fh )
             $fh = @fopen( $lock, 'r' );
@@ -1039,7 +1208,7 @@ class eZSQLite3DB extends eZDBInterface
         $path = self::filePath( $this->DB );
         if ( $path === ':memory:' || $path === '' )
             return false;
-        $file = $path . '.writer-queue';
+        $file = self::lockFilePath( $path, 'writer-queue' );
         $fh = @fopen( $file, 'c' );
         if ( !$fh )
             $fh = @fopen( $file, 'r' );

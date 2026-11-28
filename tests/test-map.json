@@ -4562,6 +4562,7 @@
       "tests/tests/design/AdminJQueryOnDemandTest.php"
     ],
     "lib/ezdb/classes/ezsqlite3db.php": [
+      "tests/tests/lib/ezdb/eZSQLite3CipherAndLiteFSTest.php",
       "tests/tests/lib/ezdb/eZSQLite3TransactionWaitTest.php",
       "tests/tests/lib/ezdb/libsql/expLibSQLDBTest.php"
     ],

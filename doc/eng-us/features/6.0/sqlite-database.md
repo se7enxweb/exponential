@@ -185,6 +185,22 @@ the site at it. On a LiteFS cluster, take the backup from the primary (`litefs e
 7x offers hosted SQLite clusters of Exponential built this way (7x MasterRec): LiteFS across its servers, Velocity
 forwarding the writes, and a continuous Litestream copy to a backup server.
 
+## Encrypted database files: SQLCipher
+
+With PHP's `sqlite3` linked against SQLCipher instead of SQLite, the database file can be encrypted. Set where the key
+is, never the key itself:
+
+    [DatabaseSettings]
+    SQLiteEncryptionKey=env:EXP_SQLCIPHER_KEY
+
+`env:NAME` reads an environment variable of PHP (the PHP-FPM pool or Velocity's environment), `file:/path` the first
+line of a file only the site's user can read, `secret:NAME` the entry `Secrets[NAME]` of `secrets.ini` (the secret
+store's table cannot hold it: it lives in the database the key opens), and `x'<64 hex digits>'` is a raw 256-bit key.
+The driver sends the key as the first statement, checks that `PRAGMA cipher_version` answers (a plain SQLite does not,
+and the site then refuses to open the file rather than create an unencrypted one) and that the key opens the file.
+The command-line `sqlite3` cannot read the file; use SQLCipher's shell with the same key. The upgrade tools that open
+a dump file directly (captions, rollback, migration diff) read unencrypted dumps only.
+
 ## Related pages
 
 - Specifications: [SQLite3 database driver](../../specifications/6.0/sqlite3-database-driver.md), [database drivers and installers, 16 to 30 September 2026](../../specifications/6.0/database-drivers-2026-09.md), [SQLite and Oracle driver behaviour (October 2026)](../../specifications/6.0/database-drivers-sqlite-oracle.md), [platform SQLite installer](../../specifications/6.0/platform-sqlite-installer.md)

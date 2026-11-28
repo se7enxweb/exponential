@@ -184,6 +184,24 @@ exponential.db <Datei>` oder `sqlite3 <Datei> ".backup <Ziel>"`).
 7x bietet gehostete SQLite-Cluster von Exponential an, die so gebaut sind (7x MasterRec): LiteFS über seine Server,
 Velocity leitet die Schreibvorgänge weiter, und Litestream hält eine laufende Kopie auf einem Sicherungsserver.
 
+## Verschlüsselte Datenbankdateien: SQLCipher
+
+Ist PHPs `sqlite3` gegen SQLCipher statt SQLite gebaut, kann die Datenbankdatei verschlüsselt werden. Eingestellt wird,
+wo der Schlüssel liegt, nie der Schlüssel selbst:
+
+    [DatabaseSettings]
+    SQLiteEncryptionKey=env:EXP_SQLCIPHER_KEY
+
+`env:NAME` liest eine Umgebungsvariable von PHP (des PHP-FPM-Pools oder der Umgebung von Velocity), `file:/pfad` die
+erste Zeile einer Datei, die nur der Benutzer der Site lesen kann, `secret:NAME` den Eintrag `Secrets[NAME]` der
+`secrets.ini` (die Tabelle des Secret-Speichers kann ihn nicht halten: Sie liegt in der Datenbank, die der Schlüssel
+öffnet), und `x'<64 Hex-Ziffern>'` ist ein roher 256-Bit-Schlüssel. Der Treiber sendet den Schlüssel als erste
+Anweisung, prüft, dass `PRAGMA cipher_version` antwortet (ein gewöhnliches SQLite antwortet nicht, und die Site öffnet
+die Datei dann nicht, statt eine unverschlüsselte anzulegen), und dass der Schlüssel die Datei öffnet. Das
+Kommandozeilen-`sqlite3` kann die Datei nicht lesen; verwenden Sie die Shell von SQLCipher mit demselben Schlüssel. Die
+Upgrade-Werkzeuge, die eine Dump-Datei direkt öffnen (Sicherungspunkte, Rollback, Migrationsvergleich), lesen nur
+unverschlüsselte Dumps.
+
 ## Verwandte Seiten
 
 - Spezifikationen: [Datenbanktreiber SQLite3](../../spezifikationen/6.0/sqlite3-datenbanktreiber.md), [Datenbanktreiber und Installer, 16. bis 30. September 2026](../../spezifikationen/6.0/datenbanktreiber-2026-09.md), [Verhalten der Treiber für SQLite und Oracle (Oktober 2026)](../../spezifikationen/6.0/datenbanktreiber-sqlite-oracle.md), [SQLite-Installer der Plattform](../../spezifikationen/6.0/platform-sqlite-installer.md)
