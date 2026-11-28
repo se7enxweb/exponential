@@ -56383,6 +56383,26 @@ Der Vorgabecode wurde aus den grundlegenen Parametern erstellt, die Sie ausgewä
 <context>
     <name>design/standard/setup/init</name>
     <message>
+        <source>Experimental / not for a site</source>
+        <translation>Experimentell / nicht für eine Site</translation>
+    </message>
+    <message>
+        <source>Not tested against a server, or not usable for a site. Databases that hold data tables only are connected after the installation.</source>
+        <translation>Nicht gegen einen Server getestet oder nicht für eine Site nutzbar. Datenbanken, die nur Datentabellen aufnehmen, werden nach der Installation verbunden.</translation>
+    </message>
+    <message>
+        <source>Not usable for a site (driver untested)</source>
+        <translation>Nicht für eine Site nutzbar (Treiber ungetestet)</translation>
+    </message>
+    <message>
+        <source>Transactions</source>
+        <translation>Transaktionen</translation>
+    </message>
+    <message>
+        <source>No interactive transactions: every statement commits on its own, a ROLLBACK cannot undo</source>
+        <translation>Keine interaktiven Transaktionen: jede Anweisung wird für sich festgeschrieben, ein ROLLBACK macht nichts rückgängig</translation>
+    </message>
+    <message>
         <source>Driver tested live, whole site not yet verified</source>
         <translation>Treiber live getestet, ganze Site noch nicht geprüft</translation>
     </message>

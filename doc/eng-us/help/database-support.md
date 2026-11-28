@@ -467,9 +467,10 @@ MS Access, Spanner, ClickHouse, Cassandra and ScyllaDB, Couchbase and CouchDB ar
 installer entry.
 
 The setup wizard's page "Choose database system" groups the databases it offers by the levels of this page:
-Recommended (SQLite, PostgreSQL); Full site, tested in CI; Full site, compatible service (Turso, Cloudflare D1, Neon, Supabase,
-Aurora PostgreSQL, Xpand, Aurora MySQL: the same engine, the service not tested live); Data tables only /
-experimental. Each database has a panel with the public databases and services it covers, its cluster support and
+Recommended (SQLite, PostgreSQL); Full site, tested in CI (rqlite too: 8.43 on three nodes, without interactive
+transactions); Full site, compatible service (Turso, Neon, Supabase, Aurora PostgreSQL, Xpand, Aurora MySQL: the same
+engine, the service not tested live); Experimental / not for a site (Cloudflare D1: its API allows 1,200 requests per
+5 minutes, too few for a site; Db2 over ODBC). Each database has a panel with the public databases and services it covers, its cluster support and
 the versions tested. The page reads these facts from `settings/setup.ini` (`[DatabaseChoiceSettings]` and one
 `[DatabaseChoice_<type>]` per database); change them there and on this page together.
 

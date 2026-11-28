@@ -486,9 +486,10 @@ installieren nur der Kickstarter und `exp:install`. MS Access, Spanner, ClickHou
 und CouchDB sind keine Site-Datenbanken und haben keinen Eintrag in den Installern.
 
 Die Seite „Datenbanksystem wählen“ des Setup-Assistenten gruppiert die angebotenen Datenbanken nach den Stufen dieser
-Seite: Empfohlen (SQLite, PostgreSQL); Ganze Site, in der CI getestet; Ganze Site, kompatibler Dienst (Turso, Cloudflare D1, Neon,
-Supabase, Aurora PostgreSQL, Xpand, Aurora MySQL: dieselbe Engine, der Dienst nicht live getestet); Nur Datentabellen /
-experimentell. Jede Datenbank hat ein Feld mit den öffentlich bekannten Datenbanken und Diensten, die sie umfasst,
+Seite: Empfohlen (SQLite, PostgreSQL); Ganze Site, in der CI getestet (auch rqlite: 8.43 auf drei Knoten, ohne
+interaktive Transaktionen); Ganze Site, kompatibler Dienst (Turso, Neon, Supabase, Aurora PostgreSQL, Xpand, Aurora
+MySQL: dieselbe Engine, der Dienst nicht live getestet); Experimentell / nicht für eine Site (Cloudflare D1: seine API
+erlaubt 1.200 Anfragen in 5 Minuten, zu wenige für eine Site; Db2 über ODBC). Jede Datenbank hat ein Feld mit den öffentlich bekannten Datenbanken und Diensten, die sie umfasst,
 ihrer Cluster-Unterstützung und den getesteten Versionen. Die Seite liest diese Angaben aus `settings/setup.ini`
 (`[DatabaseChoiceSettings]` und ein `[DatabaseChoice_<type>]` je Datenbank); ändern Sie sie dort und auf dieser Seite
 gemeinsam.

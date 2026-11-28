@@ -208,8 +208,9 @@ class eZStepDatabaseChoice extends eZStepInstaller
     /**
      * The databases of the page grouped by how proven their support is (setup.ini [DatabaseChoiceSettings]
      * GroupList), each group in the order of DisplayOrder, every database with what [DatabaseChoice_<type>] says of
-     * it under 'choice' (group, level, extension, cluster, versions, tested, covers, same_engine). Every database of
-     * $databaseList is in exactly one group: one of no known group goes in the last; empty groups are left out.
+     * it under 'choice' (group, level, extension, cluster, versions, tested, covers, same_engine, transactions).
+     * Every database of $databaseList is in exactly one group: one of no known group goes in the last; empty groups
+     * are left out.
      * Display only: the list itself, its order and the preselected choice stay as display() makes them.
      *
      * @param array $databaseList entries of eZSetupDatabaseMap()
@@ -223,7 +224,8 @@ class eZStepDatabaseChoice extends eZStepInstaller
             $groupList = array( 'recommended', 'tested', 'compatible', 'experimental' );
         $order = $ini->hasVariable( 'DatabaseChoiceSettings', 'DisplayOrder' ) ? array_values( (array)$ini->variable( 'DatabaseChoiceSettings', 'DisplayOrder' ) ) : array();
         $keys = array( 'group' => 'Group', 'level' => 'Level', 'extension' => 'Extension', 'cluster' => 'Cluster',
-                       'versions' => 'Versions', 'tested' => 'Tested', 'covers' => 'Covers', 'same_engine' => 'SameEngine' );
+                       'versions' => 'Versions', 'tested' => 'Tested', 'covers' => 'Covers', 'same_engine' => 'SameEngine',
+                       'transactions' => 'Transactions' );
 
         $grouped = array_fill_keys( $groupList, array() );
         $lastGroup = $groupList[count( $groupList ) - 1];

@@ -3,17 +3,17 @@
 {def $group_titles = hash( 'recommended', "Recommended"|i18n("design/standard/setup/init"),
                            'tested', "Full site, tested in CI"|i18n("design/standard/setup/init"),
                            'compatible', "Full site, compatible service (same engine)"|i18n("design/standard/setup/init"),
-                           'experimental', "Data tables only / experimental"|i18n("design/standard/setup/init") )
+                           'experimental', "Experimental / not for a site"|i18n("design/standard/setup/init") )
      $group_notes = hash( 'recommended', "The default, and the recommended database server."|i18n("design/standard/setup/init"),
                           'tested', "A whole site installs and runs; tested in the project's CI or measured live."|i18n("design/standard/setup/init"),
                           'compatible', "A managed service of an engine tested above; the service itself is not tested live."|i18n("design/standard/setup/init"),
-                          'experimental', "Not tested against a server. Databases that hold data tables only are connected after the installation."|i18n("design/standard/setup/init") )
+                          'experimental', "Not tested against a server, or not usable for a site. Databases that hold data tables only are connected after the installation."|i18n("design/standard/setup/init") )
      $level_names = hash( 'default', "Default, no database server"|i18n("design/standard/setup/init"),
                           'recommended', "Recommended database server"|i18n("design/standard/setup/init"),
                           'ci', "Full site, tested"|i18n("design/standard/setup/init"),
                           'supported', "Full site, supported"|i18n("design/standard/setup/init"),
                           'service', "Same engine, service not tested live"|i18n("design/standard/setup/init"),
-                          'driver', "Driver tested live, whole site not yet verified"|i18n("design/standard/setup/init"),
+                          'notforsite', "Not usable for a site (driver untested)"|i18n("design/standard/setup/init"),
                           'experimental', "Experimental, not tested against a server"|i18n("design/standard/setup/init") )
      $cluster_names = hash( 'several', "DFS cluster, any number of web servers"|i18n("design/standard/setup/init"),
                             'one', "DFS cluster on one machine"|i18n("design/standard/setup/init"),
@@ -67,7 +67,8 @@
         <dl class="dbc-facts">
           {if $database.choice.covers}<dt>{"Covers"|i18n("design/standard/setup/init")}</dt><dd>{$database.choice.covers|wash}</dd>{/if}
           {if $database.choice.same_engine}<dt>{"Same engine, untested"|i18n("design/standard/setup/init")}</dt><dd>{$database.choice.same_engine|wash}</dd>{/if}
-          <dt>{"Site"|i18n("design/standard/setup/init")}</dt><dd>{if eq( $database.choice.level, 'experimental' )}{"Installs; not tested against a server"|i18n("design/standard/setup/init")}{elseif eq( $database.choice.level, 'driver' )}{$level_names.driver}{else}{"The whole site: content, administration, users"|i18n("design/standard/setup/init")}{/if}</dd>
+          <dt>{"Site"|i18n("design/standard/setup/init")}</dt><dd>{if eq( $database.choice.level, 'experimental' )}{"Installs; not tested against a server"|i18n("design/standard/setup/init")}{elseif eq( $database.choice.level, 'notforsite' )}{$level_names.notforsite}{else}{"The whole site: content, administration, users"|i18n("design/standard/setup/init")}{/if}</dd>
+          {if eq( $database.choice.transactions, 'none' )}<dt>{"Transactions"|i18n("design/standard/setup/init")}</dt><dd>{"No interactive transactions: every statement commits on its own, a ROLLBACK cannot undo"|i18n("design/standard/setup/init")}</dd>{/if}
           {if is_set( $cluster_names[$database.choice.cluster] )}<dt>{"Cluster"|i18n("design/standard/setup/init")}</dt><dd>{$cluster_names[$database.choice.cluster]}</dd>{/if}
           <dt>{"Search"|i18n("design/standard/setup/init")}</dt><dd>{"The built-in search engine"|i18n("design/standard/setup/init")}</dd>
           <dt>{"Data tables"|i18n("design/standard/setup/init")}</dt><dd>{"Yes, in the site's database"|i18n("design/standard/setup/init")}</dd>
