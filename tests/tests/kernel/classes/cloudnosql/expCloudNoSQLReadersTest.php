@@ -131,7 +131,7 @@ class expCloudNoSQLReadersTest extends PHPUnit\Framework\TestCase
                                                 'address' => array( 'mapValue' => array( 'fields' => array( 'city' => array( 'stringValue' => 'Bern' ) ) ) ),
                                                 'roles' => array( 'arrayValue' => array( 'values' => array( array( 'stringValue' => 'a' ) ) ) ) ) );
         $http = $this->http( function ( $method, $url, $headers, $body ) use ( $docs ) {
-            $this->assertNull( self::header( $headers, 'Authorization' ), 'no token for the emulator' );
+            $this->assertSame( 'Bearer owner', self::header( $headers, 'Authorization' ), 'the emulator\'s admin token without credentials' );
             if ( $method === 'POST' && substr( $url, -18 ) === ':listCollectionIds' )
                 return array( 200, array( 'collectionIds' => array( 'users', 'audit-log' ) ) );
             if ( preg_match( '#/documents/users\?pageSize=(\d+)(?:&pageToken=(\d+))?$#', $url, $m ) )

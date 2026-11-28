@@ -131,8 +131,10 @@ class expFirestoreReader extends expCloudNoSQLReader
         if ( $request !== null )
             $headers[] = 'Content-Type: application/json';
         $authorization = $this->auth->header();
-        if ( $authorization !== null )
-            $headers[] = $authorization;
+        // without credentials (the emulator): the emulator's admin token, as listing the collections is an admin
+        // operation there ("Metadata operations require admin authentication", measured with the emulator of
+        // google-cloud-cli)
+        $headers[] = $authorization !== null ? $authorization : 'Authorization: Bearer owner';
         list( $status, $page ) = $this->http->request( $method, $this->endpoint . $path, $headers,
                                                        $request !== null ? json_encode( (object)$request, JSON_UNESCAPED_SLASHES ) : null );
         if ( $status !== 200 || !is_array( $page ) )
