@@ -65,17 +65,18 @@ class ezpRestDbConfigTest extends PHPUnit\Framework\TestCase
     public static function implementationProvider()
     {
         return array(
-            array( 'ezmysqli', 'mysql', '?charset=utf8mb4' ), array( 'mysqli', 'mysql', '?charset=utf8mb4' ),
-            array( 'ezmysql', 'mysql', '?charset=utf8mb4' ), array( 'mysql', 'mysql', '?charset=utf8mb4' ),
-            array( 'ezpostgresql', 'pgsql', '' ), array( 'postgresql', 'pgsql', '' ), array( 'pgsql', 'pgsql', '' ),
-            array( 'ezoracle', 'oracle', '' ), array( 'oracle', 'oracle', '' ),
+            array( 'ezmysqli', 'mysql', true ), array( 'mysqli', 'mysql', true ),
+            array( 'ezmysql', 'mysql', true ), array( 'mysql', 'mysql', true ),
+            array( 'ezpostgresql', 'pgsql', false ), array( 'postgresql', 'pgsql', false ), array( 'pgsql', 'pgsql', false ),
+            array( 'ezoracle', 'oracle', false ), array( 'oracle', 'oracle', false ),
         );
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('implementationProvider')]
-    public function testImplementationGivesTheDsnType( $implementation, $type, $options )
+    public function testImplementationGivesTheDsnType( $implementation, $type, $withCharset )
     {
         $this->database( $implementation, 'db.k1.example.invalid', '', 'k1user', 'k1pass', 'k1db' );
+        $options = $withCharset ? '?charset=' . ezpRestDbConfig::mysqlCharset() : '';
         $this->assertSame( "$type://k1user:k1pass@db.k1.example.invalid/k1db$options", ezpRestDbConfigTestDouble::dsn() );
     }
 
@@ -83,8 +84,7 @@ class ezpRestDbConfigTest extends PHPUnit\Framework\TestCase
     {
         $this->database( 'ezmysqli', 'db.k1.example.invalid', '3307', 'k1user', 'k1pass', 'k1db' );
         $parsed = ezcDbFactory::parseDSN( ezpRestDbConfigTestDouble::dsn() );
-        $this->assertSame( eZMySQLCharset::mapTo( 'utf-8' ), $parsed['charset'] );
-        $this->assertSame( 'utf8mb4', $parsed['charset'] );
+        $this->assertSame( ezpRestDbConfig::mysqlCharset(), $parsed['charset'] );
         $this->assertSame( 'k1db', $parsed['database'] );
         $this->assertSame( 'k1user', $parsed['username'] );
         $this->assertSame( 'k1pass', (string)$parsed['password'] );
@@ -151,7 +151,35 @@ class ezpRestDbConfigTest extends PHPUnit\Framework\TestCase
         $this->assertSame( $password, (string)$parsed['password'] );
         $this->assertSame( 'db.k1.example.invalid', $parsed['hostspec'] );
         $this->assertSame( 'k1db', $parsed['database'] );
-        $this->assertSame( eZMySQLCharset::mapTo( 'utf-8' ), $parsed['charset'] );
+        $this->assertSame( ezpRestDbConfig::mysqlCharset(), $parsed['charset'] );
+    }
+
+    public static function siteCharsetProvider()
+    {
+        return array(
+            'utf-8' => array( 'utf-8', 'utf8' ),
+            'UTF-8' => array( 'UTF-8', 'utf8' ),
+            'utf8mb4' => array( 'utf8mb4', 'utf8mb4' ),
+            'iso-8859-1' => array( 'iso-8859-1', 'latin1' ),
+        );
+    }
+
+    /**
+     * The DSN speaks the charset of the site's own connection (eZMySQLiDB maps the same setting the same way), so
+     * OAuth rows read through REST and through the site agree.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('siteCharsetProvider')]
+    public function testMysqlDsnFollowsTheSiteCharsetSetting( $setting, $expected )
+    {
+        $this->database( 'ezmysqli', 'db.k1.example.invalid', '', 'k1user', 'k1pass', 'k1db' );
+        $ini = eZINI::instance();
+        if ( !array_key_exists( 'Charset', $this->saved ) )
+            $this->saved['Charset'] = $ini->hasVariable( 'DatabaseSettings', 'Charset' ) ? array( $ini->variable( 'DatabaseSettings', 'Charset' ) ) : null;
+        $ini->setVariable( 'DatabaseSettings', 'Charset', $setting );
+        $this->assertSame( $expected, ezpRestDbConfig::mysqlCharset() );
+        $this->assertSame( eZMySQLCharset::mapTo( eZCharsetInfo::realCharsetCode( $setting ) ), $expected );
+        $parsed = ezcDbFactory::parseDSN( ezpRestDbConfigTestDouble::dsn() );
+        $this->assertSame( $expected, $parsed['charset'] );
     }
 
     public function testDefinitionDirectoriesDoNotDependOnTheWorkingDirectory()

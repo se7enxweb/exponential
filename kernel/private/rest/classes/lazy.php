@@ -67,12 +67,27 @@ class ezpRestDbConfig implements ezcBaseConfigurationInitializer
         $dsn = "{$dbType}://" . rawurlencode( (string)$dbUser ) . ":" . rawurlencode( (string)$dbPass ) . "@{$dsnHost}/{$dbName}";
         if ( $dbType === 'mysql' )
         {
-            // The site's own connections speak this charset; without the option
+            // The charset the site's own connections speak; without the option
             // the connection takes the server's default instead.
-            $dsn .= '?charset=' . rawurlencode( eZMySQLCharset::mapTo( 'utf-8' ) );
+            $dsn .= '?charset=' . rawurlencode( self::mysqlCharset() );
         }
 
         return $dsn;
+    }
+
+    /**
+     * The MySQL name of the charset the site's own database connections use: site.ini [DatabaseSettings] Charset,
+     * else the internal charset (as eZDB::instance() chooses it), resolved and mapped as eZMySQLiDB does. A site
+     * set to utf-8 gets utf8, one set to utf8mb4 gets utf8mb4.
+     *
+     * @return string
+     */
+    public static function mysqlCharset()
+    {
+        $charset = (string)eZINI::instance()->variable( 'DatabaseSettings', 'Charset' );
+        if ( trim( $charset ) === '' )
+            $charset = eZTextCodec::internalCharset();
+        return eZMySQLCharset::mapTo( eZCharsetInfo::realCharsetCode( $charset ) );
     }
 
     /**
