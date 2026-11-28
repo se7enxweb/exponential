@@ -6,9 +6,12 @@ for MongoDB** (request units and vCore). From Exponential 6.0.15 the kernel has 
 the MongoDB adapter `expMongoDB` with a profile of what its database does differently (`expMongoWireProfile`), so the
 kernel treats the database as MongoDB.
 
-**Status.** The drivers and profiles are written from each vendor's documentation and are being tested: FerretDB 2 and
-the Azure Cosmos DB emulator run in CI, Amazon DocumentDB has no emulator and is not tested. The level each database is
-expected to reach is in the table below; it is updated as the tests run.
+**Status.** FerretDB 2 runs a whole site (measured on FerretDB 2.7.0 over PostgreSQL 17 with the DocumentDB
+extension, in the GitHub workflow "MongoDB wire databases", beside MongoDB 5.0 as the reference). Amazon DocumentDB
+and Azure Cosmos DB for MongoDB (request units and vCore) have their drivers and profiles, written from the vendors'
+documentation and support tables, and are not measured: DocumentDB has no emulator, and the Linux emulator of Cosmos DB
+with the MongoDB API stops at start ("The evaluation period has expired", 28 November 2026) while its successor
+(`vnext-preview`) has the API for NoSQL only.
 
 ## Contents
 
@@ -20,13 +23,13 @@ expected to reach is in the table below; it is updated as the tests run.
 
 ## The databases
 
-| Database | DatabaseImplementation | Port | Expected level | Tested |
+| Database | DatabaseImplementation | Port | Level | Tested |
 |---|---|---|---|---|
-| MongoDB 4.0 and later | `mongodb` (`expMongoDB`) | 27017 | full site | yes |
-| FerretDB 2 (PostgreSQL with the DocumentDB extension) | `ferretdb` (`expFerretDB`) | 27017 | full site | in progress |
-| Amazon DocumentDB 5.0 | `documentdb` (`expDocumentDB`) | 27017, TLS | data tables | no (no emulator) |
-| Azure Cosmos DB for MongoDB, request units (4.2) | `cosmosdb` (`expCosmosMongoDB`) | 10255, TLS | data tables | in progress (emulator) |
-| Azure Cosmos DB for MongoDB vCore | `cosmosdbvcore` (`expCosmosVCoreDB`) | 10260, TLS | full site | no |
+| MongoDB 4.0 and later | `mongodb` (`expMongoDB`) | 27017 | full site | yes; 5.0.33 in the workflow, with the bitwise operators written as arithmetic |
+| FerretDB 2 (PostgreSQL with the DocumentDB extension) | `ferretdb` (`expFerretDB`) | 27017 | full site (measured) | FerretDB 2.7.0: the probe of the 18 operators the adapter uses, all answered; `install.php --db=ferretdb` with the site package, front page and admin login 200 |
+| Amazon DocumentDB 5.0 | `documentdb` (`expDocumentDB`) | 27017, TLS | data tables expected | no: no emulator |
+| Azure Cosmos DB for MongoDB, request units (4.2) | `cosmosdb` (`expCosmosMongoDB`) | 10255, TLS | data tables expected | no: the emulator's evaluation period has expired |
+| Azure Cosmos DB for MongoDB vCore | `cosmosdbvcore` (`expCosmosVCoreDB`) | 10260, TLS | full site expected | no: no emulator; its engine is DocumentDB, the one FerretDB 2 runs on, so FerretDB's result is the closest measure |
 
 FerretDB 1 (over plain PostgreSQL or SQLite) has no `$lookup` and cannot hold a site.
 
@@ -77,3 +80,6 @@ The setup wizard lists the databases right after MongoDB when PHP has the `mongo
 - `php vendor/bin/phpunit --testsuite mongowire`: the profiles, the arithmetic of the bitwise operators against PHP's
   own, the connection URI and the sort indexes, without a server.
 - `mongowire-live`: against a server of `EXP_MONGOWIRE_URI` with `EXP_MONGOWIRE_PROFILE`.
+- The GitHub workflow "MongoDB wire databases" (`.github/workflows/mongowire.yml`) runs both suites against FerretDB 2
+  and MongoDB 5.0 in containers, then installs the site package with `install.php` and renders the front page and the
+  admin login. The errors the install logs are the same on both, so none comes from FerretDB.
