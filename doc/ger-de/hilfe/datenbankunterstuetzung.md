@@ -96,6 +96,13 @@ einer Liste von Fakten, am 28. November 2026 gegen den Code des Hauptzweigs gepr
 | [SingleStore](../funktionen/6.0/mysql-wire-datenbanken.md) | ja | ja (gemessen auf 10.10) | ja (gemessen) | ja | ja, mit mysqli | `singlestore` | nein: xne lehnt ab (noch keine geprüfte Sicherung) |
 | [MariaDB Xpand](../funktionen/6.0/mysql-wire-datenbanken.md) | ja, ungetestet | ungetestet (ein Profil) | ungetestet | ungetestet | ja, mit mysqli | `xpand` | nein: xne lehnt ab (noch keine geprüfte Sicherung) |
 | [Amazon Aurora MySQL](../funktionen/6.0/mysql-wire-datenbanken.md) | ja, ungetestet | ungetestet (ein Profil) | ungetestet | ungetestet | ja, mit mysqli | `aurora` | nein: xne lehnt ab (noch keine geprüfte Sicherung) |
+| [Percona Server](../funktionen/6.0/mysql-wire-datenbanken.md) | ja | ja (gemessen auf 8.4: Kerneltests, Installation einer Website) | wie MySQL, ungetestet | wie MySQL, ungetestet | ja, mit mysqli | `percona` | nein: xne lehnt ab (noch keine geprüfte Sicherung) |
+| [Percona XtraDB Cluster](../funktionen/6.0/mysql-wire-datenbanken.md) | ja | ja (gemessen auf 8.4, ein Knoten; unsichtbare Primärschlüssel für Tabellen von Paketen) | wie MySQL, ungetestet | Schreiben an einen Knoten (Galera), ungetestet | ja, mit mysqli | `pxc` | nein: xne lehnt ab (noch keine geprüfte Sicherung) |
+| [Dolt](../funktionen/6.0/mysql-wire-datenbanken.md) | ja | ja (gemessen, Server 8.0.31) | wie MySQL, ungetestet | ungetestet | ja, mit mysqli | `dolt` | nein: xne lehnt ab (noch keine geprüfte Sicherung) |
+| [OceanBase (MySQL-Modus)](../funktionen/6.0/mysql-wire-datenbanken.md) | ja | ja (gemessen auf CE 4.4; ein Benutzer eines Mandanten) | wie MySQL, ungetestet | ungetestet | ja, mit mysqli | `oceanbase` | nein: xne lehnt ab (noch keine geprüfte Sicherung) |
+| [StarRocks](../funktionen/6.0/mysql-wire-datenbanken.md) | ja (gemessen auf 4.1) | nein: keine Transaktionen über mehrere Anweisungen, keine Fremdschlüssel | nein | nein | nein | nein | entfällt |
+| [Apache Doris](../funktionen/6.0/mysql-wire-datenbanken.md) | ja (gemessen auf 2.1) | nein: keine Transaktionen über mehrere Anweisungen, keine Fremdschlüssel | nein | nein | nein | nein | entfällt |
+| [Manticore Search](../funktionen/6.0/mysql-wire-datenbanken.md) | ja (gemessen auf 32.1; auch ein Such-Backend) | nein: keine Datenbanken, keine Transaktionen | nein | nein | nein | nein | entfällt |
 | **PostgreSQL-Protokoll** |  |  |  |  |  |  |  |
 | [CockroachDB](../funktionen/6.0/postgresql-wire-datenbanken.md) | ja | ja (gemessen auf 25.2) | ja (gemessen) | ja | ja, mit pgsql | `cockroachdb` | nein: xne lehnt ab (noch keine geprüfte Sicherung) |
 | [YugabyteDB](../funktionen/6.0/postgresql-wire-datenbanken.md) | ja | ja (gemessen auf 2.25) | ja (gemessen; ohne Lock-Timeout) | ja | ja, mit pgsql | `yugabytedb` | nein: xne lehnt ab (noch keine geprüfte Sicherung) |
@@ -103,6 +110,17 @@ einer Liste von Fakten, am 28. November 2026 gegen den Code des Hauptzweigs gepr
 | [Supabase](../funktionen/6.0/postgresql-wire-datenbanken.md) | ja, ungetestet | ungetestet (ein PostgreSQL-Profil) | ungetestet | ungetestet | ja, mit pgsql | `supabase` | nein: xne lehnt ab (noch keine geprüfte Sicherung) |
 | [Amazon Aurora PostgreSQL](../funktionen/6.0/postgresql-wire-datenbanken.md) | ja | ungetestet (ein PostgreSQL-Profil) | ungetestet | ungetestet | ja, mit pgsql | `aurorapostgresql` | nein: xne lehnt ab (noch keine geprüfte Sicherung) |
 | [Google Cloud Spanner (PostgreSQL dialect)](../funktionen/6.0/postgresql-wire-datenbanken.md) | ja | nein | nein | nein | nein | nein | entfällt |
+| [AlloyDB Omni](../funktionen/6.0/postgresql-wire-datenbanken.md) | ja | ja (gemessen, PostgreSQL 16.14: Kerneltests, Installation einer Website) | wie PostgreSQL, ungetestet | wie PostgreSQL, ungetestet | ja, mit pgsql | `alloydb` | nein: xne lehnt ab (noch keine geprüfte Sicherung) |
+| [TimescaleDB](../funktionen/6.0/postgresql-wire-datenbanken.md) | ja (Hypertables für Datentabellen) | ja (gemessen auf 2.32 / PostgreSQL 17) | wie PostgreSQL, ungetestet | wie PostgreSQL, ungetestet | ja, mit pgsql | `timescaledb` | nein: xne lehnt ab (noch keine geprüfte Sicherung) |
+| [Citus / Azure Cosmos DB for PostgreSQL](../funktionen/6.0/postgresql-wire-datenbanken.md) | ja | ja (gemessen auf Citus 14.2, der Koordinator; der Azure-Dienst ungetestet) | wie PostgreSQL, ungetestet | ungetestet | ja, mit pgsql | `citus` | nein: xne lehnt ab (noch keine geprüfte Sicherung) |
+| [QuestDB](../funktionen/6.0/postgresql-wire-datenbanken.md) | ja (gemessen) | nein: keine Schlüssel, kein `DELETE` | nein | nein | nein | nein | entfällt |
+| [Materialize](../funktionen/6.0/postgresql-wire-datenbanken.md) | ja (gemessen auf 26.52) | nein: keine Schlüssel, keine Lese-Schreib-Transaktionen | nein | nein | nein | nein | entfällt |
+| [RisingWave](../funktionen/6.0/postgresql-wire-datenbanken.md) | ja (gemessen auf 3.1) | nein: keine Sequenzen, keine Lese-Schreib-Transaktionen | nein | nein | nein | nein | entfällt |
+| [CrateDB](../funktionen/6.0/postgresql-wire-datenbanken.md) | ja (gemessen auf 6.5) | nein: keine Sequenzen, keine Transaktionen | nein | nein | nein | nein | entfällt |
+| **SQLite-Familie** |  |  |  |  |  |  |  |
+| [SQLCipher](../funktionen/6.0/sqlite-datenbank.md) | ja | ja (gemessen, SQLCipher 4.6: eine verschlüsselte SQLite-Datei, `SQLiteEncryptionKey`) | wie SQLite | wie SQLite | ja, als SQLite mit dem Schlüssel | `sqlite` | wie SQLite, mit Schlüssel ungetestet |
+| [rqlite](../funktionen/6.0/libsql-datenbanktreiber.md) | ja | ja (gemessen auf 8.43, drei Knoten; keine interaktiven Transaktionen) | ungetestet | ja: jeder Knoten nimmt Schreibzugriffe an und leitet sie an den Leader weiter (mit drei Knoten gemessen) | ja, mit curl | `rqlite` | nein: xne lehnt ab (noch keine geprüfte Sicherung) |
+| [Cloudflare D1](../funktionen/6.0/libsql-datenbanktreiber.md) | höchstens eine kleine Datentabelle, ungetestet | nein: eine HTTPS-Anfrage je Anweisung gegen die API-Grenzen von Cloudflare | nein | nein | ja, mit curl | `d1` | entfällt |
 | **Weitere Website-Datenbanken** |  |  |  |  |  |  |  |
 | [libSQL server (sqld)](../funktionen/6.0/libsql-datenbanktreiber.md) | ja | ja (gemessen auf sqld 0.24) | nein | ja: die Webserver teilen die Datenbank; die DFS-Metadaten kommen in eine andere Datenbank | ja, mit curl | `libsql` | nein: xne lehnt ab (noch keine geprüfte Sicherung) |
 | [Turso](../funktionen/6.0/libsql-datenbanktreiber.md) | ja, ungetestet | ungetestet (der libSQL-Treiber über HTTPS) | nein | wie libSQL, ungetestet | ja, mit curl | `turso` | nein: xne lehnt ab (noch keine geprüfte Sicherung) |
@@ -114,6 +132,13 @@ einer Liste von Fakten, am 28. November 2026 gegen den Code des Hauptzweigs gepr
 | **ODBC** |  |  |  |  |  |  |  |
 | [ODBC: SQL Server, PostgreSQL, MariaDB / MySQL, Db2](../funktionen/6.0/odbc-datenbanktreiber.md) | ja | ja (Websites installiert auf SQL Server, MariaDB und PostgreSQL) | SQL Server und PostgreSQL über PDO_ODBC; MariaDB / MySQL über mysqli | wie der Dialekt | ja, mit pdo_odbc oder odbc | `odbc` mit `--db-dialect` | PostgreSQL und MariaDB / MySQL wie diese Engine (Unit-Tests); SQL Server und Db2 abgelehnt |
 | [Jede andere Datenbank mit ODBC-Treiber](../funktionen/6.0/odbc-datenbanktreiber.md) | ja | nein | nein | nein | nein | nein | entfällt |
+| [Exasol](../funktionen/6.0/odbc-plattformen.md) | ja (gemessen auf 2026.1 mit Exasol ODBC 25.2) und exp:odbc:import | nein: ein Warehouse | nein | nein | nein | nein | entfällt |
+| [Databricks](../funktionen/6.0/odbc-plattformen.md) | ja, der Dialekt gemessen auf einem Spark-3.5-Thrift-Server (Simba Spark ODBC 2.9, PHPs odbc-Erweiterung); ein SQL Warehouse ungetestet | nein: ein Warehouse | nein | nein | nein | nein | entfällt |
+| [Snowflake, BigQuery, Teradata, OpenEdge, FileMaker, Ingres](../funktionen/6.0/odbc-plattformen.md) | ja, ungetestet (je ein Dialekt; Konten oder Lizenzen nötig) | nein | nein | nein | nein | nein | entfällt |
+| **MongoDB-Protokoll** |  |  |  |  |  |  |  |
+| [FerretDB](../funktionen/6.0/mongodb-wire-datenbanken.md) | ja | ja (gemessen auf FerretDB 2.7 über PostgreSQL mit DocumentDB) | wie MongoDB, ungetestet | wie MongoDB, ungetestet | ja, mit mongodb | `ferretdb` | nein: xne lehnt ab (noch keine geprüfte Sicherung) |
+| [Amazon DocumentDB](../funktionen/6.0/mongodb-wire-datenbanken.md) | ja, ungetestet | ungetestet: kein Emulator; Datentabellen erwartet | ungetestet | ungetestet | ja, mit mongodb | `documentdb` | nein: xne lehnt ab (noch keine geprüfte Sicherung) |
+| [Azure Cosmos DB for MongoDB](../funktionen/6.0/mongodb-wire-datenbanken.md) | ja, ungetestet | ungetestet: der Emulator startet nicht mehr; Request Units: Datentabellen erwartet, vCore: eine Website erwartet | ungetestet | ungetestet | ja, mit mongodb | `cosmosdb`, `cosmosdbvcore` | nein: xne lehnt ab (noch keine geprüfte Sicherung) |
 | **Datentabellen und Import** |  |  |  |  |  |  |  |
 | [ClickHouse](../funktionen/6.0/spaltenorientierte-datenbanken.md) | ja | nein: keine erzwungenen Schlüssel, keine Transaktionen | nein | nein | nein | nein | entfällt |
 | [Apache Cassandra](../funktionen/6.0/cassandra-scylladb-treiber.md) | ja (und exp:cassandra:import) | nein: keine Joins | nein | nein | nein | nein | entfällt |
@@ -121,6 +146,10 @@ einer Liste von Fakten, am 28. November 2026 gegen den Code des Hauptzweigs gepr
 | [Couchbase](../funktionen/6.0/couchbase-treiber.md) | ja (und exp:couchbase:import) | nein (gemessen: zu langsam) | nein | nein | nein | nein | entfällt |
 | [Apache CouchDB](../funktionen/6.0/couchdb-treiber.md) | ja (und exp:couchdb:import) | nein (gemessen: kein SQL) | nein | nein | nein | nein | entfällt |
 | [Microsoft Access](../funktionen/6.0/ms-access-unterstuetzung.md) | unter Windows; exp:access:import überall | nein (gemessen) | nein | nein | nein | nein | entfällt |
+| [Neo4j, ArangoDB, SurrealDB](../funktionen/6.0/graph-datenbanken.md) | ja (gemessen auf Neo4j 5.26, ArangoDB 3.12, SurrealDB 4.0) und exp:neo4j:import ... | nein | nein | nein | nein | nein | entfällt |
+| [Amazon Neptune](../funktionen/6.0/graph-datenbanken.md) | ja, ungetestet (openCypher; nur bei AWS) und exp:neptune:import | nein | nein | nein | nein | nein | entfällt |
+| [Amazon DynamoDB, Google Firestore und Datastore, Azure Cosmos DB (NoSQL)](../funktionen/6.0/cloud-nosql-import.md) | nur Import (gemessen gegen ihre Emulatoren; die Dienste ungetestet) | nein | nein | nein | nein | nein | entfällt |
+| [Redis, Valkey, RethinkDB, RavenDB, Riak KV](../funktionen/6.0/schluessel-wert-importe.md) | nur Import (gemessen auf Redis 7.4, Valkey 8.1, RethinkDB 2.4, RavenDB 6.2; Riak hier ungetestet) | nein | nein | nein | nein | nein | entfällt |
 <!-- exp-db-levels:end -->
 
 Jeder Name führt zur Seite seines Treibers, mit Voraussetzungen, PHP-Erweiterung, Einstellungen, einem
@@ -962,19 +991,14 @@ sind Schätzungen (S: Tage, M: ein bis zwei Wochen, L: mehr), und nichts auf die
 <!-- exp-db-planned:start -->
 | Datenbanken | Art der Arbeit | Realistische Stufe | Weg | Umfang |
 |---|---|---|---|---|
-| AlloyDB, TimescaleDB, Citus und Azure Cosmos DB for PostgreSQL | auf einem vorhandenen Treiber prüfen | ganze Website erwartet | der PostgreSQL-Treiber, wie er ist: die Kernel-Suite und eine ganze Website-Installation gegen jede | S |
-| QuestDB, Materialize, RisingWave und CrateDB | auf einem vorhandenen Treiber prüfen | Datentabellen erwartet | das PostgreSQL-Protokoll; Analyse- und Streaming-Engines ohne die Transaktionen, die eine Website braucht | S |
-| Percona Server und Percona XtraDB Cluster | auf einem vorhandenen Treiber prüfen | ganze Website erwartet | ein direkter MySQL-Ersatz auf dem mysqli-Treiber; Installation und DFS-Backend prüfen | S |
-| Dolt und OceanBase (MySQL mode) | auf einem vorhandenen Treiber prüfen | ganze Website, zu prüfen | das MySQL-Protokoll; Dolt bringt einen Branch je Staging-Website | S |
-| StarRocks, Apache Doris und Manticore Search | auf einem vorhandenen Treiber prüfen | Datentabellen erwartet | das MySQL-Protokoll; Analyse- und Such-Engines (Manticore auch als Such-Backend) | S |
-| SQLCipher | auf einem vorhandenen Treiber prüfen | ganze Website erwartet | ein verschlüsseltes SQLite über eine gegen SQLCipher gebaute PHP-Erweiterung | S |
-| rqlite und Cloudflare D1 | auf einem vorhandenen Treiber prüfen | ganze Website, zu prüfen | SQLite über HTTP: ein kleiner Transport wie beim libSQL- und Turso-Treiber | M |
-| [Amazon DocumentDB, Azure Cosmos DB for MongoDB und FerretDB](../funktionen/6.0/mongodb-wire-datenbanken.md) | Treiber und Profile geschrieben, Tests laufen | FerretDB und Cosmos DB vCore: ganze Website erwartet; DocumentDB und Cosmos DB (Request Units): Datentabellen erwartet | der MongoDB-Adapter mit einem Profil je Datenbank (bitweise Operatoren als Arithmetik, retryWrites=false, TLS, Sortier-Indizes) | S bis M |
-| Snowflake, Google BigQuery, Databricks, Teradata, Progress OpenEdge, FileMaker Server, Exasol und Ingres | auf einem vorhandenen Treiber prüfen | Datentabellen und Import | der allgemeine ODBC-Treiber mit dem ODBC-Treiber des Herstellers; je ein Smoke-Test | je S |
-| Amazon DynamoDB, Google Firestore und Datastore, Azure Cosmos DB (NoSQL API) | neue Treiberarbeit | Datentabellen und Import | ihre HTTP-APIs, wie die Importer für Couchbase und CouchDB; eine Website bräuchte einen Dokument-Adapter wie den von MongoDB (L) | je M |
-| Neo4j, ArangoDB, Amazon Neptune und SurrealDB | neue Treiberarbeit | Datentabellen und Import | HTTP oder Bolt; SurrealDBs SQL-ähnliche Sprache könnte weiter reichen | je M |
-| Redis und Valkey als Hauptspeicher, Riak, RethinkDB und RavenDB | neue Treiberarbeit | Import und Cache | Importquellen und Cache-Rollen; keine Website-Datenbanken | S bis M |
-| InterBase, Sybase vor SAP, Apache Derby, H2 und HSQLDB | neue Treiberarbeit | Datentabellen, InterBase vielleicht eine Website | InterBase über den Firebird-Treiber mit einem Profil; Sybase über den SAP-ASE-Treiber; Derby, H2 und HSQLDB über ODBC- oder JDBC-Brücken | S bis M |
+| Amazon DocumentDB, Azure Cosmos DB for MongoDB (Request Units und vCore) | gegen die Dienste prüfen | DocumentDB und Cosmos DB (Request Units): Datentabellen erwartet; vCore: ganze Website erwartet | Treiber und Profile auf main; braucht ein AWS- und ein Azure-Konto (kein Emulator: der Cosmos-DB-Emulator mit der MongoDB-API startet nicht mehr) | S |
+| Snowflake, Google BigQuery, ein Databricks SQL Warehouse, Teradata, Progress OpenEdge, FileMaker Server und Ingres | gegen die Dienste prüfen | Datentabellen und Import | Dialekte des allgemeinen ODBC-Treibers auf main; braucht Konten oder Lizenzen; Exasol und der Databricks-Dialekt sind gemessen | je S |
+| Cloudflare D1 | gegen den Dienst prüfen | höchstens eine kleine Datentabelle | der Treiber ist auf main; eine HTTPS-Anfrage je Anweisung gegen die API-Grenzen von Cloudflare schließt eine Website aus | S |
+| Amazon Neptune, Riak KV und die Dienste hinter den Emulatoren (DynamoDB, Firestore, Datastore, Cosmos DB for NoSQL) | gegen die Dienste prüfen | Import (Neptune: Datentabellen und Import) | Leser und Treiber sind auf main und gegen Neo4j und die Emulatoren gemessen; Riaks Image startet unter podman nicht | S |
+| Eine Website-Datenbank auf einer Cloud-Dokumentdatenbank (DynamoDB, Firestore, Cosmos DB for NoSQL) | neue Treiberarbeit | ganze Website | ein Dokument-Adapter wie der für MongoDB | L |
+| SurrealDB als Website-Datenbank | neue Treiberarbeit | ganze Website, zu prüfen | SurrealQL ist nah genug an SQL für einen Website-Treiber neben dem für Datentabellen | M bis L |
+| Redis und Valkey als Hauptspeicher | nicht geplant | nur Cache und Import | Valkey bleibt ein Cache (sevenx_valkey_cache); keine Tabellen, keine Joins | entfällt |
+| InterBase, Sybase vor SAP, Apache Derby, H2 und HSQLDB | Profile entworfen, noch nicht auf main | Datentabellen und Import, InterBase vielleicht eine Website | InterBase über den Firebird-Treiber mit einem Profil, Sybase über den SAP-ASE-Treiber (kein Server zum Testen); Derby, H2 und HSQLDB über ODBC, wo die ersten Läufe Arbeit zeigten: H2s PostgreSQL-Server lehnt psqlODBCs `SET extra_float_digits` ab, HyperSQLs scheitert an einem verdoppelten Anführungszeichen, Derby braucht IBMs installierten CLI-Treiber | S bis M |
 <!-- exp-db-planned:end -->
 
 ## Odoo

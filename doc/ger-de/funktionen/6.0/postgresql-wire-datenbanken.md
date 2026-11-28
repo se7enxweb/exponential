@@ -14,6 +14,13 @@ alle, die am Treiber mitarbeiten. Exponential 6.0.15 hat für sie alle einen Tre
 | Neon | `neon` | `expNeonDB` | vollständige Site-Datenbank (PostgreSQL) | **nein**: Verbindungsprofil, Unit-Tests und diese Seite |
 | Supabase | `supabase` | `expSupabaseDB` | vollständige Site-Datenbank (PostgreSQL) | **nein**: Verbindungsprofil, Unit-Tests und diese Seite |
 | Amazon Aurora PostgreSQL | `aurorapostgresql` (`aurora-postgresql`; `aurora` ist Aurora MySQL) | `expAuroraPostgreSQLDB` | vollständige Site-Datenbank (PostgreSQL) | **nein**: Verbindungsprofil, Unit-Tests und diese Seite |
+| AlloyDB Omni (und AlloyDB for PostgreSQL) | `alloydb` (`alloydbomni`, `alloy`) | `expAlloyDB` | vollständige Site-Datenbank | ja: AlloyDB Omni, PostgreSQL 16.14 |
+| TimescaleDB | `timescaledb` (`timescale`, `tigerdata`) | `expTimescaleDB` | vollständige Site-Datenbank | ja: TimescaleDB 2.32.1 auf PostgreSQL 17.12 |
+| Citus (und Azure Cosmos DB for PostgreSQL) | `citus` (`citusdata`, `cosmosdbpostgresql`) | `expCitusDB` | vollständige Site-Datenbank (ein einzelner Koordinator) | ja: Citus 14.2 auf PostgreSQL 18.4 |
+| QuestDB | `questdb` | `expQuestDB` | Datentabellen-Verbindung und Import | ja: QuestDB in einem Container |
+| Materialize | `materialize` (`materialized`) | `expMaterializeDB` | Datentabellen-Verbindung und Import | ja: Materialize 26.52 |
+| RisingWave | `risingwave` | `expRisingWaveDB` | Datentabellen-Verbindung und Import | ja: RisingWave 3.1.2 |
+| CrateDB | `cratedb` (`crate`) | `expCrateDB` | Datentabellen-Verbindung und Import | ja: CrateDB 6.5.1 |
 
 "Vollständige Site-Datenbank" heißt dasselbe wie bei PostgreSQL selbst: Der Installer legt darin das Kernel-Schema und
 die Daten eines Site-Pakets an, und die Site läuft daraus. Neon, Supabase und Aurora sind PostgreSQL-Server; eine Site
@@ -32,10 +39,12 @@ Konto angelegt.
 7. [Neon](#neon)
 8. [Supabase](#supabase)
 9. [Amazon Aurora PostgreSQL](#amazon-aurora-postgresql)
-10. [Eine Site installieren](#eine-site-installieren)
-11. [Cluster](#cluster)
-12. [Datentabellen-Verbindungen](#datentabellen-verbindungen)
-13. [Tests](#tests)
+10. [AlloyDB, TimescaleDB und Citus](#alloydb-timescaledb-und-citus)
+11. [QuestDB, Materialize, RisingWave und CrateDB](#questdb-materialize-risingwave-und-cratedb)
+12. [Eine Site installieren](#eine-site-installieren)
+13. [Cluster](#cluster)
+14. [Datentabellen-Verbindungen](#datentabellen-verbindungen)
+15. [Tests](#tests)
 
 ## Warum ein Profil und kein neuer Treiber
 
@@ -214,10 +223,36 @@ Supabase gibt jedem Projekt eine PostgreSQL-Datenbank (15 und 17).
 | TLS (`sslmode=require`; `verify-full` mit dem CA-Bündel von RDS in `SSLRootCert`) | IAM-Anmeldung: Das Token ist das Passwort und läuft nach 15 Minuten ab; ein lange laufender Prozess braucht ein neues |
 | RDS Proxy (Session Pinning, erkannt am Host mit `.proxy-`) | |
 
+## AlloyDB, TimescaleDB und Citus
+
+PostgreSQL selbst mit je einer Erweiterung, gemessen am 27. und 28.11.2026 auf nas (podman) und im GitHub-Workflow
+„PostgreSQL wire engines“ (`.github/workflows/pgwire-engines.yml`): die Live-Tests, die Datenbanktests des Kernels
+(30.631 Tests, kein Fehler, wie bei den PostgreSQL-Läufen) und das Site-Paket, installiert mit `install.php`;
+Startseite und Anmeldung der Verwaltung antworten mit 200.
+
+| Datenbank | Was anders ist |
+|---|---|
+| AlloyDB Omni | erkannt an der Erweiterung `google_columnar_engine`. Omnis Speicherwächter beendet Backends (57P01), wenn er den Speicher des Rechners liest: den Container mit `--memory` und gleich großem `--memory-swap` starten. AlloyDB bei Google Cloud ist dieselbe Engine, erreicht über den Auth Proxy oder `sslmode=require` (nicht getestet: keine kostenlose Stufe) |
+| TimescaleDB | erkannt an der Erweiterung `timescaledb`. Die Tabellen des Kernels bleiben einfache Tabellen; Hypertables sind für Datentabellen. Seine eigenen Serial-Tabellen liegen in anderen Schemata, daher rückt der Treiber nur die Sequenzen der eigenen Tabellen der Site hinter ihre Zeilen (dafür behoben) |
+| Citus | erkannt an der Erweiterung `citus`. Die Tabellen des Kernels sind lokale Tabellen des Koordinators (keine Verteilungsspalte). `CREATE DATABASE` erreicht die Worker nicht. Azure Cosmos DB for PostgreSQL ist Citus als Dienst (Benutzer `citus`, Datenbank `citus`, `sslmode=require`), nicht getestet: kein Emulator |
+
+## QuestDB, Materialize, RisingWave und CrateDB
+
+Analytische und Streaming-Datenbanken auf dem PostgreSQL-Protokoll: Datentabellen-Verbindungen und Importe, nie eine
+Site-Datenbank (die Installer bieten sie nicht an). Jede bestand den Datentabellen-Fall der Live-Tests (Schema, Zeilen,
+nächste IDs, Änderungen, Seiten, eine persistente Klasse über eine Datentabellen-Verbindung).
+
+| Datenbank | Was anders ist |
+|---|---|
+| QuestDB | keine Primärschlüssel, eindeutigen Constraints, Sequenzen, kein `DELETE`, `DEFAULT`, `NOT NULL` und keine Typlängen; Indizes nur auf `SYMBOL`. Der Treiber zählt IDs selbst (Maximum + 1), schreibt `LIMIT lo, hi` statt `OFFSET` und maskiert nur Anführungszeichen (ein Backslash gilt wörtlich) |
+| Materialize | keine Primärschlüssel, eindeutigen Indizes oder Sequenzen; eine Transaktion kann nicht zugleich lesen und schreiben, daher sendet der Treiber kein `BEGIN`/`COMMIT`; IDs Maximum + 1 |
+| RisingWave | keine Sequenzen oder `SERIAL`, keine Typlängen, keine Lese-Schreib-Transaktionen; jede Verbindung setzt `RW_IMPLICIT_FLUSH`, damit ein Lesen die Schreibvorgänge davor sieht; IDs Maximum + 1 |
+| CrateDB | keine Sequenzen, kein `CREATE INDEX` (jede Spalte ist indiziert), keine Transaktionen (angenommen, ignoriert); das Schema ist `doc`; eine Abfrage sieht Schreibvorgänge nach `REFRESH TABLE` (Zugriffe über den Schlüssel sofort); IDs Maximum + 1 |
+
 ## Eine Site installieren
 
 `exp:install` (bin/php/install.php), der Kickstarter und der Setup-Assistent kennen CockroachDB, YugabyteDB, Neon,
-Supabase und Aurora. Die Datenbank muss existieren, außer bei CockroachDB und YugabyteDB, wo der Benutzer sie anlegen
+Supabase, Aurora, AlloyDB, TimescaleDB und Citus. Die Datenbank muss existieren, außer bei CockroachDB und YugabyteDB, wo der Benutzer sie anlegen
 darf.
 
 ```bash

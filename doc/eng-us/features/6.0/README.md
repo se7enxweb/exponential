@@ -104,7 +104,8 @@ nginx with PHP-FPM keep working as before.
 - [Microsoft SQL Server driver](sqlserver-database-driver.md): `expSQLServerDB` for SQL Server 2017 to 2025 and Azure
   SQL, its PHP layers, settings, the installer, tests and the traceability of the old extension's problems
 - [Databases of the PostgreSQL wire protocol](postgresql-wire-databases.md): `expPostgreSQLWireDB` and its profiles
-  for CockroachDB, YugabyteDB, Spanner (PGAdapter), Neon, Supabase and Aurora; what works and what does not per database
+  for CockroachDB, YugabyteDB, Spanner (PGAdapter), Neon, Supabase, Aurora, AlloyDB, TimescaleDB and Citus, and for
+  QuestDB, Materialize, RisingWave and CrateDB as data tables; what works and what does not per database
 - [ODBC driver](odbc-database-driver.md): `expODBCDB` for any database with an ODBC driver, the SQL dialect in the
   settings; what works per dialect (SQL Server, PostgreSQL, MariaDB, SQLite) on PDO_ODBC and PHP's odbc extension
 - [ODBC platforms](odbc-platforms.md): Snowflake, BigQuery, Databricks, Teradata, OpenEdge, FileMaker, Exasol and Ingres
@@ -114,7 +115,13 @@ nginx with PHP-FPM keep working as before.
 - [MS Access support](ms-access-support.md): `exp:access:import` (MDBTools on Linux, the Access ODBC driver on
   Windows) and the small `expMSAccessDB` driver; what Access can and cannot do
 - [Databases that speak the MySQL protocol](mysql-wire-databases.md): TiDB, Vitess and PlanetScale, SingleStore,
-  MariaDB Xpand and Aurora MySQL on the MySQL driver with a profile each; what works and what does not per database
+  MariaDB Xpand, Aurora MySQL, Percona Server, Percona XtraDB Cluster, Dolt and OceanBase on the MySQL driver with a
+  profile each, and StarRocks, Apache Doris and Manticore Search for data tables; what works and what does not
+- [Databases that speak the MongoDB protocol](mongodb-wire-databases.md): FerretDB, Amazon DocumentDB and Azure Cosmos
+  DB for MongoDB on the MongoDB adapter with a profile each; what was measured
+- [Cloud document database imports](cloud-nosql-import.md): Amazon DynamoDB, Google Firestore and Datastore and Azure
+  Cosmos DB for NoSQL over their HTTP APIs, `exp:dynamodb:import` and the others; import sources
+- [Graph databases](graph-databases.md): Neo4j, Amazon Neptune, ArangoDB and SurrealDB for data tables and imports
 - [IBM Db2 driver](db2-database-driver.md): `expDb2DB` for Db2 11.5 and 12.1 over pdo_ibm; a whole site, how the
   kernel's SQL is rewritten, what works and what does not, licences
 - [IBM Informix driver](informix-database-driver.md): `expInformixDB` for Informix 14.10 and 15 over pdo_ibm through

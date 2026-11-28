@@ -13,6 +13,13 @@ the PostgreSQL driver `eZPostgreSQLDB`, with one profile per database in `expPos
 | Neon | `neon` | `expNeonDB` | full site database (PostgreSQL) | **no**: connection profile, unit tests and this page |
 | Supabase | `supabase` | `expSupabaseDB` | full site database (PostgreSQL) | **no**: connection profile, unit tests and this page |
 | Amazon Aurora PostgreSQL | `aurorapostgresql` (`aurora-postgresql`; `aurora` is Aurora MySQL) | `expAuroraPostgreSQLDB` | full site database (PostgreSQL) | **no**: connection profile, unit tests and this page |
+| AlloyDB Omni (and AlloyDB for PostgreSQL) | `alloydb` (`alloydbomni`, `alloy`) | `expAlloyDB` | full site database | yes: AlloyDB Omni, PostgreSQL 16.14 |
+| TimescaleDB | `timescaledb` (`timescale`, `tigerdata`) | `expTimescaleDB` | full site database | yes: TimescaleDB 2.32.1 on PostgreSQL 17.12 |
+| Citus (and Azure Cosmos DB for PostgreSQL) | `citus` (`citusdata`, `cosmosdbpostgresql`) | `expCitusDB` | full site database (a single coordinator) | yes: Citus 14.2 on PostgreSQL 18.4 |
+| QuestDB | `questdb` | `expQuestDB` | data-table connection and import | yes: QuestDB in a container |
+| Materialize | `materialize` (`materialized`) | `expMaterializeDB` | data-table connection and import | yes: Materialize 26.52 |
+| RisingWave | `risingwave` | `expRisingWaveDB` | data-table connection and import | yes: RisingWave 3.1.2 |
+| CrateDB | `cratedb` (`crate`) | `expCrateDB` | data-table connection and import | yes: CrateDB 6.5.1 |
 
 "Full site database" means what it means for PostgreSQL itself: the installer creates the kernel schema and the data
 of a site package in it, and the site runs from it. Neon, Supabase and Aurora are PostgreSQL servers, so a site runs
@@ -30,10 +37,12 @@ documentation and checked by unit tests only. No account was opened at any of th
 7. [Neon](#neon)
 8. [Supabase](#supabase)
 9. [Amazon Aurora PostgreSQL](#amazon-aurora-postgresql)
-10. [Installing a site](#installing-a-site)
-11. [Cluster](#cluster)
-12. [Data-table connections](#data-table-connections)
-13. [Tests](#tests)
+10. [AlloyDB, TimescaleDB and Citus](#alloydb-timescaledb-and-citus)
+11. [QuestDB, Materialize, RisingWave and CrateDB](#questdb-materialize-risingwave-and-cratedb)
+12. [Installing a site](#installing-a-site)
+13. [Cluster](#cluster)
+14. [Data-table connections](#data-table-connections)
+15. [Tests](#tests)
 
 ## Why a profile and not a new driver
 
@@ -201,10 +210,36 @@ Supabase gives every project a PostgreSQL database (15 and 17).
 | TLS (`sslmode=require`; `verify-full` with the RDS CA bundle in `SSLRootCert`) | IAM authentication: the token is the password and expires after 15 minutes; a long-running process must be given a new one |
 | RDS Proxy (session pinning, detected from the `.proxy-` host) | |
 
+## AlloyDB, TimescaleDB and Citus
+
+PostgreSQL itself with an extension each, measured on 2026-11-27 and 28 on nas (podman) and in the GitHub workflow
+"PostgreSQL wire engines" (`.github/workflows/pgwire-engines.yml`): the live tests, the kernel's database tests
+(30,631 tests, no failure, as on the PostgreSQL legs) and the site package installed with `install.php`, front page
+and admin login answering 200.
+
+| Database | What differs |
+|---|---|
+| AlloyDB Omni | recognised by the extension `google_columnar_engine`. Omni's memory terminator ends backends (57P01) when it reads the host's memory: run the container with `--memory` and an equal `--memory-swap`. AlloyDB at Google Cloud is the same engine, reached through the Auth Proxy or `sslmode=require` (not tested: no free tier) |
+| TimescaleDB | recognised by the extension `timescaledb`. The kernel's tables stay plain tables; hypertables are for data tables. Its own serial tables live in other schemas, so the driver moves only the sequences of the site's own tables past their rows (fixed for this) |
+| Citus | recognised by the extension `citus`. The kernel's tables are local tables of the coordinator (no distribution column). `CREATE DATABASE` does not reach the workers. Azure Cosmos DB for PostgreSQL is Citus as a service (user `citus`, database `citus`, `sslmode=require`), not tested: no emulator |
+
+## QuestDB, Materialize, RisingWave and CrateDB
+
+Analytical and streaming databases on the PostgreSQL protocol: data-table connections and imports, never a site
+database (not offered by the installers). Each passed the live tests' data-table case (schema, rows, next ids, updates,
+paging, a persistent class through a data-table connection).
+
+| Database | What differs |
+|---|---|
+| QuestDB | no primary keys, unique constraints, sequences, `DELETE`, `DEFAULT`, `NOT NULL` or type lengths; indexes only on `SYMBOL`. The driver counts ids itself (max + 1), writes `LIMIT lo, hi` instead of `OFFSET`, escapes quotes only (a backslash is literal) |
+| Materialize | no primary keys, unique indexes or sequences; a transaction cannot both read and write, so the driver sends no `BEGIN`/`COMMIT`; ids max + 1 |
+| RisingWave | no sequences or `SERIAL`, no type lengths, no read-write transactions; each connection sets `RW_IMPLICIT_FLUSH` so a read sees the writes before it; ids max + 1 |
+| CrateDB | no sequences, no `CREATE INDEX` (every column is indexed), no transactions (accepted, ignored); the schema is `doc`; a query sees writes after `REFRESH TABLE` (lookups by key at once); ids max + 1 |
+
 ## Installing a site
 
-`exp:install` (bin/php/install.php), the kickstarter and the setup wizard know CockroachDB, YugabyteDB, Neon, Supabase
-and Aurora. The database must exist, except on CockroachDB and YugabyteDB, where the user may create it.
+`exp:install` (bin/php/install.php), the kickstarter and the setup wizard know CockroachDB, YugabyteDB, Neon, Supabase,
+Aurora, AlloyDB, TimescaleDB and Citus. The database must exist, except on CockroachDB and YugabyteDB, where the user may create it.
 
 ```bash
 ./console exp:install --apply --db=cockroachdb --db-host=crdb1 --db-user=root

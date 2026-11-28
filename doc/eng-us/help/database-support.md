@@ -94,6 +94,13 @@ facts, checked against the code of the main branch on 28 November 2026.
 | [SingleStore](../features/6.0/mysql-wire-databases.md) | yes | yes (measured on 10.10) | yes (measured) | yes | yes, with mysqli | `singlestore` | no: xne refuses it (no verified backup yet) |
 | [MariaDB Xpand](../features/6.0/mysql-wire-databases.md) | yes, untested | untested (a profile) | untested | untested | yes, with mysqli | `xpand` | no: xne refuses it (no verified backup yet) |
 | [Amazon Aurora MySQL](../features/6.0/mysql-wire-databases.md) | yes, untested | untested (a profile) | untested | untested | yes, with mysqli | `aurora` | no: xne refuses it (no verified backup yet) |
+| [Percona Server](../features/6.0/mysql-wire-databases.md) | yes | yes (measured on 8.4: kernel tests, site install) | as MySQL, untested | as MySQL, untested | yes, with mysqli | `percona` | no: xne refuses it (no verified backup yet) |
+| [Percona XtraDB Cluster](../features/6.0/mysql-wire-databases.md) | yes | yes (measured on 8.4, one node; invisible primary keys for package tables) | as MySQL, untested | writes to one node (Galera), untested | yes, with mysqli | `pxc` | no: xne refuses it (no verified backup yet) |
+| [Dolt](../features/6.0/mysql-wire-databases.md) | yes | yes (measured, server 8.0.31) | as MySQL, untested | untested | yes, with mysqli | `dolt` | no: xne refuses it (no verified backup yet) |
+| [OceanBase (MySQL mode)](../features/6.0/mysql-wire-databases.md) | yes | yes (measured on CE 4.4; a tenant user) | as MySQL, untested | untested | yes, with mysqli | `oceanbase` | no: xne refuses it (no verified backup yet) |
+| [StarRocks](../features/6.0/mysql-wire-databases.md) | yes (measured on 4.1) | no: no transactions over statements, no foreign keys | no | no | no | no | not applicable |
+| [Apache Doris](../features/6.0/mysql-wire-databases.md) | yes (measured on 2.1) | no: no transactions over statements, no foreign keys | no | no | no | no | not applicable |
+| [Manticore Search](../features/6.0/mysql-wire-databases.md) | yes (measured on 32.1; also a search backend) | no: no databases, no transactions | no | no | no | no | not applicable |
 | **PostgreSQL protocol** | | | | | | | |
 | [CockroachDB](../features/6.0/postgresql-wire-databases.md) | yes | yes (measured on 25.2) | yes (measured) | yes | yes, with pgsql | `cockroachdb` | no: xne refuses it (no verified backup yet) |
 | [YugabyteDB](../features/6.0/postgresql-wire-databases.md) | yes | yes (measured on 2.25) | yes (measured; no lock timeout) | yes | yes, with pgsql | `yugabytedb` | no: xne refuses it (no verified backup yet) |
@@ -101,6 +108,17 @@ facts, checked against the code of the main branch on 28 November 2026.
 | [Supabase](../features/6.0/postgresql-wire-databases.md) | yes, untested | untested (a PostgreSQL profile) | untested | untested | yes, with pgsql | `supabase` | no: xne refuses it (no verified backup yet) |
 | [Amazon Aurora PostgreSQL](../features/6.0/postgresql-wire-databases.md) | yes | untested (a PostgreSQL profile) | untested | untested | yes, with pgsql | `aurorapostgresql` | no: xne refuses it (no verified backup yet) |
 | [Google Cloud Spanner (PostgreSQL dialect)](../features/6.0/postgresql-wire-databases.md) | yes | no | no | no | no | no | not applicable |
+| [AlloyDB Omni](../features/6.0/postgresql-wire-databases.md) | yes | yes (measured, PostgreSQL 16.14: kernel tests, site install) | as PostgreSQL, untested | as PostgreSQL, untested | yes, with pgsql | `alloydb` | no: xne refuses it (no verified backup yet) |
+| [TimescaleDB](../features/6.0/postgresql-wire-databases.md) | yes (hypertables for data tables) | yes (measured on 2.32 / PostgreSQL 17) | as PostgreSQL, untested | as PostgreSQL, untested | yes, with pgsql | `timescaledb` | no: xne refuses it (no verified backup yet) |
+| [Citus / Azure Cosmos DB for PostgreSQL](../features/6.0/postgresql-wire-databases.md) | yes | yes (measured on Citus 14.2, the coordinator; the Azure service untested) | as PostgreSQL, untested | untested | yes, with pgsql | `citus` | no: xne refuses it (no verified backup yet) |
+| [QuestDB](../features/6.0/postgresql-wire-databases.md) | yes (measured) | no: no keys, no `DELETE` | no | no | no | no | not applicable |
+| [Materialize](../features/6.0/postgresql-wire-databases.md) | yes (measured on 26.52) | no: no keys, no read-write transactions | no | no | no | no | not applicable |
+| [RisingWave](../features/6.0/postgresql-wire-databases.md) | yes (measured on 3.1) | no: no sequences, no read-write transactions | no | no | no | no | not applicable |
+| [CrateDB](../features/6.0/postgresql-wire-databases.md) | yes (measured on 6.5) | no: no sequences, no transactions | no | no | no | no | not applicable |
+| **SQLite family** | | | | | | | |
+| [SQLCipher](../features/6.0/sqlite-database.md) | yes | yes (measured, SQLCipher 4.6: an encrypted SQLite file, `SQLiteEncryptionKey`) | as SQLite | as SQLite | yes, as SQLite with the key | `sqlite` | as SQLite, untested with a key |
+| [rqlite](../features/6.0/libsql-database-driver.md) | yes | yes (measured on 8.43, three nodes; no interactive transactions) | untested | yes: every node takes writes, forwarded to the leader (measured with three nodes) | yes, with curl | `rqlite` | no: xne refuses it (no verified backup yet) |
+| [Cloudflare D1](../features/6.0/libsql-database-driver.md) | a small data table at most, untested | no: one HTTPS request per statement against Cloudflare's API limits | no | no | yes, with curl | `d1` | not applicable |
 | **More site databases** | | | | | | | |
 | [libSQL server (sqld)](../features/6.0/libsql-database-driver.md) | yes | yes (measured on sqld 0.24) | no | yes: the web servers share the database; the DFS metadata goes in another database | yes, with curl | `libsql` | no: xne refuses it (no verified backup yet) |
 | [Turso](../features/6.0/libsql-database-driver.md) | yes, untested | untested (the libSQL driver over HTTPS) | no | as libSQL, untested | yes, with curl | `turso` | no: xne refuses it (no verified backup yet) |
@@ -112,6 +130,13 @@ facts, checked against the code of the main branch on 28 November 2026.
 | **ODBC** | | | | | | | |
 | [ODBC: SQL Server, PostgreSQL, MariaDB / MySQL, Db2](../features/6.0/odbc-database-driver.md) | yes | yes (sites installed on SQL Server, MariaDB and PostgreSQL) | SQL Server and PostgreSQL over PDO_ODBC; MariaDB / MySQL through mysqli | as the dialect | yes, with pdo_odbc or odbc | `odbc` with `--db-dialect` | PostgreSQL and MariaDB / MySQL as that engine (unit tests); SQL Server and Db2 refused |
 | [Any other database with an ODBC driver](../features/6.0/odbc-database-driver.md) | yes | no | no | no | no | no | not applicable |
+| [Exasol](../features/6.0/odbc-platforms.md) | yes (measured on 2026.1 with Exasol ODBC 25.2) and exp:odbc:import | no: a warehouse | no | no | no | no | not applicable |
+| [Databricks](../features/6.0/odbc-platforms.md) | yes, the dialect measured on a Spark 3.5 Thrift server (Simba Spark ODBC 2.9, PHP's odbc extension); a SQL Warehouse untested | no: a warehouse | no | no | no | no | not applicable |
+| [Snowflake, BigQuery, Teradata, OpenEdge, FileMaker, Ingres](../features/6.0/odbc-platforms.md) | yes, untested (a dialect each; accounts or licences needed) | no | no | no | no | no | not applicable |
+| **MongoDB protocol** | | | | | | | |
+| [FerretDB](../features/6.0/mongodb-wire-databases.md) | yes | yes (measured on FerretDB 2.7 over PostgreSQL with DocumentDB) | as MongoDB, untested | as MongoDB, untested | yes, with mongodb | `ferretdb` | no: xne refuses it (no verified backup yet) |
+| [Amazon DocumentDB](../features/6.0/mongodb-wire-databases.md) | yes, untested | untested: no emulator; data tables expected | untested | untested | yes, with mongodb | `documentdb` | no: xne refuses it (no verified backup yet) |
+| [Azure Cosmos DB for MongoDB](../features/6.0/mongodb-wire-databases.md) | yes, untested | untested: the emulator no longer starts; request units: data tables expected, vCore: a site expected | untested | untested | yes, with mongodb | `cosmosdb`, `cosmosdbvcore` | no: xne refuses it (no verified backup yet) |
 | **Data tables and import** | | | | | | | |
 | [ClickHouse](../features/6.0/columnar-databases.md) | yes | no: no enforced keys, no transactions | no | no | no | no | not applicable |
 | [Apache Cassandra](../features/6.0/cassandra-scylladb-driver.md) | yes (and exp:cassandra:import) | no: no joins | no | no | no | no | not applicable |
@@ -119,6 +144,10 @@ facts, checked against the code of the main branch on 28 November 2026.
 | [Couchbase](../features/6.0/couchbase-driver.md) | yes (and exp:couchbase:import) | no (measured: too slow) | no | no | no | no | not applicable |
 | [Apache CouchDB](../features/6.0/couchdb-driver.md) | yes (and exp:couchdb:import) | no (measured: no SQL) | no | no | no | no | not applicable |
 | [Microsoft Access](../features/6.0/ms-access-support.md) | on Windows; exp:access:import everywhere | no (measured) | no | no | no | no | not applicable |
+| [Neo4j, ArangoDB, SurrealDB](../features/6.0/graph-databases.md) | yes (measured on Neo4j 5.26, ArangoDB 3.12, SurrealDB 4.0) and exp:neo4j:import ... | no | no | no | no | no | not applicable |
+| [Amazon Neptune](../features/6.0/graph-databases.md) | yes, untested (openCypher; AWS only) and exp:neptune:import | no | no | no | no | no | not applicable |
+| [Amazon DynamoDB, Google Firestore and Datastore, Azure Cosmos DB (NoSQL)](../features/6.0/cloud-nosql-import.md) | import only (measured against their emulators; the services untested) | no | no | no | no | no | not applicable |
+| [Redis, Valkey, RethinkDB, RavenDB, Riak KV](../features/6.0/key-value-imports.md) | import only (measured on Redis 7.4, Valkey 8.1, RethinkDB 2.4, RavenDB 6.2; Riak untested here) | no | no | no | no | no | not applicable |
 <!-- exp-db-levels:end -->
 
 Each name links to the page of its driver, with the requirements, the PHP extension, the settings, an install
@@ -985,19 +1014,14 @@ list is a promise of a release.
 <!-- exp-db-planned:start -->
 | Databases | Kind of work | Realistic level | Approach | Size |
 |---|---|---|---|---|
-| AlloyDB, TimescaleDB, Citus and Azure Cosmos DB for PostgreSQL | verify on an existing driver | full site expected | the PostgreSQL driver as it is: the kernel suite and a whole-site install against each | S |
-| QuestDB, Materialize, RisingWave and CrateDB | verify on an existing driver | data tables expected | the PostgreSQL protocol; analytical and streaming engines without the transactions a site needs | S |
-| Percona Server and Percona XtraDB Cluster | verify on an existing driver | full site expected | drop-in MySQL on the mysqli driver; verify the install and the DFS backend | S |
-| Dolt and OceanBase (MySQL mode) | verify on an existing driver | full site to verify | the MySQL protocol; Dolt adds a branch per staging site | S |
-| StarRocks, Apache Doris and Manticore Search | verify on an existing driver | data tables expected | the MySQL protocol; analytical and search engines (Manticore also as a search backend) | S |
-| SQLCipher | verify on an existing driver | full site expected | an encrypted SQLite through a SQLCipher-linked PHP extension | S |
-| rqlite and Cloudflare D1 | verify on an existing driver | full site to verify | SQLite over HTTP: a small transport like the libSQL and Turso driver | M |
-| [Amazon DocumentDB, Azure Cosmos DB for MongoDB and FerretDB](../features/6.0/mongodb-wire-databases.md) | drivers and profiles written, testing | FerretDB and Cosmos DB vCore: full site expected; DocumentDB and Cosmos DB (request units): data tables expected | the MongoDB adapter with a profile per database (bitwise operators as arithmetic, retryWrites=false, TLS, sort indexes) | S to M |
-| Snowflake, Google BigQuery, Databricks, Teradata, Progress OpenEdge, FileMaker Server, Exasol and Ingres | verify on an existing driver | data tables and import | the generic ODBC driver with each vendor's ODBC driver; a smoke test each | S each |
-| Amazon DynamoDB, Google Firestore and Datastore, Azure Cosmos DB (NoSQL API) | new driver work | data tables and import | their HTTP APIs, like the Couchbase and CouchDB importers; a site would need a document adapter like MongoDB's (L) | M each |
-| Neo4j, ArangoDB, Amazon Neptune and SurrealDB | new driver work | data tables and import | HTTP or Bolt; SurrealDB's SQL-like language could go further | M each |
-| Redis and Valkey as a primary store, Riak, RethinkDB and RavenDB | new driver work | import and caching | import sources and cache roles; not site databases | S to M |
-| InterBase, Sybase before SAP, Apache Derby, H2 and HSQLDB | new driver work | data tables, InterBase possibly a site | InterBase through the Firebird driver with a profile; Sybase through the SAP ASE driver; Derby, H2 and HSQLDB through ODBC or JDBC bridges | S to M |
+| Amazon DocumentDB, Azure Cosmos DB for MongoDB (request units and vCore) | verify against the services | DocumentDB and Cosmos DB (request units): data tables expected; vCore: full site expected | drivers and profiles on main; needs an AWS and an Azure account (no emulator: the Cosmos DB emulator with the MongoDB API no longer starts) | S |
+| Snowflake, Google BigQuery, a Databricks SQL Warehouse, Teradata, Progress OpenEdge, FileMaker Server and Ingres | verify against the services | data tables and import | dialects of the generic ODBC driver on main; needs accounts or licences; Exasol and the Databricks dialect are measured | S each |
+| Cloudflare D1 | verify against the service | a small data table at most | the driver is on main; one HTTPS request per statement against Cloudflare's API limits rules out a site | S |
+| Amazon Neptune, Riak KV, and the services behind the emulators (DynamoDB, Firestore, Datastore, Cosmos DB for NoSQL) | verify against the services | import (Neptune: data tables and import) | the readers and drivers are on main and measured against Neo4j and the emulators; Riak's image does not start under podman | S |
+| A site database on a cloud document database (DynamoDB, Firestore, Cosmos DB for NoSQL) | new driver work | full site | a document adapter like MongoDB's | L |
+| SurrealDB as a site database | new driver work | full site to verify | SurrealQL is close enough to SQL to try a site driver beside the data-table one | M to L |
+| Redis and Valkey as a primary store | not planned | caching and import only | Valkey stays a cache (sevenx_valkey_cache); no tables, no joins | not applicable |
+| InterBase, Sybase before SAP, Apache Derby, H2 and HSQLDB | profiles drafted, not on main yet | data tables and import, InterBase possibly a site | InterBase through the Firebird driver with a profile, Sybase through the SAP ASE driver (no server to test against); Derby, H2 and HSQLDB through ODBC, where the first runs found work left: H2's PostgreSQL server refuses psqlODBC's `SET extra_float_digits`, HyperSQL's breaks on a doubled quote, Derby needs IBM's CLI driver installed | S to M |
 <!-- exp-db-planned:end -->
 
 ## Odoo

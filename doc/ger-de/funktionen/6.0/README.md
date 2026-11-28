@@ -112,7 +112,8 @@ nginx mit PHP-FPM funktionieren weiter wie bisher.
 - [Microsoft-SQL-Server-Treiber](sqlserver-datenbanktreiber.md): `expSQLServerDB` für SQL Server 2017 bis 2025 und Azure
   SQL, PHP-Schichten, Einstellungen, der Installer und Tests
 - [Datenbanken mit dem PostgreSQL-Protokoll](postgresql-wire-datenbanken.md): `expPostgreSQLWireDB` und seine Profile
-  für CockroachDB, YugabyteDB, Spanner (PGAdapter), Neon, Supabase und Aurora; was je Datenbank geht und was nicht
+  für CockroachDB, YugabyteDB, Spanner (PGAdapter), Neon, Supabase, Aurora, AlloyDB, TimescaleDB und Citus, und für
+  QuestDB, Materialize, RisingWave und CrateDB als Datentabellen; was je Datenbank geht und was nicht
 - [ODBC-Treiber](odbc-datenbanktreiber.md): `expODBCDB` für jede Datenbank mit ODBC-Treiber, der SQL-Dialekt in den
   Einstellungen; was je Dialekt geht (SQL Server, PostgreSQL, MariaDB, SQLite) mit PDO_ODBC und der odbc-Erweiterung
 - [ODBC-Plattformen](odbc-plattformen.md): Snowflake, BigQuery, Databricks, Teradata, OpenEdge, FileMaker, Exasol und
@@ -122,8 +123,14 @@ nginx mit PHP-FPM funktionieren weiter wie bisher.
 - [MS-Access-Unterstützung](ms-access-unterstuetzung.md): `exp:access:import` (MDBTools unter Linux, der
   Access-ODBC-Treiber unter Windows) und der kleine Treiber `expMSAccessDB`; was Access kann und was nicht
 - [Datenbanken, die das MySQL-Protokoll sprechen](mysql-wire-datenbanken.md): TiDB, Vitess und PlanetScale,
-  SingleStore, MariaDB Xpand und Aurora MySQL auf dem MySQL-Treiber mit je einem Profil; was je Datenbank geht und was
-  nicht
+  SingleStore, MariaDB Xpand, Aurora MySQL, Percona Server, Percona XtraDB Cluster, Dolt und OceanBase auf dem
+  MySQL-Treiber mit je einem Profil, und StarRocks, Apache Doris und Manticore Search für Datentabellen; was geht und
+  was nicht
+- [Datenbanken, die das MongoDB-Protokoll sprechen](mongodb-wire-datenbanken.md): FerretDB, Amazon DocumentDB und Azure
+  Cosmos DB for MongoDB auf dem MongoDB-Adapter mit je einem Profil; was gemessen wurde
+- [Importe aus Cloud-Dokumentdatenbanken](cloud-nosql-import.md): Amazon DynamoDB, Google Firestore und Datastore und
+  Azure Cosmos DB for NoSQL über ihre HTTP-APIs, `exp:dynamodb:import` und die anderen; Importquellen
+- [Graph-Datenbanken](graph-datenbanken.md): Neo4j, Amazon Neptune, ArangoDB und SurrealDB für Datentabellen und Importe
 - [IBM-Db2-Treiber](db2-datenbanktreiber.md): `expDb2DB` für Db2 11.5 und 12.1 über pdo_ibm; eine ganze Site, wie das
   SQL des Kernels umgeschrieben wird, was geht und was nicht, Lizenzen
 - [IBM-Informix-Treiber](informix-datenbanktreiber.md): `expInformixDB` für Informix 14.10 und 15 über pdo_ibm und den
