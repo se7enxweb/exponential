@@ -2,7 +2,8 @@ name: PostgreSQL wire engines
 
 # The databases of the PostgreSQL wire protocol that run in a container, one leg each: the live tests of the
 # driver (testsuite pgwire-live, filtered to the engine) and, for the engines that hold a site (AlloyDB Omni,
-# TimescaleDB, Citus), a whole site installed with install.php and its front page and admin login rendered.
+# TimescaleDB, Citus), the kernel's database tests and a whole site installed with install.php and its front page
+# and admin login rendered.
 # QuestDB, Materialize, RisingWave and CrateDB hold data tables: their legs run the live tests only.
 # CockroachDB, YugabyteDB and the Spanner emulator run in the pgwire job of phpunit.yml.
 on:
@@ -31,7 +32,7 @@ jobs:
   engine:
     name: ${{ matrix.label }} (PHP 8.5)
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -113,6 +114,20 @@ jobs:
             cratedb) filter=expCrateDBLiveTest ;;
           esac
           php vendor/bin/phpunit --colors=always --fail-on-skipped --testsuite pgwire-live --filter "$filter"
+
+      # The kernel's database tests (tests/runtests.php, the PostgreSQL driver), as the PostgreSQL legs of phpunit.yml
+      # run them, against the engines that hold a site
+      - name: Run the kernel database tests
+        if: matrix.install
+        run: |
+          conn="host=127.0.0.1 port=${{ matrix.port }} user=${{ matrix.user }} sslmode=disable"
+          psql -v ON_ERROR_STOP=1 "$conn dbname=postgres" -c 'CREATE DATABASE testdb'
+          psql -v ON_ERROR_STOP=1 "$conn dbname=testdb" -c 'CREATE EXTENSION IF NOT EXISTS pgcrypto'
+          case "${{ matrix.engine }}" in
+            citus) psql "$conn dbname=testdb" -c 'CREATE EXTENSION IF NOT EXISTS citus' ;;
+            timescaledb) psql "$conn dbname=testdb" -c 'CREATE EXTENSION IF NOT EXISTS timescaledb' ;;
+          esac
+          php -d date.timezone=America/Los_Angeles tests/runtests.php --dsn "postgresql://${{ matrix.user }}@127.0.0.1:${{ matrix.port }}/testdb" --db-per-test
 
       # The whole site: the kernel schema and data, the package, the siteaccesses, then the front page and the admin
       # login through PHP's built-in server
