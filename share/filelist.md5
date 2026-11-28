@@ -3612,7 +3612,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-acedef7f070b56c80f3ee9f4cb2f7468  doc/changelogs/6.0/6.0.15.md
+4402527b3ec085814e939f1732dd68f7  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -26918,7 +26918,7 @@ e91596450a72b367d476738ae509d755  kernel/private/rest/classes/interfaces/rest_pr
 ba77bd24b04a1fced56912b74a6e017b  kernel/private/rest/classes/interfaces/result_filter.php
 99d7bf4fb2f94f4b92fc0aa682950a10  kernel/private/rest/classes/interfaces/route_filter.php
 3ab4a2e72f1aa74c77b80daa717f5468  kernel/private/rest/classes/interfaces/view_controller.php
-57c094fce5ca6e1d3a18611cf818ecd6  kernel/private/rest/classes/lazy.php
+3f6c8b729a3c81c7287c8e1738c8246e  kernel/private/rest/classes/lazy.php
 df6a7df469b88ba9f80b99692ce843dd  kernel/private/rest/classes/models/ezprest_authcode.php
 0b7ca40fe0ec2e569ee30b861800e360  kernel/private/rest/classes/models/ezprest_token.php
 7a2e046c408d8ed946631303a01ee15f  kernel/private/rest/classes/models/rest_model.php
@@ -29857,7 +29857,7 @@ ecd68a82f775be0ddd4fd2f234e5596d  tests/tests/kernel/classes/eznodeassignment_te
 67cdcb508b4601d72d8e888ef29de594  tests/tests/kernel/classes/ezpKernelWebAppendRequestQueryTest.php
 17247e3e8ad3dd69514d1386abfd85e3  tests/tests/kernel/classes/ezpLoopbackServerTest.php
 d075d73f5c167bc03b7c5f71d0d1f8f4  tests/tests/kernel/classes/ezpMobileDeviceDetectTest.php
-e40fa8bb4f83b6fe4f79a135181ad531  tests/tests/kernel/classes/ezpRestLazyTest.php
+1955acb2ede33cc708a9d4499d9bcbcc  tests/tests/kernel/classes/ezpRestLazyTest.php
 02279a3d4955b36f41b88ff0f80f2d2f  tests/tests/kernel/classes/ezpTemplateOverridesTest.php
 19b8925e92976470106070ae504efc3e  tests/tests/kernel/classes/ezpThrowawayDatabaseGuardTest.php
 a1774faaf0ce1b92958db803c31743b5  tests/tests/kernel/classes/ezpackage_regression.php
@@ -30664,7 +30664,7 @@ ae1e4b042650ca084b5206dabe90c0c6  tests/tests/kernel/private/rest/testfiles/stat
 f58e1ebca5d590b4cfd1a424344b3f3d  tests/tests/kernel/private/restapi/expRestContentPermissionTest.php
 b10a6c4b58ab316d019c4e394229d74e  tests/tests/kernel/private/restapi/expRestCorsTest.php
 0075d24768cf52405cb29a54de33ae00  tests/tests/kernel/private/restapi/ezpRestAnswerCacheTest.php
-f9fcf6d4d0bf9a1ad0dd5b6f45974603  tests/tests/kernel/private/restapi/ezpRestDbConfigTest.php
+92a114e403038921880c02942ffaae01  tests/tests/kernel/private/restapi/ezpRestDbConfigTest.php
 08e292184e9da1a2e66b5c54dd6b067f  tests/tests/kernel/private/restapi/ezpRestDebugPHPFormatterTest.php
 28fdc08ba7fa4239e5f7f21f8243b111  tests/tests/kernel/private/restapi/ezpRestMvcControllerBehaviourTest.php
 bdcebf5caff3b4c001246a26f61a2516  tests/tests/kernel/private/restapi/ezpRestRequestTest.php
