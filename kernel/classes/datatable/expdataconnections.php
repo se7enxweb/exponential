@@ -58,8 +58,9 @@ class expDataConnections
     /**
      * Every engine a connection can use, and what it takes.
      *
-     * @return array key => array( label, kind (relational, document, widecolumn), ez (the site.ini alias), pdo (drivers), port, file,
-     *               and class: the driver class of an engine reached through ODBC (PDO_ODBC or PHP's odbc extension) )
+     * @return array key => array( label, kind (relational, document, widecolumn, keyvalue), ez (the site.ini alias), pdo (drivers), port, file,
+     *               class: the driver class of an engine reached through ODBC (PDO_ODBC or PHP's odbc extension), and
+     *               source: the import command of an engine that is an import source only (never opened as a database) )
      */
     public static function engineTypes()
     {
@@ -119,6 +120,13 @@ class expDataConnections
             'filemaker' => array( 'label' => 'Claris FileMaker Server (ODBC)', 'kind' => 'relational', 'ez' => '', 'pdo' => array( 'odbc' ), 'port' => 2399, 'file' => false, 'class' => 'expODBCDB', 'odbc_dialect' => 'filemaker' ),
             'exasol' => array( 'label' => 'Exasol (ODBC)', 'kind' => 'relational', 'ez' => '', 'pdo' => array( 'odbc' ), 'port' => 8563, 'file' => false, 'class' => 'expODBCDB', 'odbc_dialect' => 'exasol' ),
             'ingres' => array( 'label' => 'Actian Ingres (ODBC)', 'kind' => 'relational', 'ez' => '', 'pdo' => array( 'odbc' ), 'port' => 0, 'file' => false, 'class' => 'expODBCDB', 'odbc_dialect' => 'ingres' ),
+            // import sources, never a database of data tables: key-value and document stores read by their exp:<engine>:import
+            // command (expKeyValueReader); a connection of these engines names the store for --source=<identifier>
+            'redis' => array( 'label' => 'Redis (import source)', 'kind' => 'keyvalue', 'ez' => '', 'pdo' => array(), 'port' => 6379, 'file' => false, 'source' => 'exp:redis:import' ),
+            'valkey' => array( 'label' => 'Valkey (import source)', 'kind' => 'keyvalue', 'ez' => '', 'pdo' => array(), 'port' => 6379, 'file' => false, 'source' => 'exp:valkey:import' ),
+            'riak' => array( 'label' => 'Riak KV (import source)', 'kind' => 'keyvalue', 'ez' => '', 'pdo' => array(), 'port' => 8098, 'file' => false, 'source' => 'exp:riak:import' ),
+            'rethinkdb' => array( 'label' => 'RethinkDB (import source)', 'kind' => 'document', 'ez' => '', 'pdo' => array(), 'port' => 28015, 'file' => false, 'source' => 'exp:rethinkdb:import' ),
+            'ravendb' => array( 'label' => 'RavenDB (import source)', 'kind' => 'document', 'ez' => '', 'pdo' => array(), 'port' => 8080, 'file' => false, 'source' => 'exp:ravendb:import' ),
         );
     }
 
@@ -161,6 +169,8 @@ class expDataConnections
             $why = '';
             if ( !in_array( $key, $enabled, true ) )
                 $why = 'switched off in datatable.ini [ConnectionSettings] Engines[]';
+            elseif ( !empty( $type['source'] ) )
+                $why = 'an import source, read by ' . $type['source'] . '; not a database for data tables';
             elseif ( !empty( $type['class'] ) && !$viaClass )
                 $why = 'no driver on this server (pdo_odbc or the odbc extension)';
             elseif ( !$viaEZ && $pdoDriver === '' && empty( $type['class'] ) )
@@ -244,7 +254,8 @@ class expDataConnections
                 $options = array();
                 foreach ( array( 'Charset' => 'charset', 'Socket' => 'socket', 'DSN' => 'dsn', 'Dialect' => 'dialect', 'Driver' => 'driver',
                                  'ODBCDriver' => 'odbc_driver', 'ODBCDataSourceName' => 'odbc_dsn', 'ConnectionString' => 'connection_string', 'Layer' => 'layer', 'Consistency' => 'consistency',
-                                 'SSL' => 'ssl', 'SSLCA' => 'ssl_ca', 'ScanConsistency' => 'scan_consistency' ) as $key => $option )
+                                 'SSL' => 'ssl', 'SSLCA' => 'ssl_ca', 'SSLCert' => 'ssl_cert', 'SSLKey' => 'ssl_key', 'TLS' => 'tls', 'VerifyTLS' => 'verify_tls',
+                                 'ScanConsistency' => 'scan_consistency' ) as $key => $option )
                     if ( isset( $values[$key] ) && trim( (string)$values[$key] ) !== '' )
                         $options[$option] = trim( (string)$values[$key] );
                 $declared[$id] = self::normalize( array(
@@ -276,7 +287,7 @@ class expDataConnections
         $options = isset( $c['options'] ) && is_array( $c['options'] ) ? $c['options'] : array();
         $clean = array();
         foreach ( array( 'charset', 'socket', 'dsn', 'dialect', 'driver', 'odbc_driver', 'odbc_dsn', 'connection_string', 'layer',
-                         'profile', 'ssl', 'ssl_ca', 'sslmode', 'pooler', 'consistency', 'url', 'tls', 'scan_consistency', 'schema', 'secure', 'verify_tls' ) as $key )
+                         'profile', 'ssl', 'ssl_ca', 'ssl_cert', 'ssl_key', 'sslmode', 'pooler', 'consistency', 'url', 'tls', 'scan_consistency', 'schema', 'secure', 'verify_tls' ) as $key )
             if ( isset( $options[$key] ) && is_scalar( $options[$key] ) && trim( (string)$options[$key] ) !== '' )
                 $clean[$key] = mb_substr( trim( (string)$options[$key] ), 0, 1000 );
         $engine = strtolower( $text( 'engine', 32 ) );

@@ -215,7 +215,8 @@ class expDataConnectionsTest extends PHPUnit\Framework\TestCase
                                   'cockroachdb', 'yugabytedb', 'spanner', 'neon', 'supabase', 'aurorapostgresql',
                                   'alloydb', 'timescaledb', 'citus', 'questdb', 'materialize', 'risingwave', 'cratedb', 'db2', 'informix',
                                   'cassandra', 'scylladb', 'libsql', 'turso', 'couchbase', 'couchdb', 'monetdb', 'clickhouse', 'hana', 'ase',
-                                  'snowflake', 'bigquery', 'databricks', 'teradata', 'openedge', 'filemaker', 'exasol', 'ingres' ),
+                                  'snowflake', 'bigquery', 'databricks', 'teradata', 'openedge', 'filemaker', 'exasol', 'ingres',
+                                  'redis', 'valkey', 'riak', 'rethinkdb', 'ravendb' ),
                            array_keys( $engines ) );
         foreach ( $engines as $key => $engine )
         {
@@ -248,6 +249,14 @@ class expDataConnectionsTest extends PHPUnit\Framework\TestCase
         $this->assertFalse( $engines['couchdb']['untested'] );
         $this->assertSame( array( 'hana', 39041, 'relational' ), array( $engines['hana']['ez'], $engines['hana']['port'], $engines['hana']['kind'] ) );
         $this->assertSame( array( 'ase', 5000, true ), array( $engines['ase']['ez'], $engines['ase']['port'], $engines['ase']['untested'] ) );
+        // the import sources: named by a connection, never opened as a database
+        foreach ( array( 'redis' => 6379, 'valkey' => 6379, 'riak' => 8098, 'rethinkdb' => 28015, 'ravendb' => 8080 ) as $key => $port )
+        {
+            $this->assertSame( array( $port, 'exp:' . $key . ':import', false ), array( $engines[$key]['port'], $engines[$key]['source'], $engines[$key]['available'] ), $key );
+            $this->assertStringContainsString( 'an import source', $engines[$key]['why'], $key );
+        }
+        $plan = expDataConnections::plan( array( 'identifier' => 'kv', 'engine' => 'redis', 'server' => '127.0.0.1', 'database' => '0' ) );
+        $this->assertStringContainsString( 'exp:redis:import', $plan['error'] );
     }
 
     /** DC-07 */

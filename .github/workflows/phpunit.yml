@@ -1722,6 +1722,90 @@ jobs:
         if: always()
         run: rm -f "${CI_COMPOSER_FILE}" "${CI_COMPOSER_FILE%.json}.lock"
 
+  # The imports of the key-value and document stores: Redis and Valkey (the Redis protocol in plain PHP), Riak KV (HTTP),
+  # RethinkDB (its driver protocol, SCRAM-SHA-256) and RavenDB (HTTP), each in a container; the rows land in SQLite.
+  # None is a site database or a data table database: they are import sources (exp:<store>:import).
+  keyvalue:
+    name: Key-value imports (Redis ${{ matrix.redis }}, Valkey ${{ matrix.valkey }}; PHP ${{ matrix.php }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { redis: '7.4', valkey: '8.1', rethinkdb: '2.4', ravendb: '6.2-ubuntu-latest', riak: 'ubuntu-2.2.3', php: '8.5' }
+          - { redis: '6.2', valkey: '7.2', rethinkdb: '2.4', ravendb: '6.0-ubuntu-latest', riak: 'ubuntu-2.2.3', php: '8.1' }
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Start the stores
+        run: |
+          docker run -d --name redis -p 6379:6379 redis:${{ matrix.redis }} redis-server --requirepass Ci-Redis-2026
+          docker run -d --name valkey -p 6380:6379 valkey/valkey:${{ matrix.valkey }}
+          docker run -d --name rethinkdb -p 28015:28015 rethinkdb:${{ matrix.rethinkdb }}
+          docker run -d --name ravendb -p 8080:8080 -e RAVEN_Setup_Mode=None -e RAVEN_License_Eula_Accepted=true \
+            -e RAVEN_Security_UnsecuredAccessAllowed=PublicNetwork -e RAVEN_ServerUrl=http://0.0.0.0:8080 ravendb/ravendb:${{ matrix.ravendb }}
+          docker run -d --name riak -p 8098:8098 basho/riak-kv:${{ matrix.riak }}
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, xsl, curl, zlib, pdo, pdo_sqlite, sqlite3, pcntl, posix, zip, openssl
+          ini-values: memory_limit=1G
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        run: |
+          cp composer.json "${CI_COMPOSER_FILE}"
+          case "${{ matrix.php }}" in
+            8.1) COMPOSER="${CI_COMPOSER_FILE}" composer require --dev --no-update --no-interaction "phpunit/phpunit:^10.5" ;;
+            8.2|8.3) COMPOSER="${CI_COMPOSER_FILE}" composer require --dev --no-update --no-interaction "phpunit/phpunit:^11.5" ;;
+          esac
+          for attempt in 1 2 3; do
+            COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb && break
+            [ "$attempt" = 3 ] && exit 1
+            sleep $((attempt * 15))
+          done
+          php bin/php/ezpgenerateautoloads.php -s -e
+
+      - name: Run the DB-less key-value tests
+        run: php vendor/bin/phpunit --colors=always --testsuite keyvalue
+
+      - name: Wait for the stores
+        run: |
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://127.0.0.1:8080/build/version && break; sleep 3; done
+          for i in $(seq 1 90); do curl -sf http://127.0.0.1:8098/ping | grep -q OK && break; sleep 3; done
+          for i in $(seq 1 30); do (echo > /dev/tcp/127.0.0.1/28015) 2>/dev/null && break; sleep 2; done
+          curl -s http://127.0.0.1:8080/build/version; echo
+          curl -s http://127.0.0.1:8098/stats | head -c 300; echo
+
+      - name: Run the live tests
+        env:
+          EXP_TEST_REDIS_HOST: 127.0.0.1
+          EXP_TEST_REDIS_PORT: 6379
+          EXP_TEST_REDIS_PASSWORD: Ci-Redis-2026
+          EXP_TEST_VALKEY_HOST: 127.0.0.1
+          EXP_TEST_VALKEY_PORT: 6380
+          EXP_TEST_RIAK_HOST: 127.0.0.1
+          EXP_TEST_RIAK_PORT: 8098
+          EXP_TEST_RETHINKDB_HOST: 127.0.0.1
+          EXP_TEST_RETHINKDB_PORT: 28015
+          EXP_TEST_RAVENDB_URL: http://127.0.0.1:8080
+        run: php vendor/bin/phpunit --colors=always --fail-on-skipped --testsuite keyvalue-live
+
+      - name: Logs
+        if: failure()
+        run: |
+          for c in redis valkey rethinkdb ravendb riak; do echo "== $c"; docker logs --tail 40 $c || true; done
+
+      - name: Clean CI Composer overlay
+        if: always()
+        run: rm -f "${CI_COMPOSER_FILE}" "${CI_COMPOSER_FILE%.json}.lock"
+
   # The columnar databases: MonetDB (expMonetDBDB, a whole site) and ClickHouse (expClickHouseDB, data tables and
   # imports). The DB-less tests, the live tests against both servers in containers, and on the newest pair a whole site
   # installed on MonetDB (exp:install --db=monetdb) with its front page and admin login rendered. Neither needs a PHP

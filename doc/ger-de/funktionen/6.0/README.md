@@ -140,6 +140,9 @@ nginx mit PHP-FPM funktionieren weiter wie bisher.
 - [Apache-CouchDB-Treiber](couchdb-treiber.md): `expCouchDBDB`, Tabellen als CouchDB-Dokumente, SQL auf einer
   SQLite-Kopie im Speicher beantwortet; Datentabellen-Verbindungen und `exp:couchdb:import`; warum keine Site auf CouchDB
   läuft, gemessen
+- [Schlüssel-Wert-Importe: Redis, Valkey, Riak KV, RethinkDB und RavenDB](schluessel-wert-importe.md): `exp:redis:import`,
+  `exp:valkey:import`, `exp:riak:import`, `exp:rethinkdb:import` und `exp:ravendb:import` kopieren Schlüssel, Buckets,
+  Tabellen und Collections in Tabellen; Importquellen, keine Site-Datenbanken
 - [Spaltenorientierte Datenbanken: MonetDB und ClickHouse](spaltenorientierte-datenbanken.md): `expMonetDBDB`, eine
   ganze Site auf MonetDB über sein Protokoll in reinem PHP, immer nur ein Schreiber; `expClickHouseDB`, ClickHouse über
   HTTP für Datentabellen und Importe, und warum es keine Site halten kann; was geht und was nicht, gemessen

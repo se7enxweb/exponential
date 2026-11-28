@@ -3628,6 +3628,7 @@
     "funktionen/6.0/robots-txt.md": "features/6.0/robots-txt.md",
     "funktionen/6.0/rss-podcast-und-feed-liste.md": "features/6.0/rss-podcast-and-feed-list.md",
     "funktionen/6.0/schaltflaechen-fuer-schnelle-platzierung.md": "features/6.0/quick-location-buttons.md",
+    "funktionen/6.0/schluessel-wert-importe.md": "features/6.0/key-value-imports.md",
     "funktionen/6.0/seite-abgelaufenes-formular.md": "features/6.0/form-expired-page.md",
     "funktionen/6.0/seitenaufrufe-ueber-knoten.md": "features/6.0/view-count-across-nodes.md",
     "funktionen/6.0/seitenlayout-hooks.md": "features/6.0/pagelayout-hooks.md",

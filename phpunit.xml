@@ -58,6 +58,8 @@
             <exclude>tests/tests/kernel/classes/cassandra</exclude>
             <!-- in the suites couch and couch-live; a file can be in one suite only -->
             <exclude>tests/tests/kernel/classes/couch</exclude>
+            <!-- in the suites keyvalue and keyvalue-live; a file can be in one suite only -->
+            <exclude>tests/tests/kernel/classes/keyvalue</exclude>
         </testsuite>
 
         <testsuite name="kernel-content">
@@ -286,6 +288,22 @@
         <testsuite name="couch-live">
             <directory suffix="Test.php">tests/tests/lib/ezdb/couch/live</directory>
             <directory suffix="Test.php">tests/tests/kernel/classes/couch/live</directory>
+        </testsuite>
+
+        <!--
+          The imports of the key-value and document stores (exp:redis:import, exp:valkey:import, exp:riak:import,
+          exp:rethinkdb:import, exp:ravendb:import): the DB-less tests (stand-ins of every store), and the live tests
+          against servers (EXP_TEST_REDIS_HOST, _PORT, _PASSWORD; EXP_TEST_VALKEY_HOST, _PORT; EXP_TEST_RIAK_HOST, _PORT;
+          EXP_TEST_RETHINKDB_HOST, _PORT, _USER, _PASSWORD; EXP_TEST_RAVENDB_URL; each skips without its server).
+          Run: php vendor/bin/phpunit - -testsuite keyvalue | keyvalue-live
+        -->
+        <testsuite name="keyvalue">
+            <directory suffix="Test.php">tests/tests/kernel/classes/keyvalue</directory>
+            <exclude>tests/tests/kernel/classes/keyvalue/live</exclude>
+        </testsuite>
+
+        <testsuite name="keyvalue-live">
+            <directory suffix="Test.php">tests/tests/kernel/classes/keyvalue/live</directory>
         </testsuite>
 
         <testsuite name="odbc-live">
