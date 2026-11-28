@@ -3595,7 +3595,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-fa1a85e00cd3dc668c7170f6980817c6  doc/changelogs/6.0/6.0.15.md
+cb68bbbc71e20591ab0e8c667eaa91fe  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -7089,7 +7089,7 @@ c1612437070da67fdd2723c6b1e1c2b2  doc/eng-us/features/6.0/extensions/xrowmetadat
 c07093f263cd19afba94ebf074a3f885  doc/eng-us/features/6.0/front-design-switch.md
 b388ac5e100e8398638ffe8c4c6c8207  doc/eng-us/features/6.0/graphql.md
 d764ef1d7e05fc5071e8521fe1dbe843  doc/eng-us/features/6.0/help-content.md
-3f3dbc6029b05961b3dd1fd969bf1b69  doc/eng-us/features/6.0/help-system.md
+120ccb98f93d420d3fb93fac8fb9dcd5  doc/eng-us/features/6.0/help-system.md
 1497f038f1fb68bf320b385032fe2e31  doc/eng-us/features/6.0/hidden-admin-tabs.md
 67e2133c059b3294dd3d9275b167b820  doc/eng-us/features/6.0/icon-themes-in-extensions.md
 e890299f9120909171f1f5c8cdbf9fc7  doc/eng-us/features/6.0/image-aliases-on-demand.md
@@ -17242,7 +17242,7 @@ eb3d2bb16f19518e5d5f40301852dfa7  doc/ger-de/funktionen/6.0/generator-fuer-den-s
 182d80bb708aaaa1348d28e88f2008aa  doc/ger-de/funktionen/6.0/graphql.md
 e667b2bcfdc637b0ebf0d7ce755249e5  doc/ger-de/funktionen/6.0/handler-fuer-inhaltseinschraenkungen.md
 68d47347beaa485aeeced24a6f68bde7  doc/ger-de/funktionen/6.0/hilfeinhalte.md
-d23adb321d15141f0c573af398ebc30b  doc/ger-de/funktionen/6.0/hilfesystem.md
+53ac618182e67e41362932f20f82f0d5  doc/ger-de/funktionen/6.0/hilfesystem.md
 445e9e9efb5d3397ac8acc5ce905b8bb  doc/ger-de/funktionen/6.0/icon-themes-in-extensions.md
 395440fdb0cb96ca0ad31c16b8c4aaed  doc/ger-de/funktionen/6.0/in-listen-beliebiger-groesse.md
 6a93174afff8017d38daaa3e8a6bcebc  doc/ger-de/funktionen/6.0/info-und-paketseiten.md
@@ -25282,13 +25282,13 @@ dd5cf6d9fbefbd6df60ed89d9f107257  kernel/classes/help/content/exphelpmanualbuild
 c9e4946b51eeebf9c9683760a9183ab9  kernel/classes/help/content/rest/exphelprestprovider.php
 f78fea01e5cb2f13479cac877038c138  kernel/classes/help/content/rest/exphelprestviewcontroller.php
 00318a1e33e4edcf860f95fb6b1b56e5  kernel/classes/help/exphelp.php
-71e84b554e1a2f445675dbd171a8c2d2  kernel/classes/help/exphelpallowlist.php
+26da35eb19181e966514509da682c0f4  kernel/classes/help/exphelpallowlist.php
 5f4e1d78699d893adde4cf53dc609d32  kernel/classes/help/exphelpaudience.php
 29d461262ef888b2c71401369f06cd22  kernel/classes/help/exphelpcommitfeed.php
 91fcfe85c64940a2decf064737fc7a5a  kernel/classes/help/exphelpcontextpageinterface.php
 762456d2c9c3e5d963d7bbfb17ce3109  kernel/classes/help/exphelpcontextproviderinterface.php
 20b715131eae68075533184b67d02573  kernel/classes/help/exphelpcontextregistry.php
-634fb5392aa46ead074fe20b1136e9eb  kernel/classes/help/exphelpdocumentindex.php
+9bf942f8ba5d57219ceb0e214ffaa8a7  kernel/classes/help/exphelpdocumentindex.php
 6fd1b563b5a291179482efcb7d96d62c  kernel/classes/help/exphelpexamplesgenerator.php
 f9fad1a954fa274e0304e0b0e6735ce6  kernel/classes/help/exphelpexamplestranslation.php
 ab2342a9c007c054e587579a00187c85  kernel/classes/help/exphelpfrontmatter.php
@@ -26142,7 +26142,7 @@ b7b2dd50dcc1ba7dc7d41a64c839b18e  kernel/private/classes/commands/expgraphqlsche
 f654829043a80e9d1af81069b8063240  kernel/private/classes/commands/expgraphqlstarter.php
 bef9d0a022606d65caecf30a7867bb91  kernel/private/classes/commands/expgraphqlstatus.php
 504dec62eaf0474ab44166cfeb88e80d  kernel/private/classes/commands/expgraphqlwebhooks.php
-af654ccad1a9fa5ff146efcab226039b  kernel/private/classes/commands/exphelp.php
+56ff027b820a6fce8409d428d23591e0  kernel/private/classes/commands/exphelp.php
 5095ecd92ead154b7e1f5af8cf8c00a9  kernel/private/classes/commands/exphelpcontent.php
 bfd204559aec1334fd01730cd2635868  kernel/private/classes/commands/exphelpexamples.php
 d1d5eca7331a0bf0da7f5001db9dd580  kernel/private/classes/commands/expimagealias.php
@@ -29053,7 +29053,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-533924d67adaaf0f204c9decf61c92f6  tests/test-map.json
+5cea6d4eea2e32bdfbab3ea8a49126c2  tests/test-map.json
 9917402d25f8419adb652d9a634bac4a  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -31555,3 +31555,4 @@ b9d08b351eba6310eb7a68d1fa0f8914  lib/ezdb/classes/exprqliteconnection.php
 270d96c5a228e7de293069f7eff50504  tests/tests/lib/ezdb/eZSQLite3CipherAndLiteFSTest.php
 8397e1fcc41abe2965d33855ab3b9c32  tests/tests/lib/ezdb/libsql/expRqliteConnectionTest.php
 d7864b3105fa2a872bf1b63317edc157  tests/tests/lib/ezdb/libsql/live/expRqliteLiveTest.php
+a5dc829fdb371186e55ad5d2a06ea273  tests/tests/kernel/classes/help/expHelpPageDateTest.php
