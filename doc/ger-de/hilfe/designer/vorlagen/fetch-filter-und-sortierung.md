@@ -54,7 +54,7 @@ Filtern Sie im Fetch nach Klasse, nicht mit `{if}` in der Schleife: Dann liefert
 
 Jede Bedingung ist `array( <field>, <operator>, <value> )`, wobei das Feld `<class>/<attribute>` oder eine Eigenschaft des
 Knotens wie `published`, `modified`, `section`, `name` ist. Operatoren: `=`, `!=`, `<`, `>`, `<=`, `>=`, `in`, `not_in`,
-`between`, `not_between` (Wert: `array( from, to )`), `like`, `not_like` (mit `*` als Platzhalter).
+`between`, `not_between` (Wert: `array( from, to )`), `like`, `not_like` (mit `*` als Platzhalter: `*` steht für eine beliebige Zeichenfolge und ein einfaches `_` für genau ein Zeichen; `\*`, `\\`, `\%` und `\_` stehen für einen wörtlichen Stern, Backslash, Prozentzeichen und Unterstrich, ein einfaches `%` ist ein wörtliches Prozentzeichen).
 
 ## Beispiele
 
