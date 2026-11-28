@@ -352,7 +352,7 @@ class eZSetupStepsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array_values( array_diff( array( 'mongodb', 'mysqli', 'sqlite3' ), array( $list[0] ) ) ), array_slice( $list, 1 ), 'the rest keep their order' );
         $available = $this->variable( 'available_databases' );
         ksort( $available );
-        $this->assertSame( array( 'aurora' => true, 'mongodb' => true, 'mysqli' => true, 'singlestore' => true, 'sqlite3' => true, 'tidb' => true,
+        $this->assertSame( array( 'aurora' => true, 'dolt' => true, 'mongodb' => true, 'mysqli' => true, 'oceanbase' => true, 'percona' => true, 'pxc' => true, 'singlestore' => true, 'sqlite3' => true, 'tidb' => true,
                                   'vitess' => true, 'xpand' => true ), $available );
     }
 

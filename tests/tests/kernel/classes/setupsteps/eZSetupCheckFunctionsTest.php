@@ -207,12 +207,12 @@ class eZSetupCheckFunctionsTest extends PHPUnit\Framework\TestCase
         $map = eZSetupDatabaseMap();
         // after Oracle the databases of the PostgreSQL wire protocol, which go with PHP's pgsql extension, then the
         // databases a site reaches over ODBC
-        $this->assertSame( array( 'mysqli', 'pgsql', 'sqlite3', 'mongodb', 'sqlserver', 'tidb', 'vitess', 'singlestore', 'xpand', 'aurora', 'firebird', 'db2', 'informix', 'hana', 'ase', 'duckdb', 'libsql', 'turso', 'rqlite', 'd1', 'monetdb', 'oci8',
+        $this->assertSame( array( 'mysqli', 'pgsql', 'sqlite3', 'mongodb', 'sqlserver', 'tidb', 'vitess', 'singlestore', 'xpand', 'aurora', 'percona', 'pxc', 'dolt', 'oceanbase', 'firebird', 'db2', 'informix', 'hana', 'ase', 'duckdb', 'libsql', 'turso', 'rqlite', 'd1', 'monetdb', 'oci8',
                                   'cockroachdb', 'yugabytedb', 'neon', 'supabase', 'aurorapostgresql', 'alloydb', 'timescaledb', 'citus',
                                   'odbc_sqlserver', 'odbc_pgsql', 'odbc_mysql', 'odbc_db2' ),
                            array_keys( $map ) );
         // databases that speak the MySQL protocol: set up as MySQL, each with its own driver
-        foreach ( array( 'tidb', 'vitess', 'singlestore', 'xpand', 'aurora' ) as $type )
+        foreach ( array( 'tidb', 'vitess', 'singlestore', 'xpand', 'aurora', 'percona', 'pxc', 'dolt', 'oceanbase' ) as $type )
             $this->assertSame( 'mysqli', $map[$type]['family'], $type );
         foreach ( $map as $type => $info )
         {
