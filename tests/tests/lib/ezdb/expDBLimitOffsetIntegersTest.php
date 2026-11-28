@@ -11,7 +11,7 @@
  * @license For full copyright and license information view LICENSE file distributed with this source code.
  * @package tests
  * @group lib
- * @group database
+ * @group ezdb
  */
 
 class expDBLimitOffsetMySQLiDouble extends eZMySQLiDB
@@ -60,7 +60,7 @@ class expDBLimitOffsetPostgreSQLDouble extends eZPostgreSQLDB
 }
 
 #[\PHPUnit\Framework\Attributes\Group('lib')]
-#[\PHPUnit\Framework\Attributes\Group('database')]
+#[\PHPUnit\Framework\Attributes\Group('ezdb')]
 class expDBLimitOffsetIntegersTest extends PHPUnit\Framework\TestCase
 {
     public static function mysqlProvider()
