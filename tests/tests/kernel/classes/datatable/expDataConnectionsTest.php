@@ -94,7 +94,8 @@ class expDataConnectionsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'admin', $c['origin'] );
         $this->assertTrue( $c['read_only'] );
         foreach ( array( 'mysqli' => 'mysql', 'pgsql' => 'postgresql', 'mongo' => 'mongodb', 'mssql' => 'sqlserver', 'sqlite' => 'sqlite',
-                         'crdb' => 'cockroachdb', 'yugabyte' => 'yugabytedb', 'spannerpg' => 'spanner', 'aurora-postgresql' => 'aurorapostgresql', 'scylla' => 'scylladb' ) as $alias => $engine )
+                         'crdb' => 'cockroachdb', 'yugabyte' => 'yugabytedb', 'spannerpg' => 'spanner', 'aurora-postgresql' => 'aurorapostgresql', 'scylla' => 'scylladb',
+                         'timescale' => 'timescaledb', 'cosmosdbpostgresql' => 'citus', 'alloydbomni' => 'alloydb', 'crate' => 'cratedb', 'materialized' => 'materialize' ) as $alias => $engine )
             $this->assertSame( $engine, expDataConnections::normalize( array( 'engine' => $alias ) )['engine'], $alias );
         $this->assertSame( 0, expDataConnections::normalize( array( 'port' => '-5' ) )['port'] );
         $this->assertSame( 0, expDataConnections::normalize( array( 'port' => 'abc' ) )['port'] );
@@ -211,7 +212,8 @@ class expDataConnectionsTest extends PHPUnit\Framework\TestCase
     {
         $engines = expDataConnections::engines();
         $this->assertSame( array( 'sqlite', 'mysql', 'postgresql', 'oracle', 'sqlserver', 'mongodb', 'odbc', 'msaccess', 'firebird', 'duckdb',
-                                  'cockroachdb', 'yugabytedb', 'spanner', 'neon', 'supabase', 'aurorapostgresql', 'db2', 'informix',
+                                  'cockroachdb', 'yugabytedb', 'spanner', 'neon', 'supabase', 'aurorapostgresql',
+                                  'alloydb', 'timescaledb', 'citus', 'questdb', 'materialize', 'risingwave', 'cratedb', 'db2', 'informix',
                                   'cassandra', 'scylladb', 'libsql', 'turso', 'couchbase', 'couchdb', 'monetdb', 'clickhouse', 'hana', 'ase' ),
                            array_keys( $engines ) );
         foreach ( $engines as $key => $engine )
@@ -224,7 +226,7 @@ class expDataConnectionsTest extends PHPUnit\Framework\TestCase
         // the managed PostgreSQL services are not run against here; CockroachDB, YugabyteDB and Spanner are
         foreach ( array( 'neon', 'supabase', 'aurorapostgresql' ) as $key )
             $this->assertTrue( $engines[$key]['untested'], $key );
-        foreach ( array( 'cockroachdb', 'yugabytedb', 'spanner' ) as $key )
+        foreach ( array( 'cockroachdb', 'yugabytedb', 'spanner', 'alloydb', 'timescaledb', 'citus', 'questdb', 'materialize', 'risingwave', 'cratedb' ) as $key )
             $this->assertFalse( $engines[$key]['untested'], $key );
         $this->assertFalse( $engines['mysql']['untested'] );
         $this->assertTrue( $engines['sqlite']['file'] );

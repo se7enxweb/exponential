@@ -82,6 +82,14 @@ class expDataConnections
             'neon' => array( 'label' => 'Neon (PostgreSQL)', 'kind' => 'relational', 'ez' => 'neon', 'pdo' => array( 'pgsql' ), 'port' => 5432, 'file' => false ),
             'supabase' => array( 'label' => 'Supabase (PostgreSQL)', 'kind' => 'relational', 'ez' => 'supabase', 'pdo' => array( 'pgsql' ), 'port' => 5432, 'file' => false ),
             'aurorapostgresql' => array( 'label' => 'Amazon Aurora PostgreSQL', 'kind' => 'relational', 'ez' => 'aurorapostgresql', 'pdo' => array( 'pgsql' ), 'port' => 5432, 'file' => false ),
+            'alloydb' => array( 'label' => 'AlloyDB (Omni or Google Cloud)', 'kind' => 'relational', 'ez' => 'alloydb', 'pdo' => array( 'pgsql' ), 'port' => 5432, 'file' => false ),
+            'timescaledb' => array( 'label' => 'TimescaleDB', 'kind' => 'relational', 'ez' => 'timescaledb', 'pdo' => array( 'pgsql' ), 'port' => 5432, 'file' => false ),
+            'citus' => array( 'label' => 'Citus / Azure Cosmos DB for PostgreSQL', 'kind' => 'relational', 'ez' => 'citus', 'pdo' => array( 'pgsql' ), 'port' => 5432, 'file' => false ),
+            // analytical and streaming databases of the protocol: no sequences, so a new row names its id
+            'questdb' => array( 'label' => 'QuestDB (no keys, no DELETE)', 'kind' => 'relational', 'ez' => 'questdb', 'pdo' => array(), 'port' => 8812, 'file' => false ),
+            'materialize' => array( 'label' => 'Materialize (no keys)', 'kind' => 'relational', 'ez' => 'materialize', 'pdo' => array(), 'port' => 6875, 'file' => false ),
+            'risingwave' => array( 'label' => 'RisingWave (no transactions)', 'kind' => 'relational', 'ez' => 'risingwave', 'pdo' => array(), 'port' => 4566, 'file' => false ),
+            'cratedb' => array( 'label' => 'CrateDB (no transactions)', 'kind' => 'relational', 'ez' => 'cratedb', 'pdo' => array(), 'port' => 5432, 'file' => false ),
             // expDb2DB and expInformixDB: pdo_ibm (Informix through its DRDA listener)
             'db2' => array( 'label' => 'IBM Db2', 'kind' => 'relational', 'ez' => 'db2', 'pdo' => array( 'ibm' ), 'port' => 50000, 'file' => false ),
             'informix' => array( 'label' => 'IBM Informix (DRDA)', 'kind' => 'relational', 'ez' => 'informix', 'pdo' => array( 'ibm' ), 'port' => 9089, 'file' => false ),
@@ -1116,6 +1124,13 @@ class expDataConnections
             case 'neon':
             case 'supabase':
             case 'aurorapostgresql':
+            case 'alloydb':
+            case 'timescaledb':
+            case 'citus':
+            case 'questdb':
+            case 'materialize':
+            case 'risingwave':
+            case 'cratedb':
                 return extension_loaded( 'pgsql' );
             case 'duckdb':
                 return class_exists( 'expDuckDBFFI' ) && expDuckDBFFI::ffiUsable();
