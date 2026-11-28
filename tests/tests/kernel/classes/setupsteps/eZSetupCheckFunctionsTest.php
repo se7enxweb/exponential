@@ -207,7 +207,7 @@ class eZSetupCheckFunctionsTest extends PHPUnit\Framework\TestCase
         $map = eZSetupDatabaseMap();
         // after Oracle the databases of the PostgreSQL wire protocol, which go with PHP's pgsql extension, then the
         // databases a site reaches over ODBC
-        $this->assertSame( array( 'mysqli', 'pgsql', 'sqlite3', 'mongodb', 'sqlserver', 'tidb', 'vitess', 'singlestore', 'xpand', 'aurora', 'firebird', 'db2', 'informix', 'hana', 'ase', 'duckdb', 'libsql', 'turso', 'monetdb', 'oci8',
+        $this->assertSame( array( 'mysqli', 'pgsql', 'sqlite3', 'mongodb', 'sqlserver', 'tidb', 'vitess', 'singlestore', 'xpand', 'aurora', 'firebird', 'db2', 'informix', 'hana', 'ase', 'duckdb', 'libsql', 'turso', 'rqlite', 'd1', 'monetdb', 'oci8',
                                   'cockroachdb', 'yugabytedb', 'neon', 'supabase', 'aurorapostgresql', 'alloydb', 'timescaledb', 'citus',
                                   'odbc_sqlserver', 'odbc_pgsql', 'odbc_mysql', 'odbc_db2' ),
                            array_keys( $map ) );
@@ -227,6 +227,8 @@ class eZSetupCheckFunctionsTest extends PHPUnit\Framework\TestCase
         // libSQL and Turso: the SQLite driver over HTTP (expLibSQLDB), checked against the server's sqlite_version()
         $this->assertSame( 'libsql', $map['libsql']['driver'] );
         $this->assertSame( 'turso', $map['turso']['driver'] );
+        $this->assertSame( 'rqlite', $map['rqlite']['driver'] );
+        $this->assertSame( 'd1', $map['d1']['driver'] );
         $this->assertArrayNotHasKey( 'family', $map['libsql'] );
         $this->assertTrue( eZSetupActivateDatabaseExtension( $map['mysqli'] ) );
         $this->assertTrue( eZSetupActivateDatabaseExtension( 'not an array' ) );

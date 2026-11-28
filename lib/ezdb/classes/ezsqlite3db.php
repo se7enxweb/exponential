@@ -314,7 +314,7 @@ class eZSQLite3DB extends eZDBInterface
         if ( $dir === '' )
             return $path . '.' . $suffix;
         if ( !is_dir( $dir ) )
-            @mkdir( $dir, 0775, true );
+            @mkdir( $dir, eZDir::dirMode( 0775 ), true );
         return rtrim( $dir, '/' ) . '/' . basename( $path ) . '-' . substr( md5( $path ), 0, 8 ) . '.' . $suffix;
     }
 
