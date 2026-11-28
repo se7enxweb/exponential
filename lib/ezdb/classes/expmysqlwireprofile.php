@@ -9,7 +9,9 @@
 
 /**
  * What a database that speaks the MySQL protocol does differently from MySQL, and the statements the MySQL driver
- * writes rewritten for it: TiDB, Vitess (PlanetScale), SingleStore, MariaDB Xpand and Amazon Aurora MySQL.
+ * writes rewritten for it: TiDB, Vitess (PlanetScale), SingleStore, MariaDB Xpand and Amazon Aurora MySQL, Percona
+ * Server and Percona XtraDB Cluster, Dolt and OceanBase (MySQL mode) as site databases, and StarRocks, Apache Doris
+ * and Manticore Search for data tables.
  *
  * The drivers of these databases (expTiDBDB, expVitessDB, expSingleStoreDB, expXpandDB, expAuroraMySQLDB) are the
  * MySQL driver eZMySQLiDB with one of these profiles: databaseName() stays 'mysql', so the kernel's MySQL SQL, the
@@ -30,6 +32,13 @@ class expMySQLWireProfile
     const SINGLESTORE = 'singlestore';
     const XPAND = 'xpand';
     const AURORA = 'aurora';
+    const PERCONA = 'percona';
+    const PXC = 'pxc';
+    const DOLT = 'dolt';
+    const OCEANBASE = 'oceanbase';
+    const STARROCKS = 'starrocks';
+    const DORIS = 'doris';
+    const MANTICORE = 'manticore';
 
     /** The collation a table gets when its statement names none, on a server whose default is binary (utf8mb4_bin) */
     const CASE_INSENSITIVE_COLLATION = 'utf8mb4_general_ci';
@@ -56,6 +65,10 @@ class expMySQLWireProfile
      *   statements and functions that work (true) or not (false)
      * - create_database: true when CREATE/DROP DATABASE are allowed (a keyspace or a managed database: false)
      * - failover_read_only: a connection can land on a node that became read-only after a failover (Aurora)
+     * - transactions: BEGIN/COMMIT/ROLLBACK group statements (false: the analytical and search databases, where the
+     *   driver sends none and each statement stands alone)
+     * - primary_key_required: a table without a primary key takes no writes (Percona XtraDB Cluster in strict mode)
+     * - share_lock none: neither a shared lock nor FOR UPDATE is taken; the clause is left out
      *
      * @return array name => facts
      */
@@ -71,7 +84,7 @@ class expMySQLWireProfile
             'auto_increment' => 'consecutive', 'binary_default_collation' => false, 'reference_tables' => false,
             'rename_table' => true, 'change_column_type' => true, 'delete_order_limit' => true, 'xa' => true,
             'optimize_table' => true, 'checksum_table' => true, 'unix_timestamp_2038' => true, 'create_database' => true,
-            'failover_read_only' => false,
+            'failover_read_only' => false, 'transactions' => true, 'primary_key_required' => false,
         );
 
         return array(
@@ -123,6 +136,69 @@ class expMySQLWireProfile
                 'label' => 'Amazon Aurora MySQL', 'driver' => 'expAuroraMySQLDB', 'implementation' => 'aurora', 'port' => 3306,
                 'measured' => false, 'failover_read_only' => true,
             ) + $mysql,
+            // Percona Server for MySQL: MySQL with Percona's additions; nothing the kernel uses differs
+            self::PERCONA => array(
+                'label' => 'Percona Server', 'driver' => 'expPerconaDB', 'implementation' => 'percona', 'port' => 3306,
+                'measured' => false,
+            ) + $mysql,
+            // Percona XtraDB Cluster (Galera): with pxc_strict_mode=ENFORCING (the default) LOCK TABLES, GET_LOCK(),
+            // XA and SERIALIZABLE are refused, and a table without a primary key takes no writes
+            self::PXC => array(
+                'label' => 'Percona XtraDB Cluster', 'driver' => 'expPerconaXtraDBClusterDB', 'implementation' => 'pxc', 'port' => 3306,
+                'measured' => false,
+                'isolation_levels' => array( 'READ UNCOMMITTED', 'READ COMMITTED', 'REPEATABLE READ' ),
+                'table_locks' => 'none', 'named_locks' => false, 'xa' => false, 'primary_key_required' => true,
+            ) + $mysql,
+            // Dolt: a MySQL-compatible database with Git's versioning of the data (a branch per staging database);
+            // REPEATABLE READ only, no XA, no OPTIMIZE/CHECKSUM TABLE
+            self::DOLT => array(
+                'label' => 'Dolt', 'driver' => 'expDoltDB', 'implementation' => 'dolt', 'port' => 3306,
+                'measured' => false,
+                'isolation_levels' => array( 'REPEATABLE READ' ),
+                'table_locks' => 'named', 'xa' => false, 'optimize_table' => false, 'checksum_table' => false,
+            ) + $mysql,
+            // OceanBase in MySQL mode (Community Edition 4.x): distributed; the default isolation is READ COMMITTED
+            self::OCEANBASE => array(
+                'label' => 'OceanBase (MySQL mode)', 'driver' => 'expOceanBaseDB', 'implementation' => 'oceanbase', 'port' => 2881,
+                'measured' => false,
+                'isolation_levels' => array( 'READ COMMITTED', 'REPEATABLE READ', 'SERIALIZABLE' ),
+                'default_isolation' => 'READ COMMITTED',
+                'table_locks' => 'named', 'auto_increment' => 'cached', 'xa' => false, 'optimize_table' => false,
+                'checksum_table' => false,
+            ) + $mysql,
+            // StarRocks and Apache Doris: analytical (MPP, columnar) databases on the MySQL protocol, for data tables,
+            // not for a site: no transactions over statements, no foreign keys, no AUTO_INCREMENT in MySQL's sense,
+            // their own CREATE TABLE (keys and distribution)
+            self::STARROCKS => array(
+                'label' => 'StarRocks', 'driver' => 'expStarRocksDB', 'implementation' => 'starrocks', 'port' => 9030,
+                'level' => 'datatable', 'measured' => false,
+                'foreign_keys' => 'refused', 'savepoints' => false, 'transactions' => false,
+                'isolation_levels' => array(), 'default_isolation' => '',
+                'table_locks' => 'none', 'named_locks' => false, 'share_lock' => 'none', 'fulltext' => 'refused',
+                'auto_increment' => 'unique', 'rename_table' => false, 'change_column_type' => false,
+                'delete_order_limit' => false, 'xa' => false, 'optimize_table' => false, 'checksum_table' => false,
+            ) + $mysql,
+            self::DORIS => array(
+                'label' => 'Apache Doris', 'driver' => 'expDorisDB', 'implementation' => 'doris', 'port' => 9030,
+                'level' => 'datatable', 'measured' => false,
+                'foreign_keys' => 'refused', 'savepoints' => false, 'transactions' => false,
+                'isolation_levels' => array(), 'default_isolation' => '',
+                'table_locks' => 'none', 'named_locks' => false, 'share_lock' => 'none', 'fulltext' => 'refused',
+                'auto_increment' => 'unique', 'rename_table' => false, 'change_column_type' => false,
+                'delete_order_limit' => false, 'xa' => false, 'optimize_table' => false, 'checksum_table' => false,
+            ) + $mysql,
+            // Manticore Search: a search engine on the MySQL protocol (SphinxQL); its real-time tables are data
+            // tables and a search backend, not a site database
+            self::MANTICORE => array(
+                'label' => 'Manticore Search', 'driver' => 'expManticoreDB', 'implementation' => 'manticore', 'port' => 9306,
+                'level' => 'datatable', 'measured' => false,
+                'foreign_keys' => 'refused', 'savepoints' => false, 'transactions' => false,
+                'isolation_levels' => array(), 'default_isolation' => '',
+                'table_locks' => 'none', 'named_locks' => false, 'share_lock' => 'none', 'fulltext' => 'native',
+                'auto_increment' => 'unique', 'rename_table' => false, 'change_column_type' => false,
+                'delete_order_limit' => false, 'xa' => false, 'optimize_table' => false, 'checksum_table' => false,
+                'create_database' => false,
+            ) + $mysql,
         );
     }
 
@@ -164,6 +240,11 @@ class expMySQLWireProfile
         $aliases = array( 'planetscale' => self::VITESS, 'vttestserver' => self::VITESS, 'memsql' => self::SINGLESTORE,
                           'singlestoredb' => self::SINGLESTORE, 'clustrix' => self::XPAND, 'mariadb-xpand' => self::XPAND,
                           'aurora-mysql' => self::AURORA, 'auroramysql' => self::AURORA, 'aurora_mysql' => self::AURORA,
+                          'percona-server' => self::PERCONA, 'perconaserver' => self::PERCONA, 'ps' => self::PERCONA,
+                          'percona-xtradb-cluster' => self::PXC, 'xtradb' => self::PXC, 'perconaxtradbcluster' => self::PXC,
+                          'dolthub' => self::DOLT, 'ob' => self::OCEANBASE,
+                          'oceanbase-ce' => self::OCEANBASE, 'apache-doris' => self::DORIS, 'manticoresearch' => self::MANTICORE,
+                          'manticore-search' => self::MANTICORE,
                           'mysqli' => self::MYSQL, 'ezmysqli' => self::MYSQL, 'ezmysql' => self::MYSQL );
         return isset( $aliases[$name] ) ? $aliases[$name] : $name;
     }
@@ -173,7 +254,8 @@ class expMySQLWireProfile
      *
      * @param string $version SELECT VERSION()
      * @param string $versionComment SELECT @@version_comment
-     * @param array $variables more answers, when asked: 'aurora_version', 'memsql_version' (null: the server does not know it)
+     * @param array $variables more answers, when asked: 'aurora_version', 'memsql_version', 'dolt_version', 'wsrep_on'
+     *        (null: the server does not know it)
      * @return string a profile name
      */
     public static function detect( $version, $versionComment = '', array $variables = array() )
@@ -190,6 +272,22 @@ class expMySQLWireProfile
             return self::XPAND;
         if ( !empty( $variables['aurora_version'] ) )
             return self::AURORA;
+        if ( stripos( $version, 'OceanBase' ) !== false || stripos( $comment, 'OceanBase' ) !== false )
+            return self::OCEANBASE;
+        if ( stripos( $comment, 'StarRocks' ) !== false || stripos( $version, 'StarRocks' ) !== false )
+            return self::STARROCKS;
+        if ( stripos( $comment, 'Doris' ) !== false || stripos( $version, 'Doris' ) !== false )
+            return self::DORIS;
+        if ( stripos( $comment, 'Manticore' ) !== false || stripos( $version, 'Manticore' ) !== false )
+            return self::MANTICORE;
+        if ( !empty( $variables['dolt_version'] ) || stripos( $comment, 'Dolt' ) !== false || stripos( $version, 'Dolt' ) !== false )
+            return self::DOLT;
+        // Galera under Percona (MariaDB's Galera stays MariaDB)
+        if ( stripos( $comment, 'XtraDB Cluster' ) !== false
+             || ( stripos( $comment, 'Percona' ) !== false && !empty( $variables['wsrep_on'] ) && strtoupper( (string)$variables['wsrep_on'] ) !== 'OFF' ) )
+            return self::PXC;
+        if ( stripos( $comment, 'Percona' ) !== false )
+            return self::PERCONA;
         if ( stripos( $version, 'MariaDB' ) !== false || stripos( $comment, 'MariaDB' ) !== false )
             return self::MARIADB;
         return self::MYSQL;
@@ -210,9 +308,10 @@ class expMySQLWireProfile
         // most statements are data: they go as they are, without a look past their first word
         if ( !preg_match( '/^\s*(CREATE|ALTER|RENAME|OPTIMIZE|BEGIN|SELECT|\()/i', $sql, $first ) )
             return array( $sql );
-        if ( ( strtoupper( $first[1] ) === 'SELECT' || $first[1] === '(' ) && stripos( $sql, 'SHARE' ) === false )
-            return array( $sql );
         $facts = self::get( $profile );
+        if ( ( strtoupper( $first[1] ) === 'SELECT' || $first[1] === '(' ) && stripos( $sql, 'SHARE' ) === false
+             && ( $facts['share_lock'] !== 'none' || stripos( $sql, 'FOR UPDATE' ) === false ) )
+            return array( $sql );
         $trimmed = rtrim( trim( $sql ), ';' );
         if ( $trimmed === '' )
             return array( $sql );
@@ -260,7 +359,12 @@ class expMySQLWireProfile
                 return array( $head . 'FOR UPDATE' );
             if ( $facts['share_lock'] === 'lock_in_share_mode' )
                 return array( $head . 'LOCK IN SHARE MODE' );
+            if ( $facts['share_lock'] === 'none' )
+                return array( rtrim( $head ) );
         }
+        // no row locks at all (StarRocks, Doris, Manticore): FOR UPDATE is left out
+        if ( $facts['share_lock'] === 'none' && preg_match( '/^(SELECT|\()/i', $trimmed ) && preg_match( '/\sFOR\s+UPDATE$/i', $trimmed, $m ) )
+            return array( rtrim( substr( $trimmed, 0, -strlen( $m[0] ) ) ) );
 
         return array( $sql );
     }

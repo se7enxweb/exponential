@@ -29,6 +29,12 @@ $databaseTypes = array(
     'singlestore' => array( 'type' => 'singlestore', 'port' => '3306', 'name' => 'exponential', 'user' => 'root' ),
     'xpand'       => array( 'type' => 'xpand',       'port' => '3306', 'name' => 'exponential', 'user' => 'root' ),
     'aurora'      => array( 'type' => 'aurora',      'port' => '3306', 'name' => 'exponential', 'user' => 'admin' ),
+    'percona'     => array( 'type' => 'percona',     'port' => '3306', 'name' => 'exponential', 'user' => 'root' ),
+    'pxc'         => array( 'type' => 'pxc',         'port' => '3306', 'name' => 'exponential', 'user' => 'root' ),
+    // Dolt: a database per site; a Dolt branch per staging copy (see the driver page)
+    'dolt'        => array( 'type' => 'dolt',        'port' => '3306', 'name' => 'exponential', 'user' => 'root' ),
+    // OceanBase in MySQL mode: the user of a MySQL tenant, root@sys on the single-node container
+    'oceanbase'   => array( 'type' => 'oceanbase',   'port' => '2881', 'name' => 'exponential', 'user' => 'root' ),
     // Firebird 4/5: the database must exist; the name is an alias of databases.conf or the file's path on the server
     'firebird' => array( 'type' => 'firebird', 'port' => '3050', 'name' => 'exponential', 'user' => 'SYSDBA' ),
     // Db2 for LUW 11.5/12.1 over pdo_ibm: the database must exist (PAGESIZE 32 K, UTF-8, a user temporary tablespace)
@@ -78,6 +84,7 @@ $databaseAliases = array( 'sqlite3' => 'sqlite', 'mysqli' => 'mysql', 'mariadb' 
                           'oci8' => 'oracle', 'ezoracle' => 'oracle',
                           'mssql' => 'sqlserver', 'sqlsrv' => 'sqlserver',
                           'planetscale' => 'vitess', 'memsql' => 'singlestore', 'aurora-mysql' => 'aurora', 'auroramysql' => 'aurora',
+                          'percona-server' => 'percona', 'percona-xtradb-cluster' => 'pxc', 'xtradb' => 'pxc', 'ob' => 'oceanbase',
                           'fb' => 'firebird', 'pdo_firebird' => 'firebird', 'monetdbd' => 'monetdb',
                           'cockroach' => 'cockroachdb', 'crdb' => 'cockroachdb', 'yugabyte' => 'yugabytedb', 'ysql' => 'yugabytedb',
                           'aurora-postgresql' => 'aurorapostgresql',
@@ -186,9 +193,8 @@ if ( isset( $databaseAliases[$db] ) )
     $db = $databaseAliases[$db];
 if ( !isset( $databaseTypes[$db] ) )
 {
-    fwrite( STDERR, "Unknown database type '{$options['db']}': use sqlite, mysql, pgsql, mongodb, oracle, sqlserver, tidb, vitess, singlestore, xpand, aurora, firebird,"
-                  . " duckdb, monetdb, cockroachdb, yugabytedb, neon, supabase, aurorapostgresql, alloydb, timescaledb, citus, db2, informix, libsql, turso, rqlite, d1, odbc, hana or ase
-" );
+    fwrite( STDERR, "Unknown database type '{$options['db']}': use sqlite, mysql, pgsql, mongodb, oracle, sqlserver, tidb, vitess, singlestore, xpand, aurora, percona, pxc, dolt, oceanbase, firebird,"
+                  . " duckdb, monetdb, cockroachdb, yugabytedb, neon, supabase, aurorapostgresql, alloydb, timescaledb, citus, db2, informix, libsql, turso, rqlite, d1, odbc, hana or ase\n" );
     exit( 1 );
 }
 $dbDefaults = $databaseTypes[$db];
@@ -313,7 +319,7 @@ if ( !in_array( $options['cluster'], array( 'single', 'one-node' ), true ) || ( 
     fwrite( STDERR, "--cluster is single or one-node, and --cluster-share an absolute path\n" );
     exit( 1 );
 }
-if ( $options['cluster'] === 'one-node' && !in_array( $db, array( 'mysql', 'mysqli', 'pgsql', 'postgresql', 'tidb', 'vitess', 'singlestore', 'xpand', 'aurora' ), true )
+if ( $options['cluster'] === 'one-node' && !in_array( $db, array( 'mysql', 'mysqli', 'pgsql', 'postgresql', 'tidb', 'vitess', 'singlestore', 'xpand', 'aurora', 'percona', 'pxc', 'dolt', 'oceanbase' ), true )
      && !( $db === 'odbc' && in_array( $odbcDialect, array( 'postgresql', 'sqlserver', 'mysql' ), true ) ) )
 {
     fwrite( STDERR, "--cluster=one-node needs --db=mysql (or pgsql once the kernel has its PostgreSQL cluster backend)\n" );
@@ -398,7 +404,7 @@ $sections = array(
                                                                     'ConnectionString' => $options['db-connection-string'] ), 'strlen' ) : array() )
                           + ( $db === 'sqlserver' || $odbcDialect === 'sqlserver' ? array( 'Encrypt' => $options['db-encrypt'] !== '' ? $options['db-encrypt'] : 'yes',
                                                            'TrustServerCertificate' => $flags['db-trust-server-certificate'] ? 'enabled' : 'disabled' ) : array() )
-                          + ( in_array( $db, array( 'tidb', 'vitess', 'singlestore', 'xpand', 'aurora' ), true ) && $options['db-ssl'] !== ''
+                          + ( in_array( $db, array( 'tidb', 'vitess', 'singlestore', 'xpand', 'aurora', 'percona', 'pxc', 'dolt', 'oceanbase' ), true ) && $options['db-ssl'] !== ''
                               ? array_filter( array( 'SSL' => $options['db-ssl'], 'SSLCA' => $options['db-ssl-ca'] ), 'strlen' ) : array() )
                           + ( in_array( $db, $pgWireTypes, true ) ? array_filter( array( 'SSLMode' => $options['db-sslmode'], 'SSLRootCert' => $options['db-sslrootcert'],
                                                                                          'Pooler' => $options['db-pooler'], 'Endpoint' => $options['db-endpoint'] ), 'strlen' ) : array() )
@@ -580,7 +586,8 @@ Database (default: SQLite, no server needed)
                          existing database, PAGE_SIZE 16384 and UTF8)
                          (oracle: needs oci8 and extension/ezoracle)
                          MySQL protocol, with mysqli: tidb, vitess (planetscale),
-                         singlestore (memsql), xpand, aurora (aurora-mysql)
+                         singlestore (memsql), xpand, aurora (aurora-mysql), percona,
+                         pxc (Percona XtraDB Cluster), dolt, oceanbase (MySQL mode)
                          (vitess: the keyspace must exist)
                          (duckdb: needs PHP's FFI extension and libduckdb, see [DuckDBSettings])
                          (db2, informix: need pdo_ibm and an existing database, see the
@@ -593,7 +600,7 @@ Database (default: SQLite, no server needed)
                          with FreeTDS, see [ASESettings]; not tested against a server)
   --db-host=<host>       default localhost
   --db-port=<port>       default 3306 (mysql), 5432 (pgsql), 27017 (mongodb),
-                         1521 (oracle), 1433 (sqlserver), 4000 (tidb), 3050 (firebird),
+                         1521 (oracle), 1433 (sqlserver), 4000 (tidb), 2881 (oceanbase), 3050 (firebird),
                          26257 (cockroachdb), 5433 (yugabytedb),
                          50000 (db2, monetdb), 9089 (informix, DRDA), 8080 (libsql), 443 (turso),
                          39041 (hana: the tenant database's SQL port), 5000 (ase)
@@ -614,7 +621,7 @@ Database (default: SQLite, no server needed)
   --db-trust-server-certificate
                          sqlserver: accept the server's certificate without
                          checking it (a self-signed one, on a trusted network)
-  --db-ssl=<mode>        tidb, vitess, singlestore, xpand, aurora: enabled (TLS),
+  --db-ssl=<mode>        tidb, vitess, singlestore, xpand, aurora, percona, pxc, dolt, oceanbase: enabled (TLS),
                          verify (TLS, certificate checked) or disabled (default)
   --db-ssl-ca=<file>     the CA file for --db-ssl=verify (default: the system's)
   --db-sslmode=<mode>    cockroachdb, yugabytedb, neon, supabase, aurorapostgresql: disable, require, verify-ca

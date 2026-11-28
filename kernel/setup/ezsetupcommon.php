@@ -107,6 +107,34 @@ function eZSetupDatabaseMap()
                                      'required_version' => '8.0.0',
                                      'has_demo_data' => true,
                                      'supports_unicode' => true ),
+                  'percona' => array( 'type' => 'percona',
+                                  'driver' => 'percona',
+                                  'family' => 'mysqli', 'php_extension' => 'mysqli',
+                                  'name' => 'Percona Server',
+                                  'required_version' => '8.0.0',
+                                  'has_demo_data' => true,
+                                  'supports_unicode' => true ),
+                  'pxc' => array( 'type' => 'pxc',
+                                  'driver' => 'pxc',
+                                  'family' => 'mysqli', 'php_extension' => 'mysqli',
+                                  'name' => 'Percona XtraDB Cluster',
+                                  'required_version' => '8.0.0',
+                                  'has_demo_data' => true,
+                                  'supports_unicode' => true ),
+                  'dolt' => array( 'type' => 'dolt',
+                                  'driver' => 'dolt',
+                                  'family' => 'mysqli', 'php_extension' => 'mysqli',
+                                  'name' => 'Dolt',
+                                  'required_version' => '8.0.0',
+                                  'has_demo_data' => true,
+                                  'supports_unicode' => true ),
+                  'oceanbase' => array( 'type' => 'oceanbase',
+                                  'driver' => 'oceanbase',
+                                  'family' => 'mysqli', 'php_extension' => 'mysqli',
+                                  'name' => 'OceanBase (MySQL mode)',
+                                  'required_version' => '5.7.25',
+                                  'has_demo_data' => true,
+                                  'supports_unicode' => true ),
                   // expFirebirdDB in the kernel: pdo_firebird of PHP 8.4 or later, Firebird 4 or 5
                   'firebird' => array( 'type' => 'firebird',
                                        'driver' => 'firebird',
@@ -337,7 +365,8 @@ function eZSetupDatabaseFamily( $type )
 if ( !function_exists( 'eZSetupIsMySQLFamily' ) ) {
 /**
  * True for a database type of the wizard that is MySQL or speaks its protocol
- * (TiDB, Vitess, SingleStore, Xpand, Aurora MySQL: the 'family' of their entry
+ * (TiDB, Vitess, SingleStore, Xpand, Aurora MySQL, Percona Server, Percona XtraDB Cluster, Dolt,
+ * OceanBase: the 'family' of their entry
  * in eZSetupDatabaseMap()), and is set up as MySQL is.
  *
  * @param string $type

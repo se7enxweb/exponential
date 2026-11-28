@@ -88,11 +88,20 @@ class expMySQLWireDBTest extends PHPUnit\Framework\TestCase
     /** MWD-03 */
     public function testBegin()
     {
-        foreach ( array( 'tidb', 'vitess', 'singlestore', 'xpand', 'aurora' ) as $profile )
+        foreach ( array( 'tidb', 'vitess', 'singlestore', 'xpand', 'aurora', 'percona', 'pxc', 'dolt', 'oceanbase' ) as $profile )
         {
             $db = self::driver( $profile );
             $db->beginQuery();
             $this->assertSame( array( 'BEGIN' ), $db->sent, $profile );
+        }
+        // StarRocks, Doris, Manticore: no transaction is sent at all
+        foreach ( array( 'starrocks', 'doris', 'manticore' ) as $profile )
+        {
+            $db = self::driver( $profile );
+            $this->assertTrue( $db->beginQuery(), $profile );
+            $this->assertTrue( $db->commitQuery(), $profile );
+            $this->assertTrue( $db->rollbackQuery(), $profile );
+            $this->assertSame( array(), $db->sent, $profile );
         }
     }
 
@@ -260,7 +269,7 @@ class expMySQLWireDBTest extends PHPUnit\Framework\TestCase
     {
         require_once 'kernel/setup/ezsetupcommon.php';
         $map = eZSetupDatabaseMap();
-        foreach ( array( 'tidb', 'vitess', 'singlestore', 'xpand', 'aurora' ) as $type )
+        foreach ( array( 'tidb', 'vitess', 'singlestore', 'xpand', 'aurora', 'percona', 'pxc', 'dolt', 'oceanbase' ) as $type )
         {
             $this->assertArrayHasKey( $type, $map );
             $this->assertSame( $type, $map[$type]['type'] );
@@ -272,6 +281,9 @@ class expMySQLWireDBTest extends PHPUnit\Framework\TestCase
         $this->assertFalse( eZSetupIsMySQLFamily( 'pgsql' ) );
         $this->assertFalse( eZSetupIsMySQLFamily( 'sqlserver' ) );
         $this->assertSame( 'mysqli', expClusterSetup::engineOf( 'planetscale' ) );
+        // the analytical and search databases hold data tables, not a site
+        foreach ( array( 'starrocks', 'doris', 'manticore' ) as $type )
+            $this->assertArrayNotHasKey( $type, $map, $type );
     }
 
     /** MWD-08: a data table connection names the database as its engine, or engine mysql and the option profile */
@@ -291,6 +303,13 @@ class expMySQLWireDBTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'ez', $plan['via'] );
         $this->assertSame( 'tidb', $plan['implementation'] );
         $this->assertSame( array( 'Profile' => 'tidb', 'SSL' => 'enabled' ), $plan['parameters']['mysqlwire'] );
+        foreach ( array( 'starrocks' => 'starrocks', 'Apache-Doris' => 'doris', 'manticoresearch' => 'manticore', 'dolt' => 'dolt' ) as $engine => $profile )
+        {
+            $plan = expDataConnections::plan( array( 'identifier' => 'x', 'engine' => $engine, 'server' => 'h', 'database' => 'd' ) );
+            $this->assertSame( '', $plan['error'], $engine );
+            $this->assertSame( $profile, $plan['implementation'], $engine );
+            $this->assertSame( array( 'Profile' => $profile ), $plan['parameters']['mysqlwire'], $engine );
+        }
         $plan = expDataConnections::plan( array( 'identifier' => 'x', 'engine' => 'mysql', 'server' => 'h', 'database' => 'd' ) );
         $this->assertSame( 'ezmysqli', $plan['implementation'] );
         $this->assertArrayNotHasKey( 'mysqlwire', $plan['parameters'] );
@@ -300,7 +319,7 @@ class expMySQLWireDBTest extends PHPUnit\Framework\TestCase
     public function testInstallerKnowsTheDrivers()
     {
         $source = (string)file_get_contents( 'bin/php/install.php' );
-        foreach ( array( 'tidb', 'vitess', 'singlestore', 'xpand', 'aurora' ) as $type )
+        foreach ( array( 'tidb', 'vitess', 'singlestore', 'xpand', 'aurora', 'percona', 'pxc', 'dolt', 'oceanbase' ) as $type )
             $this->assertMatchesRegularExpression( "/'$type'\s*=> array\( 'type' => '$type'/", $source );
         foreach ( array( "'planetscale' => 'vitess'", "'memsql' => 'singlestore'", "'aurora-mysql' => 'aurora'", "'db-ssl'", "'db-ssl-ca'" ) as $needle )
             $this->assertStringContainsString( $needle, $source );

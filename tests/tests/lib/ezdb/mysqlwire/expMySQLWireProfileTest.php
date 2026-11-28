@@ -54,20 +54,26 @@ class expMySQLWireProfileTest extends PHPUnit\Framework\TestCase
             $this->assertContains( $facts['level'], array( 'site', 'datatable', 'import' ), $name );
             $this->assertContains( $facts['foreign_keys'], array( 'enforced', 'refused', 'ignored' ), $name );
             $this->assertContains( $facts['table_locks'], array( 'native', 'named', 'none' ), $name );
-            $this->assertContains( $facts['share_lock'], array( 'native', 'for_update', 'lock_in_share_mode' ), $name );
+            $this->assertContains( $facts['share_lock'], array( 'native', 'for_update', 'lock_in_share_mode', 'none' ), $name );
             $this->assertContains( $facts['fulltext'], array( 'native', 'ignored', 'refused' ), $name );
             $this->assertContains( $facts['auto_increment'], array( 'consecutive', 'cached', 'unique' ), $name );
-            $this->assertContains( $facts['default_isolation'], $facts['isolation_levels'], $name );
+            if ( $facts['transactions'] )
+                $this->assertContains( $facts['default_isolation'], $facts['isolation_levels'], $name );
+            else
+                $this->assertSame( 'datatable', $facts['level'], $name . ': a database without transactions holds no site' );
             $this->assertTrue( class_exists( $facts['driver'] ), $facts['driver'] );
         }
-        $this->assertSame( array( 'mysql', 'mariadb', 'tidb', 'vitess', 'singlestore', 'xpand', 'aurora' ), expMySQLWireProfile::names() );
+        $this->assertSame( array( 'mysql', 'mariadb', 'tidb', 'vitess', 'singlestore', 'xpand', 'aurora', 'percona', 'pxc', 'dolt',
+                                  'oceanbase', 'starrocks', 'doris', 'manticore' ), expMySQLWireProfile::names() );
     }
 
     /** MW-01 */
     public function testEachDriverClassHasItsProfile()
     {
         $classes = array( 'tidb' => 'expTiDBDB', 'vitess' => 'expVitessDB', 'singlestore' => 'expSingleStoreDB',
-                          'xpand' => 'expXpandDB', 'aurora' => 'expAuroraMySQLDB' );
+                          'xpand' => 'expXpandDB', 'aurora' => 'expAuroraMySQLDB', 'percona' => 'expPerconaDB',
+                          'pxc' => 'expPerconaXtraDBClusterDB', 'dolt' => 'expDoltDB', 'oceanbase' => 'expOceanBaseDB',
+                          'starrocks' => 'expStarRocksDB', 'doris' => 'expDorisDB', 'manticore' => 'expManticoreDB' );
         foreach ( $classes as $profile => $class )
         {
             $this->assertTrue( is_subclass_of( $class, 'expMySQLWireDB' ), $class );
@@ -85,7 +91,10 @@ class expMySQLWireProfileTest extends PHPUnit\Framework\TestCase
         $ini = (string)file_get_contents( 'settings/site.ini' );
         $aliases = array( 'tidb' => 'expTiDBDB', 'vitess' => 'expVitessDB', 'planetscale' => 'expVitessDB',
                           'singlestore' => 'expSingleStoreDB', 'memsql' => 'expSingleStoreDB', 'xpand' => 'expXpandDB',
-                          'aurora' => 'expAuroraMySQLDB', 'auroramysql' => 'expAuroraMySQLDB' );
+                          'aurora' => 'expAuroraMySQLDB', 'auroramysql' => 'expAuroraMySQLDB', 'percona' => 'expPerconaDB',
+                          'pxc' => 'expPerconaXtraDBClusterDB', 'xtradb' => 'expPerconaXtraDBClusterDB', 'dolt' => 'expDoltDB',
+                          'oceanbase' => 'expOceanBaseDB', 'starrocks' => 'expStarRocksDB', 'doris' => 'expDorisDB',
+                          'manticore' => 'expManticoreDB' );
         foreach ( $aliases as $alias => $class )
             $this->assertStringContainsString( "\nImplementationAlias[$alias]=$class\n", $ini );
         $this->assertStringContainsString( "\n[MySQLWireSettings]\n", $ini );
@@ -102,6 +111,10 @@ class expMySQLWireProfileTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'xpand', expMySQLWireProfile::normalizeName( 'clustrix' ) );
         $this->assertSame( 'mysql', expMySQLWireProfile::normalizeName( 'ezmysqli' ) );
         $this->assertSame( 'tidb', expMySQLWireProfile::normalizeName( ' TiDB ' ) );
+        $this->assertSame( 'pxc', expMySQLWireProfile::normalizeName( 'Percona-XtraDB-Cluster' ) );
+        $this->assertSame( 'percona', expMySQLWireProfile::normalizeName( 'percona-server' ) );
+        $this->assertSame( 'oceanbase', expMySQLWireProfile::normalizeName( 'oceanbase-ce' ) );
+        $this->assertSame( 'manticore', expMySQLWireProfile::normalizeName( 'manticoresearch' ) );
         $facts = expMySQLWireProfile::get( 'planetscale' );
         $this->assertSame( 'vitess', $facts['name'] );
         $this->expectException( InvalidArgumentException::class );
@@ -118,6 +131,15 @@ class expMySQLWireProfileTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'xpand', expMySQLWireProfile::detect( '5.0.45-Xpand-6.1.1', 'Xpand' ) );
         $this->assertSame( 'aurora', expMySQLWireProfile::detect( '8.0.32', 'Source distribution', array( 'aurora_version' => '3.05.2', 'memsql_version' => null ) ) );
         $this->assertSame( 'mariadb', expMySQLWireProfile::detect( '10.11.6-MariaDB', 'MariaDB Server' ) );
+        $this->assertSame( 'mariadb', expMySQLWireProfile::detect( '10.11.6-MariaDB', 'MariaDB Server', array( 'wsrep_on' => 'ON' ) ), 'MariaDB Galera stays MariaDB' );
+        $this->assertSame( 'percona', expMySQLWireProfile::detect( '8.4.3-3', 'Percona Server (GPL), Release 3, Revision 1a7aa2b4' ) );
+        $this->assertSame( 'pxc', expMySQLWireProfile::detect( '8.4.3-3.1', 'Percona XtraDB Cluster (GPL), Release rel3, Revision 2b1f0d5, WSREP version 26.1.4.3' ) );
+        $this->assertSame( 'pxc', expMySQLWireProfile::detect( '8.4.3-3.1', 'Percona Server (GPL)', array( 'wsrep_on' => 'ON' ) ) );
+        $this->assertSame( 'dolt', expMySQLWireProfile::detect( '8.0.33', 'Dolt' ) );
+        $this->assertSame( 'oceanbase', expMySQLWireProfile::detect( '5.7.25-OceanBase_CE-v4.3.5.0', 'OceanBase_CE 4.3.5.0 (r100000) (Built Jan 1 2025)' ) );
+        $this->assertSame( 'starrocks', expMySQLWireProfile::detect( '8.0.33', 'StarRocks version 3.4.0' ) );
+        $this->assertSame( 'doris', expMySQLWireProfile::detect( '5.7.99', 'Doris version doris-2.1.0' ) );
+        $this->assertSame( 'manticore', expMySQLWireProfile::detect( '13.2.3 213b3b5c4@25051604 (columnar 5.0.1)', 'Manticore Search' ) );
         $this->assertSame( 'mysql', expMySQLWireProfile::detect( '8.4.3', 'MySQL Community Server - GPL', array( 'aurora_version' => null ) ) );
     }
 
@@ -325,5 +347,22 @@ class expMySQLWireProfileTest extends PHPUnit\Framework\TestCase
         $sql = "CREATE TABLE t ( a varchar(10) DEFAULT ')', b int )";
         $this->assertSame( strlen( $sql ) - 1, expMySQLWireProfile::matchingParenthesis( $sql, strpos( $sql, '(' ) ) );
         $this->assertFalse( expMySQLWireProfile::matchingParenthesis( 'CREATE TABLE t ( a int', 15 ) );
+    }
+
+    /** MW-10: the analytical and search databases take no row lock and no transaction */
+    public function testDatabasesWithoutRowLocks()
+    {
+        foreach ( array( 'starrocks', 'doris', 'manticore' ) as $profile )
+        {
+            $this->assertSame( 'SELECT id FROM t WHERE a = 1', self::one( $profile, 'SELECT id FROM t WHERE a = 1 FOR UPDATE' ), $profile );
+            $this->assertSame( 'SELECT id FROM t', self::one( $profile, 'SELECT id FROM t LOCK IN SHARE MODE' ), $profile );
+            $this->assertSame( 'SELECT id FROM t', self::one( $profile, 'SELECT id FROM t' ), $profile );
+            $facts = expMySQLWireProfile::get( $profile );
+            $this->assertFalse( $facts['transactions'], $profile );
+            $this->assertSame( 'datatable', $facts['level'], $profile );
+        }
+        $this->assertSame( 'SELECT id FROM t FOR UPDATE', self::one( 'dolt', 'SELECT id FROM t FOR UPDATE' ) );
+        $this->assertSame( 'SELECT id FROM t LOCK IN SHARE MODE', self::one( 'percona', 'SELECT id FROM t LOCK IN SHARE MODE' ) );
+        $this->assertSame( 'none', expMySQLWireProfile::get( 'pxc' )['table_locks'], 'LOCK TABLES and GET_LOCK() are refused in strict mode' );
     }
 }

@@ -97,7 +97,9 @@ class expMySQLWireTestKit
 {
     /** The live profiles and the driver class of each */
     const LIVE = array( 'tidb' => 'expTiDBDB', 'vitess' => 'expVitessDB', 'singlestore' => 'expSingleStoreDB',
-                        'xpand' => 'expXpandDB', 'aurora' => 'expAuroraMySQLDB' );
+                        'xpand' => 'expXpandDB', 'aurora' => 'expAuroraMySQLDB', 'percona' => 'expPerconaDB',
+                        'pxc' => 'expPerconaXtraDBClusterDB', 'dolt' => 'expDoltDB', 'oceanbase' => 'expOceanBaseDB',
+                        'starrocks' => 'expStarRocksDB', 'doris' => 'expDorisDB', 'manticore' => 'expManticoreDB' );
 
     /**
      * The live server of a profile from the environment, null when none is set.

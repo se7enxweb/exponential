@@ -51,6 +51,9 @@ class expClusterSetup
                           'tidb' => 'mysqli', 'exptidbdb' => 'mysqli', 'vitess' => 'mysqli', 'planetscale' => 'mysqli', 'expvitessdb' => 'mysqli',
                           'singlestore' => 'mysqli', 'memsql' => 'mysqli', 'expsinglestoredb' => 'mysqli', 'xpand' => 'mysqli', 'expxpanddb' => 'mysqli',
                           'aurora' => 'mysqli', 'auroramysql' => 'mysqli', 'expauroramysqldb' => 'mysqli',
+                          'percona' => 'mysqli', 'expperconadb' => 'mysqli', 'pxc' => 'mysqli', 'xtradb' => 'mysqli',
+                          'expperconaxtradbclusterdb' => 'mysqli', 'dolt' => 'mysqli', 'expdoltdb' => 'mysqli',
+                          'oceanbase' => 'mysqli', 'expoceanbasedb' => 'mysqli',
                           'ezpostgresql' => 'postgresql', 'postgresql' => 'postgresql', 'pgsql' => 'postgresql',
                           // databases that speak the PostgreSQL protocol (their drivers' databaseName() is postgresql): the
                           // PostgreSQL backend (doc/eng-us/features/6.0/postgresql-wire-databases.md); not Spanner, which

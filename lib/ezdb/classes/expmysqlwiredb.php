@@ -9,8 +9,10 @@
 
 /**
  * The MySQL driver for a database that speaks the MySQL protocol but is not MySQL: TiDB (expTiDBDB), Vitess and
- * PlanetScale (expVitessDB), SingleStore (expSingleStoreDB), MariaDB Xpand (expXpandDB) and Amazon Aurora MySQL
- * (expAuroraMySQLDB). Each of those is this class with its profile (expMySQLWireProfile).
+ * PlanetScale (expVitessDB), SingleStore (expSingleStoreDB), MariaDB Xpand (expXpandDB), Amazon Aurora MySQL
+ * (expAuroraMySQLDB), Percona Server (expPerconaDB), Percona XtraDB Cluster (expPerconaXtraDBClusterDB), Dolt
+ * (expDoltDB), OceanBase (expOceanBaseDB), StarRocks (expStarRocksDB), Apache Doris (expDorisDB) and Manticore Search
+ * (expManticoreDB). Each of those is this class with its profile (expMySQLWireProfile).
  *
  * databaseName() stays 'mysql': the kernel's MySQL statements, the MySQL schema handler (eZMysqlSchema) and the
  * MySQL cluster backend run as they are, and this driver sends each statement the way the server takes it
@@ -286,7 +288,7 @@ class expMySQLWireDB extends eZMySQLiDB
             return null;
         $row = array_values( $row );
         $variables = array();
-        foreach ( array( 'aurora_version', 'memsql_version' ) as $name )
+        foreach ( array( 'aurora_version', 'memsql_version', 'dolt_version', 'wsrep_on' ) as $name )
         {
             $value = $this->rawRow( $this->DBWriteConnection, "SELECT @@$name" );
             $variables[$name] = $value !== null ? reset( $value ) : null;
@@ -412,8 +414,25 @@ class expMySQLWireDB extends eZMySQLiDB
 
     function beginQuery()
     {
+        // StarRocks, Doris, Manticore: no transaction over statements; each statement stands alone
+        if ( !$this->mysqlWireFacts()['transactions'] )
+            return true;
         // BEGIN WORK is refused by TiDB and Vitess; BEGIN means the same everywhere
         return $this->query( 'BEGIN' );
+    }
+
+    function commitQuery()
+    {
+        if ( !$this->mysqlWireFacts()['transactions'] )
+            return true;
+        return parent::commitQuery();
+    }
+
+    function rollbackQuery()
+    {
+        if ( !$this->mysqlWireFacts()['transactions'] )
+            return true;
+        return parent::rollbackQuery();
     }
 
     function lock( $table )
