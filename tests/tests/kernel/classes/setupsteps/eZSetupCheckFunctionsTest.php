@@ -208,7 +208,7 @@ class eZSetupCheckFunctionsTest extends PHPUnit\Framework\TestCase
         // after Oracle the databases of the PostgreSQL wire protocol, which go with PHP's pgsql extension, then the
         // databases a site reaches over ODBC
         $this->assertSame( array( 'mysqli', 'pgsql', 'sqlite3', 'mongodb', 'sqlserver', 'tidb', 'vitess', 'singlestore', 'xpand', 'aurora', 'firebird', 'db2', 'informix', 'hana', 'ase', 'duckdb', 'libsql', 'turso', 'monetdb', 'oci8',
-                                  'cockroachdb', 'yugabytedb', 'neon', 'supabase', 'aurorapostgresql',
+                                  'cockroachdb', 'yugabytedb', 'neon', 'supabase', 'aurorapostgresql', 'alloydb', 'timescaledb', 'citus',
                                   'odbc_sqlserver', 'odbc_pgsql', 'odbc_mysql', 'odbc_db2' ),
                            array_keys( $map ) );
         // databases that speak the MySQL protocol: set up as MySQL, each with its own driver

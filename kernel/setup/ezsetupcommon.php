@@ -297,7 +297,11 @@ function eZSetupPostgreSQLWireDatabaseMap()
                   'yugabytedb' => $entry( 'yugabytedb', 'YugabyteDB', '11.2' ),
                   'neon' => $entry( 'neon', 'Neon (PostgreSQL)', '14.0' ),
                   'supabase' => $entry( 'supabase', 'Supabase (PostgreSQL)', '14.0' ),
-                  'aurorapostgresql' => $entry( 'aurorapostgresql', 'Amazon Aurora PostgreSQL', '13.0' ) );
+                  'aurorapostgresql' => $entry( 'aurorapostgresql', 'Amazon Aurora PostgreSQL', '13.0' ),
+                  // PostgreSQL with an extension of its own (version() says PostgreSQL)
+                  'alloydb' => $entry( 'alloydb', 'AlloyDB Omni (PostgreSQL)', '14.0' ),
+                  'timescaledb' => $entry( 'timescaledb', 'TimescaleDB (PostgreSQL)', '13.0' ),
+                  'citus' => $entry( 'citus', 'Citus / Azure Cosmos DB for PostgreSQL', '13.0' ) );
 }
 }
 

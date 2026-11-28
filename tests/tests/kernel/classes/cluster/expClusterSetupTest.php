@@ -115,7 +115,8 @@ class expClusterSetupTest extends PHPUnit\Framework\TestCase
         $backends = array( 'postgresql' => 'eZDFSFileHandlerPostgresqlBackend' );
         $cases = array( 'cockroachdb' => 26257, 'expCockroachDB' => 26257, 'crdb' => 26257, 'yugabytedb' => 5433, 'expYugabyteDB' => 5433,
                         'neon' => 5432, 'expNeonDB' => 5432, 'supabase' => 5432, 'expSupabaseDB' => 5432, 'aurorapostgresql' => 5432,
-                        'expAuroraPostgreSQLDB' => 5432 );
+                        'expAuroraPostgreSQLDB' => 5432, 'alloydb' => 5432, 'expAlloyDB' => 5432, 'timescaledb' => 5432, 'expTimescaleDB' => 5432,
+                        'citus' => 5432, 'expCitusDB' => 5432 );
         foreach ( $cases as $implementation => $port )
         {
             $this->assertSame( 'postgresql', expClusterSetup::engineOf( $implementation ), $implementation );

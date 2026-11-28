@@ -115,6 +115,9 @@
 ##   Aurora (aurora alone is Aurora MySQL);
 ##   SSLMode, Pooler and Endpoint of [database_init] set TLS and the pooler
 ##   ([PostgreSQLWireSettings] of the new site)
+## - alloydb, timescaledb, citus - PostgreSQL with an extension of its own:
+##   AlloyDB Omni, TimescaleDB, Citus (Azure Cosmos DB for PostgreSQL is Citus:
+##   user citus, database citus, SSLMode=require)
 ## - libsql - a libSQL server (sqld; sqld is accepted too), SQLite over HTTP with
 ##   PHP's curl extension; turso - the same in Turso's cloud. Server and Port name
 ##   the server (8080, 443 for turso), Password is the auth token; URL and TLS of
@@ -167,7 +170,8 @@
 ## Type=odbc: more keywords of the connection (SSLmode=require ...)
 #ConnectionString=
 ## SSLMode=<disable|require|verify-ca|verify-full>
-## cockroachdb, yugabytedb, neon, supabase, aurorapostgresql: TLS of the connection
+## cockroachdb, yugabytedb, neon, supabase, aurorapostgresql, alloydb, timescaledb,
+## citus: TLS of the connection
 ## (empty: the database's default, require for Neon, Supabase and Aurora)
 #SSLMode=
 ## SSLRootCert=<file>

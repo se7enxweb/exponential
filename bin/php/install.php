@@ -49,6 +49,11 @@ $databaseTypes = array(
     'neon'        => array( 'type' => 'neon',        'port' => '5432',  'name' => 'neondb',      'user' => '' ),
     'supabase'    => array( 'type' => 'supabase',    'port' => '5432',  'name' => 'postgres',    'user' => 'postgres' ),
     'aurorapostgresql' => array( 'type' => 'aurorapostgresql', 'port' => '5432', 'name' => 'exponential', 'user' => 'postgres' ),
+    // PostgreSQL with an extension of its own: AlloyDB (Omni), TimescaleDB, Citus (Azure Cosmos DB for PostgreSQL: user
+    // citus, database citus, --db-sslmode=require)
+    'alloydb'     => array( 'type' => 'alloydb',     'port' => '5432',  'name' => 'exponential', 'user' => 'postgres' ),
+    'timescaledb' => array( 'type' => 'timescaledb', 'port' => '5432',  'name' => 'exponential', 'user' => 'postgres' ),
+    'citus'       => array( 'type' => 'citus',       'port' => '5432',  'name' => 'exponential', 'user' => 'postgres' ),
     // libSQL over HTTP (expLibSQLDB, the SQLite driver): a libSQL server (sqld) or Turso's cloud; the password is the auth token
     'libsql'   => array( 'type' => 'libsql',   'port' => '8080',  'name' => 'exponential', 'user' => '' ),
     'turso'    => array( 'type' => 'turso',    'port' => '443',   'name' => 'exponential', 'user' => '' ),
@@ -71,9 +76,11 @@ $databaseAliases = array( 'sqlite3' => 'sqlite', 'mysqli' => 'mysql', 'mariadb' 
                           'fb' => 'firebird', 'pdo_firebird' => 'firebird', 'monetdbd' => 'monetdb',
                           'cockroach' => 'cockroachdb', 'crdb' => 'cockroachdb', 'yugabyte' => 'yugabytedb', 'ysql' => 'yugabytedb',
                           'aurora-postgresql' => 'aurorapostgresql',
+                          'alloydbomni' => 'alloydb', 'alloy' => 'alloydb', 'timescale' => 'timescaledb', 'tigerdata' => 'timescaledb',
+                          'citusdata' => 'citus', 'cosmosdbpostgresql' => 'citus', 'cosmosdb-postgresql' => 'citus',
                           'ibm_db2' => 'db2', 'pdo_ibm' => 'db2', 'ifx' => 'informix', 'sqld' => 'libsql',
                           'saphana' => 'hana', 'hdb' => 'hana', 'sybase' => 'ase', 'sapase' => 'ase' );
-$pgWireTypes = array( 'cockroachdb', 'yugabytedb', 'neon', 'supabase', 'aurorapostgresql' );
+$pgWireTypes = array( 'cockroachdb', 'yugabytedb', 'neon', 'supabase', 'aurorapostgresql', 'alloydb', 'timescaledb', 'citus' );
 
 $options = array(
     'db'             => 'sqlite',
@@ -175,7 +182,7 @@ if ( isset( $databaseAliases[$db] ) )
 if ( !isset( $databaseTypes[$db] ) )
 {
     fwrite( STDERR, "Unknown database type '{$options['db']}': use sqlite, mysql, pgsql, mongodb, oracle, sqlserver, tidb, vitess, singlestore, xpand, aurora, firebird,"
-                  . " duckdb, monetdb, cockroachdb, yugabytedb, neon, supabase, aurorapostgresql, db2, informix, libsql, turso, odbc, hana or ase\n" );
+                  . " duckdb, monetdb, cockroachdb, yugabytedb, neon, supabase, aurorapostgresql, alloydb, timescaledb, citus, db2, informix, libsql, turso, odbc, hana or ase\n" );
     exit( 1 );
 }
 $dbDefaults = $databaseTypes[$db];
@@ -551,7 +558,8 @@ packages, and ends with "PASS: ... (dry run, nothing changed; --apply writes)".
 
 Database (default: SQLite, no server needed)
   --db=<type>            sqlite (default), mysql, pgsql, mongodb, oracle, sqlserver, firebird, duckdb or monetdb;
-                         cockroachdb, yugabytedb, neon, supabase or aurorapostgresql (PostgreSQL wire protocol)
+                         cockroachdb, yugabytedb, neon, supabase or aurorapostgresql (PostgreSQL wire protocol);
+                         alloydb (AlloyDB Omni), timescaledb or citus (also Azure Cosmos DB for PostgreSQL)
                          db2 or informix (IBM, over pdo_ibm or ibm_db2)
                          libsql (sqld) or turso: SQLite over HTTP, with curl or allow_url_fopen;
                          the password is the server's auth token (turso: required)

@@ -272,6 +272,8 @@ class eZSetupStepsTest extends PHPUnit\Framework\TestCase
                       // the databases of the PostgreSQL wire protocol
                       array( 'cockroachdb', 'cockroachdb' ), array( 'crdb', 'cockroachdb' ), array( 'yugabyte', 'yugabytedb' ), array( 'neon', 'neon' ),
                       array( 'supabase', 'supabase' ), array( 'aurora-postgresql', 'aurorapostgresql' ),
+                      array( 'alloydb', 'alloydb' ), array( 'alloydbomni', 'alloydb' ), array( 'timescale', 'timescaledb' ),
+                      array( 'citus', 'citus' ), array( 'cosmosdbpostgresql', 'citus' ),
                       // SQL Server, DuckDB and the databases of the MySQL protocol
                       array( 'sqlserver', 'sqlserver' ), array( 'sqlsrv', 'sqlserver' ), array( 'duckdb', 'duckdb' ), array( 'tidb', 'tidb' ),
                       array( 'planetscale', 'vitess' ), array( 'aurora-mysql', 'aurora' ) );
@@ -288,7 +290,7 @@ class eZSetupStepsTest extends PHPUnit\Framework\TestCase
     public function testPostgreSQLWireDatabases()
     {
         $map = eZSetupDatabaseMap();
-        foreach ( array( 'cockroachdb', 'yugabytedb', 'neon', 'supabase', 'aurorapostgresql' ) as $type )
+        foreach ( array( 'cockroachdb', 'yugabytedb', 'neon', 'supabase', 'aurorapostgresql', 'alloydb', 'timescaledb', 'citus' ) as $type )
         {
             $this->assertSame( $type, $map[$type]['type'] );
             $this->assertSame( $type, $map[$type]['driver'], 'the site.ini alias of its driver' );
@@ -303,7 +305,10 @@ class eZSetupStepsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'sqlite3', 'pgsql' ), $step->foundDatabaseTypes() );
         $step->display();
         $list = array_column( $this->variable( 'database_list' ), 'type' );
-        $this->assertSame( array( 'pgsql', 'cockroachdb', 'yugabytedb', 'neon', 'supabase', 'aurorapostgresql' ), array_slice( $list, array_search( 'pgsql', $list ), 6 ) );
+        $this->assertSame( array( 'pgsql', 'cockroachdb', 'yugabytedb', 'neon', 'supabase', 'aurorapostgresql', 'alloydb', 'timescaledb', 'citus' ),
+                           array_slice( $list, array_search( 'pgsql', $list ), 9 ) );
+        foreach ( array( 'questdb', 'materialize', 'risingwave', 'cratedb' ) as $type )
+            $this->assertNotContains( $type, $list, "$type holds no site" );
         $_POST = array( 'eZSetupDatabaseType' => 'cockroachdb' );
         $this->assertTrue( $step->processPostData() );
         $this->assertSame( 'cockroachdb', $step->PersistenceList['database_info']['driver'] );
