@@ -1,14 +1,21 @@
 # The databases of the MongoDB wire protocol (expMongoWireProfile, doc/eng-us/features/6.0/mongodb-wire-databases.md):
 # the DB-less tests, the live probe of the operators the adapter uses (testsuite mongowire-live) and a whole site
 # installed (exp:install) with its front page and admin login rendered, against FerretDB 2 (PostgreSQL with the
-# DocumentDB extension), the Azure Cosmos DB emulator (MongoDB API) and MongoDB 5.0 (before the aggregation bitwise
+# DocumentDB extension) and MongoDB 5.0 (before the aggregation bitwise
 # operators, so the arithmetic the driver writes instead is what runs). Amazon DocumentDB has no emulator.
 name: MongoDB wire databases
 
 on:
   workflow_dispatch:
   push:
-    branches: [ 'mongowire/**' ]
+    branches: [ main, 'mongowire/**' ]
+    paths:
+      - 'lib/ezdb/classes/expmongowire*.php'
+      - 'lib/ezdb/classes/expferretdb*.php'
+      - 'lib/ezdb/classes/expdocumentdb*.php'
+      - 'lib/ezdb/classes/expcosmos*.php'
+      - 'tests/tests/lib/ezdb/mongowire/**'
+      - '.github/workflows/mongowire.yml'
 
 permissions:
   contents: read
@@ -29,8 +36,9 @@ jobs:
           # PostgreSQL users FerretDB 2 logs in ("invalid salt length of 16"); the first run showed it
           - { label: 'FerretDB 2', db: ferretdb, profile: ferretdb, port: '27017', user: '', password: '' }
           - { label: 'MongoDB 5.0', db: mongodb, profile: mongodb, port: '27017', user: '', password: '' }
-          - { label: 'Azure Cosmos DB emulator', db: cosmosdb, profile: cosmosdb, port: '10255', user: 'localhost',
-              password: 'C2y6yDjf5/R+ob0N8A7Cgv30VRDJIWEHLM+4QDU5DE2nQ9nDuVTqobD4b8mGGyPMbIZnqyMsEcaGQy67XIw/Jw==' }
+          # No Azure Cosmos DB leg: the Linux emulator with the MongoDB API (azure-cosmos-emulator:mongodb) stops at
+          # start with "The evaluation period has expired" (2026-11-28), and its successor (vnext-preview) has the
+          # API for NoSQL only. The cosmosdb profile is covered by the DB-less tests.
 
     steps:
       - name: Checkout code
@@ -52,26 +60,6 @@ jobs:
         run: |
           docker run -d --name mongo -p 27017:27017 mongo:5.0
           for i in $(seq 1 60); do (echo > /dev/tcp/127.0.0.1/27017) 2>/dev/null && break; sleep 2; done
-
-      # The Linux emulator with the MongoDB API (4.0); its certificate is self-signed and is added to the system's CAs
-      - name: Start the Azure Cosmos DB emulator
-        if: matrix.db == 'cosmosdb'
-        run: |
-          docker run -d --name cosmos -p 8081:8081 -p 10250-10255:10250-10255 \
-            -e AZURE_COSMOS_EMULATOR_PARTITION_COUNT=4 -e AZURE_COSMOS_EMULATOR_ENABLE_DATA_PERSISTENCE=false \
-            -e AZURE_COSMOS_EMULATOR_ENABLE_MONGODB_ENDPOINT=4.0 mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:mongodb
-          up=0
-          for i in $(seq 1 90); do
-            if curl -sk -o /dev/null https://127.0.0.1:8081/_explorer/emulator.pem; then up=1; break; fi
-            [ $((i % 12)) = 0 ] && { docker ps -a --filter name=cosmos --format '{{.Status}}'; docker logs cosmos 2>&1 | tail -3; }
-            sleep 10
-          done
-          docker ps -a --filter name=cosmos --format '{{.Status}}'
-          docker logs cosmos 2>&1 | tail -40
-          if [ $up = 0 ]; then echo "::error::the Cosmos DB emulator did not start in 15 minutes"; exit 1; fi
-          curl -sk https://127.0.0.1:8081/_explorer/emulator.pem -o emulator.crt
-          sudo cp emulator.crt /usr/local/share/ca-certificates/cosmos-emulator.crt && sudo update-ca-certificates
-          for i in $(seq 1 60); do (echo > /dev/tcp/127.0.0.1/10255) 2>/dev/null && break; sleep 5; done
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -100,7 +88,6 @@ jobs:
             creds="$(php -r 'echo rawurlencode($argv[1]), ":", rawurlencode($argv[2]), "@";' '${{ matrix.user }}' '${{ matrix.password }}')"
           fi
           opts=""
-          [ "${{ matrix.db }}" = cosmosdb ] && opts="?tls=true&retryWrites=false"
           [ "${{ matrix.db }}" = ferretdb ] && opts="?retryWrites=false"
           echo "EXP_MONGOWIRE_URI=mongodb://${creds}127.0.0.1:${{ matrix.port }}/exp_mongowire${opts}" >> "$GITHUB_ENV"
           echo "EXP_MONGOWIRE_PROFILE=${{ matrix.profile }}" >> "$GITHUB_ENV"
@@ -170,4 +157,4 @@ jobs:
         if: always()
         run: |
           rm -f "${CI_COMPOSER_FILE}" "${CI_COMPOSER_FILE%.json}.lock"
-          docker rm -f ferretdb pg mongo cosmos || true
+          docker rm -f ferretdb pg mongo || true
