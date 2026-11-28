@@ -567,11 +567,12 @@ class eZMySQLiDB extends eZDBInterface
             // check for array parameters
             if ( is_array( $params ) )
             {
-                if ( isset( $params["limit"] ) and is_numeric( $params["limit"] ) )
-                    $limit = $params["limit"];
+                // Written into the SQL text: integers only, a negative limit means none
+                if ( isset( $params["limit"] ) and is_numeric( $params["limit"] ) and (int)$params["limit"] >= 0 )
+                    $limit = (int)$params["limit"];
 
                 if ( isset( $params["offset"] ) and is_numeric( $params["offset"] ) )
-                    $offset = $params["offset"];
+                    $offset = max( 0, (int)$params["offset"] );
 
                 if ( isset( $params["column"] ) and ( is_numeric( $params["column"] ) or is_string( $params["column"] ) ) )
                     $column = $params["column"];
