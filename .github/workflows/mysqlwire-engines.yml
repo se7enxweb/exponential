@@ -57,7 +57,10 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Start ${{ matrix.label }}
-        run: ${{ matrix.run }}
+        run: |
+          # the backends of StarRocks and Doris want many memory maps
+          case "${{ matrix.engine }}" in starrocks|doris) sudo sysctl -w vm.max_map_count=2000000 ;; esac
+          ${{ matrix.run }}
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
