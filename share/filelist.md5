@@ -27217,7 +27217,7 @@ f23bc6203fe8986719ddb0ba848d9cb6  lib/ezdb/classes/ezmysqlcharset.php
 dbe216a38e95222f789554504cf2fd38  lib/ezdb/classes/ezmysqlidb.php
 1294af6ed556779b6624f3decf5476d4  lib/ezdb/classes/eznulldb.php
 215f0e14c51c78ad2a05a289e99607ad  lib/ezdb/classes/ezpostgresqldb.php
-518a2bc217b42f999d2c0a52aa65a0de  lib/ezdb/classes/ezsqlite3db.php
+79adfaa222f7a02b2f5abbf0ed3259cd  lib/ezdb/classes/ezsqlite3db.php
 8de2833250fe99e27233516b9af41c27  lib/ezdbschema/classes/expclickhouseschema.php
 a1148e1a871658c38a4db6cf518b76e8  lib/ezdbschema/classes/expmonetdbschema.php
 ac6df8d4565b779eff3ff9c41b2da301  lib/ezdbschema/classes/expmongoschema.php
@@ -30193,7 +30193,7 @@ cf8be805ae4c110abc4bbd547249a7e8  tests/tests/kernel/classes/setup/SetupContentF
 4c3b47e36328450f0c870c0e04f48c27  tests/tests/kernel/classes/setup/SetupWizardGuardTest.php
 ff16951947f561095e82a782732322f0  tests/tests/kernel/classes/setup/SiteInstallerContentRootLookupTest.php
 c9d7f04ca55c0d534e3521802d1dafdc  tests/tests/kernel/classes/setup/expComposerKernelRequirementsTest.php
-186d378dd5d695d87d63f1d5ef4f34b9  tests/tests/kernel/classes/setupsteps/eZSetupCheckFunctionsTest.php
+90148e844dcd5871a75a3e131494972b  tests/tests/kernel/classes/setupsteps/eZSetupCheckFunctionsTest.php
 d51526ae21e250767031d78014d6101a  tests/tests/kernel/classes/setupsteps/eZSetupStepTestHelper.php
 9dafce3c9a50413f85d691278631439b  tests/tests/kernel/classes/setupsteps/eZSetupStepsTest.php
 34e4df0b59c0edca6965f591f0c23e90  tests/tests/kernel/classes/setupsteps/eZStepInstallerTest.php
