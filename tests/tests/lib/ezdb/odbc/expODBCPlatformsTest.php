@@ -85,6 +85,8 @@ class expODBCPlatformsTest extends PHPUnit\Framework\TestCase
                            expODBCDB::connectionString( 'filemaker', array(), 'fms1', 0, 'Contacts' ) );
         $this->assertSame( 'Driver={Ingres};Server=@ing1,tcp_ip,II;Database=demodb',
                            expODBCDB::connectionString( 'ingres', array(), '@ing1,tcp_ip,II', 0, 'demodb' ) );
+        $this->assertSame( 'Driver={Simba Spark ODBC Driver};Schema=x;ThriftTransport=2;AuthMech=3;SparkServerType=3;Host=h;Port=10000;SSL=0',
+                           expODBCDB::connectionString( 'databricks', array( 'ConnectionString' => 'Host=h;Port=10000;SSL=0' ), '', 443, 'x' ) );
         $this->assertSame( 'DSN=snow;Database=SALES', expODBCDB::connectionString( 'snowflake', array( 'DataSourceName' => 'snow' ), '', 0, 'SALES' ) );
     }
 

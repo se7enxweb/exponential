@@ -1,0 +1,128 @@
+# The ODBC platforms of the generic ODBC driver (expODBCPlatforms) against servers that run in a container:
+# Exasol (exasol/docker-db, Exasol's ODBC driver) and, for the databricks dialect, an Apache Spark Thrift server
+# through the Databricks (Simba Spark) ODBC driver. Snowflake, BigQuery and Databricks itself need accounts,
+# Teradata, OpenEdge, FileMaker and Ingres licences or registered downloads: they are covered by the DB-less tests.
+name: ODBC platforms
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'lib/ezdb/classes/expodbcplatforms.php'
+      - 'lib/ezdb/classes/expodbcdb.php'
+      - 'kernel/classes/datatable/expodbcplatformreader.php'
+      - 'tests/tests/lib/ezdb/odbc/live/expODBCPlatformsLiveTest.php'
+      - '.github/workflows/odbc-platforms.yml'
+
+permissions:
+  contents: read
+
+env:
+  CI_COMPOSER_FILE: composer-ci.json
+
+jobs:
+  platform:
+    name: ${{ matrix.platform }} (${{ matrix.layer }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: exasol, layer: pdo_odbc }
+          - { platform: exasol, layer: odbc }
+          - { platform: databricks, layer: pdo_odbc }
+          - { platform: databricks, layer: odbc }
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Start the server
+        run: |
+          case "${{ matrix.platform }}" in
+            exasol)
+              docker run --name exasoldb -p 127.0.0.1:8563:8563 --detach --privileged --stop-timeout 120 exasol/docker-db:latest ;;
+            databricks)
+              docker run --name spark -p 127.0.0.1:10000:10000 --detach -e SPARK_NO_DAEMONIZE=true -e SPARK_LOG_DIR=/tmp \
+                apache/spark:3.5.3 /opt/spark/sbin/start-thriftserver.sh \
+                --conf spark.sql.warehouse.dir=/tmp/warehouse --conf spark.sql.legacy.createHiveTableByDefault=false \
+                --hiveconf hive.server2.thrift.port=10000 --hiveconf hive.server2.thrift.bind.host=0.0.0.0 ;;
+          esac
+
+      - name: Install unixODBC and the vendor's ODBC driver
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y unixodbc unixodbc-dev odbcinst unzip
+          mkdir -p "$RUNNER_TEMP/driver"
+          cd "$RUNNER_TEMP/driver"
+          case "${{ matrix.platform }}" in
+            exasol)
+              curl -fsSL -o exasol.tar.gz https://x-up.s3.amazonaws.com/7.x/25.2.3/Exasol_ODBC-25.2.3-Linux_x86_64.tar.gz
+              tar xzf exasol.tar.gz
+              lib=$(find "$PWD" -name 'libexaodbc-uo2214lv2.so' | head -1)
+              [ -n "$lib" ] || lib=$(find "$PWD" -name 'libexaodbc*.so' | head -1)
+              printf '[EXAODBC]\nDriver=%s\n' "$lib" | sudo tee -a /etc/odbcinst.ini ;;
+            databricks)
+              curl -fsSL -o spark.zip https://databricks-bi-artifacts.s3.us-east-2.amazonaws.com/simbaspark-drivers/odbc/2.9.1/SimbaSparkODBC-2.9.1.1001-Debian-64bit.zip
+              unzip -q spark.zip
+              sudo apt-get install -y ./$(find . -name 'simbaspark_*.deb' | head -1)
+              sudo sed -i 's/^DriverManagerEncoding=.*/DriverManagerEncoding=UTF-16/' /opt/simba/spark/lib/64/simba.sparkodbc.ini || true
+              grep -q DriverManagerEncoding /opt/simba/spark/lib/64/simba.sparkodbc.ini || echo 'DriverManagerEncoding=UTF-16' | sudo tee -a /opt/simba/spark/lib/64/simba.sparkodbc.ini
+              printf '[Simba Spark ODBC Driver]\nDriver=/opt/simba/spark/lib/64/libsparkodbc_sb64.so\n' | sudo tee -a /etc/odbcinst.ini ;;
+          esac
+          odbcinst -q -d
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, pdo, pdo_odbc, odbc, pdo_sqlite, sqlite3, pcntl, posix, zip
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        run: |
+          cp composer.json "${CI_COMPOSER_FILE}"
+          for attempt in 1 2 3; do
+            COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb && break
+            [ "$attempt" = 3 ] && exit 1
+            sleep $((attempt * 15))
+          done
+          php bin/php/ezpgenerateautoloads.php -s -e
+
+      - name: Wait for the server and prepare it
+        run: |
+          case "${{ matrix.platform }}" in
+            exasol)
+              dsn='odbc:Driver={EXAODBC};EXAHOST=127.0.0.1:8563;SSLCertificate=SSL_VERIFY_NONE;ENCODING=UTF-8'
+              sql='CREATE SCHEMA IF NOT EXISTS EXPTEST'; user=sys; pw=exasol ;;
+            databricks)
+              dsn='odbc:Driver={Simba Spark ODBC Driver};Host=127.0.0.1;Port=10000;SparkServerType=3;ThriftTransport=1;AuthMech=2;SSL=0'
+              sql='CREATE DATABASE IF NOT EXISTS exptest'; user=spark; pw='' ;;
+          esac
+          for i in $(seq 1 120); do
+            if php -r '$p = new PDO($argv[1], $argv[2], $argv[3] === "" ? null : $argv[3]); $p->exec($argv[4]); echo "ready\n";' "$dsn" "$user" "$pw" "$sql" 2>/dev/null; then exit 0; fi
+            sleep 5
+          done
+          docker logs --tail 80 exasoldb 2>/dev/null || docker logs --tail 80 spark
+          echo "::error::the server did not answer"; exit 1
+
+      - name: Run the platform tests
+        env:
+          EXP_TEST_ODBC_LAYER: ${{ matrix.layer }}
+          EXP_TEST_ODBC_PLATFORM_EXASOL: ${{ matrix.platform == 'exasol' && 'EXAHOST=127.0.0.1:8563;EXASCHEMA=EXPTEST;SSLCertificate=SSL_VERIFY_NONE' || '' }}
+          EXP_TEST_ODBC_PLATFORM_EXASOL_USER: sys
+          EXP_TEST_ODBC_PLATFORM_EXASOL_PASSWORD: exasol
+          # a Spark Thrift server: SASL with a user name, no TLS, no Delta (no MERGE on plain tables)
+          EXP_TEST_ODBC_PLATFORM_DATABRICKS: ${{ matrix.platform == 'databricks' && 'Host=127.0.0.1;Port=10000;Schema=exptest;SparkServerType=3;ThriftTransport=1;AuthMech=2;SSL=0' || '' }}
+          EXP_TEST_ODBC_PLATFORM_DATABRICKS_USER: spark
+          EXP_TEST_ODBC_PLATFORM_DATABRICKS_NO_MERGE: '1'
+        run: |
+          php vendor/bin/phpunit --colors=always --filter expODBCPlatformsTest tests/tests/lib/ezdb/odbc/expODBCPlatformsTest.php
+          php vendor/bin/phpunit --colors=always --display-skipped --log-junit "$RUNNER_TEMP/platforms.xml" tests/tests/lib/ezdb/odbc/live/expODBCPlatformsLiveTest.php
+
+      - name: Server log on failure
+        if: failure()
+        run: docker logs --tail 200 exasoldb 2>/dev/null || docker logs --tail 200 spark
