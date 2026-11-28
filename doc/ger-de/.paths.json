@@ -3550,6 +3550,7 @@
     "funktionen/6.0/front-design-umschalter.md": "features/6.0/front-design-switch.md",
     "funktionen/6.0/geheimnisspeicher.md": "features/6.0/secret-store.md",
     "funktionen/6.0/generator-fuer-den-statischen-cache.md": "features/6.0/static-cache-generator.md",
+    "funktionen/6.0/graph-datenbanken.md": "features/6.0/graph-databases.md",
     "funktionen/6.0/graphql.md": "features/6.0/graphql.md",
     "funktionen/6.0/hana-datenbanktreiber.md": "features/6.0/hana-database-driver.md",
     "funktionen/6.0/handler-fuer-inhaltseinschraenkungen.md": "features/6.0/content-limitation-handlers.md",

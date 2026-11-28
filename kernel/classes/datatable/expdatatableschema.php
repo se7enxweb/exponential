@@ -228,7 +228,11 @@ class expDataTableSchema
                 return $handler->generateTableSQLList( $table, $definition, array(), false );
             case 'couchbase':
             case 'couchdb':
-                // a collection (Couchbase) or a set of documents (CouchDB), its indexes, the definition the driver reads
+            case 'neo4j':
+            case 'neptune':
+            case 'arangodb':
+            case 'surrealdb':
+                // a collection (Couchbase) or a set of documents (CouchDB, the graph databases), its indexes, the definition the driver reads
                 $class = $engine === 'couchbase' ? 'expCouchbaseSchema' : 'expCouchDBSchema';
                 $handler = new $class( array( 'instance' => $db instanceof eZDBInterface ? $db : expKernelTableSchema::nullDB() ) );
                 return $handler->generateTableSQLList( $table, $definition, array(), false );
@@ -468,7 +472,7 @@ class expDataTableSchema
             }
             return $step;
         }
-        if ( in_array( $engine, array( 'mysql', 'postgresql', 'sqlite', 'firebird', 'duckdb', 'db2', 'informix', 'couchbase', 'couchdb', 'hana', 'ase', 'monetdb', 'clickhouse' ), true ) || ( $engine === 'oracle' && self::hasHandler( 'oracle' ) && !$db instanceof expPDODB ) )
+        if ( in_array( $engine, array( 'mysql', 'postgresql', 'sqlite', 'firebird', 'duckdb', 'db2', 'informix', 'couchbase', 'couchdb', 'neo4j', 'neptune', 'arangodb', 'surrealdb', 'hana', 'ase', 'monetdb', 'clickhouse' ), true ) || ( $engine === 'oracle' && self::hasHandler( 'oracle' ) && !$db instanceof expPDODB ) )
         {
             $handler = expKernelTableSchema::handler( $db, array() );
             if ( !$handler )

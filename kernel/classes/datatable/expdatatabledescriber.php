@@ -119,6 +119,10 @@ class expDataTableDescriber
                 return $columns;
             case 'couchbase':
             case 'couchdb':
+            case 'neo4j':
+            case 'neptune':
+            case 'arangodb':
+            case 'surrealdb':
                 // the definition the driver keeps: documents carry no catalogue of their own
                 $columns = array();
                 $definition = method_exists( $db, 'tableDefinition' ) ? $db->tableDefinition( $table ) : null;

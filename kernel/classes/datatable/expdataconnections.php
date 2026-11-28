@@ -19,8 +19,9 @@
  * through ODBC (expODBCDB; the SQL dialect in the options), MS Access through ODBC (expMSAccessDB; the file in one of
  * the SQLiteDirectories), Apache Cassandra and ScyllaDB (expCassandraDB, expScyllaDB; Database is the keyspace),
  * Couchbase (expCouchbaseDB; Database is bucket.scope) and Apache CouchDB (expCouchDBDB; Database is the CouchDB
- * database), and as import sources only Amazon DynamoDB, Google Firestore and Datastore and Azure Cosmos DB
- * (expCloudNoSQLSources); a server may be remote. The password is the name of a secret of the kernel's secret store (expSecrets).
+ * database), the graph databases Neo4j, Amazon Neptune, ArangoDB and SurrealDB (expGraphDB), and as import sources
+ * only Amazon DynamoDB, Google Firestore and Datastore and Azure Cosmos DB (expCloudNoSQLSources) and the key-value
+ * stores; a server may be remote. The password is the name of a secret of the kernel's secret store (expSecrets).
  *
  *   $db = expDataConnections::db( 'archive' );          // an eZDBInterface of its own, one per connection and request
  *   $result = expDataConnections::test( 'archive' );    // ok, engine, version, tables, ms, error (secrets masked)
@@ -59,9 +60,9 @@ class expDataConnections
     /**
      * Every engine a connection can use, and what it takes.
      *
-     * @return array key => array( label, kind (relational, document, widecolumn, keyvalue), ez (the site.ini alias), pdo (drivers), port, file,
+     * @return array key => array( label, kind (relational, document, widecolumn, keyvalue, graph), ez (the site.ini alias), pdo (drivers), port, file,
      *               class: the driver class of an engine reached through ODBC (PDO_ODBC or PHP's odbc extension), and
-     *               source: the import command of an engine that is an import source only (never opened as a database) )
+     *               source: the import command or reader of an engine that is an import source only (never opened as a database) )
      */
     public static function engineTypes()
     {
@@ -104,6 +105,12 @@ class expDataConnections
             // document databases over HTTP (PHP's curl extension): Couchbase's Query service (SQL++), CouchDB's API
             'couchbase' => array( 'label' => 'Couchbase', 'kind' => 'document', 'ez' => 'couchbase', 'pdo' => array(), 'port' => 8093, 'file' => false ),
             'couchdb' => array( 'label' => 'Apache CouchDB', 'kind' => 'document', 'ez' => 'couchdb', 'pdo' => array(), 'port' => 5984, 'file' => false ),
+            // graph and multi-model databases over HTTP (PHP's curl extension), the SQL answered as the CouchDB driver answers
+            // it (expGraphDB): Neo4j (Cypher), Amazon Neptune (openCypher), ArangoDB (AQL), SurrealDB (SurrealQL)
+            'neo4j' => array( 'label' => 'Neo4j', 'kind' => 'graph', 'ez' => 'neo4j', 'pdo' => array(), 'port' => 7474, 'file' => false ),
+            'neptune' => array( 'label' => 'Amazon Neptune (openCypher)', 'kind' => 'graph', 'ez' => 'neptune', 'pdo' => array(), 'port' => 8182, 'file' => false ),
+            'arangodb' => array( 'label' => 'ArangoDB', 'kind' => 'graph', 'ez' => 'arangodb', 'pdo' => array(), 'port' => 8529, 'file' => false ),
+            'surrealdb' => array( 'label' => 'SurrealDB', 'kind' => 'graph', 'ez' => 'surrealdb', 'pdo' => array(), 'port' => 8000, 'file' => false ),
             // the columnar databases: MonetDB over its own protocol (expMonetDBMapi), ClickHouse over HTTP (expClickHouseHttp)
             'monetdb' => array( 'label' => 'MonetDB', 'kind' => 'relational', 'ez' => 'monetdb', 'pdo' => array(), 'port' => 50000, 'file' => false ),
             'clickhouse' => array( 'label' => 'ClickHouse (no transactions, no enforced keys)', 'kind' => 'relational', 'ez' => 'clickhouse', 'pdo' => array(), 'port' => 8123, 'file' => false ),
@@ -199,7 +206,7 @@ class expDataConnections
                 // not run against a server of its own here: the managed PostgreSQL services
                 'untested' => in_array( $key, array( 'sqlserver', 'neon', 'supabase', 'aurorapostgresql', 'turso', 'ase',
                                                      'snowflake', 'bigquery', 'databricks', 'teradata', 'openedge', 'filemaker', 'exasol', 'ingres',
-                                                     'dynamodb', 'firestore', 'datastore', 'cosmosdb' ), true ),
+                                                     'dynamodb', 'firestore', 'datastore', 'cosmosdb', 'neptune' ), true ),
             );
         }
         return $engines;
@@ -722,6 +729,19 @@ class expDataConnections
                 if ( $couch )
                     $parameters[$c['engine']] = $couch;
             }
+            // the graph databases: TLS and its CA ([Neo4jSettings] ...), SurrealDB's namespace
+            if ( in_array( $c['engine'], array( 'neo4j', 'neptune', 'arangodb', 'surrealdb' ), true ) )
+            {
+                $graph = array();
+                if ( !empty( $c['options']['ssl'] ) )
+                    $graph['TLS'] = in_array( strtolower( $c['options']['ssl'] ), array( '1', 'true', 'enabled', 'yes', 'on', 'required' ), true ) ? 'enabled' : 'disabled';
+                if ( !empty( $c['options']['ssl_ca'] ) )
+                    $graph['TLSCAFile'] = $c['options']['ssl_ca'];
+                if ( $c['engine'] === 'surrealdb' && !empty( $c['options']['namespace'] ) )
+                    $graph['Namespace'] = $c['options']['namespace'];
+                if ( $graph )
+                    $parameters[$c['engine']] = $graph;
+            }
             // MonetDB: the schema of the tables ([MonetDBSettings] Schema)
             if ( $c['engine'] === 'monetdb' && isset( $c['options']['schema'] ) )
                 $parameters['monetdb'] = array( 'Schema' => $c['options']['schema'] );
@@ -1211,6 +1231,10 @@ class expDataConnections
             case 'couchbase':
                 return extension_loaded( 'curl' );
             case 'couchdb':
+            case 'neo4j':
+            case 'neptune':
+            case 'arangodb':
+            case 'surrealdb':
                 // the SQL is answered on an in-memory SQLite copy
                 return extension_loaded( 'curl' ) && extension_loaded( 'sqlite3' );
             case 'hana':

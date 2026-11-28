@@ -3454,6 +3454,15 @@
     "kernel/private/classes/commands/expfirestoreimport.php": [
       "tests/tests/kernel/classes/cloudnosql/expCloudNoSQLReadersTest.php"
     ],
+    "lib/ezdb/classes/expgraph*.php": [
+      "tests/tests/lib/ezdb/graph/expGraphDBTest.php"
+    ],
+    "lib/ezdb/classes/exp*store.php": [
+      "tests/tests/lib/ezdb/graph/expGraphDBTest.php"
+    ],
+    "kernel/classes/graph/*.php": [
+      "tests/tests/lib/ezdb/graph/expGraphDBTest.php"
+    ],
     "lib/ezdbschema/classes/expcouch*schema.php": [
       "tests/tests/lib/ezdb/couch/expCouchbaseDBTest.php",
       "tests/tests/lib/ezdb/couch/expCouchDBDBTest.php"

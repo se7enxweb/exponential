@@ -135,6 +135,10 @@ class expKernelTableSchema
                 break;
             case 'couchbase':
             case 'couchdb':
+            case 'neo4j':
+            case 'neptune':
+            case 'arangodb':
+            case 'surrealdb':
                 // every collection of the scope (Couchbase) or table the driver keeps (CouchDB), not only ez* and exp*
                 $list = $db->relationList( eZDBInterface::RELATION_TABLE );
                 return is_array( $list ) ? array_values( array_map( 'strval', $list ) ) : null;

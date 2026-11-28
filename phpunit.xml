@@ -131,6 +131,8 @@
             <exclude>tests/tests/lib/ezdb/cassandra</exclude>
             <!-- in the suites couch and couch-live; a file can be in one suite only -->
             <exclude>tests/tests/lib/ezdb/couch</exclude>
+            <!-- in the suites graph and graph-live; a file can be in one suite only -->
+            <exclude>tests/tests/lib/ezdb/graph</exclude>
             <!-- in the suites columnar and columnar-live (MonetDB, ClickHouse); a file can be in one suite only -->
             <exclude>tests/tests/lib/ezdb/columnar</exclude>
             <!-- in the suites hana, hana-live and ase; a file can be in one suite only -->
@@ -304,6 +306,21 @@
 
         <testsuite name="keyvalue-live">
             <directory suffix="Test.php">tests/tests/kernel/classes/keyvalue/live</directory>
+        </testsuite>
+
+        <!--
+          The graph drivers (expGraphDB: Neo4j, Amazon Neptune, ArangoDB, SurrealDB), their stores and import reader: the
+          DB-less tests (a store in memory), and the live tests against servers (EXP_TEST_NEO4J_HOST, _PORT, _USER,
+          _PASSWORD, _DATABASE; EXP_TEST_ARANGODB_...; EXP_TEST_SURREALDB_... and _NAMESPACE; each skips without its server).
+          Run: php vendor/bin/phpunit - -testsuite graph | graph-live
+        -->
+        <testsuite name="graph">
+            <directory suffix="Test.php">tests/tests/lib/ezdb/graph</directory>
+            <exclude>tests/tests/lib/ezdb/graph/live</exclude>
+        </testsuite>
+
+        <testsuite name="graph-live">
+            <directory suffix="Test.php">tests/tests/lib/ezdb/graph/live</directory>
         </testsuite>
 
         <testsuite name="odbc-live">

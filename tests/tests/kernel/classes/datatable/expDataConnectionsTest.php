@@ -214,9 +214,10 @@ class expDataConnectionsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'sqlite', 'mysql', 'postgresql', 'oracle', 'sqlserver', 'mongodb', 'odbc', 'msaccess', 'firebird', 'duckdb',
                                   'cockroachdb', 'yugabytedb', 'spanner', 'neon', 'supabase', 'aurorapostgresql',
                                   'alloydb', 'timescaledb', 'citus', 'questdb', 'materialize', 'risingwave', 'cratedb', 'db2', 'informix',
-                                  'cassandra', 'scylladb', 'libsql', 'turso', 'couchbase', 'couchdb', 'monetdb', 'clickhouse', 'hana', 'ase',
+                                  'cassandra', 'scylladb', 'libsql', 'turso', 'couchbase', 'couchdb', 'neo4j', 'neptune', 'arangodb', 'surrealdb',
+                                  'monetdb', 'clickhouse', 'hana', 'ase',
                                   'snowflake', 'bigquery', 'databricks', 'teradata', 'openedge', 'filemaker', 'exasol', 'ingres',
-                                  'redis', 'valkey', 'riak', 'rethinkdb', 'ravendb' ),
+                                  'redis', 'valkey', 'riak', 'rethinkdb', 'ravendb', 'dynamodb', 'firestore', 'datastore', 'cosmosdb' ),
                            array_keys( $engines ) );
         foreach ( $engines as $key => $engine )
         {
@@ -247,6 +248,10 @@ class expDataConnectionsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'couchdb', 5984, 'document' ), array( $engines['couchdb']['ez'], $engines['couchdb']['port'], $engines['couchdb']['kind'] ) );
         $this->assertFalse( $engines['couchbase']['untested'] );
         $this->assertFalse( $engines['couchdb']['untested'] );
+        foreach ( array( 'neo4j' => 7474, 'neptune' => 8182, 'arangodb' => 8529, 'surrealdb' => 8000 ) as $key => $port )
+            $this->assertSame( array( $key, $port, 'graph' ), array( $engines[$key]['ez'], $engines[$key]['port'], $engines[$key]['kind'] ), $key );
+        $this->assertTrue( $engines['neptune']['untested'] );
+        $this->assertSame( array( false, false, false ), array( $engines['neo4j']['untested'], $engines['arangodb']['untested'], $engines['surrealdb']['untested'] ) );
         $this->assertSame( array( 'hana', 39041, 'relational' ), array( $engines['hana']['ez'], $engines['hana']['port'], $engines['hana']['kind'] ) );
         $this->assertSame( array( 'ase', 5000, true ), array( $engines['ase']['ez'], $engines['ase']['port'], $engines['ase']['untested'] ) );
         // the import sources: named by a connection, never opened as a database
