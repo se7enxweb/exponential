@@ -940,9 +940,12 @@ class eZPostgreSQLDB extends eZDBInterface
         return false;
     }
 
-    /*!
-     Sets PostgreSQL sequence values to the maximum values used in the corresponding columns.
-    */
+    /**
+     * Sets PostgreSQL sequence values to the maximum values used in the corresponding columns. Only the tables of
+     * the search path: an extension keeps tables with serial columns in schemas of its own (TimescaleDB's
+     * _timescaledb_config), which setval() without the schema would not find, and none of the system catalogue
+     * (Citus keeps pg_dist_node there).
+     */
     function correctSequenceValues()
     {
         if ( $this->isConnected() )
@@ -952,7 +955,10 @@ class eZPostgreSQLDB extends eZDBInterface
                 WHERE pg_get_expr(pg_attrdef.adbin, pg_attrdef.adrelid) LIKE 'nextval(%'
                     AND pg_attrdef.adrelid=pg_attribute.attrelid
                     AND pg_attrdef.adnum=pg_attribute.attnum
-                    AND pg_attribute.attrelid=pg_class.oid" );
+                    AND pg_attribute.attrelid=pg_class.oid
+                    AND pg_catalog.pg_table_is_visible(pg_class.oid)
+                    AND pg_class.relnamespace NOT IN ( SELECT oid FROM pg_catalog.pg_namespace
+                                                       WHERE nspname IN ( 'pg_catalog', 'information_schema' ) )" );
             foreach ( $rows as $row )
             {
                 $this->query( "SELECT setval('".$row['table'].'_'.$row['column']."_seq', max(".$row['column'].")) from ".$row['table'] );
