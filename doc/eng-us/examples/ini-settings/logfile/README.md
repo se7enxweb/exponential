@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # logfile.ini
 
-The shipped settings of `settings/logfile.ini`: 2 blocks, 28 settings.
+The shipped settings of `settings/logfile.ini`: 2 blocks, 30 settings.
 
 > Exponential configuration file for the view counter, which reads the web server's access logs  
 > (the cronjob updateviewcount.php and ./console exp:viewcount:update).  
@@ -19,7 +19,7 @@ The shipped settings of `settings/logfile.ini`: 2 blocks, 28 settings.
 | Block | Settings |
 |---|---|
 | [AccessLogFileSettings](AccessLogFileSettings.md) | 8 |
-| [ViewCountSettings](ViewCountSettings.md) | 20 |
+| [ViewCountSettings](ViewCountSettings.md) | 22 |
 
 - [All examples](../../README.md)
 

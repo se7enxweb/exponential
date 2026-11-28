@@ -43,6 +43,10 @@
         "en": "More access logs of the siteaccess, each counted from where its own last run stopped: the logs of\nits other hosts (Plesk writes one per domain), or of another web server in front (Velocity, nginx).\nA relative path is below the installation. StorageDir/LogFileName stays the first log.\nExample: LogFiles[]=/var/www/vhosts/system/shop.example.com/logs/access_ssl_log",
         "de": "Weitere Zugriffsprotokolle des Siteaccess, jedes ab der Stelle gezählt, an der sein eigener letzter Lauf aufhörte: die\nProtokolle seiner anderen Hosts (Plesk schreibt eines je Domain) oder eines vorgeschalteten Webservers (Velocity, nginx).\nEin relativer Pfad liegt unterhalb der Installation. StorageDir/LogFileName bleibt das erste Protokoll.\nBeispiel: LogFiles[]=/var/www/vhosts/system/shop.example.com/logs/access_ssl_log"
     },
+    "ini:settings/logfile.ini [ViewCountSettings] MarkerMaxAge": {
+        "en": "How old the note of exp:viewcount:collect may be, in seconds (UpdateFollowsCollect).",
+        "de": "Wie alt die Notiz von exp:viewcount:collect sein darf, in Sekunden (UpdateFollowsCollect)."
+    },
     "ini:settings/logfile.ini [ViewCountSettings] MirrorDir": {
         "en": "Where the copies of every node's logs are kept. Empty: nodes below StateDir. A relative path is\nbelow the installation.",
         "de": "Wo die Kopien der Protokolle aller Knoten liegen. Leer: nodes unterhalb von StateDir. Ein relativer Pfad liegt\nunterhalb der Installation."
@@ -62,5 +66,9 @@
     "ini:settings/logfile.ini [ViewCountSettings] RemoteShell": {
         "en": "How the other nodes are reached, by exp:viewcount:collect and rsync, as the user the run is for.",
         "de": "Wie die anderen Knoten erreicht werden, von exp:viewcount:collect und rsync, als der Benutzer des Laufs."
+    },
+    "ini:settings/logfile.ini [ViewCountSettings] UpdateFollowsCollect": {
+        "en": "enabled: exp:viewcount:update counts where exp:viewcount:collect last copied the logs as the\ncounting node (its note MirrorDir/.collected-by, at most MarkerMaxAge seconds old) instead of\nrunning PrimaryCommand itself: for a copy that runs as root and a count as a site user that\nmay not ask the load balancer. disabled: both run PrimaryCommand.",
+        "de": "enabled: exp:viewcount:update zählt dort, wo exp:viewcount:collect zuletzt als zählender Knoten die Protokolle\nkopiert hat (seine Notiz MirrorDir/.collected-by, höchstens MarkerMaxAge Sekunden alt), statt selbst PrimaryCommand\nauszuführen: für ein Kopieren als root und ein Zählen als Benutzer der Site, der den Lastverteiler nicht fragen\ndarf. disabled: beide führen PrimaryCommand aus."
     }
 }

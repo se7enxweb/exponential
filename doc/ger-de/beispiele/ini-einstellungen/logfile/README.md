@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # logfile.ini
 
-Die ausgelieferten Einstellungen von `settings/logfile.ini`: 2 Blöcke, 28 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/logfile.ini`: 2 Blöcke, 30 Einstellungen.
 
 > Konfigurationsdatei von Exponential für den Aufrufzähler, der die Zugriffsprotokolle des Webservers liest  
 > (der Cronjob updateviewcount.php und ./console exp:viewcount:update).  
@@ -19,7 +19,7 @@ Die ausgelieferten Einstellungen von `settings/logfile.ini`: 2 Blöcke, 28 Einst
 | Block | Einstellungen |
 |---|---|
 | [AccessLogFileSettings](AccessLogFileSettings.md) | 8 |
-| [ViewCountSettings](ViewCountSettings.md) | 20 |
+| [ViewCountSettings](ViewCountSettings.md) | 22 |
 
 - [Alle Beispiele](../../README.md)
 

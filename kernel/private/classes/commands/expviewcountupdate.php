@@ -98,10 +98,10 @@ class Expviewcountupdate extends \Exponential\Runnable\Command
         $settings = $config->settings();
         if ( $settings['nodes'] && empty( $options['force'] ) && empty( $options['log-file'] ) )
         {
-            $primary = \expViewCountCollector::isPrimary( $settings );
+            $primary = \expViewCountCollector::countsHere( $settings );
             if ( $primary !== true )
             {
-                $message = $primary === false ? "skipped: {$settings['node_name']} is not the node that counts (PrimaryCommand; --force counts anyway)"
+                $message = $primary === false ? "skipped: {$settings['node_name']} is not the node that counts (PrimaryCommand, or UpdateFollowsCollect; --force counts anyway)"
                                               : 'Error: PrimaryCommand gave no answer (an exit code other than 0 or 1): nothing counted';
                 if ( $format === 'json' )
                     $this->cli()->output( json_encode( array( 'format' => \expViewCountUpdater::FORMAT, 'skipped' => $message ) ) );

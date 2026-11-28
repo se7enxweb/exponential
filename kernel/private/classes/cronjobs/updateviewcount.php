@@ -48,7 +48,7 @@ class Updateviewcount extends \Exponential\Runnable\CronjobPart
         $settings = $config->settings();
         if ( $settings['nodes'] )
         {
-            $primary = \expViewCountCollector::isPrimary( $settings );
+            $primary = \expViewCountCollector::countsHere( $settings );
             if ( $primary !== true )
             {
                 if ( $primary === null )

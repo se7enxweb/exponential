@@ -90,6 +90,8 @@ class expViewCountConfiguration
             'mirror_dir' => '',
             'primary_command' => '',
             'remote_shell' => 'ssh -o BatchMode=yes -o ConnectTimeout=10',
+            'update_follows_collect' => false,
+            'marker_max_age' => 3600,
         );
     }
 
@@ -129,6 +131,8 @@ class expViewCountConfiguration
             'mirror_dir' => trim( (string)$value( 'MirrorDir', '' ) ),
             'primary_command' => trim( (string)$value( 'PrimaryCommand', '' ) ),
             'remote_shell' => trim( (string)$value( 'RemoteShell', '' ) ),
+            'update_follows_collect' => (string)$value( 'UpdateFollowsCollect', 'disabled' ) === 'enabled',
+            'marker_max_age' => max( 60, (int)$value( 'MarkerMaxAge', 3600 ) ),
         );
         if ( $settings['node_name'] === '' )
             $settings['node_name'] = self::localNodeName();
@@ -417,7 +421,8 @@ class expViewCountConfiguration
 
     /**
      * @return array the settings: state_dir, lock_timeout, rotated_suffixes, max_line_length, line_regexp, view_modes, match,
-     *               filter, nodes, node_name, mirror_dir, primary_command, remote_shell
+     *               filter, nodes, node_name, mirror_dir, primary_command, remote_shell, update_follows_collect,
+     *               marker_max_age
      */
     public function settings()
     {

@@ -3,13 +3,13 @@ title: logfile.ini [ViewCountSettings]
 audience: developer, admin
 category: examples
 summary: "Die Einstellungen von [ViewCountSettings] in logfile.ini: SiteAccessList, AllSiteAccesses, MatchSiteAccess, Nodes, NodeName, MirrorDir, PrimaryCommand, RemoteShell ..."
-keywords: Einstellung, logfile.ini, ViewCountSettings, INI, setting, SiteAccessList, AllSiteAccesses, MatchSiteAccess, Nodes, NodeName, MirrorDir, PrimaryCommand, RemoteShell, StateDir, LockTimeout, RotatedSuffixes, MaxLineLength, LineRegexp, ViewModes, Methods, Statuses, SkipExtensions, SkipPathPrefixes, BotUserAgents, SkipEmptyUserAgent
+keywords: Einstellung, logfile.ini, ViewCountSettings, INI, setting, SiteAccessList, AllSiteAccesses, MatchSiteAccess, Nodes, NodeName, MirrorDir, PrimaryCommand, RemoteShell, UpdateFollowsCollect, MarkerMaxAge, StateDir, LockTimeout, RotatedSuffixes, MaxLineLength, LineRegexp, ViewModes, Methods, Statuses, SkipExtensions, SkipPathPrefixes, BotUserAgents, SkipEmptyUserAgent
 type: generated
 generated: exp:help:examples
 ---
 # logfile.ini [ViewCountSettings]
 
-Der Block `[ViewCountSettings]` von `settings/logfile.ini`, mit 20 Einstellung(en).
+Der Block `[ViewCountSettings]` von `settings/logfile.ini`, mit 22 Einstellung(en).
 
 Bearbeiten Sie `settings/logfile.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -146,6 +146,37 @@ Standard: `ssh -o BatchMode=yes -o ConnectTimeout=10`.
 # settings/override/logfile.ini.append.php
 [ViewCountSettings]
 RemoteShell=ssh -o BatchMode=yes -o ConnectTimeout=10
+*/ ?>
+```
+
+## UpdateFollowsCollect
+
+> enabled: exp:viewcount:update zählt dort, wo exp:viewcount:collect zuletzt als zählender Knoten die Protokolle  
+> kopiert hat (seine Notiz MirrorDir/.collected-by, höchstens MarkerMaxAge Sekunden alt), statt selbst PrimaryCommand  
+> auszuführen: für ein Kopieren als root und ein Zählen als Benutzer der Site, der den Lastverteiler nicht fragen  
+> darf. disabled: beide führen PrimaryCommand aus.  
+
+Standard: `disabled`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/logfile.ini.append.php
+[ViewCountSettings]
+UpdateFollowsCollect=disabled
+*/ ?>
+```
+
+## MarkerMaxAge
+
+> Wie alt die Notiz von exp:viewcount:collect sein darf, in Sekunden (UpdateFollowsCollect).  
+
+Standard: `3600`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/logfile.ini.append.php
+[ViewCountSettings]
+MarkerMaxAge=3600
 */ ?>
 ```
 

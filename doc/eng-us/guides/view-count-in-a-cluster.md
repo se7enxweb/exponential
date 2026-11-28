@@ -120,6 +120,8 @@ All in `logfile.ini`. Put them in `settings/override/logfile.ini.append.php` (ev
 | `MirrorDir` | empty (`StateDir/nodes`) | **New.** Where the copies are kept: `MirrorDir/<node>/<path of the log>`. Keep it below `StateDir` so one handover takes both. |
 | `PrimaryCommand` | empty (this node counts) | **New.** A shell command: exit 0 this node counts, 1 it does not, anything else no answer (the run fails). |
 | `RemoteShell` | `ssh -o BatchMode=yes -o ConnectTimeout=10` | **New.** How the other nodes are reached, by `exp:viewcount:collect` and by rsync (`-e`). |
+| `UpdateFollowsCollect` | `disabled` | **New.** `enabled`: the count runs where `exp:viewcount:collect` last copied the logs as the counting node (its note `MirrorDir/.collected-by`), instead of running `PrimaryCommand` itself. For a copy as root and a count as a site user that may not ask the load balancer. |
+| `MarkerMaxAge` | `3600` | **New.** How old that note may be, in seconds; an older one means the copy stopped, and nothing is counted. |
 | `StateDir` | empty (`var/<site>/viewcount`) | The resume states, as before; in cluster mode also the copies (`MirrorDir`). |
 | `RotatedSuffixes[]` | `.1`, `.1.gz`, `.0` | The names of a log's rotated copy. Copied beside each copy and read to its end after a rotation. |
 | `SiteAccessList[]`, `AllSiteAccesses`, `MatchSiteAccess`, `LineRegexp`, the filters | as before | Unchanged. |
@@ -275,6 +277,10 @@ plesk bin scheduler --create -subscription example.com -type php -php 8.5.13 \
   -command /var/www/vhosts/example.com/httpdocs/runcronjobs.php -arguments "-q -s site view_count_copies" \
   -schedule "6,21,36,51 * * * *" -description "page views 2/2: count the copies" -notify errors
 ```
+
+When the site user may not run `PrimaryCommand` (7x: `xsh lb:site:primary` reads root's cache), set
+`UpdateFollowsCollect=enabled`: the root task asks the load balancer and notes the counting node, and the count
+follows that note.
 
 A "Run a PHP script" task starts in the subscription's home folder; `runcronjobs.php` (and the two `bin/php`
 scripts) change to the installation by themselves when started elsewhere.

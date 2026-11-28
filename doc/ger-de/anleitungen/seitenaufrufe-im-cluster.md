@@ -124,6 +124,8 @@ einem Siteaccess (`settings/siteaccess/<name>/logfile.ini.append.php`) für dess
 | `MirrorDir` | leer (`StateDir/nodes`) | **Neu.** Wo die Kopien liegen: `MirrorDir/<Knoten>/<Pfad des Protokolls>`. Unterhalb von `StateDir` übergibt eine Übergabe beides. |
 | `PrimaryCommand` | leer (dieser Knoten zählt) | **Neu.** Ein Shell-Befehl: Exit 0 dieser Knoten zählt, 1 nicht, alles andere keine Antwort (der Lauf schlägt fehl). |
 | `RemoteShell` | `ssh -o BatchMode=yes -o ConnectTimeout=10` | **Neu.** Wie die anderen Knoten erreicht werden, von `exp:viewcount:collect` und von rsync (`-e`). |
+| `UpdateFollowsCollect` | `disabled` | **Neu.** `enabled`: gezählt wird dort, wo `exp:viewcount:collect` zuletzt als zählender Knoten kopiert hat (seine Notiz `MirrorDir/.collected-by`), statt dass das Zählen selbst `PrimaryCommand` ausführt. Für ein Kopieren als root und ein Zählen als Benutzer der Site, der den Lastverteiler nicht fragen darf. |
+| `MarkerMaxAge` | `3600` | **Neu.** Wie alt diese Notiz sein darf, in Sekunden; eine ältere heißt, das Kopieren steht, und es wird nichts gezählt. |
 | `StateDir` | leer (`var/<site>/viewcount`) | Die Fortsetzungsstände wie bisher; im Cluster-Betrieb auch die Kopien (`MirrorDir`). |
 | `RotatedSuffixes[]` | `.1`, `.1.gz`, `.0` | Die Namen der rotierten Kopie. Werden neben jede Kopie kopiert und nach einer Rotation bis zum Ende gelesen. |
 | `SiteAccessList[]`, `AllSiteAccesses`, `MatchSiteAccess`, `LineRegexp`, die Filter | wie bisher | Unverändert. |
@@ -281,6 +283,10 @@ plesk bin scheduler --create -subscription example.com -type php -php 8.5.13 \
   -command /var/www/vhosts/example.com/httpdocs/runcronjobs.php -arguments "-q -s site view_count_copies" \
   -schedule "6,21,36,51 * * * *" -description "Seitenaufrufe 2/2: die Kopien zählen" -notify errors
 ```
+
+Darf der Benutzer der Site `PrimaryCommand` nicht ausführen (7x: `xsh lb:site:primary` liest den Zwischenspeicher von
+root), setzen Sie `UpdateFollowsCollect=enabled`: die Aufgabe als root fragt den Lastverteiler und notiert den
+zählenden Knoten, und das Zählen folgt dieser Notiz.
 
 Eine Aufgabe „PHP-Skript ausführen“ startet im Stammordner des Abonnements; `runcronjobs.php` (und die beiden
 Skripte in `bin/php`) wechseln von selbst in die Installation, wenn sie anderswo gestartet werden.

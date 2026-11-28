@@ -3,13 +3,13 @@ title: logfile.ini [ViewCountSettings]
 audience: developer, admin
 category: examples
 summary: "The settings of [ViewCountSettings] in logfile.ini: SiteAccessList, AllSiteAccesses, MatchSiteAccess, Nodes, NodeName, MirrorDir, PrimaryCommand, RemoteShell ..."
-keywords: logfile.ini, ViewCountSettings, INI, setting, SiteAccessList, AllSiteAccesses, MatchSiteAccess, Nodes, NodeName, MirrorDir, PrimaryCommand, RemoteShell, StateDir, LockTimeout, RotatedSuffixes, MaxLineLength, LineRegexp, ViewModes, Methods, Statuses, SkipExtensions, SkipPathPrefixes, BotUserAgents, SkipEmptyUserAgent
+keywords: logfile.ini, ViewCountSettings, INI, setting, SiteAccessList, AllSiteAccesses, MatchSiteAccess, Nodes, NodeName, MirrorDir, PrimaryCommand, RemoteShell, UpdateFollowsCollect, MarkerMaxAge, StateDir, LockTimeout, RotatedSuffixes, MaxLineLength, LineRegexp, ViewModes, Methods, Statuses, SkipExtensions, SkipPathPrefixes, BotUserAgents, SkipEmptyUserAgent
 type: generated
 generated: exp:help:examples
 ---
 # logfile.ini [ViewCountSettings]
 
-The block `[ViewCountSettings]` of `settings/logfile.ini`, with 20 setting(s).
+The block `[ViewCountSettings]` of `settings/logfile.ini`, with 22 setting(s).
 
 Never edit `settings/logfile.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -146,6 +146,37 @@ Default: `ssh -o BatchMode=yes -o ConnectTimeout=10`.
 # settings/override/logfile.ini.append.php
 [ViewCountSettings]
 RemoteShell=ssh -o BatchMode=yes -o ConnectTimeout=10
+*/ ?>
+```
+
+## UpdateFollowsCollect
+
+> enabled: exp:viewcount:update counts where exp:viewcount:collect last copied the logs as the  
+> counting node (its note MirrorDir/.collected-by, at most MarkerMaxAge seconds old) instead of  
+> running PrimaryCommand itself: for a copy that runs as root and a count as a site user that  
+> may not ask the load balancer. disabled: both run PrimaryCommand.  
+
+Default: `disabled`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/logfile.ini.append.php
+[ViewCountSettings]
+UpdateFollowsCollect=disabled
+*/ ?>
+```
+
+## MarkerMaxAge
+
+> How old the note of exp:viewcount:collect may be, in seconds (UpdateFollowsCollect).  
+
+Default: `3600`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/logfile.ini.append.php
+[ViewCountSettings]
+MarkerMaxAge=3600
 */ ?>
 ```
 

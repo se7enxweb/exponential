@@ -201,6 +201,24 @@ class expViewCountCollectorTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'copied', $report['logs'][0]['action'], '--force collects anyway' );
     }
 
+    /** UpdateFollowsCollect: the count runs where the last collect noted itself, not after another node took over. */
+    public function testTheCountCanFollowTheCollect()
+    {
+        $logs = array( '/logs/access_log' => 'site' );
+        $this->nodeLog( 'web1', '/logs/access_log', array( self::combined( '/news' ) ) );
+        $follow = array( 'update_follows_collect' => true, 'marker_max_age' => 3600 );
+        $settings = $this->config( 'web1', $logs, array( 'web1', 'web2' ), $follow )->settings();
+        $this->assertFalse( expViewCountCollector::countsHere( $settings ), 'no collect yet: no count' );
+        $this->collector( 'web1', $logs, array( 'web1', 'web2' ), $follow )->run();
+        $this->assertTrue( expViewCountCollector::countsHere( $settings ) );
+        $this->assertFalse( expViewCountCollector::countsHere( array( 'node_name' => 'web2' ) + $settings ), 'the note names web1' );
+        $this->assertFalse( expViewCountCollector::countsHere( array( 'marker_max_age' => -1 ) + $settings ), 'an old note is not followed' );
+        // web1 no longer counts: its collect removes the note
+        $this->collector( 'web1', $logs, array( 'web1', 'web2' ), $follow + array( 'primary_command' => 'exit 1' ) )->run();
+        $this->assertFalse( expViewCountCollector::countsHere( $settings ) );
+        $this->assertTrue( expViewCountCollector::countsHere( array( 'nodes' => array() ) + $settings ), 'without Nodes[] every node counts' );
+    }
+
     public function testWithoutNodesNothingIsCollected()
     {
         $report = $this->collector( 'web1', array( '/logs/access_log' => 'site' ), array() )->run();

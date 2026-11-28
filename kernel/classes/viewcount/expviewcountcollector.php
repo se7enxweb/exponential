@@ -66,6 +66,29 @@ class expViewCountCollector
         $this->remotePath = isset( $services['remote_path'] ) ? $services['remote_path'] : null;
     }
 
+    /** The file in MirrorDir in which the collecting node notes itself: "<node> <unix time>". */
+    const MARKER = '.collected-by';
+
+    /**
+     * Whether exp:viewcount:update and updateviewcount.php count on this node: in a cluster (Nodes[]) PrimaryCommand's
+     * answer, or with UpdateFollowsCollect=enabled the note of the last exp:viewcount:collect (this node, at most
+     * MarkerMaxAge seconds old), for a count that runs as a user who cannot ask the load balancer itself.
+     *
+     * @param array $settings expViewCountConfiguration::settings()
+     * @return bool|null true count here, false not here, null no answer
+     */
+    public static function countsHere( array $settings )
+    {
+        if ( empty( $settings['nodes'] ) )
+            return true;
+        if ( empty( $settings['update_follows_collect'] ) )
+            return self::isPrimary( $settings );
+        $note = @file_get_contents( rtrim( $settings['mirror_dir'], '/' ) . '/' . self::MARKER );
+        if ( $note === false || !preg_match( '/^(\S+)\s+(\d+)/', trim( $note ), $m ) )
+            return false;
+        return $m[1] === (string)$settings['node_name'] && time() - (int)$m[2] <= (int)$settings['marker_max_age'];
+    }
+
     /**
      * Whether this node counts: PrimaryCommand's answer (true, false, null for none), true when it is empty.
      *
@@ -113,8 +136,14 @@ class expViewCountCollector
             $report['exit_code'] = self::EXIT_ERROR;
             return $report;
         }
+        $marker = rtrim( $settings['mirror_dir'], '/' ) . '/' . self::MARKER;
         if ( $primary === false )
+        {
+            // another node counts now: a count here must not follow an old note of this node
+            if ( !$this->options['dry_run'] && is_file( $marker ) )
+                @unlink( $marker );
             return $report;
+        }
 
         // 2. the state and the copies of the node that counted before
         foreach ( $settings['nodes'] as $node )
@@ -158,6 +187,8 @@ class expViewCountCollector
                 $report['logs'][] = $entry;
             }
         }
+        if ( !$this->options['dry_run'] && $mirrored && self::ensureDir( $settings['mirror_dir'] ) )
+            @file_put_contents( $marker, $me . ' ' . time() . "\n" );
         if ( !$this->options['dry_run'] )
             $this->giveToOwner( $settings );
         if ( $this->config->collectLogs() && !$mirrored )
