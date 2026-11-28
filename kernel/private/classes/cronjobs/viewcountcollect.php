@@ -20,11 +20,8 @@ class Viewcountcollect extends \Exponential\Runnable\CronjobPart
 {
     public function run( array $scope )
     {
-        // the including function's variables ($Params, $Module, $cli, ...)
-        foreach ( array_keys( $scope ) as $__name )
-            if ( $__name !== 'this' && $__name !== 'scope' )
-                ${$__name} = &$scope[$__name];
-        unset( $__name );
+        // the runcronjobs.php output object of the including function, else the command line's
+        $cli = isset( $scope['cli'] ) && $scope['cli'] instanceof \eZCLI ? $scope['cli'] : \eZCLI::instance();
 
         set_time_limit( 0 );
         $cli->output( "Collect the access logs of every node..." );

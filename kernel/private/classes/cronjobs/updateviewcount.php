@@ -52,9 +52,9 @@ class Updateviewcount extends \Exponential\Runnable\CronjobPart
             if ( $primary !== true )
             {
                 if ( $primary === null )
-                    $cli->error( 'PrimaryCommand gave no answer (an exit code other than 0 or 1): nothing counted' );
+                    \eZCLI::instance()->error( 'PrimaryCommand gave no answer (an exit code other than 0 or 1): nothing counted' );
                 else
-                    $cli->output( "Skipped: {$settings['node_name']} is not the node that counts (PrimaryCommand)." );
+                    \eZCLI::instance()->output( "Skipped: {$settings['node_name']} is not the node that counts (PrimaryCommand)." );
                 return array( 'exit_code' => $primary === null ? \expViewCountUpdater::EXIT_ERROR : \expViewCountUpdater::EXIT_OK );
             }
         }
