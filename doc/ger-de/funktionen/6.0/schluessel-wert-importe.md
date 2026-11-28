@@ -198,3 +198,10 @@ php vendor/bin/phpunit --testsuite keyvalue-live
 Die Live-Tests leeren die logische Datenbank 3 der Redis- und Valkey-Server, die sie bekommen (`FLUSHDB`), und legen in
 RethinkDB und RavenDB eigene Datenbanken an und wieder ab: Sie gehören gegen eigene Server, nie gegen einen
 Produktivspeicher. Der GitHub-Job `keyvalue` führt beide Suiten unter PHP 8.5 und 8.1 aus.
+
+Gemessen am 28.11.2026 gegen Container (podman) mit PHP 8.5: Redis 7.4.12, Valkey 8.1.12, RethinkDB 2.4.4 und RavenDB
+6.2.22 bestehen die Live-Tests (jeder Import las und schrieb jeden Datensatz, 2.000 Redis-Schlüssel über mehrere
+`SCAN`-Schritte, 1.500 RethinkDB-Dokumente als Cursor, 1.100 RavenDB-Dokumente seitenweise). Riak KV wurde dort nicht
+gemessen: das Image `basho/riak-kv` startet unter podman nicht („su: System error“); der GitHub-Job führt es unter
+Docker aus. Der Import schreibt die Spaltennamen klein und hängt einem reservierten Wort einen Unterstrich an (`value`
+wird `value_`).
