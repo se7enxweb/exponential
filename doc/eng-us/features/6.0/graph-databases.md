@@ -182,3 +182,9 @@ docker run -d --name neo4j -p 7474:7474 -e NEO4J_AUTH=neo4j/Graph-Test-2026 neo4
 docker run -d --name arangodb -p 8529:8529 -e ARANGO_ROOT_PASSWORD=Graph-Test-2026 arangodb:3.12
 docker run -d --name surrealdb -p 8000:8000 surrealdb/surrealdb:v2 start --user root --pass Graph-Test-2026 memory
 ```
+
+Measured on 2026-11-28 with PHP 8.5 (podman): Neo4j 5.26.34 Community, ArangoDB 3.12.14 and SurrealDB 4.0.1 pass
+`graph-live`, 15 tests and 189 assertions: tables made by the schema handler, ids from the counter, selects with joins
+and aggregates, updates, a changed key, deletes, a rollback, the upsert, a revision conflict, `ALTER TABLE`,
+`TRUNCATE`, `DROP TABLE` and the import reader of the driver's tables. On Neo4j Community, whose one database is
+`neo4j`, a test empties the driver's rows instead of dropping the database. Amazon Neptune stays not tested.
