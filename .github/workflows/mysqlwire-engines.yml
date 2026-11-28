@@ -100,7 +100,14 @@ jobs:
                 mysql -h127.0.0.1 -P${{ matrix.port }} -u${{ matrix.user }} -N -e 'SHOW BACKENDS' 2>/dev/null | grep -qi true && break
                 sleep 3
               done
-              mysql -h127.0.0.1 -P${{ matrix.port }} -u${{ matrix.user }} -e 'SHOW BACKENDS\G' ;;
+              mysql -h127.0.0.1 -P${{ matrix.port }} -u${{ matrix.user }} -e 'SHOW BACKENDS\G'
+              # a live backend can still refuse a table for a while ("Failed to find enough backend"): wait until
+              # one is made
+              for i in $(seq 1 60); do
+                mysql -h127.0.0.1 -P${{ matrix.port }} -u${{ matrix.user }} -e 'CREATE DATABASE IF NOT EXISTS exp_wait; CREATE TABLE IF NOT EXISTS exp_wait.t (id int) DUPLICATE KEY(id) DISTRIBUTED BY HASH(id) BUCKETS 1 PROPERTIES ("replication_num" = "1")' 2>/dev/null && break
+                sleep 5
+              done
+              mysql -h127.0.0.1 -P${{ matrix.port }} -u${{ matrix.user }} -e 'DROP DATABASE exp_wait' ;;
           esac
 
       - name: Run the live tests
