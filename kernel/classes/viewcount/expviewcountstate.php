@@ -49,14 +49,19 @@ class expViewCountState
 
     /**
      * The state file of the log: the log's file name, made safe, and a hash of its full path, so two logs with the
-     * same name in different directories (two virtual hosts' access_log) never share one.
+     * same name in different directories (two virtual hosts' access_log) never share one. A log below the state
+     * directory (the copies of exp:viewcount:collect, MirrorDir/<node>/...) is hashed by its path there, so the state
+     * is the same file on every node, wherever the installation is.
      *
      * @return string
      */
     public function file()
     {
         $name = preg_replace( '~[^A-Za-z0-9._-]+~', '-', basename( $this->logFile ) );
-        return $this->directory . '/' . trim( $name, '-.' ) . '-' . substr( sha1( $this->logFile ), 0, 12 ) . '.json';
+        $key = $this->logFile;
+        if ( strpos( $key, $this->directory . '/' ) === 0 )
+            $key = 'state:' . substr( $key, strlen( $this->directory ) + 1 );
+        return $this->directory . '/' . trim( $name, '-.' ) . '-' . substr( sha1( $key ), 0, 12 ) . '.json';
     }
 
     /**

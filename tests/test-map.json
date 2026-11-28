@@ -3120,7 +3120,8 @@
       "tests/tests/kernel/classes/viewcount/expViewCountUpdaterTest.php",
       "tests/tests/kernel/classes/viewcount/expViewCountSqliteTest.php",
       "tests/tests/kernel/classes/viewcount/expViewCountSiteAccessMatchTest.php",
-      "tests/tests/kernel/classes/viewcount/expViewCountConfigurationTest.php"
+      "tests/tests/kernel/classes/viewcount/expViewCountConfigurationTest.php",
+      "tests/tests/kernel/classes/viewcount/expViewCountCollectorTest.php"
     ],
     "kernel/classes/ezviewcounter.php": [
       "tests/tests/kernel/classes/viewcount/expViewCountSqliteTest.php",
@@ -3130,10 +3131,18 @@
       "tests/tests/kernel/classes/viewcount/expViewCountUpdaterTest.php"
     ],
     "kernel/private/classes/commands/expviewcountupdate.php": [
-      "tests/tests/kernel/classes/viewcount/expViewCountUpdaterTest.php"
+      "tests/tests/kernel/classes/viewcount/expViewCountUpdaterTest.php",
+      "tests/tests/kernel/classes/viewcount/expViewCountCollectorTest.php"
+    ],
+    "kernel/private/classes/commands/expviewcountcollect.php": [
+      "tests/tests/kernel/classes/viewcount/expViewCountCollectorTest.php"
+    ],
+    "kernel/private/classes/cronjobs/viewcountcollect.php": [
+      "tests/tests/kernel/classes/viewcount/expViewCountCollectorTest.php"
     ],
     "settings/logfile.ini": [
-      "tests/tests/kernel/classes/viewcount/expViewCountRequestFilterTest.php"
+      "tests/tests/kernel/classes/viewcount/expViewCountRequestFilterTest.php",
+      "tests/tests/kernel/classes/viewcount/expViewCountConfigurationTest.php"
     ],
     "lib/eztemplate/classes/eztemplateforeachfunction.php": [
       "tests/tests/lib/eztemplate/eZTemplateCompiledLoopRecursionTest.php"

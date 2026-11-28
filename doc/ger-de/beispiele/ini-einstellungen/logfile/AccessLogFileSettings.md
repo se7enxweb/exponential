@@ -2,14 +2,14 @@
 title: logfile.ini [AccessLogFileSettings]
 audience: developer, admin
 category: examples
-summary: "Die Einstellungen von [AccessLogFileSettings] in logfile.ini: StorageDir, LogFileName, SitePrefix, PathPrefix, Host, Port, Hosts"
-keywords: Einstellung, logfile.ini, AccessLogFileSettings, INI, setting, StorageDir, LogFileName, SitePrefix, PathPrefix, Host, Port, Hosts
+summary: "Die Einstellungen von [AccessLogFileSettings] in logfile.ini: StorageDir, LogFileName, SitePrefix, PathPrefix, Host, Port, Hosts, LogFiles"
+keywords: Einstellung, logfile.ini, AccessLogFileSettings, INI, setting, StorageDir, LogFileName, SitePrefix, PathPrefix, Host, Port, Hosts, LogFiles
 type: generated
 generated: exp:help:examples
 ---
 # logfile.ini [AccessLogFileSettings]
 
-Der Block `[AccessLogFileSettings]` von `settings/logfile.ini`, mit 7 Einstellung(en).
+Der Block `[AccessLogFileSettings]` von `settings/logfile.ini`, mit 8 Einstellung(en).
 
 Bearbeiten Sie `settings/logfile.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -129,6 +129,24 @@ Standard: eine leere Liste.
 [AccessLogFileSettings]
 # ein leeres "Hosts[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
 Hosts[]
+*/ ?>
+```
+
+## LogFiles
+
+> Weitere Zugriffsprotokolle des Siteaccess, jedes ab der Stelle gezählt, an der sein eigener letzter Lauf aufhörte: die  
+> Protokolle seiner anderen Hosts (Plesk schreibt eines je Domain) oder eines vorgeschalteten Webservers (Velocity, nginx).  
+> Ein relativer Pfad liegt unterhalb der Installation. StorageDir/LogFileName bleibt das erste Protokoll.  
+> Beispiel: LogFiles\[\]=/var/www/vhosts/system/shop.example.com/logs/access\_ssl\_log  
+
+Standard: eine leere Liste.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/logfile.ini.append.php
+[AccessLogFileSettings]
+# ein leeres "LogFiles[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
+LogFiles[]
 */ ?>
 ```
 

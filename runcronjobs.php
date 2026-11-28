@@ -23,6 +23,13 @@ if ( !ini_get( "date.timezone" ) )
     date_default_timezone_set( "UTC" );
 }
 
+// Started from another folder (a hosting panel's "Run a PHP script" task starts in the account's home): the cronjobs
+// run in the installation, so change to it
+if ( !is_file( 'autoload.php' ) && is_file( __DIR__ . '/autoload.php' ) )
+{
+    chdir( __DIR__ );
+}
+
 require_once 'autoload.php';
 
 // The code is in kernel/private/classes/commands/runcronjobs.php (#207); this file is the entry point.

@@ -106,6 +106,9 @@ nginx mit PHP-FPM funktionieren weiter wie bisher.
 - [Unterstützung für die Datenbank Oracle](oracle-datenbank.md): dasselbe für Oracle 19c und neuer über `ezoracle`
 - [PostgreSQL 18 und 19](postgresql-18-und-19.md): unterstützte Versionen und ihre Tests, Client-Versionen,
   Aktualisieren und ein Cluster auf 18 und 19
+- [Seitenaufrufe über mehrere Knoten](seitenaufrufe-ueber-knoten.md): die Seitenaufrufe jedes Knotens, Hosts und
+  Webservers einer Installation, auf einen Knoten kopiert und dort gezählt (`exp:viewcount:collect`, `Nodes[]`,
+  `LogFiles[]`)
 - [Microsoft-SQL-Server-Treiber](sqlserver-datenbanktreiber.md): `expSQLServerDB` für SQL Server 2017 bis 2025 und Azure
   SQL, PHP-Schichten, Einstellungen, der Installer und Tests
 - [Datenbanken mit dem PostgreSQL-Protokoll](postgresql-wire-datenbanken.md): `expPostgreSQLWireDB` und seine Profile

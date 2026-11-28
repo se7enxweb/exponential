@@ -2,14 +2,14 @@
 title: logfile.ini [ViewCountSettings]
 audience: developer, admin
 category: examples
-summary: "Die Einstellungen von [ViewCountSettings] in logfile.ini: SiteAccessList, AllSiteAccesses, MatchSiteAccess, StateDir, LockTimeout, RotatedSuffixes, MaxLineLength, LineRegexp ..."
-keywords: Einstellung, logfile.ini, ViewCountSettings, INI, setting, SiteAccessList, AllSiteAccesses, MatchSiteAccess, StateDir, LockTimeout, RotatedSuffixes, MaxLineLength, LineRegexp, ViewModes, Methods, Statuses, SkipExtensions, SkipPathPrefixes, BotUserAgents, SkipEmptyUserAgent
+summary: "Die Einstellungen von [ViewCountSettings] in logfile.ini: SiteAccessList, AllSiteAccesses, MatchSiteAccess, Nodes, NodeName, MirrorDir, PrimaryCommand, RemoteShell ..."
+keywords: Einstellung, logfile.ini, ViewCountSettings, INI, setting, SiteAccessList, AllSiteAccesses, MatchSiteAccess, Nodes, NodeName, MirrorDir, PrimaryCommand, RemoteShell, StateDir, LockTimeout, RotatedSuffixes, MaxLineLength, LineRegexp, ViewModes, Methods, Statuses, SkipExtensions, SkipPathPrefixes, BotUserAgents, SkipEmptyUserAgent
 type: generated
 generated: exp:help:examples
 ---
 # logfile.ini [ViewCountSettings]
 
-Der Block `[ViewCountSettings]` von `settings/logfile.ini`, mit 15 Einstellung(en).
+Der Block `[ViewCountSettings]` von `settings/logfile.ini`, mit 20 Einstellung(en).
 
 Bearbeiten Sie `settings/logfile.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -65,6 +65,87 @@ Standard: `auto`.
 # settings/override/logfile.ini.append.php
 [ViewCountSettings]
 MatchSiteAccess=auto
+*/ ?>
+```
+
+## Nodes
+
+> Die Knoten, die die Installation ausliefern, jeder mit eigenen Zugriffsprotokollen (ein Cluster hinter einem  
+> Lastverteiler): ihre Namen für RemoteShell (ssh), dieser Knoten darunter. Leer: nur dieser Knoten, dessen Protokolle  
+> gelesen werden, wo sie liegen, wie immer. Gesetzt: exp:viewcount:collect (Cronjob-Teil view\_count\_collect) kopiert  
+> die Protokolle aller Knoten nach MirrorDir/<Knoten>/<Pfad des Protokolls> auf den zählenden Knoten, und  
+> exp:viewcount:update zählt diese Kopien, jede ab ihrer Stelle.  
+> Beispiel: Nodes\[\]=web1  
+>           Nodes\[\]=web2  
+
+Standard: eine leere Liste.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/logfile.ini.append.php
+[ViewCountSettings]
+# ein leeres "Nodes[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
+Nodes[]
+*/ ?>
+```
+
+## NodeName
+
+> Der Name dieses Knotens in Nodes\[\]. Leer: der kurze Hostname (hostname -s).  
+
+Standard: leer.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/logfile.ini.append.php
+[ViewCountSettings]
+NodeName=
+*/ ?>
+```
+
+## MirrorDir
+
+> Wo die Kopien der Protokolle aller Knoten liegen. Leer: nodes unterhalb von StateDir. Ein relativer Pfad liegt  
+> unterhalb der Installation.  
+
+Standard: leer.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/logfile.ini.append.php
+[ViewCountSettings]
+MirrorDir=
+*/ ?>
+```
+
+## PrimaryCommand
+
+> Ein Shell-Befehl, der sagt, ob dieser Knoten zählt: Exit 0 ja, 1 nein, alles andere keine Antwort (der Lauf  
+> schlägt fehl). Es darf immer nur ein Knoten zählen; mit einem Lastverteiler der Knoten, zu dem er die Site schickt.  
+> Leer: dieser Knoten zählt.  
+> Beispiel: PrimaryCommand=/usr/local/bin/xsh lb:site:primary www.example.com --is-me -q  
+
+Standard: leer.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/logfile.ini.append.php
+[ViewCountSettings]
+PrimaryCommand=
+*/ ?>
+```
+
+## RemoteShell
+
+> Wie die anderen Knoten erreicht werden, von exp:viewcount:collect und rsync, als der Benutzer des Laufs.  
+
+Standard: `ssh -o BatchMode=yes -o ConnectTimeout=10`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/logfile.ini.append.php
+[ViewCountSettings]
+RemoteShell=ssh -o BatchMode=yes -o ConnectTimeout=10
 */ ?>
 ```
 

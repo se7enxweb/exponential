@@ -41,6 +41,9 @@ showed. Several siteaccesses sharing one log are told apart by the kernel's site
 ./console exp:viewcount:update --all-siteaccesses --dry-run --log-file=/var/log/httpd/access_log.1 \
       --state-dir=var/tmp/viewcount-trial                    a trial on another log, with a state of its own
 
+In a cluster (logfile.ini [ViewCountSettings] Nodes[]) it reads the copies exp:viewcount:collect keeps
+of every node's logs, and runs only where PrimaryCommand says this node counts (--force: anyway).
+
 Exit code: 0 fine, 1 an error (a log missing, the database refused the counts), 2 usage error,
 3 another run held the lock of a log.
 ```
@@ -59,6 +62,7 @@ Exit code: 0 fine, 1 an error (a log missing, the database refused the counts), 
 | `--reset-state` |  | Nichts zählen; den Zustand der Siteaccesses entfernen, damit der nächste Lauf die Protokolle ab ihrer ersten Zeile liest |
 | `--top` | erforderlich | Die meistbesuchten Knoten des Laufs auflisten (Standard 0, keine) |
 | `--format` | erforderlich | text (Standard) oder json |
+| `--force` |  | Im Cluster (Nodes[]): hier zählen, auch wenn PrimaryCommand sagt, dass ein anderer Knoten zählt |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 

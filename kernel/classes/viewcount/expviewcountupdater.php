@@ -107,7 +107,9 @@ class expViewCountUpdater
                          'action' => $this->action(), 'started' => date( 'c', (int)$started ), 'finished' => '', 'seconds' => 0,
                          'state_dir' => $settings['state_dir'], 'logs' => array(), 'sites' => array(),
                          'skipped_siteaccesses' => $this->config->skipped(), 'views' => 0, 'nodes' => 0, 'written' => false,
-                         'top' => array(), 'unresolved' => array(), 'errors' => array(), 'warnings' => array(),
+                         'top' => array(), 'unresolved' => array(), 'errors' => array(),
+                         // settings of an older form that were read for the new one
+                         'warnings' => array_map( function ( $notice ) { return 'deprecated: ' . $notice; }, $this->config->notices() ),
                          'exit_code' => self::EXIT_OK );
         if ( $this->options['from_start'] && !$this->options['dry_run'] )
         {

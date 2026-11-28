@@ -43,13 +43,16 @@ class Expviewcountupdate extends \Exponential\Runnable\Command
                              "./console exp:viewcount:update --all-siteaccesses --dry-run --log-file=/var/log/httpd/access_log.1 \\\n" .
                              "      --state-dir=var/tmp/viewcount-trial                    a trial on another log, with a state of its own\n" .
                              "\n" .
+                             "In a cluster (logfile.ini [ViewCountSettings] Nodes[]) it reads the copies exp:viewcount:collect keeps\n" .
+                             "of every node's logs, and runs only where PrimaryCommand says this node counts (--force: anyway).\n" .
+                             "\n" .
                              "Exit code: 0 fine, 1 an error (a log missing, the database refused the counts), 2 usage error,\n" .
                              "3 another run held the lock of a log.",
             'use-session' => false,
             'use-modules' => false,
             'use-extensions' => true,
         ) );
-        $options = $this->startup( '[dry-run][all-siteaccesses][siteaccess-list:][log-file:][state-dir:][from-start][skip-to-end][reset-state][top:][format:]', '', array(
+        $options = $this->startup( '[dry-run][all-siteaccesses][siteaccess-list:][log-file:][state-dir:][from-start][skip-to-end][reset-state][top:][format:][force]', '', array(
             'dry-run' => 'Read and report, write neither the counts nor the resume state',
             'all-siteaccesses' => 'Every siteaccess of AvailableSiteAccessList with an access log, except the administrations',
             'siteaccess-list' => 'These siteaccesses, comma separated (default: logfile.ini [ViewCountSettings] SiteAccessList[], else the siteaccess of -s)',
@@ -60,6 +63,7 @@ class Expviewcountupdate extends \Exponential\Runnable\Command
             'reset-state' => 'Count nothing; remove the resume state of the siteaccesses, so the next run reads the logs from their first line',
             'top' => 'List the most viewed nodes of the run (default 0, none)',
             'format' => 'text (default) or json',
+            'force' => 'In a cluster (Nodes[]): count here even when PrimaryCommand says another node counts',
         ) );
         $format = isset( $options['format'] ) && $options['format'] ? (string)$options['format'] : 'text';
         if ( !in_array( $format, array( 'text', 'json' ), true ) )
@@ -91,6 +95,23 @@ class Expviewcountupdate extends \Exponential\Runnable\Command
             'state_dir' => isset( $options['state-dir'] ) && $options['state-dir'] ? (string)$options['state-dir'] : '',
         ) );
         $quiet = $this->isQuiet() || $format === 'json';
+        $settings = $config->settings();
+        if ( $settings['nodes'] && empty( $options['force'] ) && empty( $options['log-file'] ) )
+        {
+            $primary = \expViewCountCollector::isPrimary( $settings );
+            if ( $primary !== true )
+            {
+                $message = $primary === false ? "skipped: {$settings['node_name']} is not the node that counts (PrimaryCommand; --force counts anyway)"
+                                              : 'Error: PrimaryCommand gave no answer (an exit code other than 0 or 1): nothing counted';
+                if ( $format === 'json' )
+                    $this->cli()->output( json_encode( array( 'format' => \expViewCountUpdater::FORMAT, 'skipped' => $message ) ) );
+                elseif ( $primary === null )
+                    $this->error( $message );
+                else
+                    $this->output( $message );
+                $this->shutdown( $primary === false ? 0 : 1 );
+            }
+        }
         $updater = new \expViewCountUpdater( $config, array(
             'dry_run' => !empty( $options['dry-run'] ),
             'from_start' => !empty( $options['from-start'] ),

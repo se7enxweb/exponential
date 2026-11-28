@@ -14,6 +14,10 @@
  * last complete line read, and the head (a hash of the log's first line). plan() compares it with the log as it is:
  *
  * - resumed:   the same file (inode and head), at least as long as the offset: read on from the offset.
+ * - moved:     the same log on another disk or node (the same first line, at least as long as the offset, but another
+ *              inode or device): a state handed over from another node of a cluster (exp:viewcount:collect), or a
+ *              log restored from a backup. Read on from the offset, as resumed; the entry takes the new inode. Before,
+ *              such a log was taken for a rotated one and counted again from its first line.
  * - rotated:   the log was moved away and a new one started (logrotate's create), or copied and emptied
  *              (copytruncate): the rest of the old file is read first when one of RotatedSuffixes[] (access_log.1,
  *              access_log.1.gz, access_log.0) is that file (same inode, or same first line), then the
@@ -105,7 +109,7 @@ class expViewCountLogReader
      *
      * @param array|null $entry the site's state entry, null for none
      * @param array $current stat() of the log
-     * @return array hash event (new, resumed, rotated, truncated), segments (list of hash file, start, final),
+     * @return array hash event (new, resumed, moved, rotated, truncated), segments (list of hash file, start, final),
      *               rotated (the rotated file read, or '')
      */
     public function plan( $entry, array $current )
@@ -120,6 +124,10 @@ class expViewCountLogReader
         // a compressed log (an older rotation given with --log-file) has no size to compare; it is not written to
         if ( $sameFile && ( $current['size'] === null || $current['size'] >= $offset ) )
             return array( 'event' => 'resumed', 'rotated' => '', 'segments' => array( array( 'file' => $this->file, 'start' => $offset, 'final' => false ) ) );
+        // The same log by its first line, on another disk: an inode and a device are per file system, so a state
+        // copied between nodes (or a mirror written anew) names inode numbers this disk never had.
+        if ( !$sameFile && $head !== '' && $head === $current['head'] && $current['size'] !== null && $current['size'] >= $offset )
+            return array( 'event' => 'moved', 'rotated' => '', 'segments' => array( array( 'file' => $this->file, 'start' => $offset, 'final' => false ) ) );
 
         $rotated = $this->findRotated( $entry, $offset );
         $segments = array();

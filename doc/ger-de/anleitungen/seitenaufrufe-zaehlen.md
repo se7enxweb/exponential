@@ -14,7 +14,8 @@ Aufrufzahlen brauchen, denen sie trauen können. Jede Einstellung und jede Optio
 von den gezeigten Befehlen.
 
 [Anleitungen](README.md) · Verwandt: [Cronjobs](cronjobs.md) · Geändertes Verhalten: [Aufrufzähler 6.0.15](../bc/6.0/aufrufzaehler-fuer-mehrere-sites.md) ·
-Einstellungen: [logfile.ini](../beispiele/ini-einstellungen/logfile/README.md) · Befehl: [exp:viewcount:update](../beispiele/befehle/expviewcountupdate.md)
+Einstellungen: [logfile.ini](../beispiele/ini-einstellungen/logfile/README.md) · Befehl: [exp:viewcount:update](../beispiele/befehle/expviewcountupdate.md) ·
+Mehrere Knoten oder mehrere Protokolle je Siteaccess: [Seitenaufrufe im Cluster](seitenaufrufe-im-cluster.md)
 
 ## Kurz gefasst
 

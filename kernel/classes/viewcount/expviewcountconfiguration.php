@@ -40,6 +40,12 @@ class expViewCountConfiguration
     /** @var array the mode and the siteaccesses asked for */
     private $source = array();
 
+    /** @var string[] settings of an older form that were read for the new one (deprecation notices) */
+    private $notices = array();
+
+    /** @var string[] the access logs as configured, before they are read as the copies of each node (Nodes[]) */
+    private $collect = array();
+
     /**
      * @param array $settings see settings()
      * @param expViewCountSite[] $sites the counted siteaccesses
@@ -79,6 +85,11 @@ class expViewCountConfiguration
             'view_modes' => array(),
             'match' => 'auto',
             'filter' => array(),
+            'nodes' => array(),
+            'node_name' => '',
+            'mirror_dir' => '',
+            'primary_command' => '',
+            'remote_shell' => 'ssh -o BatchMode=yes -o ConnectTimeout=10',
         );
     }
 
@@ -113,7 +124,16 @@ class expViewCountConfiguration
             'view_modes' => $list( $value( 'ViewModes', array() ) ),
             'match' => in_array( $match, array( 'auto', 'enabled', 'disabled' ), true ) ? $match : 'auto',
             'filter' => expViewCountRequestFilter::fromINI( $ini )->settings(),
+            'nodes' => $list( $value( 'Nodes', array() ) ),
+            'node_name' => trim( (string)$value( 'NodeName', '' ) ),
+            'mirror_dir' => trim( (string)$value( 'MirrorDir', '' ) ),
+            'primary_command' => trim( (string)$value( 'PrimaryCommand', '' ) ),
+            'remote_shell' => trim( (string)$value( 'RemoteShell', '' ) ),
         );
+        if ( $settings['node_name'] === '' )
+            $settings['node_name'] = self::localNodeName();
+        if ( $settings['remote_shell'] === '' )
+            $settings['remote_shell'] = self::defaults()['remote_shell'];
         if ( isset( $overrides['state_dir'] ) && trim( (string)$overrides['state_dir'] ) !== '' )
             $settings['state_dir'] = trim( (string)$overrides['state_dir'] );
         $logOverride = isset( $overrides['log_file'] ) ? trim( (string)$overrides['log_file'] ) : '';
@@ -123,6 +143,12 @@ class expViewCountConfiguration
             $settings['state_dir'] = eZSys::varDirectory() . '/viewcount';
         elseif ( !eZDir::isAbsolutePath( $settings['state_dir'] ) )
             $settings['state_dir'] = eZSys::rootDir() . '/' . $settings['state_dir'];
+        if ( isset( $overrides['mirror_dir'] ) && trim( (string)$overrides['mirror_dir'] ) !== '' )
+            $settings['mirror_dir'] = trim( (string)$overrides['mirror_dir'] );
+        if ( $settings['mirror_dir'] === '' )
+            $settings['mirror_dir'] = $settings['state_dir'] . '/nodes';
+        elseif ( !eZDir::isAbsolutePath( $settings['mirror_dir'] ) )
+            $settings['mirror_dir'] = eZSys::rootDir() . '/' . $settings['mirror_dir'];
 
         $current = eZSiteAccess::current();
         $currentName = $current && isset( $current['name'] ) ? (string)$current['name'] : '';
@@ -157,6 +183,8 @@ class expViewCountConfiguration
 
         $sites = array();
         $skipped = array();
+        $notices = array();
+        $collect = array();
         foreach ( $requested as $name )
         {
             if ( $mode !== 'single' && !in_array( $name, $available, true ) )
@@ -172,11 +200,32 @@ class expViewCountConfiguration
                 $skipped[$name] = 'an administration';
                 continue;
             }
-            $logFile = $logOverride !== '' ? $logOverride : self::logFile( $logINI );
-            if ( $logFile === '' )
+            $logFiles = $logOverride !== '' ? array( $logOverride ) : self::logFiles( $logINI, $notices, $name );
+            if ( !$logFiles )
             {
-                $skipped[$name !== '' ? $name : '(default)'] = 'no access log: logfile.ini [AccessLogFileSettings] StorageDir and LogFileName are empty';
+                $skipped[$name !== '' ? $name : '(default)'] = 'no access log: logfile.ini [AccessLogFileSettings] StorageDir and LogFileName (or LogFiles[]) are empty';
                 continue;
+            }
+            $collect = array_merge( $collect, $logFiles );
+            // In a cluster (Nodes[]) the logs are read as the copies exp:viewcount:collect keeps of every node's log
+            if ( $settings['nodes'] && $logOverride === '' )
+            {
+                $mirrors = array();
+                foreach ( $logFiles as $logFile )
+                {
+                    foreach ( $settings['nodes'] as $node )
+                    {
+                        $mirror = self::mirrorPath( $settings['mirror_dir'], $node, $logFile );
+                        if ( is_file( $mirror ) )
+                            $mirrors[] = $mirror;
+                    }
+                }
+                if ( !$mirrors )
+                {
+                    $skipped[$name !== '' ? $name : '(default)'] = 'no copy of its access logs in ' . $settings['mirror_dir'] . ' yet (exp:viewcount:collect makes them)';
+                    continue;
+                }
+                $logFiles = $mirrors;
             }
             // a run for an administration (runcronjobs.php -s admin) counts the views of the default siteaccess
             $profileName = $name;
@@ -188,9 +237,15 @@ class expViewCountConfiguration
                 if ( $profileName === '' )
                     $profileName = $name !== '' ? $name : 'default';
             }
-            $sites[] = self::site( $profileName, $logFile, $logINI, $profileINI );
+            foreach ( $logFiles as $logFile )
+                $sites[] = self::site( $profileName, $logFile, $logINI, $profileINI );
         }
-        return new self( $settings, $sites, $skipped, array( 'mode' => $mode, 'requested' => $requested ) );
+        $config = new self( $settings, $sites, $skipped, array( 'mode' => $mode, 'requested' => $requested ) );
+        $config->notices = array_values( array_unique( $notices ) );
+        $config->collect = array_values( array_unique( $collect ) );
+        foreach ( $config->notices as $notice )
+            eZDebug::writeNotice( $notice, __METHOD__ );
+        return $config;
     }
 
     /**
@@ -241,11 +296,93 @@ class expViewCountConfiguration
     {
         $dir = $logINI->hasVariable( 'AccessLogFileSettings', 'StorageDir' ) ? trim( (string)$logINI->variable( 'AccessLogFileSettings', 'StorageDir' ) ) : '';
         $name = $logINI->hasVariable( 'AccessLogFileSettings', 'LogFileName' ) ? trim( (string)$logINI->variable( 'AccessLogFileSettings', 'LogFileName' ) ) : '';
+        // The cronjob before 6.0.15 joined StorageDir and LogFileName as they were: an empty StorageDir and a whole
+        // path in LogFileName named that file. It is still read so (logFiles() notes it).
+        if ( $dir === '' && $name !== '' && eZDir::isAbsolutePath( $name ) )
+            return $name;
         if ( $dir === '' || $name === '' )
             return '';
         if ( !eZDir::isAbsolutePath( $dir ) )
             $dir = eZSys::rootDir() . '/' . $dir;
         return rtrim( $dir, '/' ) . '/' . ltrim( $name, '/' );
+    }
+
+    /**
+     * Every access log of a siteaccess: StorageDir/LogFileName (when set), then each of LogFiles[] (a relative path is
+     * below the installation), without repeats. A setting of an older form is read for the new one and noted in
+     * $notices (a deprecation notice): an empty StorageDir with the whole path in LogFileName.
+     *
+     * @param eZINI $logINI
+     * @param string[] $notices
+     * @param string $siteAccess named in the notices
+     * @return string[]
+     */
+    public static function logFiles( eZINI $logINI, array &$notices = array(), $siteAccess = '' )
+    {
+        $files = array();
+        $first = self::logFile( $logINI );
+        if ( $first !== '' )
+        {
+            $files[] = $first;
+            $dir = $logINI->hasVariable( 'AccessLogFileSettings', 'StorageDir' ) ? trim( (string)$logINI->variable( 'AccessLogFileSettings', 'StorageDir' ) ) : '';
+            if ( $dir === '' )
+                $notices[] = 'logfile.ini [AccessLogFileSettings]' . ( $siteAccess !== '' ? " of $siteAccess" : '' )
+                             . ': LogFileName with the whole path and StorageDir empty is the form before 6.0.15 and is read as'
+                             . ' before; set StorageDir to the folder and LogFileName to the name, or list the log in LogFiles[]';
+        }
+        if ( $logINI->hasVariable( 'AccessLogFileSettings', 'LogFiles' ) )
+        {
+            foreach ( (array)$logINI->variable( 'AccessLogFileSettings', 'LogFiles' ) as $file )
+            {
+                $file = trim( (string)$file );
+                if ( $file === '' )
+                    continue;
+                if ( !eZDir::isAbsolutePath( $file ) )
+                    $file = eZSys::rootDir() . '/' . $file;
+                $files[] = $file;
+            }
+        }
+        return array_values( array_unique( $files ) );
+    }
+
+    /**
+     * Where exp:viewcount:collect keeps a node's copy of a log: <MirrorDir>/<node>/<the log's whole path>.
+     *
+     * @param string $mirrorDir
+     * @param string $node
+     * @param string $logFile
+     * @return string
+     */
+    public static function mirrorPath( $mirrorDir, $node, $logFile )
+    {
+        $node = preg_replace( '/[^A-Za-z0-9._-]/', '_', (string)$node );
+        return rtrim( (string)$mirrorDir, '/' ) . '/' . $node . '/' . ltrim( (string)$logFile, '/' );
+    }
+
+    /** @return string this node's short host name, the default of [ViewCountSettings] NodeName */
+    public static function localNodeName()
+    {
+        $host = function_exists( 'gethostname' ) ? (string)gethostname() : '';
+        return strtolower( (string)strtok( $host !== '' ? $host : php_uname( 'n' ), '.' ) );
+    }
+
+    /** @return string[] the access logs as configured (each node has its own copy of them; exp:viewcount:collect) */
+    public function collectLogs()
+    {
+        if ( $this->collect )
+            return $this->collect;
+        // a configuration made in code (tests): the logs of its sites
+        $logs = array();
+        foreach ( $this->jobs as $job )
+            foreach ( $job['sites'] as $site )
+                $logs[] = $site->logFile;
+        return array_values( array_unique( $logs ) );
+    }
+
+    /** @return string[] deprecation notices: settings of an older form that were read for the new one */
+    public function notices()
+    {
+        return $this->notices;
     }
 
     /**
@@ -278,7 +415,10 @@ class expViewCountConfiguration
                                                                                'front_site_access' => $front ) );
     }
 
-    /** @return array the settings: state_dir, lock_timeout, rotated_suffixes, max_line_length, line_regexp, view_modes, match, filter */
+    /**
+     * @return array the settings: state_dir, lock_timeout, rotated_suffixes, max_line_length, line_regexp, view_modes, match,
+     *               filter, nodes, node_name, mirror_dir, primary_command, remote_shell
+     */
     public function settings()
     {
         return $this->settings;

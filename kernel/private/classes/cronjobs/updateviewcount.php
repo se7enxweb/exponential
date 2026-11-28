@@ -44,6 +44,20 @@ class Updateviewcount extends \Exponential\Runnable\CronjobPart
         \eZDB::instance()->setIsSQLOutputEnabled( false );
 
         $config = \expViewCountConfiguration::fromINI();
+        // In a cluster (logfile.ini [ViewCountSettings] Nodes[]) one node counts the copies of every node's logs
+        $settings = $config->settings();
+        if ( $settings['nodes'] )
+        {
+            $primary = \expViewCountCollector::isPrimary( $settings );
+            if ( $primary !== true )
+            {
+                if ( $primary === null )
+                    $cli->error( 'PrimaryCommand gave no answer (an exit code other than 0 or 1): nothing counted' );
+                else
+                    $cli->output( "Skipped: {$settings['node_name']} is not the node that counts (PrimaryCommand)." );
+                return array( 'exit_code' => $primary === null ? \expViewCountUpdater::EXIT_ERROR : \expViewCountUpdater::EXIT_OK );
+            }
+        }
         $report = ( new \expViewCountUpdater( $config ) )->run();
         foreach ( \expViewCountUpdater::lines( $report ) as $line )
         {

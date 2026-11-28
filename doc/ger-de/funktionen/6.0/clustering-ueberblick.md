@@ -292,6 +292,13 @@ nicht.
 
 Führen Sie `clusterpurge.php` nach Zeitplan von **einem** Server aus.
 
+**Seitenaufrufe.** Jeder Knoten schreibt sein eigenes Zugriffsprotokoll, also verpasst ein Aufrufzähler, der das
+Protokoll seines Knotens liest, die Besuche der anderen. Setzen Sie `logfile.ini [ViewCountSettings] Nodes[]` und
+`PrimaryCommand` und führen Sie den Cronjob-Teil `view_count_nodes` auf jedem Knoten aus: der zählende Knoten kopiert
+die Protokolle aller Knoten (`exp:viewcount:collect`) und zählt die Kopien, jede ab ihrer Stelle, und ein Knoten, der
+übernimmt, macht dort weiter ([Seitenaufrufe über mehrere Knoten](seitenaufrufe-ueber-knoten.md), Anleitung:
+[Seitenaufrufe im Cluster](../../anleitungen/seitenaufrufe-im-cluster.md)).
+
 ## Den Datenbankserver unter einem laufenden Cluster aktualisieren
 
 Ein Hauptversions-Upgrade des Datenbankservers (etwa PostgreSQL 18 auf 19) betrifft jeden Server des Clusters zugleich,

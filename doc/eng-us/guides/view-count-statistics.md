@@ -12,7 +12,8 @@ counts they can trust. Every setting and option below was checked against the co
 printed on the demonstration server on 3 November 2026 by the commands shown.
 
 [Guides](README.md) · Related: [Cronjobs](cronjobs.md) · Behavior changes: [View counter 6.0.15](../bc/6.0/view-count-multi-site.md) ·
-Settings: [logfile.ini](../examples/ini-settings/logfile/README.md) · Command: [exp:viewcount:update](../examples/commands/expviewcountupdate.md)
+Settings: [logfile.ini](../examples/ini-settings/logfile/README.md) · Command: [exp:viewcount:update](../examples/commands/expviewcountupdate.md) ·
+Several nodes or several logs per siteaccess: [View counts in a cluster](view-count-in-a-cluster.md)
 
 ## In short
 

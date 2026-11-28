@@ -39,6 +39,9 @@ showed. Several siteaccesses sharing one log are told apart by the kernel's site
 ./console exp:viewcount:update --all-siteaccesses --dry-run --log-file=/var/log/httpd/access_log.1 \
       --state-dir=var/tmp/viewcount-trial                    a trial on another log, with a state of its own
 
+In a cluster (logfile.ini [ViewCountSettings] Nodes[]) it reads the copies exp:viewcount:collect keeps
+of every node's logs, and runs only where PrimaryCommand says this node counts (--force: anyway).
+
 Exit code: 0 fine, 1 an error (a log missing, the database refused the counts), 2 usage error,
 3 another run held the lock of a log.
 ```
@@ -57,6 +60,7 @@ Exit code: 0 fine, 1 an error (a log missing, the database refused the counts), 
 | `--reset-state` |  | Count nothing; remove the resume state of the siteaccesses, so the next run reads the logs from their first line |
 | `--top` | required | List the most viewed nodes of the run (default 0, none) |
 | `--format` | required | text (default) or json |
+| `--force` |  | In a cluster (Nodes[]): count here even when PrimaryCommand says another node counts |
 
 Read from the option definitions in the code (`startup()`, `getOptions()`, `options()` or `ezcConsoleOption`). Every script also takes the standard options of the script framework (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 

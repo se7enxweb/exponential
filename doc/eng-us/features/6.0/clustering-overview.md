@@ -281,6 +281,12 @@ Velocity checks its own workers and its cluster peers on an endpoint of its own;
 
 Run `clusterpurge.php` on a schedule from **one** server only.
 
+**Page views.** Each node writes its own access log, so a view counter that reads the log of the node it runs on
+misses the visits of the others. Set `logfile.ini [ViewCountSettings] Nodes[]` and `PrimaryCommand` and run the
+cronjob part `view_count_nodes` on every node: the counting node copies every node's logs (`exp:viewcount:collect`)
+and counts the copies, each from where it stopped, and a node that takes over goes on from there
+([View counts across nodes](view-count-across-nodes.md), guide: [View counts in a cluster](../../guides/view-count-in-a-cluster.md)).
+
 ## Upgrading the database server under a running cluster
 
 A major upgrade of the database server (PostgreSQL 18 to 19, for example) touches every server of the cluster at

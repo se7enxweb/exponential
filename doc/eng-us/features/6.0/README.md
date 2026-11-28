@@ -99,6 +99,8 @@ nginx with PHP-FPM keep working as before.
 - [Oracle database support](oracle-database.md): the same for Oracle 19c and later through `ezoracle`
 - [PostgreSQL 18 and 19](postgresql-18-and-19.md): supported versions and their tests, client versions, upgrading,
   and a cluster on 18 and 19
+- [View counts across nodes](view-count-across-nodes.md): the page views of every node, host and web server of an
+  installation, copied to and counted on one node (`exp:viewcount:collect`, `Nodes[]`, `LogFiles[]`)
 - [Microsoft SQL Server driver](sqlserver-database-driver.md): `expSQLServerDB` for SQL Server 2017 to 2025 and Azure
   SQL, its PHP layers, settings, the installer, tests and the traceability of the old extension's problems
 - [Databases of the PostgreSQL wire protocol](postgresql-wire-databases.md): `expPostgreSQLWireDB` and its profiles

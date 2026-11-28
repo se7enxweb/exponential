@@ -2,14 +2,14 @@
 title: logfile.ini [AccessLogFileSettings]
 audience: developer, admin
 category: examples
-summary: "The settings of [AccessLogFileSettings] in logfile.ini: StorageDir, LogFileName, SitePrefix, PathPrefix, Host, Port, Hosts"
-keywords: logfile.ini, AccessLogFileSettings, INI, setting, StorageDir, LogFileName, SitePrefix, PathPrefix, Host, Port, Hosts
+summary: "The settings of [AccessLogFileSettings] in logfile.ini: StorageDir, LogFileName, SitePrefix, PathPrefix, Host, Port, Hosts, LogFiles"
+keywords: logfile.ini, AccessLogFileSettings, INI, setting, StorageDir, LogFileName, SitePrefix, PathPrefix, Host, Port, Hosts, LogFiles
 type: generated
 generated: exp:help:examples
 ---
 # logfile.ini [AccessLogFileSettings]
 
-The block `[AccessLogFileSettings]` of `settings/logfile.ini`, with 7 setting(s).
+The block `[AccessLogFileSettings]` of `settings/logfile.ini`, with 8 setting(s).
 
 Never edit `settings/logfile.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -129,6 +129,24 @@ Default: an empty list.
 [AccessLogFileSettings]
 # an empty "Hosts[]" first replaces the shipped list; without it the items are added
 Hosts[]
+*/ ?>
+```
+
+## LogFiles
+
+> More access logs of the siteaccess, each counted from where its own last run stopped: the logs of  
+> its other hosts (Plesk writes one per domain), or of another web server in front (Velocity, nginx).  
+> A relative path is below the installation. StorageDir/LogFileName stays the first log.  
+> Example: LogFiles\[\]=/var/www/vhosts/system/shop.example.com/logs/access\_ssl\_log  
+
+Default: an empty list.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/logfile.ini.append.php
+[AccessLogFileSettings]
+# an empty "LogFiles[]" first replaces the shipped list; without it the items are added
+LogFiles[]
 */ ?>
 ```
 

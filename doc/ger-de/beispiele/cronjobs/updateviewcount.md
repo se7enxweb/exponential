@@ -18,9 +18,12 @@ Einstiegspunkt `cronjobs/updateviewcount.php`, Code in `kernel/private/classes/c
 
 ## Wann er läuft
 
-Er gehört zu keinem ausgelieferten Teil: Fügen Sie ihn in einem Override einem Teil hinzu (unten) oder führen Sie ihn einzeln aus.
+In der ausgelieferten `settings/cronjob.ini` gehört er zu: dem Teil `view_count_nodes`, dem Teil `view_count_copies`.
 
 ```bash
+# seinen Teil ausführen (als der Benutzer, unter dem der Webserver läuft, im Wurzelverzeichnis der Installation)
+php runcronjobs.php view_count_nodes
+./console exp:runcronjobs view_count_nodes
 # nur dieses Skript ausführen
 php runcronjobs.php updateviewcount
 ```
@@ -30,7 +33,7 @@ In einem Override zu einem Teil hinzufügen:
 ```ini
 <?php /* #?ini charset="utf-8"?
 # settings/override/cronjob.ini.append.php
-[CronjobPart-frequent]
+[CronjobPart-view_count_nodes]
 Scripts[]=updateviewcount.php
 */ ?>
 ```

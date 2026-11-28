@@ -93,6 +93,81 @@ class expViewCountConfigurationTest extends ezpTestCase
         $this->assertTrue( $always->jobs()[0]['match'] );
     }
 
+    /** The settings before 6.0.15 alone: one log, no notice, and no node settings change anything. */
+    public function testOldSettingsOnlyKeepWorkingUnchanged()
+    {
+        $config = expViewCountConfiguration::fromINI();
+        $this->assertSame( array( '/var/log/httpd/access_log' ), $config->collectLogs() );
+        $this->assertSame( array(), $config->notices() );
+        $this->assertSame( array(), $config->settings()['nodes'] );
+        $this->assertSame( eZSys::rootDir() . '/var/viewcount-test/nodes', $config->settings()['mirror_dir'] );
+        $this->assertSame( 'ssh -o BatchMode=yes -o ConnectTimeout=10', $config->settings()['remote_shell'] );
+        $this->assertTrue( expViewCountCollector::isPrimary( $config->settings() ), 'no PrimaryCommand: this node counts' );
+    }
+
+    /** The old form StorageDir empty, LogFileName the whole path: read as before, with a deprecation notice. */
+    public function testAWholePathInLogFileNameIsReadWithANotice()
+    {
+        ezpINIHelper::setINISetting( 'logfile.ini', 'AccessLogFileSettings', 'StorageDir', '' );
+        ezpINIHelper::setINISetting( 'logfile.ini', 'AccessLogFileSettings', 'LogFileName', '/var/log/nginx/site.log' );
+        $config = expViewCountConfiguration::fromINI();
+        $this->assertSame( '/var/log/nginx/site.log', $config->jobs()[0]['sites']['site']->logFile );
+        $this->assertCount( 1, $config->notices() );
+        $this->assertStringContainsString( 'LogFileName', $config->notices()[0] );
+    }
+
+    /** The new settings alone: LogFiles[] without StorageDir/LogFileName, each log a job of its own. */
+    public function testLogFilesAloneNameTheLogs()
+    {
+        ezpINIHelper::setINISetting( 'logfile.ini', 'AccessLogFileSettings', 'StorageDir', '' );
+        ezpINIHelper::setINISetting( 'logfile.ini', 'AccessLogFileSettings', 'LogFileName', '' );
+        ezpINIHelper::setINISetting( 'logfile.ini', 'AccessLogFileSettings', 'LogFiles', array( '/logs/www/access_log', 'var/log/velocity.log', '' ) );
+        $config = expViewCountConfiguration::fromINI();
+        $this->assertSame( array( '/logs/www/access_log', eZSys::rootDir() . '/var/log/velocity.log' ), $config->collectLogs() );
+        $this->assertCount( 2, $config->jobs() );
+        $this->assertSame( array(), $config->notices() );
+    }
+
+    /** Both: StorageDir/LogFileName stays the first log, LogFiles[] adds to it (a repeat is read once). */
+    public function testOldAndNewSettingsTogether()
+    {
+        ezpINIHelper::setINISetting( 'logfile.ini', 'AccessLogFileSettings', 'LogFiles', array( '/logs/shop/access_log', '/var/log/httpd/access_log' ) );
+        $config = expViewCountConfiguration::fromINI();
+        $this->assertSame( array( '/var/log/httpd/access_log', '/logs/shop/access_log' ), $config->collectLogs() );
+        $this->assertCount( 2, $config->jobs() );
+        foreach ( $config->jobs() as $job )
+            $this->assertSame( array( 'site' ), array_keys( $job['sites'] ) );
+    }
+
+    /** With Nodes[], the siteaccess reads the copies of each node that exp:viewcount:collect made, and only those. */
+    public function testWithNodesTheCopiesAreRead()
+    {
+        $mirrors = eZSys::rootDir() . '/var/tmp/viewcount-nodes-test-' . getmypid();
+        ezpINIHelper::setINISetting( 'logfile.ini', 'ViewCountSettings', 'Nodes', array( 'web1', 'web2' ) );
+        ezpINIHelper::setINISetting( 'logfile.ini', 'ViewCountSettings', 'NodeName', 'web1' );
+        ezpINIHelper::setINISetting( 'logfile.ini', 'ViewCountSettings', 'MirrorDir', $mirrors );
+        $config = expViewCountConfiguration::fromINI();
+        $this->assertSame( array(), $config->jobs(), 'no copy yet: nothing to read' );
+        $this->assertSame( array( '/var/log/httpd/access_log' ), $config->collectLogs(), 'but the logs to collect are known' );
+        $copy = expViewCountConfiguration::mirrorPath( $mirrors, 'web2', '/var/log/httpd/access_log' );
+        $this->assertSame( "$mirrors/web2/var/log/httpd/access_log", $copy );
+        mkdir( dirname( $copy ), 0775, true );
+        touch( $copy );
+        try
+        {
+            $config = expViewCountConfiguration::fromINI();
+            $this->assertCount( 1, $config->jobs() );
+            $this->assertSame( $copy, $config->jobs()[0]['sites']['site']->logFile );
+            $this->assertSame( 'web1', $config->settings()['node_name'] );
+        }
+        finally
+        {
+            unlink( $copy );
+            foreach ( array( dirname( $copy ), dirname( $copy, 2 ), dirname( $copy, 3 ), dirname( $copy, 4 ), dirname( $copy, 5 ), $mirrors ) as $dir )
+                @rmdir( $dir );
+        }
+    }
+
     public function testAnUnknownPropertyIsRefused()
     {
         $this->expectException( InvalidArgumentException::class );

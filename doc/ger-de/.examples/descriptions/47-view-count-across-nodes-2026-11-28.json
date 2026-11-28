@@ -1,0 +1,66 @@
+{
+    "command:expviewcountcollect": {
+        "en": "Bring the access logs of every node that serves the installation to the node that counts the page views",
+        "de": "Bringt die Zugriffsprotokolle aller Knoten, die die Installation ausliefern, zu dem Knoten, der die Seitenaufrufe zählt"
+    },
+    "command:expviewcountcollect --all-siteaccesses": {
+        "en": "The logs of every siteaccess of AvailableSiteAccessList, except the administrations",
+        "de": "Die Protokolle jedes Siteaccess aus AvailableSiteAccessList, außer den Administrationen"
+    },
+    "command:expviewcountcollect --dry-run": {
+        "en": "Report what would be copied, copy nothing",
+        "de": "Melden, was kopiert würde, nichts kopieren"
+    },
+    "command:expviewcountcollect --force": {
+        "en": "Collect here, whatever PrimaryCommand says",
+        "de": "Hier kopieren, egal was PrimaryCommand sagt"
+    },
+    "command:expviewcountcollect --siteaccess-list": {
+        "en": "The logs of these siteaccesses, comma separated (default: logfile.ini [ViewCountSettings] SiteAccessList[], else the siteaccess of -s)",
+        "de": "Die Protokolle dieser Siteaccesses, durch Kommas getrennt (Vorgabe: logfile.ini [ViewCountSettings] SiteAccessList[], sonst der Siteaccess von -s)"
+    },
+    "command:expviewcountupdate --force": {
+        "en": "In a cluster (Nodes[]): count here even when PrimaryCommand says another node counts",
+        "de": "Im Cluster (Nodes[]): hier zählen, auch wenn PrimaryCommand sagt, dass ein anderer Knoten zählt"
+    },
+    "cronjob:viewcountcollect.php": {
+        "en": "Bring the access logs of every node that serves the installation to the node that counts the page views",
+        "de": "Bringt die Zugriffsprotokolle aller Knoten, die die Installation ausliefern, zu dem Knoten, der die Seitenaufrufe zählt"
+    },
+    "cronjob:viewcountcollect.php docblock": {
+        "en": "The code of cronjobs/viewcountcollect.php. The file cronjobs/viewcountcollect.php is one call to it.\nGuide: doc/eng-us/guides/view-count-statistics.md",
+        "de": "Der Code von cronjobs/viewcountcollect.php. Die Datei cronjobs/viewcountcollect.php ist ein Aufruf davon.\nAnleitung: doc/eng-us/guides/view-count-statistics.md"
+    },
+    "ini:settings/cronjob.ini [CronjobPart-view_count_collect]": {
+        "en": "The two halves apart, e.g. the copy as root when only root may read the logs\n(runcronjobs.php --allow-root-user view_count_collect) and the count of the copies as the site user a few\nminutes later (runcronjobs.php view_count_copies)",
+        "de": "Die beiden Hälften getrennt, z. B. das Kopieren als root, wenn nur root die Protokolle lesen darf\n(runcronjobs.php --allow-root-user view_count_collect), und das Zählen der Kopien als Benutzer der Site ein paar\nMinuten später (runcronjobs.php view_count_copies)"
+    },
+    "ini:settings/cronjob.ini [CronjobPart-view_count_nodes]": {
+        "en": "The page views of every node that serves the installation (logfile.ini [ViewCountSettings] Nodes[];\ndoc/eng-us/guides/view-count-statistics.md): copy every node's access logs, then count the copies, both on the node\nPrimaryCommand names only: php runcronjobs.php view_count_nodes, every 15 minutes or so. Without Nodes[] the\ncollect script does nothing and updateviewcount.php counts this node's log, as it always did.",
+        "de": "Die Seitenaufrufe jedes Knotens, der die Installation ausliefert (logfile.ini [ViewCountSettings] Nodes[];\ndoc/eng-us/guides/view-count-statistics.md): die Zugriffsprotokolle aller Knoten kopieren, dann die Kopien zählen, beides nur auf dem\nKnoten, den PrimaryCommand nennt: php runcronjobs.php view_count_nodes, etwa alle 15 Minuten. Ohne Nodes[] tut das\nKopier-Skript nichts, und updateviewcount.php zählt das Protokoll dieses Knotens, wie immer."
+    },
+    "ini:settings/logfile.ini [AccessLogFileSettings] LogFiles": {
+        "en": "More access logs of the siteaccess, each counted from where its own last run stopped: the logs of\nits other hosts (Plesk writes one per domain), or of another web server in front (Velocity, nginx).\nA relative path is below the installation. StorageDir/LogFileName stays the first log.\nExample: LogFiles[]=/var/www/vhosts/system/shop.example.com/logs/access_ssl_log",
+        "de": "Weitere Zugriffsprotokolle des Siteaccess, jedes ab der Stelle gezählt, an der sein eigener letzter Lauf aufhörte: die\nProtokolle seiner anderen Hosts (Plesk schreibt eines je Domain) oder eines vorgeschalteten Webservers (Velocity, nginx).\nEin relativer Pfad liegt unterhalb der Installation. StorageDir/LogFileName bleibt das erste Protokoll.\nBeispiel: LogFiles[]=/var/www/vhosts/system/shop.example.com/logs/access_ssl_log"
+    },
+    "ini:settings/logfile.ini [ViewCountSettings] MirrorDir": {
+        "en": "Where the copies of every node's logs are kept. Empty: nodes below StateDir. A relative path is\nbelow the installation.",
+        "de": "Wo die Kopien der Protokolle aller Knoten liegen. Leer: nodes unterhalb von StateDir. Ein relativer Pfad liegt\nunterhalb der Installation."
+    },
+    "ini:settings/logfile.ini [ViewCountSettings] NodeName": {
+        "en": "This node's name in Nodes[]. Empty: the short host name (hostname -s).",
+        "de": "Der Name dieses Knotens in Nodes[]. Leer: der kurze Hostname (hostname -s)."
+    },
+    "ini:settings/logfile.ini [ViewCountSettings] Nodes": {
+        "en": "The nodes that serve the installation, each with access logs of its own (a cluster behind a\nload balancer): their names for RemoteShell (ssh), this node's among them. Empty: only this\nnode, whose logs are read where they are, as always. Set: exp:viewcount:collect (cronjob part\nview_count_collect) copies every node's logs to MirrorDir/<node>/<path of the log> on the node\nthat counts, and exp:viewcount:update counts those copies, each from where it stopped.\nExample: Nodes[]=web1\n         Nodes[]=web2",
+        "de": "Die Knoten, die die Installation ausliefern, jeder mit eigenen Zugriffsprotokollen (ein Cluster hinter einem\nLastverteiler): ihre Namen für RemoteShell (ssh), dieser Knoten darunter. Leer: nur dieser Knoten, dessen Protokolle\ngelesen werden, wo sie liegen, wie immer. Gesetzt: exp:viewcount:collect (Cronjob-Teil view_count_collect) kopiert\ndie Protokolle aller Knoten nach MirrorDir/<Knoten>/<Pfad des Protokolls> auf den zählenden Knoten, und\nexp:viewcount:update zählt diese Kopien, jede ab ihrer Stelle.\nBeispiel: Nodes[]=web1\n          Nodes[]=web2"
+    },
+    "ini:settings/logfile.ini [ViewCountSettings] PrimaryCommand": {
+        "en": "A shell command that tells whether this node counts: exit 0 yes, 1 no, anything else no\nanswer (the run fails). Only one node may count at a time; with a load balancer, the node it\nsends the site to. Empty: this node counts.\nExample: PrimaryCommand=/usr/local/bin/xsh lb:site:primary www.example.com --is-me -q",
+        "de": "Ein Shell-Befehl, der sagt, ob dieser Knoten zählt: Exit 0 ja, 1 nein, alles andere keine Antwort (der Lauf\nschlägt fehl). Es darf immer nur ein Knoten zählen; mit einem Lastverteiler der Knoten, zu dem er die Site schickt.\nLeer: dieser Knoten zählt.\nBeispiel: PrimaryCommand=/usr/local/bin/xsh lb:site:primary www.example.com --is-me -q"
+    },
+    "ini:settings/logfile.ini [ViewCountSettings] RemoteShell": {
+        "en": "How the other nodes are reached, by exp:viewcount:collect and rsync, as the user the run is for.",
+        "de": "Wie die anderen Knoten erreicht werden, von exp:viewcount:collect und rsync, als der Benutzer des Laufs."
+    }
+}

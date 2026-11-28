@@ -14,6 +14,12 @@
  * @package kernel
  */
 
+// Started from another folder (a hosting panel's scheduled task): the command runs in the installation
+if ( !is_file( 'autoload.php' ) && is_file( dirname( __DIR__, 2 ) . '/autoload.php' ) )
+{
+    chdir( dirname( __DIR__, 2 ) );
+}
+
 require_once 'autoload.php';
 
 // The code is in kernel/private/classes/commands/expviewcountupdate.php; this file is the entry point.
