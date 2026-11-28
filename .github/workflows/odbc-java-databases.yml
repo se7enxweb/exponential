@@ -46,16 +46,16 @@ jobs:
           maven=https://repo1.maven.org/maven2
           case "${{ matrix.platform }}" in
             h2)
-              curl -fsSL -o h2.jar "$maven/com/h2database/h2/$H2_VERSION/h2-$H2_VERSION.jar"
+              curl -fsSL --retry 6 --retry-all-errors --retry-delay 10 -o h2.jar "$maven/com/h2database/h2/$H2_VERSION/h2-$H2_VERSION.jar"
               docker run --name javadb -d -p 127.0.0.1:5435:5435 -v "$PWD:/opt/db" -w /opt/db eclipse-temurin:21-jre \
                 java -cp /opt/db/h2.jar org.h2.tools.Server -pg -pgAllowOthers -pgPort 5435 -ifNotExists -baseDir /opt/db/data ;;
             hsqldb)
-              curl -fsSL -o hsqldb.jar "$maven/org/hsqldb/hsqldb/$HSQLDB_VERSION/hsqldb-$HSQLDB_VERSION.jar"
+              curl -fsSL --retry 6 --retry-all-errors --retry-delay 10 -o hsqldb.jar "$maven/org/hsqldb/hsqldb/$HSQLDB_VERSION/hsqldb-$HSQLDB_VERSION.jar"
               docker run --name javadb -d -p 127.0.0.1:9001:9001 -v "$PWD:/opt/db" -w /opt/db eclipse-temurin:21-jre \
-                java -cp /opt/db/hsqldb.jar org.hsqldb.server.Server --database.0 file:/opt/db/data/exptest --dbname.0 exptest --port 9001 ;;
+                java -cp /opt/db/hsqldb.jar org.hsqldb.server.Server --database.0 "file:/opt/db/data/exptest;user=exp;password=exp" --dbname.0 exptest --port 9001 ;;
             derby)
               for jar in derby derbynet derbyshared derbytools derbyclient; do
-                curl -fsSL -o "$jar.jar" "$maven/org/apache/derby/$jar/$DERBY_VERSION/$jar-$DERBY_VERSION.jar"
+                curl -fsSL --retry 6 --retry-all-errors --retry-delay 10 -o "$jar.jar" "$maven/org/apache/derby/$jar/$DERBY_VERSION/$jar-$DERBY_VERSION.jar"
               done
               docker run --name javadb -d -p 127.0.0.1:1527:1527 -v "$PWD:/opt/db" -w /opt/db/data -e DERBY_OPTS= eclipse-temurin:21-jre \
                 sh -c 'mkdir -p /opt/db/data && java -Dderby.system.home=/opt/db/data -cp "/opt/db/*" org.apache.derby.drda.NetworkServerControl start -h 0.0.0.0 -p 1527 -noSecurityManager' ;;
@@ -70,10 +70,11 @@ jobs:
               sudo apt-get -o Acquire::Retries=3 install -y odbc-postgresql ;;
             derby)
               mkdir -p "$RUNNER_TEMP/clidriver"
-              curl -fsSL -o "$RUNNER_TEMP/cli.tar.gz" https://public.dhe.ibm.com/ibmdl/export/pub/software/data/db2/drivers/odbc_cli/linuxx64_odbc_cli.tar.gz
+              curl -fsSL --retry 6 --retry-all-errors --retry-delay 10 -o "$RUNNER_TEMP/cli.tar.gz" https://public.dhe.ibm.com/ibmdl/export/pub/software/data/db2/drivers/odbc_cli/linuxx64_odbc_cli.tar.gz
               tar xzf "$RUNNER_TEMP/cli.tar.gz" -C "$RUNNER_TEMP"
-              printf '[IBM DB2 ODBC DRIVER]\nDriver=%s\n' "$RUNNER_TEMP/clidriver/lib/libdb2o.so" | sudo tee -a /etc/odbcinst.ini
-              echo "LD_LIBRARY_PATH=$RUNNER_TEMP/clidriver/lib" >> "$GITHUB_ENV" ;;
+              lib=$(find "$RUNNER_TEMP" -name libdb2o.so | head -1); echo "driver: $lib"; ldd "$lib" | grep "not found" || true
+              printf '[IBM DB2 ODBC DRIVER]\nDriver=%s\n' "$lib" | sudo tee -a /etc/odbcinst.ini
+              echo "LD_LIBRARY_PATH=$(dirname "$lib")" >> "$GITHUB_ENV" ;;
           esac
           odbcinst -q -d
 
@@ -103,7 +104,7 @@ jobs:
               sql='SELECT 1'; user=sa; pw=sa ;;
             hsqldb)
               dsn='odbc:Driver={PostgreSQL Unicode};Server=127.0.0.1;Port=9001;Database=exptest;UseServerSidePrepare=0'
-              sql='VALUES (1)'; user=SA; pw='' ;;
+              sql='VALUES (1)'; user=exp; pw=exp ;;
             derby)
               # the database is made over JDBC (ij), since a DRDA client cannot pass create=true
               docker exec javadb sh -c 'cd /opt/db/data && printf "connect '"'"'jdbc:derby://localhost:1527/exptest;create=true;user=exp;password=exp'"'"';\nexit;\n" | java -cp "/opt/db/*" org.apache.derby.tools.ij' || true
@@ -124,7 +125,8 @@ jobs:
           EXP_TEST_ODBC_PLATFORM_H2_USER: sa
           EXP_TEST_ODBC_PLATFORM_H2_PASSWORD: sa
           EXP_TEST_ODBC_PLATFORM_HSQLDB: ${{ matrix.platform == 'hsqldb' && 'Server=127.0.0.1;Port=9001;Database=exptest' || '' }}
-          EXP_TEST_ODBC_PLATFORM_HSQLDB_USER: SA
+          EXP_TEST_ODBC_PLATFORM_HSQLDB_USER: exp
+          EXP_TEST_ODBC_PLATFORM_HSQLDB_PASSWORD: exp
           EXP_TEST_ODBC_PLATFORM_DERBY: ${{ matrix.platform == 'derby' && 'Hostname=127.0.0.1;Port=1527;Database=exptest' || '' }}
           EXP_TEST_ODBC_PLATFORM_DERBY_USER: exp
           EXP_TEST_ODBC_PLATFORM_DERBY_PASSWORD: exp
