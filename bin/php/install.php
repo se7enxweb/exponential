@@ -57,6 +57,11 @@ $databaseTypes = array(
     // libSQL over HTTP (expLibSQLDB, the SQLite driver): a libSQL server (sqld) or Turso's cloud; the password is the auth token
     'libsql'   => array( 'type' => 'libsql',   'port' => '8080',  'name' => 'exponential', 'user' => '' ),
     'turso'    => array( 'type' => 'turso',    'port' => '443',   'name' => 'exponential', 'user' => '' ),
+    // rqlite (expRqliteDB) and Cloudflare D1 (expD1DB): the SQLite driver over their HTTP APIs, no interactive transactions;
+    // rqlite: any node, its basic auth as user and password; d1: --db-host the account id, --db-name the database id,
+    // the password an API token
+    'rqlite'   => array( 'type' => 'rqlite',   'port' => '4001',  'name' => 'exponential', 'user' => '' ),
+    'd1'       => array( 'type' => 'd1',       'port' => '443',   'name' => '',            'user' => '' ),
     // any of these through its ODBC driver (--db-dialect): DatabaseImplementation=odbc and [ODBCSettings]; the port, name
     // and user are the dialect's ($odbcDialects)
     'odbc'     => array( 'type' => 'odbc',     'port' => '',      'name' => 'exponential', 'user' => '' ),
@@ -182,7 +187,8 @@ if ( isset( $databaseAliases[$db] ) )
 if ( !isset( $databaseTypes[$db] ) )
 {
     fwrite( STDERR, "Unknown database type '{$options['db']}': use sqlite, mysql, pgsql, mongodb, oracle, sqlserver, tidb, vitess, singlestore, xpand, aurora, firebird,"
-                  . " duckdb, monetdb, cockroachdb, yugabytedb, neon, supabase, aurorapostgresql, alloydb, timescaledb, citus, db2, informix, libsql, turso, odbc, hana or ase\n" );
+                  . " duckdb, monetdb, cockroachdb, yugabytedb, neon, supabase, aurorapostgresql, alloydb, timescaledb, citus, db2, informix, libsql, turso, rqlite, d1, odbc, hana or ase
+" );
     exit( 1 );
 }
 $dbDefaults = $databaseTypes[$db];
@@ -396,7 +402,7 @@ $sections = array(
                               ? array_filter( array( 'SSL' => $options['db-ssl'], 'SSLCA' => $options['db-ssl-ca'] ), 'strlen' ) : array() )
                           + ( in_array( $db, $pgWireTypes, true ) ? array_filter( array( 'SSLMode' => $options['db-sslmode'], 'SSLRootCert' => $options['db-sslrootcert'],
                                                                                          'Pooler' => $options['db-pooler'], 'Endpoint' => $options['db-endpoint'] ), 'strlen' ) : array() )
-                          + ( in_array( $db, array( 'libsql', 'turso' ), true ) ? array_filter( array( 'URL' => $options['db-url'], 'TLS' => $options['db-tls'], 'Mode' => $options['db-mode'], 'CAFile' => $options['db-cafile'] ), 'strlen' ) : array() ),
+                          + ( in_array( $db, array( 'libsql', 'turso', 'rqlite', 'd1' ), true ) ? array_filter( array( 'URL' => $options['db-url'], 'TLS' => $options['db-tls'], 'Mode' => $options['db-mode'], 'CAFile' => $options['db-cafile'] ), 'strlen' ) : array() ),
     'language_options' => array( 'Primary' => $options['language'], 'Languages' => $languages, 'TimeZone' => $timeZone['zone'] ),
     'site_types'       => array( 'Site_package' => $options['package'] ),
     'site_access'      => array( 'Access' => $accessType ),
@@ -561,7 +567,8 @@ Database (default: SQLite, no server needed)
                          cockroachdb, yugabytedb, neon, supabase or aurorapostgresql (PostgreSQL wire protocol);
                          alloydb (AlloyDB Omni), timescaledb or citus (also Azure Cosmos DB for PostgreSQL)
                          db2 or informix (IBM, over pdo_ibm or ibm_db2)
-                         libsql (sqld) or turso: SQLite over HTTP, with curl or allow_url_fopen;
+                         libsql (sqld), turso, rqlite or d1 (Cloudflare D1): SQLite over HTTP, with curl or
+                         allow_url_fopen; rqlite and d1 have no interactive transactions;
                          the password is the server's auth token (turso: required)
                          odbc: through the database's ODBC driver (PDO_ODBC or PHP's odbc
                          extension), with --db-dialect; the defaults of port, name and
