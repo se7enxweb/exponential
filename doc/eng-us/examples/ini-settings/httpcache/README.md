@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # httpcache.ini
 
-The shipped settings of `settings/httpcache.ini`: 1 blocks, 9 settings.
+The shipped settings of `settings/httpcache.ini`: 1 blocks, 11 settings.
 
 > The role-aware HTTP cache: rendered content views kept per permission  
 > context and served before the kernel boots (config.php early exit) or from  
@@ -19,7 +19,7 @@ The shipped settings of `settings/httpcache.ini`: 1 blocks, 9 settings.
 
 | Block | Settings |
 |---|---|
-| [HttpCacheSettings](HttpCacheSettings.md) | 9 |
+| [HttpCacheSettings](HttpCacheSettings.md) | 11 |
 
 - [All examples](../../README.md)
 

@@ -2,14 +2,14 @@
 title: upgrade.ini [UpgradeSettings]
 audience: developer, admin
 category: examples
-summary: "The settings of [UpgradeSettings] in upgrade.ini: StepList, CaptionKeep, CaptionKeepDays, CaptionKeepUpgrades, SmokeURL, ExtensionStepList"
-keywords: upgrade.ini, UpgradeSettings, INI, setting, StepList, CaptionKeep, CaptionKeepDays, CaptionKeepUpgrades, SmokeURL, ExtensionStepList
+summary: "The settings of [UpgradeSettings] in upgrade.ini: StepList, CaptionKeep, CaptionKeepDays, CaptionKeepUpgrades, SmokeURL, PostgreSQLClientDir, ExtensionStepList"
+keywords: upgrade.ini, UpgradeSettings, INI, setting, StepList, CaptionKeep, CaptionKeepDays, CaptionKeepUpgrades, SmokeURL, PostgreSQLClientDir, ExtensionStepList
 type: generated
 generated: exp:help:examples
 ---
 # upgrade.ini [UpgradeSettings]
 
-The block `[UpgradeSettings]` of `settings/upgrade.ini`, with 6 setting(s).
+The block `[UpgradeSettings]` of `settings/upgrade.ini`, with 7 setting(s).
 
 Never edit `settings/upgrade.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -122,6 +122,23 @@ Default: an empty list.
 [UpgradeSettings]
 # an empty "SmokeURL[]" first replaces the shipped list; without it the items are added
 SmokeURL[]
+*/ ?>
+```
+
+## PostgreSQLClientDir
+
+> PostgreSQL: the bin directory of the client programs (pg\_dump, psql) the backup, the caption check and the  
+> rollback use, e.g. /usr/pgsql-18/bin. pg\_dump refuses a server of a newer major version, so the client has to be  
+> at least as new as the server. Empty: the first one new enough on PATH, else in /usr/pgsql-<major>/bin,  
+> /usr/lib/postgresql/<major>/bin, /opt/exp-pg<major>/current/bin or /usr/local/pgsql/bin.  
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/upgrade.ini.append.php
+[UpgradeSettings]
+PostgreSQLClientDir=
 */ ?>
 ```
 

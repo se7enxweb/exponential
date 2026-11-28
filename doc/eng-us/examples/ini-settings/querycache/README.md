@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # querycache.ini
 
-The shipped settings of `settings/querycache.ini`: 2 blocks, 7 settings.
+The shipped settings of `settings/querycache.ini`: 2 blocks, 8 settings.
 
 > The SQL query cache: the rows a SELECT returned, answered again until a write  
 > to one of the tables it read makes them stale. For the SQL engines (MySQL,  
@@ -20,7 +20,7 @@ The shipped settings of `settings/querycache.ini`: 2 blocks, 7 settings.
 
 | Block | Settings |
 |---|---|
-| [QueryCacheSettings](QueryCacheSettings.md) | 6 |
+| [QueryCacheSettings](QueryCacheSettings.md) | 7 |
 | [DebugSettings](DebugSettings.md) | 1 |
 
 - [All examples](../../README.md)

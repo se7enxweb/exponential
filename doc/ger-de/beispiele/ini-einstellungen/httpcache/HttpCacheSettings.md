@@ -2,14 +2,14 @@
 title: httpcache.ini [HttpCacheSettings]
 audience: developer, admin
 category: examples
-summary: "Die Einstellungen von [HttpCacheSettings] in httpcache.ini: Enabled, CachedSiteAccesses, MaxAge, StaleWhileRevalidate, TagHeader, APCu, MaxBodySize, QueryStringParameters ..."
-keywords: Einstellung, httpcache.ini, HttpCacheSettings, INI, setting, Enabled, CachedSiteAccesses, MaxAge, StaleWhileRevalidate, TagHeader, APCu, MaxBodySize, QueryStringParameters, ContentChangePurges
+summary: "Die Einstellungen von [HttpCacheSettings] in httpcache.ini: Enabled, CachedSiteAccesses, MaxAge, StaleWhileRevalidate, TagHeader, APCu, MaxBodySize, SharedStateDir ..."
+keywords: Einstellung, httpcache.ini, HttpCacheSettings, INI, setting, Enabled, CachedSiteAccesses, MaxAge, StaleWhileRevalidate, TagHeader, APCu, MaxBodySize, SharedStateDir, SharedStateCacheTime, QueryStringParameters, ContentChangePurges
 type: generated
 generated: exp:help:examples
 ---
 # httpcache.ini [HttpCacheSettings]
 
-Der Block `[HttpCacheSettings]` von `settings/httpcache.ini`, mit 9 Einstellung(en).
+Der Block `[HttpCacheSettings]` von `settings/httpcache.ini`, mit 11 Einstellung(en).
 
 Bearbeiten Sie `settings/httpcache.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -124,6 +124,49 @@ Standard: `2097152`.
 # settings/override/httpcache.ini.append.php
 [HttpCacheSettings]
 MaxBodySize=2097152
+*/ ?>
+```
+
+## SharedStateDir
+
+> Several web servers (a cluster): every server keeps its own cached pages, and  
+> a purge must reach all of them. Every purge is then also written to a state  
+> file all servers see, and every lookup reads it too.  
+>   (empty) - with the DFS cluster file handler (file.ini \[ClusteringSettings\]  
+>             FileHandler=eZDFSFileHandler), the folder exphttpcache on its  
+>             shared disk (\[eZDFSClusteringSettings\] MountPointPath); on one  
+>             server nothing changes (the default)  
+>   <path>  - this folder (absolute, or relative to the installation), on a  
+>             disk every server mounts  
+>   disabled - never: each server's purges stay its own  
+
+Standard: leer.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/httpcache.ini.append.php
+[HttpCacheSettings]
+SharedStateDir=
+*/ ?>
+```
+
+## SharedStateCacheTime
+
+> Seconds each server keeps the shared state (SharedStateDir) in APCu before  
+> it reads the file again. A shared disk over the network costs every lookup  
+> a round trip, and a slow or stalled disk holds up every page; with a cache  
+> time, one request per server reads the file when it is due while the others  
+> answer with the state read last. A purge made on another server reaches this  
+> one within that time; a purge made on this server applies here at once.  
+> 0 reads the file on every lookup. Needs APCu=enabled and APCu in PHP.  
+
+Standard: `2`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/httpcache.ini.append.php
+[HttpCacheSettings]
+SharedStateCacheTime=2
 */ ?>
 ```
 

@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # setup.ini
 
-Die ausgelieferten Einstellungen von `settings/setup.ini`: 24 Blöcke, 55 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/setup.ini`: 24 Blöcke, 78 Einstellungen.
 
 > Exponential-Konfigurationsdatei für eZ Setup  
 >
@@ -49,7 +49,7 @@ Die ausgelieferten Einstellungen von `settings/setup.ini`: 24 Blöcke, 55 Einste
 | [xsl_extension](xsl_extension.md) | 2 |
 | [intl_extension](intl_extension.md) | 2 |
 | [imagemagick_program](imagemagick_program.md) | 6 |
-| [DatabaseSettings](DatabaseSettings.md) | 11 |
+| [DatabaseSettings](DatabaseSettings.md) | 34 |
 | [DemoSettings](DemoSettings.md) | 1 |
 | [SiteTemplates](SiteTemplates.md) | 3 |
 

@@ -2,7 +2,7 @@
 title: Erweiterungspunkte in site.ini
 audience: developer, admin
 category: examples
-summary: Einstellungen von site.ini, die Handler, Klassen oder Verzeichnisse auflisten, die eine Erweiterung ergänzen kann (33, am Namen erkannt).
+summary: Einstellungen von site.ini, die Handler, Klassen oder Verzeichnisse auflisten, die eine Erweiterung ergänzen kann (37, am Namen erkannt).
 keywords: Erweiterungspunkt, Erweiterung, site.ini, extension point, handler, extension, hook
 type: generated
 generated: exp:help:examples
@@ -12,6 +12,18 @@ generated: exp:help:examples
 Einstellungen von `settings/site.ini`, deren Name sagt, dass sie Handler, Klassen, Filter, Provider oder Verzeichnisse enthalten, die eine Erweiterung ergänzen oder ersetzen kann. **Am Namen der Einstellung erkannt: eine Heuristik.** Lesen Sie den Kommentar der Einstellung (verlinkt), bevor Sie sich darauf verlassen.
 
 Eine Erweiterung ergänzt eine Liste in ihrer eigenen `settings/site.ini.append.php` (die Einstellungen aktiver Erweiterungen werden nach denen des Kernels und vor `settings/override` gelesen):
+
+## Cache ClearListeners
+
+Ausgeliefert: eine leere Liste. [Die Einstellung](../ini-einstellungen/site/Cache.md#clearlisteners).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/site.ini.append.php
+[Cache]
+ClearListeners[]=expExampleClearListener    # Ihre Klasse oder Ihr Wert, zur Liste hinzugefügt
+*/ ?>
+```
 
 ## Cache_restRoutes purgeClass
 
@@ -70,6 +82,18 @@ Ausgeliefert: `ezmysqli`. [Die Einstellung](../ini-einstellungen/site/DatabaseSe
 # extension/expexample/settings/site.ini.append.php
 [DatabaseSettings]
 DatabaseImplementation=ezmysqli    # durch Ihre Klasse oder Ihren Wert ersetzen
+*/ ?>
+```
+
+## DatabaseSettings SlaveServerStatusCheck
+
+Ausgeliefert: `enabled`. [Die Einstellung](../ini-einstellungen/site/DatabaseSettings.md#slaveserverstatuscheck).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/site.ini.append.php
+[DatabaseSettings]
+SlaveServerStatusCheck=enabled    # durch Ihre Klasse oder Ihren Wert ersetzen
 */ ?>
 ```
 
@@ -406,6 +430,30 @@ Ausgeliefert: eine leere Liste. [Die Einstellung](../ini-einstellungen/site/RSSS
 # extension/expexample/settings/site.ini.append.php
 [RSSSettings]
 DefaultFeedItemClasses[]=expExampleDefaultFeedItemClasse    # Ihre Klasse oder Ihr Wert, zur Liste hinzugefügt
+*/ ?>
+```
+
+## MySQLWireSettings FailoverCheck
+
+Ausgeliefert: `auto`. [Die Einstellung](../ini-einstellungen/site/MySQLWireSettings.md#failovercheck).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/site.ini.append.php
+[MySQLWireSettings]
+FailoverCheck=auto    # durch Ihre Klasse oder Ihren Wert ersetzen
+*/ ?>
+```
+
+## CassandraSettings InsertCheck
+
+Ausgeliefert: `read`. [Die Einstellung](../ini-einstellungen/site/CassandraSettings.md#insertcheck).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/site.ini.append.php
+[CassandraSettings]
+InsertCheck=read    # durch Ihre Klasse oder Ihren Wert ersetzen
 */ ?>
 ```
 

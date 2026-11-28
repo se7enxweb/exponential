@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # The shop module
 
-Name `eZShop`, defined in `kernel/shop/module.php`. 36 views.
+Name `eZShop`, defined in `kernel/shop/module.php`. 37 views.
 
 | View | Address | Policy functions |
 |---|---|---|
@@ -30,6 +30,7 @@ Name `eZShop`, defined in `kernel/shop/module.php`. 36 views.
 | [discountruleedit](discountruleedit.md) | `/shop/discountruleedit/<DiscountGroupID>/<DiscountRuleID>` | setup |
 | [editcurrency](editcurrency.md) | `/shop/editcurrency` | setup |
 | [editvatrule](editvatrule.md) | `/shop/editvatrule/<ruleID>` | setup |
+| [myorders](myorders.md) | `/shop/myorders` | myorders |
 | [orderlist](orderlist.md) | `/shop/orderlist` | administrate |
 | [orderreceipt](orderreceipt.md) | `/shop/orderreceipt/<Token>` | (module) |
 | [orderreciept](orderreciept.md) | `/shop/orderreciept/<Token>` | (module) |

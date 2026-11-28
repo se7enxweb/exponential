@@ -34,7 +34,7 @@ Jede ausgelieferte INI-Datei des Kernels und der mitgelieferten Erweiterungen, e
 | [contentstructuremenu.ini](contentstructuremenu/README.md) | Kernel | 1 |
 | [country.ini](country/README.md) | Kernel | 250 |
 | [countrygroups.ini](countrygroups/README.md) | Kernel | 1 |
-| [cronjob.ini](cronjob/README.md) | Kernel | 27 |
+| [cronjob.ini](cronjob/README.md) | Kernel | 30 |
 | [dashboard.ini](dashboard/README.md) | Kernel | 11 |
 | [datatable.ini](datatable/README.md) | Kernel | 3 |
 | [datatype.ini](datatype/README.md) | Kernel | 5 |
@@ -80,9 +80,9 @@ Jede ausgelieferte INI-Datei des Kernels und der mitgelieferten Erweiterungen, e
 | [rest.ini](rest/README.md) | Kernel | 19 |
 | [secrets.ini](secrets/README.md) | Kernel | 1 |
 | [setup.ini](setup/README.md) | Kernel | 24 |
-| [shop.ini](shop/README.md) | Kernel | 10 |
+| [shop.ini](shop/README.md) | Kernel | 11 |
 | [shopaccount.ini](shopaccount/README.md) | Kernel | 3 |
-| [site.ini](site/README.md) | Kernel | 68 |
+| [site.ini](site/README.md) | Kernel | 85 |
 | [smarty.ini](smarty/README.md) | Kernel | 1 |
 | [soap.ini](soap/README.md) | Kernel | 2 |
 | [solr.ini](solr/README.md) | Kernel | 1 |
@@ -101,7 +101,7 @@ Jede ausgelieferte INI-Datei des Kernels und der mitgelieferten Erweiterungen, e
 | [units.ini](units/README.md) | Kernel | 4 |
 | [upgrade.ini](upgrade/README.md) | Kernel | 1 |
 | [upload.ini](upload/README.md) | Kernel | 12 |
-| [velocity.ini](velocity/README.md) | Kernel | 13 |
+| [velocity.ini](velocity/README.md) | Kernel | 15 |
 | [viewcache.ini](viewcache/README.md) | Kernel | 1 |
 | [webdav.ini](webdav/README.md) | Kernel | 2 |
 | [wordmatch.ini](wordmatch/README.md) | Kernel | 10 |

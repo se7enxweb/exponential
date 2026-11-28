@@ -3,13 +3,13 @@ title: setup.ini [DatabaseSettings]
 audience: developer, admin
 category: examples
 summary: "The settings of [DatabaseSettings] in setup.ini: DefaultType, DefaultServer, DefaultPort, DefaultName, DefaultUser, DefaultPassword, DefaultPort_pgsql, DefaultUser_pgsql ..."
-keywords: setup.ini, DatabaseSettings, INI, setting, DefaultType, DefaultServer, DefaultPort, DefaultName, DefaultUser, DefaultPassword, DefaultPort_pgsql, DefaultUser_pgsql, DefaultPort_sqlserver, DefaultUser_sqlserver, DefaultPort_tidb, DefaultPort_cockroachdb, DefaultPort_yugabytedb, DefaultUser_yugabytedb, DefaultName_duckdb, DefaultServer_duckdb, DefaultUser_duckdb, SQLSchema, CleanSQLData, DemoSQLData
+keywords: setup.ini, DatabaseSettings, INI, setting, DefaultType, DefaultServer, DefaultPort, DefaultName, DefaultUser, DefaultPassword, DefaultPort_pgsql, DefaultUser_pgsql, DefaultPort_sqlserver, DefaultUser_sqlserver, DefaultPort_tidb, DefaultPort_cockroachdb, DefaultPort_yugabytedb, DefaultUser_yugabytedb, DefaultName_duckdb, DefaultServer_duckdb, DefaultUser_duckdb, DefaultServer_libsql, DefaultPort_libsql, DefaultUser_libsql, DefaultName_libsql, DefaultMode_libsql, DefaultFile_libsql, DefaultServer_turso, DefaultPort_turso, DefaultUser_turso, DefaultName_turso, DefaultPort_hana, DefaultUser_hana, DefaultPort_monetdb
 type: generated
 generated: exp:help:examples
 ---
 # setup.ini [DatabaseSettings]
 
-The block `[DatabaseSettings]` of `settings/setup.ini`, with 20 setting(s).
+The block `[DatabaseSettings]` of `settings/setup.ini`, with 34 setting(s).
 
 Never edit `settings/setup.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -228,6 +228,185 @@ Default: empty.
 # settings/override/setup.ini.append.php
 [DatabaseSettings]
 DefaultUser_duckdb=
+*/ ?>
+```
+
+## DefaultServer_libsql
+
+> libSQL: a server (sqld) on port 8080 with no user (the password is its auth token),  
+> or in the embedded file mode a file in var/storage/sqlite3 (DefaultFile\_libsql);  
+> DefaultMode\_libsql is the mode the page preselects (remote or file)  
+
+Default: `127.0.0.1`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultServer_libsql=127.0.0.1
+*/ ?>
+```
+
+## DefaultPort_libsql
+
+Default: `8080`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultPort_libsql=8080
+*/ ?>
+```
+
+## DefaultUser_libsql
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultUser_libsql=
+*/ ?>
+```
+
+## DefaultName_libsql
+
+Default: `exponential`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultName_libsql=exponential
+*/ ?>
+```
+
+## DefaultMode_libsql
+
+Default: `remote`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultMode_libsql=remote
+*/ ?>
+```
+
+## DefaultFile_libsql
+
+Default: `exponential-libsql.db`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultFile_libsql=exponential-libsql.db
+*/ ?>
+```
+
+## DefaultServer_turso
+
+> Turso: always remote, HTTPS on 443, a database token  
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultServer_turso=
+*/ ?>
+```
+
+## DefaultPort_turso
+
+Default: `443`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultPort_turso=443
+*/ ?>
+```
+
+## DefaultUser_turso
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultUser_turso=
+*/ ?>
+```
+
+## DefaultName_turso
+
+Default: `exponential`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultName_turso=exponential
+*/ ?>
+```
+
+## DefaultPort_hana
+
+> SAP HANA: the SQL port of the tenant database (3<instance>41: 39041 for HANA  
+> express, 443 for HANA Cloud); the database is the schema the site's tables go in  
+
+Default: `39041`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultPort_hana=39041
+*/ ?>
+```
+
+## DefaultUser_hana
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultUser_hana=
+*/ ?>
+```
+
+## DefaultPort_monetdb
+
+> MonetDB: monetdbd on port 50000, its default user monetdb  
+
+Default: `50000`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultPort_monetdb=50000
+*/ ?>
+```
+
+## DefaultUser_monetdb
+
+Default: `monetdb`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultUser_monetdb=monetdb
 */ ?>
 ```
 

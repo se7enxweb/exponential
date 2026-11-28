@@ -10,11 +10,13 @@ generated: exp:help:examples
 ---
 # velocity.ini
 
-The shipped settings of `settings/velocity.ini`: 13 blocks, 134 settings.
+The shipped settings of `settings/velocity.ini`: 15 blocks, 148 settings.
 
 | Block | Settings |
 |---|---|
-| [ServerSettings](ServerSettings.md) | 48 |
+| [ServerSettings](ServerSettings.md) | 53 |
+| [ErrorDocumentSettings](ErrorDocumentSettings.md) | 2 |
+| [HostFallbackSettings](HostFallbackSettings.md) | 7 |
 | [LogSettings](LogSettings.md) | 7 |
 | [CacheSettings](CacheSettings.md) | 15 |
 | [LayoutSettings](LayoutSettings.md) | 3 |

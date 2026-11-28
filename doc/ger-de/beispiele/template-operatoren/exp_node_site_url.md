@@ -9,7 +9,7 @@ generated: exp:help:examples
 ---
 # Der Template-Operator exp_node_site_url
 
-Registriert in `kernel/common/eztemplateautoload.php` von der Klasse `expNodeSiteURLOperator`.
+Registriert in `kernel/common/eztemplateautoload.php` von der Klasse `expNodeSiteURLOperator` (`kernel/common/expnodesiteurloperator.php`).
 
 ## Parameter
 
@@ -34,4 +34,4 @@ Aus der Parameterliste oben gebildet; die Werte sind Platzhalter (die Template-H
 
 ---
 
-Erzeugt von `./console exp:help:examples --language=ger-de` aus `kernel/common/eztemplateautoload.php`. Bearbeiten Sie diese Seite nicht: Ändern Sie die Quelle oder die deutsche Übersetzung und erzeugen Sie sie neu ([wie](../README.md#so-entstehen-die-generierten-seiten)). Freie Dokumentation: [GFDL 1.3 oder später](../../hilfe/freie-dokumentation.md).
+Erzeugt von `./console exp:help:examples --language=ger-de` aus `kernel/common/eztemplateautoload.php`, `kernel/common/expnodesiteurloperator.php`. Bearbeiten Sie diese Seite nicht: Ändern Sie die Quelle oder die deutsche Übersetzung und erzeugen Sie sie neu ([wie](../README.md#so-entstehen-die-generierten-seiten)). Freie Dokumentation: [GFDL 1.3 oder später](../../hilfe/freie-dokumentation.md).

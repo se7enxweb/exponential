@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # site.ini
 
-The shipped settings of `settings/site.ini`: 68 blocks, 537 settings.
+The shipped settings of `settings/site.ini`: 85 blocks, 718 settings.
 
 > Exponential configuration file.  
 >
@@ -24,7 +24,7 @@ The shipped settings of `settings/site.ini`: 68 blocks, 537 settings.
 
 | Block | Settings |
 |---|---|
-| [Cache](Cache.md) | 1 |
+| [Cache](Cache.md) | 2 |
 | [Cache_rest](Cache_rest.md) | 5 |
 | [Cache_restRoutes](Cache_restRoutes.md) | 5 |
 | [Cache_exphelpcontent](Cache_exphelpcontent.md) | 5 |
@@ -32,7 +32,7 @@ The shipped settings of `settings/site.ini`: 68 blocks, 537 settings.
 | [Cache_twig](Cache_twig.md) | 4 |
 | [Cache_searchsuggest](Cache_searchsuggest.md) | 5 |
 | [SiteSearchSuggestSettings](SiteSearchSuggestSettings.md) | 10 |
-| [DatabaseSettings](DatabaseSettings.md) | 28 |
+| [DatabaseSettings](DatabaseSettings.md) | 32 |
 | [Event](Event.md) | 1 |
 | [RunnableSettings](RunnableSettings.md) | 2 |
 | [ExtensionSettings](ExtensionSettings.md) | 6 |
@@ -92,6 +92,23 @@ The shipped settings of `settings/site.ini`: 68 blocks, 537 settings.
 | [ProxySettings](ProxySettings.md) | 3 |
 | [LinkCheck](LinkCheck.md) | 1 |
 | [SettingsViewSettings](SettingsViewSettings.md) | 5 |
+| [PostgreSQLWireSettings](PostgreSQLWireSettings.md) | 14 |
+| [SQLServerSettings](SQLServerSettings.md) | 18 |
+| [MySQLWireSettings](MySQLWireSettings.md) | 13 |
+| [ODBCSettings](ODBCSettings.md) | 5 |
+| [MSAccessSettings](MSAccessSettings.md) | 6 |
+| [FirebirdSettings](FirebirdSettings.md) | 6 |
+| [Db2Settings](Db2Settings.md) | 10 |
+| [InformixSettings](InformixSettings.md) | 10 |
+| [DuckDBSettings](DuckDBSettings.md) | 10 |
+| [CassandraSettings](CassandraSettings.md) | 21 |
+| [LibSQLSettings](LibSQLSettings.md) | 9 |
+| [CouchbaseSettings](CouchbaseSettings.md) | 13 |
+| [CouchDBSettings](CouchDBSettings.md) | 9 |
+| [MonetDBSettings](MonetDBSettings.md) | 3 |
+| [ClickHouseSettings](ClickHouseSettings.md) | 6 |
+| [HANASettings](HANASettings.md) | 13 |
+| [ASESettings](ASESettings.md) | 10 |
 
 - [All examples](../../README.md)
 

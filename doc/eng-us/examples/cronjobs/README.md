@@ -25,6 +25,9 @@ Every cronjob script of the kernel and the bundled extensions and the parts of t
 | `audit` | [audit.php](audit.md) | `php runcronjobs.php audit` |
 | `graphqlwebhooks` | [graphqlwebhooks.php](graphqlwebhooks.md) | `php runcronjobs.php graphqlwebhooks` |
 | `logs` | [explogrotate.php](explogrotate.md) | `php runcronjobs.php logs` |
+| `view_count_nodes` | [viewcountcollect.php](viewcountcollect.md), [updateviewcount.php](updateviewcount.md) | `php runcronjobs.php view_count_nodes` |
+| `view_count_collect` | [viewcountcollect.php](viewcountcollect.md) | `php runcronjobs.php view_count_collect` |
+| `view_count_copies` | [updateviewcount.php](updateviewcount.md) | `php runcronjobs.php view_count_copies` |
 | `notification` | [notification.php](notification.md) | `php runcronjobs.php notification` |
 | `mailpreferences` | [mailpreferences.php](mailpreferences.md) | `php runcronjobs.php mailpreferences` |
 | `migrationpush` | [migrationpush.php](migrationpush.md) | `php runcronjobs.php migrationpush` |
@@ -73,9 +76,10 @@ Every cronjob script of the kernel and the bundled extensions and the parts of t
 | [trashpurge.php](trashpurge.md) | Permanently delete objects in the trash (all, or as old as [TrashSettings] KeepItemsForDays says) |  |
 | [unlock.php](unlock.md) | Release content objects stuck in a locked editing state | unlock |
 | [unpublish.php](unpublish.md) | Process scheduled unpublish actions on content objects | (default) |
-| [updateviewcount.php](updateviewcount.md) | Count the page views of the web server's access logs into the view counter (ezview_counter) |  |
+| [updateviewcount.php](updateviewcount.md) | Count the page views of the web server's access logs into the view counter (ezview_counter) | view_count_nodes, view_count_copies |
 | [useraudit.php](useraudit.md) | User audit log: removes the rows of expuser_audit older than audit.ini [UserAuditSettings] RetentionDays | infrequent, useraudit |
 | [usersessions.php](usersessions.md) | Signed-in sessions ("Your devices"): ends the sessions not used for [Session] SessionTimeout, removes ended ones after [UserSessionSettings] RetentionDays | infrequent, usersessions |
+| [viewcountcollect.php](viewcountcollect.md) | Bring the access logs of every node that serves the installation to the node that counts the page views | view_count_nodes, view_count_collect |
 | [workflow.php](workflow.md) | Process pending workflow events and advance stalled workflows | frequent |
 
 - [All examples](../README.md)

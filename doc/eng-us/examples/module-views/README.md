@@ -47,7 +47,7 @@ Every module of the kernel and the bundled extensions, from their `module.php`: 
 | [section](section/README.md) | 4 | `kernel/section/module.php` |
 | [settings](settings/README.md) | 2 | `kernel/settings/module.php` |
 | [setup](setup/README.md) | 47 | `kernel/setup/module.php` |
-| [shop](shop/README.md) | 36 | `kernel/shop/module.php` |
+| [shop](shop/README.md) | 37 | `kernel/shop/module.php` |
 | [state](state/README.md) | 6 | `kernel/state/module.php` |
 | [staticpublish](staticpublish/README.md) | 10 | `kernel/staticpublish/module.php` |
 | [switchlanguage](switchlanguage/README.md) | 1 | `kernel/private/modules/switchlanguage/module.php` |

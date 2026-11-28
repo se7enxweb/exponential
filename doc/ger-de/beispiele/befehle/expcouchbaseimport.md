@@ -1,0 +1,28 @@
+---
+title: exp:expcouchbaseimport
+audience: developer, admin
+category: examples
+summary: Import the collections of a Couchbase scope into the site's database or a data table connection.
+keywords: Konsole, Befehl, exp:expcouchbaseimport, expcouchbaseimport, console, command, CLI, expcouchbaseimport.php, exp:couchbase:import
+type: generated
+generated: exp:help:examples
+---
+# exp:expcouchbaseimport
+
+Import the collections of a Couchbase scope into the site's database or a data table connection.
+
+Skript `bin/php/expcouchbaseimport.php`, Code in `kernel/private/classes/commands/expcouchbaseimport.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
+
+```bash
+./console exp:expcouchbaseimport --help
+./console exp:couchbase:import --help
+php bin/php/expcouchbaseimport.php --help
+```
+
+## Siehe auch
+
+- [Alle Konsolenbefehle](README.md)
+
+---
+
+Erzeugt von `./console exp:help:examples --language=ger-de` aus `bin/php/expcouchbaseimport.php`, `kernel/private/classes/commands/expcouchbaseimport.php`. Bearbeiten Sie diese Seite nicht: Ändern Sie die Quelle oder die deutsche Übersetzung und erzeugen Sie sie neu ([wie](../README.md#so-entstehen-die-generierten-seiten)). Freie Dokumentation: [GFDL 1.3 oder später](../../hilfe/freie-dokumentation.md).

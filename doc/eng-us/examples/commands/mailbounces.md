@@ -26,7 +26,7 @@ Bounce mailbox
 Reads the mailbox of mailpreferences.ini [BounceSettings] (IMAP or POP3, set in a settings
 override): hard bounces (delivery status notifications with a permanent failure of
 HardStatusCodes[]) and spam complaints (feedback loop reports) put the address on the
-suppression list. Soft bounces and other mail are counted only. No address is shown in full.
+suppression list. Soft bounces, delay notices (delayed) and other mail are counted only. No address is shown in full.
 
 Without --apply nothing is changed: the messages are read and reported, no address is suppressed,
 no message is marked or deleted and the status is not written. --dry-run is still accepted and

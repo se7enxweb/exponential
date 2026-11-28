@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # upgrade.ini
 
-Die ausgelieferten Einstellungen von `settings/upgrade.ini`: 1 Blöcke, 6 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/upgrade.ini`: 1 Blöcke, 7 Einstellungen.
 
 > Upgrades von der Konsole: ./console exp:upgrade (Probelauf), ./console exp:upgrade --apply.  
 > Anleitung: doc/eng-us/guides/upgrading-with-the-console.md  
@@ -20,7 +20,7 @@ Die ausgelieferten Einstellungen von `settings/upgrade.ini`: 1 Blöcke, 6 Einste
 
 | Block | Einstellungen |
 |---|---|
-| [UpgradeSettings](UpgradeSettings.md) | 6 |
+| [UpgradeSettings](UpgradeSettings.md) | 7 |
 
 - [Alle Beispiele](../../README.md)
 

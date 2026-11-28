@@ -25,6 +25,9 @@ Jedes Cronjob-Skript des Kernels und der mitgelieferten Erweiterungen und die Te
 | `audit` | [audit.php](audit.md) | `php runcronjobs.php audit` |
 | `graphqlwebhooks` | [graphqlwebhooks.php](graphqlwebhooks.md) | `php runcronjobs.php graphqlwebhooks` |
 | `logs` | [explogrotate.php](explogrotate.md) | `php runcronjobs.php logs` |
+| `view_count_nodes` | [viewcountcollect.php](viewcountcollect.md), [updateviewcount.php](updateviewcount.md) | `php runcronjobs.php view_count_nodes` |
+| `view_count_collect` | [viewcountcollect.php](viewcountcollect.md) | `php runcronjobs.php view_count_collect` |
+| `view_count_copies` | [updateviewcount.php](updateviewcount.md) | `php runcronjobs.php view_count_copies` |
 | `notification` | [notification.php](notification.md) | `php runcronjobs.php notification` |
 | `mailpreferences` | [mailpreferences.php](mailpreferences.md) | `php runcronjobs.php mailpreferences` |
 | `migrationpush` | [migrationpush.php](migrationpush.md) | `php runcronjobs.php migrationpush` |
@@ -73,9 +76,10 @@ Jedes Cronjob-Skript des Kernels und der mitgelieferten Erweiterungen und die Te
 | [trashpurge.php](trashpurge.md) | Löscht Objekte im Papierkorb endgültig (alle oder so alte, wie [TrashSettings] KeepItemsForDays sagt) |  |
 | [unlock.php](unlock.md) | Gibt Inhaltsobjekte frei, die in einem gesperrten Bearbeitungszustand hängen | unlock |
 | [unpublish.php](unpublish.md) | Führt geplante Aktionen zum Zurückziehen von Inhaltsobjekten aus | (Standard) |
-| [updateviewcount.php](updateviewcount.md) | Zählt die Seitenaufrufe aus den Zugriffsprotokollen des Webservers in den Aufrufzähler (ezview_counter) |  |
+| [updateviewcount.php](updateviewcount.md) | Zählt die Seitenaufrufe aus den Zugriffsprotokollen des Webservers in den Aufrufzähler (ezview_counter) | view_count_nodes, view_count_copies |
 | [useraudit.php](useraudit.md) | Benutzer-Audit-Log: entfernt die Zeilen von expuser_audit, die älter sind als audit.ini [UserAuditSettings] RetentionDays | infrequent, useraudit |
 | [usersessions.php](usersessions.md) | Angemeldete Sitzungen ("Ihre Geräte"): beendet die Sitzungen, die für [Session] SessionTimeout nicht benutzt wurden, und entfernt beendete nach [UserSessionSettings] RetentionDays | infrequent, usersessions |
+| [viewcountcollect.php](viewcountcollect.md) | Bringt die Zugriffsprotokolle aller Knoten, die die Installation ausliefern, zu dem Knoten, der die Seitenaufrufe zählt | view_count_nodes, view_count_collect |
 | [workflow.php](workflow.md) | Verarbeitet anstehende Workflow-Ereignisse und bringt hängende Workflows weiter | frequent |
 
 - [Alle Beispiele](../README.md)

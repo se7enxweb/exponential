@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # querycache.ini
 
-Die ausgelieferten Einstellungen von `settings/querycache.ini`: 2 Blöcke, 7 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/querycache.ini`: 2 Blöcke, 8 Einstellungen.
 
 > Der SQL-Abfrage-Cache: die Zeilen, die ein SELECT zurückgegeben hat, erneut geliefert, bis ein Schreibzugriff  
 > auf eine der gelesenen Tabellen sie veraltet macht. Für die SQL-Engines (MySQL,  
@@ -20,7 +20,7 @@ Die ausgelieferten Einstellungen von `settings/querycache.ini`: 2 Blöcke, 7 Ein
 
 | Block | Einstellungen |
 |---|---|
-| [QueryCacheSettings](QueryCacheSettings.md) | 6 |
+| [QueryCacheSettings](QueryCacheSettings.md) | 7 |
 | [DebugSettings](DebugSettings.md) | 1 |
 
 - [Alle Beispiele](../../README.md)

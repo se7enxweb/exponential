@@ -2,7 +2,7 @@
 title: Policies of the shop module
 audience: developer, admin
 category: examples
-summary: The policy functions of the shop module (5) and their limitations.
+summary: The policy functions of the shop module (6) and their limitations.
 keywords: shop, policy, policies, role, limitation, permission
 type: generated
 generated: exp:help:examples
@@ -61,6 +61,24 @@ $role->appendPolicy( 'shop', 'edit_status' );
 
 ```tpl
 {if fetch( 'user', 'has_access_to', hash( 'module', 'shop', 'function', 'edit_status' ) )}
+    ...
+{/if}
+```
+
+## myorders
+
+Checked by the views: [myorders](../module-views/shop/myorders.md).
+
+No limitations: the policy is all or nothing.
+
+```php
+// Give a role the policy (eZRole::appendPolicy( $module, $function, $limitations ))
+$role = eZRole::fetchByName( 'Editor' );
+$role->appendPolicy( 'shop', 'myorders' );
+```
+
+```tpl
+{if fetch( 'user', 'has_access_to', hash( 'module', 'shop', 'function', 'myorders' ) )}
     ...
 {/if}
 ```

@@ -34,7 +34,7 @@ Every shipped INI file of the kernel and the bundled extensions, one page per bl
 | [contentstructuremenu.ini](contentstructuremenu/README.md) | kernel | 1 |
 | [country.ini](country/README.md) | kernel | 250 |
 | [countrygroups.ini](countrygroups/README.md) | kernel | 1 |
-| [cronjob.ini](cronjob/README.md) | kernel | 27 |
+| [cronjob.ini](cronjob/README.md) | kernel | 30 |
 | [dashboard.ini](dashboard/README.md) | kernel | 11 |
 | [datatable.ini](datatable/README.md) | kernel | 3 |
 | [datatype.ini](datatype/README.md) | kernel | 5 |
@@ -80,9 +80,9 @@ Every shipped INI file of the kernel and the bundled extensions, one page per bl
 | [rest.ini](rest/README.md) | kernel | 19 |
 | [secrets.ini](secrets/README.md) | kernel | 1 |
 | [setup.ini](setup/README.md) | kernel | 24 |
-| [shop.ini](shop/README.md) | kernel | 10 |
+| [shop.ini](shop/README.md) | kernel | 11 |
 | [shopaccount.ini](shopaccount/README.md) | kernel | 3 |
-| [site.ini](site/README.md) | kernel | 68 |
+| [site.ini](site/README.md) | kernel | 85 |
 | [smarty.ini](smarty/README.md) | kernel | 1 |
 | [soap.ini](soap/README.md) | kernel | 2 |
 | [solr.ini](solr/README.md) | kernel | 1 |
@@ -101,7 +101,7 @@ Every shipped INI file of the kernel and the bundled extensions, one page per bl
 | [units.ini](units/README.md) | kernel | 4 |
 | [upgrade.ini](upgrade/README.md) | kernel | 1 |
 | [upload.ini](upload/README.md) | kernel | 12 |
-| [velocity.ini](velocity/README.md) | kernel | 13 |
+| [velocity.ini](velocity/README.md) | kernel | 15 |
 | [viewcache.ini](viewcache/README.md) | kernel | 1 |
 | [webdav.ini](webdav/README.md) | kernel | 2 |
 | [wordmatch.ini](wordmatch/README.md) | kernel | 10 |

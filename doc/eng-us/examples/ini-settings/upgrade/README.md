@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # upgrade.ini
 
-The shipped settings of `settings/upgrade.ini`: 1 blocks, 6 settings.
+The shipped settings of `settings/upgrade.ini`: 1 blocks, 7 settings.
 
 > Upgrades from the console: ./console exp:upgrade (dry run), ./console exp:upgrade --apply.  
 > Guide: doc/eng-us/guides/upgrading-with-the-console.md  
@@ -20,7 +20,7 @@ The shipped settings of `settings/upgrade.ini`: 1 blocks, 6 settings.
 
 | Block | Settings |
 |---|---|
-| [UpgradeSettings](UpgradeSettings.md) | 6 |
+| [UpgradeSettings](UpgradeSettings.md) | 7 |
 
 - [All examples](../../README.md)
 

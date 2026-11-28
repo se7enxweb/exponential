@@ -71,45 +71,48 @@ OverrideSiteDesign=standard
 
 ## AllowWizardOnInstalledSite
 
-> Der Setup-Assistent auf einer bereits installierten Website. Er zeigt zuerst eine  
-> Seite, die das sagt, und ändert nichts. auto (die Vorgabe): Hat der Administrator  
-> [SiteAccessSettings] CheckValidity=true gesetzt, bietet diese Seite „Einrichtungsassistenten  
-> trotzdem ausführen“ an, das zu einer Bestätigungsseite führt; enabled: immer angeboten;  
-> disabled: nie. Erst der POST der Bestätigungsseite startet den Assistenten und versetzt  
-> die Website in den Wartungsmodus. Neu installiert wird auch mit dem Kickstarter oder  
-> einer frischen Installation.  
+> The setup wizard on a site that is already installed. It first shows a page  
+> that says so and changes nothing. auto (the default): when the admin set  
+> \[SiteAccessSettings\] CheckValidity=true, that page offers "Run the setup  
+> wizard anyway", which leads to a confirm page; enabled: always offered;  
+> disabled: never. Only the confirm page's POST starts the wizard and puts the  
+> site into maintenance mode. Reinstalling is also done with the kickstarter  
+> or a fresh installation.  
 
-Standard: `auto`. Werte: `auto`, `enabled`, `disabled` (jeder andere Wert gilt als `auto`). Siehe
-[Der Setup-Assistent auf einer installierten Website](../../../bc/6.0/setup-assistent-auf-installierter-website.md).
+Standard: `auto`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
-# settings/override/site.ini.append.php: der Assistent läuft auf dieser installierten Website nie, auch nicht mit CheckValidity=true
+# settings/override/site.ini.append.php
 [SetupSettings]
-AllowWizardOnInstalledSite=disabled
+AllowWizardOnInstalledSite=auto
 */ ?>
 ```
 
 ## SharedStateDir
 
-> Wo der Setup-Assistent ablegt, was jeder Knoten einer von mehreren Knoten  
-> bedienten Website sehen muss: seine Frist (der Wartungsmodus, solange er läuft),  
-> seinen Durchlauf und setup.log, die Installiert-Markierung und Kopien der Dateien,  
-> die er schreibt (die Einstellungen der neuen Website, importierte Pakete), für den  
-> Knoten, der den nächsten Schritt bedient. Ein Verzeichnis auf einem Speicher, den  
-> alle Knoten teilen, absolut oder relativ zur Installation; die Umgebungsvariable  
-> EXP\_SETUP\_SHARED\_STATE\_DIR hat Vorrang. Leer: <MountPointPath>/var/exp-setup, wenn  
-> file.ini eZDFSFileHandler verwendet, sonst keines, und ein einzelner Knoten behält  
-> alles in var/.  
+> Where the setup wizard keeps what every node of a site served by several  
+> nodes must see: its lease (maintenance mode while it runs), its run and  
+> setup.log, the installed marker, and copies of the files it writes (the new  
+> site's settings, imported packages) for the node that serves the next step.  
+> A directory on storage every node shares, absolute or relative to the  
+> installation; the environment variable EXP\_SETUP\_SHARED\_STATE\_DIR takes  
+> precedence. Empty: <MountPointPath>/var/exp-setup when file.ini uses  
+> eZDFSFileHandler, else none, and a single node keeps all of it in var/.  
+> The copies of the settings carry the database password: the directory must  
+> be writable by the web server's user on every node but never readable by  
+> others. Create it owned by that user with the web group as its group, mode  
+> 0750 (or 2750 so new files keep the group); the wizard creates what it adds  
+> there with 0750 directories and 0640 files, narrowed further by  
+> EZP\_DIR\_MODE\_MAX and EZP\_FILE\_MODE\_MAX in config.php.  
 
-Standard: leer. Siehe
-[Mehrere Web-Knoten](../../../hilfe/hosting/betrieb/mehrere-web-knoten.md) und [Der Setup-Assistent](../../../installation/05-setup-assistent.md).
+Standard: leer.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
-# settings/override/site.ini.append.php: jeder Knoten hat /mnt/shared eingehängt
+# settings/override/site.ini.append.php
 [SetupSettings]
-SharedStateDir=/mnt/shared/exp-setup
+SharedStateDir=
 */ ?>
 ```
 

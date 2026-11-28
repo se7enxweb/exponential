@@ -73,20 +73,19 @@ OverrideSiteDesign=standard
 
 > The setup wizard on a site that is already installed. It first shows a page  
 > that says so and changes nothing. auto (the default): when the admin set  
-> [SiteAccessSettings] CheckValidity=true, that page offers "Run the setup  
+> \[SiteAccessSettings\] CheckValidity=true, that page offers "Run the setup  
 > wizard anyway", which leads to a confirm page; enabled: always offered;  
 > disabled: never. Only the confirm page's POST starts the wizard and puts the  
 > site into maintenance mode. Reinstalling is also done with the kickstarter  
 > or a fresh installation.  
 
-Default: `auto`. Values: `auto`, `enabled`, `disabled` (any other value counts as `auto`). See
-[The setup wizard on an installed site](../../../bc/6.0/setup-wizard-on-installed-site.md).
+Default: `auto`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
-# settings/override/site.ini.append.php: the wizard never runs on this installed site, even with CheckValidity=true
+# settings/override/site.ini.append.php
 [SetupSettings]
-AllowWizardOnInstalledSite=disabled
+AllowWizardOnInstalledSite=auto
 */ ?>
 ```
 
@@ -100,15 +99,20 @@ AllowWizardOnInstalledSite=disabled
 > installation; the environment variable EXP\_SETUP\_SHARED\_STATE\_DIR takes  
 > precedence. Empty: <MountPointPath>/var/exp-setup when file.ini uses  
 > eZDFSFileHandler, else none, and a single node keeps all of it in var/.  
+> The copies of the settings carry the database password: the directory must  
+> be writable by the web server's user on every node but never readable by  
+> others. Create it owned by that user with the web group as its group, mode  
+> 0750 (or 2750 so new files keep the group); the wizard creates what it adds  
+> there with 0750 directories and 0640 files, narrowed further by  
+> EZP\_DIR\_MODE\_MAX and EZP\_FILE\_MODE\_MAX in config.php.  
 
-Default: empty. See
-[Several web nodes](../../../help/hosting/operations/several-web-nodes.md) and [The setup wizard](../../../install/05-setup-wizard.md).
+Default: empty.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
-# settings/override/site.ini.append.php: every node mounts /mnt/shared
+# settings/override/site.ini.append.php
 [SetupSettings]
-SharedStateDir=/mnt/shared/exp-setup
+SharedStateDir=
 */ ?>
 ```
 

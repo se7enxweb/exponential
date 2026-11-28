@@ -2,7 +2,7 @@
 title: Richtlinien des Moduls shop
 audience: developer, admin
 category: examples
-summary: Die Richtlinienfunktionen des Moduls shop (5) und ihre Einschränkungen.
+summary: Die Richtlinienfunktionen des Moduls shop (6) und ihre Einschränkungen.
 keywords: Richtlinie, Richtlinien, Rolle, Einschränkung, Berechtigung, shop, policy, policies, role, limitation, permission
 type: generated
 generated: exp:help:examples
@@ -61,6 +61,24 @@ $role->appendPolicy( 'shop', 'edit_status' );
 
 ```tpl
 {if fetch( 'user', 'has_access_to', hash( 'module', 'shop', 'function', 'edit_status' ) )}
+    ...
+{/if}
+```
+
+## myorders
+
+Geprüft von den Ansichten: [myorders](../modulansichten/shop/myorders.md).
+
+Keine Einschränkungen: Die Richtlinie gilt ganz oder gar nicht.
+
+```php
+// Einer Rolle die Richtlinie geben (eZRole::appendPolicy( $module, $function, $limitations ))
+$role = eZRole::fetchByName( 'Editor' );
+$role->appendPolicy( 'shop', 'myorders' );
+```
+
+```tpl
+{if fetch( 'user', 'has_access_to', hash( 'module', 'shop', 'function', 'myorders' ) )}
     ...
 {/if}
 ```

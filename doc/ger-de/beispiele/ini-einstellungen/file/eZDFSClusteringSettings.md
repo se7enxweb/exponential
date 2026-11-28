@@ -36,11 +36,30 @@ MountPointPath=
 
 ## DBBackend
 
-> Datenbank-Backend  
-> Verfügbare Optionen:  
+> Database backend  
+> Available options:  
 > - MySQLi: eZDFSFileHandlerMySQLiBackend  
-> - PostgreSQL: eZDFSFileHandlerPostgresqlBackend  
-> - Oracle: eZDFSFileHandlerOracleBackend (erfordert die Erweiterung ezoracle)  
+> - PostgreSQL 13 and later: expDFSFileHandlerPostgresqlBackend (in the kernel; the earlier name  
+>   eZDFSFileHandlerPostgresqlBackend works too). Set DBPort=5432 and create the tables with  
+>   kernel/sql/postgresql/cluster\_dfs\_schema.sql. Optional: DBLockTimeout=<seconds> (default 10), how long  
+>   a statement waits for a row lock before the transaction is retried (DBExecuteRetries).  
+>   DBPersistentConnection=enabled keeps one connection per PHP worker between requests (PDO persistent), which  
+>   saves the login round trips of every request when the database is on another machine; count the workers of  
+>   every node against the server's max\_connections first.  
+> - SQLite 3.24 and later, one machine only (a one-node cluster, tests): expDFSFileHandlerSQLiteBackend (in the  
+>   kernel). DBName is the database file (an absolute path, or a name in var/storage/sqlite3); create the tables with  
+>   kernel/sql/sqlite/cluster\_dfs\_schema.sql. DBHost, DBPort, DBSocket, DBUser and DBPassword are not used.  
+>   Optional: DBLockTimeout=<seconds> (default 10), how long a write waits for the database's lock.  
+> - MongoDB 5.0 and later, one server or a replica set: expDFSFileHandlerMongoDBBackend (in the kernel, only the PHP  
+>   extension mongodb). DBHost and DBPort, or DBSocket, or a whole mongodb:// or mongodb+srv:// connection string in  
+>   DBHost (a replica set); DBName is the database (DBUser is authenticated against it). Create the collections with  
+>   exp:cluster:enable or expDFSFileHandlerMongoDBBackend::createSchema() (kernel/sql/mongodb/cluster\_dfs\_schema.json).  
+>   Optional: DBLockTimeout=<seconds> (default 10), how long finding a server may take.  
+> - Oracle 12.1 and later: expDFSFileHandlerOracleBackend (in the kernel, only the PHP extension oci8). DBName is the  
+>   connect string (Easy Connect host:port/service, a TNS alias or a descriptor); DBHost, DBPort and DBSocket are not  
+>   used. Create the tables with kernel/sql/oracle/cluster\_dfs\_schema.sql (the ezoracle extension's old  
+>   eZDFSFileHandlerOracleBackend table: cluster\_dfs\_schema\_upgrade.sql). Optional: DBLockTimeout=<seconds> (default  
+>   10), how long a change waits for a row lock; DBPersistentConnection=enabled for oci\_pconnect().  
 
 Standard: `eZDFSFileHandlerMySQLiBackend`.
 

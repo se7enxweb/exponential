@@ -3,13 +3,13 @@ title: site.ini [DatabaseSettings]
 audience: developer, admin
 category: examples
 summary: "Die Einstellungen von [DatabaseSettings] in site.ini: SQLitePragmas, SQLiteTransactionWait, SQLiteCLITransactionWait, SQLiteBusyTimeout, SQLiteCLIBusyTimeout, DatabaseImplementation, Server, Port ..."
-keywords: Einstellung, site.ini, DatabaseSettings, INI, setting, SQLitePragmas, SQLiteTransactionWait, SQLiteCLITransactionWait, SQLiteBusyTimeout, SQLiteCLIBusyTimeout, DatabaseImplementation, Server, Port, User, Password, Database, UseSlaveServer, ConnectRetries, Charset, UseBuiltinEncoding, Socket, QueryAnalysisOutput, SQLOutput, SlowQueriesOutput, DebugTransactions, InListChunkSize, InListChunkSizes, ImplementationAlias, MongoSQLFallback, MongoSQLFallbackMaxRows, MongoSQLFallbackLifetime, UsePersistentConnection, Transactions
+keywords: Einstellung, site.ini, DatabaseSettings, INI, setting, SQLitePragmas, SQLiteTransactionWait, SQLiteCLITransactionWait, SQLiteBusyTimeout, SQLiteCLIBusyTimeout, DatabaseImplementation, Server, Port, User, Password, Database, UseSlaveServer, SlaveServerStatusCheck, SlaveServerMaxLag, SlaveServerCatchUp, SlaveServerCatchUpWait, ConnectRetries, Charset, UseBuiltinEncoding, Socket, QueryAnalysisOutput, SQLOutput, SlowQueriesOutput, DebugTransactions, InListChunkSize, InListChunkSizes, ImplementationAlias, MongoSQLFallback, MongoSQLFallbackMaxRows, MongoSQLFallbackLifetime
 type: generated
 generated: exp:help:examples
 ---
 # site.ini [DatabaseSettings]
 
-Der Block `[DatabaseSettings]` von `settings/site.ini`, mit 28 Einstellung(en).
+Der Block `[DatabaseSettings]` von `settings/site.ini`, mit 32 Einstellung(en).
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -199,14 +199,76 @@ UseSlaveServer=disabled
 */ ?>
 ```
 
-## ConnectRetries
+## SlaveServerStatusCheck
 
 > SlaveServerArray\[\]=localhost  
 > SlaveServerPort\[\]=  
 > SlaverServerUser\[\]=nextgen  
 > SlaverServerPassword\[\]=nextgen  
 > SlaverServerDatabase\[\]=nextgen  
-> Wie oft neu verbunden wird, wenn die erste Verbindung scheitert  
+> Since 6.0.15 a statement runs on the replica only when it is a plain SELECT, no transaction is open,  
+> nothing was written earlier in the request (the first write pins the rest of it to the primary), the  
+> request is an anonymous GET or HEAD web request (cronjobs, scripts, POST and signed-in users always use  
+> the primary) and the replica is current; any error there runs the statement on the primary.  
+> PostgreSQL, MySQL/MariaDB and Oracle (ezoracle); SQLite ignores the setting (one file, no replica).  
+> MySQL/MariaDB and Oracle: whether the replica's status is checked (enabled), or trusted (disabled)  
+
+Standard: `enabled`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[DatabaseSettings]
+SlaveServerStatusCheck=enabled
+*/ ?>
+```
+
+## SlaveServerMaxLag
+
+> MySQL/MariaDB and Oracle: the most seconds the replica may be behind its primary to be read  
+
+Standard: `0`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[DatabaseSettings]
+SlaveServerMaxLag=0
+*/ ?>
+```
+
+## SlaveServerCatchUp
+
+> MySQL/MariaDB: the replica must have applied the primary's GTID position of the start of the  
+> request (an edit is seen at once, on every node); Oracle: STANDBY\_MAX\_DATA\_DELAY on the standby  
+
+Standard: `enabled`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[DatabaseSettings]
+SlaveServerCatchUp=enabled
+*/ ?>
+```
+
+## SlaveServerCatchUpWait
+
+> MariaDB: how long (ms) the first statement waits for the replica to reach that position  
+
+Standard: `100`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[DatabaseSettings]
+SlaveServerCatchUpWait=100
+*/ ?>
+```
+
+## ConnectRetries
+
+> The number of times to reconnect if the first fails  
 
 Standard: `0`.
 
@@ -364,9 +426,20 @@ InListChunkSizes[]
 
 ## ImplementationAlias
 
-> Alias für Implementierungen  
+> Alias for implementations  
+> Columnar databases: MonetDB (a whole site; \[MonetDBSettings\]) and ClickHouse (data tables and imports only;  
+> \[ClickHouseSettings\])  
+> Databases of the PostgreSQL wire protocol (expPostgreSQLWireDB; settings in \[PostgreSQLWireSettings\])  
+> PostgreSQL with an extension of its own (site databases): AlloyDB (Omni), TimescaleDB, Citus (Azure Cosmos DB for  
+> PostgreSQL is Citus)  
+> Analytical and streaming databases of the protocol (data table connections, not a site database)  
+> Apache Cassandra and ScyllaDB (expCassandraDB, expScyllaDB; settings in \[CassandraSettings\]): a data table connection and  
+> an import source, not a site database  
+> libSQL and Turso over HTTP (expLibSQLDB, the SQLite driver with a remote transport; settings in \[LibSQLSettings\])  
+> Document databases: Couchbase through SQL++ (expCouchbaseDB, \[CouchbaseSettings\]), Apache CouchDB through its HTTP  
+> API (expCouchDBDB, \[CouchDBSettings\]): data table connections and import sources, see their driver pages  
 
-Standard: ein Hash mit 9: `mysql=eZMySQLiDB`, `mysqli=eZMySQLiDB`, `postgresql=eZPostgreSQLDB`, `ezmysql=eZMySQLiDB`, `ezmysqli=eZMySQLiDB`, `ezpostgresql=eZPostgreSQLDB`, `pgsql=eZPostgreSQLDB`, `sqlite3=eZSQLite3DB`, `mongodb=expMongoDB`.
+Standard: ein Hash mit 74: `mysql=eZMySQLiDB`, `mysqli=eZMySQLiDB`, `postgresql=eZPostgreSQLDB`, `ezmysql=eZMySQLiDB`, `ezmysqli=eZMySQLiDB`, `ezpostgresql=eZPostgreSQLDB`, `pgsql=eZPostgreSQLDB`, `sqlite3=eZSQLite3DB`, `mongodb=expMongoDB`, `sqlserver=expSQLServerDB`, `mssql=expSQLServerDB`, `sqlsrv=expSQLServerDB` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -383,6 +456,18 @@ ImplementationAlias[ezpostgresql]=eZPostgreSQLDB
 ImplementationAlias[pgsql]=eZPostgreSQLDB
 ImplementationAlias[sqlite3]=eZSQLite3DB
 ImplementationAlias[mongodb]=expMongoDB
+ImplementationAlias[sqlserver]=expSQLServerDB
+ImplementationAlias[mssql]=expSQLServerDB
+ImplementationAlias[sqlsrv]=expSQLServerDB
+ImplementationAlias[firebird]=expFirebirdDB
+ImplementationAlias[fb]=expFirebirdDB
+ImplementationAlias[db2]=expDb2DB
+ImplementationAlias[ibm_db2]=expDb2DB
+ImplementationAlias[informix]=expInformixDB
+ImplementationAlias[ifx]=expInformixDB
+ImplementationAlias[hana]=expHANADB
+ImplementationAlias[saphana]=expHANADB
+# ... 54 weitere in der ausgelieferten Datei
 */ ?>
 ```
 

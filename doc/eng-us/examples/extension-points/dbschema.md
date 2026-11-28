@@ -15,7 +15,7 @@ An extension adds to a list in its own `settings/dbschema.ini.append.php` (activ
 
 ## SchemaSettings SchemaHandlerClasses
 
-Shipped: a hash of 6: `mysql=eZMysqlSchema`, `mysqli=eZMysqlSchema`, `postgresql=eZPgsqlSchema`, `sqlite=eZSQLiteSchema`, `sqlite3=eZSQLiteSchema`, `mongo=expMongoSchema`. [The setting](../ini-settings/dbschema/SchemaSettings.md#schemahandlerclasses).
+Shipped: a hash of 20: `mysql=eZMysqlSchema`, `mysqli=eZMysqlSchema`, `postgresql=eZPgsqlSchema`, `sqlite=eZSQLiteSchema`, `sqlite3=eZSQLiteSchema`, `mongo=expMongoSchema`, `SQLServer=expSQLServerSchema`, `sqlserver=expSQLServerSchema`, `firebird=expFirebirdSchema`, `db2=expDb2Schema`, `informix=expInformixSchema`, `hana=expHANASchema` .... [The setting](../ini-settings/dbschema/SchemaSettings.md#schemahandlerclasses).
 
 ```ini
 <?php /* #?ini charset="utf-8"?

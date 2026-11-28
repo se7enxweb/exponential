@@ -47,7 +47,7 @@ Every module's policy functions and the limitations each can carry, from `$Funct
 | [section](section.md) | `assign`, `edit`, `view` |
 | [settings](settings.md) | (none: `settings/*`) |
 | [setup](setup.md) | `administrate`, `aliases`, `install`, `logs`, `managealiases`, `managecache`, `managecronjobs`, `managelogs`, `preload`, `setup`, `system_info`, `unmasklogs` |
-| [shop](shop.md) | `administrate`, `buy`, `edit_status`, `setstatus`, `setup` |
+| [shop](shop.md) | `administrate`, `buy`, `edit_status`, `myorders`, `setstatus`, `setup` |
 | [state](state.md) | `administrate`, `assign` |
 | [staticpublish](staticpublish.md) | `build`, `publish`, `read`, `setup` |
 | [switchlanguage](switchlanguage.md) | (none: `switchlanguage/*`) |

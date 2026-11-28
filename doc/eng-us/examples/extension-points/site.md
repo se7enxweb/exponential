@@ -2,7 +2,7 @@
 title: Extension points in site.ini
 audience: developer, admin
 category: examples
-summary: Settings of site.ini that list handlers, classes or directories an extension can add to (33, found by name).
+summary: Settings of site.ini that list handlers, classes or directories an extension can add to (37, found by name).
 keywords: site.ini, extension point, handler, extension, hook
 type: generated
 generated: exp:help:examples
@@ -12,6 +12,18 @@ generated: exp:help:examples
 Settings of `settings/site.ini` whose name says they hold handlers, classes, filters, providers or directories that an extension can add to or replace. **Found by the setting's name: a heuristic.** Read the setting's comment (linked) before relying on it.
 
 An extension adds to a list in its own `settings/site.ini.append.php` (active extensions' settings are read after the kernel's and before `settings/override`):
+
+## Cache ClearListeners
+
+Shipped: an empty list. [The setting](../ini-settings/site/Cache.md#clearlisteners).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/site.ini.append.php
+[Cache]
+ClearListeners[]=expExampleClearListener    # your class or value, added to the list
+*/ ?>
+```
 
 ## Cache_restRoutes purgeClass
 
@@ -70,6 +82,18 @@ Shipped: `ezmysqli`. [The setting](../ini-settings/site/DatabaseSettings.md#data
 # extension/expexample/settings/site.ini.append.php
 [DatabaseSettings]
 DatabaseImplementation=ezmysqli    # replace with your class or value
+*/ ?>
+```
+
+## DatabaseSettings SlaveServerStatusCheck
+
+Shipped: `enabled`. [The setting](../ini-settings/site/DatabaseSettings.md#slaveserverstatuscheck).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/site.ini.append.php
+[DatabaseSettings]
+SlaveServerStatusCheck=enabled    # replace with your class or value
 */ ?>
 ```
 
@@ -406,6 +430,30 @@ Shipped: an empty list. [The setting](../ini-settings/site/RSSSettings.md#defaul
 # extension/expexample/settings/site.ini.append.php
 [RSSSettings]
 DefaultFeedItemClasses[]=expExampleDefaultFeedItemClasse    # your class or value, added to the list
+*/ ?>
+```
+
+## MySQLWireSettings FailoverCheck
+
+Shipped: `auto`. [The setting](../ini-settings/site/MySQLWireSettings.md#failovercheck).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/site.ini.append.php
+[MySQLWireSettings]
+FailoverCheck=auto    # replace with your class or value
+*/ ?>
+```
+
+## CassandraSettings InsertCheck
+
+Shipped: `read`. [The setting](../ini-settings/site/CassandraSettings.md#insertcheck).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/site.ini.append.php
+[CassandraSettings]
+InsertCheck=read    # replace with your class or value
 */ ?>
 ```
 

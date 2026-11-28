@@ -15,7 +15,7 @@ Eine Erweiterung ergänzt eine Liste in ihrer eigenen `settings/dbschema.ini.app
 
 ## SchemaSettings SchemaHandlerClasses
 
-Ausgeliefert: ein Hash mit 6: `mysql=eZMysqlSchema`, `mysqli=eZMysqlSchema`, `postgresql=eZPgsqlSchema`, `sqlite=eZSQLiteSchema`, `sqlite3=eZSQLiteSchema`, `mongo=expMongoSchema`. [Die Einstellung](../ini-einstellungen/dbschema/SchemaSettings.md#schemahandlerclasses).
+Ausgeliefert: ein Hash mit 20: `mysql=eZMysqlSchema`, `mysqli=eZMysqlSchema`, `postgresql=eZPgsqlSchema`, `sqlite=eZSQLiteSchema`, `sqlite3=eZSQLiteSchema`, `mongo=expMongoSchema`, `SQLServer=expSQLServerSchema`, `sqlserver=expSQLServerSchema`, `firebird=expFirebirdSchema`, `db2=expDb2Schema`, `informix=expInformixSchema`, `hana=expHANASchema` .... [Die Einstellung](../ini-einstellungen/dbschema/SchemaSettings.md#schemahandlerclasses).
 
 ```ini
 <?php /* #?ini charset="utf-8"?

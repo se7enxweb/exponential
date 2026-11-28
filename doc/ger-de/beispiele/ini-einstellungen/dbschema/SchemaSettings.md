@@ -19,7 +19,7 @@ Bearbeiten Sie `settings/dbschema.ini` nie selbst: Ein Update ersetzt die Datei.
 
 ## SchemaPaths
 
-Standard: ein Hash mit 6: `mysql=lib/ezdbschema/classes/ezmysqlschema.php`, `mysqli=lib/ezdbschema/classes/ezmysqlschema.php`, `postgresql=lib/ezdbschema/classes/ezpgsqlschema.php`, `sqlite=lib/ezdbschema/classes/ezsqliteschema.php`, `sqlite3=lib/ezdbschema/classes/ezsqliteschema.php`, `mongo=lib/ezdbschema/classes/expmongoschema.php`.
+Standard: ein Hash mit 20: `mysql=lib/ezdbschema/classes/ezmysqlschema.php`, `mysqli=lib/ezdbschema/classes/ezmysqlschema.php`, `postgresql=lib/ezdbschema/classes/ezpgsqlschema.php`, `sqlite=lib/ezdbschema/classes/ezsqliteschema.php`, `sqlite3=lib/ezdbschema/classes/ezsqliteschema.php`, `mongo=lib/ezdbschema/classes/expmongoschema.php`, `SQLServer=lib/ezdbschema/classes/expsqlserverschema.php`, `sqlserver=lib/ezdbschema/classes/expsqlserverschema.php`, `firebird=lib/ezdbschema/classes/expfirebirdschema.php`, `db2=lib/ezdbschema/classes/expdb2schema.php`, `informix=lib/ezdbschema/classes/expinformixschema.php`, `hana=lib/ezdbschema/classes/exphanaschema.php` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -33,12 +33,26 @@ SchemaPaths[postgresql]=lib/ezdbschema/classes/ezpgsqlschema.php
 SchemaPaths[sqlite]=lib/ezdbschema/classes/ezsqliteschema.php
 SchemaPaths[sqlite3]=lib/ezdbschema/classes/ezsqliteschema.php
 SchemaPaths[mongo]=lib/ezdbschema/classes/expmongoschema.php
+SchemaPaths[SQLServer]=lib/ezdbschema/classes/expsqlserverschema.php
+SchemaPaths[sqlserver]=lib/ezdbschema/classes/expsqlserverschema.php
+SchemaPaths[firebird]=lib/ezdbschema/classes/expfirebirdschema.php
+SchemaPaths[db2]=lib/ezdbschema/classes/expdb2schema.php
+SchemaPaths[informix]=lib/ezdbschema/classes/expinformixschema.php
+SchemaPaths[hana]=lib/ezdbschema/classes/exphanaschema.php
+SchemaPaths[ase]=lib/ezdbschema/classes/expaseschema.php
+SchemaPaths[duckdb]=lib/ezdbschema/classes/expduckdbschema.php
+SchemaPaths[cassandra]=lib/ezdbschema/classes/expcassandraschema.php
+SchemaPaths[scylladb]=lib/ezdbschema/classes/expcassandraschema.php
+SchemaPaths[couchbase]=lib/ezdbschema/classes/expcouchbaseschema.php
+SchemaPaths[couchdb]=lib/ezdbschema/classes/expcouchdbschema.php
+SchemaPaths[monetdb]=lib/ezdbschema/classes/expmonetdbschema.php
+SchemaPaths[clickhouse]=lib/ezdbschema/classes/expclickhouseschema.php
 */ ?>
 ```
 
 ## SchemaHandlerClasses
 
-Standard: ein Hash mit 6: `mysql=eZMysqlSchema`, `mysqli=eZMysqlSchema`, `postgresql=eZPgsqlSchema`, `sqlite=eZSQLiteSchema`, `sqlite3=eZSQLiteSchema`, `mongo=expMongoSchema`.
+Standard: ein Hash mit 20: `mysql=eZMysqlSchema`, `mysqli=eZMysqlSchema`, `postgresql=eZPgsqlSchema`, `sqlite=eZSQLiteSchema`, `sqlite3=eZSQLiteSchema`, `mongo=expMongoSchema`, `SQLServer=expSQLServerSchema`, `sqlserver=expSQLServerSchema`, `firebird=expFirebirdSchema`, `db2=expDb2Schema`, `informix=expInformixSchema`, `hana=expHANASchema` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -52,6 +66,20 @@ SchemaHandlerClasses[postgresql]=eZPgsqlSchema
 SchemaHandlerClasses[sqlite]=eZSQLiteSchema
 SchemaHandlerClasses[sqlite3]=eZSQLiteSchema
 SchemaHandlerClasses[mongo]=expMongoSchema
+SchemaHandlerClasses[SQLServer]=expSQLServerSchema
+SchemaHandlerClasses[sqlserver]=expSQLServerSchema
+SchemaHandlerClasses[firebird]=expFirebirdSchema
+SchemaHandlerClasses[db2]=expDb2Schema
+SchemaHandlerClasses[informix]=expInformixSchema
+SchemaHandlerClasses[hana]=expHANASchema
+SchemaHandlerClasses[ase]=expASESchema
+SchemaHandlerClasses[duckdb]=expDuckDBSchema
+SchemaHandlerClasses[cassandra]=expCassandraSchema
+SchemaHandlerClasses[scylladb]=expCassandraSchema
+SchemaHandlerClasses[couchbase]=expCouchbaseSchema
+SchemaHandlerClasses[couchdb]=expCouchDBSchema
+SchemaHandlerClasses[monetdb]=expMonetDBSchema
+SchemaHandlerClasses[clickhouse]=expClickHouseSchema
 */ ?>
 ```
 

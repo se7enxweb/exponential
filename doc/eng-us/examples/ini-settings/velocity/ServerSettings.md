@@ -3,13 +3,13 @@ title: velocity.ini [ServerSettings]
 audience: developer, admin
 category: examples
 summary: "The settings of [ServerSettings] in velocity.ini: Engine, ScriptPath, DocumentRoot, FollowSymlinks, Host, Port, HTTPSPort, User ..."
-keywords: velocity.ini, ServerSettings, INI, setting, Engine, ScriptPath, DocumentRoot, FollowSymlinks, Host, Port, HTTPSPort, User, Group, AllowRootWorkers, Workers, SpareWorkers, IdleWorkerTimeout, Instances, SharedInstances, Nice, StatTtl, Zygote, Brand, BrandUrl, Maintainer, MaintainerUrl, BrandMark, BrandColor, BrandAccent, BrandBackground, BrandIcon, BrandOgImage, BrandDescription, PreloadWarmup
+keywords: velocity.ini, ServerSettings, INI, setting, Engine, ScriptPath, DocumentRoot, FollowSymlinks, Host, Port, HTTPSPort, User, Group, AllowRootWorkers, DropMaster, MimeTypes, DefaultCharset, TrustedProxies, StaticRoots, Workers, SpareWorkers, IdleWorkerTimeout, Instances, SharedInstances, Nice, StatTtl, Zygote, Brand, BrandUrl, Maintainer, MaintainerUrl, BrandMark, BrandColor, BrandAccent
 type: generated
 generated: exp:help:examples
 ---
 # velocity.ini [ServerSettings]
 
-The block `[ServerSettings]` of `settings/velocity.ini`, with 48 setting(s).
+The block `[ServerSettings]` of `settings/velocity.ini`, with 53 setting(s).
 
 Never edit `settings/velocity.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -202,6 +202,84 @@ Default: `disabled`.
 # settings/override/velocity.ini.append.php
 [ServerSettings]
 AllowRootWorkers=disabled
+*/ ?>
+```
+
+## DropMaster
+
+> Root only for the start (needs User): the server binds its ports and reads  
+> the certificate as root, then becomes User/Group for good, before the  
+> warm-up and the workers. A renewed certificate is read at the next restart.  
+> Engine v0.0.4.65 or later (--drop-master).  
+
+Default: `disabled`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/velocity.ini.append.php
+[ServerSettings]
+DropMaster=disabled
+*/ ?>
+```
+
+## MimeTypes
+
+> Apache's content types (its TypesConfig) before the server's own list, and  
+> Apache's AddDefaultCharset. Empty: the server's own.  
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/velocity.ini.append.php
+[ServerSettings]
+MimeTypes=
+*/ ?>
+```
+
+## DefaultCharset
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/velocity.ini.append.php
+[ServerSettings]
+DefaultCharset=
+*/ ?>
+```
+
+## TrustedProxies
+
+> Addresses or CIDR ranges whose X-Forwarded-For / X-Forwarded-Proto are  
+> believed (the web server in front). Empty: loopback only.  
+
+Default: an empty list.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/velocity.ini.append.php
+[ServerSettings]
+# an empty "TrustedProxies[]" first replaces the shipped list; without it the items are added
+TrustedProxies[]
+*/ ?>
+```
+
+## StaticRoots
+
+> Directories laid out like the document root where a static path is looked  
+> for when the document root does not have it: "dir" or "dir;regex". With  
+> file.ini eZDFSFileHandler the DFS MountPointPath is added by itself for the  
+> public cache (packed scripts and stylesheets, text images).  
+
+Default: an empty list.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/velocity.ini.append.php
+[ServerSettings]
+# an empty "StaticRoots[]" first replaces the shipped list; without it the items are added
+StaticRoots[]
 */ ?>
 ```
 

@@ -15,7 +15,8 @@ The block `[ClassSettings]` of `settings/datatable.ini`, with 1 setting(s).
 >
 > \[Connection\_archive\]  
 > Name=Archive database  
-> Engine=mysql                 sqlite, mysql, postgresql, oracle, sqlserver or mongodb  
+> Engine=mysql                 sqlite, mysql, postgresql, oracle, sqlserver, mongodb, odbc, msaccess, firebird, duckdb,  
+>                              db2, informix, hana or ase  
 > Server=db2.example.com  
 > Port=3306  
 > Database=archive             for sqlite the file, relative to the installation (in SQLiteDirectories)  
@@ -23,6 +24,13 @@ The block `[ClassSettings]` of `settings/datatable.ini`, with 1 setting(s).
 > Secret=env:ARCHIVE\_DB\_PASSWORD  
 > Charset=utf8mb4  
 > ReadOnly=false  
+>
+> Through ODBC (Engine=odbc): the SQL dialect and the ODBC driver  
+> Dialect=postgresql           sqlserver, postgresql, mysql, sqlite, oracle or generic  
+> ODBCDriver=PostgreSQL Unicode  
+> ODBCDataSourceName=          a DSN of odbc.ini instead of the driver and the server  
+> ConnectionString=SSLmode=require  
+> Layer=auto                   auto, pdo\_odbc or odbc  
 
 Never edit `settings/datatable.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 

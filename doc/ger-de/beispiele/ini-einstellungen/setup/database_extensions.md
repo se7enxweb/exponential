@@ -19,6 +19,21 @@ Bearbeiten Sie `settings/setup.ini` nie selbst: Ein Update ersetzt die Datei. Sc
 
 ## Extensions
 
+> The PHP extensions of the databases the wizard can install a site on; one is  
+> enough. mysqli also gives the databases of the MySQL protocol (TiDB, Vitess,  
+> SingleStore, Xpand, Aurora MySQL), pgsql those of the PostgreSQL protocol  
+> (CockroachDB, YugabyteDB, Neon, Supabase, Aurora PostgreSQL, AlloyDB, TimescaleDB,  
+> Citus), sqlsrv or  
+> pdo\_sqlsrv SQL Server, pdo\_firebird Firebird, pdo\_ibm or ibm\_db2 Db2 and  
+> Informix, and ffi DuckDB (with ffi.enable=true: preload, PHP's default,  
+> allows FFI on the command line only, and libduckdb, see \[DuckDBSettings\]),  
+> pdo\_odbc or odbc a site over ODBC (SQL Server, PostgreSQL, MariaDB/MySQL, Db2),  
+> and curl libSQL and Turso (expLibSQLDB over HTTP; its embedded file mode needs  
+> sqlite3 as well). pdo\_odbc or odbc also give SAP HANA when SAP's HANA ODBC  
+> driver (\[HANASettings\] Driver of site.ini, HDBODBC) is in unixODBC's  
+> odbcinst.ini. MonetDB needs no extension (expMonetDBDB speaks its protocol in  
+> PHP) and is listed last whenever PHP may open a socket.  
+
 Standard: `sqlite3;mysqli;pgsql;mongodb;oci8;sqlsrv;pdo_sqlsrv;pdo_firebird;pdo_ibm;ibm_db2;ffi;pdo_odbc;odbc;curl`.
 
 ```ini

@@ -41,13 +41,19 @@ Jeder Befehl von `./console` (`bin/php/console`): Jedes `bin/php/<name>.php` ist
 | [exp:convertezenumtoezselection](convertezenumtoezselection.md) |  |  |
 | [exp:convertprice2multiprice](convertprice2multiprice.md) |  | Wandelt Inhaltsobjekte mit Attributen vom Datentyp 'price' in 'multiprice' um |
 | [exp:dfscleanup](dfscleanup.md) |  | Gleicht Datenbank und DFS-Dateien miteinander ab (-S, -B) und löscht nicht vorhandene (-D) |
+| [exp:expaccessimport](expaccessimport.md) | exp:access:import | Import the tables of a Microsoft Access file (.accdb, .mdb) into the site's database or a data table connection |
 | [exp:expbackfillordersiteaccess](expbackfillordersiteaccess.md) |  | Leitet den Siteaccess von Bestellungen ab, die vor der Erfassung von ezorder.siteaccess aufgegeben wurden (Probelauf ohne --apply) |
+| [exp:expcassandraimport](expcassandraimport.md) | exp:cassandra:import | Import the tables of an Apache Cassandra or ScyllaDB keyspace into the site's database or a data table connection |
 | [exp:expclustercache](expclustercache.md) | exp:cluster:cache | Clear the caches of this installation on every host of settings/cluster.ini: every cache (with the Valkey keys of the cache clear listeners) and Velocity's response cache |
 | [exp:expclusterdeploy](expclusterdeploy.md) | exp:cluster:deploy | Deploy this installation on every host of settings/cluster.ini: exp:velocity deploy on each, with the host's own options |
+| [exp:expclusterdisable](expclusterdisable.md) | exp:cluster:disable | Take a one-node DFS cluster made by exp:cluster:enable back to a single file system: the files moved back, the settings out; a dry run unless --apply |
+| [exp:expclusterenable](expclusterenable.md) | exp:cluster:enable | Make the installation a one-node DFS cluster: the share, the cluster tables, the settings, the files moved in; a dry run unless --apply |
 | [exp:expclusterhosts](expclusterhosts.md) | exp:cluster:hosts | List the hosts of settings/cluster.ini and check their settings; --check also logs in on each |
 | [exp:expclusterrun](expclusterrun.md) | exp:cluster:run | Run a console command (or, with --shell, a command line) in this installation on every host of settings/cluster.ini, over ssh |
 | [exp:expclusterstatus](expclusterstatus.md) | exp:cluster:status | The state of this installation on every host of settings/cluster.ini: version, PHP, git head, maintenance and Velocity |
 | [exp:expcontentjob](expcontentjob.md) |  | Inhaltsaufträge ausführen, auflisten, fortsetzen und abbrechen: große Teilbäume stapelweise entfernen und kopieren |
+| [exp:expcouchbaseimport](expcouchbaseimport.md) | exp:couchbase:import | Import the collections of a Couchbase scope into the site's database or a data table connection |
+| [exp:expcouchdbimport](expcouchdbimport.md) | exp:couchdb:import | Import the documents of an Apache CouchDB database into the site's database or a data table connection |
 | [exp:expfetch](expfetch.md) | exp:info, exp:about | Die Systemkarte: das Exponential-„e“ neben den Fakten dieser Installation, ihrer Engine und ihres Rechners, mit Hinweisen zum Zustand (exp:info ergänzt ein Inventar, exp:about das Projekt) |
 | [exp:expgraphqlbench](expgraphqlbench.md) | exp:graphql:bench | Misst die Geschwindigkeit der GraphQL-API an Entscheidung 18: zwischengespeichertes GET, 304, zwischengespeichertes POST, eine zwischengespeicherte Antwort über den Kernel und eine nicht zwischengespeicherte Abfrage, je N Anfragen, mit Median, p95 und Maximum |
 | [exp:expgraphqldisable](expgraphqldisable.md) | exp:graphql:disable | Schaltet die GraphQL-API oder nur ihre Mutationen für jeden Siteaccess oder für einige aus; ein Probelauf ohne --apply |
@@ -64,6 +70,7 @@ Jeder Befehl von `./console` (`bin/php/console`): Jedes `bin/php/<name>.php` ist
 | [exp:exphelpexamples](exphelpexamples.md) | exp:help:examples | Erzeugt die Referenzbeispiele der Hilfe unter doc/eng-us/examples/ aus dem Code: Template-Operatoren und -Funktionen, Fetch-Funktionen, Modulansichten, Richtlinien, INI-Einstellungen, Datentypen, Workflow-Ereignisse, Cronjobs, Konsolenbefehle und Erweiterungspunkte |
 | [exp:exphostrun](exphostrun.md) | exp:host:run | Run a console command (or, with --shell, a command line) in this installation on one host of settings/cluster.ini, over ssh |
 | [exp:expimagealias](expimagealias.md) | exp:image:alias | Auf Abruf erzeugte Bild-Aliase: status, generate, regenerate, purge, resync und test, im Prozess oder als Jobs |
+| [exp:expimagealiasdrain](expimagealiasdrain.md) |  | Make the image aliases waiting in the backlog of this server, as a process of its own (started by a web request) |
 | [exp:explogs](explogs.md) | exp:logs | Der Log-Viewer auf der Kommandozeile: die Log-Dateien auflisten, einer folgen, sie und ihre Rotationen durchsuchen, eine Fehlerreferenz und die Zeilen ihrer Anfrage finden (standardmäßig maskiert); Logs rotieren und ihre Archive aufräumen (Probelauf, außer mit --apply) |
 | [exp:exploremipsumfill](exploremipsumfill.md) | exp:loremipsum | Füllt eine Übersetzung von Objekten in einer Testsprache (Lorem Ipsum, qlo-ZZ) mit Lorem-ipsum-Text (Probelauf, außer mit --apply) |
 | [exp:explovestack](explovestack.md) | exp:lovestack | Prüft eine von LoveStack kommende Installation (nur lesend) und trägt ihre Datenbank als die von Exponential ein (migrate) |
@@ -143,6 +150,7 @@ Jeder Befehl von `./console` (`bin/php/console`): Jedes `bin/php/<name>.php` ist
 | [exp:expusershow](expusershow.md) | exp:user:show | Ein Benutzerkonto anzeigen: Gruppen, Rollen mit ihrer Einschränkung, aktiviert oder gesperrt, letzter Besuch, Zustand der Registrierung, Anmeldung in zwei Schritten und aktive Sitzungen (nie ein Passwort-Hash) |
 | [exp:expuserunlock](expuserunlock.md) | exp:user:unlock | Ein nach zu vielen falschen Passwörtern gesperrtes Konto entsperren: seine fehlgeschlagenen Anmeldungen zurück auf 0, wie es Benutzer > Hygiene tut (ein Probelauf ohne --apply) |
 | [exp:expuserwhoami](expuserwhoami.md) | exp:user:whoami | Als welches Konto die Konsole handelt (der Benutzer aus [UserSettings] UserCreatorID oder --as), mit seinen Rollen und ob es alle Rechte hat |
+| [exp:expviewcountcollect](expviewcountcollect.md) | exp:viewcount:collect | Bringt die Zugriffsprotokolle aller Knoten, die die Installation ausliefern, zu dem Knoten, der die Seitenaufrufe zählt |
 | [exp:expviewcountupdate](expviewcountupdate.md) | exp:viewcount:update | Zählt die Seitenaufrufe aus den Zugriffsprotokollen des Webservers in den Aufrufzähler (ezview_counter), für einen Siteaccess oder mehrere |
 | [exp:expwtmigratefromezwt](expwtmigratefromezwt.md) | exp:wt:migrate-from-ezwt | Ersetzt ezwt (die Website-Werkzeugleiste) durch expwt (die Website-Seitenleiste): Einstellungen, Richtlinien, Aktivierung, Zeitplan (Probelauf ohne --apply) |
 | [exp:ezapplytemplate](ezapplytemplate.md) |  | Wendet die in Dateien gefundenen Template-Blöcke an und schreibt die Dateien zurück (Exit-Code 0, 1 oder 2) |

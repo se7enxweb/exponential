@@ -2,14 +2,14 @@
 title: querycache.ini [QueryCacheSettings]
 audience: developer, admin
 category: examples
-summary: "The settings of [QueryCacheSettings] in querycache.ini: Mode, Storage, ApcuReserve, MaxAge, MaxRows, ExcludeTables"
-keywords: querycache.ini, QueryCacheSettings, INI, setting, Mode, Storage, ApcuReserve, MaxAge, MaxRows, ExcludeTables
+summary: "The settings of [QueryCacheSettings] in querycache.ini: Mode, Storage, ApcuReserve, SharedStateDir, MaxAge, MaxRows, ExcludeTables"
+keywords: querycache.ini, QueryCacheSettings, INI, setting, Mode, Storage, ApcuReserve, SharedStateDir, MaxAge, MaxRows, ExcludeTables
 type: generated
 generated: exp:help:examples
 ---
 # querycache.ini [QueryCacheSettings]
 
-The block `[QueryCacheSettings]` of `settings/querycache.ini`, with 6 setting(s).
+The block `[QueryCacheSettings]` of `settings/querycache.ini`, with 7 setting(s).
 
 Never edit `settings/querycache.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -74,6 +74,32 @@ Default: `25`.
 # settings/override/querycache.ini.append.php
 [QueryCacheSettings]
 ApcuReserve=25
+*/ ?>
+```
+
+## SharedStateDir
+
+> Several web servers (a cluster), in shared mode: the state (the time of the  
+> last write of every table) must be the same file for all of them, so a write  
+> on one server makes the results of every server stale at once. The results  
+> stay each server's own (APCu, or entries/ in its own cache directory).  
+>   (empty) - with the DFS cluster file handler (file.ini \[ClusteringSettings\]  
+>             FileHandler=eZDFSFileHandler), the folder querycache on its  
+>             shared disk (\[eZDFSClusteringSettings\] MountPointPath); on one  
+>             server nothing changes (the default)  
+>   <path>  - this folder (absolute, or relative to the installation), on a  
+>             disk every server mounts; state.lock there must be lockable by  
+>             every user the site runs as (NFSv4 or lockd)  
+>   disabled - never: each server keeps its own state (then use request mode  
+>             in a cluster, or another server's writes stay unseen until MaxAge)  
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/querycache.ini.append.php
+[QueryCacheSettings]
+SharedStateDir=
 */ ?>
 ```
 
