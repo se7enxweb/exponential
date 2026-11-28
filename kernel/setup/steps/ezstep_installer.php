@@ -758,7 +758,9 @@ class eZStepInstaller
             if ( filesize( $path ) > 0 )
             {
                 $header = (string)@file_get_contents( $path, false, null, 0, 16 );
-                if ( $header !== "SQLite format 3\0" )
+                // An encrypted file (SQLCipher, [DatabaseSettings] SQLiteEncryptionKey) has no plain header: it is a
+                // database when the key opens it
+                if ( $header !== "SQLite format 3\0" && !self::encryptedSQLiteOpens( $path ) )
                 {
                     $check['error_code'] = self::DB_ERROR_SQLITE_NOT_A_DATABASE;
                     return $check;
@@ -767,6 +769,32 @@ class eZStepInstaller
         }
 
         return $check;
+    }
+
+    /**
+     * Whether $path is an encrypted SQLite database the configured SQLCipher key opens (false without a key, or when
+     * PHP's sqlite3 is not SQLCipher).
+     *
+     * @param string $path
+     * @return bool
+     */
+    static function encryptedSQLiteOpens( $path )
+    {
+        if ( !class_exists( 'SQLite3' ) || eZSQLite3DB::encryptionKey() === '' )
+            return false;
+        try
+        {
+            $db = new SQLite3( $path, SQLITE3_OPEN_READONLY );
+            @$db->exec( eZSQLite3DB::keyPragma( eZSQLite3DB::encryptionKey() ) );
+            $cipher = @$db->querySingle( 'PRAGMA cipher_version' );
+            $opens = is_string( $cipher ) && $cipher !== '' && @$db->querySingle( 'SELECT count(*) FROM sqlite_master' ) !== false;
+            $db->close();
+            return $opens;
+        }
+        catch ( Exception $e )
+        {
+            return false;
+        }
     }
 
     /**
