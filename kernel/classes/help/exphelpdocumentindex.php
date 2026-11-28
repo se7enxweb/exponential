@@ -49,8 +49,9 @@
 
 class expHelpDocumentIndex
 {
-    /** Bumped when the entries change shape, so an old cache file is not read (3: language, fallback; 4: the language directories eng-us, ger-de) */
-    const FORMAT = 4;
+    /** Bumped when the entries change shape, so an old cache file is not read (3: language, fallback; 4: the language
+     *  directories eng-us, ger-de; 5: blob, changed_from, and the date of a page changed since the last commit) */
+    const FORMAT = 5;
 
     /** The longest summary, in characters */
     const SUMMARY_LENGTH = 220;
@@ -106,6 +107,116 @@ class expHelpDocumentIndex
 
     /** @var string|null */
     protected $signature = null;
+
+    /**
+     * The date a page shows as "Last changed" (viewer_meta.tpl) and where it comes from:
+     *  - 'git'  the last commit that changed the file, when the file's text is the one of that commit (its blob at
+     *           HEAD), or when git could not say which blob HEAD has (as before);
+     *  - 'file' the file's modification time otherwise: no git history for it (no git, an untracked page a file patch
+     *           upgrade added), or its text differs from the last commit (an edit not committed yet, or a file patch
+     *           upgrade that wrote a newer release's text beside a checkout whose commits stay behind). Never older
+     *           than the commit.
+     * A real git checkout with committed pages keeps the dates of its commits.
+     *
+     * @param string $path relative to the installation root
+     * @param string $text the file's text as read
+     * @param string|null $file its absolute file name (for the time)
+     * @param array $history expHelpAllowlist::history(): 'changed' and 'blobs'
+     * @return array array( 'time' => Unix time, 'from' => 'git'|'file' )
+     */
+    public static function pageDate( $path, $text, $file, array $history )
+    {
+        $mtime = $file !== null ? (int)@filemtime( $file ) : 0;
+        if ( !isset( $history['changed'][$path] ) )
+            return array( 'time' => $mtime, 'from' => 'file' );
+        $commit = (int)$history['changed'][$path];
+        $blobs = isset( $history['blobs'] ) && is_array( $history['blobs'] ) ? $history['blobs'] : array();
+        if ( !$blobs || ( isset( $blobs[$path] ) && self::isBlob( $text, $blobs[$path] ) ) )
+            return array( 'time' => $commit, 'from' => 'git' );
+        return array( 'time' => max( $mtime, $commit ), 'from' => 'file' );
+    }
+
+    /**
+     * Whether a file's text is a git blob: byte for byte, or with its line ends as git stores them (a checkout that
+     * writes CRLF for a blob with LF).
+     *
+     * @param string $text
+     * @param string $blob 40 or 64 hex characters
+     * @return bool
+     */
+    public static function isBlob( $text, $blob )
+    {
+        $length = strlen( (string)$blob );
+        if ( expHelpAllowlist::blobId( $text, $length ) === $blob )
+            return true;
+        return strpos( (string)$text, "\r\n" ) !== false && expHelpAllowlist::blobId( str_replace( "\r\n", "\n", (string)$text ), $length ) === $blob;
+    }
+
+    /**
+     * The pages whose entry in the index in use disagrees with their file now: list of array( 'id', 'path',
+     * 'problem', 'shown', 'source' ), problem one of
+     *  - 'missing' the file of an indexed page cannot be read any more;
+     *  - 'content' the file's text is not the text the entry (title, headings, summary, date) was taken from;
+     *  - 'date'    the date shown is not the one pageDate() gives for the file now (a commit's date for a file whose
+     *              text a file patch upgrade or an edit changed since, or the other way round);
+     *  - 'recent'  a page changed since the last commit is missing from the dashboard's latest changes (or listed with
+     *              another time), although the list has room for it or holds older changes.
+     * The rendered page itself never disagrees: its cache is keyed on the page's text (Viewer::rendered(),
+     * expHelpPdf). Reads every page and runs git once per repository: for the console (exp:help index), not a request.
+     *
+     * @return array
+     */
+    public function staleness()
+    {
+        $documents = $this->documents();
+        $history = $this->gitHistory ? $this->allowlist->history( 0 ) : array( 'changed' => array(), 'recent' => array(), 'blobs' => array() );
+        $files = $this->files();
+        $problems = array();
+        $recent = isset( $this->load()['recent'] ) ? (array)$this->load()['recent'] : array();
+        $recentTimes = array();
+        foreach ( $recent as $change )
+            if ( !isset( $recentTimes[$change['id']] ) )
+                $recentTimes[$change['id']] = (int)$change['time'];
+        $recentFull = count( $recent ) >= self::RECENT_KEPT;
+        $recentOldest = $recentTimes ? min( $recentTimes ) : 0;
+        foreach ( $documents as $id => $document )
+        {
+            $path = (string)$document['path'];
+            $name = $this->allowlist->safePath( $path, $files );
+            $text = $name === null ? false : @file_get_contents( $name );
+            if ( !is_string( $text ) )
+            {
+                $problems[] = array( 'id' => $id, 'path' => $path, 'problem' => 'missing', 'shown' => '', 'source' => '' );
+                continue;
+            }
+            $blob = expHelpAllowlist::blobId( $text );
+            if ( !isset( $document['blob'] ) || $document['blob'] !== $blob )
+            {
+                $problems[] = array( 'id' => $id, 'path' => $path, 'problem' => 'content',
+                                     'shown' => isset( $document['blob'] ) ? (string)$document['blob'] : '', 'source' => $blob );
+                continue;
+            }
+            $date = self::pageDate( $path, $text, $name, $history );
+            if ( (int)$document['changed'] !== $date['time'] )
+            {
+                $problems[] = array( 'id' => $id, 'path' => $path, 'problem' => 'date',
+                                     'shown' => gmdate( 'Y-m-d H:i:s', (int)$document['changed'] ) . ' UTC',
+                                     'source' => gmdate( 'Y-m-d H:i:s', $date['time'] ) . ' UTC (' . $date['from'] . ')' );
+                continue;
+            }
+            // the dashboard's latest changes: a page changed since the last commit is among them with its file's
+            // time, unless the list is full of newer changes
+            if ( $date['from'] === 'file' && $history['changed'] && empty( $document['hidden'] ) )
+            {
+                $listed = isset( $recentTimes[$id] ) ? $recentTimes[$id] : null;
+                if ( $listed === null ? ( !$recentFull || $date['time'] > $recentOldest ) : $listed !== $date['time'] )
+                    $problems[] = array( 'id' => $id, 'path' => $path, 'problem' => 'recent',
+                                         'shown' => $listed === null ? 'not in the latest changes' : gmdate( 'Y-m-d H:i:s', $listed ) . ' UTC',
+                                         'source' => gmdate( 'Y-m-d H:i:s', $date['time'] ) . ' UTC (file)' );
+            }
+        }
+        return $problems;
+    }
 
     /** @var array signature() => linkSignature() of the index in use */
     protected $linkSignatures = array();
@@ -580,7 +691,8 @@ class expHelpDocumentIndex
      * The pages: id => entry, in path order. An entry:
      *   id, path (doc/...), suffix (md, txt, ... or ''), format (markdown|text), title, headings (list of
      *   array( level, text, anchor )), summary, audience (list), category, type, order, keywords (list), featured,
-     *   hidden, context (list of module/view), mtime (file), changed (last commit, else mtime), size, root
+     *   hidden, context (list of module/view), mtime (file), changed (the last commit when the file is its text, else
+     *   the file's time: pageDate()), changed_from (git|file), blob (the git object id of the text read), size, root
      *
      * @return array
      */
@@ -1665,12 +1777,28 @@ class expHelpDocumentIndex
                 continue;
             $document = $this->describe( $path, $text, $file );
             $document['id'] = $id;
-            if ( isset( $history['changed'][$path] ) )
-                $document['changed'] = $history['changed'][$path];
+            $document['blob'] = expHelpAllowlist::blobId( $text );
+            $date = self::pageDate( $path, $text, $name, $history );
+            $document['changed'] = $date['time'];
+            $document['changed_from'] = $date['from'];
             $documents[$id] = $document;
         }
-        $recent = array();
+        // the pages changed since the last commit (an edit, or a file patch upgrade beside a checkout that is behind)
+        // are among the latest changes with their file's time, instead of the older commit that last changed them
+        $fileDated = array();
+        if ( $history['changed'] )
+            foreach ( $documents as $document )
+                if ( $document['changed_from'] === 'file' )
+                    $fileDated[$document['path']] = $document['changed'];
+        $changes = array();
         foreach ( $history['recent'] as $change )
+            if ( !isset( $fileDated[$change['path']] ) )
+                $changes[] = $change;
+        foreach ( $fileDated as $path => $time )
+            $changes[] = array( 'path' => $path, 'time' => $time, 'subject' => '' );
+        usort( $changes, function ( $a, $b ) { return $b['time'] <=> $a['time']; } );
+        $recent = array();
+        foreach ( $changes as $change )
         {
             $id = $this->idOf( $change['path'] );
             // a change of the file this index serves (not of the same page in another language)

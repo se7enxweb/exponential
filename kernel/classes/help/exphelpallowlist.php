@@ -714,6 +714,17 @@ class expHelpAllowlist
             if ( !is_array( $paths ) )
                 continue;
             $this->usedSources[$root] = $source;
+            // a file patch upgrade (xne) lands a release's files beside a git checkout whose commits stay behind: the
+            // release's new pages are in its manifest and on disk, not in git, and were left out of the help
+            if ( $source !== 'manifest' && in_array( 'manifest', $this->config['sources'], true ) )
+            {
+                $extra = $this->manifestOnly( $repo['top'], $paths );
+                if ( $extra )
+                {
+                    $paths = array_merge( $paths, $extra );
+                    $this->usedSources[$root] = $source . '+manifest';
+                }
+            }
             $below = array();
             $prefix = $repo['prefix'];
             // '' when the root is the top of its repository (an extension's directory): every path is below it
@@ -724,6 +735,37 @@ class expHelpAllowlist
             return $below;
         }
         return array();
+    }
+
+    /** @var array repository top => the manifest's paths git does not list (manifestOnly()) */
+    protected $manifestOnly = array();
+
+    /**
+     * The paths the release manifest (share/filelist.md5) of a repository lists, git does not, and that are files on
+     * disk: what a file patch upgrade added to a checkout whose git commits it left as they were. Empty for a real
+     * checkout (its manifest is committed with the files it lists) and without a manifest. The paths still pass every
+     * check of entry() and safePath().
+     *
+     * @param string $top the repository's top directory
+     * @param string[] $gitPaths the paths git lists, relative to $top
+     * @return string[] relative to $top
+     */
+    protected function manifestOnly( $top, array $gitPaths )
+    {
+        if ( isset( $this->manifestOnly[$top] ) )
+            return $this->manifestOnly[$top];
+        $key = "manifest\0" . $top;
+        if ( !array_key_exists( $key, $this->listed ) )
+            $this->listed[$key] = self::readManifest( $top . '/' . self::MANIFEST );
+        $extra = array();
+        if ( is_array( $this->listed[$key] ) )
+        {
+            $known = array_flip( $gitPaths );
+            foreach ( $this->listed[$key] as $path )
+                if ( !isset( $known[$path] ) && is_file( $top . '/' . $path ) )
+                    $extra[] = $path;
+        }
+        return $this->manifestOnly[$top] = $extra;
     }
 
     /**
@@ -903,7 +945,8 @@ class expHelpAllowlist
     /**
      * The commit history of the roots, from one "git log" per repository (empty without git):
      *   'changed' => path => Unix time of the last commit that changed it,
-     *   'recent'  => the latest changes, newest first, one per path: list of array( 'path', 'time', 'subject' ).
+     *   'recent'  => the latest changes, newest first, one per path: list of array( 'path', 'time', 'subject' ),
+     *   'blobs'   => path => the file's blob at HEAD (headBlobs()), to tell a file changed since the last commit.
      *
      * @param int $recentLimit how many recent changes to keep
      * @return array
@@ -912,8 +955,9 @@ class expHelpAllowlist
     {
         $changed = array();
         $recent = array();
+        $blobs = array();
         if ( is_array( $this->config['tracked'] ) || !function_exists( 'proc_open' ) )
-            return array( 'changed' => $changed, 'recent' => $recent );
+            return array( 'changed' => $changed, 'recent' => $recent, 'blobs' => $blobs );
         $logs = array();
         foreach ( $this->roots() as $root )
         {
@@ -965,9 +1009,56 @@ class expHelpAllowlist
                 if ( count( $recent ) < $recentLimit )
                     $recent[] = array( 'path' => $path, 'time' => $time, 'subject' => self::cleanSubject( $subject ) );
             }
+            foreach ( self::headBlobs( $repo['top'], $pathspecs ) as $line => $blob )
+                $blobs[$repo['prefix'] === '' ? $line : $repo['prefix'] . '/' . $line] = $blob;
         }
         usort( $recent, function ( $a, $b ) { return $b['time'] <=> $a['time']; } );
-        return array( 'changed' => $changed, 'recent' => $recent );
+        return array( 'changed' => $changed, 'recent' => $recent, 'blobs' => $blobs );
+    }
+
+    /**
+     * The blob (object id) of each file at the commit a work tree's HEAD is at, from one "git ls-tree": path relative
+     * to $top => 40 (or 64) hex characters. A file whose text is not that blob was changed since the last commit:
+     * edited and not committed yet, or written by a file patch upgrade that leaves the git commits behind. Empty when
+     * git cannot be run.
+     *
+     * @param string $top the work tree
+     * @param string[] $pathspecs relative to $top (":(literal)" is dropped: ls-tree takes plain paths)
+     * @return array
+     */
+    public static function headBlobs( $top, array $pathspecs )
+    {
+        if ( !function_exists( 'proc_open' ) )
+            return array();
+        $paths = array_map( function ( $spec ) { return strpos( $spec, ':(literal)' ) === 0 ? substr( $spec, 10 ) : $spec; }, $pathspecs );
+        $command = array_merge( array( 'git', '-c', 'safe.directory=' . $top, '-C', $top, 'ls-tree', '-r', '-z', 'HEAD', '--' ), $paths );
+        $process = @proc_open( $command, array( 1 => array( 'pipe', 'w' ), 2 => array( 'pipe', 'w' ) ), $pipes );
+        if ( !is_resource( $process ) )
+            return array();
+        $output = stream_get_contents( $pipes[1] );
+        fclose( $pipes[1] );
+        fclose( $pipes[2] );
+        if ( proc_close( $process ) !== 0 || !is_string( $output ) )
+            return array();
+        $blobs = array();
+        foreach ( explode( "\0", $output ) as $record )
+            if ( preg_match( '/^[0-7]{6} blob ([0-9a-f]{40}|[0-9a-f]{64})\t(.+)$/s', $record, $m ) )
+                $blobs[$m[2]] = $m[1];
+        return $blobs;
+    }
+
+    /**
+     * The git object id of a file's text ("blob <length>\0<text>"), as "git hash-object" gives it: SHA-1, or SHA-256
+     * when $length is 64.
+     *
+     * @param string $text
+     * @param int $length 40 or 64
+     * @return string
+     */
+    public static function blobId( $text, $length = 40 )
+    {
+        $text = (string)$text;
+        return hash( $length === 64 ? 'sha256' : 'sha1', 'blob ' . strlen( $text ) . "\0" . $text );
     }
 
     /**

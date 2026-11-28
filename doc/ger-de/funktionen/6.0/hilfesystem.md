@@ -67,7 +67,17 @@ oder keine) oder einer Bildendung (`png`, `jpg`, `jpeg`, `gif`, `webp`), sowie d
 von `doc/` (`README.md`, `SECURITY.md` ..., siehe „Projektdateien“). Alles andere ergibt einen 404: andere Dateien
 außerhalb von `doc/`, nicht verfolgte Dateien, Pfade mit `..`, symbolische Links, generiertes HTML
 (`doc/eng-us/doxygen/`), SVG-Dateien und Dateien über `MaxFileSize`. Eine Installation ohne `.git` verwendet das
-Dateimanifest `share/filelist.md5` als Liste der verfolgten Dateien.
+Dateimanifest `share/filelist.md5` als Liste der verfolgten Dateien. Mit `.git` gilt auch eine Datei als verfolgt, die
+das Manifest aufführt, git nicht, und die auf der Platte liegt: Ein Upgrade per Dateipatch legt die neuen Seiten eines
+Release neben einen Checkout, dessen Commits es zurücklässt.
+
+Das Datum „Zuletzt geändert“ einer Seite ist das Datum des letzten Commits, der sie geändert hat, solange die Datei
+den Text dieses Commits hat. Eine Datei, die davon abweicht (eine noch nicht committete Änderung oder der neuere Text
+eines Release aus einem Upgrade per Dateipatch), und eine Datei ohne Geschichte in git zeigen ihre eigene
+Änderungszeit, nie älter als der Commit. Die Liste „Letzte Änderungen“ der Übersicht führt solche Seiten mit ihrer
+Dateizeit zwischen den Commits aus dem git-Log, die neuesten zuerst. `./console exp:help index` warnt vor jeder Seite, deren Datum oder Text im
+Index nicht mehr zu ihrer Datei passt, und `--verify` endet dann mit 1. Die gerenderte Seite und ihr PDF werden je
+Text der Seite zwischengespeichert, eine geänderte Datei wird also immer neu gerendert.
 
 Markdown wird sicher gerendert: Rohes HTML wird maskiert, Links mit `javascript:` und ähnlichen Schemata werden
 verworfen, Links auf andere Seiten werden zu Hilfelinks, externe Links öffnen mit `rel="noopener"`, und Bilder kommen

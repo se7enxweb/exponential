@@ -26,6 +26,8 @@ class Exphelp extends \Exponential\Runnable\Command
                                  "./console exp:help index --rebuild           build it again, whatever is cached\n" .
                                  "./console exp:help index --list              one line per page: id, type, category, audiences, title\n" .
                                  "./console exp:help index --no-images         without fetching the pages' external images\n" .
+                                 "./console exp:help index --verify            exit 1 when a page shows a date or text its file no\n" .
+                                 "                                             longer has (index always warns about them)\n" .
                                  "./console exp:help search \"clear cache\"      search the pages (--audience, --category, --type, --limit)\n" .
                                  "./console exp:help show guides/caches.md     the metadata and headings of one page\n" .
                                  "./console exp:help check                     check the links and images of every page (--below=guides/)\n" .
@@ -49,7 +51,7 @@ class Exphelp extends \Exponential\Runnable\Command
                 'use-extensions' => true
             )
         );
-        $options = $this->startup( '[rebuild][list][no-images][keep-search][json][audience:][category:][type:][limit:][below:][all][strict][out:][base-url:][access-path:][days:][dry-run][language:][fix][paths:][dirnames:]', '', array(
+        $options = $this->startup( '[rebuild][list][no-images][keep-search][verify][json][audience:][category:][type:][limit:][below:][all][strict][out:][base-url:][access-path:][days:][dry-run][language:][fix][paths:][dirnames:]', '', array(
             'fix'      => 'maps: write .paths.json and .dirnames.json as the union of their entries, sorted',
             'paths'    => 'maps --fix: also merge the entries of this JSON file into .paths.json',
             'dirnames' => 'maps --fix: also merge the entries of this JSON file into .dirnames.json',
@@ -58,6 +60,7 @@ class Exphelp extends \Exponential\Runnable\Command
             'list'     => 'index: list every page',
             'no-images' => 'index: do not fetch the external images of the pages (they stay links)',
             'keep-search' => 'index: keep a current search index instead of building it again (the background build a help page starts)',
+            'verify'   => 'index: exit 1 when a page shows a date or text its file no longer has (a stale index)',
             'json'     => 'Print one JSON document instead of the text',
             'audience' => 'search, index --list: only pages for this audience (editor, admin, developer, user)',
             'category' => 'search, index --list: only pages of this category',
@@ -177,6 +180,50 @@ class Exphelp extends \Exponential\Runnable\Command
     }
 
     /**
+     * The pages of an index whose entry (date, title, text) disagrees with their file (expHelpDocumentIndex::staleness()),
+     * at most 200; not looked for by the background build a help page starts (--keep-search), which must stay quick.
+     *
+     * @param \expHelpDocumentIndex $index
+     * @param array $options
+     * @return array|null null when not looked for
+     */
+    protected function stalePages( $index, array $options )
+    {
+        if ( !empty( $options['keep-search'] ) || !method_exists( $index, 'staleness' ) )
+            return null;
+        $problems = $index->staleness();
+        return array( 'count' => count( $problems ), 'pages' => array_slice( $problems, 0, 200 ) );
+    }
+
+    /**
+     * Warns about the pages whose date or text disagrees with their file, per language; the number of them.
+     *
+     * @param array $reports language => array( 'stale' => stalePages() )
+     * @param array $options
+     * @param bool $json no output (the JSON document carries them)
+     * @return int
+     */
+    protected function reportStale( array $reports, array $options, $json )
+    {
+        $total = 0;
+        foreach ( $reports as $language => $row )
+        {
+            if ( !isset( $row['stale'] ) || !is_array( $row['stale'] ) || $row['stale']['count'] === 0 )
+                continue;
+            $total += $row['stale']['count'];
+            if ( $json )
+                continue;
+            $this->cli()->warning( sprintf( 'Stale: %d page(s) of %s show a date or text their file no longer has%s',
+                                            $row['stale']['count'], $language,
+                                            empty( $options['verify'] ) ? ' (./console exp:help index --rebuild builds them again)' : '' ) );
+            foreach ( array_slice( $row['stale']['pages'], 0, 20 ) as $page )
+                $this->cli()->warning( sprintf( '  %-8s %s%s', $page['problem'], $page['path'],
+                                                in_array( $page['problem'], array( 'date', 'recent' ), true ) ? ': shown ' . $page['shown'] . ', file ' . $page['source'] : '' ) );
+        }
+        return $total;
+    }
+
+    /**
      * Makes the index read exphelp.ini as it is on disk: a cached copy of it that is older than one of the files it
      * was built from is removed first (expVelocity::refreshIni()). config.php turns the INI file time check off, so
      * without this a landing that changed exphelp.ini and built the index before the INI caches were cleared stored
@@ -219,13 +266,15 @@ class Exphelp extends \Exponential\Runnable\Command
             $languageReports[$directory] = array( 'pages' => count( $otherDocuments ), 'translated' => $translated,
                                                   'fallback' => count( $otherDocuments ) - $translated,
                                                   'rebuilt' => $otherStats !== null, 'cache' => $other->cacheDir(),
-                                                  'search' => is_array( $otherSearch ) ? $otherSearch : null );
+                                                  'search' => is_array( $otherSearch ) ? $otherSearch : null,
+                                                  'stale' => $this->stalePages( $other, $options ) );
         }
         $index = \expHelpDocumentIndex::forLanguage( $languages->defaultDirectory(), $languages );
         if ( $wanted !== null && $wanted !== $languages->defaultDirectory() )
         {
             $this->fetchImages( $imageUrls, $options );
-            return $this->languageReport( $languageReports, $json );
+            $code = $this->languageReport( $languageReports, $json );
+            return $this->reportStale( $languageReports, $options, $json ) > 0 && !empty( $options['verify'] ) ? 1 : $code;
         }
         $stats = null;
         $start = microtime( true );
@@ -259,7 +308,15 @@ class Exphelp extends \Exponential\Runnable\Command
             'remote_images' => $imageStats,
             'language'   => $index->language(),
             'languages'  => $languageReports,
+            'stale'      => $this->stalePages( $index, $options ),
         );
+        $staleCount = $this->reportStale( array( $index->language() => $report ) + $languageReports, $options, $json );
+        if ( $staleCount > 0 && !empty( $options['verify'] ) )
+        {
+            if ( $json )
+                $this->printJson( $report );
+            return 1;
+        }
         $list = array();
         if ( !empty( $options['list'] ) )
             foreach ( $this->filter( $documents, $options ) as $id => $document )

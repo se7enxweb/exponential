@@ -62,7 +62,17 @@ The help shows only files that are **tracked by git** below the directories of `
 `jpeg`, `gif`, `webp`), and the tracked project files outside `doc/` (`README.md`, `SECURITY.md` ..., see "Project
 files"). Everything else is a 404: other files outside `doc/`, untracked files, paths with `..`, symbolic
 links, generated HTML (`doc/eng-us/doxygen/`), SVG files and files over `MaxFileSize`. An installation without `.git` uses
-the file manifest `share/filelist.md5` as the list of tracked files.
+the file manifest `share/filelist.md5` as the list of tracked files. With `.git`, a file the manifest lists, git does
+not, and that is on disk counts as tracked too: a file patch upgrade adds a release's new pages beside a checkout whose
+commits it leaves behind.
+
+A page's "Last changed" date is the date of the last commit that changed it, as long as the file is the text of that
+commit. A file that differs from it (an edit not committed yet, or a newer release's text from a file patch upgrade),
+and a file git has no history for, shows its own modification time, never older than the commit. The dashboard's
+"Recent changes" merges such pages, with their file times, into the commits of the git log, newest first.
+`./console exp:help index` warns about every page whose date or text in the index no longer matches its file, and
+`--verify` exits 1 for them. The rendered page and its PDF are cached per text of the page, so a changed file is
+always rendered again.
 
 Markdown is rendered safely: raw HTML is escaped, links with `javascript:` and similar schemes are dropped, links to
 other pages become help links, external links open with `rel="noopener"`, and images come only from `doc/` or from

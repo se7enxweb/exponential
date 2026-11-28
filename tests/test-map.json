@@ -3540,6 +3540,15 @@
     ],
     "kernel/setup/ezsetupcommon.php": [
       "tests/tests/kernel/classes/setupsteps/eZSetupStepsTest.php"
+    ],
+    "kernel/private/classes/views/exphelp/viewer.php": [
+      "tests/tests/kernel/classes/help/expHelpPageDateTest.php"
+    ],
+    "kernel/classes/help/exphelppdf.php": [
+      "tests/tests/kernel/classes/help/expHelpPageDateTest.php"
+    ],
+    "kernel/private/classes/commands/exphelp.php": [
+      "tests/tests/kernel/classes/help/expHelpPageDateTest.php"
     ]
   },
   "generated": {
