@@ -3462,6 +3462,7 @@
     "funktionen/6.0/cache-leeren-durch-umbenennen.md": "features/6.0/cache-clear-rename-aside.md",
     "funktionen/6.0/cache-until.md": "features/6.0/cache-until.md",
     "funktionen/6.0/cassandra-scylladb-treiber.md": "features/6.0/cassandra-scylladb-driver.md",
+    "funktionen/6.0/cloud-nosql-import.md": "features/6.0/cloud-nosql-import.md",
     "funktionen/6.0/cluster-befehle.md": "features/6.0/cluster-commands.md",
     "funktionen/6.0/cluster-host-befehle.md": "features/6.0/cluster-host-commands.md",
     "funktionen/6.0/clustering-ueberblick.md": "features/6.0/clustering-overview.md",
