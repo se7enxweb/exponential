@@ -106,7 +106,7 @@ jobs:
           # the statement ran (segmentation fault, measured with 2.9.1); Exasol's database starts minutes after its
           # container says "All stages finished"
           for i in $(seq 1 240); do
-            out=$(php -r 'try { $p = new PDO($argv[1], $argv[2], $argv[3] === "" ? null : $argv[3]); $p->exec($argv[4]); echo "ready\n"; } catch (Exception $e) { echo $e->getMessage(), "\n"; }' "$dsn" "$user" "$pw" "$sql" 2>&1)
+            out=$(php -r 'try { $p = new PDO($argv[1], $argv[2], $argv[3] === "" ? null : $argv[3]); $p->exec($argv[4]); echo "ready\n"; } catch (Exception $e) { echo $e->getMessage(), "\n"; }' "$dsn" "$user" "$pw" "$sql" 2>&1) || true
             if echo "$out" | grep -q '^ready$'; then echo "ready after $i tries"; exit 0; fi
             [ $((i % 24)) = 0 ] && echo "try $i: $out"
             sleep 5
