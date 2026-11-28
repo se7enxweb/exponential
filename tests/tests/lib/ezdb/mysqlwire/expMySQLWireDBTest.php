@@ -159,6 +159,9 @@ class expMySQLWireDBTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'FROM_UNIXTIME(x)', self::driver( 'vitess' )->sqlFromUnixTimestamp( 'x' ) );
         $this->assertSame( "TIMESTAMPDIFF(SECOND, '1970-01-01 00:00:00', d)", self::driver( 'singlestore' )->sqlUnixTimestamp( 'd' ) );
         $this->assertSame( "TIMESTAMPADD(SECOND, n, '1970-01-01 00:00:00')", self::driver( 'singlestore' )->sqlFromUnixTimestamp( 'n' ) );
+        // SUBSTRING with commas, which Dolt's parser takes and SQL's FROM ... FOR not
+        $this->assertSame( ' substring( p, 1 ) ', self::driver( 'dolt' )->subString( 'p', 1 ) );
+        $this->assertSame( ' substring( p, 2, 5 ) ', self::driver( 'dolt' )->subString( 'p', 2, 5 ) );
         // the other helpers are MySQL's
         $this->assertSame( "INSERT INTO `t` (`a`, `b`) VALUES (1, 'x') ON DUPLICATE KEY UPDATE `b` = VALUES(`b`)",
                            self::driver( 'singlestore' )->sqlUpsert( 't', array( 'a' => 1, 'b' => 'x' ), array( 'a' ) ) );

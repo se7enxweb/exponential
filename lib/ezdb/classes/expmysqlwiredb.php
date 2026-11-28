@@ -575,4 +575,14 @@ class expMySQLWireDB extends eZMySQLiDB
         $sql = expMySQLWireProfile::fromUnixTimestamp( $this->Profile, $expression );
         return $sql !== null ? $sql : parent::sqlFromUnixTimestamp( $expression );
     }
+
+    /**
+     * SUBSTRING with commas: Dolt's parser refuses SQL's SUBSTRING(s FROM n FOR m), which eZMySQLiDB writes
+     * (the subtree move renames path_identification_string with it); every database of the MySQL protocol takes
+     * SUBSTRING(s, n, m).
+     */
+    function subString( $string, $from, $len = null )
+    {
+        return $len == null ? " substring( $string, $from ) " : " substring( $string, $from, $len ) ";
+    }
 }
