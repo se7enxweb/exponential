@@ -191,6 +191,9 @@ class expDataTableSchema
      */
     public static function createStatements( $engine, $table, array $definition, $db = null )
     {
+        // the ODBC platforms (Snowflake, BigQuery, Databricks, Teradata, OpenEdge, FileMaker, Exasol, Ingres)
+        if ( expODBCPlatforms::has( $engine ) )
+            return expODBCPlatforms::createTable( $engine, $table, $definition );
         switch ( $engine )
         {
             case 'sqlserver':
@@ -512,6 +515,8 @@ class expDataTableSchema
                 if ( $engine === 'cassandra' || $engine === 'scylladb' )
                     $step['statements'][] = 'ALTER TABLE ' . expCassandraDialect::quoteName( $table ) . ' ADD ' . expCassandraDialect::quoteName( $name ) . ' '
                                           . expCassandraDialect::cqlType( $field );
+                elseif ( expODBCPlatforms::has( $engine ) )
+                    $step['statements'][] = expODBCPlatforms::addColumn( $engine, $table, $name, $field );
                 elseif ( $engine === 'msaccess' )
                     $step['statements'][] = 'ALTER TABLE ' . expMSAccessDialect::quoteName( $table ) . ' ADD COLUMN ' . expMSAccessDialect::quoteName( $name ) . ' '
                                           . expMSAccessDialect::columnType( $field, $db instanceof expODBCDB ? $db->ansi92() : true );

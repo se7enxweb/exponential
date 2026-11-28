@@ -3388,7 +3388,17 @@
     ],
     "lib/ezdb/classes/expodbc*.php": [
       "tests/tests/lib/ezdb/odbc/expMSAccessDialectTest.php",
-      "tests/tests/lib/ezdb/odbc/expODBCDBTest.php"
+      "tests/tests/lib/ezdb/odbc/expODBCDBTest.php",
+      "tests/tests/lib/ezdb/odbc/expODBCPlatformsTest.php"
+    ],
+    "kernel/classes/datatable/expodbcplatformreader.php": [
+      "tests/tests/lib/ezdb/odbc/expODBCPlatformsTest.php"
+    ],
+    "kernel/private/classes/commands/expodbcimport.php": [
+      "tests/tests/lib/ezdb/odbc/expODBCPlatformsTest.php"
+    ],
+    "bin/php/expodbcimport.php": [
+      "tests/tests/lib/ezdb/odbc/expODBCPlatformsTest.php"
     ],
     "lib/ezdb/classes/expduckdb*.php": [
       "tests/tests/lib/ezdb/duckdb/expDuckDBDBTest.php",

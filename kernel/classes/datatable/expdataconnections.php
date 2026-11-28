@@ -109,6 +109,16 @@ class expDataConnections
             'hana' => array( 'label' => 'SAP HANA', 'kind' => 'relational', 'ez' => 'hana', 'pdo' => array(), 'port' => 39041, 'file' => false ),
             // expASEDB: SAP ASE through FreeTDS (pdo_dblib) or ODBC (PDO_ODBC); not tested against a server
             'ase' => array( 'label' => 'SAP ASE (Sybase)', 'kind' => 'relational', 'ez' => 'ase', 'pdo' => array(), 'port' => 5000, 'file' => false ),
+            // the platforms reached through their vendors' ODBC drivers (expODBCDB with the dialect of expODBCPlatforms):
+            // data tables and exp:odbc:import, not site databases
+            'snowflake' => array( 'label' => 'Snowflake (ODBC)', 'kind' => 'relational', 'ez' => '', 'pdo' => array( 'odbc' ), 'port' => 443, 'file' => false, 'class' => 'expODBCDB', 'odbc_dialect' => 'snowflake' ),
+            'bigquery' => array( 'label' => 'Google BigQuery (ODBC)', 'kind' => 'relational', 'ez' => '', 'pdo' => array( 'odbc' ), 'port' => 0, 'file' => false, 'class' => 'expODBCDB', 'odbc_dialect' => 'bigquery' ),
+            'databricks' => array( 'label' => 'Databricks (ODBC)', 'kind' => 'relational', 'ez' => '', 'pdo' => array( 'odbc' ), 'port' => 443, 'file' => false, 'class' => 'expODBCDB', 'odbc_dialect' => 'databricks' ),
+            'teradata' => array( 'label' => 'Teradata Vantage (ODBC)', 'kind' => 'relational', 'ez' => '', 'pdo' => array( 'odbc' ), 'port' => 1025, 'file' => false, 'class' => 'expODBCDB', 'odbc_dialect' => 'teradata' ),
+            'openedge' => array( 'label' => 'Progress OpenEdge (ODBC)', 'kind' => 'relational', 'ez' => '', 'pdo' => array( 'odbc' ), 'port' => 20931, 'file' => false, 'class' => 'expODBCDB', 'odbc_dialect' => 'openedge' ),
+            'filemaker' => array( 'label' => 'Claris FileMaker Server (ODBC)', 'kind' => 'relational', 'ez' => '', 'pdo' => array( 'odbc' ), 'port' => 2399, 'file' => false, 'class' => 'expODBCDB', 'odbc_dialect' => 'filemaker' ),
+            'exasol' => array( 'label' => 'Exasol (ODBC)', 'kind' => 'relational', 'ez' => '', 'pdo' => array( 'odbc' ), 'port' => 8563, 'file' => false, 'class' => 'expODBCDB', 'odbc_dialect' => 'exasol' ),
+            'ingres' => array( 'label' => 'Actian Ingres (ODBC)', 'kind' => 'relational', 'ez' => '', 'pdo' => array( 'odbc' ), 'port' => 0, 'file' => false, 'class' => 'expODBCDB', 'odbc_dialect' => 'ingres' ),
         );
     }
 
@@ -164,7 +174,8 @@ class expDataConnections
                 'pdo_driver' => $pdoDriver,
                 'why' => $why,
                 // not run against a server of its own here: the managed PostgreSQL services
-                'untested' => in_array( $key, array( 'sqlserver', 'neon', 'supabase', 'aurorapostgresql', 'turso', 'ase' ), true ),
+                'untested' => in_array( $key, array( 'sqlserver', 'neon', 'supabase', 'aurorapostgresql', 'turso', 'ase',
+                                                     'snowflake', 'bigquery', 'databricks', 'teradata', 'openedge', 'filemaker', 'exasol', 'ingres' ), true ),
             );
         }
         return $engines;
@@ -601,6 +612,9 @@ class expDataConnections
             foreach ( array( 'dialect' => 'Dialect', 'odbc_driver' => 'Driver', 'odbc_dsn' => 'DataSourceName', 'connection_string' => 'ConnectionString', 'layer' => 'Layer' ) as $option => $setting )
                 if ( isset( $c['options'][$option] ) )
                     $odbc[$setting] = $c['options'][$option];
+            // a platform's engine (snowflake ...) is its dialect
+            if ( !empty( $engine['odbc_dialect'] ) )
+                $odbc['Dialect'] = $engine['odbc_dialect'];
             $parameters[$c['engine'] === 'msaccess' ? 'msaccess' : 'odbc'] = $odbc;
         }
         elseif ( $engine['via'] === 'ez' )

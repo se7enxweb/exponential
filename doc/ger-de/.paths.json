@@ -3591,6 +3591,7 @@
     "funktionen/6.0/mysql-wire-datenbanken.md": "features/6.0/mysql-wire-databases.md",
     "funktionen/6.0/oberster-knoten-des-inhaltsbaums-im-admin.md": "features/6.0/admin-content-tree-top-node.md",
     "funktionen/6.0/odbc-datenbanktreiber.md": "features/6.0/odbc-database-driver.md",
+    "funktionen/6.0/odbc-plattformen.md": "features/6.0/odbc-platforms.md",
     "funktionen/6.0/online-editor-tinymce8.md": "features/6.0/online-editor-tinymce8.md",
     "funktionen/6.0/optionen-der-unterelementtabelle.md": "features/6.0/subitems-table-options.md",
     "funktionen/6.0/oracle-datenbank.md": "features/6.0/oracle-database.md",

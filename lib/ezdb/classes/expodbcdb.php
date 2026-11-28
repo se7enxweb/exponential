@@ -27,7 +27,9 @@
  *
  * [ODBCSettings] (each also as 'odbc' => array( name => value ) in the parameters, which win):
  *
- *   Dialect           sqlserver, postgresql, mysql, sqlite, oracle, msaccess or generic
+ *   Dialect           sqlserver, postgresql, mysql, sqlite, oracle, msaccess or generic; for data table connections
+ *                     and imports also the platforms of expODBCPlatforms: snowflake, bigquery, databricks, teradata,
+ *                     openedge, filemaker, exasol, ingres
  *   Driver            the ODBC driver's name in odbcinst.ini (Linux) or the ODBC administrator (Windows); empty: the
  *                     dialect's usual one (defaultDriver())
  *   DataSourceName    a DSN of odbc.ini instead of Driver and the server settings
@@ -44,7 +46,8 @@
 class expODBCDB extends expPDODB
 {
     /** The dialects this driver writes SQL for */
-    const ODBC_DIALECTS = array( 'sqlserver', 'postgresql', 'mysql', 'sqlite', 'oracle', 'msaccess', 'generic' );
+    const ODBC_DIALECTS = array( 'sqlserver', 'postgresql', 'mysql', 'sqlite', 'oracle', 'msaccess', 'generic',
+                                 'snowflake', 'bigquery', 'databricks', 'teradata', 'openedge', 'filemaker', 'exasol', 'ingres' );
 
     /**
      * The dialects a site can be installed on over ODBC: SQL Server and Db2 on their own drivers with ODBC as the
@@ -286,6 +289,8 @@ class expODBCDB extends expPDODB
             case 'msaccess':
                 return $windows ? 'Microsoft Access Driver (*.mdb, *.accdb)' : 'MDBTools';
         }
+        if ( expODBCPlatforms::has( $dialect ) )
+            return expODBCPlatforms::defaultDriver( $dialect, $windows );
         return '';
     }
 
@@ -316,6 +321,9 @@ class expODBCDB extends expPDODB
         $server = trim( (string)$server );
         $port = (int)$port > 0 ? (int)$port : 0;
         $database = (string)$database;
+        if ( expODBCPlatforms::has( $dialect ) )
+            return implode( ';', array_merge( $parts, expODBCPlatforms::connectionParts( $dialect, $server, $port, $database,
+                                                                                        isset( $settings['ConnectionString'] ) ? (string)$settings['ConnectionString'] : '', $value ) ) );
         switch ( $dialect )
         {
             case 'sqlserver':
@@ -369,6 +377,9 @@ class expODBCDB extends expPDODB
             case 'oracle':
                 return $dialect;
         }
+        // the platforms (snowflake, bigquery ...): their own engine names, which the data table layer asks expODBCPlatforms about
+        if ( expODBCPlatforms::has( $dialect ) )
+            return expODBCPlatforms::normalize( $dialect );
         return 'odbc';
     }
 
@@ -381,7 +392,9 @@ class expODBCDB extends expPDODB
     public static function normalizeDialect( $dialect )
     {
         $dialect = strtolower( trim( (string)$dialect ) );
-        return isset( self::DIALECT_ALIASES[$dialect] ) ? self::DIALECT_ALIASES[$dialect] : $dialect;
+        if ( isset( self::DIALECT_ALIASES[$dialect] ) )
+            return self::DIALECT_ALIASES[$dialect];
+        return isset( expODBCPlatforms::ALIASES[$dialect] ) ? expODBCPlatforms::ALIASES[$dialect] : $dialect;
     }
 
     /**
@@ -478,6 +491,12 @@ class expODBCDB extends expPDODB
     public function sqlHelperDialect()
     {
         return in_array( $this->Dialect, expDBSQLHelpers::DIALECTS, true ) ? $this->Dialect : 'generic';
+    }
+
+    /** @return string the platform of expODBCPlatforms this connection reaches (snowflake ...), '' for the other dialects */
+    public function platform()
+    {
+        return expODBCPlatforms::has( $this->Dialect ) ? $this->Dialect : '';
     }
 
     /** @return string pdo_odbc or odbc */
@@ -648,6 +667,8 @@ class expODBCDB extends expPDODB
     {
         if ( $this->Dialect === 'msaccess' )
             return expMSAccessDialect::top( $sql, $limit === false ? false : $limit + $offset );
+        if ( $this->platform() !== '' )
+            return expODBCPlatforms::limit( $this->Dialect, $sql, $limit, $offset );
         if ( $limit === false && $offset === 0 )
             return $sql;
         return expDBSQLHelpers::limit( $this->sqlHelperDialect(), $sql, $limit, $offset );
@@ -678,8 +699,9 @@ class expODBCDB extends expPDODB
         $rows = $this->run( $page, true );
         if ( $rows === false )
             return false;
-        if ( $this->Dialect === 'msaccess' && ( $offset > 0 || $limit !== false ) )
+        if ( ( $this->Dialect === 'msaccess' || ( $this->platform() !== '' && expODBCPlatforms::dropsOffset( $this->Dialect ) ) ) && ( $offset > 0 || $limit !== false ) )
             $rows = array_slice( $rows, $offset, $limit === false ? null : $limit );
+        $lowerNames = $this->Dialect === 'oracle' || ( $this->platform() !== '' && expODBCPlatforms::profile( $this->Dialect )['fold'] === 'upper' );
 
         $result = array();
         $i = 0;
@@ -694,7 +716,7 @@ class expODBCDB extends expPDODB
                     $parts = explode( '.', $name );
                     $name = array_pop( $parts );
                 }
-                if ( $this->Dialect === 'oracle' )
+                if ( $lowerNames )
                     $name = strtolower( $name );
                 $clean[$name] = is_resource( $value ) ? stream_get_contents( $value ) : $value;
             }
@@ -773,6 +795,14 @@ class expODBCDB extends expPDODB
                     $id = $this->scalar( 'SELECT @@IDENTITY' );
                     break;
                 default:
+                    if ( $this->platform() !== '' )
+                    {
+                        $sql = expODBCPlatforms::profile( $this->Dialect )['last_id'];
+                        if ( $sql === '' )
+                            return false;
+                        $id = $this->scalar( $sql );
+                        break;
+                    }
                     $id = $this->PDO->lastInsertId();
             }
         }
@@ -797,6 +827,8 @@ class expODBCDB extends expPDODB
     {
         if ( $str === null )
             return '';
+        if ( $this->platform() !== '' )
+            return expODBCPlatforms::escape( $this->Dialect, $str );
         $str = str_replace( "\0", '', (string)$str );
         if ( $this->Dialect === 'mysql' )
             return strtr( $str, array( '\\' => '\\\\', "'" => "''", "\n" => '\\n', "\r" => '\\r', "\x1a" => '\\Z' ) );
@@ -823,6 +855,9 @@ class expODBCDB extends expPDODB
             case 'oracle':
                 $sql = "SELECT version FROM product_component_version WHERE product LIKE 'Oracle%'";
                 break;
+            default:
+                if ( $this->platform() !== '' && expODBCPlatforms::profile( $this->Dialect )['version'] !== '' )
+                    $sql = expODBCPlatforms::profile( $this->Dialect )['version'];
         }
         $version = '';
         if ( $this->IsConnected && $sql !== null )
@@ -830,6 +865,18 @@ class expODBCDB extends expPDODB
             try
             {
                 $version = (string)$this->scalar( $sql );
+            }
+            catch ( Throwable $e )
+            {
+                $version = '';
+            }
+        }
+        // the driver's own word when the platform has no statement for it (SQL_DBMS_VER through PDO's server version)
+        if ( $version === '' && $this->IsConnected && $this->platform() !== '' && $this->PDO instanceof PDO )
+        {
+            try
+            {
+                $version = (string)$this->PDO->getAttribute( PDO::ATTR_SERVER_VERSION );
             }
             catch ( Throwable $e )
             {
@@ -904,7 +951,9 @@ class expODBCDB extends expPDODB
         if ( !$this->IsConnected )
             return $tables;
         $names = null;
-        if ( $this->PDO instanceof expODBCNativeConnection && in_array( $this->Dialect, array( 'msaccess', 'generic' ), true ) )
+        if ( $this->platform() !== '' )
+            $names = $this->platformTables();
+        if ( $names === null && $this->PDO instanceof expODBCNativeConnection && in_array( $this->Dialect, array_merge( array( 'msaccess', 'generic' ), expODBCPlatforms::names() ), true ) )
         {
             try
             {
@@ -928,6 +977,11 @@ class expODBCDB extends expPDODB
                     $sql = 'SELECT name FROM sys.tables WHERE is_ms_shipped = 0 ORDER BY name';
                     break;
                 default:
+                    if ( $this->platform() !== '' )
+                    {
+                        eZDebug::writeWarning( 'The tables could not be listed: neither the catalogue nor SQLTables (PHP\'s odbc extension) answered', __CLASS__ );
+                        return $tables;
+                    }
                     return parent::eZTableList( $server );
             }
             $names = array();
@@ -985,7 +1039,7 @@ class expODBCDB extends expPDODB
      */
     function supportsDefaultValuesInsertion()
     {
-        return !in_array( $this->Dialect, array( 'mysql', 'msaccess' ), true );
+        return !in_array( $this->Dialect, array( 'mysql', 'msaccess' ), true ) && $this->platform() === '';
     }
 
     /**
@@ -1025,6 +1079,202 @@ class expODBCDB extends expPDODB
         if ( $this->Dialect === 'msaccess' && $relationType == eZDBInterface::RELATION_TABLE )
             return $this->IsConnected ? $this->query( 'DROP TABLE ' . expMSAccessDialect::quoteName( $relationName ) ) : false;
         return parent::removeRelation( $relationName, $relationType );
+    }
+
+    /**
+     * The tables of a platform: its catalogue's statements in turn, then SQLTables (odbc layer). Names read back lower
+     * case on the platforms that store unquoted names upper case.
+     *
+     * @return string[]|null null when nothing answered
+     */
+    protected function platformTables()
+    {
+        $profile = expODBCPlatforms::profile( $this->Dialect );
+        foreach ( $profile['tables'] as $sql )
+        {
+            $sql = expODBCPlatforms::catalogueStatement( $this->Dialect, $sql, '', (string)$this->DB );
+            if ( $sql === null )
+                continue;
+            try
+            {
+                $statement = $this->PDO->query( $sql );
+                $names = array();
+                foreach ( $statement->fetchAll( PDO::FETCH_ASSOC ) as $row )
+                {
+                    $row = array_change_key_case( $row, CASE_LOWER );
+                    // SHOW TABLES (Spark): database, tableName, isTemporary
+                    $name = isset( $row['name'] ) ? $row['name'] : ( isset( $row['tablename'] ) ? $row['tablename'] : reset( $row ) );
+                    $names[] = $this->catalogueToName( trim( (string)$name ) );
+                }
+                $statement->closeCursor();
+                return $names;
+            }
+            catch ( Throwable $e )
+            {
+                eZDebug::writeNotice( 'Catalogue statement failed: ' . $this->mask( $e->getMessage() ), __CLASS__ );
+            }
+        }
+        if ( $this->PDO instanceof expODBCNativeConnection )
+        {
+            try
+            {
+                $names = array();
+                foreach ( $this->PDO->tables( 'TABLE' ) as $row )
+                    $names[] = $this->catalogueToName( isset( $row['TABLE_NAME'] ) ? (string)$row['TABLE_NAME'] : '' );
+                return $names;
+            }
+            catch ( Throwable $e )
+            {
+            }
+        }
+        return null;
+    }
+
+    /**
+     * A name of the catalogue as the kernel uses it: lower case where the platform stores unquoted names upper case
+     * and the name is all upper case.
+     *
+     * @param string $name
+     * @return string
+     */
+    protected function catalogueToName( $name )
+    {
+        if ( $this->platform() !== '' && expODBCPlatforms::profile( $this->Dialect )['fold'] === 'upper' && preg_match( '/^[A-Z_][A-Z0-9_$]*$/', $name ) )
+            return strtolower( $name );
+        return $name;
+    }
+
+    /**
+     * The columns of a platform's table, from its catalogue, else from SQLColumns (odbc layer): name => array( type,
+     * nullable, default, size, scale ). null when neither answered.
+     *
+     * @param string $table
+     * @return array|null
+     */
+    public function platformColumns( $table )
+    {
+        if ( $this->platform() === '' || !$this->IsConnected )
+            return null;
+        $profile = expODBCPlatforms::profile( $this->Dialect );
+        $sql = expODBCPlatforms::catalogueStatement( $this->Dialect, $profile['columns'], (string)$table, (string)$this->DB );
+        if ( $sql !== null )
+        {
+            try
+            {
+                $statement = $this->PDO->query( $sql );
+                $columns = array();
+                foreach ( $statement->fetchAll( PDO::FETCH_ASSOC ) as $row )
+                {
+                    $row = array_change_key_case( $row, CASE_LOWER );
+                    $nullable = strtoupper( trim( (string)( isset( $row['nullable'] ) ? $row['nullable'] : 'YES' ) ) );
+                    $columns[$this->catalogueToName( trim( (string)$row['name'] ) )] = array(
+                        'type' => strtolower( trim( (string)$row['type'] ) ),
+                        'nullable' => in_array( $nullable, array( 'YES', 'Y', 'TRUE', '1' ), true ),
+                        'default' => isset( $row['def'] ) && $row['def'] !== null ? trim( (string)$row['def'] ) : null,
+                        'size' => 0, 'scale' => 0 );
+                }
+                $statement->closeCursor();
+                if ( $columns )
+                    return $columns;
+            }
+            catch ( Throwable $e )
+            {
+                eZDebug::writeNotice( 'Catalogue statement failed: ' . $this->mask( $e->getMessage() ), __CLASS__ );
+            }
+        }
+        if ( $this->PDO instanceof expODBCNativeConnection )
+        {
+            try
+            {
+                $columns = array();
+                foreach ( $this->PDO->columns( expODBCPlatforms::catalogueName( $this->Dialect, (string)$table ) ) as $row )
+                {
+                    $row = array_change_key_case( $row, CASE_UPPER );
+                    $columns[$this->catalogueToName( (string)$row['COLUMN_NAME'] )] = array(
+                        'type' => strtolower( (string)$row['TYPE_NAME'] ), 'nullable' => (int)$row['NULLABLE'] !== 0,
+                        'default' => isset( $row['COLUMN_DEF'] ) ? $row['COLUMN_DEF'] : null,
+                        'size' => isset( $row['COLUMN_SIZE'] ) ? (int)$row['COLUMN_SIZE'] : 0,
+                        'scale' => isset( $row['DECIMAL_DIGITS'] ) ? (int)$row['DECIMAL_DIGITS'] : 0 );
+                }
+                return $columns ?: null;
+            }
+            catch ( Throwable $e )
+            {
+            }
+        }
+        return null;
+    }
+
+    function sqlQuoteIdentifier( $name )
+    {
+        if ( $this->platform() !== '' )
+            return expODBCPlatforms::quoteName( $this->Dialect, $name );
+        return parent::sqlQuoteIdentifier( $name );
+    }
+
+    function sqlLimit( $sql, $limit, $offset = 0 )
+    {
+        if ( $this->platform() !== '' )
+            return expODBCPlatforms::limit( $this->Dialect, $sql, $limit, $offset );
+        return parent::sqlLimit( $sql, $limit, $offset );
+    }
+
+    function sqlForUpdate( $sql )
+    {
+        // the warehouses lock no rows for a reader: the statement as it is
+        if ( $this->platform() !== '' )
+            return (string)$sql;
+        return parent::sqlForUpdate( $sql );
+    }
+
+    function sqlUpsert( $table, array $row, array $keyColumns, $updateColumns = null )
+    {
+        if ( $this->platform() !== '' )
+            return expODBCPlatforms::upsert( $this->Dialect, array( $this, 'sqlLiteral' ), $table, $row, $keyColumns, $updateColumns );
+        return parent::sqlUpsert( $table, $row, $keyColumns, $updateColumns );
+    }
+
+    function sqlGroupConcat( $expression, $separator = ',', $orderBy = null )
+    {
+        if ( $this->platform() !== '' )
+            return expODBCPlatforms::groupConcat( $this->Dialect, array( $this, 'sqlLiteral' ), $expression, $separator, $orderBy );
+        return parent::sqlGroupConcat( $expression, $separator, $orderBy );
+    }
+
+    function sqlUnixTimestamp( $expression = null )
+    {
+        if ( $this->platform() !== '' )
+            return expODBCPlatforms::unixTimestamp( $this->Dialect, $expression );
+        return parent::sqlUnixTimestamp( $expression );
+    }
+
+    function sqlFromUnixTimestamp( $expression )
+    {
+        if ( $this->platform() !== '' )
+            return expODBCPlatforms::fromUnixTimestamp( $this->Dialect, $expression );
+        return parent::sqlFromUnixTimestamp( $expression );
+    }
+
+    /** The platforms without transactions over ODBC (BigQuery, Databricks, FileMaker) run each statement on its own. */
+    function beginQuery()
+    {
+        if ( $this->platform() !== '' && !expODBCPlatforms::profile( $this->Dialect )['transactions'] )
+            return true;
+        return parent::beginQuery();
+    }
+
+    function commitQuery()
+    {
+        if ( $this->platform() !== '' && !expODBCPlatforms::profile( $this->Dialect )['transactions'] )
+            return true;
+        return parent::commitQuery();
+    }
+
+    function rollbackQuery()
+    {
+        if ( $this->platform() !== '' && !expODBCPlatforms::profile( $this->Dialect )['transactions'] )
+            return true;
+        return parent::rollbackQuery();
     }
 
     function close()
