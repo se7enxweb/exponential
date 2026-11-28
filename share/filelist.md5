@@ -3209,7 +3209,7 @@ a9e0d8890cffe0019cf46dd2158397cf  design/standard/templates/setup/db/pgsql_conne
 305f673d8fe83fa9c18588c69b403b0d  design/standard/templates/setup/init/create_sites.tpl
 ca8a63c304c25e3634e5fa0854d09fdb  design/standard/templates/setup/init/create_sites_help.tpl
 c0219421895a4cf5b88e26960960baac  design/standard/templates/setup/init/database_check.tpl
-2809b9978efd7a4c84e4dcb7ec1b20b9  design/standard/templates/setup/init/database_choice.tpl
+34298579dcd4547f7d4f511618c919e7  design/standard/templates/setup/init/database_choice.tpl
 bf3b0b489ffa582baf9c3a14080df0ca  design/standard/templates/setup/init/database_choice_help.tpl
 9c8def98c116502e31708d8136d85c9b  design/standard/templates/setup/init/database_done.tpl
 2a0e57cff47c6873da967dd2087495af  design/standard/templates/setup/init/database_init.tpl
@@ -3612,7 +3612,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-5b14e1e1631bbbf8b5934f4f97ddd9a2  doc/changelogs/6.0/6.0.15.md
+ae48dd19d409273a8a19230339b919ff  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -8652,7 +8652,7 @@ ff468b8e02ccdb0729605357e6a63157  doc/eng-us/help/database-administrators/the-da
 62012bfcd6f730d0e61f3f6a5a6cedee  doc/eng-us/help/database-administrators/the-dba-schema-format.md
 f85e926222be76f7c7824babb37ab731  doc/eng-us/help/database-administrators/troubleshooting-database-errors.md
 af3f48bcdd35b6e2d502eaabd70ed791  doc/eng-us/help/database-administrators/upgrades-and-sql-update-files.md
-d2339aa15ab493e3451eaccbb4ee39b6  doc/eng-us/help/database-support.md
+7e69b0e22fc1d2fa6001ffa7978567f2  doc/eng-us/help/database-support.md
 9839872697178f8aa366d091c7a02b2c  doc/eng-us/help/default-administrator-password.md
 2ddd3cd22544975c86c9b217d2ddfe49  doc/eng-us/help/demo-mode-faq.md
 dac637795aab4d352c9738272efd804c  doc/eng-us/help/demo-mode.md
@@ -18577,7 +18577,7 @@ c12fde09d2b2903b72ee39a69d679a4a  doc/ger-de/hilfe/datenbankadministratoren/tabe
 5eb104f19225af7f4917a6e2a8c016e0  doc/ger-de/hilfe/datenbankadministratoren/upgrades-und-sql-update-dateien.md
 0b448d4a2328dede7b623ac5bf777188  doc/ger-de/hilfe/datenbankadministratoren/zeichensaetze-und-sortierfolgen.md
 3db1ede61ace04f667926b567c1cfedc  doc/ger-de/hilfe/datenbankadministratoren/zwischen-engines-wechseln.md
-15703cf85f330771f0faacd13d6dc1df  doc/ger-de/hilfe/datenbankunterstuetzung.md
+17893e7ff9be2680b4bbc2c884157251  doc/ger-de/hilfe/datenbankunterstuetzung.md
 fdd16416b208a5e6077cc28a44e0d6e5  doc/ger-de/hilfe/demomodus-faq.md
 1a8d6bbe231add07ca0c71af36155e2d  doc/ger-de/hilfe/demomodus.md
 1aab9903fa9180953148e48e18a3a17f  doc/ger-de/hilfe/designer/README.md
@@ -26918,7 +26918,7 @@ e91596450a72b367d476738ae509d755  kernel/private/rest/classes/interfaces/rest_pr
 ba77bd24b04a1fced56912b74a6e017b  kernel/private/rest/classes/interfaces/result_filter.php
 99d7bf4fb2f94f4b92fc0aa682950a10  kernel/private/rest/classes/interfaces/route_filter.php
 3ab4a2e72f1aa74c77b80daa717f5468  kernel/private/rest/classes/interfaces/view_controller.php
-3002254e54650f3e9f489274688e8972  kernel/private/rest/classes/lazy.php
+57c094fce5ca6e1d3a18611cf818ecd6  kernel/private/rest/classes/lazy.php
 df6a7df469b88ba9f80b99692ce843dd  kernel/private/rest/classes/models/ezprest_authcode.php
 0b7ca40fe0ec2e569ee30b861800e360  kernel/private/rest/classes/models/ezprest_token.php
 7a2e046c408d8ed946631303a01ee15f  kernel/private/rest/classes/models/rest_model.php
@@ -27059,7 +27059,7 @@ fe14b77184ccbafe5fdbd76a0bea9428  kernel/setup/sitedata.php
 72be9314636b1a293c5be6efa675cd04  kernel/setup/staticcachestream.php
 9c50ad2c92af4dc15a1e19aa4bac6f0a  kernel/setup/steps/ezstep_create_sites.php
 df68e5e07841432d9e6e51b23e5ae234  kernel/setup/steps/ezstep_data.php
-a68e192e5fb5d5603eaad6dcb7a7f097  kernel/setup/steps/ezstep_database_choice.php
+a761da62feb77ffa353f311b3b420e80  kernel/setup/steps/ezstep_database_choice.php
 b8dc42a702c3dba1f852d8706fa5ae14  kernel/setup/steps/ezstep_database_init.php
 1eb7cf0835903b23ffeeda25b7e8bf6a  kernel/setup/steps/ezstep_email_settings.php
 d252c1fdbb70b34ee56f05351fb1ad10  kernel/setup/steps/ezstep_final.php
@@ -27769,7 +27769,7 @@ ed3939b3ee8263c326063584d635acc9  settings/requestclassifier.ini
 f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
 fab0b95424f1f85dc539d73f65d8b92c  settings/rest.ini
 0e25e6140fca0aab71d94cdb05352146  settings/secrets.ini
-a33b1e97659098af8545e19d2bb60318  settings/setup.ini
+9aff9e4a6a211c7a75510ee2ddab758d  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
 536ebb4ea06f8573c443632e889207d9  settings/shopaccount.ini
 3b872c9843ceae43e03357df70ee7610  settings/site.ini
@@ -28863,7 +28863,7 @@ c71d3c4cd779d8ad39de3d27ffa92d56  share/translations/fre-FR/translation.ts
 ccf8758ef6ea0b6f639323dd1573c204  share/translations/ger-DE/GUIDE.md
 109960e8e1491b81891da3dcce66c170  share/translations/ger-DE/phrasebook.qph
 f5931abbf601f1654073a3de6f2bbc0d  share/translations/ger-DE/readme.txt
-479e762f908d426e2676d18060b2b1ef  share/translations/ger-DE/translation.ts
+df2fe53883d16202191a3b8d0cf987bc  share/translations/ger-DE/translation.ts
 1663811be417a845709468b796268b8e  share/translations/gla-GB/GUIDE.md
 13bf7bc2d45528a18ca1b82c8116d58b  share/translations/gla-GB/translation.ts
 c9c96be6fea59b4e6e70919f636e2de8  share/translations/gle-IE/GUIDE.md
@@ -29857,7 +29857,7 @@ ecd68a82f775be0ddd4fd2f234e5596d  tests/tests/kernel/classes/eznodeassignment_te
 67cdcb508b4601d72d8e888ef29de594  tests/tests/kernel/classes/ezpKernelWebAppendRequestQueryTest.php
 17247e3e8ad3dd69514d1386abfd85e3  tests/tests/kernel/classes/ezpLoopbackServerTest.php
 d075d73f5c167bc03b7c5f71d0d1f8f4  tests/tests/kernel/classes/ezpMobileDeviceDetectTest.php
-39a108c3157852d5880a8d370b482019  tests/tests/kernel/classes/ezpRestLazyTest.php
+e40fa8bb4f83b6fe4f79a135181ad531  tests/tests/kernel/classes/ezpRestLazyTest.php
 02279a3d4955b36f41b88ff0f80f2d2f  tests/tests/kernel/classes/ezpTemplateOverridesTest.php
 19b8925e92976470106070ae504efc3e  tests/tests/kernel/classes/ezpThrowawayDatabaseGuardTest.php
 a1774faaf0ce1b92958db803c31743b5  tests/tests/kernel/classes/ezpackage_regression.php
@@ -30664,7 +30664,7 @@ ae1e4b042650ca084b5206dabe90c0c6  tests/tests/kernel/private/rest/testfiles/stat
 f58e1ebca5d590b4cfd1a424344b3f3d  tests/tests/kernel/private/restapi/expRestContentPermissionTest.php
 b10a6c4b58ab316d019c4e394229d74e  tests/tests/kernel/private/restapi/expRestCorsTest.php
 0075d24768cf52405cb29a54de33ae00  tests/tests/kernel/private/restapi/ezpRestAnswerCacheTest.php
-204374479c4632e2d5571425fd11a424  tests/tests/kernel/private/restapi/ezpRestDbConfigTest.php
+f9fcf6d4d0bf9a1ad0dd5b6f45974603  tests/tests/kernel/private/restapi/ezpRestDbConfigTest.php
 08e292184e9da1a2e66b5c54dd6b067f  tests/tests/kernel/private/restapi/ezpRestDebugPHPFormatterTest.php
 28fdc08ba7fa4239e5f7f21f8243b111  tests/tests/kernel/private/restapi/ezpRestMvcControllerBehaviourTest.php
 bdcebf5caff3b4c001246a26f61a2516  tests/tests/kernel/private/restapi/ezpRestRequestTest.php
