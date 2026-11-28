@@ -1,0 +1,150 @@
+name: MySQL wire engines
+
+# The databases of the MySQL protocol that run in a container, one leg each, on the MySQL driver with their profile.
+# Percona Server, Percona XtraDB Cluster, Dolt and OceanBase hold a site: their legs run the live tests of the
+# driver (testsuite mysqlwire-live, filtered to the profile), the kernel's database tests and a whole site installed
+# with install.php, its front page and admin login rendered.
+# StarRocks, Apache Doris and Manticore Search hold data tables: their legs run the data table live tests only.
+# TiDB, Vitess and SingleStore run in the mysqlwire job of phpunit.yml.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, 'mysqlwire/**' ]
+    paths:
+      - 'lib/ezdb/classes/expmysqlwire*.php'
+      - 'lib/ezdb/classes/ezmysqlidb.php'
+      - 'lib/ezdbschema/classes/ezmysqlschema.php'
+      - 'tests/tests/lib/ezdb/mysqlwire/**'
+      - '.github/workflows/mysqlwire-engines.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: false
+
+env:
+  COMPOSER_ROOT_VERSION: dev-main
+  CI_COMPOSER_FILE: composer.ci-phpunit.json
+
+jobs:
+  engine:
+    name: ${{ matrix.label }} (PHP 8.5)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { engine: percona, label: 'Percona Server 8.4', port: 3306, user: root, password: Ci-MySQLWire-2026, install: true,
+              run: 'docker run -d --name db -p 3306:3306 -e MYSQL_ROOT_PASSWORD=Ci-MySQLWire-2026 percona/percona-server:8.4' }
+          - { engine: pxc, label: 'Percona XtraDB Cluster 8.4', port: 3306, user: root, password: Ci-MySQLWire-2026, install: true,
+              run: 'docker run -d --name db -p 3306:3306 -e MYSQL_ROOT_PASSWORD=Ci-MySQLWire-2026 -e CLUSTER_NAME=ci -e PXC_ENCRYPT_CLUSTER_TRAFFIC=0 percona/percona-xtradb-cluster:8.4' }
+          - { engine: dolt, label: 'Dolt', port: 3306, user: root, password: Ci-MySQLWire-2026, install: true,
+              run: 'docker run -d --name db -p 3306:3306 -e DOLT_ROOT_PASSWORD=Ci-MySQLWire-2026 -e DOLT_ROOT_HOST=% dolthub/dolt-sql-server:latest' }
+          - { engine: oceanbase, label: 'OceanBase CE (MySQL mode)', port: 2881, user: root, password: '', install: true,
+              run: 'docker run -d --name db -p 2881:2881 -e MODE=mini oceanbase/oceanbase-ce:latest' }
+          - { engine: starrocks, label: 'StarRocks', port: 9030, user: root, password: '', install: false,
+              run: 'docker run -d --name db -p 9030:9030 starrocks/allin1-ubuntu:latest' }
+          - { engine: doris, label: 'Apache Doris', port: 9030, user: root, password: '', install: false,
+              run: 'docker run -d --name db -p 9030:9030 apache/doris:doris-all-in-one-2.1.0' }
+          - { engine: manticore, label: 'Manticore Search', port: 9306, user: root, password: '', install: false,
+              run: 'docker run -d --name db -p 9306:9306 manticoresearch/manticore:latest' }
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Start ${{ matrix.label }}
+        run: ${{ matrix.run }}
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, xsl, curl, zlib, pdo, mysqli, pdo_mysql, pdo_sqlite, sqlite3, pcntl, posix, zip
+          ini-values: memory_limit=1G
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        run: |
+          cp composer.json "${CI_COMPOSER_FILE}"
+          for attempt in 1 2 3; do
+            COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb && break
+            [ "$attempt" = 3 ] && exit 1
+            sleep $((attempt * 15))
+          done
+          php bin/php/ezpgenerateautoloads.php -s -e
+
+      - name: Wait for the server
+        env:
+          MYSQL_PWD: ${{ matrix.password }}
+        run: |
+          for i in $(seq 1 200); do
+            mysql -h127.0.0.1 -P${{ matrix.port }} -u${{ matrix.user }} -e 'SELECT 1' >/dev/null 2>&1 && break
+            sleep 3
+          done
+          mysql -h127.0.0.1 -P${{ matrix.port }} -u${{ matrix.user }} -e 'SELECT VERSION(), @@version_comment' 2>&1 || { docker logs --tail 80 db; exit 1; }
+          if [ "${{ matrix.install }}" = true ]; then
+            mysql -h127.0.0.1 -P${{ matrix.port }} -u${{ matrix.user }} -e 'CREATE DATABASE exponential'
+          fi
+          case "${{ matrix.engine }}" in
+            starrocks|doris)
+              # the backend registers itself after the frontend answers
+              for i in $(seq 1 100); do
+                mysql -h127.0.0.1 -P${{ matrix.port }} -u${{ matrix.user }} -N -e 'SHOW BACKENDS' 2>/dev/null | grep -qi true && break
+                sleep 3
+              done
+              mysql -h127.0.0.1 -P${{ matrix.port }} -u${{ matrix.user }} -e 'SHOW BACKENDS\G' ;;
+          esac
+
+      - name: Run the live tests
+        run: |
+          P=$(echo "${{ matrix.engine }}" | tr a-z A-Z)
+          export EXP_TEST_${P}_HOST=127.0.0.1 EXP_TEST_${P}_PORT=${{ matrix.port }} EXP_TEST_${P}_USER=${{ matrix.user }} \
+                 EXP_TEST_${P}_PASSWORD='${{ matrix.password }}'
+          if [ "${{ matrix.install }}" = true ]; then test=expMySQLWireLiveTest; else test=expMySQLWireDataTableLiveTest; fi
+          php vendor/bin/phpunit --colors=always --fail-on-skipped --testsuite mysqlwire-live --filter "${test}.*@${{ matrix.engine }}"
+
+      # The kernel's database tests (tests/runtests.php) through the driver of the profile, against the engines that
+      # hold a site
+      - name: Run the kernel database tests
+        if: matrix.install
+        run: |
+          auth='${{ matrix.user }}'
+          [ -n '${{ matrix.password }}' ] && auth='${{ matrix.user }}:${{ matrix.password }}'
+          php -d date.timezone=America/Los_Angeles tests/runtests.php --dsn "${{ matrix.engine }}://${auth}@127.0.0.1:${{ matrix.port }}/testdb" --db-per-test
+
+      # The whole site: the kernel schema and data, the package, the siteaccesses, then the front page and the admin
+      # login through PHP's built-in server
+      - name: Install a site on ${{ matrix.label }}
+        if: matrix.install
+        env:
+          EXP_INSTALL_DB_PASSWORD: ${{ matrix.password }}
+        run: |
+          mkdir -p settings/override
+          printf '<?php /* #?ini charset="utf-8"?\n[ManualSettings]\nBuildOnInstall=disabled\n*/ ?>\n' > settings/override/exphelp.ini.append.php
+          php bin/php/install.php --db=${{ matrix.engine }} --db-host=127.0.0.1 --db-port=${{ matrix.port }} --db-user=${{ matrix.user }} \
+            --db-name=exponential --apply --password=Ci-MySQLWire-2026 --no-crontab
+          php -S 127.0.0.1:8080 -t . index.php >var/log/php-server.log 2>&1 &
+          sleep 2
+          code=$(curl -s -o front.html -w '%{http_code}' http://127.0.0.1:8080/)
+          echo "front page: $code"; head -c 600 front.html
+          test "$code" = 200
+          code=$(curl -s -o admin.html -w '%{http_code}' http://127.0.0.1:8080/admin/user/login)
+          echo "admin login: $code"
+          test "$code" = 200
+
+      - name: Logs
+        if: failure()
+        run: |
+          docker logs --tail 80 db || true
+          tail -n 200 var/log/error.log var/log/setup.log var/log/php-server.log 2>/dev/null || true
+
+      - name: Clean up
+        if: always()
+        run: |
+          rm -f "${CI_COMPOSER_FILE}" "${CI_COMPOSER_FILE%.json}.lock"
+          docker rm -f db || true
