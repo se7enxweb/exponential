@@ -171,7 +171,8 @@ class expODBCPlatforms
             'label' => 'Exasol', 'port' => 8563,
             'driver' => array( 'EXAODBC', 'EXASolution Driver' ),
             'keys' => array( 'server' => 'EXAHOST', 'port' => '', 'database' => 'EXASCHEMA', 'hostport' => true ),
-            'defaults' => array( 'ENCODING' => 'UTF-8' ),
+            // no ENCODING: Exasol's ODBC driver 25.2 takes UTF-8 and calls ENCODING=UTF-8 a syntax error of the connection string
+            'defaults' => array(),
             'quote' => '"', 'fold' => 'upper', 'escape' => 'double',
             'paging' => 'limit', 'no_limit' => '9223372036854775807',
             'version' => "SELECT PARAM_VALUE FROM EXA_METADATA WHERE PARAM_NAME = 'databaseProductVersion'",

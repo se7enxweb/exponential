@@ -43,7 +43,7 @@ Jede ist die Engine `odbc` mit fest eingestelltem Dialekt. Die Optionen sind die
 | Teradata Vantage | `Teradata Database ODBC Driver 20.00` | `DBCName` / `TDMSTPortNumber` (1025) / `Database` | `CharacterSet=UTF8;SessionMode=ANSI` | bei Bedarf `MechanismName=` |
 | Progress OpenEdge | `Progress OpenEdge 12.8 Driver` | `HostName` / `PortNumber` / `DatabaseName` | `DefaultSchema=PUB` | der SQL-Broker muss laufen |
 | Claris FileMaker Server | `FileMaker ODBC` | `Server` / `Port` (2399) / `Database` (Datei ohne `.fmp12`) | keine | ODBC/JDBC in der Admin Console einschalten; Konto mit dem Recht `fmxdbc` |
-| Exasol | `EXAODBC` (Linux) / `EXASolution Driver` (Windows) | `EXAHOST=host:port` (8563) / keiner / `EXASCHEMA` | `ENCODING=UTF-8` | TLS: `FINGERPRINT=` |
+| Exasol | `EXAODBC` (Linux) / `EXASolution Driver` (Windows) | `EXAHOST=host:port` (8563) / keiner / `EXASCHEMA` | keine (der Treiber spricht UTF-8; `ENCODING=UTF-8` lehnt Treiber 25.2 als Syntaxfehler ab) | TLS: `FINGERPRINT=` |
 | Actian Ingres | `Ingres` | `Server` (`@host,tcp_ip,II` oder ein vnode) / keiner / `Database` | keine | Installationskennung, wenn nicht `II` |
 
 ## Was die Dialekte schreiben

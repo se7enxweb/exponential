@@ -55,7 +55,7 @@ The options are the same as for the `odbc` engine:
 | Teradata Vantage | `Teradata Database ODBC Driver 20.00` (Teradata Tools and Utilities) | `DBCName` / `TDMSTPortNumber` (1025) / `Database` | `CharacterSet=UTF8;SessionMode=ANSI` | `MechanismName=TD2` or `LDAP` if needed |
 | Progress OpenEdge | `Progress OpenEdge 12.8 Driver` (DataDirect, with OpenEdge or the client networking) | `HostName` / `PortNumber` (the SQL broker's port) / `DatabaseName` | `DefaultSchema=PUB` | nothing; the SQL broker (`-ServerType SQL` or `Both`) must run |
 | Claris FileMaker Server | `FileMaker ODBC` (Claris's xDBC client driver) | `Server` / `Port` (2399) / `Database` (the file, without `.fmp12`) | none | turn on ODBC/JDBC in the Admin Console; the account needs the extended privilege `fmxdbc` |
-| Exasol | `EXAODBC` (Linux) / `EXASolution Driver` (Windows) | `EXAHOST=host:port` (8563) / none / `EXASCHEMA` | `ENCODING=UTF-8` | TLS: `FINGERPRINT=` or `SSLCertificate=SSL_VERIFY_NONE` for a test server |
+| Exasol | `EXAODBC` (Linux) / `EXASolution Driver` (Windows) | `EXAHOST=host:port` (8563) / none / `EXASCHEMA` | none (the driver speaks UTF-8; `ENCODING=UTF-8` is refused by driver 25.2 as a syntax error) | TLS: `FINGERPRINT=` or `SSLCertificate=SSL_VERIFY_NONE` for a test server |
 | Actian Ingres | `Ingres` (Actian client runtime; source `$II_SYSTEM/ingres/.ingIIsh`) | `Server` (`@host,tcp_ip,II` or a vnode) / none (the installation code sets it) / `Database` | none | the installation code if not `II` |
 
 `Database` means a different thing on each platform: a database (Snowflake, Teradata, OpenEdge, Ingres), a dataset
