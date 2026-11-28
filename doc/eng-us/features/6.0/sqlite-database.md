@@ -118,9 +118,18 @@ nested path works on first use.
 
 ## Several servers: LiteFS and Litestream
 
-A SQLite site can run on several servers. Two open source tools from Fly.io do the replication below Exponential; the
-driver needs no change, and the write-ahead log it switches on for every connection (`PRAGMA journal_mode = wal`) is
-what both of them read.
+A SQLite site can run on several servers. Two open source tools from Fly.io do the replication below Exponential, and
+the write-ahead log the driver switches on for every connection (`PRAGMA journal_mode = wal`) is what both of them
+read. Verified on 28 November 2026 with LiteFS 0.5.14 (a primary and a replica, each behind its own Velocity): a login,
+a new folder and its publication sent through the replica were forwarded to the primary, and the result read back on
+the replica.
+
+A LiteFS mount holds database files only. Creating any other file in it fails with an I/O error, and LiteFS then
+refuses to create even the database's own journal until it is mounted again. The driver therefore keeps the lock files
+of its writer queue (`<database>.writer-lock`, `.writer-queue`) in `var/sqlite-locks` when the database is in a LiteFS
+mount (`[DatabaseSettings] SQLiteLockDirectory` chooses another directory). Never copy or create other files in the
+mount; import a database with `litefs import`. On a replica a direct write fails with "disk I/O error"; writes that
+the site may leave out (a last-visit time) are left out there.
 
 | | LiteFS | Litestream |
 |---|---|---|

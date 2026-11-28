@@ -115,8 +115,18 @@ ersten Verwendung funktioniert.
 ## Mehrere Server: LiteFS und Litestream
 
 Eine SQLite-Website kann auf mehreren Servern laufen. Zwei Open-Source-Werkzeuge von Fly.io übernehmen die Replikation
-unterhalb von Exponential; der Treiber braucht keine Änderung, und das Write-Ahead-Log, das er für jede Verbindung
-einschaltet (`PRAGMA journal_mode = wal`), ist das, was beide lesen.
+unterhalb von Exponential, und das Write-Ahead-Log, das der Treiber für jede Verbindung einschaltet
+(`PRAGMA journal_mode = wal`), ist das, was beide lesen. Geprüft am 28. November 2026 mit LiteFS 0.5.14 (ein Primary und
+ein Replikat, jedes hinter einem eigenen Velocity): Eine Anmeldung, ein neuer Ordner und seine Veröffentlichung, über das
+Replikat gesendet, wurden an den Primary weitergeleitet, und das Ergebnis wurde auf dem Replikat wieder gelesen.
+
+Ein LiteFS-Mount enthält nur Datenbankdateien. Jede andere Datei dort anzulegen scheitert mit einem E/A-Fehler, und
+LiteFS legt danach nicht einmal das Journal der Datenbank an, bis neu eingehängt wird. Der Treiber hält die Sperrdateien
+seiner Schreibwarteschlange (`<datenbank>.writer-lock`, `.writer-queue`) deshalb in `var/sqlite-locks`, wenn die
+Datenbank in einem LiteFS-Mount liegt (`[DatabaseSettings] SQLiteLockDirectory` wählt ein anderes Verzeichnis). Kopieren
+oder legen Sie keine anderen Dateien im Mount an; importieren Sie eine Datenbank mit `litefs import`. Auf einem Replikat
+scheitert ein direkter Schreibzugriff mit "disk I/O error"; Schreibzugriffe, die die Site auslassen darf (eine Zeit des
+letzten Besuchs), werden dort ausgelassen.
 
 | | LiteFS | Litestream |
 |---|---|---|
