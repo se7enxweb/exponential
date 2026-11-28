@@ -14,6 +14,7 @@ a65c763ef0340e232cfe8c274f56fca0  .github/FUNDING.yml
 dcd2c18968f0d52e402cd003ab6e2c67  .github/workflows/codeql.yml
 5ff67476f795bc3bbb7511fdeb91d26c  .github/workflows/mongowire.yml
 81a01e8f2324adf60d73d749b8396dba  .github/workflows/mysqlwire-engines.yml
+b96b520db702a4e3c530afa574a2d46c  .github/workflows/odbc-platforms.yml
 ae7e2ed631182f7180278f4953795ccb  .github/workflows/performance.yml
 a49360c2c2a7e2e3255d200daef17d3b  .github/workflows/phpunit.yml
 3a78993c3989bbdf75b2fd1e608397f7  .github/workflows/quality.yml
@@ -31,7 +32,7 @@ da08b7036fa3ea877d5b1208eeb18149  CONTRIBUTING.md
 0ac54ae6428b5fa6560b94faa152100f  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 fec8e184c046898f71a24fa2008c767f  autoload.php
-1532a2cfe17c3fcaa9b3133543e22a87  autoload/ezp_kernel.php
+ffd7a135d00e6c5c1245d974b109705b  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -127,6 +128,7 @@ b59cc9aff4570ce49ccaa7ce2343b137  bin/php/expmigrationreposplit.php
 bf6632499b47df296369b4675c861ec4  bin/php/expmigrationresume.php
 defe0e5216d6d2af312fdb41387cfd31  bin/php/expmigrationrollback.php
 5a310bf8299537b4acd35fe7c11cc9b8  bin/php/expmigrationstatus.php
+af8e4c8c9d14b7b54c507ddd5972d804  bin/php/expodbcimport.php
 7d7bf941aed77b2868015c1832b2e0bb  bin/php/exppatterncatalogue.php
 938701b2e2e923cde9c71d0f094f5366  bin/php/exprepair.php
 5e881f8515217238fbc3777114adddf7  bin/php/expstaticbuild.php
@@ -3597,7 +3599,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-d7819f0d4ae3fdd12f5f800e1e43daad  doc/changelogs/6.0/6.0.15.md
+93a74e6300bdb48062045be35bdc1f18  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -6982,7 +6984,7 @@ f5132156a14ca2bfc828685864f93610  doc/eng-us/features/5.4/configurable_dfs_clust
 c1e6f7140df76368c9e37c8e9cd04636  doc/eng-us/features/5.4/event.txt
 f419d28c3a4373456e07228fe7a92255  doc/eng-us/features/5.90/README.md
 79726a141ab55b1f07b48c692d681dd3  doc/eng-us/features/5.90/event.md
-3a2ffb1fba4b597d91610a04c9fe1589  doc/eng-us/features/6.0/README.md
+ee0566b05b64792c766b61c58da4d9b4  doc/eng-us/features/6.0/README.md
 f55de11d14ed02bbc6737bf957afba48  doc/eng-us/features/6.0/about-and-package-pages.md
 36a71395fa49ed9a5d57c795b275c841  doc/eng-us/features/6.0/access-and-cache-filters.md
 c8c82226e2ad84aaddb04a5964a53c40  doc/eng-us/features/6.0/access-array-prefetch.md
@@ -7123,7 +7125,8 @@ ee9843c684eec035fb280f607a0fb7c2  doc/eng-us/features/6.0/mongodb-wire-databases
 89aef2cbcbbeb2e4a7246cd080448bae  doc/eng-us/features/6.0/multisite-cross-site-links.md
 7d940d95c79551dc86c7d22d57b3ae71  doc/eng-us/features/6.0/mysql-wire-databases.md
 1e5257640f8fa49f18f0eebd491884c2  doc/eng-us/features/6.0/notifications.md
-e025cc18b1b355794fc3d70d9e517726  doc/eng-us/features/6.0/odbc-database-driver.md
+83337d557da1701d85e7a7ebc718104a  doc/eng-us/features/6.0/odbc-database-driver.md
+1744cc98a31977850906e9122cc3bdc2  doc/eng-us/features/6.0/odbc-platforms.md
 328d31cb3c5429d428bb28e53e460208  doc/eng-us/features/6.0/online-editor-tinymce8.md
 5aa7ab7d446c5bb205cf09748a904a08  doc/eng-us/features/6.0/oracle-database.md
 3c4fe94e91ca4bfc49f165feb3b805f7  doc/eng-us/features/6.0/oracle-dfs-cluster.md
@@ -13700,7 +13703,7 @@ b77698c6eee8d107b3fef578dca0ea27  doc/ger-de/.examples/descriptions/39-url-map-i
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-32a3d8f257d857cce858c430159da671  doc/ger-de/.paths.json
+227905fe3276f734b368a32c645e8332  doc/ger-de/.paths.json
 58fbb842a08662c14cc5994f33594857  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 25d910b62226fc69ff96814718b5979d  doc/ger-de/DISTRIBUTIONS.md
@@ -17134,7 +17137,7 @@ acc487d9c36faff1bcb4a95e881e5d84  doc/ger-de/funktionen/5.3/shop_product_datatyp
 81a06529aa5a114c917bea48b5ff371a  doc/ger-de/funktionen/5.4/konfigurierbares-dfs-cluster-backend.md
 9b3af7c6cb2607f23f4c8b1838cc9833  doc/ger-de/funktionen/5.90/README.md
 7ca840569dd5972d84638922dc92a457  doc/ger-de/funktionen/5.90/ereignis.md
-051fb140a40b5d4a1a4f3b09889c1efb  doc/ger-de/funktionen/6.0/README.md
+cece25392d3ec11eae38b711013494d6  doc/ger-de/funktionen/6.0/README.md
 2d9cc7c3abc590659a8e6237312d408e  doc/ger-de/funktionen/6.0/admin-links-der-registrierung.md
 c42f6063193b16db2d02b1241393196b  doc/ger-de/funktionen/6.0/admin-links-folgen-den-berechtigungen.md
 bb1cb6cf268ab524e4a3ea1fd0eef9f6  doc/ger-de/funktionen/6.0/admin3-responsives-admin.md
@@ -17280,7 +17283,8 @@ d1cb9e09539b80e7d1e6d3de24056ddd  doc/ger-de/funktionen/6.0/mongodb-wire-datenba
 d9b6fd20cd30660408fa3ad3b1472e78  doc/ger-de/funktionen/6.0/ms-access-unterstuetzung.md
 1f38435807703b8fdd4efba8510243a4  doc/ger-de/funktionen/6.0/mysql-wire-datenbanken.md
 a0bd58357b09d6587778742acec9e033  doc/ger-de/funktionen/6.0/oberster-knoten-des-inhaltsbaums-im-admin.md
-4306223b2b2eaa27c6fa4023d25f1ce3  doc/ger-de/funktionen/6.0/odbc-datenbanktreiber.md
+ccdc24e3614426bd812d0af1348ac9da  doc/ger-de/funktionen/6.0/odbc-datenbanktreiber.md
+c9de9472691ead07dfcde5d3971b784a  doc/ger-de/funktionen/6.0/odbc-plattformen.md
 99269121eb54ff615dc17139eec01ac3  doc/ger-de/funktionen/6.0/online-editor-tinymce8.md
 53e924c6d8365234e1bcd4525bf25bb2  doc/ger-de/funktionen/6.0/optionen-der-unterelementtabelle.md
 08e30a99845ddda822393d6bb941a0a5  doc/ger-de/funktionen/6.0/oracle-datenbank.md
@@ -24861,16 +24865,17 @@ a4eaa659eda324dae71e98320dd1b9d2  kernel/classes/contentjob/expcontentjobtransfe
 360ff8975b148bb0361cb0b98d62b7c2  kernel/classes/contentjob/expcontentjobworker.php
 474ea1a861aee819acdab722cee2f5e0  kernel/classes/contentwriter/expcontentwriter.php
 53190e2e0d73d0c7b0aa4a2eecd4ada8  kernel/classes/datatable/expdataconnection.php
-1636db6c51112efa5c5688666f23e4a3  kernel/classes/datatable/expdataconnections.php
+2767c5a3eb445bd7db954997cfa53562  kernel/classes/datatable/expdataconnections.php
 be47f2cb1927b29ea041fa88af37f361  kernel/classes/datatable/expdatatablecatalogue.php
-7b4752d982d6e18035e9d6b2732b2749  kernel/classes/datatable/expdatatabledescriber.php
+99addca5c1b5f7e307a4011012c6f5c4  kernel/classes/datatable/expdatatabledescriber.php
 8f34c0dd424871274d7553e6345b0f3e  kernel/classes/datatable/expdatatablefieldsource.php
 cb612f8996b5c06f76a46f5c2c637eb2  kernel/classes/datatable/expdatatablefieldsources.php
 04edd6ae39fdcec23ea22da16dd1b3fc  kernel/classes/datatable/expdatatablefunctioncollection.php
 1f45e671c855697eeafe2b251e3182f2  kernel/classes/datatable/expdatatablerelation.php
-01b8d4fa101fc8edb826247afc26c7c4  kernel/classes/datatable/expdatatableschema.php
+4632a23e10659643ddce5b4e9918e464  kernel/classes/datatable/expdatatableschema.php
 91b9df4ebff53c60639bd53d03b05cdc  kernel/classes/datatable/expdatatablewriter.php
 3e99663787a62208ec97c178759c891b  kernel/classes/datatable/expkerneltableschema.php
+fbd5d0ee8be70171dc290ba3fd5e9307  kernel/classes/datatable/expodbcplatformreader.php
 7cfd05ade5443f91c9060c2ec2abb3af  kernel/classes/datatable/sync/expdatasync.php
 9cfbf9d290ceee62c9bddb997b1b0cff  kernel/classes/datatable/sync/expdatasyncdefinition.php
 3aa20a9d2e3cb7dcd2f7d62d9bae030b  kernel/classes/datatable/sync/expdatasynclistener.php
@@ -26177,6 +26182,7 @@ f5c92e9dc61fe97e5f302939604dd8a1  kernel/private/classes/commands/expmigrationre
 48df57cde78e14c4101aab85b44cd541  kernel/private/classes/commands/expmigrationresume.php
 ffee252d09cba5ea9cd4072c553b500e  kernel/private/classes/commands/expmigrationrollback.php
 3229cc7a5ffaaaaf950f31ac0040adef  kernel/private/classes/commands/expmigrationstatus.php
+ea9b8ffc7628a7c4d5e2fb369a6f95db  kernel/private/classes/commands/expodbcimport.php
 2d76aa2c34f5c7955be2e39d44f9ec2f  kernel/private/classes/commands/expstaticbase.php
 499915726405217e8fb18f7b16a7b8b7  kernel/private/classes/commands/expstaticbuild.php
 de1fd0c654635e64b7be36077f06f3ee  kernel/private/classes/commands/expstaticdiff.php
@@ -27209,8 +27215,9 @@ e5eaa5e86c41bd1d62765ef7b3b980f2  lib/ezdb/classes/expmysqlwiredb.php
 112263cdf1e605fcb2d6ab49c899e61e  lib/ezdb/classes/expmysqlwireprofile.php
 9768ec44ef2c9752582bd80e282c8202  lib/ezdb/classes/expneondb.php
 8d61332da5e55e84654128a05c10cee5  lib/ezdb/classes/expoceanbasedb.php
-f1011bd75e2fbf59e842916304345942  lib/ezdb/classes/expodbcdb.php
+70239f3dc6be81d7cb7ca9f658327e9a  lib/ezdb/classes/expodbcdb.php
 bdab2f7297bb8bad2aeb09516eb5eed3  lib/ezdb/classes/expodbcnativeconnection.php
+09a522806cc349fb1d0905afa0f37806  lib/ezdb/classes/expodbcplatforms.php
 2aae707eee7e3e7a7d991052fec0c5bb  lib/ezdb/classes/exppdodb.php
 2592aad9b6de7e06eb6ff83b9b4fec10  lib/ezdb/classes/expperconadb.php
 a364a9b0d499956b9abbc4fce52a94ae  lib/ezdb/classes/expperconaxtradbclusterdb.php
@@ -27657,7 +27664,7 @@ de45042ac0530e8a52e3a2ac0e519d8a  settings/collaboration.ini
 ee38fe027250131e8952f8dacf0f18c9  settings/countrygroups.ini
 35ccc7907d59d54e6a6dfa8f48560bb1  settings/cronjob.ini
 bd5b3823ca4e81603f9fc446e6ab4e66  settings/dashboard.ini
-e8ed385f56487f921acd3105a18dc70d  settings/datatable.ini
+e58b8693188fa7c40f37f83b9c143857  settings/datatable.ini
 d5020c505e699f2d0f7606e505c9a8d2  settings/datatype.ini
 ea68c5ba8eb753c5292a1c4dd3a5b2bc  settings/datetime.ini
 7cd815da1ce08e8d628bab2ed7b70f44  settings/dbschema.ini
@@ -29069,7 +29076,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-5cea6d4eea2e32bdfbab3ea8a49126c2  tests/test-map.json
+3e469021e194092c272701ec7b343a5e  tests/test-map.json
 9917402d25f8419adb652d9a634bac4a  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -29524,7 +29531,7 @@ be60639f26f353c955a39d9763a1c2ff  tests/tests/kernel/classes/contentmodel/eZSeri
 0c3e5eb5563703f81e0f593edf4319df  tests/tests/kernel/classes/contentmodel/eZUserAndRoleLiveTest.php
 403b91bcf2e3751015ed0f2487465ddc  tests/tests/kernel/classes/contentmodel/expContentModelLiveTestCase.php
 c3d2d62204d86bfb196b30b0e041268d  tests/tests/kernel/classes/contentwriter/expContentWriterTest.php
-2a5031e4d339d2c4643648059709051b  tests/tests/kernel/classes/datatable/expDataConnectionsTest.php
+a3c403ee73d626696b5a33d8ae6912f9  tests/tests/kernel/classes/datatable/expDataConnectionsTest.php
 56b4423a241440a1c49ed53ed9a70a9d  tests/tests/kernel/classes/datatable/expDataSyncTest.php
 18bf88b86ab4a799dec24ffb65c350da  tests/tests/kernel/classes/datatable/expDataTableCatalogueTest.php
 0f551db5c1351eebecd1eaa5bf4f9e44  tests/tests/kernel/classes/datatable/expDataTableDescriberTest.php
@@ -30865,11 +30872,13 @@ e88a8be5f0a7515c331a4377a1bc95e2  tests/tests/lib/ezdb/mongodb/sevenxMongoDBInte
 920676f3ac69ecd0c1a0d506d15a23cb  tests/tests/lib/ezdb/mysqlwire/live/expMySQLWireLiveTest.php
 e89ea00071ff5d039ebb4c2e3749e9c4  tests/tests/lib/ezdb/odbc/expMSAccessDialectTest.php
 b041f9fe84ecec482a5ec6f4163290c3  tests/tests/lib/ezdb/odbc/expODBCDBTest.php
+4f283e04f5ab1224d9fe95f832fc1ae5  tests/tests/lib/ezdb/odbc/expODBCPlatformsTest.php
 85d0b3fef616ceec3039a3331375c48a  tests/tests/lib/ezdb/odbc/expODBCSiteInstallTest.php
-83a4b8b614bc59df722168d8aea2c183  tests/tests/lib/ezdb/odbc/expODBCTestKit.php
+1fd2e99263680dddff73b42ff5637500  tests/tests/lib/ezdb/odbc/expODBCTestKit.php
 21bdfc7553afb0c4a1c68562e80a10c3  tests/tests/lib/ezdb/odbc/live/expMSAccessKernelSchemaTest.php
 5e12ac39b96d56e497178efa4ff578ac  tests/tests/lib/ezdb/odbc/live/expMSAccessLiveTest.php
 f4abb0436986621e32c7f7864fbd6e27  tests/tests/lib/ezdb/odbc/live/expODBCLiveTest.php
+c2413a954c6dab4d81c0a244f4569469  tests/tests/lib/ezdb/odbc/live/expODBCPlatformsLiveTest.php
 1b6c9a48dbfddcb1b41b3d383f8e0476  tests/tests/lib/ezdb/pgwire/expPostgreSQLWireDBTest.php
 cebeab077ab4df1497afcd841fd5edeb  tests/tests/lib/ezdb/pgwire/expPostgreSQLWireProfileTest.php
 c7f468fda7fdd279504681e9ad785a33  tests/tests/lib/ezdb/pgwire/expPostgreSQLWireSchemaTest.php
