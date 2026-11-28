@@ -56,8 +56,13 @@ class ezpRestDbConfig implements ezcBaseConfigurationInitializer
 
         if ( !isset( $dbMapping[$dbType] ) )
         {
-            // @TODO: Add a proper exception type here.
-            throw new Exception( "Unknown / unmapped DB type '$dbType'" );
+            $wireType = self::wireProtocolType( $dbType );
+            if ( $wireType === null )
+            {
+                // @TODO: Add a proper exception type here.
+                throw new Exception( "Unknown / unmapped DB type '$dbType'" );
+            }
+            $dbMapping[$dbType] = $wireType;
         }
 
         $dbType = $dbMapping[$dbType];
@@ -70,6 +75,12 @@ class ezpRestDbConfig implements ezcBaseConfigurationInitializer
             // The charset the site's own connections speak; without the option
             // the connection takes the server's default instead.
             $dsn .= '?charset=' . rawurlencode( self::mysqlCharset() );
+        }
+        else if ( $dbType === 'oracle' )
+        {
+            // As the site's oci8 connection (ezoracle): without it PDO_OCI
+            // takes the client's NLS_LANG, often a single-byte charset.
+            $dsn .= '?charset=' . rawurlencode( self::oracleCharset() );
         }
 
         return $dsn;
@@ -84,10 +95,64 @@ class ezpRestDbConfig implements ezcBaseConfigurationInitializer
      */
     public static function mysqlCharset()
     {
+        return eZMySQLCharset::mapTo( eZCharsetInfo::realCharsetCode( self::siteCharset() ) );
+    }
+
+    /**
+     * The site's charset for the database connections, as eZDB::instance() chooses it: site.ini [DatabaseSettings]
+     * Charset, else the internal charset.
+     *
+     * @return string
+     */
+    protected static function siteCharset()
+    {
         $charset = (string)eZINI::instance()->variable( 'DatabaseSettings', 'Charset' );
-        if ( trim( $charset ) === '' )
-            $charset = eZTextCodec::internalCharset();
-        return eZMySQLCharset::mapTo( eZCharsetInfo::realCharsetCode( $charset ) );
+        return trim( $charset ) === '' ? eZTextCodec::internalCharset() : $charset;
+    }
+
+    /**
+     * The Oracle name of the charset the site's own connection uses: the mapping of the ezoracle driver when it is
+     * installed, AL32UTF8 for UTF-8 and wherever there is no mapping, as that driver falls back.
+     *
+     * @return string
+     */
+    public static function oracleCharset()
+    {
+        $charset = strtolower( eZCharsetInfo::realCharsetCode( self::siteCharset() ) );
+        if ( class_exists( 'eZOracleDB' ) )
+        {
+            $defaults = ( new ReflectionClass( 'eZOracleDB' ) )->getDefaultProperties();
+            if ( isset( $defaults['CharsetsMap'] ) && is_array( $defaults['CharsetsMap'] ) )
+            {
+                foreach ( $defaults['CharsetsMap'] as $ezCharset => $oraCharset )
+                {
+                    if ( strtolower( $ezCharset ) === $charset )
+                        return $oraCharset;
+                }
+            }
+        }
+        return 'AL32UTF8';
+    }
+
+    /**
+     * 'mysql' or 'pgsql' for an implementation whose driver speaks the MySQL or the PostgreSQL wire protocol (TiDB,
+     * Vitess, Aurora, CockroachDB, YugabyteDB, Neon ...: classes derived from eZMySQLiDB or eZPostgreSQLDB, named
+     * through site.ini [DatabaseSettings] ImplementationAlias), null for any other.
+     *
+     * @param string $implementation
+     * @return string|null
+     */
+    public static function wireProtocolType( $implementation )
+    {
+        $aliases = eZINI::instance()->variable( 'DatabaseSettings', 'ImplementationAlias' );
+        $class = ( is_array( $aliases ) && isset( $aliases[$implementation] ) ) ? $aliases[$implementation] : $implementation;
+        if ( !is_string( $class ) || $class === '' || !class_exists( $class ) )
+            return null;
+        if ( is_a( $class, 'eZMySQLiDB', true ) )
+            return 'mysql';
+        if ( is_a( $class, 'eZPostgreSQLDB', true ) )
+            return 'pgsql';
+        return null;
     }
 
     /**

@@ -65,18 +65,27 @@ class ezpRestDbConfigTest extends PHPUnit\Framework\TestCase
     public static function implementationProvider()
     {
         return array(
-            array( 'ezmysqli', 'mysql', true ), array( 'mysqli', 'mysql', true ),
-            array( 'ezmysql', 'mysql', true ), array( 'mysql', 'mysql', true ),
-            array( 'ezpostgresql', 'pgsql', false ), array( 'postgresql', 'pgsql', false ), array( 'pgsql', 'pgsql', false ),
-            array( 'ezoracle', 'oracle', false ), array( 'oracle', 'oracle', false ),
+            array( 'ezmysqli', 'mysql', 'mysql' ), array( 'mysqli', 'mysql', 'mysql' ),
+            array( 'ezmysql', 'mysql', 'mysql' ), array( 'mysql', 'mysql', 'mysql' ),
+            array( 'ezpostgresql', 'pgsql', '' ), array( 'postgresql', 'pgsql', '' ), array( 'pgsql', 'pgsql', '' ),
+            array( 'ezoracle', 'oracle', 'oracle' ), array( 'oracle', 'oracle', 'oracle' ),
+            // drivers of the MySQL and the PostgreSQL wire protocol, through site.ini ImplementationAlias
+            array( 'tidb', 'mysql', 'mysql' ), array( 'vitess', 'mysql', 'mysql' ), array( 'aurora', 'mysql', 'mysql' ),
+            array( 'singlestore', 'mysql', 'mysql' ), array( 'xpand', 'mysql', 'mysql' ),
+            array( 'cockroachdb', 'pgsql', '' ), array( 'yugabytedb', 'pgsql', '' ), array( 'neon', 'pgsql', '' ),
+            array( 'supabase', 'pgsql', '' ), array( 'aurorapostgresql', 'pgsql', '' ), array( 'citus', 'pgsql', '' ),
         );
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('implementationProvider')]
-    public function testImplementationGivesTheDsnType( $implementation, $type, $withCharset )
+    public function testImplementationGivesTheDsnType( $implementation, $type, $charsetOf )
     {
         $this->database( $implementation, 'db.k1.example.invalid', '', 'k1user', 'k1pass', 'k1db' );
-        $options = $withCharset ? '?charset=' . ezpRestDbConfig::mysqlCharset() : '';
+        $options = '';
+        if ( $charsetOf === 'mysql' )
+            $options = '?charset=' . ezpRestDbConfig::mysqlCharset();
+        else if ( $charsetOf === 'oracle' )
+            $options = '?charset=' . ezpRestDbConfig::oracleCharset();
         $this->assertSame( "$type://k1user:k1pass@db.k1.example.invalid/k1db$options", ezpRestDbConfigTestDouble::dsn() );
     }
 
@@ -107,6 +116,31 @@ class ezpRestDbConfigTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'db.k1.example.invalid', $parsed['hostspec'] );
         $this->assertSame( '3307', (string)$parsed['port'] );
         $this->assertSame( 'd', $parsed['database'] );
+    }
+
+    public static function notWireProvider()
+    {
+        // drivers of their own protocol, which the Database component cannot open
+        return array( array( 'mongodb' ), array( 'sqlserver' ), array( 'firebird' ), array( 'clickhouse' ), array( 'duckdb' ) );
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('notWireProvider')]
+    public function testOtherDriversAreRefused( $implementation )
+    {
+        $this->assertNull( ezpRestDbConfig::wireProtocolType( $implementation ) );
+        $this->database( $implementation, 'h', '', 'u', 'p', 'd' );
+        $this->expectException( Exception::class );
+        $this->expectExceptionMessage( "Unknown / unmapped DB type '$implementation'" );
+        ezpRestDbConfigTestDouble::dsn();
+    }
+
+    public function testOracleDsnCarriesTheOracleCharset()
+    {
+        $this->database( 'ezoracle', 'db.k1.example.invalid', '1521', 'k1user', 'k1pass', 'k1db' );
+        $this->assertSame( 'AL32UTF8', ezpRestDbConfig::oracleCharset() );
+        $parsed = ezcDbFactory::parseDSN( ezpRestDbConfigTestDouble::dsn() );
+        $this->assertSame( 'AL32UTF8', $parsed['charset'] );
+        $this->assertSame( 'k1db', $parsed['database'] );
     }
 
     public function testUnknownImplementationIsRefused()
