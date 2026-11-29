@@ -79,7 +79,7 @@ class Unpublish extends \Exponential\Runnable\CronjobPart
                         $message = "Unpublish: object " . $article->attribute( 'id' ) . " at node " .
                             $articleNode->attribute( 'node_id' ) . " was not removed: " . $e->getMessage();
                         \eZDebug::writeError( $message, __METHOD__ );
-                        $cli->error( $message );
+                        ( isset( $scope['cli'] ) ? $scope['cli'] : \eZCLI::instance() )->error( $message );
                     }
                 }
             }
