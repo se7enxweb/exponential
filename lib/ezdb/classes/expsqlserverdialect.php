@@ -1572,7 +1572,7 @@ class expSQLServerDialect
             $value = expSQLServerLexer::literalValue( $pattern );
             if ( strlen( $char ) !== 1 || strpos( $value, '[' ) === false )
                 continue;
-            $tokens[$significant[$k]]['text'] = self::stringLiteral( expDBSQLHelpers::likePatternEscapingBrackets( $value, $char ) );
+            $tokens[$significant[$k]]['text'] = static::stringLiteral( expDBSQLHelpers::likePatternEscapingBrackets( $value, $char ) );
         }
         return expSQLServerLexer::join( $tokens );
     }

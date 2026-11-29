@@ -48,6 +48,9 @@ class expDBLikeEscapeTest extends PHPUnit\Framework\TestCase
     {
         $this->assertSame( "SELECT id FROM t WHERE name LIKE N'a![b!%%' ESCAPE '!'",
                            expSQLServerDialect::likeEscapeBrackets( "SELECT id FROM t WHERE name LIKE 'a[b!%%' ESCAPE '!'" ) );
+        // ASE: the same, with its own literal form
+        $this->assertSame( "SELECT id FROM t WHERE name LIKE 'a![b%' ESCAPE '!'",
+                           expASEDialect::likeEscapeBrackets( "SELECT id FROM t WHERE name LIKE 'a[b%' ESCAPE '!'" ) );
         // without ESCAPE, or without a bracket, nothing changes
         $sql = "SELECT id FROM t WHERE name LIKE 'a[b%'";
         $this->assertSame( $sql, expSQLServerDialect::likeEscapeBrackets( $sql ) );
