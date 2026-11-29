@@ -625,7 +625,8 @@ class expMSAccessDialect
             $pattern = $tokens[$significant[$k]];
             $word = $tokens[$significant[$k + 1]];
             $escape = $tokens[$significant[$k + 2]];
-            if ( $pattern['type'] !== self::STRING || $pattern['text'][0] !== "'" || $escape['type'] !== self::STRING
+            // a token blanked by an earlier match has no text left
+            if ( $pattern['type'] !== self::STRING || substr( $pattern['text'], 0, 1 ) !== "'" || $escape['type'] !== self::STRING
                  || $word['type'] !== self::WORD || strtoupper( $word['text'] ) !== 'ESCAPE' )
                 continue;
             $char = str_replace( "''", "'", substr( $escape['text'], 1, -1 ) );
