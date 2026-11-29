@@ -1,6 +1,6 @@
 # Content removal: permission and count checks
 
-Read this page if you upgrade an installation to 6.0.16, if you give roles a limited `content/remove` policy, if you
+Read this page if you upgrade an installation to 6.0.15, if you give roles a limited `content/remove` policy, if you
 override `design:node/removeobject.tpl`, or if you call `eZContentObjectTreeNode::removeSubtrees()` from your own code.
 
 ## What changed
