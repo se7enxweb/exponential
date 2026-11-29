@@ -194,6 +194,7 @@ class eZTemplateExecuteOperator
                 ++$paramCount;
 
                 $parameterName = $parameterDefinition['name'];
+                $constantKey = $parameterName;
 
                 if ( $parameterTranslation )
                 {
@@ -208,7 +209,18 @@ class eZTemplateExecuteOperator
                     $defaultValue = eZPHPCreator::variableText( $parameterDefinition['default'], 0, 0, false );
 
                 $parametersSelection = '%1%[\'' . $parameterName . '\']';
-                $parametersCode .= '( isset( ' . $parametersSelection . ' ) ? ' . $parametersSelection . " : $defaultValue )";
+                if ( $constParameters && isset( $constParameters[$constantKey] ) && $constParameters[$constantKey] !== array() )
+                {
+                    // As eZFunctionHandler::executeAlias(): a key present in the hash decides (null gives the
+                    // default), a missing key takes the constant, which is looked up by the untranslated name.
+                    $constantValue = eZPHPCreator::variableText( $constParameters[$constantKey], 0, 0, false );
+                    $constantSelection = '%1%[\'' . $constantKey . '\']';
+                    $parametersCode .= '( ( is_array( %1% ) && array_key_exists( \'' . $constantKey . '\', %1% ) ) ? ( isset( ' . $constantSelection . ' ) ? ' . $constantSelection . " : $defaultValue ) : $constantValue )";
+                }
+                else
+                {
+                    $parametersCode .= '( isset( ' . $parametersSelection . ' ) ? ' . $parametersSelection . " : $defaultValue )";
+                }
             }
 
             $parametersCode .= ' )';
