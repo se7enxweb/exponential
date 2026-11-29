@@ -67,7 +67,11 @@ class eZContentUploadLanguageAccessTest extends ezpDatabaseTestCase
 
         // a given locale wins
         $this->assertSame( 'eng-US', eZContentUpload::uploadLanguage( $german, 'eng-US' ) );
-        $this->assertSame( 'fre-CA', eZContentUpload::uploadLanguage( false, 'fre-CA' ) );
+        $this->assertSame( 'eng-US', eZContentUpload::uploadLanguage( false, 'eng-US' ) );
+        // a locale that is no content language of the installation: nothing can be stored in it
+        $this->assertFalse( eZContentLanguage::fetchByLocale( 'tlh-QO' ) instanceof eZContentLanguage );
+        $this->assertFalse( eZContentUpload::uploadLanguage( false, 'tlh-QO' ) );
+        $this->assertFalse( eZContentUpload::uploadLanguage( $german, 'tlh-QO' ) );
         // no object: the default language
         $this->assertSame( 'ger-DE', eZContentUpload::uploadLanguage( false, false ) );
         $this->assertSame( 'ger-DE', eZContentUpload::uploadLanguage( false, '' ) );

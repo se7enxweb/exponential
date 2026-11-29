@@ -305,7 +305,7 @@ The object now has one more language; the content languages page counts it at on
 
 An upload that targets an existing object (a file or image replaced through the upload view, local or HTTP) decides its
 language once: the language given with the upload, else the default language when the object has that translation,
-else the object's initial language. The upload then requires edit access in exactly that language, and the new file
+else the object's initial language. A given language that is no content language is refused. The upload then requires edit access in exactly that language, and the new file
 is written into the new version, never into the published one.
 
 Each object's **Translations** window (in the full view of the administration) lists its languages with the main one
@@ -362,7 +362,8 @@ translation cannot be removed at all.
 Who may remove a translation: a user whose edit policy covers that language, and only a translation the object has.
 The main language of the object is never removable; make another translation the main one first. A user who may edit
 only one language cannot remove the translation in another language: the request is refused before the
-confirmation page, not after it.
+confirmation page, not after it. The same holds for the REST interface (`expTranslationServices::remove`,
+`expObjectServices::setInitialLanguage`), which answers 403 in that case.
 
 ### What blocks removing a language
 

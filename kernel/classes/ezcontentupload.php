@@ -215,7 +215,9 @@ class eZContentUpload
     /**
      * The language an upload is stored in: the given locale, else the default
      * language when there is no object or it has that translation, else the
-     * object's initial language.
+     * object's initial language. A given locale that is no content language of
+     * the installation gives false: nothing can be stored in it, whatever the
+     * user's policies (a role without a Language limitation included).
      *
      * @param eZContentObject|false $existingObject
      * @param string|false $localeCode
@@ -225,7 +227,7 @@ class eZContentUpload
     {
         if ( is_string( $localeCode ) && $localeCode !== '' )
         {
-            return $localeCode;
+            return eZContentLanguage::fetchByLocale( $localeCode ) instanceof eZContentLanguage ? $localeCode : false;
         }
         $default = eZContentObject::defaultLanguage();
         if ( !is_object( $existingObject ) || in_array( $default, $existingObject->availableLanguages() ) )
@@ -417,9 +419,17 @@ class eZContentUpload
         // If we have an existing node we need to create
         // a new version in it.
         // If we don't we have to make a new object
+        if ( $localeCode === false && !is_object( $existingNode ) )
+        {
+            $result['status'] = eZContentUpload::STATUS_PERMISSION_DENIED;
+            $result['errors'][] =
+                array( 'description' => ezpI18n::tr( 'kernel/content/upload',
+                                                'Permission denied' ) );
+            return false;
+        }
         if ( is_object( $existingNode ) )
         {
-            if ( $existingNode->canEdit( ) != '1' || !$object->canEdit( false, false, false, $localeCode ) )
+            if ( $localeCode === false || $existingNode->canEdit( ) != '1' || !$object->canEdit( false, false, false, $localeCode ) )
             {
                 $result['status'] = eZContentUpload::STATUS_PERMISSION_DENIED;
                 $result['errors'][] =
@@ -718,9 +728,19 @@ class eZContentUpload
             // If we have an existing node we need to create
             // a new version in it.
             // If we don't we have to make a new object
+            if ( $localeCode === false && !is_object( $existingNode ) )
+            {
+                $result['status'] = eZContentUpload::STATUS_PERMISSION_DENIED;
+                $result['errors'][] =
+                    array( 'description' => ezpI18n::tr( 'kernel/content/upload',
+                                                    'Permission denied' ) );
+
+                $db->commit();
+                return false;
+            }
             if ( is_object( $existingNode ) )
             {
-                if ( $existingNode->canEdit( ) != '1' || !$object->canEdit( false, false, false, $localeCode ) )
+                if ( $localeCode === false || $existingNode->canEdit( ) != '1' || !$object->canEdit( false, false, false, $localeCode ) )
                 {
                     $result['status'] = eZContentUpload::STATUS_PERMISSION_DENIED;
                     $result['errors'][] =

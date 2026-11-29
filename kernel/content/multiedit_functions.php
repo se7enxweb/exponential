@@ -130,13 +130,14 @@ class eZMultiEdit
 
             $name = $object->attribute( 'name' );
 
-            if ( !$object->editAccess() )
+            $editLanguage = $language !== false ? $language : $object->attribute( 'initial_language_code' );
+
+            // Edit access in the language the draft is opened in, not in any language of the object
+            if ( !$object->editAccess( null, $editLanguage ) )
             {
                 $refused[$objectID] = array( 'name' => $name, 'reason' => 'no-permission' );
                 continue;
             }
-
-            $editLanguage = $language !== false ? $language : $object->attribute( 'initial_language_code' );
 
             // Reuse the draft this form already opened rather than stacking a
             // new version on every submit.
