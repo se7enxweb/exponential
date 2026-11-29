@@ -8874,7 +8874,7 @@ c16357edb66e921ce4f886ca2bdfbd60  doc/eng-us/help/designers/templates/edit-remov
 84a135ce2da2c74f89ac11a4dda4de39  doc/eng-us/help/designers/templates/ezini-operator.md
 930c4f505f6768121fbc726b7c472899  doc/eng-us/help/designers/templates/ezjscore-template-operators.md
 3d1448c4d42bc9550d5164f05d6ba52a  doc/eng-us/help/designers/templates/fetch-basics.md
-78409561119e86ea1222d9c964a6bd28  doc/eng-us/help/designers/templates/fetch-filters-and-sorting.md
+3ee8cb7e468254d846193138bcfdc6bd  doc/eng-us/help/designers/templates/fetch-filters-and-sorting.md
 bc3c216eb3a20d16fae6a826c4156050  doc/eng-us/help/designers/templates/fetch-performance.md
 e6b38121e7ce3089011472240e378268  doc/eng-us/help/designers/templates/fetching-nodes-and-lists.md
 17662ce758a7d07f008d95a749cca89a  doc/eng-us/help/designers/templates/for-loops.md
@@ -18920,7 +18920,7 @@ c4bd80fe5f1a43033c90865e670dbc4f  doc/ger-de/hilfe/designer/vorlagen/embed-ansic
 00a33442997ff67b4d5d27b377aa8895  doc/ger-de/hilfe/designer/vorlagen/embed-inline-ansicht.md
 6ecd8423d421df62479a82bddb4f1121  doc/ger-de/hilfe/designer/vorlagen/ezjscore-template-operatoren.md
 4211eb38ec31fb6502cfda47e329067f  doc/ger-de/hilfe/designer/vorlagen/fehler-templates.md
-0927744e3202cd206ea08064eeb976b3  doc/ger-de/hilfe/designer/vorlagen/fetch-filter-und-sortierung.md
+ad39a2b21ba8b87a85b5b804f096a6bd  doc/ger-de/hilfe/designer/vorlagen/fetch-filter-und-sortierung.md
 ed046e2dce7b682be14423b48c8fe585  doc/ger-de/hilfe/designer/vorlagen/fetch-grundlagen.md
 36ae8e6eda80120c9b9c92b88e39004d  doc/ger-de/hilfe/designer/vorlagen/fetch-leistung.md
 43867f50b90fdeaed74890e8d5dd26b2  doc/ger-de/hilfe/designer/vorlagen/for-schleifen.md
@@ -25222,7 +25222,7 @@ b780f67a47fb7d0f8a93029751587d84  kernel/classes/ezcontentobject.php
 8f7544be47cae4af37cb84d75fff631a  kernel/classes/ezcontentobjectoperations.php
 3e181e965109cb4dfeff2a196257e5aa  kernel/classes/ezcontentobjecttranslation.php
 f3ee828e2fd2f0391d6b16950b829d92  kernel/classes/ezcontentobjecttrashnode.php
-fc788cd09e43c7073704b33e537ff9a0  kernel/classes/ezcontentobjecttreenode.php
+384880e98ee440d40f6609cf35a945da  kernel/classes/ezcontentobjecttreenode.php
 dcbfa9e3059ea1774da9a91161f1fa8d  kernel/classes/ezcontentobjecttreenodeoperations.php
 3526c4942bbeabbe2d8656b5b615bb4d  kernel/classes/ezcontentobjectversion.php
 699bc466250a31a0c493ce99a5645fb2  kernel/classes/ezcontentupload.php
@@ -31731,6 +31731,9 @@ e5570b157981b5730f611cbaa0610965  tests/tests/lib/ezdb/pgwire/live/expTimescaleD
 9d08b3162a90e69d2ad8f6024d0dce3c  lib/ezdb/classes/expd1db.php
 b9d08b351eba6310eb7a68d1fa0f8914  lib/ezdb/classes/exprqliteconnection.php
 5a6cb678dba79fcc2581d536acebe71f  lib/ezdb/classes/exprqlitedb.php
+ef8d528a45fba8106e0b66ef333bf2ae  tests/tests/kernel/classes/contentmodel/eZContentObjectTreeNodeLikeFilterLiveTest.php
+4f7e712ef78ced2f17c8351836cf14e9  tests/tests/kernel/classes/eZContentObjectTreeNodeLikeFilterPatternTest.php
+40a85f1e2f5b10f96be946869546a922  tests/tests/kernel/classes/eZContentObjectTreeNodeLikeFilterSqliteTest.php
 270d96c5a228e7de293069f7eff50504  tests/tests/lib/ezdb/eZSQLite3CipherAndLiteFSTest.php
 8397e1fcc41abe2965d33855ab3b9c32  tests/tests/lib/ezdb/libsql/expRqliteConnectionTest.php
 d7864b3105fa2a872bf1b63317edc157  tests/tests/lib/ezdb/libsql/live/expRqliteLiveTest.php
