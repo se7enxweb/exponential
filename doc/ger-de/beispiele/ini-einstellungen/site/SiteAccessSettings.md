@@ -245,6 +245,11 @@ URIMatchRegexpItem=1
 */ ?>
 ```
 
+## URIMatchSubtextPre und URIMatchSubtextPost
+
+Wird mit `URIMatchType=text` verwendet. Beide dürfen ungesetzt bleiben: eine ungesetzte Markierung gilt als leere
+Zeichenkette und schreibt nichts ins Log. Dasselbe gilt für `HostMatchSubtextPre`/`Post` und `IndexMatchSubtextPre`/`Post`.
+
 ## URIMatchMapItems
 
 > URIMatchSubtextPre=  
@@ -395,6 +400,9 @@ HostUriMatchMethodDefault=strict
 ```
 
 ## HostUriMatchMapItems
+
+Der URI-Teil eines Eintrags ist wörtlicher Text und trifft ganze führende Pfadsegmente: `eng` trifft `/eng` und
+`/eng/news`, nicht `/eng-us`. Zeichen wie `.` oder `*` darin bedeuten sich selbst.
 
 Standard: eine leere Liste.
 
@@ -700,7 +708,7 @@ MobileUserAgentCodes=1207|3gso|4thp|501i|502i|503i|504i|505i|506i|6310|6590|770s
 
 > Aktiviert die nicht automatische Umwandlung von Siteaccess-Namen  
 > NormalizeSANames=enabled - für Rückwärtskompatibilität (alle nicht alphabetischen Zeichen werden in Unterstriche umgewandelt)  
-> RedirectOnNormalize=enabled - wenn eine Umwandlung erfolgt, hat die Seite den Status 301  
+> RedirectOnNormalize=enabled - wenn eine Umwandlung erfolgt, hat die Seite den Status 301; umgeleitet wird nur ein Treffer über die URI, auf den bereinigten Namen gefolgt vom Rest des Pfads  
 
 Standard: `enabled`.
 
@@ -713,6 +721,10 @@ NormalizeSANames=enabled
 ```
 
 ## RedirectOnNormalize
+
+Umgeleitet wird nur ein Siteaccess, der über die URI erkannt wurde: die Anfrage geht an den bereinigten Namen, gefolgt
+vom Rest des Pfads. Ein Treffer über Host, Port oder Indexdatei hat keinen Namen in der Adresse, der zu verschieben
+wäre, und wird nie umgeleitet.
 
 Standard: `disabled`.
 

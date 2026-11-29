@@ -122,7 +122,8 @@ class Runcronjobs extends \Exponential\Runnable\Command
 
         require_once( 'kernel/common/i18n.php' );
 
-        \eZContentLanguage::setCronjobMode();
+        // Cron parts see the language list of the siteaccess they run in; a part that needs every language
+        // turns the cronjob mode on itself.
 
         $cli = $this->cli();
         $script = $this->script( array( 'debug-message' => '',
