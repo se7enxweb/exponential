@@ -56383,16 +56383,16 @@ Der Vorgabecode wurde aus den grundlegenen Parametern erstellt, die Sie ausgewä
 <context>
     <name>design/standard/setup/init</name>
     <message>
-        <source>Experimental / not for a site</source>
-        <translation>Experimentell / nicht für eine Site</translation>
+        <source>Experimental: not yet tested against a server</source>
+        <translation>Experimentell: noch nicht gegen einen Server getestet</translation>
     </message>
     <message>
-        <source>Not tested against a server, or not usable for a site. Databases that hold data tables only are connected after the installation.</source>
-        <translation>Nicht gegen einen Server getestet oder nicht für eine Site nutzbar. Datenbanken, die nur Datentabellen aufnehmen, werden nach der Installation verbunden.</translation>
+        <source>These can install a site but have not been proven against a live server yet. Choose a group above for a production site.</source>
+        <translation>Diese können eine Site installieren, wurden aber noch nicht gegen einen laufenden Server erprobt. Wählen Sie für eine Produktiv-Site eine Gruppe weiter oben.</translation>
     </message>
     <message>
-        <source>Not usable for a site (driver untested)</source>
-        <translation>Nicht für eine Site nutzbar (Treiber ungetestet)</translation>
+        <source>Other supported databases</source>
+        <translation>Weitere unterstützte Datenbanken</translation>
     </message>
     <message>
         <source>Transactions</source>
@@ -56463,8 +56463,8 @@ Der Vorgabecode wurde aus den grundlegenen Parametern erstellt, die Sie ausgewä
         <translation>Gleiche Engine, Dienst nicht live getestet</translation>
     </message>
     <message>
-        <source>Experimental, not tested against a server</source>
-        <translation>Experimentell, nicht gegen einen Server getestet</translation>
+        <source>Experimental, not yet tested against a server</source>
+        <translation>Experimentell, noch nicht gegen einen Server getestet</translation>
     </message>
     <message>
         <source>DFS cluster, any number of web servers</source>
@@ -56503,8 +56503,8 @@ Der Vorgabecode wurde aus den grundlegenen Parametern erstellt, die Sie ausgewä
         <translation>Site</translation>
     </message>
     <message>
-        <source>Installs; not tested against a server</source>
-        <translation>Wird installiert; nicht gegen einen Server getestet</translation>
+        <source>Installs a site; not yet tested against a server</source>
+        <translation>Installiert eine Site; noch nicht gegen einen Server getestet</translation>
     </message>
     <message>
         <source>The whole site: content, administration, users</source>

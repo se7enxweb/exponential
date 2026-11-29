@@ -43,11 +43,14 @@ class eZStepDatabaseChoice extends eZStepInstaller
     /** @var bool|null tests: whether PHP can speak MonetDB's protocol, instead of asking the driver (expMonetDBMapi::isAvailable()) */
     public static $MonetDBAvailable = null;
 
+    /** @var string[] the warnings of the last databaseGroups() (settings missing, a stale INI cache), also given to eZDebug */
+    public static $GroupWarnings = array();
+
     function processPostData()
     {
         $databaseMap = eZSetupDatabaseMap();
         $type = $this->Http->hasPostVariable( 'eZSetupDatabaseType' ) ? $this->Http->postVariable( 'eZSetupDatabaseType' ) : '';
-        if ( !is_string( $type ) || !isset( $databaseMap[$type] ) )
+        if ( !is_string( $type ) || !isset( $databaseMap[$type] ) || in_array( $type, self::NOT_OFFERED_TYPES, true ) )
         {
             // Nothing (or something unknown) was posted: take the default the
             // page preselects, so the wizard never carries an empty choice on.
@@ -74,6 +77,23 @@ class eZStepDatabaseChoice extends eZStepInstaller
     /// The databases listed right below Oracle, in this order.
     const NEXT_TYPES = array( 'sqlserver', 'odbc_sqlserver', 'firebird', 'duckdb' );
 
+    /// Types of eZSetupDatabaseMap() the wizard never offers, because they cannot hold a site: Cloudflare D1 (its API
+    /// allows 1,200 requests per 5 minutes). Like the data-table databases, they are named in the documentation only.
+    const NOT_OFFERED_TYPES = array( 'd1' );
+
+    /// The groups of the page when setup.ini [DatabaseChoiceSettings] GroupList is missing (a stale INI cache).
+    const DEFAULT_GROUPS = array( 'recommended', 'tested', 'compatible', 'other', 'experimental' );
+
+    /// The neutral group: a database without a [DatabaseChoice_<type>] of a known group goes here, never in experimental.
+    const OTHER_GROUP = 'other';
+
+    /// The groups shown folded when setup.ini [DatabaseChoiceSettings] FoldedGroupList is missing.
+    const DEFAULT_FOLDED_GROUPS = array( 'compatible', 'experimental' );
+
+    /// What the page knows of SQLite and PostgreSQL without their [DatabaseChoice_<type>]: both are recommended.
+    const BUILT_IN_CHOICES = array( 'sqlite3' => array( 'group' => 'recommended', 'level' => 'default', 'extension' => 'sqlite3' ),
+                                    'pgsql' => array( 'group' => 'recommended', 'level' => 'recommended', 'extension' => 'pgsql' ) );
+
     static function preferredDatabaseType()
     {
         $type = 'sqlite3';
@@ -82,7 +102,7 @@ class eZStepDatabaseChoice extends eZStepInstaller
         {
             $configured = trim( $ini->variable( 'DatabaseSettings', 'DefaultType' ) );
             $databaseMap = eZSetupDatabaseMap();
-            if ( $configured !== '' && isset( $databaseMap[$configured] ) )
+            if ( $configured !== '' && isset( $databaseMap[$configured] ) && !in_array( $configured, self::NOT_OFFERED_TYPES, true ) )
                 $type = $configured;
         }
         return $type;
@@ -209,26 +229,58 @@ class eZStepDatabaseChoice extends eZStepInstaller
      * The databases of the page grouped by how proven their support is (setup.ini [DatabaseChoiceSettings]
      * GroupList), each group in the order of DisplayOrder, every database with what [DatabaseChoice_<type>] says of
      * it under 'choice' (group, level, extension, cluster, versions, tested, covers, same_engine, transactions).
-     * Every database of $databaseList is in exactly one group: one of no known group goes in the last; empty groups
-     * are left out.
+     * Every database of $databaseList is in exactly one group; empty groups are left out.
+     *
+     * A database without a [DatabaseChoice_<type>] of a known group goes in the neutral group "other" with no level,
+     * never in experimental: a stale INI cache must not label a database the wizard offers as experimental. Without
+     * any settings (no GroupList), the groups are DEFAULT_GROUPS and SQLite and PostgreSQL stay recommended
+     * (BUILT_IN_CHOICES). Either case is logged as a warning.
+     *
+     * Each group says whether the page folds it ('folded', FoldedGroupList, by default compatible and experimental)
+     * and whether it is shown open ('open'): a folded group is closed unless it holds $selectedType, so the
+     * preselected radio button is always visible. Recommended is never folded.
      * Display only: the list itself, its order and the preselected choice stay as display() makes them.
      *
      * @param array $databaseList entries of eZSetupDatabaseMap()
-     * @return array of array( 'identifier' => string, 'databases' => array )
+     * @param string|null $selectedType the type preselected on the page
+     * @return array of array( 'identifier' => string, 'databases' => array, 'folded' => bool, 'open' => bool )
      */
-    static function databaseGroups( array $databaseList )
+    static function databaseGroups( array $databaseList, $selectedType = null )
     {
         $ini = eZINI::instance( 'setup.ini' );
-        $groupList = $ini->hasVariable( 'DatabaseChoiceSettings', 'GroupList' ) ? array_values( array_filter( (array)$ini->variable( 'DatabaseChoiceSettings', 'GroupList' ), 'strlen' ) ) : array();
-        if ( count( $groupList ) == 0 )
-            $groupList = array( 'recommended', 'tested', 'compatible', 'experimental' );
-        $order = $ini->hasVariable( 'DatabaseChoiceSettings', 'DisplayOrder' ) ? array_values( (array)$ini->variable( 'DatabaseChoiceSettings', 'DisplayOrder' ) ) : array();
+        $listSetting = function ( $name ) use ( $ini ) {
+            if ( !$ini->hasVariable( 'DatabaseChoiceSettings', $name ) )
+                return null;
+            return array_values( array_filter( array_map( 'trim', (array)$ini->variable( 'DatabaseChoiceSettings', $name ) ), 'strlen' ) );
+        };
+
+        $warnings = array();
+        $groupList = $listSetting( 'GroupList' );
+        if ( !$groupList )
+        {
+            $groupList = self::DEFAULT_GROUPS;
+            $warnings[] = 'setup.ini [DatabaseChoiceSettings] GroupList is missing or empty (a stale INI cache?): ' .
+                          'the built-in groups are used, SQLite and PostgreSQL as recommended';
+        }
+        // the neutral group is always there, right above experimental
+        if ( !in_array( self::OTHER_GROUP, $groupList, true ) )
+        {
+            $position = array_search( 'experimental', $groupList, true );
+            array_splice( $groupList, $position === false ? count( $groupList ) : $position, 0, array( self::OTHER_GROUP ) );
+        }
+        $foldedGroups = $listSetting( 'FoldedGroupList' );
+        if ( $foldedGroups === null )
+            $foldedGroups = self::DEFAULT_FOLDED_GROUPS;
+        $foldedGroups = array_diff( $foldedGroups, array( 'recommended' ) );
+        $order = $listSetting( 'DisplayOrder' );
+        if ( !$order )
+            $order = array_keys( self::BUILT_IN_CHOICES );
         $keys = array( 'group' => 'Group', 'level' => 'Level', 'extension' => 'Extension', 'cluster' => 'Cluster',
                        'versions' => 'Versions', 'tested' => 'Tested', 'covers' => 'Covers', 'same_engine' => 'SameEngine',
                        'transactions' => 'Transactions' );
 
         $grouped = array_fill_keys( $groupList, array() );
-        $lastGroup = $groupList[count( $groupList ) - 1];
+        $unsorted = array();
         foreach ( array_values( $databaseList ) as $position => $database )
         {
             $type = isset( $database['type'] ) ? (string)$database['type'] : '';
@@ -239,13 +291,30 @@ class eZStepDatabaseChoice extends eZStepInstaller
                 $value = $ini->hasVariable( $section, $setting ) ? trim( (string)$ini->variable( $section, $setting ) ) : '';
                 $choice[$key] = ( $value === '-' ) ? '' : $value;
             }
-            if ( !isset( $grouped[$choice['group']] ) )
-                $choice['group'] = $lastGroup;
+            // SQLite and PostgreSQL without a group of their own: the built-in defaults fill what the settings leave empty
+            if ( $choice['group'] === '' && isset( self::BUILT_IN_CHOICES[$type] ) )
+                foreach ( self::BUILT_IN_CHOICES[$type] as $key => $value )
+                    if ( $choice[$key] === '' )
+                        $choice[$key] = $value;
+            if ( $choice['group'] === self::OTHER_GROUP || !isset( $grouped[$choice['group']] ) )
+            {
+                // neutral: no level that could say more (or less) than the settings do
+                if ( $choice['group'] !== self::OTHER_GROUP )
+                    $unsorted[] = $type;
+                $choice['group'] = self::OTHER_GROUP;
+                $choice['level'] = '';
+            }
             $database['choice'] = $choice;
             $index = array_search( $type, $order, true );
             $grouped[$choice['group']][] = array( 'sort' => array( $index === false ? PHP_INT_MAX : $index, $position ),
                                                   'database' => $database );
         }
+        if ( count( $unsorted ) > 0 )
+            $warnings[] = 'setup.ini has no [DatabaseChoice_<type>] with a group of GroupList for ' . implode( ', ', $unsorted ) .
+                          ' (a stale INI cache?): listed under "' . self::OTHER_GROUP . '"';
+        self::$GroupWarnings = $warnings;
+        foreach ( $warnings as $warning )
+            eZDebug::writeWarning( $warning, __METHOD__ );
 
         $groups = array();
         foreach ( $grouped as $identifier => $entries )
@@ -253,7 +322,11 @@ class eZStepDatabaseChoice extends eZStepInstaller
             if ( count( $entries ) == 0 )
                 continue;
             usort( $entries, function ( $a, $b ) { return $a['sort'] <=> $b['sort']; } );
-            $groups[] = array( 'identifier' => $identifier, 'databases' => array_column( $entries, 'database' ) );
+            $databases = array_column( $entries, 'database' );
+            $folded = in_array( $identifier, $foldedGroups, true );
+            $holdsSelected = $selectedType !== null && in_array( (string)$selectedType, array_column( $databases, 'type' ), true );
+            $groups[] = array( 'identifier' => $identifier, 'databases' => $databases,
+                               'folded' => $folded, 'open' => !$folded || $holdsSelected );
         }
         return $groups;
     }
@@ -341,8 +414,9 @@ class eZStepDatabaseChoice extends eZStepInstaller
 
     function display()
     {
-        $databaseMap = eZSetupDatabaseMap();
-        $types = $this->foundDatabaseTypes();
+        // a database that cannot hold a site (NOT_OFFERED_TYPES) is never listed, not even as a variant of its driver
+        $databaseMap = array_diff_key( eZSetupDatabaseMap(), array_flip( self::NOT_OFFERED_TYPES ) );
+        $types = array_values( array_diff( $this->foundDatabaseTypes(), self::NOT_OFFERED_TYPES ) );
         $choice = $this->defaultChoice( $types );
         $preferred = self::preferredDatabaseType();
 
@@ -423,7 +497,7 @@ class eZStepDatabaseChoice extends eZStepInstaller
         }
 
         $this->Tpl->setVariable( 'database_list', $databaseList );
-        $this->Tpl->setVariable( 'database_groups', self::databaseGroups( $databaseList ) );
+        $this->Tpl->setVariable( 'database_groups', self::databaseGroups( $databaseList, is_array( $databaseInfo ) && isset( $databaseInfo['type'] ) ? $databaseInfo['type'] : null ) );
         $this->Tpl->setVariable( 'database_info', $databaseInfo );
         $this->Tpl->setVariable( 'available_databases', $availableDatabases );
         $this->Tpl->setVariable( 'preferred_database', $databaseMap[$preferred] );
