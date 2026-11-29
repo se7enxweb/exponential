@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-31707cfc03645841c6410f22f5999e27  doc/changelogs/6.0/6.0.15.md
+93dc4642619577932d3f1e38cf0eb5b2  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -5481,11 +5481,11 @@ b111d4e9480ea7b2db770087365e128f  doc/eng-us/examples/ini-settings/mime/xwd.md
 2bf31cf1893991d23b11522e47ad1afd  doc/eng-us/examples/ini-settings/module/ModuleOverrides.md
 a09d31ab6094415f8d22f41f84f53d80  doc/eng-us/examples/ini-settings/module/ModuleSettings.md
 6ae45c72aad78bb427988c1e4e6ad717  doc/eng-us/examples/ini-settings/module/README.md
-7f2fd08fdc5e1e4e22e3b81455d96fe5  doc/eng-us/examples/ini-settings/notification/MailSettings.md
+ed358eae037fa65c5644fab12817f95b  doc/eng-us/examples/ini-settings/notification/MailSettings.md
 95a8371f4808740ffaf1634b2499f054  doc/eng-us/examples/ini-settings/notification/NotificationEventHandlerSettings.md
 0caefd7c63dba33c89976cd3f83cd7f5  doc/eng-us/examples/ini-settings/notification/NotificationEventTypeSettings.md
 9fe059fef6772aa83048a94e98cc76d1  doc/eng-us/examples/ini-settings/notification/NotificationSettings.md
-c5a04a364f213ee9da948d10c9ff87e4  doc/eng-us/examples/ini-settings/notification/README.md
+5087558f4f9de14cbd54134b0854217f  doc/eng-us/examples/ini-settings/notification/README.md
 e1414b87fdd99822e3be0880d4d19288  doc/eng-us/examples/ini-settings/notification/RuleSettings.md
 b866a0524108b1fa9ddef297986dabf8  doc/eng-us/examples/ini-settings/notification/TransportSettings.md
 c99f1e9f1e290656f33e1d5b449211ba  doc/eng-us/examples/ini-settings/override/README.md
@@ -13756,6 +13756,7 @@ b77698c6eee8d107b3fef578dca0ea27  doc/ger-de/.examples/descriptions/39-url-map-i
 2a1d441460c038d9dfd2262c6154f4bf  doc/ger-de/.examples/descriptions/45-oauth-password-grant-2026-11-16.json
 9b29f31eaa4e22de4a4305c02da60dd2  doc/ger-de/.examples/descriptions/46-image-alias-page-placeholders-2026-11-17.json
 fcb382714951d155b17e8e62b2e3fb59  doc/ger-de/.examples/descriptions/47-view-count-across-nodes-2026-11-28.json
+c5116995edb98ed58f67c2614bdb25a3  doc/ger-de/.examples/descriptions/48-notification-recipient-header-2026-11-29.json
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
@@ -15669,11 +15670,11 @@ c8ff6810087eac511a2b7f2185dc2769  doc/ger-de/beispiele/ini-einstellungen/mime/zi
 1de12506cb191df9e35bbc1c1d6acd09  doc/ger-de/beispiele/ini-einstellungen/module/ModuleOverrides.md
 b93ba1e93d5016efc4650ca15ef173b8  doc/ger-de/beispiele/ini-einstellungen/module/ModuleSettings.md
 d54580939258ab18c12a30033f52293c  doc/ger-de/beispiele/ini-einstellungen/module/README.md
-9636c76fc53440cb029b469e353b56c5  doc/ger-de/beispiele/ini-einstellungen/notification/MailSettings.md
+513c3c2e9a4469fb3b2e7d3d9402c5bc  doc/ger-de/beispiele/ini-einstellungen/notification/MailSettings.md
 0169016d0860de0830f2e29e2c4cf219  doc/ger-de/beispiele/ini-einstellungen/notification/NotificationEventHandlerSettings.md
 72a3201fb55eacd8fa6781907101ee6b  doc/ger-de/beispiele/ini-einstellungen/notification/NotificationEventTypeSettings.md
 abb767e9680a5b6b8310de9c3cae8573  doc/ger-de/beispiele/ini-einstellungen/notification/NotificationSettings.md
-9a422cf934d63a4060a6df4f5678dcda  doc/ger-de/beispiele/ini-einstellungen/notification/README.md
+b7c28ce5691b081a4ae309bce5a25f8f  doc/ger-de/beispiele/ini-einstellungen/notification/README.md
 9a338df64ade6e106fbf3714be41b546  doc/ger-de/beispiele/ini-einstellungen/notification/RuleSettings.md
 d471f4c84e37594c393fc62fe555e1bb  doc/ger-de/beispiele/ini-einstellungen/notification/TransportSettings.md
 9e3ca08a2f2a2ad4af920e190ff8ff78  doc/ger-de/beispiele/ini-einstellungen/override/README.md
@@ -25640,7 +25641,7 @@ aff9b72fb6b474edede0a27b9303971a  kernel/classes/notification/event/ezcollaborat
 ddf552f2a7883b7e428d69337f0a0bcd  kernel/classes/notification/event/ezcurrenttime/ezcurrenttimetype.php
 39b61e5734ddbf6a9bea0d12f898a480  kernel/classes/notification/event/ezpublish/ezpublishtype.php
 e67281a1b6de2120621e486929b84936  kernel/classes/notification/expnotificationmailcategoryhandler.php
-86b443336aa1018d6cb90ffde2065ce5  kernel/classes/notification/ezmailnotificationtransport.php
+60cedd26c06b22985e4c84c80ae430f3  kernel/classes/notification/ezmailnotificationtransport.php
 cc5d487930b1b5a3a139b04b21f7b37b  kernel/classes/notification/eznotificationcollection.php
 95da317386abd4050c04cf63adccf694  kernel/classes/notification/eznotificationcollectionitem.php
 214e7be12ef8d7a819780ccf15ccd57f  kernel/classes/notification/eznotificationevent.php
@@ -27838,7 +27839,7 @@ c1f0320332dab25bd13faf6ea46c6a74  settings/membermanagement.ini
 d10f5d6ed391b8a5e1285bc639953fdc  settings/migration.ini
 1ea7a5a7f850ed6ab09c189e4c9eaa40  settings/mime.ini
 409f9d6ffd0d2b030179c0d01f0a0e00  settings/module.ini
-3ae9f2ad8f986a9acce088d9bff7b10a  settings/notification.ini
+f20e78a0043d3ffb23e4b39dec11118c  settings/notification.ini
 ebc1c25ced143cfaaa5d343350676ecc  settings/override.ini
 cd6e72f7a165cd2867446bc7bc7aad5a  settings/package.ini
 33feee634197eb5cde08585beacd9d73  settings/paymentgateways.ini
@@ -30228,6 +30229,7 @@ b50129071543223aa68ad109f15ceec6  tests/tests/kernel/classes/msaccess/expAccessI
 9116d1e72da43e6271fbe3c08b1ca265  tests/tests/kernel/classes/msaccess/live/expAccessImportLiveTest.php
 0ba5e77068844a645ce399e0ba9e8234  tests/tests/kernel/classes/namelists/eZSerializedObjectNameListMappingTest.php
 03d707f5d416a1823332e9decaea010e  tests/tests/kernel/classes/notification/NotificationSystemTest.php
+165bbb576e848ae3f2acb64b595209dc  tests/tests/kernel/classes/notification/eZMailNotificationTransportRecipientHeaderTest.php
 4c5c13662404ff237911d83d8a26d15b  tests/tests/kernel/classes/notification/eZNotificationScheduleTest.php
 b218ff0e5a020d381dcfb6c752336aca  tests/tests/kernel/classes/notification/handler/ezsubtree/ezsubtreenotificationrule_regression.php
 b1d3a5dc85197494ffde290e013a763c  tests/tests/kernel/classes/packagecomparison/eZPackageComparisonDiffTest.php
