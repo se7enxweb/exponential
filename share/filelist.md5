@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-7ff29c42f5f177ed3276a56a92c5c4e0  doc/changelogs/6.0/6.0.15.md
+d2283c02dd7151a4905718ae17794cf7  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -27342,7 +27342,7 @@ eb2b45bde670ca431269a9a1029316cf  lib/ezdb/classes/expmonetdbdb.php
 197a32d14db063597769ce7f1f934ecf  lib/ezdb/classes/expmongodb.php
 9953ea9c3e9064c4ad61bfb235d1560b  lib/ezdb/classes/expmongowireprofile.php
 82dacdc47ff2d6c14cd326158ac73770  lib/ezdb/classes/expmsaccessdb.php
-0495ea859056918e7ff81852975f3d0e  lib/ezdb/classes/expmsaccessdialect.php
+fe1c47557f09812340fc35aab5530667  lib/ezdb/classes/expmsaccessdialect.php
 e5eaa5e86c41bd1d62765ef7b3b980f2  lib/ezdb/classes/expmysqlwiredb.php
 112263cdf1e605fcb2d6ab49c899e61e  lib/ezdb/classes/expmysqlwireprofile.php
 36a50f729d72f1fc56349d1ca0f8745e  lib/ezdb/classes/expneo4jdb.php
@@ -31494,12 +31494,12 @@ a822bb53aad926b39b6e4ddb635d47b5  tests/tests/lib/ezdb/eZMySQLiDBReadReplicaTest
 ff2e813bd450f00e1284e25319d91180  doc/ger-de/funktionen/6.0/postgresql-18-und-19.md
 e8bae220bc02dde0c283c292e761699e  doc/ger-de/funktionen/6.0/clustering-ueberblick.md
 c935171be46b43c42fd87079d79a1181  lib/ezdb/classes/expsqlserverlexer.php
-e19c81ebb14d98c3f7c0f3d3ef2d5b65  lib/ezdb/classes/expsqlserverdialect.php
+c340048a526f280af2dab23022d0d7aa  lib/ezdb/classes/expsqlserverdialect.php
 34e8ba03cdca3032e59cbed7e6bc590d  lib/ezdb/classes/expsqlservererrormap.php
 8a34de47e3797638588dea10ac89d187  lib/ezdb/classes/expsqlservertransport.php
 34f2353594836b59ffd13c07b9e1f2fd  lib/ezdb/classes/expsqlserversqlsrvtransport.php
 4e1a5ddd5d4cfd4e9c3cda20ef807ff9  lib/ezdb/classes/expsqlserverpdotransport.php
-ac4c9582c8a30d146193534ea1a3daaf  lib/ezdb/classes/expsqlserverdb.php
+686a9161f7d952f1f705ae3a9044e408  lib/ezdb/classes/expsqlserverdb.php
 be62a65d4c5289ab435621db7099b28b  tests/tests/lib/ezdb/sqlserver/expSQLServerBuilderPropertyTest.php
 189f984d06ddbc46d342a7b20def5760  tests/tests/lib/ezdb/sqlserver/expSQLServerConnectionSettingsTest.php
 433c12ac2c361d7016cb1a7c6efee570  tests/tests/lib/ezdb/sqlserver/expSQLServerDBTest.php
@@ -31516,7 +31516,7 @@ af00774e16040304aa81e575d62c700c  tests/tests/lib/ezdb/sqlserver/expSQLServerTes
 5f722cfd7d4db43486ab8a35be21d36b  doc/eng-us/features/6.0/sqlserver-database-driver.md
 d8fa547244dd7f8b736075189a239661  doc/ger-de/funktionen/6.0/sqlserver-datenbanktreiber.md
 72873eb2cfa278acf66adb1fc7f5b311  kernel/sql/sqlserver/kernel_schema.sql
-1ce5d5bef332812666c1d9f945ccd564  lib/ezdb/classes/expdbsqlhelpers.php
+1867e22ca0e47b05debbe73dd12f93c4  lib/ezdb/classes/expdbsqlhelpers.php
 c084ea39716e256afe17bbbeb3b64ca2  lib/ezdbschema/classes/expsqlserverschema.php
 976e962452c639a6d1ae88f50e18c3c2  tests/tests/lib/ezdb/expDBSQLHelpersTest.php
 7f28e20aa6bead0443f63ec06bbdf75c  tests/tests/lib/ezdb/sqlserver/live/expSQLServerSchemaLiveTest.php
@@ -31624,7 +31624,7 @@ d40a7edccd573cd302cfe0ebc66e4904  kernel/classes/couch/expcouchdbreader.php
 6b2f7255d6173ebc13b74e5c3d1a6e80  kernel/private/classes/commands/expcouchbaseimport.php
 b06748610e70b454ae26cbd36e374007  kernel/private/classes/commands/expcouchdbimport.php
 22a56a977d47b635259614478bbf0cf8  lib/ezdb/classes/expcouchbasedb.php
-1e7bfb8292a54721cb590c43f7220497  lib/ezdb/classes/expcouchbasedialect.php
+b0eb4d694541d4c3fea2017481f29834  lib/ezdb/classes/expcouchbasedialect.php
 085a7f9a1b4bf93b96e3ad89f1ecb30c  lib/ezdb/classes/expcouchbasequeryservice.php
 b0fe97562004326406444ec5f1a5dc33  lib/ezdb/classes/expcouchdbclient.php
 4e16852e458ad4d94fa1dbe4f7480f40  lib/ezdb/classes/expcouchdbdb.php
@@ -31645,7 +31645,7 @@ d34149f05d71980f6bd60ea451ff9e6b  doc/eng-us/features/6.0/ase-database-driver.md
 99a636980de802fdcf03ace3d7a7fdd1  doc/ger-de/funktionen/6.0/hana-datenbanktreiber.md
 8f41c354b7b37a91d7427d6cb971c369  kernel/sql/ase/kernel_schema.sql
 c704370cac0759ffa289198ca1c4dcbd  kernel/sql/hana/kernel_schema.sql
-226766f33aa938c8c652ccf75460daf9  lib/ezdb/classes/expasedb.php
+689f7e24d0e98c993a9725ec93a525af  lib/ezdb/classes/expasedb.php
 fb37a1864fc304db7942c08a825913e0  lib/ezdb/classes/expasedialect.php
 0f17e7646964a58c30650054ee1bc675  lib/ezdb/classes/expasepdotransport.php
 b45db5e02c789248545f2746f6fbc9c1  lib/ezdb/classes/exphanadb.php
@@ -31735,4 +31735,5 @@ b9d08b351eba6310eb7a68d1fa0f8914  lib/ezdb/classes/exprqliteconnection.php
 8397e1fcc41abe2965d33855ab3b9c32  tests/tests/lib/ezdb/libsql/expRqliteConnectionTest.php
 d7864b3105fa2a872bf1b63317edc157  tests/tests/lib/ezdb/libsql/live/expRqliteLiveTest.php
 a5dc829fdb371186e55ad5d2a06ea273  tests/tests/kernel/classes/help/expHelpPageDateTest.php
+e8a786105c447a238e05ac17a1dfb355  tests/tests/lib/ezdb/expDBLikeEscapeTest.php
 0a229e447cedb6a6312ef63c6193bcdc  tests/tests/lib/ezdb/expDBLimitOffsetIntegersTest.php
