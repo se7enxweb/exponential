@@ -684,6 +684,26 @@ class ezpHttpCacheListener
      * clears are refetched.
      */
     /**
+     * Forgets everything of the request before (expKernelServiceScope's request reset 'httpcache', at the start of
+     * every web request): the view and its private flag, the tags its page added (the signed-in user's "mu<id>"
+     * among them), the contract read then, the session storage verdict and the store() listener. A persistent
+     * worker (Velocity) keeps the statics of a class from one request to the next; registerListeners() cleared them
+     * only when the cache's listeners were registered for the request, so a request that did not register them
+     * could store or key a page with the state of the request before, another user's or another session's.
+     */
+    public static function resetRequest()
+    {
+        self::$view = null;
+        self::$contract = null;
+        self::$sessionStorageDiffers = false;
+        self::$extraTags = array();
+        self::$active = false;
+        if ( self::$storeListenerId !== null && class_exists( 'ezpEvent', false ) )
+            ezpEvent::getInstance()->detach( 'response/output', self::$storeListenerId );
+        self::$storeListenerId = null;
+    }
+
+    /**
      * Attaches every listener of a web request; called by
      * ezpEvent::registerEventListeners() only while the cache is enabled.
      */

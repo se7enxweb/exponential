@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-9d20abe16d922aed5f51341d3d71255d  doc/changelogs/6.0/6.0.15.md
+11278fb2a011ea063e1de7e15ace8fb9  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -25048,7 +25048,7 @@ ae1774fc23c80886e12c9af6758176ed  kernel/classes/datatypes/ezurl/ezurl.php
 d9ab87d474ed1fe5af5f03fc772fd772  kernel/classes/datatypes/ezuser/ezforgotpassword.php
 ec42fbb862185f893bd786630123fe41  kernel/classes/datatypes/ezuser/ezldapuser.php
 e2a4bc3b141c1b61d8993ee61f071ac8  kernel/classes/datatypes/ezuser/eztextfileuser.php
-dcae309c9438e7632f6e4000f57e0286  kernel/classes/datatypes/ezuser/ezuser.php
+3a78fe9f6503dda01e150ed9ff450c03  kernel/classes/datatypes/ezuser/ezuser.php
 35b90470a8d399197997c67a80804e93  kernel/classes/datatypes/ezuser/ezuseraccountkey.php
 7c3ef82fa174c9d8dc331efd95bbce96  kernel/classes/datatypes/ezuser/ezuserloginhandler.php
 2d6209a1e6e18e25ba12c90f82cb1fbd  kernel/classes/datatypes/ezuser/ezusersetting.php
@@ -25125,7 +25125,7 @@ f9fd19d5ca053c89e0fc0f4ecdeefbea  kernel/classes/expinstalltimezone.php
 7260b77ba1d4ae2c0331d4929ddfec10  kernel/classes/expkernelservicecompiler.php
 60c04f07be339082218f1fbef2172539  kernel/classes/expkernelservicecontainer.php
 ea2ac584c29921333e5bcd36e889d4d4  kernel/classes/expkernelservices.php
-7690004efd3e6ded067a772ed7d75f4e  kernel/classes/expkernelservicescope.php
+8d61bd0b657c7b94696d82dd1f752d08  kernel/classes/expkernelservicescope.php
 54db65369ebf636106b8bce99d723936  kernel/classes/expkickstarter.php
 444b42e5222a4d611ce9c94d1d11df52  kernel/classes/expkickstarterini.php
 62c7d643204f1f1f5741e2da8f7acd9f  kernel/classes/explinkcheck.php
@@ -26549,7 +26549,7 @@ d25cdb6f4a610221b4c182060506a838  kernel/private/classes/global_functions.php
 bd72c374868a1e4b37e6b5b3595e8c73  kernel/private/classes/httpcache/exprenderswitch.php
 ebf10ec474bec837bdfc10a5544c5404  kernel/private/classes/httpcache/ezphttpcachecontract.php
 92e8779fda4f87fd8fb93638822e96b1  kernel/private/classes/httpcache/ezphttpcacheearlyexit.php
-0c8bf0e443ab29628e084a5e1c1af6a8  kernel/private/classes/httpcache/ezphttpcachelistener.php
+a8f92ad20a40ade0ac07e2c153ddb669  kernel/private/classes/httpcache/ezphttpcachelistener.php
 fd4a2dbdf56f759504388d14823bd41f  kernel/private/classes/httpcache/ezphttpcacheworkerdebug.php
 3d8d94db15749c646d6ce41b9a5333e7  kernel/private/classes/requestrules/ezprequestcontext.php
 82656be600befd671158bc8567268934  kernel/private/classes/requestrules/ezprequestrule.php
@@ -29843,7 +29843,7 @@ f4ec99026acb00f655dc8cfbeacbeb61  tests/tests/kernel/classes/expHtaccessLiteSpee
 1ab49c3b80250ec7737e74a528d47ed5  tests/tests/kernel/classes/expInstallDefaultExtensionsTest.php
 678c65717156beebc86b7da3a2ae8151  tests/tests/kernel/classes/expKernelCallFixesTest.php
 04f1209a704a2a07e178efbda02901d6  tests/tests/kernel/classes/expKernelServiceScopeMemoTest.php
-6d8dfc9a3e9e0c3cbc83900cab80815d  tests/tests/kernel/classes/expKernelServicesTest.php
+0e9ca931df5a734156f24ff28b2256e0  tests/tests/kernel/classes/expKernelServicesTest.php
 e94c5d2ddecef57d2a93a12d71fc14b0  tests/tests/kernel/classes/expKernelTransferRegistryTest.php
 39b9585e67ff669df4e25290133f3d75  tests/tests/kernel/classes/expLegacyForkFixesTest.php
 bc73074f4242125b2d5a1f4c78b8440f  tests/tests/kernel/classes/expLinkCheckTest.php
@@ -31740,3 +31740,4 @@ a5dc829fdb371186e55ad5d2a06ea273  tests/tests/kernel/classes/help/expHelpPageDat
 e8a786105c447a238e05ac17a1dfb355  tests/tests/lib/ezdb/expDBLikeEscapeTest.php
 0a229e447cedb6a6312ef63c6193bcdc  tests/tests/lib/ezdb/expDBLimitOffsetIntegersTest.php
 1ebc20297ef84c89bf087ae4c51372aa  tests/tests/kernel/classes/upgrade/expUpgradeGitTest.php
+1e59295048c7e77317f53ed5ee038508  tests/tests/kernel/classes/httpcache/ezpHttpCacheRequestResetTest.php
