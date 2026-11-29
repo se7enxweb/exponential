@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # content.ini
 
-Die ausgelieferten Einstellungen von `settings/content.ini`: 56 Blöcke, 152 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/content.ini`: 57 Blöcke, 153 Einstellungen.
 
 > Exponential-Konfigurationsdatei für das Modul content  
 >
@@ -28,6 +28,7 @@ Die ausgelieferten Einstellungen von `settings/content.ini`: 56 Blöcke, 152 Ein
 | [VersionView](VersionView.md) | 2 |
 | [VersionManagement](VersionManagement.md) | 7 |
 | [EditSettings](EditSettings.md) | 3 |
+| [AdminPreviewSettings](AdminPreviewSettings.md) | 1 |
 | [DataTypeSettings](DataTypeSettings.md) | 4 |
 | [ActionSettings](ActionSettings.md) | 1 |
 | [CustomTagSettings](CustomTagSettings.md) | 3 |
