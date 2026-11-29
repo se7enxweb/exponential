@@ -2562,8 +2562,13 @@ class eZWebDAVContentBackend extends ezcWebdavSimpleBackend implements ezcWebdav
 
         $moveToTrash = ( $removeAction === 'trash' ) ? true : false;
 
-        $node->removeNodeFromTree( $moveToTrash );
-        return true; // @as self::OK;
+        // Remove through the subtree path: it checks the remove right of every node and trashes the objects below
+        $nodeID = (int) $node->attribute( 'node_id' );
+        eZContentObjectTreeNode::removeSubtrees( array( $nodeID ), $moveToTrash );
+
+        // Answer by what is left: an entry that was skipped or refused leaves its tree row behind
+        $rows = eZDB::instance()->arrayQuery( 'SELECT node_id FROM ezcontentobject_tree WHERE node_id = ' . $nodeID );
+        return count( $rows ) === 0; // @as self::OK;
     }
 
     /**

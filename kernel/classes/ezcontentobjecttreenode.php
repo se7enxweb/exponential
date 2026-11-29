@@ -4450,6 +4450,8 @@ class eZContentObjectTreeNode extends eZPersistentObject
                     $versionNameJoins;
             }
             $nodeListArray = $db->arrayQuery( $query );
+            if ( is_array( $nodeListArray ) )
+                $nodeListArray = self::onePerNodeID( $nodeListArray, $lang );
 
             if ( is_array( $nodeListArray ) && !empty( $nodeListArray ) )
             {
@@ -4470,6 +4472,67 @@ class eZContentObjectTreeNode extends eZPersistentObject
         } // end mysql block
 
         return $returnValue;
+    }
+
+    /**
+     * Reduces fetch() rows to one per node id. Several name rows can match for one node (for example when
+     * every translation is marked always available); a node must not be returned twice. The first occurrence
+     * keeps its place. Of the rows of one node the kept one is the one in the requested language, else the
+     * one earliest in the prioritized languages, else the one in the object's initial language, else the first.
+     *
+     * @param array $rows
+     * @param string|bool $lang the language code asked for, if any
+     * @return array
+     */
+    private static function onePerNodeID( array $rows, $lang )
+    {
+        $byNode = array();
+        foreach ( $rows as $row )
+        {
+            $byNode[$row['node_id']][] = $row;
+        }
+        if ( count( $byNode ) === count( $rows ) )
+            return $rows;
+
+        $prioritized = array_flip( eZContentLanguage::prioritizedLanguageCodes() );
+        $pick = function ( array $candidates ) use ( $lang, $prioritized )
+        {
+            if ( $lang )
+            {
+                foreach ( $candidates as $row )
+                {
+                    if ( isset( $row['real_translation'] ) && $row['real_translation'] == $lang )
+                        return $row;
+                }
+            }
+            $best = null;
+            $bestRank = null;
+            foreach ( $candidates as $row )
+            {
+                if ( isset( $row['real_translation'], $prioritized[$row['real_translation']] ) &&
+                     ( $bestRank === null || $prioritized[$row['real_translation']] < $bestRank ) )
+                {
+                    $best = $row;
+                    $bestRank = $prioritized[$row['real_translation']];
+                }
+            }
+            if ( $best !== null )
+                return $best;
+            foreach ( $candidates as $row )
+            {
+                $initial = isset( $row['initial_language_id'] ) ? eZContentLanguage::fetch( $row['initial_language_id'] ) : false;
+                if ( $initial && isset( $row['real_translation'] ) && $row['real_translation'] == $initial->attribute( 'locale' ) )
+                    return $row;
+            }
+            return $candidates[0];
+        };
+
+        $result = array();
+        foreach ( $byNode as $candidates )
+        {
+            $result[] = count( $candidates ) === 1 ? $candidates[0] : $pick( $candidates );
+        }
+        return $result;
     }
 
     /**
@@ -5335,6 +5398,18 @@ class eZContentObjectTreeNode extends eZPersistentObject
 
                 $pathString = " path_string like '$childrensPath%' ";
 
+                // A node with rows below it is not removed on its own: the rows below would be deleted with it
+                // and their objects would be left without a location. The locking read also keeps a child from
+                // being published below the node until the transaction ends.
+                $rowsBelow = self::lockRowsBelow( $this );
+                if ( $rowsBelow )
+                {
+                    eZDebug::writeError( "Refusing to remove node $nodeID: " . count( $rowsBelow ) .
+                                         " node(s) are below it, remove it with its subtree",
+                                         __METHOD__ );
+                    throw new RuntimeException( "Node $nodeID has nodes below it and cannot be removed on its own" );
+                }
+
                 $urlAlias = $this->attribute( 'url_alias' );
 
                 // Remove static cache
@@ -5822,6 +5897,8 @@ class eZContentObjectTreeNode extends eZPersistentObject
         $object = $this->object();
         $assignedNodes = $object->attribute( 'assigned_nodes' );
 
+        // The name and the location count below come from a read before the removal locks the object's rows; a
+        // removal committed meanwhile by another transaction is not seen here, only by the removal itself.
         // Audit (doc/eng-us/bc/6.0/audit.md): a location only (content.node.remove), the object to the trash
         // (content.node.remove.trash) or removed for good (content.object.remove); described before it goes. The
         // root of a subtree removal is recorded by removeSubtrees() as the parent of these.
@@ -5888,108 +5965,78 @@ class eZContentObjectTreeNode extends eZPersistentObject
     function removeNodeFromTreeUnaudited( $moveToTrash = true )
     {
         self::$FetchBatchEpoch++;
-        $nodeID = $this->attribute( 'node_id' );
-        $this->refreshMainNodeID();
+        $nodeID = (int)$this->attribute( 'node_id' );
         $object = $this->object();
-        $assignedNodes = $object->attribute( 'assigned_nodes' );
-        // the last location takes the object with it, whatever its (possibly dangling) main-node flag says
-        if ( $nodeID == $this->attribute( 'main_node_id' ) || count( $assignedNodes ) <= 1 )
+        $db = eZDB::instance();
+        // The locations are read under lock inside the transaction: a plain read could return a snapshot that
+        // misses a location another transaction removed or made the main location meanwhile.
+        $db->begin();
+        try
         {
-            if ( count( $assignedNodes ) > 1 )
+            $rows = self::lockObjectLocations( array( (int)$object->attribute( 'id' ) ) );
+            $found = false;
+            $newMainRow = false;
+            foreach ( $rows as $row )
             {
-                $newMainNode = false;
-                foreach ( $assignedNodes as $assignedNode )
+                if ( (int)$row['node_id'] === $nodeID )
                 {
-                    $assignedNodeID = $assignedNode->attribute( 'node_id' );
-                    if ( $assignedNodeID == $nodeID )
-                        continue;
-                    $newMainNode = $assignedNode;
-                    break;
+                    $found = true;
+                    $this->setAttribute( 'main_node_id', (int)$row['main_node_id'] );
                 }
-
-                // We need to change the main node ID before we remove the current node
-                $db = eZDB::instance();
-                $db->begin();
-                try
+                elseif ( $newMainRow === false )
                 {
-                    try
-                    {
-                        eZContentObjectTreeNode::updateMainNodeID( $newMainNode->attribute( 'node_id' ),
-                                                                   $object->attribute( 'id' ),
-                                                                   $object->attribute( 'current_version' ),
-                                                                   $newMainNode->attribute( 'parent_node_id' ) );
-                        $this->removeThis();
-                        eZSearch::addObject( $object );
-                    }
-                    catch ( Throwable $e )
-                    {
-                        // nothing of a transaction that failed half way is committed by a later commit()
-                        if ( $db->transactionCounter() > 0 )
-                            $db->rollback();
-                        throw $e;
-                    }
+                    $newMainRow = $row;
                 }
-                catch ( Throwable $e )
-                {
-                    // nothing of a transaction that failed half way is committed by a later commit()
-                    if ( $db->transactionCounter() > 0 )
-                        $db->rollback();
-                    throw $e;
-                }
+            }
+            if ( !$found )
+            {
+                eZDebug::writeWarning( "Node $nodeID is already removed, nothing to do", __METHOD__ );
                 $db->commit();
+                return;
+            }
+
+            // the last location takes the object with it, whatever its (possibly dangling) main-node flag says
+            if ( $newMainRow === false )
+            {
+                // This is the last assignment so we remove the object too
+                $this->removeThis();
+
+                if ( $moveToTrash )
+                {
+                    // saving information about this node in ..trash_node table
+                    $trashNode = eZContentObjectTrashNode::createFromNode( $this );
+                    $trashNode->storeToTrash();
+                    $object->removeThis();
+                }
+                else
+                {
+                    $object->purge();
+                }
+            }
+            elseif ( $nodeID == (int)$this->attribute( 'main_node_id' ) )
+            {
+                // We need to change the main node ID before we remove the current node
+                eZContentObjectTreeNode::updateMainNodeID( (int)$newMainRow['node_id'],
+                                                           $object->attribute( 'id' ),
+                                                           $object->attribute( 'current_version' ),
+                                                           (int)$newMainRow['parent_node_id'] );
+                $this->removeThis();
+                eZSearch::addObject( $object );
             }
             else
             {
-                // This is the last assignment so we remove the object too
-                $db = eZDB::instance();
-                $db->begin();
-                try
-                {
-                    try
-                    {
-                        $this->removeThis();
-
-                        if ( $moveToTrash )
-                        {
-                            // saving information about this node in ..trash_node table
-                            $trashNode = eZContentObjectTrashNode::createFromNode( $this );
-                            $db = eZDB::instance();
-                            $db->begin();
-                            $trashNode->storeToTrash();
-                            $db->commit();
-                            $object->removeThis();
-                        }
-                        else
-                        {
-                            $object->purge();
-                        }
-                    }
-                    catch ( Throwable $e )
-                    {
-                        // nothing of a transaction that failed half way is committed by a later commit()
-                        if ( $db->transactionCounter() > 0 )
-                            $db->rollback();
-                        throw $e;
-                    }
-                }
-                catch ( Throwable $e )
-                {
-                    // nothing of a transaction that failed half way is committed by a later commit()
-                    if ( $db->transactionCounter() > 0 )
-                        $db->rollback();
-                    throw $e;
-                }
-                $db->commit();
-            }
-        }
-        else
-        {
-            $this->removeThis();
-            if ( count( $assignedNodes ) > 1 )
-            {
+                $this->removeThis();
                 eZSearch::addObject( $object );
             }
         }
+        catch ( Throwable $e )
+        {
+            // nothing of a transaction that failed half way is committed by a later commit()
+            if ( $db->transactionCounter() > 0 )
+                $db->rollback();
+            throw $e;
+        }
+        $db->commit();
     }
 
     /**
@@ -6012,6 +6059,58 @@ class eZContentObjectTreeNode extends eZPersistentObject
             return null;
         $this->setAttribute( 'main_node_id', (int)$rows[0]['main_node_id'] );
         return (int)$rows[0]['main_node_id'];
+    }
+
+    /**
+     * Reads every location of the given objects and locks the rows until the transaction ends.
+     *
+     * A plain read inside a transaction sees the snapshot taken at its first read (REPEATABLE READ), so a location
+     * another transaction removed or made the main location in the meantime would go unnoticed. The locking read
+     * is a current read: it waits for such a transaction and returns what it committed. The objects are locked in
+     * ascending id order in one statement, so two callers with overlapping objects wait instead of deadlocking.
+     * Call it inside a transaction; outside one the lock is released at once.
+     *
+     * @param int[] $objectIDs
+     * @throws RuntimeException when the query fails; a failed read must not look like "no locations"
+     * @return array rows with the keys node_id, parent_node_id, contentobject_id, main_node_id, path_string,
+     *               ordered by contentobject_id, path_string
+     */
+    public static function lockObjectLocations( array $objectIDs )
+    {
+        if ( !$objectIDs )
+            return array();
+
+        $db = eZDB::instance();
+        $in = $db->generateSQLINStatement( $objectIDs, 'contentobject_id', false, true, 'int' );
+        $sql = "SELECT node_id, parent_node_id, contentobject_id, main_node_id, path_string " .
+               "FROM ezcontentobject_tree WHERE $in ORDER BY contentobject_id, path_string";
+        $rows = $db->arrayQuery( $db->sqlForUpdate( $sql ) );
+        if ( $rows === false )
+            throw new RuntimeException( 'Could not read the locations of the objects ' . implode( ', ', array_map( 'intval', $objectIDs ) ) );
+        return $rows;
+    }
+
+    /**
+     * Returns the ids of the nodes below a node and locks their rows until the transaction ends.
+     *
+     * The locking read is a current read, not the transaction snapshot, and its next-key locks on the path_string
+     * index keep a node from being inserted below the node until the commit. The node itself is not listed.
+     * Call it inside a transaction; outside one the lock is released at once.
+     *
+     * @param eZContentObjectTreeNode $node
+     * @throws RuntimeException when the query fails; a failed read must not look like "no rows below"
+     * @return int[]
+     */
+    public static function lockRowsBelow( eZContentObjectTreeNode $node )
+    {
+        $db = eZDB::instance();
+        $nodeID = (int)$node->attribute( 'node_id' );
+        $path = $db->escapeString( (string)$node->attribute( 'path_string' ) );
+        $sql = "SELECT node_id FROM ezcontentobject_tree WHERE path_string LIKE '$path%' AND node_id <> $nodeID";
+        $rows = $db->arrayQuery( $db->sqlForUpdate( $sql ) );
+        if ( $rows === false )
+            throw new RuntimeException( "Could not read the nodes below node $nodeID" );
+        return array_map( 'intval', array_column( $rows, 'node_id' ) );
     }
 
     /**

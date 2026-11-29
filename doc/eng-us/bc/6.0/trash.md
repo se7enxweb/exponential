@@ -301,6 +301,41 @@ real server.
 The trash browser test matrix (list, remove, restore, empty; on Apache and Velocity; both admin designs; 960 px wide
 at scale 2) passes with the new page.
 
+## Removing locations
+
+`eZContentObjectTreeNode::removeThis()` removes a single node and refuses a node that has rows below it. Deleting
+such a node would delete the rows below it as well, and the objects of those rows would be left published without a
+location. It reads the rows below the node with a locking read inside its own transaction; a child that is published
+after the caller looked is therefore seen, and on databases with row locking (not SQLite) no child can be inserted below the node until the transaction ends.
+
+When rows are found, `removeThis()` writes an error to the debug log and throws a `RuntimeException`. Its own
+rollback ends the caller's transaction too, so nothing of the caller's removal stays. Do not catch the exception and
+commit afterwards.
+
+`eZContentObjectTreeNode::fetch()` never returns a node id twice: when several name rows match one node, it returns one
+node, in the requested language or else the best prioritized one.
+
+Extension code that removes a node which may have children must not call `removeThis()` on it. Use
+`eZContentObjectTreeNode::removeSubtrees()` (which removes the deepest nodes first and moves the objects to the
+trash) or the `removeNodeFromTree()` flow instead.
+
+`eZContentObjectTreeNode::removeNodes()` (the `removelocation` content job and the admin) never removes the last
+location of an object: when the list names every location, the main location stays and is logged. Its return value
+keeps `status` and gains `removed` and `skipped`, the ids of the nodes that were removed and of those that were not
+(an id without a node, a node with nodes below it, a node another request removed meanwhile, the kept location).
+Remove the object to move it to the trash.
+
+`eZContentObject::removeThis()` archives an object once, whichever way it is reached: removing its last location with
+`removeNodeFromTree( true )` and removing the object itself each give one trash row and one trash event. A secondary
+location of the object is removed with `removeThis()` of its node, so its URL aliases go with it. A location with
+nodes below it makes `removeThis()` throw a `RuntimeException` before any event, audit record or data-sync note is
+made and before anything is changed.
+
+The locations are read with a locking read (`eZContentObjectTreeNode::lockObjectLocations()` and `lockRowsBelow()`),
+and the removal follows those rows. Limits: SQLite has no row locks, its writer lock serialises the transactions
+instead; MongoDB has no locks, so the decision there rests on a plain read; at `READ COMMITTED` there are no gap
+locks, so a node inserted below a location at the same moment is not kept out until the commit.
+
 ## Related fixes of the same day
 
 - **Empty trash purges in batches**: 100 items at a time, each batch in its own transaction, clearing the content

@@ -68,7 +68,19 @@ class Unpublish extends \Exponential\Runnable\CronjobPart
                     // Clean up content cache
                     \eZContentCacheManager::clearContentCacheIfNeeded( $article->attribute( 'id' ) );
 
-                    $article->removeThis( $articleNode->attribute( 'node_id' ) );
+                    // removeThis() refuses a location that still has nodes below it; report it and go on
+                    // with the next object instead of ending the run.
+                    try
+                    {
+                        $article->removeThis( $articleNode->attribute( 'node_id' ) );
+                    }
+                    catch ( \Exception $e )
+                    {
+                        $message = "Unpublish: object " . $article->attribute( 'id' ) . " at node " .
+                            $articleNode->attribute( 'node_id' ) . " was not removed: " . $e->getMessage();
+                        \eZDebug::writeError( $message, __METHOD__ );
+                        $cli->error( $message );
+                    }
                 }
             }
         }

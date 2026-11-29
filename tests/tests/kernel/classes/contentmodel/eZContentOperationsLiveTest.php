@@ -114,7 +114,8 @@ class eZContentOperationsLiveTest extends expContentModelLiveTestCase
         eZContentObject::clearCache();
         $this->assertCount( 2, eZContentObject::fetch( $item['object'] )->assignedNodes() );
 
-        $this->assertSame( array( 'status' => true ), eZContentOperationCollection::removeNodes( array( $item['node'] ) ) );
+        $this->assertSame( array( 'status' => true, 'removed' => array( $item['node'] ), 'skipped' => array() ),
+                           eZContentOperationCollection::removeNodes( array( $item['node'] ) ) );
         eZContentObject::clearCache();
         $object = eZContentObject::fetch( $item['object'] );
         $this->assertSame( eZContentObject::STATUS_PUBLISHED, (int)$object->attribute( 'status' ) );
