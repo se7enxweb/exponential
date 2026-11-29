@@ -1279,9 +1279,12 @@ jobs:
           EXP_TEST_PGWIRE_YUGABYTEDB_PORT: 5433
           EXP_TEST_PGWIRE_SPANNER_HOST: 127.0.0.1
           EXP_TEST_PGWIRE_SPANNER_PORT: 15432
+        # only the live tests of the three engines started above (--fail-on-skipped): AlloyDB, TimescaleDB, Citus,
+        # QuestDB, Materialize, RisingWave and CrateDB have their own containers in pgwire-engines.yml
         run: |
           php vendor/bin/phpunit --colors=always --testsuite pgwire
-          php vendor/bin/phpunit --colors=always --fail-on-skipped --testsuite pgwire-live
+          php vendor/bin/phpunit --colors=always --fail-on-skipped --testsuite pgwire-live \
+            --filter '^(expCockroachDB|expYugabyteDB|expSpannerPG)'
 
       - name: Clean CI Composer overlay
         if: always()

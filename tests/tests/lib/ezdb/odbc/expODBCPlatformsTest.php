@@ -60,6 +60,7 @@ class expODBCPlatformsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'teradata', expODBCDB::normalizeDialect( 'vantage' ) );
         $this->assertSame( 'SnowflakeDSIIDriver', expODBCDB::defaultDriver( 'snowflake', false ) );
         $this->assertSame( 'EXAODBC', expODBCDB::defaultDriver( 'exasol', false ) );
+        $this->assertSame( 'EXASolution Driver', expODBCDB::defaultDriver( 'exasol', true ) );
         $this->assertFalse( expODBCPlatforms::has( 'mysql' ) );
         $this->expectException( InvalidArgumentException::class );
         expODBCPlatforms::profile( 'nosuch' );
@@ -75,7 +76,8 @@ class expODBCPlatformsTest extends PHPUnit\Framework\TestCase
         // the platform's defaults give way to the same keyword in ConnectionString
         $this->assertSame( 'Driver={Simba Spark ODBC Driver};Host=dbc-1.cloud.databricks.com;Port=443;Schema=default;ThriftTransport=2;AuthMech=3;SparkServerType=3;SSL=0;HTTPPath=/sql/1.0/warehouses/abc',
                            expODBCDB::connectionString( 'databricks', array( 'ConnectionString' => 'SSL=0;HTTPPath=/sql/1.0/warehouses/abc' ), 'dbc-1.cloud.databricks.com', 443, 'default' ) );
-        $this->assertSame( 'Driver={EXAODBC};EXAHOST=exa1:8563;EXASCHEMA=RETAIL',
+        // Exasol's driver has another name on Windows (EXASolution Driver) than on Linux (EXAODBC): this system's
+        $this->assertSame( 'Driver={' . ( DIRECTORY_SEPARATOR === '\\' ? 'EXASolution Driver' : 'EXAODBC' ) . '};EXAHOST=exa1:8563;EXASCHEMA=RETAIL',
                            expODBCDB::connectionString( 'exasol', array(), 'exa1', 8563, 'RETAIL' ) );
         $this->assertSame( 'Driver={Teradata Database ODBC Driver 20.00};DBCName=td1;TDMSTPortNumber=1025;Database=dbc;CharacterSet=UTF8;SessionMode=ANSI',
                            expODBCDB::connectionString( 'teradata', array(), 'td1', 1025, 'dbc' ) );

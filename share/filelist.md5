@@ -16,7 +16,7 @@ dcd2c18968f0d52e402cd003ab6e2c67  .github/workflows/codeql.yml
 81a01e8f2324adf60d73d749b8396dba  .github/workflows/mysqlwire-engines.yml
 b96b520db702a4e3c530afa574a2d46c  .github/workflows/odbc-platforms.yml
 ae7e2ed631182f7180278f4953795ccb  .github/workflows/performance.yml
-218a0a98c2b5f7e63bf464601480c9dc  .github/workflows/phpunit.yml
+d4275d06034dabeb7d6ba3d2c2a0c9f8  .github/workflows/phpunit.yml
 3a78993c3989bbdf75b2fd1e608397f7  .github/workflows/quality.yml
 5b82448ca2f2f53792101cee797dc773  .github/workflows/windows.yml
 e0789eab0276845d6e161898fbc6aef7  .gitignore
@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-d2283c02dd7151a4905718ae17794cf7  doc/changelogs/6.0/6.0.15.md
+a6d76ce6bb25214886e4d6a4b001e78b  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -30073,7 +30073,7 @@ bd25076f8b7ba02a3816eb1c5ffc7ed0  tests/tests/kernel/classes/ini/fixtures/expini
 9239cdefc2eeb0dfdfee41b01cd89a92  tests/tests/kernel/classes/installationdetails/ExpInstallationDetailsTest.php
 b5079b65620bc790ad2b1415af50a22d  tests/tests/kernel/classes/keyvalue/expKeyValueReadersTest.php
 7c14531d872293f33dde1b206ad47d2e  tests/tests/kernel/classes/keyvalue/expKeyValueTestKit.php
-f49b4cb2bc1543dac61d5df6e4234937  tests/tests/kernel/classes/keyvalue/live/expKeyValueImportLiveTest.php
+7d50c15145b6991d30efe7b9ec2233cd  tests/tests/kernel/classes/keyvalue/live/expKeyValueImportLiveTest.php
 e8669137bb2138bca108dd135a91f59b  tests/tests/kernel/classes/mail/expMailLayoutMailsTest.php
 2e07cbe6049c91bf797bae83a57b9d6a  tests/tests/kernel/classes/mail/expMailReceiveTest.php
 ad1749ee30194205f0c4cd2938556fad  tests/tests/kernel/classes/mail/expMailTemplateBodyTest.php
@@ -31022,7 +31022,7 @@ e88a8be5f0a7515c331a4377a1bc95e2  tests/tests/lib/ezdb/mongodb/sevenxMongoDBInte
 920676f3ac69ecd0c1a0d506d15a23cb  tests/tests/lib/ezdb/mysqlwire/live/expMySQLWireLiveTest.php
 e89ea00071ff5d039ebb4c2e3749e9c4  tests/tests/lib/ezdb/odbc/expMSAccessDialectTest.php
 b041f9fe84ecec482a5ec6f4163290c3  tests/tests/lib/ezdb/odbc/expODBCDBTest.php
-4f283e04f5ab1224d9fe95f832fc1ae5  tests/tests/lib/ezdb/odbc/expODBCPlatformsTest.php
+60b96023effe51ad4c95a346eb03d2a4  tests/tests/lib/ezdb/odbc/expODBCPlatformsTest.php
 85d0b3fef616ceec3039a3331375c48a  tests/tests/lib/ezdb/odbc/expODBCSiteInstallTest.php
 1fd2e99263680dddff73b42ff5637500  tests/tests/lib/ezdb/odbc/expODBCTestKit.php
 21bdfc7553afb0c4a1c68562e80a10c3  tests/tests/lib/ezdb/odbc/live/expMSAccessKernelSchemaTest.php
