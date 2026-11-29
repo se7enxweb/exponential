@@ -219,6 +219,48 @@ class expViewCountCollectorTest extends PHPUnit\Framework\TestCase
         $this->assertTrue( expViewCountCollector::countsHere( array( 'nodes' => array() ) + $settings ), 'without Nodes[] every node counts' );
     }
 
+    /**
+     * The state folder, the copies' folder and every folder below it are private: never wider than 0770, even with
+     * the default [FileSettings] StorageDirPermissions=0777 (they were made 0777 before).
+     */
+    public function testTheStateAndCopyFoldersAreNeverOpenToOtherUsers()
+    {
+        $ini = eZINI::instance( 'site.ini' );
+        $saved = $ini->variable( 'FileSettings', 'StorageDirPermissions' );
+        $ini->setVariable( 'FileSettings', 'StorageDirPermissions', '0777' );
+        try
+        {
+            $logs = array( '/logs/www.example.com/access_log' => 'site' );
+            $this->nodeLog( 'web1', '/logs/www.example.com/access_log', array( self::combined( '/news' ) ) );
+            $this->nodeLog( 'web2', '/logs/www.example.com/access_log', array( self::combined( '/about' ) ) );
+            $report = $this->collector( 'web1', $logs, array( 'web1', 'web2' ) )->run();
+            $this->assertSame( expViewCountCollector::EXIT_OK, $report['exit_code'], implode( "\n", expViewCountCollector::lines( $report ) ) );
+            $this->countViews( 'web1', $logs, array( 'web1', 'web2' ) );
+
+            $state = $this->nodeRoot( 'web1' ) . '/var/viewcount';
+            $folders = array( $state );
+            $items = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $state, FilesystemIterator::SKIP_DOTS ), RecursiveIteratorIterator::SELF_FIRST );
+            foreach ( $items as $item )
+                if ( $item->isDir() )
+                    $folders[] = $item->getPathname();
+            $this->assertContains( $state . '/nodes', $folders );
+            $this->assertGreaterThan( 2, count( $folders ), 'the copies have folders of their own' );
+            foreach ( $folders as $folder )
+            {
+                $mode = fileperms( $folder ) & 0777;
+                $this->assertSame( 0, $mode & 0007, sprintf( '%s is %04o: open to other users', $folder, $mode ) );
+                $this->assertSame( $mode, $mode & expViewCountState::DIR_MODE_MAX );
+            }
+            $this->assertSame( 0770, expViewCountState::directoryMode() );
+            $ini->setVariable( 'FileSettings', 'StorageDirPermissions', '0750' );
+            $this->assertSame( 0750, expViewCountState::directoryMode(), 'a narrower installation mode stays as it is' );
+        }
+        finally
+        {
+            $ini->setVariable( 'FileSettings', 'StorageDirPermissions', $saved );
+        }
+    }
+
     public function testWithoutNodesNothingIsCollected()
     {
         $report = $this->collector( 'web1', array( '/logs/access_log' => 'site' ), array() )->run();

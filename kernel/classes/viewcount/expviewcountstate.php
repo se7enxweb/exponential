@@ -38,6 +38,35 @@ class expViewCountState
     private $lockHandle = null;
 
     /**
+     * The widest mode of the view count folders (StateDir, MirrorDir and the copies' folders below it): they hold
+     * the read positions and copies of access logs, which name every visitor's address, so they are never open to
+     * other users of the server, whatever [FileSettings] StorageDirPermissions allows (0777 by default).
+     */
+    const DIR_MODE_MAX = 0770;
+
+    /**
+     * The mode of a view count folder: the installation's directory mode ([FileSettings] StorageDirPermissions,
+     * within EZP_DIR_MODE_MAX), narrowed to DIR_MODE_MAX.
+     *
+     * @return int
+     */
+    public static function directoryMode()
+    {
+        return eZDir::directoryPermission() & self::DIR_MODE_MAX;
+    }
+
+    /**
+     * Makes a view count folder and its missing parents with directoryMode().
+     *
+     * @param string $dir
+     * @return bool true: the folder exists
+     */
+    public static function makeDirectory( $dir )
+    {
+        return is_dir( $dir ) || eZDir::mkdir( $dir, self::directoryMode(), true ) || is_dir( $dir );
+    }
+
+    /**
      * @param string $directory the state directory (made when the state is saved)
      * @param string $logFile the access log the state is for
      */
@@ -101,7 +130,7 @@ class expViewCountState
     {
         if ( $this->lockHandle !== null )
             return true;
-        if ( !is_dir( $this->directory ) && !@mkdir( $this->directory, eZDir::dirMode( 0775 ), true ) && !is_dir( $this->directory ) )
+        if ( !self::makeDirectory( $this->directory ) )
             return false;
         $handle = @fopen( $this->file() . '.lock', 'c' );
         if ( !$handle )
@@ -184,7 +213,7 @@ class expViewCountState
      */
     public function save()
     {
-        if ( !is_dir( $this->directory ) && !@mkdir( $this->directory, eZDir::dirMode( 0775 ), true ) && !is_dir( $this->directory ) )
+        if ( !self::makeDirectory( $this->directory ) )
             return false;
         $file = $this->file();
         $data = array( 'format' => self::FORMAT, 'log' => $this->logFile, 'sites' => (object)$this->sites() );

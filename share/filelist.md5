@@ -25931,14 +25931,14 @@ fd1af0ea3aa2fa5ed2c7b032c779dabb  kernel/classes/user/expusersessionreport.php
 f4b2f8e1d863a435cd112aeb68904114  kernel/classes/user/expusersessiontracker.php
 c4e8734634defcebbbf45a17dc92d1e9  kernel/classes/user/expusersettingrepair.php
 f17507a4e894ca634ddcb230121b0c46  kernel/classes/vathandlers/ezdefaultvathandler.php
-95bd692fbf0e34ace5f86797fa98f114  kernel/classes/viewcount/expviewcountcollector.php
+1f7bd3ec04ba1a43cc0bf7fe19145a62  kernel/classes/viewcount/expviewcountcollector.php
 61e7818f808ba8ba3da92a850b4099d7  kernel/classes/viewcount/expviewcountconfiguration.php
 74fc423a4b74037fa22b815bb597a656  kernel/classes/viewcount/expviewcountlogparser.php
 657063b1c16132b97289b777e1631d9f  kernel/classes/viewcount/expviewcountlogreader.php
 74686fb43b5c5bfc90407b042ab0463c  kernel/classes/viewcount/expviewcountpathresolver.php
 309b0e6c028ad3a297923368247feae3  kernel/classes/viewcount/expviewcountrequestfilter.php
 e472a14427e7bd1223b20ce51f6553e9  kernel/classes/viewcount/expviewcountsite.php
-d40cf60c9f4f25f3a665ce8310aea0d8  kernel/classes/viewcount/expviewcountstate.php
+2a3231524e1a2598131efeef9bd480aa  kernel/classes/viewcount/expviewcountstate.php
 272e1512c882e7ee917d5ce9f44183d9  kernel/classes/viewcount/expviewcountupdater.php
 590f1ba62f1f5b684e448e81c08c1822  kernel/classes/webauthn/expwebauthn.php
 a7992e031ac1bf3940879e4d896897b9  kernel/classes/webauthn/expwebauthncbor.php
@@ -30505,7 +30505,7 @@ a02fada6c0f8d4cd8e624cf6702adf72  tests/tests/kernel/classes/user/expUserSession
 33240f1b49774968aad5e60e8bb6d47c  tests/tests/kernel/classes/user/expWeakPasswordTestINI.php
 62e818480e3244786150d607db044d26  tests/tests/kernel/classes/velocitylayout/expVelocityConfigLayoutTest.php
 913030b781036f691bd7e4bd55dc0f4c  tests/tests/kernel/classes/velocitylayout/expVelocityConfigTest.php
-1b890498c269c4e037fe744abd55be8d  tests/tests/kernel/classes/viewcount/expViewCountCollectorTest.php
+8e39eb4ebb053d1796b0a8c4e1eb60c8  tests/tests/kernel/classes/viewcount/expViewCountCollectorTest.php
 f136ebfd8220c32d0364dd3ac056715f  tests/tests/kernel/classes/viewcount/expViewCountConfigurationTest.php
 c53e2acb1c5b12a1269504951e29f024  tests/tests/kernel/classes/viewcount/expViewCountLogParserTest.php
 4486f47c5e5b1ca423b40ed8cc7b2f95  tests/tests/kernel/classes/viewcount/expViewCountLogReaderTest.php
