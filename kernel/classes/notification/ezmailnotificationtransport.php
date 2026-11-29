@@ -63,11 +63,55 @@ class eZMailNotificationTransport extends eZNotificationTransport
             return true;
         }
 
-        foreach ( $addressList as $addressItem )
+        if ( self::recipientHeader( $notificationINI ) === 'to' )
         {
-            $mail->extractEmail( $addressItem, $email, $name );
-            $mail->addBcc( $email, $name );
+            // one mail per recipient, addressed To that recipient alone: no recipient sees another
+            $mailResult = true;
+            foreach ( $addressList as $addressItem )
+            {
+                $single = new eZMail();
+                $single->extractEmail( $addressItem, $email, $name );
+                $single->setReceiver( $email, $name );
+                $own = $parameters;
+                // a Message-ID names one message: each recipient's copy gets its own (References and In-Reply-To
+                // still thread it)
+                if ( isset( $own['message_id'] ) && count( $addressList ) > 1 )
+                    $own['message_id'] = self::recipientMessageID( $own['message_id'], $email );
+                $this->compose( $single, $emailSender, $subject, $body, $own, $notificationINI );
+                $mailResult = (bool)eZMailTransport::send( $single ) && $mailResult;
+            }
         }
+        else
+        {
+            // one mail, every recipient in Bcc (the default)
+            foreach ( $addressList as $addressItem )
+            {
+                $mail->extractEmail( $addressItem, $email, $name );
+                $mail->addBcc( $email, $name );
+            }
+            $this->compose( $mail, $emailSender, $subject, $body, $parameters, $notificationINI );
+            $mailResult = eZMailTransport::send( $mail );
+        }
+        if ( self::$observer !== null )
+        {
+            // told after the transport has answered: the fifth argument is whether it took the message
+            call_user_func( self::$observer, $addressList, $subject, $body, $parameters, (bool)$mailResult );
+        }
+        return $mailResult;
+    }
+
+    /**
+     * The sender, subject, body and headers of a notification mail, its recipients set already.
+     *
+     * @param eZMail $mail
+     * @param string $emailSender
+     * @param string $subject
+     * @param string $body
+     * @param array $parameters
+     * @param eZINI $notificationINI
+     */
+    private function compose( eZMail $mail, $emailSender, $subject, $body, array $parameters, $notificationINI )
+    {
         $mail->setSender( $emailSender );
         $mail->setSubject( $subject );
         if ( !isset( $parameters['content_type'] ) && self::htmlLayout( $notificationINI ) )
@@ -95,13 +139,35 @@ class eZMailNotificationTransport extends eZNotificationTransport
         // people who switched it on
         if ( isset( $parameters['mail_category'] ) && method_exists( $mail, 'setCategory' ) )
             $mail->setCategory( $parameters['mail_category'] );
-        $mailResult = eZMailTransport::send( $mail );
-        if ( self::$observer !== null )
-        {
-            // told after the transport has answered: the fifth argument is whether it took the message
-            call_user_func( self::$observer, $addressList, $subject, $body, $parameters, (bool)$mailResult );
-        }
-        return $mailResult;
+    }
+
+    /**
+     * The Message-ID of one recipient's copy: the shared one with a tag of the address in its local part.
+     *
+     * @param string $messageID <local@domain>
+     * @param string $email
+     * @return string
+     */
+    public static function recipientMessageID( $messageID, $email )
+    {
+        $tag = substr( md5( strtolower( (string)$email ) ), 0, 12 );
+        if ( preg_match( '/^<([^@>]+)@([^>]+)>$/', trim( (string)$messageID ), $m ) )
+            return '<' . $m[1] . '.' . $tag . '@' . $m[2] . '>';
+        return trim( (string)$messageID ) . '.' . $tag;
+    }
+
+    /**
+     * notification.ini [MailSettings] RecipientHeader: bcc (the default: one mail, every recipient in Bcc) or to (one
+     * mail per recipient, in its To header). Anything else counts as bcc.
+     *
+     * @param eZINI $notificationINI
+     * @return string bcc | to
+     */
+    public static function recipientHeader( $notificationINI )
+    {
+        if ( !$notificationINI->hasVariable( 'MailSettings', 'RecipientHeader' ) )
+            return 'bcc';
+        return strtolower( trim( (string)$notificationINI->variable( 'MailSettings', 'RecipientHeader' ) ) ) === 'to' ? 'to' : 'bcc';
     }
 
 
