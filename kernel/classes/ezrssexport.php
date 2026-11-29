@@ -1883,6 +1883,7 @@ class eZRSSExport extends eZPersistentObject
                 }
 
                 // keep track if there's any match
+                $titleAttributeIdentifier = '';
                 $doesMatch = false;
                 // start mapping the class attribute to the respective RSS field
                 foreach ( $attributeMappings as $attributeMapping )

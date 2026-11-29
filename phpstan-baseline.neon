@@ -739,12 +739,6 @@ parameters:
 			path: kernel/classes/ezrssexport.php
 
 		-
-			message: '#^Variable \$attributeMappings might not be defined\.$#'
-			identifier: variable.undefined
-			count: 2
-			path: kernel/classes/ezrssexportitem.php
-
-		-
 			message: '#^Variable \$program might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1

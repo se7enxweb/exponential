@@ -25280,7 +25280,7 @@ b6fe84dd4da9c5307bec78f47844b484  kernel/classes/ezproductcollectionitem.php
 377137623c81c7c63a5adc6dfcfd3dd2  kernel/classes/ezproductcollectionitemoption.php
 feed9e17f0e8655d9fa1ae9ad54e4037  kernel/classes/ezredirectmanager.php
 693de40a04321e2e13e4a856b050483c  kernel/classes/ezrole.php
-b0d003c5440ba64bde1dcc6bab4e1772  kernel/classes/ezrssexport.php
+26ee7b3fa2cf9be3b55135e34a036730  kernel/classes/ezrssexport.php
 df8b1ada63fc852bcf49696f23e5b56a  kernel/classes/ezrssexportitem.php
 b21d239c308cd93aee8de3c1e45a6f1d  kernel/classes/ezrssexportopmlitem.php
 42deb8284e60f06dd844ea97bf460318  kernel/classes/ezrssimport.php
@@ -27785,7 +27785,7 @@ d41d8cd98f00b204e9800998ecf8427e  openspec/specs/.gitkeep
 40c7a22b435e0cc56484e4822baa854b  openspec/specs/admin/search-page/spec.md
 cff22610bddd02e8cf7795f65a6e682f  openspec/specs/admin/search-suggestions/spec.md
 b30a45607707aac28b209398030287b4  phpcs.xml.dist
-6c02e4e777784dc458582238e073cb10  phpstan-baseline.neon
+d6d8fa577d1dfc1f60154d5ef0890848  phpstan-baseline.neon
 76e999f56db020c395b560bbca127e8f  phpstan.neon.dist
 6dc722ee19b164b5633d8fd6fbda7991  phpunit.xml
 c981f3e6ff32017cd87f4b02adc3dfa9  robots.txt
