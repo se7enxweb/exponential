@@ -1,8 +1,8 @@
 /*
- * The setup wizard, 2026: one card on a calm dark page.
+ * The setup wizard, 2026: one card on a calm light page.
  *
  * Loaded after setup.css and setup2.css and only overrides them; no step
- * template changes. The page is a slate background with a soft glow of the
+ * template changes. The page is a light grey background with a soft glow of the
  * brand orange; the wizard is a white card with the logo, the progress (moved up
  * from the bottom, so it is seen first), the step on the left and Help and
  * Summary in a light side panel on the right, which goes under the step on
@@ -16,7 +16,7 @@
   --wz-muted: #5d6573;
   --wz-line: #e3e6eb;
   --wz-soft: #f6f7f9;
-  --wz-page: #161b25;
+  --wz-page: #eef1f5;
   --wz-radius: 14px;
 }
 
@@ -33,9 +33,9 @@ body {
   color: var(--wz-ink);
   font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   background:
-    radial-gradient(900px 520px at 85% -10%, rgba(242, 106, 33, 0.28), transparent 60%),
-    radial-gradient(700px 480px at -10% 110%, rgba(64, 120, 192, 0.22), transparent 60%),
-    linear-gradient(160deg, #1d2431 0%, #141922 100%) fixed;
+    radial-gradient(900px 520px at 85% -10%, rgba(242, 106, 33, 0.10), transparent 60%),
+    radial-gradient(700px 480px at -10% 110%, rgba(64, 120, 192, 0.08), transparent 60%),
+    linear-gradient(160deg, #f4f6f9 0%, #e9edf2 100%) fixed;
 }
 
 /* The card */
