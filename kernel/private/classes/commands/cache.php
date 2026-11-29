@@ -86,7 +86,7 @@ class Cache extends \Exponential\Runnable\Command
                 "  --max-pages=<n> --max-depth=<n>  crawl limits for a full regeneration\n\n" .
                 "  exp:cache static status\n  exp:cache static regenerate --site=site --dry-run\n" .
                 "  exp:cache static regenerate --node=2\n  exp:cache static clear --site=site" ),
-            'httpcache' => array( 'httpcache status|clear|purge|gc|reset-stats [--url=<u>] [--node=<id>] [--tag=<t>]',
+            'httpcache' => array( 'httpcache status|clear|purge|gc|reset-stats|renew-contract [--url=<u>] [--node=<id>] [--tag=<t>] [--keep]',
                 "The role-aware HTTP cache (httpcache.ini, exphttpcache):\n" .
                 "  status             enabled, entries on disk, generation, hit rate\n" .
                 "  clear              every page in every context (\"Clear HTTP cache\")\n" .
@@ -94,8 +94,13 @@ class Cache extends \Exponential\Runnable\Command
                 "  purge --url=/about-us   the page a url shows (resolved to its node)\n" .
                 "  purge --tag=c17,pl2     pages carrying these tags\n" .
                 "  gc                 remove expired and purged entries from disk\n" .
-                "  reset-stats        start the hit/miss counters again\n\n" .
-                "  exp:cache httpcache status\n  exp:cache httpcache purge --url=https://example.com/about-us --dry-run" ),
+                "  reset-stats        start the hit/miss counters again\n" .
+                "  renew-contract     the contract (contract.php) is written again: removed\n" .
+                "                     here, the next web request of a cached siteaccess writes\n" .
+                "                     it from httpcache.ini and its own session settings; the\n" .
+                "                     stored pages are cleared too (--keep keeps them)\n\n" .
+                "  exp:cache httpcache status\n  exp:cache httpcache purge --url=https://example.com/about-us --dry-run\n" .
+                "  exp:cache httpcache renew-contract --siteaccess=<name> --dry-run" ),
             'querycache' => array( 'querycache status|clear',
                 "The SQL query cache (querycache.ini). clear starts a new generation: every\n" .
                 "stored result is stale at once (\"Clear query cache\").\n\n  exp:cache querycache clear" ),
@@ -173,7 +178,7 @@ class Cache extends \Exponential\Runnable\Command
                    'url' => 'httpcache purge: urls, comma separated',
                    'max-pages' => 'static regenerate: stop after this many pages per site (default 2500)',
                    'max-depth' => 'static regenerate: follow links this many steps (default 12)',
-                   'keep' => 'static regenerate: add to what is stored instead of replacing it' ) );
+                   'keep' => 'static regenerate: add to what is stored instead of replacing it; httpcache renew-contract: keep the stored pages' ) );
 
         $args = $options['arguments'];
         $group = isset( $args[0] ) ? strtolower( $args[0] ) : '';
@@ -401,7 +406,7 @@ class Cache extends \Exponential\Runnable\Command
 
             case 'httpcache':
             {
-                $needAction( array( 'status', 'clear', 'purge', 'gc', 'reset-stats' ), 'status' );
+                $needAction( array( 'status', 'clear', 'purge', 'gc', 'reset-stats', 'renew-contract' ), 'status' );
                 switch ( $action )
                 {
                     case 'status':
@@ -425,6 +430,8 @@ class Cache extends \Exponential\Runnable\Command
                         $finish( \expCacheManager::httpCacheGC( $dryRun ) );
                     case 'reset-stats':
                         $finish( \expCacheManager::httpCacheResetStatistics( $dryRun ) );
+                    case 'renew-contract':
+                        $finish( \expCacheManager::renewHttpCacheContract( $dryRun, (bool)$options['keep'] ) );
                     case 'purge':
                         if ( $options['url'] )
                             $finish( \expCacheManager::purgeHttpCacheURLs( $list( 'url' ), $dryRun ) );

@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-43bd4e367e9953fe5077e7e9c1d1479f  doc/changelogs/6.0/6.0.15.md
+9f43a67f5ce8ccb0a02a4dfaf00b2f09  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -3757,7 +3757,7 @@ ae36ca4cd0badc551841af1a15c85de9  doc/eng-us/bc/6.0/backend_ezjscore_services.md
 34dc9ac582951a50f20f4af3b12a69ae  doc/eng-us/bc/6.0/behaviour-changes-2026-10.md
 634c9b738dac08042ef4b52dee1d3212  doc/eng-us/bc/6.0/bookmark-folders.md
 262f5d2f4bb5d5e20915eb16f5ce7fea  doc/eng-us/bc/6.0/bookmarks-of-system-pages.md
-103eb43b7b3b7a7162e0a1cc7d050273  doc/eng-us/bc/6.0/cache-console.md
+0223d28028ce7f7260f74d6eca605751  doc/eng-us/bc/6.0/cache-console.md
 0dfd9682fb7f66d8feb273b10a21f8d6  doc/eng-us/bc/6.0/cache-until.md
 a4728bf2db13d48f57e43d6418d4a08f  doc/eng-us/bc/6.0/ci.md
 20ce9d5335e19c7a69aae9cdaf03daed  doc/eng-us/bc/6.0/cleanuprss.md
@@ -13970,7 +13970,7 @@ f89f3ec979ee56ec02a130d58e43e6d1  doc/ger-de/bc/6.0/admin4-gestaltung.md
 562c6fd94209969fdefa16a00e413b4c  doc/ger-de/bc/6.0/benutzerpasswort-aendern.md
 7d8f0fba67902933adbd5e253e0047bb  doc/ger-de/bc/6.0/bild-aliase-auf-abruf.md
 9b7506a7ea91b45fc3769cd97ec73382  doc/ger-de/bc/6.0/bild-fokuspunkt.md
-db7eda525294b18a40ac90327cdfc4a9  doc/ger-de/bc/6.0/cache-konsole.md
+76659dd64b885b8f1076878d8013a23c  doc/ger-de/bc/6.0/cache-konsole.md
 b986ed645197bbfa044f33f49775c395  doc/ger-de/bc/6.0/cache-until.md
 9084b7b48207a2078a49ff00725cbaab  doc/ger-de/bc/6.0/ci.md
 849862b5a277d882cd0d73fb2f762cca  doc/ger-de/bc/6.0/cleanuprss.md
@@ -25088,7 +25088,7 @@ cd2c0a14b06c6ddeb3546a1709b8aaf2  kernel/classes/expbookmarktypesearch.php
 10afcc63b9ce00dea5e188e231ca78b4  kernel/classes/expbookmarktypesystempage.php
 003a71dfc830162d1ea82221db209727  kernel/classes/expbookmarkview.php
 47fb0b538b805d529fffa558b556356b  kernel/classes/expcachecatalogue.php
-d690f01a211011272cba5b1978a5f5d2  kernel/classes/expcachemanager.php
+b0bf232dc0b6c3479bd9586195d8ff4c  kernel/classes/expcachemanager.php
 983e3020e36a1e7b10ff343c472ab992  kernel/classes/expcacheuntil.php
 d6859163df05b73368a26adcce9445d7  kernel/classes/expcachewarm.php
 736400e351b66168a072a2bb604125a5  kernel/classes/expcleanuprss.php
@@ -26231,7 +26231,7 @@ a41ba7acea88bb8c2e809b2df3b4be2a  kernel/private/classes/commands/addexphelpread
 67bf0fbff762bc571b0439dd7e605cf4  kernel/private/classes/commands/adduserapproval.php
 f39c04b58a44d84b4a7a3a36d874ff9e  kernel/private/classes/commands/audit.php
 f772eaa96158ad7509f5965812dc4667  kernel/private/classes/commands/benchmark.php
-e1953225aa120dd0e944df1105e971f7  kernel/private/classes/commands/cache.php
+f02848b74a2a9f81b5c06a1d88809ec8  kernel/private/classes/commands/cache.php
 60c2b1853ed9ca00ff9a837c799860a1  kernel/private/classes/commands/changelog2xmltext.php
 dfaae08f33403266f7403a9a051aa223  kernel/private/classes/commands/checkclasses.php
 8a33f9e8ef55c40e230fe7ea58cdb6b5  kernel/private/classes/commands/checkdbfiles.php
@@ -29812,7 +29812,7 @@ a401fa5d9dd552f9fe64d228262e3f3a  tests/tests/kernel/classes/engineindex/expPhar
 77b907bf4732681364d4c564b094992b  tests/tests/kernel/classes/expAnonymousPublicPoliciesTest.php
 0690950a01882540557db3addd5c427f  tests/tests/kernel/classes/expBaseDataSeedTest.php
 500a66e698181209f8cdfb596d0aa5fe  tests/tests/kernel/classes/expCacheCatalogueTest.php
-a2b88c54d1a077153ac7d9da2bf5cf3f  tests/tests/kernel/classes/expCacheManagerTest.php
+f672105a1321ff1ef6fa2822379e746a  tests/tests/kernel/classes/expCacheManagerTest.php
 c8f107f51a93a3c53519d82a3dee6d1c  tests/tests/kernel/classes/expCacheUntilTest.php
 51c9f45d16bacf0eebe286fe1e358f20  tests/tests/kernel/classes/expContentDraftListTest.php
 44dbb8126801b5f36b7019e058042ea3  tests/tests/kernel/classes/expContentExportEntryTest.php
