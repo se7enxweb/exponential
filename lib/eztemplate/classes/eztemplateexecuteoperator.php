@@ -240,6 +240,7 @@ class eZTemplateExecuteOperator
                     ++$paramCount;
 
                     $parameterName = $parameterDefinition['name'];
+                    $constantKey = $parameterName;
 
                     if ( $parameterTranslation )
                     {
@@ -251,29 +252,34 @@ class eZTemplateExecuteOperator
 
                     $parametersCode .= '    \'' . $parameterName . '\' => ';
 
-                    if ( in_array( $parameterName, $functionKeys ) )
+                    // As eZFunctionHandler::executeAlias(): a constant is looked up by the untranslated name, an empty
+                    // one counts as none, and it wins over a value under the translated name; only a value given under
+                    // the untranslated name overrides it.
+                    $hasConstant = $constParameters && isset( $constParameters[$constantKey] ) && $constParameters[$constantKey] !== array();
+                    $valueKey = $hasConstant ? $constantKey : $parameterName;
+
+                    if ( in_array( $valueKey, $functionKeys ) )
                     {
                         if ( $isDynamic )
                         {
-                            if ( eZTemplateNodeTool::isConstantElement( $dynamicParameters[$parameterName] ) )
+                            if ( eZTemplateNodeTool::isConstantElement( $dynamicParameters[$valueKey] ) )
                             {
-                                $parametersCode .= eZPHPCreator::variableText( eZTemplateNodeTool::elementConstantValue( $dynamicParameters[$parameterName] ), 0, 0, false );
+                                $parametersCode .= eZPHPCreator::variableText( eZTemplateNodeTool::elementConstantValue( $dynamicParameters[$valueKey] ), 0, 0, false );
                             }
                             else
                             {
-                                $values[] = $dynamicParameters[$parameterName];
+                                $values[] = $dynamicParameters[$valueKey];
                                 $parametersCode .= '%' . count( $values ) . '%';
                             }
                         }
                         else
                         {
-                            $parametersCode .= eZPHPCreator::variableText( $staticParameters[$parameterName], 0, 0, false );
+                            $parametersCode .= eZPHPCreator::variableText( $staticParameters[$valueKey], 0, 0, false );
                         }
                     }
-                    else if( $constParameters &&
-                             isset( $constParameters[$parameterName] ) )
+                    else if ( $hasConstant )
                     {
-                        $parametersCode .= eZPHPCreator::variableText( $constParameters[$parameterName], 0, 0, false );
+                        $parametersCode .= eZPHPCreator::variableText( $constParameters[$constantKey], 0, 0, false );
                     }
                     else
                     {

@@ -92,6 +92,9 @@ $FunctionList["no_method"] = array( "call_method" => $class + array( "method" =>
             'x3_hello' => array( 'Module' => 'x3fetch', 'FunctionName' => 'greet', 'Parameter' => array( 'name' => 'who' ),
                                  'Constant' => array( 'greeting' => 'Hey' ) ),
             'x3_join' => array( 'Module' => 'x3fetch', 'FunctionName' => 'join', 'Constant' => array( 'items' => 'a;b\;c;;d', 'glue' => '|' ) ),
+            // a parameter that is translated and has a constant: the constant is found by the untranslated name
+            'x3_both' => array( 'Module' => 'x3fetch', 'FunctionName' => 'greet', 'Parameter' => array( 'name' => 'who', 'greeting' => 'salutation' ),
+                                'Constant' => array( 'greeting' => 'Hey' ) ),
         ) ) );
     }
 
@@ -144,6 +147,12 @@ $FunctionList["no_method"] = array( "call_method" => $class + array( "method" =>
             'alias with a variable'   => array( '{fetch_alias("x3_hello",hash("who",$w))}', array( 'w' => 'Flo' ), 'Hey, Flo' ),
             'alias list constant'     => array( '{fetch_alias("x3_join")}', array(), 'a|b;c|d' ),
             'alias constant overridden' => array( '{fetch_alias("x3_join",hash("glue","/"))}', array(), 'a/b;c/d' ),
+            // a translated parameter with a constant (eZFunctionHandler::executeAlias()): the constant wins over the
+            // translated name, only the untranslated name overrides it
+            'alias translated constant'            => array( '{fetch_alias("x3_both",hash("who","Lu"))}', array(), 'Hey, Lu' ),
+            'alias translated constant, translated name' => array( '{fetch_alias("x3_both",hash("who","Lu","salutation","Yo"))}', array(), 'Hey, Lu' ),
+            'alias translated constant, untranslated name' => array( '{fetch_alias("x3_both",hash("who","Lu","greeting","Ok"))}', array(), 'Ok, Lu' ),
+            'alias translated constant, variable value' => array( '{fetch_alias("x3_both",hash("who",$w,"greeting",$g))}', array( 'w' => 'Mo', 'g' => 'Hi' ), 'Hi, Mo' ),
             // the whole parameter hash in a variable: the constants apply as with a literal hash
             'alias hash variable, constant applied' => array( '{fetch_alias("x3_hello",$p)}', array( 'p' => array( 'who' => 'Gil' ) ), 'Hey, Gil' ),
             'alias hash variable, constant overridden' => array( '{fetch_alias("x3_hello",$p)}', array( 'p' => array( 'who' => 'Hal', 'greeting' => 'Yo' ) ), 'Yo, Hal' ),

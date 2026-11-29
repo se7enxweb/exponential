@@ -8,7 +8,10 @@ interpreter, who can notice, and what to check.
 
 **What changed.** A variable that exists with the value `null` counts as existing in compiled templates, as it
 always did in interpreted ones. `{default}` no longer replaces it with its fallback and no longer removes it at the
-end tag; `{let}` does not overwrite it. A variable that does not exist is still defined and removed at the end tag.
+end tag; `{let}` does not overwrite it (the interpreter also writes a warning that the variable already exists; the
+compiled code does not). A variable that does not exist is still defined and removed at the end tag. The same holds
+for `{include}` and `{tool_bar}`: a variable of the caller that holds null and is overwritten by a parameter of the
+include is given back as null afterwards, where the compiled code removed it.
 
 **Who is affected.** Templates that rely on `{default var=fallback}` supplying the fallback when the caller passes
 `null` explicitly, with compilation enabled. They saw the fallback before; they now see `null`, which is what the same
@@ -30,6 +33,12 @@ compilation off.
 
 **What to do.** Check the pages that fetch through such aliases: the result now equals the interpreted one. To keep a
 value the alias defines as a constant, pass the key in `$params` explicitly. Compilation off needs no change.
+
+The same rules now apply when the parameters are written in the template (`hash( ... )`): a constant is looked up by
+the function's own parameter name, also for a parameter the alias renames with `Parameter[]`; it wins over a value
+given under the renamed name, and only a value under the function's own name overrides it. A constant that names an
+empty list (`Constant[class_filter_array]=`) counts as no constant, so the parameter's default applies, as in
+interpreted templates.
 
 ## A compiled include survives a template cache clear
 
