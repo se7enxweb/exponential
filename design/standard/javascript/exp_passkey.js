@@ -10,6 +10,8 @@
  *
  * On the sign-in form the browser's passkey autofill ("conditional mediation") is started when the browser offers it:
  * the user name field (autocomplete="username webauthn") then lists the site's passkeys, and choosing one signs in.
+ * Not when the options carry expAutofill: false (a browser an account of [PasskeySettings] PromptExclude* signed in
+ * with); the button still works.
  *
  * Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved. GNU General Public License v2.0 (or any later version).
  */
@@ -54,6 +56,8 @@
 
     function requestOptions( o ) {
         var copy = JSON.parse( JSON.stringify( o ) );
+        // the kernel's own hint, not an option of WebAuthn
+        delete copy.expAutofill;
         copy.challenge = toBuffer( o.challenge );
         copy.allowCredentials = ( o.allowCredentials || [] ).map( function ( c ) {
             return { type: c.type, id: toBuffer( c.id ) };
@@ -172,7 +176,9 @@
 
     function startConditional( form ) {
         var o = options( form );
-        if ( !o || typeof window.PublicKeyCredential.isConditionalMediationAvailable !== 'function' || typeof AbortController !== 'function' ) {
+        // expAutofill false: an account without passkey prompts ([PasskeySettings] PromptExclude*) signed in with this
+        // browser; only the button starts a passkey
+        if ( !o || o.expAutofill === false || typeof window.PublicKeyCredential.isConditionalMediationAvailable !== 'function' || typeof AbortController !== 'function' ) {
             return;
         }
         window.PublicKeyCredential.isConditionalMediationAvailable().then( function ( yes ) {

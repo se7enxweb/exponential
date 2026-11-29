@@ -614,6 +614,13 @@ class ezpKernelWeb implements ezpWebBasedKernelHandler
             {
                 setcookie( 'is_logged_in', '', array( 'expires' => 1 ) + eZSession::siteCookieOptions() );
             }
+
+            // [PasskeySettings] PromptExclude*: the browser a listed account is signed in with starts no passkey
+            // autofill on its sign-in form (doc/eng-us/guides/passkeys.md); nothing happens while no account is listed
+            if ( class_exists( 'expPasskeyPrompts' ) )
+            {
+                expPasskeyPrompts::syncBrowser();
+            }
         }
 
         // site.ini [Session] CookieAlwaysAddToHttpResponse: the session cookie in every response, for a load balancer

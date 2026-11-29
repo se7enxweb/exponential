@@ -372,7 +372,12 @@ class Login extends \Exponential\Runnable\ModuleView
         $tpl->setVariable( 'failed_login_attempts', $failedLoginAttempts, 'User' );
         $tpl->setVariable( 'max_num_of_failed_login', $maxNumOfFailedLogin, 'User' );
         // the passkey sign-in: the options of the browser's dialog (a new challenge each time the form is shown)
-        $tpl->setVariable( 'passkey_options', $passkeyOffered ? json_encode( $passkeyService->loginOptions(), JSON_UNESCAPED_SLASHES ) : '' );
+        // on a browser a listed account of [PasskeySettings] PromptExclude* signed in with, the browser's passkey
+        // autofill is not started (expAutofill, read by exp_passkey.js); the button stays
+        $passkeyLoginOptions = $passkeyOffered ? $passkeyService->loginOptions() : null;
+        if ( $passkeyLoginOptions && class_exists( 'expPasskeyPrompts' ) && \expPasskeyPrompts::browserQuiet() )
+            $passkeyLoginOptions['expAutofill'] = false;
+        $tpl->setVariable( 'passkey_options', $passkeyLoginOptions ? json_encode( $passkeyLoginOptions, JSON_UNESCAPED_SLASHES ) : '' );
         $tpl->setVariable( 'passkey_warning', $passkeyWarning );
         // after any refused password sign-in alike, where some accounts sign in with passkeys only: the hint to use them
         $tpl->setVariable( 'passkey_only_hint', $passkeyOffered && !empty( $loginWarning ) && class_exists( 'expPasskeyPolicy' )
