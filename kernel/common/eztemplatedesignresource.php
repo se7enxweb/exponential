@@ -327,7 +327,7 @@ class eZTemplateDesignResource extends eZTemplateFileResource
                 foreach ( $matchFile['custom_match'] as $customMatch )
                 {
                     $matchOverride = true;
-                    if ( count( $customMatch['conditions'] ) > 0 )
+                    if ( !empty( $customMatch['conditions'] ) && is_array( $customMatch['conditions'] ) )
                     {
                         foreach ( array_keys( $customMatch['conditions'] ) as $conditionKey )
                         {
@@ -1005,7 +1005,8 @@ class eZTemplateDesignResource extends eZTemplateFileResource
             // if ( $overrideMatchFilePath )
             // {
             $customMatchArray = array();
-            $customMatchArray['conditions'] = isset( $overrideSetting['Match'] ) ? $overrideSetting['Match'] : null;
+            // A rule without Match conditions is a default match: an empty list, never null
+            $customMatchArray['conditions'] = isset( $overrideSetting['Match'] ) && is_array( $overrideSetting['Match'] ) ? $overrideSetting['Match'] : array();
             $customMatchArray['match_file'] = $overrideMatchFilePath;
             $customMatchArray['match_file_raw'] = $overrideMatchFile;
             $customMatchArray['override_name'] = $overrideName;

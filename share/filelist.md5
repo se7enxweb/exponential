@@ -25991,7 +25991,7 @@ cc685aead8cb4855eac2315619942ceb  kernel/common/ezpackageoperator.php
 0962b380283b77d7e8d748fd0c4b64c1  kernel/common/ezpsiteaccessurloperator.php
 6bfdf87fcdba86ebd54462c1f88dae6c  kernel/common/ezsimpletagsoperator.php
 4b5d1a973e57e215dd13d7c727304976  kernel/common/eztemplateautoload.php
-2a3c98084f9fc3409330d3b00e8f6c93  kernel/common/eztemplatedesignresource.php
+3a32c2c13b97a68f121cef6a49383c23  kernel/common/eztemplatedesignresource.php
 ac7e3938ab7259fdf202ac413202294f  kernel/common/eztemplatesstatisticsreporter.php
 1aa32dd9cfb3ea04f18ddc493fe13d9b  kernel/common/eztocoperator.php
 2e2ef8c87d7ea07d544fed51d759cbf5  kernel/common/eztopmenuoperator.php
@@ -30530,6 +30530,7 @@ c532874aa30577d3d43f5f1a7390a973  tests/tests/kernel/classes/xmltext/eZXMLTextTy
 ba57f1ec1844cb545a3420a7f0deca4a  tests/tests/kernel/common/eZKernelCommonOperatorsTest.php
 9a2a29d4aaa0e37b9e22b24f92ca281b  tests/tests/kernel/common/eZTemplateDesignResourceNoSiteAccessTest.php
 399f48d41a221fea4a85959bb5a9ed9f  tests/tests/kernel/common/eZTemplateDesignResourceNullSiteAccessTest.php
+053167560257206bc670d983fe12f747  tests/tests/kernel/common/eZTemplateDesignResourceOverrideWithoutMatchTest.php
 bea9045f625e3339a69ccfed817f0976  tests/tests/kernel/common/eZTemplateDesignResourceSetKeyValueTest.php
 cb7f7c6ac1a4b4d5efcbc7df5b3d0168  tests/tests/kernel/common/eZTemplateRawURLEncodeOperatorTest.php
 6955ccef32aea58eea664b637c6cd405  tests/tests/kernel/common/eZTemplatesStatisticsReporterEditUrlTest.php
