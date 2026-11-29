@@ -783,6 +783,9 @@ class eZSimplifiedXMLInputParser extends eZXMLInputParser
                     {
                         $this->handleError( eZXMLInputParser::ERROR_DATA,
                                             ezpI18n::tr( 'kernel/classes/datatypes/ezxmltext', "Node '%1' does not exist.", '', array( $nodePath ) ) );
+                        // Without a node there is no node_id to store; drop the target like the other refusals do.
+                        $element->removeAttribute( 'href' );
+                        return $ret;
                     }
                     else
                     {

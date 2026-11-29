@@ -28,6 +28,8 @@
  * TODO: replace ezpClass params with struct
  * TODO: add check for type string (only registered datatypes should be allowed) in ezpClass::add()
  */
+// __get() and __set() keep their values in properties made on first use
+#[\AllowDynamicProperties]
 class ezpClass
 {
     /**
