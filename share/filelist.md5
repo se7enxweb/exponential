@@ -32,7 +32,7 @@ da08b7036fa3ea877d5b1208eeb18149  CONTRIBUTING.md
 0ac54ae6428b5fa6560b94faa152100f  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 fec8e184c046898f71a24fa2008c767f  autoload.php
-a5152d5fc66c3495730caa981afa08b3  autoload/ezp_kernel.php
+01c34bca258a4dc1484fe4fb6c937f7f  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -2431,7 +2431,7 @@ ea121025d3e61e88178b4cc5672e3f76  design/standard/javascript/contentstructuremen
 3bdbee98fb080a3dbf3b9ee05e7badae  design/standard/javascript/dashboard_community_activity.js
 ff23b2b1387845ae5f541b38a7951963  design/standard/javascript/exp_bookmarks.js
 d08783f2daf83aa4a2db1ee9b6d12d3b  design/standard/javascript/exp_image_swap.js
-cc6ffb19813f6af16f7c481de890d587  design/standard/javascript/exp_passkey.js
+e6743fb91e31afb7d9ff3af21e2142af  design/standard/javascript/exp_passkey.js
 3e27389cb0e9b7fcbc78aa9f77b83e9f  design/standard/javascript/exp_password_field.js
 b8c91691f6f4c2a012fac6884a2523b7  design/standard/javascript/expdebugbar-head.js
 28ded16c3e8e8a1c6c1eab4b68f23558  design/standard/javascript/expdebugbar.js
@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-11278fb2a011ea063e1de7e15ace8fb9  doc/changelogs/6.0/6.0.15.md
+43bd4e367e9953fe5077e7e9c1d1479f  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -7376,7 +7376,7 @@ c1af1e57aab428c892c4e04cfe7c6cb4  doc/eng-us/guides/notifications-developer.md
 ddbe1a76e85453bb67b54a60ac50b4c3  doc/eng-us/guides/object-states.md
 aa0eaa682c2b49c6fbbc9e3dd817f5b6  doc/eng-us/guides/operating-a-site.md
 9616c17f692d708958fb6bd0d01041f3  doc/eng-us/guides/packages.md
-a9e263b9dc1180066ed522ffcde201ac  doc/eng-us/guides/passkeys.md
+11b0fb5d2923e7036b80e7d616b9bef8  doc/eng-us/guides/passkeys.md
 d79ee6f6d33aa7bb6763edf5adab0741  doc/eng-us/guides/pdf-exports.md
 f2a5a38aa054a26eec28886ade18b85c  doc/eng-us/guides/preloading-caches.md
 a18d1933d4f72ad93e278381d78e827f  doc/eng-us/guides/remote-services-and-apps.md
@@ -13867,7 +13867,7 @@ bb60c3e2c793e9b30a9768ec74cce73b  doc/ger-de/anleitungen/migrationen-php.md
 a0976fe58065ceb997a8d1fac6b00996  doc/ger-de/anleitungen/objektzustaende.md
 fb6880b3d82b28215fb0d664ecf3f351  doc/ger-de/anleitungen/oeffentlich-entwickeln-kostenlos-veroeffentlichen.md
 1271f7f154a24ac92678b9dc95861a1a  doc/ger-de/anleitungen/pakete.md
-575b4ba2020a8e3d1d389c78eb8b9257  doc/ger-de/anleitungen/passkeys.md
+09d6d9b47312e86c1b08ce3570ad2b95  doc/ger-de/anleitungen/passkeys.md
 e6b2e42e0fbcb6f71c0d627295536c75  doc/ger-de/anleitungen/pdf-exporte.md
 56470f8dfea3c44fa63d159a72d8e61b  doc/ger-de/anleitungen/request-shield.md
 9d9d0b45f6e5b598a3afb9b8e8322dd5  doc/ger-de/anleitungen/rest-api-v1-und-v2.md
@@ -25668,7 +25668,7 @@ a6e39b4dfba3acb5a785158f637dae90  kernel/classes/packageinstallers/ezinstallscri
 cb58d29d3a1f8bc5953bafba592bd0b0  kernel/classes/passkey/exppasskey.php
 c6e81d7b207ab8dc726d42ea3ee8de81  kernel/classes/passkey/exppasskeyauthenticators.php
 23db1dafb49d6e3000cd96fdc80a243c  kernel/classes/passkey/exppasskeylogin.php
-4c32deb5576bde40a93f7135e54eca69  kernel/classes/passkey/exppasskeypolicy.php
+fdb394f0cf44fb37f402710978e0e5a5  kernel/classes/passkey/exppasskeypolicy.php
 a9b697bd5aa257759d67b76e6d698e46  kernel/classes/passkey/exppasskeypolicyhandler.php
 508220ace55e5fe32ff43e600a84a076  kernel/classes/passkey/exppasskeyschema.php
 36dddc96b1b4f18ff99ad0104575785c  kernel/classes/passkey/exppasskeyservice.php
@@ -25677,7 +25677,7 @@ a9b697bd5aa257759d67b76e6d698e46  kernel/classes/passkey/exppasskeypolicyhandler
 b8663b5bc9d3fd71e29be869d49179b5  kernel/classes/pdfexport/exppdfexportform.php
 4ba548e46f79d855472bdfa6ad13ce34  kernel/classes/pdfexport/exppdfexportgenerator.php
 22cf7388726f41f5bd0329581cf2b9e2  kernel/classes/pdfexport/exppdfexportinfo.php
-445c248d94afef3fd44fe96e495a91f3  kernel/classes/reauth/expreauth.php
+a3d0c5a74fe9bf1f887ad73242189187  kernel/classes/reauth/expreauth.php
 4a9f5c4a52e29b3fc65b436472e667af  kernel/classes/reauth/expreauthcodehandler.php
 4b7d5adf1d78ab8290fc594e5363442a  kernel/classes/reauth/expreauthrules.php
 72e0b6577691c95bca043af342f5f117  kernel/classes/reauth/expreauthsettings.php
@@ -26528,7 +26528,7 @@ e6144e472a2c4552d0be9718564e8b4c  kernel/private/classes/ezpkernel.php
 be8cdbb5b8fe8e504850e689e21def82  kernel/private/classes/ezpkernelredirect.php
 cae1daaf1de53266d1073fd3a76faa21  kernel/private/classes/ezpkernelresult.php
 cfb368b88c619b389425dee03f10b9c0  kernel/private/classes/ezpkerneltreemenu.php
-d488195ec172779af065ccece70423b2  kernel/private/classes/ezpkernelweb.php
+ce56d1bc9da0511ef7768a54b1d4889b  kernel/private/classes/ezpkernelweb.php
 5c244f8105822a81124a48dcf75f657f  kernel/private/classes/ezplanguageswitcher.php
 69d8850cc8d71b9a27d3ddc558d04268  kernel/private/classes/ezpmail.php
 8dcd128ae32ce6b90bb3bd055edaaeda  kernel/private/classes/ezpmobiledevicedetect.php
@@ -26863,7 +26863,7 @@ bb45ce10c12eb585fb0f8544949b1c3a  kernel/private/classes/views/user/deactivate.p
 3abb2b6eb09529b6521212cf9e9326e9  kernel/private/classes/views/user/edit.php
 7c19e24764937a0e430a7d2c998710ab  kernel/private/classes/views/user/forgotpassword.php
 66c2f4e450819be8121b06edc97ce7c1  kernel/private/classes/views/user/hygiene.php
-b43b27bacf6a5cf2bc8311978cf99b1a  kernel/private/classes/views/user/login.php
+dc56b36ce80eeffa257665e70455763d  kernel/private/classes/views/user/login.php
 2c3b0bfa1492741b9351ab4f1d197d8b  kernel/private/classes/views/user/logout.php
 630c0395e0a5136d4d732a591fa0898d  kernel/private/classes/views/user/megamenu.php
 a4a2327d638cb2c6be12a2ec89795421  kernel/private/classes/views/user/password.php
@@ -27848,7 +27848,7 @@ fab0b95424f1f85dc539d73f65d8b92c  settings/rest.ini
 b75d6cc4813cbfb205d287d31c50890a  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
 536ebb4ea06f8573c443632e889207d9  settings/shopaccount.ini
-3b872c9843ceae43e03357df70ee7610  settings/site.ini
+b884f275e09e86e24b144e6884a3b6d4  settings/site.ini
 6ab42322e9bd79fffa4d3ff3e7876b61  settings/siteaccess/mysite/override.ini.append
 2f9737c378b44049bb74006cdbae6bb9  settings/siteaccess/mysite/site.ini.append
 459570c4f6e440a4f8fdc53cc37675b2  settings/siteaccess/plain/override.ini.append
@@ -31741,3 +31741,5 @@ e8a786105c447a238e05ac17a1dfb355  tests/tests/lib/ezdb/expDBLikeEscapeTest.php
 0a229e447cedb6a6312ef63c6193bcdc  tests/tests/lib/ezdb/expDBLimitOffsetIntegersTest.php
 1ebc20297ef84c89bf087ae4c51372aa  tests/tests/kernel/classes/upgrade/expUpgradeGitTest.php
 1e59295048c7e77317f53ed5ee038508  tests/tests/kernel/classes/httpcache/ezpHttpCacheRequestResetTest.php
+f6c98ab779332003d6a80c94bac42c2f  kernel/classes/passkey/exppasskeyprompts.php
+a52b9bebf4f6b8c24d90ba294c78192a  tests/tests/kernel/classes/passkey/expPasskeyPromptsTest.php
