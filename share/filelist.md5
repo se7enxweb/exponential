@@ -29397,7 +29397,7 @@ ae21d630b4f64555135aaaed6d1779c5  tests/tests/extension/cjw_newsletter/cjwNewsle
 b0c9009b1ce353ea8872d5cf447f36b4  tests/tests/extension/cjw_newsletter/cjwNewsletterFilterTest.php
 37b38427eeefe39b873db3e28945ffb0  tests/tests/extension/cjw_newsletter/cjwNewsletterFlowTest.php
 efa723bc06bf149d674075fa2df8cb19  tests/tests/extension/cjw_newsletter/cjwNewsletterGroundworkTest.php
-db5f1aff4b327797c5c371633096a30c  tests/tests/extension/cjw_newsletter/cjwNewsletterImportExportTest.php
+25bfafb08427387322b42bf091536048  tests/tests/extension/cjw_newsletter/cjwNewsletterImportExportTest.php
 ef93349942fa412c310453923ca38de7  tests/tests/extension/cjw_newsletter/cjwNewsletterIntegrationTest.php
 8dc4e6d7688ee9ae83e5e542551a8f00  tests/tests/extension/cjw_newsletter/cjwNewsletterMailTest.php
 a484ed3c1deae45f0ac2d90f07b7a625  tests/tests/extension/cjw_newsletter/cjwNewsletterMailboxTest.php
@@ -29460,13 +29460,13 @@ eda365ac165f53e660be5a5b22b050ab  tests/tests/extension/expservices/content/expV
 f937c8a01d9ac6e6896f6225a93a2bf2  tests/tests/extension/expservices/core/expIniCacheServicesTest.php
 a12bfe19be4d9372406d7eb9bbaf3e43  tests/tests/extension/expservices/core/expServiceBaseTest.php
 34baecca536824a4a98e1cdc3c6544ab  tests/tests/extension/expservices/core/expServicesCatalogTest.php
-3474e83c4ce302a1256ba885514f090c  tests/tests/extension/expservices/core/expServicesCoreTestCase.php
+d30b0fb5f4d3ca8977bde22399233db1  tests/tests/extension/expservices/core/expServicesCoreTestCase.php
 48e3ac649853b44bf7337e93e993f722  tests/tests/extension/expservices/core/expSessionSystemServicesTest.php
 54a9642d1374adac3a2dfe45237a6233  tests/tests/extension/expservices/core/expSystemDomainsServicesTest.php
 6eda8ce818837ca296fcb7f361b3e40e  tests/tests/extension/expservices/media/expFileServicesTest.php
 90a0dec03a91f7316b4aa99bcab03f3c  tests/tests/extension/expservices/media/expImageServicesTest.php
 b0bc5f76879d8578656b40f8f88551e0  tests/tests/extension/expservices/media/expMediaServicesTest.php
-9225c39d27e6d440c22446785960eadb  tests/tests/extension/expservices/media/expMediaTestCase.php
+2e895e1f5562aecf376072be6f72d4eb  tests/tests/extension/expservices/media/expMediaTestCase.php
 ad058a7c5ce43453346930ae0489ea47  tests/tests/extension/expservices/media/expTagsServicesTest.php
 7229d0efba60a401582600e04f6cfe04  tests/tests/extension/expservices/misc/expAuditServicesTest.php
 61768c8b96b284c10656447456ba1fed  tests/tests/extension/expservices/misc/expDesignServicesTest.php
