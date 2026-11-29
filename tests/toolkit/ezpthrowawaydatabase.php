@@ -19,6 +19,8 @@
  *   EXP_TEST_DB_USER         user with CREATE and DROP for exp_test_% default: [DatabaseSettings] User
  *   EXP_TEST_DB_PASSWORD     its password                            default: [DatabaseSettings] Password (*)
  *   EXP_TEST_KEEP_DATABASES  1: nothing is dropped, every database made is listed in var/log/test-databases.log
+ *   EXP_TEST_THROWAWAY       disabled: no throwaway database is made, as on a server without MySQL/MariaDB (the DB-less
+ *                            PHPUnit job of CI): the live tests skip instead of running on the shipped settings
  *   (*) only while neither EXP_TEST_DB_USER nor EXP_TEST_DB_HOST is set: the site's password and socket are never
  *       sent to another account or server.
  *
@@ -196,6 +198,11 @@ class ezpThrowawayDatabase
             return self::$unavailable;
 
         self::$unavailable = null;
+        if ( strtolower( trim( (string)getenv( 'EXP_TEST_THROWAWAY' ) ) ) === 'disabled' )
+        {
+            self::$unavailable = 'no throwaway database (EXP_TEST_THROWAWAY=disabled, as on a server without MySQL/MariaDB)';
+            return self::$unavailable;
+        }
         try
         {
             $server = self::server();

@@ -29943,7 +29943,7 @@ ecd68a82f775be0ddd4fd2f234e5596d  tests/tests/kernel/classes/eznodeassignment_te
 d075d73f5c167bc03b7c5f71d0d1f8f4  tests/tests/kernel/classes/ezpMobileDeviceDetectTest.php
 1955acb2ede33cc708a9d4499d9bcbcc  tests/tests/kernel/classes/ezpRestLazyTest.php
 02279a3d4955b36f41b88ff0f80f2d2f  tests/tests/kernel/classes/ezpTemplateOverridesTest.php
-19b8925e92976470106070ae504efc3e  tests/tests/kernel/classes/ezpThrowawayDatabaseGuardTest.php
+d2dab9d22d4410cd54326be1af82e1c8  tests/tests/kernel/classes/ezpThrowawayDatabaseGuardTest.php
 a1774faaf0ce1b92958db803c31743b5  tests/tests/kernel/classes/ezpackage_regression.php
 04478dc238acc2c04f951ff184c2b19f  tests/tests/kernel/classes/ezpackage_regression_testIssue15223.ezpkg
 a453fe970149652520dc046273c2eb33  tests/tests/kernel/classes/ezpendingactions_test.php
@@ -31323,7 +31323,7 @@ f590a05362aed567d89bc31e15bdd8c8  tests/toolkit/ezptestdatabasehelper.php
 d571e7734c85fc6e93103b0477e1ebc7  tests/toolkit/ezptestregressionsuite.php
 69a1e3e9cf0549bee590f3b2026b2fbf  tests/toolkit/ezptestrunner.php
 15e3483462faedaa46bb6fbaff98b81a  tests/toolkit/ezptestsuite.php
-16fb7a17a822d2f60b2157d873bb08fa  tests/toolkit/ezpthrowawaydatabase.php
+35da3d5cf27ed345c90587f0a982f6ca  tests/toolkit/ezpthrowawaydatabase.php
 fccf8b2cb8b58e57ad99254e2f4f346f  tests/xdebug.ini
 f92d890ddfcc48de1aa5de017166aac2  update/common/scripts/4.0/updatebinaryfile.php
 c5864cb68549315172bbf46baed55efc  update/common/scripts/4.0/updatetipafriendpolicy.php
