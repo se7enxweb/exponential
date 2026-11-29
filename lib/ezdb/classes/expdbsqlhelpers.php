@@ -417,4 +417,78 @@ class expDBSQLHelpers
         }
         return "'" . $escape( (string)$value ) . "'";
     }
+
+    /**
+     * A LIKE pattern with escape character $escape, its literal characters split from its wildcards: a list of
+     * array( kind, char ) with kind 'wild' (an unescaped % or _) or 'lit'. A trailing escape character is literal.
+     *
+     * @param string $pattern
+     * @param string $escape one character
+     * @return array[]
+     */
+    public static function likePatternParts( $pattern, $escape )
+    {
+        $pattern = (string)$pattern;
+        $parts = array();
+        $length = strlen( $pattern );
+        for ( $i = 0; $i < $length; $i++ )
+        {
+            $char = $pattern[$i];
+            if ( $char === $escape && $i + 1 < $length )
+                $parts[] = array( 'lit', $pattern[++$i] );
+            else if ( $char === '%' || $char === '_' )
+                $parts[] = array( 'wild', $char );
+            else
+                $parts[] = array( 'lit', $char );
+        }
+        return $parts;
+    }
+
+    /**
+     * The pattern with a backslash as escape character (SQL++, MySQL's default): literal %, _ and \ escaped.
+     *
+     * @param string $pattern
+     * @param string $escape the escape character the pattern was written with
+     * @return string
+     */
+    public static function likePatternWithBackslash( $pattern, $escape )
+    {
+        $out = '';
+        foreach ( self::likePatternParts( $pattern, $escape ) as $part )
+            $out .= ( $part[0] === 'lit' && strpos( '%_\\', $part[1] ) !== false ) ? '\\' . $part[1] : $part[1];
+        return $out;
+    }
+
+    /**
+     * The pattern for engines that read [...] as a set of characters and know no ESCAPE clause (MS Access):
+     * a literal %, _ or [ as [%], [_], [[].
+     *
+     * @param string $pattern
+     * @param string $escape
+     * @return string
+     */
+    public static function likePatternWithBrackets( $pattern, $escape )
+    {
+        $out = '';
+        foreach ( self::likePatternParts( $pattern, $escape ) as $part )
+            $out .= ( $part[0] === 'lit' && strpos( '%_[', $part[1] ) !== false ) ? '[' . $part[1] . ']' : $part[1];
+        return $out;
+    }
+
+    /**
+     * The pattern for engines that read [...] as a set of characters but take ESCAPE (SQL Server, ASE): the same
+     * escape character, also before a literal [.
+     *
+     * @param string $pattern
+     * @param string $escape
+     * @return string
+     */
+    public static function likePatternEscapingBrackets( $pattern, $escape )
+    {
+        $out = '';
+        foreach ( self::likePatternParts( $pattern, $escape ) as $part )
+            $out .= ( $part[0] === 'lit' && ( $part[1] === '%' || $part[1] === '_' || $part[1] === '[' || $part[1] === $escape ) )
+                ? $escape . $part[1] : $part[1];
+        return $out;
+    }
 }

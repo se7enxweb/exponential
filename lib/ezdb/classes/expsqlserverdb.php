@@ -327,7 +327,7 @@ class expSQLServerDB extends eZDBInterface
      */
     public function prepareStatement( $sql )
     {
-        $sql = expSQLServerDialect::bracketNameOnlyWords( expSQLServerDialect::backticksToBrackets( trim( (string)$sql ) ) );
+        $sql = expSQLServerDialect::likeEscapeBrackets( expSQLServerDialect::bracketNameOnlyWords( expSQLServerDialect::backticksToBrackets( trim( (string)$sql ) ) ) );
         $identityTable = null;
         $identityInsert = null;
         $kind = expSQLServerDialect::statementKind( $sql );

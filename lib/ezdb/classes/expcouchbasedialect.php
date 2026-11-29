@@ -834,6 +834,7 @@ class expCouchbaseDialect
     protected function expressionTokens( array $tokens, array $scope )
     {
         $out = array();
+        $tokens = self::likeEscapeToBackslash( $tokens );
         $n = count( $tokens );
         $pending = null;       // the kind a following literal is converted to
         $pendingUntil = 0;     // literals left (0: none; -1: a list in parentheses)
@@ -1912,6 +1913,27 @@ class expCouchbaseDialect
         if ( in_array( $code, array( 12003, 12021, 13014 ), true ) )
             return 1146;
         return $code ? $code : 1;
+    }
+
+    /**
+     * SQL++'s LIKE escapes with a backslash only: a pattern followed by ESCAPE '<c>' with another character is
+     * rewritten to backslash escapes, and its ESCAPE to '\' (Exponential's like filters write ESCAPE '!').
+     *
+     * @param array[] $tokens lexer tokens array( type, text, value )
+     * @return array[]
+     */
+    public static function likeEscapeToBackslash( array $tokens )
+    {
+        $n = count( $tokens );
+        for ( $i = 0; $i + 2 < $n; $i++ )
+        {
+            if ( $tokens[$i][0] !== 'str' || !expCouchSQLLexer::isKeyword( $tokens[$i + 1], 'ESCAPE' )
+                 || $tokens[$i + 2][0] !== 'str' || strlen( (string)$tokens[$i + 2][2] ) !== 1 || $tokens[$i + 2][2] === '\\' )
+                continue;
+            $tokens[$i][2] = expDBSQLHelpers::likePatternWithBackslash( (string)$tokens[$i][2], (string)$tokens[$i + 2][2] );
+            $tokens[$i + 2][2] = '\\';
+        }
+        return $tokens;
     }
 }
 ?>

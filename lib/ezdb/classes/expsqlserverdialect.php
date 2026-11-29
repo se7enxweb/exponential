@@ -1542,4 +1542,38 @@ class expSQLServerDialect
             return $value;
         return in_array( strtolower( trim( (string)$value ) ), array( '1', 'yes', 'true', 'enabled', 'on' ), true );
     }
+
+    /**
+     * Every LIKE pattern followed by ESCAPE '<c>': a literal [ escaped with <c> too, as SQL Server and ASE read
+     * [...] as a set of characters (Exponential's like filters write ESCAPE '!').
+     *
+     * @param string $sql
+     * @return string
+     */
+    public static function likeEscapeBrackets( $sql )
+    {
+        if ( stripos( $sql, 'ESCAPE' ) === false || strpos( $sql, '[' ) === false )
+            return $sql;
+        $tokens = expSQLServerLexer::tokenize( $sql );
+        $significant = array();
+        foreach ( $tokens as $index => $token )
+            if ( !expSQLServerLexer::isNoise( $token ) )
+                $significant[] = $index;
+        $strings = array( expSQLServerLexer::STRING, expSQLServerLexer::NSTRING );
+        $count = count( $significant );
+        for ( $k = 0; $k + 2 < $count; $k++ )
+        {
+            $pattern = $tokens[$significant[$k]];
+            $escape = $tokens[$significant[$k + 2]];
+            if ( !in_array( $pattern['type'], $strings, true ) || !in_array( $escape['type'], $strings, true )
+                 || expSQLServerLexer::keyword( $tokens[$significant[$k + 1]] ) !== 'ESCAPE' )
+                continue;
+            $char = expSQLServerLexer::literalValue( $escape );
+            $value = expSQLServerLexer::literalValue( $pattern );
+            if ( strlen( $char ) !== 1 || strpos( $value, '[' ) === false )
+                continue;
+            $tokens[$significant[$k]]['text'] = self::stringLiteral( expDBSQLHelpers::likePatternEscapingBrackets( $value, $char ) );
+        }
+        return expSQLServerLexer::join( $tokens );
+    }
 }
