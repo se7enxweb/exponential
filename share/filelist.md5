@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-93dc4642619577932d3f1e38cf0eb5b2  doc/changelogs/6.0/6.0.15.md
+b966171d8a769a000061131948cd712e  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -25280,8 +25280,8 @@ b6fe84dd4da9c5307bec78f47844b484  kernel/classes/ezproductcollectionitem.php
 377137623c81c7c63a5adc6dfcfd3dd2  kernel/classes/ezproductcollectionitemoption.php
 feed9e17f0e8655d9fa1ae9ad54e4037  kernel/classes/ezredirectmanager.php
 693de40a04321e2e13e4a856b050483c  kernel/classes/ezrole.php
-86f67cbb97012c4bfefba9d16f238afb  kernel/classes/ezrssexport.php
-7e58987327adf54d6ac7bb266d3497d4  kernel/classes/ezrssexportitem.php
+b0d003c5440ba64bde1dcc6bab4e1772  kernel/classes/ezrssexport.php
+df8b1ada63fc852bcf49696f23e5b56a  kernel/classes/ezrssexportitem.php
 b21d239c308cd93aee8de3c1e45a6f1d  kernel/classes/ezrssexportopmlitem.php
 42deb8284e60f06dd844ea97bf460318  kernel/classes/ezrssimport.php
 f75f9c5eb97481c607be9212bdeec09c  kernel/classes/ezruncronjobs.php
@@ -26747,7 +26747,7 @@ c6b6a4eb3ecc7c6b952f02a3bde1959e  kernel/private/classes/views/role/policyedit.p
 262a998a98c6111bb330d7aacb07e172  kernel/private/classes/views/role/view.php
 b527e7e4257c9e92f6475b62ab904663  kernel/private/classes/views/rss/edit_export.php
 8e506755f8473ada559a5b167e8e0833  kernel/private/classes/views/rss/edit_import.php
-af4ce301f5b0ca60effc687c57a52b13  kernel/private/classes/views/rss/feed.php
+3fe82d2223f0e455d6543a9bea0f9f75  kernel/private/classes/views/rss/feed.php
 4197ae3573c4056b0ece5e28b27a8cd0  kernel/private/classes/views/rss/list.php
 d6eecebf1c39c58bd8cff7d8b28e2265  kernel/private/classes/views/search/stats.php
 14e145e8a862abbb82da66d6d5501bab  kernel/private/classes/views/secrets/list.php
@@ -29781,7 +29781,7 @@ c1eb42b947c56880b3663d03b5169818  tests/tests/kernel/classes/eZPersistentObjectM
 1c933723f038f2ab8ebe3e74278423b3  tests/tests/kernel/classes/eZProductCollectionTest.php
 8956d9d8bbfe3496c2af409dd84f0675  tests/tests/kernel/classes/eZRSSExportFeedEscapingTest.php
 0529252288bc3ee8a3e31ae5489a773f  tests/tests/kernel/classes/eZRSSExportOPMLItemTest.php
-ecc8167bd3c7efc098dcc5a770698b4a  tests/tests/kernel/classes/eZRSSExportTest.php
+1c41bc26d912adea7beb423dd4953286  tests/tests/kernel/classes/eZRSSExportTest.php
 7dfb406ffa0c7748674f087d799cd567  tests/tests/kernel/classes/eZRedirectManagerSafeURITest.php
 4fe4878998b28eb3c90cc112c3a32a1a  tests/tests/kernel/classes/eZRoleAccessArrayPrefetchLiveTest.php
 c67d42aeaa9813f88f025b4dfa424b7a  tests/tests/kernel/classes/eZRoleAssignmentPageLiveTest.php

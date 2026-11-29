@@ -915,6 +915,8 @@ class eZRSSExport extends eZPersistentObject
                 continue;
 
             $object  = $node->attribute( 'object' );
+            if ( !$object instanceof eZContentObject )
+                continue;
             $dataMap = $object->dataMap();
 
             $mapping = false;
@@ -1736,6 +1738,23 @@ class eZRSSExport extends eZPersistentObject
         return $itemList;
     }
 
+    /**
+     * Whether the export still has a node to read from: an RSS, ATOM or podcast export whose every source node was
+     * removed has none (rss/feed answers 404 then). An export without sources (OPML lists its own outlines) counts as
+     * having one.
+     *
+     * @return bool
+     */
+    function hasSourceNode()
+    {
+        if ( $this->attribute( 'rss_version' ) === 'OPML' )
+            return true;
+        $items = $this->fetchItems();
+        if ( !is_array( $items ) || !count( $items ) )
+            return true;
+        return count( eZRSSExportItem::getAttributeMappings( $items ) ) > 0;
+    }
+
     function getObjectListFilter()
     {
         if ( $this->MainNodeOnly == 1 )
@@ -1848,6 +1867,11 @@ class eZRSSExport extends eZPersistentObject
                     continue;
                 }
                 $object = $node->attribute( 'object' );
+                if ( !$object instanceof eZContentObject )
+                {
+                    // a node whose object is gone (removed meanwhile): nothing to show
+                    continue;
+                }
                 $dataMap = $object->dataMap();
                 if ( $useURLAlias === true )
                 {

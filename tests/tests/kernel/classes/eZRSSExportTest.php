@@ -437,6 +437,27 @@ class eZRSSExportTest extends ezpDatabaseTestCase
         $dom = new DomDocument( '1.0' );
         $this->assertTrue( $dom->loadXML( $xml, LIBXML_NOERROR | LIBXML_NOWARNING ), 'the feed is still made' );
         $this->assertSame( 0, $dom->getElementsByTagName( 'item' )->length, 'the item without its title attribute is left out' );
+        $this->assertTrue( $rssExport->hasSourceNode() );
+    }
+
+    /**
+     * An export whose every source node was removed has no source node any more (rss/feed answers 404 for it), and
+     * the mappings of no node are an empty list, never undefined.
+     */
+    public function testAnExportWhoseSourceNodesAreGoneHasNoSource()
+    {
+        $folderId = $this->createEZPFolder( __FUNCTION__ );
+        $rssExport = $this->createEZPRSSExport( '2.0', $folderId, 'Gone source', 'Its folder is removed' );
+        $this->assertTrue( $rssExport->hasSourceNode() );
+
+        foreach ( $rssExport->fetchItems() as $item )
+        {
+            $item->setAttribute( 'source_node_id', 999999999 );
+            $item->store();
+        }
+        $this->assertFalse( $rssExport->hasSourceNode() );
+        $this->assertSame( array(), eZRSSExportItem::getAttributeMappings( $rssExport->fetchItems() ) );
+        $this->assertSame( array(), eZRSSExportItem::getAttributeMappings( array() ) );
     }
 }
 ?>
