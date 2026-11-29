@@ -98,9 +98,10 @@ trashed (the `trashed` column) back from the start of the run. Days are calendar
 item trashed exactly 90 days ago, to the second, is purged; across a change of daylight saving time the limit moves
 by an hour. Empty or `0`, the default, purges everything as before. A value that is not a whole number of days up to
 36500 (`90 days`, `-1`) purges nothing and reports an error on the command line and in the error log, so a typo
-cannot empty the trash. `bin/php/trashpurge.php` is not affected; give it `--trashed-days=<days>`. Both refuse an age
-so large that the date arithmetic overflows (it used to match every item, or a date that was not that many days
-back).
+cannot empty the trash. `bin/php/trashpurge.php` takes `--trashed-days=<days>`, a whole number from 1 to 36500; any
+other value (empty, `0`, `abc`, `-3`, `36501`) exits with code 2 and purges nothing, where it used to purge the
+whole trash. Both refuse an age so large that the date arithmetic overflows (it used to match every item, or a date
+that was not that many days back).
 
 The setting is read from `content.ini` as the siteaccess the cronjob runs for sees it: `runcronjobs.php -s
 <siteaccess>`, the siteaccess chosen under Setup > Cronjobs, or the default siteaccess without `-s`. A value in
@@ -220,6 +221,18 @@ A site that recorded the user in a table of its own (an extension that replaced 
 it into `trashed_by` with SQL instead.
 
 ## For developers
+
+### Stored attribute rows
+
+`eZContentObject::purge()` and `eZContentObjectTrashNode::storeToTrash()` hand the stored attribute rows of an
+object to their datatypes through `eZContentObject::visitStoredAttributes()`. Each row, of every version and
+translation, reaches its datatype once, however many rows the object has; rows are not read in pages by offset,
+because the attribute ID is not unique across versions.
+
+### URL aliases of purged objects
+
+Purging an object that still has locations removes the URL aliases of those locations, as removing a location does,
+so the paths become free for the next object with the same name.
 
 ### Filtering in PHP
 

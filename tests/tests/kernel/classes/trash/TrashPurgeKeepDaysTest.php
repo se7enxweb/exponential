@@ -163,7 +163,9 @@ class TrashPurgeKeepDaysTest extends PHPUnit\Framework\TestCase
     {
         $now = 1791500000; // 2026-10-09
         $this->assertNull( eZScriptTrashPurge::trashedBefore( null, $now ) );
-        $this->assertNull( eZScriptTrashPurge::trashedBefore( 0, $now ) );
+        foreach ( array( 0, '', '0', '3o', '1.5', false, ' 30', '-3', 1.5 ) as $invalid )
+            $this->assertFalse( eZScriptTrashPurge::trashedBefore( $invalid, $now ), var_export( $invalid, true ) );
+        $this->assertSame( strtotime( '-30 days', $now ), eZScriptTrashPurge::trashedBefore( '30', $now ) );
         $this->assertSame( strtotime( '-1 days', $now ), eZScriptTrashPurge::trashedBefore( 1, $now ) );
         $this->assertSame( strtotime( '-36500 days', $now ), eZScriptTrashPurge::trashedBefore( 36500, $now ) );
         // calendar days: across a change of daylight saving time an hour more or less than 90 * 86400 seconds
@@ -171,5 +173,25 @@ class TrashPurgeKeepDaysTest extends PHPUnit\Framework\TestCase
             $this->assertEqualsWithDelta( 90 * 86400, $at - eZScriptTrashPurge::trashedBefore( 90, $at ), 3600 );
         $this->assertFalse( eZScriptTrashPurge::trashedBefore( -5, $now ), 'a negative age is a future date' );
         $this->assertFalse( eZScriptTrashPurge::trashedBefore( 'abc', $now ) );
+    }
+
+    public function testRunRefusesAZeroAge()
+    {
+        $purge = new eZScriptTrashPurge( eZCLI::instance(), true );
+        $this->assertFalse( $purge->run( 100, 0, 0 ) );
+    }
+
+    public function testTrashedDaysOption()
+    {
+        $this->assertNull( eZScriptTrashPurge::trashedDaysOption( null ) );
+        foreach ( array( '30', 30, '030' ) as $value )
+        {
+            $this->assertSame( 30, eZScriptTrashPurge::trashedDaysOption( $value ), var_export( $value, true ) );
+        }
+        $this->assertSame( 36500, eZScriptTrashPurge::trashedDaysOption( '36500' ) );
+        foreach ( array( '', '0', 0, 'abc', '-3', '3o', '1.5', ' 30', '36501', 36501, '1' . str_repeat( '0', 18 ) ) as $value )
+        {
+            $this->assertFalse( eZScriptTrashPurge::trashedDaysOption( $value ), var_export( $value, true ) );
+        }
     }
 }

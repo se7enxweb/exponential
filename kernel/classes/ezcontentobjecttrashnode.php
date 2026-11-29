@@ -187,24 +187,11 @@ class eZContentObjectTrashNode extends eZContentObjectTreeNode
                 $db->commit();
                 return;
             }
-            $offset = 0;
-            $limit = 20;
-            while (
-                $contentobjectAttributes = $contentObject->allContentObjectAttributes(
-                    $contentObject->attribute( 'id' ), true,
-                    array( 'limit' => $limit, 'offset' => $offset )
-                )
-            )
+            // Not paged with limit/offset: the attribute id is not unique across versions, so offset paging repeats or misses rows.
+            eZContentObject::visitStoredAttributes( $contentObject->attribute( 'id' ), function( $dataType, $contentobjectAttribute )
             {
-                foreach ( $contentobjectAttributes as $contentobjectAttribute )
-                {
-                    $dataType = $contentobjectAttribute->dataType();
-                    if ( !$dataType )
-                        continue;
-                    $dataType->trashStoredObjectAttribute( $contentobjectAttribute );
-                }
-                $offset += $limit;
-            }
+                $dataType->trashStoredObjectAttribute( $contentobjectAttribute );
+            } );
 
         }
         catch ( Throwable $e )
