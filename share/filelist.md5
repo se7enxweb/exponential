@@ -3051,7 +3051,7 @@ e0f8f1ea3463c55b6c0ccbf5fcf80585  design/standard/templates/navigator/google.tpl
 a484d7ff68f29dd25f67b726aef8cd5d  design/standard/templates/navigator/monthview.tpl
 250fa234b4cd2d736b8b4a3df298a656  design/standard/templates/navigator/simple.tpl
 f11b0c55232f5e96558a4d851358b09c  design/standard/templates/node/removenode.tpl
-cc4a570f43b040bfbe3f3540e06da0f3  design/standard/templates/node/removeobject.tpl
+e74df4e1f6eb0abd6c6376f5e45947ee  design/standard/templates/node/removeobject.tpl
 a4c01a562cfe7e1c50f34169d9d50a97  design/standard/templates/node/view/embed-inline.tpl
 a4c01a562cfe7e1c50f34169d9d50a97  design/standard/templates/node/view/embed.tpl
 10ac5aa0b9a7b5de7c334ebe0925b679  design/standard/templates/node/view/execute_pdf.tpl
@@ -3767,6 +3767,7 @@ f8dec2dfb81fbb16a107d0bde08c230b  doc/eng-us/bc/6.0/cli_cronjob_view_abstraction
 f504dbb0bd1d30709cde9b7def0b1c52  doc/eng-us/bc/6.0/content-export-menu.md
 cc90672fddc8e975d7107993d9b1cb59  doc/eng-us/bc/6.0/content-jobs.md
 ec94f35b9c29418f1c35fe46d54a157f  doc/eng-us/bc/6.0/content-object-fallback-locale.md
+7fff6d8efad6f66066321f176c402ab3  doc/eng-us/bc/6.0/content-removal-checks.md
 cd1045675ccede895995c5f9a4e7e4e5  doc/eng-us/bc/6.0/content-writer-and-rest-writes.md
 59ae062cb17c3b2828764e9778396f4e  doc/eng-us/bc/6.0/debug-bar.md
 dd5a75132053a4ed2a80e386eebe7f04  doc/eng-us/bc/6.0/demo-mode.md
@@ -3854,7 +3855,7 @@ fb079d25e9f453e35fa16aba655bf77b  doc/eng-us/bc/6.0/site-packages-no-extension-p
 7889f36fad4374eb4863c2f13552e5f1  doc/eng-us/bc/6.0/subitems-table-options.md
 d05afb933159cdb572cbe6d71508e874  doc/eng-us/bc/6.0/svg-images.md
 cd72965db1f76b02f5d4df61cda1e0b5  doc/eng-us/bc/6.0/translated-documentation.md
-1f7e80d3b2c53d8cd8911fb82d49f70a  doc/eng-us/bc/6.0/trash.md
+a73d21e6f50289be56d8460c10cb0e02  doc/eng-us/bc/6.0/trash.md
 64389016aada25c568fdafc2ebe6ce5e  doc/eng-us/bc/6.0/trusted-proxies.md
 78f77d46a1c4fda9c55f0f24527261ed  doc/eng-us/bc/6.0/ui-switch-design.md
 0637dd8b6d6bcb69afd7fa771041c8f5  doc/eng-us/bc/6.0/ui-switch.md
@@ -23980,7 +23981,7 @@ bc22ae6a64f892c6205805697ac3ed39  extension/expservices/classes/misc/expurlservi
 e16f0f0a5326edcfceb1674ac557ae4b  extension/expservices/classes/users/exppreferencesservices.php
 8fc0f2c27fcd26ec8f058bd4f3427228  extension/expservices/classes/users/exproleservices.php
 019aea1b13d330387007cab556bea328  extension/expservices/classes/users/expsessionadminservices.php
-8766315e694bc03696f1acf452cc93a8  extension/expservices/classes/users/expusergroupservices.php
+7f31a199fa817d36ea429671fde974e6  extension/expservices/classes/users/expusergroupservices.php
 7b364f1498e67702303a19b31d6eada4  extension/expservices/classes/users/expusersbase.php
 252c27f2fcb7f7b8fbc2718ba6c23474  extension/expservices/classes/users/expuserservices.php
 6906f121655ec940a08bd72cf7dd3e71  extension/expservices/design/expportal_jquery/javascript/portal/account.js
@@ -25215,14 +25216,14 @@ b65694da3655c15b9163466f8d814452  kernel/classes/ezcontentclassname.php
 adacab9eca6b955ca416983e4fa5b026  kernel/classes/ezcontentclassoperations.php
 c363421d42930e0f43208d87f8de7c3a  kernel/classes/ezcontentfunctions.php
 9d8c143296e3c619fc6dbf2959995949  kernel/classes/ezcontentlanguage.php
-b780f67a47fb7d0f8a93029751587d84  kernel/classes/ezcontentobject.php
+bc1252981b6956feb70d0311809a543c  kernel/classes/ezcontentobject.php
 8d0b64560b90445ae64fdeda995fece9  kernel/classes/ezcontentobjectassignmenthandler.php
 87eb6cd5ef0739b8d4c9a572ad89e078  kernel/classes/ezcontentobjectattribute.php
 5952412606856c73114b64187e87c938  kernel/classes/ezcontentobjectedithandler.php
 8f7544be47cae4af37cb84d75fff631a  kernel/classes/ezcontentobjectoperations.php
 3e181e965109cb4dfeff2a196257e5aa  kernel/classes/ezcontentobjecttranslation.php
 f3ee828e2fd2f0391d6b16950b829d92  kernel/classes/ezcontentobjecttrashnode.php
-384880e98ee440d40f6609cf35a945da  kernel/classes/ezcontentobjecttreenode.php
+11eca6925cb44841e29e6803a32ce23b  kernel/classes/ezcontentobjecttreenode.php
 dcbfa9e3059ea1774da9a91161f1fa8d  kernel/classes/ezcontentobjecttreenodeoperations.php
 3526c4942bbeabbe2d8656b5b615bb4d  kernel/classes/ezcontentobjectversion.php
 699bc466250a31a0c493ce99a5645fb2  kernel/classes/ezcontentupload.php
@@ -26014,7 +26015,7 @@ bc1482c2299640f3b0e599840050903c  kernel/content/download.php
 66bb27d239d9ed2e58bfa942a9f3aa18  kernel/content/draft.php
 65f4efcab23d54f9c1d46c790d3b35cf  kernel/content/edit.php
 7ed848bd79d89d29e2784e13584b1b52  kernel/content/ezcontentfunctioncollection.php
-439b4cb7a253c9fb6f33113231e99d66  kernel/content/ezcontentoperationcollection.php
+a88dec72b263525aed09643df8cbb9fc  kernel/content/ezcontentoperationcollection.php
 0f5737be6c7a9244714fae2da32d3a1b  kernel/content/ezcontentpublishingbehaviour.php
 d9fb6894972f9f902c28f59173399574  kernel/content/function_definition.php
 493e2afbc59ebad3f3f6976f1e8136bc  kernel/content/hide.php
@@ -26483,7 +26484,7 @@ f8fd474cf20990d61e13eb7d9cc4c9f9  kernel/private/classes/cronjobs/staticcache_cl
 b7072d256426f7de34a469a1d022dbff  kernel/private/classes/cronjobs/subtreeexpirycleanup.php
 8e16c0f3260c2ab1b88855f4253c08c6  kernel/private/classes/cronjobs/trashpurge.php
 7e91e390b347f474ef49f902313894c9  kernel/private/classes/cronjobs/unlock.php
-9336a3652edee5a81bfb9a98379f0041  kernel/private/classes/cronjobs/unpublish.php
+1fbb28ebe4644842a35563a261db407d  kernel/private/classes/cronjobs/unpublish.php
 cbd0095d1c9d85f2c81d35dc9adf9f8a  kernel/private/classes/cronjobs/updateviewcount.php
 ee16f00396bad69ab82dc24f8facd8d8  kernel/private/classes/cronjobs/useraudit.php
 d8f8d7f28b91c7e82dcfa4d07d56c89e  kernel/private/classes/cronjobs/usersessions.php
@@ -26596,7 +26597,7 @@ dc9ca421a2463db5e5bf317e79300f7e  kernel/private/classes/views/class/view.php
 fdabc155e6c327100ea9fb0242d2db59  kernel/private/classes/views/collaboration/group.php
 8fbbdbeba232f77ec1c384f8a5856548  kernel/private/classes/views/collaboration/item.php
 78e92cbac10c1086896e800271a57668  kernel/private/classes/views/collaboration/view.php
-b301ffb7f9e81ea6477b27eee11d611d  kernel/private/classes/views/content/action.php
+d935c8a73cdd3b3ad4d7d31cc9f7699e  kernel/private/classes/views/content/action.php
 49c399892b87b0c2fedc3c5a5b85d072  kernel/private/classes/views/content/advancedsearch.php
 f7a06cfa60f80ad82ca6de0a791de8fc  kernel/private/classes/views/content/bookmark.php
 4069e61ed5f52ae71ab5cca130883ce0  kernel/private/classes/views/content/browse.php
@@ -26624,7 +26625,7 @@ ce07a0e0206b70538d7b0052774068b0  kernel/private/classes/views/content/queued.ph
 693e7a01b37d9f453068f60e75aca9bd  kernel/private/classes/views/content/removeassignment.php
 aad6cd80acf84c122c2a056aafe8fdf5  kernel/private/classes/views/content/removeeditversion.php
 b29d344182add5e850c60a2971227a1b  kernel/private/classes/views/content/removenode.php
-6bd431900568c160cf12f8ed027db5db  kernel/private/classes/views/content/removeobject.php
+12e9bae664de1acb5b845ddecb94d8e3  kernel/private/classes/views/content/removeobject.php
 ef36f7f2b0f22c241012e34d9268af65  kernel/private/classes/views/content/restore.php
 f1b503a2d3ac53de25a22cc7855d0ba5  kernel/private/classes/views/content/reverserelatedlist.php
 f4848bf934b5aedbffa6710f019ca20f  kernel/private/classes/views/content/search.php
@@ -26893,7 +26894,7 @@ a0ec5cb23119619def9861251531e8cd  kernel/private/classes/views/workflow/run.php
 e7a76da05664b22cd7640dd063604d77  kernel/private/classes/views/workflow/workflowlist.php
 f39b1fe5173fcaa7089030c2894fea76  kernel/private/classes/webdav/expwebdaventryscript.php
 2d2749f3e3cf1f728decbf9e496f814b  kernel/private/classes/webdav/expwebdavpathfactory.php
-016fbccedbb2c036dcbd8673baf09e87  kernel/private/classes/webdav/ezwebdavcontentbackend.php
+f331710a5ee0ec3dd726414bee41d730  kernel/private/classes/webdav/ezwebdavcontentbackend.php
 9ebb2334ea9f81d57115e259d862d4f2  kernel/private/classes/webdav/ezwebdavcontentbackendauth.php
 0630c7191fa1f6284d930040da91178f  kernel/private/eztemplate/ezpattributeoperatorformatter.php
 9b7e1e80ae3642d31e49f9fd9610cd59  kernel/private/eztemplate/ezpattributeoperatorformatterinterface.php
@@ -29295,7 +29296,7 @@ cc8536478403924e2114953104e434fe  tests/tests/design/AdminPopupSiteAccessMenuVar
 f68b3d1e02d87a1fd822a2b2642e728d  tests/tests/design/AdminRelationListLabelsTest.php
 67dda003f0c7a138a30dc5062a404ade  tests/tests/design/AdminResponsiveTest.php
 07cfbfe196e14132bd14ba171fd25799  tests/tests/design/AdminRetiredClassesTest.php
-487f00bfcf2634829719fac0d0e167b0  tests/tests/design/AdminReverseRelationCheckTest.php
+d00418123c5df1ae6da4a3bbfbd89375  tests/tests/design/AdminReverseRelationCheckTest.php
 fbbabb287c3116de72187b4c294bcc82  tests/tests/design/AdminReviewTemplateWarningsTest.php
 153c1ed29ae4011336d916b33c654260  tests/tests/design/AdminRightToLeftTest.php
 a679fe6df8c67f1432b84ae2ccd33598  tests/tests/design/AdminRoleListZebraTest.php
@@ -29342,6 +29343,7 @@ dc295de755b8bb0a48daf63a700c1bdb  tests/tests/design/PageLayoutHooksTest.php
 592daf629179528f5fdafd6c8c593a79  tests/tests/design/StandardClassAttributeNameEscapingTest.php
 e08bac88b99a1d27e7cb3b6d2638f998  tests/tests/design/StandardContentEditAccessibleNamesTest.php
 12e5280db46e6b2a25dfb6c0d19637aa  tests/tests/design/StandardDatatypeEditNoStyleAttributeTest.php
+999907f9b412ce1af6fc7048c72b1119  tests/tests/design/StandardRemoveObjectRefusalTest.php
 b433d8fe6d259300e9428224cffb32f6  tests/tests/design/TranslationFilesValidTest.php
 38cd17c7b15088826e56d43af9e19c9e  tests/tests/design/fixtures/tailwind-palette-3.4.17.json
 7d4e6798eb1abcb28eba2eb58ae3bfb7  tests/tests/design/js/asynchronous_publishing.js
@@ -29660,7 +29662,7 @@ cc6569a4e80de22f7b4a7585b41d1e02  tests/tests/kernel/classes/contentmodel/eZCont
 2130224cddb41280b6ed429928de33e0  tests/tests/kernel/classes/contentmodel/eZContentLanguageLiveTest.php
 eb135ac1e358e50726559833fdbabc0d  tests/tests/kernel/classes/contentmodel/eZContentObjectLiveTest.php
 f350b956ccf6a643bebd170a1d39d1ef  tests/tests/kernel/classes/contentmodel/eZContentObjectTreeNodeFetchTest.php
-dbceea616e91a82cd5490680a11d3c5c  tests/tests/kernel/classes/contentmodel/eZContentOperationsLiveTest.php
+ec17847ca8a6d027ebec32daa2b2cb67  tests/tests/kernel/classes/contentmodel/eZContentOperationsLiveTest.php
 577dccb1fd1205e9df41f146cdac2c53  tests/tests/kernel/classes/contentmodel/eZInformationCollectionLiveTest.php
 e3157730c12d4d6412ebd2e6ce121381  tests/tests/kernel/classes/contentmodel/eZRSSExportHeadsTest.php
 52b49006c15b2f56c4e6c0a50b52ae43  tests/tests/kernel/classes/contentmodel/eZRSSExportLiveTest.php
@@ -29672,7 +29674,7 @@ be60639f26f353c955a39d9763a1c2ff  tests/tests/kernel/classes/contentmodel/eZSeri
 403b91bcf2e3751015ed0f2487465ddc  tests/tests/kernel/classes/contentmodel/expContentModelLiveTestCase.php
 c3d2d62204d86bfb196b30b0e041268d  tests/tests/kernel/classes/contentwriter/expContentWriterTest.php
 b43a4d14274532ee9d3d9e72d9476aea  tests/tests/kernel/classes/datatable/expDataConnectionsTest.php
-56b4423a241440a1c49ed53ed9a70a9d  tests/tests/kernel/classes/datatable/expDataSyncTest.php
+c5fc62f4cf1e0dc3ccd851224d367af3  tests/tests/kernel/classes/datatable/expDataSyncTest.php
 18bf88b86ab4a799dec24ffb65c350da  tests/tests/kernel/classes/datatable/expDataTableCatalogueTest.php
 0f551db5c1351eebecd1eaa5bf4f9e44  tests/tests/kernel/classes/datatable/expDataTableDescriberTest.php
 d1d79fae4b3a4c1375e654bffcd78a96  tests/tests/kernel/classes/datatable/expDataTableFieldSourcesTest.php
@@ -29754,6 +29756,9 @@ ab91bcc8882b02cc7ce10c6fb3a39d0c  tests/tests/kernel/classes/eZDynamicProperties
 1d6cb1f98bccc0f8523dc06b71214220  tests/tests/kernel/classes/eZExtensionAdditionalDirectoriesTest.php
 f4867e9eb2810f98860eb40ae51f90c4  tests/tests/kernel/classes/eZExtensionWithOrderingTest.php
 68a0574a0c01e107a648d5053824bf22  tests/tests/kernel/classes/eZExtensionWithoutOrderingTest.php
+c02f2420003bcb74766c5f17e36f69c0  tests/tests/kernel/classes/eZLocationRemovalCallersTest.php
+56cf7c9cf5cf3fa1aae453d61abd92c0  tests/tests/kernel/classes/eZLocationRemovalConcurrencyTest.php
+e821a18540e2fe1e48490380f04be4f6  tests/tests/kernel/classes/eZLocationRemovalIntegrityTest.php
 860dae8fc11fd98b3ece0dd9b5c6a7de  tests/tests/kernel/classes/eZNamePatternResolverClassTest.php
 c9f8c47ec4efab13c92488313192f043  tests/tests/kernel/classes/eZNamePatternResolverLimitTest.php
 2d5362f37947bc4cffc3ed34139b6c61  tests/tests/kernel/classes/eZNamePatternResolverPatternTest.php
@@ -29793,6 +29798,7 @@ bc6cc18f1a9775c287d8d449608fc51b  tests/tests/kernel/classes/eZSiteDataTest.php
 181fe4b986fcbcb2bb80f082b380eb0a  tests/tests/kernel/classes/eZSiteInstallerTest.php
 a4e59ee47ba483123440b02e2a1af1e2  tests/tests/kernel/classes/eZSiteLogReadersTest.php
 d31935313e57da7e931f4ecea1a9c743  tests/tests/kernel/classes/eZSubtreeNotificationRuleTest.php
+e6822d3932819febb4edd41595059a71  tests/tests/kernel/classes/eZSubtreeRemovalPermissionTest.php
 de42a805049c25ec2298c7a6e40eacb8  tests/tests/kernel/classes/eZURLAliasMLTest.php
 07e4d742b9a39fc8ca9703c00b24e325  tests/tests/kernel/classes/eZURLExactPickTest.php
 f7f737175be3fed24a98d9ee43b0fcc9  tests/tests/kernel/classes/eZURLTest.php
@@ -29858,7 +29864,7 @@ db6adf853cd2bd4b62fa94a3f5524555  tests/tests/kernel/classes/expOwnRequestsSigne
 fb35d166ad45206844113fc86dde5d4f  tests/tests/kernel/classes/expPhpSupportTest.php
 83ce03c15c5b5c2d412855599388aeb4  tests/tests/kernel/classes/expPolicyOmitListTest.php
 86c3c8731911addef6ec215208a2877d  tests/tests/kernel/classes/expRemoveSubtreeMultiLocationTest.php
-0b3396792fabee80f74c53760f79d5ed  tests/tests/kernel/classes/expReverseRelationCheckTest.php
+c0b83a4f6e6aed79404e74c324e393e8  tests/tests/kernel/classes/expReverseRelationCheckTest.php
 758d281f066a213b78eacb9c8b1cd245  tests/tests/kernel/classes/expReviewHoldAutoTest.php
 2cdad2b77895d6285283bda5e09b7a4f  tests/tests/kernel/classes/expReviewHoldTest.php
 7e485406ca38633d40837524f7f354a3  tests/tests/kernel/classes/expRoleGrantCheckTest.php
@@ -30487,7 +30493,7 @@ e26d7733cd21ba42af0cdc9766b92b32  tests/tests/kernel/classes/user/expUserAccount
 ac7f4291c6cbea820b6970d48d27a018  tests/tests/kernel/classes/user/expUserAgentLabelTranslationTest.php
 cf285e38a7458a684d8b67ebf4cab1a5  tests/tests/kernel/classes/user/expUserAuditTest.php
 9c6108ed5de988b002bb54115611ddee  tests/tests/kernel/classes/user/expUserCommandContractTest.php
-dda77dfac29f5386f90b0c0a2bc45a18  tests/tests/kernel/classes/user/expUserDeactivationLiveTest.php
+f833e3176a68c4e17edb11889cab4733  tests/tests/kernel/classes/user/expUserDeactivationLiveTest.php
 67564b297fd04849434d6d94dbf5a5d7  tests/tests/kernel/classes/user/expUserDeactivationTest.php
 6b74a62f5a9a3ab04301647d9a6265f0  tests/tests/kernel/classes/user/expUserGroupsBulkEngineChecks.php
 c9346e88b72369783c4cd725a0bcc7a3  tests/tests/kernel/classes/user/expUserHygieneTest.php

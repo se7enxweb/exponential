@@ -97,7 +97,8 @@ class Action extends \Exponential\Runnable\ModuleView
 
     /**
      * The ids of the nodes the user may remove as a location and that are not the main location of their object.
-     * The main location is left out: removing it through a crafted request would orphan the object's other locations.
+     * The main location is left out, as the Locations list of the admin offers no removal for it: a crafted request
+     * cannot remove it from this list (make another location the main one first).
      *
      * @param array $nodes fetched nodes, entries that are null or false are ignored
      * @return int[]

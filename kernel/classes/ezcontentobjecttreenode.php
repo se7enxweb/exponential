@@ -5982,6 +5982,9 @@ class eZContentObjectTreeNode extends eZPersistentObject
                 {
                     $found = true;
                     $this->setAttribute( 'main_node_id', (int)$row['main_node_id'] );
+                    // the path as locked: the node may have been moved since it was fetched, and removeThis()
+                    // looks for rows below it by this path
+                    $this->setAttribute( 'path_string', $row['path_string'] );
                 }
                 elseif ( $newMainRow === false )
                 {

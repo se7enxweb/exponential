@@ -306,7 +306,9 @@ at scale 2) passes with the new page.
 `eZContentObjectTreeNode::removeThis()` removes a single node and refuses a node that has rows below it. Deleting
 such a node would delete the rows below it as well, and the objects of those rows would be left published without a
 location. It reads the rows below the node with a locking read inside its own transaction; a child that is published
-after the caller looked is therefore seen, and on databases with row locking (not SQLite) no child can be inserted below the node until the transaction ends.
+after the caller looked is therefore seen. Only MySQL and MariaDB (InnoDB) at `REPEATABLE READ` also keep a new child
+from being inserted below the node until the transaction ends (their next-key locks); PostgreSQL, Oracle and the
+other databases lock the rows that exist, not the gaps between them, and SQLite serialises writers instead.
 
 When rows are found, `removeThis()` writes an error to the debug log and throws a `RuntimeException`. Its own
 rollback ends the caller's transaction too, so nothing of the caller's removal stays. Do not catch the exception and
@@ -319,7 +321,7 @@ Extension code that removes a node which may have children must not call `remove
 `eZContentObjectTreeNode::removeSubtrees()` (which removes the deepest nodes first and moves the objects to the
 trash) or the `removeNodeFromTree()` flow instead.
 
-`eZContentObjectTreeNode::removeNodes()` (the `removelocation` content job and the admin) never removes the last
+`eZContentOperationCollection::removeNodes()` (the `removelocation` content job and the admin) never removes the last
 location of an object: when the list names every location, the main location stays and is logged. Its return value
 keeps `status` and gains `removed` and `skipped`, the ids of the nodes that were removed and of those that were not
 (an id without a node, a node with nodes below it, a node another request removed meanwhile, the kept location).
