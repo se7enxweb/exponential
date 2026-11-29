@@ -3,7 +3,7 @@
  * The removal page of the standard design states a refusal: when the removal information says the user may not
  * remove everything, the page says so and the Confirm button is disabled; otherwise the page is unchanged.
  *
- * @copyright Copyright CJW Network and Exponential Foundation. All rights reserved.
+ * @copyright Copyright CJW Network - Coolscreen.de, JAC Systeme GmbH, Webmanufaktur and Exponential Foundation. All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
  * @package tests
  */
