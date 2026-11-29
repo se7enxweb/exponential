@@ -1012,6 +1012,47 @@ class eZContentObjectTreeNode extends eZPersistentObject
     }
 
     /**
+     * Reads the wildcard language of a "like" filter value and returns the LIKE pattern.
+     *
+     * Language: "*" matches any sequence; a plain "_" matches any one character;
+     * a backslash before "*", "\", "%" or "_" makes that character literal; every other
+     * byte, including a lone or trailing backslash and a plain "%" or "!", is literal.
+     * Literal "!", "%" and "_" are written with "!" as escape character.
+     *
+     * The result is NOT escaped for SQL: pass it through escapeString() with nothing
+     * applied afterwards, and put it in the query with ESCAPE '!'.
+     *
+     * @param string $value
+     * @return string
+     */
+    public static function likeFilterPattern( $value )
+    {
+        $value = (string)$value;
+        $length = strlen( $value );
+        $pattern = '';
+        for ( $i = 0; $i < $length; ++$i )
+        {
+            $char = $value[$i];
+            if ( $char === '*' )
+            {
+                $pattern .= '%';
+                continue;
+            }
+            if ( $char === '_' )
+            {
+                $pattern .= '_';
+                continue;
+            }
+            if ( $char === '\\' && $i + 1 < $length && strpos( '*\\%_', $value[$i + 1] ) !== false )
+            {
+                $char = $value[++$i];
+            }
+            $pattern .= ( $char === '!' || $char === '%' || $char === '_' ) ? '!' . $char : $char;
+        }
+        return $pattern;
+    }
+
+    /**
      * Returns an array to filter a query by the given attributes in $attributeFilter
      *
      * @param array|bool $attributeFilter
@@ -1280,8 +1321,6 @@ class eZContentObjectTreeNode extends eZPersistentObject
                         $hasFilterOperator = true;
                         // Controls quotes around filter value, some filters do this manually
                         $noQuotes = false;
-                        // Controls if $filterValue or $filter[2] is used, $filterValue is already escaped
-                        $unEscape = false;
 
                         switch ( $filterType )
                         {
@@ -1319,25 +1358,16 @@ class eZContentObjectTreeNode extends eZPersistentObject
                             case 'not_like':
                             {
                                 $filterOperator = ( $filterType == 'like' ? 'LIKE' : 'NOT LIKE' );
-                                // We escape the string ourselves, this MUST be done before wildcard replace
-                                $filter[2] = $db->escapeString( $filter[2] );
-                                $unEscape = true;
-                                // Since * is used as wildcard we need to transform the string to
-                                // use % as wildcard. The following rules apply:
-                                // - % -> \%
-                                // - * -> %
-                                // - \* -> *
-                                // - \\ -> \
-
-                                $filter[2] = preg_replace( array( '#%#m',
-                                                                  '#(?<!\\\\)\\*#m',
-                                                                  '#(?<!\\\\)\\\\\\*#m',
-                                                                  '#\\\\\\\\#m' ),
-                                                           array( '\\%',
-                                                                  '%',
-                                                                  '*',
-                                                                  '\\\\' ),
-                                                           $filter[2] );
+                                // The wildcard language is read from the raw value before SQL escaping;
+                                // no rule may run on the escaped string.
+                                $noQuotes = true;
+                                $likeValue = $filter[2];
+                                if ( is_array( $likeValue ) || is_object( $likeValue ) )
+                                {
+                                    eZDebug::writeError( 'like/not_like filter value must be a string', __METHOD__ );
+                                    $likeValue = '';
+                                }
+                                $filterValue = "'" . $db->escapeString( self::likeFilterPattern( $likeValue ) ) . "' ESCAPE '!'";
                             } break;
 
                             case 'in':
@@ -1399,10 +1429,6 @@ class eZContentObjectTreeNode extends eZPersistentObject
                         {
                             if ( ( $filterCount - $sortingInfo['sortCount'] ) > 0 )
                                 $attibuteFilterJoinSQL .= " $filterJoinType ";
-
-                            // If $unEscape is true we get the filter value from the 2nd element instead
-                            // which must have been escaped by filter type
-                            $filterValue = $unEscape ? $filter[2] : $filterValue;
 
                             $attibuteFilterJoinSQL .= "$filterField $filterOperator ";
                             $attibuteFilterJoinSQL .= $noQuotes ? "$filterValue " : "'$filterValue' ";

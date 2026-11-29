@@ -53,7 +53,7 @@ Filter by class in the fetch, not with `{if}` in the loop: the database then ret
 
 Each condition is `array( <field>, <operator>, <value> )`, where the field is `<class>/<attribute>` or a node property
 such as `published`, `modified`, `section`, `name`. Operators: `=`, `!=`, `<`, `>`, `<=`, `>=`, `in`, `not_in`,
-`between`, `not_between` (value: `array( from, to )`), `like`, `not_like` (with `*` as wildcard).
+`between`, `not_between` (value: `array( from, to )`), `like`, `not_like` (with `*` as wildcard: `*` matches any sequence of characters and a plain `_` any one character; `\*`, `\\`, `\%` and `\_` stand for a literal star, backslash, percent sign and underscore, and a plain `%` is a literal percent sign).
 
 ## Examples
 
