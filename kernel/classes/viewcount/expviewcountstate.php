@@ -57,11 +57,38 @@ class expViewCountState
      */
     public function file()
     {
-        $name = preg_replace( '~[^A-Za-z0-9._-]+~', '-', basename( $this->logFile ) );
+        $name = preg_replace( '~[^A-Za-z0-9._-]+~', '-', basename( str_replace( '\\', '/', $this->logFile ) ) );
         $key = $this->logFile;
-        if ( strpos( $key, $this->directory . '/' ) === 0 )
-            $key = 'state:' . substr( $key, strlen( $this->directory ) + 1 );
+        $below = self::below( $key, $this->directory );
+        if ( $below !== null )
+            $key = 'state:' . $below;
         return $this->directory . '/' . trim( $name, '-.' ) . '-' . substr( sha1( $key ), 0, 12 ) . '.json';
+    }
+
+    /**
+     * The path of $file below $directory with / between its parts, null when it is not below it. The log of a job is
+     * its real path (expViewCountConfiguration::logKey()), so the directory is compared as written and as its real
+     * path: a state directory reached through a symbolic link, or on Windows, where the real path has \ and the
+     * settings /, still gives the same state file on every node.
+     *
+     * @param string $file
+     * @param string $directory
+     * @return string|null
+     */
+    private static function below( $file, $directory )
+    {
+        $file = str_replace( '\\', '/', (string)$file );
+        $candidates = array( str_replace( '\\', '/', (string)$directory ) );
+        $real = $directory !== '' ? @realpath( $directory ) : false;
+        if ( $real !== false )
+            $candidates[] = str_replace( '\\', '/', $real );
+        foreach ( $candidates as $candidate )
+        {
+            $candidate = rtrim( $candidate, '/' );
+            if ( $candidate !== '' && strpos( $file, $candidate . '/' ) === 0 )
+                return substr( $file, strlen( $candidate ) + 1 );
+        }
+        return null;
     }
 
     /**
