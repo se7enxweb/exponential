@@ -271,7 +271,7 @@ class AdminReverseRelationCheckTest extends PHPUnit\Framework\TestCase
         }
         $standard = self::read( 'design/standard/templates/node/removeobject.tpl' );
         $this->assertStringContainsString( "{include uri='design:content/reverse_relation_check.tpl' check=\$reverse_relation_check operation='remove'}", $standard );
-        $this->assertStringContainsString( 'disabled=or( $exceeded_limit, $rr_blocked )}', $standard );
+        $this->assertStringContainsString( 'disabled=or( $exceeded_limit, $rr_blocked, $refused )}', $standard );
     }
 
     /** RR-07 */

@@ -315,9 +315,9 @@ class expReverseRelationCheckTest extends PHPUnit\Framework\TestCase
             $this->assertNotFalse( $at, $needle );
             $this->assertGreaterThan( $blocks, $at, $needle );
         }
-        $this->assertStringContainsString( 'if ( !$relationBlocks and $runAsJob and ( $http->hasPostVariable( "ConfirmButton" ) or $hideRemoveConfirm ) )', $code );
-        $this->assertStringContainsString( "if ( !\$relationBlocks and ( \$http->hasPostVariable( \"ConfirmButton\" ) or\n             \$hideRemoveConfirm ) )", $code );
-        $this->assertStringContainsString( 'if ( $totalChildCount == 0 && !$runAsJob && !$relationBlocks && !$relationListed )', $code,
+        $this->assertStringContainsString( 'if ( !$relationBlocks and $removalPermitted and $runAsJob and ( $http->hasPostVariable( "ConfirmButton" ) or $hideRemoveConfirm ) )', $code );
+        $this->assertStringContainsString( "if ( !\$relationBlocks and \$removalPermitted and ( \$http->hasPostVariable( \"ConfirmButton\" ) or\n             \$hideRemoveConfirm ) )", $code );
+        $this->assertStringContainsString( 'if ( $totalChildCount == 0 && $removalPermitted && !$runAsJob && !$relationBlocks && !$relationListed )', $code,
                                            'with a list, the page is shown instead of removing every location of an object at once' );
         // the confirmation is computed from the posted session selection, never from the form
         $this->assertStringContainsString( "ReverseRelationCheck::forNodes( \$jobParams['node_ids'] )", $code );
@@ -457,7 +457,7 @@ class expReverseRelationCheckTest extends PHPUnit\Framework\TestCase
         $webdav = self::code( 'kernel/private/classes/webdav/ezwebdavcontentbackend.php' );
         $check = strpos( $webdav, 'ReverseRelationCheck::refusesRemoval' );
         $this->assertNotFalse( $check );
-        $this->assertLessThan( strpos( $webdav, '$node->removeNodeFromTree( $moveToTrash );' ), $check );
+        $this->assertLessThan( strpos( $webdav, 'eZContentObjectTreeNode::removeSubtrees( array( $nodeID ), $moveToTrash );' ), $check );
         $this->assertStringContainsString( "class_exists( 'Exponential\\\\Service\\\\ReverseRelationCheck' )", $webdav );
     }
 }

@@ -44,6 +44,31 @@ class Removeobject extends \Exponential\Runnable\ModuleView
             return $default;
         }
     }
+
+    /**
+     * Whether every object of the delete list keeps at least one location after the removal.
+     *
+     * @param array $deleteResult items of the delete_list of eZContentObjectTreeNode::subtreeRemovalInformation()
+     * @return bool
+     */
+    public static function keepsEveryObjectPlaced( array $deleteResult )
+    {
+        $selected = array();
+        $placed = array();
+        foreach ( $deleteResult as $item )
+        {
+            $objectID = (int)$item['object']->attribute( 'id' );
+            $selected[$objectID] = ( isset( $selected[$objectID] ) ? $selected[$objectID] : 0 ) + 1;
+            $placed[$objectID] = (int)$item['object_node_count'];
+        }
+        foreach ( $selected as $objectID => $count )
+        {
+            if ( $count >= $placed[$objectID] )
+                return false;
+        }
+        return true;
+    }
+
     public function run( array $scope )
     {
         // the including function's variables ($Params, $Module, $cli, ...)
@@ -123,6 +148,14 @@ class Removeobject extends \Exponential\Runnable\ModuleView
         if ( $http->hasSessionVariable( 'HideRemoveConfirmation' ) )
             $hideRemoveConfirm = $http->sessionVariable( 'HideRemoveConfirmation' );
 
+        $info               = \eZContentObjectTreeNode::subtreeRemovalInformation( $deleteIDArray );
+        $deleteResult       = $info['delete_list'];
+        $moveToTrashAllowed = $info['move_to_trash'];
+        $totalChildCount    = $info['total_child_count'];
+        $hasPendingObject   = $info['has_pending_object'];
+        // The page hides OK for such a selection, so a posted or hidden confirmation must not remove it either.
+        $removalPermitted   = $info['can_remove_all'];
+
         // Content jobs (doc/eng-us/bc/6.0/content-jobs.md): a removal inside a subtree a background job is working on
         // is refused; a large removal (content.ini [ContentJobSettings] SynchronousLimit, or more than
         // MaxNodesRemoveSubtree) runs as a job in the background. Small removals are done here as before.
@@ -145,11 +178,11 @@ class Removeobject extends \Exponential\Runnable\ModuleView
         $relationBlocks = \Exponential\Service\ReverseRelationCheck::refusesRemoval( $relationMode, $relationCheck );
         $relationRefused = $relationBlocks && ( $http->hasPostVariable( "ConfirmButton" ) or $hideRemoveConfirm );
 
-        if ( !$relationBlocks and $runAsJob and ( $http->hasPostVariable( "ConfirmButton" ) or $hideRemoveConfirm ) )
+        if ( !$relationBlocks and $removalPermitted and $runAsJob and ( $http->hasPostVariable( "ConfirmButton" ) or $hideRemoveConfirm ) )
             return self::contentJob( 'startJob', $Module, 'remove', $jobParams, $jobBackURL,
                                   in_array( (int) $contentNodeID, $jobParams['node_ids'] ) ? 0 : (int) $contentNodeID );
 
-        if ( !$relationBlocks and ( $http->hasPostVariable( "ConfirmButton" ) or
+        if ( !$relationBlocks and $removalPermitted and ( $http->hasPostVariable( "ConfirmButton" ) or
              $hideRemoveConfirm ) )
         {
             if ( \eZOperationHandler::operationIsAvailable( 'content_delete' ) )
@@ -181,11 +214,6 @@ class Removeobject extends \Exponential\Runnable\ModuleView
         $showCheck = $contentINI->hasVariable( 'RemoveSettings', 'ShowRemoveToTrashCheck' ) ?
                      (( $contentINI->variable( 'RemoveSettings', 'ShowRemoveToTrashCheck' ) == 'false' ) ? false : true ) : true;
 
-        $info               = \eZContentObjectTreeNode::subtreeRemovalInformation( $deleteIDArray );
-        $deleteResult       = $info['delete_list'];
-        $moveToTrashAllowed = $info['move_to_trash'];
-        $totalChildCount    = $info['total_child_count'];
-        $hasPendingObject   = $info['has_pending_object'];
         $exceededLimit      = false;
         $deleteNodeIdArray  = array();
 
@@ -226,17 +254,9 @@ class Removeobject extends \Exponential\Runnable\ModuleView
         // with references to an object that goes (every location of it selected), the page with the list is shown
         // instead of removing at once
         $relationListed = \Exponential\Service\ReverseRelationCheck::templateData( $relationMode, $relationCheck ) !== null;
-        if ( $totalChildCount == 0 && !$runAsJob && !$relationBlocks && !$relationListed )
+        if ( $totalChildCount == 0 && $removalPermitted && !$runAsJob && !$relationBlocks && !$relationListed )
         {
-            $canRemove = true;
-            foreach ( $deleteResult as $item )
-            {
-                if ( $item['object_node_count'] <= 1 )
-                {
-                    $canRemove = false;
-                    break;
-                }
-            }
+            $canRemove = self::keepsEveryObjectPlaced( $deleteResult );
             if ( $canRemove )
             {
                 if ( \eZOperationHandler::operationIsAvailable( 'content_removelocation' ) )

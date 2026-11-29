@@ -53,7 +53,7 @@ class eZContentOperationCollection
             $node = eZContentObjectTreeNode::fetch( $nodeID );
         }
 
-        if ( $node === null )
+        if ( !$node instanceof eZContentObjectTreeNode )
 //            return $Module->handleError( eZError::KERNEL_NOT_AVAILABLE, 'kernel' );
         {
             return false;
@@ -1505,13 +1505,31 @@ class eZContentOperationCollection
     }
 
     /**
+     * @param array $rows The locked location rows of one object, in path order
+     * @return int The location the rows name as main, 0 when it is not among the rows
+     */
+    private static function namedMainLocation( array $rows )
+    {
+        $first = reset( $rows );
+        $named = $first ? (int)$first['main_node_id'] : 0;
+        return isset( $rows[$named] ) ? $named : 0;
+    }
+
+    /**
      * Removes nodes
      *
      * This function does not check about permissions, this is the responsibility of the caller!
      *
+     * Ids are cast to integers and de-duplicated. An id without a node, a node that still has nodes below it and a
+     * node that another request removed in the meantime are skipped. The location rows of all listed objects are
+     * read with a lock, and what is removed is decided from those rows: when the list names every location of an
+     * object, its main location (or the first one in path order when the main location is not among the rows) is
+     * kept, so that no object is left published without a location. Remove the object to move it to the trash.
+     *
      * @param array $removeNodeIdList Array of Node ID to remove
      *
-     * @return array An array with operation status, always true
+     * @return array An array with the operation status (always true), the ids of the nodes that were removed
+     *               ('removed') and the ids that were skipped ('skipped')
      */
     static public function removeNodes( array $removeNodeIdList )
     {
@@ -1520,6 +1538,9 @@ class eZContentOperationCollection
         $objectIdList         = array();
         $auditRemoved         = array();
         $auditOldMain         = array();
+        $auditMainChanged     = array();
+        $removed              = array();
+        $skipped              = array();
 
         $db = eZDB::instance();
         $db->begin();
@@ -1527,55 +1548,132 @@ class eZContentOperationCollection
         {
             try
             {
-
+                // Integers, first occurrence kept
+                $requested = array();
                 foreach ( $removeNodeIdList as $nodeId )
                 {
-                    $node     = eZContentObjectTreeNode::fetch($nodeId);
-                    $objectId = $node->attribute( 'contentobject_id' );
-                    foreach ( eZNodeAssignment::fetchForObject( $objectId,
-                                                                eZContentObject::fetch( $objectId )->attribute( 'current_version' ),
-                                                                0, false ) as $nodeAssignmentKey => $nodeAssignment )
-                    {
-                        if ( $nodeAssignment['parent_node'] == $node->attribute( 'parent_node_id' ) )
-                        {
-                            $nodeAssignmentIdList[$nodeAssignment['id']] = 1;
-                        }
-                    }
+                    $nodeId = (int)$nodeId;
+                    if ( !isset( $requested[$nodeId] ) )
+                        $requested[$nodeId] = true;
+                }
 
-                    if ( $nodeId == $node->attribute( 'main_node_id' ) )
+                // Nodes that exist
+                $fetched = array();
+                foreach ( array_keys( $requested ) as $nodeId )
+                {
+                    $node = eZContentObjectTreeNode::fetch( $nodeId );
+                    if ( !$node instanceof eZContentObjectTreeNode )
+                    {
+                        $skipped[] = $nodeId;
+                        continue;
+                    }
+                    $fetched[$nodeId] = $node;
+                }
+
+                // The location rows of all listed objects, locked in ascending object id order and before any row
+                // below a node, as eZContentObject::removeThis() does: the decisions below are made from these rows
+                $objectIds = array();
+                foreach ( $fetched as $node )
+                    $objectIds[(int)$node->attribute( 'contentobject_id' )] = true;
+                $objectIds = array_keys( $objectIds );
+                sort( $objectIds );
+                $lockedRows = array();
+                foreach ( eZContentObjectTreeNode::lockObjectLocations( $objectIds ) as $row )
+                    $lockedRows[(int)$row['contentobject_id']][(int)$row['node_id']] = $row;
+
+                // Nodes with nothing below them
+                $nodes = array();
+                foreach ( $fetched as $nodeId => $node )
+                {
+                    if ( eZContentObjectTreeNode::lockRowsBelow( $node ) )
+                    {
+                        eZDebug::writeError( "Node $nodeId still has nodes below it and is not removed", __METHOD__ );
+                        $skipped[] = $nodeId;
+                        continue;
+                    }
+                    $nodes[$nodeId] = $node;
+                }
+
+                // Per object: the listed locations that are still there
+                $listed = array();
+                foreach ( $nodes as $nodeId => $node )
+                {
+                    $objectId = (int)$node->attribute( 'contentobject_id' );
+                    if ( isset( $lockedRows[$objectId][$nodeId] ) )
+                        $listed[$objectId][$nodeId] = $node;
+                    else
+                        $skipped[] = $nodeId;
+                }
+
+                foreach ( $listed as $objectId => $objectNodes )
+                {
+                    $rows = $lockedRows[$objectId];
+                    // The main location is the one the rows name; without one, the first row in path order
+                    $mainId = self::namedMainLocation( $rows ) ?: (int)key( $rows );
+                    if ( count( array_diff_key( $rows, $objectNodes ) ) === 0 )
+                    {
+                        eZDebug::writeError( "The last location of object $objectId is not removed; remove the object to move it to the trash", __METHOD__ );
+                        unset( $objectNodes[$mainId] );
+                        $skipped[] = $mainId;
+                        $listed[$objectId] = $objectNodes;
+                    }
+                }
+
+                foreach ( $listed as $objectId => $objectNodes )
+                {
+                    if ( !$objectNodes )
+                        continue;
+                    $object = eZContentObject::fetch( $objectId );
+                    $oldMainId = self::namedMainLocation( $lockedRows[$objectId] );
+                    foreach ( $objectNodes as $nodeId => $node )
+                    {
+                        foreach ( eZNodeAssignment::fetchForObject( $objectId, $object->attribute( 'current_version' ), 0, false ) as $nodeAssignment )
+                        {
+                            if ( $nodeAssignment['parent_node'] == $node->attribute( 'parent_node_id' ) )
+                            {
+                                $nodeAssignmentIdList[$nodeAssignment['id']] = 1;
+                            }
+                        }
+
+                        if ( $nodeId == $oldMainId )
+                        {
+                            $mainNodeChanged[$objectId] = 1;
+                            $auditOldMain[$objectId] = (int)$nodeId;
+                        }
+                        // Audit (doc/eng-us/bc/6.0/audit.md, content.node.remove): described before it goes, recorded after the commit
+                        // (4.x name location-remove; "main" says whether the removed location was the object's main one)
+                        if ( class_exists( 'expAuditHook' ) && expAuditHook::on( 'content.node.remove' ) )
+                        {
+                            $auditData = eZContentObjectTreeNode::auditRemovalData( $node, $object, 'content.node.remove', array() );
+                            $auditData['before']['main'] = ( $nodeId == $oldMainId );
+                            $auditRemoved[] = $auditData;
+                        }
+                        $node->removeThis();
+                        $removed[] = $nodeId;
+                    }
+                    $objectIdList[$objectId] = $object;
+
+                    // A main location that is not among the rows is repaired as well
+                    if ( !isset( $mainNodeChanged[$objectId] ) && !isset( $lockedRows[$objectId][$oldMainId] ) )
                     {
                         $mainNodeChanged[$objectId] = 1;
-                        $auditOldMain[$objectId] = (int)$nodeId;
+                        $auditOldMain[$objectId] = $oldMainId;
                     }
-                    // Audit (doc/eng-us/bc/6.0/audit.md, content.node.remove): described before it goes, recorded after the commit
-                    // (4.x name location-remove; "main" says whether the removed location was the object's main one)
-                    if ( class_exists( 'expAuditHook' ) && expAuditHook::on( 'content.node.remove' ) )
-                    {
-                        $auditData = eZContentObjectTreeNode::auditRemovalData( $node, eZContentObject::fetch( $objectId ), 'content.node.remove', array() );
-                        $auditData['before']['main'] = ( $nodeId == $node->attribute( 'main_node_id' ) );
-                        $auditRemoved[] = $auditData;
-                    }
-                    $node->removeThis();
-
-                    if ( !isset( $objectIdList[$objectId] ) )
-                        $objectIdList[$objectId] = eZContentObject::fetch( $objectId );
                 }
 
                 eZNodeAssignment::purgeByID( array_keys( $nodeAssignmentIdList ) );
 
-                $auditMainChanged = array();
                 foreach ( array_keys( $mainNodeChanged ) as $objectId )
                 {
-                    $allNodes = $objectIdList[$objectId]->assignedNodes();
-                    // Registering node that will be promoted as 'main'
-                    if ( isset( $allNodes[0] ) )
+                    // Registering the first remaining location that will be promoted as 'main'
+                    foreach ( $lockedRows[$objectId] as $nodeId => $row )
                     {
-                        $mainNodeChanged[$objectId] = $allNodes[0];
-                        eZContentObjectTreeNode::updateMainNodeID( $allNodes[0]->attribute( 'node_id' ), $objectId, false, $allNodes[0]->attribute( 'parent_node_id' ) );
+                        if ( in_array( $nodeId, $removed, true ) )
+                            continue;
+                        eZContentObjectTreeNode::updateMainNodeID( $nodeId, $objectId, false, (int)$row['parent_node_id'] );
                         // Audit (content.node.main, 4.x main-node-update): recorded after the commit
-                        $auditMainChanged[$objectId] = array( $auditOldMain[$objectId],
-                                                              (int)$allNodes[0]->attribute( 'node_id' ),
-                                                              (int)$allNodes[0]->attribute( 'parent_node_id' ) );
+                        $auditMainChanged[$objectId] = array( $auditOldMain[$objectId], $nodeId, (int)$row['parent_node_id'] );
+                        break;
                     }
                 }
 
@@ -1606,7 +1704,8 @@ class eZContentOperationCollection
         $db->commit();
 
         //call appropriate method from search engine
-        eZSearch::removeNodes( $removeNodeIdList );
+        if ( $removed )
+            eZSearch::removeNodes( $removed );
 
         $userClassIdList = eZUser::contentClassIDs();
         foreach ( $objectIdList as $objectId => $object )
@@ -1628,7 +1727,8 @@ class eZContentOperationCollection
         }
 
         // Triggering content/cache filter for Http cache purge
-        ezpEvent::getInstance()->filter( 'content/cache', $removeNodeIdList, array_keys( $objectIdList ) );
+        if ( $removed )
+            ezpEvent::getInstance()->filter( 'content/cache', $removed, array_keys( $objectIdList ) );
         // we don't clear template block cache here since it's cleared in eZContentObjectTreeNode::removeNode()
 
         foreach ( $auditRemoved as $auditData )
@@ -1637,13 +1737,14 @@ class eZContentOperationCollection
         // content/remove ( object ids, node ids ) for listeners, and the live mirror of the data tables; an object that
         // keeps another location is still there
         $removedObjectIDs = array_map( 'intval', array_keys( $objectIdList ) );
-        ezpEvent::getInstance()->notify( 'content/remove', array( $removedObjectIDs, array_map( 'intval', (array)$removeNodeIdList ) ) );
-        if ( class_exists( 'expDataSyncListener' ) )
-            expDataSyncListener::removed( $removedObjectIDs, array_map( 'intval', (array)$removeNodeIdList ) );
+        if ( $removed )
+            ezpEvent::getInstance()->notify( 'content/remove', array( $removedObjectIDs, $removed ) );
+        if ( $removed && class_exists( 'expDataSyncListener' ) )
+            expDataSyncListener::removed( $removedObjectIDs, $removed );
         foreach ( $auditMainChanged as $objectId => $change )
             self::auditMainLocationChanged( $objectId, $change[0], $change[1], $change[2], 'location-remove' );
 
-        return array( 'status' => true );
+        return array( 'status' => true, 'removed' => $removed, 'skipped' => $skipped );
     }
 
     /**
