@@ -29666,7 +29666,7 @@ cc6569a4e80de22f7b4a7585b41d1e02  tests/tests/kernel/classes/contentmodel/eZCont
 0d49a9559dd124fdb95d070b15314cc4  tests/tests/kernel/classes/contentmodel/eZContentFunctionCollectionLiveTest.php
 2130224cddb41280b6ed429928de33e0  tests/tests/kernel/classes/contentmodel/eZContentLanguageLiveTest.php
 eb135ac1e358e50726559833fdbabc0d  tests/tests/kernel/classes/contentmodel/eZContentObjectLiveTest.php
-f350b956ccf6a643bebd170a1d39d1ef  tests/tests/kernel/classes/contentmodel/eZContentObjectTreeNodeFetchTest.php
+2baae9bf33c2529c66fe5fc50a9b35be  tests/tests/kernel/classes/contentmodel/eZContentObjectTreeNodeFetchTest.php
 abb4d83a7939caaff0f6ac6ff3c6b6db  tests/tests/kernel/classes/contentmodel/eZContentOperationsLiveTest.php
 577dccb1fd1205e9df41f146cdac2c53  tests/tests/kernel/classes/contentmodel/eZInformationCollectionLiveTest.php
 e3157730c12d4d6412ebd2e6ce121381  tests/tests/kernel/classes/contentmodel/eZRSSExportHeadsTest.php
