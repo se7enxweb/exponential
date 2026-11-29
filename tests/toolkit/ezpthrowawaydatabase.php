@@ -434,6 +434,9 @@ class ezpThrowawayDatabase
         eZCache::clearByID( array( 'classid', 'sortkey', 'urlalias', 'user_info_cache', 'content', 'content_language',
                                    'state_limitations', 'content_tree_menu', 'rss_cache' ) );
         eZContentLanguage::expireCache();
+        // the default language of new objects is kept by locale: a language of the previous database would give
+        // every new object an empty language mask
+        unset( $GLOBALS['eZContentObjectDefaultLanguage'] );
         eZContentObject::clearCache();
         eZContentClass::expireCache();
     }

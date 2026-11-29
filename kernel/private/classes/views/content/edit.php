@@ -415,6 +415,76 @@ namespace Exponential\View\Kernel\Content
 
 class Edit extends \Exponential\Runnable\ModuleView
 {
+    /**
+     * Tells whether a language code names a content language of the installation.
+     *
+     * A valid locale is not enough: a code the installation does not know as a
+     * content language cannot be resolved in a permission check.
+     *
+     * @param mixed $code
+     * @return bool
+     */
+    public static function isContentLanguage( $code ): bool
+    {
+        return is_string( $code ) && $code !== '' && \eZContentLanguage::fetchByLocale( $code ) instanceof \eZContentLanguage;
+    }
+
+    /**
+     * Reads the address of the draft page's buttons in both forms.
+     *
+     * The older form puts the edit language in the version position and the source
+     * language in the edit position; the current form is f/<edit>/<from>.
+     *
+     * @param bool $draftPageRequest whether the request has a draft page button
+     * @return array version, edit language and source language slots
+     */
+    public static function draftPageSlots( $draftPageRequest, $editVersion, $editLanguage, $fromLanguage ): array
+    {
+        if ( $draftPageRequest && is_string( $editVersion ) && !is_numeric( $editVersion )
+            && $editVersion !== 'f' && $editVersion !== 'a' && self::isContentLanguage( $editVersion ) )
+        {
+            return array( 'f', $editVersion, ( is_string( $editLanguage ) && $editLanguage !== '' ) ? $editLanguage : false );
+        }
+        return array( $editVersion, $editLanguage, $fromLanguage );
+    }
+
+    /**
+     * Returns the language posted with the new-draft button, or the given one without it.
+     *
+     * @return mixed
+     */
+    protected static function postedDraftLanguage( $http, $editLanguage )
+    {
+        if ( $http->hasPostVariable( 'NewDraftButton' ) && $http->hasPostVariable( 'ContentObjectLanguageCode' ) )
+        {
+            $postedLanguage = $http->postVariable( 'ContentObjectLanguageCode' );
+            if ( is_string( $postedLanguage ) && $postedLanguage !== '' )
+            {
+                return $postedLanguage;
+            }
+        }
+        return $editLanguage;
+    }
+
+    /**
+     * Refuses an edit or source language that is no content language of the installation.
+     *
+     * @return mixed the error result, or $this when run() goes on
+     */
+    protected function refuseUnknownLanguages( $obj, $editLanguage, $fromLanguage, &$Result, $Module )
+    {
+        foreach ( array( $editLanguage, $fromLanguage ) as $givenLanguage )
+        {
+            if ( $givenLanguage !== null && $givenLanguage !== false && $givenLanguage !== '' && !self::isContentLanguage( $givenLanguage ) )
+            {
+                \eZDebug::writeError( "No such content language!", 'Can not find language.' );
+                return $this->viewResult( isset( $Result ) ? $Result : null,  $Module->handleError( \eZError::KERNEL_LANGUAGE_NOT_FOUND, 'kernel',
+                          array( 'AccessList' => $obj->accessList( 'edit' ) ) ) );
+            }
+        }
+        return $this;
+    }
+
     public function run( array $scope )
     {
         // the including function's variables ($Params, $Module, $cli, ...)
@@ -455,6 +525,11 @@ class Edit extends \Exponential\Runnable\ModuleView
 
         // Check if we should switch access mode (http/https) for this object.
         \eZSSLZone::checkObject( 'content', 'edit', $obj );
+
+        // The older address form of the draft page carries the language in the version position.
+        list( $EditVersion, $EditLanguage, $FromLanguage ) = self::draftPageSlots(
+            $http->hasPostVariable( 'NewDraftButton' ) || $http->hasPostVariable( 'EditButton' ),
+            $EditVersion, $EditLanguage, $FromLanguage );
 
         // This controls if the final access check is done.
         // Some code will turn it off since they do the checking themselves.
@@ -497,6 +572,10 @@ class Edit extends \Exponential\Runnable\ModuleView
             }
         }
 
+        // A new draft is created in the posted language when there is one (kept for backwards compatibility);
+        // it replaces the language of the address first, so every check below sees the language that is used.
+        $EditLanguage = self::postedDraftLanguage( $http, $EditLanguage );
+
         //Check if there is corresponding locale for the supplied language code.
         if ( $EditLanguage != null )
         {
@@ -508,6 +587,10 @@ class Edit extends \Exponential\Runnable\ModuleView
                              array( 'AccessList' => $obj->accessList( 'edit' ) ) ) );
                }
         }
+
+        // A given edit or source language has to be a content language as well.
+        if ( ( $__return = $this->refuseUnknownLanguages( $obj, $EditLanguage, $FromLanguage, $Result, $Module ) ) !== $this )
+            return $__return;
 
         // Action for edit_draft.tpl page,
         // This will create a new draft of the object which the user can edit.
@@ -640,7 +723,8 @@ class Edit extends \Exponential\Runnable\ModuleView
      */
     protected function newDraft( &$http, &$obj, &$EditLanguage, &$Result, &$Module, &$isAccessChecked, &$classID, &$version, &$FromLanguage, &$ObjectID, &$params )
     {
-        if ( $http->hasPostVariable( 'NewDraftButton' ) )
+        // Without an edit language no draft is created; the request goes on like an edit request without one.
+        if ( $http->hasPostVariable( 'NewDraftButton' ) && is_string( $EditLanguage ) && $EditLanguage !== '' )
         {
             // Check permission for object in specified language
             if ( !$obj->editAccess( null, $EditLanguage ) )
@@ -649,12 +733,6 @@ class Edit extends \Exponential\Runnable\ModuleView
                                              array( 'AccessList' => $obj->accessList( 'edit' ) ) ) );
             }
             $isAccessChecked = true;
-
-            // Kept for backwards compatibility
-            if ( $http->hasPostVariable( 'ContentObjectLanguageCode' ) )
-            {
-                $EditLanguage = $http->postVariable( 'ContentObjectLanguageCode' );
-            }
 
             // Check the new version against history limit for class $classID
             $versionlimit = \eZContentClass::versionHistoryLimit( $classID );
@@ -740,6 +818,12 @@ class Edit extends \Exponential\Runnable\ModuleView
         {
             $selectedEditLanguage = $http->postVariable( 'EditLanguage' );
             $selectedFromLanguage = $http->hasPostVariable( 'FromLanguage' ) ? $http->postVariable( 'FromLanguage' ) : '';
+            if ( !self::isContentLanguage( $selectedEditLanguage ) ||
+                 ( $selectedFromLanguage !== '' && !self::isContentLanguage( $selectedFromLanguage ) ) )
+            {
+                return $this->viewResult( isset( $Result ) ? $Result : null,  $Module->handleError( \eZError::KERNEL_LANGUAGE_NOT_FOUND, 'kernel',
+                                             array( 'AccessList' => $obj->accessList( 'edit' ) ) ) );
+            }
             if ( in_array( $selectedEditLanguage, $obj->availableLanguages() ) )
             {
                 $selectedFromLanguage = false;

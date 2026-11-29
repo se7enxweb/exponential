@@ -5620,6 +5620,11 @@ class eZContentObject extends eZPersistentObject
         if ( is_string( $language ) && strlen( $language ) > 0 )
         {
             $language = eZContentLanguage::idByLocale( $language );
+            // An unknown language matches no Language limitation, instead of all of them.
+            if ( $language === false )
+            {
+                $language = 0;
+            }
         }
         else
         {
@@ -7944,6 +7949,37 @@ class eZContentObject extends eZPersistentObject
     }
 
     /**
+     * Checks if the given translation of the object may be removed by the current user: the language
+     * must exist, the object must have it, it must not be the initial language of the object, and the
+     * edit policy of the user must cover that language.
+     *
+     * @param int|string $languageID The id of the language (not its locale)
+     * @return bool
+     */
+    function canRemoveTranslation( $languageID )
+    {
+        $language = eZContentLanguage::fetch( $languageID );
+        if ( !$language )
+        {
+            return false;
+        }
+
+        $id = (int) $language->attribute( 'id' );
+        if ( !( (int) $this->attribute( 'language_mask' ) & $id ) )
+        {
+            return false;
+        }
+
+        if ( (int) $this->attribute( 'initial_language_id' ) === $id )
+        {
+            return false;
+        }
+
+        // checkAccess() takes the locale of the language, not its id
+        return (bool) $this->checkAccess( 'edit', false, false, false, $language->attribute( 'locale' ) );
+    }
+
+    /**
      * Removes a translation from the current object
      *
      * @param int $languageID
@@ -7951,25 +7987,14 @@ class eZContentObject extends eZPersistentObject
      */
     function removeTranslation( $languageID )
     {
+        if ( !$this->canRemoveTranslation( $languageID ) )
+        {
+            return false;
+        }
+
         $language = eZContentLanguage::fetch( $languageID );
-
-        if ( !$language )
-        {
-            return false;
-        }
-
-        // check permissions for editing
-        if ( !$this->checkAccess( 'edit', false, false, false, $languageID ) )
-        {
-            return false;
-        }
-
-        // check if it is not the initial language
+        $languageID = (int) $language->attribute( 'id' );
         $objectInitialLanguageID = $this->attribute( 'initial_language_id' );
-        if ( $objectInitialLanguageID == $languageID )
-        {
-            return false;
-        }
 
         // change language_mask of the object
         $languageMask = (int) $this->attribute( 'language_mask' );

@@ -2155,8 +2155,14 @@ class eZContentOperationCollection
     static public function updateInitialLanguage( $objectID, $newInitialLanguageID )
     {
         $object = eZContentObject::fetch( $objectID );
+        if ( !$object )
+        {
+            return array( 'status' => true );
+        }
         $language = eZContentLanguage::fetch( $newInitialLanguageID );
-        if ( $language and !$language->attribute( 'disabled' ) )
+        // The main language must be a translation the object has; otherwise its name would be emptied.
+        if ( $language and !$language->attribute( 'disabled' )
+             and ( (int)$object->attribute( 'language_mask' ) & (int)$language->attribute( 'id' ) ) )
         {
             // Audit (doc/eng-us/bc/6.0/audit.md, content.object.initial_language)
             if ( class_exists( 'expAuditHook' ) && $object->attribute( 'initial_language_id' ) != $newInitialLanguageID )
@@ -2182,9 +2188,9 @@ class eZContentOperationCollection
             {
                 $node->updateSubTreePath();
             }
-        }
 
-        eZContentCacheManager::clearContentCacheIfNeeded( $objectID );
+            eZContentCacheManager::clearContentCacheIfNeeded( $objectID );
+        }
 
         return array( 'status' => true );
     }
@@ -2240,6 +2246,10 @@ class eZContentOperationCollection
     static public function removeTranslation( $objectID, $languageIDArray )
     {
         $object = eZContentObject::fetch( $objectID );
+        if ( !$object )
+        {
+            return array( 'status' => true );
+        }
         $auditLanguagesBefore = class_exists( 'expAuditHook' ) && expAuditHook::on( 'content.object.translation.remove' )
                                 ? expAuditHook::languages( $object->attribute( 'language_mask' ) ) : null;
 
@@ -2271,9 +2281,13 @@ class eZContentOperationCollection
                               'after' => array( 'languages' => $object ? expAuditHook::languages( $object->attribute( 'language_mask' ) ) : array() ) );
             } );
 
-        eZContentOperationCollection::registerSearchObject( $objectID );
+        // Nothing removed, nothing to re-index or to clear.
+        if ( $auditRemoved )
+        {
+            eZContentOperationCollection::registerSearchObject( $objectID );
 
-        eZContentCacheManager::clearContentCacheIfNeeded( $objectID );
+            eZContentCacheManager::clearContentCacheIfNeeded( $objectID );
+        }
 
         return array( 'status' => true );
     }

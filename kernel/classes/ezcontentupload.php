@@ -213,6 +213,29 @@ class eZContentUpload
     }
 
     /**
+     * The language an upload is stored in: the given locale, else the default
+     * language when there is no object or it has that translation, else the
+     * object's initial language.
+     *
+     * @param eZContentObject|false $existingObject
+     * @param string|false $localeCode
+     * @return string|false
+     */
+    static function uploadLanguage( $existingObject, $localeCode )
+    {
+        if ( is_string( $localeCode ) && $localeCode !== '' )
+        {
+            return $localeCode;
+        }
+        $default = eZContentObject::defaultLanguage();
+        if ( !is_object( $existingObject ) || in_array( $default, $existingObject->availableLanguages() ) )
+        {
+            return $default;
+        }
+        return $existingObject->initialLanguageCode();
+    }
+
+    /**
      * Fetches the local file, figures out its MIME-type and creates the
      * proper content object out of it.
      *
@@ -387,12 +410,16 @@ class eZContentUpload
             $namePattern = $uploadINI->variable( $iniGroup, 'NamePattern' );
             $nameString = $this->processNamePattern( $variables, $namePattern );
         }
+        // The language is decided first, so the edit check and the stored
+        // version agree on it.
+        $localeCode = self::uploadLanguage( $object, $localeCode );
+
         // If we have an existing node we need to create
         // a new version in it.
         // If we don't we have to make a new object
         if ( is_object( $existingNode ) )
         {
-            if ( $existingNode->canEdit( ) != '1' )
+            if ( $existingNode->canEdit( ) != '1' || !$object->canEdit( false, false, false, $localeCode ) )
             {
                 $result['status'] = eZContentUpload::STATUS_PERMISSION_DENIED;
                 $result['errors'][] =
@@ -413,10 +440,6 @@ class eZContentUpload
             $publishVersion = $object->attribute( 'current_version' );
         }
 
-        if ( $localeCode === false )
-        {
-            $localeCode = eZContentObject::defaultLanguage();
-        }
         $status = $dataMap[$fileAttribute]->insertRegularFile( $object, $publishVersion, $localeCode,
                                                                $filePath,
                                                                $storeResult );
@@ -688,12 +711,16 @@ class eZContentUpload
         try
         {
 
+            // The language is decided first, so the edit check and the stored
+            // version agree on it.
+            $localeCode = self::uploadLanguage( $object, $localeCode );
+
             // If we have an existing node we need to create
             // a new version in it.
             // If we don't we have to make a new object
             if ( is_object( $existingNode ) )
             {
-                if ( $existingNode->canEdit( ) != '1' )
+                if ( $existingNode->canEdit( ) != '1' || !$object->canEdit( false, false, false, $localeCode ) )
                 {
                     $result['status'] = eZContentUpload::STATUS_PERMISSION_DENIED;
                     $result['errors'][] =
@@ -716,13 +743,6 @@ class eZContentUpload
                 $publishVersion = $object->attribute( 'current_version' );
             }
 
-            unset( $dataMap );
-            $dataMap = $object->dataMap();
-
-            if ( $localeCode === false )
-            {
-                $localeCode = eZContentObject::defaultLanguage();
-            }
             $status = $dataMap[$fileAttribute]->insertHTTPFile( $object, $publishVersion, $localeCode,
                                                                 $file, $mimeData,
                                                                 $storeResult );

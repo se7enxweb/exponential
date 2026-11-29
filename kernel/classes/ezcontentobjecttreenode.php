@@ -6220,6 +6220,11 @@ class eZContentObjectTreeNode extends eZPersistentObject
         if ( is_string( $language ) && strlen( $language ) > 0 )
         {
             $language = eZContentLanguage::idByLocale( $language );
+            // An unknown language matches no Language limitation, instead of all of them.
+            if ( $language === false )
+            {
+                $language = 0;
+            }
         }
         else
         {
