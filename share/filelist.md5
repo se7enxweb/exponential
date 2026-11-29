@@ -2478,7 +2478,7 @@ d5de150d8a583b510f49f7c3021088cf  design/standard/stylesheets/manual.css
 e71a1fee22e721a3ce6b0ab9d327a0e1  design/standard/stylesheets/oauthadmin.css
 98719dedc66bde23d454467e88a81961  design/standard/stylesheets/setup.css
 bd05cb4fe2f6cce89d2e83c8f58298b2  design/standard/stylesheets/setup2.css
-935ff9cd3dae1232a7122aa852e86772  design/standard/stylesheets/setup3.css
+0daa5edfd111d5346fcaf8ea08c94a74  design/standard/stylesheets/setup3.css
 5a662d34e6ef5a7f2c147c6500ac33ac  design/standard/stylesheets/style.css
 0e348305d6c828290c39ab83639ca718  design/standard/stylesheets/treemenu.css
 0626e1e7a915368cdbd3a34f139ecc4d  design/standard/stylesheets/user_sessions.css
@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-ae1d024545ee210ca14a06c4cd32f437  doc/changelogs/6.0/6.0.15.md
+16c02970f8556e886b9a4d65d0cbb00a  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
