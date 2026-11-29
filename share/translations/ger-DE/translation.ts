@@ -56435,8 +56435,8 @@ Der Vorgabecode wurde aus den grundlegenen Parametern erstellt, die Sie ausgewä
         <translation>Eine ganze Site wird installiert und läuft; in der CI des Projekts getestet oder live gemessen.</translation>
     </message>
     <message>
-        <source>A managed service of an engine tested above; the service itself is not tested live.</source>
-        <translation>Ein verwalteter Dienst einer oben getesteten Engine; der Dienst selbst ist nicht live getestet.</translation>
+        <source>The same engine as a database tested above, as a managed service or over another route; that service or route is not tested live.</source>
+        <translation>Dieselbe Engine wie eine oben getestete Datenbank, als verwalteter Dienst oder über einen anderen Weg; dieser Dienst oder Weg ist nicht live getestet.</translation>
     </message>
     <message>
         <source>Not tested against a server. Databases that hold data tables only are connected after the installation.</source>
@@ -56461,6 +56461,10 @@ Der Vorgabecode wurde aus den grundlegenen Parametern erstellt, die Sie ausgewä
     <message>
         <source>Same engine, service not tested live</source>
         <translation>Gleiche Engine, Dienst nicht live getestet</translation>
+    </message>
+    <message>
+        <source>Same Db2 engine as the proven site; the ODBC route is not yet tested live</source>
+        <translation>Dieselbe Db2-Engine wie die erprobte Site; der Weg über ODBC ist noch nicht live getestet</translation>
     </message>
     <message>
         <source>Experimental, not yet tested against a server</source>

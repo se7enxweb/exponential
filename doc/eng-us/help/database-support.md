@@ -497,9 +497,11 @@ installer entry.
 
 The setup wizard's page "Choose database system" groups the databases it offers by the levels of this page:
 Recommended (SQLite, PostgreSQL); Full site, tested in CI (rqlite too: 8.43 on three nodes, without interactive
-transactions); Full site, compatible service (Turso, Neon, Supabase, Aurora PostgreSQL, Xpand, Aurora MySQL: the same
-engine, the service not tested live); Experimental: not yet tested against a server (Db2 over ODBC: it can install a
-site, but has not been proven against a live server yet). Everything the wizard offers is for a site. Recommended is
+transactions; IBM Db2 too: a whole site runs live on Db2 12.1.6 with PHP 8.5, front page, administration and search);
+Full site, compatible service (Turso, Neon, Supabase, Aurora PostgreSQL, Xpand, Aurora MySQL: the same engine, the
+service not tested live; Db2 over ODBC: the same Db2 engine as the proven site, the ODBC route not yet tested live);
+Experimental: not yet tested against a server (a database that can install a site but has not been proven against a
+live server yet; the group is shown only when it holds one). Everything the wizard offers is for a site. Recommended is
 open and first; the compatible and the experimental groups are folded (a closed `<details>`, opened when it holds the
 preselected database), so a new user sees the recommended databases first. Cloudflare D1 is not offered at all: its
 API allows 1,200 requests per 5 minutes, too few for a site; like the data-table databases it is named only on this

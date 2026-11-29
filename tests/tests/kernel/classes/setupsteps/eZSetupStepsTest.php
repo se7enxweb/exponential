@@ -468,6 +468,20 @@ class eZSetupStepsTest extends PHPUnit\Framework\TestCase
         $_POST = array();
     }
 
+    /** Db2 is a proven full site; Db2 over ODBC is the same engine, compatible; nothing is left experimental. */
+    public function testDatabaseChoicePageListsDb2AsATestedSite()
+    {
+        list( $groups ) = $this->databaseGroupsWith( function ( eZINI $ini ) {
+        }, array( 'sqlite3', 'ibm_db2', 'pdo_odbc' ) );
+        $this->assertContains( 'db2', array_column( $groups['tested']['databases'], 'type' ), 'native Db2 with ibm_db2' );
+        $this->assertContains( 'informix', array_column( $groups['tested']['databases'], 'type' ) );
+        $this->assertContains( 'odbc_db2', array_column( $groups['compatible']['databases'], 'type' ) );
+        foreach ( $groups['compatible']['databases'] as $database )
+            if ( $database['type'] === 'odbc_db2' )
+                $this->assertSame( 'sameengine', $database['choice']['level'] );
+        $this->assertArrayNotHasKey( 'experimental', $groups, 'an empty group is not shown' );
+    }
+
     private function assertNoPlainPHPPill( array $groups )
     {
         foreach ( $groups as $group )

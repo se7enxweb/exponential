@@ -7,13 +7,14 @@
                            'experimental', "Experimental: not yet tested against a server"|i18n("design/standard/setup/init") )
      $group_notes = hash( 'recommended', "The default, and the recommended database server."|i18n("design/standard/setup/init"),
                           'tested', "A whole site installs and runs; tested in the project's CI or measured live."|i18n("design/standard/setup/init"),
-                          'compatible', "A managed service of an engine tested above; the service itself is not tested live."|i18n("design/standard/setup/init"),
+                          'compatible', "The same engine as a database tested above, as a managed service or over another route; that service or route is not tested live."|i18n("design/standard/setup/init"),
                           'experimental', "These can install a site but have not been proven against a live server yet. Choose a group above for a production site."|i18n("design/standard/setup/init") )
      $level_names = hash( 'default', "Default, no database server"|i18n("design/standard/setup/init"),
                           'recommended', "Recommended database server"|i18n("design/standard/setup/init"),
                           'ci', "Full site, tested"|i18n("design/standard/setup/init"),
                           'supported', "Full site, supported"|i18n("design/standard/setup/init"),
                           'service', "Same engine, service not tested live"|i18n("design/standard/setup/init"),
+                          'sameengine', "Same Db2 engine as the proven site; the ODBC route is not yet tested live"|i18n("design/standard/setup/init"),
                           'experimental', "Experimental, not yet tested against a server"|i18n("design/standard/setup/init") )
      $cluster_names = hash( 'several', "DFS cluster, any number of web servers"|i18n("design/standard/setup/init"),
                             'one', "DFS cluster on one machine"|i18n("design/standard/setup/init"),
