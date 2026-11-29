@@ -1202,7 +1202,8 @@ class Action extends \Exponential\Runnable\ModuleView
                     }
 
                     $removeList[$node->attribute( 'node_id' )] = 1;
-                    $count = $node->childrenCount( false );
+                    // Every node below counts, whether or not the user may read it or the siteaccess shows it
+                    $count = $node->subtreeTotalNodeCount();
 
                     if ( $count > 0 )
                     {

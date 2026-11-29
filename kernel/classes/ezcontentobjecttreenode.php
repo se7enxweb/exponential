@@ -3720,6 +3720,20 @@ class eZContentObjectTreeNode extends eZPersistentObject
     }
 
     /*!
+     \return The number of nodes below this node, whatever the current user may read,
+             whether they are hidden, and in which languages they exist. These are
+             the nodes that removing this node removes.
+    */
+    public function subtreeTotalNodeCount(): int
+    {
+        $db = eZDB::instance();
+        $rows = $db->arrayQuery( "SELECT COUNT(*) AS count FROM ezcontentobject_tree " .
+                                 "WHERE path_string LIKE '" . $db->escapeString( $this->attribute( 'path_string' ) ) . "%' " .
+                                 "AND node_id <> " . (int)$this->attribute( 'node_id' ) );
+        return isset( $rows[0]['count'] ) ? (int)$rows[0]['count'] : 0;
+    }
+
+    /*!
       \return The date/time list when object were published
     */
     static function calendar( $params = false, $nodeID = 0 )
@@ -5414,14 +5428,14 @@ class eZContentObjectTreeNode extends eZPersistentObject
      is removed. The returned structure is:
      - move_to_trash     - \c true if removed objects can be moved to trash,
                            some objects are not allowed to be in trash (e.g user).
-     - total_child_count - The total number of children for all delete items
+     - total_child_count - The total number of children for all delete items, whatever the user may read
      - can_remove_all    - Will be set to \c true if all selected items can be removed, \c false otherwise
      - delete_list - A list of all subtrees that should be removed, structure:
      -- node               - The content node
      -- object             - The content object
      -- class              - The content class
      -- node_name          - The name of the node
-     -- child_count        - Total number of child items below the node
+     -- child_count        - Total number of child items below the node, whatever the user may read
      -- can_remove         - Boolean which tells if the user has permission to remove the node
      -- can_remove_subtree - Boolean which tells if the user has permission to remove items in the subtree
      -- new_main_node_id   - The new main node ID for the node if it needs to be moved, or \c false if not
@@ -5455,75 +5469,80 @@ class eZContentObjectTreeNode extends eZPersistentObject
     */
     static function removeSubtrees( $deleteIDArray, $moveToTrash = true, $infoOnly = false )
     {
-        $moveToTrashAllowed = true;
-        $deleteResult = array();
-        $totalChildCount = 0;
-        $totalLoneNodeCount = 0;
-        $canRemoveAll = true;
-        $hasPendingObject = false;
-
-        $db = eZDB::instance();
-        $db->begin();
+        // A removal must find every child, whatever languages the siteaccess shows.
+        $previousCronjobMode = !empty( $GLOBALS['eZContentLanguageCronjobMode'] );
+        eZContentLanguage::setCronjobMode( true );
         try
         {
+            $moveToTrashAllowed = true;
+            $deleteResult = array();
+            $totalChildCount = 0;
+            $totalLoneNodeCount = 0;
+            $canRemoveAll = true;
+            $hasPendingObject = false;
+            $selectedLocations = array();
+
+            $db = eZDB::instance();
+            $db->begin();
             try
             {
-
-                foreach ( $deleteIDArray as $deleteID )
+                try
                 {
-                    $node = eZContentObjectTreeNode::fetch( $deleteID );
-                    if ( $node === null )
-                        continue;
 
-                    $object = $node->attribute( 'object' );
-                    if ( $object === null )
-                        continue;
-
-                    $class = $object->attribute( 'content_class' );
-                    $canRemove = $node->attribute( 'can_remove' );
-                    $canRemoveSubtree = true;
-
-                    $nodeID = $node->attribute( 'node_id' );
-                    $nodeName = $object->attribute( 'name' );
-
-                    $childCount = 0;
-                    $newMainNodeID = false;
-                    $objectNodeCount = 0;
-                    $readableChildCount = 0;
-
-                    if ( $canRemove )
+                    foreach ( $deleteIDArray as $deleteID )
                     {
-                        $moveToTrashAllowed = $node->isNodeTrashAllowed();
+                        $node = eZContentObjectTreeNode::fetch( $deleteID );
+                        if ( $node === null )
+                            continue;
 
-                        $readableChildCount = $node->subTreeCount( array( 'Limitation' => array() ) );
-                        $childCount = $node->subTreeCount( array( 'IgnoreVisibility' => true ) );
-                        $totalChildCount += $childCount;
+                        $object = $node->attribute( 'object' );
+                        if ( $object === null )
+                            continue;
 
-                        $allAssignedNodes = $object->attribute( 'assigned_nodes' );
-                        $objectNodeCount = count( $allAssignedNodes );
-                        // We need to find a new main node ID if we are trying
-                        // to remove the current main node.
-                        if ( $node->attribute( 'main_node_id' ) == $nodeID )
+                        $class = $object->attribute( 'content_class' );
+                        $canRemove = $node->attribute( 'can_remove' );
+                        $canRemoveSubtree = true;
+
+                        $nodeID = $node->attribute( 'node_id' );
+                        $nodeName = $object->attribute( 'name' );
+
+                        $childCount = 0;
+                        $newMainNodeID = false;
+                        $objectNodeCount = 0;
+                        $visibleChildCount = 0;
+
+                        if ( $canRemove )
                         {
-                            if ( count( $allAssignedNodes ) > 1 )
+                            $moveToTrashAllowed = $node->isNodeTrashAllowed();
+
+                            $visibleChildCount = $node->subTreeCount( array( 'Limitation' => array() ) );
+                            $childCount = $node->subtreeTotalNodeCount();
+                            $totalChildCount += $childCount;
+
+                            $allAssignedNodes = $object->attribute( 'assigned_nodes' );
+                            $objectNodeCount = count( $allAssignedNodes );
+                            // We need to find a new main node ID if we are trying
+                            // to remove the current main node.
+                            if ( $node->attribute( 'main_node_id' ) == $nodeID )
                             {
-                                foreach( $allAssignedNodes as $assignedNode )
+                                if ( count( $allAssignedNodes ) > 1 )
                                 {
-                                    $assignedNodeID = $assignedNode->attribute( 'node_id' );
-                                    if ( $assignedNodeID == $nodeID )
-                                        continue;
-                                    $newMainNodeID = $assignedNodeID;
-                                    break;
+                                    foreach( $allAssignedNodes as $assignedNode )
+                                    {
+                                        $assignedNodeID = $assignedNode->attribute( 'node_id' );
+                                        if ( $assignedNodeID == $nodeID )
+                                            continue;
+                                        $newMainNodeID = $assignedNodeID;
+                                        break;
+                                    }
                                 }
                             }
-                        }
 
-                        if ( $infoOnly )
-                        {
                             // Find the number of items in the subtree we are allowed to remove
-                            // if this differs from the total count it means we have items we cannot remove
+                            // if this differs from the total count it means we have items we cannot remove.
                             // We do this by fetching the limitation list for content/remove
-                            // and passing it to the subtree count function.
+                            // and passing it to the subtree count function. A confirmed removal
+                            // applies the same check, so it never removes more than was offered.
                             $currentUser = eZUser::currentUser();
                             $accessResult = $currentUser->hasAccessTo( 'content', 'remove' );
                             if ( $accessResult['accessWord'] == 'limited' )
@@ -5532,142 +5551,163 @@ class eZContentObjectTreeNode extends eZPersistentObject
                                 $removeableChildCount = $node->subTreeCount( array( 'Limitation' => $limitationList, 'IgnoreVisibility' => true ) );
                                 $canRemoveSubtree = ( $removeableChildCount == $childCount );
                                 $canRemove = $canRemoveSubtree;
-                            }
-                            //check if there is sub object in pending status
-                            $limitCount = 100;
-                            $offset = 0;
-                            while( 1 )
-                            {
-                                $children = $node->subTree( array( 'Limitation' => array(),
-                                                                    'SortBy' => array( 'path' , false ),
-                                                                    'Offset' => $offset,
-                                                                    'Limit' => $limitCount,
-                                                                    'IgnoreVisibility' => true,
-                                                                    'AsObject' => false ) );
-                                // fetch pending node assignment(pending object)
-                                $idList = array();
-                                //add node itself into idList
-                                if( $offset === 0 )
+                                if ( !$canRemove and !$infoOnly )
                                 {
-                                    $idList[] = $nodeID;
-                                }
-                                foreach( $children as $child )
-                                {
-                                    $idList[] = $child['node_id'];
-                                }
-
-                                if( count( $idList ) === 0 )
-                                {
-                                    break;
-                                }
-                                $pendingChildCount = eZNodeAssignment::fetchChildCountByVersionStatus( $idList,
-                                                                                               eZContentObjectVersion::STATUS_PENDING );
-                                if( $pendingChildCount !== 0 )
-                                {
-                                    // there is pending object
-                                    $hasPendingObject = true;
-                                    break;
-                                }
-                                $offset += $limitCount;
-                            }
-                        }
-
-                        // We will only remove the subtree if are allowed
-                        // and are told to do so.
-                        if ( $canRemove and !$infoOnly )
-                        {
-                            $moveToTrashTemp = $moveToTrash;
-                            if ( !$moveToTrashAllowed )
-                                $moveToTrashTemp = false;
-
-                            // Audit (doc/eng-us/bc/6.0/audit.md, F2): the subtree's root is the parent event, every node removed
-                            // below it a child event of the same kind
-                            $auditParent = null;
-                            if ( class_exists( 'expAuditHook' ) )
-                            {
-                                $rootLast = $node->attribute( 'main_node_id' ) == $nodeID && $objectNodeCount <= 1;
-                                $auditName = !$rootLast ? 'content.node.remove' : ( $moveToTrashTemp ? 'content.node.remove.trash' : 'content.object.remove' );
-                                if ( expAuditHook::on( $auditName ) )
-                                {
-                                    $auditParent = expAuditHook::begin( $auditName, self::auditRemovalData( $node, $object, $auditName, $allAssignedNodes ) );
-                                    if ( $auditParent !== null )
-                                        expAuditHook::subtreeRoot( $nodeID );
+                                    eZDebug::writeWarning( "Node $nodeID is not removed: the current user may not remove every item below it", __METHOD__ );
                                 }
                             }
 
-                            $removeSubtree = function () use ( $node, $moveToTrashTemp )
+                            if ( $infoOnly )
                             {
-                                // Remove children, fetching them by 100 to avoid memory overflow.
-                                // removeNodeFromTree -> removeThis handles cache clearing
-                                while ( 1 )
+                                //check if there is sub object in pending status
+                                $limitCount = 100;
+                                $offset = 0;
+                                while( 1 )
                                 {
-                                    // We should remove the latest subitems first,
-                                    // so we should fetch subitems sorted by 'path_string' DESC
                                     $children = $node->subTree( array( 'Limitation' => array(),
-                                                                       'SortBy' => array( 'path' , false ),
-                                                                       'Limit' => 100,
-                                                                       'IgnoreVisibility' => true ) );
-                                    if ( !$children )
-                                        break;
-
-                                    foreach ( $children as $child )
+                                                                        'SortBy' => array( 'path' , false ),
+                                                                        'Offset' => $offset,
+                                                                        'Limit' => $limitCount,
+                                                                        'IgnoreVisibility' => true,
+                                                                        'AsObject' => false ) );
+                                    // fetch pending node assignment(pending object)
+                                    $idList = array();
+                                    //add node itself into idList
+                                    if( $offset === 0 )
                                     {
-                                        $child->removeNodeFromTree( $moveToTrashTemp );
-                                        eZContentObject::clearCache();
+                                        $idList[] = $nodeID;
+                                    }
+                                    foreach( $children as $child )
+                                    {
+                                        $idList[] = $child['node_id'];
+                                    }
+
+                                    if( count( $idList ) === 0 )
+                                    {
+                                        break;
+                                    }
+                                    $pendingChildCount = eZNodeAssignment::fetchChildCountByVersionStatus( $idList,
+                                                                                                   eZContentObjectVersion::STATUS_PENDING );
+                                    if( $pendingChildCount !== 0 )
+                                    {
+                                        // there is pending object
+                                        $hasPendingObject = true;
+                                        break;
+                                    }
+                                    $offset += $limitCount;
+                                }
+                            }
+
+                            // We will only remove the subtree if are allowed
+                            // and are told to do so.
+                            if ( $canRemove and !$infoOnly )
+                            {
+                                $moveToTrashTemp = $moveToTrash;
+                                if ( !$moveToTrashAllowed )
+                                    $moveToTrashTemp = false;
+
+                                // Audit (doc/eng-us/bc/6.0/audit.md, F2): the subtree's root is the parent event, every node removed
+                                // below it a child event of the same kind
+                                $auditParent = null;
+                                if ( class_exists( 'expAuditHook' ) )
+                                {
+                                    $rootLast = $node->attribute( 'main_node_id' ) == $nodeID && $objectNodeCount <= 1;
+                                    $auditName = !$rootLast ? 'content.node.remove' : ( $moveToTrashTemp ? 'content.node.remove.trash' : 'content.object.remove' );
+                                    if ( expAuditHook::on( $auditName ) )
+                                    {
+                                        $auditParent = expAuditHook::begin( $auditName, self::auditRemovalData( $node, $object, $auditName, $allAssignedNodes ) );
+                                        if ( $auditParent !== null )
+                                            expAuditHook::subtreeRoot( $nodeID );
                                     }
                                 }
 
-                                $node->removeNodeFromTree( $moveToTrashTemp );
-                            };
-                            if ( $auditParent !== null )
-                            {
-                                try
+                                $removeSubtree = function () use ( $node, $moveToTrashTemp )
                                 {
-                                    expAuditHook::withParent( $auditParent, $removeSubtree );
-                                }
-                                catch ( Throwable $e )
+                                    // Remove children, fetching them by 100 to avoid memory overflow.
+                                    // removeNodeFromTree -> removeThis handles cache clearing
+                                    while ( 1 )
+                                    {
+                                        // We should remove the latest subitems first,
+                                        // so we should fetch subitems sorted by 'path_string' DESC
+                                        $children = $node->subTree( array( 'Limitation' => array(),
+                                                                           'SortBy' => array( 'path' , false ),
+                                                                           'Limit' => 100,
+                                                                           'IgnoreVisibility' => true ) );
+                                        if ( !$children )
+                                            break;
+
+                                        foreach ( $children as $child )
+                                        {
+                                            $child->removeNodeFromTree( $moveToTrashTemp );
+                                            eZContentObject::clearCache();
+                                        }
+                                    }
+
+                                    $node->removeNodeFromTree( $moveToTrashTemp );
+                                };
+                                if ( $auditParent !== null )
                                 {
+                                    try
+                                    {
+                                        expAuditHook::withParent( $auditParent, $removeSubtree );
+                                    }
+                                    catch ( Throwable $e )
+                                    {
+                                        expAuditHook::subtreeRoot( $nodeID, false );
+                                        expAuditHook::end( $auditParent, array( 'result' => 'failed', 'reason' => 'error',
+                                                                                'error' => array( 'message' => get_class( $e ) ) ) );
+                                        throw $e;
+                                    }
                                     expAuditHook::subtreeRoot( $nodeID, false );
-                                    expAuditHook::end( $auditParent, array( 'result' => 'failed', 'reason' => 'error',
-                                                                            'error' => array( 'message' => get_class( $e ) ) ) );
-                                    throw $e;
+                                    expAuditHook::end( $auditParent, array( 'after' => array( 'subtree_nodes' => (int)$childCount ) ) );
                                 }
-                                expAuditHook::subtreeRoot( $nodeID, false );
-                                expAuditHook::end( $auditParent, array( 'after' => array( 'subtree_nodes' => (int)$childCount ) ) );
+                                else
+                                    $removeSubtree();
                             }
-                            else
-                                $removeSubtree();
                         }
+                        if ( !$canRemove )
+                            $canRemoveAll = false;
+
+                        // Do not create info list if we are removing subtrees
+                        if ( !$infoOnly )
+                            continue;
+
+                        $soleNodeCount = $node->subtreeSoleNodeCount();
+                        $totalLoneNodeCount += $soleNodeCount;
+                        if ( $objectNodeCount <= 1 )
+                            ++$totalLoneNodeCount;
+                        else
+                        {
+                            // Remembered per object: it goes to the trash when every location is selected.
+                            $selectedLocations[(int)$object->attribute( 'id' )]['count'] = $objectNodeCount;
+                            $selectedLocations[(int)$object->attribute( 'id' )]['nodes'][(int)$nodeID] = true;
+                        }
+
+                        $item = array( "nodeName" => $nodeName, // Backwards compatibility
+                                       "childCount" => $childCount, // Backwards compatibility
+                                       "additionalWarning" => '', // Backwards compatibility, this will always be empty
+                                       'node' => $node,
+                                       'object' => $object,
+                                       'class' => $class,
+                                       'node_name' => $nodeName,
+                                       'child_count' => $childCount,
+                                       'object_node_count' => $objectNodeCount,
+                                       'sole_node_count' => $soleNodeCount,
+                                       'can_remove' => $canRemove,
+                                       'can_remove_subtree' => $canRemoveSubtree,
+                                       'real_child_count' => $visibleChildCount,
+                                       'new_main_node_id' => $newMainNodeID );
+                        $deleteResult[] = $item;
                     }
-                    if ( !$canRemove )
-                        $canRemoveAll = false;
 
-                    // Do not create info list if we are removing subtrees
-                    if ( !$infoOnly )
-                        continue;
-
-                    $soleNodeCount = $node->subtreeSoleNodeCount();
-                    $totalLoneNodeCount += $soleNodeCount;
-                    if ( $objectNodeCount <= 1 )
-                        ++$totalLoneNodeCount;
-
-                    $item = array( "nodeName" => $nodeName, // Backwards compatibility
-                                   "childCount" => $childCount, // Backwards compatibility
-                                   "additionalWarning" => '', // Backwards compatibility, this will always be empty
-                                   'node' => $node,
-                                   'object' => $object,
-                                   'class' => $class,
-                                   'node_name' => $nodeName,
-                                   'child_count' => $childCount,
-                                   'object_node_count' => $objectNodeCount,
-                                   'sole_node_count' => $soleNodeCount,
-                                   'can_remove' => $canRemove,
-                                   'can_remove_subtree' => $canRemoveSubtree,
-                                   'real_child_count' => $readableChildCount,
-                                   'new_main_node_id' => $newMainNodeID );
-                    $deleteResult[] = $item;
                 }
-
+                catch ( Throwable $e )
+                {
+                    // nothing of a transaction that failed half way is committed by a later commit()
+                    if ( $db->transactionCounter() > 0 )
+                        $db->rollback();
+                    throw $e;
+                }
             }
             catch ( Throwable $e )
             {
@@ -5676,28 +5716,32 @@ class eZContentObjectTreeNode extends eZPersistentObject
                     $db->rollback();
                 throw $e;
             }
+            $db->commit();
+
+            if ( !$infoOnly )
+                return true;
+
+            foreach ( $selectedLocations as $selected )
+            {
+                if ( count( $selected['nodes'] ) >= $selected['count'] )
+                    ++$totalLoneNodeCount;
+            }
+
+            if ( $moveToTrashAllowed and $totalLoneNodeCount == 0 )
+                $moveToTrashAllowed = false;
+
+            return array( 'move_to_trash' => $moveToTrashAllowed,
+                          'total_child_count' => $totalChildCount,
+                          'can_remove_all' => $canRemoveAll,
+                          'delete_list' => $deleteResult,
+                          'has_pending_object' => $hasPendingObject,
+                          'reverse_related_count' => eZContentObjectTreeNode::reverseRelatedCount( $deleteIDArray ) );
+
         }
-        catch ( Throwable $e )
+        finally
         {
-            // nothing of a transaction that failed half way is committed by a later commit()
-            if ( $db->transactionCounter() > 0 )
-                $db->rollback();
-            throw $e;
+            eZContentLanguage::setCronjobMode( $previousCronjobMode );
         }
-        $db->commit();
-
-        if ( !$infoOnly )
-            return true;
-
-        if ( $moveToTrashAllowed and $totalLoneNodeCount == 0 )
-            $moveToTrashAllowed = false;
-
-        return array( 'move_to_trash' => $moveToTrashAllowed,
-                      'total_child_count' => $totalChildCount,
-                      'can_remove_all' => $canRemoveAll,
-                      'delete_list' => $deleteResult,
-                      'has_pending_object' => $hasPendingObject,
-                      'reverse_related_count' => eZContentObjectTreeNode::reverseRelatedCount( $deleteIDArray ) );
     }
 
     /*!
@@ -5717,22 +5761,31 @@ class eZContentObjectTreeNode extends eZPersistentObject
             return 0;
         }
 
+        $db = eZDB::instance();
         $pathStringArray = array();
         $path2StringArray = array();
         foreach( $nodeIDArray as $nodeID )
         {
             $contentObjectTreeNode = eZContentObjectTreeNode::fetch( $nodeID, false, false );
-            $tempPathString = $contentObjectTreeNode['path_string'];
+            // A location removed in the meantime has nothing to count
+            if ( !$contentObjectTreeNode || empty( $contentObjectTreeNode['path_string'] ) )
+            {
+                continue;
+            }
+            $tempPathString = $db->escapeString( $contentObjectTreeNode['path_string'] );
 
             // Create WHERE section
             $pathStringArray[] = "tree.path_string like '$tempPathString%'";
             $path2StringArray[] = "tree2.path_string like '$tempPathString%'";
         }
+        if ( $pathStringArray === array() )
+        {
+            return 0;
+        }
         $path_strings = '( ' . implode( ' OR ', $pathStringArray ) . ' ) ';
         $path_strings_where = '( ' . implode( ' OR ', $path2StringArray ) . ' ) ';
 
         // Total count of sub items
-        $db = eZDB::instance();
         $countOfItems = $db->arrayQuery( "SELECT COUNT( DISTINCT( tree.node_id ) ) as count
                                                   FROM  ezcontentobject_tree tree,  ezcontentobject obj,
                                                         ezcontentobject_link link LEFT JOIN ezcontentobject_tree tree2
@@ -5745,8 +5798,10 @@ class eZContentObjectTreeNode extends eZPersistentObject
 
         if ( $countOfItems )
         {
-            return $countOfItems[0]['count'];
+            return (int)$countOfItems[0]['count'];
         }
+
+        return 0;
     }
 
     /*!
@@ -5967,37 +6022,24 @@ class eZContentObjectTreeNode extends eZPersistentObject
      */
     function subtreeSoleNodeCount( $params = array() )
     {
-        $nodeID = $this->attribute( 'node_id' );
-        $node = $this;
+        $nodeID = (int)$this->attribute( 'node_id' );
+        $nodePath = (string)$this->attribute( 'path_string' );
+        $nodeDepth = (int)$this->attribute( 'depth' );
 
         $depth = false;
         if ( isset( $params['Depth'] ) && is_numeric( $params['Depth'] ) )
         {
             $depth = $params['Depth'];
-
         }
-
-        $fromNode = $nodeID;
-
-        $nodePath = null;
-        $nodeDepth = 0;
-        if ( is_countable( $node ) && count( $node ) != 0 )
-        {
-            $nodePath = $node->attribute( 'path_string' );
-            $nodeDepth = $node->attribute( 'depth' );
-        }
-
-        $childPath = $nodePath;
 
         $db = eZDB::instance();
-        $pathString = " ezcot.path_string like '$childPath%' and ";
+        $pathString = " ezcot.path_string like '" . $db->escapeString( $nodePath ) . "%' and ";
 
-        $notEqParentString = "ezcot.node_id != $fromNode";
+        $notEqParentString = "ezcot.node_id != $nodeID";
         $depthCond = '';
         if ( $depth )
         {
-
-            $nodeDepth += $depth;
+            $nodeDepth += (int)$depth;
             if ( isset( $params[ 'DepthOperator' ] ) && $params[ 'DepthOperator' ] == 'eq' )
             {
                 $depthCond = ' ezcot.depth = ' . $nodeDepth . '';
@@ -6007,29 +6049,21 @@ class eZContentObjectTreeNode extends eZPersistentObject
                 $depthCond = ' ezcot.depth <= ' . $nodeDepth . ' and ';
         }
 
-        $tmpTableName = $db->generateUniqueTempTableName( 'eznode_count_%' );
-        $db->createTempTable( "CREATE TEMPORARY TABLE $tmpTableName ( count int )" );
-        $query = "INSERT INTO $tmpTableName
-                  SELECT
-                          count( ezcot.main_node_id ) AS count
-                    FROM
-                          ezcontentobject_tree ezcot,
-                          ezcontentobject_tree ezcot_all
-                    WHERE
-                           $pathString
-                           $depthCond
-                           $notEqParentString
-                           and ezcot.contentobject_id = ezcot_all.contentobject_id
-                    GROUP BY ezcot_all.main_node_id
-                    HAVING count( ezcot.main_node_id ) <= 1";
-
-        $db->query( $query, eZDBInterface::SERVER_SLAVE );
+        // A derived table instead of a temporary table: no table to create and drop, and the
+        // statement also runs where temporary tables are not available.
         $query = "SELECT count( * ) AS count
-                  FROM $tmpTableName";
+                  FROM ( SELECT ezcot_all.main_node_id
+                         FROM ezcontentobject_tree ezcot,
+                              ezcontentobject_tree ezcot_all
+                         WHERE $pathString
+                               $depthCond
+                               $notEqParentString
+                               and ezcot.contentobject_id = ezcot_all.contentobject_id
+                         GROUP BY ezcot_all.main_node_id
+                         HAVING count( ezcot.main_node_id ) <= 1 ) sole_nodes";
 
         $rows = $db->arrayQuery( $query, array(), eZDBInterface::SERVER_SLAVE );
-        $db->dropTempTable( "DROP TABLE $tmpTableName" );
-        return $rows[0]['count'];
+        return isset( $rows[0]['count'] ) ? (int)$rows[0]['count'] : 0;
     }
 
     /*!
