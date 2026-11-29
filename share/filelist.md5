@@ -773,7 +773,7 @@ e6a3c2f8012b44d7d40ee02614debd4b  design/admin/templates/navigator/alphabetical.
 43081b08baebac3fc125b6b899ce31cd  design/admin/templates/node/removenode.tpl
 464cc5fd20f9425466c1e5607b758285  design/admin/templates/node/removeobject.tpl
 1e0011d10bc97c9037176a921ae14af9  design/admin/templates/node/top_node_full.tpl
-b9de9cc67bede1896335b38e94a945eb  design/admin/templates/node/view/admin_preview.tpl
+c2a2661ff8b647764f6a8fb4c05a936c  design/admin/templates/node/view/admin_preview.tpl
 dc142438409e90d072cf19d700673a82  design/admin/templates/node/view/ajaxuploader_preview.tpl
 b9a3fa9fe69402b67871fc1aac68fcad  design/admin/templates/node/view/browse_thumbnail.tpl
 9be54fcdb7479f3fa5088602e3194acd  design/admin/templates/node/view/full.tpl
@@ -1631,7 +1631,7 @@ c49f6538ab403d0457921734f2327d39  design/admin4/templates/node/removenode.tpl
 cc3560235bfe3988d0e9b1cfe0b55ea5  design/admin4/templates/node/removeobject.tpl
 2f5bd72b8c887844a74775e01433d813  design/admin4/templates/node/top_node_full.tpl
 d7ea40d4db75a8a59be2ebd812e24c37  design/admin4/templates/node/view/a4_full_body.tpl
-b9de9cc67bede1896335b38e94a945eb  design/admin4/templates/node/view/admin_preview.tpl
+c2a2661ff8b647764f6a8fb4c05a936c  design/admin4/templates/node/view/admin_preview.tpl
 dc142438409e90d072cf19d700673a82  design/admin4/templates/node/view/ajaxuploader_preview.tpl
 b9a3fa9fe69402b67871fc1aac68fcad  design/admin4/templates/node/view/browse_thumbnail.tpl
 79a51a206a2e100e10a0258b0c5a8f76  design/admin4/templates/node/view/full.tpl
@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-f3dce598b05325e0f8ba1d48ebc17c04  doc/changelogs/6.0/6.0.15.md
+31707cfc03645841c6410f22f5999e27  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -4463,7 +4463,7 @@ d8ecf8a36f51610f9879784a8776ab80  doc/eng-us/examples/fetch-functions/user/membe
 e2a0d933b995c654fb8d0b0d61460b08  doc/eng-us/examples/fetch-functions/workflow/workflow_type_statuses.md
 afabb952a48810ef8ebb35f166d11f22  doc/eng-us/examples/hooks/template-check-pre-commit.sh
 4fee06129929b79b0276aee31d0e0d93  doc/eng-us/examples/htaccess
-7c8c2a7fd7a12910a6e1909f2e96626b  doc/eng-us/examples/ini-settings/README.md
+15e09124158136d83d3ed8f00fe79467  doc/eng-us/examples/ini-settings/README.md
 6522da4a85b1b6fbd3b3c71c41603590  doc/eng-us/examples/ini-settings/admininterface/AdditionalMenuSettings.md
 00dd82562f4f4fcb17497b31e0f32f2f  doc/eng-us/examples/ini-settings/admininterface/AdditionalTab_audit.md
 1982ccc2ae500e3049741b22912053c6  doc/eng-us/examples/ini-settings/admininterface/AdditionalTab_datatable.md
@@ -4567,6 +4567,7 @@ cd7505822e25686ce21009b56d3a78f1  doc/eng-us/examples/ini-settings/collect/Displ
 2b627cbe86e12682ec4106daea30aaad  doc/eng-us/examples/ini-settings/collect/InfoSettings.md
 3fbe26da8b1e3f1c002aee7f1dccb7c2  doc/eng-us/examples/ini-settings/collect/README.md
 e6f09a08e00fb03f4f8790864a5cd4ab  doc/eng-us/examples/ini-settings/content/ActionSettings.md
+017f76b91d536ef41be4d09b383551ad  doc/eng-us/examples/ini-settings/content/AdminPreviewSettings.md
 571af47c87d452bbd9c8be1c479f5c6c  doc/eng-us/examples/ini-settings/content/AlphabeticalFilterSettings.md
 02469206cc18ca7dbbae463f350802d1  doc/eng-us/examples/ini-settings/content/ClassAttributeSettings.md
 a57efe66dd8d97b932eb9ed707503eea  doc/eng-us/examples/ini-settings/content/ClassGroupIDs.md
@@ -4592,7 +4593,7 @@ fba989b2443ed3c56f0c7903aebffb75  doc/eng-us/examples/ini-settings/content/Objec
 9d4846dca66d958c2d2bac1d925179e5  doc/eng-us/examples/ini-settings/content/PDFExportSettings.md
 5c6c2596c3d075fc175b91b0d804ce59  doc/eng-us/examples/ini-settings/content/PreviewLinkSettings.md
 008aba8328613868ac0d851c8fe79f57  doc/eng-us/examples/ini-settings/content/PublishingSettings.md
-1935a936a5d6044f454aded48d5b54ca  doc/eng-us/examples/ini-settings/content/README.md
+5ca095758abbcbed26379528eb8dce59  doc/eng-us/examples/ini-settings/content/README.md
 74dbd486818998a61b5fd9dd99894011  doc/eng-us/examples/ini-settings/content/RSSExportSettings.md
 ebfc3b38e5ba09f5dce112795785a2e9  doc/eng-us/examples/ini-settings/content/RSSImportCleanupSettings.md
 e2080d76d97079669ffa3443f83ff653  doc/eng-us/examples/ini-settings/content/RSSImportSettings.md
@@ -13695,7 +13696,7 @@ d540df62aa49e479062d2e4c943f13b8  doc/eng-us/standards/web-platform.md
 0e81113b726d51b19af7e2cfe986c37e  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
 d271c1803f2ed1027360a47ef621a244  doc/ger-de/.examples/descriptions/03-command-mailconsent-email.json
 8d4edb28f11abb9d3e8b38917ba13fbf  doc/ger-de/.examples/descriptions/04-ini-settings-admininterface-ini-additionalmenusettings-.json
-c8240113aa1e9edfbc0171b01c10a209  doc/ger-de/.examples/descriptions/05-ini-settings-content-ini.json
+3f0cd5a976e6da0f5608a1ba80d15f2e  doc/ger-de/.examples/descriptions/05-ini-settings-content-ini.json
 e4afa9308eb6b0df8a113eb3ab60e03c  doc/ger-de/.examples/descriptions/06-ini-settings-debugbar-ini.json
 bc00ce54ab84fdc5b2f608db46f05c96  doc/ger-de/.examples/descriptions/07-ini-settings-image-ini.json
 28d7e287ea3e8a4b9f93dd5a335126ec  doc/ger-de/.examples/descriptions/08-ini-settings-package-ini.json
@@ -13757,7 +13758,7 @@ fcb382714951d155b17e8e62b2e3fb59  doc/ger-de/.examples/descriptions/47-view-coun
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-1f5676ebb1df79d56a7c506f504f5a5c  doc/ger-de/.paths.json
+dbd01fe723789b3f750ede376a1c2ba6  doc/ger-de/.paths.json
 58fbb842a08662c14cc5994f33594857  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 25d910b62226fc69ff96814718b5979d  doc/ger-de/DISTRIBUTIONS.md
@@ -14649,7 +14650,7 @@ f6cef0867c4076eae774a91ce3f812cb  doc/ger-de/beispiele/fetch-funktionen/user/use
 c747569ce52d239c1f42255fd4fd9d7a  doc/ger-de/beispiele/fetch-funktionen/workflow/workflow_statuses.md
 410651a2685ea7f1a673cc9a58b14277  doc/ger-de/beispiele/fetch-funktionen/workflow/workflow_type_statuses.md
 3330aa96b903cd1b677078636c61ee16  doc/ger-de/beispiele/htaccess
-d7c850e43946f4f6361203f9dba43c2c  doc/ger-de/beispiele/ini-einstellungen/README.md
+ac325384b472392c17566e4b4ce2ff73  doc/ger-de/beispiele/ini-einstellungen/README.md
 88a9e6f3da744f06b838a30f640c9750  doc/ger-de/beispiele/ini-einstellungen/admininterface/AdditionalMenuSettings.md
 61b7500c6da46b1684d61841b2c0b331  doc/ger-de/beispiele/ini-einstellungen/admininterface/AdditionalTab_audit.md
 da8522f9eb603cff06146203b11e3431  doc/ger-de/beispiele/ini-einstellungen/admininterface/AdditionalTab_datatable.md
@@ -14753,6 +14754,7 @@ e600f5ad387687c76aeff7688da61639  doc/ger-de/beispiele/ini-einstellungen/collect
 2bd8f9acc02229eaed45c4ce9bc63b27  doc/ger-de/beispiele/ini-einstellungen/collect/InfoSettings.md
 d93164c0d36c1ea9d9f9a44740f1f6dd  doc/ger-de/beispiele/ini-einstellungen/collect/README.md
 a9279c2c7049ac08490a1d85c0eb4529  doc/ger-de/beispiele/ini-einstellungen/content/ActionSettings.md
+59ea0de74b46928a1d9f8a66ad5d4552  doc/ger-de/beispiele/ini-einstellungen/content/AdminPreviewSettings.md
 eb096785fda57d5a555fbdba6b7818e7  doc/ger-de/beispiele/ini-einstellungen/content/AlphabeticalFilterSettings.md
 b2600cbc07b586b71d60774385bfd7bc  doc/ger-de/beispiele/ini-einstellungen/content/ClassAttributeSettings.md
 978dd2d75a9a949d2423e4e0d642af64  doc/ger-de/beispiele/ini-einstellungen/content/ClassGroupIDs.md
@@ -14778,7 +14780,7 @@ ed80a53b0471c7a72e5cef1bc6ac41a9  doc/ger-de/beispiele/ini-einstellungen/content
 aaa077a175eb9111ead0db9bb97aeda3  doc/ger-de/beispiele/ini-einstellungen/content/PDFExportSettings.md
 2ce9c9889997098fc45fe35be518bd9c  doc/ger-de/beispiele/ini-einstellungen/content/PreviewLinkSettings.md
 e2253751a9386d92d48ea3d9d9d26356  doc/ger-de/beispiele/ini-einstellungen/content/PublishingSettings.md
-373d4b702067c694d05ae729c492253d  doc/ger-de/beispiele/ini-einstellungen/content/README.md
+54b129877d0aec3e13596d5f3bba6a5f  doc/ger-de/beispiele/ini-einstellungen/content/README.md
 1cedc56a0cefb24bdc87b1214afefce2  doc/ger-de/beispiele/ini-einstellungen/content/RSSExportSettings.md
 03fbd0cffe8ec05e6844a4f90c45ca35  doc/ger-de/beispiele/ini-einstellungen/content/RSSImportCleanupSettings.md
 ac4117043cb44df2c86ad6814d8eebf2  doc/ger-de/beispiele/ini-einstellungen/content/RSSImportSettings.md
@@ -27794,7 +27796,7 @@ f51119798b587a9318fc43b18aeec244  settings/admininterface.ini
 69b7abd76c6aad8b54776c6f2b9bb65e  settings/codetemplate.ini
 de45042ac0530e8a52e3a2ac0e519d8a  settings/collaboration.ini
 182107cb19ce2f10279176af2ccb2819  settings/collect.ini
-925cccff5042d43e67f16dfdc43451f8  settings/content.ini
+f91e9eae09e2af59c6cdab82b200d588  settings/content.ini
 5a57137294a415e06b0009c05e110036  settings/contentcheck.ini
 3f17f13b308164f04a7c3dad1613e464  settings/contentfinder.ini
 1dbcfc8da1b2cb204ea10c28c2caec6b  settings/contentstructuremenu.ini
@@ -29291,6 +29293,7 @@ b99470ba4d31a02f1fb10722d8deda0d  tests/tests/design/AdminPackageWizardTest.php
 cc8536478403924e2114953104e434fe  tests/tests/design/AdminPopupSiteAccessMenuVariablesTest.php
 38325a7d36865bd155bcc7d6245159d8  tests/tests/design/AdminPrePaintGuardsTest.php
 02d296736c8024ffb7504d806b8e81a7  tests/tests/design/AdminPreferencesTest.php
+b42d0c332a143a283e815b5b7ae49606  tests/tests/design/AdminPreviewAttributeTemplatesTest.php
 8e07fd5ec7d84156a219dce1db5d5d1d  tests/tests/design/AdminPreviewDevicesTest.php
 f68b3d1e02d87a1fd822a2b2642e728d  tests/tests/design/AdminRelationListLabelsTest.php
 67dda003f0c7a138a30dc5062a404ade  tests/tests/design/AdminResponsiveTest.php
