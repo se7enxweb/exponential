@@ -416,5 +416,27 @@ class eZRSSExportTest extends ezpDatabaseTestCase
         }
 
     }
+
+    /**
+     * An export that maps the class to an attribute the class does not have (removed or renamed since): the items
+     * are left out instead of stopping the feed with "Call to a member function attribute() on null".
+     */
+    public function testAMappingToAMissingAttributeLeavesTheItemOut()
+    {
+        $folderId = $this->createEZPFolder( __FUNCTION__ );
+        $this->createEZPArticle( $folderId, 'Kept out', 'Summary', $this->remote_id_map[0] );
+        $rssExport = $this->createEZPRSSExport( '2.0', $folderId, 'Missing attribute', 'A mapping to no attribute' );
+        foreach ( $rssExport->fetchItems() as $item )
+        {
+            $item->setAttribute( 'title', 'no_such_attribute' );
+            $item->setAttribute( 'description', 'no_such_description' );
+            $item->store();
+        }
+
+        $xml = $rssExport->attribute( 'rss-xml-content' );
+        $dom = new DomDocument( '1.0' );
+        $this->assertTrue( $dom->loadXML( $xml, LIBXML_NOERROR | LIBXML_NOWARNING ), 'the feed is still made' );
+        $this->assertSame( 0, $dom->getElementsByTagName( 'item' )->length, 'the item without its title attribute is left out' );
+    }
 }
 ?>
