@@ -137,11 +137,11 @@ class Translation extends \Exponential\Runnable\ModuleView
                 $initialLanguageCheck = self::initialLanguageCheck( $object, $newInitialLanguageID );
                 if ( $initialLanguageCheck === 'denied' )
                 {
-                    return $this->viewResult( isset( $Result ) ? $Result : null,  $module->handleError( \eZError::KERNEL_ACCESS_DENIED, 'kernel', array() ) );
+                    return $this->viewResult( null,  $module->handleError( \eZError::KERNEL_ACCESS_DENIED, 'kernel', array() ) );
                 }
                 if ( $initialLanguageCheck === 'missing' )
                 {
-                    return $this->viewResult( isset( $Result ) ? $Result : null,  $module->redirectToView( 'view', array( $viewMode, $nodeID, $languageCode ) ) );
+                    return $this->viewResult( null,  $module->redirectToView( 'view', array( $viewMode, $nodeID, $languageCode ) ) );
                 }
 
                 if ( \eZOperationHandler::operationIsAvailable( 'content_updateinitiallanguage' ) )
@@ -202,12 +202,12 @@ class Translation extends \Exponential\Runnable\ModuleView
             // Denied before any page is built: removing a translation needs edit access in that language.
             if ( !$object->canEdit() )
             {
-                return $this->viewResult( isset( $Result ) ? $Result : null,  $module->handleError( \eZError::KERNEL_ACCESS_DENIED, 'kernel', array() ) );
+                return $this->viewResult( null,  $module->handleError( \eZError::KERNEL_ACCESS_DENIED, 'kernel', array() ) );
             }
             $languageIDArray = self::removableLanguageIDs( $object, $languageIDArray );
             if ( $languageIDArray === false )
             {
-                return $this->viewResult( isset( $Result ) ? $Result : null,  $module->handleError( \eZError::KERNEL_ACCESS_DENIED, 'kernel', array() ) );
+                return $this->viewResult( null,  $module->handleError( \eZError::KERNEL_ACCESS_DENIED, 'kernel', array() ) );
             }
 
             if ( $module->hasActionParameter( 'ConfirmRemoval' ) && $module->actionParameter( 'ConfirmRemoval' ) )

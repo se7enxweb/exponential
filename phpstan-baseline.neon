@@ -2329,18 +2329,6 @@ parameters:
 			path: kernel/private/classes/views/content/edit.php
 
 		-
-			message: '#^Variable \$EditLanguage might not be defined\.$#'
-			identifier: variable.undefined
-			count: 2
-			path: kernel/private/classes/views/content/edit.php
-
-		-
-			message: '#^Variable \$EditVersion might not be defined\.$#'
-			identifier: variable.undefined
-			count: 2
-			path: kernel/private/classes/views/content/edit.php
-
-		-
 			message: '#^Variable \$ObjectID might not be defined\.$#'
 			identifier: variable.undefined
 			count: 3

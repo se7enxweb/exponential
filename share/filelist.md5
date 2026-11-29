@@ -26607,7 +26607,7 @@ f7a06cfa60f80ad82ca6de0a791de8fc  kernel/private/classes/views/content/bookmark.
 fe0842e16ad6106b1e8e1516096611b4  kernel/private/classes/views/content/dashboard.php
 96c0e645374f40ae00198e07eb05d869  kernel/private/classes/views/content/download.php
 b30bb841db39b647f384737f72259351  kernel/private/classes/views/content/draft.php
-94a4387f2835e3a06729706107ef19f4  kernel/private/classes/views/content/edit.php
+8d46eb6cff530923dd5c66d89fb3f697  kernel/private/classes/views/content/edit.php
 744961ba5aeb97e886a0ad6c56290181  kernel/private/classes/views/content/hide.php
 71c47dba770c9b33921fa70a34c22998  kernel/private/classes/views/content/history.php
 a6fe6f518c89018d364c2e2113172da4  kernel/private/classes/views/content/hostpreview.php
@@ -26633,7 +26633,7 @@ f4848bf934b5aedbffa6710f019ca20f  kernel/private/classes/views/content/search.ph
 8aec9d3b54a15e0538db2f477fac1556  kernel/private/classes/views/content/subitemsexport.php
 28f29a90d8706da4651c88d4a10dea0c  kernel/private/classes/views/content/suggest.php
 698bc2a692b9e2b9ac4f12ce708555e0  kernel/private/classes/views/content/tipafriend.php
-ca9636b7fa3a9e5f230f0965be923c8f  kernel/private/classes/views/content/translation.php
+976a63996801d0a5fa16e73e085db095  kernel/private/classes/views/content/translation.php
 7b2222b3e3962db5dc2e98421b0067ea  kernel/private/classes/views/content/translations.php
 9e3205aed541f8cd2cc5539932bfb6cc  kernel/private/classes/views/content/trash.php
 7b38241fac14cd50d0021464de981480  kernel/private/classes/views/content/treemenu.php
@@ -27780,7 +27780,7 @@ d41d8cd98f00b204e9800998ecf8427e  openspec/specs/.gitkeep
 40c7a22b435e0cc56484e4822baa854b  openspec/specs/admin/search-page/spec.md
 cff22610bddd02e8cf7795f65a6e682f  openspec/specs/admin/search-suggestions/spec.md
 b30a45607707aac28b209398030287b4  phpcs.xml.dist
-6c02e4e777784dc458582238e073cb10  phpstan-baseline.neon
+9d5a8b51d2276375848fff6434504cf4  phpstan-baseline.neon
 76e999f56db020c395b560bbca127e8f  phpstan.neon.dist
 6dc722ee19b164b5633d8fd6fbda7991  phpunit.xml
 c981f3e6ff32017cd87f4b02adc3dfa9  robots.txt

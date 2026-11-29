@@ -529,7 +529,7 @@ class Edit extends \Exponential\Runnable\ModuleView
         // The older address form of the draft page carries the language in the version position.
         list( $EditVersion, $EditLanguage, $FromLanguage ) = self::draftPageSlots(
             $http->hasPostVariable( 'NewDraftButton' ) || $http->hasPostVariable( 'EditButton' ),
-            $EditVersion, $EditLanguage, $FromLanguage );
+            $EditVersion ?? null, $EditLanguage ?? null, $FromLanguage ?? null );
 
         // This controls if the final access check is done.
         // Some code will turn it off since they do the checking themselves.
