@@ -25310,7 +25310,7 @@ a863399cf55c95225c40cf725a69d604  kernel/classes/ezuserdiscountrule.php
 ecf1d5afd705bc6dd338d04de5b8c48f  kernel/classes/ezvatrule.php
 d262c4328bdbaa1a64b59d87b7a575ee  kernel/classes/ezvattype.php
 bc6544f2ff37b591bbcdbdb28a2acd49  kernel/classes/ezviewcounter.php
-c9f0dc5d09d034f4f148486fb0ed2ae8  kernel/classes/ezwishlist.php
+4c169410feab72933c8971a09ff43636  kernel/classes/ezwishlist.php
 0bdecf95e11338170b695ecec61f2984  kernel/classes/ezworkflow.php
 7677c7746eb724d8a558a3ea379bd92b  kernel/classes/ezworkflowevent.php
 8ffa50e649468d2264990a7e213a88f4  kernel/classes/ezworkfloweventtype.php
@@ -26837,7 +26837,7 @@ d40e9624af3594623732b0ab229f9ed9  kernel/private/classes/views/shop/status.php
 7de52db64ab7e51b57c5264fd1050f00  kernel/private/classes/views/shop/userregister.php
 697b6883561e1b3c00585ff13ceca9fa  kernel/private/classes/views/shop/vatrules.php
 eff986d69e4ec6a9e913ac6311adfcd4  kernel/private/classes/views/shop/vattype.php
-6432ff2c3e0427d3e3371de6dd946000  kernel/private/classes/views/shop/wishlist.php
+19f40c1287c660b0a2340464b9d000e9  kernel/private/classes/views/shop/wishlist.php
 0a490e34b5d86246c565f87adb8e4f7a  kernel/private/classes/views/state/assign.php
 ce18a6ad4c096270abdb545243e408c7  kernel/private/classes/views/state/edit.php
 b64120203eed2bfbca576cf3316ec673  kernel/private/classes/views/state/group.php
@@ -27180,7 +27180,7 @@ ae76dd37f98428f52595bdf17a0315c9  kernel/shop/classes/exchangeratehandlers/ezexc
 e9d40cedf36417bbfb726df3e1a360e6  kernel/shop/classes/ezpaymentgateway.php
 fec4cef054744bbb85d5e886028d9ba1  kernel/shop/classes/ezpaymentobject.php
 0b6e70cdf9f80c3ac418db8b3c6b268a  kernel/shop/classes/ezredirectgateway.php
-3f7e871925b4650d393430e48a540820  kernel/shop/classes/ezshopfunctions.php
+c294c22075964d3bfb248c0f6a75e936  kernel/shop/classes/ezshopfunctions.php
 f336ca7acb5b7610e3c16b0a5d7f9ccc  kernel/shop/classes/ezshopreceipt.php
 7344faa079b44a38588509092d389c2e  kernel/shop/classes/ezsimpleprice.php
 b9552d8bcb32cd271ce9cc20f6624f5f  kernel/shop/confirmorder.php
@@ -27196,7 +27196,7 @@ e107252c0a42e144148c55da73f57f05  kernel/shop/editcurrency.php
 33d983dc1de6528aee9d9299737d5577  kernel/shop/editvatrule.php
 0d45e688b07417fee76bd2dff2de783f  kernel/shop/errors.php
 10aa6e959be1abe28ef3cf5ab54e843e  kernel/shop/ezshopfunctioncollection.php
-62ebf22797d8fbf920615b377d24cc29  kernel/shop/ezshopoperationcollection.php
+f0fc87fde6bb17d2f3ba6a099ecc6277  kernel/shop/ezshopoperationcollection.php
 9eed87f694b3c45a6317969bff5a1bbe  kernel/shop/function_definition.php
 b7007352d2758b8745ed17b7473fed65  kernel/shop/module.php
 836159c99dcb126762d65bf07e2e96cc  kernel/shop/operation_definition.php
