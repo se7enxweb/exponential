@@ -203,6 +203,7 @@
     "bc/6.0/http-caching.md": "bc/6.0/http-caching.md",
     "bc/6.0/http2-und-cache-vorwaermen.md": "bc/6.0/http2-and-cache-warming.md",
     "bc/6.0/httpcache.md": "bc/6.0/httpcache.md",
+    "bc/6.0/inhalte-entfernen-pruefungen.md": "bc/6.0/content-removal-checks.md",
     "bc/6.0/inhaltsjobs.md": "bc/6.0/content-jobs.md",
     "bc/6.0/kernel-dienste.md": "bc/6.0/kernel-services.md",
     "bc/6.0/kickstartercli.md": "bc/6.0/kickstartercli.md",
