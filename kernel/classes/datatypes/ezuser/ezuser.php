@@ -1423,6 +1423,29 @@ WHERE user_id = '" . $userID . "' AND
     }
 
     /**
+     * Whether an account may be signed in by a login handler that verifies the password elsewhere (a directory,
+     * a text file): the same conditions the standard handler applies. The content object is published, the
+     * settings row exists and is enabled, and the account is not locked by failed sign-ins.
+     *
+     * @param int $userID
+     * @return bool
+     */
+    protected static function accountCanSignIn( $userID )
+    {
+        // Read past the in-process object cache: handlers ask right after a publish
+        $object = eZContentObject::fetch( (int)$userID, false );
+        if ( !is_array( $object ) || (int)$object['status'] !== eZContentObject::STATUS_PUBLISHED )
+            return false;
+
+        // A missing settings row is "not enabled", as in the standard handler
+        $userSetting = eZUserSetting::fetch( $userID );
+        if ( !$userSetting || !$userSetting->attribute( 'is_enabled' ) )
+            return false;
+
+        return (bool)eZUser::isEnabledAfterFailedLogin( $userID );
+    }
+
+    /**
      * Makes sure the $user is set as the currently logged in user by
      * updating the session and setting the necessary global variables.
      *

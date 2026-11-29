@@ -75,7 +75,6 @@ class eZTextFileUser extends eZUser
             $authenticationMatch = eZUser::authenticationMatch();
 
         $loginEscaped = $db->escapeString( $login );
-        $passwordEscaped = $db->escapeString( $password );
 
         $loginArray = array();
         if ( $authenticationMatch & eZUser::AUTHENTICATE_LOGIN )
@@ -90,49 +89,29 @@ class eZTextFileUser extends eZUser
 
         $ini = eZINI::instance();
         $textFileIni = eZINI::instance( 'textfile.ini' );
-        $databaseName = $db->databaseName();
-        // if mysql
-        if ( $databaseName === 'mysql' )
-        {
-            $query = "SELECT contentobject_id, password_hash, password_hash_type, email, login
-                      FROM ezuser, ezcontentobject
-                      WHERE ( $loginText ) AND
+        $query = "SELECT contentobject_id, password_hash, password_hash_type, email, login
+                  FROM ezuser, ezcontentobject
+                  WHERE ( $loginText ) AND
                         ezcontentobject.status='$contentObjectStatus' AND
-                        ( ezcontentobject.id=contentobject_id OR ( password_hash_type=4 AND ( $loginText ) AND password_hash=PASSWORD('$passwordEscaped') ) )";
-        }
-        else
-        {
-            $query = "SELECT contentobject_id, password_hash, password_hash_type, email, login
-                      FROM ezuser, ezcontentobject
-                      WHERE ( $loginText ) AND
-                            ezcontentobject.status='$contentObjectStatus' AND
-                            ezcontentobject.id=contentobject_id";
-        }
+                        ezcontentobject.id=contentobject_id";
 
         $users = $db->arrayQuery( $query );
         $exists = false;
-        if ( count( $users ) >= 1 )
+        if ( is_array( $users ) and count( $users ) >= 1 )
         {
             foreach ( $users as $userRow )
             {
                 $userID = $userRow['contentobject_id'];
                 $hashType = $userRow['password_hash_type'];
                 $hash = $userRow['password_hash'];
+                // A legacy MySQL hash can only be checked by sending the typed password
+                // to the database; such an account is decided by the directory or text
+                // file only.
+                if ( $hashType == eZUser::PASSWORD_HASH_MYSQL )
+                    continue;
                 $exists = eZUser::authenticateHash( $userRow['login'], $password, eZUser::site(),
                                                     $hashType,
                                                     $hash );
-
-                // If hash type is MySql
-                if ( $hashType == eZUser::PASSWORD_HASH_MYSQL and $databaseName === 'mysql' )
-                {
-                    $queryMysqlUser = "SELECT contentobject_id, password_hash, password_hash_type, email, login
-                                       FROM ezuser, ezcontentobject
-                                       WHERE ezcontentobject.status='$contentObjectStatus' AND
-                                             password_hash_type=4 AND ( $loginText ) AND password_hash=PASSWORD('$passwordEscaped') ";
-                    $mysqlUsers = $db->arrayQuery( $queryMysqlUser );
-                    if ( count( $mysqlUsers ) >= 1 )
-                        $exists = true;
-                }
 
                  // If current user has been disabled after a few failed login attempts.
                 $canLogin = eZUser::isEnabledAfterFailedLogin( $userID );
@@ -147,7 +126,8 @@ class eZTextFileUser extends eZUser
                     $GLOBALS['eZFailedLoginAttemptUserID'] = $userID;
 
                     $userSetting = eZUserSetting::fetch( $userID );
-                    $isEnabled = $userSetting->attribute( "is_enabled" );
+                    // A missing settings row is "not enabled", as in the standard handler
+                    $isEnabled = $userSetting ? (bool) $userSetting->attribute( "is_enabled" ) : false;
                     if ( $hashType != eZUser::hashType() and
                          strtolower( $ini->variable( 'UserSettings', 'UpdateHash' ) ) == 'true' )
                     {
@@ -317,12 +297,6 @@ class eZTextFileUser extends eZUser
                                 $user->setAttribute( 'password_hash_type', self::PASSWORD_HASH_EMPTY );
                                 $user->store();
 
-                                eZUser::updateLastVisit( $userID );
-                                eZUser::setCurrentlyLoggedInUser( $user, $userID );
-
-                                // Reset number of failed login attempts
-                                eZUser::setFailedLoginAttempts( $userID, 0 );
-
                                 $operationResult = eZOperationHandler::execute( 'content', 'publish', array( 'object_id' => $contentObjectID,
                                                                                                              'version' => 1 ) );
 
@@ -336,10 +310,30 @@ class eZTextFileUser extends eZUser
                             }
                             $db->commit();
 
+                            // Sign in only after the publish was committed and left the account usable; the session
+                            // is not changed inside the transaction. A refused account stays as the publish left it.
+                            if ( !self::accountCanSignIn( $userID ) )
+                            {
+                                return self::refuseAccount( $handle, $userID );
+                            }
+
+                            eZUser::updateLastVisit( $userID );
+                            eZUser::setCurrentlyLoggedInUser( $user, $userID );
+
+                            // Reset number of failed login attempts
+                            eZUser::setFailedLoginAttempts( $userID, 0 );
+
                             return $user;
                         }
                         else
                         {
+                            // A disabled, locked or incomplete account is refused like in the standard handler,
+                            // and is not updated from the text file
+                            if ( !self::accountCanSignIn( $existUser->attribute( 'contentobject_id' ) ) )
+                            {
+                                return self::refuseAccount( $handle, $existUser->attribute( 'contentobject_id' ) );
+                            }
+
                             $db->begin();
                             try
                             {
@@ -411,6 +405,23 @@ class eZTextFileUser extends eZUser
         if ( isset( $userID ) )
             eZUser::setFailedLoginAttempts( $userID );
 
+        return false;
+    }
+
+    /**
+     * Refuses a sign-in the text file accepted, the way a refused standard sign-in is handled: the login view
+     * warns about the account, the failed attempt counts, and the session stays as it is.
+     *
+     * @param resource $handle the open text file
+     * @param int $userID
+     * @return false
+     */
+    private static function refuseAccount( $handle, $userID )
+    {
+        $GLOBALS['eZFailedLoginAttemptUserID'] = $userID;
+        eZUser::setFailedLoginAttempts( $userID );
+        eZDebug::writeWarning( "User $userID is disabled, locked or has no account settings; text file sign-in refused", __METHOD__ );
+        fclose( $handle );
         return false;
     }
 }
