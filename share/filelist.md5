@@ -30512,7 +30512,7 @@ a02fada6c0f8d4cd8e624cf6702adf72  tests/tests/kernel/classes/user/expUserSession
 33240f1b49774968aad5e60e8bb6d47c  tests/tests/kernel/classes/user/expWeakPasswordTestINI.php
 62e818480e3244786150d607db044d26  tests/tests/kernel/classes/velocitylayout/expVelocityConfigLayoutTest.php
 913030b781036f691bd7e4bd55dc0f4c  tests/tests/kernel/classes/velocitylayout/expVelocityConfigTest.php
-8e39eb4ebb053d1796b0a8c4e1eb60c8  tests/tests/kernel/classes/viewcount/expViewCountCollectorTest.php
+470138ac630651ba070ef61ba419e792  tests/tests/kernel/classes/viewcount/expViewCountCollectorTest.php
 f136ebfd8220c32d0364dd3ac056715f  tests/tests/kernel/classes/viewcount/expViewCountConfigurationTest.php
 c53e2acb1c5b12a1269504951e29f024  tests/tests/kernel/classes/viewcount/expViewCountLogParserTest.php
 4486f47c5e5b1ca423b40ed8cc7b2f95  tests/tests/kernel/classes/viewcount/expViewCountLogReaderTest.php
