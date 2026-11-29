@@ -2478,7 +2478,7 @@ d5de150d8a583b510f49f7c3021088cf  design/standard/stylesheets/manual.css
 e71a1fee22e721a3ce6b0ab9d327a0e1  design/standard/stylesheets/oauthadmin.css
 98719dedc66bde23d454467e88a81961  design/standard/stylesheets/setup.css
 bd05cb4fe2f6cce89d2e83c8f58298b2  design/standard/stylesheets/setup2.css
-432567f8d201d290bf808e9aaa33de31  design/standard/stylesheets/setup3.css
+935ff9cd3dae1232a7122aa852e86772  design/standard/stylesheets/setup3.css
 5a662d34e6ef5a7f2c147c6500ac33ac  design/standard/stylesheets/style.css
 0e348305d6c828290c39ab83639ca718  design/standard/stylesheets/treemenu.css
 0626e1e7a915368cdbd3a34f139ecc4d  design/standard/stylesheets/user_sessions.css
@@ -3211,7 +3211,7 @@ a9e0d8890cffe0019cf46dd2158397cf  design/standard/templates/setup/db/pgsql_conne
 305f673d8fe83fa9c18588c69b403b0d  design/standard/templates/setup/init/create_sites.tpl
 ca8a63c304c25e3634e5fa0854d09fdb  design/standard/templates/setup/init/create_sites_help.tpl
 c0219421895a4cf5b88e26960960baac  design/standard/templates/setup/init/database_check.tpl
-34298579dcd4547f7d4f511618c919e7  design/standard/templates/setup/init/database_choice.tpl
+cb9ca9b9578800945e6fd11aa9f484b4  design/standard/templates/setup/init/database_choice.tpl
 bf3b0b489ffa582baf9c3a14080df0ca  design/standard/templates/setup/init/database_choice_help.tpl
 9c8def98c116502e31708d8136d85c9b  design/standard/templates/setup/init/database_done.tpl
 2a0e57cff47c6873da967dd2087495af  design/standard/templates/setup/init/database_init.tpl
@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-a6d76ce6bb25214886e4d6a4b001e78b  doc/changelogs/6.0/6.0.15.md
+ce6ded1405ca728545fec0b696ee2fe0  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -8689,7 +8689,7 @@ ff468b8e02ccdb0729605357e6a63157  doc/eng-us/help/database-administrators/the-da
 62012bfcd6f730d0e61f3f6a5a6cedee  doc/eng-us/help/database-administrators/the-dba-schema-format.md
 f85e926222be76f7c7824babb37ab731  doc/eng-us/help/database-administrators/troubleshooting-database-errors.md
 af3f48bcdd35b6e2d502eaabd70ed791  doc/eng-us/help/database-administrators/upgrades-and-sql-update-files.md
-7e69b0e22fc1d2fa6001ffa7978567f2  doc/eng-us/help/database-support.md
+38940a10147fe039198b44abc5237292  doc/eng-us/help/database-support.md
 9839872697178f8aa366d091c7a02b2c  doc/eng-us/help/default-administrator-password.md
 2ddd3cd22544975c86c9b217d2ddfe49  doc/eng-us/help/demo-mode-faq.md
 dac637795aab4d352c9738272efd804c  doc/eng-us/help/demo-mode.md
@@ -18650,7 +18650,7 @@ c12fde09d2b2903b72ee39a69d679a4a  doc/ger-de/hilfe/datenbankadministratoren/tabe
 5eb104f19225af7f4917a6e2a8c016e0  doc/ger-de/hilfe/datenbankadministratoren/upgrades-und-sql-update-dateien.md
 0b448d4a2328dede7b623ac5bf777188  doc/ger-de/hilfe/datenbankadministratoren/zeichensaetze-und-sortierfolgen.md
 3db1ede61ace04f667926b567c1cfedc  doc/ger-de/hilfe/datenbankadministratoren/zwischen-engines-wechseln.md
-17893e7ff9be2680b4bbc2c884157251  doc/ger-de/hilfe/datenbankunterstuetzung.md
+0880d57319e2d1028a32e45f67fc7452  doc/ger-de/hilfe/datenbankunterstuetzung.md
 fdd16416b208a5e6077cc28a44e0d6e5  doc/ger-de/hilfe/demomodus-faq.md
 1a8d6bbe231add07ca0c71af36155e2d  doc/ger-de/hilfe/demomodus.md
 1aab9903fa9180953148e48e18a3a17f  doc/ger-de/hilfe/designer/README.md
@@ -27135,7 +27135,7 @@ fe14b77184ccbafe5fdbd76a0bea9428  kernel/setup/sitedata.php
 72be9314636b1a293c5be6efa675cd04  kernel/setup/staticcachestream.php
 9c50ad2c92af4dc15a1e19aa4bac6f0a  kernel/setup/steps/ezstep_create_sites.php
 df68e5e07841432d9e6e51b23e5ae234  kernel/setup/steps/ezstep_data.php
-a761da62feb77ffa353f311b3b420e80  kernel/setup/steps/ezstep_database_choice.php
+e8b7dc36bcb54bcc32a3e483c4e1ecdc  kernel/setup/steps/ezstep_database_choice.php
 b8dc42a702c3dba1f852d8706fa5ae14  kernel/setup/steps/ezstep_database_init.php
 1eb7cf0835903b23ffeeda25b7e8bf6a  kernel/setup/steps/ezstep_email_settings.php
 d252c1fdbb70b34ee56f05351fb1ad10  kernel/setup/steps/ezstep_final.php
@@ -27845,7 +27845,7 @@ ed3939b3ee8263c326063584d635acc9  settings/requestclassifier.ini
 f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
 fab0b95424f1f85dc539d73f65d8b92c  settings/rest.ini
 0e25e6140fca0aab71d94cdb05352146  settings/secrets.ini
-9aff9e4a6a211c7a75510ee2ddab758d  settings/setup.ini
+b307a0da13368032c9b4545e7997f158  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
 536ebb4ea06f8573c443632e889207d9  settings/shopaccount.ini
 3b872c9843ceae43e03357df70ee7610  settings/site.ini
@@ -28939,7 +28939,7 @@ c71d3c4cd779d8ad39de3d27ffa92d56  share/translations/fre-FR/translation.ts
 ccf8758ef6ea0b6f639323dd1573c204  share/translations/ger-DE/GUIDE.md
 109960e8e1491b81891da3dcce66c170  share/translations/ger-DE/phrasebook.qph
 f5931abbf601f1654073a3de6f2bbc0d  share/translations/ger-DE/readme.txt
-df2fe53883d16202191a3b8d0cf987bc  share/translations/ger-DE/translation.ts
+aec3777ac075e88ffc7807fbee596780  share/translations/ger-DE/translation.ts
 1663811be417a845709468b796268b8e  share/translations/gla-GB/GUIDE.md
 13bf7bc2d45528a18ca1b82c8116d58b  share/translations/gla-GB/translation.ts
 c9c96be6fea59b4e6e70919f636e2de8  share/translations/gle-IE/GUIDE.md
@@ -30361,7 +30361,7 @@ ff16951947f561095e82a782732322f0  tests/tests/kernel/classes/setup/SiteInstaller
 c9d7f04ca55c0d534e3521802d1dafdc  tests/tests/kernel/classes/setup/expComposerKernelRequirementsTest.php
 9ffd143e40189988616105f7b0dd3533  tests/tests/kernel/classes/setupsteps/eZSetupCheckFunctionsTest.php
 d51526ae21e250767031d78014d6101a  tests/tests/kernel/classes/setupsteps/eZSetupStepTestHelper.php
-7d3931076388e6e4e3dcbef7e90d2423  tests/tests/kernel/classes/setupsteps/eZSetupStepsTest.php
+e886f552e046b29d92d8442d4d79b428  tests/tests/kernel/classes/setupsteps/eZSetupStepsTest.php
 34e4df0b59c0edca6965f591f0c23e90  tests/tests/kernel/classes/setupsteps/eZStepInstallerTest.php
 ec981e9fe7bb2ce62d42a30253a179d1  tests/tests/kernel/classes/shop/eZCurrencyConverterRoundingTest.php
 267a5d25f057b7bf16b43121114ebac9  tests/tests/kernel/classes/shop/eZVATManagerUserCountryTest.php
