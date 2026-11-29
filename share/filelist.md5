@@ -30092,7 +30092,7 @@ c58ac94aa2a04e97f09866c38acc5b84  tests/tests/kernel/classes/mail/ezpMailMessage
 633036c18d523c405d30e548c429142a  tests/tests/kernel/classes/mailpreferences/MailPreferencesCoreTest.php
 7931a44803981a6dffba2bf440cbc602  tests/tests/kernel/classes/mailpreferences/MailPreferencesErasedHookTest.php
 86458a4ac9457cb2331631660c6549a1  tests/tests/kernel/classes/mailpreferences/MailPreferencesHardeningTest.php
-306fbb2533a4506d6d0ddbe05dbfffa1  tests/tests/kernel/classes/mailpreferences/MailPreferencesIntegrationTest.php
+97ea2dfee8d573bcd6cd6fb5b15f307a  tests/tests/kernel/classes/mailpreferences/MailPreferencesIntegrationTest.php
 a2b6b96ff712d7635f41e8bb767ad9fb  tests/tests/kernel/classes/mailpreferences/fixtures/bounces/arf-abuse.eml
 b215629ca5ab35b162179fd00ad103f9  tests/tests/kernel/classes/mailpreferences/fixtures/bounces/arf-headers-only.eml
 a96c23795d48c0a6a6a9d3c1820aed02  tests/tests/kernel/classes/mailpreferences/fixtures/bounces/arf-not-spam.eml
@@ -30228,7 +30228,7 @@ b99a3fed714866a9627bcc15e1c807c5  tests/tests/kernel/classes/moderation/expModer
 b50129071543223aa68ad109f15ceec6  tests/tests/kernel/classes/msaccess/expAccessImportTest.php
 9116d1e72da43e6271fbe3c08b1ca265  tests/tests/kernel/classes/msaccess/live/expAccessImportLiveTest.php
 0ba5e77068844a645ce399e0ba9e8234  tests/tests/kernel/classes/namelists/eZSerializedObjectNameListMappingTest.php
-03d707f5d416a1823332e9decaea010e  tests/tests/kernel/classes/notification/NotificationSystemTest.php
+524a65be46df08f25cfe93561f73fb74  tests/tests/kernel/classes/notification/NotificationSystemTest.php
 165bbb576e848ae3f2acb64b595209dc  tests/tests/kernel/classes/notification/eZMailNotificationTransportRecipientHeaderTest.php
 4c5c13662404ff237911d83d8a26d15b  tests/tests/kernel/classes/notification/eZNotificationScheduleTest.php
 b218ff0e5a020d381dcfb6c752336aca  tests/tests/kernel/classes/notification/handler/ezsubtree/ezsubtreenotificationrule_regression.php
@@ -31315,7 +31315,7 @@ f494efcc72fe0d0b201599b360de9817  tests/toolkit/extras/tests-files/workflowevent
 b07d48bfad39b42d7973313f0d787948  tests/toolkit/ezpdsn.php
 a4e872c6a784d8a41a681c1b46e906e5  tests/toolkit/ezpextensionhelper.php
 371f3e7766f5a5d79d57833b0bc46faf  tests/toolkit/ezpinihelper.php
-58b681a0220f72d902dbffe8d3393b84  tests/toolkit/ezpliveinstallation.php
+538e72c735c7195e7bfbed117a21cb9a  tests/toolkit/ezpliveinstallation.php
 d3440d1832ac762d0a78c74c6b5febdd  tests/toolkit/ezploopbackserver.php
 4971fe3904fba78e47b0b0de54b21672  tests/toolkit/ezpregressiontest.php
 c0651e714583ce4e8c0c9e3cee48af40  tests/toolkit/ezptestcase.php
