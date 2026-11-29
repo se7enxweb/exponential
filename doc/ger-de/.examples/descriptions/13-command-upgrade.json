@@ -79,6 +79,10 @@
         "en": "After a passed verification, take a post caption: the last known good state",
         "de": "Nach einer bestandenen Prüfung einen Sicherungspunkt post anlegen: den letzten guten Stand"
     },
+    "command:upgrade --reason": {
+        "en": "Why the stages of --skip-stage are skipped (required with it; kept in the upgrade records)",
+        "de": "Warum die Stufen von --skip-stage übersprungen werden (damit Pflicht; bleibt in den Upgrade-Einträgen)"
+    },
     "command:upgrade --repos": {
         "en": "More git checkouts the code stage moves, paths inside the installation (a comma list or repeated)",
         "de": "Weitere Git-Checkouts, die die Code-Stufe bewegt, Pfade in der Installation (Komma-Liste oder wiederholt)"
@@ -90,6 +94,10 @@
     "command:upgrade --skip": {
         "en": "Never these steps (step ids, a comma list or repeated)",
         "de": "Diese Schritte nie (Schritt-IDs, als Komma-Liste oder wiederholt)"
+    },
+    "command:upgrade --skip-stage": {
+        "en": "Skip these stages on purpose (code, libraries, database, scripts; a comma list or repeated), with --reason: the skip is recorded for this kernel version, so the later stages do not wait for them",
+        "de": "Diese Stufen bewusst überspringen (code, libraries, database, scripts; als Komma-Liste oder wiederholt), mit --reason: das Überspringen wird für diese Kernel-Version festgehalten, sodass die späteren Stufen nicht auf sie warten"
     },
     "command:upgrade --stages": {
         "en": "Only these stages, a comma list of code, libraries, database, scripts, finish (in that order)",

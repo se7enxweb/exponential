@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-16c02970f8556e886b9a4d65d0cbb00a  doc/changelogs/6.0/6.0.15.md
+9d20abe16d922aed5f51341d3d71255d  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -4074,7 +4074,7 @@ e01b391814b4d973e4af9976d4a5a3e6  doc/eng-us/examples/commands/resetuserpassword
 27dd11dfbf767d153bd65ae4d36457cb  doc/eng-us/examples/commands/updateisbn13.md
 f8c21c18cae650649051ddaf5e06176a  doc/eng-us/examples/commands/updateniceurls.md
 783827bae0cc70e42c14b85d477823f5  doc/eng-us/examples/commands/updatesearchindex.md
-b90d439e0dd8b203ddeac1ed69907d48  doc/eng-us/examples/commands/upgrade.md
+7c031414abecde071a8b018529042db5  doc/eng-us/examples/commands/upgrade.md
 0693b0d38ed8f2898c4d319d086429be  doc/eng-us/examples/commands/upgradebackup.md
 43a11347001a7f97c9a79fa747bd628c  doc/eng-us/examples/commands/upgradecaptions.md
 8169d1586fcdddd70ba040a35223d7e4  doc/eng-us/examples/commands/upgradecode.md
@@ -7441,7 +7441,7 @@ d3d05fbd49424c70b1e24d18c20d6225  doc/eng-us/guides/ui-switch-design.md
 601ae064ee2f4daf3ca688b1020c2062  doc/eng-us/guides/ui-switch-settings.md
 fbd762b7a0907f18bac2dcccd44b49ab  doc/eng-us/guides/upgrade-check.md
 dd4acb3114392fbaac07d6148d4af8c1  doc/eng-us/guides/upgrade-steps-for-extensions.md
-34973db11016cdd8763020dfdfabd9ef  doc/eng-us/guides/upgrading-with-the-console.md
+002554fdfcc8f601d20b87149440f06a  doc/eng-us/guides/upgrading-with-the-console.md
 db015de4e1d40dd0fd62cc27fed55722  doc/eng-us/guides/upgrading-with-xne.md
 03fcda8a0af29207801ae429755b279e  doc/eng-us/guides/upgrading.md
 8c83c286abed55c79cca43869a20860d  doc/eng-us/guides/url-maps.md
@@ -13705,7 +13705,7 @@ ed5c1f324557fc5d7a5a91f0c73faeab  doc/ger-de/.examples/descriptions/11-ini-setti
 22d6c9c5408fb8730a53e260be31c8c4  doc/ger-de/.examples/descriptions/12-shell-checkcalltimeref.json
 fd6f22c56fda95c1d7e7e361ba9d2d24  doc/ger-de/.examples/descriptions/13-command-exptemplateconvert.json
 85af8ffdf051840844de4b6bac2787b7  doc/ger-de/.examples/descriptions/13-command-setupfiles-configphp.json
-7e5931bba3d3dfdee9802e1e9b5bba97  doc/ger-de/.examples/descriptions/13-command-upgrade.json
+635e7a11d21f4a7c4a116e47c5a55442  doc/ger-de/.examples/descriptions/13-command-upgrade.json
 e66504045c8747ac36262c00b9287e10  doc/ger-de/.examples/descriptions/13-commands-ini-and-cronjobs-2026-10-28.json
 1ea2fe6fbdfefb2afbbdc3557e7a356f  doc/ger-de/.examples/descriptions/13-ini-settings-bookmark-ini.json
 0d5d623e07a6f3a7de4d6e0c017f46b7  doc/ger-de/.examples/descriptions/13-passkeys-reauth.json
@@ -13771,7 +13771,7 @@ ddbb3c2493e9b29f1d3369b5cc346376  doc/ger-de/SUPPORT.md
 35f2e2b3176ed05cb4e6cd1a8e7adf0f  doc/ger-de/UNINSTALL.md
 9827fd9d541e98abcadb5be9189171c9  doc/ger-de/UPDATE.md
 e7ed7f2f09a2428eeae71e7e6017a003  doc/ger-de/anleitungen/README.md
-d9ab2871bbaef9de1c94523ab26ef92f  doc/ger-de/anleitungen/aktualisieren-mit-der-konsole.md
+8c2b74f8286b5fc50efee14805b92d93  doc/ger-de/anleitungen/aktualisieren-mit-der-konsole.md
 fe04052bdaa9aec92ba08d7e1986bb5b  doc/ger-de/anleitungen/aktualisieren-mit-xne.md
 001c98f331e4718ed8451d4a9a715414  doc/ger-de/anleitungen/aktualisieren.md
 5df3d20c93c092ba569cbbde187645d6  doc/ger-de/anleitungen/api-schluessel.md
@@ -14285,7 +14285,7 @@ ed5fd279658880b31b73543b59f4a6bf  doc/ger-de/beispiele/befehle/trashpurge.md
 a88b2833b01d7a3ca38832d59a340c76  doc/ger-de/beispiele/befehle/updateisbn13.md
 a7571df9d3a0d8d2c82478ca896c117f  doc/ger-de/beispiele/befehle/updateniceurls.md
 7ff782ea83253f9b6387167fa260d06d  doc/ger-de/beispiele/befehle/updatesearchindex.md
-ff65a3f6c90fb3120a26bed635a91311  doc/ger-de/beispiele/befehle/upgrade.md
+d5bec51cfd48cde1e8fad7d4b1e2eab0  doc/ger-de/beispiele/befehle/upgrade.md
 e3d397ed083720eca540a9340e5dc53a  doc/ger-de/beispiele/befehle/upgradebackup.md
 c8dded389785c6a9428309e17fd9ff55  doc/ger-de/beispiele/befehle/upgradecaptions.md
 da89e3fef88e4217af03c0d3f1fcea1f  doc/ger-de/beispiele/befehle/upgradecode.md
@@ -25803,7 +25803,7 @@ f15de844a6f48039d87fced91d51c2c3  kernel/classes/transfer/expkerneltransferrunsc
 7e13a9af23255faac1bcfc8a3d140aa8  kernel/classes/uiswitch/expuiswitchlanguageprovider.php
 f45e34d12ad6a7e1568acf45fa911975  kernel/classes/uiswitch/expuiswitchprovider.php
 4825d31b955a10f61cc0471d83819048  kernel/classes/uiswitch/expuiswitchproviderinterface.php
-24a863c138c37ce06fa1f25f7de3661f  kernel/classes/upgrade/expupgrade.php
+1b8a04e3922802ae51bf045abe7f3a36  kernel/classes/upgrade/expupgrade.php
 83a0f152dfdaddb1167fcf37a154e73d  kernel/classes/upgrade/expupgradebackup.php
 db01749d43797cb195a44fad8511aea4  kernel/classes/upgrade/expupgradebasestep.php
 436744bd5028db578825af947b530b65  kernel/classes/upgrade/expupgradecaption.php
@@ -25813,7 +25813,7 @@ f32e5c9ced19378ae45cab2e980662a4  kernel/classes/upgrade/expupgradecontext.php
 7345d98b55be90282eb99450410536c1  kernel/classes/upgrade/expupgradefinishstep.php
 cb3fdd4dcec474185b4ad94053ddb888  kernel/classes/upgrade/expupgradegit.php
 50322945130ef8b052b873e5c5575cb9  kernel/classes/upgrade/expupgradelock.php
-aa972cdb030e7d20263d7f010ca1c95a  kernel/classes/upgrade/expupgraderecord.php
+b0743e50c5d9b1b70d049149899776d2  kernel/classes/upgrade/expupgraderecord.php
 06aa91febd94800d7d122368fd33e110  kernel/classes/upgrade/expupgraderegistry.php
 ad43f52a1abdd49b637adfa5c693c942  kernel/classes/upgrade/expupgraderollback.php
 75631a8287189a63e30a02b161743f50  kernel/classes/upgrade/expupgradeschemastep.php
@@ -26432,9 +26432,9 @@ d4c7ee08ae3c812cc023a1be9824f5ae  kernel/private/classes/commands/trashpurge.php
 fab18547bd4f60aaa72032c963660d61  kernel/private/classes/commands/updateisbn13.php
 b89ea4d218ccc426067d2da135da3ee0  kernel/private/classes/commands/updateniceurls.php
 8c7154c6618adccff5fa59bd719a0e9a  kernel/private/classes/commands/updatesearchindex.php
-b214fc2344b7076f4306aa025c9bae52  kernel/private/classes/commands/upgrade.php
+df7cd73efdca69bb2e9633c3e1c5fd3d  kernel/private/classes/commands/upgrade.php
 4ceab1f6bb62f082195db3cf3d7ada67  kernel/private/classes/commands/upgradebackup.php
-d635258e26ff49145feed2a3798c18c8  kernel/private/classes/commands/upgradebase.php
+248000021b89bc8118a1f7ebceafa5d8  kernel/private/classes/commands/upgradebase.php
 942fc763cc99df9a7df5e1fc1b4343a7  kernel/private/classes/commands/upgradecaptions.php
 8341738ac40801c15dc2e07cf2781e2e  kernel/private/classes/commands/upgradecode.php
 a818f228676c909d7a85bb619f97d6cd  kernel/private/classes/commands/upgradedatabase.php
@@ -30439,11 +30439,11 @@ b78f30c542438fe4894167ffd0e9e9ca  tests/tests/kernel/classes/updatesql/SixZeroPa
 01d22171590d540b9ab561500fcc0037  tests/tests/kernel/classes/upgrade/expUpgradeActiveExtensionTablesTest.php
 45af94ebd995ddb3435b382aab9ebf6f  tests/tests/kernel/classes/upgrade/expUpgradeApplyResultTest.php
 79ef603f88ee6ced3b66a0811be28517  tests/tests/kernel/classes/upgrade/expUpgradeCaptionTest.php
-25f349c48940e67607fcba177010aa18  tests/tests/kernel/classes/upgrade/expUpgradeCommandContractTest.php
+e0dec99dd4944eec1ad6c2b83a0453b4  tests/tests/kernel/classes/upgrade/expUpgradeCommandContractTest.php
 6cb8de81e320beb570bd2ab0c5b8c1ff  tests/tests/kernel/classes/upgrade/expUpgradeKernelTablesTest.php
 ec314851f8b7fb97fad8af6bd4e2b596  tests/tests/kernel/classes/upgrade/expUpgradeRegistryTest.php
 15d206ad872d8022b137f001b0be1624  tests/tests/kernel/classes/upgrade/expUpgradeSqliteCompositeKeysTest.php
-7cda572d21760f50e4ecbc1ce500bfb9  tests/tests/kernel/classes/upgrade/expUpgradeStagesTest.php
+dde859768fb53dc7da8864f98d9bf694  tests/tests/kernel/classes/upgrade/expUpgradeStagesTest.php
 62d76958dec0f86d2b7b4a418fdfe6f7  tests/tests/kernel/classes/upgrade/fixtures/composer_noisy.php
 a74487bb309f2275c4112a388b3dce4a  tests/tests/kernel/classes/urlalias/eZURLAliasMLHistoryLiveTest.php
 d42c3ea27251dc307d33fde92f941624  tests/tests/kernel/classes/urlalias/eZURLAliasMLMongoStorePathTest.php

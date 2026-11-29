@@ -40,7 +40,7 @@ abstract class UpgradeBase extends \Exponential\Runnable\Command
     public static function contract()
     {
         return array(
-            'exp:upgrade' => '[stages:]' . self::RUN_OPTIONS . self::FINISH_OPTIONS . self::CODE_OPTIONS . self::LIBRARIES_OPTIONS . '[no-verify][rollback-on-fail][post-caption][no-tests]',
+            'exp:upgrade' => '[stages:]' . self::RUN_OPTIONS . self::FINISH_OPTIONS . self::CODE_OPTIONS . self::LIBRARIES_OPTIONS . '[no-verify][rollback-on-fail][post-caption][no-tests][skip-stage:*][reason:]',
             'exp:upgrade:status' => '[stages:][only:*][format:][fail-on-pending][code-applied:]',
             'exp:upgrade:steps' => '[stage:][engine:][format:]',
             'exp:upgrade:code' => self::RUN_OPTIONS . self::CODE_OPTIONS,
@@ -92,6 +92,8 @@ abstract class UpgradeBase extends \Exponential\Runnable\Command
             'since' => 'The error log is read from this moment on: a Unix time (default an hour ago)',
             'verify' => 'Check this caption: its checksums and a restore of its dump into a throwaway database',
             'prune' => 'Remove the captions of exp:upgrade beyond [UpgradeSettings] CaptionKeep, CaptionKeepDays, CaptionKeepUpgrades',
+            'skip-stage' => 'Skip these stages on purpose (code, libraries, database, scripts; a comma list or repeated), with --reason: the skip is recorded for this kernel version, so the later stages do not wait for them',
+            'reason' => 'Why the stages of --skip-stage are skipped (required with it; kept in the upgrade records)',
         );
     }
 
@@ -184,6 +186,8 @@ abstract class UpgradeBase extends \Exponential\Runnable\Command
             'composer' => isset( $options['composer'] ) && $options['composer'] ? (string)$options['composer'] : '',
             'no-audit' => !empty( $options['no-audit'] ),
             'allow-vendor-changes' => !empty( $options['allow-vendor-changes'] ),
+            'skip-stage' => isset( $options['skip-stage'] ) ? \expUpgrade::listOption( $options['skip-stage'] ) : array(),
+            'reason' => isset( $options['reason'] ) && is_string( $options['reason'] ) ? trim( $options['reason'] ) : '',
             'command' => $this->name(),
             'progress' => function ( $line ) use ( $cli, $quiet ) {
                 if ( !$quiet )

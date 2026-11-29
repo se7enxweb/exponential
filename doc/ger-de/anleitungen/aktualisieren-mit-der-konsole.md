@@ -188,6 +188,24 @@ nennt die **Exponential Components** (`se7enxweb/expcomponents-*`, den Fork der 
 `zetacomponents/*`, daher entfernt `composer install` jedes Ursprungspaket und installiert seinen Fork. Der Probelauf
 zeigt beides. Die Klassen sind dieselben; siehe [Upgrade-Hinweise: der Wechsel zu Exponential Components](../bc/6.0/expcomponents.md).
 
+### Eine Stufe bewusst überspringen
+
+Manche Installationen dürfen eine Stufe nie laufen lassen, etwa die Bibliotheken-Stufe, wenn die Erweiterungen
+lebende Git-Checkouts sind, die Composer nicht anfassen darf. Überspringen Sie sie bewusst mit
+`--skip-stage=<Stufe>` und nennen Sie den Grund mit `--reason`:
+
+```bash
+./console exp:upgrade --apply --stages=database,scripts --skip-stage=libraries --reason="extensions are git checkouts; vendor/ is kept by hand"
+./console exp:upgrade:status
+```
+
+Das Überspringen wird in den Upgrade-Einträgen festgehalten (`skip-stage:<Stufe>`, Zustand `skipped`, der Grund als
+Meldung), für diese Kernel-Version. Spätere Läufe der Stufen danach, auch ohne die Option, warten nicht mehr auf sie,
+und der Bericht führt sie unter `skipped_stages`. Nur `code`, `libraries`, `database` und `scripts` lassen sich
+überspringen, und nur mit Grund. Das Überspringen gilt, bis sich die Kernel-Version ändert oder die Stufe vollständig
+läuft (`--stages=libraries --apply`), was es entfernt. Anders als `--force-order`, das für einen Lauf die Prüfung jeder
+früheren Stufe überspringt, nennt `--skip-stage` die Stufe und lässt die Prüfung jeder anderen bestehen.
+
 ## Sicherungspunkte
 
 Ein Sicherungspunkt (Caption) ist ein sicherer Zeitpunkt: die vollständige Sicherung von git_manager

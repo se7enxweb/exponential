@@ -93,6 +93,58 @@ class expUpgradeRecord
         ) );
     }
 
+    /** The row id prefix of a stage skipped on purpose (exp:upgrade --skip-stage): "skip-stage:<stage>". */
+    const SKIP_PREFIX = 'skip-stage:';
+
+    /**
+     * Records that an operator skips a stage on purpose (exp:upgrade --skip-stage=<stage> --reason=...): a row
+     * "skip-stage:<stage>" in the state "skipped", for this kernel version, with the reason as its message.
+     *
+     * @param eZDBInterface $db
+     * @param string $stage
+     * @param string $reason
+     * @param string $version the kernel version the skip holds for
+     * @return bool false while exp_migration does not exist
+     */
+    public static function writeSkip( $db, $stage, $reason, $version )
+    {
+        $now = time();
+        return self::store( $db, array( 'migration_id' => self::SKIP_PREFIX . $stage, 'stage' => (string)$stage, 'version' => (string)$version,
+                                        'state' => 'skipped', 'started_at' => $now, 'finished_at' => $now, 'duration_ms' => 0,
+                                        'run_by' => self::by(), 'engine' => expKernelTableSchema::type( $db ), 'checksum' => '',
+                                        'message' => (string)$reason ) );
+    }
+
+    /**
+     * Removes the skip of a stage (the stage ran in full after it was skipped).
+     *
+     * @param eZDBInterface $db
+     * @param string $stage
+     * @return bool
+     */
+    public static function removeSkip( $db, $stage )
+    {
+        return expMigrationRecord::remove( $db, expMigrationRecord::SOURCE_UPGRADE, self::SKIP_PREFIX . $stage );
+    }
+
+    /**
+     * The stages skipped on purpose for this kernel version, from the records (all()): stage => reason. A skip
+     * recorded for another kernel version no longer holds. Pure.
+     *
+     * @param array $records step id => record, as all() returns them
+     * @param string $version the kernel version
+     * @return array stage => reason
+     */
+    public static function skippedStages( array $records, $version )
+    {
+        $out = array();
+        foreach ( $records as $id => $record )
+            if ( strpos( (string)$id, self::SKIP_PREFIX ) === 0 && isset( $record['state'] ) && $record['state'] === 'skipped'
+                 && (string)( isset( $record['version'] ) ? $record['version'] : '' ) === (string)$version )
+                $out[substr( (string)$id, strlen( self::SKIP_PREFIX ) )] = (string)( isset( $record['message'] ) ? $record['message'] : '' );
+        return $out;
+    }
+
     /**
      * Records a caption (expUpgradeCaption::take()): a row "caption:<id>" with the stage "caption", the kind as its
      * state (pre, post, safety, manual) and the label and source as its message.

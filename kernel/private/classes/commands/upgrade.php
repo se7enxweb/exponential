@@ -37,7 +37,7 @@ class Upgrade extends UpgradeBase
                              "2 usage error, 3 database not reachable, 4 internal error.\n" .
                              "Guide: doc/eng-us/guides/upgrading-with-the-console.md",
         ) + self::SCRIPT );
-        return (array)$this->startup( '[stages:][apply][dry-run][only:*][skip:*][format:][no-backup][backup-dir:][force-order][fail-on-pending][force-no-backup][no-caption][force-no-caption][no-deploy][url:*][to:][repos:*][code-applied:][update:*][composer:][no-audit][allow-vendor-changes][no-verify][rollback-on-fail][post-caption][no-tests]', '', array(
+        return (array)$this->startup( '[stages:][apply][dry-run][only:*][skip:*][format:][no-backup][backup-dir:][force-order][fail-on-pending][force-no-backup][no-caption][force-no-caption][no-deploy][url:*][to:][repos:*][code-applied:][update:*][composer:][no-audit][allow-vendor-changes][no-verify][rollback-on-fail][post-caption][no-tests][skip-stage:*][reason:]', '', array(
             'stages' => 'Only these stages, a comma list of code, libraries, database, scripts, finish (in that order)',
             'apply' => 'Make the changes (the default is a dry run that lists them and changes nothing)',
             'dry-run' => 'The default, accepted for scripts that pass it: list what would change, change nothing',
@@ -64,6 +64,8 @@ class Upgrade extends UpgradeBase
             'rollback-on-fail' => 'When the upgrade or its verification fails, roll back to the pre-upgrade caption at once',
             'post-caption' => 'After a passed verification, take a post caption: the last known good state',
             'no-tests' => 'Leave the test suite upgrade-smoke out of the verification',
+            'skip-stage' => 'Skip these stages on purpose (code, libraries, database, scripts; a comma list or repeated), with --reason: the skip is recorded for this kernel version, so the later stages do not wait for them',
+            'reason' => 'Why the stages of --skip-stage are skipped (required with it; kept in the upgrade records)',
         ) );
     }
 
@@ -252,10 +254,10 @@ class Upgrade extends UpgradeBase
                 $args[] = "--$flag";
         if ( $backedUp && empty( $options['no-backup'] ) )
             array_push( $args, '--no-backup', '--force-no-backup' );
-        foreach ( array( 'backup-dir', 'composer', 'to', 'code-applied' ) as $value )
+        foreach ( array( 'backup-dir', 'composer', 'to', 'code-applied', 'reason' ) as $value )
             if ( !empty( $options[$value] ) )
                 $args[] = "--$value=" . $options[$value];
-        foreach ( array( 'only', 'skip', 'url', 'update', 'repos' ) as $list )
+        foreach ( array( 'only', 'skip', 'url', 'update', 'repos', 'skip-stage' ) as $list )
             if ( !empty( $options[$list] ) )
                 $args[] = "--$list=" . implode( ',', \expUpgrade::listOption( $options[$list] ) );
         return array_values( array_unique( $args ) );

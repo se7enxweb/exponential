@@ -67,6 +67,8 @@ Guide: doc/eng-us/guides/upgrading-with-the-console.md
 | `--rollback-on-fail` |  | When the upgrade or its verification fails, roll back to the pre-upgrade caption at once |
 | `--post-caption` |  | After a passed verification, take a post caption: the last known good state |
 | `--no-tests` |  | Leave the test suite upgrade-smoke out of the verification |
+| `--skip-stage` | required | Skip these stages on purpose (code, libraries, database, scripts; a comma list or repeated), with --reason: the skip is recorded for this kernel version, so the later stages do not wait for them |
+| `--reason` | required | Why the stages of --skip-stage are skipped (required with it; kept in the upgrade records) |
 
 Read from the option definitions in the code (`startup()`, `getOptions()`, `options()` or `ezcConsoleOption`). Every script also takes the standard options of the script framework (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 
