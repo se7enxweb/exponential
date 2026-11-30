@@ -54,8 +54,12 @@ class expMailLayoutMailsTest extends PHPUnit\Framework\TestCase
     protected function setUp(): void
     {
         chdir( dirname( __DIR__, 5 ) );
-        foreach ( array( 'eZTemplateCompilerSettings', 'eZSiteBasics', 'eZCurrentAccess' ) as $name )
+        foreach ( array( 'eZTemplateCompilerSettings', 'eZSiteBasics', 'eZCurrentAccess', 'eZTemplateDebugInternalsEnabled',
+                         'eZTemplateShowTemplatePathComments' ) as $name )
             $this->savedGlobals[$name] = array_key_exists( $name, $GLOBALS ) ? array( $GLOBALS[$name] ) : null;
+        // The output is compared as it is: no template debug comments, whatever [TemplateSettings] Debug says here
+        $GLOBALS['eZTemplateDebugInternalsEnabled'] = false;
+        $GLOBALS['eZTemplateShowTemplatePathComments'] = false;
         $GLOBALS['eZTemplateCompilerSettings']['compile'] = false;
         $GLOBALS['eZSiteBasics']['no-cache-adviced'] = true;
         if ( !isset( $GLOBALS['eZCurrentAccess']['name'] ) )

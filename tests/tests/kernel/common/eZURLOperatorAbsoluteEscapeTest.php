@@ -29,6 +29,9 @@ class eZURLOperatorAbsoluteEscapeTest extends PHPUnit\Framework\TestCase
 
     private $share;
 
+    /** @var array name => array( value ) or null, the template debug globals before the test */
+    private $debug = array();
+
     /** ezroot asks the cluster handler, whose first instance installs eZExecution's exception handler */
     public static function setUpBeforeClass(): void
     {
@@ -46,6 +49,12 @@ class eZURLOperatorAbsoluteEscapeTest extends PHPUnit\Framework\TestCase
         $ini = eZINI::instance();
         $this->share = $ini->hasVariable( 'TemplateSettings', 'ShareCompiledTemplates' )
             ? array( $ini->variable( 'TemplateSettings', 'ShareCompiledTemplates' ) ) : null;
+        // The output is compared as it is: no template debug comments, whatever [TemplateSettings] Debug says here
+        foreach ( array( 'eZTemplateDebugInternalsEnabled', 'eZTemplateShowTemplatePathComments' ) as $name )
+        {
+            $this->debug[$name] = array_key_exists( $name, $GLOBALS ) ? array( $GLOBALS[$name] ) : null;
+            $GLOBALS[$name] = false;
+        }
     }
 
     protected function tearDown(): void
@@ -63,6 +72,13 @@ class eZURLOperatorAbsoluteEscapeTest extends PHPUnit\Framework\TestCase
             $ini->removeSetting( 'TemplateSettings', 'ShareCompiledTemplates' );
         else
             $ini->setVariable( 'TemplateSettings', 'ShareCompiledTemplates', $this->share[0] );
+        foreach ( $this->debug as $name => $saved )
+        {
+            if ( $saved === null )
+                unset( $GLOBALS[$name] );
+            else
+                $GLOBALS[$name] = $saved[0];
+        }
         eZDir::recursiveDelete( $this->dir );
     }
 

@@ -163,6 +163,28 @@ class eZXMLTextTypeTest extends eZXMLTextTestCase
 
     public function testXmlTextAttributes()
     {
+        // Choosing the input handler asks whether the current user may use ezoe: an anonymous user without
+        // policies answers that without the database or the user cache of the installation
+        $hadUser = array_key_exists( 'eZUserGlobalInstance_', $GLOBALS );
+        $savedUser = $hadUser ? $GLOBALS['eZUserGlobalInstance_'] : null;
+        $anonymous = new eZUser( array( 'contentobject_id' => eZUser::anonymousId(), 'login' => 'anonymous' ) );
+        $anonymous->AccessArray = array();
+        $GLOBALS['eZUserGlobalInstance_'] = $anonymous;
+        try
+        {
+            $this->checkXmlTextAttributes();
+        }
+        finally
+        {
+            if ( $hadUser )
+                $GLOBALS['eZUserGlobalInstance_'] = $savedUser;
+            else
+                unset( $GLOBALS['eZUserGlobalInstance_'] );
+        }
+    }
+
+    private function checkXmlTextAttributes()
+    {
         $text = new eZXMLText( $this->xml( '<paragraph>x</paragraph>' ), null );
         $this->assertSame( array( 'input', 'output', 'pdf_output', 'xml_data', 'is_empty' ), $text->attributes() );
         $this->assertTrue( $text->hasAttribute( 'xml_data' ) );

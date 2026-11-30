@@ -387,10 +387,16 @@ class expImageAliasFormatsTest extends PHPUnit\Framework\TestCase
     {
         $capabilities = expImageFormatConverter::capabilities( true );
         $made = 0;
+        $cannot = array();
         foreach ( $capabilities as $converter => $formats )
         {
             foreach ( $formats as $format )
             {
+                if ( !self::imagickReallyWrites( $converter, $format ) )
+                {
+                    $cannot[] = "$converter $format";
+                    continue;
+                }
                 expImageFormatConverter::setCapabilities( array( $converter => array( $format ) ) );
                 $destination = $this->dir . "/andernach_small.jpg.$converter.$format";
                 $this->assertTrue( expImageFormatConverter::convert( $this->dir . '/andernach_small.jpg', $destination, $format, 80 ), "$converter $format" );
@@ -407,6 +413,35 @@ class expImageAliasFormatsTest extends PHPUnit\Framework\TestCase
         if ( !$made )
             $this->markTestSkipped( 'No converter on this machine writes WebP or AVIF' );
         $this->assertFalse( expImageFormatConverter::hasSignature( $this->dir . '/andernach_small.jpg', 'webp' ) );
+        if ( $cannot )
+            $this->markTestSkipped( 'Listed by Imagick::queryFormats() but without an encoder on this machine: ' . implode( ', ', $cannot ) );
+    }
+
+    /**
+     * Whether Imagick itself can encode $format here. queryFormats() lists a format whose encoder is missing, e.g.
+     * AVIF through a libheif without its AV1 encoder plugin; that is the machine, not the converter.
+     *
+     * @param string $converter
+     * @param string $format
+     * @return bool true for every other converter
+     */
+    private static function imagickReallyWrites( $converter, $format )
+    {
+        if ( $converter !== 'imagick' )
+            return true;
+        try
+        {
+            $image = new Imagick();
+            $image->newImage( 16, 16, 'white' );
+            $image->setImageFormat( strtoupper( $format ) );
+            $blob = $image->getImageBlob();
+            $image->clear();
+            return expImageFormatConverter::headHasSignature( substr( $blob, 0, 16 ), $format );
+        }
+        catch ( Throwable $e )
+        {
+            return false;
+        }
     }
 
     /** IAF-13 */
