@@ -85,7 +85,10 @@ class Playground extends \Exponential\Runnable\ModuleView
         $webhooks = \expGraphQLWebhooks::fromSettings();
         $tpl->setVariable( 'webhooks', self::webhooks( $webhooks ) );
         $tpl->setVariable( 'deliveries', array_reverse( $webhooks->recent( 10 ) ) );
-        $tpl->setVariable( 'webhook_events', \expGraphQLEvents::ALL );
+        $choices = \expGraphQLSetup::webhookEventChoices( \expGraphQLEventKinds::forSiteAccess() );
+        $tpl->setVariable( 'webhook_events', $choices['core'] );
+        $tpl->setVariable( 'webhook_package_events', $choices['kinds'] );
+        $tpl->setVariable( 'webhook_namespaces', $choices['namespaces'] );
         $tpl->setVariable( 'known_siteaccesses', \expIniEditor::knownSiteAccesses() );
         $subscriptions = \expGraphQLSubscriptions::fromSettings();
         $subscribeEndpoint = $endpoint . '/subscribe';
@@ -142,8 +145,13 @@ class Playground extends \Exponential\Runnable\ModuleView
         $list = array();
         foreach ( $webhooks->all() as $name => $endpoint )
         {
+            $warnings = array();
+            foreach ( $endpoint['warnings'] as $warning )
+                if ( preg_match( '/^event (\S+):/', $warning, $m ) )
+                    $warnings[$m[1]] = $warning;
             $list[] = array( 'name' => $name, 'url' => $endpoint['url'], 'events' => $endpoint['events'], 'siteaccesses' => $endpoint['siteAccesses'],
                              'classes' => $endpoint['classes'], 'enabled' => $endpoint['enabled'], 'problem' => $endpoint['problem'],
+                             'warnings' => $warnings,
                              'secret_set' => class_exists( '\expSecrets' ) && \expSecrets::has( $endpoint['secret'] ),
                              'waiting' => isset( $stats[$name] ) ? (int)$stats[$name]['waiting'] : 0,
                              'failed' => isset( $stats[$name] ) ? (int)$stats[$name]['failed'] : 0,
@@ -169,7 +177,7 @@ class Playground extends \Exponential\Runnable\ModuleView
         {
             $name = trim( (string)$http->postVariable( 'WebhookName' ) );
             $siteAccess = trim( (string)$http->postVariable( 'WebhookSiteAccess' ) );
-            $events = array_values( array_intersect( \expGraphQLEvents::ALL, array_map( 'strval', (array)( $http->hasPostVariable( 'WebhookEvents' ) ? $http->postVariable( 'WebhookEvents' ) : array() ) ) ) );
+            $events = \expGraphQLSetup::webhookEventsOfForm( (array)( $http->hasPostVariable( 'WebhookEvents' ) ? $http->postVariable( 'WebhookEvents' ) : array() ) );
             $settings = array( 'URL' => trim( (string)$http->postVariable( 'WebhookURL' ) ), 'Events' => $events,
                                'SiteAccessList' => $siteAccess !== '' && in_array( $siteAccess, \expIniEditor::knownSiteAccesses(), true ) ? array( $siteAccess ) : array() );
             try

@@ -346,7 +346,52 @@ class expGraphQLSetup
             ksort( $unmapped );
             $status['unmappedDatatypes'] = array_keys( $unmapped );
         }
-        return $status;
+        return $status + self::eventKindStatus( expGraphQLEventKinds::forSiteAccess() );
+    }
+
+    /**
+     * @param expGraphQLEventKinds $kinds
+     * @return array eventKinds (kind, extension, description, object, policy, fields), refusedEventKinds (kind,
+     *               extension, reason): the event kinds of packages for exp:graphql:status
+     */
+    public static function eventKindStatus( expGraphQLEventKinds $kinds )
+    {
+        $list = array();
+        foreach ( $kinds->known() as $definition )
+            $list[] = array( 'kind' => $definition['kind'], 'extension' => $definition['extension'], 'description' => $definition['description'],
+                             'object' => $definition['object'], 'policy' => $definition['policy'] !== null ? implode( '/', $definition['policy'] ) : null,
+                             'fields' => $definition['fields'] );
+        return array( 'eventKinds' => $list, 'refusedEventKinds' => $kinds->refused() );
+    }
+
+    /**
+     * The events the webhook form of Setup > GraphQL offers: the core kinds, the kinds packages register here (with
+     * their description), and the namespace of each package.
+     *
+     * @param expGraphQLEventKinds $kinds
+     * @return array core (names), kinds (kind, description, extension), namespaces (newsletter.*)
+     */
+    public static function webhookEventChoices( expGraphQLEventKinds $kinds )
+    {
+        $list = array();
+        foreach ( $kinds->known() as $definition )
+            $list[] = array( 'kind' => $definition['kind'], 'description' => $definition['description'], 'extension' => $definition['extension'] );
+        return array( 'core' => expGraphQLEvents::ALL, 'kinds' => $list, 'namespaces' => $kinds->namespaces() );
+    }
+
+    /**
+     * @param array $posted the events checked in the webhook form
+     * @return string[] those an end point accepts (expGraphQLWebhooks::isEventName()), once each, in their order
+     */
+    public static function webhookEventsOfForm( array $posted )
+    {
+        $events = array();
+        foreach ( $posted as $event )
+        {
+            if ( is_string( $event ) && expGraphQLWebhooks::isEventName( $event ) && !in_array( $event, $events, true ) )
+                $events[] = $event;
+        }
+        return $events;
     }
 
     /**

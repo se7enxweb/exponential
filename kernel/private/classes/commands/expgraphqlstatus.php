@@ -74,6 +74,10 @@ class Expgraphqlstatus extends \Exponential\Runnable\Command
                 $out->output( sprintf( '%-14s %s', 'extensions', $status['extensions'] ? implode( ' ', $status['extensions'] ) : '-' ) );
                 $out->output( sprintf( '%-14s %s', 'string only', $status['unmappedDatatypes'] ? implode( ' ', $status['unmappedDatatypes'] ) : '-' ) );
             }
+            $kinds = \expGraphQLEventKinds::forSiteAccess()->statusLines();
+            $out->output( sprintf( '%-14s %s', 'event kinds', $kinds ? array_shift( $kinds ) : '- (only the core kinds)' ) );
+            foreach ( $kinds as $line )
+                $out->output( sprintf( '%-14s %s', '', $line ) );
             $out->output( $status['library'] ? 'PASS the GraphQL API can run' . ( $status['enabled'] ? '' : ' (switched off here)' )
                                              : 'FAIL GraphQL API unavailable: ' . ( $status['libraryState'] === \expGraphQL::LIBRARY_INCOMPATIBLE ? 'the library is not webonyx/graphql-php 15' : 'the library is missing' ) );
         }

@@ -177,6 +177,37 @@ class expGraphQLSetupTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 0, $stats['entries'] );
         $this->assertGreaterThan( 0, $stats['expiredAt'] );
     }
+
+    public function testTheWebhookFormOffersAndKeepsPackageKinds()
+    {
+        require_once __DIR__ . '/fixtures/expGraphQLEventKindsFixtureExtension.php';
+        $kinds = expGraphQLEventKinds::fromExtensions( array( new expGraphQLEventKindsFixtureExtension() ) );
+        $choices = expGraphQLSetup::webhookEventChoices( $kinds );
+        $this->assertSame( expGraphQLEvents::ALL, $choices['core'] );
+        $this->assertSame( array( array( 'kind' => 'test.thing.happened', 'description' => 'A thing happened to the content.', 'extension' => 'test/events' ),
+                                  array( 'kind' => 'test.account.changed', 'description' => 'An account changed.', 'extension' => 'test/events' ) ), $choices['kinds'] );
+        $this->assertSame( array( 'test.*' ), $choices['namespaces'] );
+        $this->assertSame( array( 'core' => expGraphQLEvents::ALL, 'kinds' => array(), 'namespaces' => array() ),
+                           expGraphQLSetup::webhookEventChoices( expGraphQLEventKinds::fromExtensions( array() ) ) );
+
+        // saving keeps every name an end point accepts, in the order of the form, once
+        $this->assertSame( array( 'publish', 'test.thing.happened', 'test.*', 'shop.order.paid' ),
+                           expGraphQLSetup::webhookEventsOfForm( array( 'publish', 'test.thing.happened', 'test.*', 'created', 'publish', 'shop.order.paid', array( 'x' ), '<b>' ) ) );
+    }
+
+    public function testTheStatusListsTheEventKinds()
+    {
+        require_once __DIR__ . '/fixtures/expGraphQLEventKindsFixtureExtension.php';
+        $kinds = expGraphQLEventKinds::fromExtensions( array( new expGraphQLEventKindsFixtureExtension(),
+                                                              new expGraphQLEventKindsFixtureExtension( array( 'publish' => array( 'object' => true ) ), 'test/bad' ) ) );
+        $status = expGraphQLSetup::eventKindStatus( $kinds );
+        $this->assertSame( array( 'test.thing.happened', 'test.account.changed' ), array_column( $status['eventKinds'], 'kind' ) );
+        $this->assertSame( 'test/events', $status['eventKinds'][0]['extension'] );
+        $this->assertSame( array( 'publish' ), array_column( $status['refusedEventKinds'], 'kind' ) );
+        $this->assertSame( 'test/bad', $status['refusedEventKinds'][0]['extension'] );
+        $source = file_get_contents( dirname( __DIR__, 5 ) . '/kernel/private/classes/commands/expgraphqlstatus.php' );
+        $this->assertStringContainsString( "'event kinds'", $source, 'exp:graphql:status prints the block' );
+    }
 }
 
 ?>

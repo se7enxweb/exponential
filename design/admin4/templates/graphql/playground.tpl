@@ -7,8 +7,8 @@
    page), answers_elsewhere (the API answers in some siteaccess), mutations, limits (label, value),
    cache (entries, bytes, expiredAt, enabled, ttl), persisted (hash, names, bytes, shipped), keys (id, prefix, name,
    owner, scopes, status, created, expires, lastUsed), webhooks (name, url, events, siteaccesses, classes, enabled,
-   problem, secret_set, waiting, failed, last), deliveries (time, endpoint, event, result, status, error),
-   webhook_events, known_siteaccesses, subscriptions (enabled, endpoint, anonymous, open, settings). *}
+   problem, warnings (event => text), secret_set, waiting, failed, last), deliveries (time, endpoint, event, result, status, error),
+   webhook_events, webhook_package_events (kind, description, extension), webhook_namespaces, known_siteaccesses, subscriptions (enabled, endpoint, anonymous, open, settings). *}
 <div class="a4-page a4-graphql" id="exp-graphql-playground">
 
 <div class="a4-pagehead">
@@ -179,7 +179,7 @@
         <tr>
             <td><code class="a4-code">{$w.name|wash}</code></td>
             <td><code class="a4-code">{$w.url|wash}</code></td>
-            <td>{if $w.events|count}{foreach $w.events as $event}<span class="a4-tag">{$event|wash}</span> {/foreach}{else}{'all'|i18n( 'design/admin/graphql' )}{/if}</td>
+            <td>{if $w.events|count}{foreach $w.events as $event}{if is_set( $w.warnings[$event] )}<span class="a4-tag is-warn" title="{$w.warnings[$event]|wash}">{$event|wash}</span>{else}<span class="a4-tag">{$event|wash}</span>{/if} {/foreach}{else}{'all'|i18n( 'design/admin/graphql' )}{/if}</td>
             <td>{if $w.siteaccesses|count}{$w.siteaccesses|implode( ', ' )|wash}{else}{'Every siteaccess'|i18n( 'design/admin/graphql' )}{/if}</td>
             <td>{if $w.problem}<span class="a4-badge is-bad" title="{$w.problem|wash}">{'broken'|i18n( 'design/admin/graphql' )}</span>
                 {elseif $w.secret_set|not}<span class="a4-badge is-warn">{'no secret'|i18n( 'design/admin/graphql' )}</span>
@@ -218,6 +218,12 @@
             <ul class="a4-radios" aria-labelledby="graphql-webhook-events">
             {foreach $webhook_events as $event}
                 <li><label><input type="checkbox" name="WebhookEvents[]" value="{$event|wash}" /> {$event|wash}</label></li>
+            {/foreach}
+            {foreach $webhook_package_events as $k}
+                <li><label title="{$k.extension|wash}"><input type="checkbox" name="WebhookEvents[]" value="{$k.kind|wash}" /> {$k.kind|wash}{if $k.description} <span class="a4-muted">{$k.description|wash}</span>{/if}</label></li>
+            {/foreach}
+            {foreach $webhook_namespaces as $namespace}
+                <li><label><input type="checkbox" name="WebhookEvents[]" value="{$namespace|wash}" /> {$namespace|wash}</label></li>
             {/foreach}
             </ul></div>
         <div class="a4-formrow"><label class="a4-label" for="graphql-webhook-siteaccess">{'Siteaccess'|i18n( 'design/admin/graphql' )}</label>
