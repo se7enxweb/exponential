@@ -17,6 +17,11 @@ Exponential 6.0.x supports, in which order they are recommended, what each one n
 tested. Every fact on this page was checked against the code and the continuous integration of the 6.0.15 line;
 where something could not be verified, the page says so.
 
+> **Note:** The overview of every database Exponential works with, and the source of truth for its status, is
+> [Exponential Databases](../DATABASES.md): one page with every engine at a glance, how to choose and install one,
+> clusters, the wire-protocol products, data table connections and imports, CI coverage, the known gaps, and moving
+> between engines. This page keeps the detail behind it.
+
 The page starts with the support level of every database in one table, then describes each database in the
 project's order of preference, then the products that speak the protocol of one of them, and ends with the
 cross-engine reference tables. Every database is described with the same parts, in the same order: **Status**,
@@ -1352,6 +1357,7 @@ Odoo's XML-RPC and JSON-RPC APIs and Exponential's REST and GraphQL APIs is plan
 
 ## Related pages
 
+- [Exponential Databases](../DATABASES.md): the overview of every database and the source of truth for its status.
 - [PostgreSQL](../features/6.0/postgresql-database.md), [MariaDB and MySQL](../features/6.0/mariadb-and-mysql-database.md)
   and [Oracle](../features/6.0/oracle-database.md): one page each, as every other database has.
 - [Choosing a database](choosing-a-database.md): every database of 6.0.15 in one matrix, with a guide per use case.
