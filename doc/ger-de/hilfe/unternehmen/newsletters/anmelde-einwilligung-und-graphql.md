@@ -157,16 +157,19 @@ Besucher eines Frontends sind nicht angemeldet. Die drei Mutationen des Newslett
 mit den öffentlichen Listen, haben eigene Ratenbegrenzungen und antworten für jede Adresse gleich. Deshalb stehen sie
 anonymen Aufrufern offen, während `graphql.ini [GraphQLSettings] AnonymousMutations` für Inhalte `disabled` bleibt.
 
-Das erfordert einen Kernel, bei dem eine Mutations-Erweiterung die Root-Felder nennen darf, die anonymen Aufrufern
-offenstehen. Bei einem Kernel ohne diese Möglichkeit lehnt der API-Endpunkt eine anonyme Mutation mit `FORBIDDEN` ab.
-Dann gilt:
+Mit **Exponential 6.0.15 oder neuer** und **cjw_newsletter 5.0.0** kann der Browser eines Besuchers
+`newsletterSubscribe`, `newsletterConfirm` und `newsletterUnsubscribe` direkt aufrufen, ohne sich anzumelden. Der
+Kernel erlaubt einer Schema-Erweiterung, ihre eigenen Mutationen zu nennen, die anonymen Aufrufern offenstehen, und
+der Newsletter nennt genau diese drei. Alle anderen Regeln bleiben: Mutationen eingeschaltet, nur `POST`, das
+Formular-Token bei einer Anfrage mit Sitzung. Eine Anfrage, die zusätzlich eine Inhalts-Mutation enthält, wird
+weiterhin mit `FORBIDDEN` abgelehnt. Die Rolle Anonymous braucht weiterhin die Newsletter-Richtlinien
+`newsletter/subscribe`, `newsletter/configure` und `newsletter/unsubscribe`, wie für die HTML-Seiten.
 
-- **empfohlen:** Rufen Sie die API vom Server des Frontends auf (ein Route Handler in Next.js, eine Server-Route in
-  Nuxt), mit einem persönlichen API-Schlüssel mit dem Bereich `graphql:write`. Erhöhen Sie `SubscribeLimitPerClient`
-  für diesen Schlüssel, behalten Sie die Grenze pro Adresse bei und lassen Sie den Server des Frontends pro Besucher
-  begrenzen;
-- oder setzen Sie `AnonymousMutations=enabled`, aber nur, wenn die Rolle Anonymous nirgends Inhalte anlegen, bearbeiten
-  oder entfernen darf.
+Eine Möglichkeit, keine Pflicht: Der Server des Frontends (ein Route Handler in Next.js, eine Server-Route in Nuxt)
+kann die API mit einem persönlichen API-Schlüssel mit dem Bereich `graphql:write` aufrufen, zum Beispiel um selbst
+pro Besucher zu begrenzen. Erhöhen Sie `SubscribeLimitPerClient` für diesen Schlüssel, weil alle seine Aufrufe als ein
+Aufrufer zählen, und behalten Sie die Grenze pro Adresse bei. Setzen Sie für den Newsletter nicht
+`AnonymousMutations=enabled`: Das öffnet jede Inhalts-Mutation für die Rolle Anonymous.
 
 Legen Sie einen API-Schlüssel nie in Code ab, der im Browser des Besuchers läuft.
 
@@ -211,7 +214,8 @@ Wie Webhooks und Subscriptions allgemein funktionieren:
 - [ ] Eine Testanmeldung zeigt die Version und den Kanal `form` auf der Abonnement-Seite und eine Zeile im
       Einwilligungsprotokoll.
 - [ ] Für ein Frontend: Exponential 6.0.15 oder neuer, API eingeschaltet, `PublicListList[]` und `ConfirmUrl` gesetzt.
-- [ ] Anonyme Aufrufe vom Kernel erlaubt, oder die API wird vom Server des Frontends mit einem API-Schlüssel aufgerufen.
+- [ ] Die Rolle Anonymous hat `newsletter/subscribe`, `newsletter/configure` und `newsletter/unsubscribe`; eine
+      Anmeldung aus dem Browser ohne Anmeldung am Konto funktioniert.
 - [ ] Webhooks mit `ClassList[]=cjw_newsletter_list` gefiltert, wo Sie nur Newsletter-Ereignisse wollen.
 
 ## Verwandte Seiten

@@ -152,13 +152,17 @@ Visitors of a front end are not signed in. The newsletter's three mutations chan
 public lists, have their own rate limits and answer the same for every address. So they are open to anonymous callers,
 while `graphql.ini [GraphQLSettings] AnonymousMutations` for content stays `disabled`.
 
-This needs a kernel that lets a mutation extension name the root fields that are open to anonymous callers. On a
-kernel without that, the API endpoint refuses an anonymous mutation with `FORBIDDEN`. Then:
+With **Exponential 6.0.15 or later** and **cjw_newsletter 5.0.0**, a visitor's browser can call
+`newsletterSubscribe`, `newsletterConfirm` and `newsletterUnsubscribe` directly, without signing in. The kernel lets a
+schema extension name its own mutations that are open to anonymous callers, and the newsletter names exactly these
+three. Every other rule stays: mutations switched on, `POST` only, the form token for a request with a session. A request
+that also contains a content mutation is still refused with `FORBIDDEN`. The Anonymous role still needs the newsletter
+policies `newsletter/subscribe`, `newsletter/configure` and `newsletter/unsubscribe`, as for the HTML pages.
 
-- **recommended:** call the API from the front end's server (a Next.js route handler, a Nuxt server route) with a
-  personal API key that has the scope `graphql:write`. Raise `SubscribeLimitPerClient` for that key, keep the limit
-  per address, and let the front end's server limit per visitor;
-- or set `AnonymousMutations=enabled`, but only if the role Anonymous may create, edit or remove no content anywhere.
+An option, not a requirement: the front end's server (a Next.js route handler, a Nuxt server route) can call the API
+with a personal API key that has the scope `graphql:write`, for example to limit per visitor itself. Raise
+`SubscribeLimitPerClient` for that key, because all its calls count as one caller, and keep the limit per address. Do
+not set `AnonymousMutations=enabled` for the newsletter: it opens every content mutation to the role Anonymous.
 
 Never put an API key into code that runs in the visitor's browser.
 
@@ -201,7 +205,7 @@ How webhooks and subscriptions work in general:
 - [ ] A rule in your team: every change of the text raises `Version`.
 - [ ] A test sign-up shows the version and the channel `form` on the subscription page and a row in the consent log.
 - [ ] For a front end: Exponential 6.0.15 or later, API on, `PublicListList[]` and `ConfirmUrl` set.
-- [ ] Anonymous calls allowed by the kernel, or the API called from the front end's server with an API key.
+- [ ] The Anonymous role holds `newsletter/subscribe`, `newsletter/configure` and `newsletter/unsubscribe`; a sign-up from the browser without signing in works.
 - [ ] Webhooks filtered with `ClassList[]=cjw_newsletter_list` where you want only newsletter events.
 
 ## Related pages
