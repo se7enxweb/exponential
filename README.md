@@ -19,6 +19,22 @@ Exponential 6.0.x needs [Composer](https://getcomposer.org/download/). Download 
 `composer install` in the root directory of the installation. It installs the kernel's PHP libraries (the Exponential
 Components) and the extensions listed in `composer.json`. Without it the software does not run.
 
+## Try the demos
+
+Public demonstration sites are rebuilt on a schedule from the newest sources on GitHub (branch `main`), on SQLite
+and in demo mode. Sign in, edit and publish freely: every change is gone after the next rebuild, and the
+administrator password cannot be changed there.
+
+| Demo | Site | Administration | User / password |
+|---|---|---|---|
+| Exponential demo | [demo.exponential.earth](https://demo.exponential.earth/) | [edit.demo.exponential.earth](https://edit.demo.exponential.earth/) | `admin` / `publish` |
+| Latest build of `main` | [latest.demo.exponential.earth](https://latest.demo.exponential.earth/) | [latest.demo.exponential.earth/admin](https://latest.demo.exponential.earth/admin) | `admin` / `publishing` |
+| CJW starter site (two languages) | [site.cjw.demo.exponential.earth](https://site.cjw.demo.exponential.earth/) | [site.cjw.demo.exponential.earth/admin](https://site.cjw.demo.exponential.earth/admin) | `admin` / `publish` |
+| 7x demo | [demo.se7enx.com](https://demo.se7enx.com/) | [edit.demo.se7enx.com](https://edit.demo.se7enx.com/) | `admin` / `publish` |
+
+Do not enter real personal data on a demo. Running a demo of your own:
+[Running a demo site](doc/eng-us/help/designers/distribution/demo-sites.md).
+
 ## Quick start
 
 The shortest path needs only PHP and Composer (SQLite, no database server):
