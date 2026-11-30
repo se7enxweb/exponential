@@ -316,6 +316,61 @@ class expGraphQLRealTimeTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( 'Query', $problem( array( 'URL' => 'https://x.example.com/', 'Payload' => 'query' ) ) );
         $this->assertStringContainsString( 'name', $problem( array( 'URL' => 'https://x.example.com/' ), 'Shop-1' ) );
         $this->assertSame( '', $problem( array( 'URL' => 'http://localhost:8099/hook', 'Secret' => 'env:SHOP_SECRET' ) ) );
+        $this->assertArrayHasKey( 'warnings', $ok );
+        $this->assertSame( array(), $ok['warnings'] );
+
+        // package kinds: named one by one or by namespace; one not registered here is a warning, not a problem
+        self::packageKinds();
+        $endpoint = function ( array $events ) { return expGraphQLWebhooks::endpoint( 'shop', array( 'URL' => 'https://x.example.com/', 'Events' => $events ) ); };
+        $unregistered = $endpoint( array( 'publish', 'shop.order.paid' ) );
+        $this->assertSame( '', $unregistered['problem'] );
+        $this->assertCount( 1, $unregistered['warnings'] );
+        $this->assertStringContainsString( 'shop.order.paid', $unregistered['warnings'][0] );
+        $this->assertSame( array( '', array() ), array_values( array_intersect_key( $endpoint( array( 'test.*', 'test.thing.happened' ) ), array_flip( array( 'problem', 'warnings' ) ) ) ) );
+        $namespace = $endpoint( array( 'newsletter.*' ) );
+        $this->assertSame( '', $namespace['problem'] );
+        $this->assertStringContainsString( 'newsletter.*', $namespace['warnings'][0] );
+        $this->assertStringContainsString( 'unknown event', $endpoint( array( 'paid' ) )['problem'] );
+        $this->assertStringContainsString( 'unknown event', $endpoint( array( 'ping' ) )['problem'] );
+        $this->assertStringContainsString( 'unknown event', $endpoint( array( 'Shop.Order' ) )['problem'] );
+        $this->assertTrue( expGraphQLWebhooks::isEventName( 'newsletter.*' ) );
+        $this->assertTrue( expGraphQLWebhooks::isEventName( 'publish' ) );
+        $this->assertFalse( expGraphQLWebhooks::isEventName( 'created' ) );
+    }
+
+    public function testPackageKindsAreDeliveredOnlyWhereTheyAreNamed()
+    {
+        self::packageKinds();
+        $webhooks = $this->webhooks( array( 'all' => array( 'URL' => 'https://all.example.com/' ),
+                                            'named' => array( 'URL' => 'https://named.example.com/', 'Events' => array( 'test.thing.happened' ) ),
+                                            'space' => array( 'URL' => 'https://space.example.com/', 'Events' => array( 'test.*' ) ),
+                                            'classes' => array( 'URL' => 'https://classes.example.com/', 'Events' => array( 'test.*' ), 'ClassList' => array( 'article' ) ),
+                                            'elsewhere' => array( 'URL' => 'https://elsewhere.example.com/', 'Events' => array( 'shop.order.paid' ) ) ) );
+        $all = $webhooks->all();
+        $publish = expGraphQLEvents::record( self::event( 'publish', 5 ) );
+        $thing = expGraphQLEvents::record( self::event( 'test.thing.happened', 5, array( 'data' => array( 'listId' => 3 ) ) ) );
+        $account = expGraphQLEvents::record( array( 'event' => 'test.account.changed', 'data' => array( 'accountId' => 14 ) ) );
+        $paid = expGraphQLEvents::record( array( 'event' => 'shop.order.paid' ) );
+        $wanted = array();
+        foreach ( $all as $name => $endpoint )
+            foreach ( array( $publish, $thing, $account, $paid ) as $event )
+                if ( $webhooks->wants( $endpoint, $event ) )
+                    $wanted[$name][] = $event['event'];
+        $this->assertSame( array( 'all' => array( 'publish' ),
+                                  'named' => array( 'test.thing.happened' ),
+                                  'space' => array( 'test.thing.happened', 'test.account.changed' ),
+                                  'classes' => array( 'test.thing.happened' ),
+                                  'elsewhere' => array( 'shop.order.paid' ) ), $wanted,
+                           'no events named: the core kinds only; a class filter leaves out an event without object; a kind registered elsewhere still arrives' );
+        $this->assertNotEmpty( $all['elsewhere']['warnings'] );
+
+        list( $body, $headers ) = $webhooks->request( $all['named'], $thing, 'd-1', 1, 'k', 1767225601 );
+        $payload = json_decode( $body, true );
+        $this->assertSame( 'test.thing.happened', $payload['data']['contentEvent']['event'] );
+        $this->assertSame( array( 'listId' => 3 ), $payload['data']['contentEvent']['data'] );
+        $this->assertContains( 'X-Exponential-Event: test.thing.happened', $headers );
+        list( $body ) = $webhooks->request( $all['space'], $account, 'd-2', 1, 'k', 1767225601 );
+        $this->assertNull( json_decode( $body, true )['data']['contentEvent']['objectId'] );
     }
 
     public function testTheSignatureAndItsCheck()
@@ -339,6 +394,7 @@ class expGraphQLRealTimeTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'publish', $payload['data']['contentEvent']['event'] );
         $this->assertSame( 5, $payload['data']['contentEvent']['objectId'] );
         $this->assertSame( '2026-01-01T00:00:00.000Z', $payload['data']['contentEvent']['time'] );
+        $this->assertArrayNotHasKey( 'data', $payload['data']['contentEvent'], 'a core event has no data' );
         $this->assertSame( array( 'schema' => 'exp-graphql-webhook/1', 'webhook' => 'shop', 'delivery' => 'd-1', 'attempt' => 2 ), $payload['extensions'] );
         $this->assertContains( 'X-Exponential-Event: publish', $headers );
         $this->assertContains( 'X-Exponential-Event-Id: 1767225600000000-0a0b0c0d', $headers );

@@ -52,7 +52,7 @@ class Expgraphqlwebhooks extends \Exponential\Runnable\Command
                                           'deliver' => 'read the journal and send the deliveries that are due, as the cronjob part does',
                                           'log' => 'the last lines of the delivery log',
                                           'url' => 'the end point (--add): http:// or https://',
-                                          'events' => 'the events it wants (--add), comma separated: publish, update, trash, delete, move, hide, reveal, mutation; none: every event',
+                                          'events' => 'the events it wants (--add), comma separated: publish, update, trash, delete, move, hide, reveal, mutation, package kinds (newsletter.subscription.confirmed) or their namespace (newsletter.*); none: every core event',
                                           'siteaccess' => 'only content of these siteaccesses (their root node and languages), comma separated',
                                           'classes' => 'only these class identifiers, comma separated',
                                           'subtree' => 'only content at or below these node ids, comma separated',
@@ -105,7 +105,7 @@ class Expgraphqlwebhooks extends \Exponential\Runnable\Command
             $list[] = array( 'name' => $name, 'url' => $endpoint['url'], 'events' => $endpoint['events'], 'siteAccesses' => $endpoint['siteAccesses'],
                              'classes' => $endpoint['classes'], 'subtrees' => $endpoint['subtrees'], 'payload' => $endpoint['payload'],
                              'query' => $endpoint['query'], 'secret' => $secret, 'secretSet' => class_exists( '\expSecrets' ) && \expSecrets::has( $secret ),
-                             'enabled' => $endpoint['enabled'], 'problem' => $endpoint['problem'],
+                             'enabled' => $endpoint['enabled'], 'problem' => $endpoint['problem'], 'warnings' => $endpoint['warnings'],
                              'waiting' => isset( $stats[$name] ) ? $stats[$name]['waiting'] : 0, 'failed' => isset( $stats[$name] ) ? $stats[$name]['failed'] : 0,
                              'last' => isset( $stats[$name] ) ? $stats[$name]['last'] : null );
         }
@@ -125,6 +125,8 @@ class Expgraphqlwebhooks extends \Exponential\Runnable\Command
                               . $w['failed'] . ' given up' . ( $w['last'] ? '; last ' . $w['last']['result'] . ' ' . date( 'Y-m-d H:i', (int)$w['last']['time'] ) : '' ) );
                 if ( $w['problem'] !== '' )
                     $out->output( '                 problem: ' . $w['problem'] );
+                foreach ( $w['warnings'] as $warning )
+                    $out->output( '                 warning: ' . $warning );
             }
             $out->output( 'PASS ' . count( $list ) . ' webhooks' );
         }

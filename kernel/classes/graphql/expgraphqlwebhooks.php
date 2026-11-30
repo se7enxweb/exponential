@@ -12,7 +12,8 @@
  *
  *   [GraphQLWebhook_shop]
  *   URL=https://shop.example.com/hooks/exponential
- *   Events[]=publish                 (empty: every event)
+ *   Events[]=publish                 (empty: every core event; package kinds and namespaces such as newsletter.* only
+ *                                     when named)
  *   SiteAccessList[]=eng             (content below the root node of these siteaccesses, in their languages; empty: all)
  *   ClassList[]=article              (empty: every class)
  *   SubtreeList[]=2                  (empty: the whole tree)
@@ -145,7 +146,7 @@ class expGraphQLWebhooks
      *
      * @param eZINI $ini
      * @return array[] name => name, url, events, siteAccesses, classes, subtrees, secret, payload, query, user, enabled,
-     *                 problem ('' when it can be used)
+     *                 problem ('' when it can be used), warnings (package kinds not registered here)
      */
     public static function endpoints( $ini )
     {
@@ -193,7 +194,71 @@ class expGraphQLWebhooks
         if ( $endpoint['secret'] === '' )
             $endpoint['secret'] = self::defaultSecretName( $name );
         $endpoint['problem'] = self::problem( $endpoint );
+        $endpoint['warnings'] = $endpoint['problem'] === '' ? self::warnings( $endpoint ) : array();
         return $endpoint;
+    }
+
+    /**
+     * Whether a text may stand in an end point's events: a core kind, a package kind, or a namespace of package
+     * kinds (newsletter.*).
+     *
+     * @param string $event
+     * @return bool
+     */
+    public static function isEventName( $event )
+    {
+        return expGraphQLEvents::isEvent( $event ) || expGraphQLEvents::isPackageKind( $event ) || expGraphQLEvents::isNamespacePattern( $event );
+    }
+
+    /**
+     * The package kinds and namespaces an end point names that no schema extension of this siteaccess registers. The
+     * journal is written by every siteaccess, so the end point stays in use and gets such events when they come.
+     *
+     * @param array $endpoint
+     * @return string[]
+     */
+    public static function warnings( array $endpoint )
+    {
+        $named = array_values( array_filter( $endpoint['events'], function ( $event ) { return !expGraphQLEvents::isEvent( $event ); } ) );
+        if ( !$named )
+            return array();
+        $kinds = expGraphQLEventKinds::forSiteAccess();
+        $warnings = array();
+        foreach ( $named as $event )
+        {
+            if ( expGraphQLEvents::isPackageKind( $event ) )
+                $known = $kinds->definition( $event ) !== null;
+            else
+            {
+                $known = false;
+                foreach ( array_keys( $kinds->known() ) as $kind )
+                    $known = $known || expGraphQLEvents::inNamespace( $kind, $event );
+            }
+            if ( !$known )
+                $warnings[] = "event $event: no schema extension of this siteaccess registers it; its events are sent when another siteaccess writes them";
+        }
+        return $warnings;
+    }
+
+    /**
+     * Whether an end point's events ask for an event's kind: none named means the core kinds (never a package kind:
+     * those are asked for by name or namespace).
+     *
+     * @param string[] $events
+     * @param string $kind
+     * @return bool
+     */
+    public static function asksFor( array $events, $kind )
+    {
+        $kind = (string)$kind;
+        if ( !$events )
+            return expGraphQLEvents::isEvent( $kind );
+        foreach ( $events as $event )
+        {
+            if ( $event === $kind || expGraphQLEvents::inNamespace( $kind, $event ) )
+                return true;
+        }
+        return false;
     }
 
     /**
@@ -209,8 +274,8 @@ class expGraphQLWebhooks
             return $urlProblem;
         foreach ( $endpoint['events'] as $event )
         {
-            if ( !expGraphQLEvents::isEvent( $event ) )
-                return "unknown event $event (" . implode( ', ', expGraphQLEvents::ALL ) . ')';
+            if ( !self::isEventName( $event ) )
+                return "unknown event $event (" . implode( ', ', expGraphQLEvents::ALL ) . ', or a package kind such as newsletter.subscription.confirmed or newsletter.*)';
         }
         if ( $endpoint['payload'] !== 'event' && $endpoint['payload'] !== 'query' )
             return 'Payload must be event or query';
@@ -316,7 +381,8 @@ class expGraphQLWebhooks
     {
         if ( !$endpoint['enabled'] || $endpoint['problem'] !== '' )
             return false;
-        if ( !expGraphQLEvents::matches( $event, array( 'events' => $endpoint['events'], 'classes' => $endpoint['classes'], 'subtrees' => $endpoint['subtrees'] ) ) )
+        if ( !self::asksFor( $endpoint['events'], isset( $event['event'] ) ? $event['event'] : '' )
+             || !expGraphQLEvents::matches( $event, array( 'classes' => $endpoint['classes'], 'subtrees' => $endpoint['subtrees'] ) ) )
             return false;
         if ( !$endpoint['siteAccesses'] )
             return true;
