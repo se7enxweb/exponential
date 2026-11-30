@@ -3871,6 +3871,7 @@ c9d6a8f00eeda8bfef7efec2acd97759  doc/eng-us/bc/6.0/velocity-engines.md
 9b429d7d4f93a93dfca9de098c81823a  doc/eng-us/bc/6.0/view_full_security.md
 47fd2bff5c237dc0a50c3deb40ab5f34  doc/eng-us/bc/6.0/weak-passwords-and-reset-key-lifetime.md
 c99118cb6b0537f2ca6d975c9ef3918f  doc/eng-us/bc/6.0/webdav-entry-script-index-webdav.md
+77e0a70a0e738ca321c0717663fba920  doc/eng-us/bc/6.0/wish-list-remove-item.md
 67f18c68d2630fcc6c26ac4ee6fe0ab5  doc/eng-us/bc/6.0/yui-removal.md
 02fa53d4ac2cbcf35a50b4797dbb820b  doc/eng-us/branch-overview.md
 8566bfdb32f70164cab22837547ad58d  doc/eng-us/competition/README.md
@@ -13763,7 +13764,7 @@ c5116995edb98ed58f67c2614bdb25a3  doc/ger-de/.examples/descriptions/48-notificat
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-1a0718454b51f997b58779dbb11643d2  doc/ger-de/.paths.json
+44a4fe4378dbd566214a3b953eac60a8  doc/ger-de/.paths.json
 58fbb842a08662c14cc5994f33594857  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 25d910b62226fc69ff96814718b5979d  doc/ger-de/DISTRIBUTIONS.md
@@ -14093,6 +14094,7 @@ e7fa00993389ae854b881ae1923e3e9d  doc/ger-de/bc/6.0/velocity-engines.md
 a0a8364c2f555c71637fa962fe98910d  doc/ger-de/bc/6.0/vertrauenswuerdige-proxys.md
 45d36688020334839b661bb980c6f6ce  doc/ger-de/bc/6.0/view-name-des-shop-warenkorbs.md
 31c85e10187885e3f9f32fe5a43d3476  doc/ger-de/bc/6.0/webdav-einstiegsskript-index-webdav.md
+d9d4672399b25e7c574b73e1efb90582  doc/ger-de/bc/6.0/wunschliste-entfernt-nur-eigene-eintraege.md
 3003dc9569476e80429e7952a96524ab  doc/ger-de/bc/6.0/yui-entfernung.md
 1f6ee4c60a711526c9cd31416441a991  doc/ger-de/bc/6.0/zugriff-auf-entwuerfe.md
 87bcef5fa01d68c26dfd2cb9e2021c07  doc/ger-de/bc/6.0/zusaetzliche-erweiterungsverzeichnisse.md
@@ -25316,7 +25318,7 @@ a863399cf55c95225c40cf725a69d604  kernel/classes/ezuserdiscountrule.php
 ecf1d5afd705bc6dd338d04de5b8c48f  kernel/classes/ezvatrule.php
 d262c4328bdbaa1a64b59d87b7a575ee  kernel/classes/ezvattype.php
 bc6544f2ff37b591bbcdbdb28a2acd49  kernel/classes/ezviewcounter.php
-c9f0dc5d09d034f4f148486fb0ed2ae8  kernel/classes/ezwishlist.php
+4c169410feab72933c8971a09ff43636  kernel/classes/ezwishlist.php
 0bdecf95e11338170b695ecec61f2984  kernel/classes/ezworkflow.php
 7677c7746eb724d8a558a3ea379bd92b  kernel/classes/ezworkflowevent.php
 8ffa50e649468d2264990a7e213a88f4  kernel/classes/ezworkfloweventtype.php
@@ -26843,7 +26845,7 @@ d40e9624af3594623732b0ab229f9ed9  kernel/private/classes/views/shop/status.php
 7de52db64ab7e51b57c5264fd1050f00  kernel/private/classes/views/shop/userregister.php
 697b6883561e1b3c00585ff13ceca9fa  kernel/private/classes/views/shop/vatrules.php
 eff986d69e4ec6a9e913ac6311adfcd4  kernel/private/classes/views/shop/vattype.php
-6432ff2c3e0427d3e3371de6dd946000  kernel/private/classes/views/shop/wishlist.php
+19f40c1287c660b0a2340464b9d000e9  kernel/private/classes/views/shop/wishlist.php
 0a490e34b5d86246c565f87adb8e4f7a  kernel/private/classes/views/state/assign.php
 ce18a6ad4c096270abdb545243e408c7  kernel/private/classes/views/state/edit.php
 b64120203eed2bfbca576cf3316ec673  kernel/private/classes/views/state/group.php
@@ -27186,7 +27188,7 @@ ae76dd37f98428f52595bdf17a0315c9  kernel/shop/classes/exchangeratehandlers/ezexc
 e9d40cedf36417bbfb726df3e1a360e6  kernel/shop/classes/ezpaymentgateway.php
 fec4cef054744bbb85d5e886028d9ba1  kernel/shop/classes/ezpaymentobject.php
 0b6e70cdf9f80c3ac418db8b3c6b268a  kernel/shop/classes/ezredirectgateway.php
-3f7e871925b4650d393430e48a540820  kernel/shop/classes/ezshopfunctions.php
+c294c22075964d3bfb248c0f6a75e936  kernel/shop/classes/ezshopfunctions.php
 f336ca7acb5b7610e3c16b0a5d7f9ccc  kernel/shop/classes/ezshopreceipt.php
 7344faa079b44a38588509092d389c2e  kernel/shop/classes/ezsimpleprice.php
 b9552d8bcb32cd271ce9cc20f6624f5f  kernel/shop/confirmorder.php
@@ -27202,7 +27204,7 @@ e107252c0a42e144148c55da73f57f05  kernel/shop/editcurrency.php
 33d983dc1de6528aee9d9299737d5577  kernel/shop/editvatrule.php
 0d45e688b07417fee76bd2dff2de783f  kernel/shop/errors.php
 10aa6e959be1abe28ef3cf5ab54e843e  kernel/shop/ezshopfunctioncollection.php
-62ebf22797d8fbf920615b377d24cc29  kernel/shop/ezshopoperationcollection.php
+f0fc87fde6bb17d2f3ba6a099ecc6277  kernel/shop/ezshopoperationcollection.php
 9eed87f694b3c45a6317969bff5a1bbe  kernel/shop/function_definition.php
 b7007352d2758b8745ed17b7473fed65  kernel/shop/module.php
 836159c99dcb126762d65bf07e2e96cc  kernel/shop/operation_definition.php
@@ -29821,6 +29823,7 @@ b077ead883a813e3fffba971f691c930  tests/tests/kernel/classes/eZUserAuthenticatio
 b2634f946ffd3255da4ea9c64cd1542e  tests/tests/kernel/classes/eZUserDiscountRuleTest.php
 95bdd39574ba9f4500948630a8fd082d  tests/tests/kernel/classes/eZUserEditCancelTest.php
 e3656f8c2c2f6b679b5caef1d957de6c  tests/tests/kernel/classes/eZUserLogoutTest.php
+1c00eef9b9679a5c3ab9158803712cee  tests/tests/kernel/classes/eZWishListRemoveItemTest.php
 ede25c3745423822ad73ef03b3a81f5e  tests/tests/kernel/classes/eZWorkflowProcessGroupingTest.php
 1d25b4c4a9fb075dea7ad90aa703bff5  tests/tests/kernel/classes/eZWorkflowProcessListLiveTest.php
 7f312cd0892a7b59989603e7277b335d  tests/tests/kernel/classes/eZWorkflowProcessListPageTest.php
@@ -30385,6 +30388,7 @@ d51526ae21e250767031d78014d6101a  tests/tests/kernel/classes/setupsteps/eZSetupS
 46d1032e0ffde172578cab8fa3454f8d  tests/tests/kernel/classes/setupsteps/eZSetupStepsTest.php
 34e4df0b59c0edca6965f591f0c23e90  tests/tests/kernel/classes/setupsteps/eZStepInstallerTest.php
 ec981e9fe7bb2ce62d42a30253a179d1  tests/tests/kernel/classes/shop/eZCurrencyConverterRoundingTest.php
+75bea5b0e662d5af49da4a1899b5c86b  tests/tests/kernel/classes/shop/eZShopOptionSelectionTest.php
 267a5d25f057b7bf16b43121114ebac9  tests/tests/kernel/classes/shop/eZVATManagerUserCountryTest.php
 51fcb95cbd474dcf970f1c0a99b9cc10  tests/tests/kernel/classes/shop/expOrderSiteaccessBackfillTest.php
 33541089ab8b6d03932618c38a516f31  tests/tests/kernel/classes/shop/expOrderSiteaccessTest.php
