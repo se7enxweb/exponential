@@ -183,8 +183,10 @@ Befehle stehen unter [Qualitätsprüfungen](../funktionen/6.0/qualitaetspruefung
    `tests/tests/extension/syndication/ezSyndicationTest.php` (gegen die Suites in `phpunit.xml` geprüft).
 2. Die Suites für laufende Installationen (`expservices`, `ezoe`, `cjw_newsletter`, `explayouts_admin`,
    `mongodb-live`) werden in der CI übersprungen.
-3. Die Datenbank-Jobs decken nur MySQL 8.0 und PostgreSQL 15 ab; SQLite 3 (die Standarddatenbank), MariaDB, Oracle und
-   MongoDB-Server haben keinen CI-Job.
+3. Die Legacy-Datenbanktestsuiten laufen nur auf MySQL 8.0 und PostgreSQL 13, 15, 18 und 19. SQLite 3 hat Tests des
+   Treibers, MongoDB Tests des Adapters und Live-Tests der Migrationen, MariaDB Installationen ganzer Sites (11.4 über
+   ODBC, 11.8 im nächtlichen Container-Image) und Oracle sein DFS-Cluster-Backend, aber keine davon führt diese Suiten aus
+   ([Exponential-Datenbanken, in der CI getestet](../DATABASES.md#in-der-ci-getestet)).
 4. PHPUnit läuft nicht unter PHP 8.0.
 5. Die Abdeckung wird in den Durchläufen ohne Datenbank erfasst, aber weder veröffentlicht noch erzwungen.
 6. Codestil und Leistung sind nur Warnungen.

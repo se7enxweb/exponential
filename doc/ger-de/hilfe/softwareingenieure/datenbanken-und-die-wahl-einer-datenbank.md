@@ -63,7 +63,8 @@ Quelle: [Datenbankunterstützung, die unterstützten Datenbanken in ihrer Reihen
 | Ein MySQL-kompatibler Server ist vorgegeben | MariaDB, dann MySQL | derselbe Treiber (`mysqli`); MySQL wird in der CI getestet |
 | Die Organisation hat sich auf Oracle festgelegt | Oracle 19c oder später | über `ezoracle`, das `composer.json` verlangt |
 
-Gewichten Sie die CI-Spalte: MariaDB und Oracle haben im Kernel-Repository keinen CI-Job, eine für sie spezifische
+Gewichten Sie die CI-Spalte: MariaDB und Oracle haben in der CI des Kernel-Repositorys keine Datenbank-Testsuite
+(MariaDB ist durch Installationen ganzer Sites abgedeckt, Oracle durch sein DFS-Cluster-Backend), eine für sie spezifische
 Regression wird also später gefunden
 ([Standards für Datenbanken und SQL, bekannte Lücken](../../standards/datenbanken-und-sql.md#bekannte-lücken)).
 

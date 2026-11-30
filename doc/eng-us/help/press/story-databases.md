@@ -61,7 +61,7 @@ dates are dates of the changes, not a release date.
 | Fact | Source |
 |---|---|
 | The official order is SQLite 3, PostgreSQL, MongoDB, MariaDB, Oracle, MySQL, Microsoft SQL Server and Azure SQL. | [README](https://github.com/se7enxweb/exponential/blob/main/README.md#requirements) |
-| The project's CI runs database tests on PostgreSQL 15 and MySQL 8.0; SQLite and MongoDB have driver or adapter unit tests; MariaDB and Oracle are not in CI. | [Database support, the supported databases in order](../database-support.md#the-supported-databases-in-order) |
+| The project's CI runs database tests on PostgreSQL 13, 15, 18 and 19 and MySQL 8.0; SQLite has driver tests and MongoDB adapter and live tests; MariaDB is tested with a whole site (11.4 over ODBC, 11.8 in the nightly container image) and Oracle through its DFS cluster backend. | [Database support, the supported databases in order](../database-support.md#the-supported-databases-in-order) |
 | SQLite cannot be shared by several web servers; the five servers can. | same |
 | Documented tools move a site from one database to another. | [Moving a site](../database-support.md#moving-a-site-to-another-database) |
 | Microsoft SQL Server and Azure SQL are the seventh database from 6.0.15. | [Database support](../database-support.md#7-microsoft-sql-server-and-azure-sql) |

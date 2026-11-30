@@ -84,12 +84,12 @@ bedient PECL oci8 3.4 PHP 8.4 und 8.5 und oci8 3.2 PHP 8.1 bis 8.3
 | SQLite 3 | Unit-Tests des Treibers | PHPUnit auf PHP 8.1 bis 8.5, Tests in `tests/tests/lib/ezdb/` |
 | PostgreSQL | Datenbanktests | Job "Database tests (postgresql, PHP 8.3)" mit einem Dienst `postgres:15` und `pgcrypto` |
 | MongoDB | Unit-Tests des Adapters | die Suite `mongodb` ohne Server; die Gruppe `mongodb-live` ist von der CI ausgeschlossen |
-| MariaDB | nein | indirekt durch den MySQL-Job abgedeckt (derselbe Treiber) |
-| Oracle | nein | Oracle-spezifische Kernel-Tests werden auf anderen Engines übersprungen |
+| MariaDB | eine ganze Site | Job `odbc`: eine Site auf MariaDB 11.4 über ODBC installiert; der nächtliche Test des Container-Images auf MariaDB 11.8 |
+| Oracle | das DFS-Cluster-Backend | Job "cluster-oracle" auf Oracle Free 23 mit `oci8`; Oracle-spezifische Kernel-Tests werden auf anderen Engines übersprungen |
 | MySQL | Datenbanktests | Job "Database tests (mysql, PHP 8.3)" mit einem Dienst `mysql:8.0` |
 
 Quelle: `.github/workflows/`, wie in [Datenbankunterstützung](../datenbankunterstuetzung.md#testabdeckung-ci) beschrieben. Wird
-Ihre Produktions-Engine nicht in der CI getestet (MariaDB, Oracle), führen Sie das Upgrade zuerst auf einer
+Ihre Produktions-Engine in der CI nicht mit einer Datenbank-Testsuite geprüft (MariaDB, Oracle), führen Sie das Upgrade zuerst auf einer
 Staging-Kopie aus und halten Sie die Wiederherstellung getestet ([Eine Datenbank wiederherstellen](eine-datenbank-wiederherstellen.md)).
 
 ## Nicht unterstützte Engines

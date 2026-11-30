@@ -61,7 +61,7 @@ Veröffentlichungsdaten; ob der Tag `v6.0.15` existiert, zeigt `git tag -l 'v6.0
 | Fakt | Quelle |
 |---|---|
 | Die offizielle Reihenfolge ist SQLite 3, PostgreSQL, MongoDB, MariaDB, Oracle, MySQL, Microsoft SQL Server und Azure SQL. | [README](https://github.com/se7enxweb/exponential/blob/main/README.md#requirements) |
-| Die CI des Projekts führt Datenbanktests auf PostgreSQL 15 und MySQL 8.0 aus; SQLite und MongoDB haben Unit-Tests für Treiber oder Adapter; MariaDB und Oracle sind nicht in der CI. | [Datenbankunterstützung, die unterstützten Datenbanken in ihrer Reihenfolge](../datenbankunterstuetzung.md#die-unterstützten-datenbanken-in-ihrer-reihenfolge) |
+| Die CI des Projekts führt Datenbanktests auf PostgreSQL 13, 15, 18 und 19 und MySQL 8.0 aus; SQLite hat Tests des Treibers, MongoDB Tests des Adapters und Live-Tests; MariaDB wird mit einer ganzen Site getestet (11.4 über ODBC, 11.8 im nächtlichen Container-Image), Oracle über sein DFS-Cluster-Backend. | [Datenbankunterstützung, die unterstützten Datenbanken in ihrer Reihenfolge](../datenbankunterstuetzung.md#die-unterstützten-datenbanken-in-ihrer-reihenfolge) |
 | SQLite kann nicht von mehreren Webservern gemeinsam genutzt werden; die fünf Server können das. | ebenda |
 | Dokumentierte Werkzeuge ziehen eine Website von einer Datenbank in eine andere um. | [Eine Website umziehen](../datenbankunterstuetzung.md#eine-site-auf-eine-andere-datenbank-umziehen) |
 | Microsoft SQL Server und Azure SQL sind ab 6.0.15 die siebte Datenbank. | [Datenbankunterstützung](../datenbankunterstuetzung.md#7-microsoft-sql-server-und-azure-sql) |

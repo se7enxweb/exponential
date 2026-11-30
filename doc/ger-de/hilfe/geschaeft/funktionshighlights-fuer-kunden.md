@@ -304,7 +304,8 @@ Das Betriebssystem kann „fast jedes sein, auf dem PHP 8.0 oder später (PHP 7.
 Datenbank umziehen ([Eine Site in eine andere Datenbank verschieben](../datenbankunterstuetzung.md#eine-site-auf-eine-andere-datenbank-umziehen)).
 
 **Grenzen, die Sie nennen sollten.** SQLite bedient eine Site von einer Maschine aus; mehrere Webserver brauchen einen
-Datenbankserver. MariaDB und Oracle laufen nicht in der CI des Projekts ([Testabdeckung](../datenbankunterstuetzung.md#testabdeckung-ci)).
+Datenbankserver. Oracle wird in der CI des Projekts nur über sein DFS-Cluster-Backend geprüft, MariaDB über Installationen ganzer Sites
+statt einer eigenen Datenbank-Testsuite ([Testabdeckung](../datenbankunterstuetzung.md#testabdeckung-ci)).
 
 ## Den Betrieb der Site im Alltag
 

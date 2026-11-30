@@ -37,7 +37,8 @@ what differs.
 - The setup wizard lists it as "MariaDB / MySQL Improved".
 - `exp:install --db=mariadb` is the same as `--db=mysql`.
 - The kickstarter takes `[database_choice] Type=mysqli` (`mysql` accepted).
-- MariaDB is not in the project's CI; the MySQL 8.0 job exercises the same driver, and MariaDB 10.5 runs on the
+- The project's CI installs a whole site on MariaDB 11.4 over ODBC on every push and one on MariaDB 11.8 in the
+  nightly container image test; the MySQL 8.0 jobs exercise the same driver, and MariaDB 10.5 runs on the
   project's development server ([test coverage](../../database-support.md#test-coverage-ci)).
 
 ## Versions

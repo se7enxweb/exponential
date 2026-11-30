@@ -53,7 +53,7 @@ Plan with the practical minimum and a release your vendor still supports with se
 | SQLite 3 | 3.0.1 | **3.33** | The driver rewrites `UPDATE ... JOIN` into `UPDATE ... FROM` (`eZSQLite3DB::rewriteJoinedUpdate()`) | library 3.34.1 in PHP 8.5 |
 | PostgreSQL | 8.0 | **13** | The installer creates `pgcrypto`, a trusted extension from 13 on; from 15 the site user must own the database | 13.23; 15 in CI |
 | MongoDB | 4.0 | **6.0** server, PHP **8.2**, extension `mongodb` **1.18** | Adapter requirements ([MongoDB support](../../features/6.0/mongodb-database-support.md)) | server 8.3.13, extension 2.3.3, PHP 8.5 |
-| MariaDB | 4.1.1 (the MySQL number) | a supported release with `utf8mb4` and InnoDB | | 10.5.29 |
+| MariaDB | 4.1.1 (the MySQL number) | a supported release with `utf8mb4` and InnoDB | | 10.5.29; 11.4 and 11.8 in CI |
 | Oracle | 19.0 | **19c** | The driver uses `STANDARD_HASH` and `OFFSET`/`FETCH`; 11g and older are not supported | 26ai Free (23.26), oci8 3.4.1 |
 | MySQL | 4.1.1 | a supported release with `utf8mb4` and InnoDB | | 8.0 in CI |
 
@@ -83,12 +83,12 @@ PECL oci8 3.4 serves PHP 8.4 and 8.5 and oci8 3.2 serves PHP 8.1 to 8.3
 | SQLite 3 | driver unit tests | PHPUnit on PHP 8.1 to 8.5, tests in `tests/tests/lib/ezdb/` |
 | PostgreSQL | database tests | job "Database tests (postgresql, PHP 8.3)" with a `postgres:15` service and `pgcrypto` |
 | MongoDB | adapter unit tests | the `mongodb` suite without a server; the `mongodb-live` group is excluded from CI |
-| MariaDB | no | covered indirectly by the MySQL job (same driver) |
-| Oracle | no | Oracle-specific kernel tests skip on other engines |
+| MariaDB | a whole site | job `odbc`: a site installed on MariaDB 11.4 over ODBC; the nightly container image test on MariaDB 11.8 |
+| Oracle | the DFS cluster backend | job "cluster-oracle" on Oracle Free 23 with `oci8`; Oracle-specific kernel tests skip on other engines |
 | MySQL | database tests | job "Database tests (mysql, PHP 8.3)" with a `mysql:8.0` service |
 
 Source: `.github/workflows/` as described in [Database support](../database-support.md#test-coverage-ci). If your
-production engine is not tested in CI (MariaDB, Oracle), run the upgrade on a staging copy first and keep the
+production engine has no database test suite in CI (MariaDB, Oracle), run the upgrade on a staging copy first and keep the
 restore tested ([Restoring a database](restoring-a-database.md)).
 
 ## Engines that are not supported

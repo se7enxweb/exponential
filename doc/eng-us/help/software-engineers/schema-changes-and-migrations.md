@@ -173,7 +173,8 @@ produce instead, for example with `ezsqldiff.php` or a test that loads the file 
 - Migrations are written in PHP, YAML, SQL or INI; a schema change that must run on every engine is best a `schema`
   step ([Migrations: SQL and settings](../../guides/migrations-sql-and-settings.md)).
 - The simulation runs on PostgreSQL and SQLite only; on MySQL/MariaDB, Oracle and MongoDB the plan is listed.
-- MariaDB and Oracle have no CI job in the kernel repository.
+- MariaDB and Oracle have no database test suite in the kernel repository's CI (MariaDB is covered by whole-site
+  installs, Oracle by its DFS cluster backend).
 
 ## Related pages
 

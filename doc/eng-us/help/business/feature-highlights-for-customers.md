@@ -289,8 +289,9 @@ be "almost any that runs PHP 8.0 or later (PHP 7.4 usable without support)", sor
 A site can move to another database with documented tools
 ([Moving a site to another database](../database-support.md#moving-a-site-to-another-database)).
 
-**Limits to state.** SQLite serves a site from one machine; several web servers need a database server. MariaDB and
-Oracle are not run in the project's CI ([Test coverage](../database-support.md#test-coverage-ci)).
+**Limits to state.** SQLite serves a site from one machine; several web servers need a database server. Oracle is
+tested in the project's CI only through its DFS cluster backend, MariaDB through whole-site installs rather than its own
+database test suite ([Test coverage](../database-support.md#test-coverage-ci)).
 
 ## Running the site day to day
 

@@ -175,8 +175,10 @@ change; each is run in its own PHPUnit process. The commands are in
    `tests/tests/extension/syndication/ezSyndicationTest.php` (checked against the suites of `phpunit.xml`).
 2. The live-installation suites (`expservices`, `ezoe`, `cjw_newsletter`, `explayouts_admin`, `mongodb-live`) are
    skipped in CI.
-3. Database jobs cover MySQL 8.0 and PostgreSQL 15 only; SQLite 3 (the default database), MariaDB, Oracle and
-   MongoDB servers have no CI job.
+3. The legacy database test suites run on MySQL 8.0 and PostgreSQL 13, 15, 18 and 19 only. SQLite 3 has driver tests,
+   MongoDB adapter and live migration tests, MariaDB whole-site installs (11.4 over ODBC, 11.8 in the nightly container
+   image) and Oracle its DFS cluster backend, but none of them runs those suites
+   ([Exponential Databases, Tested in CI](../DATABASES.md#tested-in-ci)).
 4. PHPUnit does not run on PHP 8.0.
 5. Coverage is collected on the DB-less legs but neither published nor enforced.
 6. Code style and performance are warnings only.

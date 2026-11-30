@@ -58,7 +58,8 @@ and [The SQL query cache](../../bc/6.0/sql-query-cache.md).
 | A MySQL-compatible server is a given | MariaDB, then MySQL | same driver (`mysqli`); MySQL is tested in CI |
 | The organization standardized on Oracle | Oracle 19c or later | through `ezoracle`, which `composer.json` requires |
 
-Weigh the CI column: MariaDB and Oracle have no CI job in the kernel repository, so a regression specific to them is
+Weigh the CI column: MariaDB and Oracle have no database test suite in the kernel repository's CI (MariaDB is covered
+by whole-site installs, Oracle by its DFS cluster backend), so a regression specific to them is
 found later ([Database and SQL standards, Known gaps](../../standards/databases-and-sql.md#known-gaps)).
 
 ## What the choice changes in code

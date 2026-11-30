@@ -26,7 +26,7 @@ vorliegende wiederholt sie nicht.
 | SQLite-3-Dialekt | SQLite 3.33 oder neuer | **Erfüllt** | `eZSQLite3DB` (`lib/ezdb/classes/ezsqlite3db.php`); CI: Unit-Tests des Treibers auf PHP 8.1 bis 8.5 |
 | PostgreSQL-Dialekt | PostgreSQL 13 oder neuer | **Erfüllt** | `eZPostgreSQLDB`; CI: Datenbanktests auf `postgres:13`, `15`, `18` und `19` |
 | MySQL-Dialekt | 8.0 getestet | **Erfüllt** | `eZMySQLiDB`; CI: Datenbanktests auf `mysql:8.0` |
-| MariaDB-Dialekt | 10.5 als funktionierend beobachtet | **Nicht geprüft** | derselbe Treiber wie MySQL; nicht in der CI |
+| MariaDB-Dialekt | 10.5 als funktionierend beobachtet; 11.4 und 11.8 in der CI | **Nicht geprüft** | derselbe Treiber wie MySQL; die CI installiert ganze Sites darauf (11.4 über ODBC, 11.8 im nächtlichen Container-Image), keine Datenbank-Testsuite |
 | Oracle-Dialekt | 19c oder neuer | **Nicht geprüft** | `eZOracleDB` in der Extension `ezoracle` (`~2.3.15`); die CI prüft nur ihr DFS-Backend, auf Oracle Free 23 |
 | MongoDB (kein SQL) | Server 6.0 oder neuer | **Teilweise erfüllt** | `expMongoDB` übersetzt SQL-förmige Aufrufe; dokumentierte Grenzen; nur Unit-Tests des Adapters |
 | Unicode-Speicherung (UTF-8) | je Engine | **Teilweise erfüllt** | `utf8mb4`, `UTF8`, `AL32UTF8`; die Verbindung zu MySQL und MariaDB verwendet das Drei-Byte-`utf8` |
@@ -208,9 +208,10 @@ MySQL 4.1.1, PostgreSQL 8.0, SQLite 3.0.1, MongoDB 4.0, Oracle 19.0).
 ### MariaDB
 
 - Der MySQL-Treiber und der MySQL-Schema-Handler; alles oben Gesagte gilt.
-- Nicht in der CI des Projekts. Der Job für MySQL 8.0 prüft denselben Treiber; MariaDB-spezifisches Verhalten wird nicht
-  getestet.
-- **Status: Nicht geprüft** (kein CI-Job; diese Seite hat es nicht ausgeführt).
+- Die CI installiert bei jedem Push eine ganze Site auf MariaDB 11.4 über ODBC und jede Nacht eine auf MariaDB 11.8 im
+  Test des Container-Images; die Datenbank-Testsuiten laufen nur auf MySQL 8.0, MariaDB-spezifisches Verhalten über eine
+  Installation hinaus wird also nicht getestet.
+- **Status: Nicht geprüft** (keine Datenbank-Testsuite; diese Seite hat es nicht ausgeführt).
 
 ### Oracle
 
@@ -219,8 +220,10 @@ MySQL 4.1.1, PostgreSQL 8.0, SQLite 3.0.1, MongoDB 4.0, Oracle 19.0).
   Oracle 19c oder neuer in `AL32UTF8`.
 - Verwendet die ISO-Syntax für Zeilenbegrenzungen `OFFSET ... ROWS FETCH NEXT ... ROWS ONLY`, `STANDARD_HASH` für MD5
   und `BITAND`.
-- Nicht in der CI des Kernel-Repositorys; reine Oracle-Tests des Kernels werden auf anderen Engines übersprungen.
-- **Status: Nicht geprüft** (kein CI-Job im Kernel-Repository; diese Seite hat es nicht ausgeführt).
+- Die CI prüft nur ihr DFS-Cluster-Backend (Oracle Free 23); reine Oracle-Tests des Kernels werden auf anderen Engines
+  übersprungen.
+- **Status: Nicht geprüft** (keine Datenbank-Testsuite in der CI des Kernel-Repositorys; diese Seite hat es nicht
+  ausgeführt).
 
 ### MongoDB
 
@@ -238,7 +241,8 @@ MySQL 4.1.1, PostgreSQL 8.0, SQLite 3.0.1, MongoDB 4.0, Oracle 19.0).
 
 ## Bekannte Lücken
 
-- MariaDB und Oracle haben keinen CI-Job im Kernel-Repository.
+- MariaDB und Oracle haben keine Datenbank-Testsuite in der CI des Kernel-Repositorys: MariaDB ist durch Installationen
+  ganzer Sites abgedeckt, Oracle durch sein DFS-Cluster-Backend.
 - Die Legacy-Datenbanksuite läuft nur auf MySQL und PostgreSQL, nur auf PHP 8.3; die anderen PHP-Versionen führen die
   Tests aus, die keinen Datenbankserver brauchen.
 - Schreibvorgänge in MongoDB sind nicht transaktional.

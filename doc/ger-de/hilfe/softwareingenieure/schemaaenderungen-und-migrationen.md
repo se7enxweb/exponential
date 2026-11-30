@@ -183,7 +183,8 @@ oder einem Test, der die Datei in eine Wegwerf-SQLite-Datenbank lädt
 - Migrationen werden in PHP, YAML, SQL oder INI geschrieben; eine Schemaänderung, die auf jeder Engine laufen muss, ist
   am besten ein Schritt `schema` ([Migrationen: SQL und Einstellungen](../../anleitungen/migrationen-sql-und-einstellungen.md)).
 - Die Simulation läuft nur auf PostgreSQL und SQLite; auf MySQL/MariaDB, Oracle und MongoDB wird der Plan gelistet.
-- MariaDB und Oracle haben im Kernel-Repository keinen CI-Job.
+- MariaDB und Oracle haben in der CI des Kernel-Repositorys keine Datenbank-Testsuite (MariaDB ist durch Installationen
+  ganzer Sites abgedeckt, Oracle durch sein DFS-Cluster-Backend).
 
 ## Verwandte Seiten
 
