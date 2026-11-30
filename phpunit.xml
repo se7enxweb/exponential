@@ -28,6 +28,12 @@
     failOnPhpunitWarning="false"
 >
 
+    <!-- After each test class, its static properties go back to their declared values (the fixtures of
+         setUpBeforeClass() would stay in memory for the rest of the run otherwise): tests/toolkit/exptestreleaseclassstatics.php -->
+    <extensions>
+        <bootstrap class="expTestReleaseClassStatics"/>
+    </extensions>
+
     <testsuites>
 
         <testsuite name="security">

@@ -309,6 +309,8 @@ $toolkitFiles = [
     'ezpdsn.php',
     'ezpdatabasetestcase.php',
     'ezptestrunner.php',
+    // the PHPUnit extension of phpunit.xml that releases a test class's static properties after the class
+    'exptestreleaseclassstatics.php',
 ];
 
 foreach ( $toolkitFiles as $file )
