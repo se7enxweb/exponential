@@ -13695,7 +13695,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 6076499d7dc68d5e1fb7dae4e8a7c41c  doc/eng-us/standards/testing-and-ci.md
 d540df62aa49e479062d2e4c943f13b8  doc/eng-us/standards/web-platform.md
-126d340a0e43517587413fa5594ff4cd  doc/eng-us/translation-waves.md
+c2cec78a64aa89018190077a86410be7  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 5326137e7fef823ead0a674a13e47dc1  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 0e81113b726d51b19af7e2cfe986c37e  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -13765,7 +13765,7 @@ c5116995edb98ed58f67c2614bdb25a3  doc/ger-de/.examples/descriptions/48-notificat
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-db68919b01012fe1a3c54d7e36d2f9ba  doc/ger-de/.paths.json
+04edefea8a5a361abe93bc045307bf20  doc/ger-de/.paths.json
 e29cbba05edde96733382d2bbaf0af9b  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 25d910b62226fc69ff96814718b5979d  doc/ger-de/DISTRIBUTIONS.md
@@ -23665,7 +23665,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 3e355cb14e5eefd2bf6bb2044c682f56  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 9e515575ffc50620e08b29cbb7a63894  doc/ger-de/standards/webplattform.md
-2d6db221eeadfa233417d2974554fb70  doc/ger-de/uebersetzungswellen.md
+eeeb00036b2fa5b7bf77780bc0e75d42  doc/ger-de/uebersetzungswellen.md
 d9e9ce839a81021a31411fb57ae96eba  doc/ger-de/wettbewerb/README.md
 fe69325110b28a3d4f93bea4c20e0564  doc/ger-de/wettbewerb/andere-sprachen.md
 6c44cb5435a6f2a5302356e0175921cb  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -31798,3 +31798,5 @@ a99e4ab7904798f69b12f0fdcfbd4241  doc/eng-us/GETTING_STARTED.md
 a813e3820a4af07747b0935b50b9845c  doc/eng-us/INTRODUCING.md
 d0540d96ba6f0c40ce0622cc08bff6d3  doc/eng-us/images/readme/admin-content-tree.webp
 884e90d3cc66db03ffb528ec7031a347  doc/eng-us/images/readme/admin-folder-edit.webp
+d90c032019e042379fe671115663e85a  doc/ger-de/GETTING_STARTED.md
+44a20a77a42107cab9bda8a211a25c44  doc/ger-de/INTRODUCING.md
