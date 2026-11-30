@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-58d66d309beb436b2214e728eedc69b0  doc/changelogs/6.0/6.0.15.md
+58c7e8e7b7eec2efade87ae7a959067e  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -24066,7 +24066,7 @@ eb4821be993923e989e8e373f47ed141  extension/ezjscore/autoloads/eztemplateautoloa
 de0f7b4808cdb175c7e8d387a1ef9869  extension/ezjscore/classes/ajaxuploader/ezprelationajaxuploader.php
 60250f0b9bafe2588d91d0ac69ddbcfd  extension/ezjscore/classes/ajaxuploader/ezprelationlistajaxuploader.php
 4690e329445e337692050f03f28cafb7  extension/ezjscore/classes/ezjscajaxcontent.php
-b20193f7a39d5703b85662f68eb6a7f2  extension/ezjscore/classes/ezjsccachemanager.php
+086708e7b7c35ad13cbd799aba3cfbbf  extension/ezjscore/classes/ezjsccachemanager.php
 8fa24023960ca540de1c6f051f8f6973  extension/ezjscore/classes/ezjsccssoptimizer.php
 850d8833e4e0e843a9a1b50d9a18755d  extension/ezjscore/classes/ezjscjavascriptoptimizer.php
 f186fca609d20d5bb1ab81c3302b074d  extension/ezjscore/classes/ezjscpacker.php
@@ -24100,7 +24100,7 @@ f8ef528613a2c84fbffb7ae5bf65437d  extension/ezjscore/modules/ezjscore/module.php
 eed35dfec723848e2735ca9320288107  extension/ezjscore/modules/ezjscore/run.php
 cd79b07cce2bbd4e295736ff7c4d9bea  extension/ezjscore/settings/design.ini.append.php
 8db36481e5d6f0b49507c6531cc3639c  extension/ezjscore/settings/ezfind.ini.append.php
-ca7877041d9186a495ab1e870952e1c8  extension/ezjscore/settings/ezjscore.ini
+5b17f1693691a10a3d9df88f77febb4f  extension/ezjscore/settings/ezjscore.ini
 a13eb1cb59361c9f259aa92f7a3b995b  extension/ezjscore/settings/module.ini.append.php
 6e26cbc62f8879008cd08f31618c3043  extension/ezjscore/settings/rad.ini.append.php
 19d8d99d2c6b702dc9cfdcc2a6fd244e  extension/ezjscore/settings/site.ini.append.php
@@ -29513,6 +29513,7 @@ bf92d179ff71d9ad9c34a8b6553633eb  tests/tests/extension/expservices/users/expSes
 6978004c661367c59e194da6ca15858c  tests/tests/extension/ezflow/ezflowEditScriptTest.php
 63f1210778fca68d6548215d9865edef  tests/tests/extension/ezflow/js/ezflow_edit.js
 f770f6887ead2724f148e7b2864e6975  tests/tests/extension/ezjscore/ezjscAjaxContentJsonTest.php
+f4d93aa7d38b4f0dd87d499d11a6c885  tests/tests/extension/ezjscore/ezjscCacheManagerGracePeriodTest.php
 bc83b32aa1ddb2f8e8b13cf1b1a33d10  tests/tests/extension/ezjscore/ezjscPackerGeneratedContentTest.php
 f82317eba244d05af19e21639cb63575  tests/tests/extension/ezjscore/ezjscPackerNoVersionQueryTest.php
 450dc6116177f342fbf056623d852e61  tests/tests/extension/ezjscore/ezjscServerFunctionsAjaxUploaderAltTextTest.php
