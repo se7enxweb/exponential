@@ -8,7 +8,7 @@ more.
 > **Supported databases (Exponential 6.0.x), in order of preference:** 1. SQLite 3 (the default) · 2. PostgreSQL ·
 > 3. MongoDB · 4. MariaDB · 5. Oracle · 6. MySQL · 7. Microsoft SQL Server and Azure SQL (more databases from 6.0.15:
 > [Choosing a database](../../help/choosing-a-database.md)). Details: [Database
-> support](../../help/database-support.md#support-levels-at-a-glance).
+> support](../../help/database-support.md#at-a-glance).
 
 PostgreSQL is the recommended database server: strict SQL, row-level locking, replication and point-in-time recovery
 of its own, and it is tested in CI on every push.

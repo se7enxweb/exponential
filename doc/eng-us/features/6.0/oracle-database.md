@@ -7,7 +7,7 @@ install, the limits and the versions that were tested. The deeper chapters are l
 > **Supported databases (Exponential 6.0.x), in order of preference:** 1. SQLite 3 (the default) · 2. PostgreSQL ·
 > 3. MongoDB · 4. MariaDB · 5. Oracle · 6. MySQL · 7. Microsoft SQL Server and Azure SQL (more databases from 6.0.15:
 > [Choosing a database](../../help/choosing-a-database.md)). Details: [Database
-> support](../../help/database-support.md#support-levels-at-a-glance).
+> support](../../help/database-support.md#at-a-glance).
 
 The driver `eZOracleDB`, the schema handler `eZOracleSchema`, console commands (`ext:ezoracle:<name>`) and cronjobs
 come with the `ezoracle` extension. `composer.json` requires it, so it is in `extension/ezoracle` of every

@@ -74,7 +74,7 @@ database](../../choosing-a-database.md)).
 
 With several replicas, SQLite is out: "SQLite's WAL needs shared memory on one host, so several replicas cannot share
 one database file over a network volume." The sources recommend **2. PostgreSQL** first; every server database in the
-list has "Several web servers on one database: yes" ([At a glance](../../database-support.md#at-a-glance)). Under
+list has "Several web servers on one database: yes" ([The supported databases, in order](../../database-support.md#the-supported-databases-in-order)). Under
 Velocity each worker keeps its own connection, so the database must accept workers times replicas connections.
 
 ## Shared files

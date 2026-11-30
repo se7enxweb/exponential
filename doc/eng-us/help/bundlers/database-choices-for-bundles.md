@@ -40,7 +40,7 @@ wizard, and a path in the command-line installers" ([The supported databases, in
 | 5. Oracle | `ezoracle` | `oci8` and the `ezoracle` extension (required by `composer.json`) | yes (19c or later) |
 | 6. MySQL | `ezmysqli` | `mysqli` | yes |
 
-From [At a glance](../database-support.md#at-a-glance) and
+From [The supported databases, in order](../database-support.md#the-supported-databases-in-order) and
 [Versions, checked against the code](../database-support.md#versions-checked-against-the-code). Use server versions
 "your vendor still supports with security fixes".
 

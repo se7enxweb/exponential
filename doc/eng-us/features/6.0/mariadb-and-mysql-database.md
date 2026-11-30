@@ -7,7 +7,7 @@ install, the limits and the versions that were tested. The deeper chapters are l
 > **Supported databases (Exponential 6.0.x), in order of preference:** 1. SQLite 3 (the default) · 2. PostgreSQL ·
 > 3. MongoDB · 4. MariaDB · 5. Oracle · 6. MySQL · 7. Microsoft SQL Server and Azure SQL (more databases from 6.0.15:
 > [Choosing a database](../../help/choosing-a-database.md)). Details: [Database
-> support](../../help/database-support.md#support-levels-at-a-glance).
+> support](../../help/database-support.md#at-a-glance).
 
 MariaDB is the MySQL-compatible server the project prefers; MySQL is last in the order, not because it works less
 well, but because the project recommends the others first for new sites. In the setup wizard both are one entry,

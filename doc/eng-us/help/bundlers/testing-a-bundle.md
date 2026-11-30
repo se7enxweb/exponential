@@ -35,7 +35,7 @@ Upgrade:    from bundle <previous version>
 ```
 
 The project's own CI tests PostgreSQL 15 and MySQL 8.0 and runs driver unit tests for the others
-([Database support](../database-support.md#at-a-glance)); a combination your bundle claims beyond that is yours to
+([Database support](../database-support.md#the-supported-databases-in-order)); a combination your bundle claims beyond that is yours to
 prove.
 
 ## Build checks

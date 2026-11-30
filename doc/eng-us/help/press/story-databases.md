@@ -40,7 +40,7 @@ command](../../features/6.0/install-in-one-command.md#choose-a-database)).
 | 1 | SQLite 3 | The default; one file, no server | [Database support](../database-support.md#1-sqlite-3-the-default) |
 | 2 | PostgreSQL | The recommended database server | [Talking points: hosting](../advocates/talking-points-hosting-databases-and-freedom.md#the-databases-in-one-line-each) |
 | 3 | MongoDB | Supported since 6.0.14, with documented limits | [MongoDB as the database](../../features/6.0/mongodb-database-support.md) |
-| 4 | MariaDB | Supported; shares one driver with MySQL | [Database support, At a glance](../database-support.md#at-a-glance) |
+| 4 | MariaDB | Supported; shares one driver with MySQL | [Database support, the supported databases in order](../database-support.md#the-supported-databases-in-order) |
 | 5 | Oracle | Supported through the `ezoracle` extension | same |
 | 6 | MySQL | Supported; shares one driver with MariaDB | same |
 
@@ -61,7 +61,7 @@ dates are dates of the changes, not a release date.
 | Fact | Source |
 |---|---|
 | The official order is SQLite 3, PostgreSQL, MongoDB, MariaDB, Oracle, MySQL, Microsoft SQL Server and Azure SQL. | [README](https://github.com/se7enxweb/exponential/blob/main/README.md#requirements) |
-| The project's CI runs database tests on PostgreSQL 15 and MySQL 8.0; SQLite and MongoDB have driver or adapter unit tests; MariaDB and Oracle are not in CI. | [Database support, At a glance](../database-support.md#at-a-glance) |
+| The project's CI runs database tests on PostgreSQL 15 and MySQL 8.0; SQLite and MongoDB have driver or adapter unit tests; MariaDB and Oracle are not in CI. | [Database support, the supported databases in order](../database-support.md#the-supported-databases-in-order) |
 | SQLite cannot be shared by several web servers; the five servers can. | same |
 | Documented tools move a site from one database to another. | [Moving a site](../database-support.md#moving-a-site-to-another-database) |
 | Microsoft SQL Server and Azure SQL are the seventh database from 6.0.15. | [Database support](../database-support.md#7-microsoft-sql-server-and-azure-sql) |

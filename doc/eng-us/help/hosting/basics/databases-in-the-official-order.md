@@ -54,7 +54,7 @@ Use this order wherever your own material lists databases: plan descriptions, or
 | Tested in the project's CI | driver unit tests | yes (PostgreSQL 15) | adapter unit tests | no (covered by the MySQL job, same driver) | no | yes (MySQL 8.0) |
 | Backup tool | `sqlite3 .backup` | `pg_dump` | `mongodump` | `mariadb-dump` | `ext:ezoracle:datapump`, `expdp` | `mysqldump` |
 
-Sources: [At a glance](../../database-support.md#at-a-glance),
+Sources: [The supported databases, in order](../../database-support.md#the-supported-databases-in-order),
 [versions](../../database-support.md#versions-checked-against-the-code) and
 [test coverage](../../database-support.md#test-coverage-ci).
 

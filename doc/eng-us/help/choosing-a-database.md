@@ -23,7 +23,7 @@ settings and limits of each database are on its own page, linked in the tables.
 is [chapter 9 of the installation guide](../install/09-databases.md). The support level of every database in one table
 (data tables, full site, DFS, multi-server cluster, setup wizard, `exp:install` and kickstarter, xne upgrade tested),
 the same table network.se7enx.com and se7enx.com show, is
-[Support levels at a glance](database-support.md#support-levels-at-a-glance).
+[Support levels at a glance](database-support.md#at-a-glance).
 
 ## Contents
 

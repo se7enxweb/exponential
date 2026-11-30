@@ -45,7 +45,7 @@ when one machine is not enough or when the offer promises that a node can fail w
 A multi-node site needs a database server. From the supported databases, in the official order (1. SQLite 3, the
 default · 2. PostgreSQL · 3. MongoDB · 4. MariaDB · 5. Oracle · 6. MySQL · 7. Microsoft SQL Server and Azure SQL; more
 databases from 6.0.15 in [Choosing a database](../../choosing-a-database.md)), every engine except SQLite supports
-several web servers on one database ([Database support, at a glance](../../database-support.md#at-a-glance)). SQLite's
+several web servers on one database ([Database support, the supported databases in order](../../database-support.md#the-supported-databases-in-order)). SQLite's
 WAL mode uses shared memory, so all processes must be on one machine; "several web servers sharing one database file
 over NFS are not" supported ([chapter 9](../../../install/09-databases.md#wal-readers-and-the-writer-side-by-side)).
 

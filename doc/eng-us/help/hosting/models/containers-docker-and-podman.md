@@ -265,7 +265,7 @@ What the chapter explains about it:
   main process alive and ends it when the server stops, "so the container runtime can restart it".
 - "If the entry point runs as `root`, add `--allow-root-user` to the two `exp:velocity` commands."
 - The example uses `--db=mysql`; the other values are `sqlite` (the default), `pgsql`, `mongodb`, `mariadb` and
-  `oracle` ([Database support, At a glance](../../database-support.md#at-a-glance)).
+  `oracle` ([Database support, the supported databases in order](../../database-support.md#the-supported-databases-in-order)).
 
 > **Warning**
 > `exp:install` uses the database action `remove` by default. That "is what a fresh container wants, and exactly what

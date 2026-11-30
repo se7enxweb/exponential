@@ -63,7 +63,7 @@ Microsoft SQL Server and Azure SQL run on the kernel's own driver from 6.0.15, w
 Always On read replicas ([Database support](../../database-support.md#7-microsoft-sql-server-and-azure-sql)).
 
 Several web servers on one database: every engine except SQLite supports it
-([Database support, at a glance](../../database-support.md#at-a-glance)).
+([Database support, the supported databases in order](../../database-support.md#the-supported-databases-in-order)).
 
 ## How well each one is tested
 

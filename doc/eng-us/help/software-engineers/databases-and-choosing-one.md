@@ -45,7 +45,7 @@ The seventh, **Microsoft SQL Server and Azure SQL** (from 6.0.15), runs on `expS
 `sqlsrv`, `pdo_sqlsrv` or `pdo_odbc`), with several web servers and transactions, tested in CI on SQL Server 2017 to
 2025. The databases 6.0.15 adds beyond the seven are compared on [Choosing a database](../choosing-a-database.md).
 
-Source: [Database support, At a glance](../database-support.md#at-a-glance), [Database and SQL standards](../../standards/databases-and-sql.md)
+Source: [Database support, the supported databases in order](../database-support.md#the-supported-databases-in-order), [Database and SQL standards](../../standards/databases-and-sql.md)
 and [The SQL query cache](../../bc/6.0/sql-query-cache.md).
 
 ## A decision table
