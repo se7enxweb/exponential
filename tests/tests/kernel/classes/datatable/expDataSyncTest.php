@@ -397,11 +397,12 @@ class expDataSyncTest extends PHPUnit\Framework\TestCase
         };
         $operations = $read( 'kernel/content/ezcontentoperationcollection.php' );
         $this->assertMatchesRegularExpression( "/notify\( 'content\/publish', array\( \(int\)\\\$objectID, \(int\)\\\$versionNum \) \);\s*if \( class_exists\( 'expDataSyncListener' \) \)\s*expDataSyncListener::published\(/", $operations );
-        $this->assertMatchesRegularExpression( "/notify\( 'content\/remove', .*\);\s*if \( class_exists\( 'expDataSyncListener' \) \)\s*expDataSyncListener::removed\(/", $operations );
+        $this->assertMatchesRegularExpression( "/notify\( 'content\/remove', .*\);\s*if \( (\\\$removed && )?class_exists\( 'expDataSyncListener' \) \)\s*expDataSyncListener::removed\(/", $operations );
         $node = $read( 'kernel/classes/ezcontentobjecttreenode.php' );
         $this->assertMatchesRegularExpression( "/notify\( 'content\/move', .*\);\s*if \( class_exists\( 'expDataSyncListener' \) \)\s*expDataSyncListener::moved\(/", $node );
         $object = $read( 'kernel/classes/ezcontentobject.php' );
         $this->assertMatchesRegularExpression( "/function purge\(\)\s*\{\s*\\\$delID = \\\$this->ID;\s*(\/\/[^\n]*\n\s*)*if \( class_exists\( 'expDataSyncListener' \) \)\s*expDataSyncListener::gone\( \(int\)\\\$delID \);/", $object );
-        $this->assertMatchesRegularExpression( "/function removeThis\( \\\$nodeID = null \)\s*\{\s*\\\$delID = \\\$this->ID;\s*(\/\/[^\n]*\n\s*)*if \( class_exists\( 'expDataSyncListener' \) \)\s*expDataSyncListener::removed\( array\( \(int\)\\\$delID \) \);/", $object );
+        // removeThis() tells the listener once its checks have passed, before the locations go
+        $this->assertMatchesRegularExpression( "/function removeThis\( \\\$nodeID = null \)\s*\{\s*\\\$delID = \(int\)\\\$this->ID;.*?if \( class_exists\( 'expDataSyncListener' \) \)\s*expDataSyncListener::removed\( array\( \\\$delID \) \);\s*(\/\/[^\n]*\n\s*)*.*?->removeThis\(\);/s", $object );
     }
 }

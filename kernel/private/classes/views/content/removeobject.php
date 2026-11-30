@@ -44,6 +44,31 @@ class Removeobject extends \Exponential\Runnable\ModuleView
             return $default;
         }
     }
+
+    /**
+     * Whether every object of the delete list keeps at least one location after the removal.
+     *
+     * @param array $deleteResult items of the delete_list of eZContentObjectTreeNode::subtreeRemovalInformation()
+     * @return bool
+     */
+    public static function keepsEveryObjectPlaced( array $deleteResult )
+    {
+        $selected = array();
+        $placed = array();
+        foreach ( $deleteResult as $item )
+        {
+            $objectID = (int)$item['object']->attribute( 'id' );
+            $selected[$objectID] = ( isset( $selected[$objectID] ) ? $selected[$objectID] : 0 ) + 1;
+            $placed[$objectID] = (int)$item['object_node_count'];
+        }
+        foreach ( $selected as $objectID => $count )
+        {
+            if ( $count >= $placed[$objectID] )
+                return false;
+        }
+        return true;
+    }
+
     public function run( array $scope )
     {
         // the including function's variables ($Params, $Module, $cli, ...)
@@ -231,15 +256,7 @@ class Removeobject extends \Exponential\Runnable\ModuleView
         $relationListed = \Exponential\Service\ReverseRelationCheck::templateData( $relationMode, $relationCheck ) !== null;
         if ( $totalChildCount == 0 && $removalPermitted && !$runAsJob && !$relationBlocks && !$relationListed )
         {
-            $canRemove = true;
-            foreach ( $deleteResult as $item )
-            {
-                if ( $item['object_node_count'] <= 1 )
-                {
-                    $canRemove = false;
-                    break;
-                }
-            }
+            $canRemove = self::keepsEveryObjectPlaced( $deleteResult );
             if ( $canRemove )
             {
                 if ( \eZOperationHandler::operationIsAvailable( 'content_removelocation' ) )
