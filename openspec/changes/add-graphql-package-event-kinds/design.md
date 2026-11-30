@@ -98,7 +98,9 @@ never fails because of an event.
 string). Limits: 20 fields per declaration (more → kind refused), name pattern `/^[a-z][A-Za-z0-9]*$/`, strings at
 most 1000 characters (longer → truncated, warning), lists at most 100 entries (more → cut, warning), encoded `data`
 at most 8192 bytes (more → event written without `data`, error). Undeclared or mistyped fields are dropped with a
-warning naming field and kind, never the value. `publicFields()` adds `data` (empty map when none).
+warning naming field and kind, never the value. `publicFields()` adds `data` for an event of a package kind (an
+empty JSON object when it has none) and leaves it out for the core kinds, so their webhook payloads stay byte for
+byte as before; the GraphQL field `ContentEvent.data` resolves to an empty list for them.
 
 The declaration is the place to keep person data out: the interface's docblock and the documentation say that
 fields carry ids and states, not addresses or names; the kernel cannot tell, so it enforces only the declaration.
@@ -115,6 +117,10 @@ the kind is refused (D1). Subscriptions (`deliverEvent()`):
   a limitation cannot be judged without an object (the same rule as `snapshotReadable()` for an unknown limitation);
   confirmed by the owner, no package-supplied check;
 - both → both.
+
+The rule is one plain function, `expGraphQLSubscriptions::packageEventReadable( $definition, $event, $hasAccessTo,
+$contentReadable )`, so it is tested without a database; `deliverEvent()` passes the subscriber's
+`hasAccessTo()` and `contentById()`.
 
 Webhooks are configured by an administrator and are not checked per user, as today; the end point's filters (D6)
 decide. The webhook payload `query` runs as before; for an event without object its variables are null.
@@ -134,7 +140,9 @@ no class and no location, so a filtered end point does not get it (as `matches()
 
 ### D7 Subscriptions: enum per siteaccess, unknown kinds skipped
 `kindType()` builds `ContentEventKind` from `ALL` plus the registered kinds (enum name D2, value the dotted kind,
-description from the declaration). `contentEvents` without `events` follows `ALL` only (D6, same reason); the other
+description from the declaration), from the extensions the schema is built with (`expGraphQLTypes::eventKinds()`,
+the same list as its fields, so a schema built for tests or another siteaccess has its own kinds). `contentEvents`
+without `events` follows `ALL` only (D6, same reason); the other
 root fields keep their fixed kinds. `ContentEvent` gets `data: [ContentEventDatum!]!` with `ContentEventDatum { name:
 String!, value: String, values: [String!] }` — scalars as strings in `value`, lists in `values` (no JSON scalar
 exists in the kernel; adding one only for this would be a second, untyped way into the schema). Both type names go
@@ -148,9 +156,12 @@ another siteaccess's kind): returning nothing, as for an unreadable event, inste
 The extension names alone are not enough: a new package version can add a kind under the same name.
 
 ### D9 Setup page and status
-The webhook form (`playground.php`, template of Setup > GraphQL) offers core kinds and the registered kinds with
-their descriptions and a free text field for namespaces; saving keeps every name `problem()` accepts (instead of
-intersecting with `ALL`). `exp:graphql:status` gets a block "Event kinds": kind, extension, object/policy, fields;
+The webhook form (`playground.php`, template of Setup > GraphQL) offers core kinds, the registered kinds with
+their descriptions, and one namespace per registered package (`newsletter.*`) as further check boxes; saving keeps
+every name `expGraphQLWebhooks::isEventName()` accepts (instead of intersecting with `ALL`). Check boxes instead of a
+free text field: a field needs a new label and help text, which every administration translation would have to
+follow, while kind and namespace names are data and need no translation. The table of webhooks marks a named kind
+that is not registered here with its warning as the tag's title, as it shows a problem today. `exp:graphql:status` gets a block "Event kinds": kind, extension, object/policy, fields;
 then refused declarations with the reason. `exp:graphql:webhooks` shows an end point's `warnings[]`.
 
 ### D10 Where the change lives
@@ -158,7 +169,7 @@ Kernel only: `kernel/classes/graphql/` (events, listener, webhooks, subscription
 files), `kernel/private/classes/views/graphql/playground.php` and its template, `kernel/private/classes/commands/
 expgraphqlstatus.php` and the webhooks command, `autoload/ezp_kernel.php` (two lines by hand, as for WebDAV),
 `settings/graphql.ini` (comments of `[GraphQLWebhooks]` and `[GraphQLEvents]`: package kinds, namespaces; no new
-key), `doc/eng-us/features/6.0/graphql.md` (sections "Real time" and "Schema extensions"), the example pages under
+key), `doc/eng-us/features/6.0/graphql.md` (sections "Real time" and "Schema extensions") and its German page, the example pages under
 `doc/examples/ini-settings/graphql/`. No database table, no new policy: setup keeps `graphql/administrate`, and the
 policies a kind names belong to its package.
 

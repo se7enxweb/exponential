@@ -3,7 +3,7 @@
 All code in the kernel (`kernel/classes/graphql/`, `kernel/private/classes/`), meant for upstream: comments
 self-contained, no decision ids. Tests in `tests/tests/kernel/classes/graphql/` (suite `kernel-classes`, no
 database), next to `expGraphQLRealTimeTest` and `expGraphQLMutationExtensionTest`; a fixture extension class under
-`tests/tests/kernel/classes/graphql/fixtures/`. Each group updates `doc/eng-us/features/6.0/graphql.md` for what it
+`tests/tests/kernel/classes/graphql/fixtures/`. Each group updates `doc/eng-us/features/6.0/graphql.md` (and its German page) for what it
 adds; group 6 adds the CHANGELOG entry.
 
 ## 1. Kinds: naming, interface, registry (D1, D2, D4, D5)
@@ -21,6 +21,7 @@ adds; group 6 adds the CHANGELOG entry.
 ## 2. Journal and listener (D3, D4)
 
 - [ ] 2.1 `expGraphQLEvents::record()` keeps a `data` map of scalars and scalar lists; `publicFields()` returns `data`
+      for package kinds only (core payloads unchanged)
 - [ ] 2.2 `expGraphQLEventListener::packageEvent()`; `note()` lets object-less package kinds through; field filtering
       and limits (truncate, cut, drop over 8 KB) with warnings naming field and kind, never the value; migration rule
       of D3
@@ -55,8 +56,8 @@ adds; group 6 adds the CHANGELOG entry.
 
 ## 5. Setup and console (D9)
 
-- [ ] 5.1 Webhook form of Setup > GraphQL: core and registered kinds with descriptions, a field for namespaces;
-      saving keeps every name `problem()` accepts
+- [ ] 5.1 Webhook form of Setup > GraphQL: core and registered kinds with descriptions, a check box per registered
+      namespace (no new strings to translate); saving keeps every name `isEventName()` accepts
 - [ ] 5.2 `exp:graphql:status`: block "Event kinds" and refused declarations; `exp:graphql:webhooks`: warnings
 - [ ] 5.3 Tests: `expGraphQLSetupTest` (form keeps a package kind), `expGraphQLCommandContractTest` (status lists kinds)
 - [ ] 5.4 Docs: "Console commands", "The playground and the session end point"

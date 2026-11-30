@@ -99,7 +99,8 @@ available; An invalid kind; Two extensions declare the same kind; A kind with ne
 **Scenarios:** An event with a content object
 
 - [ ] **Step 1:** Extend `testARecordHasTheTypesOfItsFields`: `data` with int, string, bool, int list, string list is
-  kept with its types; a nested array inside `data` is dropped; `publicFields()` has `data` (empty map when none)
+  kept with its types; a nested array inside `data` is dropped; `publicFields()` has `data` for a package kind (an empty
+  object when none) and no `data` key for a core kind
 - [ ] **Step 2:** Run; expect failure
 - [ ] **Step 3:** Implement in `record()` and `publicFields()`
 - [ ] **Step 4:** Run the file; expect green (old assertions unchanged)
