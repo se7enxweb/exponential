@@ -269,6 +269,9 @@ chose later in the object's **Translations** window (radio button in the **Main*
 main translation cannot be removed from an object; another translation has to become the main one first. On the
 content languages page, the figure *in it as main language* counts objects with this language as their main one.
 
+The main language can only be a translation the object has, and only one the editor may edit: a request for a
+language the object lacks, or one outside the editor's language limitation, is refused and changes nothing.
+
 **Always available** is a flag per object, bit 0 of its language mask. An always-available object is shown in its
 main language on a siteaccess that lists none of its languages, where it would otherwise be hidden. Folders, users,
 user groups and media are usually always available, so that a German site still finds the user who wrote an
@@ -283,6 +286,13 @@ On a language's own page, objects that are always available are marked in the ob
 Editors need the policies `content/edit` (or `content/translate`) and `content/create` for the language; all three
 can be limited by **Language** in the role editor, so a translator may be allowed German and nothing else.
 
+The language of an edit must be a content language of the installation. A language code that is valid as a locale
+but is not a content language (see section 3) is refused with the kernel error "language not found" (error code 5), both in the address of the edit
+page and in the **New translation** and **Translate based on** choices, and no draft is created. A **Language**
+limitation of `content/edit` covers exactly the languages it lists: a code that matches no content language matches
+no limitation, so a translator limited to German is refused for it, while a role without a **Language** limitation
+is not affected by the permission check (the content-language refusal still applies to every role).
+
 To translate an object:
 
 1. Open the object and press **Edit**. When it can be edited in more than one language, the page *Edit
@@ -292,6 +302,11 @@ To translate an object:
 3. Press **OK**, translate the fields and **Publish**.
 
 The object now has one more language; the content languages page counts it at once.
+
+An upload that targets an existing object (a file or image replaced through the upload view, local or HTTP) decides its
+language once: the language given with the upload, else the default language when the object has that translation,
+else the object's initial language. A given language that is no content language is refused. The upload then requires edit access in exactly that language, and the new file
+is written into the new version, never into the published one.
 
 Each object's **Translations** window (in the full view of the administration) lists its languages with the main one
 marked, and has **Remove selected** for translations, **Set main** for the main language and the always-available
@@ -343,6 +358,12 @@ The other way out, when the content was right and only the settings were missing
 So removing a language never deletes content: it is refused until nothing uses the language. The content that
 matters is removed one translation at a time, in each object's own window, after a confirmation page; the main
 translation cannot be removed at all.
+
+Who may remove a translation: a user whose edit policy covers that language, and only a translation the object has.
+The main language of the object is never removable; make another translation the main one first. A user who may edit
+only one language cannot remove the translation in another language: the request is refused before the
+confirmation page, not after it. The same holds for the REST interface (`expTranslationServices::remove`,
+`expObjectServices::setInitialLanguage`), which answers 403 in that case.
 
 ### What blocks removing a language
 

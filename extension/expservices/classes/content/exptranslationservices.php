@@ -200,6 +200,9 @@ class expTranslationServices extends expContentServiceBase
         $copy = self::post( 'copy_from_language', 'string', '' );
         if ( $copy !== '' )
         {
+            // edit access in the language the draft is made in, as updateObject() asks it
+            if ( !$o->editAccess( null, $lang ) )
+                throw new expServiceException( "Editing the translation $lang is not allowed", 403 );
             $v = $o->createNewVersionIn( $lang, self::languageCode( $copy, $o ) );
             if ( !$v )
                 throw new expServiceException( 'The translation draft could not be created', 422 );
@@ -222,6 +225,8 @@ class expTranslationServices extends expContentServiceBase
             throw new expServiceException( 'The languages are the same', 422 );
         if ( !in_array( $from, (array)$o->availableLanguages(), true ) )
             throw new expServiceException( "The object has no translation in $from", 404 );
+        if ( !$o->editAccess( null, $to ) )
+            throw new expServiceException( "Editing the translation $to is not allowed", 403 );
         $v = $o->createNewVersionIn( $to, $from );
         if ( !$v || !self::publishVersion( $o, $v->attribute( 'version' ) ) )
             throw new expServiceException( 'The copy was not published', 422 );
@@ -243,6 +248,9 @@ class expTranslationServices extends expContentServiceBase
             throw new expServiceException( 'The initial language cannot be removed; change it first', 409 );
         $id = (int)$o->attribute( 'id' );
         $langId = (int)eZContentLanguage::idByLocale( $lang );
+        // the same check as the translation view: the user's edit policy must cover this language
+        if ( !$o->canRemoveTranslation( $langId ) )
+            throw new expServiceException( "Removing the translation $lang is not allowed", 403 );
         self::operation( 'removetranslation', array( 'object_id' => $id, 'language_id_list' => array( $langId ), 'node_id' => (int)$o->attribute( 'main_node_id' ) ),
                          function () use ( $id, $langId ) { return eZContentOperationCollection::removeTranslation( $id, array( $langId ) ); } );
         eZContentObject::clearCache();

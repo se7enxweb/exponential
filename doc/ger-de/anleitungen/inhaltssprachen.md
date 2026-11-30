@@ -290,6 +290,10 @@ ein Redakteur später im Fenster **Übersetzungen** des Objekts gewählt hat (Op
 Übersetzung zur Hauptübersetzung werden. Auf der Seite der Inhaltssprachen zählt die Angabe *darin als Hauptsprache*
 die Objekte, deren Hauptsprache diese Sprache ist.
 
+Hauptsprache kann nur eine Übersetzung werden, die das Objekt hat, und nur eine, die der Redakteur bearbeiten darf:
+Eine Anfrage für eine Sprache, die dem Objekt fehlt oder außerhalb der Spracheinschränkung des Redakteurs liegt, wird
+abgelehnt und ändert nichts.
+
 **Immer verfügbar** ist ein Kennzeichen je Objekt, Bit 0 seiner Sprachmaske. Ein immer verfügbares Objekt wird auf
 einem Siteaccess, der keine seiner Sprachen führt, in seiner Hauptsprache gezeigt, wo es sonst verborgen wäre.
 Ordner, Benutzer, Benutzergruppen und Medien sind üblicherweise immer verfügbar, damit eine deutsche Site trotzdem den
@@ -305,6 +309,15 @@ Redakteure brauchen die Richtlinien `content/edit` (oder `content/translate`) un
 alle drei lassen sich im Rolleneditor mit **Sprache** einschränken, sodass ein Übersetzer zum Beispiel Deutsch und
 sonst nichts bearbeiten darf.
 
+Die Sprache einer Bearbeitung muss eine Inhaltssprache der Installation sein. Ein Sprachcode, der als Locale gültig,
+aber keine Inhaltssprache ist (siehe Abschnitt 3), wird mit dem Kernel-Fehler „Sprache nicht gefunden“ (Fehlercode 5)
+abgelehnt, sowohl in der Adresse der Bearbeitungsseite als auch in den Auswahlen **Neue Übersetzung** und
+**Übersetzung basiert auf**, und es wird kein Entwurf angelegt. Eine **Sprache**-Einschränkung von `content/edit`
+deckt genau die Sprachen ab, die sie nennt: Ein Code, der zu keiner Inhaltssprache passt, passt zu keiner
+Einschränkung, sodass ein auf Deutsch beschränkter Übersetzer dafür abgelehnt wird; eine Rolle ohne
+**Sprache**-Einschränkung betrifft die Rechteprüfung nicht (die Ablehnung unbekannter Inhaltssprachen gilt dennoch für
+jede Rolle).
+
 So übersetzen Sie ein Objekt:
 
 1. Öffnen Sie das Objekt und klicken Sie auf **Bearbeiten**. Lässt es sich in mehr als einer Sprache bearbeiten,
@@ -315,6 +328,12 @@ So übersetzen Sie ein Objekt:
 3. Klicken Sie auf **OK**, übersetzen Sie die Felder und klicken Sie auf **Veröffentlichen**.
 
 Das Objekt hat nun eine Sprache mehr; die Seite der Inhaltssprachen zählt sie sofort.
+
+Ein Upload in ein vorhandenes Objekt (eine Datei oder ein Bild, ersetzt über die Upload-Ansicht, lokal oder per HTTP)
+legt seine Sprache einmal fest: die mit dem Upload angegebene Sprache, sonst die Standardsprache, wenn das Objekt diese
+Übersetzung hat, sonst die Ausgangssprache des Objekts. Eine angegebene Sprache, die keine Inhaltssprache ist, wird
+abgelehnt. Der Upload verlangt dann Bearbeitungsrechte in genau dieser Sprache, und die neue Datei wird in die neue
+Version geschrieben, nie in die veröffentlichte.
 
 Das Fenster **Übersetzungen** jedes Objekts (in der vollständigen Ansicht der Administration) listet seine Sprachen
 mit markierter Hauptsprache und bietet **Ausgewählte entfernen** für Übersetzungen, **Als Haupt setzen** für die
@@ -370,6 +389,13 @@ Der andere Ausweg, wenn die Inhalte richtig waren und nur die Einstellungen fehl
 Das Entfernen einer Sprache löscht also nie Inhalte: Es wird abgelehnt, bis nichts die Sprache mehr nutzt. Die
 Inhalte, auf die es ankommt, werden Übersetzung für Übersetzung entfernt, im eigenen Fenster jedes Objekts, nach
 einer Bestätigungsseite; die Hauptübersetzung lässt sich überhaupt nicht entfernen.
+
+Wer eine Übersetzung entfernen darf: ein Benutzer, dessen Bearbeitungsrichtlinie diese Sprache abdeckt, und nur eine
+Übersetzung, die das Objekt hat. Die Hauptsprache des Objekts ist nie entfernbar; machen Sie zuerst eine andere
+Übersetzung zur Hauptübersetzung. Ein Benutzer, der nur eine Sprache bearbeiten darf, kann die Übersetzung in einer
+anderen Sprache nicht entfernen: Die Anfrage wird vor der Bestätigungsseite abgelehnt, nicht danach. Dasselbe gilt für
+die REST-Schnittstelle (`expTranslationServices::remove`, `expObjectServices::setInitialLanguage`), die in diesem Fall
+mit 403 antwortet.
 
 ### Was das Entfernen einer Sprache blockiert
 

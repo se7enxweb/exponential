@@ -358,6 +358,9 @@ class expObjectServices extends expContentServiceBase
             throw new expServiceException( 'The object has no translation in ' . $code, 422 );
         $id = (int)$o->attribute( 'id' );
         $langId = (int)eZContentLanguage::idByLocale( $code );
+        // the same check as the translation view (content/translation): edit access in the new main language
+        if ( \Exponential\View\Kernel\Content\Translation::initialLanguageCheck( $o, $langId ) !== 'ok' )
+            throw new expServiceException( "Making $code the main language is not allowed", 403 );
         self::operation( 'updateinitiallanguage', array( 'object_id' => $id, 'new_initial_language_id' => $langId ),
                          function () use ( $id, $langId ) { return eZContentOperationCollection::updateInitialLanguage( $id, $langId ); } );
         return self::ok( self::exportObject( eZContentObject::fetch( $id ), true ) );

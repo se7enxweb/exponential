@@ -493,6 +493,12 @@ class eZContentObjectVersion extends eZPersistentObject
         if ( is_string( $language ) && strlen( $language ) > 0 )
         {
             $language = eZContentLanguage::idByLocale( $language );
+            // An unknown language matches no Language limitation, as in eZContentObject::checkAccess(), instead of
+            // falling back to the version's own language.
+            if ( $language === false )
+            {
+                $language = 0;
+            }
         }
         else
         {

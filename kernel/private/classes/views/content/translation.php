@@ -20,6 +20,54 @@ namespace Exponential\View\Kernel\Content
 
 class Translation extends \Exponential\Runnable\ModuleView
 {
+    /**
+     * The language ids as an int list when the current user may remove every one of those translations
+     * from the object, false when one of them is not a scalar or may not be removed.
+     *
+     * @param \eZContentObject $object
+     * @param mixed $languageIDs
+     * @return int[]|false
+     */
+    public static function removableLanguageIDs( \eZContentObject $object, $languageIDs )
+    {
+        if ( !is_array( $languageIDs ) )
+        {
+            return false;
+        }
+        $ids = array();
+        foreach ( $languageIDs as $id )
+        {
+            if ( !is_scalar( $id ) || !$object->canRemoveTranslation( (int)$id ) )
+            {
+                return false;
+            }
+            $ids[] = (int)$id;
+        }
+        return $ids;
+    }
+
+    /**
+     * Whether the main language of the object may become the given language.
+     *
+     * @param \eZContentObject $object
+     * @param mixed $languageID
+     * @return string 'missing' when there is no such language or the object has no translation in it,
+     *                'denied' when the current user may not edit that translation, otherwise 'ok'
+     */
+    public static function initialLanguageCheck( \eZContentObject $object, $languageID )
+    {
+        if ( !is_scalar( $languageID ) )
+        {
+            return 'missing';
+        }
+        $language = \eZContentLanguage::fetch( (int)$languageID );
+        if ( !$language || !( (int)$object->attribute( 'language_mask' ) & (int)$language->attribute( 'id' ) ) )
+        {
+            return 'missing';
+        }
+        return $object->canEdit( false, false, false, $language->attribute( 'locale' ) ) ? 'ok' : 'denied';
+    }
+
     public function run( array $scope )
     {
         // the including function's variables ($Params, $Module, $cli, ...)
@@ -86,6 +134,16 @@ class Translation extends \Exponential\Runnable\ModuleView
                     return $this->viewResult( isset( $Result ) ? $Result : null,  $module->handleError( \eZError::KERNEL_ACCESS_DENIED, 'kernel', array() ) );
                 }
 
+                $initialLanguageCheck = self::initialLanguageCheck( $object, $newInitialLanguageID );
+                if ( $initialLanguageCheck === 'denied' )
+                {
+                    return $this->viewResult( null,  $module->handleError( \eZError::KERNEL_ACCESS_DENIED, 'kernel', array() ) );
+                }
+                if ( $initialLanguageCheck === 'missing' )
+                {
+                    return $this->viewResult( null,  $module->redirectToView( 'view', array( $viewMode, $nodeID, $languageCode ) ) );
+                }
+
                 if ( \eZOperationHandler::operationIsAvailable( 'content_updateinitiallanguage' ) )
                 {
                     $operationResult = \eZOperationHandler::execute( 'content', 'updateinitiallanguage',
@@ -136,6 +194,21 @@ class Translation extends \Exponential\Runnable\ModuleView
             }
 
             $languageIDArray = $module->actionParameter( 'LanguageID' );
+            if ( !is_array( $languageIDArray ) )
+            {
+                $languageIDArray = array( $languageIDArray );
+            }
+
+            // Denied before any page is built: removing a translation needs edit access in that language.
+            if ( !$object->canEdit() )
+            {
+                return $this->viewResult( null,  $module->handleError( \eZError::KERNEL_ACCESS_DENIED, 'kernel', array() ) );
+            }
+            $languageIDArray = self::removableLanguageIDs( $object, $languageIDArray );
+            if ( $languageIDArray === false )
+            {
+                return $this->viewResult( null,  $module->handleError( \eZError::KERNEL_ACCESS_DENIED, 'kernel', array() ) );
+            }
 
             if ( $module->hasActionParameter( 'ConfirmRemoval' ) && $module->actionParameter( 'ConfirmRemoval' ) )
             {
