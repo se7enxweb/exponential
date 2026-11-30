@@ -418,7 +418,7 @@ extensions' `[Cache_*]` blocks:
 | `translation` | compiled `.ts` translations | i18n | a translation file changed |
 | `sslzones` | SSL zone settings | ini | |
 | `rest`, `rest-routes` | REST application and route caches | content, rest / rest | REST configuration changed |
-| `ezjscore-packer` | packed JavaScript and CSS files | content, template | a script or stylesheet of the packer changed |
+| `ezjscore-packer` | packed JavaScript and CSS files | none: only by its id or `--clear-all` (also clears content, exphttpcache, template-block right after it; keeps files younger than `ezjscore.ini [Packer] ClearGracePeriod`) | a script or stylesheet of the packer changed |
 
 The tags are therefore `content`, `template`, `ini`, `codepage`, `i18n`, `image`, `user` and `rest`.
 

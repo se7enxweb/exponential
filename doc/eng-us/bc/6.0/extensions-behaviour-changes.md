@@ -19,7 +19,8 @@ releases.
 
 3. Search your own extensions and designs for the patterns in sections 1, 4 and 6 below.
 4. Check roles for renamed and new policies (section 7) and act on the security fixes (section 9).
-5. Refresh anything that caches packed scripts and styles (`ezjscore` 1.5; `--clear-tag=template,content`).
+5. Refresh anything that caches packed scripts and styles (`ezjscore` 1.5; `--clear-id=ezjscore-packer`, which also
+   clears the content, exphttpcache and template-block caches; a clear by tag no longer reaches the packer).
 
 ## 1. Persistent PHP workers: module views no longer declare at file level without a guard
 

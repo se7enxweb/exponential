@@ -31,11 +31,17 @@ AnonymousAccessList[]=ezjscore/hello
 [Cache]
 CacheItems[]=ezjscore
 
+# No tags: the packed files are cleared only by their id (ezcache.php --clear-id=ezjscore-packer,
+# exp:cache clear --id=ezjscore-packer, the item of its own in Setup > Cache, exp:velocity deploy --packer)
+# or with every cache, never by --clear-tag=template or --clear-tag=content. On a cluster they are on the
+# storage every node shares while each node caches its own pages, which name them; a clear by tag on one
+# node removed them for every node and left the other nodes' cached pages without style sheets. The
+# kernel never lets a tag reach this cache, even if an override still gives it tags (eZCache::isExplicitOnly()).
+# A clear by its id clears the content, exphttpcache and template-block caches right after it, and keeps
+# packed files younger than ezjscore.ini [Packer] ClearGracePeriod.
 [Cache_ezjscore]
 name=eZJSCore Public Packer cache
 id=ezjscore-packer
-tags[]=content
-tags[]=template
 path=public
 isClustered=true
 class=ezjscCacheManager

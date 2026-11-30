@@ -75,6 +75,10 @@ class expCacheCatalogue
         'kernelservices'    => 'The compiled kernel service container: the extension activation of each siteaccess, recorded.',
     );
 
+    /** Said after what a cache cleared only by its id holds (eZCache::isExplicitOnly()); a text of its own, so the
+     *  translations of the first stay */
+    const EXPLICIT_NOTE = 'Cleared only on its own or with every cache, never by a tag or its group; the caches of pages that name its files are cleared right after it.';
+
     /** Caches a running Velocity keeps in memory as well: clearing the files is not enough for it */
     protected static $velocityRestart = array( 'global_ini', 'ini', 'active_extensions', 'sslzones' );
 
@@ -455,7 +459,8 @@ class expCacheCatalogue
         return array(
             'id' => $id,
             'name' => (string)$item['name'],
-            'holds' => isset( self::$holds[$id] ) ? $this->t( self::$holds[$id] ) : '',
+            'holds' => trim( ( isset( self::$holds[$id] ) ? $this->t( self::$holds[$id] ) : '' )
+                             . ( eZCache::isExplicitOnly( $id ) ? ' ' . $this->t( self::EXPLICIT_NOTE ) : '' ) ),
             'group' => self::groupOf( $id, $tags ),
             'tags' => $tags,
             'enabled' => !empty( $item['enabled'] ),
@@ -474,6 +479,8 @@ class expCacheCatalogue
             'last_cleared_source' => $source,
             'last_audit' => isset( $this->options['audit'][$id]['time'] ) ? (int)$this->options['audit'][$id]['time'] : 0,
             'restart' => self::needsVelocityRestart( $id ),
+            // cleared only by its id or with every cache (eZCache::isExplicitOnly()): never by its group's button
+            'explicit' => eZCache::isExplicitOnly( $id ),
             'response_cache' => self::needsResponseCacheClear( $id ),
             'command' => self::command( array( $id ) ),
             'search' => strtolower( implode( ' ', array_merge( array( $id, (string)$item['name'], $path ), $tags ) ) ),
@@ -500,7 +507,7 @@ class expCacheCatalogue
     {
         $ids = array();
         foreach ( $this->items as $item )
-            if ( $item['enabled'] && ( $group === 'all' || $item['group'] === $group ) )
+            if ( $item['enabled'] && ( $group === 'all' || ( $item['group'] === $group && !$item['explicit'] ) ) )
                 $ids[] = $item['id'];
         return $ids;
     }
@@ -537,7 +544,9 @@ class expCacheCatalogue
                 if ( $item['enabled'] )
                 {
                     $group['enabled']++;
-                    $group['ids'][] = $item['id'];
+                    // a cache cleared only by its id is not cleared by the group's button or command
+                    if ( !$item['explicit'] )
+                        $group['ids'][] = $item['id'];
                 }
                 if ( $item['measured'] )
                 {
@@ -605,9 +614,11 @@ class expCacheCatalogue
     public function consequences( array $ids )
     {
         $out = array( 'names' => array(), 'ids' => array(), 'restart' => false, 'response_cache' => false, 'command' => self::command( $ids ) );
+        // the caches cleared with them: after ezjscore-packer, the ones whose pages name its files
+        $cleared = eZCache::withFollowingIDs( $ids );
         foreach ( $this->items as $item )
         {
-            if ( !in_array( $item['id'], $ids, true ) )
+            if ( !in_array( $item['id'], $cleared, true ) )
                 continue;
             $out['names'][] = $item['name'];
             $out['ids'][] = $item['id'];

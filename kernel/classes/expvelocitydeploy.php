@@ -149,6 +149,8 @@ class expVelocityDeploy
         // removed: the page loaded scripts and styles that answer 404 until the content cache was cleared again.
         // plan() clears them whenever --packer is given, even when no template changed: a kept page would name
         // packed files that are gone.
+        // ezcache.php --clear-id=ezjscore-packer now clears those three itself right after the packer
+        // (eZCache::withFollowingIDs()); the steps stay, so the deploy reports them, and clearing twice is cheap.
         $ids = array();
         if ( !empty( $this->options['packer'] ) )
             $ids[] = 'ezjscore-packer';

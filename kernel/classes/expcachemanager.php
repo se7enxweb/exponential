@@ -282,6 +282,10 @@ class expCacheManager
 
         $items = array();
         $unknown = array();
+        // by id, ezjscore-packer brings the caches that name its files with it, cleared right after it; by tag it
+        // is never reached (eZCache::isExplicitOnly())
+        if ( $by === 'id' )
+            $names = eZCache::withFollowingIDs( $names );
         foreach ( $names as $name )
         {
             $found = $by === 'tag' ? eZCache::fetchByTag( $name, $list )

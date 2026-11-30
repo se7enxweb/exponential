@@ -30,6 +30,82 @@ class eZCache
     protected static $cacheList = null;
 
     /**
+     * Caches cleared only when asked for by their id (or by a clear of every cache), never by a tag, each with the
+     * caches that are cleared right after it in the same run.
+     *
+     * ezjscore-packer: the packed scripts and style sheets. On a cluster they are on the storage every node shares,
+     * while the pages that link to them by name are cached per node; a clear by the tag template or content on one
+     * node removed them for every node, and the pages the other nodes had cached then linked to files that no
+     * longer existed (a site without any style sheet). When it is cleared by its id, the caches that hold pages
+     * naming packed files (content, exphttpcache, template-block) are cleared right after it, so no page made
+     * before the clear is kept.
+     *
+     * @var array id => list of ids cleared right after it
+     */
+    protected static $explicitOnly = array(
+        'ezjscore-packer' => array( 'content', 'exphttpcache', 'template-block' ),
+    );
+
+    /**
+     * Whether a cache is cleared only by its id or by a clear of every cache, never by a tag.
+     *
+     * @param array|string $cacheItem a cache item of fetchList() or its id
+     * @return bool
+     */
+    static function isExplicitOnly( $cacheItem )
+    {
+        $id = is_array( $cacheItem ) ? ( isset( $cacheItem['id'] ) ? $cacheItem['id'] : '' ) : $cacheItem;
+        return isset( self::$explicitOnly[(string)$id] );
+    }
+
+    /**
+     * The ids to clear for a clear by id: the ids asked for, and after each cache that is cleared only by its id
+     * the caches that have to be cleared right after it (self::$explicitOnly). Such a follower asked for itself
+     * is moved behind the cache it follows, so it is not cleared before it; every id is named once.
+     *
+     * @param array|string $idList ids, or one id or a comma separated list
+     * @return array
+     */
+    static function withFollowingIDs( $idList )
+    {
+        $ids = array();
+        foreach ( (array)$idList as $part )
+        {
+            foreach ( explode( ',', (string)$part ) as $id )
+            {
+                $id = trim( $id );
+                if ( $id !== '' && !in_array( $id, $ids, true ) )
+                    $ids[] = $id;
+            }
+        }
+        $followers = array();
+        foreach ( $ids as $id )
+        {
+            if ( isset( self::$explicitOnly[$id] ) )
+                $followers = array_merge( $followers, self::$explicitOnly[$id] );
+        }
+        if ( !$followers )
+            return $ids;
+        $out = array();
+        foreach ( $ids as $id )
+        {
+            if ( in_array( $id, $followers, true ) && !isset( self::$explicitOnly[$id] ) )
+                continue;
+            $out[] = $id;
+            if ( !isset( self::$explicitOnly[$id] ) )
+                continue;
+            foreach ( self::$explicitOnly[$id] as $follower )
+            {
+                $at = array_search( $follower, $out, true );
+                if ( $at !== false )
+                    array_splice( $out, $at, 1 );
+                $out[] = $follower;
+            }
+        }
+        return $out;
+    }
+
+    /**
      * Return a list of all cache items in the system.
      *
      * @return array The list of cache items
@@ -290,6 +366,9 @@ class eZCache
                     $cacheItem['tag'] = $ini->variable( $name, 'tags' );
                 else
                     $cacheItem['tag'] = array();
+                // never reached by a tag, even when an older settings override still gives it tags
+                if ( self::isExplicitOnly( $cacheItem ) )
+                    $cacheItem['tag'] = array();
 
                 if ( $ini->hasVariable( $name, 'expiryKey' ) )
                     $cacheItem['expiry-key'] = $ini->variable( $name, 'expiryKey' );
@@ -333,7 +412,7 @@ class eZCache
         foreach ( $cacheInfoList as $cacheInfo )
         {
             $tagList = $cacheInfo['tag'];
-            if ( $tagList !== false )
+            if ( $tagList !== false && !self::isExplicitOnly( $cacheInfo ) )
                 $tagEntries = array_merge( $tagEntries, $tagList );
         }
         return array_unique( $tagEntries );
@@ -376,7 +455,8 @@ class eZCache
         $tagList = explode( ',', $tagName );
         foreach ( $cacheInfoList as $cacheInfo )
         {
-            if ( !is_array( $cacheInfo['tag'] ) )
+            // a cache cleared only by its id is never reached by a tag (self::$explicitOnly)
+            if ( !is_array( $cacheInfo['tag'] ) || self::isExplicitOnly( $cacheInfo ) )
                 continue;
 
             $matchingTags = array_intersect( $tagList, $cacheInfo['tag'] );
@@ -498,7 +578,7 @@ class eZCache
         $cacheItems = array();
         foreach ( $cacheList as $cacheItem )
         {
-            if ( in_array( $tagName, $cacheItem['tag'] ) )
+            if ( in_array( $tagName, $cacheItem['tag'] ) && !self::isExplicitOnly( $cacheItem ) )
                 $cacheItems[] = $cacheItem;
         }
         eZCacheTrash::begin();
@@ -521,6 +601,8 @@ class eZCache
     /**
      * Finds all cache item which has ID equal to one of the IDs in $idList.
      * You can also submit a single id to $idList.
+     * A cache cleared only by its id (ezjscore-packer) brings the caches that name its files with it, cleared
+     * right after it (withFollowingIDs()).
      *
      * @param array $idList The cache ID list
      * @param bool|array $cacheList The list of caches, default false
@@ -534,9 +616,11 @@ class eZCache
         $cacheItems = array();
         if ( !is_array( $idList ) )
             $idList = array( $idList );
-        foreach ( $cacheList as $cacheItem )
+        // in the order asked for, with the caches that follow a cache cleared only by its id right after it
+        foreach ( self::withFollowingIDs( $idList ) as $id )
         {
-            if ( in_array( $cacheItem['id'], $idList ) )
+            $cacheItem = self::fetchByID( $id, $cacheList );
+            if ( $cacheItem )
                 $cacheItems[] = $cacheItem;
         }
         eZCacheTrash::begin();

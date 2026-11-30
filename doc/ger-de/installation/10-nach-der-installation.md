@@ -441,7 +441,7 @@ und den `[Cache_*]`-Blöcken der Extensions:
 | `translation` | kompilierte `.ts`-Übersetzungen | i18n | eine Übersetzungsdatei sich geändert hat |
 | `sslzones` | Einstellungen der SSL-Zonen | ini | |
 | `rest`, `rest-routes` | Caches der REST-Anwendung und der Routen | content, rest / rest | die REST-Konfiguration sich geändert hat |
-| `ezjscore-packer` | gepackte JavaScript- und CSS-Dateien | content, template | ein Skript oder Stylesheet des Packers sich geändert hat |
+| `ezjscore-packer` | gepackte JavaScript- und CSS-Dateien | keine: nur über seine ID oder `--clear-all` (leert danach auch content, exphttpcache, template-block; behält Dateien, die jünger als `ezjscore.ini [Packer] ClearGracePeriod` sind) | ein Skript oder Stylesheet des Packers sich geändert hat |
 
 Die Tags sind also `content`, `template`, `ini`, `codepage`, `i18n`, `image`, `user` und `rest`.
 

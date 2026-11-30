@@ -29,7 +29,8 @@ grep -rn "ezjsc::yui2\|ezjsc::yui3\|ezjsc::yui3io\|\[YUI3\]" design extension --
    of `expui` (see the table of replacements in [YUI removal](../../../bc/6.0/yui-removal.md)).
 2. If you load jQuery 3 files from `ezjscore.ini` yourself, keep them: they are still shipped.
 3. Clear the packer output so packed files are rebuilt:
-   `php bin/php/ezcache.php --clear-tag=template,content --allow-root-user`, and the `ezjscore-packer` cache.
+   `php bin/php/ezcache.php --clear-id=ezjscore-packer --allow-root-user` (it also clears the content, exphttpcache
+   and template-block caches right after it; a clear by tag never reaches the packer).
 
 ## What changed in the Exponential 6 releases
 

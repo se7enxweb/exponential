@@ -50,6 +50,10 @@ class Cache extends \Exponential\Runnable\Command
                 "  --tag=content     every cache with that tag (\"Clear content caches\"; also\n" .
                 "                    template, ini, i18n, image, user, codepage ...)\n" .
                 "  --id=a,b          exactly these caches (\"Clear selected\")\n" .
+                "  The packed scripts and style sheets (ezjscore-packer) are cleared only by\n" .
+                "  --id=ezjscore-packer or --all, never by a tag; --id=ezjscore-packer clears\n" .
+                "  content, exphttpcache and template-block right after it, and keeps packed\n" .
+                "  files younger than ezjscore.ini [Packer] ClearGracePeriod (1 day).\n" .
                 "  --purge           remove the files for real instead of expiring them\n" .
                 "  --expiry=<when>   with --purge: only entries older than this ('-2 days')\n" .
                 "  --iteration-sleep=<s> --iteration-max=<n>  pace a purge\n\n" .

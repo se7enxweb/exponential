@@ -49,8 +49,8 @@ class Ezcache extends \Exponential\Runnable\Command
 
         $options = $this->options( "[clear-tag:][clear-id:][clear-all]" . /*[purge-tag:][purge-id:][purge-all]*/ "[iteration-sleep:][iteration-max:][expiry:][list-tags][list-ids][purge]",
                                         "",
-                                        array( 'clear-tag' => 'Clears all caches related to a given tag, separate multiple tags with a comma',
-                                               'clear-id' => 'Clears all caches related to a given id, separate multiple ids with a comma',
+                                        array( 'clear-tag' => 'Clears all caches related to a given tag, separate multiple tags with a comma. The packed scripts and style sheets (ezjscore-packer) are never cleared by a tag',
+                                               'clear-id' => 'Clears all caches related to a given id, separate multiple ids with a comma. --clear-id=ezjscore-packer also clears content, exphttpcache and template-block right after it',
                                                'clear-all' => 'Clears all caches',
                                                'purge' => 'Enforces purging of cache items which ensures that specified entries are physically removed (Useful for saving diskspace). Used together with the clear-* options.',
                                                'iteration-sleep' => 'Amount of seconds to sleep between each iteration when performing a purge operation, can be a float.',
@@ -199,7 +199,9 @@ class Ezcache extends \Exponential\Runnable\Command
             $auditAsked = array_merge( $auditAsked, array_filter( array_map( 'trim', explode( ',', $idName ) ), 'strlen' ) );
             $missingIDList = array();
             $cacheEntries = array();
-            foreach ( explode( ',', $idName ) as $id )
+            // ezjscore-packer brings content, exphttpcache and template-block with it, cleared right after it:
+            // the pages they hold name packed files the clear removes (eZCache::withFollowingIDs())
+            foreach ( \eZCache::withFollowingIDs( $idName ) as $id )
             {
                 $cacheEntry = \eZCache::fetchByID( $id, $cacheList );
                 if ( $cacheEntry )
