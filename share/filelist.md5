@@ -25280,7 +25280,7 @@ cb7821687ee30005e7f68b07c7162a48  kernel/classes/ezproductcollection.php
 b6fe84dd4da9c5307bec78f47844b484  kernel/classes/ezproductcollectionitem.php
 377137623c81c7c63a5adc6dfcfd3dd2  kernel/classes/ezproductcollectionitemoption.php
 feed9e17f0e8655d9fa1ae9ad54e4037  kernel/classes/ezredirectmanager.php
-693de40a04321e2e13e4a856b050483c  kernel/classes/ezrole.php
+0574fcdd5996f689362408b026c95f77  kernel/classes/ezrole.php
 26ee7b3fa2cf9be3b55135e34a036730  kernel/classes/ezrssexport.php
 df8b1ada63fc852bcf49696f23e5b56a  kernel/classes/ezrssexportitem.php
 b21d239c308cd93aee8de3c1e45a6f1d  kernel/classes/ezrssexportopmlitem.php
@@ -29791,6 +29791,7 @@ c1eb42b947c56880b3663d03b5169818  tests/tests/kernel/classes/eZPersistentObjectM
 4fe4878998b28eb3c90cc112c3a32a1a  tests/tests/kernel/classes/eZRoleAccessArrayPrefetchLiveTest.php
 c67d42aeaa9813f88f025b4dfa424b7a  tests/tests/kernel/classes/eZRoleAssignmentPageLiveTest.php
 0651168ac6a55cf8684a7abaec52a419  tests/tests/kernel/classes/eZRoleAssignmentSortTest.php
+65cb7c901f99f19ac608017304f06f79  tests/tests/kernel/classes/eZRoleCleanupByNodeAccessTest.php
 616b04716d83db42fd62bdff39938d4d  tests/tests/kernel/classes/eZRoleTest.php
 51eec9960c153b5afe244131db8afe56  tests/tests/kernel/classes/eZSectionFetchWithoutIdTest.php
 eab43baf3adb9ef022e55bf28529c7cc  tests/tests/kernel/classes/eZSectionScopeTest.php
