@@ -48,7 +48,7 @@
 
 class eZTemplateCompiler
 {
-    const CODE_DATE = 1074699607;
+    const CODE_DATE = 1795980406;
 
     /*!
      \static
@@ -308,8 +308,9 @@ class eZTemplateCompiler
     /*!
      Creates the name for the compiled template and returns it.
      The name conists of original filename with the md5 of the key and charset appended.
+     The md5 also covers \a $codeDate, so a compiled file of an older compiler is never found after an update.
     */
-    static function compilationFilename( $key, $resourceData )
+    static function compilationFilename( $key, $resourceData, $codeDate = eZTemplateCompiler::CODE_DATE )
     {
         $internalCharset = eZTextCodec::internalCharset();
         $templateFilepath = $resourceData['template-filename'];
@@ -341,9 +342,9 @@ class eZTemplateCompiler
                             false;
 
         if ( $shareTemplates )
-            $cacheFileKey = $key . '-' . $language;
+            $cacheFileKey = $codeDate . '-' . $key . '-' . $language;
         else
-            $cacheFileKey = $key . '-' . $internalCharset . '-' . $language . '-' . $useFullUrlText . $accessText . "-" . $pageLayoutVariable . '-' . eZSys::indexFile();
+            $cacheFileKey = $codeDate . '-' . $key . '-' . $internalCharset . '-' . $language . '-' . $useFullUrlText . $accessText . "-" . $pageLayoutVariable . '-' . eZSys::indexFile();
         // the signed-in user's interface choices (expUISwitch: another design, ...); only when one is applied
         if ( !empty( $GLOBALS['expUISwitchVariantKey'] ) )
             $cacheFileKey .= '-' . $GLOBALS['expUISwitchVariantKey'];
@@ -2255,10 +2256,16 @@ $rbracket
                             "\$tpl->createLocalVariablesList();\n" .
                             "\$tpl->appendTemplateFetch( $uriText );\n" . // Make sure the template file is recorded, like in loadURIRoot
                             "if ( eZTemplate::showTemplatePathComments() && eZTemplate::templateAllowsDebugComments( $templatePathText ) )\n{\n    \$$textName .= eZTemplate::templatePathComment( 'START', $templatePathText, $templateSourceText );\n}\n" .
-                            "include( '" . eZTemplateCompiler::TemplatePrefix() . "' . $phpScriptText );\n" .
+                            ( $useFallbackCode ? "\$resourceIncluded = " : "" ) . "include( '" . eZTemplateCompiler::TemplatePrefix() . "' . $phpScriptText );\n" .
                             "if ( eZTemplate::showTemplatePathComments() && eZTemplate::templateAllowsDebugComments( $templatePathText ) )\n{\n    \$$textName .= eZTemplate::templatePathComment( 'STOP', $templatePathText, $templateSourceText );\n}\n" .
                             "\$tpl->unsetLocalVariables();\n" .
                             "\$tpl->destroyLocalVariablesList();\n" .
+                            ( $useFallbackCode ?
+                              // include() gives false when the compiled file is gone (template cache cleared meanwhile):
+                              // render the template through processURI(), which compiles it again, instead of nothing
+                              "if ( \$resourceIncluded === false )\n{\n    \$textElements = array();\n    \$extraParameters = array();\n" .
+                              "    \$tpl->processURI( $uriText, true, \$extraParameters, \$textElements, \$rootNamespace, \$currentNamespace );\n" .
+                              "    \$$textName .= implode( '', \$textElements );\n}\nunset( \$resourceIncluded );\n" : "" ) .
                             "list( \$rootNamespace, \$currentNamespace ) = array_pop( \$namespaceStack );\n";
 
                         $php->addCodePiece( $code, array( 'spacing' => $spacing + 4 ) );
@@ -2508,9 +2515,10 @@ END;
                     }
                     else if ( $rememberSet )
                     {
+                        // Exists as eZTemplate::hasVariable() decides: a variable holding null exists.
                         if ( !$isStaticElement )
                             $unsetVariableText = "\n    unset( $variableText );";
-                        $php->addCodePiece( "if " . ( $resourceData['use-comments'] ? ( "/*TC:" . __LINE__ . "*/" ) : "" ) . "( !isset( \$vars[$namespaceText][$variableNameText] ) )\n".
+                        $php->addCodePiece( "if " . ( $resourceData['use-comments'] ? ( "/*TC:" . __LINE__ . "*/" ) : "" ) . "( !( isset( \$vars[$namespaceText] ) && array_key_exists( $variableNameText, \$vars[$namespaceText] ) ) )\n".
                                             "{\n".
                                             "    \$vars[$namespaceText][$variableNameText] = $variableText;$unsetVariableText\n".
                                             "    \$setArray[$namespaceText][$variableNameText] = true;\n".
@@ -2521,7 +2529,7 @@ END;
                     {
                         if ( !$isStaticElement )
                             $unsetVariableText = "\n    unset( $variableText );";
-                        $php->addCodePiece( "if " . ( $resourceData['use-comments'] ? ( "/*TC:" . __LINE__ . "*/" ) : "" ) . "( !isset( \$vars[$namespaceText][$variableNameText] ) )\n{\n    \$vars[$namespaceText][$variableNameText] = $variableText;$unsetVariableText\n}",
+                        $php->addCodePiece( "if " . ( $resourceData['use-comments'] ? ( "/*TC:" . __LINE__ . "*/" ) : "" ) . "( !( isset( \$vars[$namespaceText] ) && array_key_exists( $variableNameText, \$vars[$namespaceText] ) ) )\n{\n    \$vars[$namespaceText][$variableNameText] = $variableText;$unsetVariableText\n}",
                                             array( 'spacing' => $spacing ) );
                     }
                 }

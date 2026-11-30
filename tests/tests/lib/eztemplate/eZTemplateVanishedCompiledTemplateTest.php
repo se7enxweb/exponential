@@ -36,6 +36,26 @@ class eZTemplateVanishingCompiledFile extends eZTemplate
     }
 }
 
+/** A template object that removes the compiled files of the given template when an include records it, once */
+class eZTemplateVanishingIncludedFile extends eZTemplate
+{
+    public $vanish = array();
+    public $vanished = array();
+
+    function appendTemplateFetch( $actualTemplateName )
+    {
+        $name = basename( (string)$actualTemplateName );
+        if ( in_array( $name, $this->vanish, true ) && !isset( $this->vanished[$name] ) )
+        {
+            $this->vanished[$name] = true;
+            $dir = eZTemplateCompiler::compilationDirectory();
+            foreach ( (array)glob( $dir . '/' . pathinfo( $name, PATHINFO_FILENAME ) . '-*.php' ) as $file )
+                unlink( $file );
+        }
+        parent::appendTemplateFetch( $actualTemplateName );
+    }
+}
+
 class eZTemplateVanishedCompiledTemplateTest extends PHPUnit\Framework\TestCase
 {
     private static $dir;
@@ -145,5 +165,70 @@ class eZTemplateVanishedCompiledTemplateTest extends PHPUnit\Framework\TestCase
         $tpl->processNode( null, $elements, '', '' );
         $this->assertSame( array(), $elements );
         $this->assertSame( array(), $this->warnings, 'no PHP warning' );
+    }
+
+    private function includeTpl()
+    {
+        $tpl = new eZTemplateVanishingIncludedFile();
+        $tpl->autoload();
+        return $tpl;
+    }
+
+    private function currentExceptionHandler()
+    {
+        $handler = set_exception_handler( null );
+        restore_exception_handler();
+        return $handler;
+    }
+
+    private function includeCase( $outerName, $innerName, $includeParams, $vanish, $expected = array( 'a[1]b', 'a[2]b' ) )
+    {
+        $before = $this->currentExceptionHandler();
+        $inner = $this->file( $innerName, '[{$v}]' );
+        $outer = $this->file( $outerName, 'a{include uri="' . $inner . '"' . $includeParams . '}b' );
+        $warm = $this->includeTpl();
+        $warm->setVariable( 'v', 1 );
+        $this->assertSame( $expected[0], $warm->fetch( $outer ), 'the first fetch compiles both' );
+        $this->assertNotEmpty( glob( eZTemplateCompiler::compilationDirectory() . '/' . pathinfo( $innerName, PATHINFO_FILENAME ) . '-*.php' ), 'inner compiled' );
+
+        $this->warnings = array();
+        $tpl = $this->includeTpl();
+        if ( $vanish )
+            $tpl->vanish = array( $innerName );
+        $tpl->setVariable( 'v', 2 );
+        $result = $tpl->fetch( $outer );
+        // the PHP warning of the failed include makes eZDebug install its exception handler; take it off again
+        for ( $i = 0; $i < 5 && $this->currentExceptionHandler() !== $before; $i++ )
+            restore_exception_handler();
+        return array( $tpl, $result );
+    }
+
+    public function testACompiledIncludeRendersTheInnerTemplateAfterItsCompiledFileVanished()
+    {
+        list( $tpl, $result ) = $this->includeCase( 'outer_inc1.tpl', 'inner_inc1.tpl', '', true );
+        $this->assertArrayHasKey( 'inner_inc1.tpl', $tpl->vanished );
+        $this->assertSame( 'a[2]b', $result );
+        $this->assertNotEmpty( $this->warnings, 'the failed include warns' );
+        foreach ( $this->warnings as $w )
+            $this->assertStringContainsString( 'include', $w, 'only the failed include is reported' );
+        $this->assertNotEmpty( glob( eZTemplateCompiler::compilationDirectory() . '/inner_inc1-*.php' ), 'inner compiled again' );
+    }
+
+    public function testACompiledIncludeWhoseInnerFileStaysRendersAsBefore()
+    {
+        list( $tpl, $result ) = $this->includeCase( 'outer_inc2.tpl', 'inner_inc2.tpl', '', false );
+        $this->assertSame( array(), $tpl->vanished );
+        $this->assertSame( 'a[2]b', $result );
+        $this->assertSame( array(), $this->warnings );
+    }
+
+    public function testACompiledIncludeWithANamespaceRendersTheInnerTemplateAfterItsCompiledFileVanished()
+    {
+        list( $tpl, $result ) = $this->includeCase( 'outer_inc3.tpl', 'inner_inc3.tpl', ' name=ns v=7', true, array( 'a[7]b', 'a[7]b' ) );
+        $this->assertArrayHasKey( 'inner_inc3.tpl', $tpl->vanished );
+        $this->assertSame( 'a[7]b', $result );
+        $this->assertNotEmpty( $this->warnings, 'the failed include warns' );
+        foreach ( $this->warnings as $w )
+            $this->assertStringContainsString( 'include', $w );
     }
 }
