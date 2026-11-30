@@ -915,6 +915,8 @@ class eZRSSExport extends eZPersistentObject
                 continue;
 
             $object  = $node->attribute( 'object' );
+            if ( !$object instanceof eZContentObject )
+                continue;
             $dataMap = $object->dataMap();
 
             $mapping = false;
@@ -1736,6 +1738,23 @@ class eZRSSExport extends eZPersistentObject
         return $itemList;
     }
 
+    /**
+     * Whether the export still has a node to read from: an RSS, ATOM or podcast export whose every source node was
+     * removed has none (rss/feed answers 404 then). An export without sources (OPML lists its own outlines) counts as
+     * having one.
+     *
+     * @return bool
+     */
+    function hasSourceNode()
+    {
+        if ( $this->attribute( 'rss_version' ) === 'OPML' )
+            return true;
+        $items = $this->fetchItems();
+        if ( !is_array( $items ) || !count( $items ) )
+            return true;
+        return count( eZRSSExportItem::getAttributeMappings( $items ) ) > 0;
+    }
+
     function getObjectListFilter()
     {
         if ( $this->MainNodeOnly == 1 )
@@ -1848,6 +1867,11 @@ class eZRSSExport extends eZPersistentObject
                     continue;
                 }
                 $object = $node->attribute( 'object' );
+                if ( !$object instanceof eZContentObject )
+                {
+                    // a node whose object is gone (removed meanwhile): nothing to show
+                    continue;
+                }
                 $dataMap = $object->dataMap();
                 if ( $useURLAlias === true )
                 {
@@ -1859,6 +1883,7 @@ class eZRSSExport extends eZPersistentObject
                 }
 
                 // keep track if there's any match
+                $titleAttributeIdentifier = '';
                 $doesMatch = false;
                 // start mapping the class attribute to the respective RSS field
                 foreach ( $attributeMappings as $attributeMapping )
@@ -1870,16 +1895,20 @@ class eZRSSExport extends eZPersistentObject
                         // found it
                         $doesMatch = true;
                         // now fetch the attributes
-                        $title =  $dataMap[$attributeMapping[0]->attribute( 'title' )];
+                        // the class may no longer have an attribute the export maps (removed or renamed since the
+                        // export was made): the title is required, so such an item is left out; an optional field
+                        // the class lacks is left empty
+                        $titleAttributeIdentifier = $attributeMapping[0]->attribute( 'title' );
+                        $title = isset( $dataMap[$titleAttributeIdentifier] ) ? $dataMap[$titleAttributeIdentifier] : null;
                         // description is optional
                         $descAttributeIdentifier = $attributeMapping[0]->attribute( 'description' );
-                        $description = $descAttributeIdentifier ? $dataMap[$descAttributeIdentifier] : false;
+                        $description = $descAttributeIdentifier && isset( $dataMap[$descAttributeIdentifier] ) ? $dataMap[$descAttributeIdentifier] : false;
                         // category is optional
                         $catAttributeIdentifier = $attributeMapping[0]->attribute( 'category' );
-                        $category = $catAttributeIdentifier ? $dataMap[$catAttributeIdentifier] : false;
+                        $category = $catAttributeIdentifier && isset( $dataMap[$catAttributeIdentifier] ) ? $dataMap[$catAttributeIdentifier] : false;
                         // enclosure is optional
                         $enclosureAttributeIdentifier = $attributeMapping[0]->attribute( 'enclosure' );
-                        $enclosure = $enclosureAttributeIdentifier ? $dataMap[$enclosureAttributeIdentifier] : false;
+                        $enclosure = $enclosureAttributeIdentifier && isset( $dataMap[$enclosureAttributeIdentifier] ) ? $dataMap[$enclosureAttributeIdentifier] : false;
                         break;
                     }
                 }
@@ -1889,6 +1918,12 @@ class eZRSSExport extends eZPersistentObject
                     // no match
                     eZDebug::writeError( 'Cannot find matching RSS attributes for datamap on node: ' . $node->attribute( 'node_id' ), __METHOD__ );
                     return null;
+                }
+                if ( !$title instanceof eZContentObjectAttribute )
+                {
+                    eZDebug::writeWarning( 'RSS export ' . $this->attribute( 'access_url' ) . ': the class of node ' . $node->attribute( 'node_id' )
+                                           . " has no attribute '$titleAttributeIdentifier' for the title; the item is left out", __METHOD__ );
+                    continue;
                 }
 
                 // title RSS element with respective class attribute content

@@ -185,6 +185,28 @@ class ezpLiveInstallation
     }
 
     /**
+     * Whether the live tests of this run work on a throwaway database (the installation's own is no test database).
+     *
+     * @return bool
+     */
+    public static function onThrowawayDatabase()
+    {
+        self::unavailableReason();
+        return self::$throwaway;
+    }
+
+    /**
+     * Skips a test that starts a command of the installation (bin/php/<script>.php in a child process) and checks
+     * what it did in the database: the command connects to the database of the installation's settings, so on a
+     * throwaway database of the run it works on another database than the test and finds none of its rows.
+     */
+    public static function requireCommandsOnTheTestDatabaseOrSkip()
+    {
+        if ( self::onThrowawayDatabase() )
+            PHPUnit\Framework\TestCase::markTestSkipped( 'starts a command of the installation, which works on the database of its settings, not on the throwaway database of this run' );
+    }
+
+    /**
      * Skips unless the siteaccess is set up in this checkout (siteaccesses are installation data, not code).
      *
      * @param string $siteAccess

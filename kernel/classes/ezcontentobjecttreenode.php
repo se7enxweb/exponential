@@ -3702,11 +3702,12 @@ class eZContentObjectTreeNode extends eZPersistentObject
                 return null;
             $counts = array();
             foreach ( $nodeListArray as $row )
-                $counts[(int)$row['parent_node_id']] = $row['count'];
+                $counts[(int)$row['parent_node_id']] = (int)$row['count'];
             return $counts;
         }
 
-        return isset( $nodeListArray[0]['count'] ) ? $nodeListArray[0]['count'] : 0;
+        // an int whatever the driver gives (MySQL without native types returns the count as a string)
+        return isset( $nodeListArray[0]['count'] ) ? (int)$nodeListArray[0]['count'] : 0;
     }
 
     /*!

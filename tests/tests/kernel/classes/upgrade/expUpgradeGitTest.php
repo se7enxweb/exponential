@@ -78,7 +78,8 @@ class expUpgradeGitTest extends PHPUnit\Framework\TestCase
         GitManager::getInstance();
         $r = expUpgradeGit::git( "$this->dir/checkout", array( 'rev-parse', '--show-toplevel' ) );
         $this->assertTrue( $r['ok'], $r['output'] );
-        $this->assertSame( realpath( "$this->dir/checkout" ), trim( $r['output'] ) );
+        // git names the top level with forward slashes, also on Windows ("D:/a/..."), where realpath() gives backslashes
+        $this->assertSame( str_replace( '\\', '/', realpath( "$this->dir/checkout" ) ), str_replace( '\\', '/', trim( $r['output'] ) ) );
         $this->assertSame( realpath( "$this->dir/docroot" ), getcwd(), 'the current directory is given back' );
     }
 

@@ -8,7 +8,7 @@
  * (a value that would end the SQL string literal, the session mode NO_BACKSLASH_ESCAPES) are skipped on other
  * drivers.
  *
- * @copyright Copyright CJW Network and Exponential Foundation. All rights reserved.
+ * @copyright Copyright CJW Network - Coolscreen.de, JAC Systeme GmbH, Webmanufaktur and Exponential Foundation. All rights reserved.
  * @license For full copyright and license information view LICENSE file distributed with this source code.
  * @version //autogentag//
  * @package tests
