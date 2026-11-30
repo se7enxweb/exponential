@@ -70,11 +70,7 @@ class eZContentObjectTreeNodeOperations
         $oldParentNode = $node->fetchParent();
         $oldParentObject = $oldParentNode->object();
 
-        // clear user policy cache if this is a user object
-        if ( in_array( $object->attribute( 'contentclass_id' ), eZUser::contentClassIDs() ) )
-        {
-            eZUser::purgeUserCacheByUserId( $object->attribute( 'id' ) );
-        }
+        $isUser = in_array( $object->attribute( 'contentclass_id' ), eZUser::contentClassIDs() );
 
         // clear cache for old placement.
         // If child count exceeds threshold, do nothing here, and instead clear all view cache at the end.
@@ -137,6 +133,29 @@ class eZContentObjectTreeNodeOperations
             throw $e;
         }
         $db->commit();
+
+        // Expire the cached rights only now: a request between the purge and the commit would rebuild them from
+        // the old tree, and that file would stay valid.
+        if ( $isUser )
+        {
+            eZUser::purgeUserCacheByUserId( $objectID );
+        }
+        else
+        {
+            // The members of a moved group inherit different roles, whatever depth they are at. The count ignores
+            // the limitations of the current user and the languages of the siteaccess: it must see every account.
+            $userClassIDs = eZUser::contentClassIDs();
+            if ( !empty( $userClassIDs ) &&
+                 eZContentObjectTreeNode::subTreeCountByNodeID( array( 'ClassFilterType' => 'include',
+                                                                       'ClassFilterArray' => $userClassIDs,
+                                                                       'Limitation' => array(),
+                                                                       'IgnoreVisibility' => true,
+                                                                       'Language' => eZContentLanguage::fetchLocaleList() ),
+                                                                $nodeID ) > 0 )
+            {
+                eZUser::cleanupCache();
+            }
+        }
 
         if ( $newNode && !empty($nodeAssignment) )
         {

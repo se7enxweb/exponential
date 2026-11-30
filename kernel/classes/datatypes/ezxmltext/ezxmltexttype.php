@@ -178,33 +178,8 @@ class eZXMLTextType extends eZDataType
             if ( $shouldContinue )
                 continue;
 
-            // urls
-            $urlIdArray = array();
-            foreach ( $dom->getElementsByTagName( 'link' ) as $link )
-            {
-                // We are looking for external 'http://'-style links, not the internal
-                // object or node links.
-                if ( $link->hasAttribute( 'url_id' ) )
-                {
-                    $urlIdArray[] = $link->getAttribute( 'url_id' );
-                }
-            }
-            $urlIdArray = array_unique( $urlIdArray );
-
-            $db = eZDB::instance();
-            $db->begin();
-            try
-            {
-                eZSimplifiedXMLInput::updateUrlObjectLinks( $attribute, $urlIdArray );
-            }
-            catch ( Throwable $e )
-            {
-                // nothing of a transaction that failed half way is committed by a later commit()
-                if ( $db->transactionCounter() > 0 )
-                    $db->rollback();
-                throw $e;
-            }
-            $db->commit();
+            // urls: the links this version names are kept in ezurl_object_link
+            self::syncUrlObjectLinks( $attribute, self::urlIDsOfDOM( $dom ) );
 
             // linked objects
             $linkedObjectIdArray = $this->getRelatedObjectList( $dom->getElementsByTagName( 'link' ) );
@@ -311,6 +286,11 @@ class eZXMLTextType extends eZDataType
     */
     function postInitializeObjectAttribute( $objectAttribute, $currentVersion, $originalContentObjectAttribute )
     {
+        // A new version, translation or copy names the addresses of the text it copied.
+        if ( $currentVersion != false )
+        {
+            self::syncUrlObjectLinks( $objectAttribute );
+        }
     }
 
     /*!
@@ -319,6 +299,15 @@ class eZXMLTextType extends eZDataType
     function storeObjectAttribute( $attribute )
     {
         $attribute->setAttribute( 'data_int', self::VERSION_TIMESTAMP );
+    }
+
+    /*!
+     Makes the stored link rows of this version match the text that was just stored,
+     whoever wrote the text.
+    */
+    function postStore( $objectAttribute )
+    {
+        self::syncUrlObjectLinks( $objectAttribute );
     }
 
     function viewTemplate( $contentobjectAttribute )
@@ -369,6 +358,133 @@ class eZXMLTextType extends eZDataType
         $content = $this->objectAttributeContent( $contentobjectAttribute );
         $inputHandler = $content->attribute( 'input' );
         return $inputHandler->informationTemplateSuffix( $contentobjectAttribute );
+    }
+
+    /**
+     * Makes the rows of ezurl_object_link of one stored version match the external
+     * addresses its text names, and removes addresses that nothing names any more.
+     * Rows of other attributes and versions are not touched.
+     *
+     * @param eZContentObjectAttribute $objectAttribute
+     * @param array|null $urlIDList url_id values of the text; read from the text when null.
+     *        A text that does not parse leaves the rows as they are.
+     * @return void
+     */
+    public static function syncUrlObjectLinks( $objectAttribute, $urlIDList = null )
+    {
+        $attributeID = (int)$objectAttribute->attribute( 'id' );
+        $version = (int)$objectAttribute->attribute( 'version' );
+        if ( $attributeID <= 0 )
+        {
+            return;
+        }
+
+        if ( $urlIDList === null )
+        {
+            $urlIDList = self::urlIDList( self::rawXMLText( $objectAttribute ) );
+            if ( $urlIDList === null )
+            {
+                return;
+            }
+        }
+
+        $wanted = array();
+        foreach ( $urlIDList as $urlID )
+        {
+            if ( (int)$urlID > 0 )
+            {
+                $wanted[(int)$urlID] = (int)$urlID;
+            }
+        }
+
+        $db = eZDB::instance();
+        $db->begin();
+        try
+        {
+            $named = array();
+            foreach ( (array)eZURLObjectLink::fetchLinkList( $attributeID, $version, false ) as $urlID )
+            {
+                $named[(int)$urlID] = (int)$urlID;
+            }
+
+            // An id without an address in ezurl gets no row.
+            $missing = array_diff( $wanted, $named );
+            foreach ( array_chunk( $missing, 500 ) as $chunk )
+            {
+                $rows = eZPersistentObject::fetchObjectList( eZURL::definition(),
+                                                             array( 'id' ),
+                                                             array( 'id' => array( $chunk ) ),
+                                                             null, null, false );
+                foreach ( (array)$rows as $row )
+                {
+                    eZURLObjectLink::create( (int)$row['id'], $attributeID, $version )->store();
+                }
+            }
+
+            $stale = array_diff( $named, $wanted );
+            foreach ( $stale as $urlID )
+            {
+                eZPersistentObject::removeObject( eZURLObjectLink::definition(),
+                                                  array( 'contentobject_attribute_id' => $attributeID,
+                                                         'contentobject_attribute_version' => $version,
+                                                         'url_id' => $urlID ) );
+            }
+            if ( count( $stale ) > 0 )
+            {
+                eZURL::removeUnlinked( $stale );
+            }
+        }
+        catch ( Throwable $e )
+        {
+            // nothing of a transaction that failed half way is committed by a later commit()
+            if ( $db->transactionCounter() > 0 )
+                $db->rollback();
+            throw $e;
+        }
+        $db->commit();
+    }
+
+    /**
+     * The url_id values of the link elements of stored XML.
+     *
+     * @param string $xmlText
+     * @return int[]|null unique positive ids, or null when the text does not parse
+     */
+    public static function urlIDList( $xmlText )
+    {
+        if ( $xmlText === null || strpos( $xmlText, 'url_id' ) === false )
+        {
+            return array();
+        }
+
+        $dom = new DOMDocument( '1.0', 'utf-8' );
+        $useInternalErrors = libxml_use_internal_errors( true );
+        $parsed = $dom->loadXML( $xmlText );
+        libxml_clear_errors();
+        libxml_use_internal_errors( $useInternalErrors );
+        if ( !$parsed )
+        {
+            return null;
+        }
+        return self::urlIDsOfDOM( $dom );
+    }
+
+    /**
+     * @param DOMDocument $dom
+     * @return int[] unique positive url_id values of the link elements
+     */
+    private static function urlIDsOfDOM( $dom )
+    {
+        $ids = array();
+        foreach ( $dom->getElementsByTagName( 'link' ) as $link )
+        {
+            // External 'http://'-style links only, not the internal object or node links.
+            if ( $link->hasAttribute( 'url_id' ) && (int)$link->getAttribute( 'url_id' ) > 0 )
+            {
+                $ids[(int)$link->getAttribute( 'url_id' )] = (int)$link->getAttribute( 'url_id' );
+            }
+        }
+        return array_values( $ids );
     }
 
     /*!
@@ -841,66 +957,23 @@ class eZXMLTextType extends eZDataType
         if ( isset( self::$deletedStoredObjectAttribute[ $contentObjectAttributeID ] ) )
             return;
 
+        $linkVersion = $version ? $version : false;
         $db = eZDB::instance();
-
-        /* First we remove the link between the keyword and the object
-         * attribute to be removed */
-        if ( $version == null )
+        $db->begin();
+        try
         {
-            eZPersistentObject::removeObject( eZURLObjectLink::definition(),
-                                              array( 'contentobject_attribute_id' => $contentObjectAttributeID ) );
-
+            // Only the addresses this attribute (version) named are candidates for removal.
+            $urlIDs = eZURLObjectLink::fetchLinkList( $contentObjectAttributeID, $linkVersion, false );
+            eZURLObjectLink::removeURLlinkList( $contentObjectAttributeID, $linkVersion );
+            eZURL::removeUnlinked( $urlIDs );
         }
-        else
+        catch ( Throwable $e )
         {
-            eZPersistentObject::removeObject( eZURLObjectLink::definition(),
-                                              array( 'contentobject_attribute_id' => $contentObjectAttributeID,
-                                                     'contentobject_attribute_version' => $version ) );
+            if ( $db->transactionCounter() > 0 )
+                $db->rollback();
+            throw $e;
         }
-
-        /* Here we figure out which URLs are not in use at all */
-        if ( $db->databaseName() === 'mongo' )
-        {
-            // Find ezurl IDs that have no matching row in ezurl_object_link
-            $linkedIDs = array_column(
-                $db->aggregate( 'ezurl_object_link', [ [ '$project' => [ '_id' => 0, 'url_id' => 1 ] ] ] ),
-                'url_id'
-            );
-            $linkedIDs = array_values( array_unique( array_map( 'intval', $linkedIDs ) ) );
-            $res = $db->aggregate( 'ezurl', [
-                [ '$match'   => [ 'id' => [ '$nin' => $linkedIDs ] ] ],
-                [ '$project' => [ '_id' => 0, 'id' => 1 ] ],
-            ] );
-        }
-        elseif ( $db->databaseName() == 'oracle' )
-        {
-            $res = $db->arrayQuery( "SELECT DISTINCT id
-                                     FROM ezurl, ezurl_object_link
-                                     WHERE ezurl.id = ezurl_object_link.url_id(+)
-                                         AND url_id IS NULL" );
-        }
-        else
-        {
-            $res = $db->arrayQuery(" SELECT DISTINCT id
-                                     FROM ezurl LEFT JOIN ezurl_object_link ON (ezurl.id  = ezurl_object_link.url_id)
-                                     WHERE url_id IS NULL" );
-        }
-
-        /* And if there are some, we delete them */
-        if ( count( $res ) )
-        {
-            $unusedUrlIDs = array();
-            foreach ( $res as $record )
-                $unusedUrlIDs[] = (int)$record['id'];
-
-            if ( $db->databaseName() === 'mongo' )
-                $db->deleteWhere( 'ezurl', [ 'id' => [ '$in' => $unusedUrlIDs ] ] );
-            else
-            {
-                $unusedUrlIDString = implode( ', ', $unusedUrlIDs );
-                $db->query( "DELETE FROM ezurl WHERE id IN ($unusedUrlIDString)" );
-            }
-        }
+        $db->commit();
 
         /* If all the versions/urls of the attribute were removed, do not try to remove them again */
         if ( $version == null )

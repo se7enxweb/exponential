@@ -96,6 +96,34 @@ class Action extends \Exponential\Runnable\ModuleView
     }
 
     /**
+     * The ids of the nodes the user may remove as a location and that are not the main location of their object.
+     * The main location is left out, as the Locations list of the admin offers no removal for it: a crafted request
+     * cannot remove it from this list (make another location the main one first).
+     *
+     * @param array $nodes fetched nodes, entries that are null or false are ignored
+     * @return int[]
+     */
+    public static function removableLocationIDs( array $nodes )
+    {
+        $ids = array();
+        foreach ( $nodes as $node )
+        {
+            if ( !$node )
+                continue;
+            // Security checks: removal rights are required
+            if ( !$node->canRemove() && !$node->canRemoveLocation() )
+                continue;
+            if ( $node->attribute( 'node_id' ) == $node->attribute( 'main_node_id' ) )
+            {
+                \eZDebug::writeWarning( 'Main location ' . (int)$node->attribute( 'node_id' ) . ' left out of the locations to remove', __METHOD__ );
+                continue;
+            }
+            $ids[] = (int)$node->attribute( 'node_id' );
+        }
+        return $ids;
+    }
+
+    /**
      * "Add a location for selected" (the sub items list, SelectedIDArray / DeleteIDArray): AddLocationsButton
      * opens the browse page for the new parent, with what the operation touches and the now-or-background choice;
      * AddLocationsAction (the browse page's answer) gives each selected item's object a location under that node:
@@ -1187,15 +1215,11 @@ class Action extends \Exponential\Runnable\ModuleView
                 $nodes[] = \eZContentObjectTreeNode::fetch( $locationID );
             }
             $removeList = array();
+            $removableIDs = array_flip( self::removableLocationIDs( $nodes ) );
             foreach ( $nodes as $node )
             {
-                if ( $node )
+                if ( $node && isset( $removableIDs[(int)$node->attribute( 'node_id' )] ) )
                 {
-                    // Security checks, removal of current node is not allowed
-                    // and we require removal rights
-                    if ( !$node->canRemove() &&
-                         !$node->canRemoveLocation() )
-                        continue;
                     if ( $node->attribute( 'node_id' ) == $nodeID )
                     {
                         $redirectNodeID = $node->attribute( 'parent_node_id' );

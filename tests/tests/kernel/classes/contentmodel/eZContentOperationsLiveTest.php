@@ -114,7 +114,8 @@ class eZContentOperationsLiveTest extends expContentModelLiveTestCase
         eZContentObject::clearCache();
         $this->assertCount( 2, eZContentObject::fetch( $item['object'] )->assignedNodes() );
 
-        $this->assertSame( array( 'status' => true ), eZContentOperationCollection::removeNodes( array( $item['node'] ) ) );
+        $this->assertSame( array( 'status' => true, 'removed' => array( $item['node'] ), 'skipped' => array() ),
+                           eZContentOperationCollection::removeNodes( array( $item['node'] ) ) );
         eZContentObject::clearCache();
         $object = eZContentObject::fetch( $item['object'] );
         $this->assertSame( eZContentObject::STATUS_PUBLISHED, (int)$object->attribute( 'status' ) );
@@ -318,6 +319,10 @@ class eZContentOperationsLiveTest extends expContentModelLiveTestCase
 
     public function testFeedForANode()
     {
+        // the shipped site.ini names no class a feed is made for (DefaultFeedItemClasses[] is empty): an installation does
+        $feedClasses = eZINI::instance()->variable( 'RSSSettings', 'DefaultFeedItemClasses' );
+        if ( !is_array( $feedClasses ) || !isset( $feedClasses['folder'] ) )
+            $this->markTestSkipped( 'needs site.ini [RSSSettings] DefaultFeedItemClasses[folder] of an installed site' );
         $base = $this->base( 'feed' );
         $this->assertSame( array( 'result' => false ), eZRSSFunctionCollection::hasExportByNode( $base['node'] ) );
         $this->assertSame( array( 'status' => true ), eZContentOperationCollection::createFeedForNode( $base['node'] ) );

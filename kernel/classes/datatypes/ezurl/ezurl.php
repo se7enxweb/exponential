@@ -89,6 +89,46 @@ class eZURL extends eZPersistentObject
     }
 
     /**
+     * Removes those of the given addresses that no link row names any more.
+     *
+     * Not transaction safe: call it inside the transaction that removed the link rows.
+     *
+     * @param int[] $urlIDList ids of the addresses to examine
+     * @return void
+     */
+    static function removeUnlinked( array $urlIDList )
+    {
+        $ids = array();
+        foreach ( $urlIDList as $urlID )
+        {
+            if ( (int)$urlID > 0 )
+            {
+                $ids[(int)$urlID] = (int)$urlID;
+            }
+        }
+
+        foreach ( array_chunk( array_values( $ids ), 500 ) as $chunk )
+        {
+            $rows = eZPersistentObject::fetchObjectList( eZURLObjectLink::definition(),
+                                                         array( 'url_id' ),
+                                                         array( 'url_id' => array( $chunk ) ),
+                                                         null, null, false );
+            $linked = array();
+            foreach ( (array)$rows as $row )
+            {
+                $linked[(int)$row['url_id']] = true;
+            }
+            foreach ( $chunk as $urlID )
+            {
+                if ( !isset( $linked[$urlID] ) )
+                {
+                    self::removeByID( $urlID );
+                }
+            }
+        }
+    }
+
+    /**
      * Registers an URL to the URL database and returns the URL id.
      * If URL is already present, the method will check the checksum and update the URL if needed
      * @param string $url

@@ -89,7 +89,7 @@ class eZScriptTrashPurge
         $trashed = self::trashedBefore( $trashedDays );
         if ( $trashed === false )
         {
-            $this->cli->error( "Cannot purge items trashed at least $trashedDays days ago: the date is out of range." );
+            $this->cli->error( "Cannot purge items trashed at least $trashedDays days ago: not a whole number of days greater than 0, or the date is out of range." );
             return false;
         }
 
@@ -169,22 +169,51 @@ class eZScriptTrashPurge
      * past that is not that many days back; either is refused. Only a time within a day of $trashedDays * 86400
      * seconds back is accepted (a change of daylight saving time moves it by an hour).
      *
-     * @param int|null $trashedDays
+     * Only null means "no age limit". Anything that is not a whole number of days greater than 0 (0, an empty
+     * string, false, a negative, fractional or non-numeric value) is refused, so that a mistyped age never turns
+     * into "purge everything".
+     *
+     * @param int|string|null $trashedDays
      * @param int|null $now null: time()
-     * @return int|null|false the timestamp; null for no age (purge everything); false for an age out of range
+     * @return int|null|false the timestamp; null for no age (purge everything); false for an invalid age or one out of range
      */
     public static function trashedBefore( $trashedDays, $now = null )
     {
-        if ( !$trashedDays )
+        if ( $trashedDays === null )
             return null;
+        if ( !is_int( $trashedDays ) && !( is_string( $trashedDays ) && ctype_digit( $trashedDays ) ) )
+            return false;
+        if ( (int)$trashedDays <= 0 )
+            return false;
         if ( $now === null )
             $now = time();
-        if ( !is_numeric( $trashedDays ) )
-            return false;
         $trashed = strtotime( "-{$trashedDays} days", $now );
         if ( !is_int( $trashed ) || $trashed >= $now || abs( ( $now - $trashed ) / 86400 - $trashedDays ) > 1 )
             return false;
         return $trashed;
+    }
+
+    /**
+     * The value of a --trashed-days option as a number of days.
+     *
+     * An option that is not given is null (no age limit). A value that is given must be a whole number of days
+     * greater than 0 and up to 36500; an empty, zero, negative, fractional, non-numeric or larger value is false, so
+     * that a mistyped age never turns into "purge everything".
+     *
+     * @param mixed $value the option as the command line gave it, null when it was not given
+     * @return int|null|false the days; null for no age limit; false for an invalid value
+     */
+    public static function trashedDaysOption( $value )
+    {
+        if ( $value === null )
+            return null;
+        if ( !is_int( $value ) && !( is_string( $value ) && ctype_digit( $value ) ) )
+            return false;
+        $days = (int)$value;
+        // The upper limit is the one of the cronjob setting; a longer string of digits saturates the cast
+        if ( $days <= 0 || $days > 36500 )
+            return false;
+        return $days;
     }
 
     /**

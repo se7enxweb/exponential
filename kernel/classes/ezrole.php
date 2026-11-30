@@ -621,6 +621,8 @@ class eZRole extends eZPersistentObject
         {
             $pathString = $node->attribute( 'path_string' );
             $nodeID = $node->attribute( 'node_id' );
+            // what was removed: only then has anyone's access changed (accessChangedByCleanup())
+            $assignmentsRemoved = 0;
             if ( $db->databaseName() === 'mongo' )
             {
                 // Delete ezuser_role assignments whose limit_value starts with $pathString (Subtree scope)
@@ -628,10 +630,16 @@ class eZRole extends eZPersistentObject
                     'limit_identifier' => 'Subtree',
                     'limit_value'      => [ '$regex' => '^' . preg_quote( $pathString ) ],
                 ] );
+                // the driver does not say how many went: counted as a change, as before
+                $assignmentsRemoved = 1;
             }
             else
             {
-                $db->query( "DELETE FROM ezuser_role
+                $rows = $db->arrayQuery( "SELECT COUNT(*) AS row_count FROM ezuser_role
+                         WHERE limit_value LIKE '$pathString%' AND limit_identifier='Subtree'" );
+                $assignmentsRemoved = is_array( $rows ) && isset( $rows[0]['row_count'] ) ? (int)$rows[0]['row_count'] : 1;
+                if ( $assignmentsRemoved > 0 )
+                    $db->query( "DELETE FROM ezuser_role
                          WHERE limit_value LIKE '$pathString%' AND limit_identifier='Subtree'" );
             }
                             // Clean up subtree limitations related to this object
@@ -691,7 +699,11 @@ class eZRole extends eZPersistentObject
                 }
             }
 
-            eZRole::expireCache();
+            // Every user's access, and with it every page of the page cache, is expired only when a role assignment or
+            // a policy limitation pointed at the node. Before, removing any node (a comment, a trashed article, a user)
+            // expired them all, and the page cache started again from nothing.
+            if ( self::accessChangedByCleanup( $assignmentsRemoved, count( $limitationsToFix ), count( $limitationsToFixNode ) ) )
+                eZRole::expireCache();
 
         }
         catch ( Throwable $e )
@@ -703,6 +715,20 @@ class eZRole extends eZPersistentObject
         }
         $db->commit();
 
+    }
+
+    /**
+     * Whether removing a node changed anyone's access (pure): a role assignment limited to its subtree went, or a
+     * policy limitation named its subtree or the node itself.
+     *
+     * @param int $assignmentsRemoved subtree-limited role assignments removed
+     * @param int $subtreeLimitations policy subtree limitations that named the node's subtree
+     * @param int $nodeLimitations policy node limitations that named the node
+     * @return bool
+     */
+    public static function accessChangedByCleanup( $assignmentsRemoved, $subtreeLimitations, $nodeLimitations )
+    {
+        return (int)$assignmentsRemoved > 0 || (int)$subtreeLimitations > 0 || (int)$nodeLimitations > 0;
     }
 
     /**

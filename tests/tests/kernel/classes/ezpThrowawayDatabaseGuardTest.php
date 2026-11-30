@@ -95,4 +95,27 @@ class ezpThrowawayDatabaseGuardTest extends PHPUnit\Framework\TestCase
         self::assertArrayHasKey( 'port', $dsn->parts );
         self::assertSame( array(), ( new ezpDsn( '' ) )->parts );
     }
+
+    /** EXP_TEST_THROWAWAY=disabled: no throwaway database, as on a server without MySQL/MariaDB (CI's DB-less job) */
+    public function testThrowawayCanBeSwitchedOff()
+    {
+        $property = new ReflectionProperty( 'ezpThrowawayDatabase', 'unavailable' );
+        if ( PHP_VERSION_ID < 80100 )
+            $property->setAccessible( true );
+        $saved = $property->getValue();
+        $env = getenv( 'EXP_TEST_THROWAWAY' );
+        try
+        {
+            putenv( 'EXP_TEST_THROWAWAY=disabled' );
+            $property->setValue( null, false );
+            $reason = ezpThrowawayDatabase::unavailableReason();
+            self::assertIsString( $reason );
+            self::assertStringContainsString( 'EXP_TEST_THROWAWAY=disabled', $reason );
+        }
+        finally
+        {
+            putenv( $env === false ? 'EXP_TEST_THROWAWAY' : 'EXP_TEST_THROWAWAY=' . $env );
+            $property->setValue( null, $saved );
+        }
+    }
 }

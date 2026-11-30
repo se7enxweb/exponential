@@ -20,6 +20,25 @@ namespace Exponential\View\Kernel\Shop
 
 class Wishlist extends \Exponential\Runnable\ModuleView
 {
+    /**
+     * The ids of a posted list that are positive whole numbers; everything else is left out.
+     *
+     * @param mixed $posted
+     * @return int[] in posted order
+     */
+    public static function postedItemIDs( $posted )
+    {
+        $ids = array();
+        if ( !is_array( $posted ) )
+            return $ids;
+        foreach ( $posted as $value )
+        {
+            if ( ( is_int( $value ) || ( is_string( $value ) && ctype_digit( $value ) ) ) && (int)$value > 0 )
+                $ids[] = (int)$value;
+        }
+        return $ids;
+    }
+
     public function run( array $scope )
     {
         // the including function's variables ($Params, $Module, $cli, ...)
@@ -42,6 +61,9 @@ class Wishlist extends \Exponential\Runnable\ModuleView
             if ( $http->hasPostVariable( 'eZOption' ) )
                 $optionList = $http->postVariable( 'eZOption' );
             else
+                $optionList = array();
+            // options are posted as a list per attribute; a single value is no selection
+            if ( !is_array( $optionList ) )
                 $optionList = array();
 
             //$price = 0.0;
@@ -87,20 +109,7 @@ class Wishlist extends \Exponential\Runnable\ModuleView
                         {
                             break;
                         }
-                        $theSame = true;
-                        foreach ( $options as $option )
-                        {
-                            /* If any option differs, go away: */
-                            if ( ( is_array( $optionList[$option['object_attribute_id']] ) &&
-                                   !in_array( $option['option_item_id'], $optionList[$option['object_attribute_id']] ) )
-                              || ( !is_array( $optionList[$option['object_attribute_id']] ) &&
-                                   $option['option_item_id'] != $optionList[$option['object_attribute_id']] ) )
-                            {
-                                $theSame = false;
-                                break;
-                            }
-                        }
-                        if ( $theSame )
+                        if ( \eZShopFunctions::isSameOptionSelection( $options, $optionList ) )
                         {
                             $itemID = $item['id'];
                             break;
@@ -207,9 +216,9 @@ class Wishlist extends \Exponential\Runnable\ModuleView
             $db->begin();
             try
             {
-                foreach ( $itemList as $item )
+                foreach ( self::postedItemIDs( $itemList ) as $itemID )
                 {
-                    $wishList->removeItem( $item );
+                    $wishList->removeItem( $itemID );
                 }
             }
             catch ( \Throwable $e )
