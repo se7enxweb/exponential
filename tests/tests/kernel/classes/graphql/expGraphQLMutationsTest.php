@@ -5,7 +5,8 @@
  * key, the form token of a session); the audit of each mutation and of each refusal (never a field value); the
  * response cache expired by a mutation that changed something, never by a refused or cancelled one; the error
  * codes FORBIDDEN and NOT_FOUND of the writer; multipart requests and the scalar Upload; the checks of FieldInput;
- * the checks of uploaded files; preview tokens; uploadFromUrl's host list.
+ * the checks of uploaded files; preview tokens; uploadFromUrl's host list; the mutations of schema extensions that are
+ * open to anonymous callers (anonymousMutationFields()) while AnonymousMutations is off.
  *
  * The kernel's write path (expGraphQLWriter) is replaced by a recording writer: what the kernel's operations do
  * with a database is tested by their own tests.
@@ -93,6 +94,42 @@ class expGraphQLMutationsTestCheck implements expGraphQLUploadCheck
     {
         return strpos( $upload->name, 'virus' ) !== false ? 'The file contains a virus.' : null;
     }
+}
+
+class expGraphQLMutationsTestExtension implements expGraphQLSchemaExtension, expGraphQLMutationExtension
+{
+    /** @var string[] the mutations it adds */
+    public $names;
+
+    /** @var string[] what each of its mutations was called with */
+    public static $calls = array();
+
+    public function __construct( array $names ) { $this->names = $names; }
+    public function isAvailable() { return true; }
+    public function name() { return 'test/' . implode( ',', $this->names ); }
+    public function queryFields( expGraphQLTypes $types ) { return array(); }
+    public function locationFields( expGraphQLTypes $types ) { return array(); }
+    public function datatypes() { return array(); }
+    public function fieldMapping( array $attribute, expGraphQLTypes $types ) { return null; }
+
+    public function mutationFields( expGraphQLTypes $types )
+    {
+        $fields = array();
+        foreach ( $this->names as $name )
+            $fields[$name] = array( 'type' => \GraphQL\Type\Definition\Type::string(),
+                                    'resolve' => function () use ( $name ) { expGraphQLMutationsTestExtension::$calls[] = $name; return 'ran ' . $name; } );
+        return $fields;
+    }
+}
+
+/** An extension that names mutations open to anonymous callers (the optional anonymousMutationFields()). */
+class expGraphQLMutationsTestOpenExtension extends expGraphQLMutationsTestExtension
+{
+    /** @var string[] */
+    public $open;
+
+    public function __construct( array $names, array $open ) { parent::__construct( $names ); $this->open = $open; }
+    public function anonymousMutationFields() { return $this->open; }
 }
 
 class expGraphQLMutationsTest extends PHPUnit\Framework\TestCase
@@ -333,6 +370,114 @@ class expGraphQLMutationsTest extends PHPUnit\Framework\TestCase
         $this->setting( 'MutationsEnabled', 'disabled' );
         $answer = $this->runQuery( '{ __typename }', $this->context( expGraphQLContext::AUTH_ANONYMOUS, 'GET' ) );
         $this->assertArrayNotHasKey( 'errors', $answer );
+    }
+
+    /**
+     * @param expGraphQLSchemaExtension[] $extensions
+     * @return array the answer of the server with these extensions
+     */
+    protected function runWithExtensions( $query, expGraphQLContext $context, array $extensions )
+    {
+        expGraphQLMutationsTestExtension::$calls = array();
+        $builder = new expGraphQLSchemaBuilder( self::catalogue(), new expGraphQLNaming( 'identifier' ), $extensions );
+        return ( new expGraphQLServer( $builder ) )->execute( $query, null, null, $context );
+    }
+
+    /** @return expGraphQLSchemaExtension[] one extension with open mutations and a closed one, one without the method */
+    protected static function anonymousExtensions()
+    {
+        return array( new expGraphQLMutationsTestOpenExtension( array( 'testSubscribe', 'testConfirm', 'testWrite' ), array( 'testSubscribe', 'testConfirm' ) ),
+                      new expGraphQLMutationsTestExtension( array( 'testOther' ) ) );
+    }
+
+    public function testAnonymousRunsMutationsAnExtensionOpens()
+    {
+        $this->setting( 'MutationsEnabled', 'enabled' );
+        $this->setting( 'AnonymousMutations', 'disabled' );
+        $answer = $this->runWithExtensions( 'mutation { a: testSubscribe __typename b: testConfirm }', $this->context( expGraphQLContext::AUTH_ANONYMOUS ),
+                                            self::anonymousExtensions() );
+        $this->assertArrayNotHasKey( 'errors', $answer, json_encode( $answer ) );
+        $this->assertSame( array( 'a' => 'ran testSubscribe', '__typename' => 'Mutation', 'b' => 'ran testConfirm' ), $answer['data'] );
+        $this->assertSame( array( 'testSubscribe', 'testConfirm' ), expGraphQLMutationsTestExtension::$calls );
+        $this->assertSame( array(), $this->audit, 'no refusal recorded' );
+    }
+
+    public function testAnonymousIsRefusedWhenOneFieldIsNotOpen()
+    {
+        $this->setting( 'MutationsEnabled', 'enabled' );
+        $this->setting( 'AnonymousMutations', 'disabled' );
+        $cases = array(
+            'a closed field of the same extension' => 'mutation { testSubscribe testWrite }',
+            'a field of an extension without anonymousMutationFields()' => 'mutation { testSubscribe testOther }',
+            'only an extension without the method' => 'mutation { testOther }',
+            'a kernel mutation' => self::CREATE,
+            'a fragment spread at the root' => 'mutation { ...F } fragment F on Mutation { testSubscribe }',
+            'an inline fragment at the root' => 'mutation { ... on Mutation { testSubscribe } }',
+            'only __typename' => 'mutation { __typename }',
+        );
+        foreach ( $cases as $case => $query )
+        {
+            $this->audit = array();
+            $context = $this->context( expGraphQLContext::AUTH_ANONYMOUS );
+            $answer = $this->runWithExtensions( $query, $context, self::anonymousExtensions() );
+            $this->assertSame( 'FORBIDDEN', $answer['errors'][0]['extensions']['code'], $case );
+            $this->assertArrayNotHasKey( 'data', $answer, $case );
+            $this->assertSame( array(), expGraphQLMutationsTestExtension::$calls, $case . ': nothing ran' );
+            $this->assertSame( array(), $context->writer->calls, $case . ': nothing written' );
+            $this->assertSame( 'anonymous', $this->audit[0][2]['reason'], $case . ': the refusal is audited' );
+        }
+    }
+
+    public function testAnExtensionCannotOpenAKernelMutationOrAnotherExtensionsField()
+    {
+        $this->setting( 'MutationsEnabled', 'enabled' );
+        $this->setting( 'AnonymousMutations', 'disabled' );
+        $extensions = array( new expGraphQLMutationsTestExtension( array( 'testShared' ) ),
+                             new expGraphQLMutationsTestOpenExtension( array( 'createContent', 'testShared', 'testOwn' ), array( 'createContent', 'testShared', 'testOwn' ) ) );
+        foreach ( array( self::CREATE, 'mutation { testShared }' ) as $query )
+        {
+            $answer = $this->runWithExtensions( $query, $this->context( expGraphQLContext::AUTH_ANONYMOUS ), $extensions );
+            $this->assertSame( 'FORBIDDEN', $answer['errors'][0]['extensions']['code'], $query );
+        }
+        $answer = $this->runWithExtensions( 'mutation { testOwn }', $this->context( expGraphQLContext::AUTH_ANONYMOUS ), $extensions );
+        $this->assertArrayNotHasKey( 'errors', $answer, json_encode( $answer ) );
+    }
+
+    public function testOpenMutationsKeepEveryOtherRule()
+    {
+        $this->setting( 'MutationsEnabled', 'enabled' );
+        $this->setting( 'AnonymousMutations', 'disabled' );
+        $open = 'mutation { testSubscribe }';
+        $answer = $this->runWithExtensions( $open, $this->context( expGraphQLContext::AUTH_ANONYMOUS, 'GET' ), self::anonymousExtensions() );
+        $this->assertSame( 'BAD_USER_INPUT', $answer['errors'][0]['extensions']['code'], 'GET stays refused' );
+        $key = $this->context( expGraphQLContext::AUTH_API_KEY );
+        $key->apiKeyScopes = array( 'graphql:read' );
+        $answer = $this->runWithExtensions( $open, $key, self::anonymousExtensions() );
+        $this->assertSame( 'FORBIDDEN', $answer['errors'][0]['extensions']['code'], 'a key without graphql:write stays refused' );
+        $answer = $this->runWithExtensions( $open, $this->context( expGraphQLContext::AUTH_SESSION ), self::anonymousExtensions() );
+        $this->assertSame( 'FORBIDDEN', $answer['errors'][0]['extensions']['code'], 'a session without its form token stays refused' );
+        $this->assertSame( array(), expGraphQLMutationsTestExtension::$calls );
+
+        $this->setting( 'MutationsEnabled', 'disabled' );
+        $answer = $this->runWithExtensions( $open, $this->context( expGraphQLContext::AUTH_ANONYMOUS ), self::anonymousExtensions() );
+        $this->assertSame( 'DISABLED', $answer['errors'][0]['extensions']['code'], 'switched off stays switched off' );
+    }
+
+    public function testAnonymousMutationsEnabledIsUnchanged()
+    {
+        $this->setting( 'MutationsEnabled', 'enabled' );
+        $this->setting( 'AnonymousMutations', 'enabled' );
+        $answer = $this->runWithExtensions( 'mutation { testWrite testOther }', $this->context( expGraphQLContext::AUTH_ANONYMOUS ), self::anonymousExtensions() );
+        $this->assertArrayNotHasKey( 'errors', $answer, json_encode( $answer ) );
+        $this->assertSame( array( 'testWrite', 'testOther' ), expGraphQLMutationsTestExtension::$calls );
+    }
+
+    public function testOpenFieldsOfTheExtensions()
+    {
+        $types = new expGraphQLTypes( function () { return null; }, self::anonymousExtensions() );
+        $this->assertSame( array( 'testSubscribe', 'testConfirm' ), $types->anonymousMutationFieldNames( array( 'createContent' ) ) );
+        $this->assertSame( array( 'testConfirm' ), $types->anonymousMutationFieldNames( array( 'testSubscribe' ) ), 'a name taken by the kernel stays closed' );
+        $this->assertSame( array(), ( new expGraphQLTypes( function () { return null; } ) )->anonymousMutationFieldNames( array() ) );
     }
 
     public function testWriterErrorsKeepTheirCodes()

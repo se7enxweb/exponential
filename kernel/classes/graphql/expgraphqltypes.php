@@ -77,6 +77,39 @@ class expGraphQLTypes
     }
 
     /**
+     * The fields of Mutation that an extension adds and names open to anonymous callers through the optional method
+     * anonymousMutationFields() of expGraphQLMutationExtension. Only a name the extension really adds counts: one the
+     * kernel has ($taken) or an earlier extension added stays closed.
+     *
+     * @param string[] $taken the names of Mutation that are not the extensions' (the kernel's own)
+     * @return string[]
+     */
+    public function anonymousMutationFieldNames( array $taken )
+    {
+        $open = array();
+        $seen = array_fill_keys( $taken, true );
+        foreach ( $this->extensions as $extension )
+        {
+            if ( !$extension instanceof expGraphQLMutationExtension )
+                continue;
+            $own = array();
+            foreach ( array_keys( (array)$extension->mutationFields( $this ) ) as $name )
+            {
+                if ( !isset( $seen[$name] ) )
+                    $own[$name] = $seen[$name] = true;
+            }
+            if ( !method_exists( $extension, 'anonymousMutationFields' ) )
+                continue;
+            foreach ( (array)$extension->anonymousMutationFields() as $name )
+            {
+                if ( is_string( $name ) && isset( $own[$name] ) && !in_array( $name, $open, true ) )
+                    $open[] = $name;
+            }
+        }
+        return $open;
+    }
+
+    /**
      * @param string $name
      * @param callable $factory
      * @return Type

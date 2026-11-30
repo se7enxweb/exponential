@@ -17,6 +17,8 @@
  *
  * Who may run one (refusal(), before the query runs): a POST (never a GET), signed in (AnonymousMutations), with a
  * personal API key only when it has the scope graphql:write, with a session only when the form token came along.
+ * An anonymous operation passes without AnonymousMutations only when every root field is one a schema extension
+ * names open to anonymous callers (openToAnonymous(); expGraphQLMutationExtension, anonymousMutationFields()).
  * Then each mutation checks the user's policies on the content it changes (expGraphQLWriter), runs the kernel's
  * operations (workflows included), is recorded in the audit (content.graphql.mutation; a refusal or an error as
  * content.graphql.mutation.failed, with its reason), and expires the response cache when it changed something.
@@ -57,9 +59,11 @@ class expGraphQLMutations
      * Why the request may not run a mutation, or null. Recorded in the audit when it refuses.
      *
      * @param expGraphQLContext $ctx
+     * @param bool $openToAnonymous every root field of the operation is open to anonymous callers (openToAnonymous()):
+     *                              an anonymous request then passes the anonymous rule; every other rule stays
      * @return array|null array( message, code )
      */
-    public static function refusal( expGraphQLContext $ctx )
+    public static function refusal( expGraphQLContext $ctx, $openToAnonymous = false )
     {
         $refusal = null;
         $reason = '';
@@ -73,7 +77,7 @@ class expGraphQLMutations
             $refusal = array( expGraphQLMessage::tr( 'Send a mutation with POST.' ), expGraphQLError::BAD_USER_INPUT );
             $reason = 'get';
         }
-        else if ( !$ctx->isSignedIn() && expGraphQL::setting( 'AnonymousMutations', 'disabled' ) !== 'enabled' )
+        else if ( !$ctx->isSignedIn() && !$openToAnonymous && expGraphQL::setting( 'AnonymousMutations', 'disabled' ) !== 'enabled' )
         {
             $refusal = array( expGraphQLMessage::tr( 'Sign in to change content.' ), expGraphQLError::FORBIDDEN );
             $reason = 'anonymous';
@@ -92,6 +96,33 @@ class expGraphQLMutations
             $ctx->audit( 'event', self::AUDIT_FAILED, array( 'object' => array( 'type' => 'graphql', 'id' => 'mutation' ), 'result' => 'refused',
                                                              'reason' => $reason, 'after' => self::auditExtra( $ctx, null ) ) );
         return $refusal;
+    }
+
+    /**
+     * Whether every root field of a mutation operation is open to anonymous callers: named by a schema extension
+     * through anonymousMutationFields() (expGraphQLTypes::anonymousMutationFieldNames()). __typename may come along;
+     * a fragment spread or an inline fragment at the root, or no open field at all, is not open.
+     *
+     * @param \GraphQL\Language\AST\OperationDefinitionNode|null $operation
+     * @param expGraphQLTypes $types the types of the schema (its extensions)
+     * @return bool
+     */
+    public static function openToAnonymous( $operation, expGraphQLTypes $types )
+    {
+        if ( !$operation instanceof \GraphQL\Language\AST\OperationDefinitionNode || $operation->operation !== 'mutation' )
+            return false;
+        $names = array();
+        foreach ( $operation->selectionSet->selections as $selection )
+        {
+            if ( !$selection instanceof \GraphQL\Language\AST\FieldNode )
+                return false;
+            if ( $selection->name->value !== '__typename' )
+                $names[] = $selection->name->value;
+        }
+        if ( !$names )
+            return false;
+        $open = $types->anonymousMutationFieldNames( array_keys( self::fields( $types, true ) ) );
+        return !array_diff( $names, $open );
     }
 
     /**
@@ -127,9 +158,10 @@ class expGraphQLMutations
 
     /**
      * @param expGraphQLTypes $types
+     * @param bool $kernelOnly only the kernel's own mutations, without those of the schema extensions
      * @return array the fields of Mutation
      */
-    public static function fields( expGraphQLTypes $types )
+    public static function fields( expGraphQLTypes $types, $kernelOnly = false )
     {
         // nullable: a mutation that fails answers null and an error, and the mutations before it in the request keep their answers
         $payload = self::payloadType( $types );
@@ -285,6 +317,8 @@ class expGraphQLMutations
                 },
             ),
         );
+        if ( $kernelOnly )
+            return $kernel;
         // the mutations of schema extensions (expGraphQLMutationExtension) after the kernel's; they apply the rules of
         // a mutation themselves (refusal())
         return $kernel + $types->extensionMutationFields();

@@ -118,6 +118,14 @@ class expGraphQLSchemaBuilder
     }
 
     /**
+     * @return expGraphQLTypes the shared types of this schema
+     */
+    public function types()
+    {
+        return $this->types;
+    }
+
+    /**
      * @return array type name => class identifier
      */
     public function typeNames()

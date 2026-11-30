@@ -681,7 +681,9 @@ Solange sie eingeschaltet sind, gelten für jede Mutation dieselben Regeln wie i
   Administration. Eine Veröffentlichung, die ein Freigabe-Workflow anhält, antwortet `PENDING`; eine, die ein Workflow
   abbricht, `CANCELLED`.
 - **Wer eine senden darf.** Eine Mutation wird mit `POST` gesendet, nie mit `GET`. Eine anonyme Anfrage wird abgelehnt
-  (`FORBIDDEN`), außer mit `AnonymousMutations=enabled`, und dann entscheidet die Rolle Anonymous. Ein persönlicher
+  (`FORBIDDEN`), außer mit `AnonymousMutations=enabled`, und dann entscheidet die Rolle Anonymous; die einzige
+  Ausnahme ist eine Operation, deren Wurzelfelder alle eine [Schema-Erweiterung](#schema-erweiterungen) für anonyme
+  Aufrufer öffnet (etwa eine Newsletter-Anmeldung), die dann selbst prüft. Ein persönlicher
   API-Schlüssel braucht neben `graphql:read` den Bereich `graphql:write` (`rest.ini Scopes[graphql:write]=content/edit`).
   Der Sitzungs-Endpunkt (der Playground) braucht das Formular-Token der Sitzung im Header `X-CSRF-Token`, wie jeder
   andere `POST` einer angemeldeten Sitzung. Ein OAuth-Token und die Konsole (`exp:graphql:query --as=<login>`) brauchen
@@ -1480,7 +1482,20 @@ hinzufügen:
   ([die Website-Seitenleiste](website-seitenleiste.md));
 - **Ereignisarten** (seit 6.0.15): Eine Klasse, die zusätzlich `expGraphQLEventExtension` implementiert, gibt Arten
   ihres Pakets für das Ereignisjournal an (`eventKinds()`); siehe [Ereignisarten von Paketen](#ereignisarten-von-paketen).
-  Die Arten und die Namen ihrer Felder gehen in den Schema-Hash ein.
+  Die Arten und die Namen ihrer Felder gehen in den Schema-Hash ein;
+- **Mutationen für anonyme Aufrufer** (seit 6.0.15): Eine Erweiterung, deren Mutationen ein Besucher ohne Anmeldung
+  senden können muss (anmelden, bestätigen, abmelden), nennt sie in der optionalen Methode `anonymousMutationFields()`
+  (ein Array von Feldnamen; nicht Teil des Interfaces, eine Erweiterung ohne sie bleibt unverändert). Der Endpunkt
+  lehnt eine anonyme Mutation ab, bevor ein Resolver läuft, außer mit `AnonymousMutations=enabled`; mit dieser Methode
+  besteht eine anonyme Operation diese eine Regel, wenn **jedes** Wurzelfeld dort von der Erweiterung genannt ist, die
+  es hinzufügt. `__typename` darf dabei sein; ein Fragment-Spread oder ein Inline-Fragment an der Wurzel, eine Mutation
+  des Kernels (`createContent` ...) oder ein Feld einer anderen Erweiterung ist nie offen, die Inhaltsmutationen bleiben
+  also bei `AnonymousMutations=disabled` geschlossen. Alle anderen Regeln bleiben: ausgeschaltet, `GET`, ein Schlüssel
+  ohne `graphql:write`, eine Sitzung ohne ihr Formular-Token, und eine Ablehnung wird wie bisher im Audit
+  aufgezeichnet. Ein solcher Resolver kann `expGraphQLMutations::refusal( $ctx )` nicht aufrufen (es lehnt den anonymen
+  Benutzer ab): Er prüft die anderen Regeln selbst und ergänzt seine eigene Richtlinienprüfung und Ratenbegrenzung.
+  cjw_newsletter ist die erste: ihr `anonymousMutationFields()` gibt
+  `array( 'newsletterSubscribe', 'newsletterConfirm', 'newsletterUnsubscribe' )` zurück.
 
 ```php
 class myColorGraphQLExtension implements expGraphQLSchemaExtension

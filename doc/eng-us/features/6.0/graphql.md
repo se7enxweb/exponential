@@ -668,7 +668,9 @@ every mutation is held to the same rules as the administration:
   `content/hide` and `content/addlocation`, so the workflows triggered on them run as they do in the administration.
   A publish an approval workflow holds answers `PENDING`; one a workflow cancels answers `CANCELLED`.
 - **Who may send one.** A mutation is sent with `POST`, never `GET`. An anonymous request is refused (`FORBIDDEN`)
-  unless `AnonymousMutations=enabled`, and then the role Anonymous decides. A personal API key needs the scope
+  unless `AnonymousMutations=enabled`, and then the role Anonymous decides; the one exception is an operation whose
+  every root field a [schema extension](#schema-extensions) opens to anonymous callers (a newsletter sign-up, for
+  example), which keeps its own guard. A personal API key needs the scope
   `graphql:write` besides `graphql:read` (`rest.ini Scopes[graphql:write]=content/edit`). The session end point
   (the playground) needs the form token of the session in the header `X-CSRF-Token`, as every other `POST` of a
   signed-in session. An OAuth token and the console (`exp:graphql:query --as=<login>`) need nothing more.
@@ -1427,7 +1429,19 @@ An extension adds to the schema with a class implementing `expGraphQLSchemaExten
   website sidebar's `expwtWrite` is one ([the website sidebar](website-sidebar.md));
 - **event kinds** (since 6.0.15): a class that also implements `expGraphQLEventExtension` declares kinds of its
   package for the event journal (`eventKinds()`); see [Event kinds of packages](#event-kinds-of-packages). The kinds
-  and their field names are part of the schema hash.
+  and their field names are part of the schema hash;
+- **mutations open to anonymous callers** (since 6.0.15): an extension that adds mutations a visitor must be able to
+  send without signing in (subscribe, confirm, unsubscribe) names them in the optional method
+  `anonymousMutationFields()` (an array of field names; not part of the interface, so an extension without it is
+  unchanged). The end point refuses an anonymous mutation before any resolver runs unless `AnonymousMutations=enabled`;
+  with this method an anonymous operation passes that one rule when **every** root field is named there by the
+  extension that adds it. `__typename` may come along; a fragment spread or an inline fragment at the root, a kernel
+  mutation (`createContent` ...) or a field another extension adds is never open, so the content mutations stay closed
+  while `AnonymousMutations=disabled`. Every other rule stays: switched off, `GET`, a key without `graphql:write`, a
+  session without its form token, and a refusal is audited as before. Such a resolver cannot call
+  `expGraphQLMutations::refusal( $ctx )` (it refuses the anonymous user): it checks the other rules itself and adds its
+  own policy check and rate limit. cjw_newsletter is the first: its `anonymousMutationFields()` returns
+  `array( 'newsletterSubscribe', 'newsletterConfirm', 'newsletterUnsubscribe' )`.
 
 ```php
 class myColorGraphQLExtension implements expGraphQLSchemaExtension

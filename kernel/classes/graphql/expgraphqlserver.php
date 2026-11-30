@@ -353,6 +353,7 @@ class expGraphQLServer
         // The operation it runs: a mutation is checked before anything runs (expGraphQLMutations::refusal()). A query
         // that cannot be parsed goes to the library as text, which answers its syntax error.
         $source = $query;
+        $operation = null;
         try
         {
             $document = \GraphQL\Language\Parser::parse( $query );
@@ -366,7 +367,10 @@ class expGraphQLServer
         }
         if ( $context->operationType === 'mutation' )
         {
-            $refusal = expGraphQLMutations::refusal( $context );
+            // an anonymous operation whose every root field a schema extension opens to anonymous callers
+            $open = !$context->isSignedIn() && expGraphQL::setting( 'AnonymousMutations', 'disabled' ) !== 'enabled'
+                    && expGraphQLMutations::openToAnonymous( $operation, $this->builder->types() );
+            $refusal = expGraphQLMutations::refusal( $context, $open );
             if ( $refusal !== null )
                 return array( 'errors' => array( self::error( $refusal[0], $refusal[1], $context ) ), 'extensions' => $extensions );
         }
