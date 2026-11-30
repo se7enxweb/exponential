@@ -429,7 +429,8 @@ RateLimitWindow=60
 > aktiv). Der Kernel liefert die von eztags (die Abfragen tag und tags, die eztags-Felder als \[Tag\]), die von  
 > explayouts (die Abfrage layout, Location.layout) und die der Migrationen (die nur lesenden Abfragen migrationStatus,  
 > migrations, migrationRuns und migrationRun, für Benutzer mit migration/read) mit. Eine Erweiterung fügt ihre eigene in  
-> ihrer settings/graphql.ini.append.php hinzu.  
+> ihrer settings/graphql.ini.append.php hinzu. Eine Schema-Erweiterung, die auch expGraphQLEventExtension implementiert,  
+> registriert Ereignisarten ihres Pakets für das Ereignisjournal (\[GraphQLEvents\]); exp:graphql:status listet sie auf.  
 
 Standard: eine Liste mit 3: `expGraphQLTagsExtension`, `expGraphQLLayoutsExtension`, `expMigrationGraphQLExtension`.
 

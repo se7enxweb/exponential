@@ -21,7 +21,9 @@ Never edit `settings/graphql.ini` itself: an update replaces it. Put the setting
 
 > The event journal: what happens to content (publish, update, trash, delete, move, hide, reveal, and the GraphQL  
 > mutations), one JSON line per event in var/<site>/graphql/events/, written at the end of the request that changed  
-> it, and read by the webhooks and the subscriptions. Written only while the API is switched on and somebody listens  
+> it, and read by the webhooks and the subscriptions. Packages add events of kinds their schema extensions register  
+> (newsletter.subscription.confirmed): only the fields the kind declares, never more than 8 KB per event; a webhook or a  
+> subscription gets them only when it names them. Written only while the API is switched on and somebody listens  
 > (Subscriptions=enabled, or a webhook in \[GraphQLWebhooks\] EndpointList\[\]). A file grows to JournalMaxBytes (bytes,  
 > or with k, M, G), then the next one starts; the newest JournalKeep files stay. A subscription or a webhook further  
 > behind than the files kept goes on from the oldest one.  

@@ -55,7 +55,7 @@ not answered with 2xx; 2 wrong options (an unknown webhook, a URL or an event th
 | `--deliver` |  | read the journal and send the deliveries that are due, as the cronjob part does |
 | `--log` |  | the last lines of the delivery log |
 | `--url` | required | the end point (--add): http:// or https:// |
-| `--events` | required | the events it wants (--add), comma separated: publish, update, trash, delete, move, hide, reveal, mutation; none: every event |
+| `--events` | required | the events it wants (--add), comma separated: publish, update, trash, delete, move, hide, reveal, mutation, package kinds (newsletter.subscription.confirmed) or their namespace (newsletter.*); none: every core event |
 | `--siteaccess` | required | only content of these siteaccesses (their root node and languages), comma separated |
 | `--classes` | required | only these class identifiers, comma separated |
 | `--subtree` | required | only content at or below these node ids, comma separated |

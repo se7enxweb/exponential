@@ -174,7 +174,7 @@ An undeclared field is dropped; Data too large
 ## Task 3.5: Settings comments and docs
 
 **Files:** `settings/graphql.ini` (comments only), `doc/eng-us/features/6.0/graphql.md` ("Webhooks"),
-`doc/examples/ini-settings/graphql/GraphQLWebhooks.md`
+`doc/eng-us/examples/ini-settings/graphql/GraphQLWebhooks.md`
 
 - [ ] **Step 1:** Document package kinds and namespaces in `Events[]`, "none named: core kinds only", warnings
 - [ ] **Step 2:** Run the tests that read `settings/graphql.ini`, if any (`grep -rl graphql.ini tests/tests`); expect

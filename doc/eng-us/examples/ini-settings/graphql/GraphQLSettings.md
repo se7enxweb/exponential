@@ -427,7 +427,8 @@ RateLimitWindow=60
 > of eztags (the root queries tag and tags, the eztags fields as \[Tag\]), the one of explayouts (the root query  
 > layout, Location.layout) and the one of the migrations (the read-only root queries migrationStatus, migrations,  
 > migrationRuns and migrationRun, for users with migration/read). An extension adds its own in its  
-> settings/graphql.ini.append.php.  
+> settings/graphql.ini.append.php. A schema extension that also implements expGraphQLEventExtension registers event  
+> kinds of its package for the event journal (\[GraphQLEvents\]); exp:graphql:status lists them.  
 
 Default: a list of 3: `expGraphQLTagsExtension`, `expGraphQLLayoutsExtension`, `expMigrationGraphQLExtension`.
 

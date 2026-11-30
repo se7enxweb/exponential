@@ -30,7 +30,10 @@ Bearbeiten Sie `settings/graphql.ini` nie selbst: Ein Update ersetzt die Datei. 
 >
 >   \[GraphQLWebhook\_shop\]  
 >   URL=https://shop.example.com/hooks/exponential  
->   # die Ereignisse, die er haben will: publish, update, trash, delete, move, hide, reveal, mutation; keine: jedes  
+>   # die Ereignisse, die er haben will: publish, update, trash, delete, move, hide, reveal, mutation; keine: jedes davon.  
+>   # Die Ereignisse von Paketen nur, wenn sie genannt sind: eine Art (newsletter.subscription.confirmed) oder ein  
+>   # Namensraum (newsletter.\*); eine Art, die keine Schema-Erweiterung des Siteaccess registriert, ist eine Warnung, und  
+>   # ihre Ereignisse werden trotzdem gesendet  
 >   Events\[\]=publish  
 >   Events\[\]=update  
 >   # nur Inhalte unter dem Wurzelknoten dieser Siteaccesses, in ihren Sprachen; keine: jeder Siteaccess  

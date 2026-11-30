@@ -29,7 +29,9 @@ Never edit `settings/graphql.ini` itself: an update replaces it. Put the setting
 >
 >   \[GraphQLWebhook\_shop\]  
 >   URL=https://shop.example.com/hooks/exponential  
->   # the events it wants: publish, update, trash, delete, move, hide, reveal, mutation; none: every event  
+>   # the events it wants: publish, update, trash, delete, move, hide, reveal, mutation; none: every one of these.  
+>   # The events of packages only when named: a kind (newsletter.subscription.confirmed) or a namespace (newsletter.\*);  
+>   # a kind no schema extension of the siteaccess registers is a warning, and its events are still sent  
 >   Events\[\]=publish  
 >   Events\[\]=update  
 >   # only content below the root node of these siteaccesses, in their languages; none: every siteaccess  

@@ -170,7 +170,7 @@ files), `kernel/private/classes/views/graphql/playground.php` and its template, 
 expgraphqlstatus.php` and the webhooks command, `autoload/ezp_kernel.php` (two lines by hand, as for WebDAV),
 `settings/graphql.ini` (comments of `[GraphQLWebhooks]` and `[GraphQLEvents]`: package kinds, namespaces; no new
 key), `doc/eng-us/features/6.0/graphql.md` (sections "Real time" and "Schema extensions") and its German page, the example pages under
-`doc/examples/ini-settings/graphql/`. No database table, no new policy: setup keeps `graphql/administrate`, and the
+`doc/eng-us/examples/ini-settings/graphql/`. No database table, no new policy: setup keeps `graphql/administrate`, and the
 policies a kind names belong to its package.
 
 Justification for the kernel edit: the kinds, their checks and the enum live in the kernel; a package cannot add a

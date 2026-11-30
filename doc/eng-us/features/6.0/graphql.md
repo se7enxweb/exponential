@@ -19,7 +19,7 @@ over SSE and WebSocket. What later phases add is listed under [What comes next](
 | Library | `webonyx/graphql-php` 15 (`^15.32.3`), optional: suggested by the kernel, installed by the kernel's own Composer set-up and by the platforms that use version 15; see [The library](#the-library) |
 | Sign-in | an OAuth token, a personal API key with the scope `graphql:read` (and `graphql:write` for mutations), the session (playground), or none (anonymous) |
 | Mutations | on together with the end point (`MutationsEnabled=enabled`, the default; `disabled` per siteaccess for a read-only API); policy-checked, workflows run, audited, `POST` only, signed in |
-| Real time | webhooks (signed POSTs of publish, update, trash, delete, move, hide, reveal and mutation events, with retries) and subscriptions (`/api/graphql/subscribe`: SSE everywhere, a WebSocket with `graphql-transport-ws` on Velocity), each event checked against the subscriber's rights |
+| Real time | webhooks (signed POSTs of publish, update, trash, delete, move, hide, reveal and mutation events, with retries) and subscriptions (`/api/graphql/subscribe`: SSE everywhere, a WebSocket with `graphql-transport-ws` on Velocity), each event checked against the subscriber's rights; packages add [event kinds of their own](#event-kinds-of-packages) (since 6.0.15) |
 | Rights | the user's roles and policies, always; the schema settings decide what can be asked at all |
 | Administration | Setup > GraphQL (policy `graphql/playground`): the end points, the schema, the siteaccesses, the limits, the response cache, the persisted queries, the keys and a playground; switches with `graphql/administrate` |
 | Console | `exp:graphql:enable`, `exp:graphql:disable`, `exp:graphql:status`, `exp:graphql:schema`, `exp:graphql:query`, `exp:graphql:persist`, `exp:graphql:keys`, `exp:graphql:starter`, `exp:graphql:bench`, `exp:graphql:webhooks` |
@@ -870,6 +870,72 @@ A migration that fails and is rolled back leaves none of its events (those not w
 50). A run of migrations itself reaches other systems through the audit log (`system.migration.*`, the webhook sink of
 `audit.ini`), not through the journal.
 
+### Event kinds of packages
+
+Since 6.0.15 a package can tell webhooks and subscriptions about events of its own (a newsletter subscription was
+confirmed, an order was paid, a form was submitted) as kinds of their own, instead of borrowing the kind `mutation`.
+Its [schema extension](#schema-extensions) declares them, and the package notes each event with one call.
+
+**Declaring.** The class listed in `SchemaExtensionList[]` also implements `expGraphQLEventExtension`:
+
+```php
+class myShopGraphQLExtension implements expGraphQLSchemaExtension, expGraphQLEventExtension
+{
+    // isAvailable(), name(), queryFields() ... as for any schema extension
+
+    public function eventKinds()
+    {
+        return array(
+            'shop.order.paid' => array(
+                'description' => 'An order was paid.',
+                'object' => false,                          // not bound to a content object
+                'policy' => array( 'shop', 'administrate' ),  // who may hear it: unlimited access to this policy
+                'fields' => array( 'orderId' => 'int', 'currency' => 'string', 'itemIds' => 'int[]' ),
+            ),
+        );
+    }
+}
+```
+
+| Rule | |
+|---|---|
+| Name | at least two dot-separated segments of lower-case letters and digits, each starting with a letter, at most 64 characters (`shop.order.paid`); the first segment is the package by convention. The kernel's kinds have no dot, so the two never collide |
+| Who may hear it | `object` (the event concerns a content object: who may read the object hears it), `policy` (`array( module, function )`: only who has it **without a limitation** hears it, since a limitation cannot be judged without an object), or both (both must hold); a kind with neither is refused |
+| Fields | at most 20, named like `orderId`, of the types `int`, `string`, `bool`, `int[]`, `string[]` |
+| Duplicates | a kind two extensions declare stays with the first in `SchemaExtensionList[]` |
+
+A declaration that breaks a rule is refused with its reason, the other kinds of the extension are registered, and
+`exp:graphql:status` lists both. A kind is known in a siteaccess while its extension is available there.
+
+**No person data.** The fields are the review point that keeps person data out of the journal and of every webhook:
+they carry ids and states, never e-mail addresses, names or text a person wrote. The kernel cannot judge a value; it
+keeps only what the kind declares, of the declared type.
+
+**Emitting.**
+
+```php
+expGraphQLEventListener::packageEvent( 'shop.order.paid', array( 'orderId' => 812, 'currency' => 'EUR' ) );
+// bound to a content object: its id, and optionally the locations it concerns
+expGraphQLEventListener::packageEvent( 'newsletter.subscription.confirmed', array( 'listId' => 57 ), $listObjectId );
+```
+
+The event is noted like a content event and written at the end of the request, only while somebody listens; one bound
+to an object gets the object's class, locations and languages in the journal. Only the declared fields are kept: an
+undeclared field or one of the wrong type is dropped with a warning naming the field and the kind (never the value), a
+string longer than 1000 characters and a list longer than 100 entries are cut, and fields that take more than 8 KB
+together are left out (the event is written without them, with an error in the log). An unknown kind, or an
+object-bound kind without its object, is logged and not noted. `packageEvent()` answers whether it noted the event; it
+never throws, so the request that notes it never fails because of it. During a migration a package event follows
+`events: none` and otherwise carries the field `migration`, but is never folded into a `summary`.
+
+**Who gets it.** A webhook gets a package event only when its `Events[]` names the kind or its namespace
+(`Events[]=shop.*`); an end point that names no events keeps getting the kernel's kinds only, as before. A
+subscription asks for it in `contentEvents(events: [shop_order_paid])` (in the enum every dot is an underscore);
+`contentEvents` without `events` follows the kernel's kinds only. The event shows its fields in `data`: in a webhook
+payload as an object (`"data":{"orderId":812,"currency":"EUR"}`), in a subscription as a list of
+`ContentEventDatum` (`name`, `value` for a scalar as text, `values` for a list). The header `X-Exponential-Event` and
+the field `event` of a webhook carry the dotted kind.
+
 ### Webhooks
 
 ```bash
@@ -903,7 +969,11 @@ Secret=graphql.webhook.shop
 Payload=event
 ```
 
-`Events[]` empty: every event. `SiteAccessList[]`: only content below the root node of those siteaccesses
+`Events[]` empty: every event of the kernel's kinds; the [kinds of packages](#event-kinds-of-packages) only when
+named, one by one (`Events[]=shop.order.paid`) or by namespace (`Events[]=shop.*`). A named kind that no schema
+extension of the siteaccess reading the settings registers is a warning (in the list of `exp:graphql:webhooks` and
+in Setup > GraphQL), not a refusal: the journal is written by every siteaccess. An event without a content object
+does not reach an end point that filters by siteaccess, class or subtree. `SiteAccessList[]`: only content below the root node of those siteaccesses
 (`content.ini [NodeSettings] RootNode`), in their languages (`SiteLanguageList[]`). `SubtreeList[]`: only content at
 or below those nodes. `Enabled=disabled` keeps an end point but sends it nothing.
 
@@ -991,7 +1061,7 @@ subscription NewArticles {
 
 | Field of `Subscription` | Events |
 |---|---|
-| `contentEvents(events: [ContentEventKind!], classes, parentId, subtreeId)` | those of `events` (none: all) |
+| `contentEvents(events: [ContentEventKind!], classes, parentId, subtreeId)` | those of `events` (none: every kind of the kernel); the [kinds of packages](#event-kinds-of-packages) of the siteaccess only when named |
 | `contentPublished(classes, parentId, subtreeId)` | `publish` and `update` |
 | `contentUpdated(...)` | `update` |
 | `contentDeleted(...)` | `trash` and `delete` (`content` is `null`) |
@@ -1001,9 +1071,16 @@ subscription NewArticles {
 `classes` names class identifiers, `parentId` the node the content is directly below, `subtreeId` a node it is at or
 anywhere below. Each field answers a `ContentEvent`: `id`, `event`, `time`, `objectId`, `remoteId`, `version`,
 `classIdentifier`, `name`, `language`, `languages`, `nodeIds`, `mainNodeId`, `parentNodeIds`, `oldParentNodeId`,
-`newParentNodeId`, `mutation`, and `content` (the content as it is now, any field of the schema). A subscription asks
-for exactly one of these fields; it is checked like a query (depth, complexity, introspection) before its stream
-opens. `/api/graphql` refuses a subscription; send it to `/api/graphql/subscribe`.
+`newParentNodeId`, `mutation`, `data` (the fields of an event of a package, empty for the kernel's events), and
+`content` (the content as it is now, any field of the schema). An event of a kind the schema does not know (its
+package switched off) is skipped; one of a package is delivered by the rule of its kind ([who may hear
+it](#event-kinds-of-packages)). A subscription asks for exactly one of these fields; it is checked like a query
+(depth, complexity, introspection) before its stream opens. `/api/graphql` refuses a subscription; send it to
+`/api/graphql/subscribe`.
+
+```graphql
+subscription { contentEvents(events: [newsletter_subscription_confirmed]) { event time data { name value values } } }
+```
 
 **Server-sent events**, with PHP-FPM behind Apache and with Velocity alike, in the protocol of
 [graphql-sse](https://github.com/enisdenjo/graphql-sse/blob/master/PROTOCOL.md) ("distinct connections"):
@@ -1306,6 +1383,9 @@ classes, and whether mutations are on; then:
   response cache**;
 - **Persisted queries**: their names, SHA-256, size and whether they are stored or shipped, with **Remove** for a
   stored one;
+- **Webhooks**: the end points, their state and deliveries, and a form to add one, which offers the kernel's kinds,
+  the [kinds packages register](#event-kinds-of-packages) in the siteaccess with their description, and one namespace
+  per package (`newsletter.*`); a named kind not registered here is marked with its warning;
 - **API keys**: the personal API keys with `graphql:read` or `graphql:write`, their owner, state and last use (yours, or
   every user's with `graphql/administrate`), with links to the page API access and to every key;
 - a playground: a query, its variables (JSON) and **Run** (or Ctrl+Enter, Cmd+Enter). The query runs with your rights,
@@ -1344,7 +1424,10 @@ An extension adds to the schema with a class implementing `expGraphQLSchemaExten
   `Mutation`, after the kernel's own (a name the kernel uses is kept). Its resolver applies the rules of every mutation
   first: it calls `expGraphQLMutations::refusal( $ctx )` and throws an `expGraphQLError` with what that answers (mutations
   switched off, a GET, an anonymous user, an API key without `graphql:write`, a session without its CSRF token). The
-  website sidebar's `expwtWrite` is one ([the website sidebar](website-sidebar.md)).
+  website sidebar's `expwtWrite` is one ([the website sidebar](website-sidebar.md));
+- **event kinds** (since 6.0.15): a class that also implements `expGraphQLEventExtension` declares kinds of its
+  package for the event journal (`eventKinds()`); see [Event kinds of packages](#event-kinds-of-packages). The kinds
+  and their field names are part of the schema hash.
 
 ```php
 class myColorGraphQLExtension implements expGraphQLSchemaExtension
@@ -1377,7 +1460,7 @@ list the extensions that answer.
 
 | Command | Does |
 |---|---|
-| [`exp:graphql:status`](../../examples/commands/expgraphqlstatus.md) | switched on or off, end point, library and version, limits, introspection, naming, schema hash, classes, the datatypes without a mapping; `--format=text\|json` |
+| [`exp:graphql:status`](../../examples/commands/expgraphqlstatus.md) | switched on or off, end point, library and version, limits, introspection, naming, schema hash, classes, the datatypes without a mapping, the [event kinds of packages](#event-kinds-of-packages) with their extension and the refused declarations with the reason; `--format=text\|json` |
 | [`exp:graphql:schema`](../../examples/commands/expgraphqlschema.md) | the schema: `--format=sdl` (the schema language, for code generators and editors), `json` (the introspection result), `summary` (classes, types, fields, datatypes, mapped or not); `--output=<file>` |
 | [`exp:graphql:query`](../../examples/commands/expgraphqlquery.md) | runs a query, given as the argument, a `.graphql` or `.gql` file, or `-` for standard input, or a persisted query with `--id=<name or sha256>`; `--variables`, `--operation`, `--as=<login>`, `--format=json\|table` |
 | [`exp:graphql:persist`](../../examples/commands/expgraphqlpersist.md) | stores `.graphql` files as [persisted queries](#persisted-queries) after checking them against the schema (`--apply`; `--name=`), `--list` (`--format=text\|json`), `--remove=<name or sha256> --apply` |

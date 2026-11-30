@@ -21,7 +21,7 @@ Phasen hinzufügen, steht unter [Was als Nächstes kommt](#was-als-nächstes-kom
 | Bibliothek | `webonyx/graphql-php` 15 (`^15.32.3`), optional: vom Kernel empfohlen, installiert von der eigenen Composer-Einrichtung des Kernels und von den Plattformen, die Version 15 verwenden; siehe [Die Bibliothek](#die-bibliothek) |
 | Anmeldung | ein OAuth-Token, ein persönlicher API-Schlüssel mit dem Bereich `graphql:read` (und `graphql:write` für Mutationen), die Sitzung (Playground) oder keine (anonym) |
 | Mutationen | zusammen mit dem Endpunkt eingeschaltet (`MutationsEnabled=enabled`, der Standard; `disabled` je Siteaccess für eine API, die nur liest); gegen Richtlinien geprüft, mit Workflows, im Audit, nur `POST`, nur angemeldet |
-| Echtzeit | Webhooks (signierte POSTs der Ereignisse publish, update, trash, delete, move, hide, reveal und mutation, mit Wiederholungen) und Subscriptions (`/api/graphql/subscribe`: SSE überall, ein WebSocket mit `graphql-transport-ws` mit Velocity), jedes Ereignis gegen die Rechte des Abonnenten geprüft |
+| Echtzeit | Webhooks (signierte POSTs der Ereignisse publish, update, trash, delete, move, hide, reveal und mutation, mit Wiederholungen) und Subscriptions (`/api/graphql/subscribe`: SSE überall, ein WebSocket mit `graphql-transport-ws` mit Velocity), jedes Ereignis gegen die Rechte des Abonnenten geprüft; Pakete fügen [eigene Ereignisarten](#ereignisarten-von-paketen) hinzu (seit 6.0.15) |
 | Rechte | immer die Rollen und Richtlinien des Benutzers; die Schema-Einstellungen entscheiden, was überhaupt gefragt werden kann |
 | Administration | Setup > GraphQL (Richtlinie `graphql/playground`): die Endpunkte, das Schema, die Siteaccesses, die Grenzen, der Antwort-Cache, die gespeicherten Abfragen, die Schlüssel und ein Playground; Schalter mit `graphql/administrate` |
 | Konsole | `exp:graphql:enable`, `exp:graphql:disable`, `exp:graphql:status`, `exp:graphql:schema`, `exp:graphql:query`, `exp:graphql:persist`, `exp:graphql:keys`, `exp:graphql:starter`, `exp:graphql:bench`, `exp:graphql:webhooks` |
@@ -890,6 +890,75 @@ Eine Migration, die scheitert und zurückgerollt wird, hinterlässt keines ihrer
 geschrieben war: ein Befehl schreibt alle 50). Ein Lauf von Migrationen selbst erreicht andere Systeme über das
 Audit-Protokoll (`system.migration.*`, die Webhook-Senke von `audit.ini`), nicht über das Journal.
 
+### Ereignisarten von Paketen
+
+Seit 6.0.15 kann ein Paket Webhooks und Subscriptions über eigene Ereignisse informieren (ein Newsletter-Abonnement
+wurde bestätigt, eine Bestellung bezahlt, ein Formular abgeschickt), als eigene Ereignisarten, statt die Art
+`mutation` zu leihen. Seine [Schema-Erweiterung](#schema-erweiterungen) gibt sie an, und das Paket meldet jedes
+Ereignis mit einem Aufruf.
+
+**Angeben.** Die Klasse aus `SchemaExtensionList[]` implementiert zusätzlich `expGraphQLEventExtension`:
+
+```php
+class myShopGraphQLExtension implements expGraphQLSchemaExtension, expGraphQLEventExtension
+{
+    // isAvailable(), name(), queryFields() ... wie bei jeder Schema-Erweiterung
+
+    public function eventKinds()
+    {
+        return array(
+            'shop.order.paid' => array(
+                'description' => 'An order was paid.',
+                'object' => false,                          // an kein Inhaltsobjekt gebunden
+                'policy' => array( 'shop', 'administrate' ),  // wer es hören darf: uneingeschränkter Zugriff auf diese Policy
+                'fields' => array( 'orderId' => 'int', 'currency' => 'string', 'itemIds' => 'int[]' ),
+            ),
+        );
+    }
+}
+```
+
+| Regel | |
+|---|---|
+| Name | mindestens zwei durch Punkte getrennte Teile aus Kleinbuchstaben und Ziffern, jeder mit einem Buchstaben am Anfang, höchstens 64 Zeichen (`shop.order.paid`); der erste Teil ist nach Konvention das Paket. Die Arten des Kernels haben keinen Punkt, die beiden kommen sich also nie in die Quere |
+| Wer es hören darf | `object` (das Ereignis betrifft ein Inhaltsobjekt: wer das Objekt lesen darf, hört es), `policy` (`array( module, function )`: nur wer sie **ohne Einschränkung** hat, hört es, denn eine Einschränkung lässt sich ohne Objekt nicht beurteilen) oder beides (beides muss gelten); eine Art mit keinem von beiden wird abgelehnt |
+| Felder | höchstens 20, benannt wie `orderId`, mit den Typen `int`, `string`, `bool`, `int[]`, `string[]` |
+| Doppelte | eine Art, die zwei Erweiterungen angeben, bleibt bei der ersten in `SchemaExtensionList[]` |
+
+Eine Angabe, die eine Regel bricht, wird mit ihrem Grund abgelehnt, die anderen Arten der Erweiterung werden
+registriert, und `exp:graphql:status` listet beides auf. Eine Art ist in einem Siteaccess bekannt, solange ihre
+Erweiterung dort verfügbar ist.
+
+**Keine Personendaten.** Die Felder sind die Prüfstelle, die Personendaten aus dem Journal und aus jedem Webhook
+heraushält: Sie tragen IDs und Zustände, nie E-Mail-Adressen, Namen oder Text, den eine Person geschrieben hat. Der
+Kernel kann einen Wert nicht beurteilen; er behält nur, was die Art angibt, mit dem angegebenen Typ.
+
+**Melden.**
+
+```php
+expGraphQLEventListener::packageEvent( 'shop.order.paid', array( 'orderId' => 812, 'currency' => 'EUR' ) );
+// an ein Inhaltsobjekt gebunden: seine ID und, wenn gewünscht, die Orte, die es betrifft
+expGraphQLEventListener::packageEvent( 'newsletter.subscription.confirmed', array( 'listId' => 57 ), $listObjectId );
+```
+
+Das Ereignis wird wie ein Inhaltsereignis vermerkt und am Ende der Anfrage geschrieben, nur solange jemand zuhört; eines,
+das an ein Objekt gebunden ist, bekommt im Journal Klasse, Orte und Sprachen des Objekts. Nur die angegebenen Felder
+bleiben: Ein nicht angegebenes Feld oder eines mit falschem Typ fällt mit einer Warnung weg, die Feld und Art nennt
+(nie den Wert), ein String über 1000 Zeichen und eine Liste über 100 Einträge werden gekürzt, und Felder, die zusammen
+mehr als 8 KB brauchen, bleiben weg (das Ereignis wird ohne sie geschrieben, mit einem Fehler im Protokoll). Eine
+unbekannte Art oder eine an ein Objekt gebundene Art ohne ihr Objekt wird protokolliert und nicht vermerkt.
+`packageEvent()` antwortet, ob es das Ereignis vermerkt hat; es wirft nie, die Anfrage, die es meldet, scheitert also
+nie daran. Während einer Migration folgt ein Paketereignis `events: none` und trägt sonst das Feld `migration`, wird
+aber nie in eine `summary` eingerechnet.
+
+**Wer es bekommt.** Ein Webhook bekommt ein Paketereignis nur, wenn seine `Events[]` die Art oder ihren Namensraum
+nennen (`Events[]=shop.*`); ein Endpunkt, der keine Ereignisse nennt, bekommt weiter nur die Arten des Kernels, wie
+bisher. Eine Subscription fragt in `contentEvents(events: [shop_order_paid])` danach (in der Aufzählung ist jeder Punkt
+ein Unterstrich); `contentEvents` ohne `events` folgt nur den Arten des Kernels. Das Ereignis zeigt seine Felder in
+`data`: in der Nutzlast eines Webhooks als Objekt (`"data":{"orderId":812,"currency":"EUR"}`), in einer Subscription
+als Liste von `ContentEventDatum` (`name`, `value` für einen Einzelwert als Text, `values` für eine Liste). Der Header
+`X-Exponential-Event` und das Feld `event` eines Webhooks tragen die Art mit Punkten.
+
 ### Webhooks
 
 ```bash
@@ -923,7 +992,12 @@ Secret=graphql.webhook.shop
 Payload=event
 ```
 
-`Events[]` leer: jedes Ereignis. `SiteAccessList[]`: nur Inhalte unter dem Wurzelknoten dieser Siteaccesses
+`Events[]` leer: jedes Ereignis der Arten des Kernels; die [Arten von Paketen](#ereignisarten-von-paketen) nur, wenn
+sie genannt sind, einzeln (`Events[]=shop.order.paid`) oder per Namensraum (`Events[]=shop.*`). Eine genannte Art, die
+keine Schema-Erweiterung des Siteaccess registriert, der die Einstellungen liest, ist eine Warnung (in der Liste von
+`exp:graphql:webhooks` und in Setup > GraphQL), keine Ablehnung: Das Journal wird von jedem Siteaccess geschrieben. Ein
+Ereignis ohne Inhaltsobjekt erreicht keinen Endpunkt, der nach Siteaccess, Klasse oder Teilbaum filtert.
+`SiteAccessList[]`: nur Inhalte unter dem Wurzelknoten dieser Siteaccesses
 (`content.ini [NodeSettings] RootNode`), in ihren Sprachen (`SiteLanguageList[]`). `SubtreeList[]`: nur Inhalte an
 oder unter diesen Knoten. `Enabled=disabled` behält einen Endpunkt, sendet ihm aber nichts.
 
@@ -1015,7 +1089,7 @@ subscription NewArticles {
 
 | Feld von `Subscription` | Ereignisse |
 |---|---|
-| `contentEvents(events: [ContentEventKind!], classes, parentId, subtreeId)` | die aus `events` (keine: alle) |
+| `contentEvents(events: [ContentEventKind!], classes, parentId, subtreeId)` | die aus `events` (keine: jede Art des Kernels); die [Arten von Paketen](#ereignisarten-von-paketen) des Siteaccess nur, wenn sie genannt sind |
 | `contentPublished(classes, parentId, subtreeId)` | `publish` und `update` |
 | `contentUpdated(...)` | `update` |
 | `contentDeleted(...)` | `trash` und `delete` (`content` ist `null`) |
@@ -1025,10 +1099,16 @@ subscription NewArticles {
 `classes` nennt Klassenbezeichner, `parentId` den Knoten, direkt unter dem der Inhalt liegt, `subtreeId` einen Knoten,
 an oder irgendwo unter dem er liegt. Jedes Feld antwortet mit einem `ContentEvent`: `id`, `event`, `time`, `objectId`,
 `remoteId`, `version`, `classIdentifier`, `name`, `language`, `languages`, `nodeIds`, `mainNodeId`, `parentNodeIds`,
-`oldParentNodeId`, `newParentNodeId`, `mutation` und `content` (der Inhalt, wie er jetzt ist, mit jedem Feld des
-Schemas). Eine Subscription fragt nach genau einem dieser Felder; sie wird wie eine Abfrage geprüft (Tiefe,
-Komplexität, Introspection), bevor ihr Stream öffnet. `/api/graphql` lehnt eine Subscription ab; senden Sie sie an
-`/api/graphql/subscribe`.
+`oldParentNodeId`, `newParentNodeId`, `mutation`, `data` (die Felder eines Ereignisses eines Pakets, leer für die
+Ereignisse des Kernels) und `content` (der Inhalt, wie er jetzt ist, mit jedem Feld des Schemas). Ein Ereignis einer
+Art, die das Schema nicht kennt (ihr Paket ausgeschaltet), wird übersprungen; eines eines Pakets wird nach der Regel
+seiner Art zugestellt ([wer es hören darf](#ereignisarten-von-paketen)). Eine Subscription fragt nach genau einem
+dieser Felder; sie wird wie eine Abfrage geprüft (Tiefe, Komplexität, Introspection), bevor ihr Stream öffnet.
+`/api/graphql` lehnt eine Subscription ab; senden Sie sie an `/api/graphql/subscribe`.
+
+```graphql
+subscription { contentEvents(events: [newsletter_subscription_confirmed]) { event time data { name value values } } }
+```
 
 **Server-Sent Events**, mit PHP-FPM hinter Apache und mit Velocity gleichermaßen, im Protokoll von
 [graphql-sse](https://github.com/enisdenjo/graphql-sse/blob/master/PROTOCOL.md) („distinct connections“):
@@ -1349,6 +1429,10 @@ Klassen, und ob Mutationen an sind; dann:
   **Antwort-Cache leeren**;
 - **Gespeicherte Abfragen**: ihre Namen, ihr SHA-256, ihre Größe und ob sie gespeichert oder mitgeliefert sind, mit
   **Entfernen** für eine gespeicherte;
+- **Webhooks**: die Endpunkte, ihr Zustand und ihre Zustellungen sowie ein Formular, um einen hinzuzufügen; es bietet
+  die Arten des Kernels, die [Arten, die Pakete](#ereignisarten-von-paketen) im Siteaccess registrieren, mit ihrer
+  Beschreibung und je Paket einen Namensraum (`newsletter.*`) an; eine genannte Art, die hier nicht registriert ist, ist
+  mit ihrer Warnung markiert;
 - **API-Schlüssel**: die persönlichen API-Schlüssel mit `graphql:read` oder `graphql:write`, ihr Eigentümer, Zustand und
   letzte Nutzung (Ihre eigenen, oder die aller Benutzer mit `graphql/administrate`), mit Links zur Seite API-Zugang und
   zu allen Schlüsseln;
@@ -1393,7 +1477,10 @@ hinzufügen:
   zuerst die Regeln jeder Mutation an: Er ruft `expGraphQLMutations::refusal( $ctx )` auf und wirft einen
   `expGraphQLError` mit dessen Antwort (Mutationen ausgeschaltet, ein GET, ein anonymer Benutzer, ein API-Schlüssel ohne
   `graphql:write`, eine Sitzung ohne ihr CSRF-Token). `expwtWrite` der Website-Seitenleiste ist eine davon
-  ([die Website-Seitenleiste](website-seitenleiste.md)).
+  ([die Website-Seitenleiste](website-seitenleiste.md));
+- **Ereignisarten** (seit 6.0.15): Eine Klasse, die zusätzlich `expGraphQLEventExtension` implementiert, gibt Arten
+  ihres Pakets für das Ereignisjournal an (`eventKinds()`); siehe [Ereignisarten von Paketen](#ereignisarten-von-paketen).
+  Die Arten und die Namen ihrer Felder gehen in den Schema-Hash ein.
 
 ```php
 class myColorGraphQLExtension implements expGraphQLSchemaExtension
@@ -1426,7 +1513,7 @@ zum Schema-Hash, also sehen Clients, dass sich das Schema ändert. `exp:graphql:
 
 | Befehl | Tut |
 |---|---|
-| [`exp:graphql:status`](../../beispiele/befehle/expgraphqlstatus.md) | ein- oder ausgeschaltet, Endpunkt, Bibliothek und Version, Grenzen, Introspection, Benennung, Schema-Hash, Klassen, die Datentypen ohne Abbildung; `--format=text\|json` |
+| [`exp:graphql:status`](../../beispiele/befehle/expgraphqlstatus.md) | ein- oder ausgeschaltet, Endpunkt, Bibliothek und Version, Grenzen, Introspection, Benennung, Schema-Hash, Klassen, die Datentypen ohne Abbildung, die [Ereignisarten von Paketen](#ereignisarten-von-paketen) mit ihrer Erweiterung und die abgelehnten Angaben mit dem Grund; `--format=text\|json` |
 | [`exp:graphql:schema`](../../beispiele/befehle/expgraphqlschema.md) | das Schema: `--format=sdl` (die Schemasprache, für Code-Generatoren und Editoren), `json` (das Ergebnis der Introspection), `summary` (Klassen, Typen, Felder, Datentypen, abgebildet oder nicht); `--output=<datei>` |
 | [`exp:graphql:query`](../../beispiele/befehle/expgraphqlquery.md) | führt eine Abfrage aus, angegeben als Argument, als `.graphql`- oder `.gql`-Datei oder `-` für die Standardeingabe, oder eine gespeicherte Abfrage mit `--id=<Name oder sha256>`; `--variables`, `--operation`, `--as=<login>`, `--format=json\|table` |
 | [`exp:graphql:persist`](../../beispiele/befehle/expgraphqlpersist.md) | speichert `.graphql`-Dateien als [gespeicherte Abfragen](#gespeicherte-abfragen), nachdem sie gegen das Schema geprüft wurden (`--apply`; `--name=`), `--list` (`--format=text\|json`), `--remove=<Name oder sha256> --apply` |

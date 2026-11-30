@@ -41,7 +41,7 @@ adds; group 6 adds the CHANGELOG entry.
       no package kind; unregistered kind → warning, end point active, still delivered; class filter and object-less
       event; an unknown core-like name still a problem
 - [ ] 3.5 `settings/graphql.ini` comments of `[GraphQLWebhooks]` (package kinds, namespaces); docs "Webhooks"; the
-      example page `doc/examples/ini-settings/graphql/GraphQLWebhooks.md`
+      example page `doc/eng-us/examples/ini-settings/graphql/GraphQLWebhooks.md`
 
 ## 4. Subscriptions and schema (D5, D7, D8)
 

@@ -21,10 +21,13 @@ Bearbeiten Sie `settings/graphql.ini` nie selbst: Ein Update ersetzt die Datei. 
 
 > Das Ereignisjournal: was mit Inhalten geschieht (publish, update, trash, delete, move, hide, reveal und die  
 > GraphQL-Mutationen), eine JSON-Zeile je Ereignis in var/<site>/graphql/events/, geschrieben am Ende der Anfrage, die  
-> sie geändert hat, und gelesen von den Webhooks und den Subscriptions. Nur geschrieben, solange die API eingeschaltet  
-> ist und jemand zuhört (Subscriptions=enabled oder ein Webhook in \[GraphQLWebhooks\] EndpointList\[\]). Eine Datei wächst  
-> bis JournalMaxBytes (Bytes oder mit k, M, G), dann beginnt die nächste; die neuesten JournalKeep Dateien bleiben. Eine  
-> Subscription oder ein Webhook, die weiter zurückliegen als die behaltenen Dateien, machen mit der ältesten weiter.  
+> sie geändert hat, und gelesen von den Webhooks und den Subscriptions. Pakete fügen Ereignisse der Arten hinzu, die  
+> ihre Schema-Erweiterungen registrieren (newsletter.subscription.confirmed): nur die Felder, die die Art angibt, nie  
+> mehr als 8 KB je Ereignis; ein Webhook oder eine Subscription bekommt sie nur, wenn er oder sie sie nennt. Nur  
+> geschrieben, solange die API eingeschaltet ist und jemand zuhört (Subscriptions=enabled oder ein Webhook in  
+> \[GraphQLWebhooks\] EndpointList\[\]). Eine Datei wächst bis JournalMaxBytes (Bytes oder mit k, M, G), dann beginnt die  
+> nächste; die neuesten JournalKeep Dateien bleiben. Eine Subscription oder ein Webhook, die weiter zurückliegen als  
+> die behaltenen Dateien, machen mit der ältesten weiter.  
 
 Standard: `5M`.
 

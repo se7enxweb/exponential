@@ -57,7 +57,7 @@ not answered with 2xx; 2 wrong options (an unknown webhook, a URL or an event th
 | `--deliver` |  | das Journal lesen und die fälligen Zustellungen senden, wie es der Cronjob-Teil tut |
 | `--log` |  | die letzten Zeilen des Zustellprotokolls |
 | `--url` | erforderlich | der Endpunkt (--add): http:// oder https:// |
-| `--events` | erforderlich | die Ereignisse, die er haben will (--add), durch Kommas getrennt: publish, update, trash, delete, move, hide, reveal, mutation; keine: jedes Ereignis |
+| `--events` | erforderlich | die Ereignisse, die er haben will (--add), durch Kommas getrennt: publish, update, trash, delete, move, hide, reveal, mutation, Ereignisarten von Paketen (newsletter.subscription.confirmed) oder ihr Namensraum (newsletter.*); keine: jedes Kernel-Ereignis |
 | `--siteaccess` | erforderlich | nur Inhalte dieser Siteaccesses (ihr Wurzelknoten und ihre Sprachen), durch Kommas getrennt |
 | `--classes` | erforderlich | nur diese Klassenbezeichner, durch Kommas getrennt |
 | `--subtree` | erforderlich | nur Inhalte an oder unter diesen Knoten-IDs, durch Kommas getrennt |
