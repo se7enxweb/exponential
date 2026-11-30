@@ -225,6 +225,9 @@ class expViewCountCollectorTest extends PHPUnit\Framework\TestCase
      */
     public function testTheStateAndCopyFoldersAreNeverOpenToOtherUsers()
     {
+        // Windows has no POSIX modes: fileperms() reports every folder as 0777 there
+        if ( DIRECTORY_SEPARATOR === '\\' )
+            $this->markTestSkipped( 'folder modes are POSIX only' );
         $ini = eZINI::instance( 'site.ini' );
         $saved = $ini->variable( 'FileSettings', 'StorageDirPermissions' );
         $ini->setVariable( 'FileSettings', 'StorageDirPermissions', '0777' );

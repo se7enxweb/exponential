@@ -1,0 +1,6 @@
+{
+    "ini:settings/notification.ini [MailSettings] RecipientHeader": {
+        "en": "The header that carries the recipients of a notification mail:\n  bcc  one mail with every recipient in Bcc (the default, as before)\n  to   one mail per recipient, addressed To that recipient alone; no\n       recipient sees another, and a mail server or spam filter that\n       distrusts mail with an empty or undisclosed To takes it. Costs one\n       message per recipient; each copy gets its own Message-ID.\nAnything else counts as bcc.",
+        "de": "Der Header, der die Empfänger einer Benachrichtigungs-Mail trägt:\n  bcc  eine Mail mit allen Empfängern in Bcc (der Standard, wie bisher)\n  to   eine Mail je Empfänger, an diesen Empfänger allein im To gerichtet; kein\n       Empfänger sieht einen anderen, und ein Mailserver oder Spamfilter, der\n       Mails mit leerem oder verborgenem To misstraut, nimmt sie an. Kostet eine\n       Nachricht je Empfänger; jede Kopie erhält ihre eigene Message-ID.\nJeder andere Wert gilt als bcc."
+    }
+}

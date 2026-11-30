@@ -210,6 +210,8 @@ class Exphelpcontent extends \Exponential\Runnable\Command
                     $code = $this->review( $json );
                     break;
                 case 'cache':
+                    // every page of the help content is held at once: more than a CLI PHP's 128M on a large installation
+                    \expHelpDocumentIndex::raiseCommandMemoryLimit();
                     $code = $this->fillCache( $json );
                     break;
                 case 'package':

@@ -318,6 +318,10 @@ class eZContentOperationsLiveTest extends expContentModelLiveTestCase
 
     public function testFeedForANode()
     {
+        // the shipped site.ini names no class a feed is made for (DefaultFeedItemClasses[] is empty): an installation does
+        $feedClasses = eZINI::instance()->variable( 'RSSSettings', 'DefaultFeedItemClasses' );
+        if ( !is_array( $feedClasses ) || !isset( $feedClasses['folder'] ) )
+            $this->markTestSkipped( 'needs site.ini [RSSSettings] DefaultFeedItemClasses[folder] of an installed site' );
         $base = $this->base( 'feed' );
         $this->assertSame( array( 'result' => false ), eZRSSFunctionCollection::hasExportByNode( $base['node'] ) );
         $this->assertSame( array( 'status' => true ), eZContentOperationCollection::createFeedForNode( $base['node'] ) );

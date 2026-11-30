@@ -145,12 +145,6 @@ parameters:
 			path: kernel/classes/datatypes/ezuser/ezldapuser.php
 
 		-
-			message: '#^Variable \$canLogin might not be defined\.$#'
-			identifier: variable.undefined
-			count: 1
-			path: kernel/classes/datatypes/ezuser/ezldapuser.php
-
-		-
 			message: '#^Variable \$userDataChanged might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -176,12 +170,6 @@ parameters:
 
 		-
 			message: '#^Variable \$UserGroupType might not be defined\.$#'
-			identifier: variable.undefined
-			count: 1
-			path: kernel/classes/datatypes/ezuser/eztextfileuser.php
-
-		-
-			message: '#^Variable \$canLogin might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
 			path: kernel/classes/datatypes/ezuser/eztextfileuser.php
@@ -737,12 +725,6 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: kernel/classes/ezrssexport.php
-
-		-
-			message: '#^Variable \$attributeMappings might not be defined\.$#'
-			identifier: variable.undefined
-			count: 2
-			path: kernel/classes/ezrssexportitem.php
 
 		-
 			message: '#^Variable \$program might not be defined\.$#'
