@@ -48,6 +48,8 @@ installation book: [10.12 Performance tuning](../install/10-after-installing.md#
 - [13. The CI performance check](#13-the-ci-performance-check)
 - [14. Troubleshooting](#14-troubleshooting)
 - [15. Every option](#15-every-option)
+- [Smarty templates](#smarty-templates)
+- [Twig templates](#twig-templates)
 - [References](#references)
 
 ## 1. What exp:benchmark measures, and what it does not

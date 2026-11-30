@@ -22,6 +22,7 @@ is worth it.
 4. [Price changes](#price-changes)
 5. [When a customer leaves](#when-a-customer-leaves)
 6. [Your own partner renewal](#your-own-partner-renewal)
+7. [A renewal calendar](#a-renewal-calendar)
 
 ## Why customers leave
 

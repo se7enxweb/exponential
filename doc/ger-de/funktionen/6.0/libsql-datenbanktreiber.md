@@ -29,8 +29,9 @@ zu machen (unten gemessen). Lassen Sie den View-Cache an.
 6. [Was funktioniert und was nicht](#was-funktioniert-und-was-nicht)
 7. [Eingebetteter Dateimodus und eingebettete Replikate](#eingebetteter-dateimodus-und-eingebettete-replikate)
 8. [Eine Datentabellen-Verbindung zu einer libSQL-Datenbank](#eine-datentabellen-verbindung-zu-einer-libsql-datenbank)
-9. [Wie er gebaut ist](#wie-er-gebaut-ist)
-10. [Tests](#tests)
+9. [rqlite und Cloudflare D1](#rqlite-und-cloudflare-d1)
+10. [Wie er gebaut ist](#wie-er-gebaut-ist)
+11. [Tests](#tests)
 
 ## Voraussetzungen
 

@@ -24,6 +24,7 @@ front end reading Exponential).
 - [4. Addresses and redirects](#4-addresses-and-redirects)
 - [5. From Exponential to a JavaScript front end](#5-from-exponential-to-a-javascript-front-end)
 - [6. Checklist](#6-checklist)
+- [Sources](#sources)
 
 ## 1. Where the content of a JavaScript site lives
 

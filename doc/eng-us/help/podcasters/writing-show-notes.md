@@ -21,6 +21,7 @@ visitor on the episode page, and the podcast app that shows the feed's descripti
 4. [Chapter times](#chapter-times)
 5. [Credits and disclosure](#credits-and-disclosure)
 6. [How notes reach the feed](#how-notes-reach-the-feed)
+7. [Before publishing](#before-publishing)
 
 ## Where the notes go
 

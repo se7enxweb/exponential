@@ -24,6 +24,7 @@ Einsendung eines Formulars des Informationssammlers wird als **Sammlung** gespei
 4. [Einsendungen entfernen](#einsendungen-entfernen)
 5. [Wer sie sehen darf](#wer-sie-sehen-darf)
 6. [Ergebnisse auf der Website anzeigen](#ergebnisse-auf-der-website-anzeigen)
+7. [Checkliste für personenbezogene Daten](#checkliste-für-personenbezogene-daten)
 
 ## Die Übersicht
 

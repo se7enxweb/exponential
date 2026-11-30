@@ -25,6 +25,7 @@ Treiber `lib/ezdb/classes/ezpostgresqldb.php`.
 6. [Installieren](#installieren)
 7. [Erste Prüfungen](#erste-prüfungen)
 8. [Checkliste](#checkliste)
+9. [Datenbanken, die das PostgreSQL-Protokoll sprechen](#datenbanken-die-das-postgresql-protokoll-sprechen)
 
 ## Anforderungen
 

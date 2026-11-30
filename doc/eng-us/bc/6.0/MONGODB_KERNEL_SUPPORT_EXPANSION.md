@@ -45,9 +45,9 @@ The port was built and tested on the following setup. Host names and paths are p
 10. [Test Plan — Front Site](#10-test-plan--front-site)
 11. [Resolved Issues Log](#11-resolved-issues-log)
 12. [Test Plan — Cronjobs / Scripts](#12-test-plan--cronjobs--scripts)
-13. [References](#13-references)
-14. [PHPUnit Testing — Theory and Next-Phase Plan](#14-phpunit-testing--theory-and-next-phase-plan)
-15. [Kernel PHP Classes — Status and Known Issues](#15-kernel-php-classes--status-and-known-issues)
+13. [PHPUnit Testing — Theory and Next-Phase Plan](#14-phpunit-testing--theory-and-next-phase-plan)
+14. [Kernel PHP Classes — Status and Known Issues](#15-kernel-php-classes--status-and-known-issues)
+15. [References](#13-references)
 16. [MongoDB Driver Design and Technical Completion vs ezmysqli](#16-mongodb-driver-design-and-technical-completion-vs-ezmysqli)
 17. [Additional Fixes — System Upgrade, RAD Code Generators, BC CIE Export, Language Bitmask](#17-additional-fixes--system-upgrade-rad-code-generators-bc-cie-export-language-bitmask)
 18. [SQL Database Conversion Guide — Export Any RDBMS to JSON and Import into MongoDB](#18-sql-database-conversion-guide--export-any-rdbms-to-json-and-import-into-mongodb)
@@ -59,6 +59,7 @@ The port was built and tested on the following setup. Host names and paths are p
 24. [Key Getting Started Steps Using Exponential 6.0.14 With MongoDB](#24-key-getting-started-steps-using-exponential-6014-with-mongodb)
 25. [Datatype Compatibility — Core and Community](#25-datatype-compatibility--core-and-community)
 26. [Known Limitations](#26-known-limitations)
+27. [Addendum: driver and kernel fixes of 18 to 20 September 2026](#addendum-driver-and-kernel-fixes-of-18-to-20-september-2026)
 
 
 ## 1. Background and Purpose

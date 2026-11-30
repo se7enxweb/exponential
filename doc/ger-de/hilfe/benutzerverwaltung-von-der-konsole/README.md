@@ -24,6 +24,7 @@ Installation einrichtet oder wenn ein Administrator ausgesperrt ist.
 3. [Drei Regeln, die jeder Befehl befolgt](#drei-regeln-die-jeder-befehl-befolgt)
 4. [Aufgaben](#aufgaben)
 5. [Mehr](#mehr)
+6. [Nächster Schritt](#nächster-schritt)
 
 ## Hier beginnen
 

@@ -44,6 +44,7 @@ a script as `root`, add `--allow-root-user`; the script says so when it is neede
 10. [After installing](#10-after-installing)
 11. [Upgrading from an older version](#11-upgrading-from-an-older-version)
 12. [Troubleshooting](#12-troubleshooting)
+13. [Public demos: demo mode](#public-demos-demo-mode)
 
 ## 1. What you get, and the quick start
 

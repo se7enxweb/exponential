@@ -25,6 +25,7 @@ Einstellungen aussehen und wie Sie den Installer ausführen. Quelle:
 6. [MariaDB und MySQL: was sich unterscheidet](#mariadb-und-mysql-was-sich-unterscheidet)
 7. [Erste Prüfungen](#erste-prüfungen)
 8. [Checkliste](#checkliste)
+9. [Datenbanken, die das MySQL-Protokoll sprechen](#datenbanken-die-das-mysql-protokoll-sprechen)
 
 ## Anforderungen
 

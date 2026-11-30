@@ -25,6 +25,7 @@ center under **Extensions**, in the right order, with working links, images and 
 7. [What is never shown](#7-what-is-never-shown)
 8. [Check it](#8-check-it)
 9. [Troubleshooting](#9-troubleshooting)
+10. [Related](#related)
 
 ## 1. The convention in short
 

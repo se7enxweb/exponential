@@ -21,6 +21,7 @@ finden Sie in der [Vorlage für Shownotes](vorlage-fuer-shownotes.md).
 4. [Kapitelzeiten](#kapitelzeiten)
 5. [Mitwirkende und Offenlegung](#mitwirkende-und-offenlegung)
 6. [Wie die Notizen in den Feed gelangen](#wie-die-notizen-in-den-feed-gelangen)
+7. [Vor dem Veröffentlichen](#vor-dem-veröffentlichen)
 
 ## Wohin die Notizen gehören
 

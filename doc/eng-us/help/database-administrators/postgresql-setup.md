@@ -24,6 +24,7 @@ why `pgcrypto` is needed and how to provide it, what the settings look like and 
 6. [Install](#install)
 7. [First checks](#first-checks)
 8. [Checklist](#checklist)
+9. [Databases that speak PostgreSQL's protocol](#databases-that-speak-postgresqls-protocol)
 
 ## Requirements
 

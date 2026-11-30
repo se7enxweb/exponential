@@ -27,8 +27,9 @@ transaction costs what the server takes to make it durable (measured below). Kee
 6. [What works and what does not](#what-works-and-what-does-not)
 7. [Embedded file mode and embedded replicas](#embedded-file-mode-and-embedded-replicas)
 8. [A data table connection to a libSQL database](#a-data-table-connection-to-a-libsql-database)
-9. [How it is built](#how-it-is-built)
-10. [Tests](#tests)
+9. [rqlite and Cloudflare D1](#rqlite-and-cloudflare-d1)
+10. [How it is built](#how-it-is-built)
+11. [Tests](#tests)
 
 ## Requirements
 

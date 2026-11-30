@@ -34,6 +34,7 @@ von GitHub Pages zeigt die Seite **Verlauf**, die GitHub danach fragt.
 2. [Die Schritte](#die-schritte)
 3. [Die Seiten unter Setup > Statisches Veröffentlichen](#die-seiten-unter-setup--statisches-veröffentlichen)
 4. [Mehr](#mehr)
+5. [Nächster Schritt](#nächster-schritt)
 
 ## Hier beginnen
 

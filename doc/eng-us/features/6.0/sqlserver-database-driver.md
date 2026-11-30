@@ -16,11 +16,12 @@ cluster backend ([Clustering on SQL Server](sqlserver-dfs-cluster.md)) are done.
 2. [Settings](#settings)
 3. [What the driver does differently](#what-the-driver-does-differently)
 4. [Helpers every driver offers](#helpers-every-driver-offers)
-5. [Installing a site on SQL Server](#installing-a-site-on-sql-server)
-6. [Read replicas and failover](#read-replicas-and-failover)
-7. [Tested toolchain (W0)](#tested-toolchain-w0)
-8. [Tests](#tests)
-9. [Traceability: the old extension's problems](#traceability-the-old-extensions-problems)
+5. [Schema handler](#schema-handler)
+6. [Installing a site on SQL Server](#installing-a-site-on-sql-server)
+7. [Read replicas and failover](#read-replicas-and-failover)
+8. [Tested toolchain (W0)](#tested-toolchain-w0)
+9. [Tests](#tests)
+10. [Traceability: the old extension's problems](#traceability-the-old-extensions-problems)
 
 ## Supported servers and PHP layers
 

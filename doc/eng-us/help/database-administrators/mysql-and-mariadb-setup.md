@@ -24,6 +24,7 @@ the installer. Source: [9.3 MySQL and MariaDB](../../install/09-databases.md#93-
 6. [MariaDB and MySQL: what differs](#mariadb-and-mysql-what-differs)
 7. [First checks](#first-checks)
 8. [Checklist](#checklist)
+9. [Databases that speak MySQL's protocol](#databases-that-speak-mysqls-protocol)
 
 ## Requirements
 

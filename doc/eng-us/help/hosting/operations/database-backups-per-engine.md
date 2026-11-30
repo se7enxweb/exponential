@@ -33,9 +33,10 @@ use your own.
 6. [5. Oracle](#5-oracle)
 7. [6. MySQL](#6-mysql)
 8. [Microsoft SQL Server](#microsoft-sql-server)
-9. [Passwords and permissions](#passwords-and-permissions)
-10. [A portable dump between SQL engines](#a-portable-dump-between-sql-engines)
-11. [Checklist](#checklist)
+9. [Firebird, DuckDB and the other databases of 6.0.15](#firebird-duckdb-and-the-other-databases-of-6015)
+10. [Passwords and permissions](#passwords-and-permissions)
+11. [A portable dump between SQL engines](#a-portable-dump-between-sql-engines)
+12. [Checklist](#checklist)
 
 ## At a glance
 

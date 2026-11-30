@@ -47,6 +47,7 @@ hin, wenn es nötig ist.
 10. [Nach der Installation](#10-nach-der-installation)
 11. [Aktualisierung von einer älteren Version](#11-aktualisierung-von-einer-älteren-version)
 12. [Fehlerbehebung](#12-fehlerbehebung)
+13. [Öffentliche Demos: Demo-Modus](#öffentliche-demos-demo-modus)
 
 ## 1. Was Sie erhalten, und der Schnellstart
 

@@ -22,6 +22,7 @@ for, and kept in a scope. The contributor reference with every detail is
 4. [Request reset hooks](#request-reset-hooks)
 5. [Compiling and checking](#compiling-and-checking)
 6. [Testing](#testing)
+7. [Learn more](#learn-more)
 
 ## Asking for a service
 

@@ -17,10 +17,11 @@ Inhaltsobjekte.
 2. [Einstellungen](#einstellungen)
 3. [Was der Treiber anders macht](#was-der-treiber-anders-macht)
 4. [Helfer aller Treiber](#helfer-aller-treiber)
-5. [Eine Site auf SQL Server installieren](#eine-site-auf-sql-server-installieren)
-6. [Lesereplikate und Failover](#lesereplikate-und-failover)
-7. [Geprüfte Werkzeugkette (W0)](#geprüfte-werkzeugkette-w0)
-8. [Tests und Rückverfolgbarkeit](#tests-und-rückverfolgbarkeit)
+5. [Schema-Handler](#schema-handler)
+6. [Eine Site auf SQL Server installieren](#eine-site-auf-sql-server-installieren)
+7. [Lesereplikate und Failover](#lesereplikate-und-failover)
+8. [Geprüfte Werkzeugkette (W0)](#geprüfte-werkzeugkette-w0)
+9. [Tests und Rückverfolgbarkeit](#tests-und-rückverfolgbarkeit)
 
 ## Unterstützte Server und PHP-Schichten
 

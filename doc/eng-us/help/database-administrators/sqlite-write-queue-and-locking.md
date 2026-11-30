@@ -20,11 +20,12 @@ Sources: [Queued writes](../../install/09-databases.md#queued-writes-begin-immed
 1. [The problem](#the-problem)
 2. [What the driver does](#what-the-driver-does)
 3. [How long a transaction waits](#how-long-a-transaction-waits)
-4. [What a timeout looks like](#what-a-timeout-looks-like)
-5. [When timeouts repeat](#when-timeouts-repeat)
-6. [Forked processes and other users](#forked-processes-and-other-users)
-7. [Measured behavior](#measured-behavior)
-8. [Checklist](#checklist)
+4. [Single statements](#single-statements)
+5. [What a timeout looks like](#what-a-timeout-looks-like)
+6. [When timeouts repeat](#when-timeouts-repeat)
+7. [Forked processes and other users](#forked-processes-and-other-users)
+8. [Measured behavior](#measured-behavior)
+9. [Checklist](#checklist)
 
 ## The problem
 

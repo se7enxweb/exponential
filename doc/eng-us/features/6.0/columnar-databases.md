@@ -30,7 +30,7 @@ those, and a site needs all four.
 2. [ClickHouse](#clickhouse)
    1. [Why not a site database](#why-not-a-site-database)
    2. [How PHP reaches ClickHouse](#how-php-reaches-clickhouse)
-   3. [A data table connection](#a-data-table-connection)
+   3. [A data table connection](#a-data-table-connection-1)
    4. [What the driver does](#what-the-driver-does)
    5. [Importing from ClickHouse](#importing-from-clickhouse)
    6. [What works and what does not](#what-works-and-what-does-not-1)

@@ -22,6 +22,7 @@ Ihre Dienstleistung es wert ist.
 4. [Preisänderungen](#preisänderungen)
 5. [Wenn ein Kunde geht](#wenn-ein-kunde-geht)
 6. [Ihre eigene Partnerverlängerung](#ihre-eigene-partnerverlängerung)
+7. [Ein Verlängerungskalender](#ein-verlängerungskalender)
 
 ## Warum Kunden gehen
 

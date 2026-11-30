@@ -24,6 +24,7 @@ Exponential oder das bestehende Frontend, das Exponential ausliest).
 - [4. Adressen und Weiterleitungen](#4-adressen-und-weiterleitungen)
 - [5. Von Exponential zu einem JavaScript-Frontend](#5-von-exponential-zu-einem-javascript-frontend)
 - [6. Checkliste](#6-checkliste)
+- [Quellen](#quellen)
 
 ## 1. Wo die Inhalte einer JavaScript-Site liegen
 

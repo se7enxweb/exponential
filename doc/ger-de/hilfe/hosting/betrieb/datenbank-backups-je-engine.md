@@ -34,9 +34,10 @@ einzelnen Engines in [Kapitel 9](../../../installation/09-datenbanken.md). Benut
 6. [5. Oracle](#5-oracle)
 7. [6. MySQL](#6-mysql)
 8. [Microsoft SQL Server](#microsoft-sql-server)
-9. [Passwörter und Berechtigungen](#passwörter-und-berechtigungen)
-10. [Ein portabler Dump zwischen SQL-Engines](#ein-portabler-dump-zwischen-sql-engines)
-11. [Checkliste](#checkliste)
+9. [Firebird, DuckDB und die übrigen Datenbanken von 6.0.15](#firebird-duckdb-und-die-übrigen-datenbanken-von-6015)
+10. [Passwörter und Berechtigungen](#passwörter-und-berechtigungen)
+11. [Ein portabler Dump zwischen SQL-Engines](#ein-portabler-dump-zwischen-sql-engines)
+12. [Checkliste](#checkliste)
 
 ## Auf einen Blick
 

@@ -345,22 +345,6 @@ The names are the English ones of the locale files.
 <!-- generated: exp:i18n coverage translations (end) -->
 Every locale is plain INI: nothing here needs a PHP extension at run time.
 
-## Contents
-
-1. [Locales, translations, content languages and siteaccesses](#1-locales-translations-content-languages-and-siteaccesses)
-2. [Support levels](#2-support-levels)
-3. [Every locale](#3-every-locale)
-4. [Every administration translation](#4-every-administration-translation)
-5. [The world's major languages](#5-the-worlds-major-languages)
-6. [Common languages still missing](#6-common-languages-still-missing)
-7. [Adding a locale](#7-adding-a-locale)
-8. [Adding or completing an administration translation](#8-adding-or-completing-an-administration-translation)
-9. [Right-to-left languages](#9-right-to-left-languages)
-10. [No PHP extension at run time](#10-no-php-extension-at-run-time)
-11. [The limit of 62 content languages](#11-the-limit-of-62-content-languages)
-12. [Test languages: Lorem Ipsum](#12-test-languages-lorem-ipsum)
-13. [Translation fallbacks](#13-translation-fallbacks)
-
 <!-- generated: exp:i18n coverage languages (start) -->
 ## The languages not translated yet
 
@@ -398,6 +382,22 @@ translation (see [section 8](#8-adding-or-completing-an-administration-translati
 
 </details>
 <!-- generated: exp:i18n coverage languages (end) -->
+
+## Contents
+
+1. [Locales, translations, content languages and siteaccesses](#1-locales-translations-content-languages-and-siteaccesses)
+2. [Support levels](#2-support-levels)
+3. [Every locale](#3-every-locale)
+4. [Every administration translation](#4-every-administration-translation)
+5. [The world's major languages](#5-the-worlds-major-languages)
+6. [Common languages still missing](#6-common-languages-still-missing)
+7. [Adding a locale](#7-adding-a-locale)
+8. [Adding or completing an administration translation](#8-adding-or-completing-an-administration-translation)
+9. [Right-to-left languages](#9-right-to-left-languages)
+10. [No PHP extension at run time](#10-no-php-extension-at-run-time)
+11. [The limit of 62 content languages](#11-the-limit-of-62-content-languages)
+12. [Test languages: Lorem Ipsum](#12-test-languages-lorem-ipsum)
+13. [Translation fallbacks](#13-translation-fallbacks)
 
 ## 1. Locales, translations, content languages and siteaccesses
 

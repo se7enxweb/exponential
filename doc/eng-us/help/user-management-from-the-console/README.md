@@ -24,6 +24,7 @@ installation, or when an administrator is locked out.
 3. [Three rules every command follows](#three-rules-every-command-follows)
 4. [Tasks](#tasks)
 5. [More](#more)
+6. [Next step](#next-step)
 
 ## Start here
 

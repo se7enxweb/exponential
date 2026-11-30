@@ -23,6 +23,7 @@ information collector form is stored as a **collection** and listed in **Setup >
 4. [Removing submissions](#removing-submissions)
 5. [Who may see them](#who-may-see-them)
 6. [Showing results on the site](#showing-results-on-the-site)
+7. [Personal data checklist](#personal-data-checklist)
 
 ## The overview
 

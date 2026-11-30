@@ -47,9 +47,9 @@ verwenden Sie Ihre eigenen.
 10. [Testplan — Website](#10-testplan--website)
 11. [Protokoll gelöster Probleme](#11-protokoll-gelöster-probleme)
 12. [Testplan — Cronjobs / Skripte](#12-testplan--cronjobs--skripte)
-13. [Referenzen](#13-referenzen)
-14. [PHPUnit-Tests — Theorie und Plan für die nächste Phase](#14-phpunit-tests--theorie-und-plan-für-die-nächste-phase)
-15. [Kernel-PHP-Klassen — Status und bekannte Probleme](#15-kernel-php-klassen--status-und-bekannte-probleme)
+13. [PHPUnit-Tests — Theorie und Plan für die nächste Phase](#14-phpunit-tests--theorie-und-plan-für-die-nächste-phase)
+14. [Kernel-PHP-Klassen — Status und bekannte Probleme](#15-kernel-php-klassen--status-und-bekannte-probleme)
+15. [Referenzen](#13-referenzen)
 16. [Design des MongoDB-Treibers und technischer Fertigstellungsgrad im Vergleich zu ezmysqli](#16-design-des-mongodb-treibers-und-technischer-fertigstellungsgrad-im-vergleich-zu-ezmysqli)
 17. [Weitere Korrekturen — System-Upgrade, RAD-Codegeneratoren, BC-CIE-Export, Sprach-Bitmaske](#17-weitere-korrekturen--system-upgrade-rad-codegeneratoren-bc-cie-export-sprach-bitmaske)
 18. [Leitfaden zur Umstellung von SQL-Datenbanken — ein beliebiges RDBMS nach JSON exportieren und in MongoDB importieren](#18-leitfaden-zur-umstellung-von-sql-datenbanken--ein-beliebiges-rdbms-nach-json-exportieren-und-in-mongodb-importieren)
@@ -61,6 +61,7 @@ verwenden Sie Ihre eigenen.
 24. [Die wichtigsten ersten Schritte mit Exponential 6.0.14 und MongoDB](#24-die-wichtigsten-ersten-schritte-mit-exponential-6014-und-mongodb)
 25. [Kompatibilität der Datentypen — Kern und Community](#25-kompatibilität-der-datentypen--kern-und-community)
 26. [Bekannte Einschränkungen](#26-bekannte-einschränkungen)
+27. [Nachtrag: Korrekturen an Treiber und Kernel vom 18. bis 20. September 2026](#nachtrag-korrekturen-an-treiber-und-kernel-vom-18-bis-20-september-2026)
 
 
 ## 1. Hintergrund und Zweck

@@ -30,7 +30,7 @@ durchgesetzten Unique-Constraints; ClickHouse hat nichts davon, und eine Site br
 2. [ClickHouse](#clickhouse)
    1. [Warum keine Site-Datenbank](#warum-keine-site-datenbank)
    2. [Wie PHP ClickHouse erreicht](#wie-php-clickhouse-erreicht)
-   3. [Eine Datentabellen-Verbindung](#eine-datentabellen-verbindung)
+   3. [Eine Datentabellen-Verbindung](#eine-datentabellen-verbindung-1)
    4. [Was der Treiber tut](#was-der-treiber-tut)
    5. [Aus ClickHouse importieren](#aus-clickhouse-importieren)
    6. [Was geht und was nicht](#was-geht-und-was-nicht-1)

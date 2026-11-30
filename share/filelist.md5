@@ -3717,7 +3717,7 @@ bbcfbb1065eefc4a3f53987a1bad5fb1  doc/changelogs/extensions/xrowmetadata.md
 5cc714dd0cc76c55945c22c9cd2200fd  doc/eng-us/DISTRIBUTIONS.md
 8f1308a0bb70a3295a8a8d9c3a214333  doc/eng-us/EXTENDING.md
 ba34fdb46710aeaf4d07089fce9a4354  doc/eng-us/HISTORY.md
-86d40872aa2238b814b094d0b0bd252c  doc/eng-us/INSTALL.md
+f58e6349e6f464ea2abb16785d847c2d  doc/eng-us/INSTALL.md
 4aadb8da54ed618cffb8c42a2f901fbb  doc/eng-us/INTEGRATING.md
 a22d0be1ce2284b67950a4d1673dd1b0  doc/eng-us/LICENSE-GFDL-1.3.txt
 e94bf215ce25a360619c5214ddb267df  doc/eng-us/README-LICENSE.md
@@ -3744,7 +3744,7 @@ cdbe0fdc9c9011438bf808f4842b0982  doc/eng-us/bc/5.90/relation_indexing.md
 1e03a68c3131eb9d1c8b4570c969d237  doc/eng-us/bc/6.0/EXT_SORT_ORDERS.md
 63d292d03b5d0b7fa65216b38cad65f0  doc/eng-us/bc/6.0/ICONS.md
 2caa3bcb7212945a93a3859ef2ca51b9  doc/eng-us/bc/6.0/LAYOUTS.md
-6512bd5f0c96ea7c62f78b88d0ca6213  doc/eng-us/bc/6.0/MONGODB_KERNEL_SUPPORT_EXPANSION.md
+25cddcdc2e48cc6bf8bb275938a23cde  doc/eng-us/bc/6.0/MONGODB_KERNEL_SUPPORT_EXPANSION.md
 d95203ddf57747c5dcb15b6923bd0356  doc/eng-us/bc/6.0/SUBITEMS_MENU_MORE_ACTIONS_MENU_EXPANSION_HIDE_UNHIDE.md
 5d781af084a8ef54a29f3ca45c04b413  doc/eng-us/bc/6.0/admin4-styling.md
 a98f04025a77698f04dcc7f7114859a2  doc/eng-us/bc/6.0/admin4l.md
@@ -7061,7 +7061,7 @@ dabff75a311362f40ae3a24bf5b55b51  doc/eng-us/features/6.0/cache-until.md
 9190c04f882edc9cb782b949391fbd25  doc/eng-us/features/6.0/clean-install-defaults.md
 1bc8032cb457d723299ccf788cb7a19f  doc/eng-us/features/6.0/cloud-nosql-import.md
 86597994d5677dec2673d4953564c126  doc/eng-us/features/6.0/cluster-commands.md
-4e6e7434a2303521a641911c062d246a  doc/eng-us/features/6.0/columnar-databases.md
+2be1d0b0e5da7c1878be0e2a130f8a93  doc/eng-us/features/6.0/columnar-databases.md
 3dbc9977f0761b8864aacf4497879bed  doc/eng-us/features/6.0/content-checks.md
 1556c10374f1697edaeff2d30c5b4474  doc/eng-us/features/6.0/content-finder.md
 b10b8f6d48a35a112fc60abd882b4869  doc/eng-us/features/6.0/content-jobs.md
@@ -7161,7 +7161,7 @@ ef86408eb52d65639150b32f89ecf5eb  doc/eng-us/features/6.0/jquery4-and-yui-remova
 905bc7ae5fe91108707194f5e9b5d063  doc/eng-us/features/6.0/kickstarter-cli.md
 04a373a7481b984288eb74d3f580269d  doc/eng-us/features/6.0/legacy-bridge.md
 dc5174c6c6658955b28fe63f7b7a8047  doc/eng-us/features/6.0/legacy-fork-fixes.md
-e973c1383bf39f6a41a57e681c23f629  doc/eng-us/features/6.0/libsql-database-driver.md
+239d896543fdeab5d36c39830cd2be70  doc/eng-us/features/6.0/libsql-database-driver.md
 4363ad61fc0af57c4a88abd40393b9f6  doc/eng-us/features/6.0/log-rotation.md
 636c8c263571ab562af1d79e9412bf9b  doc/eng-us/features/6.0/log-viewer.md
 3bbfd911c86b7d7853c0838a963d01f4  doc/eng-us/features/6.0/mail-layout.md
@@ -7290,7 +7290,7 @@ c3cd4759e8cbd9569458f6ad5c01021a  doc/eng-us/guides/a-static-blog-with-exponenti
 cb328df2d889368b2297e4864f4c9c19  doc/eng-us/guides/a-static-documentation-site.md
 bc3ce42df979a00f09fbb3e81ada65cd  doc/eng-us/guides/api-keys.md
 a68843766fba12d6bf9d1878a045e9eb  doc/eng-us/guides/approving-new-editor-accounts.md
-158d25c3e5f52e97b5cfaad49c8e6a00  doc/eng-us/guides/benchmarking.md
+f4893a1dfcd3a50b955ac9253ba48722  doc/eng-us/guides/benchmarking.md
 9c41dd92bb18e4edbd028274c7279c5f  doc/eng-us/guides/bookmarks.md
 19f021765323dd43633949823ea288cd  doc/eng-us/guides/caches.md
 55bbb559d2cf3f3c9f7a84275b3dec11  doc/eng-us/guides/caching-time-dependent-content.md
@@ -7306,7 +7306,7 @@ b73a9d2acee4cfc8c68b3afca0bab7a5  doc/eng-us/guides/classic-menu-settings.md
 0d950613e911e841b9e077b18947dbde  doc/eng-us/guides/datatypes.md
 573e975acd458e4c7374e74421300628  doc/eng-us/guides/deploying.md
 23a9c8cdb46d76ce256d68b16b140ee7  doc/eng-us/guides/develop-in-public-publish-free.md
-38571ead9141d04c59c149d0a38ba5c4  doc/eng-us/guides/documenting-an-extension.md
+e3f734f3d8e740a5bd7306bcd7d783a2  doc/eng-us/guides/documenting-an-extension.md
 ab00d66607f66a79d69efd28d9fba855  doc/eng-us/guides/drafts-and-pending.md
 9ada1e3590016a37138e5ff78bab4322  doc/eng-us/guides/environment-variables.md
 a518e62944d14435eac07c9fde4b2306  doc/eng-us/guides/extensions-page.md
@@ -8432,7 +8432,7 @@ afc599b51cd22fe3a068e4cbe31f12f9  doc/eng-us/help/creators/website-creators/deli
 3bef1994614f2a24bb950fd77b50cae5  doc/eng-us/help/creators/website-creators/designing-your-content-model.md
 a71683a6bcd4ac2fcedce9c868617e40  doc/eng-us/help/creators/website-creators/designs-and-the-fallback-chain.md
 7a09e4e3428ad8815d49e42c27784b95  doc/eng-us/help/creators/website-creators/files-and-downloads.md
-50567efb8f12543fdd6733e0b8899cb8  doc/eng-us/help/creators/website-creators/form-submissions.md
+0e24ecef0f56bcd989c9ac8db020c312  doc/eng-us/help/creators/website-creators/form-submissions.md
 b54db57dfc0aa5f4f8112cf240a81dc8  doc/eng-us/help/creators/website-creators/forms-with-the-information-collector.md
 eebc339844bc63b62c2e85350a777395  doc/eng-us/help/creators/website-creators/going-live-hosts-https.md
 f4027ef898472fbdf5e4ac446ed15a6c  doc/eng-us/help/creators/website-creators/handing-over-to-editors.md
@@ -8668,7 +8668,7 @@ ee73db4449c98d3c83b16fc6b1fa962e  doc/eng-us/help/database-administrators/mongod
 7802db700ce9e89308630df226577447  doc/eng-us/help/database-administrators/monitoring-the-database.md
 3002c35114742e4f91cdd3bd5a8c5e18  doc/eng-us/help/database-administrators/moving-between-engines.md
 a4e626a5864df0b08ec52850b532fee2  doc/eng-us/help/database-administrators/mysql-and-mariadb-charset-and-innodb.md
-e7c98e111dd2170c980e01e20cd811a0  doc/eng-us/help/database-administrators/mysql-and-mariadb-setup.md
+7b4f73e689944670c3e3c11c61bd6552  doc/eng-us/help/database-administrators/mysql-and-mariadb-setup.md
 44ea75cfc662ddbf96fa296b6810befe  doc/eng-us/help/database-administrators/mysql-read-replicas.md
 4b7633b30b37fbb7a6d867ba0d3055d6  doc/eng-us/help/database-administrators/oracle-connections-and-tuning.md
 d3e691f57cca73c3c99d28828e7bdc37  doc/eng-us/help/database-administrators/oracle-maintenance-commands.md
@@ -8677,7 +8677,7 @@ a26ea831feb5f66b0442cf7453ade6fe  doc/eng-us/help/database-administrators/perfor
 facb98b93c5fe4871de286e1d56021dc  doc/eng-us/help/database-administrators/php-extensions-per-engine.md
 f5822f1999a6a9e425388cbcc70d4614  doc/eng-us/help/database-administrators/portable-sql-for-extensions.md
 e9c4ba2cf653c7d54bdce31441959f14  doc/eng-us/help/database-administrators/postgresql-operations.md
-8a88dabb0bc58b6d4dbcd98e327d153f  doc/eng-us/help/database-administrators/postgresql-setup.md
+45886117672f1f32685751a2e732a391  doc/eng-us/help/database-administrators/postgresql-setup.md
 90f7006d31269681577cf0ac1eec1e91  doc/eng-us/help/database-administrators/reading-and-changing-database-settings.md
 4db304f7820922d8be924516de2f00c6  doc/eng-us/help/database-administrators/restoring-a-database.md
 f8810734b779057cc77056ca700affa3  doc/eng-us/help/database-administrators/schema-tools-dump-insert-diff.md
@@ -8688,7 +8688,7 @@ c61bf834423e847c20f0dcae2fa2c0fa  doc/eng-us/help/database-administrators/sql-qu
 f0e35bba33be182ae1fe914ebbf3fe93  doc/eng-us/help/database-administrators/sqlite-files-ownership-and-permissions.md
 7df30163dce387c09608d8f8f36eb24f  doc/eng-us/help/database-administrators/sqlite-for-database-administrators.md
 2b2f3aac251b7d211500ce6dcb6275b9  doc/eng-us/help/database-administrators/sqlite-maintenance.md
-ddbaeb0fe5633f3ba5d9d48873b85c1c  doc/eng-us/help/database-administrators/sqlite-write-queue-and-locking.md
+34747be22e0bca2fdfe3e0af47f661a4  doc/eng-us/help/database-administrators/sqlite-write-queue-and-locking.md
 ffdf1b396e0cd37f94c1818377beb7e1  doc/eng-us/help/database-administrators/supported-engines-and-versions.md
 174a8672bbff65e841ea06c36235d033  doc/eng-us/help/database-administrators/tables-you-should-know.md
 ff468b8e02ccdb0729605357e6a63157  doc/eng-us/help/database-administrators/the-database-layer-in-one-page.md
@@ -9156,7 +9156,7 @@ e10db29f7b403f1d74cb639f4e2051a6  doc/eng-us/help/ecosystem/php-stack/databases.
 0f071ea0af0061ea81cc57cb91a0b8c2  doc/eng-us/help/ecosystem/php-stack/operating-systems.md
 a448268cbfa8967f493ca91436f9ff6e  doc/eng-us/help/ecosystem/php-stack/php-versions.md
 c90bfbec73dbeb8497e70b9e9af59c0a  doc/eng-us/help/ecosystem/php-stack/standards-and-tooling.md
-b8e6edd412b7397262b7a139e1f0555c  doc/eng-us/help/ecosystem/php-stack/upstream-projects-and-forks.md
+f58bd29b74b3b5ade0f098972e58b433  doc/eng-us/help/ecosystem/php-stack/upstream-projects-and-forks.md
 22022e6d62369d5ca308b846a3008e33  doc/eng-us/help/ecosystem/php-stack/web-servers-and-engines.md
 19290e39253a50a75398b1b7dc56ff71  doc/eng-us/help/ecosystem/products/README.md
 aa152cca871f948bab89b5dec0f2e8b6  doc/eng-us/help/ecosystem/products/adminui-and-admin-designs.md
@@ -10348,7 +10348,7 @@ aef2dba03885a2061e13cd2660b7682f  doc/eng-us/help/hosting/operations/backup-sche
 14aec11716125686ad3bcff238206622  doc/eng-us/help/hosting/operations/clustering-and-shared-storage.md
 58422cf020cfc35c928d8745f634e16b  doc/eng-us/help/hosting/operations/cron-jobs.md
 54a2d0581192fb2682919771ea80cc65  doc/eng-us/help/hosting/operations/cronjob-console.md
-62b89f4686e3791c68d2fc72afdd5910  doc/eng-us/help/hosting/operations/database-backups-per-engine.md
+8a9cc927a27a75c811b31542e8725ed5  doc/eng-us/help/hosting/operations/database-backups-per-engine.md
 c60a8e7e7e466533b9d4b227e0a7b51f  doc/eng-us/help/hosting/operations/deploying-changes.md
 591adb052503eef7c3d48c9cce02cb7b  doc/eng-us/help/hosting/operations/health-checks-and-uptime.md
 e0ccf7f4b4fd2ef80af338ab6e107d3e  doc/eng-us/help/hosting/operations/log-viewer-and-rotation.md
@@ -11710,7 +11710,7 @@ c8b13b92e9b90ab579eadedea6635aa5  doc/eng-us/help/php-developers/security-in-php
 dfe1719906a2ed1eb8f50b52c2164f07  doc/eng-us/help/php-developers/the-coding-standard.md
 38e6578336d6aab99048c76d8044638b  doc/eng-us/help/php-developers/the-debug-bar-for-php-developers.md
 3e66706cbebac52faa1cdafe347d712d  doc/eng-us/help/php-developers/the-engine-phar-for-php-developers.md
-d54b61f35504722feae6c3e9e3781c4a  doc/eng-us/help/php-developers/the-kernel-service-container.md
+5cc9eea0b0d41b75c8a7bf9bbfb0aec1  doc/eng-us/help/php-developers/the-kernel-service-container.md
 19fb72bae7189bbcdb0508f883646789  doc/eng-us/help/php-developers/validating-input-and-casting.md
 c9f6d3f7a2ce49caf3588ebaf4f620f0  doc/eng-us/help/php-developers/velocity-persistent-workers-for-php-developers.md
 7fbc4e8d31e04425a9f3ff13978e3e4b  doc/eng-us/help/php-developers/why-no-type-declarations.md
@@ -11770,7 +11770,7 @@ c4fa555378f1fa045697fdb66a2ba41e  doc/eng-us/help/podcasters/transcripts-and-cap
 c1251efb0937a001b70c1a064d04cc2a  doc/eng-us/help/podcasters/what-exponential-does-for-a-show.md
 ea6138f250a10e127c87daaffc11030b  doc/eng-us/help/podcasters/what-is-not-built-in.md
 d5d39dffcdf64e66730608af5a6ef924  doc/eng-us/help/podcasters/working-with-your-administrator.md
-3f10fa1baf83d4ae0823024fd909f05f  doc/eng-us/help/podcasters/writing-show-notes.md
+d14cbcdb51c89e26828f32fa05ddd832  doc/eng-us/help/podcasters/writing-show-notes.md
 1b0a1307c86f686557ebf4d8f877a536  doc/eng-us/help/press/7x-for-reporters.md
 150780ba2ea4d20c8f3c7f30f2b68b75  doc/eng-us/help/press/7x-in-three-stages.md
 8d20a9f9951543f46cdc57bd176bc461  doc/eng-us/help/press/attributing-statements.md
@@ -11966,7 +11966,7 @@ e699dbb464ba4bc40422cf222e1c4348  doc/eng-us/help/resellers/customers/escalation
 a67f3fe5012da0bb2928b17f209498fd  doc/eng-us/help/resellers/customers/handing-over.md
 45e8523c25528d2ec8be29349b0be64a  doc/eng-us/help/resellers/customers/keeping-customers-current.md
 7c4e4a229004f2f38f58b15f5d5952bb  doc/eng-us/help/resellers/customers/onboarding-customers.md
-9a54bfd3395766f1520917288154ad4d  doc/eng-us/help/resellers/customers/renewals-and-churn.md
+5bffc7b7606fd1ba201f7c41af8b92a5  doc/eng-us/help/resellers/customers/renewals-and-churn.md
 4a6b036cd074c310b11b4a5b258985a5  doc/eng-us/help/resellers/models/agency-reselling-to-end-customers.md
 bd08276f5df1e2b2d95d6575decc29c7  doc/eng-us/help/resellers/models/extension-and-theme-bundles.md
 56b7a6f2e0db94468d627df2b27e2495  doc/eng-us/help/resellers/models/hosting-reseller.md
@@ -12153,7 +12153,7 @@ fc23d60d728e81d272031605c23d84a3  doc/eng-us/help/sqli-import/README.md
 7f4dc9243ab6deb0ed1d81bf1851b8b0  doc/eng-us/help/sqli-import/schedules-and-cron.md
 d573b991b0d68701551d0a1541af5eec  doc/eng-us/help/sqli-import/the-import-editor.md
 31561f92b58b4db7a20db82581154906  doc/eng-us/help/sqli-import/upgrading-from-1x.md
-cd94617dd4dee67d50af776e3bcc1d02  doc/eng-us/help/static-publishing/README.md
+8fd61332ef5cbd47e0cca028c0216a55  doc/eng-us/help/static-publishing/README.md
 d7914e916bb0c8532f29e8c78f0c4dc1  doc/eng-us/help/static-publishing/build-preview-and-publish.md
 0d795daa0fa3f5b47b4edd3e2257f069  doc/eng-us/help/static-publishing/choose-branch-or-github-actions.md
 f95eacdd60f486d6e20ce8ddf4e58f73  doc/eng-us/help/static-publishing/connect-to-github-token-key-or-app.md
@@ -12942,7 +12942,7 @@ e4b02770882c1138978f6bcc8eda69de  doc/eng-us/help/trainers/workshops/module-04-f
 b264ffc283d5ebb2134538ad28e81d3d  doc/eng-us/help/trainers/workshops/module-05-capstone-projects/intranet-news-section.md
 6b8f825f9d460c4f9a854965f6a865f2  doc/eng-us/help/trainers/workshops/module-05-capstone-projects/multilingual-event-site.md
 47c351354ffaf224e1924a1dc72937d8  doc/eng-us/help/update-with-git.md
-0bcf5eee6bbda4908534b46536b1a712  doc/eng-us/help/user-management-from-the-console/README.md
+4cb3d5f9986816472543082992fde854  doc/eng-us/help/user-management-from-the-console/README.md
 0a70742b5a1c6fc5fdb63569ec7b9906  doc/eng-us/help/user-management-from-the-console/approve-a-backlog-of-registrations.md
 92dd745a3a2101630036911cbb8e039c  doc/eng-us/help/user-management-from-the-console/approve-registrations.md
 eade2cc4c3fbc3e5e3cd46a12a37c710  doc/eng-us/help/user-management-from-the-console/audit-and-hygiene.md
@@ -13395,7 +13395,7 @@ ea7890fc80862b2d326622eefcf6d8c6  doc/eng-us/install/migration/checklist.md
 fe590df3032d419351d1b5b73affad28  doc/eng-us/install/migration/exponential-platform-nexus.md
 18ab62014b3a3139064172bbb423311e  doc/eng-us/install/migration/exponential-platform.md
 5af0c1e052a0fba1f53a0437067f364e  doc/eng-us/install/migration/exponential-tools.md
-c73afd8c79ef6430f793101a3329ff88  doc/eng-us/install/migration/javascript-apps.md
+5379adb9d56749c8087941dfc3eda5b8  doc/eng-us/install/migration/javascript-apps.md
 f4e763598322e7540830057fa6d7faaa  doc/eng-us/install/migration/joomla.md
 66a265b1ad7c404ee2d1830c6767e3b4  doc/eng-us/install/migration/leaving-exponential.md
 98ddc935e474c6eb56d761dcd84b8747  doc/eng-us/install/migration/magento.md
@@ -13406,7 +13406,7 @@ e9e96bfe1a547715698636f3b5ca4a07  doc/eng-us/install/migration/other-application
 0abfe339c3b8505840a67bc0ead04f08  doc/eng-us/install/migration/static-html.md
 77086c0914a9e5e8d960262ffd85eccc  doc/eng-us/install/migration/symfony-apps.md
 470354c857d794827531e5cf374d7859  doc/eng-us/install/migration/wordpress.md
-b2de22714c3fa3b9cb33ede2a68bbec5  doc/eng-us/languages.md
+9553a8a243aa5800d16790a98d7f02dc  doc/eng-us/languages.md
 a01cfab17abd8fe9afb536c336665f82  doc/eng-us/reference/template-check-rules.md
 7fd547b3e5bba61137f6fd583ac6b6c1  doc/eng-us/reference/template-check-schema.json
 5ca19bde368970c0a22a6a314de2c9af  doc/eng-us/release-overview
@@ -13766,12 +13766,12 @@ c5116995edb98ed58f67c2614bdb25a3  doc/ger-de/.examples/descriptions/48-notificat
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
 db68919b01012fe1a3c54d7e36d2f9ba  doc/ger-de/.paths.json
-58fbb842a08662c14cc5994f33594857  doc/ger-de/COMMUNITY.md
+e29cbba05edde96733382d2bbaf0af9b  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 25d910b62226fc69ff96814718b5979d  doc/ger-de/DISTRIBUTIONS.md
 d92e7d32e4f6ac50174e4d7f82ca379b  doc/ger-de/EXTENDING.md
 72a6daa6760de22190206de884484e7d  doc/ger-de/HISTORY.md
-7e70ef78e6b4135c7ad832ecb2482961  doc/ger-de/INSTALL.md
+41c3eb895201cadf8d93b704d68c1ddc  doc/ger-de/INSTALL.md
 8f62c445bc67bf38c71a5629938af00f  doc/ger-de/INTEGRATING.md
 28bb0394d0d8b5056ebfe1a57ae0bd12  doc/ger-de/LIZENZ-GFDL-1.3.txt
 2072d6941fefc9115d92914b86485c50  doc/ger-de/README-LIZENZ.md
@@ -14039,7 +14039,7 @@ d7f5ce4b51c75152afaa5ff7563a5b7c  doc/ger-de/bc/6.0/mehrere-elemente-bearbeiten.
 d5c8b87ad96b7a1bb586d0719143abce  doc/ger-de/bc/6.0/menue-inhalte-exportieren.md
 4f12263b8a31f5bf2435964918d4c6f6  doc/ger-de/bc/6.0/middle-out-kompression.md
 57074aec3b49928fbf55386379a52c4d  doc/ger-de/bc/6.0/mitgliederverwaltung.md
-47be5382e916731f3991829483364dda  doc/ger-de/bc/6.0/mongodb-kernel-unterstuetzung.md
+b145f6cfc762e7c6ae8482cd5a9bf432  doc/ger-de/bc/6.0/mongodb-kernel-unterstuetzung.md
 902900c42dbc77bb9673289b876bd434  doc/ger-de/bc/6.0/oauth-autorisierungsrichtlinie.md
 3adff359762b0e0403b89d0bfef2f0be  doc/ger-de/bc/6.0/oauth-pkce-und-state.md
 4f34865c236121798d8914f2f63c0f38  doc/ger-de/bc/6.0/oauth-token-haertung.md
@@ -17372,7 +17372,7 @@ c9de4471d5c29a61f80d16650e22b29a  doc/ger-de/funktionen/6.0/ladereihenfolge-der-
 68af730977a4562fde48dd55a371e5ad  doc/ger-de/funktionen/6.0/legacy-bridge.md
 1367a47ed5090fc9b6f4d69d7cc870f8  doc/ger-de/funktionen/6.0/lesezeichen-fuer-systemseiten.md
 da67a1fdef82c7239c71bbff311eeb76  doc/ger-de/funktionen/6.0/lesezeichenordner.md
-dcdbd43e4ebc23988d290104540d6440  doc/ger-de/funktionen/6.0/libsql-datenbanktreiber.md
+2e7ca5c246b17a318047b90a7b066a59  doc/ger-de/funktionen/6.0/libsql-datenbanktreiber.md
 624d05010894d447da028cc1de54c066  doc/ger-de/funktionen/6.0/log-betrachter.md
 d1adeb16d48df541b3a2c073b9495150  doc/ger-de/funktionen/6.0/log-rotation.md
 2d9e73a5bdc1de02051bb8e74ea9d2b7  doc/ger-de/funktionen/6.0/log-und-cache-pfade-fuer-mehrere-websites.md
@@ -17436,7 +17436,7 @@ f5fb128cb0497fa6c520ac09a69c23a3  doc/ger-de/funktionen/6.0/sichere-weiterleitun
 b11a1cfe5de18bae37f762fc4deab69f  doc/ger-de/funktionen/6.0/smarty-templates.md
 048b85449fe4f1d1f763247b12b53ae7  doc/ger-de/funktionen/6.0/soap-client-tls.md
 c622d935f4e14bd1f509b16f2c08c311  doc/ger-de/funktionen/6.0/sortierung-der-bestellliste.md
-3634aad45a547c83ee364727590014f0  doc/ger-de/funktionen/6.0/spaltenorientierte-datenbanken.md
+972999d28a2b982971828a6fad552e4e  doc/ger-de/funktionen/6.0/spaltenorientierte-datenbanken.md
 917991a439b8296bd9f2ca49bde82efe  doc/ger-de/funktionen/6.0/sqlite-datenbank.md
 8028b67878ab3fc13569c51b91f0f620  doc/ger-de/funktionen/6.0/sqlite-dfs-cluster.md
 4585ca572191483a19c48897dd985efc  doc/ger-de/funktionen/6.0/standard-extension-auslieferung.md
@@ -17871,7 +17871,7 @@ ef3a1d1fe47be840a4858b7abf239cfa  doc/ger-de/hilfe/anwender-umsteiger/umziehen/c
 57487e43e0161fa7c4ef36fa7922a625  doc/ger-de/hilfe/anwender-umsteiger/umziehen/von-einer-aelteren-exponential-version.md
 d8d6244baf410e4c180d42003de16e23  doc/ger-de/hilfe/anwender-umsteiger/umziehen/von-ez-platform-oder-ibexa.md
 7b1b00c8c78383463b2cfce230effaa4  doc/ger-de/hilfe/anwender-umsteiger/was-einfuehrung-bedeutet.md
-c5cec0decb013b7e495d54bae78ee79f  doc/ger-de/hilfe/benutzerverwaltung-von-der-konsole/README.md
+1663372501025d377d48e305aab7aaaa  doc/ger-de/hilfe/benutzerverwaltung-von-der-konsole/README.md
 07f23612a4216381a17ca950464d3ca2  doc/ger-de/hilfe/benutzerverwaltung-von-der-konsole/audit-und-kontenpflege.md
 9d7d22f95cbaa7dd721589a5a09da7f5  doc/ger-de/hilfe/benutzerverwaltung-von-der-konsole/den-zugang-beim-ausscheiden-schliessen.md
 87902f9e78ceb4e3b620ad453c652d76  doc/ger-de/hilfe/benutzerverwaltung-von-der-konsole/einen-ausgesperrten-administrator-wiederherstellen.md
@@ -18639,7 +18639,7 @@ db1d525d27fd53dd10f2daccea02cd57  doc/ger-de/hilfe/datenbankadministratoren/lese
 21fe1e3783ad8930e794d0c415b470bc  doc/ger-de/hilfe/datenbankadministratoren/mongodb-einrichten.md
 145ae04773321b12ae6beb4ed9dd809b  doc/ger-de/hilfe/datenbankadministratoren/mongodb-grenzen-und-betrieb.md
 791fcd409d5aecc4a15f418980774ef5  doc/ger-de/hilfe/datenbankadministratoren/mysql-lesereplikate.md
-118bd6f9ef13cd038b979576b56f9a16  doc/ger-de/hilfe/datenbankadministratoren/mysql-und-mariadb-einrichten.md
+a88acb500596b7c162711772633183cf  doc/ger-de/hilfe/datenbankadministratoren/mysql-und-mariadb-einrichten.md
 5a358920e4c742b438c7afc4e3721a91  doc/ger-de/hilfe/datenbankadministratoren/mysql-und-mariadb-zeichensatz-und-innodb.md
 c85b2b2474d045c9cc4296df9a53534d  doc/ger-de/hilfe/datenbankadministratoren/oracle-einrichten.md
 722a60d31b538d6fbd5f9f3825579e7c  doc/ger-de/hilfe/datenbankadministratoren/oracle-verbindungen-und-tuning.md
@@ -18647,7 +18647,7 @@ d6e66adc2960dd80553d074534160603  doc/ger-de/hilfe/datenbankadministratoren/orac
 c7cb1fdb0d1a054eb9e58806b864155d  doc/ger-de/hilfe/datenbankadministratoren/php-erweiterungen-je-engine.md
 9f926eabcab1e8eb433ef62058702ce6  doc/ger-de/hilfe/datenbankadministratoren/portables-sql-fuer-erweiterungen.md
 920559dd18cf2efa9bf07c30550d1461  doc/ger-de/hilfe/datenbankadministratoren/postgresql-betrieb.md
-37a3e604b4cd7dcb78b9e8e907ad5aa3  doc/ger-de/hilfe/datenbankadministratoren/postgresql-einrichten.md
+37ca67e1ec58784a8c644f33e56f82aa  doc/ger-de/hilfe/datenbankadministratoren/postgresql-einrichten.md
 0aa9dc49312a3e367f638bc37d65cd1e  doc/ger-de/hilfe/datenbankadministratoren/referenz-databasesettings.md
 b5ad2c3d067406c04d4aee0c15eaf895  doc/ger-de/hilfe/datenbankadministratoren/schemawerkzeuge-dump-insert-diff.md
 fbd27ea7fe351cff7ceae6b71c6105b6  doc/ger-de/hilfe/datenbankadministratoren/sessions-in-der-datenbank.md
@@ -19175,7 +19175,7 @@ b0dd97530b87ccfe1e6e67a37bfc1119  doc/ger-de/hilfe/ersteller/website-ersteller/e
 51ae7f2fa12237940a869a3c44686f21  doc/ger-de/hilfe/ersteller/website-ersteller/eine-installationsmethode-waehlen.md
 0d618bbf44071a82442c645684b1a4b7  doc/ger-de/hilfe/ersteller/website-ersteller/faq-fuer-website-ersteller.md
 e5b82fc18dcb2a0a5f763c97a7975970  doc/ger-de/hilfe/ersteller/website-ersteller/formulare-mit-dem-informationssammler.md
-3c6a05d7d23e2a69925148cdd0feaefb  doc/ger-de/hilfe/ersteller/website-ersteller/formulareinsendungen.md
+68de7e3766e90e53c3c5f5a1ce061ebc  doc/ger-de/hilfe/ersteller/website-ersteller/formulareinsendungen.md
 701693f6c14a7c4514f8d110f63e59e0  doc/ger-de/hilfe/ersteller/website-ersteller/gemeinsamer-kopf-und-fussbereich.md
 12db9a1170b60ea265d4699150431a79  doc/ger-de/hilfe/ersteller/website-ersteller/hosting-fuer-eine-website.md
 d174e4a5604d65326bdeec2100488ea1  doc/ger-de/hilfe/ersteller/website-ersteller/http-caching-und-cdns.md
@@ -19763,7 +19763,7 @@ fb90e02192b64d610ee0110c71b5394b  doc/ger-de/hilfe/hosting/bereitstellung/bereit
 b406790c18c9a0bfca332235b6eabc70  doc/ger-de/hilfe/hosting/betrieb/backups-was-gesichert-werden-muss.md
 a00a9f8ce95a8d6678e90ff095426d1b  doc/ger-de/hilfe/hosting/betrieb/clustering-und-gemeinsamer-speicher.md
 84e393a545de730f1705048547076208  doc/ger-de/hilfe/hosting/betrieb/cronjobs.md
-e34dc774cac1570e05b6b766659c0af8  doc/ger-de/hilfe/hosting/betrieb/datenbank-backups-je-engine.md
+ae3c12adfa63d390d3ddcb1a2a9e2b86  doc/ger-de/hilfe/hosting/betrieb/datenbank-backups-je-engine.md
 67b54dd5d1e57e6d4aa5cf5902415968  doc/ger-de/hilfe/hosting/betrieb/die-cronjob-konsole.md
 d7e537f0aa82063564ee3f80e078c025  doc/ger-de/hilfe/hosting/betrieb/einwilligung-und-bounces-bei-mails.md
 a309015866c21440e17e1c918af18f33  doc/ger-de/hilfe/hosting/betrieb/kunden-websites-aktualisieren.md
@@ -20556,7 +20556,7 @@ a5b1d4f9efaad26e5753847b0361983a  doc/ger-de/hilfe/oekosystem/php-stack/README.m
 f1e87e6653c59202d2f99aa3f4afcbbc  doc/ger-de/hilfe/oekosystem/php-stack/datenbanken.md
 b519d40acca8e195c2721b3803e629e5  doc/ger-de/hilfe/oekosystem/php-stack/php-versionen.md
 cabc5917d8b58d15c0d9d1efbb3818bc  doc/ger-de/hilfe/oekosystem/php-stack/standards-und-werkzeuge.md
-82fc7d09c61a90d638ccce3fbe36f1d7  doc/ger-de/hilfe/oekosystem/php-stack/upstream-projekte-und-forks.md
+6269fc6dbc367e85e5e62249d08949f0  doc/ger-de/hilfe/oekosystem/php-stack/upstream-projekte-und-forks.md
 a4f6f193326f8883408271f35d1178cb  doc/ger-de/hilfe/oekosystem/php-stack/webserver-und-engines.md
 396d98b476646bd1243ba35195d90ee9  doc/ger-de/hilfe/oekosystem/produkte/README.md
 bf70ac28ece94e91801af516dddafedb  doc/ger-de/hilfe/oekosystem/produkte/adminui-und-admin-designs.md
@@ -20657,7 +20657,7 @@ c1895da68acb115014eafe8313e025ad  doc/ger-de/hilfe/php-entwickler/das-engine-pha
 c8e2c829d3c170676e6264b7f41e4bc3  doc/ger-de/hilfe/php-entwickler/debugging-mit-ezdebug.md
 2e41b807e11ce6d5fd50e76794331134  doc/ger-de/hilfe/php-entwickler/definitionen-persistenter-objekte-im-detail.md
 65b78d6b25e3e34ba29882987c7880c6  doc/ger-de/hilfe/php-entwickler/der-coding-standard.md
-bd194ecc9dec42cb21672485ba4515b3  doc/ger-de/hilfe/php-entwickler/der-kernel-service-container.md
+1621df267d5a62f713ae214cf60cb87e  doc/ger-de/hilfe/php-entwickler/der-kernel-service-container.md
 81401659ea7f508579e4611da9aee196  doc/ger-de/hilfe/php-entwickler/die-debug-leiste-fuer-php-entwickler.md
 1068b0b4fbd033b30e59a6bb6665a4be  doc/ger-de/hilfe/php-entwickler/ein-php-entwicklungs-checkout.md
 bf86a5465fe5ba9c7136ca094d27dc10  doc/ger-de/hilfe/php-entwickler/ein-rundgang-durch-den-quellbaum.md
@@ -20738,7 +20738,7 @@ e07a38bd53db8958b63af803d4d1e9c1  doc/ger-de/hilfe/podcaster/produktionsphasen-m
 2e1716f15e4e55efb2af0f7fe0b6ceaf  doc/ger-de/hilfe/podcaster/rechte-und-lizenzen.md
 eb2755c93e6186565ff0c7327bdf0937  doc/ger-de/hilfe/podcaster/referenz-der-episodenzuordnung.md
 7532a0db9cc1af190a7901b35154a6e9  doc/ger-de/hilfe/podcaster/referenz-der-kanalfelder.md
-d7bf0e7db12291bc7384e8ae5f37f17e  doc/ger-de/hilfe/podcaster/shownotes-schreiben.md
+9817a93628cf4a04828ba37de7f53757  doc/ger-de/hilfe/podcaster/shownotes-schreiben.md
 d01e054644785912c3674c1a6e171c66  doc/ger-de/hilfe/podcaster/speicher-und-bandbreite.md
 475f862efb09296043e23a394d1c3580  doc/ger-de/hilfe/podcaster/tags-und-themen.md
 f4f5bf74e489329abd597662f0a3b60c  doc/ger-de/hilfe/podcaster/transkripte-und-untertitel.md
@@ -21131,7 +21131,7 @@ d5b3cedb5adc84c82b4ea67b02ec1cfd  doc/ger-de/hilfe/sqli-import/aktualisierung-vo
 d229868061c504d4a7675593302ac931  doc/ger-de/hilfe/sqli-import/importe-und-laeufe.md
 038a380a22e33db9548b4cb0d168eae3  doc/ger-de/hilfe/sqli-import/zeitplaene-und-cron.md
 6b37ffe4b4ca1e11f721159fad23bd48  doc/ger-de/hilfe/standard-administratorpasswort.md
-3048cb228b60d34af0ed5b64f563c3d3  doc/ger-de/hilfe/statisches-veroeffentlichen/README.md
+35928c03549fa2ca1fed309d3d9703ee  doc/ger-de/hilfe/statisches-veroeffentlichen/README.md
 73f41c7091a4b5af46f00fd1adbf80ae  doc/ger-de/hilfe/statisches-veroeffentlichen/andere-git-hosts-gitlab-gitea-und-eigener-server.md
 e53602a8a2c71d5d309e7368f93bb80a  doc/ger-de/hilfe/statisches-veroeffentlichen/automatisch-veroeffentlichen.md
 33d23dac0f14ab2aec4bf2691f0d8302  doc/ger-de/hilfe/statisches-veroeffentlichen/benachrichtigungen-und-webhooks.md
@@ -22050,7 +22050,7 @@ ba7793b2fec2edcf0958f5d53de2c231  doc/ger-de/hilfe/unterstuetzer/uebersetzungen-
 3bc5e2756b8a69ee138f60c598414e10  doc/ger-de/hilfe/unterstuetzer/unterstuetzer-faq.md
 f0687bf060cce59c0f305119e7688dc4  doc/ger-de/hilfe/unterstuetzer/unterstuetzer-hier-beginnen.md
 2216c280fa293d19e4b72fa57ea6711b  doc/ger-de/hilfe/unterstuetzer/wege-exponential-zu-unterstuetzen.md
-fc55f5631497de5da1acf188ef4af04c  doc/ger-de/hilfe/urheberrecht-und-copyleft.md
+8cb5f83e450ad988ed2dd054f509f971  doc/ger-de/hilfe/urheberrecht-und-copyleft.md
 041b3abb7ae5952a3ba3272379330cd0  doc/ger-de/hilfe/urls-migrieren.md
 8501a6e9e9d4c7791492ebc6811fb632  doc/ger-de/hilfe/velocity-ist-teil-von-exponential-6-0-15.md
 f54354e620ec6d2ecca243b49756962f  doc/ger-de/hilfe/veroeffentlichen-und-versionen.md
@@ -23045,7 +23045,7 @@ c78d66e0a70bd0eb335558a3ae694239  doc/ger-de/hilfe/wiederverkaeufer/kunden/dokum
 e5425511d4478006c59a7d7c69c680ef  doc/ger-de/hilfe/wiederverkaeufer/kunden/kunden-aktuell-halten.md
 ce756f18b06dde81c6661438a27f9be0  doc/ger-de/hilfe/wiederverkaeufer/kunden/kunden-onboarding.md
 a549d88a985462179047735a23698fd5  doc/ger-de/hilfe/wiederverkaeufer/kunden/uebergabe.md
-4b37dbfb31857b200f8e9cdefa79b513  doc/ger-de/hilfe/wiederverkaeufer/kunden/verlaengerungen-und-abwanderung.md
+cef2392f4524402409c2c642a76179bb  doc/ger-de/hilfe/wiederverkaeufer/kunden/verlaengerungen-und-abwanderung.md
 352bb2ec3caa7d94884a68ca99c5df65  doc/ger-de/hilfe/wiederverkaeufer/kunden/vertraege-mit-kunden.md
 2089c49224707ecfad4f60b72470ae32  doc/ger-de/hilfe/wiederverkaeufer/lesepfad-fuer-wiederverkaeufer.md
 f14e7f2c8c232d4c266654e28cdbd36e  doc/ger-de/hilfe/wiederverkaeufer/modelle/agenturen-die-an-endkunden-weiterverkaufen.md
@@ -23390,7 +23390,7 @@ a5a10dcf9c2e05bb96ef0fb561d225bc  doc/ger-de/installation/migration/exponential-
 0a707532d9780ffcb58e479917a3658d  doc/ger-de/installation/migration/exponential-tools.md
 3f0d466ccc3d6c5868f940377bdd0f6a  doc/ger-de/installation/migration/exponential-verlassen.md
 3cb1ffb908bf180190e1c838f234ef5b  doc/ger-de/installation/migration/inhaltsmodell-zuordnen.md
-fc3afcfb7744682c08abf4b605e1e3b8  doc/ger-de/installation/migration/javascript-anwendungen.md
+ec27f8a59488db2bcbf9ac6e940b6e52  doc/ger-de/installation/migration/javascript-anwendungen.md
 f42929cbe0931c0bc16bac7f994f8904  doc/ger-de/installation/migration/joomla.md
 58720ff5571f13d0259f8fbbcd8e37af  doc/ger-de/installation/migration/magento.md
 c74c61782aae1da372a0885d9225ed72  doc/ger-de/installation/migration/shopify.md
@@ -23460,7 +23460,7 @@ c4f17fcd2efd17b97d9e37fbcd966f62  doc/ger-de/spezifikationen/6.0/xrowextract.md
 abde9c42a1d4341895fe65062fdf54ff  doc/ger-de/spezifikationen/trunk/webdav/design.txt
 98f1a02b1408223d32f67fdbc303ab53  doc/ger-de/spezifikationen/trunk/webdav/readme.txt
 51bc2087567b61328ee13ab371704a59  doc/ger-de/spezifikationen/trunk/webdav/testing.txt
-7d788e95f395e9039f243c631ab77bd6  doc/ger-de/sprachen.md
+5792f38bd251ff0762361f8476b8db05  doc/ger-de/sprachen.md
 646670ae34963ff3e0c2c29b89df73d0  doc/ger-de/standards/README.md
 7e928b0145270ebb9874a789bbe05352  doc/ger-de/standards/apis-und-protokolle.md
 0b0f0ca714c2ab620eab9538302ed3dc  doc/ger-de/standards/architektur/kernel-architektur.md
@@ -31562,8 +31562,8 @@ ac6aec0d7d23ece41c9da659692fee26  tests/tests/lib/ezdb/sqlserver/expSQLServerLex
 af00774e16040304aa81e575d62c700c  tests/tests/lib/ezdb/sqlserver/expSQLServerTestKit.php
 5323385641088a8d5635ea3b45dc4782  tests/tests/lib/ezdb/sqlserver/live/expSQLServerLiveTest.php
 40e10c52501c345af7ab23e3e7688dc1  tests/tests/lib/ezdb/sqlserver/live/expSQLServerPeer.php
-5f722cfd7d4db43486ab8a35be21d36b  doc/eng-us/features/6.0/sqlserver-database-driver.md
-d8fa547244dd7f8b736075189a239661  doc/ger-de/funktionen/6.0/sqlserver-datenbanktreiber.md
+a29de9b43984f30cda455246114a7eea  doc/eng-us/features/6.0/sqlserver-database-driver.md
+47d70362f2c94732e5980c9fe1bbfcd3  doc/ger-de/funktionen/6.0/sqlserver-datenbanktreiber.md
 72873eb2cfa278acf66adb1fc7f5b311  kernel/sql/sqlserver/kernel_schema.sql
 5f0105ee3a2c679d34c50a24a17b4046  lib/ezdb/classes/expdbsqlhelpers.php
 c084ea39716e256afe17bbbeb3b64ca2  lib/ezdbschema/classes/expsqlserverschema.php

@@ -31,6 +31,7 @@ page of the run. The state of the GitHub Pages build is on the **History** page,
 2. [The steps](#the-steps)
 3. [The pages of Setup > Static publishing](#the-pages-of-setup--static-publishing)
 4. [More](#more)
+5. [Next step](#next-step)
 
 ## Start here
 

@@ -346,22 +346,6 @@ Die Namen sind die englischen der Locale-Dateien.
 <!-- generated: exp:i18n coverage translations (end) -->
 Jede Locale ist reines INI: Nichts davon benötigt zur Laufzeit eine PHP-Extension.
 
-## Inhalt
-
-1. [Locales, Übersetzungen, Inhaltssprachen und Siteaccesses](#1-locales-übersetzungen-inhaltssprachen-und-siteaccesses)
-2. [Unterstützungsstufen](#2-unterstützungsstufen)
-3. [Alle Locales](#3-alle-locales)
-4. [Alle Übersetzungen der Administrationsoberfläche](#4-alle-übersetzungen-der-administrationsoberfläche)
-5. [Die großen Sprachen der Welt](#5-die-großen-sprachen-der-welt)
-6. [Verbreitete Sprachen, die noch fehlen](#6-verbreitete-sprachen-die-noch-fehlen)
-7. [Eine Locale hinzufügen](#7-eine-locale-hinzufügen)
-8. [Eine Übersetzung der Administrationsoberfläche hinzufügen oder vervollständigen](#8-eine-übersetzung-der-administrationsoberfläche-hinzufügen-oder-vervollständigen)
-9. [Sprachen, die von rechts nach links geschrieben werden](#9-sprachen-die-von-rechts-nach-links-geschrieben-werden)
-10. [Keine PHP-Extension zur Laufzeit](#10-keine-php-extension-zur-laufzeit)
-11. [Die Grenze von 62 Inhaltssprachen](#11-die-grenze-von-62-inhaltssprachen)
-12. [Testsprachen: Lorem Ipsum](#12-testsprachen-lorem-ipsum)
-13. [Übersetzungs-Fallbacks](#13-übersetzungs-fallbacks)
-
 <!-- generated: exp:i18n coverage languages (start) -->
 ## Die noch nicht übersetzten Sprachen
 
@@ -399,6 +383,22 @@ zeigt die Administration übersetzt: mindestens eine ihrer Locales hat eine eige
 
 </details>
 <!-- generated: exp:i18n coverage languages (end) -->
+
+## Inhalt
+
+1. [Locales, Übersetzungen, Inhaltssprachen und Siteaccesses](#1-locales-übersetzungen-inhaltssprachen-und-siteaccesses)
+2. [Unterstützungsstufen](#2-unterstützungsstufen)
+3. [Alle Locales](#3-alle-locales)
+4. [Alle Übersetzungen der Administrationsoberfläche](#4-alle-übersetzungen-der-administrationsoberfläche)
+5. [Die großen Sprachen der Welt](#5-die-großen-sprachen-der-welt)
+6. [Verbreitete Sprachen, die noch fehlen](#6-verbreitete-sprachen-die-noch-fehlen)
+7. [Eine Locale hinzufügen](#7-eine-locale-hinzufügen)
+8. [Eine Übersetzung der Administrationsoberfläche hinzufügen oder vervollständigen](#8-eine-übersetzung-der-administrationsoberfläche-hinzufügen-oder-vervollständigen)
+9. [Sprachen, die von rechts nach links geschrieben werden](#9-sprachen-die-von-rechts-nach-links-geschrieben-werden)
+10. [Keine PHP-Extension zur Laufzeit](#10-keine-php-extension-zur-laufzeit)
+11. [Die Grenze von 62 Inhaltssprachen](#11-die-grenze-von-62-inhaltssprachen)
+12. [Testsprachen: Lorem Ipsum](#12-testsprachen-lorem-ipsum)
+13. [Übersetzungs-Fallbacks](#13-übersetzungs-fallbacks)
 
 ## 1. Locales, Übersetzungen, Inhaltssprachen und Siteaccesses
 

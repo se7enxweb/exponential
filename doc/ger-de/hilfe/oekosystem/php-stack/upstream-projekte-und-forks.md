@@ -13,7 +13,8 @@ type: help
 
 1. [Worauf Exponential steht](#worauf-exponential-steht)
 2. [Warum Forks](#warum-forks)
-3. [Nennung und Respekt](#nennung-und-respekt)
+3. [Die Bibliotheken des Kernels: Exponential Components](#die-bibliotheken-des-kernels-exponential-components)
+4. [Nennung und Respekt](#nennung-und-respekt)
 
 ## Worauf Exponential steht
 
