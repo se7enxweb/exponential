@@ -24,7 +24,7 @@ Assistent mit Ihren Inhalten und Ihrem Geld tut, und verlinkt für jede Einstell
 
 Exponential Intelligence ist die Erweiterung `expai`. Redakteure bitten in einfacher Sprache um neue Inhalte oder um Änderungen;
 der Assistent schlägt nach, was er braucht, und schreibt **Entwürfe**, als der angemeldete Redakteur und mit dessen eigenen
-Berechtigungen. Nichts wird von selbst veröffentlicht ([README](../../../../../README.md#exponential-intelligence-new),
+Berechtigungen. Nichts wird von selbst veröffentlicht ([Introducing Exponential](../../../../eng-us/INTRODUCING.md#exponential-intelligence-new),
 [Funktionsseite zu expai](../../../funktionen/6.0/erweiterungen/expai.md)).
 
 Er erscheint an diesen Stellen der Administration:

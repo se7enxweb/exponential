@@ -42,7 +42,7 @@ Teile sind Schnittstellen, die ein KI-Agent Ihrer Wahl verwenden kann, mit den B
 
 Ein Schreibassistent in der Administrationsoberfläche. Redakteure fragen in einfacher Sprache; der Assistent liest, was er braucht
 (Klassendefinitionen, den aktuellen Inhalt, den Baum ringsum), und schreibt **Entwürfe** als der angemeldete Redakteur. Er
-veröffentlicht nie selbst ([README](../../../../README.md#exponential-intelligence-new),
+veröffentlicht nie selbst ([Introducing Exponential](../../../eng-us/INTRODUCING.md#exponential-intelligence-new),
 [Funktionsseite zu expai](../../funktionen/6.0/erweiterungen/expai.md)).
 
 - **Wo er liegt**: `extension/expai`, das Composer-Paket `se7enxweb/expai`, vom Haupt-`composer.json` verlangt.

@@ -42,7 +42,7 @@ parts are interfaces that an AI agent of your choice can use, under the permissi
 
 A writing assistant inside the administration interface. Editors ask in plain language; the assistant reads what it
 needs (class definitions, the current content, the tree around it) and writes **drafts** as the signed-in editor. It
-never publishes on its own ([README](../../../../README.md#exponential-intelligence-new),
+never publishes on its own ([Introducing Exponential](../../INTRODUCING.md#exponential-intelligence-new),
 [expai feature page](../../features/6.0/extensions/expai.md)).
 
 - **Where it is**: `extension/expai`, the Composer package `se7enxweb/expai`, required by the root `composer.json`.

@@ -25,7 +25,7 @@ setting.
 
 Exponential Intelligence is the extension `expai`. Editors ask in plain language for new content or for changes;
 the assistant looks up what it needs and writes **drafts**, as the signed-in editor and with that editor's own
-permissions. Nothing is published on its own ([README](../../../../../README.md#exponential-intelligence-new),
+permissions. Nothing is published on its own ([Introducing Exponential](../../../INTRODUCING.md#exponential-intelligence-new),
 [expai feature page](../../../features/6.0/extensions/expai.md)).
 
 It appears in these places of the administration:

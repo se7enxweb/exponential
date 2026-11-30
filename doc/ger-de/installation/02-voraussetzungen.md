@@ -394,7 +394,7 @@ ausgeführt wurde, fehlt `vendor/`, und die Site kann nicht starten.
 |---|---|---|
 | **Exponential Velocity** (Engine `qbix`) | 8.0+ | Empfohlen für jede Umgebung. Liefert HTTP und HTTPS selbst aus; kein weiterer Webserver nötig. |
 | Apache mit `mod_rewrite` und PHP-FPM (oder mod_php) | 8.0+ | Die klassische Einrichtung; Shared Hosting. Die Rewrite-Regeln werden in `.htaccess_root` mitgeliefert. |
-| nginx, LiteSpeed, Caddy und andere mit PHP-FPM | 8.0+ | Jeder Server, der eine URL auf `index.php` umschreiben kann; aufgeführt in der [README](../../../README.md#the-traditional-options). |
+| nginx, LiteSpeed, Caddy und andere mit PHP-FPM | 8.0+ | Jeder Server, der eine URL auf `index.php` umschreiben kann; aufgeführt in [Introducing Exponential](../../eng-us/INTRODUCING.md#the-traditional-options). |
 | FrankenPHP (über `exp:velocity`) | das der Programmdatei | Produktionsreife alternative Engine. |
 | Der eingebaute Server von PHP (`exp:velocity start --engine=php`) | 8.0+ | Nur für die Entwicklung. |
 

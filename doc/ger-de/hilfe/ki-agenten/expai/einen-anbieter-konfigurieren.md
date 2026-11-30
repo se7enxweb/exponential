@@ -26,7 +26,7 @@ in der [Konfigurationsreferenz](https://github.com/se7enxweb/expai/blob/main/doc
 ## Bevor Sie beginnen
 
 - Die Erweiterung ist für Ihre Administrations-Siteaccesses aktiv. Eine neue Installation erledigt das für Sie; eine ältere folgt
-  den Schritten im [README](../../../../../README.md#how-to-enable-it).
+  den Schritten in [Introducing Exponential](../../../../eng-us/INTRODUCING.md#how-to-enable-it).
 - Sie haben einen Schlüssel des Anbieters oder ein lokales Modell ([Lokale Modelle](lokale-modelle.md)).
 - Sie haben die Bedingungen des Anbieters zu Aufbewahrung und Training gelesen und wissen, welche Inhalte dorthin gehen dürfen
   ([Datenschutz und Daten, die die Website verlassen](../steuerung/datenschutz-und-daten-die-die-website-verlassen.md)).

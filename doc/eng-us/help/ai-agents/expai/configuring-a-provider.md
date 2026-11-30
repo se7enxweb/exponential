@@ -26,7 +26,7 @@ extension's [configuration reference](https://github.com/se7enxweb/expai/blob/ma
 ## Before you start
 
 - The extension is active for your administration siteaccess(es). A new installation does this for you; an older
-  one follows the steps in the [README](../../../../../README.md#how-to-enable-it).
+  one follows the steps in [Introducing Exponential](../../../INTRODUCING.md#how-to-enable-it).
 - You have a key from the provider, or a local model ([Local models](local-models.md)).
 - You have read the provider's terms on retention and training, and know which content may go there
   ([Privacy and data leaving the site](../governance/privacy-and-data-leaving-the-site.md)).

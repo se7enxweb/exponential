@@ -281,8 +281,8 @@ Engines betreibt: den eingebauten Server von PHP (`php`, für die Entwicklung) u
 produktionsreife Alternative). Velocity ist bei der Installation optional, aber für den Betrieb empfohlen; die Site
 läuft auch ohne es hinter Apache oder nginx. Weil die Worker den Code und die Einstellungen im Speicher halten,
 erreicht eine Änderung an einer PHP-Klasse oder einer INI-Datei eine von Velocity ausgelieferte Site erst nach
-`exp:velocity restart` (oder `exp:velocity deploy`). Siehe [Velocity-Engines](../bc/6.0/velocity-engines.md) und das
-[README](../../../README.md#exponential-velocity--the-fast-option) des Projekts.
+`exp:velocity restart` (oder `exp:velocity deploy`). Siehe [Velocity-Engines](../bc/6.0/velocity-engines.md) und die Seite
+[Introducing Exponential](../../eng-us/INTRODUCING.md#exponential-velocity--the-fast-option).
 
 ## 1.3 Die drei Installationsmethoden in je einem Absatz
 
