@@ -29,7 +29,7 @@ da08b7036fa3ea877d5b1208eeb18149  CONTRIBUTING.md
 761c87979ac8e92df40378abdecee23c  LICENSE
 70a6fb77793402ca3a6cb15cb42d56f2  LICENSE.md
 480b67b6ce7d69d1e98ab8179c0102cc  Makefile
-0ac54ae6428b5fa6560b94faa152100f  README.md
+20270a1ff97807268f67331303f42fd7  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 fec8e184c046898f71a24fa2008c767f  autoload.php
 01c34bca258a4dc1484fe4fb6c937f7f  autoload/ezp_kernel.php
@@ -3717,7 +3717,7 @@ bbcfbb1065eefc4a3f53987a1bad5fb1  doc/changelogs/extensions/xrowmetadata.md
 5cc714dd0cc76c55945c22c9cd2200fd  doc/eng-us/DISTRIBUTIONS.md
 8f1308a0bb70a3295a8a8d9c3a214333  doc/eng-us/EXTENDING.md
 ba34fdb46710aeaf4d07089fce9a4354  doc/eng-us/HISTORY.md
-f58e6349e6f464ea2abb16785d847c2d  doc/eng-us/INSTALL.md
+54ca03287e938514b43e09078e86bff6  doc/eng-us/INSTALL.md
 4aadb8da54ed618cffb8c42a2f901fbb  doc/eng-us/INTEGRATING.md
 a22d0be1ce2284b67950a4d1673dd1b0  doc/eng-us/LICENSE-GFDL-1.3.txt
 e94bf215ce25a360619c5214ddb267df  doc/eng-us/README-LICENSE.md
@@ -7626,10 +7626,10 @@ e9a10bf9cc5d3c075a00fed661b2c8ab  doc/eng-us/help/ai-agents/ai-agents-start-here
 459c2da1601bfa3e3b1cb28a3a8f033f  doc/eng-us/help/ai-agents/checklists/before-connecting-an-agent.md
 44a744950c11499d34bdcb64fbe1a253  doc/eng-us/help/ai-agents/checklists/before-switching-on-exponential-intelligence.md
 6d82829c629c23a00d5eaf970415e8da  doc/eng-us/help/ai-agents/checklists/reviewing-ai-drafts.md
-ebbcabe8e0c8ba593a7c43ea0f9f9612  doc/eng-us/help/ai-agents/expai/README.md
+667d71a0dfdf55b9e8012b0901141f64  doc/eng-us/help/ai-agents/expai/README.md
 f70caef5afd236cae4571e8a847bfffb  doc/eng-us/help/ai-agents/expai/alt-text-for-images.md
 87c1ef2fc261f6b774d9a562770664d3  doc/eng-us/help/ai-agents/expai/chains-and-queued-work.md
-c6bc6a143d7f7076fa991ac8f3d65a76  doc/eng-us/help/ai-agents/expai/configuring-a-provider.md
+b4e1d3a46c767d6a25bc9db95bded747  doc/eng-us/help/ai-agents/expai/configuring-a-provider.md
 6487928a8d5d9989540a38e47d07d5b1  doc/eng-us/help/ai-agents/expai/dashboard-and-log.md
 da2e17f165e6d5d2233057f65adf8ae2  doc/eng-us/help/ai-agents/expai/drafts-and-human-review.md
 2e28449e8edce1c0005f4e667a6a9de4  doc/eng-us/help/ai-agents/expai/extending-the-assistant.md
@@ -7651,7 +7651,7 @@ b73905e496bebc437a83fa90d493e1b6  doc/eng-us/help/ai-agents/governance/cost-cont
 3d00f781c270275835c49078d7634ec4  doc/eng-us/help/ai-agents/governance/privacy-and-data-leaving-the-site.md
 fa5dab70befbd178aa40216b7f623265  doc/eng-us/help/ai-agents/governance/roles-and-least-privilege.md
 a1cd04a8759ea6fddb8884cb7d1b3d67  doc/eng-us/help/ai-agents/what-ai-in-exponential-does-not-do.md
-e0023a0f17d58a0a29f9f4697537b520  doc/eng-us/help/ai-agents/what-exists-today.md
+cca927daef7a2eb5ac6a1d5dbb2fe050  doc/eng-us/help/ai-agents/what-exists-today.md
 6babacb7e73787cbff0ed30f4169ebba  doc/eng-us/help/ai-agents/which-path-fits-your-task.md
 3f9c521a72bd80288eb14250549bddc4  doc/eng-us/help/book-building-a-site/README.md
 eac21ef53aa0b553fcddc55266dd145a  doc/eng-us/help/book-building-a-site/approving-guestbook-entries.md
@@ -13364,8 +13364,8 @@ b157c3ab90ba4fbce6c8fe089c88636b  doc/eng-us/history/velocity/2026-09d.md
 cd0b6a85e34fba589a0baf3632bf2fc6  doc/eng-us/images/languages/coverage-map.svg
 cff5e250d6fd7deb062328fd2fac4734  doc/eng-us/images/languages/coverage-map.webp
 fa3733d7d5fa00676ab2bc74eafca985  doc/eng-us/images/languages/world-outline.svg
-bc4db0183deb0089e58c6eaea3a5ff1f  doc/eng-us/install/01-introduction.md
-cb10da725a3fecff3599dfd9f57e1e0e  doc/eng-us/install/02-requirements.md
+8ede6cc8373b989bdd94758adfceb3fa  doc/eng-us/install/01-introduction.md
+b680399a8f8ab6b7962c8899a33379fe  doc/eng-us/install/02-requirements.md
 efcb7e6e422a7d33b312c844e73c7efb  doc/eng-us/install/03-getting-the-code.md
 d3248ba618a795e355b992750019bb49  doc/eng-us/install/04-choosing-an-install-method.md
 0700cc19f14da1d34a3890ec2b5f2ae0  doc/eng-us/install/05-setup-wizard.md
@@ -13771,7 +13771,7 @@ e29cbba05edde96733382d2bbaf0af9b  doc/ger-de/COMMUNITY.md
 25d910b62226fc69ff96814718b5979d  doc/ger-de/DISTRIBUTIONS.md
 d92e7d32e4f6ac50174e4d7f82ca379b  doc/ger-de/EXTENDING.md
 72a6daa6760de22190206de884484e7d  doc/ger-de/HISTORY.md
-41c3eb895201cadf8d93b704d68c1ddc  doc/ger-de/INSTALL.md
+f432b186c6d0e634f1310529c22cb81a  doc/ger-de/INSTALL.md
 8f62c445bc67bf38c71a5629938af00f  doc/ger-de/INTEGRATING.md
 28bb0394d0d8b5056ebfe1a57ae0bd12  doc/ger-de/LIZENZ-GFDL-1.3.txt
 2072d6941fefc9115d92914b86485c50  doc/ger-de/README-LIZENZ.md
@@ -20016,7 +20016,7 @@ ecc7b2faded283d42762dcb6a38f5cb1  doc/ger-de/hilfe/ki-agenten/agentische-ablaeuf
 c7e7a2a8b2641e8e7bbdcb6b392a4b8f  doc/ger-de/hilfe/ki-agenten/checklisten/bevor-sie-einen-agenten-verbinden.md
 37d7c4bee5c874c89a4e56c6f21b65f4  doc/ger-de/hilfe/ki-agenten/checklisten/bevor-sie-exponential-intelligence-einschalten.md
 e8bc988fa66ee8de8ba2a2d88d312325  doc/ger-de/hilfe/ki-agenten/checklisten/ki-entwuerfe-pruefen.md
-49e5d20ba0f941d55314c1e20ac9fa05  doc/ger-de/hilfe/ki-agenten/expai/README.md
+ea25384afeb254aef526afdb0a905537  doc/ger-de/hilfe/ki-agenten/expai/README.md
 2b83b4918c58579019c5ae7993b73d75  doc/ger-de/hilfe/ki-agenten/expai/alternativtext-fuer-bilder.md
 2b8309eb42d2d507e990a08da823d5f1  doc/ger-de/hilfe/ki-agenten/expai/anbieter-und-modelle.md
 30948c2ab3151cdeeae21080d575d176  doc/ger-de/hilfe/ki-agenten/expai/berechtigungen-fuer-ki-funktionen.md
@@ -20024,7 +20024,7 @@ aa355d0b7c93a6429029dcce627751c9  doc/ger-de/hilfe/ki-agenten/expai/das-schreibt
 01c6dd3d6b837d86738768cad624fe6c  doc/ger-de/hilfe/ki-agenten/expai/dashboard-und-protokoll.md
 11a61f3376fd12a8dc7598d01fba98d6  doc/ger-de/hilfe/ki-agenten/expai/den-assistenten-erweitern.md
 e607704c0190e00a1c39252e806ee99c  doc/ger-de/hilfe/ki-agenten/expai/dienstwerkzeuge.md
-75677922ab40e9f8a89031d04e197e00  doc/ger-de/hilfe/ki-agenten/expai/einen-anbieter-konfigurieren.md
+3fb47ad57f6cf62605eaf77016068eaf  doc/ger-de/hilfe/ki-agenten/expai/einen-anbieter-konfigurieren.md
 879c4924862d54d17505c3c121ae85ed  doc/ger-de/hilfe/ki-agenten/expai/entwuerfe-und-menschliche-pruefung.md
 64ca501832b0b13b81581efa4846441e  doc/ger-de/hilfe/ki-agenten/expai/hauptschalter-und-veto.md
 1337eebdb46d1241f10a73e79188cd71  doc/ger-de/hilfe/ki-agenten/expai/ketten-und-eingereihte-arbeit.md
@@ -20044,7 +20044,7 @@ e954b3270237cd0dcead63889fd6d0af  doc/ger-de/hilfe/ki-agenten/steuerung/audit-tr
 53ac373587f857e8f62f7f431ae5f9fa  doc/ger-de/hilfe/ki-agenten/steuerung/kostenkontrolle.md
 58edd52e6e7ab8f720a4bf93007020ba  doc/ger-de/hilfe/ki-agenten/steuerung/reaktion-auf-ki-vorfaelle.md
 c821ae403ac57746c7394b449baeaa50  doc/ger-de/hilfe/ki-agenten/steuerung/rollen-und-minimale-rechte.md
-21740882d6dfb17fba57cec3e203da5e  doc/ger-de/hilfe/ki-agenten/was-es-heute-gibt.md
+1d11fb633189e73a396241800693e025  doc/ger-de/hilfe/ki-agenten/was-es-heute-gibt.md
 7a8375aae7db3ffb01dea2a84d190cf5  doc/ger-de/hilfe/ki-agenten/was-ki-in-exponential-nicht-tut.md
 5ec5de2fce836e60148280c377f564b1  doc/ger-de/hilfe/ki-agenten/welcher-weg-zu-ihrer-aufgabe-passt.md
 93574ba27668bf213f542de4240c371f  doc/ger-de/hilfe/konten-fuer-redakteure-und-administratoren-einrichten.md
@@ -23356,8 +23356,8 @@ e8f9765cd175a6159a4fd7691ad31898  doc/ger-de/hilfe/zwei-wege-zum-bauen/warum-ers
 6094b15907a660b4cc32cc65b9da066a  doc/ger-de/hilfe/zwei-wege-zum-bauen/wie-die-kopfzeile-aufgebaut-ist.md
 3b542781e7b9593616e5ebe02ac6493e  doc/ger-de/hilfe/zwei-wege-zum-bauen/zuordnung-block-zu-template.md
 7b4de1d134e1317c82fbce40572f8ae4  doc/ger-de/hilfe/zwei-wege-zum-bauen/zwei-wege-zum-bauen.md
-433c4a1ebb47d5171f19d80a978e339a  doc/ger-de/installation/01-einfuehrung.md
-a39faf94d6a7af78312ae4eb1ef01146  doc/ger-de/installation/02-voraussetzungen.md
+ebe4195352abf4d7e8d0c2f89aa8a569  doc/ger-de/installation/01-einfuehrung.md
+6c3bb55d644a5aa29c29fc936c93a813  doc/ger-de/installation/02-voraussetzungen.md
 e8a1d89728201585d1cb6850cad1ce36  doc/ger-de/installation/03-den-code-beschaffen.md
 431f04f389a37c1bf84bfb1e948c4a97  doc/ger-de/installation/04-installationsweg-waehlen.md
 05b99dec9a4c01ff3a581ceeb8c3398b  doc/ger-de/installation/05-setup-assistent.md
@@ -25407,7 +25407,7 @@ c9e4946b51eeebf9c9683760a9183ab9  kernel/classes/help/content/rest/exphelprestpr
 f78fea01e5cb2f13479cac877038c138  kernel/classes/help/content/rest/exphelprestviewcontroller.php
 00318a1e33e4edcf860f95fb6b1b56e5  kernel/classes/help/exphelp.php
 26da35eb19181e966514509da682c0f4  kernel/classes/help/exphelpallowlist.php
-5f4e1d78699d893adde4cf53dc609d32  kernel/classes/help/exphelpaudience.php
+f1c17a22264620e58dae906edd1370be  kernel/classes/help/exphelpaudience.php
 29d461262ef888b2c71401369f06cd22  kernel/classes/help/exphelpcommitfeed.php
 91fcfe85c64940a2decf064737fc7a5a  kernel/classes/help/exphelpcontextpageinterface.php
 762456d2c9c3e5d963d7bbfb17ce3109  kernel/classes/help/exphelpcontextproviderinterface.php
@@ -27825,7 +27825,7 @@ db2bae948264a3a4af9be5be6760321b  settings/debugbar.ini
 68d143fe1de8620b59c0a74d45d2d1d2  settings/design.ini
 b244336d7be89b1697f8232f4f0fe201  settings/editorpolicies.ini
 ab00f79238eebe7e595134867213df63  settings/error.ini
-62d24a4cdf138ebb59e2dd2f483d15bc  settings/exphelp.ini
+bfdaedf54fbbfa7b6b560f0fbaa91650  settings/exphelp.ini
 373e2882d1581371eb4f16c2703212a0  settings/expqueue.ini
 4209ce0fc8d74237bef6f2415d450959  settings/extendedattributefilter.ini
 e87b6557bf97b4e7a43f052afcca7015  settings/ezxml.ini
@@ -31794,3 +31794,7 @@ d00e0cc7406561eb41b70454f1a05d91  tests/tests/kernel/classes/upgrade/expUpgradeG
 f6c98ab779332003d6a80c94bac42c2f  kernel/classes/passkey/exppasskeyprompts.php
 a52b9bebf4f6b8c24d90ba294c78192a  tests/tests/kernel/classes/passkey/expPasskeyPromptsTest.php
 6d1050d02ec0a4f02423fa5dc87d1cbb  tests/tests/kernel/classes/help/expHelpLinkCheckTest.php
+a99e4ab7904798f69b12f0fdcfbd4241  doc/eng-us/GETTING_STARTED.md
+0e8303ebcf44ebd3e508e130ed62065b  doc/eng-us/INTRODUCING.md
+d0540d96ba6f0c40ce0622cc08bff6d3  doc/eng-us/images/readme/admin-content-tree.webp
+884e90d3cc66db03ffb528ec7031a347  doc/eng-us/images/readme/admin-folder-edit.webp
