@@ -10,7 +10,7 @@ type: help
 # Oracle mit ezoracle einrichten
 
 Diese Seite richtet sich an Oracle-Datenbankadministratoren, die ein Schema für eine Exponential-Website vorbereiten. Die
-Unterstützung für Oracle kommt aus der Erweiterung `ezoracle` (Version 2.3.7, von `composer.json` als `~2.3.7` verlangt,
+Unterstützung für Oracle kommt aus der Erweiterung `ezoracle` (von `composer.json` als `~2.3.15` verlangt,
 daher in `extension/ezoracle` jeder Installation vorhanden und nur für Websites aktiviert, die Oracle verwenden). Sie
 liefert den Treiber `eZOracleDB`, den Schema-Handler `eZOracleSchema`, Konsolenbefehle und Cronjobs. Diese Seite
 beantwortet: was erforderlich ist, welche Rechte das Konto braucht, wie Sie sich verbinden und installieren und welche

@@ -856,7 +856,7 @@ Sicherungen: `mongodump --uri="mongodb://exponential@localhost:27017/exponential
 
 ## 9.6 Oracle 19c und neuer (ezoracle)
 
-Die Oracle-Unterstützung stammt aus der Extension **`ezoracle`** (Version 2.3.7, die Version, die `composer.json` mit `~2.3.7` verlangt): der Treiber
+Die Oracle-Unterstützung stammt aus der Extension **`ezoracle`** (`composer.json` verlangt sie mit `~2.3.15`): der Treiber
 `eZOracleDB`, der Schema-Handler `eZOracleSchema`, Konsolenbefehle und Cronjobs. Sie ist eine Abhängigkeit in
 `composer.json` und liegt daher nach `composer install` in `extension/ezoracle`. Ihre eigenen Dateien `README.md` und
 `INSTALL` sind die vollständige Referenz; dieser Abschnitt ist der Weg des Betreibers durch sie.

@@ -26,7 +26,7 @@ Which databases are supported, in which order, with which versions, settings, in
 | PostgreSQL dialect | PostgreSQL 13 or later | **Complies** | `eZPostgreSQLDB`; CI: database tests on `postgres:13`, `15`, `18` and `19` |
 | MySQL dialect | 8.0 tested | **Complies** | `eZMySQLiDB`; CI: database tests on `mysql:8.0` |
 | MariaDB dialect | 10.5 seen working | **Unverified** | same driver as MySQL; not in CI |
-| Oracle dialect | 19c or later | **Unverified** | `eZOracleDB` in the `ezoracle` extension 2.3.7; not in the kernel's CI |
+| Oracle dialect | 19c or later | **Unverified** | `eZOracleDB` in the `ezoracle` extension (`~2.3.15`); CI covers only its DFS backend, on Oracle Free 23 |
 | MongoDB (not SQL) | server 6.0 or later | **Partly complies** | `expMongoDB` translates SQL-shaped calls; documented limits; adapter unit tests only |
 | Unicode storage (UTF-8) | per engine | **Partly complies** | `utf8mb4`, `UTF8`, `AL32UTF8`; the MySQL and MariaDB connection uses three-byte `utf8` |
 
@@ -204,8 +204,8 @@ PostgreSQL 8.0, SQLite 3.0.1, MongoDB 4.0, Oracle 19.0).
 
 ### Oracle
 
-- Driver `eZOracleDB` and schema handler `eZOracleSchema` in the `ezoracle` extension (version 2.3.7, required by
-  the root `composer.json` as `~2.3.7`; activated only for Oracle sites). PHP extension `oci8`. Oracle 19c or later in
+- Driver `eZOracleDB` and schema handler `eZOracleSchema` in the `ezoracle` extension (required by
+  the root `composer.json` as `~2.3.15`; activated only for Oracle sites). PHP extension `oci8`. Oracle 19c or later in
   `AL32UTF8`.
 - Uses the ISO row limit syntax `OFFSET ... ROWS FETCH NEXT ... ROWS ONLY`, `STANDARD_HASH` for MD5 and `BITAND`.
 - Not in the kernel repository's CI; Oracle-only kernel tests skip on other engines.

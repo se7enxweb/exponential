@@ -434,7 +434,7 @@ Namen `mysqldump`) `--single-transaction`.
 
 ### 5. Oracle
 
-**Stand.** Unterstützt über die Erweiterung `ezoracle`, die `composer.json` voraussetzt (`~2.3.9`; 2.3.14 zur Zeit
+**Stand.** Unterstützt über die Erweiterung `ezoracle`, die `composer.json` voraussetzt (`~2.3.15`; 2.3.15 zur Zeit
 dieser Fassung), sodass sie in jeder Installation unter `extension/ezoracle` liegt; aktiviert wird sie nur für Sites,
 die Oracle verwenden. Die Erweiterung liefert den Treiber `eZOracleDB`, den Schema-Handler `eZOracleSchema`,
 Konsolenbefehle (`ext:ezoracle:<name>`) und Cronjobs. Exponential 6.0.15 oder neuer ist nötig: Frühere Versionen

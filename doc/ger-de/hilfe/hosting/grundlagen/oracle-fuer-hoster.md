@@ -31,7 +31,7 @@ eigenen Dateien `README.md` und `INSTALL` der Erweiterung in `extension/ezoracle
 
 ## Was es ist
 
-Die Unterstützung für Oracle kommt von der Erweiterung **`ezoracle`**, die `composer.json` verlangt (`~2.3.7`); sie liegt
+Die Unterstützung für Oracle kommt von der Erweiterung **`ezoracle`**, die `composer.json` verlangt (`~2.3.15`); sie liegt
 daher in jeder Installation in `extension/ezoracle`. Sie stellt den Treiber `eZOracleDB`, den Schema-Handler
 `eZOracleSchema`, Konsolenbefehle (`ext:ezoracle:<name>`) und Cronjobs bereit. Sie wird nur für Websites aktiviert, die
 Oracle nutzen; die Installer aktivieren sie für die neue Website.

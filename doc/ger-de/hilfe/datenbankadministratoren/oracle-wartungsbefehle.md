@@ -12,7 +12,7 @@ type: help
 Diese Seite richtet sich an Oracle-Datenbankadministratoren, die ein Exponential-Schema gesund halten. Die Erweiterung
 `ezoracle` liefert Konsolenbefehle, die die übliche Oracle-Wartung kapseln, und Cronjobs, die sie nach Plan ausführen. Diese
 Seite beantwortet: welche Befehle es gibt, was jeder tut, wie Sie sie einplanen und wohin sie berichten. Quelle: die
-Abschnitte "Console commands" und "Cronjobs" von `extension/ezoracle/INSTALL` (Version 2.3.7) und
+Abschnitte "Console commands" und "Cronjobs" von `extension/ezoracle/INSTALL` (Version 2.3.15) und
 [9.6 Wartung](../../installation/09-datenbanken.md#wartung).
 
 ## Inhalt

@@ -27,7 +27,7 @@ vorliegende wiederholt sie nicht.
 | PostgreSQL-Dialekt | PostgreSQL 13 oder neuer | **Erfüllt** | `eZPostgreSQLDB`; CI: Datenbanktests auf `postgres:13`, `15`, `18` und `19` |
 | MySQL-Dialekt | 8.0 getestet | **Erfüllt** | `eZMySQLiDB`; CI: Datenbanktests auf `mysql:8.0` |
 | MariaDB-Dialekt | 10.5 als funktionierend beobachtet | **Nicht geprüft** | derselbe Treiber wie MySQL; nicht in der CI |
-| Oracle-Dialekt | 19c oder neuer | **Nicht geprüft** | `eZOracleDB` in der Extension `ezoracle` 2.3.7; nicht in der CI des Kernels |
+| Oracle-Dialekt | 19c oder neuer | **Nicht geprüft** | `eZOracleDB` in der Extension `ezoracle` (`~2.3.15`); die CI prüft nur ihr DFS-Backend, auf Oracle Free 23 |
 | MongoDB (kein SQL) | Server 6.0 oder neuer | **Teilweise erfüllt** | `expMongoDB` übersetzt SQL-förmige Aufrufe; dokumentierte Grenzen; nur Unit-Tests des Adapters |
 | Unicode-Speicherung (UTF-8) | je Engine | **Teilweise erfüllt** | `utf8mb4`, `UTF8`, `AL32UTF8`; die Verbindung zu MySQL und MariaDB verwendet das Drei-Byte-`utf8` |
 
@@ -214,8 +214,8 @@ MySQL 4.1.1, PostgreSQL 8.0, SQLite 3.0.1, MongoDB 4.0, Oracle 19.0).
 
 ### Oracle
 
-- Treiber `eZOracleDB` und Schema-Handler `eZOracleSchema` in der Extension `ezoracle` (Version 2.3.7, von der
-  `composer.json` im Wurzelverzeichnis als `~2.3.7` verlangt; nur für Oracle-Websites aktiviert). PHP-Extension `oci8`.
+- Treiber `eZOracleDB` und Schema-Handler `eZOracleSchema` in der Extension `ezoracle` (von der
+  `composer.json` im Wurzelverzeichnis als `~2.3.15` verlangt; nur für Oracle-Websites aktiviert). PHP-Extension `oci8`.
   Oracle 19c oder neuer in `AL32UTF8`.
 - Verwendet die ISO-Syntax für Zeilenbegrenzungen `OFFSET ... ROWS FETCH NEXT ... ROWS ONLY`, `STANDARD_HASH` für MD5
   und `BITAND`.

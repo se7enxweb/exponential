@@ -417,7 +417,7 @@ Backups are made with `mariadb-dump` (or the older name `mysqldump`) `--single-t
 
 ### 5. Oracle
 
-**Status.** Supported through the `ezoracle` extension, which `composer.json` requires (`~2.3.9`; 2.3.14 at the time
+**Status.** Supported through the `ezoracle` extension, which `composer.json` requires (`~2.3.15`; 2.3.15 at the time
 of writing), so it is in `extension/ezoracle` in every installation; it is activated only for sites that use Oracle.
 The extension provides the driver `eZOracleDB`, the schema handler `eZOracleSchema`, console commands
 (`ext:ezoracle:<name>`) and cronjobs. Exponential 6.0.15 or later is needed: earlier versions do not offer Oracle in

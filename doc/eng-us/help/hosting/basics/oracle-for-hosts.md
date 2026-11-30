@@ -31,7 +31,7 @@ extension's own `README.md` and `INSTALL` in `extension/ezoracle/`.
 
 ## What it is
 
-Oracle support comes from the **`ezoracle`** extension, which `composer.json` requires (`~2.3.7`), so it is in
+Oracle support comes from the **`ezoracle`** extension, which `composer.json` requires (`~2.3.15`), so it is in
 `extension/ezoracle` in every installation. It provides the driver `eZOracleDB`, the schema handler
 `eZOracleSchema`, console commands (`ext:ezoracle:<name>`) and cronjobs. It is activated only for sites that use
 Oracle; the installers activate it for the new site.

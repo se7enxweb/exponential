@@ -812,7 +812,7 @@ Backups: `mongodump --uri="mongodb://exponential@localhost:27017/exponential" --
 
 ## 9.6 Oracle 19c and later (ezoracle)
 
-Oracle support comes from the **`ezoracle`** extension (version 2.3.7, the version `composer.json` requires with `~2.3.7`): the driver
+Oracle support comes from the **`ezoracle`** extension (`composer.json` requires it as `~2.3.15`): the driver
 `eZOracleDB`, the schema handler `eZOracleSchema`, console commands and cronjobs. It is a dependency in
 `composer.json`, so it is in `extension/ezoracle` after `composer install`. Its own `README.md` and `INSTALL` are the
 complete reference; this section is the operator's path through them.
