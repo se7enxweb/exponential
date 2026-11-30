@@ -203,9 +203,10 @@ class expDataConnections
                 'handler' => !empty( $type['source'] ) ? ( $viaSource ? $type['source'] : '' ) : ( !empty( $type['class'] ) ? ( $viaClass ? $type['class'] : '' ) : ( $viaEZ ? $handler : ( $pdoDriver !== '' ? 'expPDODB' : '' ) ) ),
                 'pdo_driver' => $pdoDriver,
                 'why' => $why,
-                // not run against a server of its own here: the managed PostgreSQL services
+                // not run against a server of its own here: the managed PostgreSQL services. Exasol is not listed: CI opens
+                // it as a data table connection (expODBCPlatformsLiveTest); Databricks is, CI runs only its dialect on Spark
                 'untested' => in_array( $key, array( 'sqlserver', 'neon', 'supabase', 'aurorapostgresql', 'turso', 'ase',
-                                                     'snowflake', 'bigquery', 'databricks', 'teradata', 'openedge', 'filemaker', 'exasol', 'ingres',
+                                                     'snowflake', 'bigquery', 'databricks', 'teradata', 'openedge', 'filemaker', 'ingres',
                                                      'dynamodb', 'firestore', 'datastore', 'cosmosdb', 'neptune' ), true ),
             );
         }

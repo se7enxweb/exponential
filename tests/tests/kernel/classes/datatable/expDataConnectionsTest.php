@@ -226,6 +226,9 @@ class expDataConnectionsTest extends PHPUnit\Framework\TestCase
             $this->assertSame( $engine['why'] === '', $engine['available'], $key );
         }
         $this->assertTrue( $engines['sqlserver']['untested'] );
+        // Exasol runs as a data table connection in CI (workflow ODBC platforms); Databricks only as a dialect on Spark
+        $this->assertFalse( $engines['exasol']['untested'] );
+        $this->assertTrue( $engines['databricks']['untested'] );
         // the managed PostgreSQL services are not run against here; CockroachDB, YugabyteDB and Spanner are
         foreach ( array( 'neon', 'supabase', 'aurorapostgresql' ) as $key )
             $this->assertTrue( $engines[$key]['untested'], $key );
