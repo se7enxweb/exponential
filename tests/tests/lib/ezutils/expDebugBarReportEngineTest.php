@@ -9,7 +9,8 @@
  *   - the rendered tab: the sentence in place of "Not running on Velocity.", the data the script compares with the
  *     address and the load time, no style attributes, the privileged rows only for the privileged
  *   - the script: says a report came from a cache when its port or its age does not fit, every word translated
- *   - eZDebugReportNoStore(): a page with the report is "private, no-store", nothing for no report
+ *   - eZDebugReportNoStore(): a page with the report is "private, no-store" and kept out of LiteSpeed, nothing for no
+ *     report (every shared-cache header: expDebugReportSharedCacheTest)
  *
  * No database: the server variables and the probe of the process are passed in.
  *
@@ -272,7 +273,8 @@ class expDebugBarReportEngineTest extends PHPUnit\Framework\TestCase
         $this->assertSame( !headers_sent(), eZDebugReportNoStore( '<div id="debug"></div>' ) );
 
         $source = file_get_contents( $this->root . '/kernel/private/classes/global_functions.php' );
-        $this->assertStringContainsString( "header( 'Cache-Control: private, no-store' );", $source );
+        $this->assertStringContainsString( "'Cache-Control' => 'private, no-store',", $source );
+        $this->assertStringContainsString( "'X-LiteSpeed-Cache-Control' => 'no-cache',", $source );
         $this->assertMatchesRegularExpression( '/\$report = eZDebug::printReport\(.*?\);\s*eZDebugReportNoStore\( \$report \);\s*return \$report;/s', $source );
     }
 }

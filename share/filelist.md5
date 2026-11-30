@@ -25103,7 +25103,7 @@ cd2c0a14b06c6ddeb3546a1709b8aaf2  kernel/classes/expbookmarktypesearch.php
 003a71dfc830162d1ea82221db209727  kernel/classes/expbookmarkview.php
 47fb0b538b805d529fffa558b556356b  kernel/classes/expcachecatalogue.php
 b0bf232dc0b6c3479bd9586195d8ff4c  kernel/classes/expcachemanager.php
-983e3020e36a1e7b10ff343c472ab992  kernel/classes/expcacheuntil.php
+c0dc0b97fed4661fb024b25f2074be9c  kernel/classes/expcacheuntil.php
 d6859163df05b73368a26adcce9445d7  kernel/classes/expcachewarm.php
 736400e351b66168a072a2bb604125a5  kernel/classes/expcleanuprss.php
 14b2fe5845361feee0a11b91e7348dd9  kernel/classes/expcollaborationgroupmanager.php
@@ -26559,7 +26559,7 @@ b1c3074441e69163b80e67c8dc5eb9d3  kernel/private/classes/ezptemplateoverrides.ph
 f81652582369947a9cc13828ea3c42cb  kernel/private/classes/ezptopologicalsortnode.php
 bb22146ba89ac105febf760ff22ccecf  kernel/private/classes/ezscriptclusterpurge.php
 46bad331fd7475453a1156decf7167a6  kernel/private/classes/ezscripttrashpurge.php
-d25cdb6f4a610221b4c182060506a838  kernel/private/classes/global_functions.php
+54670fcf4339afa226097221d1e034c5  kernel/private/classes/global_functions.php
 bd72c374868a1e4b37e6b5b3595e8c73  kernel/private/classes/httpcache/exprenderswitch.php
 ebf10ec474bec837bdfc10a5544c5404  kernel/private/classes/httpcache/ezphttpcachecontract.php
 92e8779fda4f87fd8fb93638822e96b1  kernel/private/classes/httpcache/ezphttpcacheearlyexit.php
@@ -29863,6 +29863,7 @@ f82d200acfecbea43b1ec8522e462f5f  tests/tests/kernel/classes/expCronjobRunnerSch
 220b5b4afccf8bbcf330a646a21aa7df  tests/tests/kernel/classes/expDataTypeInventoryNodesSqliteTest.php
 0a4dab697ae296b530f72bed85cbdce5  tests/tests/kernel/classes/expDataTypeInventorySqliteTest.php
 e186189281a47a45cd355cd745efea67  tests/tests/kernel/classes/expDataTypeInventoryTest.php
+25524ef249a7dba791fc1d0c12913162  tests/tests/kernel/classes/expDebugReportSharedCacheTest.php
 fb3dc9bf9a9386f3ddad688e6f711fda  tests/tests/kernel/classes/expDependencyOrderTest.php
 51875ced2940f8cd578e397e466528d8  tests/tests/kernel/classes/expEditorPoliciesTest.php
 bc101de3faa3eadc41f6585f92d263bf  tests/tests/kernel/classes/expEntryScriptRenameRulesTest.php
@@ -31244,7 +31245,7 @@ f1eb74913b44374841c41f5d38a6cfe2  tests/tests/lib/ezutils/eZURITest.php
 b26a11f8a4d1d9c94e75a7bcda4b7cfa  tests/tests/lib/ezutils/eZURITransformURINullTest.php
 22f8e68fd1e86e7666d2048fccd2a017  tests/tests/lib/ezutils/eZUtilsHelpersTest.php
 705ce7c92efece3a9a23f6b3a310d7e3  tests/tests/lib/ezutils/expDebugBarReportCopyMessagesTest.php
-7f74475d1f05f6640c56649171f35665  tests/tests/lib/ezutils/expDebugBarReportEngineTest.php
+ab614d9ada6fc2483fc207f47fa6a089  tests/tests/lib/ezutils/expDebugBarReportEngineTest.php
 c8740cf6210d500d5dfc44c6a104f16b  tests/tests/lib/ezutils/expDebugBarReportMessageTextTest.php
 7fc8385b992095d51be943bf41eea1fb  tests/tests/lib/ezutils/expDebugBarReportPanelHeightTest.php
 8f6644ae3eaffac46155d999f100f7a5  tests/tests/lib/ezutils/expDebugBarReportRuntimeChipsTest.php

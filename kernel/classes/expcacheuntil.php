@@ -540,6 +540,14 @@ class expCacheUntil
         $remaining = self::remaining();
         $changes = array();
         $cacheControl = isset( $headers['cache-control'] ) ? $headers['cache-control'] : 'no-cache, must-revalidate';
+        // A response no cache may keep (a page with the debug report, eZDebugReportNoStore()) stays so: no lifetime
+        // and no Expires are added, and LiteSpeed is told no-cache
+        if ( preg_match( '/\bno-store\b/i', $cacheControl ) )
+        {
+            $changes['X-LiteSpeed-Cache-Control'] = 'no-cache';
+            $changes[self::HEADER] = self::headerValue( self::$expires, $withSource ? self::$source : null );
+            return $changes;
+        }
         $adjusted = self::adjustCacheControl( $cacheControl, $remaining, self::sharedCacheDefault() );
         if ( $adjusted !== $cacheControl || !isset( $headers['cache-control'] ) )
             $changes['Cache-Control'] = $adjusted;

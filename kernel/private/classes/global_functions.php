@@ -58,17 +58,59 @@ function eZDisplayDebug()
  * visitor with it -- and the browser does not replay it either. The role-aware page cache refuses such a page on its
  * own (ezpHttpCacheListener, "BYPASS (debug report)").
  *
+ * Every shared-cache header the kernel sent before the report was printed is cancelled as well
+ * (eZDebugReportNoStoreHeaders()): expCacheUntil runs before the report exists and, with [CacheUntilSettings]
+ * LiteSpeedMaxAge, had already sent X-LiteSpeed-Cache-Control: max-age, which LiteSpeed reads before Cache-Control --
+ * it kept a page with the report (query timings, settings) and served it to everybody for a minute.
+ *
  * @param string|null $report what eZDebug::printReport() returned
- * @return bool whether the header was sent
+ * @return bool whether the headers were sent
  */
 function eZDebugReportNoStore( $report )
 {
     if ( !is_string( $report ) || trim( $report ) === '' || headers_sent() )
         return false;
-    header( 'Cache-Control: private, no-store' );
-    header_remove( 'Expires' );
-    header_remove( 'Pragma' );
+    foreach ( eZDebugReportNoStoreHeaders( headers_list() ) as $name => $value )
+    {
+        if ( $value === null )
+            header_remove( $name );
+        else
+            header( $name . ': ' . $value, true );
+    }
     return true;
+}
+
+/**
+ * The header changes of a response that carries the debug report, from the headers already set ($headers, lines of
+ * headers_list()): name => value to send in place of every line of that name, or null to remove the header.
+ *
+ *  - Cache-Control: private, no-store (in place of all its lines: no public, no max-age, no s-maxage)
+ *  - X-LiteSpeed-Cache-Control: no-cache, always (LiteSpeed reads it before Cache-Control, and its rewrite rule can
+ *    keep a page without any header)
+ *  - Surrogate-Control: no-store and X-Accel-Expires: 0 in place of any lifetime a CDN or nginx would read before
+ *    Cache-Control, when the response has them
+ *  - Expires and Pragma removed
+ *
+ * @param string[] $headers
+ * @return array
+ */
+function eZDebugReportNoStoreHeaders( array $headers )
+{
+    $changes = array(
+        'Cache-Control' => 'private, no-store',
+        'X-LiteSpeed-Cache-Control' => 'no-cache',
+        'Expires' => null,
+        'Pragma' => null,
+    );
+    foreach ( $headers as $line )
+    {
+        $name = strtolower( trim( (string)strstr( (string)$line, ':', true ) ) );
+        if ( $name === 'surrogate-control' )
+            $changes['Surrogate-Control'] = 'no-store';
+        else if ( $name === 'x-accel-expires' )
+            $changes['X-Accel-Expires'] = '0';
+    }
+    return $changes;
 }
 
 /**
