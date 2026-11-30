@@ -1,7 +1,6 @@
 # Proposal
 
-Redmine: to be created. Until then this change has no ticket number; the link will be
-`https://pm.team.in-mv.com/issues/<n>` once the ticket exists.
+Redmine #16825 (https://pm.team.in-mv.com/issues/16825), subticket of #16820.
 
 Meant for upstream (se7enxweb/exponential): a kernel change of the GraphQL API, written for any Exponential
 installation. The code comments are self-contained and carry no decision ids.

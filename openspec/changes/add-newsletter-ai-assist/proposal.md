@@ -1,7 +1,6 @@
 # Proposal
 
-Redmine: to be created. Until then this change has no ticket number; the link will be
-`https://pm.team.in-mv.com/issues/<n>` once the ticket exists.
+Redmine #16823 (https://pm.team.in-mv.com/issues/16823), subticket of #16820.
 Meant for upstream (se7enxweb). The code lands in the package `se7enxweb/cjw_newsletter`; this change is the plan.
 Written for any Exponential installation.
 No dependency. It uses the extension `expai` when it is installed and active, and reads the field marks of
