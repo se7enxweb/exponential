@@ -2,14 +2,14 @@
 title: notification.ini [MailSettings]
 audience: developer, admin
 category: examples
-summary: "The settings of [MailSettings] in notification.ini: EmailSender, HTMLLayout"
-keywords: notification.ini, MailSettings, INI, setting, EmailSender, HTMLLayout
+summary: "The settings of [MailSettings] in notification.ini: EmailSender, HTMLLayout, RecipientHeader"
+keywords: notification.ini, MailSettings, INI, setting, EmailSender, HTMLLayout, RecipientHeader
 type: generated
 generated: exp:help:examples
 ---
 # notification.ini [MailSettings]
 
-The block `[MailSettings]` of `settings/notification.ini`, with 2 setting(s).
+The block `[MailSettings]` of `settings/notification.ini`, with 3 setting(s).
 
 Never edit `settings/notification.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -47,6 +47,26 @@ Default: `enabled`.
 # settings/override/notification.ini.append.php
 [MailSettings]
 HTMLLayout=enabled
+*/ ?>
+```
+
+## RecipientHeader
+
+> The header that carries the recipients of a notification mail:  
+>   bcc  one mail with every recipient in Bcc (the default, as before)  
+>   to   one mail per recipient, addressed To that recipient alone; no  
+>        recipient sees another, and a mail server or spam filter that  
+>        distrusts mail with an empty or undisclosed To takes it. Costs one  
+>        message per recipient; each copy gets its own Message-ID.  
+> Anything else counts as bcc.  
+
+Default: `bcc`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/notification.ini.append.php
+[MailSettings]
+RecipientHeader=bcc
 */ ?>
 ```
 

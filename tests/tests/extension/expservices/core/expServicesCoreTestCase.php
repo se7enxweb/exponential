@@ -64,6 +64,9 @@ abstract class expServicesCoreTestCase extends PHPUnit\Framework\TestCase
         parent::setUpBeforeClass();
         // every test here calls the services against the installed site: skip the class without one (CI)
         ezpLiveInstallation::requireOrSkip();
+        // the tests boot the admin siteaccess and use its settings (active extensions, ezoe, menus): a database of
+        // the run without the site's settings (a checkout with only the shipped siteaccesses) is no installed site
+        ezpLiveInstallation::requireSiteAccessOrSkip( 'admin' );
         self::boot();
     }
 

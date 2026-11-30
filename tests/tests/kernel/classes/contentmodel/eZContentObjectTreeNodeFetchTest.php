@@ -16,6 +16,10 @@
  *    +- Bravo (folder)
  *    +- Charlie (folder)
  *
+ * Text attribute filters compare the lower-case sort key. A value in another case ('Banana') finds nothing where the
+ * database compares text case-sensitively (PostgreSQL, SQLite, Oracle) and finds the item where its collation is
+ * case-insensitive (MySQL and MariaDB by default): both are asserted, per the database the test runs on.
+ *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license For full copyright and license information view LICENSE file distributed with this source code.
  * @package tests
@@ -155,7 +159,8 @@ class eZContentObjectTreeNodeFetchTest extends expContentModelLiveTestCase
             'object name' => array( array( array( 'name', '=', 'Bravo' ) ), array( 'Bravo' ) ),
             // text is compared with the sort key, which is lower case
             'title equals' => array( array( array( 'article/title', '=', 'banana' ) ), array( 'Banana' ) ),
-            'title equals in other case' => array( array( array( 'article/title', '=', 'Banana' ) ), array() ),
+            // the sort key is lower case; whether 'Banana' finds it depends on the database's collation (see the class)
+            'title equals in other case' => array( array( array( 'article/title', '=', 'Banana' ) ), array( 'case-insensitive' => array( 'Banana' ), 'case-sensitive' => array() ) ),
             'title like' => array( array( array( 'article/title', 'like', 'B*' ) ), array( 'Banana' ) ),
             'title not like' => array( array( array( 'article/title', 'not_like', 'B*' ) ), array( 'Apple', 'Cherry' ) ),
             'title in' => array( array( array( 'article/title', 'in', array( 'apple', 'cherry' ) ) ), array( 'Apple', 'Cherry' ) ),
@@ -164,6 +169,19 @@ class eZContentObjectTreeNodeFetchTest extends expContentModelLiveTestCase
             'and' => array( array( 'and', array( 'article/title', 'like', '*a*' ), array( 'article/title', '!=', 'banana' ) ), array( 'Apple' ) ),
             'depth as a filter' => array( array( array( 'depth', '=', static::rootDepthPlus( 3 ) ) ), array( 'Cherry' ) ),
         );
+    }
+
+    /**
+     * Whether the database compares the text sort keys case-insensitively: MySQL and MariaDB with their default
+     * collations (utf8mb4_unicode_ci, utf8mb4_0900_ai_ci) do, PostgreSQL, SQLite and Oracle do not. Asked of the
+     * column itself: the sort key of the test's "Banana" is stored as "banana".
+     *
+     * @return bool
+     */
+    private static function textComparesCaseInsensitively()
+    {
+        $rows = eZDB::instance()->arrayQuery( "SELECT COUNT(*) AS c FROM ezcontentobject_attribute WHERE sort_key_string = 'BANANA'" );
+        return isset( $rows[0]['c'] ) && (int)$rows[0]['c'] > 0;
     }
 
     private static function rootDepthPlus( $levels )
@@ -180,6 +198,8 @@ class eZContentObjectTreeNodeFetchTest extends expContentModelLiveTestCase
             if ( is_string( $value ) && strpos( $value, 'root+' ) === 0 )
                 $value = (int)eZContentObjectTreeNode::fetch( static::$root['node'] )->attribute( 'depth' ) + (int)substr( $value, 5 );
         } );
+        if ( isset( $expected['case-insensitive'] ) )
+            $expected = $expected[self::textComparesCaseInsensitively() ? 'case-insensitive' : 'case-sensitive'];
         $params = array( 'AttributeFilter' => $filter, 'SortBy' => array( 'name', true ) );
         $this->assertSame( $expected, $this->names( $params ) );
         $this->assertSame( count( $expected ), eZContentObjectTreeNode::subTreeCountByNodeID( $params, static::$root['node'] ) );
