@@ -1423,6 +1423,8 @@ return array(
       'expGraphQLContext'                                            => 'kernel/classes/graphql/expgraphqlcontext.php',
       'expGraphQLDraftContent'                                       => 'kernel/classes/graphql/expgraphqldraftcontent.php',
       'expGraphQLError'                                              => 'kernel/classes/graphql/expgraphqlerror.php',
+      'expGraphQLEventExtension'                                     => 'kernel/classes/graphql/expgraphqleventextension.php',
+      'expGraphQLEventKinds'                                         => 'kernel/classes/graphql/expgraphqleventkinds.php',
       'expGraphQLEventListener'                                      => 'kernel/classes/graphql/expgraphqleventlistener.php',
       'expGraphQLEvents'                                             => 'kernel/classes/graphql/expgraphqlevents.php',
       'expGraphQLFieldInput'                                         => 'kernel/classes/graphql/expgraphqlfieldinput.php',

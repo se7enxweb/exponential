@@ -114,6 +114,54 @@ class expGraphQLEvents
     }
 
     /**
+     * Whether a text is one of the kernel's own kinds (ALL; ping is a test event, never in the journal).
+     *
+     * @param string $event
+     * @return bool
+     */
+    public static function isCoreKind( $event )
+    {
+        return self::isEvent( $event );
+    }
+
+    /**
+     * Whether a text has the form of a kind a package registers (expGraphQLEventKinds): at least two dot-separated
+     * segments of lower-case letters and digits, each starting with a letter, at most 64 characters. A core kind has
+     * no dot, so the two never collide.
+     *
+     * @param string $event
+     * @return bool
+     */
+    public static function isPackageKind( $event )
+    {
+        $event = (string)$event;
+        return strlen( $event ) <= 64 && preg_match( '/^[a-z][a-z0-9]*(\.[a-z][a-z0-9]*)+$/', $event ) === 1;
+    }
+
+    /**
+     * Whether a text names a namespace of package kinds: one or more segments and .* (newsletter.*), covering every
+     * kind that starts with the segments and a dot.
+     *
+     * @param string $pattern
+     * @return bool
+     */
+    public static function isNamespacePattern( $pattern )
+    {
+        return preg_match( '/^[a-z][a-z0-9]*(\.[a-z][a-z0-9]*)*\.\*$/', (string)$pattern ) === 1;
+    }
+
+    /**
+     * @param string $event
+     * @param string $pattern a namespace pattern (newsletter.*)
+     * @return bool the event is a package kind of that namespace
+     */
+    public static function inNamespace( $event, $pattern )
+    {
+        return self::isPackageKind( $event ) && self::isNamespacePattern( $pattern )
+               && strpos( (string)$event, substr( (string)$pattern, 0, -1 ) ) === 0;
+    }
+
+    /**
      * A new event id: sortable by time (microseconds) and unique across processes.
      *
      * @param float|null $time
