@@ -13,7 +13,7 @@ class cjwNewsletterFlowTest extends cjwNewsletterTestCase
             'SubscribeButton' => 'Subscribe',
             'Subscription_Email' => $email, 'Subscription_FirstName' => 'Ann', 'Subscription_LastName' => 'Tester',
             'Subscription_IdArray' => array( self::listObjectId() ), 'Subscription_ListArray' => array( self::listObjectId() ),
-            'Subscription_OutputFormatArray_' . self::listObjectId() => array( 0 ) );
+            'Subscription_OutputFormatArray_' . self::listObjectId() => array( 0 ) ) + self::consentPost( array( self::listObjectId() ) );
     }
 
     public function testSubscribeSendsConfirmationAndConfirmLinkWorks()

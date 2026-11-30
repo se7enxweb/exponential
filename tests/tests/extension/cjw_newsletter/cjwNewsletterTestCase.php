@@ -36,6 +36,27 @@ abstract class cjwNewsletterTestCase extends PHPUnit\Framework\TestCase
     }
 
     /**
+     * The consent fields a sign-up form posts: the version of every consent that applies to the lists, shown
+     * (Subscription_ConsentVersion[]) and ticked (Subscription_ConsentTicked[]). A package without consents
+     * (no CjwNewsletterConsent) gets version 1, which its form ignores.
+     *
+     * @param int[] $listObjectIds
+     * @return array POST variables
+     */
+    protected static function consentPost( array $listObjectIds )
+    {
+        $versions = array();
+        foreach ( $listObjectIds as $listObjectId )
+        {
+            $consent = class_exists( 'CjwNewsletterConsent' ) ? CjwNewsletterConsent::forList( $listObjectId ) : array( 'version' => '1' );
+            if ( $consent !== null )
+                $versions[] = (string)$consent['version'];
+        }
+        $versions = array_values( array_unique( $versions ) );
+        return array( 'Subscription_ConsentVersion' => $versions, 'Subscription_ConsentTicked' => $versions );
+    }
+
+    /**
      * The main node of that list: CJWNL_TEST_LIST_NODE_ID, else the main node of CJWNL_TEST_LIST_OBJECT_ID when that
      * is set and the kernel runs, else LIST_NODE_ID.
      *

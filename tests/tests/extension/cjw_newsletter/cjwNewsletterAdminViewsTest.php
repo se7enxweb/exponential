@@ -335,7 +335,7 @@ class cjwNewsletterAdminViewsTest extends cjwNewsletterTestCase
         $this->loginAnonymous();
         $email = $this->newEmail( 'fmt' );
         $r = $this->runView( 'subscribe', array(), array( 'SubscribeButton' => 'Subscribe', 'Subscription_Email' => $email, 'Subscription_FirstName' => 'A', 'Subscription_LastName' => 'B',
-            'Subscription_ListArray' => array( self::listObjectId() ) ) );
+            'Subscription_ListArray' => array( self::listObjectId() ) ) + self::consentPost( array( self::listObjectId() ) ) );
         $this->assertViewOk( $r );
         $this->assertNotNull( $this->subscriptionOf( CjwNewsletterUser::fetchByEmail( $email ) ) );
     }
@@ -348,7 +348,7 @@ class cjwNewsletterAdminViewsTest extends cjwNewsletterTestCase
         if ( $existing )
             $this->markTestSkipped( 'the administrator already is a newsletter user' );
         $r = $this->runView( 'subscribe', array(), array( 'SubscribeButton' => 'Subscribe', 'Subscription_Email' => $email, 'Subscription_FirstName' => 'A', 'Subscription_LastName' => 'B',
-            'Subscription_IdArray' => array( self::listObjectId() ), 'Subscription_ListArray' => array( self::listObjectId() ) ) );
+            'Subscription_IdArray' => array( self::listObjectId() ), 'Subscription_ListArray' => array( self::listObjectId() ) ) + self::consentPost( array( self::listObjectId() ) ) );
         $this->assertViewOk( $r );
         $user = CjwNewsletterUser::fetchByEmail( $email );
         $this->assertNotFalse( $user );
