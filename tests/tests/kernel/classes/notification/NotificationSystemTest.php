@@ -984,6 +984,7 @@ class NotificationSystemTest extends PHPUnit\Framework\TestCase
     public function testDryRunCommandChangesNothing()
     {
         $this->skipUnlessPublishing();
+        ezpLiveInstallation::requireCommandsOnTheTestDatabaseOrSkip();
         $this->clean();
         $this->subscribe( 'a', self::$folder->attribute( 'main_node' ) );
         $object = $this->articleUnderFolder( 'NOTTEST dry run article' );
@@ -1007,6 +1008,7 @@ class NotificationSystemTest extends PHPUnit\Framework\TestCase
     public function testRunCommandRecordsTheRunAndKeepsMailLocal()
     {
         $this->skipUnlessPublishing();
+        ezpLiveInstallation::requireCommandsOnTheTestDatabaseOrSkip();
         $this->skipIfForeignItems();
         $this->clean();
         $this->subscribe( 'c', self::$folder->attribute( 'main_node' ) );
@@ -1025,6 +1027,7 @@ class NotificationSystemTest extends PHPUnit\Framework\TestCase
 
     public function testEventsAndSubscriptionsCommands()
     {
+        ezpLiveInstallation::requireCommandsOnTheTestDatabaseOrSkip();
         $this->clean();
         $this->subscribe( 'a', self::$folder->attribute( 'main_node' ) );
         $rule = eZSubtreeNotificationRule::create( 99999998, (int)self::$users['a']->attribute( 'id' ) );

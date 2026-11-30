@@ -2,14 +2,14 @@
 title: notification.ini [MailSettings]
 audience: developer, admin
 category: examples
-summary: "Die Einstellungen von [MailSettings] in notification.ini: EmailSender, HTMLLayout"
-keywords: Einstellung, notification.ini, MailSettings, INI, setting, EmailSender, HTMLLayout
+summary: "Die Einstellungen von [MailSettings] in notification.ini: EmailSender, HTMLLayout, RecipientHeader"
+keywords: Einstellung, notification.ini, MailSettings, INI, setting, EmailSender, HTMLLayout, RecipientHeader
 type: generated
 generated: exp:help:examples
 ---
 # notification.ini [MailSettings]
 
-Der Block `[MailSettings]` von `settings/notification.ini`, mit 2 Einstellung(en).
+Der Block `[MailSettings]` von `settings/notification.ini`, mit 3 Einstellung(en).
 
 Bearbeiten Sie `settings/notification.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -47,6 +47,26 @@ Standard: `enabled`.
 # settings/override/notification.ini.append.php
 [MailSettings]
 HTMLLayout=enabled
+*/ ?>
+```
+
+## RecipientHeader
+
+> Der Header, der die Empfänger einer Benachrichtigungs-Mail trägt:  
+>   bcc  eine Mail mit allen Empfängern in Bcc (der Standard, wie bisher)  
+>   to   eine Mail je Empfänger, an diesen Empfänger allein im To gerichtet; kein  
+>        Empfänger sieht einen anderen, und ein Mailserver oder Spamfilter, der  
+>        Mails mit leerem oder verborgenem To misstraut, nimmt sie an. Kostet eine  
+>        Nachricht je Empfänger; jede Kopie erhält ihre eigene Message-ID.  
+> Jeder andere Wert gilt als bcc.  
+
+Standard: `bcc`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/notification.ini.append.php
+[MailSettings]
+RecipientHeader=bcc
 */ ?>
 ```
 

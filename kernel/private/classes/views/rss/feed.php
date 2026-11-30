@@ -47,6 +47,13 @@ class Feed extends \Exponential\Runnable\ModuleView
             return $this->viewResult( isset( $Result ) ? $Result : null,  $Module->handleError( \eZError::KERNEL_NOT_AVAILABLE, 'kernel' ) );
         }
 
+        if ( !$RSSExport->hasSourceNode() )
+        {
+            // every node the export read from was removed (a member's feed after the member went): no feed to give
+            \eZDebug::writeNotice( 'No source node of RSSExport ' . $feedName . ' exists any more' );
+            return $this->viewResult( isset( $Result ) ? $Result : null,  $Module->handleError( \eZError::KERNEL_NOT_AVAILABLE, 'kernel' ) );
+        }
+
         $config = \eZINI::instance( 'site.ini' );
         $cacheTime = intval( $config->variable( 'RSSSettings', 'CacheTime' ) );
 

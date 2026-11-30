@@ -176,7 +176,9 @@ class eZContentFunctionCollectionSiteDataTest extends PHPUnit\Framework\TestCase
 
         // the shipped file as written (the INI cache of a running site may predate it)
         $menu = file_get_contents( $root . 'settings/menu.ini' );
-        $setup = substr( $menu, strpos( $menu, '[Leftmenu_setup]' ) );
+        // the section header at the start of a line: comments of other sections name it too ("[Leftmenu_setup] GroupTabs[]")
+        $this->assertSame( 1, preg_match( '/^\[Leftmenu_setup\][ \t]*$/m', $menu, $m, PREG_OFFSET_CAPTURE ), 'menu.ini has a [Leftmenu_setup] section' );
+        $setup = substr( $menu, $m[0][1] );
         $setup = substr( $setup, 0, (int)strpos( $setup, "\n[", 1 ) ?: strlen( $setup ) );
         $this->assertStringContainsString( "\nLinks[sitedata]=setup/sitedata\n", $setup );
         $this->assertStringContainsString( "\nPolicyList_sitedata[]=setup/system_info\n", $setup );
