@@ -73,6 +73,7 @@ Was auch immer eine REST-Anfrage authentifiziert: Jedes Lesen und Schreiben prü
 `site.ini [UserSettings] LoginHandler[]` listet die Handler, die der Reihe nach versucht werden; die Zwei-Faktor-Erweiterung
 fügt ihren eigenen vor `standard` ein. Verzeichnisdienste (LDAP und andere) werden auf dieselbe Weise eingebunden
 ([Standards für APIs und Protokolle](../../standards/apis-und-protokolle.md)).
+Der LDAP-Handler weist ein deaktiviertes oder gesperrtes Konto ab wie der Standard-Handler ([Anmeldehandler beachten den Zustand des Kontos](../../bc/6.0/anmeldehandler-kontozustand.md)).
 
 ## Zu treffende Entscheidungen
 

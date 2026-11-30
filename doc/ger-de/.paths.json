@@ -161,6 +161,7 @@
     "bc/5.90/php7.md": "bc/5.90/php7.md",
     "bc/6.0/admin4-gestaltung.md": "bc/6.0/admin4-styling.md",
     "bc/6.0/admin4l.md": "bc/6.0/admin4l.md",
+    "bc/6.0/anmeldehandler-kontozustand.md": "bc/6.0/login-handler-account-state.md",
     "bc/6.0/anonymous-rolle-richtlinien.md": "bc/6.0/anonymous-public-policies.md",
     "bc/6.0/antwort-cache-und-navigation.md": "bc/6.0/response-cache-and-navigation.md",
     "bc/6.0/api-schluessel.md": "bc/6.0/api-keys.md",
