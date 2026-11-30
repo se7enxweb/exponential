@@ -43,7 +43,7 @@ Eintrag im Einrichtungsassistenten und einen Weg in den Kommandozeilen-Installer
 | 5. Oracle | `ezoracle` | `oci8` und die Erweiterung `ezoracle` (von der `composer.json` verlangt) | ja (19c oder neuer) |
 | 6. MySQL | `ezmysqli` | `mysqli` | ja |
 
-Aus [Auf einen Blick](../datenbankunterstuetzung.md#auf-einen-blick) und
+Aus [Die unterstützten Datenbanken in ihrer Reihenfolge](../datenbankunterstuetzung.md#die-unterstützten-datenbanken-in-ihrer-reihenfolge) und
 [Versionen, am Code geprüft](../datenbankunterstuetzung.md#versionen-am-code-überprüft). Verwenden Sie
 Serverversionen, "die Ihr Hersteller noch mit Sicherheitskorrekturen versorgt".
 

@@ -79,7 +79,7 @@ wählen](../../datenbank-waehlen.md)).
 Mit mehreren Replikaten scheidet SQLite aus: Das WAL von SQLite braucht gemeinsamen Speicher auf einem Host, sodass mehrere
 Replikate keine Datenbankdatei über ein Netzwerk-Volume teilen können. Die Quellen empfehlen zuerst **2. PostgreSQL**; jede
 Server-Datenbank der Liste hat „Mehrere Webserver an einer Datenbank: ja“
-([Auf einen Blick](../../datenbankunterstuetzung.md#auf-einen-blick)). Unter Velocity hält jeder Worker seine eigene Verbindung, sodass
+([Die unterstützten Datenbanken in ihrer Reihenfolge](../../datenbankunterstuetzung.md#die-unterstützten-datenbanken-in-ihrer-reihenfolge)). Unter Velocity hält jeder Worker seine eigene Verbindung, sodass
 die Datenbank Worker mal Replikate Verbindungen annehmen muss.
 
 ## Gemeinsame Dateien

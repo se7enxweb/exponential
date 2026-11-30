@@ -24,7 +24,7 @@ Einstellungen und Grenzen jeder Datenbank stehen auf ihrer eigenen Seite, die in
 Einstellungen; das Kapitel für den Betrieb ist [Kapitel 9 der Installationsanleitung](../installation/09-datenbanken.md). Die Unterstützungsstufe
 jeder Datenbank in einer Tabelle (Datentabellen, ganze Website, DFS, Cluster mit mehreren Servern, Setup-Assistent,
 `exp:install` und Kickstarter, xne-Upgrade getestet), dieselbe Tabelle, die network.se7enx.com und se7enx.com zeigen,
-steht unter [Unterstützungsstufen auf einen Blick](datenbankunterstuetzung.md#unterstützungsstufen-auf-einen-blick).
+steht unter [Unterstützungsstufen auf einen Blick](datenbankunterstuetzung.md#auf-einen-blick).
 
 ## Inhalt
 

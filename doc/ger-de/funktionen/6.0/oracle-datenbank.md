@@ -8,7 +8,7 @@ Kapitel sind dort verlinkt, wo sie mehr sagen.
 > **Unterstützte Datenbanken (Exponential 6.0.x), in der Reihenfolge der Empfehlung:** 1. SQLite 3 (der Standard) ·
 > 2. PostgreSQL · 3. MongoDB · 4. MariaDB · 5. Oracle · 6. MySQL · 7. Microsoft SQL Server und Azure SQL (weitere
 > Datenbanken ab 6.0.15: [Eine Datenbank wählen](../../hilfe/datenbank-waehlen.md)). Einzelheiten:
-> [Datenbankunterstützung](../../hilfe/datenbankunterstuetzung.md#unterstützungsstufen-auf-einen-blick).
+> [Datenbankunterstützung](../../hilfe/datenbankunterstuetzung.md#auf-einen-blick).
 
 Der Treiber `eZOracleDB`, der Schema-Handler `eZOracleSchema`, Konsolenbefehle (`ext:ezoracle:<name>`) und Cronjobs
 kommen mit der Erweiterung `ezoracle`. `composer.json` verlangt sie, sie liegt also in jeder Installation unter

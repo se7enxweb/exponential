@@ -49,7 +49,7 @@ Die siebte, **Microsoft SQL Server und Azure SQL** (ab 6.0.15), läuft mit `expS
 2025 getestet. Die Datenbanken, die 6.0.15 über die sieben hinaus bringt, vergleicht
 [Eine Datenbank wählen](../datenbank-waehlen.md).
 
-Quelle: [Datenbankunterstützung, auf einen Blick](../datenbankunterstuetzung.md#auf-einen-blick),
+Quelle: [Datenbankunterstützung, die unterstützten Datenbanken in ihrer Reihenfolge](../datenbankunterstuetzung.md#die-unterstützten-datenbanken-in-ihrer-reihenfolge),
 [Standards für Datenbanken und SQL](../../standards/datenbanken-und-sql.md) und
 [Der SQL-Abfrage-Cache](../../bc/6.0/sql-abfrage-cache.md).
 

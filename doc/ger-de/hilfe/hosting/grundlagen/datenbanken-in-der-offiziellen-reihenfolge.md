@@ -55,7 +55,7 @@ Bestellformulare, Support-Artikel.
 | In der CI des Projekts getestet | Unit-Tests des Treibers | ja (PostgreSQL 15) | Unit-Tests des Adapters | nein (durch den MySQL-Job abgedeckt, derselbe Treiber) | nein | ja (MySQL 8.0) |
 | Backup-Werkzeug | `sqlite3 .backup` | `pg_dump` | `mongodump` | `mariadb-dump` | `ext:ezoracle:datapump`, `expdp` | `mysqldump` |
 
-Quellen: [Auf einen Blick](../../datenbankunterstuetzung.md#auf-einen-blick),
+Quellen: [Die unterstützten Datenbanken in ihrer Reihenfolge](../../datenbankunterstuetzung.md#die-unterstützten-datenbanken-in-ihrer-reihenfolge),
 [Versionen](../../datenbankunterstuetzung.md#versionen-am-code-überprüft) und
 [Testabdeckung](../../datenbankunterstuetzung.md#testabdeckung-ci).
 

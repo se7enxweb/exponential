@@ -40,7 +40,7 @@ installiert eine Website auf fünf davon ([Installation mit einem Befehl](../../
 | 1 | SQLite 3 | Die Voreinstellung; eine Datei, kein Server | [Datenbankunterstützung](../datenbankunterstuetzung.md#1-sqlite-3-der-standard) |
 | 2 | PostgreSQL | Der empfohlene Datenbankserver | [Gesprächspunkte: Hosting](../fuersprecher/gespraechspunkte-hosting-datenbanken-freiheit.md#die-datenbanken-in-je-einer-zeile) |
 | 3 | MongoDB | Unterstützt seit 6.0.14, mit dokumentierten Grenzen | [MongoDB als Datenbank](../../funktionen/6.0/mongodb-datenbankunterstuetzung.md) |
-| 4 | MariaDB | Unterstützt; teilt einen Treiber mit MySQL | [Datenbankunterstützung, Auf einen Blick](../datenbankunterstuetzung.md#auf-einen-blick) |
+| 4 | MariaDB | Unterstützt; teilt einen Treiber mit MySQL | [Datenbankunterstützung, die unterstützten Datenbanken in ihrer Reihenfolge](../datenbankunterstuetzung.md#die-unterstützten-datenbanken-in-ihrer-reihenfolge) |
 | 5 | Oracle | Unterstützt über die Erweiterung `ezoracle` | ebenda |
 | 6 | MySQL | Unterstützt; teilt einen Treiber mit MariaDB | ebenda |
 
@@ -61,7 +61,7 @@ Veröffentlichungsdaten; ob der Tag `v6.0.15` existiert, zeigt `git tag -l 'v6.0
 | Fakt | Quelle |
 |---|---|
 | Die offizielle Reihenfolge ist SQLite 3, PostgreSQL, MongoDB, MariaDB, Oracle, MySQL, Microsoft SQL Server und Azure SQL. | [README](https://github.com/se7enxweb/exponential/blob/main/README.md#requirements) |
-| Die CI des Projekts führt Datenbanktests auf PostgreSQL 15 und MySQL 8.0 aus; SQLite und MongoDB haben Unit-Tests für Treiber oder Adapter; MariaDB und Oracle sind nicht in der CI. | [Datenbankunterstützung, Auf einen Blick](../datenbankunterstuetzung.md#auf-einen-blick) |
+| Die CI des Projekts führt Datenbanktests auf PostgreSQL 15 und MySQL 8.0 aus; SQLite und MongoDB haben Unit-Tests für Treiber oder Adapter; MariaDB und Oracle sind nicht in der CI. | [Datenbankunterstützung, die unterstützten Datenbanken in ihrer Reihenfolge](../datenbankunterstuetzung.md#die-unterstützten-datenbanken-in-ihrer-reihenfolge) |
 | SQLite kann nicht von mehreren Webservern gemeinsam genutzt werden; die fünf Server können das. | ebenda |
 | Dokumentierte Werkzeuge ziehen eine Website von einer Datenbank in eine andere um. | [Eine Website umziehen](../datenbankunterstuetzung.md#eine-site-auf-eine-andere-datenbank-umziehen) |
 | Microsoft SQL Server und Azure SQL sind ab 6.0.15 die siebte Datenbank. | [Datenbankunterstützung](../datenbankunterstuetzung.md#7-microsoft-sql-server-und-azure-sql) |

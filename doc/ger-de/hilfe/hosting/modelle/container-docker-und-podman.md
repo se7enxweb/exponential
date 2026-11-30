@@ -275,7 +275,7 @@ Was das Kapitel dazu erklärt:
   kann.
 - Wenn der Entry Point als `root` läuft, fügen Sie den beiden Befehlen `exp:velocity` `--allow-root-user` hinzu.
 - Das Beispiel nutzt `--db=mysql`; die anderen Werte sind `sqlite` (der Standard), `pgsql`, `mongodb`, `mariadb` und
-  `oracle` ([Datenbankunterstützung, Auf einen Blick](../../datenbankunterstuetzung.md#auf-einen-blick)).
+  `oracle` ([Datenbankunterstützung, die unterstützten Datenbanken in ihrer Reihenfolge](../../datenbankunterstuetzung.md#die-unterstützten-datenbanken-in-ihrer-reihenfolge)).
 
 > **Warnung**
 > `exp:install` nutzt standardmäßig die Datenbankaktion `remove`. Das ist, was ein frischer Container will, und genau das,

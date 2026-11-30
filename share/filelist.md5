@@ -17376,7 +17376,7 @@ da67a1fdef82c7239c71bbff311eeb76  doc/ger-de/funktionen/6.0/lesezeichenordner.md
 624d05010894d447da028cc1de54c066  doc/ger-de/funktionen/6.0/log-betrachter.md
 d1adeb16d48df541b3a2c073b9495150  doc/ger-de/funktionen/6.0/log-rotation.md
 2d9e73a5bdc1de02051bb8e74ea9d2b7  doc/ger-de/funktionen/6.0/log-und-cache-pfade-fuer-mehrere-websites.md
-6b82dc47d9317a062671a6cc011048c6  doc/ger-de/funktionen/6.0/mariadb-und-mysql-datenbank.md
+d21c3eece0376e49824de67e01e93db7  doc/ger-de/funktionen/6.0/mariadb-und-mysql-datenbank.md
 aaf9daf6eaa5923ba7b556acd12b9659  doc/ger-de/funktionen/6.0/migrationen.md
 ab38db87d8356eec578bd9158475a255  doc/ger-de/funktionen/6.0/moderation.md
 ebd05b7548344cb496f08ecce8fc702c  doc/ger-de/funktionen/6.0/moderne-passwortaenderung.md
@@ -17391,7 +17391,7 @@ ccdc24e3614426bd812d0af1348ac9da  doc/ger-de/funktionen/6.0/odbc-datenbanktreibe
 c9de9472691ead07dfcde5d3971b784a  doc/ger-de/funktionen/6.0/odbc-plattformen.md
 99269121eb54ff615dc17139eec01ac3  doc/ger-de/funktionen/6.0/online-editor-tinymce8.md
 53e924c6d8365234e1bcd4525bf25bb2  doc/ger-de/funktionen/6.0/optionen-der-unterelementtabelle.md
-08e30a99845ddda822393d6bb941a0a5  doc/ger-de/funktionen/6.0/oracle-datenbank.md
+5016dde11893ccfcdc8c7057986e7c49  doc/ger-de/funktionen/6.0/oracle-datenbank.md
 2eeed3b957a41e78505c209937ec2070  doc/ger-de/funktionen/6.0/oracle-dfs-cluster.md
 494f858644b4e88de283a243c0d0c22f  doc/ger-de/funktionen/6.0/paketassistent.md
 25a3174397d3a96f8f3b3b80fd5610f4  doc/ger-de/funktionen/6.0/pakete-vergleichen-und-importieren.md
@@ -17408,7 +17408,7 @@ fe5869bd6e0ab614f9de91892d6c9895  doc/ger-de/funktionen/6.0/plattform-nexus-star
 393ffffcd603e012a44013ce86323f2b  doc/ger-de/funktionen/6.0/plattform-site-bundles.md
 04a57e6e4790f4c646e57c18412a6b61  doc/ger-de/funktionen/6.0/plattform-sqlite-installation.md
 2624cae468b076c31b77ae21176969b5  doc/ger-de/funktionen/6.0/postfaecher-lesen.md
-6146dff124a1192033b844c0a0b25a8c  doc/ger-de/funktionen/6.0/postgresql-datenbank.md
+82d985e8619f3a69025cc3124f435a48  doc/ger-de/funktionen/6.0/postgresql-datenbank.md
 9138cf7d367b35be11781a60d5f7199d  doc/ger-de/funktionen/6.0/postgresql-dfs-cluster.md
 5b68f55671f329a0f64d855dc1ccd56e  doc/ger-de/funktionen/6.0/postgresql-wire-datenbanken.md
 566dbc8ab28ae074d810044f0c1b0bc8  doc/ger-de/funktionen/6.0/pruefprotokoll.md
@@ -18519,14 +18519,14 @@ c17d8c28a3e1aba783e179cdd75fc9b5  doc/ger-de/hilfe/buendler/bundles-fuer-schulun
 bf3d2966b9b39b4125994cb2e513b342  doc/ger-de/hilfe/buendler/checklisten-fuer-bundles.md
 fd0ef60125d9cc687fe32c37e0620953  doc/ger-de/hilfe/buendler/container-images.md
 010cfdb564390ab38b90a3c9cdfd7e76  doc/ger-de/hilfe/buendler/dateirechte-und-besitz-von-var.md
-23f2e47bcc129dc92c0e14d681551000  doc/ger-de/hilfe/buendler/datenbankwahl-fuer-bundles.md
+c49fd48d9362dd429d6406e8cbd80ef3  doc/ger-de/hilfe/buendler/datenbankwahl-fuer-bundles.md
 3e24bdfb97bb6b23d630cd6f7647b7be  doc/ger-de/hilfe/buendler/demomodus-in-bundles.md
 5a08d7a665e721396bd08a0d0e052f8f  doc/ger-de/hilfe/buendler/den-code-fuer-ein-bundle-beschaffen.md
 d228c61b27898cc277e22899a9412dfd  doc/ger-de/hilfe/buendler/der-kickstarter-fuer-bundles.md
 b95baa1e63fbf552ccfe143ea33f3cce  doc/ger-de/hilfe/buendler/die-basis-waehlen.md
 63969555e3f81512212bc23fd485ac92  doc/ger-de/hilfe/buendler/die-drei-installer.md
 7ca232e1643d60deb41cb5ecb7a810ae  doc/ger-de/hilfe/buendler/ein-bundle-benennen-und-gestalten.md
-233035f4a0f54455d409129ac1273a10  doc/ger-de/hilfe/buendler/ein-bundle-testen.md
+b7f666f1de15d539ce0214760eef2d9e  doc/ger-de/hilfe/buendler/ein-bundle-testen.md
 c5fdf4dbf8b97a0e02c024035541424f  doc/ger-de/hilfe/buendler/erster-start-und-einmalige-installation.md
 990de966f7b5b9b640bc3661c6469d8e  doc/ger-de/hilfe/buendler/erweiterungen-aus-einem-bundle-veroeffentlichen.md
 2d7abe3d6cfc7539f475a63feec72cb0  doc/ger-de/hilfe/buendler/erweiterungen-hinzufuegen-und-entfernen.md
@@ -18614,7 +18614,7 @@ a006c16efec268bb2bcd620a9b237fb9  doc/ger-de/hilfe/cms-entwickler/umstieg-von-ty
 9864b91414734c9054a5e35f3a3b2c36  doc/ger-de/hilfe/cms-entwickler/versionen-entwuerfe-und-veroeffentlichen.md
 a50e7721d5d5f8bace14d842bf9e1e26  doc/ger-de/hilfe/cms-entwickler/workflows-und-ausloeser.md
 f5be1f862dc084f747a2aec672a8f29e  doc/ger-de/hilfe/das-benutzer-auditprotokoll.md
-366d3445a82d7491ae641e6060182853  doc/ger-de/hilfe/datenbank-waehlen.md
+7ecbbc2b7f99f133f1bf49cf13064f9b  doc/ger-de/hilfe/datenbank-waehlen.md
 f8df156201423662ba55ba15167cb35b  doc/ger-de/hilfe/datenbankadministratoren/aufraeumen-cronjobs-und-warteschlangen.md
 eb6be18722835ab6b749dbacaba6c2a6  doc/ger-de/hilfe/datenbankadministratoren/checklisten-fuer-datenbankadministratoren.md
 4aa0910c6c1843fcc009479fcb70efb2  doc/ger-de/hilfe/datenbankadministratoren/clustering-dfs-und-die-datenbank.md
@@ -18664,7 +18664,7 @@ c12fde09d2b2903b72ee39a69d679a4a  doc/ger-de/hilfe/datenbankadministratoren/tabe
 5eb104f19225af7f4917a6e2a8c016e0  doc/ger-de/hilfe/datenbankadministratoren/upgrades-und-sql-update-dateien.md
 0b448d4a2328dede7b623ac5bf777188  doc/ger-de/hilfe/datenbankadministratoren/zeichensaetze-und-sortierfolgen.md
 3db1ede61ace04f667926b567c1cfedc  doc/ger-de/hilfe/datenbankadministratoren/zwischen-engines-wechseln.md
-b75882e2e9b76344bd4de4d11eb256e6  doc/ger-de/hilfe/datenbankunterstuetzung.md
+fed652a26058485234159dd809406176  doc/ger-de/hilfe/datenbankunterstuetzung.md
 fdd16416b208a5e6077cc28a44e0d6e5  doc/ger-de/hilfe/demomodus-faq.md
 1a8d6bbe231add07ca0c71af36155e2d  doc/ger-de/hilfe/demomodus.md
 1aab9903fa9180953148e48e18a3a17f  doc/ger-de/hilfe/designer/README.md
@@ -19769,7 +19769,7 @@ d7e537f0aa82063564ee3f80e078c025  doc/ger-de/hilfe/hosting/betrieb/einwilligung-
 a309015866c21440e17e1c918af18f33  doc/ger-de/hilfe/hosting/betrieb/kunden-websites-aktualisieren.md
 fe93f0c4f243a74aafb27edb7ceda417  doc/ger-de/hilfe/hosting/betrieb/log-viewer-und-log-rotation.md
 d094f26c7507f93d2386fe66812252c6  doc/ger-de/hilfe/hosting/betrieb/mailzustellung.md
-70cbdffd469732caf0916cfd4d69ae8e  doc/ger-de/hilfe/hosting/betrieb/mehrere-web-knoten.md
+c77e6a6804579c15dba707cb88ce0c79  doc/ger-de/hilfe/hosting/betrieb/mehrere-web-knoten.md
 da9ee9a9bb25992219e59168894f1c13  doc/ger-de/hilfe/hosting/betrieb/migrationen-auf-gehosteten-sites.md
 14d57ef8293f4863739c6c5d3d284eba  doc/ger-de/hilfe/hosting/betrieb/sicherheitslog.md
 aed400aa8169a9c70a7574d14e6a8805  doc/ger-de/hilfe/hosting/betrieb/systemkarte-fuer-hoster.md
@@ -19786,7 +19786,7 @@ ef411fda8bc39a5912cb3f8d3a5b3fdd  doc/ger-de/hilfe/hosting/betrieb/wiederherstel
 e10847fbb1b1b0dea5e4a7b12196de24  doc/ger-de/hilfe/hosting/control-panels/README.md
 438e0d12fa7328b885d91bf7f2cc5f89  doc/ger-de/hilfe/hosting/control-panels/cpanel.md
 2408919399d3f133915c6a2fabf54bf8  doc/ger-de/hilfe/hosting/control-panels/cron-und-shell-zugang.md
-96ca4785a0850354a52fced453d1c20d  doc/ger-de/hilfe/hosting/control-panels/datenbanken-und-benutzer.md
+dc500270cd242a2ab2d3f16df8caf0b4  doc/ger-de/hilfe/hosting/control-panels/datenbanken-und-benutzer.md
 554776f3553692228f36d200b5f8c4e2  doc/ger-de/hilfe/hosting/control-panels/directadmin.md
 f0f6f508720446e5083b19a4c3b0a955  doc/ger-de/hilfe/hosting/control-panels/ispconfig.md
 66d4e7b921f9e47a50cc4ef055f26cdf  doc/ger-de/hilfe/hosting/control-panels/php-auswahl-und-fpm-pools.md
@@ -19809,7 +19809,7 @@ abc97d12076180f435c1b9b29f904bde  doc/ger-de/hilfe/hosting/grundlagen/beschreibb
 4fb7850400792c4271f4ddd7db7015d4  doc/ger-de/hilfe/hosting/grundlagen/betriebssysteme-fuer-hoster.md
 6ed833d5e3b960b768ae54d749b71680  doc/ger-de/hilfe/hosting/grundlagen/bildverarbeitung-und-medien.md
 a301c691f7a9ae39c7f35bb826b5604e  doc/ger-de/hilfe/hosting/grundlagen/composer-und-git-auf-servern.md
-141e1f4a462ec3729381937cb948da71  doc/ger-de/hilfe/hosting/grundlagen/datenbanken-in-der-offiziellen-reihenfolge.md
+a3c57d26ba745ac4828e4245aada1103  doc/ger-de/hilfe/hosting/grundlagen/datenbanken-in-der-offiziellen-reihenfolge.md
 8e2317a1b71b770f928f845037f32456  doc/ger-de/hilfe/hosting/grundlagen/mariadb-fuer-hoster.md
 f1cd61598cee1076aa5bcd1881a3fb93  doc/ger-de/hilfe/hosting/grundlagen/mongodb-fuer-hoster.md
 a2256b514bcd0df35d605000eb7defdf  doc/ger-de/hilfe/hosting/grundlagen/mysql-fuer-hoster.md
@@ -19843,10 +19843,10 @@ e85ace593b9e2a9bb90f394583e30233  doc/ger-de/hilfe/hosting/migrationen/kunden-vo
 cddec2bf97a73e40270836240d2c2b85  doc/ger-de/hilfe/hosting/migrationen/kunden-von-ez-platform-und-ibexa-migrieren.md
 c422173cb5479ecc319b264824fa7f33  doc/ger-de/hilfe/hosting/migrationen/kunden-zu-ihrem-hosting-migrieren.md
 d40ba466c1474e301989fa03e7099fee  doc/ger-de/hilfe/hosting/modelle/README.md
-fdf85a4ebe7db785265a58ac0cd9e200  doc/ger-de/hilfe/hosting/modelle/container-docker-und-podman.md
+e8f659b965c9cad94d2d21fa89e3143e  doc/ger-de/hilfe/hosting/modelle/container-docker-und-podman.md
 8f018befafcb2cabcb1352d62ddac291  doc/ger-de/hilfe/hosting/modelle/dedizierte-server.md
 f7ef8471c7f586698faf89225fcc6dca  doc/ger-de/hilfe/hosting/modelle/ein-hosting-modell-waehlen.md
-de2e55d82f148cbacadacf1bf7de880c  doc/ger-de/hilfe/hosting/modelle/kubernetes.md
+b057aab15519de02e4a27d66aa25461f  doc/ger-de/hilfe/hosting/modelle/kubernetes.md
 223915b9179299729be65991b55c522b  doc/ger-de/hilfe/hosting/modelle/managed-hosting.md
 29b7001e3aa24fd064f3702caa891536  doc/ger-de/hilfe/hosting/modelle/platform-as-a-service.md
 93bee020cf6a75594b95e2b7c4b6d081  doc/ger-de/hilfe/hosting/modelle/shared-hosting.md
@@ -20866,7 +20866,7 @@ bbb7f5c77674f53147914ea51e699bc4  doc/ger-de/hilfe/presse/thema-jeder-pull-reque
 813168a55ddd43304ad962dcbbdf1331  doc/ger-de/hilfe/presse/thema-mongodb-als-datenbank.md
 f6be1ea148c5aa484d60d6a719335de5  doc/ger-de/hilfe/presse/thema-multisite.md
 9e12d9cb678e4ed1bf8b1a52e51d98a0  doc/ger-de/hilfe/presse/thema-open-source-und-lizenzen.md
-64272e1561e225c6ad02d9ed8970bd45  doc/ger-de/hilfe/presse/thema-sechs-datenbanken.md
+64b8e6ba1a4df4a8f3d205c549fc1d39  doc/ger-de/hilfe/presse/thema-sechs-datenbanken.md
 eb293b9a2b2c554bd7e7b5ad57542e52  doc/ger-de/hilfe/presse/thema-sicherheit.md
 54af4defa0f14f9f30ff40eb8f7bc05a  doc/ger-de/hilfe/presse/thema-sprachen-und-rechts-nach-links.md
 a8549f9eb3fb2124b2364102e99deed7  doc/ger-de/hilfe/presse/thema-sqlite-als-standard.md
@@ -21073,7 +21073,7 @@ c2ad7e04e73bc039c3529e9c93d01f23  doc/ger-de/hilfe/softwareingenieure/authentifi
 6001f3a7cbbc56c3377c7ed8e3c7f000  doc/ger-de/hilfe/softwareingenieure/checkliste-fuer-design-reviews.md
 0643133ce71cc85afe514c04e6b7ef92  doc/ger-de/hilfe/softwareingenieure/checkliste-fuer-sicherheitspruefungen.md
 3bb2ef0b50c2a2cddf47f6a655c3bb67  doc/ger-de/hilfe/softwareingenieure/ci-gates.md
-3bde76474ee409e0f5a5ca5859a8d0c7  doc/ger-de/hilfe/softwareingenieure/datenbanken-und-die-wahl-einer-datenbank.md
+44ebffef9bfd14da04717aca3bc12b19  doc/ger-de/hilfe/softwareingenieure/datenbanken-und-die-wahl-einer-datenbank.md
 5d43c69dfc8e055e01ac540d5f4ccca2  doc/ger-de/hilfe/softwareingenieure/dokumentation-als-code.md
 8f7890ca56a8a84cb3ca840170cf0479  doc/ger-de/hilfe/softwareingenieure/eine-aenderung-bereitstellen.md
 012507c96d3fd220755ca1e56577996b  doc/ger-de/hilfe/softwareingenieure/events-erweiterungspunkte-und-plugins.md
@@ -22022,7 +22022,7 @@ b0e4c0ca6aa7de64987761762b71d60a  doc/ger-de/hilfe/unternehmen/wie-unternehmen-o
 9d17c068fbc747c71a2cb63d4e86d6b6  doc/ger-de/hilfe/unternehmen/zuverlaessigkeit/caching-fuer-verfuegbarkeit.md
 03f8ed5d913ab8ad8ac10f6d62591157  doc/ger-de/hilfe/unternehmen/zuverlaessigkeit/clustering-und-hochverfuegbarkeit.md
 a9d187eb37f076cb9fdeb326e376e1da  doc/ger-de/hilfe/unternehmen/zuverlaessigkeit/cronjobs-und-hintergrundjobs.md
-20767253b7f6a8d2c9019c1045d05bdb  doc/ger-de/hilfe/unternehmen/zuverlaessigkeit/datenbankwahl-fuer-zuverlaessigkeit.md
+f4af64b3917bd9a80a50ccefef7a2aaa  doc/ger-de/hilfe/unternehmen/zuverlaessigkeit/datenbankwahl-fuer-zuverlaessigkeit.md
 7b18d449fafbb8adb156cdc91d8745de  doc/ger-de/hilfe/unternehmen/zuverlaessigkeit/faq-zur-zuverlaessigkeit.md
 d58f31396b01fc0c5ead5e467bf2f7db  doc/ger-de/hilfe/unternehmen/zuverlaessigkeit/health-checks-und-monitoring.md
 8b65eb2497933b633cf13a586057fd87  doc/ger-de/hilfe/unternehmen/zuverlaessigkeit/lastspitzen-planen.md

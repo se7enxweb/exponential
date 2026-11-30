@@ -141,7 +141,7 @@ MySQL 8.0 getestet.
 ## Microsoft SQL Server
 
 In 6.0.x gibt es keinen Treiber. Es ist derzeit bekanntermaßen mit zusätzlicher Arbeit möglich; was geschrieben werden müsste, steht
-in [Datenbankunterstützung](../../datenbankunterstuetzung.md#microsoft-sql-server-möglich-mit-zusätzlichem-aufwand). Bieten Sie es nicht als
+in [Datenbankunterstützung](../../datenbankunterstuetzung.md#7-microsoft-sql-server-und-azure-sql). Bieten Sie es nicht als
 Datenbankoption für Exponential-Websites an.
 
 ## Wo die Verbindung gespeichert wird

@@ -36,7 +36,7 @@ Upgrade:    from bundle <previous version>
 ```
 
 Die CI des Projekts testet PostgreSQL 15 und MySQL 8.0 und führt für die anderen die Unit-Tests der Treiber aus
-([Datenbankunterstützung](../datenbankunterstuetzung.md#auf-einen-blick)); eine Kombination, die Ihr Bundle darüber hinaus
+([Datenbankunterstützung](../datenbankunterstuetzung.md#die-unterstützten-datenbanken-in-ihrer-reihenfolge)); eine Kombination, die Ihr Bundle darüber hinaus
 zusagt, müssen Sie selbst nachweisen.
 
 ## Prüfungen am Build

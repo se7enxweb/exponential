@@ -65,7 +65,7 @@ Microsoft SQL Server und Azure SQL laufen ab 6.0.15 mit dem eigenen Treiber des 
 und Lesereplikaten über Always On ([Datenbankunterstützung](../../datenbankunterstuetzung.md#7-microsoft-sql-server-und-azure-sql)).
 
 Mehrere Webserver an einer Datenbank: Jede Engine außer SQLite unterstützt das
-([Datenbankunterstützung, auf einen Blick](../../datenbankunterstuetzung.md#auf-einen-blick)).
+([Datenbankunterstützung, die unterstützten Datenbanken in ihrer Reihenfolge](../../datenbankunterstuetzung.md#die-unterstützten-datenbanken-in-ihrer-reihenfolge)).
 
 ## Wie gut jede getestet ist
 
