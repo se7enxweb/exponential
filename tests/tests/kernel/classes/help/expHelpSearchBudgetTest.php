@@ -53,6 +53,12 @@ class expHelpSearchBudgetTest extends PHPUnit\Framework\TestCase
         self::$search->search( 'warm up' );
     }
 
+    /** PHPUnit keeps static properties for the rest of the run: the index of 7,000 pages (about 50 MB) goes with the class */
+    public static function tearDownAfterClass(): void
+    {
+        self::$search = null;
+    }
+
     /**
      * The CPU time of this process in ms (user + system): the work of a query, not the time it waited for a CPU, so
      * a busy test machine does not fail the budget

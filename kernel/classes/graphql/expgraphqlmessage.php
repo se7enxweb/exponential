@@ -42,6 +42,17 @@ class expGraphQLMessage
     }
 
     /**
+     * Forgets the request's language and the catalogues read so far (tests, and a long-running process that wants
+     * the memory back); the next message reads its catalogue again.
+     */
+    public static function reset()
+    {
+        self::$locale = null;
+        self::$translators = array();
+        self::$httpCodes = null;
+    }
+
+    /**
      * @return string|null the catalogue the messages of this request are read from (null: the siteaccess's)
      */
     public static function locale()

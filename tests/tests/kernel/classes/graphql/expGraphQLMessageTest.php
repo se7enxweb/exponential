@@ -32,6 +32,16 @@ class expGraphQLMessageTest extends PHPUnit\Framework\TestCase
             restore_exception_handler();
     }
 
+    /**
+     * The German catalogue read here, and the translation cache table it leaves (about 15 MB), go with the class:
+     * PHPUnit keeps static and global state for the rest of the run
+     */
+    public static function tearDownAfterClass(): void
+    {
+        expGraphQLMessage::reset();
+        eZTSTranslator::resetGlobals();
+    }
+
     private static function exceptionHandler()
     {
         $handler = set_exception_handler( null );

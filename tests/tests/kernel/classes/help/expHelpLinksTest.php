@@ -19,6 +19,15 @@
 
 class expHelpLinksTest extends PHPUnit\Framework\TestCase
 {
+    /**
+     * The help's document index of this installation (about 100 MB) is built by a test here; PHPUnit keeps static
+     * state for the rest of the run, so it goes with the class
+     */
+    public static function tearDownAfterClass(): void
+    {
+        expHelpDocumentIndex::resetInstance();
+    }
+
     /** HL-01 */
     public function testUrl()
     {

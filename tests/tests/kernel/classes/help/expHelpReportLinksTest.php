@@ -22,6 +22,15 @@ class expHelpReportLinksTest extends PHPUnit\Framework\TestCase
     /** @var array [ini file, group, name, previous value or null] */
     private $changed = array();
 
+    /**
+     * The help's document index of this installation (about 100 MB) is built by a test here; PHPUnit keeps static
+     * state for the rest of the run, so it goes with the class
+     */
+    public static function tearDownAfterClass(): void
+    {
+        expHelpDocumentIndex::resetInstance();
+    }
+
     protected function tearDown(): void
     {
         foreach ( array_reverse( $this->changed ) as $c )
