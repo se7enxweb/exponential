@@ -67,7 +67,12 @@ class Trashpurge extends \Exponential\Runnable\Command
             $script->shutdown( 2 );
         }
         $dryRun = !$apply;
-        $days = $options['trashed-days'] ? (int)$options['trashed-days'] : null;
+        $days = \eZScriptTrashPurge::trashedDaysOption( $options['trashed-days'] );
+        if ( $days === false )
+        {
+            $this->cli()->error( 'FAIL: --trashed-days takes a whole number of days from 1 to 36500, for example --trashed-days=30; nothing was purged' );
+            $script->shutdown( 2 );
+        }
         $trashed = \eZScriptTrashPurge::trashedBefore( $days );
         if ( $trashed === false )
         {
@@ -99,7 +104,7 @@ class Trashpurge extends \Exponential\Runnable\Command
                 $this->cli(), false, (bool)$options['memory-monitoring'], $script,
                 $options['iteration-limit'] ? (int)$options['iteration-limit'] : null,
                 $options['iteration-sleep'] ? (int)$options['iteration-sleep'] : null,
-                $options['trashed-days']    ? (int)$options['trashed-days'] : null
+                $days
             )
         )
         {

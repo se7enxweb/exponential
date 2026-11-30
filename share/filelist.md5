@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-7892c9fa552fafd61d0e46726888d968  doc/changelogs/6.0/6.0.15.md
+d43ea8752aa0c3ae1928213bf0cba555  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -3857,7 +3857,7 @@ fb079d25e9f453e35fa16aba655bf77b  doc/eng-us/bc/6.0/site-packages-no-extension-p
 7889f36fad4374eb4863c2f13552e5f1  doc/eng-us/bc/6.0/subitems-table-options.md
 d05afb933159cdb572cbe6d71508e874  doc/eng-us/bc/6.0/svg-images.md
 cd72965db1f76b02f5d4df61cda1e0b5  doc/eng-us/bc/6.0/translated-documentation.md
-a73d21e6f50289be56d8460c10cb0e02  doc/eng-us/bc/6.0/trash.md
+dfbe5b08839ffcb2e80c97a9356c1f21  doc/eng-us/bc/6.0/trash.md
 64389016aada25c568fdafc2ebe6ce5e  doc/eng-us/bc/6.0/trusted-proxies.md
 78f77d46a1c4fda9c55f0f24527261ed  doc/eng-us/bc/6.0/ui-switch-design.md
 0637dd8b6d6bcb69afd7fa771041c8f5  doc/eng-us/bc/6.0/ui-switch.md
@@ -14045,7 +14045,7 @@ d5c8b87ad96b7a1bb586d0719143abce  doc/ger-de/bc/6.0/menue-inhalte-exportieren.md
 b561173941e1bd7cf5e7da6de12c3eb9  doc/ger-de/bc/6.0/opml.md
 e64015b83ef1461c77168bd9f4938cf3  doc/ger-de/bc/6.0/package-json-format.md
 2b4380d6751dcfa24da8383c6e5c19b2  doc/ger-de/bc/6.0/paketinstallation-behaelt-neuere-erweiterungen.md
-a1fec7c451d34c08b6d1eebc97c51346  doc/ger-de/bc/6.0/papierkorb.md
+bcbcf98733b7773c2c214dfaf1e2a559  doc/ger-de/bc/6.0/papierkorb.md
 18120c76004972da66ee7487e3eb0631  doc/ger-de/bc/6.0/passkeys-und-identitaet-bestaetigen.md
 9216ae625e43af5a926b4fd211996ac3  doc/ger-de/bc/6.0/passwort-bei-naechster-anmeldung-aendern.md
 86582353c74aa63f9f38f860ad39c1ac  doc/ger-de/bc/6.0/pdf-export.md
@@ -25227,13 +25227,13 @@ b65694da3655c15b9163466f8d814452  kernel/classes/ezcontentclassname.php
 adacab9eca6b955ca416983e4fa5b026  kernel/classes/ezcontentclassoperations.php
 c363421d42930e0f43208d87f8de7c3a  kernel/classes/ezcontentfunctions.php
 9d8c143296e3c619fc6dbf2959995949  kernel/classes/ezcontentlanguage.php
-bc1252981b6956feb70d0311809a543c  kernel/classes/ezcontentobject.php
+7dc54e4078271e135d3906ccfad6371c  kernel/classes/ezcontentobject.php
 8d0b64560b90445ae64fdeda995fece9  kernel/classes/ezcontentobjectassignmenthandler.php
 87eb6cd5ef0739b8d4c9a572ad89e078  kernel/classes/ezcontentobjectattribute.php
 5952412606856c73114b64187e87c938  kernel/classes/ezcontentobjectedithandler.php
 8f7544be47cae4af37cb84d75fff631a  kernel/classes/ezcontentobjectoperations.php
 3e181e965109cb4dfeff2a196257e5aa  kernel/classes/ezcontentobjecttranslation.php
-f3ee828e2fd2f0391d6b16950b829d92  kernel/classes/ezcontentobjecttrashnode.php
+289ed6141ab064a8fc009619b45d0257  kernel/classes/ezcontentobjecttrashnode.php
 6af6868e8fa870bc23fe512949f5a55e  kernel/classes/ezcontentobjecttreenode.php
 3b975497595006bc5072f64e3feee784  kernel/classes/ezcontentobjecttreenodeoperations.php
 3526c4942bbeabbe2d8656b5b615bb4d  kernel/classes/ezcontentobjectversion.php
@@ -26440,7 +26440,7 @@ b62f8af71b17c9eb97385cbfcd0e2799  kernel/private/classes/commands/setupfiles.php
 faf84c0b2d2670884ddffbe68fbe449f  kernel/private/classes/commands/solr.php
 6f323e770645261dfb083489544c2bac  kernel/private/classes/commands/syscard.php
 ecd7d5a9408ccb6169bda6a183106e29  kernel/private/classes/commands/systeminfo.php
-d4c7ee08ae3c812cc023a1be9824f5ae  kernel/private/classes/commands/trashpurge.php
+6d269e22925e5704860abaf48d8ea3bf  kernel/private/classes/commands/trashpurge.php
 fab18547bd4f60aaa72032c963660d61  kernel/private/classes/commands/updateisbn13.php
 b89ea4d218ccc426067d2da135da3ee0  kernel/private/classes/commands/updateniceurls.php
 8c7154c6618adccff5fa59bd719a0e9a  kernel/private/classes/commands/updatesearchindex.php
@@ -26556,7 +26556,7 @@ b1c3074441e69163b80e67c8dc5eb9d3  kernel/private/classes/ezptemplateoverrides.ph
 97636494b6a53e4b836c07becd095ec3  kernel/private/classes/ezptopologicalsort.php
 f81652582369947a9cc13828ea3c42cb  kernel/private/classes/ezptopologicalsortnode.php
 bb22146ba89ac105febf760ff22ccecf  kernel/private/classes/ezscriptclusterpurge.php
-57f615fa54ec6a47863ab5f18f228a77  kernel/private/classes/ezscripttrashpurge.php
+46bad331fd7475453a1156decf7167a6  kernel/private/classes/ezscripttrashpurge.php
 d25cdb6f4a610221b4c182060506a838  kernel/private/classes/global_functions.php
 bd72c374868a1e4b37e6b5b3595e8c73  kernel/private/classes/httpcache/exprenderswitch.php
 ebf10ec474bec837bdfc10a5544c5404  kernel/private/classes/httpcache/ezphttpcachecontract.php
@@ -29226,7 +29226,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-32eb679f001479403c41d0a9e9a7973f  tests/test-map.json
+3c7e5287c1ff403e308bc56262173c74  tests/test-map.json
 9917402d25f8419adb652d9a634bac4a  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -30446,8 +30446,10 @@ d352af64fb24b6049bb19a334150d016  tests/tests/kernel/classes/templateside/eZTemp
 877121ac82fb482e470e4da0322e803c  tests/tests/kernel/classes/transfer/expKernelTransferRunsTest.php
 e83d498005ec0eefd35c04ba1c2e54c9  tests/tests/kernel/classes/trash/TrashListMongoTest.php
 e99f194ecb736414cff27d745054d1b3  tests/tests/kernel/classes/trash/TrashListPagedTest.php
-ff498f8d65b1b09a6241f45e26857e83  tests/tests/kernel/classes/trash/TrashPurgeKeepDaysTest.php
+faf781ade25defe797e6e811eae0c336  tests/tests/kernel/classes/trash/TrashPurgeKeepDaysTest.php
 885f1ff80084959f1a6a994ac9b8bb2f  tests/tests/kernel/classes/trash/TrashedByColumnsTest.php
+ab3f5ee1ee9e5061c7767baeb2292027  tests/tests/kernel/classes/trash/eZContentObjectPurgeCompletenessTest.php
+21a9837a61043ce665563ccfa7c92e1f  tests/tests/kernel/classes/trash/eZContentObjectStoredAttributeWiringTest.php
 46a2c6e4db76696cdc50b1c9d3e73fa9  tests/tests/kernel/classes/trash/eZContentObjectTrashOldSchemaTest.php
 a17efe81411cdbe4214857c10e1b3515  tests/tests/kernel/classes/trash/eZContentObjectTrashRecordTest.php
 44c8317f21ce81c64af4e7ff9f41350b  tests/tests/kernel/classes/uiswitch/expFrontDesignSwitchTest.php
@@ -30705,6 +30707,7 @@ a2ea3bc3c91e787f286b8dc23eb67a43  tests/tests/kernel/private/classes/commands/ex
 4e8edb344bd305e467fd56a4526705c9  tests/tests/kernel/private/classes/commands/expSetupFilesAndConfigPhpCommandsTest.php
 967fabb233910df4ee7e01c4854718c9  tests/tests/kernel/private/classes/commands/expTemplateCommandContractTest.php
 c242e4aaf263732fd2c68f93ec0f615b  tests/tests/kernel/private/classes/commands/expTemplateConvertCommandTest.php
+cf5f4aef4e807daf591cb070704c5517  tests/tests/kernel/private/classes/commands/expTrashpurgeTrashedDaysTest.php
 b14a3390e5865fd70028766364fc04f4  tests/tests/kernel/private/classes/expContentSecurityPolicyReportTest.php
 2d31949c78089167ba3f33c9b1ee28c9  tests/tests/kernel/private/classes/expContentSecurityPolicyTest.php
 bf6ee7496eff1cdbba73f9f49bb48c3f  tests/tests/kernel/private/classes/expUpgradeCheckReportsTest.php

@@ -2425,27 +2425,21 @@ class eZContentObject extends eZPersistentObject
             try
             {
 
-                $attrOffset = 0;
-                $attrLimit = 20;
-                while (
-                    $contentobjectAttributes = $this->allContentObjectAttributes(
-                        $delID, true, array( 'limit' => $attrLimit, 'offset' => $attrOffset )
-                    )
-                )
+                // Not paged with limit/offset: the attribute id is not unique across versions, so offset paging repeats or misses rows.
+                self::visitStoredAttributes( $delID, function( $dataType, $contentobjectAttribute )
                 {
-                    foreach ( $contentobjectAttributes as $contentobjectAttribute )
-                    {
-                        $dataType = $contentobjectAttribute->dataType();
-                        if ( !$dataType )
-                            continue;
-                        $dataType->deleteStoredObjectAttribute( $contentobjectAttribute );
-                    }
-                    $attrOffset += $attrLimit;
-                }
+                    $dataType->deleteStoredObjectAttribute( $contentobjectAttribute );
+                } );
 
                 eZInformationCollection::removeContentObject( $delID );
 
                 eZContentObjectTrashNode::purgeForObject( $delID );
+
+                // The URL aliases go with the locations, as in eZContentObjectTreeNode::removeThis().
+                foreach ( (array)eZContentObjectTreeNode::fetchByContentObjectID( $delID, false ) as $nodeRow )
+                {
+                    eZURLAliasML::removeByAction( 'eznode', (int)$nodeRow['node_id'] );
+                }
 
                 $db->query( "DELETE FROM ezcontentobject_tree
              WHERE contentobject_id='$delID'" );
@@ -2782,6 +2776,55 @@ class eZContentObject extends eZPersistentObject
                                                     null,
                                                     $limit,
                                                     $asObject );
+    }
+
+    /**
+     * Hands every stored attribute row of the object, of all versions and translations, to a visitor once.
+     *
+     * The rows come ordered by attribute ID and version. Rows whose datatype is empty or unknown are skipped.
+     *
+     * The rows are not read in pages with LIMIT/OFFSET: the attribute ID is the same in every version of an
+     * attribute, so it is not a unique sort key and rows can repeat or be missed from one page to the next,
+     * and OFFSET gets slower with every page. Instead the attribute IDs are read once, and the rows of one
+     * attribute at a time (its versions and translations), so memory stays small for objects with many rows.
+     *
+     * @param int $contentObjectID
+     * @param callable $visitor function( eZDataType $dataType, eZContentObjectAttribute $attribute ), return value ignored
+     * @return void
+     */
+    public static function visitStoredAttributes( $contentObjectID, $visitor )
+    {
+        $definition = eZContentObjectAttribute::definition();
+        $idRows = eZPersistentObject::fetchObjectList( $definition,
+                                                       array( 'id' ),
+                                                       array( 'contentobject_id' => $contentObjectID ),
+                                                       array( 'id' => 'asc' ),
+                                                       null,
+                                                       false );
+        $attributeIDs = array();
+        foreach ( (array)$idRows as $idRow )
+        {
+            $attributeIDs[(int)$idRow['id']] = true;
+        }
+
+        foreach ( array_keys( $attributeIDs ) as $attributeID )
+        {
+            $attributes = eZPersistentObject::fetchObjectList( $definition,
+                                                               null,
+                                                               array( 'contentobject_id' => $contentObjectID,
+                                                                      'id' => $attributeID ),
+                                                               array( 'version' => 'asc' ),
+                                                               null,
+                                                               true );
+            foreach ( (array)$attributes as $attribute )
+            {
+                $dataType = $attribute->dataType();
+                if ( $dataType instanceof eZDataType )
+                {
+                    $visitor( $dataType, $attribute );
+                }
+            }
+        }
     }
 
     /**
