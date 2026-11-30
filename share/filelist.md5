@@ -31137,7 +31137,7 @@ ecde6ce391a24ccc6bf93eb9ba38bf68  tests/tests/lib/ezimage/eZImageAnalyzerTest.ph
 cbde49a0743974e36a05778f1564fb6f  tests/tests/lib/ezimage/eZImageManagerTest.php
 044af6393fd303290a79ec019036eb79  tests/tests/lib/ezimage/eZImageShellHandlerTest.php
 ce66bda5d4ee4754e371b19fd6b2db5f  tests/tests/lib/ezimage/expImageFocalPointTest.php
-b032a24fd909de8cb7b43caea84a4428  tests/tests/lib/ezimage/expSvgSanitizerTest.php
+9aee9b1d0b5452dcab9cf715220309bd  tests/tests/lib/ezimage/expSvgSanitizerTest.php
 fc0db9f9c5c2729dd829ab355e3c3ba1  tests/tests/lib/ezimage/ezimagemanager_test.php
 81264bf461fbd1d3df95b383cf0d5f9f  tests/tests/lib/ezimage/ezimageshellhandler_test.php
 f59c4c6c51230e1e2627679ec79b1e02  tests/tests/lib/ezimage/suite.php

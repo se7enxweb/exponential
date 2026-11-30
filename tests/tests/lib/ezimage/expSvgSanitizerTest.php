@@ -241,6 +241,22 @@ class expSvgSanitizerTest extends PHPUnit\Framework\TestCase
         $this->assertGreaterThanOrEqual( 15, count( self::benignProvider() ) );
     }
 
+    /**
+     * A gzip stream of an SVG with $spaces of white space inside, made a 64 kB block at a time.
+     *
+     * @param int $spaces
+     * @return string
+     */
+    private static function gzipBomb( $spaces )
+    {
+        $z = deflate_init( ZLIB_ENCODING_GZIP, array( 'level' => 9 ) );
+        $out = deflate_add( $z, self::OPEN, ZLIB_NO_FLUSH );
+        $block = str_repeat( ' ', 65536 );
+        for ( $left = $spaces; $left > 0; $left -= 65536 )
+            $out .= deflate_add( $z, $left >= 65536 ? $block : substr( $block, 0, $left ), ZLIB_NO_FLUSH );
+        return $out . deflate_add( $z, self::RECT . '</svg>', ZLIB_FINISH );
+    }
+
     /** SV-04 */
     public function testCompressedAndLimits()
     {
@@ -253,10 +269,15 @@ class expSvgSanitizerTest extends PHPUnit\Framework\TestCase
         $this->assertFalse( expSvgSanitizer::sanitize( gzencode( gzencode( $markup ) ) ) );
         $this->assertFalse( expSvgSanitizer::sanitize( "\x1f\x8b" . 'not gzip at all' ) );
 
-        // a gzip bomb: 20 MB of white space in a few kB
-        $bomb = gzencode( self::OPEN . str_repeat( ' ', 20 * 1024 * 1024 ) . self::RECT . '</svg>', 9 );
+        // a gzip bomb: 20 MB of white space in a few kB, compressed a block at a time, so the test itself never
+        // holds the 20 MB (it built them twice before, 40 MB at once, which ended a whole run near its memory limit)
+        $bomb = self::gzipBomb( 20 * 1024 * 1024 );
         $this->assertLessThan( 100000, strlen( $bomb ) );
+        $before = memory_get_usage();
         $this->assertFalse( expSvgSanitizer::sanitize( $bomb ) );
+        $this->assertSame( 'broken or too large compressed SVG', expSvgSanitizer::lastError() );
+        unset( $bomb );
+        $this->assertLessThan( 4 * 1024 * 1024, memory_get_usage() - $before, 'nothing of the expanded bomb stays' );
 
         $many = self::OPEN . str_repeat( '<g/>', 200 ) . self::RECT . '</svg>';
         $this->assertFalse( expSvgSanitizer::sanitize( $many, array( 'maxNodes' => 100 ) ) );
