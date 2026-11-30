@@ -135,6 +135,7 @@ How to handle such requests step by step:
 ## Related pages
 
 - [Newsletters for businesses](README.md)
+- [Sign-up consent and the newsletter on the GraphQL API](sign-up-consent-and-graphql.md): the consent text and its version, and sign-up from a headless front end (cjw_newsletter 5.0.0)
 - [Lists and subscriptions](lists-and-subscriptions.md)
 - [GDPR basics](../security/gdpr-basics.md)
 - [Consent and forms](../security/consent-and-forms.md)

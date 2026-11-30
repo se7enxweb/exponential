@@ -151,6 +151,7 @@ setup: [Cronjobs](../../../guides/cronjobs.md).
 ## Related pages
 
 - [Newsletters for businesses](README.md)
+- [Queue delivery for newsletters](queue-delivery.md): sending through the job queue instead of waiting for cron (cjw_newsletter 5.0.0)
 - [Writing and sending editions](writing-and-sending-editions.md)
 - [Sending newsletters safely](../../creators/website-creators/sending-newsletters.md)
 - [After installing: mail](../../../install/10-after-installing.md#104-mail-the-file-transport-and-real-sending)

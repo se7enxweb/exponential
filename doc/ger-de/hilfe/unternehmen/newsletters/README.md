@@ -65,9 +65,12 @@ mit den E-Mail-Einstellungen von Exponential 6.0.15, statt ein eigenes Einwillig
 | [cjw_newsletter für Unternehmen](cjw-newsletter-fuer-unternehmen.md) | Was die Erweiterung in geschäftlichen Begriffen leistet und was nicht |
 | [Listen und Abonnements](listen-und-abonnements.md) | Wie Systeme, Listen und Abonnenten zusammenhängen, Status, Import und Export |
 | [Opt-in und Einwilligung](opt-in-und-einwilligung.md) | Double-Opt-in, das Einwilligungsprotokoll, Abmeldelinks, Statistiken nur mit Einwilligung |
+| [Einwilligung bei der Anmeldung und der Newsletter in der GraphQL-API](anmelde-einwilligung-und-graphql.md) | Der Einwilligungstext und seine Version, dieselbe Antwort für jede Adresse, Ratenbegrenzungen, Anmeldung über ein Headless-Frontend, Ereignisse (cjw_newsletter 5.0.0; die API erfordert Exponential 6.0.15) |
 | [Ausgaben schreiben und versenden](ausgaben-schreiben-und-versenden.md) | Ausgaben als Inhalte, Testgruppen, Freigabe, wiederkehrende Versände, einen Versand abbrechen |
+| [Textprüfung und KI-Hilfe für Ausgaben](textpruefung-und-ki-hilfe-fuer-ausgaben.md) | Warnungen vor dem Versand, Vorschläge für Betreffzeilen, Prüfung des Textes, Newsletter-Ton, was an den KI-Dienst geht (cjw_newsletter 5.1.0) |
 | [Bounces und Listenpflege](bounces-und-listenpflege.md) | Hard und Soft Bounces, Blacklist und Sperrliste, eine Liste sauber halten |
 | [Zustellung der Newsletter-Mails](zustellung-der-newsletter-mails.md) | Transporte, Proben ohne echte Mails, Ratenbegrenzungen, DNS-Einträge der Absenderdomain |
+| [Newsletter-Versand über die Job-Warteschlange](versand-ueber-die-job-warteschlange.md) | Versand über die Job-Warteschlange, jede Mail höchstens einmal, Ergebnis unbekannt, erneut versenden oder schließen (cjw_newsletter 5.0.0) |
 | [Checkliste Newsletter](checkliste-newsletter.md) | Eine Checkliste von der Planung bis zum ersten echten Versand und die monatliche Routine |
 
 ## Empfohlene Lesereihenfolge

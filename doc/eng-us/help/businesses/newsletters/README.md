@@ -63,9 +63,12 @@ consent system of its own ([cjw_newsletter, The features of 4.2.0](../../../feat
 | [cjw_newsletter for businesses](cjw-newsletter-for-businesses.md) | What the extension does, in business terms, and what it does not do |
 | [Lists and subscriptions](lists-and-subscriptions.md) | How systems, lists and subscribers fit together, statuses, import and export |
 | [Opt-in and consent](opt-in-and-consent.md) | Double opt-in, the consent log, unsubscribe links, statistics only with consent |
+| [Sign-up consent and the newsletter on the GraphQL API](sign-up-consent-and-graphql.md) | The consent text and its version, the same answer for every address, rate limits, sign-up from a headless front end, events (cjw_newsletter 5.0.0; the API needs Exponential 6.0.15) |
 | [Writing and sending editions](writing-and-sending-editions.md) | Editions as content, test groups, approval, recurring sends, aborting a send |
+| [Copy check and AI assist for editions](ai-assist-for-editions.md) | Warnings before sending, subject proposals, text review, newsletter tone, what goes to the AI service (cjw_newsletter 5.1.0) |
 | [Bounces and list hygiene](bounces-and-list-hygiene.md) | Hard and soft bounces, the blacklist and suppression list, keeping a list clean |
 | [Newsletter mail delivery](newsletter-mail-delivery.md) | Transports, rehearsing without real mail, rate limits, sender domain records |
+| [Queue delivery for newsletters](queue-delivery.md) | Sending through the job queue, each mail at most once, unknown outcome, send again or close (cjw_newsletter 5.0.0) |
 | [Newsletter checklist](newsletter-checklist.md) | One checklist from planning to the first real send and the monthly routine |
 
 ## Suggested reading order

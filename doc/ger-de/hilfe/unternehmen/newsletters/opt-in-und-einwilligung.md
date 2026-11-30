@@ -144,6 +144,7 @@ Wie Sie solche Anfragen Schritt für Schritt bearbeiten:
 ## Verwandte Seiten
 
 - [Newsletter für Unternehmen](README.md)
+- [Einwilligung bei der Anmeldung und der Newsletter in der GraphQL-API](anmelde-einwilligung-und-graphql.md): der Einwilligungstext und seine Version, und die Anmeldung über ein Headless-Frontend (cjw_newsletter 5.0.0)
 - [Listen und Abonnements](listen-und-abonnements.md)
 - [DSGVO-Grundlagen](../sicherheit/dsgvo-grundlagen.md)
 - [Einwilligung und Formulare](../sicherheit/einwilligung-und-formulare.md)

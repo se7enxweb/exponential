@@ -142,6 +142,8 @@ and [deliverability.md](https://github.com/se7enxweb/cjw_newsletter/blob/4.2.0/d
 ## Related pages
 
 - [Newsletters for businesses](README.md)
+- [Copy check and AI assist for editions](ai-assist-for-editions.md): warnings and AI help on the send form (cjw_newsletter 5.1.0)
+- [Queue delivery for newsletters](queue-delivery.md): what changes when editions are sent through the job queue (cjw_newsletter 5.0.0)
 - [Newsletter mail delivery](newsletter-mail-delivery.md)
 - [Bounces and list hygiene](bounces-and-list-hygiene.md)
 - [Sending newsletters safely](../../creators/website-creators/sending-newsletters.md)

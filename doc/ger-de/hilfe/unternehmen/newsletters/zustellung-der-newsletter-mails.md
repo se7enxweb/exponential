@@ -158,6 +158,7 @@ Einrichtung von Cron: [Cronjobs](../../../anleitungen/cronjobs.md).
 ## Verwandte Seiten
 
 - [Newsletter für Unternehmen](README.md)
+- [Newsletter-Versand über die Job-Warteschlange](versand-ueber-die-job-warteschlange.md): Versand über die Job-Warteschlange, statt auf den Cron zu warten (cjw_newsletter 5.0.0)
 - [Ausgaben schreiben und versenden](ausgaben-schreiben-und-versenden.md)
 - [Newsletter sicher versenden](../../ersteller/website-ersteller/newsletter-versenden.md)
 - [Nach der Installation: Mail](../../../installation/10-nach-der-installation.md#104-mail-der-datei-transport-und-echter-versand)
