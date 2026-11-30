@@ -336,8 +336,10 @@ class ExtensionDownloadTest extends PHPUnit\Framework\TestCase
         $utf16 = '';
         foreach ( str_split( "token $sk" ) as $c )
             $utf16 .= $c . "\0";
-        $big = str_repeat( "\0\x01", 2621440 ) . $sk;
-        $edge = str_repeat( 'a', 1048576 - 10 ) . ' ' . $sk;
+        // the two large inputs (5 MB and 1 MB) are built in the test from these recipes: PHPUnit keeps every data
+        // set of every provider in memory for the whole run, and the full suite came close to its memory limit
+        $big = array( 'repeat' => "\0\x01", 'times' => 2621440, 'tail' => $sk );
+        $edge = array( 'repeat' => 'a', 'times' => 1048576 - 10, 'tail' => ' ' . $sk );
         return array(
             'commented #Password='        => array( 'settings/a.ini.append.php', "<?php /* #?ini charset=\"utf-8\"?\n#Password=hunter2\n*/ ?>\n" ),
             '; commented'                  => array( 'settings/a.ini', "; Password=hunter2\n" ),
@@ -397,6 +399,8 @@ class ExtensionDownloadTest extends PHPUnit\Framework\TestCase
     #[PHPUnit\Framework\Attributes\DataProvider( 'refusedInputs' )]
     public function testTheRegressionTableIsRefused( $file, $contents )
     {
+        if ( is_array( $contents ) )
+            $contents = str_repeat( $contents['repeat'], $contents['times'] ) . $contents['tail'];
         unlink( $this->dir() . '/settings/plain.ini' );
         $this->put( $file, $contents );
         $this->assertNotSame( array(), $this->secrets(), $file );
