@@ -12,6 +12,7 @@
  *   error    image       an image that is not an image of the help (the viewer cannot show it)
  *   warning  anchor      a #anchor that no heading of the target page has
  *   warning  absolute    a site-absolute link (/...), which the viewer cannot resolve
+ *   warning  contents    a contents list written by hand that disagrees with the page's headings (contents())
  *   notice   not-served  an existing file that is not a help page (source code, settings, an excluded or untracked
  *                        file): the viewer links it to the repository, not to itself
  *
@@ -26,7 +27,13 @@ class expHelpLinkCheck
 {
     /** Problem kind => severity */
     const SEVERITY = array( 'missing' => 'error', 'outside' => 'error', 'unsafe' => 'error', 'image' => 'error',
-                            'anchor' => 'warning', 'absolute' => 'warning', 'not-served' => 'notice' );
+                            'anchor' => 'warning', 'absolute' => 'warning', 'contents' => 'warning', 'not-served' => 'notice' );
+
+    /** Headings (lower case, without a final colon) that introduce a contents list written by hand */
+    const CONTENTS_TITLES = array( 'contents', 'table of contents', 'on this page', 'inhalt', 'inhaltsverzeichnis', 'auf dieser seite' );
+
+    /** The closing sections a contents list may leave out: the links to related pages and the shared copyright notice */
+    const CONTENTS_APPENDIX = array( 'related pages', 'verwandte seiten', 'copyright and copyleft', 'urheberrecht und copyleft' );
 
     /** @var expHelpDocumentIndex */
     protected $index;
@@ -76,8 +83,146 @@ class expHelpLinkCheck
                 ++$this->stats[$problem['severity']];
                 $problems[] = $problem + array( 'id' => $id, 'line' => $link['line'], 'kind' => $link['kind'], 'target' => $link['target'] );
             }
+            foreach ( self::contents( $body ) as $problem )
+            {
+                ++$this->stats[$problem['severity']];
+                $problems[] = $problem + array( 'id' => $id );
+            }
         }
         return $problems;
+    }
+
+    /**
+     * Checks a contents list written by hand against the page's headings. The list is the bullet or numbered list after
+     * a heading named "Contents", "Table of contents", "On this page", "Inhalt", "Inhaltsverzeichnis" or "Auf dieser
+     * Seite" whose items link to #anchors. It must agree with the headings that follow it, down to the next heading
+     * above its own level:
+     *
+     *   - every #anchor names one of those headings (anchors as the viewer makes them);
+     *   - the items are in the order of the headings;
+     *   - an item's nesting depth (0 for the outermost items) is its heading's level minus the contents heading's;
+     *   - every heading at the contents heading's own level is listed, except the closing sections of
+     *     CONTENTS_APPENDIX ("Related pages", the shared copyright notice), which the lists leave out by convention.
+     *
+     * The viewer builds its own outline ("On this page") from the headings; a list written by hand that disagrees
+     * with them is the outline drifting from the page.
+     *
+     * @param string $markdown the page's body (without front matter)
+     * @return array list of array( 'line', 'kind' => 'contents', 'target', 'problem' => 'contents', 'severity', 'resolved' )
+     */
+    public static function contents( $markdown )
+    {
+        $headings = expHelpDocumentIndex::headings( $markdown );
+        $start = null;
+        foreach ( $headings as $i => $heading )
+        {
+            $title = function_exists( 'mb_strtolower' ) ? mb_strtolower( $heading['text'], 'UTF-8' ) : strtolower( $heading['text'] );
+            if ( in_array( rtrim( trim( $title ), ':' ), self::CONTENTS_TITLES, true ) )
+            {
+                $start = $i;
+                break;
+            }
+        }
+        if ( $start === null )
+            return array();
+
+        // the list's items: the lines after the contents heading (the same headings expHelpDocumentIndex::headings()
+        // counts, outside fenced code), up to the end of the list or the next heading
+        $items = array();
+        $fence = null;
+        $seen = -1;
+        $inList = false;
+        foreach ( preg_split( '/\r\n|\r|\n/', (string)$markdown ) as $number => $line )
+        {
+            if ( $fence !== null )
+            {
+                if ( preg_match( '/^ {0,3}(`{3,}|~{3,})\s*$/', $line, $m ) && $m[1][0] === $fence[0] && strlen( $m[1] ) >= strlen( $fence ) )
+                    $fence = null;
+                continue;
+            }
+            if ( preg_match( '/^ {0,3}(`{3,}|~{3,})/', $line, $m ) )
+            {
+                if ( $seen === $start )
+                    break;
+                $fence = $m[1];
+                continue;
+            }
+            if ( preg_match( '/^ {0,3}(#{1,6})(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$/', $line, $m )
+                 && expHelpDocumentIndex::inlineText( isset( $m[2] ) ? $m[2] : '' ) !== '' )
+            {
+                if ( ++$seen > $start )
+                    break;
+                continue;
+            }
+            if ( $seen !== $start || trim( $line ) === '' )
+                continue;
+            if ( preg_match( '/^(\s*)(?:[-*+]|\d+[.)])\s+(.*)$/', $line, $m ) )
+            {
+                $inList = true;
+                if ( preg_match( '/\]\(\s*<?#([^)\s>]+)>?\s*\)/', $m[2], $a ) )
+                    $items[] = array( 'indent' => strlen( str_replace( "\t", '    ', $m[1] ) ), 'anchor' => rawurldecode( $a[1] ),
+                                      'line' => $number + 1 );
+                continue;
+            }
+            if ( $inList && preg_match( '/^\s+\S/', $line ) )
+                continue; // the continuation of an item
+            if ( $inList )
+                break;
+        }
+        if ( !$items )
+            return array();
+
+        $level = $headings[$start]['level'];
+        $sections = array();
+        for ( $i = $start + 1, $n = count( $headings ); $i < $n && $headings[$i]['level'] >= $level; ++$i )
+            if ( !isset( $sections[$headings[$i]['anchor']] ) )
+                $sections[$headings[$i]['anchor']] = $i;
+        $indents = array_values( array_unique( array_map( function ( $item ) { return $item['indent']; }, $items ) ) );
+        sort( $indents );
+
+        $problems = array();
+        $add = function ( $line, $target, $message ) use ( &$problems ) {
+            $problems[] = array( 'line' => $line, 'kind' => 'contents', 'target' => $target, 'problem' => 'contents',
+                                 'severity' => self::SEVERITY['contents'], 'resolved' => $message );
+        };
+        $listed = array();
+        $last = -1;
+        foreach ( $items as $item )
+        {
+            $anchor = $item['anchor'];
+            $index = isset( $sections[$anchor] ) ? $sections[$anchor] : ( isset( $sections[strtolower( $anchor )] ) ? $sections[strtolower( $anchor )] : null );
+            if ( $index === null )
+            {
+                $add( $item['line'], '#' . $anchor, 'names no heading of the section the contents list covers' );
+                continue;
+            }
+            $listed[$index] = true;
+            $depth = (int)array_search( $item['indent'], $indents, true );
+            $expected = $headings[$index]['level'] - $level;
+            if ( $depth !== $expected )
+                $add( $item['line'], '#' . $anchor, sprintf( 'listed at depth %d, but "%s" is a level %d heading (depth %d)',
+                                                             $depth, $headings[$index]['text'], $headings[$index]['level'], $expected ) );
+            if ( $index < $last )
+                $add( $item['line'], '#' . $anchor, sprintf( 'out of order: "%s" comes before "%s" on the page',
+                                                             $headings[$index]['text'], $headings[$last]['text'] ) );
+            $last = max( $last, $index );
+        }
+        foreach ( $sections as $anchor => $index )
+            if ( $headings[$index]['level'] === $level && !isset( $listed[$index] ) && !self::isContentsAppendix( $headings[$index]['text'] ) )
+                $add( $items[0]['line'], '#' . $anchor, sprintf( 'not listed: the section "%s"', $headings[$index]['text'] ) );
+        return $problems;
+    }
+
+    /**
+     * Whether a heading is a closing section a contents list may leave out (CONTENTS_APPENDIX).
+     *
+     * @param string $text the heading's plain text
+     * @return bool
+     */
+    public static function isContentsAppendix( $text )
+    {
+        $text = function_exists( 'mb_strtolower' ) ? mb_strtolower( trim( (string)$text ), 'UTF-8' ) : strtolower( trim( (string)$text ) );
+        return in_array( $text, self::CONTENTS_APPENDIX, true );
     }
 
     /**

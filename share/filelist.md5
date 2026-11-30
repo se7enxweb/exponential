@@ -7149,7 +7149,7 @@ c07093f263cd19afba94ebf074a3f885  doc/eng-us/features/6.0/front-design-switch.md
 116827cf0f48e6e069ac9c1f5619c8b0  doc/eng-us/features/6.0/graph-databases.md
 b388ac5e100e8398638ffe8c4c6c8207  doc/eng-us/features/6.0/graphql.md
 d764ef1d7e05fc5071e8521fe1dbe843  doc/eng-us/features/6.0/help-content.md
-120ccb98f93d420d3fb93fac8fb9dcd5  doc/eng-us/features/6.0/help-system.md
+6f76040d22d45061631359cc18017aec  doc/eng-us/features/6.0/help-system.md
 1497f038f1fb68bf320b385032fe2e31  doc/eng-us/features/6.0/hidden-admin-tabs.md
 67e2133c059b3294dd3d9275b167b820  doc/eng-us/features/6.0/icon-themes-in-extensions.md
 e890299f9120909171f1f5c8cdbf9fc7  doc/eng-us/features/6.0/image-aliases-on-demand.md
@@ -17352,7 +17352,7 @@ eb3d2bb16f19518e5d5f40301852dfa7  doc/ger-de/funktionen/6.0/generator-fuer-den-s
 182d80bb708aaaa1348d28e88f2008aa  doc/ger-de/funktionen/6.0/graphql.md
 e667b2bcfdc637b0ebf0d7ce755249e5  doc/ger-de/funktionen/6.0/handler-fuer-inhaltseinschraenkungen.md
 68d47347beaa485aeeced24a6f68bde7  doc/ger-de/funktionen/6.0/hilfeinhalte.md
-53ac618182e67e41362932f20f82f0d5  doc/ger-de/funktionen/6.0/hilfesystem.md
+f0d8239e2e06e1134f092d3ac98bb1a1  doc/ger-de/funktionen/6.0/hilfesystem.md
 445e9e9efb5d3397ac8acc5ce905b8bb  doc/ger-de/funktionen/6.0/icon-themes-in-extensions.md
 395440fdb0cb96ca0ad31c16b8c4aaed  doc/ger-de/funktionen/6.0/in-listen-beliebiger-groesse.md
 6a93174afff8017d38daaa3e8a6bcebc  doc/ger-de/funktionen/6.0/info-und-paketseiten.md
@@ -25422,7 +25422,7 @@ ab2342a9c007c054e587579a00187c85  kernel/classes/help/exphelpfrontmatter.php
 9f9449ed45c035b2a9817debaba2f1b6  kernel/classes/help/exphelplanding.php
 257a9e6ea9a8092c489cfb535d5a627b  kernel/classes/help/exphelplanguage.php
 d9a265a94b712110b976a914cbaf2d8a  kernel/classes/help/exphelplicense.php
-776752843bd888ed953d32b35d341356  kernel/classes/help/exphelplinkcheck.php
+ae80bf33d851551f6e7ca01f627d8d42  kernel/classes/help/exphelplinkcheck.php
 db6820976d96c63df6dedc05a449defe  kernel/classes/help/exphelplinks.php
 9506cdf7c32f22ed4b7850b8619a52af  kernel/classes/help/exphelpmarkdownrenderer.php
 66c23a1e2047934398305434facf47b8  kernel/classes/help/exphelpnavigation.php
@@ -31793,3 +31793,4 @@ d00e0cc7406561eb41b70454f1a05d91  tests/tests/kernel/classes/upgrade/expUpgradeG
 1e59295048c7e77317f53ed5ee038508  tests/tests/kernel/classes/httpcache/ezpHttpCacheRequestResetTest.php
 f6c98ab779332003d6a80c94bac42c2f  kernel/classes/passkey/exppasskeyprompts.php
 a52b9bebf4f6b8c24d90ba294c78192a  tests/tests/kernel/classes/passkey/expPasskeyPromptsTest.php
+6d1050d02ec0a4f02423fa5dc87d1cbb  tests/tests/kernel/classes/help/expHelpLinkCheckTest.php

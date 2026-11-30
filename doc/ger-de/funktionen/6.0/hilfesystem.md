@@ -561,6 +561,15 @@ nice -n 15 ./console exp:help pdf --all --base-url=https://doc.example.com --lan
 ./console exp:help pdf help/searching.md --out=searching.pdf --base-url=https://www.example.com
 ```
 
+`exp:help check` vergleicht außerdem jedes von Hand geschriebene Inhaltsverzeichnis (eine Liste von `#anker`-Links
+unter einer Überschrift „Inhalt“, „Inhaltsverzeichnis“, „Auf dieser Seite“, „Contents“, „Table of contents“ oder
+„On this page“) mit den Überschriften seiner Seite: Jeder Anker nennt eine Überschrift nach der Liste, die Einträge
+stehen in der Reihenfolge der Seite, jeder ist so tief eingerückt, wie es die Ebene seiner Überschrift verlangt, und
+jeder Abschnitt auf der Ebene der Liste ist aufgeführt, außer den abschließenden „Verwandten Seiten“ und dem
+Urheberrechtshinweis. Eine Abweichung ist eine Warnung der Art `contents` (`--strict` scheitert daran), und der
+Kernel-Test `expHelpLinkCheckTest` prüft jede Seite unter `doc/`. Der Betrachter baut seine eigene Gliederung („Auf
+dieser Seite“) aus den Überschriften, eine Seite braucht eine solche Liste also gar nicht.
+
 Die Beispiele unterhalb von `doc/eng-us/examples/`, die aus dem Code generiert werden (Template-Operatoren,
 Fetch-Funktionen, Modulansichten, Richtlinien, INI-Einstellungen, Datentypen, Workflow-Ereignisse, Cronjobs,
 Konsolenbefehle, Erweiterungspunkte), schreibt `./console exp:help:examples`; `--check` meldet Seiten, die nicht

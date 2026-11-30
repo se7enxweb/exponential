@@ -524,6 +524,14 @@ nice -n 15 ./console exp:help pdf --all --base-url=https://doc.example.com --lan
 ./console exp:help pdf help/searching.md --out=searching.pdf --base-url=https://www.example.com
 ```
 
+`exp:help check` also compares every contents list written by hand (a list of `#anchor` links below a heading
+"Contents", "Table of contents", "On this page", "Inhalt", "Inhaltsverzeichnis" or "Auf dieser Seite") with the
+headings of its page: each anchor names a heading that follows the list, the items are in the page's order, each is
+nested as deep as its heading's level, and every section at the list's own level is listed, except the closing
+"Related pages" and the copyright notice. A disagreement is a warning of the kind `contents` (`--strict` fails on
+it), and the kernel test `expHelpLinkCheckTest` runs the check over every page below `doc/`. The viewer builds its own
+outline ("On this page") from the headings, so a page does not need such a list at all.
+
 The examples below `doc/eng-us/examples/` that are generated from the code (template operators, fetch functions, module
 views, policies, INI settings, datatypes, workflow events, cronjobs, console commands, extension points) are written
 by `./console exp:help:examples`; `--check` reports pages that are not current. See
