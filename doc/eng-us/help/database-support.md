@@ -382,7 +382,7 @@ is the MySQL-compatible server the project prefers. Everything in [6. MySQL](#6-
 what differs.
 
 **Versions.** A release your vendor still supports, with `utf8mb4` and InnoDB. Seen working: MariaDB 10.5.29 on the
-development server.
+development server; in CI, 11.4 (a whole site over ODBC) and 11.8 (the container image, nightly).
 
 **PHP extension.** `mysqli`, bundled with PHP (mysqlnd); `php-mysqlnd`, `php<version>-mysql`.
 
@@ -410,7 +410,9 @@ kickstarter takes `Type=mysqli` (`mysql` accepted); `exp:install --db=mariadb` (
 name `utf8` means the three-byte `utf8mb3`; see [Character sets and collations](#character-sets-and-collations).
 Backups are made with `mariadb-dump` (or the older name `mysqldump`) `--single-transaction`.
 
-**Limits.** As MySQL. MariaDB is not in the project's CI; the MySQL 8.0 job exercises the same driver.
+**Limits.** As MySQL. CI installs a whole site on MariaDB 11.4 over ODBC on every push (job ODBC, dialect `mysql`)
+and a site in the container image on MariaDB 11.8 every night; the native `mysqli` test suites run on MySQL 8.0,
+which exercises the same driver.
 
 **Details.** [9.3 MySQL and MariaDB](../install/09-databases.md#93-mysql-and-mariadb) and
 [MariaDB and MySQL](../features/6.0/mariadb-and-mysql-database.md).
@@ -952,7 +954,7 @@ Three different numbers exist for each database, and they are easy to mix up:
 | 1. SQLite 3 | 3.0.1 | **3.33** (the driver rewrites MySQL's `UPDATE ... JOIN` into `UPDATE ... FROM`, which SQLite has from 3.33; `eZSQLite3DB::rewriteJoinedUpdate()`) | library 3.34.1 in PHP 8.5 on the development server; the SQLite library of the CI images (version not pinned) |
 | 2. PostgreSQL | 8.0 | **13** (the installer creates `pgcrypto`, a trusted extension from PostgreSQL 13 on); from 15 on the site's user must own the database | 13.23 on the development server; 13, 15, 18 and 19 in CI (every suite), 13 to 19 for the DFS cluster backend; 18.7 and 19.0 also checked for install, upgrade backup, the database stage of the upgrade, the MySQL to PostgreSQL conversion and the read replica |
 | 3. MongoDB | 4.0 | **6.0** server, PHP **8.2** or later, PHP `mongodb` extension **1.18** or later ([MongoDB as the database](../features/6.0/mongodb-database-support.md)) | server 8.3.13 with extension 2.3.3 on PHP 8.5 on the development server |
-| 4. MariaDB | 4.1.1 (the MySQL number) | a release your vendor still supports; `utf8mb4` and InnoDB | 10.5.29 on the development server |
+| 4. MariaDB | 4.1.1 (the MySQL number) | a release your vendor still supports; `utf8mb4` and InnoDB | 10.5.29 on the development server; 11.4 (a whole site over ODBC) and 11.8 (the container image, nightly) in CI |
 | 5. Oracle | 19.0 | **19c** (the driver uses `STANDARD_HASH` and `OFFSET`/`FETCH`; 11g and older are not supported) | Oracle AI Database 26ai Free (23.26) with oci8 3.4.1 and Instant Client 23.26 on PHP 8.5 |
 | 6. MySQL | 4.1.1 | a release your vendor still supports; `utf8mb4` and InnoDB | 8.0 in CI |
 | 7. SQL Server, Azure SQL | 14.0 | **SQL Server 2017** (`STRING_AGG`, `TRIM`, `CONCAT_WS`); 2016 and older connect with a warning, Azure SQL Edge is retired | 2022 CU28 on the development server; 2017, 2019, 2022 and 2025 in CI |
@@ -1102,7 +1104,7 @@ Versions, PHP extension, installers, clustering, CI and status of every database
 | SQLite 3 | 3.33 and later | `sqlite3` | setup wizard (the default), kickstarter, `exp:install` (the default) | one machine only (`expDFSFileHandlerSQLiteBackend`) | driver tests on PHP 8.1 to 8.5; the DFS backend | supported, the default; several nodes with LiteFS ([one writer, read replicas](../features/6.0/sqlite-database.md#several-servers-litefs-and-litestream)) |
 | PostgreSQL | 13 to 19 | `pgsql` | setup wizard, kickstarter, `exp:install` | any number of servers (`expDFSFileHandlerPostgresqlBackend`), read replicas | 13, 15, 18 and 19 for the site, 13 to 19 for the DFS backend | supported, the recommended server |
 | MongoDB | 6.0 and later, PHP 8.2 and later | `mongodb` and the library `mongodb/mongodb` | setup wizard, kickstarter, `exp:install` | any number of servers, one server or a replica set (`expDFSFileHandlerMongoDBBackend`, 5.0 and later) | adapter tests; MongoDB 7 and 8.0 in the database and DFS jobs | supported |
-| MariaDB | releases your vendor supports | `mysqli` | setup wizard, kickstarter, `exp:install` | any number of servers (MySQLi backend), read replicas | through the MySQL jobs (the same driver) | supported |
+| MariaDB | releases your vendor supports | `mysqli` | setup wizard, kickstarter, `exp:install` | any number of servers (MySQLi backend), read replicas | a whole site over ODBC on 11.4; the MySQL 8.0 jobs (the same driver); 11.8 in the container image test (nightly) | supported |
 | Oracle | 19c and later | `oci8` | setup wizard, kickstarter, `exp:install` (driver from `ezoracle`) | any number of servers (`expDFSFileHandlerOracleBackend`, 12.1 and later), read replicas | the DFS backend on Oracle Free 23 | supported |
 | MySQL | releases your vendor supports | `mysqli` | setup wizard, kickstarter, `exp:install` | any number of servers (the default backend), read replicas | MySQL 8.0 | supported |
 | Microsoft SQL Server, Azure SQL | 2017, 2019, 2022, 2025; Azure SQL Database and Managed Instance | `sqlsrv`, `pdo_sqlsrv`, `pdo_odbc` or `pdo_dblib` | setup wizard (with `sqlsrv` or `pdo_sqlsrv`), kickstarter, `exp:install` | any number of servers (`expDFSFileHandlerSQLServerBackend`), Always On read replicas | 2017, 2019, 2022 and 2025 on PHP 8.1 to 8.5 across three PHP layers; LocalDB on Windows | supported (new in 6.0.15) |
@@ -1279,7 +1281,7 @@ the legacy toolkit's tests run against a live server with a throw-away database 
 | 1. SQLite 3 | yes, driver unit tests | the PHPUnit job on PHP 8.1, 8.2, 8.3, 8.4 and 8.5 loads `sqlite3`; the SQLite tests in `tests/tests/lib/ezdb/` check the driver, partly on an in-memory or temporary database (query counts, the schema mirror of `kernel/sql/sqlite/`) and partly by reading its settings (the transaction wait) |
 | 2. PostgreSQL | yes, database tests | the jobs "Database tests (postgresql 13, 15, 18 and 19, PHP 8.3)" with a `postgres:<version>` service, the PGDG client of that version and `pgcrypto`, `tests/runtests.php --dsn postgresql://... --db-per-test`; the DFS backend on PostgreSQL 13 to 19 |
 | 3. MongoDB | adapter unit tests, and the migrations' live tests | the PHPUnit job loads `mongodb` and installs `mongodb/mongodb`; the `mongodb` suite (adapter tests without a server) runs; the job "Database tests (mongodb, PHP 8.3)" runs the `mongodb-live` tests of the migrations (`--filter '^expMigration'`) against a `mongo:7` service; the DFS backend job uses MongoDB 8.0; the rest of the `mongodb-live` group needs running MongoDB and MySQL servers and is not run in CI |
-| 4. MariaDB | no | covered indirectly by the MySQL job (same driver) |
+| 4. MariaDB | yes, a whole site | the job `odbc` installs a whole site on `mariadb:11.4` over ODBC (dialect `mysql`) and fetches its pages; the nightly container image test installs a site on MariaDB 11.8; the native `mysqli` suites run on MySQL 8.0 (same driver) |
 | 5. Oracle | the DFS cluster backend | the job "cluster-oracle" runs the Oracle DFS backend's tests against Oracle Free 23 with `oci8`; Oracle-specific kernel tests skip on other engines |
 | 6. MySQL | yes, database tests | the job "Database tests (mysql, PHP 8.3)" with a `mysql:8.0` service |
 | 7. SQL Server | yes, driver, live and DFS tests | the job "sqlserver" with `mcr.microsoft.com/mssql/server` 2017, 2019, 2022 and 2025 and ODBC Driver 18, on `sqlsrv`, `pdo_sqlsrv` and `pdo_odbc` and PHP 8.1 to 8.5; the job "SQL Server LocalDB smoke" on Windows with PHP 8.4 |

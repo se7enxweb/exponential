@@ -17,6 +17,11 @@ Stelle: welche Datenbanken Exponential 6.0.x unterstützt, in welcher Reihenfolg
 ihnen braucht und wie gründlich jede getestet wird. Jede Angabe auf dieser Seite wurde am Code und an der Continuous
 Integration der Linie 6.0.15 überprüft; wo sich etwas nicht überprüfen ließ, sagt die Seite das.
 
+> **Hinweis:** Der Überblick über jede Datenbank, mit der Exponential arbeitet, und die maßgebliche Quelle für ihren
+> Stand ist [Exponential-Datenbanken](../DATABASES.md): eine Seite mit jeder Engine auf einen Blick, wie Sie eine wählen
+> und installieren, Cluster, die Produkte der Protokolle, Datentabellen-Verbindungen und Importe, die Abdeckung in der
+> CI, die bekannten Lücken und der Wechsel zwischen Engines. Diese Seite enthält die Einzelheiten dahinter.
+
 Die Seite beginnt mit der Unterstützungsstufe jeder Datenbank in einer Tabelle, beschreibt dann jede Datenbank in der
 Reihenfolge, die das Projekt empfiehlt, danach die Produkte, die das Protokoll einer dieser Datenbanken sprechen, und
 endet mit den Referenztabellen über alle Engines. Jede Datenbank wird mit denselben Teilen in derselben Reihenfolge
@@ -398,7 +403,8 @@ und ist der MySQL-kompatible Server, den das Projekt bevorzugt. Alles unter [6. 
 Abschnitt nennt nur die Unterschiede.
 
 **Versionen.** Ein Release, das Ihr Anbieter noch unterstützt, mit `utf8mb4` und InnoDB. Im Einsatz gesehen:
-MariaDB 10.5.29 auf dem Entwicklungsserver.
+MariaDB 10.5.29 auf dem Entwicklungsserver; in der CI 11.4 (eine ganze Site über ODBC) und 11.8 (das Container-Image,
+nächtlich).
 
 **PHP-Erweiterung.** `mysqli`, in PHP enthalten (mysqlnd); `php-mysqlnd`, `php<version>-mysql`.
 
@@ -427,7 +433,9 @@ Verbindungsname `utf8` wie in MySQL das Drei-Byte-`utf8mb3`; siehe
 [Zeichensätze und Kollationen](#zeichensätze-und-kollationen). Backups entstehen mit `mariadb-dump` (oder dem älteren
 Namen `mysqldump`) `--single-transaction`.
 
-**Grenzen.** Wie bei MySQL. MariaDB ist nicht in der CI des Projekts; der Job für MySQL 8.0 testet denselben Treiber.
+**Grenzen.** Wie bei MySQL. Die CI installiert bei jedem Push eine ganze Site auf MariaDB 11.4 über ODBC (Job ODBC,
+Dialekt `mysql`) und jede Nacht eine Site im Container-Image auf MariaDB 11.8; die eigenen `mysqli`-Testsuiten laufen
+auf MySQL 8.0, das denselben Treiber prüft.
 
 **Einzelheiten.** [9.3 MySQL und MariaDB](../installation/09-datenbanken.md#93-mysql-und-mariadb) und
 [MariaDB und MySQL](../funktionen/6.0/mariadb-und-mysql-datenbank.md).
@@ -1002,7 +1010,7 @@ Für jede Datenbank gibt es drei verschiedene Zahlen, die man leicht verwechselt
 | 1. SQLite 3 | 3.0.1 | **3.33** (der Treiber schreibt MySQLs `UPDATE ... JOIN` in `UPDATE ... FROM` um, das SQLite ab 3.33 kennt; `eZSQLite3DB::rewriteJoinedUpdate()`) | Bibliothek 3.34.1 in PHP 8.5 auf dem Entwicklungsserver; die SQLite-Bibliothek der CI-Images (Version nicht festgelegt) |
 | 2. PostgreSQL | 8.0 | **13** (der Installer legt `pgcrypto` an, ab PostgreSQL 13 eine vertrauenswürdige Erweiterung); ab 15 muss der Benutzer der Site Eigentümer der Datenbank sein | 13.23 auf dem Entwicklungsserver; 13, 15, 18 und 19 in der CI (alle Suiten), 13 bis 19 für das DFS-Cluster-Backend; 18.7 und 19.0 zusätzlich geprüft für Installation, Upgrade-Sicherung, die Datenbankstufe des Upgrades, die Umstellung von MySQL auf PostgreSQL und das Lesereplikat |
 | 3. MongoDB | 4.0 | Server **6.0**, PHP **8.2** oder neuer, PHP-Erweiterung `mongodb` **1.18** oder neuer ([MongoDB als Datenbank](../funktionen/6.0/mongodb-datenbankunterstuetzung.md)) | Server 8.3.13 mit Erweiterung 2.3.3 auf PHP 8.5 auf dem Entwicklungsserver |
-| 4. MariaDB | 4.1.1 (die MySQL-Nummer) | ein Release, das Ihr Anbieter noch unterstützt; `utf8mb4` und InnoDB | 10.5.29 auf dem Entwicklungsserver |
+| 4. MariaDB | 4.1.1 (die MySQL-Nummer) | ein Release, das Ihr Anbieter noch unterstützt; `utf8mb4` und InnoDB | 10.5.29 auf dem Entwicklungsserver; 11.4 (eine ganze Site über ODBC) und 11.8 (das Container-Image, nächtlich) in der CI |
 | 5. Oracle | 19.0 | **19c** (der Treiber verwendet `STANDARD_HASH` und `OFFSET`/`FETCH`; 11g und älter werden nicht unterstützt) | Oracle AI Database 26ai Free (23.26) mit oci8 3.4.1 und Instant Client 23.26 auf PHP 8.5 |
 | 6. MySQL | 4.1.1 | ein Release, das Ihr Anbieter noch unterstützt; `utf8mb4` und InnoDB | 8.0 in der CI |
 | 7. SQL Server, Azure SQL | 14.0 | **SQL Server 2017** (`STRING_AGG`, `TRIM`, `CONCAT_WS`); 2016 und älter verbinden sich mit einer Warnung, Azure SQL Edge ist eingestellt | 2022 CU28 auf dem Entwicklungsserver; 2017, 2019, 2022 und 2025 in der CI |
@@ -1158,7 +1166,7 @@ Versionen, PHP-Erweiterung, Installer, Clustering, CI und Stand jeder Datenbank 
 | SQLite 3 | 3.33 und neuer | `sqlite3` | Setup-Assistent (Standard), Kickstarter, `exp:install` (Standard) | nur ein Rechner (`expDFSFileHandlerSQLiteBackend`) | Treibertests auf PHP 8.1 bis 8.5; das DFS-Backend | unterstützt, der Standard; mehrere Knoten mit LiteFS ([ein Schreiber, Lesereplikate](../funktionen/6.0/sqlite-datenbank.md#mehrere-server-litefs-und-litestream)) |
 | PostgreSQL | 13 bis 19 | `pgsql` | Setup-Assistent, Kickstarter, `exp:install` | beliebig viele Server (`expDFSFileHandlerPostgresqlBackend`), Lesereplikate | 13, 15, 18 und 19 für die Site, 13 bis 19 für das DFS-Backend | unterstützt, der empfohlene Server |
 | MongoDB | 6.0 und neuer, PHP 8.2 und neuer | `mongodb` und die Bibliothek `mongodb/mongodb` | Setup-Assistent, Kickstarter, `exp:install` | beliebig viele Server, ein Server oder ein Replica Set (`expDFSFileHandlerMongoDBBackend`, 5.0 und neuer) | Adaptertests; MongoDB 7 und 8.0 in den Datenbank- und DFS-Jobs | unterstützt |
-| MariaDB | Versionen, die Ihr Anbieter noch pflegt | `mysqli` | Setup-Assistent, Kickstarter, `exp:install` | beliebig viele Server (MySQLi-Backend), Lesereplikate | über die MySQL-Jobs (derselbe Treiber) | unterstützt |
+| MariaDB | Versionen, die Ihr Anbieter noch pflegt | `mysqli` | Setup-Assistent, Kickstarter, `exp:install` | beliebig viele Server (MySQLi-Backend), Lesereplikate | eine ganze Site über ODBC auf 11.4; die Jobs für MySQL 8.0 (derselbe Treiber); 11.8 im Test des Container-Images (nächtlich) | unterstützt |
 | Oracle | 19c und neuer | `oci8` | Setup-Assistent, Kickstarter, `exp:install` (Treiber aus `ezoracle`) | beliebig viele Server (`expDFSFileHandlerOracleBackend`, 12.1 und neuer), Lesereplikate | das DFS-Backend auf Oracle Free 23 | unterstützt |
 | MySQL | Versionen, die Ihr Anbieter noch pflegt | `mysqli` | Setup-Assistent, Kickstarter, `exp:install` | beliebig viele Server (das Standard-Backend), Lesereplikate | MySQL 8.0 | unterstützt |
 | Microsoft SQL Server, Azure SQL | 2017, 2019, 2022, 2025; Azure SQL Database und Managed Instance | `sqlsrv`, `pdo_sqlsrv`, `pdo_odbc` oder `pdo_dblib` | Setup-Assistent (mit `sqlsrv` oder `pdo_sqlsrv`), Kickstarter, `exp:install` | beliebig viele Server (`expDFSFileHandlerSQLServerBackend`), Lesereplikate mit Always On | 2017, 2019, 2022 und 2025 auf PHP 8.1 bis 8.5 über drei PHP-Schichten; LocalDB unter Windows | unterstützt (neu in 6.0.15) |
@@ -1354,7 +1362,7 @@ Wegwerf-Datenbank pro Test laufen.
 | 1. SQLite 3 | ja, Unit-Tests des Treibers | der PHPUnit-Job auf PHP 8.1, 8.2, 8.3, 8.4 und 8.5 lädt `sqlite3`; die SQLite-Tests in `tests/tests/lib/ezdb/` prüfen den Treiber, teils auf einer In-Memory- oder temporären Datenbank (Anzahl der Abfragen, das Schema-Spiegelbild von `kernel/sql/sqlite/`), teils durch Lesen seiner Einstellungen (die Wartezeit für Transaktionen) |
 | 2. PostgreSQL | ja, Datenbanktests | die Jobs „Database tests (postgresql 13, 15, 18 und 19, PHP 8.3)“ mit einem `postgres:<Version>`-Service, dem PGDG-Client dieser Version und `pgcrypto`, `tests/runtests.php --dsn postgresql://... --db-per-test`; das DFS-Backend auf PostgreSQL 13 bis 19 |
 | 3. MongoDB | Unit-Tests des Adapters und die Live-Tests der Migrationen | der PHPUnit-Job lädt `mongodb` und installiert `mongodb/mongodb`; die Suite `mongodb` (Adaptertests ohne Server) läuft; der Job „Database tests (mongodb, PHP 8.3)“ führt die `mongodb-live`-Tests der Migrationen (`--filter '^expMigration'`) gegen einen `mongo:7`-Service aus; der Job des DFS-Backends verwendet MongoDB 8.0; der Rest der Gruppe `mongodb-live` braucht laufende MongoDB- und MySQL-Server und läuft nicht in der CI |
-| 4. MariaDB | nein | indirekt durch den MySQL-Job abgedeckt (derselbe Treiber) |
+| 4. MariaDB | ja, eine ganze Site | der Job `odbc` installiert eine ganze Site auf `mariadb:11.4` über ODBC (Dialekt `mysql`) und ruft ihre Seiten ab; der nächtliche Test des Container-Images installiert eine Site auf MariaDB 11.8; die eigenen `mysqli`-Suiten laufen auf MySQL 8.0 (derselbe Treiber) |
 | 5. Oracle | das DFS-Cluster-Backend | der Job „cluster-oracle“ führt die Tests des Oracle-DFS-Backends gegen Oracle Free 23 mit `oci8` aus; Oracle-spezifische Kernel-Tests werden auf anderen Engines übersprungen |
 | 6. MySQL | ja, Datenbanktests | der Job „Database tests (mysql, PHP 8.3)“ mit einem `mysql:8.0`-Service |
 | 7. SQL Server | ja, Treiber-, Live- und DFS-Tests | der Job „sqlserver“ mit `mcr.microsoft.com/mssql/server` 2017, 2019, 2022 und 2025 und ODBC Driver 18, auf `sqlsrv`, `pdo_sqlsrv` und `pdo_odbc` und PHP 8.1 bis 8.5; der Job „SQL Server LocalDB smoke“ unter Windows mit PHP 8.4 |
@@ -1438,6 +1446,7 @@ geplant.
 
 ## Verwandte Seiten
 
+- [Exponential-Datenbanken](../DATABASES.md): der Überblick über jede Datenbank und die maßgebliche Quelle für ihren Stand.
 - [PostgreSQL](../funktionen/6.0/postgresql-datenbank.md), [MariaDB und MySQL](../funktionen/6.0/mariadb-und-mysql-datenbank.md)
   und [Oracle](../funktionen/6.0/oracle-datenbank.md): je eine Seite, wie jede andere Datenbank sie hat.
 - [Eine Datenbank wählen](datenbank-waehlen.md): jede Datenbank von 6.0.15 in einer Matrix, mit einer Hilfe je
