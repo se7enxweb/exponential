@@ -641,6 +641,81 @@ class expGraphQLRealTimeTest extends PHPUnit\Framework\TestCase
                             'a limitation it cannot judge refuses' );
     }
 
+    public function testWhoMayHearAnEventOfAPackageKind()
+    {
+        $object = array( 'object' => true, 'policy' => null );
+        $policy = array( 'object' => false, 'policy' => array( 'shop', 'administrate' ) );
+        $both = array( 'object' => true, 'policy' => array( 'shop', 'administrate' ) );
+        $access = function ( $word ) { return function ( $module, $function ) use ( $word ) { return array( 'accessWord' => $word, 'policies' => array() ); }; };
+        $readable = function ( $yes ) { return function ( $objectId ) use ( $yes ) { return $yes; }; };
+        $event = array( 'event' => 'shop.order.paid', 'objectId' => 5 );
+        $this->assertTrue( expGraphQLSubscriptions::packageEventReadable( $object, $event, $access( 'no' ), $readable( true ) ), 'object: who may read it' );
+        $this->assertFalse( expGraphQLSubscriptions::packageEventReadable( $object, $event, $access( 'yes' ), $readable( false ) ) );
+        $this->assertFalse( expGraphQLSubscriptions::packageEventReadable( $object, array( 'event' => 'shop.order.paid' ), $access( 'yes' ), $readable( true ) ),
+                            'object-bound without its object: nobody' );
+        $this->assertTrue( expGraphQLSubscriptions::packageEventReadable( $policy, array( 'event' => 'shop.order.paid' ), $access( 'yes' ), $readable( false ) ) );
+        $this->assertFalse( expGraphQLSubscriptions::packageEventReadable( $policy, array( 'event' => 'shop.order.paid' ), $access( 'limited' ), $readable( true ) ),
+                            'a limitation cannot be judged without an object: refused' );
+        $this->assertFalse( expGraphQLSubscriptions::packageEventReadable( $policy, array( 'event' => 'shop.order.paid' ), $access( 'no' ), $readable( true ) ) );
+        $this->assertTrue( expGraphQLSubscriptions::packageEventReadable( $both, $event, $access( 'yes' ), $readable( true ) ) );
+        $this->assertFalse( expGraphQLSubscriptions::packageEventReadable( $both, $event, $access( 'yes' ), $readable( false ) ), 'both: both must hold' );
+        $this->assertFalse( expGraphQLSubscriptions::packageEventReadable( $both, $event, $access( 'limited' ), $readable( true ) ) );
+    }
+
+    public function testSubscriptionsFollowPackageKindsWhenAskedFor()
+    {
+        if ( !expGraphQL::loadLibrary() )
+        {
+            if ( getenv( 'CI' ) )
+                $this->fail( 'webonyx/graphql-php is not installed (composer.json requires it)' );
+            $this->markTestSkipped( 'webonyx/graphql-php is not installed; set GRAPHQL_LIBRARY_PATH' );
+        }
+        require_once __DIR__ . '/fixtures/expGraphQLEventKindsFixtureExtension.php';
+        $catalogue = expGraphQLClassCatalogue::filtered( array( array( 'id' => 2, 'identifier' => 'article', 'name' => 'Article', 'description' => '', 'attributes' => array() ) ),
+                                                         array( 'ClassList' => array(), 'ExcludedClassList' => array(), 'HiddenFieldList' => array(), 'HiddenDatatypeList' => array() ) );
+        $plain = new expGraphQLSchemaBuilder( $catalogue, new expGraphQLNaming( 'identifier' ) );
+        $builder = new expGraphQLSchemaBuilder( $catalogue, new expGraphQLNaming( 'identifier' ), array( new expGraphQLEventKindsFixtureExtension() ) );
+        $schema = $builder->schema();
+        $enum = $schema->getType( 'ContentEventKind' );
+        $this->assertSame( 'test.thing.happened', $enum->getValue( 'test_thing_happened' )->value );
+        $this->assertSame( 'A thing happened to the content.', $enum->getValue( 'test_thing_happened' )->description );
+        $this->assertNull( $plain->schema()->getType( 'ContentEventKind' )->getValue( 'test_thing_happened' ), 'only where the extension is' );
+        $this->assertTrue( $schema->getType( 'ContentEvent' )->hasField( 'data' ) );
+        $this->assertStringContainsString( 'type ContentEventDatum {', $builder->sdl() );
+
+        // asked for by name; without events: the core kinds
+        $prepared = expGraphQLSubscriptions::prepare( $schema, 'subscription { contentEvents(events: [test_thing_happened, publish]) { event data { name value values } } }', null, null, true );
+        $this->assertArrayNotHasKey( 'error', $prepared );
+        $this->assertSame( array( 'test.thing.happened', 'publish' ), $prepared['filter']['events'] );
+        $default = expGraphQLSubscriptions::prepare( $schema, 'subscription { contentEvents { event } }', null, null, true );
+        $this->assertSame( expGraphQLEvents::ALL, $default['filter']['events'] );
+        $this->assertFalse( expGraphQLEvents::matches( array( 'event' => 'test.thing.happened' ), $default['filter'] ) );
+
+        // the selection with a package event as its root
+        $context = new expGraphQLContext( null, expGraphQLContext::AUTH_CONSOLE, new expGraphQLRepository( $catalogue ) );
+        $event = expGraphQLEvents::record( self::event( 'test.thing.happened', 5, array( 'data' => array( 'listId' => 3, 'confirmed' => true, 'tagIds' => array( 1, 2 ) ) ) ) );
+        $result = \GraphQL\GraphQL::executeQuery( $schema, $prepared['document'], $event, $context, null, null, null, array() )->toArray();
+        $this->assertSame( array( 'contentEvents' => array( 'event' => 'test_thing_happened', 'data' => array(
+                               array( 'name' => 'listId', 'value' => '3', 'values' => null ),
+                               array( 'name' => 'confirmed', 'value' => 'true', 'values' => null ),
+                               array( 'name' => 'tagIds', 'value' => null, 'values' => array( '1', '2' ) ) ) ) ), $result['data'] );
+        $core = \GraphQL\GraphQL::executeQuery( $schema, $prepared['document'], expGraphQLEvents::record( self::event( 'publish', 5 ) ), $context, null, null, null, array() )->toArray();
+        $this->assertSame( array(), $core['data']['contentEvents']['data'], 'a core event has no data' );
+
+        // a kind the schema does not know (its package switched off, another siteaccess's kind) is skipped
+        $this->assertTrue( expGraphQLSubscriptions::kindInSchema( $schema, 'test.thing.happened' ) );
+        $this->assertTrue( expGraphQLSubscriptions::kindInSchema( $schema, 'publish' ) );
+        $this->assertFalse( expGraphQLSubscriptions::kindInSchema( $schema, 'shop.order.paid' ) );
+        $this->assertFalse( expGraphQLSubscriptions::kindInSchema( $plain->schema(), 'test.thing.happened' ) );
+
+        // the schema hash follows the kinds
+        $more = new expGraphQLEventKindsFixtureExtension( expGraphQLEventKindsFixtureExtension::defaultKinds() + array( 'test.more' => array( 'object' => true ) ) );
+        $this->assertNotSame( $plain->schemaHash(), $builder->schemaHash() );
+        $this->assertNotSame( $builder->schemaHash(), ( new expGraphQLSchemaBuilder( $catalogue, new expGraphQLNaming( 'identifier' ), array( $more ) ) )->schemaHash() );
+        $plainExtension = new expGraphQLSchemaBuilder( $catalogue, new expGraphQLNaming( 'identifier' ), array( new expGraphQLEventKindsFixtureExtension( array() ) ) );
+        $this->assertNotSame( $plainExtension->schemaHash(), $builder->schemaHash(), 'the same extension with one kind less' );
+    }
+
     public function testTheSubscriptionTypeAndTheCheckOfADocument()
     {
         if ( !expGraphQL::loadLibrary() )

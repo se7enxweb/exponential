@@ -102,6 +102,10 @@ class expGraphQLSchemaBuilder
                   . ( expGraphQLMutations::enabled() ? '|mutations' : '' ) . ( expGraphQLSubscriptions::enabled() ? '|subscriptions' : '' );
         if ( $this->extensions )
             $hashed .= '|' . implode( ',', expGraphQLSchemaExtensions::names( $this->extensions ) );
+        // a new version of a package can add an event kind under the same extension name
+        $events = $this->types->eventKinds()->hashPart();
+        if ( $events !== '' )
+            $hashed .= '|events:' . $events;
         return substr( sha1( $hashed ), 0, 12 );
     }
 

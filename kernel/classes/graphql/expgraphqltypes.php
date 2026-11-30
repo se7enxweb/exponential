@@ -27,6 +27,9 @@ class expGraphQLTypes
     /** @var expGraphQLSchemaExtension[] */
     protected $extensions;
 
+    /** @var expGraphQLEventKinds|null the event kinds of the extensions (eventKinds()) */
+    protected $eventKinds = null;
+
     /**
      * @param callable $classTypeResolver function( string $classIdentifier ): ObjectType|null
      * @param expGraphQLSchemaExtension[] $extensions the schema extensions (their fields of Location)
@@ -46,6 +49,16 @@ class expGraphQLTypes
         foreach ( $this->extensions as $extension )
             $fields += (array)$extension->locationFields( $this );
         return $fields;
+    }
+
+    /**
+     * @return expGraphQLEventKinds the event kinds the schema extensions of this schema register
+     */
+    public function eventKinds()
+    {
+        if ( $this->eventKinds === null )
+            $this->eventKinds = expGraphQLEventKinds::fromExtensions( $this->extensions );
+        return $this->eventKinds;
     }
 
     /**

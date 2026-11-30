@@ -150,7 +150,7 @@ class expGraphQLSubscriptions
             $args = $filters;
             if ( $events === null )
                 $args = array( 'events' => array( 'type' => Type::listOf( Type::nonNull( self::kindType( $types ) ) ),
-                                                  'description' => 'Only these events (empty: every event).' ) ) + $args;
+                                                  'description' => 'Only these events (none: every core event; the events of packages only when named).' ) ) + $args;
             $fields[$name] = array( 'type' => $event, 'description' => $descriptions[$name], 'args' => $args, 'resolve' => $resolve );
         }
         return $fields;
@@ -162,11 +162,14 @@ class expGraphQLSubscriptions
      */
     public static function kindType( expGraphQLTypes $types )
     {
-        return $types->register( 'ContentEventKind', function () {
+        return $types->register( 'ContentEventKind', function () use ( $types ) {
             $values = array();
             foreach ( expGraphQLEvents::ALL as $event )
                 $values[$event] = array( 'value' => $event );
-            return new EnumType( array( 'name' => 'ContentEventKind', 'description' => 'What happened to content.', 'values' => $values ) );
+            // the kinds packages register: every dot an underscore (newsletter_subscription_confirmed)
+            foreach ( $types->eventKinds()->known() as $kind => $definition )
+                $values[expGraphQLEventKinds::enumName( $kind )] = array( 'value' => $kind, 'description' => $definition['description'] !== '' ? $definition['description'] : null );
+            return new EnumType( array( 'name' => 'ContentEventKind', 'description' => 'What happened to content, or an event of a package.', 'values' => $values ) );
         } );
     }
 
@@ -211,6 +214,9 @@ class expGraphQLSubscriptions
                         'migration' => $field( Type::string(), 'migration', 'The id of the migration that made the change (null: not a migration).' ),
                         'objectIds' => array( 'type' => $ints, 'description' => 'The summary of a migration: the content objects it changed.',
                                               'resolve' => function ( $event ) { return isset( $event['objectIds'] ) ? $event['objectIds'] : array(); } ),
+                        'data' => array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( expGraphQLSubscriptions::datumType( $types ) ) ) ),
+                                         'description' => 'An event of a package: the fields its kind declares (empty for the core events).',
+                                         'resolve' => function ( $event ) { return expGraphQLSubscriptions::datums( $event ); } ),
                         'content' => array(
                             'type' => $types->content(),
                             'description' => 'The content as it is now, as the subscriber may read it (null when it is gone or may not be read).',
@@ -225,6 +231,90 @@ class expGraphQLSubscriptions
                 },
             ) );
         } );
+    }
+
+    /**
+     * @param expGraphQLTypes $types
+     * @return ObjectType ContentEventDatum
+     */
+    public static function datumType( expGraphQLTypes $types )
+    {
+        return $types->register( 'ContentEventDatum', function () {
+            return new ObjectType( array(
+                'name' => 'ContentEventDatum',
+                'description' => 'A field of an event of a package: a scalar as text in value, a list in values.',
+                'fields' => array(
+                    'name' => array( 'type' => Type::nonNull( Type::string() ), 'resolve' => function ( $datum ) { return $datum['name']; } ),
+                    'value' => array( 'type' => Type::string(), 'description' => 'An integer, a string or a boolean (true, false); null for a list.',
+                                      'resolve' => function ( $datum ) { return $datum['value']; } ),
+                    'values' => array( 'type' => Type::listOf( Type::nonNull( Type::string() ) ), 'description' => 'A list of integers or strings; null for a scalar.',
+                                       'resolve' => function ( $datum ) { return $datum['values']; } ),
+                ),
+            ) );
+        } );
+    }
+
+    /**
+     * @param array $event
+     * @return array[] name, value, values: the data of an event as ContentEventDatum
+     */
+    public static function datums( array $event )
+    {
+        $datums = array();
+        foreach ( isset( $event['data'] ) && is_array( $event['data'] ) ? $event['data'] : array() as $name => $value )
+        {
+            if ( is_array( $value ) )
+                $datums[] = array( 'name' => (string)$name, 'value' => null, 'values' => array_values( array_map( 'strval', $value ) ) );
+            else
+                $datums[] = array( 'name' => (string)$name, 'value' => is_bool( $value ) ? ( $value ? 'true' : 'false' ) : (string)$value, 'values' => null );
+        }
+        return $datums;
+    }
+
+    /**
+     * @param \GraphQL\Type\Schema $schema
+     * @param string $kind
+     * @return bool the schema's enum ContentEventKind has the kind (a package switched off, or a kind of another
+     *              siteaccess, has none: its events are skipped)
+     */
+    public static function kindInSchema( $schema, $kind )
+    {
+        $enum = $schema->getType( 'ContentEventKind' );
+        if ( !$enum instanceof EnumType )
+            return false;
+        foreach ( $enum->getValues() as $value )
+        {
+            if ( $value->value === (string)$kind )
+                return true;
+        }
+        return false;
+    }
+
+    /**
+     * Whether a subscriber hears an event of a package kind: bound to an object, they may read it; with a policy,
+     * their access to it is unlimited (a limitation cannot be judged without an object); with both, both.
+     *
+     * @param array $definition the kind's definition (expGraphQLEventKinds): object, policy
+     * @param array $event
+     * @param callable $hasAccessTo function( string $module, string $function ): array, the answer of eZUser::hasAccessTo()
+     * @param callable $contentReadable function( int $objectId ): bool
+     * @return bool
+     */
+    public static function packageEventReadable( array $definition, array $event, callable $hasAccessTo, callable $contentReadable )
+    {
+        if ( !empty( $definition['object'] ) )
+        {
+            if ( empty( $event['objectId'] ) || !$contentReadable( (int)$event['objectId'] ) )
+                return false;
+        }
+        if ( !empty( $definition['policy'] ) )
+        {
+            list( $module, $function ) = array_values( $definition['policy'] );
+            $access = (array)$hasAccessTo( (string)$module, (string)$function );
+            if ( !isset( $access['accessWord'] ) || $access['accessWord'] !== 'yes' )
+                return false;
+        }
+        return !empty( $definition['object'] ) || !empty( $definition['policy'] );
     }
 
     // ---- a subscription request ---------------------------------------------------------------------------------
@@ -278,7 +368,8 @@ class expGraphQLSubscriptions
         $args = \GraphQL\Executor\Values::getArgumentValues( $type->getField( $name ), $node, (array)$coerced );
         $prepared['field'] = $name;
         $prepared['filter'] = array(
-            'events' => self::FIELDS[$name] !== null ? self::FIELDS[$name] : ( isset( $args['events'] ) ? array_values( (array)$args['events'] ) : array() ),
+            // contentEvents without events: the core kinds (the events of packages are asked for by name)
+            'events' => self::FIELDS[$name] !== null ? self::FIELDS[$name] : ( !empty( $args['events'] ) ? array_values( (array)$args['events'] ) : expGraphQLEvents::ALL ),
             'classes' => isset( $args['classes'] ) ? array_values( (array)$args['classes'] ) : array(),
             'parentId' => isset( $args['parentId'] ) ? (int)$args['parentId'] : null,
             'subtreeId' => isset( $args['subtreeId'] ) ? (int)$args['subtreeId'] : null,
@@ -695,7 +786,18 @@ class expGraphQLSubscriptions
         $context->apiKeyId = $template->apiKeyId;
         $context->apiKeyScopes = $template->apiKeyScopes;
         $context->operationType = 'subscription';
-        if ( in_array( $event['event'], array( expGraphQLEvents::TRASH, expGraphQLEvents::DELETE ), true ) )
+        $kind = isset( $event['event'] ) ? (string)$event['event'] : '';
+        if ( !self::kindInSchema( $schema, $kind ) )
+            return null;
+        if ( expGraphQLEvents::isPackageKind( $kind ) )
+        {
+            $definition = expGraphQLEventKinds::forSiteAccess()->definition( $kind );
+            $readable = function ( $objectId ) use ( $context ) { return $context->repository->contentById( (int)$objectId ) !== null; };
+            $access = function ( $module, $function ) use ( $user ) { return $user->hasAccessTo( $module, $function ); };
+            if ( $definition === null || !self::packageEventReadable( $definition, $event, $access, $readable ) )
+                return null;
+        }
+        else if ( in_array( $kind, array( expGraphQLEvents::TRASH, expGraphQLEvents::DELETE ), true ) )
         {
             if ( !self::snapshotReadable( $user->hasAccessTo( 'content', 'read' ), $event, (int)$userId ) )
                 return null;
