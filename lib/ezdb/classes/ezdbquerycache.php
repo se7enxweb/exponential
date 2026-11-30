@@ -981,7 +981,8 @@ class eZDBQueryCache
             'hit_rate' => $looked > 0 ? round( 100 * $d['count']['hit'] / $looked, 1 ) : null,
             'saved_ms' => round( $d['saved_ms'], 1 ),
             'request_ms' => $requestMs,
-            'saved_share' => self::savedShare( $d['saved_ms'], $requestMs ),
+            // from the rounded time the snapshot reports, so its share always agrees with its own figures
+            'saved_share' => self::savedShare( round( $d['saved_ms'], 1 ), $requestMs ),
             'hits_unmeasured' => $d['hits_unmeasured'],
             'skipped' => $d['skipped'],
             'stale' => $d['stale'],
