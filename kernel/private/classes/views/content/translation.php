@@ -52,7 +52,8 @@ class Translation extends \Exponential\Runnable\ModuleView
      * @param \eZContentObject $object
      * @param mixed $languageID
      * @return string 'missing' when there is no such language or the object has no translation in it,
-     *                'denied' when the current user may not edit that translation, otherwise 'ok'
+     *                'denied' when the current user may not edit that translation or the translation in the
+     *                current main language (a change of the main language changes both), otherwise 'ok'
      */
     public static function initialLanguageCheck( \eZContentObject $object, $languageID )
     {
@@ -65,7 +66,18 @@ class Translation extends \Exponential\Runnable\ModuleView
         {
             return 'missing';
         }
-        return $object->canEdit( false, false, false, $language->attribute( 'locale' ) ) ? 'ok' : 'denied';
+        if ( !$object->canEdit( false, false, false, $language->attribute( 'locale' ) ) )
+        {
+            return 'denied';
+        }
+        // the translation that stops being the main one: its name no longer names the object and its URL
+        $current = \eZContentLanguage::fetch( (int)$object->attribute( 'initial_language_id' ) );
+        if ( $current && (int)$current->attribute( 'id' ) !== (int)$language->attribute( 'id' )
+             && !$object->canEdit( false, false, false, $current->attribute( 'locale' ) ) )
+        {
+            return 'denied';
+        }
+        return 'ok';
     }
 
     public function run( array $scope )

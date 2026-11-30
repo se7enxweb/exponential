@@ -10,6 +10,7 @@
  * - the confirmation page is shown only for languages the user may remove
  * - the operation re-indexes and clears caches only when it removed something
  * - the main language can only become a translation the object has
+ * - changing the main language needs edit access in the current main language and in the new one
  */
 #[\PHPUnit\Framework\Attributes\Group('database')]
 class eZContentTranslationLanguageAccessTest extends ezpDatabaseTestCase
@@ -243,6 +244,49 @@ class eZContentTranslationLanguageAccessTest extends ezpDatabaseTestCase
         $this->logInLimitedTo( 'ger-DE' );
         $this->assertSame( 'missing', $check( $object, $this->languageID( 'fre-FR' ) ), 'missing wins over denied' );
         $this->assertSame( 'denied', $check( $object, $this->languageID( 'eng-US' ) ) );
+    }
+
+    public function testChangeOfTheMainLanguageNeedsEditAccessInTheCurrentOne()
+    {
+        $object = $this->bilingualFolder();
+        $id = (int)$object->attribute( 'id' );
+        $check = '\\Exponential\\View\\Kernel\\Content\\Translation::initialLanguageCheck';
+        $before = $this->mainState( $id );
+        $this->assertSame( $this->languageID( 'ger-DE' ), $before['initial_language_id'] );
+
+        // edit access in the new main language (eng-US) only, not in the current one (ger-DE)
+        $this->logInLimitedTo( 'eng-US' );
+        $this->assertSame( 'denied', $check( $object, $this->languageID( 'eng-US' ) ) );
+        $this->assertSame( 'ok', $check( $object, $this->languageID( 'ger-DE' ) ), 'keeping the main language as it is' );
+        $run = $this->runInitialLanguage( $object, $this->languageID( 'eng-US' ) );
+        $this->assertSame( eZModule::STATUS_FAILED, $run['exit'] );
+        $this->assertSame( eZError::KERNEL_ACCESS_DENIED, $run['module']->errorCode() );
+        $this->assertSame( $before, $this->mainState( $id ), 'nothing changed' );
+
+        // and through the REST service, for a user who passes its own declaration (content/translate)
+        if ( !class_exists( 'expObjectServices' ) )
+        {
+            return;
+        }
+        $this->logInWithPolicies( array( array( 'read', array() ), array( 'translate', array() ),
+            array( 'edit', array( 'Language' => array( 'eng-US' ) ) ) ) );
+        $trust = expServiceBase::$trustRequest;
+        expServiceBase::$trustRequest = true;
+        try
+        {
+            expObjectServices::setInitialLanguage( array( $id, 'eng-US' ) );
+            $this->fail( 'the REST service must refuse the change' );
+        }
+        catch ( expServiceException $e )
+        {
+            $this->assertSame( 403, $e->getCode() );
+            $this->assertStringContainsString( 'main language is not allowed', $e->getMessage(), 'refused by the language check' );
+        }
+        finally
+        {
+            expServiceBase::$trustRequest = $trust;
+        }
+        $this->assertSame( $before, $this->mainState( $id ), 'nothing changed through REST either' );
     }
 
     /** Name, main language and main node path of the object as stored. */
