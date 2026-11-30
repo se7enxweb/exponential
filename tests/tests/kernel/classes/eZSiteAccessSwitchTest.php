@@ -300,14 +300,23 @@ class eZSiteAccessSwitchTest extends PHPUnit\Framework\TestCase
         $tmp = sys_get_temp_dir() . '/' . $first;
 
         self::bootstrap( $first );
-        $this->assertStringStartsWith( $tmp . '/cache/ini/', eZINI::instance()->CacheFile );
+        // compared as the same kind of path: the kernel writes forward slashes, the temp directory of Windows has
+        // backslashes (and may be named in its short form, C:\Users\RUNNER~1)
+        $this->assertSame( self::samePath( $tmp . '/cache/ini' ), self::samePath( dirname( eZINI::instance()->CacheFile ) ) );
         $cached = glob( $tmp . '/cache/ini/*' );
         $this->assertNotEmpty( $cached );
 
         self::change( $second );
         $this->assertSame( $second, eZSiteAccess::current()['name'] );
-        $this->assertStringStartsNotWith( $tmp, eZINI::instance()->CacheFile );
+        $this->assertStringStartsNotWith( self::samePath( $tmp ) . '/', self::samePath( dirname( eZINI::instance()->CacheFile ) ) . '/' );
         $this->assertSame( $cached, glob( $tmp . '/cache/ini/*' ), 'the switch leaves the INI cache of the site before as it was' );
+    }
+
+    /** A path as one form: the real path of what exists (long names, no links), forward slashes, no trailing slash */
+    private static function samePath( $path )
+    {
+        $real = realpath( $path );
+        return rtrim( str_replace( '\\', '/', $real !== false ? $real : $path ), '/' );
     }
 
     public static function throwPoints(): array

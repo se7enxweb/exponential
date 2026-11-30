@@ -29813,7 +29813,7 @@ ddf8e41db89db5b6927f1283f9206327  tests/tests/kernel/classes/eZSiteAccessGetIniA
 1a42f0cbc76aaa4678061d49c3383a97  tests/tests/kernel/classes/eZSiteAccessMatchHostUriTest.php
 a4601cba92edc731d033ebdb0fa4e423  tests/tests/kernel/classes/eZSiteAccessSitePathsTest.php
 9c79130b4713e8ea9be0ec1a83600c3d  tests/tests/kernel/classes/eZSiteAccessSwitchCostTest.php
-afa9b9e189e5fd1e733ef6fcc4914c6f  tests/tests/kernel/classes/eZSiteAccessSwitchTest.php
+3dafd3a5870712e8634cccda3c6efe1a  tests/tests/kernel/classes/eZSiteAccessSwitchTest.php
 5f6f969fee4849b3dc8aa50d360b60a0  tests/tests/kernel/classes/eZSiteDataCreateNewLiveTest.php
 1448ffb79523999ce31e6f51b202e76f  tests/tests/kernel/classes/eZSiteDataCreateTest.php
 bc6cc18f1a9775c287d8d449608fc51b  tests/tests/kernel/classes/eZSiteDataTest.php
