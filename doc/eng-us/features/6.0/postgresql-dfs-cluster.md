@@ -13,7 +13,7 @@ default installation needs no extension for it.
 4. [Stable example configurations](#stable-example-configurations)
 5. [Moving from the ezpostgresqlcluster extension](#moving-from-the-ezpostgresqlcluster-extension)
 6. [Tests and the PostgreSQL versions covered](#tests-and-the-postgresql-versions-covered)
-7. [More engines: Oracle, MongoDB and SQLite](#more-engines-oracle-mongodb-and-sqlite)
+7. [More engines: Oracle, MongoDB, SQL Server and SQLite](#more-engines-oracle-mongodb-sql-server-and-sqlite)
 8. [Related pages](#related-pages)
 
 ## Credit: where this backend comes from
@@ -238,7 +238,7 @@ applied, so a store waits for a held row lock instead of giving up, and under a 
 one after the other. Neon, Supabase and Aurora PostgreSQL are untested. Details:
 [Databases of the PostgreSQL wire protocol](postgresql-wire-databases.md#cluster).
 
-## More engines: Oracle, MongoDB and SQLite
+## More engines: Oracle, MongoDB, SQL Server and SQLite
 
 The kernel now has what a further engine needs: the contract `expDFSFileHandlerDBBackendInterface` and the parity
 checks. A new backend is one class, one schema file, one gateway and one test class:
@@ -257,9 +257,13 @@ The order the owner set: PostgreSQL first (this page), then the others in the ke
 |---|---|---|
 | Oracle | **built**: `expDFSFileHandlerOracleBackend`, Oracle 12.1 and later ([Clustering on Oracle](oracle-dfs-cluster.md)); it replaces the `ezoracle` extension's `eZDFSFileHandlerOracleBackend`, whose table `cluster_dfs_schema_upgrade.sql` upgrades | `MERGE` for the upsert, `SELECT ... FOR UPDATE WAIT n` before every change for bounded locks, `SKIP LOCKED` for purges, ORA-00060 (deadlock) and ORA-30006/ORA-00054 (wait timeout) as the retryable errors |
 | MongoDB | **built**: `expDFSFileHandlerMongoDBBackend`, one node or a replica set ([Clustering on MongoDB](mongodb-dfs-cluster.md)) | `_id` = `name_hash`, so the unique `_id` gives the one-winner generation (duplicate key = being generated); upserts for stores, compare and set on `mtime` for take-overs; no multi-document transaction, so it runs on a single server too; only the PHP extension, no library |
+| SQL Server | **built**: `expDFSFileHandlerSQLServerBackend`, SQL Server 2017 and later and Azure SQL, gateway `dfssqlserver` ([Clustering on SQL Server](sqlserver-dfs-cluster.md)) | `MERGE ... WITH (HOLDLOCK)` for the upsert, `WITH (UPDLOCK, ROWLOCK)` and `LOCK_TIMEOUT` for bounded locks, `READPAST` for purges, 1205 (deadlock) and 1222 (lock wait timeout) as retryable errors; on `sqlsrv`, `pdo_sqlsrv`, PDO_ODBC or `pdo_dblib` |
 | SQLite | **built**: `expDFSFileHandlerSQLiteBackend`, one node and tests only ([Clustering on SQLite](sqlite-dfs-cluster.md)) | one file, so one machine: `BEGIN IMMEDIATE` and a busy timeout in place of row locks; suited to a one-node cluster and to the parity suite on a laptop, never to several web servers |
 
-SQLite, MongoDB and Oracle are built: every database Exponential supports has a cluster backend in the kernel.
+Oracle, MongoDB, SQL Server and SQLite are built: each of the seven supported databases (SQLite, PostgreSQL, MongoDB,
+MariaDB, MySQL, Oracle, SQL Server) has a cluster backend in the kernel. Firebird, DuckDB, libSQL, rqlite, Db2,
+Informix, SAP HANA, SAP ASE and MonetDB have none yet, so `exp:cluster:enable` refuses them
+([Exponential Databases](../../DATABASES.md#dfs-metadata-backends)).
 
 ## Related pages
 

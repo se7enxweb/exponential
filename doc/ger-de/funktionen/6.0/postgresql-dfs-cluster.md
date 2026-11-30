@@ -13,7 +13,7 @@ gehören zum Kernel, und eine Standardinstallation braucht dafür keine Erweiter
 4. [Erprobte Beispielkonfigurationen](#erprobte-beispielkonfigurationen)
 5. [Umstieg von der Erweiterung ezpostgresqlcluster](#umstieg-von-der-erweiterung-ezpostgresqlcluster)
 6. [Tests und die abgedeckten PostgreSQL-Versionen](#tests-und-die-abgedeckten-postgresql-versionen)
-7. [Weitere Datenbanken: Oracle, MongoDB und SQLite](#weitere-datenbanken-oracle-mongodb-und-sqlite)
+7. [Weitere Datenbanken: Oracle, MongoDB, SQL Server und SQLite](#weitere-datenbanken-oracle-mongodb-sql-server-und-sqlite)
 8. [Verwandte Seiten](#verwandte-seiten)
 
 ## Herkunft und Dank
@@ -203,15 +203,20 @@ eine gehaltene Zeilensperre, statt aufzugeben, und bei einem Wettlauf kann eine 
 werden. Neon, Supabase und Aurora PostgreSQL sind ungetestet. Einzelheiten:
 [Datenbanken mit dem PostgreSQL-Protokoll](postgresql-wire-datenbanken.md#cluster).
 
-## Weitere Datenbanken: Oracle, MongoDB und SQLite
+## Weitere Datenbanken: Oracle, MongoDB, SQL Server und SQLite
 
 Ein neues Backend ist eine Klasse (die `expDFSFileHandlerDBBackendInterface` und `eZClusterEventNotifier`
 implementiert, nach dem Vorbild des PostgreSQL-Backends), eine Schemadatei, ein Gateway und eine Testklasse mit dem
 Trait `expDFSBackendParityChecks`. Reihenfolge laut Vorgabe: zuerst PostgreSQL, danach im Kernel Oracle (`MERGE`,
 `SKIP LOCKED`, `WAIT n`; bis dahin die Erweiterung `ezoracle`), MongoDB (eindeutiger Index auf `name_hash`,
-`findOneAndUpdate` mit `upsert`) und SQLite (nur ein Knoten und Tests). SQLite, MongoDB und Oracle sind gebaut
-([Clustering mit SQLite](sqlite-dfs-cluster.md), [Clustering mit MongoDB](mongodb-dfs-cluster.md),
-[Clustering mit Oracle](oracle-dfs-cluster.md)): Jede Datenbank, die Exponential unterstützt, hat ein Cluster-Backend im Kernel.
+`findOneAndUpdate` mit `upsert`), SQL Server (`MERGE ... WITH (HOLDLOCK)`, `WITH (UPDLOCK, ROWLOCK)` und
+`LOCK_TIMEOUT`, `READPAST`; SQL Server 2017 und neuer sowie Azure SQL, Gateway `dfssqlserver`) und SQLite (nur ein Knoten
+und Tests). Oracle, MongoDB, SQL Server und SQLite sind gebaut ([Clustering mit SQLite](sqlite-dfs-cluster.md),
+[Clustering mit MongoDB](mongodb-dfs-cluster.md), [Clustering mit Oracle](oracle-dfs-cluster.md),
+[Clustering mit SQL Server](sqlserver-dfs-cluster.md)): Jede der sieben unterstützten Datenbanken (SQLite, PostgreSQL,
+MongoDB, MariaDB, MySQL, Oracle, SQL Server) hat ein Cluster-Backend im Kernel. Firebird, DuckDB, libSQL, rqlite, Db2,
+Informix, SAP HANA, SAP ASE und MonetDB haben noch keines, `exp:cluster:enable` lehnt sie ab
+([Exponential-Datenbanken](../../DATABASES.md#dfs-metadaten-backends)).
 
 ## Verwandte Seiten
 
