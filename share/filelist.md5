@@ -29997,7 +29997,7 @@ fccd56c3cdab6ec017a1967e85b4f034  tests/tests/kernel/classes/graphql/expGraphQLR
 b5803025c77816d6cf9884d4b9dc3b1c  tests/tests/kernel/classes/help/expHelpAssetRevalidationTest.php
 f0a4cc6f11c6c7e4a00a91fb5ec90d78  tests/tests/kernel/classes/help/expHelpAudienceBoostTest.php
 6ea665641a389ecdce52df0d02085bc1  tests/tests/kernel/classes/help/expHelpCachePruneTest.php
-4d8724a9db8d9a707663558f43e44c9a  tests/tests/kernel/classes/help/expHelpCommandMemoryLimitTest.php
+a57e04004121c40d05176adb3c84f5b0  tests/tests/kernel/classes/help/expHelpCommandMemoryLimitTest.php
 f6896ea6f71458e8f6696c3ddb0cefd6  tests/tests/kernel/classes/help/expHelpCommunityAudiencesTest.php
 636807beb029405f3d4df9efabcf65be  tests/tests/kernel/classes/help/expHelpContentAccessTest.php
 93fb6e9043452d1a927683103dd67e35  tests/tests/kernel/classes/help/expHelpContentDitaTest.php

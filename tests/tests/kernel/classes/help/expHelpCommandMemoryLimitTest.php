@@ -42,24 +42,39 @@ class expHelpCommandMemoryLimitTest extends PHPUnit\Framework\TestCase
             $this->assertNull( expHelpDocumentIndex::memoryBytes( $value ), $value );
     }
 
+    /**
+     * A limit in megabytes above what this process already uses: PHP refuses to set memory_limit below the memory in
+     * use (the full test run uses several hundred MB), so a fixed small limit such as 256M cannot be set there.
+     *
+     * @param int $aboveMB
+     * @return string
+     */
+    private static function limitAboveUsage( $aboveMB )
+    {
+        return ( (int)ceil( memory_get_usage( true ) / 1048576 ) + $aboveMB ) . 'M';
+    }
+
     /** HM-02 */
     public function testALowerLimitIsRaised()
     {
-        ini_set( 'memory_limit', '128M' );
-        $this->assertSame( '1G', expHelpDocumentIndex::raiseCommandMemoryLimit( '1G' ) );
-        $this->assertSame( '1G', ini_get( 'memory_limit' ) );
+        $low = self::limitAboveUsage( 64 );
+        $high = self::limitAboveUsage( 1024 );
+        $this->assertNotFalse( ini_set( 'memory_limit', $low ) );
+        $this->assertSame( $high, expHelpDocumentIndex::raiseCommandMemoryLimit( $high ) );
+        $this->assertSame( $high, ini_get( 'memory_limit' ) );
     }
 
     /** HM-03 */
     public function testAHigherLimitOrNoneIsKept()
     {
-        ini_set( 'memory_limit', '2G' );
-        $this->assertSame( '2G', expHelpDocumentIndex::raiseCommandMemoryLimit( '1G' ) );
-        ini_set( 'memory_limit', '-1' );
+        $kept = self::limitAboveUsage( 2048 );
+        $this->assertNotFalse( ini_set( 'memory_limit', $kept ) );
+        $this->assertSame( $kept, expHelpDocumentIndex::raiseCommandMemoryLimit( self::limitAboveUsage( 1024 ) ) );
+        $this->assertNotFalse( ini_set( 'memory_limit', '-1' ) );
         $this->assertSame( '-1', expHelpDocumentIndex::raiseCommandMemoryLimit( '1G' ) );
-        ini_set( 'memory_limit', '256M' );
-        $this->assertSame( '256M', expHelpDocumentIndex::raiseCommandMemoryLimit( '' ) );
-        $this->assertSame( '256M', expHelpDocumentIndex::raiseCommandMemoryLimit( 'lots' ) );
+        $this->assertNotFalse( ini_set( 'memory_limit', $kept ) );
+        $this->assertSame( $kept, expHelpDocumentIndex::raiseCommandMemoryLimit( '' ) );
+        $this->assertSame( $kept, expHelpDocumentIndex::raiseCommandMemoryLimit( 'lots' ) );
         $this->assertSame( '-1', expHelpDocumentIndex::raiseCommandMemoryLimit( '-1' ), 'no limit asked for: none' );
     }
 
