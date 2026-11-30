@@ -18,6 +18,16 @@ class ezpI18nMissingTranslationLogTest extends PHPUnit\Framework\TestCase
 
     private $saved = array();
 
+    /**
+     * The German translation read here (about 15 MB) would stay in the translator manager for the rest of the
+     * PHPUnit run: it goes with the class
+     */
+    public static function tearDownAfterClass(): void
+    {
+        eZTranslatorManager::resetGlobals();
+        eZTSTranslator::resetGlobals();
+    }
+
     protected function setUp(): void
     {
         chdir( dirname( __DIR__, 4 ) );

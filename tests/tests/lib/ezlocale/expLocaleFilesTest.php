@@ -36,6 +36,16 @@ class expLocaleFilesTest extends PHPUnit\Framework\TestCase
 
     private $timezone;
 
+    /**
+     * eZLocale reads every locale file of share/locale through eZINI::instance(), which keeps each one (about 40 MB
+     * in all) for the rest of the PHPUnit run: they go with the class
+     */
+    public static function tearDownAfterClass(): void
+    {
+        foreach ( glob( dirname( __DIR__, 4 ) . '/share/locale/*.ini' ) as $file )
+            eZINI::resetInstance( basename( $file ), 'share/locale' );
+    }
+
     protected function setUp(): void
     {
         chdir( dirname( __DIR__, 4 ) );
