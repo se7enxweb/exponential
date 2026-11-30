@@ -31795,6 +31795,6 @@ f6c98ab779332003d6a80c94bac42c2f  kernel/classes/passkey/exppasskeyprompts.php
 a52b9bebf4f6b8c24d90ba294c78192a  tests/tests/kernel/classes/passkey/expPasskeyPromptsTest.php
 6d1050d02ec0a4f02423fa5dc87d1cbb  tests/tests/kernel/classes/help/expHelpLinkCheckTest.php
 a99e4ab7904798f69b12f0fdcfbd4241  doc/eng-us/GETTING_STARTED.md
-0e8303ebcf44ebd3e508e130ed62065b  doc/eng-us/INTRODUCING.md
+a813e3820a4af07747b0935b50b9845c  doc/eng-us/INTRODUCING.md
 d0540d96ba6f0c40ce0622cc08bff6d3  doc/eng-us/images/readme/admin-content-tree.webp
 884e90d3cc66db03ffb528ec7031a347  doc/eng-us/images/readme/admin-folder-edit.webp
