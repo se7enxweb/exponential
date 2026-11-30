@@ -25820,7 +25820,7 @@ f45e34d12ad6a7e1568acf45fa911975  kernel/classes/uiswitch/expuiswitchprovider.ph
 1b8a04e3922802ae51bf045abe7f3a36  kernel/classes/upgrade/expupgrade.php
 83a0f152dfdaddb1167fcf37a154e73d  kernel/classes/upgrade/expupgradebackup.php
 db01749d43797cb195a44fad8511aea4  kernel/classes/upgrade/expupgradebasestep.php
-436744bd5028db578825af947b530b65  kernel/classes/upgrade/expupgradecaption.php
+94bb0a92580e87e39256145b525166bd  kernel/classes/upgrade/expupgradecaption.php
 4a5e064a94f4fc93dc157da9b90bc151  kernel/classes/upgrade/expupgradecatalog.php
 887288554f373c0e3309cf3dcf7b4a54  kernel/classes/upgrade/expupgradecomposer.php
 f32e5c9ced19378ae45cab2e980662a4  kernel/classes/upgrade/expupgradecontext.php
@@ -30471,7 +30471,7 @@ b78f30c542438fe4894167ffd0e9e9ca  tests/tests/kernel/classes/updatesql/SixZeroPa
 545bca455dbcd25517864554667cff29  tests/tests/kernel/classes/updatesql/UpdateSqlStorageEngineTest.php
 01d22171590d540b9ab561500fcc0037  tests/tests/kernel/classes/upgrade/expUpgradeActiveExtensionTablesTest.php
 45af94ebd995ddb3435b382aab9ebf6f  tests/tests/kernel/classes/upgrade/expUpgradeApplyResultTest.php
-10d7685b24366f589ec2e46fb6447dc5  tests/tests/kernel/classes/upgrade/expUpgradeCaptionTest.php
+7c60f00ddbc80e4b62b1d89f32941336  tests/tests/kernel/classes/upgrade/expUpgradeCaptionTest.php
 e0dec99dd4944eec1ad6c2b83a0453b4  tests/tests/kernel/classes/upgrade/expUpgradeCommandContractTest.php
 6cb8de81e320beb570bd2ab0c5b8c1ff  tests/tests/kernel/classes/upgrade/expUpgradeKernelTablesTest.php
 ec314851f8b7fb97fad8af6bd4e2b596  tests/tests/kernel/classes/upgrade/expUpgradeRegistryTest.php

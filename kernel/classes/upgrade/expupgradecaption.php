@@ -84,6 +84,24 @@ class expUpgradeCaption
         return true;
     }
 
+    /**
+     * The lines a caption of git_manager adds to the messages: the caption, then each file of var/ it left out because
+     * it could not be read (git_manager 2.0.30 and later go on past such a file, as warnings, rather than failing)
+     *
+     * @param array $made what BackupManager::createFullCaption() returned, successfully
+     * @return string[]
+     */
+    public static function managerMessages( array $made )
+    {
+        $messages = array( 'git_manager caption ' . ( isset( $made['timestamp'] ) ? $made['timestamp'] : '' ) );
+        $warnings = isset( $made['warnings'] ) && is_array( $made['warnings'] ) ? array_values( $made['warnings'] ) : array();
+        if ( $warnings )
+            $messages[] = 'warning: ' . count( $warnings ) . ' file(s) of var/ left out of the caption, not readable:';
+        foreach ( $warnings as $warning )
+            $messages[] = '  warning: ' . $warning;
+        return $messages;
+    }
+
     /** @return BackupManager|null git_manager's backup manager, when git_manager is active */
     public static function manager()
     {
@@ -143,7 +161,7 @@ class expUpgradeCaption
             }
             $result['dir'] = rtrim( $manager->backupPath(), '/' ) . '/' . $made['timestamp'];
             $result['source'] = 'git_manager';
-            $result['messages'][] = 'git_manager caption ' . $made['timestamp'];
+            $result['messages'] = array_merge( $result['messages'], self::managerMessages( $made ) );
         }
         else
         {

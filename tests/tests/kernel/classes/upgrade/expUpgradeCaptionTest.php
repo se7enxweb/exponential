@@ -11,6 +11,7 @@
  *  UK-06 git_manager takes captions only as an active extension (inactive, its settings are not loaded)
  *  UK-07 an older git_manager without backupPath() or createFullCaption() (2.0.1) is treated as absent: the caption
  *        folders are exp:upgrade's own, and listing them no longer crashes on the error path of a failed upgrade
+ *  UK-08 the files of var/ a caption of git_manager left out because they could not be read are listed as warnings
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -133,6 +134,21 @@ class expUpgradeCaptionTest extends PHPUnit\Framework\TestCase
         $this->assertFalse( expUpgradeCaption::managerUsable( 'expUpgradeCaptionTestOldBackupManager' ), 'git_manager 2.0.1: no backupPath()' );
         $this->assertTrue( expUpgradeCaption::managerUsable( 'expUpgradeCaptionTestBackupManager' ) );
         $this->assertFalse( expUpgradeCaption::managerUsable( 'expUpgradeCaptionTestNoSuchManager' ) );
+    }
+
+    /** UK-08 */
+    public function testWarningsOfAGitManagerCaptionAreListed()
+    {
+        $this->assertSame( array( 'git_manager caption 2026-11-29_10-00-00' ),
+                           expUpgradeCaption::managerMessages( array( 'success' => true, 'timestamp' => '2026-11-29_10-00-00' ) ),
+                           'git_manager 2.0.29 and older: no warnings' );
+        $this->assertSame( array( 'git_manager caption 2026-11-29_10-00-00',
+                                  'warning: 2 file(s) of var/ left out of the caption, not readable:',
+                                  '  warning: var/tmp/a.txt: Cannot open: Permission denied',
+                                  '  warning: var/vc/run: Cannot savedir: Permission denied' ),
+                           expUpgradeCaption::managerMessages( array( 'success' => true, 'timestamp' => '2026-11-29_10-00-00',
+                               'warnings' => array( 'var/tmp/a.txt: Cannot open: Permission denied',
+                                                    'var/vc/run: Cannot savedir: Permission denied' ) ) ) );
     }
 
     /**
