@@ -8695,7 +8695,7 @@ ff468b8e02ccdb0729605357e6a63157  doc/eng-us/help/database-administrators/the-da
 62012bfcd6f730d0e61f3f6a5a6cedee  doc/eng-us/help/database-administrators/the-dba-schema-format.md
 f85e926222be76f7c7824babb37ab731  doc/eng-us/help/database-administrators/troubleshooting-database-errors.md
 af3f48bcdd35b6e2d502eaabd70ed791  doc/eng-us/help/database-administrators/upgrades-and-sql-update-files.md
-6b383a8383fe0008a310a6b901728630  doc/eng-us/help/database-support.md
+ed526852b78ebd04b89400e39c4a1702  doc/eng-us/help/database-support.md
 9839872697178f8aa366d091c7a02b2c  doc/eng-us/help/default-administrator-password.md
 2ddd3cd22544975c86c9b217d2ddfe49  doc/eng-us/help/demo-mode-faq.md
 dac637795aab4d352c9738272efd804c  doc/eng-us/help/demo-mode.md
@@ -13765,7 +13765,7 @@ c5116995edb98ed58f67c2614bdb25a3  doc/ger-de/.examples/descriptions/48-notificat
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-04edefea8a5a361abe93bc045307bf20  doc/ger-de/.paths.json
+db3b8d746e4d3fe68cae72cd3263d2cd  doc/ger-de/.paths.json
 e29cbba05edde96733382d2bbaf0af9b  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 25d910b62226fc69ff96814718b5979d  doc/ger-de/DISTRIBUTIONS.md
@@ -25407,7 +25407,7 @@ c9e4946b51eeebf9c9683760a9183ab9  kernel/classes/help/content/rest/exphelprestpr
 f78fea01e5cb2f13479cac877038c138  kernel/classes/help/content/rest/exphelprestviewcontroller.php
 00318a1e33e4edcf860f95fb6b1b56e5  kernel/classes/help/exphelp.php
 26da35eb19181e966514509da682c0f4  kernel/classes/help/exphelpallowlist.php
-f1c17a22264620e58dae906edd1370be  kernel/classes/help/exphelpaudience.php
+e49cb8cbd6b8c7cd3147f6f2b79f9920  kernel/classes/help/exphelpaudience.php
 29d461262ef888b2c71401369f06cd22  kernel/classes/help/exphelpcommitfeed.php
 91fcfe85c64940a2decf064737fc7a5a  kernel/classes/help/exphelpcontextpageinterface.php
 762456d2c9c3e5d963d7bbfb17ce3109  kernel/classes/help/exphelpcontextproviderinterface.php
@@ -27825,7 +27825,7 @@ db2bae948264a3a4af9be5be6760321b  settings/debugbar.ini
 68d143fe1de8620b59c0a74d45d2d1d2  settings/design.ini
 b244336d7be89b1697f8232f4f0fe201  settings/editorpolicies.ini
 ab00f79238eebe7e595134867213df63  settings/error.ini
-bfdaedf54fbbfa7b6b560f0fbaa91650  settings/exphelp.ini
+1053d0db82849fdcd0c53000002d5da6  settings/exphelp.ini
 373e2882d1581371eb4f16c2703212a0  settings/expqueue.ini
 4209ce0fc8d74237bef6f2415d450959  settings/extendedattributefilter.ini
 e87b6557bf97b4e7a43f052afcca7015  settings/ezxml.ini
@@ -31801,3 +31801,5 @@ d0540d96ba6f0c40ce0622cc08bff6d3  doc/eng-us/images/readme/admin-content-tree.we
 d90c032019e042379fe671115663e85a  doc/ger-de/GETTING_STARTED.md
 44a20a77a42107cab9bda8a211a25c44  doc/ger-de/INTRODUCING.md
 3facdd3736032a007363320ff2e75726  tests/toolkit/exptestreleaseclassstatics.php
+5b29cd2e65f750386972cf87f2db3313  doc/eng-us/DATABASES.md
+5c3b95604253a52e2115d39d45b0cf73  doc/ger-de/DATABASES.md
