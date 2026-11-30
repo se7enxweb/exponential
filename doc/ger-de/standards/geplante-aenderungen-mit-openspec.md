@@ -57,7 +57,9 @@ Ist die Änderung gemergt, wandert sie nach `openspec/changes/archive/`, und ihr
 | `add-mail-delivery-reports`, `add-mail-imap-processing`, `add-mail-starttls-stream-context`, `add-mail-xoauth2-configuration`, `add-newsletter-mailbox-settings` | Geplant: die Empfangsseite von Mail (Zustellberichte, IMAP-Verarbeitung, STARTTLS-Stream-Kontext, XOAUTH2, die Postfach-Einstellungen des Newsletters); die gemeinsamen Regeln zum Lesen kamen zuerst als `expMailReceive` |
 | `fix-newsletter-bounce-handling`, `remove-newsletter-legacy-bounce-parser` | In Arbeit: fünf Fehler des Bounce-Postfachs des Newsletters und eine Einordnung für zurückgekommene Mails; das Passwort im Log und die Bounce-Art `delay` sind behoben (cjw_newsletter 4.3.1, Pull Requests #375 und #376) |
 | `adopt-admin4-tailwind-palette` | In Arbeit: die admin4-Farben aus der Tailwind-3.4-Palette und das Orange des Logos sind gemergt (Pull Request #369); zwei Aufgaben sind offen |
+| `add-newsletter-queue-delivery`, `add-newsletter-graphql`, `add-newsletter-ai-assist`, `add-newsletter-layout-editions` | Geplant: cjw_newsletter, verbunden mit expqueue, der GraphQL-API, expai und Exponential Layouts; Bauanleitung `openspec/handoff/newsletter-modernisation-16820.md` |
 | `archive/2026-11-02-add-admin-search` | Fertig: Suchvorschläge beim Tippen und die Suchseite mit ihrer Filterleiste; Specs in `openspec/specs/admin/` |
+| `archive/2026-11-30-add-graphql-package-event-kinds` | Fertig: Pakete registrieren eigene Ereignisarten für GraphQL-Webhooks und -Subscriptions; Specs in `openspec/specs/graphql/` |
 
 Die Artefakte von OpenSpec selbst sind auf Englisch geschrieben.
 

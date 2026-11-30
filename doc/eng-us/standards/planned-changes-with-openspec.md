@@ -53,7 +53,9 @@ When the change is merged it moves to `openspec/changes/archive/` and its specs 
 | `add-mail-delivery-reports`, `add-mail-imap-processing`, `add-mail-starttls-stream-context`, `add-mail-xoauth2-configuration`, `add-newsletter-mailbox-settings` | Planned: the receiving side of mail (delivery reports, IMAP processing, STARTTLS stream context, XOAUTH2, the newsletter's mailbox settings); the shared reader rules landed first as `expMailReceive` |
 | `fix-newsletter-bounce-handling`, `remove-newsletter-legacy-bounce-parser` | In progress: five defects of the newsletter's bounce mailbox and one classification for returned mail; the password in the log and the bounce kind `delay` are fixed (cjw_newsletter 4.3.1, pull requests #375 and #376) |
 | `adopt-admin4-tailwind-palette` | In progress: the admin4 colours from the Tailwind 3.4 palette and the logo orange are merged (pull request #369); two tasks are open |
+| `add-newsletter-queue-delivery`, `add-newsletter-graphql`, `add-newsletter-ai-assist`, `add-newsletter-layout-editions` | Planned: cjw_newsletter connected to expqueue, the GraphQL API, expai and Exponential Layouts; build guide `openspec/handoff/newsletter-modernisation-16820.md` |
 | `archive/2026-11-02-add-admin-search` | Finished: search suggestions while typing and the search page with its filter bar; specs in `openspec/specs/admin/` |
+| `archive/2026-11-30-add-graphql-package-event-kinds` | Finished: packages register event kinds of their own for GraphQL webhooks and subscriptions; specs in `openspec/specs/graphql/` |
 
 This table is the one index of `openspec/changes/`. A change directory gets its row in the pull request that adds it.
 The pull request that finishes a change moves the directory to `archive/<date>-<name>/`, merges its specs into

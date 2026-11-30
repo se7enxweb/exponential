@@ -69,7 +69,7 @@ adds; group 6 adds the CHANGELOG entry.
 - [x] 6.2 Suite `kernel-classes` and `lib` with a cold INI cache against the documented baseline; `kernel-private`
       for the commands and the playground; `openspec validate add-graphql-package-event-kinds --strict`
 - [x] 6.3 `verify.md` with the run lines and results
-- [ ] 6.4 Merge into `main`; then `add-newsletter-graphql` can register its kinds
+- [x] 6.4 Merge into `main`; then `add-newsletter-graphql` can register its kinds
       (its design D9, follow-up)
 
 No CLI script, cronjob or database table is added.

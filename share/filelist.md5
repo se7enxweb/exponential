@@ -13689,7 +13689,7 @@ f9c1b32a75bd2edbc8184732bf534afa  doc/eng-us/standards/patterns/module-view.md
 aa57a726dc0740993dd6d133be08b6f5  doc/eng-us/standards/patterns/value-object.md
 96f72b089201975aefdf81972c112f5a  doc/eng-us/standards/patterns/workflow-event.md
 9c4512b5494338d752c1d6de747a2878  doc/eng-us/standards/php-and-composer.md
-57e57587c312e9ed78e3ee47c70ed5eb  doc/eng-us/standards/planned-changes-with-openspec.md
+1938b0f77c19e40945adef96b2317b3e  doc/eng-us/standards/planned-changes-with-openspec.md
 31a8b4b37b1e81858be9ab41d77db05a  doc/eng-us/standards/privacy.md
 fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
@@ -23470,7 +23470,7 @@ abde9c42a1d4341895fe65062fdf54ff  doc/ger-de/spezifikationen/trunk/webdav/design
 895087530b3b9a0d16ffd2c63a217928  doc/ger-de/standards/datenbanken-und-sql.md
 182aa838e35c4d7562910e0049130398  doc/ger-de/standards/datenschutz.md
 169104cdf8d670bcd81533d69c602ca6  doc/ger-de/standards/dokumentation-und-veroeffentlichung.md
-8c688527a67ba93ba446ef1e83255c8d  doc/ger-de/standards/geplante-aenderungen-mit-openspec.md
+41e6cdca74ae28e0392a0692211767fb  doc/ger-de/standards/geplante-aenderungen-mit-openspec.md
 fa3f046274916cda2ef3f9d4f2556b93  doc/ger-de/standards/internationalisierung.md
 ea1da7df313d79fe60797487451d4584  doc/ger-de/standards/kopfzeile.txt
 cb1b1be62c82c33a8d2e77dc6ef248f4  doc/ger-de/standards/muster/README.md
@@ -27681,10 +27681,6 @@ d54164ebae8833a681973c46174faf30  openspec/changes/add-ai-field-provenance/propo
 93de05d5f58e75b432b660d1fba0c5fc  openspec/changes/add-form-destinations/.openspec.yaml
 2edf48f66a84b7176ce986a7984cfbd2  openspec/changes/add-form-destinations/proposal.md
 3c2c419a2422d895b59d246e5c96d968  openspec/changes/add-form-destinations/specs/forms/destinations/spec.md
-5090899adcdec957070b6a09dbbb8497  openspec/changes/add-graphql-package-event-kinds/design.md
-687dadd3435dcfe9a6900ffa3275bf9f  openspec/changes/add-graphql-package-event-kinds/plan.md
-a3fbef2429564d268ee4855c1f7baa99  openspec/changes/add-graphql-package-event-kinds/tasks.md
-3e3ae998e06b63feecfeba6b385dc57e  openspec/changes/add-graphql-package-event-kinds/verify.md
 13da12f557a45cb980275fc8eda89374  openspec/changes/add-mail-delivery-reports/.openspec.yaml
 42fe544f90d94f8762e516bd34602e9a  openspec/changes/add-mail-delivery-reports/design.md
 9f25224add4b8d0d496158eb91d81d59  openspec/changes/add-mail-delivery-reports/proposal.md
@@ -27701,6 +27697,7 @@ e750eff5813ad82f5e33bda80263bfdf  openspec/changes/add-mail-imap-processing/prop
 42c7077f962585a5bcc64a839002c2ed  openspec/changes/add-mail-xoauth2-configuration/design.md
 53909175105450813818b8eeb17ac401  openspec/changes/add-mail-xoauth2-configuration/proposal.md
 f09b1929c78c6b12ff9d6e112943f7e4  openspec/changes/add-mail-xoauth2-configuration/specs/mail/mailbox-oauth-authentication/spec.md
+600c0f86f38146047b03f6843ab84958  openspec/changes/add-newsletter-graphql/design.md
 13da12f557a45cb980275fc8eda89374  openspec/changes/add-newsletter-mailbox-settings/.openspec.yaml
 72695c2bc881192a71596b477cf94214  openspec/changes/add-newsletter-mailbox-settings/design.md
 e865bc744d86d7bc10cf498dab990691  openspec/changes/add-newsletter-mailbox-settings/proposal.md
@@ -27774,6 +27771,13 @@ bc4d039cecdff4555c7394600a121ce3  openspec/changes/archive/2026-11-02-add-admin-
 36f82ee4e4c7a02f6ec4caed682dd6be  openspec/changes/archive/2026-11-02-add-admin-search/specs/admin/search-suggestions/spec.md
 a65d2714c6ca64bbaa39f8f06232ff60  openspec/changes/archive/2026-11-02-add-admin-search/tasks.md
 1bf85d8bb06e413c96bdc51c105a057b  openspec/changes/archive/2026-11-02-add-admin-search/verify.md
+8d2b17d197a41fe37433138b7319fe3c  openspec/changes/archive/2026-11-30-add-graphql-package-event-kinds/.openspec.yaml
+5090899adcdec957070b6a09dbbb8497  openspec/changes/archive/2026-11-30-add-graphql-package-event-kinds/design.md
+687dadd3435dcfe9a6900ffa3275bf9f  openspec/changes/archive/2026-11-30-add-graphql-package-event-kinds/plan.md
+de97f5875e959b7007296c3edcdab756  openspec/changes/archive/2026-11-30-add-graphql-package-event-kinds/proposal.md
+6622a81bd257ea6e29749ea5504d220a  openspec/changes/archive/2026-11-30-add-graphql-package-event-kinds/specs/graphql/package-event-kinds/spec.md
+b6586d96e176be5872bae287cb2a5395  openspec/changes/archive/2026-11-30-add-graphql-package-event-kinds/tasks.md
+3e3ae998e06b63feecfeba6b385dc57e  openspec/changes/archive/2026-11-30-add-graphql-package-event-kinds/verify.md
 13da12f557a45cb980275fc8eda89374  openspec/changes/fix-newsletter-bounce-handling/.openspec.yaml
 d874c060c1a379a18c87ff11c08e40a8  openspec/changes/fix-newsletter-bounce-handling/design.md
 7a3e64fb632c00030240296ffd922b10  openspec/changes/fix-newsletter-bounce-handling/proposal.md
@@ -27799,6 +27803,7 @@ ec458d89d7c7ebfd6b11090ef9e816ef  openspec/schemas/plan-driven/templates/tasks.m
 d41d8cd98f00b204e9800998ecf8427e  openspec/specs/.gitkeep
 40c7a22b435e0cc56484e4822baa854b  openspec/specs/admin/search-page/spec.md
 cff22610bddd02e8cf7795f65a6e682f  openspec/specs/admin/search-suggestions/spec.md
+60bff9563e6bbb8301cdeb0ba64d8e99  openspec/specs/graphql/package-event-kinds/spec.md
 b30a45607707aac28b209398030287b4  phpcs.xml.dist
 04af26d8a899b700abfee0cce555b5f1  phpstan-baseline.neon
 76e999f56db020c395b560bbca127e8f  phpstan.neon.dist

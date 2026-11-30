@@ -222,6 +222,14 @@ Follow-up (confirmed by the owner): with `add-graphql-package-event-kinds` the p
 `newsletter.subscription.confirmed` / `newsletter.unsubscribed` (or the names that change fixes) and emits those when
 the kernel offers the extension point; until then the `mutation` event as above. The mutation names stay.
 
+The extension point exists since kernel commit 84faa1674c (archived as
+`openspec/changes/archive/2026-11-30-add-graphql-package-event-kinds/`): the package's schema extension also
+implements `expGraphQLEventExtension` and declares both kinds in `eventKinds()` (`object => true`, fields such as
+`listId => 'int'`, never the address), and the hook calls `expGraphQLEventListener::packageEvent( $kind, array(
+'listId' => ... ), <list content object id> )` when `method_exists( 'expGraphQLEventListener', 'packageEvent' )`,
+else the `mutation` event above. Webhooks get the kinds only when `Events[]` names them or `newsletter.*`;
+subscriptions ask for `newsletter_subscription_confirmed` / `newsletter_unsubscribed`.
+
 ### D10 Audit
 Each newsletter mutation is audited with `$ctx->audit( 'event', 'newsletter.graphql.mutation', … )`: the mutation,
 how the request was signed in, the list ids and the answer status; never the address, the names or the hash. Refusals
