@@ -11,6 +11,8 @@
  *  HL-05 - Literals: NULL, booleans, integers, floats without exponent, NaN as NULL, text escaped by the driver
  *  HL-06 - Live on SQLite (pdo_sqlite in var/tmp): limit, upsert insert/update/insert-only, group concat, unix
  *          timestamps round trip
+ *  HL-07 - An ordered locking read in the words of each engine: the ORDER BY before the lock clause, and left out on
+ *          Informix and Adaptive Server, which refuse an ORDER BY in a locking read (the caller sorts there)
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -186,6 +188,62 @@ class expDBSQLHelpersTest extends PHPUnit\Framework\TestCase
     {
         $this->assertSame( $expected, expDBSQLHelpers::forUpdate( $dialect, 'SELECT * FROM t WHERE id = 1;' ) );
     }
+    // ---------------------------------------------------------------- HL-07 ordered locking read
+
+    public static function forUpdatesOrdered()
+    {
+        $select = 'SELECT node_id FROM ezcontentobject_tree WHERE contentobject_id IN (3, 7)';
+        $ordered = $select . ' ORDER BY contentobject_id, path_string';
+        return array(
+            'mysql' => array( 'mysql', "$ordered FOR UPDATE" ),
+            'postgresql' => array( 'postgresql', "$ordered FOR UPDATE" ),
+            'oracle' => array( 'oracle', "$ordered FOR UPDATE" ),
+            'generic' => array( 'generic', "$ordered FOR UPDATE" ),
+            'hana' => array( 'hana', "$ordered FOR UPDATE" ),
+            'firebird' => array( 'firebird', "$ordered FOR UPDATE WITH LOCK" ),
+            'db2' => array( 'db2', "$ordered WITH RS USE AND KEEP UPDATE LOCKS" ),
+            'sqlserver' => array( 'sqlserver', 'SELECT node_id FROM ezcontentobject_tree WITH (UPDLOCK, ROWLOCK) WHERE contentobject_id IN (3, 7)'
+                                                . ' ORDER BY contentobject_id, path_string' ),
+            'sqlite' => array( 'sqlite', $ordered ),
+            'duckdb' => array( 'duckdb', $ordered ),
+            'monetdb' => array( 'monetdb', $ordered ),
+            'informix' => array( 'informix', "$select FOR UPDATE" ),
+            'ase' => array( 'ase', "$select FOR UPDATE" ),
+        );
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('forUpdatesOrdered')]
+    public function testForUpdateOrdered( $dialect, $expected )
+    {
+        $select = 'SELECT node_id FROM ezcontentobject_tree WHERE contentobject_id IN (3, 7);';
+        $this->assertSame( $expected, expDBSQLHelpers::forUpdateOrdered( $dialect, $select, 'contentobject_id, path_string' ) );
+        $this->assertSame( !in_array( $dialect, array( 'informix', 'ase' ), true ), expDBSQLHelpers::forUpdateTakesOrderBy( $dialect ) );
+    }
+
+    public static function orderedDrivers()
+    {
+        return array(
+            'mysqli' => array( 'eZMySQLiDB', true ),
+            'postgresql' => array( 'eZPostgreSQLDB', true ),
+            'sqlserver' => array( 'expSQLServerDB', true ),
+            'db2' => array( 'expDb2DB', true ),
+            'informix' => array( 'expInformixDB', false ),
+            'ase' => array( 'expASEDB', false ),
+        );
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('orderedDrivers')]
+    public function testDriverOrdersALockingReadWhereItCan( $class, $takesOrderBy )
+    {
+        if ( !class_exists( $class ) )
+            $this->markTestSkipped( "$class is not loadable here" );
+        $db = ( new ReflectionClass( $class ) )->newInstanceWithoutConstructor();
+        $this->assertSame( $takesOrderBy, $db->sqlForUpdateTakesOrderBy() );
+        $sql = $db->sqlForUpdateOrdered( 'SELECT a FROM t WHERE b = 1', 'a' );
+        $this->assertSame( $takesOrderBy, strpos( $sql, ' ORDER BY a' ) !== false, $sql );
+        $this->assertSame( $db->sqlForUpdate( 'SELECT a FROM t WHERE b = 1' . ( $takesOrderBy ? ' ORDER BY a' : '' ) ), $sql );
+    }
+
     public static function literals()
     {
         return array( array( null, 'NULL' ), array( true, '1' ), array( false, '0' ), array( 7, '7' ), array( -2.5, '-2.5' ),

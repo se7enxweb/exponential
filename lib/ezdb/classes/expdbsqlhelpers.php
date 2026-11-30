@@ -250,6 +250,36 @@ class expDBSQLHelpers
     }
 
     /**
+     * Whether a locking read (forUpdate()) may carry an ORDER BY. Informix refuses ORDER BY together with FOR UPDATE,
+     * and Adaptive Server makes a SELECT with ORDER BY read-only, so FOR UPDATE is refused there too.
+     *
+     * @param string $dialect
+     * @return bool
+     */
+    public static function forUpdateTakesOrderBy( $dialect )
+    {
+        return !in_array( $dialect, array( 'informix', 'ase' ), true );
+    }
+
+    /**
+     * A SELECT ordered by $orderBy that locks the rows it reads (forUpdate()). Where the locking read cannot carry an
+     * ORDER BY (forUpdateTakesOrderBy() false: Informix, Adaptive Server) the ORDER BY is left out and the caller
+     * sorts the rows itself.
+     *
+     * @param string $dialect
+     * @param string $sql a SELECT without ORDER BY and without FOR UPDATE
+     * @param string $orderBy the ORDER BY list, without the words ORDER BY
+     * @return string
+     */
+    public static function forUpdateOrdered( $dialect, $sql, $orderBy )
+    {
+        $sql = rtrim( (string)$sql, " \t\r\n;" );
+        if ( self::forUpdateTakesOrderBy( $dialect ) )
+            $sql .= ' ORDER BY ' . $orderBy;
+        return self::forUpdate( $dialect, $sql );
+    }
+
+    /**
      * The values of a group joined into one text: GROUP_CONCAT, STRING_AGG, LISTAGG. SQLite before 3.44 cannot order
      * inside GROUP_CONCAT: there $orderBy is left out (order the rows in a subquery when it matters).
      *

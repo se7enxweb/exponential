@@ -1847,6 +1847,35 @@ class eZDBInterface
     }
 
     /**
+     * A SELECT ordered by $orderBy that locks the rows it reads until the end of the transaction. On a database whose
+     * locking read cannot carry an ORDER BY (sqlForUpdateTakesOrderBy() false: Informix, Adaptive Server) the
+     * statement has no ORDER BY, and the caller sorts the rows.
+     *
+     * @param string $sql a SELECT without ORDER BY and without FOR UPDATE
+     * @param string $orderBy the ORDER BY list, without the words ORDER BY
+     * @return string
+     * @since 6.0.15
+     */
+    public function sqlForUpdateOrdered( $sql, $orderBy )
+    {
+        $sql = rtrim( (string)$sql, " \t\r\n;" );
+        if ( $this->sqlForUpdateTakesOrderBy() )
+            $sql .= ' ORDER BY ' . $orderBy;
+        return $this->sqlForUpdate( $sql );
+    }
+
+    /**
+     * Whether sqlForUpdateOrdered() keeps the ORDER BY, so the rows come sorted from the database.
+     *
+     * @return bool
+     * @since 6.0.15
+     */
+    public function sqlForUpdateTakesOrderBy()
+    {
+        return expDBSQLHelpers::forUpdateTakesOrderBy( $this->sqlHelperDialect() );
+    }
+
+    /**
      * An insert-or-update of one row, atomic in the database, as one statement of this database's words.
      *
      * @param string $table

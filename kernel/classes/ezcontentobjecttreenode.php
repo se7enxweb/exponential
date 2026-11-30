@@ -6087,10 +6087,29 @@ class eZContentObjectTreeNode extends eZPersistentObject
         $db = eZDB::instance();
         $in = $db->generateSQLINStatement( $objectIDs, 'contentobject_id', false, true, 'int' );
         $sql = "SELECT node_id, parent_node_id, contentobject_id, main_node_id, path_string " .
-               "FROM ezcontentobject_tree WHERE $in ORDER BY contentobject_id, path_string";
-        $rows = $db->arrayQuery( $db->sqlForUpdate( $sql ) );
+               "FROM ezcontentobject_tree WHERE $in";
+        $rows = $db->arrayQuery( $db->sqlForUpdateOrdered( $sql, 'contentobject_id, path_string' ) );
         if ( $rows === false )
             throw new RuntimeException( 'Could not read the locations of the objects ' . implode( ', ', array_map( 'intval', $objectIDs ) ) );
+        // Informix and Adaptive Server refuse an ORDER BY in a locking read: the rows are sorted here
+        if ( !$db->sqlForUpdateTakesOrderBy() )
+            $rows = self::sortLocationRows( $rows );
+        return $rows;
+    }
+
+    /**
+     * Location rows in the order of lockObjectLocations(): by object id, then by path string.
+     *
+     * @param array $rows rows with contentobject_id and path_string
+     * @return array
+     */
+    public static function sortLocationRows( array $rows )
+    {
+        usort( $rows, function ( $a, $b )
+        {
+            $byObject = (int)$a['contentobject_id'] <=> (int)$b['contentobject_id'];
+            return $byObject !== 0 ? $byObject : strcmp( (string)$a['path_string'], (string)$b['path_string'] );
+        } );
         return $rows;
     }
 
