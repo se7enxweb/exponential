@@ -122,8 +122,8 @@ Systems, or with Ibexa. The Symfony based distributions (Exponential Platform Le
 
 ## License and copyright
 
-Exponential is licensed under the GNU General Public License, version 2 or (at your option) any later version; the
-eZ Publish Professional License is no longer available. The license is in [LICENSE](LICENSE) and at
+Exponential is licensed under the GNU General Public License, version 2 or (at your option) any later version. Note
+that the eZ Publish based Non-Free 'Professional Licenses' are no longer available. The license is in [LICENSE](LICENSE) and at
 [gnu.org](https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt). Using Exponential under the GPL is free of charge.
 
 Exponential Copyright © 1998-2026 Exponential Foundation and 7x. Originally developed by eZ Systems AS as eZ Publish:
