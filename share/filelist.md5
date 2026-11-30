@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-49c6b4e6d45ac5942b3d235b8c03c288  doc/changelogs/6.0/6.0.15.md
+7892c9fa552fafd61d0e46726888d968  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -25211,7 +25211,7 @@ c3ff052eca276df0e552ecf9a302e364  kernel/classes/ezcontentbrowsebookmarkfolder.p
 7bd50a3be9cbaecc62a22505ce119232  kernel/classes/ezcontentbrowserecent.php
 238c19452fe20158acf28056749739d7  kernel/classes/ezcontentcache.php
 8ec5b943fa1502da6fbc72d1878c77ed  kernel/classes/ezcontentcachemanager.php
-4f8a52b43846c9179bd8a5570ee3e188  kernel/classes/ezcontentclass.php
+01e91226a0fa8a0ab1c9d89a9a34a3a7  kernel/classes/ezcontentclass.php
 fb7d7c877d815cb6f5fd7f9c47dd71bd  kernel/classes/ezcontentclassattribute.php
 1104433f7ae6125061fbd743617a75dd  kernel/classes/ezcontentclassclassgroup.php
 3c8136e7ba3042b764de1566cf27dee6  kernel/classes/ezcontentclassedithandler.php
@@ -29733,6 +29733,7 @@ dc002642b45fc0912014492b4aced525  tests/tests/kernel/classes/eZContentCacheEvent
 85611e64658e02252fb6008ac89c24f8  tests/tests/kernel/classes/eZContentCacheManagerThresholdWarningTest.php
 47792ce4dd5ab0c92f29870e72456d36  tests/tests/kernel/classes/eZContentClassAttributeSQLiteIDsTest.php
 f335bfe75bd11a596bbee2a34429e099  tests/tests/kernel/classes/eZContentClassAttributeTest.php
+283799af22d74fa81e9d8ae07c089ca3  tests/tests/kernel/classes/eZContentClassFetchAllClassesTest.php
 53d35ec53ea695c37b4968034d184f3c  tests/tests/kernel/classes/eZContentClassTest.php
 9b131eac760343c01c5d5a8b4673d25b  tests/tests/kernel/classes/eZContentFunctionCollectionTest.php
 0a963bede6fc71013ca7e8bfa60c5d41  tests/tests/kernel/classes/eZContentFunctionsTest.php

@@ -789,12 +789,25 @@ class eZContentClass extends eZPersistentObject
             return $classList;
         }
 
-        // If $asObject is true we fetch all fields in class
-        $fields = $asObject ? "cc.*" : "cc.id, $classNameFilter[nameField]";
+        // If $asObject is true we fetch all fields in class. The name the list is ordered by is selected too:
+        // PostgreSQL (and MySQL with ONLY_FULL_GROUP_BY) refuse SELECT DISTINCT with an ORDER BY expression that is not
+        // in the select list ("for SELECT DISTINCT, ORDER BY expressions must appear in select list"), and the query
+        // failed there, so no class was found at all.
+        $fields = $asObject ? "cc.*, $classNameFilter[nameField] AS hd_sort_name" : "cc.id, $classNameFilter[nameField]";
         $rows = $db->arrayQuery( "SELECT DISTINCT $fields " .
                                  "FROM ezcontentclass cc$filterTableSQL, $classNameFilter[from] " .
                                  "WHERE cc.version = " . eZContentClass::VERSION_STATUS_DEFINED . "$filterSQL AND $classNameFilter[where]" .
-                                 "ORDER BY $classNameFilter[nameField] ASC" );
+                                 "ORDER BY " . ( $asObject ? 'hd_sort_name' : $classNameFilter['nameField'] ) . " ASC" );
+        if ( !is_array( $rows ) )
+        {
+            eZDebug::writeError( 'The content classes could not be fetched: ' . $db->errorMessage(), __METHOD__ );
+            return array();
+        }
+        if ( $asObject )
+        {
+            foreach ( $rows as $key => $row )
+                unset( $rows[$key]['hd_sort_name'] );
+        }
 
         $classList = eZPersistentObject::handleRows( $rows, 'eZContentClass', $asObject );
         return $classList;
