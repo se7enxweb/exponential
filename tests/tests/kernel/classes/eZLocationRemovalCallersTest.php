@@ -17,6 +17,9 @@
  *          reporting the membership as gone
  *  LC-04 - lockObjectLocations() reads with an ordered locking read (sqlForUpdateOrdered()), and sorts the rows itself
  *          by object id, then path, where the database refuses the ORDER BY (Informix, Adaptive Server)
+ *  LC-05 - an LDAP login that moves a user to other groups removes the old group locations through the audited
+ *          removeNodes() (never removeThis(), which keeps no main location and no last location), after it added
+ *          the new ones, and reads the object again before it sets the main location
  */
 class eZLocationRemovalCallersTest extends PHPUnit\Framework\TestCase
 {
@@ -87,4 +90,21 @@ class eZLocationRemovalCallersTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array(), eZContentObjectTreeNode::sortLocationRows( array() ) );
     }
 
+    public function testLdapGroupChangeUsesTheAuditedRemoval()
+    {
+        $body = self::slice( self::read( 'kernel/classes/datatypes/ezuser/ezldapuser.php' ),
+                             '// First find the existing assignments that should not exist', 4000 );
+        $this->assertStringNotContainsString( 'removeThis(', $body );
+        $add = strpos( $body, '$contentObject->addLocation( $parentNodeID, true );' );
+        $remove = strpos( $body, '$removal = eZContentOperationCollection::removeNodes( $obsoleteNodeIDs );' );
+        $refetch = strpos( $body, '$contentObject = eZContentObject::fetch( $contentObjectID );' );
+        $main = strpos( $body, "\$currentMainParentNodeID = \$contentObject->attribute( 'main_parent_node_id' );" );
+        foreach ( array( 'add' => $add, 'remove' => $remove, 'refetch' => $refetch, 'main' => $main ) as $what => $at )
+            $this->assertNotFalse( $at, "$what not found" );
+        $this->assertLessThan( $remove, $add, 'the new groups are added before the old ones go' );
+        $this->assertLessThan( $refetch, $remove );
+        $this->assertLessThan( $main, $refetch, 'the main location is checked on the object as it is after the removal' );
+        $this->assertStringNotContainsString( 'removeThis(', self::read( 'kernel/classes/datatypes/ezuser/ezldapuser.php' ),
+                                              'no location of an LDAP user is removed past the audited removal' );
+    }
 }

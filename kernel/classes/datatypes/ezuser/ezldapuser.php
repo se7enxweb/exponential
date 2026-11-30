@@ -917,16 +917,16 @@ class eZLDAPUser extends eZUser
                 try
                 {
 
-                    // First check existing assignments, remove any that should not exist
+                    // First find the existing assignments that should not exist
                     $assignedNodesList = $contentObject->assignedNodes();
                     $existingParentNodeIDs = array();
+                    $obsoleteNodeIDs = array();
                     foreach ( $assignedNodesList as $node )
                     {
                         $parentNodeID = $node->attribute( 'parent_node_id' );
                         if ( !in_array( $parentNodeID, $parentNodeIDs ) )
                         {
-                            $node->removeThis();
-                            $objectIsChanged = true;
+                            $obsoleteNodeIDs[] = (int)$node->attribute( 'node_id' );
                         }
                         else
                         {
@@ -934,7 +934,8 @@ class eZLDAPUser extends eZUser
                         }
                     }
 
-                    // Then check assignments that should exist, add them if they are missing
+                    // Then check assignments that should exist, add them if they are missing (before any removal, so
+                    // the user is never left without the groups LDAP gives)
                     foreach( $parentNodeIDs as $parentNodeID )
                     {
                         if ( !in_array( $parentNodeID, $existingParentNodeIDs ) )
@@ -946,6 +947,26 @@ class eZLDAPUser extends eZUser
                             $existingParentNodeIDs[] = $parentNodeID;
                             $objectIsChanged = true;
                         }
+                    }
+
+                    // Then remove the obsolete ones through the audited removal of locations, as every other caller:
+                    // it reads the locations under lock, moves the main location when it goes, never removes an
+                    // object's last location and skips a location with nodes below it
+                    if ( $obsoleteNodeIDs )
+                    {
+                        $removal = eZContentOperationCollection::removeNodes( $obsoleteNodeIDs );
+                        $removed = isset( $removal['removed'] ) ? (array)$removal['removed'] : array();
+                        if ( $removed )
+                        {
+                            $objectIsChanged = true;
+                        }
+                        foreach ( array_diff( $obsoleteNodeIDs, $removed ) as $skippedNodeID )
+                        {
+                            eZDebug::writeWarning( "LDAP user $contentObjectID keeps location $skippedNodeID: the removal skipped it", __METHOD__ );
+                        }
+                        // the main location may have moved: read the object again
+                        eZContentObject::clearCache( array( $contentObjectID ) );
+                        $contentObject = eZContentObject::fetch( $contentObjectID );
                     }
 
                     // Then ensure that the main node is correct
