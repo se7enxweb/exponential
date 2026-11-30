@@ -199,7 +199,7 @@ class expHelpAudience
     /** [TypeSettings] PathRules[] by default */
     const TYPE_RULES = array(
         'doc/eng-us/help/*;help', 'doc/eng-us/guides/*;guide', 'doc/eng-us/features/*;feature', 'doc/eng-us/bc/*;bc', 'doc/changelogs/*;changelog',
-        'doc/eng-us/INTRODUCING.md;guide',
+        'doc/eng-us/INTRODUCING.md;guide', 'doc/eng-us/GETTING_STARTED.md;guide',
         'doc/eng-us/install/*;install', 'doc/eng-us/INSTALL.md;install',
         'doc/eng-us/EXTENDING.md;guide',
         'doc/eng-us/CONFIGURING.md;install', 'doc/eng-us/UPDATE.md;install', 'doc/eng-us/INTEGRATING.md;install',
@@ -271,6 +271,7 @@ class expHelpAudience
         'doc/eng-us/INTEGRATING.md;integrator,developer,admin',
         'doc/eng-us/DISTRIBUTIONS.md;admin,developer,hosting,businesses,partner',
         'doc/eng-us/INTRODUCING.md;admin,developer,editor,user,partner,hosting,businesses,community,press,adopter',
+        'doc/eng-us/GETTING_STARTED.md;admin,developer,editor,user,hosting,designer,integrator',
         'doc/eng-us/HISTORY.md;admin,developer,editor,user,partner,hosting,businesses,community,press,adopter',
         'doc/eng-us/SUPPORT.md;admin,developer,editor,user,partner,hosting,businesses,designer,integrator,supporter',
         'doc/eng-us/COMMUNITY.md;admin,developer,editor,user,partner,hosting,businesses,community,press,adopter,supporter,advocate,trainer,student,sponsor,designer',
@@ -352,6 +353,7 @@ class expHelpAudience
         'doc/eng-us/EXTENDING.md;development',
         'doc/eng-us/INTEGRATING.md;integration',
         'doc/eng-us/INTRODUCING.md;getting-started',
+        'doc/eng-us/GETTING_STARTED.md;getting-started',
         'doc/eng-us/HISTORY.md;history',
         'doc/eng-us/SUPPORT.md;support',
         'doc/eng-us/COMMUNITY.md;community',
@@ -374,6 +376,7 @@ class expHelpAudience
     const PAGE_ORDER = array(
         'project/README.md' => 0,
         'INTRODUCING.md' => 2,
+        'GETTING_STARTED.md' => 4,
         'INSTALL.md' => 10,
         'CONFIGURING.md' => 11,
         'UPDATE.md' => 12,
