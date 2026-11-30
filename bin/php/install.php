@@ -329,7 +329,7 @@ if ( !in_array( $options['cluster'], array( 'single', 'one-node' ), true ) || ( 
 if ( $options['cluster'] === 'one-node' && !in_array( $db, array( 'mysql', 'mysqli', 'pgsql', 'postgresql', 'tidb', 'vitess', 'singlestore', 'xpand', 'aurora', 'percona', 'pxc', 'dolt', 'oceanbase' ), true )
      && !( $db === 'odbc' && in_array( $odbcDialect, array( 'postgresql', 'sqlserver', 'mysql' ), true ) ) )
 {
-    fwrite( STDERR, "--cluster=one-node needs --db=mysql (or pgsql once the kernel has its PostgreSQL cluster backend)\n" );
+    fwrite( STDERR, "--cluster=one-node needs --db=pgsql, --db=mysql or a MySQL protocol database, or --db=odbc with --db-dialect=postgresql, sqlserver or mysql\n" );
     exit( 1 );
 }
 if ( $options['timezone'] !== '' && !expInstallTimeZone::isValid( $options['timezone'] ) )
@@ -692,9 +692,10 @@ Cluster
   --cluster=<mode>       single (default) or one-node: after the install the
                          site becomes a one-node DFS cluster (exp:cluster:enable:
                          share, cluster tables, settings, files moved in); needs
-                         --db=mysql (pgsql once the kernel has its PostgreSQL
-                         cluster backend). The gateway rule for the web server
-                         is printed
+                         --db=pgsql, --db=mysql or a MySQL protocol database,
+                         or --db=odbc with --db-dialect=postgresql, sqlserver
+                         or mysql. The gateway rule for the web server is
+                         printed
   --cluster-share=<path> the cluster's share, an absolute path; default: the
                          folder dfs next to the installation
 
