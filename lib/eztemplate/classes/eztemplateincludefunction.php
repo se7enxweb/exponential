@@ -108,9 +108,10 @@ class eZTemplateIncludeFunction
                  $parameterName == 'name' )
                 continue;
             $parameterData =& $parameters[$parameterName];
-            $newNodes[] = eZTemplateNodeTool::createCodePieceNode( "if ( isset( $namespaceName ) and isset( \$vars[$namespaceName]['$parameterName'] ) )\n".
+            // exists as eZTemplate::hasVariable() decides: a variable holding null exists and is restored
+            $newNodes[] = eZTemplateNodeTool::createCodePieceNode( "if ( isset( $namespaceName ) and isset( \$vars[$namespaceName] ) and array_key_exists( '$parameterName', \$vars[$namespaceName] ) )\n".
                                                                    "    \$restoreIncludeArray[] = array( $namespaceName, '$parameterName', \$vars[$namespaceName]['$parameterName'] );\n".
-                                                                   "elseif ( !isset( \$vars[( isset( $namespaceName ) ? $namespaceName : '' )]['$parameterName'] ) ) \n".
+                                                                   "elseif ( !( isset( \$vars[( isset( $namespaceName ) ? $namespaceName : '' )] ) and array_key_exists( '$parameterName', \$vars[( isset( $namespaceName ) ? $namespaceName : '' )] ) ) ) \n".
                                                                    "    \$restoreIncludeArray[] = array( ( isset( $namespaceName ) ? $namespaceName : '' ), '$parameterName', 'unset' );\n" );
 
             $newNodes[] = eZTemplateNodeTool::createVariableNode( false, $parameterData, false, array(),

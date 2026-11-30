@@ -70,6 +70,7 @@ Whatever authenticates a REST request, every read and write checks the user's po
 
 `site.ini [UserSettings] LoginHandler[]` lists the handlers tried in order; the two-factor extension adds its own
 before `standard`. Directory services (LDAP and others) plug in the same way ([API and protocol standards](../../standards/apis-and-protocols.md)).
+The LDAP handler refuses a disabled or locked account like the standard one ([Login handlers respect the account state](../../bc/6.0/login-handler-account-state.md)).
 
 ## Decisions to make
 

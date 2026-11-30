@@ -457,7 +457,7 @@ class expReverseRelationCheckTest extends PHPUnit\Framework\TestCase
         $webdav = self::code( 'kernel/private/classes/webdav/ezwebdavcontentbackend.php' );
         $check = strpos( $webdav, 'ReverseRelationCheck::refusesRemoval' );
         $this->assertNotFalse( $check );
-        $this->assertLessThan( strpos( $webdav, '$node->removeNodeFromTree( $moveToTrash );' ), $check );
+        $this->assertLessThan( strpos( $webdav, 'eZContentObjectTreeNode::removeSubtrees( array( $nodeID ), $moveToTrash );' ), $check );
         $this->assertStringContainsString( "class_exists( 'Exponential\\\\Service\\\\ReverseRelationCheck' )", $webdav );
     }
 }
