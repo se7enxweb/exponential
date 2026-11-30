@@ -9,6 +9,8 @@
  * @package tests
  */
 
+// __get() and __set() keep their values in properties made on first use
+#[\AllowDynamicProperties]
 class ezpObject
 {
     /**

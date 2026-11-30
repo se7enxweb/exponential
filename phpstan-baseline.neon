@@ -211,12 +211,6 @@ parameters:
 			path: kernel/classes/datatypes/ezxmltext/ezxmltexttype.php
 
 		-
-			message: '#^Variable \$nodeID might not be defined\.$#'
-			identifier: variable.undefined
-			count: 1
-			path: kernel/classes/datatypes/ezxmltext/handlers/input/ezsimplifiedxmlinputparser.php
-
-		-
 			message: '#^Variable \$node might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1

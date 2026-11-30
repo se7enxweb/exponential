@@ -120,6 +120,39 @@ class eZXHTMLXMLOutputTest extends eZXMLTextTestCase
         $this->assertSame( $expected, $this->render( $body ) );
     }
 
+    public function testLinkToAMissingAddressIsReported()
+    {
+        $keys = array( 'eZDebugGlobalInstance', 'eZDebugEnabled', 'eZDebugLogOnly', 'eZDebugLogFileEnabled' );
+        $saved = array();
+        foreach ( $keys as $key )
+            $saved[$key] = array_key_exists( $key, $GLOBALS ) ? array( $GLOBALS[$key] ) : null;
+        $debug = new eZDebug();
+        $debug->ShowTypes = eZDebug::SHOW_ALL;
+        $GLOBALS['eZDebugGlobalInstance'] = $debug;
+        $GLOBALS['eZDebugEnabled'] = true;
+        $GLOBALS['eZDebugLogOnly'] = false;
+        eZDebug::setLogFileEnabled( false );
+        try
+        {
+            $this->assertSame( '[paragraph][link target=_self]gone[/link][/paragraph]',
+                               $this->render( '<paragraph><link url_id="4711">gone</link></paragraph>' ) );
+            $messages = array();
+            foreach ( $debug->DebugStrings as $entry )
+                $messages[] = $entry['Label'] . ': ' . $entry['String'];
+            $this->assertContains( "XML output handler: link: URL #4711 doesn't exist", $messages );
+        }
+        finally
+        {
+            foreach ( $saved as $key => $value )
+            {
+                if ( $value === null )
+                    unset( $GLOBALS[$key] );
+                else
+                    $GLOBALS[$key] = $value[0];
+            }
+        }
+    }
+
     public function testExternalLinkUsesTheUrlTable()
     {
         $this->assertSame( '[paragraph][link href=https://k1d.example.invalid/?a=1&amp;b=2#sec target=_self]go[/link][/paragraph]',
