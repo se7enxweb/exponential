@@ -3051,7 +3051,7 @@ e0f8f1ea3463c55b6c0ccbf5fcf80585  design/standard/templates/navigator/google.tpl
 a484d7ff68f29dd25f67b726aef8cd5d  design/standard/templates/navigator/monthview.tpl
 250fa234b4cd2d736b8b4a3df298a656  design/standard/templates/navigator/simple.tpl
 f11b0c55232f5e96558a4d851358b09c  design/standard/templates/node/removenode.tpl
-cc4a570f43b040bfbe3f3540e06da0f3  design/standard/templates/node/removeobject.tpl
+e74df4e1f6eb0abd6c6376f5e45947ee  design/standard/templates/node/removeobject.tpl
 a4c01a562cfe7e1c50f34169d9d50a97  design/standard/templates/node/view/embed-inline.tpl
 a4c01a562cfe7e1c50f34169d9d50a97  design/standard/templates/node/view/embed.tpl
 10ac5aa0b9a7b5de7c334ebe0925b679  design/standard/templates/node/view/execute_pdf.tpl
@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-31707cfc03645841c6410f22f5999e27  doc/changelogs/6.0/6.0.15.md
+b966171d8a769a000061131948cd712e  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -3767,6 +3767,7 @@ f8dec2dfb81fbb16a107d0bde08c230b  doc/eng-us/bc/6.0/cli_cronjob_view_abstraction
 f504dbb0bd1d30709cde9b7def0b1c52  doc/eng-us/bc/6.0/content-export-menu.md
 cc90672fddc8e975d7107993d9b1cb59  doc/eng-us/bc/6.0/content-jobs.md
 ec94f35b9c29418f1c35fe46d54a157f  doc/eng-us/bc/6.0/content-object-fallback-locale.md
+1d05a9ab833bfa41d6090b818e119a2a  doc/eng-us/bc/6.0/content-removal-checks.md
 cd1045675ccede895995c5f9a4e7e4e5  doc/eng-us/bc/6.0/content-writer-and-rest-writes.md
 59ae062cb17c3b2828764e9778396f4e  doc/eng-us/bc/6.0/debug-bar.md
 dd5a75132053a4ed2a80e386eebe7f04  doc/eng-us/bc/6.0/demo-mode.md
@@ -5480,11 +5481,11 @@ b111d4e9480ea7b2db770087365e128f  doc/eng-us/examples/ini-settings/mime/xwd.md
 2bf31cf1893991d23b11522e47ad1afd  doc/eng-us/examples/ini-settings/module/ModuleOverrides.md
 a09d31ab6094415f8d22f41f84f53d80  doc/eng-us/examples/ini-settings/module/ModuleSettings.md
 6ae45c72aad78bb427988c1e4e6ad717  doc/eng-us/examples/ini-settings/module/README.md
-7f2fd08fdc5e1e4e22e3b81455d96fe5  doc/eng-us/examples/ini-settings/notification/MailSettings.md
+ed358eae037fa65c5644fab12817f95b  doc/eng-us/examples/ini-settings/notification/MailSettings.md
 95a8371f4808740ffaf1634b2499f054  doc/eng-us/examples/ini-settings/notification/NotificationEventHandlerSettings.md
 0caefd7c63dba33c89976cd3f83cd7f5  doc/eng-us/examples/ini-settings/notification/NotificationEventTypeSettings.md
 9fe059fef6772aa83048a94e98cc76d1  doc/eng-us/examples/ini-settings/notification/NotificationSettings.md
-c5a04a364f213ee9da948d10c9ff87e4  doc/eng-us/examples/ini-settings/notification/README.md
+5087558f4f9de14cbd54134b0854217f  doc/eng-us/examples/ini-settings/notification/README.md
 e1414b87fdd99822e3be0880d4d19288  doc/eng-us/examples/ini-settings/notification/RuleSettings.md
 b866a0524108b1fa9ddef297986dabf8  doc/eng-us/examples/ini-settings/notification/TransportSettings.md
 c99f1e9f1e290656f33e1d5b449211ba  doc/eng-us/examples/ini-settings/override/README.md
@@ -13755,10 +13756,11 @@ b77698c6eee8d107b3fef578dca0ea27  doc/ger-de/.examples/descriptions/39-url-map-i
 2a1d441460c038d9dfd2262c6154f4bf  doc/ger-de/.examples/descriptions/45-oauth-password-grant-2026-11-16.json
 9b29f31eaa4e22de4a4305c02da60dd2  doc/ger-de/.examples/descriptions/46-image-alias-page-placeholders-2026-11-17.json
 fcb382714951d155b17e8e62b2e3fb59  doc/ger-de/.examples/descriptions/47-view-count-across-nodes-2026-11-28.json
+c5116995edb98ed58f67c2614bdb25a3  doc/ger-de/.examples/descriptions/48-notification-recipient-header-2026-11-29.json
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-dbd01fe723789b3f750ede376a1c2ba6  doc/ger-de/.paths.json
+4b014701bfbe8da11181d23c301cac2c  doc/ger-de/.paths.json
 58fbb842a08662c14cc5994f33594857  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 25d910b62226fc69ff96814718b5979d  doc/ger-de/DISTRIBUTIONS.md
@@ -14003,6 +14005,7 @@ cf889b0a0d4dd069a1e712446b41dc27  doc/ger-de/bc/6.0/hilfeinhalte-dita-ebooks-rev
 2f85d280cc30fec78fa498042ebfa2d7  doc/ger-de/bc/6.0/http-caching.md
 43d676b154295b51022f71acc225fb5f  doc/ger-de/bc/6.0/http2-und-cache-vorwaermen.md
 f7d6972443f8f49c0afab80d82f663bf  doc/ger-de/bc/6.0/httpcache.md
+4403130fa41612b509a226976f28e138  doc/ger-de/bc/6.0/inhalte-entfernen-pruefungen.md
 f7afe9eda5b02d1cb4e810857a818dd0  doc/ger-de/bc/6.0/inhaltsjobs.md
 8f0969a969c6db8b47b441c1ae4bd03b  doc/ger-de/bc/6.0/kernel-dienste.md
 197db39abf7f4ea2eeb9a260a803daee  doc/ger-de/bc/6.0/kickstartercli.md
@@ -15667,11 +15670,11 @@ c8ff6810087eac511a2b7f2185dc2769  doc/ger-de/beispiele/ini-einstellungen/mime/zi
 1de12506cb191df9e35bbc1c1d6acd09  doc/ger-de/beispiele/ini-einstellungen/module/ModuleOverrides.md
 b93ba1e93d5016efc4650ca15ef173b8  doc/ger-de/beispiele/ini-einstellungen/module/ModuleSettings.md
 d54580939258ab18c12a30033f52293c  doc/ger-de/beispiele/ini-einstellungen/module/README.md
-9636c76fc53440cb029b469e353b56c5  doc/ger-de/beispiele/ini-einstellungen/notification/MailSettings.md
+513c3c2e9a4469fb3b2e7d3d9402c5bc  doc/ger-de/beispiele/ini-einstellungen/notification/MailSettings.md
 0169016d0860de0830f2e29e2c4cf219  doc/ger-de/beispiele/ini-einstellungen/notification/NotificationEventHandlerSettings.md
 72a3201fb55eacd8fa6781907101ee6b  doc/ger-de/beispiele/ini-einstellungen/notification/NotificationEventTypeSettings.md
 abb767e9680a5b6b8310de9c3cae8573  doc/ger-de/beispiele/ini-einstellungen/notification/NotificationSettings.md
-9a422cf934d63a4060a6df4f5678dcda  doc/ger-de/beispiele/ini-einstellungen/notification/README.md
+b7c28ce5691b081a4ae309bce5a25f8f  doc/ger-de/beispiele/ini-einstellungen/notification/README.md
 9a338df64ade6e106fbf3714be41b546  doc/ger-de/beispiele/ini-einstellungen/notification/RuleSettings.md
 d471f4c84e37594c393fc62fe555e1bb  doc/ger-de/beispiele/ini-einstellungen/notification/TransportSettings.md
 9e3ca08a2f2a2ad4af920e190ff8ff78  doc/ger-de/beispiele/ini-einstellungen/override/README.md
@@ -25224,7 +25227,7 @@ b780f67a47fb7d0f8a93029751587d84  kernel/classes/ezcontentobject.php
 8f7544be47cae4af37cb84d75fff631a  kernel/classes/ezcontentobjectoperations.php
 3e181e965109cb4dfeff2a196257e5aa  kernel/classes/ezcontentobjecttranslation.php
 f3ee828e2fd2f0391d6b16950b829d92  kernel/classes/ezcontentobjecttrashnode.php
-384880e98ee440d40f6609cf35a945da  kernel/classes/ezcontentobjecttreenode.php
+b1c01d353d8b655cfc3e58029103aa60  kernel/classes/ezcontentobjecttreenode.php
 dcbfa9e3059ea1774da9a91161f1fa8d  kernel/classes/ezcontentobjecttreenodeoperations.php
 3526c4942bbeabbe2d8656b5b615bb4d  kernel/classes/ezcontentobjectversion.php
 699bc466250a31a0c493ce99a5645fb2  kernel/classes/ezcontentupload.php
@@ -25277,8 +25280,8 @@ b6fe84dd4da9c5307bec78f47844b484  kernel/classes/ezproductcollectionitem.php
 377137623c81c7c63a5adc6dfcfd3dd2  kernel/classes/ezproductcollectionitemoption.php
 feed9e17f0e8655d9fa1ae9ad54e4037  kernel/classes/ezredirectmanager.php
 0574fcdd5996f689362408b026c95f77  kernel/classes/ezrole.php
-16b00aedb26f909c74eccc7dfe1b47c1  kernel/classes/ezrssexport.php
-7e58987327adf54d6ac7bb266d3497d4  kernel/classes/ezrssexportitem.php
+26ee7b3fa2cf9be3b55135e34a036730  kernel/classes/ezrssexport.php
+df8b1ada63fc852bcf49696f23e5b56a  kernel/classes/ezrssexportitem.php
 b21d239c308cd93aee8de3c1e45a6f1d  kernel/classes/ezrssexportopmlitem.php
 42deb8284e60f06dd844ea97bf460318  kernel/classes/ezrssimport.php
 f75f9c5eb97481c607be9212bdeec09c  kernel/classes/ezruncronjobs.php
@@ -25638,7 +25641,7 @@ aff9b72fb6b474edede0a27b9303971a  kernel/classes/notification/event/ezcollaborat
 ddf552f2a7883b7e428d69337f0a0bcd  kernel/classes/notification/event/ezcurrenttime/ezcurrenttimetype.php
 39b61e5734ddbf6a9bea0d12f898a480  kernel/classes/notification/event/ezpublish/ezpublishtype.php
 e67281a1b6de2120621e486929b84936  kernel/classes/notification/expnotificationmailcategoryhandler.php
-86b443336aa1018d6cb90ffde2065ce5  kernel/classes/notification/ezmailnotificationtransport.php
+60cedd26c06b22985e4c84c80ae430f3  kernel/classes/notification/ezmailnotificationtransport.php
 cc5d487930b1b5a3a139b04b21f7b37b  kernel/classes/notification/eznotificationcollection.php
 95da317386abd4050c04cf63adccf694  kernel/classes/notification/eznotificationcollectionitem.php
 214e7be12ef8d7a819780ccf15ccd57f  kernel/classes/notification/eznotificationevent.php
@@ -26598,7 +26601,7 @@ dc9ca421a2463db5e5bf317e79300f7e  kernel/private/classes/views/class/view.php
 fdabc155e6c327100ea9fb0242d2db59  kernel/private/classes/views/collaboration/group.php
 8fbbdbeba232f77ec1c384f8a5856548  kernel/private/classes/views/collaboration/item.php
 78e92cbac10c1086896e800271a57668  kernel/private/classes/views/collaboration/view.php
-b301ffb7f9e81ea6477b27eee11d611d  kernel/private/classes/views/content/action.php
+50efd23a806c39b7ae85310fe8741d6e  kernel/private/classes/views/content/action.php
 49c399892b87b0c2fedc3c5a5b85d072  kernel/private/classes/views/content/advancedsearch.php
 f7a06cfa60f80ad82ca6de0a791de8fc  kernel/private/classes/views/content/bookmark.php
 4069e61ed5f52ae71ab5cca130883ce0  kernel/private/classes/views/content/browse.php
@@ -26626,7 +26629,7 @@ ce07a0e0206b70538d7b0052774068b0  kernel/private/classes/views/content/queued.ph
 693e7a01b37d9f453068f60e75aca9bd  kernel/private/classes/views/content/removeassignment.php
 aad6cd80acf84c122c2a056aafe8fdf5  kernel/private/classes/views/content/removeeditversion.php
 b29d344182add5e850c60a2971227a1b  kernel/private/classes/views/content/removenode.php
-6bd431900568c160cf12f8ed027db5db  kernel/private/classes/views/content/removeobject.php
+19b91d9d1726fa28768e10f60e0a7620  kernel/private/classes/views/content/removeobject.php
 ef36f7f2b0f22c241012e34d9268af65  kernel/private/classes/views/content/restore.php
 f1b503a2d3ac53de25a22cc7855d0ba5  kernel/private/classes/views/content/reverserelatedlist.php
 f4848bf934b5aedbffa6710f019ca20f  kernel/private/classes/views/content/search.php
@@ -26744,7 +26747,7 @@ c6b6a4eb3ecc7c6b952f02a3bde1959e  kernel/private/classes/views/role/policyedit.p
 262a998a98c6111bb330d7aacb07e172  kernel/private/classes/views/role/view.php
 b527e7e4257c9e92f6475b62ab904663  kernel/private/classes/views/rss/edit_export.php
 8e506755f8473ada559a5b167e8e0833  kernel/private/classes/views/rss/edit_import.php
-af4ce301f5b0ca60effc687c57a52b13  kernel/private/classes/views/rss/feed.php
+3fe82d2223f0e455d6543a9bea0f9f75  kernel/private/classes/views/rss/feed.php
 4197ae3573c4056b0ece5e28b27a8cd0  kernel/private/classes/views/rss/list.php
 d6eecebf1c39c58bd8cff7d8b28e2265  kernel/private/classes/views/search/stats.php
 14e145e8a862abbb82da66d6d5501bab  kernel/private/classes/views/secrets/list.php
@@ -27782,7 +27785,7 @@ d41d8cd98f00b204e9800998ecf8427e  openspec/specs/.gitkeep
 40c7a22b435e0cc56484e4822baa854b  openspec/specs/admin/search-page/spec.md
 cff22610bddd02e8cf7795f65a6e682f  openspec/specs/admin/search-suggestions/spec.md
 b30a45607707aac28b209398030287b4  phpcs.xml.dist
-6c02e4e777784dc458582238e073cb10  phpstan-baseline.neon
+d6d8fa577d1dfc1f60154d5ef0890848  phpstan-baseline.neon
 76e999f56db020c395b560bbca127e8f  phpstan.neon.dist
 6dc722ee19b164b5633d8fd6fbda7991  phpunit.xml
 c981f3e6ff32017cd87f4b02adc3dfa9  robots.txt
@@ -27836,7 +27839,7 @@ c1f0320332dab25bd13faf6ea46c6a74  settings/membermanagement.ini
 d10f5d6ed391b8a5e1285bc639953fdc  settings/migration.ini
 1ea7a5a7f850ed6ab09c189e4c9eaa40  settings/mime.ini
 409f9d6ffd0d2b030179c0d01f0a0e00  settings/module.ini
-3ae9f2ad8f986a9acce088d9bff7b10a  settings/notification.ini
+f20e78a0043d3ffb23e4b39dec11118c  settings/notification.ini
 ebc1c25ced143cfaaa5d343350676ecc  settings/override.ini
 cd6e72f7a165cd2867446bc7bc7aad5a  settings/package.ini
 33feee634197eb5cde08585beacd9d73  settings/paymentgateways.ini
@@ -29298,7 +29301,7 @@ b42d0c332a143a283e815b5b7ae49606  tests/tests/design/AdminPreviewAttributeTempla
 f68b3d1e02d87a1fd822a2b2642e728d  tests/tests/design/AdminRelationListLabelsTest.php
 67dda003f0c7a138a30dc5062a404ade  tests/tests/design/AdminResponsiveTest.php
 07cfbfe196e14132bd14ba171fd25799  tests/tests/design/AdminRetiredClassesTest.php
-487f00bfcf2634829719fac0d0e167b0  tests/tests/design/AdminReverseRelationCheckTest.php
+d00418123c5df1ae6da4a3bbfbd89375  tests/tests/design/AdminReverseRelationCheckTest.php
 fbbabb287c3116de72187b4c294bcc82  tests/tests/design/AdminReviewTemplateWarningsTest.php
 153c1ed29ae4011336d916b33c654260  tests/tests/design/AdminRightToLeftTest.php
 a679fe6df8c67f1432b84ae2ccd33598  tests/tests/design/AdminRoleListZebraTest.php
@@ -29345,6 +29348,7 @@ dc295de755b8bb0a48daf63a700c1bdb  tests/tests/design/PageLayoutHooksTest.php
 592daf629179528f5fdafd6c8c593a79  tests/tests/design/StandardClassAttributeNameEscapingTest.php
 e08bac88b99a1d27e7cb3b6d2638f998  tests/tests/design/StandardContentEditAccessibleNamesTest.php
 12e5280db46e6b2a25dfb6c0d19637aa  tests/tests/design/StandardDatatypeEditNoStyleAttributeTest.php
+999907f9b412ce1af6fc7048c72b1119  tests/tests/design/StandardRemoveObjectRefusalTest.php
 b433d8fe6d259300e9428224cffb32f6  tests/tests/design/TranslationFilesValidTest.php
 38cd17c7b15088826e56d43af9e19c9e  tests/tests/design/fixtures/tailwind-palette-3.4.17.json
 7d4e6798eb1abcb28eba2eb58ae3bfb7  tests/tests/design/js/asynchronous_publishing.js
@@ -29394,7 +29398,7 @@ ae21d630b4f64555135aaaed6d1779c5  tests/tests/extension/cjw_newsletter/cjwNewsle
 b0c9009b1ce353ea8872d5cf447f36b4  tests/tests/extension/cjw_newsletter/cjwNewsletterFilterTest.php
 37b38427eeefe39b873db3e28945ffb0  tests/tests/extension/cjw_newsletter/cjwNewsletterFlowTest.php
 efa723bc06bf149d674075fa2df8cb19  tests/tests/extension/cjw_newsletter/cjwNewsletterGroundworkTest.php
-db5f1aff4b327797c5c371633096a30c  tests/tests/extension/cjw_newsletter/cjwNewsletterImportExportTest.php
+25bfafb08427387322b42bf091536048  tests/tests/extension/cjw_newsletter/cjwNewsletterImportExportTest.php
 ef93349942fa412c310453923ca38de7  tests/tests/extension/cjw_newsletter/cjwNewsletterIntegrationTest.php
 8dc4e6d7688ee9ae83e5e542551a8f00  tests/tests/extension/cjw_newsletter/cjwNewsletterMailTest.php
 a484ed3c1deae45f0ac2d90f07b7a625  tests/tests/extension/cjw_newsletter/cjwNewsletterMailboxTest.php
@@ -29442,7 +29446,7 @@ a69bf5218b899883365085cc137e5d00  tests/tests/extension/expservices/commerce/exp
 5b92250380be84283ac3407a68589f8d  tests/tests/extension/expservices/commerce/expVatCurrencyServicesTest.php
 0ba18b851536072266f2629af68570f6  tests/tests/extension/expservices/community/expCommentPollServicesTest.php
 4f4327511a449573164642de71f56ddc  tests/tests/extension/expservices/community/expFeedRunImportTest.php
-9ce56acb6d56784d04544b6f7da7f4ca  tests/tests/extension/expservices/community/expFeedServicesTest.php
+e823b6dfd00bdd0002451f6dc9d1dc5a  tests/tests/extension/expservices/community/expFeedServicesTest.php
 f899bdafb4fa13d4e4ac78ae9af61211  tests/tests/extension/expservices/community/expForumServicesTest.php
 1a9c22537f1eaeee787de65f751ea440  tests/tests/extension/expservices/community/expInfoCollectionServicesTest.php
 e471bad5f9c4206e34c50920cbf7bb54  tests/tests/extension/expservices/content/expClassServicesTest.php
@@ -29457,13 +29461,13 @@ eda365ac165f53e660be5a5b22b050ab  tests/tests/extension/expservices/content/expV
 f937c8a01d9ac6e6896f6225a93a2bf2  tests/tests/extension/expservices/core/expIniCacheServicesTest.php
 a12bfe19be4d9372406d7eb9bbaf3e43  tests/tests/extension/expservices/core/expServiceBaseTest.php
 34baecca536824a4a98e1cdc3c6544ab  tests/tests/extension/expservices/core/expServicesCatalogTest.php
-3474e83c4ce302a1256ba885514f090c  tests/tests/extension/expservices/core/expServicesCoreTestCase.php
+d30b0fb5f4d3ca8977bde22399233db1  tests/tests/extension/expservices/core/expServicesCoreTestCase.php
 48e3ac649853b44bf7337e93e993f722  tests/tests/extension/expservices/core/expSessionSystemServicesTest.php
 54a9642d1374adac3a2dfe45237a6233  tests/tests/extension/expservices/core/expSystemDomainsServicesTest.php
 6eda8ce818837ca296fcb7f361b3e40e  tests/tests/extension/expservices/media/expFileServicesTest.php
 90a0dec03a91f7316b4aa99bcab03f3c  tests/tests/extension/expservices/media/expImageServicesTest.php
 b0bc5f76879d8578656b40f8f88551e0  tests/tests/extension/expservices/media/expMediaServicesTest.php
-9225c39d27e6d440c22446785960eadb  tests/tests/extension/expservices/media/expMediaTestCase.php
+2e895e1f5562aecf376072be6f72d4eb  tests/tests/extension/expservices/media/expMediaTestCase.php
 ad058a7c5ce43453346930ae0489ea47  tests/tests/extension/expservices/media/expTagsServicesTest.php
 7229d0efba60a401582600e04f6cfe04  tests/tests/extension/expservices/misc/expAuditServicesTest.php
 61768c8b96b284c10656447456ba1fed  tests/tests/extension/expservices/misc/expDesignServicesTest.php
@@ -29662,8 +29666,8 @@ cc6569a4e80de22f7b4a7585b41d1e02  tests/tests/kernel/classes/contentmodel/eZCont
 0d49a9559dd124fdb95d070b15314cc4  tests/tests/kernel/classes/contentmodel/eZContentFunctionCollectionLiveTest.php
 2130224cddb41280b6ed429928de33e0  tests/tests/kernel/classes/contentmodel/eZContentLanguageLiveTest.php
 eb135ac1e358e50726559833fdbabc0d  tests/tests/kernel/classes/contentmodel/eZContentObjectLiveTest.php
-f350b956ccf6a643bebd170a1d39d1ef  tests/tests/kernel/classes/contentmodel/eZContentObjectTreeNodeFetchTest.php
-dbceea616e91a82cd5490680a11d3c5c  tests/tests/kernel/classes/contentmodel/eZContentOperationsLiveTest.php
+2baae9bf33c2529c66fe5fc50a9b35be  tests/tests/kernel/classes/contentmodel/eZContentObjectTreeNodeFetchTest.php
+abb4d83a7939caaff0f6ac6ff3c6b6db  tests/tests/kernel/classes/contentmodel/eZContentOperationsLiveTest.php
 577dccb1fd1205e9df41f146cdac2c53  tests/tests/kernel/classes/contentmodel/eZInformationCollectionLiveTest.php
 e3157730c12d4d6412ebd2e6ce121381  tests/tests/kernel/classes/contentmodel/eZRSSExportHeadsTest.php
 52b49006c15b2f56c4e6c0a50b52ae43  tests/tests/kernel/classes/contentmodel/eZRSSExportLiveTest.php
@@ -29777,7 +29781,7 @@ c1eb42b947c56880b3663d03b5169818  tests/tests/kernel/classes/eZPersistentObjectM
 1c933723f038f2ab8ebe3e74278423b3  tests/tests/kernel/classes/eZProductCollectionTest.php
 8956d9d8bbfe3496c2af409dd84f0675  tests/tests/kernel/classes/eZRSSExportFeedEscapingTest.php
 0529252288bc3ee8a3e31ae5489a773f  tests/tests/kernel/classes/eZRSSExportOPMLItemTest.php
-9ed543bfa82979058a60c90616f9a5cd  tests/tests/kernel/classes/eZRSSExportTest.php
+1c41bc26d912adea7beb423dd4953286  tests/tests/kernel/classes/eZRSSExportTest.php
 7dfb406ffa0c7748674f087d799cd567  tests/tests/kernel/classes/eZRedirectManagerSafeURITest.php
 4fe4878998b28eb3c90cc112c3a32a1a  tests/tests/kernel/classes/eZRoleAccessArrayPrefetchLiveTest.php
 c67d42aeaa9813f88f025b4dfa424b7a  tests/tests/kernel/classes/eZRoleAssignmentPageLiveTest.php
@@ -29797,6 +29801,7 @@ bc6cc18f1a9775c287d8d449608fc51b  tests/tests/kernel/classes/eZSiteDataTest.php
 181fe4b986fcbcb2bb80f082b380eb0a  tests/tests/kernel/classes/eZSiteInstallerTest.php
 a4e59ee47ba483123440b02e2a1af1e2  tests/tests/kernel/classes/eZSiteLogReadersTest.php
 d31935313e57da7e931f4ecea1a9c743  tests/tests/kernel/classes/eZSubtreeNotificationRuleTest.php
+e6822d3932819febb4edd41595059a71  tests/tests/kernel/classes/eZSubtreeRemovalPermissionTest.php
 de42a805049c25ec2298c7a6e40eacb8  tests/tests/kernel/classes/eZURLAliasMLTest.php
 07e4d742b9a39fc8ca9703c00b24e325  tests/tests/kernel/classes/eZURLExactPickTest.php
 f7f737175be3fed24a98d9ee43b0fcc9  tests/tests/kernel/classes/eZURLTest.php
@@ -29862,7 +29867,7 @@ db6adf853cd2bd4b62fa94a3f5524555  tests/tests/kernel/classes/expOwnRequestsSigne
 fb35d166ad45206844113fc86dde5d4f  tests/tests/kernel/classes/expPhpSupportTest.php
 83ce03c15c5b5c2d412855599388aeb4  tests/tests/kernel/classes/expPolicyOmitListTest.php
 86c3c8731911addef6ec215208a2877d  tests/tests/kernel/classes/expRemoveSubtreeMultiLocationTest.php
-0b3396792fabee80f74c53760f79d5ed  tests/tests/kernel/classes/expReverseRelationCheckTest.php
+ebd3eee7c2302b9fa6e19371a30aaad0  tests/tests/kernel/classes/expReverseRelationCheckTest.php
 758d281f066a213b78eacb9c8b1cd245  tests/tests/kernel/classes/expReviewHoldAutoTest.php
 2cdad2b77895d6285283bda5e09b7a4f  tests/tests/kernel/classes/expReviewHoldTest.php
 7e485406ca38633d40837524f7f354a3  tests/tests/kernel/classes/expRoleGrantCheckTest.php
@@ -29939,7 +29944,7 @@ ecd68a82f775be0ddd4fd2f234e5596d  tests/tests/kernel/classes/eznodeassignment_te
 d075d73f5c167bc03b7c5f71d0d1f8f4  tests/tests/kernel/classes/ezpMobileDeviceDetectTest.php
 1955acb2ede33cc708a9d4499d9bcbcc  tests/tests/kernel/classes/ezpRestLazyTest.php
 02279a3d4955b36f41b88ff0f80f2d2f  tests/tests/kernel/classes/ezpTemplateOverridesTest.php
-19b8925e92976470106070ae504efc3e  tests/tests/kernel/classes/ezpThrowawayDatabaseGuardTest.php
+d2dab9d22d4410cd54326be1af82e1c8  tests/tests/kernel/classes/ezpThrowawayDatabaseGuardTest.php
 a1774faaf0ce1b92958db803c31743b5  tests/tests/kernel/classes/ezpackage_regression.php
 04478dc238acc2c04f951ff184c2b19f  tests/tests/kernel/classes/ezpackage_regression_testIssue15223.ezpkg
 a453fe970149652520dc046273c2eb33  tests/tests/kernel/classes/ezpendingactions_test.php
@@ -30088,7 +30093,7 @@ c58ac94aa2a04e97f09866c38acc5b84  tests/tests/kernel/classes/mail/ezpMailMessage
 633036c18d523c405d30e548c429142a  tests/tests/kernel/classes/mailpreferences/MailPreferencesCoreTest.php
 7931a44803981a6dffba2bf440cbc602  tests/tests/kernel/classes/mailpreferences/MailPreferencesErasedHookTest.php
 86458a4ac9457cb2331631660c6549a1  tests/tests/kernel/classes/mailpreferences/MailPreferencesHardeningTest.php
-306fbb2533a4506d6d0ddbe05dbfffa1  tests/tests/kernel/classes/mailpreferences/MailPreferencesIntegrationTest.php
+97ea2dfee8d573bcd6cd6fb5b15f307a  tests/tests/kernel/classes/mailpreferences/MailPreferencesIntegrationTest.php
 a2b6b96ff712d7635f41e8bb767ad9fb  tests/tests/kernel/classes/mailpreferences/fixtures/bounces/arf-abuse.eml
 b215629ca5ab35b162179fd00ad103f9  tests/tests/kernel/classes/mailpreferences/fixtures/bounces/arf-headers-only.eml
 a96c23795d48c0a6a6a9d3c1820aed02  tests/tests/kernel/classes/mailpreferences/fixtures/bounces/arf-not-spam.eml
@@ -30224,7 +30229,8 @@ b99a3fed714866a9627bcc15e1c807c5  tests/tests/kernel/classes/moderation/expModer
 b50129071543223aa68ad109f15ceec6  tests/tests/kernel/classes/msaccess/expAccessImportTest.php
 9116d1e72da43e6271fbe3c08b1ca265  tests/tests/kernel/classes/msaccess/live/expAccessImportLiveTest.php
 0ba5e77068844a645ce399e0ba9e8234  tests/tests/kernel/classes/namelists/eZSerializedObjectNameListMappingTest.php
-03d707f5d416a1823332e9decaea010e  tests/tests/kernel/classes/notification/NotificationSystemTest.php
+524a65be46df08f25cfe93561f73fb74  tests/tests/kernel/classes/notification/NotificationSystemTest.php
+165bbb576e848ae3f2acb64b595209dc  tests/tests/kernel/classes/notification/eZMailNotificationTransportRecipientHeaderTest.php
 4c5c13662404ff237911d83d8a26d15b  tests/tests/kernel/classes/notification/eZNotificationScheduleTest.php
 b218ff0e5a020d381dcfb6c752336aca  tests/tests/kernel/classes/notification/handler/ezsubtree/ezsubtreenotificationrule_regression.php
 b1d3a5dc85197494ffde290e013a763c  tests/tests/kernel/classes/packagecomparison/eZPackageComparisonDiffTest.php
@@ -30509,7 +30515,7 @@ a02fada6c0f8d4cd8e624cf6702adf72  tests/tests/kernel/classes/user/expUserSession
 33240f1b49774968aad5e60e8bb6d47c  tests/tests/kernel/classes/user/expWeakPasswordTestINI.php
 62e818480e3244786150d607db044d26  tests/tests/kernel/classes/velocitylayout/expVelocityConfigLayoutTest.php
 913030b781036f691bd7e4bd55dc0f4c  tests/tests/kernel/classes/velocitylayout/expVelocityConfigTest.php
-8e39eb4ebb053d1796b0a8c4e1eb60c8  tests/tests/kernel/classes/viewcount/expViewCountCollectorTest.php
+470138ac630651ba070ef61ba419e792  tests/tests/kernel/classes/viewcount/expViewCountCollectorTest.php
 f136ebfd8220c32d0364dd3ac056715f  tests/tests/kernel/classes/viewcount/expViewCountConfigurationTest.php
 c53e2acb1c5b12a1269504951e29f024  tests/tests/kernel/classes/viewcount/expViewCountLogParserTest.php
 4486f47c5e5b1ca423b40ed8cc7b2f95  tests/tests/kernel/classes/viewcount/expViewCountLogReaderTest.php
@@ -30550,7 +30556,7 @@ cb7f7c6ac1a4b4d5efcbc7df5b3d0168  tests/tests/kernel/common/eZTemplateRawURLEnco
 d98c1235ecc1513352bc05deda059085  tests/tests/kernel/content/eZAdminFullViewCopyButtonTest.php
 281bc36163393fa3cc4a936d811c1482  tests/tests/kernel/content/eZAuditLocationTest.php
 bd0d455040fa9577065daad4ae4b3e03  tests/tests/kernel/content/eZContentFunctionCollectionClassFilterTypeTest.php
-b556d58f4bd7dc16d64cd5c643d9e5a7  tests/tests/kernel/content/eZContentFunctionCollectionSiteDataTest.php
+e2e425dfc70ae7bfe2e3820640cc92e8  tests/tests/kernel/content/eZContentFunctionCollectionSiteDataTest.php
 0563be70539249cd7dcf842c47ae5e05  tests/tests/kernel/content/eZContentOperationCollectionPublishNodeTest.php
 9e3ab89c43f9e882bef80dcedac9e9fc  tests/tests/kernel/content/eZContentOperationCollectionTest.php
 511ce5b0845ce4c1bad7bed51605f288  tests/tests/kernel/content/eZContentVersionviewPlacementTest.php
@@ -31310,7 +31316,7 @@ f494efcc72fe0d0b201599b360de9817  tests/toolkit/extras/tests-files/workflowevent
 b07d48bfad39b42d7973313f0d787948  tests/toolkit/ezpdsn.php
 a4e872c6a784d8a41a681c1b46e906e5  tests/toolkit/ezpextensionhelper.php
 371f3e7766f5a5d79d57833b0bc46faf  tests/toolkit/ezpinihelper.php
-58b681a0220f72d902dbffe8d3393b84  tests/toolkit/ezpliveinstallation.php
+538e72c735c7195e7bfbed117a21cb9a  tests/toolkit/ezpliveinstallation.php
 d3440d1832ac762d0a78c74c6b5febdd  tests/toolkit/ezploopbackserver.php
 4971fe3904fba78e47b0b0de54b21672  tests/toolkit/ezpregressiontest.php
 c0651e714583ce4e8c0c9e3cee48af40  tests/toolkit/ezptestcase.php
@@ -31318,7 +31324,7 @@ f590a05362aed567d89bc31e15bdd8c8  tests/toolkit/ezptestdatabasehelper.php
 d571e7734c85fc6e93103b0477e1ebc7  tests/toolkit/ezptestregressionsuite.php
 69a1e3e9cf0549bee590f3b2026b2fbf  tests/toolkit/ezptestrunner.php
 15e3483462faedaa46bb6fbaff98b81a  tests/toolkit/ezptestsuite.php
-16fb7a17a822d2f60b2157d873bb08fa  tests/toolkit/ezpthrowawaydatabase.php
+35da3d5cf27ed345c90587f0a982f6ca  tests/toolkit/ezpthrowawaydatabase.php
 fccf8b2cb8b58e57ad99254e2f4f346f  tests/xdebug.ini
 f92d890ddfcc48de1aa5de017166aac2  update/common/scripts/4.0/updatebinaryfile.php
 c5864cb68549315172bbf46baed55efc  update/common/scripts/4.0/updatetipafriendpolicy.php
