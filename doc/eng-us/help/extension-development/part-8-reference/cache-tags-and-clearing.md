@@ -53,7 +53,7 @@ From `kernel/classes/ezcache.php`:
 
 | You changed | Clear |
 |---|---|
-| an INI file | `--clear-tag=ini` (the tag, not `--clear-id=ini`, which leaves the global INI cache) |
+| an INI file | `--clear-tag=ini` (the tag also clears the active extensions list, the query cache and the SSL zones, which `--clear-id=ini` does not touch) |
 | activated an extension | `--clear-tag=ini`, then `--clear-id=design_base,template-override` and regenerate the autoloads |
 | a template | usually nothing; `--clear-id=template` if compiled templates are cached |
 | added a template file used by an override rule | `--clear-id=template-override` |

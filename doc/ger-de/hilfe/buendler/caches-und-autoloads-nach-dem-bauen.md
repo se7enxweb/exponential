@@ -52,7 +52,7 @@ dessen Optionen `--iteration-sleep`, `--iteration-max` und `--expiry` (`kernel/p
 
 | Sie haben geändert | Leeren |
 |---|---|
-| eine `.ini`-Einstellung | `--clear-tag=ini` (nicht `--clear-id=ini`, das den globalen INI-Cache übersieht) |
+| eine `.ini`-Einstellung | `--clear-tag=ini` (das Tag leert zusätzlich die Liste der aktiven Erweiterungen, den Query-Cache und die SSL-Zonen, die `--clear-id=ini` nicht berührt) |
 | eine `.tpl`-Datei | `--clear-tag=template` |
 | ein neues Template, eine Override-Regel, eine Erweiterung oder ein Design | `--clear-id=template-override,design_base` |
 | ein Stylesheet oder Skript | `--clear-id=ezjscore-packer,template-block`, dann den Velocity-Cache |

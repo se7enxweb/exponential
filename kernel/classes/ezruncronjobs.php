@@ -141,15 +141,9 @@ class eZRunCronjobs
     {
         $cli->output( 'Stealing mutex. Old process has run too long.' );
         $oldPid = $scriptMutex->meta( 'pid' );
-        if ( $force )
+        if ( $force && $scriptMutex->killHolder() )
         {
-            if ( is_numeric( $oldPid ) &&
-                 $oldPid != 0 &&
-                 function_exists( 'posix_kill' ) )
-            {
-                $cli->output( 'Killing process: ' . $oldPid );
-                posix_kill( $oldPid, 9 );
-            }
+            $cli->output( 'Killing process: ' . $oldPid );
         }
         if ( $scriptMutex->steal( $force ) )
         {

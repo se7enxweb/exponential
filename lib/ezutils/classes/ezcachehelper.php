@@ -26,6 +26,11 @@ class eZCacheHelper
      */
     private $cleared = array();
 
+    /**
+     * @var array the cache items that could not be cleared, by id: array( 'id', 'name', 'paths' )
+     */
+    private $failed = array();
+
     public function __construct( eZCLI $cli, eZScript $script )
     {
         $this->cli = $cli;
@@ -50,6 +55,33 @@ class eZCacheHelper
     public function clearedItems()
     {
         return array_values( $this->cleared );
+    }
+
+    /**
+     * The cache items this helper could not clear, in order. They are not in clearedItems().
+     *
+     * @return array of array( 'id' => string, 'name' => string, 'paths' => string[] )
+     */
+    public function failedItems()
+    {
+        return array_values( $this->failed );
+    }
+
+    /**
+     * Writes one error line per cache that could not be cleared, naming its path.
+     *
+     * @return int The number of caches that could not be cleared; a command ends with status 1 when it is not 0
+     */
+    public function reportFailures()
+    {
+        foreach ( $this->failed as $failed )
+        {
+            if ( !$failed['paths'] )
+                $this->cli->error( 'Could not clear ' . $failed['name'] . ' (' . $failed['id'] . ')' );
+            foreach ( $failed['paths'] as $path )
+                $this->cli->error( 'Could not clear ' . $failed['name'] . ' (' . $failed['id'] . '): ' . $path );
+        }
+        return count( $this->failed );
     }
 
     /**
@@ -172,10 +204,15 @@ class eZCacheHelper
                 $this->cli->output( $this->cli->stylize( 'emphasize', $cacheEntry['name'] ), false );
 
                 if ( $purge )
-                    eZCache::clearItem( $cacheEntry, true, array( $this, 'reportProgress'), $purgeSleep, $purgeMax, $purgeExpiry );
+                    $itemCleared = eZCache::clearItem( $cacheEntry, true, array( $this, 'reportProgress'), $purgeSleep, $purgeMax, $purgeExpiry );
                 else
-                    eZCache::clearItem( $cacheEntry );
-                $this->cleared[(string)$cacheEntry['id']] = $cacheEntry;
+                    $itemCleared = eZCache::clearItem( $cacheEntry );
+                if ( $itemCleared )
+                    $this->cleared[(string)$cacheEntry['id']] = $cacheEntry;
+                else
+                    $this->failed[(string)$cacheEntry['id']] = array( 'id' => (string)$cacheEntry['id'],
+                                                                      'name' => (string)$cacheEntry['name'],
+                                                                      'paths' => eZCache::lastFailedPaths() );
             }
         }
         finally

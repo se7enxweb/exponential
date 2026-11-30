@@ -104,8 +104,7 @@ Environment-specific values: [Environment settings and secrets](environment-sett
 
 ## Caches
 
-Settings are cached. After a change: `php bin/php/ezcache.php --clear-tag=ini --allow-root-user` (not `--clear-id=ini`,
-which misses the global INI cache), and restart Velocity's workers (`exp:velocity deploy`).
+Settings are cached. After a change: `php bin/php/ezcache.php --clear-tag=ini --allow-root-user` (the tag also clears the active extensions list, the query cache and the SSL zones, which `--clear-id=ini` does not touch), and restart Velocity's workers (`exp:velocity deploy`).
 
 ## Related pages
 

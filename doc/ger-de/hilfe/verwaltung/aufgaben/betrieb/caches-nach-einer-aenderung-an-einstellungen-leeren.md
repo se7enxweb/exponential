@@ -65,7 +65,7 @@ Prüfen Sie dann das Verhalten im Browser.
 
 ## Fallstricke
 
-- `--clear-id=ini` verfehlt den globalen INI-Cache; verwenden Sie `--clear-tag=ini`.
+- `--clear-id=ini` leert nur den INI-Cache selbst; verwenden Sie nach einer Änderung `--clear-tag=ini`, das zusätzlich die Liste der aktiven Erweiterungen, den Query-Cache und die SSL-Zonen leert.
 - Die Worker von Velocity behalten Klassen und Einstellungen von ihrem Start bis zu einem Neustart oder Deployment.
 - Eine Seite, die zwischen dem Leeren des Caches und dem Neuladen dargestellt wurde, liegt mit der alten Einstellung im
   Cache: Leeren Sie die Seiten-Caches zuletzt.

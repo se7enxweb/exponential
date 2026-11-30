@@ -61,12 +61,7 @@ class eZFSFileHandler implements eZClusterFileHandlerInterface
             }
 
             $oldPid = $mutex->meta( 'pid' );
-            if ( is_numeric( $oldPid ) &&
-                 $oldPid != 0 &&
-                 function_exists( 'posix_kill' ) )
-            {
-                posix_kill( $oldPid, 9 );
-            }
+            $mutex->killHolder();
             if ( !$mutex->steal() )
             {
                 eZDebug::writeWarning( "Failed to steal lock for file " . $this->filePath . " from PID $oldPid" );
@@ -788,15 +783,27 @@ class eZFSFileHandler implements eZClusterFileHandlerInterface
         eZDebugSetting::writeDebug( 'kernel-clustering', "fs::deleteLocal( '$path' )", __METHOD__ );
     }
 
-    /*!
-     Purge local and remote file data for current file.
+    /**
+     * Purges local and remote file data for current file.
+     *
+     * A missing or empty path is nothing to purge and succeeds quietly. The pause $microsleep is made once per
+     * batch of $max files removed.
+     *
+     * @param callable|false $printCallback Called with each file name that is visited and 1.
+     * @param int|false $microsleep Microseconds to pause between batches, false for no pause.
+     * @param int|false $max Files per batch, false for 100.
+     * @param int|false $expiry Only files modified before this timestamp are removed, false for all.
+     * @return bool false when a file that should have been removed is still there
      */
     function purge( $printCallback = false, $microsleep = false, $max = false, $expiry = false )
     {
         $file = $this->filePath;
+        if ( !file_exists( $file ) && !is_link( $file ) )
+            return true;
         if ( $max === false )
             $max = 100;
         $count = 0;
+        $failed = 0;
         $list = array();
         if ( is_file( $file ) )
         {
@@ -810,13 +817,14 @@ class eZFSFileHandler implements eZClusterFileHandlerInterface
                 $list = $globResult;
             }
         }
-        do
+        while ( $list )
         {
             if ( ( $count % $max ) == 0 && $microsleep )
                 usleep( $microsleep ); // Sleep a bit to make the filesystem happier
 
-            $count = 0;
             $file = array_shift( $list );
+            if ( !is_string( $file ) )
+                continue;
 
             if ( is_file( $file ) )
             {
@@ -824,7 +832,11 @@ class eZFSFileHandler implements eZClusterFileHandlerInterface
                 if ( $expiry === false ||
                      $mtime < $expiry ) // remove it if it is too old
                 {
-                    @unlink( $file );
+                    if ( !@unlink( $file ) && file_exists( $file ) )
+                    {
+                        eZDebug::writeError( "Could not purge $file", __METHOD__ );
+                        ++$failed;
+                    }
 
                     eZClusterFileHandler::cleanupEmptyDirectories( $file );
                 }
@@ -842,7 +854,8 @@ class eZFSFileHandler implements eZClusterFileHandlerInterface
             if ( $printCallback )
                 call_user_func_array( $printCallback,
                                       array( $file, 1 ) );
-        } while ( count( $list ) > 0 );
+        }
+        return $failed === 0;
     }
 
     /**

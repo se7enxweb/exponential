@@ -55,7 +55,7 @@ Jede Gruppe hat ihre eigene Hilfe:
 | `--allow-root-user` | nötig, wenn als root ausgeführt, wie bei jedem Exponential-Skript |
 
 Die letzte Zeile ist `PASS <message>` oder `FAIL <message>` (`DRY RUN PASS ...` bei einem Probelauf). Exit-Codes:
-**0** erledigt, **1** fehlgeschlagen, **2** Fehler im Aufruf.
+**0** erledigt, **1** fehlgeschlagen, **2** Fehler im Aufruf. Kann beim Leeren ein Cache-Verzeichnis nicht entfernt werden, nennt eine Fehlerzeile den Pfad, die übrigen Caches des Laufs werden trotzdem geleert, und der Lauf endet mit Status **1** (bei `exp:cache clear` ebenso wie bei `bin/php/ezcache.php`).
 
 Berechtigungen: Wie jedes Exponential-Skript braucht er Shell-Zugang zur Installation und verweigert ohne
 `--allow-root-user` den Lauf als root. Führen Sie ihn als Benutzer des Webservers aus, damit das, was er neu anlegt,
@@ -81,9 +81,9 @@ für den Webserver beschreibbar bleibt.
 
 **INI-Caches: Verwenden Sie den Tag.** `--tag=ini` leert jeden Konfigurations-Cache: den globalen INI-Cache in
 `var/cache/ini`, den INI-Cache pro Website, die Liste der aktiven Erweiterungen, den Abfrage-Cache und die SSL-Zonen.
-Das tut die INI-Schaltfläche. `--id=ini` leert nur den INI-Cache pro Website und lässt `var/cache/ini`, aus dem die
-zusammengeführten Einstellungen gelesen werden, stehen: Nach einer Änderung der Einstellungen können noch die alten
-Werte ausgeliefert werden. `ezcache.php` verhält sich genauso (`--clear-tag=ini` gegenüber `--clear-id=ini`).
+Das tut die INI-Schaltfläche. `--id=ini` leert den INI-Cache, den diese Website liest (`var/cache/ini`, bei
+`INICacheDir=site` den eigenen der Website), nicht aber die Liste der aktiven Erweiterungen, den Abfrage-Cache und die
+SSL-Zonen: Verwenden Sie nach einer Änderung der Einstellungen den Tag. `ezcache.php` verhält sich genauso (`--clear-tag=ini` gegenüber `--clear-id=ini`).
 
 ```bash
 ./console exp:cache clear --tag=ini --dry-run
@@ -97,8 +97,8 @@ Werte ausgeliefert werden. `ezcache.php` verhält sich genauso (`--clear-tag=ini
 DRY RUN PASS  would clear tag ini: 5 caches
 ```
 
-In dieser Installation lag jede zusammengeführte Einstellung in `var/cache/ini`, und `--id=ini` hätte ein leeres
-Verzeichnis geleert.
+In dieser Installation lag jede zusammengeführte Einstellung in `var/cache/ini`, dem globalen INI-Cache; bei
+`INICacheDir=site` läge sie im eigenen Verzeichnis der Website.
 
 ### Statischer Cache
 

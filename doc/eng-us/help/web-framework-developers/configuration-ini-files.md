@@ -102,8 +102,7 @@ Settings** shows and edits settings in the browser.
 
 ## Caches
 
-Settings are cached. After a change: `php bin/php/ezcache.php --clear-tag=ini` (not `--clear-id=ini`, which misses the
-global INI cache), and restart Velocity's workers with `./console exp:velocity deploy`, because the workers keep the
+Settings are cached. After a change: `php bin/php/ezcache.php --clear-tag=ini` (the tag also clears the active extensions list, the query cache and the SSL zones, which `--clear-id=ini` does not touch), and restart Velocity's workers with `./console exp:velocity deploy`, because the workers keep the
 settings they loaded.
 
 ## Compared with other frameworks

@@ -53,11 +53,10 @@ class Cache extends \Exponential\Runnable\Command
                 "  --purge           remove the files for real instead of expiring them\n" .
                 "  --expiry=<when>   with --purge: only entries older than this ('-2 days')\n" .
                 "  --iteration-sleep=<s> --iteration-max=<n>  pace a purge\n\n" .
-                "INI: --tag=ini clears every configuration cache (the global INI cache in\n" .
-                "var/cache/ini, the per-site INI cache, the active extensions list, the query\n" .
-                "cache and the SSL zones), which is what the INI button does. --id=ini clears\n" .
-                "only the per-site INI cache and leaves var/cache/ini in place, where the\n" .
-                "merged settings are read from: after a settings change use --tag=ini.\n\n" .
+                "INI: --id=ini clears the INI cache this site reads (var/cache/ini, or the\n" .
+                "site's own with INICacheDir=site). --tag=ini also clears the active\n" .
+                "extensions list, the query cache and the SSL zones, which is what the INI\n" .
+                "button does; use it after a settings change.\n\n" .
                 "  exp:cache clear --tag=ini --dry-run\n  exp:cache clear --id=template-override,template\n" .
                 "  exp:cache clear --all" ),
             'content'  => array( 'content',  "Shortcut for clear --tag=content (\"Clear content caches\").\n\n  exp:cache content --dry-run" ),

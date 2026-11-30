@@ -3757,7 +3757,7 @@ ae36ca4cd0badc551841af1a15c85de9  doc/eng-us/bc/6.0/backend_ezjscore_services.md
 34dc9ac582951a50f20f4af3b12a69ae  doc/eng-us/bc/6.0/behaviour-changes-2026-10.md
 634c9b738dac08042ef4b52dee1d3212  doc/eng-us/bc/6.0/bookmark-folders.md
 262f5d2f4bb5d5e20915eb16f5ce7fea  doc/eng-us/bc/6.0/bookmarks-of-system-pages.md
-0223d28028ce7f7260f74d6eca605751  doc/eng-us/bc/6.0/cache-console.md
+a0f213352c91e9b2751f2b4838283006  doc/eng-us/bc/6.0/cache-console.md
 0dfd9682fb7f66d8feb273b10a21f8d6  doc/eng-us/bc/6.0/cache-until.md
 a4728bf2db13d48f57e43d6418d4a08f  doc/eng-us/bc/6.0/ci.md
 20ce9d5335e19c7a69aae9cdaf03daed  doc/eng-us/bc/6.0/cleanuprss.md
@@ -7178,7 +7178,7 @@ ea8c1dcde3c78272a0c84e406dd377d5  doc/eng-us/features/6.0/mongodb-database-suppo
 ee9843c684eec035fb280f607a0fb7c2  doc/eng-us/features/6.0/mongodb-wire-databases.md
 188caab4158120d87f4013256f600b02  doc/eng-us/features/6.0/ms-access-support.md
 3bd8e093800aafdb91540e9466fa4756  doc/eng-us/features/6.0/multi-site-ini-overrides.md
-8c507b215068aeb519298aebe32659da  doc/eng-us/features/6.0/multi-site-log-and-cache-paths.md
+35a7b913a8d1d39f7ff6fc7410b809e3  doc/eng-us/features/6.0/multi-site-log-and-cache-paths.md
 89aef2cbcbbeb2e4a7246cd080448bae  doc/eng-us/features/6.0/multisite-cross-site-links.md
 7d940d95c79551dc86c7d22d57b3ae71  doc/eng-us/features/6.0/mysql-wire-databases.md
 1e5257640f8fa49f18f0eebd491884c2  doc/eng-us/features/6.0/notifications.md
@@ -8004,7 +8004,7 @@ abe5370502a1c97d1d5a8201e943944a  doc/eng-us/help/bundlers/bundle-release-checkl
 9ff78bc0e678c0704a375fd30b09ab71  doc/eng-us/help/bundlers/bundler-faq.md
 d39919f70a8b55d6299517eb07f0df7f  doc/eng-us/help/bundlers/bundler-glossary.md
 c965b9edb5a0550393409fb4dab67015  doc/eng-us/help/bundlers/bundlers-start-here.md
-e62970bbcc4b86b45ad7f1cfdb41ea8d  doc/eng-us/help/bundlers/caches-and-autoloads-after-building.md
+fa0f588256a8b0f789393c4191fdd4e7  doc/eng-us/help/bundlers/caches-and-autoloads-after-building.md
 e4ac46784fc1ac57a4464d890eea8c51  doc/eng-us/help/bundlers/choosing-the-base.md
 addd0849bec762ce098b267ee2516716  doc/eng-us/help/bundlers/composer-based-bundles.md
 478a7a2d9e09ce17d0ac6cc1e2c55f1b  doc/eng-us/help/bundlers/container-images.md
@@ -8405,7 +8405,7 @@ c694a7d65c9a43db2c4e21db360bb832  doc/eng-us/help/creators/app-creators/rest-api
 e6b6e362f3267dec065d9e929d222e50  doc/eng-us/help/creators/app-creators/scaling-applications.md
 7edc1787c3bf9f5772864b8c4a329c77  doc/eng-us/help/creators/app-creators/schema-and-dba-files.md
 0ccc0bf09846bd48b823469b13e0342f  doc/eng-us/help/creators/app-creators/security-for-applications.md
-e4012540aa68db99e3edadbbd0292344  doc/eng-us/help/creators/app-creators/settings-and-ini-files.md
+9066a83a3f32f666dd28e10e74607d26  doc/eng-us/help/creators/app-creators/settings-and-ini-files.md
 a9d3e9a0d71822b092e076e0b355cc31  doc/eng-us/help/creators/app-creators/symfony-and-the-legacy-bridge.md
 47fdaffe384f1419c199a77a80687504  doc/eng-us/help/creators/app-creators/template-functions-and-includes.md
 313ebc4b3334bfe4f423e10254103103  doc/eng-us/help/creators/app-creators/template-operators.md
@@ -9203,7 +9203,7 @@ f1af5e9e135a44237b98140b7878ac61  doc/eng-us/help/extension-development/part-2-b
 2ef36f4a179e41ea189830d5a7e51a89  doc/eng-us/help/extension-development/part-2-builder/debugging-templates.md
 c6f96d246cfe92719ae8636bc78a5eaf  doc/eng-us/help/extension-development/part-2-builder/extension-settings-for-builders.md
 71ba0ca7b7394f6da3ef87cb774522c7  doc/eng-us/help/extension-development/part-2-builder/fetch-for-builders.md
-2ffd911fa035c2ebf1ecb82c4383030d  doc/eng-us/help/extension-development/part-2-builder/how-ini-settings-work.md
+74507382e3e79d169c6aa49ef63d4ab1  doc/eng-us/help/extension-development/part-2-builder/how-ini-settings-work.md
 4bc0cab9aa5a56ba979a3194b78898f1  doc/eng-us/help/extension-development/part-2-builder/override-conditions.md
 fb1b2c32e5f2bd4b82e202835b807c60  doc/eng-us/help/extension-development/part-2-builder/sections-roles-and-access-for-builders.md
 e76a6dc36845a62ce6479ba77a70aa56  doc/eng-us/help/extension-development/part-2-builder/settings-in-the-admin.md
@@ -9352,7 +9352,7 @@ ff13c871049f6ec13740cf5fe6b45560  doc/eng-us/help/extension-development/part-7-r
 d621f6af14dffcf298581d27009f0b92  doc/eng-us/help/extension-development/part-7-releasing/versioning-rules.md
 3859ab0227e190e4fbf7e2b12683c4b8  doc/eng-us/help/extension-development/part-8-reference/README.md
 19def34925a3d75ae2e1b7ca7dbd8ec1  doc/eng-us/help/extension-development/part-8-reference/admin4-components-and-tokens.md
-3caec6476c27e407e4731cd53969524c  doc/eng-us/help/extension-development/part-8-reference/cache-tags-and-clearing.md
+6d76f431403dc8b646dce9a31b1d6713  doc/eng-us/help/extension-development/part-8-reference/cache-tags-and-clearing.md
 7483db878167938ebb1d59510a258ccb  doc/eng-us/help/extension-development/part-8-reference/console-commands-for-developers.md
 1d9f83b5311ad610ff0c0832b3be9321  doc/eng-us/help/extension-development/part-8-reference/content-functions-from-php.md
 694851b661fddd502e9c5b34e0bf4f09  doc/eng-us/help/extension-development/part-8-reference/demo-mode-for-developers.md
@@ -10086,7 +10086,7 @@ afab61d45b3291b4c6cdf141347dc110  doc/eng-us/help/government/tasks/compliance/sw
 f1ced0ae989b51e4f306716ff4847085  doc/eng-us/help/government/tasks/operations/check-the-database-schema.md
 e761cfbb9128f669fc86f867c952ca9a  doc/eng-us/help/government/tasks/operations/check-upgrade-consistency.md
 dd861361f92302f3adf8548070443b8c  doc/eng-us/help/government/tasks/operations/check-who-gets-audit-alerts.md
-a3828f0efca1302d58e52d8c5e564acc  doc/eng-us/help/government/tasks/operations/clear-caches-after-a-settings-change.md
+a295fed3c6db932dbec675ac022be3d4  doc/eng-us/help/government/tasks/operations/clear-caches-after-a-settings-change.md
 d80e330f47488263425e56b9df969c87  doc/eng-us/help/government/tasks/operations/clear-caches-after-a-template-change.md
 e22b7d1648f7608d2595e6967fd0fd76  doc/eng-us/help/government/tasks/operations/clear-the-velocity-response-cache.md
 a21c039e8b89128a8852d085dbebb1fb  doc/eng-us/help/government/tasks/operations/deploy-a-php-change.md
@@ -10376,7 +10376,7 @@ fe0d520435e96811f8675b152c83dc91  doc/eng-us/help/hosting/panels/ispconfig.md
 9940a642a317e8744dfee490ebc59363  doc/eng-us/help/hosting/panels/webmin.md
 0a9a21fe62d1b1173e191e2f74eff5ad  doc/eng-us/help/hosting/performance/README.md
 1f0166d48f1422de3ee9c3acac8e18c4  doc/eng-us/help/hosting/performance/benchmarking-a-hosted-site.md
-adc3cdaafcda28ca26b186bb5010fcd9  doc/eng-us/help/hosting/performance/cache-clearing-and-warming.md
+68bc5b2f6a3452b31ad1b3bca98bc265  doc/eng-us/help/hosting/performance/cache-clearing-and-warming.md
 cba2597ddeff5e8040828fbaa00b200c  doc/eng-us/help/hosting/performance/caching-layers.md
 47b093b86a53beb02cb461237705cdfd  doc/eng-us/help/hosting/performance/cdn.md
 1c717e1b6237b95671fec34f498821ab  doc/eng-us/help/hosting/performance/compiled-kernel-container.md
@@ -11136,7 +11136,7 @@ f8861c025f98ad7f95a3637a50ea1b00  doc/eng-us/help/individuals/your-personal-site
 8ab9c4f8b4216cba2c022a5eba67e378  doc/eng-us/help/integrators/ai-job-queue-and-mcp.md
 536abcdacc4f4282637972fce70b9543  doc/eng-us/help/integrators/building-an-integration-as-an-extension.md
 963af4e756891c458cb1094c5545f360  doc/eng-us/help/integrators/bulk-data-exchange-with-xrowextract.md
-9a8ffb099cd06a49cbba3b79f6d7f9a9  doc/eng-us/help/integrators/caching-after-imports.md
+bde4d54d4b193c914f31ce53d82c22e1  doc/eng-us/help/integrators/caching-after-imports.md
 8e4f1d211b342faad58f70fc1984bd71  doc/eng-us/help/integrators/choosing-an-integration-surface.md
 b62f69c8f3b07eefb9b4d964bae3a0e4  doc/eng-us/help/integrators/choosing-credentials-for-an-integration.md
 dab3c7f225b0718d35d8801da0bac558  doc/eng-us/help/integrators/cli-scripts-and-ezexec.md
@@ -11699,7 +11699,7 @@ b509c34c8ea33c384d213e35e6016fed  doc/eng-us/help/php-developers/php-developer-r
 a931924d6c585fca09eccb57a9ebc0cb  doc/eng-us/help/php-developers/php-developers-start-here.md
 243f20963e115c3f5390b5ce8e1a1555  doc/eng-us/help/php-developers/phpunit-without-a-database.md
 d3629abedfca76a98baea8529819c2ec  doc/eng-us/help/php-developers/profiling-php-code.md
-1978cea8924a22d5c456afe360eec4a5  doc/eng-us/help/php-developers/reading-settings-with-ezini.md
+5c1444ea930b3514de93f1e62452b1c8  doc/eng-us/help/php-developers/reading-settings-with-ezini.md
 ceb466f31eddd1d8618948db32f1be9d  doc/eng-us/help/php-developers/rest-and-remote-services-from-php.md
 c8b13b92e9b90ab579eadedea6635aa5  doc/eng-us/help/php-developers/security-in-php-code.md
 3f26ebbcd6c984fa367e8a0df33caf33  doc/eng-us/help/php-developers/sql-with-ezdb.md
@@ -12698,7 +12698,7 @@ a3b4214c88bea088eefdbb0309fe1b6e  doc/eng-us/help/trainers/multisite-and-package
 6a417b0958afae115c449b075e3e9667  doc/eng-us/help/trainers/multisite-and-packages/module-02-matching-requests/the-redirect-to-the-language.md
 373050a2a7c894dc4b6fafce50036f38  doc/eng-us/help/trainers/multisite-and-packages/module-03-settings-logs-and-caches-per-site/README.md
 fff41b940504705532d5f8da05e0d966  doc/eng-us/help/trainers/multisite-and-packages/module-03-settings-logs-and-caches-per-site/a-site-in-its-own-extension.md
-36a24a1e229a4d2ca1c23cf52e47efc4  doc/eng-us/help/trainers/multisite-and-packages/module-03-settings-logs-and-caches-per-site/caches-and-the-ini-cache-per-site.md
+03d920c9af64e5172e3cad0cd12dae52  doc/eng-us/help/trainers/multisite-and-packages/module-03-settings-logs-and-caches-per-site/caches-and-the-ini-cache-per-site.md
 1449e8a377509a8adb4146d27ea98a35  doc/eng-us/help/trainers/multisite-and-packages/module-03-settings-logs-and-caches-per-site/logs-per-site.md
 80f93d6b6c09eaaffcb00931852bc2fc  doc/eng-us/help/trainers/multisite-and-packages/module-03-settings-logs-and-caches-per-site/settings-for-every-siteaccess-of-a-site.md
 2a005e06000b71155667a3ccb941015b  doc/eng-us/help/trainers/multisite-and-packages/module-04-links-between-sites/README.md
@@ -12797,7 +12797,7 @@ a79495e808eef269ec480fc03d87a886  doc/eng-us/help/trainers/site-administrators/m
 b28e97c2b408be8b399e6713b6b1c621  doc/eng-us/help/trainers/site-administrators/module-04-sections-siteaccesses-and-states/siteaccesses-for-administrators.md
 e7b38ac06718f0ec31cb4e91b5b4b69c  doc/eng-us/help/trainers/site-administrators/module-05-caches/README.md
 c4bf429f2683bfe4fc4529b31e665fa9  doc/eng-us/help/trainers/site-administrators/module-05-caches/caches-in-front-of-php.md
-e43606dfe0680e908ea712e263364296  doc/eng-us/help/trainers/site-administrators/module-05-caches/clearing-caches-from-the-command-line.md
+ed5659803312a325cea7117318d487f2  doc/eng-us/help/trainers/site-administrators/module-05-caches/clearing-caches-from-the-command-line.md
 3e2475c025f7cf754513bff2f0704f58  doc/eng-us/help/trainers/site-administrators/module-05-caches/clearing-caches-in-the-administration.md
 b5e1e8f024df874484db3d9b81e2e393  doc/eng-us/help/trainers/site-administrators/module-05-caches/preloading-caches.md
 ab30513f59a0c21230bf2de4a53c46f4  doc/eng-us/help/trainers/site-administrators/module-05-caches/what-the-caches-hold.md
@@ -12929,7 +12929,7 @@ d1e52fa08ee2122c3e67b430789ff6c0  doc/eng-us/help/trainers/workshops/module-02-o
 ab67f5513edd1fdef2dcfc2824959984  doc/eng-us/help/trainers/workshops/module-02-one-day-agendas/exponential-in-a-day.md
 623a9db8a71471730a6635ed8e3d98db  doc/eng-us/help/trainers/workshops/module-02-one-day-agendas/layouts-day.md
 8c12287e9db2eccfcd03902528b0a30a  doc/eng-us/help/trainers/workshops/module-03-three-day-bootcamps/README.md
-532dc521025dbd3f8b461ec59b1c374a  doc/eng-us/help/trainers/workshops/module-03-three-day-bootcamps/administrator-bootcamp.md
+9e6f41531af2dfb191120fe896bc6387  doc/eng-us/help/trainers/workshops/module-03-three-day-bootcamps/administrator-bootcamp.md
 8c924d1b5448f4d2e81dfb4db8822d87  doc/eng-us/help/trainers/workshops/module-03-three-day-bootcamps/developer-bootcamp.md
 f96e4316cd17ca5d0fff43eb3aeb262d  doc/eng-us/help/trainers/workshops/module-03-three-day-bootcamps/editor-bootcamp.md
 f5b4512add367fab07487a2992297858  doc/eng-us/help/trainers/workshops/module-03-three-day-bootcamps/site-builder-bootcamp.md
@@ -12974,7 +12974,7 @@ d3489537416a83cd12798fceebbb7373  doc/eng-us/help/web-framework-developers/comin
 ee097359dabf4bec4685185edb7ed248  doc/eng-us/help/web-framework-developers/coming-from-micro-and-classic-php-frameworks.md
 70a75b97d2dccee86ce82efdb56aee30  doc/eng-us/help/web-framework-developers/coming-from-symfony.md
 ac070f6f1a8afd680e245c31305694ee  doc/eng-us/help/web-framework-developers/concept-dictionary.md
-2045ab3eb56e651c9936dea134b3413b  doc/eng-us/help/web-framework-developers/configuration-ini-files.md
+0ca57570f8b3a3b769cae6d4e74dd133  doc/eng-us/help/web-framework-developers/configuration-ini-files.md
 37bedef2196aa82d05fdf3df9c371507  doc/eng-us/help/web-framework-developers/controllers-as-module-views.md
 a81f7b860d0d993b3a054ad121e2b440  doc/eng-us/help/web-framework-developers/debugging-logging-and-errors.md
 3544009047d53fcddb2413f8ff9260e3  doc/eng-us/help/web-framework-developers/dependency-injection-and-services.md
@@ -13373,9 +13373,9 @@ d3248ba618a795e355b992750019bb49  doc/eng-us/install/04-choosing-an-install-meth
 0097b666167efd6ba1a2b941f2b817fd  doc/eng-us/install/07-console-install.md
 07aad3b63fb725e2ca3a48aa954e39f6  doc/eng-us/install/08-serving-the-site.md
 148ac574e54025c8cadafea429acba4f  doc/eng-us/install/09-databases.md
-278eeb7d25c1222ac28937a2f8165689  doc/eng-us/install/10-after-installing.md
+25dfbb15b408640393898359bd91b956  doc/eng-us/install/10-after-installing.md
 c7ea4bbbc3b898354b5bbe91f167c982  doc/eng-us/install/11-upgrading.md
-48ccb4898ab342e4c3afa0435641ccd7  doc/eng-us/install/12-troubleshooting.md
+fe8aa5f480aca90d3fc7e2ae8a3de050  doc/eng-us/install/12-troubleshooting.md
 311dc1363a91c90c78f4d57a63ee0ed2  doc/eng-us/install/13-security-hardening.md
 fc58ac7d6caf0cec29836290720ef92f  doc/eng-us/install/14-migrating-from-4x.md
 7f1291f003a7e01f24f54b60d3fc8d36  doc/eng-us/install/15-migrating-from-5x-legacy.md
@@ -13979,7 +13979,7 @@ f89f3ec979ee56ec02a130d58e43e6d1  doc/ger-de/bc/6.0/admin4-gestaltung.md
 562c6fd94209969fdefa16a00e413b4c  doc/ger-de/bc/6.0/benutzerpasswort-aendern.md
 7d8f0fba67902933adbd5e253e0047bb  doc/ger-de/bc/6.0/bild-aliase-auf-abruf.md
 9b7506a7ea91b45fc3769cd97ec73382  doc/ger-de/bc/6.0/bild-fokuspunkt.md
-76659dd64b885b8f1076878d8013a23c  doc/ger-de/bc/6.0/cache-konsole.md
+d23de832b7db3b26451dd01e137c7e0c  doc/ger-de/bc/6.0/cache-konsole.md
 b986ed645197bbfa044f33f49775c395  doc/ger-de/bc/6.0/cache-until.md
 9084b7b48207a2078a49ff00725cbaab  doc/ger-de/bc/6.0/ci.md
 849862b5a277d882cd0d73fb2f762cca  doc/ger-de/bc/6.0/cleanuprss.md
@@ -17375,7 +17375,7 @@ da67a1fdef82c7239c71bbff311eeb76  doc/ger-de/funktionen/6.0/lesezeichenordner.md
 2e7ca5c246b17a318047b90a7b066a59  doc/ger-de/funktionen/6.0/libsql-datenbanktreiber.md
 624d05010894d447da028cc1de54c066  doc/ger-de/funktionen/6.0/log-betrachter.md
 d1adeb16d48df541b3a2c073b9495150  doc/ger-de/funktionen/6.0/log-rotation.md
-2d9e73a5bdc1de02051bb8e74ea9d2b7  doc/ger-de/funktionen/6.0/log-und-cache-pfade-fuer-mehrere-websites.md
+2125bbbd491723e8d19582e8a7da16a7  doc/ger-de/funktionen/6.0/log-und-cache-pfade-fuer-mehrere-websites.md
 d21c3eece0376e49824de67e01e93db7  doc/ger-de/funktionen/6.0/mariadb-und-mysql-datenbank.md
 aaf9daf6eaa5923ba7b556acd12b9659  doc/ger-de/funktionen/6.0/migrationen.md
 ab38db87d8356eec578bd9158475a255  doc/ger-de/funktionen/6.0/moderation.md
@@ -18514,7 +18514,7 @@ de5e7b5d29eac25d9e84f7cde7071876  doc/ger-de/hilfe/buendler/buendler-hier-beginn
 3d55681f5ffdef2933325a7c9bb00e63  doc/ger-de/hilfe/buendler/bundle-korrekturen-zurueckgeben.md
 e52962a831b4af9a71678f9e9543a341  doc/ger-de/hilfe/buendler/bundles-auf-composer-basis.md
 c17d8c28a3e1aba783e179cdd75fc9b5  doc/ger-de/hilfe/buendler/bundles-fuer-schulung-und-demo.md
-1524e3cc4e3dff1fafabe6e821313976  doc/ger-de/hilfe/buendler/caches-und-autoloads-nach-dem-bauen.md
+068041633eb13547d29130df7d59be02  doc/ger-de/hilfe/buendler/caches-und-autoloads-nach-dem-bauen.md
 58f6767a0604057b6f458d12e6395d94  doc/ger-de/hilfe/buendler/checkliste-fuer-die-bundle-veroeffentlichung.md
 bf3d2966b9b39b4125994cb2e513b342  doc/ger-de/hilfe/buendler/checklisten-fuer-bundles.md
 fd0ef60125d9cc687fe32c37e0620953  doc/ger-de/hilfe/buendler/container-images.md
@@ -19116,7 +19116,7 @@ f30ac051a344889f12882a5d214c3f2a  doc/ger-de/hilfe/ersteller/anwendungsentwickle
 0047f1907c0d12b1230afa508147a99f  doc/ger-de/hilfe/ersteller/anwendungsentwickler/einen-cronjob-teil-schreiben.md
 dd2f6771e5c71c9aaf072b63346ba45b  doc/ger-de/hilfe/ersteller/anwendungsentwickler/einen-workflow-ereignistyp-schreiben.md
 d501c4798a7d23efa28f7c3639f0ab0f  doc/ger-de/hilfe/ersteller/anwendungsentwickler/eingabepruefung-und-escaping.md
-157c6e76e9f71a4ce4c0b9dac34b8a04  doc/ger-de/hilfe/ersteller/anwendungsentwickler/einstellungen-und-ini-dateien.md
+afc612a0420c9cf5ee3b64785c54433e  doc/ger-de/hilfe/ersteller/anwendungsentwickler/einstellungen-und-ini-dateien.md
 8f41f27309ed157ca98fa5119f7968fa  doc/ger-de/hilfe/ersteller/anwendungsentwickler/entfernte-dienste-expservices.md
 8549c3f0403ce5e212dda672617c5072  doc/ger-de/hilfe/ersteller/anwendungsentwickler/entwicklungsumgebung.md
 0266311c69f6a8af1044d47982cdd352  doc/ger-de/hilfe/ersteller/anwendungsentwickler/ergebnisse-von-ansichten-und-das-pagelayout.md
@@ -19278,7 +19278,7 @@ b80e366bb433090306c28f68906a683e  doc/ger-de/hilfe/erweiterungsentwicklung/teil-
 7f6d394df6b6358cee44b26c133de4a3  doc/ger-de/hilfe/erweiterungsentwicklung/teil-2-builder/templates-fuer-builder.md
 dea892e4296e4541542a1a7cd64bb6ea  doc/ger-de/hilfe/erweiterungsentwicklung/teil-2-builder/view-modi-fuer-builder.md
 818134617c50c0a2b07a7a91c5302589  doc/ger-de/hilfe/erweiterungsentwicklung/teil-2-builder/wenn-einstellungen-nicht-reichen.md
-451467d8d93331002cb10a4612e82fdd  doc/ger-de/hilfe/erweiterungsentwicklung/teil-2-builder/wie-ini-einstellungen-funktionieren.md
+d3df65e820288c9aef0ca7768a948d21  doc/ger-de/hilfe/erweiterungsentwicklung/teil-2-builder/wie-ini-einstellungen-funktionieren.md
 d5465ad88be506e5a9eb7438d0ab3dca  doc/ger-de/hilfe/erweiterungsentwicklung/teil-2-builder/workflows-fuer-builder.md
 5f7e9f796ce5c3b9dc567243aea12652  doc/ger-de/hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/README.md
 ab4a64666b84db31b5ea159b02e32683  doc/ger-de/hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/admin-seiten-im-admin4-stil.md
@@ -19415,7 +19415,7 @@ b2d2ceb4a134acb0b3acd7a350e8c2c1  doc/ger-de/hilfe/erweiterungsentwicklung/teil-
 e1f0f02f296a4901034da3e3f53ca9f0  doc/ger-de/hilfe/erweiterungsentwicklung/teil-7-veroeffentlichen/vor-einem-release-testen.md
 97f2ec116971ace77e1f831cd734208c  doc/ger-de/hilfe/erweiterungsentwicklung/teil-8-referenz/README.md
 66acb42a7856b0649e67ba6e8e0e33b7  doc/ger-de/hilfe/erweiterungsentwicklung/teil-8-referenz/admin4-komponenten-und-tokens.md
-6ccbe10eb37a94a33bb58915d2679ebb  doc/ger-de/hilfe/erweiterungsentwicklung/teil-8-referenz/cache-tags-und-leeren.md
+0ee7cebe9d429044787101f2f3547570  doc/ger-de/hilfe/erweiterungsentwicklung/teil-8-referenz/cache-tags-und-leeren.md
 71f84f354ec19586b14da3dfad4a0637  doc/ger-de/hilfe/erweiterungsentwicklung/teil-8-referenz/demomodus-fuer-entwickler.md
 0f3199d5815e72e09d623fe6de9780da  doc/ger-de/hilfe/erweiterungsentwicklung/teil-8-referenz/erweiterungspunkte-auf-einen-blick.md
 b240d9bcfebbef95f7b1a42884a16008  doc/ger-de/hilfe/erweiterungsentwicklung/teil-8-referenz/expservices.md
@@ -19828,7 +19828,7 @@ b438f175d145c4d6087878c059c26072  doc/ger-de/hilfe/hosting/leistung/abstimmung-v
 7ad1f989e0913d3b5a96a62ee885b7fa  doc/ger-de/hilfe/hosting/leistung/antwort-cache-von-velocity.md
 50872af97d688d9489393bf3df301cce  doc/ger-de/hilfe/hosting/leistung/benchmark-einer-gehosteten-website.md
 dfc0513673234476a910f87c3188708b  doc/ger-de/hilfe/hosting/leistung/cache-schichten.md
-9830e0fcf72b62033073f726ca478392  doc/ger-de/hilfe/hosting/leistung/caches-leeren-und-vorwaermen.md
+8699752ad01fd3fa4925d271a7e18770  doc/ger-de/hilfe/hosting/leistung/caches-leeren-und-vorwaermen.md
 f744a9f52a4b91260c14c61a1d290cd4  doc/ger-de/hilfe/hosting/leistung/cdn.md
 a97de403b2876e10a6318eeaacceb7e0  doc/ger-de/hilfe/hosting/leistung/http-cache-header.md
 4d95d8bcd0935aa9a184ad973f7677ef  doc/ger-de/hilfe/hosting/leistung/kompilierter-kernel-container.md
@@ -19945,7 +19945,7 @@ d9922681e9d95f56b16f5492448f5f7c  doc/ger-de/hilfe/import-oder-export-werkzeug.m
 0530058a847a325a95b5520e3d6f2f9f  doc/ger-de/hilfe/integratoren/anbindung-einer-suchmaschine.md
 47264559aec7552a1f459da8390c37c1  doc/ger-de/hilfe/integratoren/arbeitsblatt-zur-bestandsaufnahme-einer-integration.md
 4e72b4275146f669c611f04e358624a0  doc/ger-de/hilfe/integratoren/ausgehende-webhooks-aus-dem-audit-trail.md
-6e223bf2d5357dfb79d2f32e55abce5f  doc/ger-de/hilfe/integratoren/caching-nach-importen.md
+36f920a80160e080599de8cb8c8f92ae  doc/ger-de/hilfe/integratoren/caching-nach-importen.md
 8805bd2387700c056a935d280ee4643c  doc/ger-de/hilfe/integratoren/checkliste-fuer-den-livegang-einer-integration.md
 e62c2af4e721cc943fb144b2b18e11c9  doc/ger-de/hilfe/integratoren/cli-skripte-und-ezexec.md
 ec8fcb8ae9f141b65bf2cbd3f8e8a84a  doc/ger-de/hilfe/integratoren/cronjobs-fuer-integrationen.md
@@ -20669,7 +20669,7 @@ a81e6acd39bef9dbf1fd46b9a2111bf3  doc/ger-de/hilfe/php-entwickler/einen-template
 53efa306ede11d27fd38a1b4226e5c56  doc/ger-de/hilfe/php-entwickler/einen-workflow-ereignistyp-schreiben.md
 40203b2e796c41b6c1af8195aadc48c4  doc/ger-de/hilfe/php-entwickler/einfache-cli-skripte-mit-ezscript.md
 f51486ff410f0b23a26998cdea88a5f3  doc/ger-de/hilfe/php-entwickler/eingaben-validieren-und-casten.md
-fc73569db8febaff88ff8ffd6b33769d  doc/ger-de/hilfe/php-entwickler/einstellungen-mit-ezini-lesen.md
+d4445409dd64dd9dbabcc3c8c7c66980  doc/ger-de/hilfe/php-entwickler/einstellungen-mit-ezini-lesen.md
 59ed0b5cc6354220e5b4e352eed8ed08  doc/ger-de/hilfe/php-entwickler/ereignisse-listener-und-filter.md
 caa44f6592e7bec6153bdca452770adb  doc/ger-de/hilfe/php-entwickler/erweiterungspunkte-aus-php.md
 9598a720c380f8eb0edaaeb790ee8341  doc/ger-de/hilfe/php-entwickler/exponential-fuer-php-entwickler.md
@@ -21498,7 +21498,7 @@ dce47cb53056aca2132de22863bcbcfd  doc/ger-de/hilfe/trainer/multisite-und-pakete/
 b03424e79cc9f57df5aaba0320c4f6d2  doc/ger-de/hilfe/trainer/multisite-und-pakete/modul-02-anfragen-zuordnen/zuordnung-nach-hostname.md
 29890efbccefdc84ff84a2d4c87db365  doc/ger-de/hilfe/trainer/multisite-und-pakete/modul-02-anfragen-zuordnen/zuordnung-nach-url-pfad.md
 33e0cd18a394d474ebcf6f731b6422cb  doc/ger-de/hilfe/trainer/multisite-und-pakete/modul-03-einstellungen-logs-und-caches-pro-website/README.md
-56d09fdb177beaca15c09a39b626fd6b  doc/ger-de/hilfe/trainer/multisite-und-pakete/modul-03-einstellungen-logs-und-caches-pro-website/caches-und-der-ini-cache-pro-website.md
+d3facd7474ba0c3b7257f73e17657ba9  doc/ger-de/hilfe/trainer/multisite-und-pakete/modul-03-einstellungen-logs-und-caches-pro-website/caches-und-der-ini-cache-pro-website.md
 c99a4979b37235b6feddc67784df06a1  doc/ger-de/hilfe/trainer/multisite-und-pakete/modul-03-einstellungen-logs-und-caches-pro-website/eine-website-in-einer-eigenen-erweiterung.md
 78e4fcd5fafcf11137409a516359b4cc  doc/ger-de/hilfe/trainer/multisite-und-pakete/modul-03-einstellungen-logs-und-caches-pro-website/einstellungen-fuer-jeden-siteaccess-einer-website.md
 be7ddd01396697bf9508c192ea8cbf08  doc/ger-de/hilfe/trainer/multisite-und-pakete/modul-03-einstellungen-logs-und-caches-pro-website/logs-pro-website.md
@@ -21792,7 +21792,7 @@ df4bf5e0a8b127de3aa429d6ed66057e  doc/ger-de/hilfe/trainer/website-administrator
 9f0be6e85e6c2766fe69a515de807b3e  doc/ger-de/hilfe/trainer/website-administratoren/modul-04-sektionen-siteaccesses-und-zustaende/sektionen.md
 63e7cc2501d7c0f3662df74117bb2bd2  doc/ger-de/hilfe/trainer/website-administratoren/modul-04-sektionen-siteaccesses-und-zustaende/siteaccesses-fuer-administratoren.md
 3e7a417c265d20e572377e2a2edd03f3  doc/ger-de/hilfe/trainer/website-administratoren/modul-05-caches/README.md
-ea881de93b606b800d3c2bf870454504  doc/ger-de/hilfe/trainer/website-administratoren/modul-05-caches/caches-auf-der-kommandozeile-leeren.md
+ceb40080c25652937aa6f206bca93244  doc/ger-de/hilfe/trainer/website-administratoren/modul-05-caches/caches-auf-der-kommandozeile-leeren.md
 deb82d56803758e2782f27925742054d  doc/ger-de/hilfe/trainer/website-administratoren/modul-05-caches/caches-in-der-administration-leeren.md
 c83e0da7cbb6bb26de0b530cb65eb91b  doc/ger-de/hilfe/trainer/website-administratoren/modul-05-caches/caches-vor-php.md
 c6c036b861e59e2b577e5730ef811f1e  doc/ger-de/hilfe/trainer/website-administratoren/modul-05-caches/caches-vorladen.md
@@ -21841,7 +21841,7 @@ f9d3e53b97bc8be3030fe665a0126e47  doc/ger-de/hilfe/trainer/workshops/modul-02-ei
 c269cec25f4c907d7289e1e518bb73de  doc/ger-de/hilfe/trainer/workshops/modul-02-eintaegige-programme/tag-fuer-entwickler.md
 5cf901a1a1c81277857f498e6f274778  doc/ger-de/hilfe/trainer/workshops/modul-02-eintaegige-programme/tag-fuer-redakteure.md
 0c26840fb8f90400ec2c4e4466f98066  doc/ger-de/hilfe/trainer/workshops/modul-03-dreitaegige-bootcamps/README.md
-17f29ff2b2cfa6132cf7617492f1f485  doc/ger-de/hilfe/trainer/workshops/modul-03-dreitaegige-bootcamps/administratoren-bootcamp.md
+cb96182c7a548e6ccb71ac7e73bd83e9  doc/ger-de/hilfe/trainer/workshops/modul-03-dreitaegige-bootcamps/administratoren-bootcamp.md
 07ec254f8caacc613ea930fe1980c804  doc/ger-de/hilfe/trainer/workshops/modul-03-dreitaegige-bootcamps/entwickler-bootcamp.md
 8f7781db5be1a6367fa0ac8ea3eea481  doc/ger-de/hilfe/trainer/workshops/modul-03-dreitaegige-bootcamps/redakteure-bootcamp.md
 30c814316b0d4eb800c37bcdf543820a  doc/ger-de/hilfe/trainer/workshops/modul-03-dreitaegige-bootcamps/website-ersteller-bootcamp.md
@@ -22187,7 +22187,7 @@ b6b5476dd72da95a4ee2b7650ace0574  doc/ger-de/hilfe/verwaltung/aufgaben/beschaffu
 8009b66578bca19e9c1fab020b478299  doc/ger-de/hilfe/verwaltung/aufgaben/betrieb/alle-sitzungen-eines-benutzers-beenden.md
 72398959b57911d0ddb3d2f66980eda2  doc/ger-de/hilfe/verwaltung/aufgaben/betrieb/audit-eintraege-fuer-einen-pruefer-exportieren.md
 67d0e937d13e55ec225a9759df32c814  doc/ger-de/hilfe/verwaltung/aufgaben/betrieb/auf-eine-standby-datenbank-umschalten.md
-4e17f126fcf3466b0eaf3d5600c93334  doc/ger-de/hilfe/verwaltung/aufgaben/betrieb/caches-nach-einer-aenderung-an-einstellungen-leeren.md
+8ddb8b9f31ecb2d0a8081727acc57fc5  doc/ger-de/hilfe/verwaltung/aufgaben/betrieb/caches-nach-einer-aenderung-an-einstellungen-leeren.md
 6137d51c66948c39fef272d2ad69c434  doc/ger-de/hilfe/verwaltung/aufgaben/betrieb/caches-nach-einer-aenderung-an-templates-leeren.md
 e35af71885d6c52cb5a8d24cbc42a715  doc/ger-de/hilfe/verwaltung/aufgaben/betrieb/cronjobs-waehrend-der-wartung-anhalten.md
 223d8f698efbddeab4b9b2d2f8f13ced  doc/ger-de/hilfe/verwaltung/aufgaben/betrieb/das-audit-protokoll-verifizieren.md
@@ -22984,7 +22984,7 @@ c83a388ffb91b9b42d691ada3de7f10c  doc/ger-de/hilfe/web-framework-entwickler/glos
 c8899e2ab12d4ff929ba99b9ba5beaa0  doc/ger-de/hilfe/web-framework-entwickler/i18n-l10n-und-rtl.md
 75fdb3018530ba8b7257fda56baf4394  doc/ger-de/hilfe/web-framework-entwickler/ihr-erstes-modul-schritt-fuer-schritt.md
 f34557c3095c2b559a5d2c597cebd3c9  doc/ger-de/hilfe/web-framework-entwickler/inhalte-und-tabellen-abfragen.md
-d0b71ed6a2f0841ea1da9a4c42540223  doc/ger-de/hilfe/web-framework-entwickler/konfiguration-ini-dateien.md
+dcc967792af8d501c65de0c1d6325719  doc/ger-de/hilfe/web-framework-entwickler/konfiguration-ini-dateien.md
 569ea8777d7c3f69d687c1fede7b6098  doc/ger-de/hilfe/web-framework-entwickler/lesepfad-fuer-web-framework-entwickler.md
 b471599697b17a361ff52aec608d6f2c  doc/ger-de/hilfe/web-framework-entwickler/middleware-und-request-regeln.md
 82141ea86145291e97e983588b7107f6  doc/ger-de/hilfe/web-framework-entwickler/migrationen-und-dba-schemadateien.md
@@ -23365,9 +23365,9 @@ e8a1d89728201585d1cb6850cad1ce36  doc/ger-de/installation/03-den-code-beschaffen
 0444a0b72e7fcdb36a5e507d9829ca36  doc/ger-de/installation/07-installation-ueber-die-konsole.md
 49d3969dc5eb57efeccff41886e3a9a0  doc/ger-de/installation/08-die-website-ausliefern.md
 de4b4456a263252d452e228fd38153ce  doc/ger-de/installation/09-datenbanken.md
-706664b7b744252ec94b974f9c76a582  doc/ger-de/installation/10-nach-der-installation.md
+17cf4b920e5d82cd3d6a3b6b865d8eb0  doc/ger-de/installation/10-nach-der-installation.md
 a29a13ebcbd2fde6d9f6a52b5011a375  doc/ger-de/installation/11-aktualisieren.md
-7a29282cee8bb67807ed770c2543e9ad  doc/ger-de/installation/12-fehlerbehebung.md
+dad23775bf26788e27027002f05b4a5c  doc/ger-de/installation/12-fehlerbehebung.md
 7fc531a89a26d702403324480023f8a1  doc/ger-de/installation/13-sicherheitshaertung.md
 817c02a891226d45dd7e8ba5ff6ac605  doc/ger-de/installation/14-migration-von-4x.md
 f269570dcd2e57c0d7fe7d9c35ccf859  doc/ger-de/installation/15-migration-von-5x-legacy.md
@@ -24937,7 +24937,7 @@ dca63696f6279b3c4056f72e6ef5ec24  kernel/classes/cloudnosql/expdynamodbreader.ph
 6a56313df542118e0c8daac7867d75da  kernel/classes/cloudnosql/expgoogleauth.php
 8f0475278828472dd3c1ed70ab355dd2  kernel/classes/cluster/expclustersetup.php
 6b7db9abd89a682ec3b07f4d40e464a2  kernel/classes/clusterfilehandlers/dbbackends/mysqlbackenderror.php
-92910b9b7865f9f0053271a1c67a2e0a  kernel/classes/clusterfilehandlers/ezfsfilehandler.php
+1ba2fa2a41ee0127f9bda78ec6fce8e7  kernel/classes/clusterfilehandlers/ezfsfilehandler.php
 4c970b7c0217d8e0fcdb83fa82050d7f  kernel/classes/collaborationhandlers/ezapprove/ezapprovecollaborationhandler.php
 87f5fd76e5b202e15c3b0f5061fa5fb1  kernel/classes/confirmorderhandlers/ezdefaultconfirmorderhandler.php
 5b069f24e66ee2b7e62d4477ea4a209c  kernel/classes/contentcheck/expcontentcheck.php
@@ -25102,7 +25102,7 @@ cd2c0a14b06c6ddeb3546a1709b8aaf2  kernel/classes/expbookmarktypesearch.php
 10afcc63b9ce00dea5e188e231ca78b4  kernel/classes/expbookmarktypesystempage.php
 003a71dfc830162d1ea82221db209727  kernel/classes/expbookmarkview.php
 47fb0b538b805d529fffa558b556356b  kernel/classes/expcachecatalogue.php
-b0bf232dc0b6c3479bd9586195d8ff4c  kernel/classes/expcachemanager.php
+e8adf697477aa6662dbc2c2971dc66ac  kernel/classes/expcachemanager.php
 c0dc0b97fed4661fb024b25f2074be9c  kernel/classes/expcacheuntil.php
 d6859163df05b73368a26adcce9445d7  kernel/classes/expcachewarm.php
 736400e351b66168a072a2bb604125a5  kernel/classes/expcleanuprss.php
@@ -25180,7 +25180,7 @@ ac4bcb3f6921bc10b18acf877f90f495  kernel/classes/expsystemreport.php
 081263f3f5b5287aa06b317887315747  kernel/classes/expsystemreportmask.php
 934aaeadfec3042824997c2ba2340c61  kernel/classes/exptestlanguage.php
 a6b32c02eac02ad5e5f60eeebec0f065  kernel/classes/expuserloginintegrity.php
-5ee311c56c803551cb22f1122ab44357  kernel/classes/expvelocity.php
+40892bcb46262073266835f9a557984f  kernel/classes/expvelocity.php
 19e11caccded54f40d509fb860ec029e  kernel/classes/expvelocityconfig.php
 c6d0dd156c86b1fa03d195490e8603ba  kernel/classes/expvelocityconfiglayout.php
 032771e7872366b82d6d7b0c71e23cdb  kernel/classes/expvelocitydeploy.php
@@ -25197,7 +25197,7 @@ c24e7dcf70f056f427e453824859635e  kernel/classes/expwebsitesidebarmigration.php
 fabe7a6c384dfcfd7bc59e51dc61f884  kernel/classes/ezaudit.php
 cdf6dd20d2a9d623e0db83520c8ee6e2  kernel/classes/ezbasket.php
 218b81340734aebd0f08013c977c1940  kernel/classes/ezbinaryfilehandler.php
-225ad3b61cbff57c2946f9f132986b4b  kernel/classes/ezcache.php
+d436e5d0add5b523678cefdd24190ab0  kernel/classes/ezcache.php
 8c86ab23422c2f303ea626277b024c8b  kernel/classes/ezcachetrash.php
 79f6e353d34b110616b3a968898237a7  kernel/classes/ezclusterfilefailure.php
 017145b77971e34e223ade72656eb6c5  kernel/classes/ezclusterfilehandler.php
@@ -25293,7 +25293,7 @@ feed9e17f0e8655d9fa1ae9ad54e4037  kernel/classes/ezredirectmanager.php
 df8b1ada63fc852bcf49696f23e5b56a  kernel/classes/ezrssexportitem.php
 b21d239c308cd93aee8de3c1e45a6f1d  kernel/classes/ezrssexportopmlitem.php
 42deb8284e60f06dd844ea97bf460318  kernel/classes/ezrssimport.php
-f75f9c5eb97481c607be9212bdeec09c  kernel/classes/ezruncronjobs.php
+d7534a7428cf22b00769f65ac9c1cfd6  kernel/classes/ezruncronjobs.php
 8e4e9898df4b65be85d60bb443f96b8b  kernel/classes/ezscript.php
 b9e9539994357e5af600405fdb5a31be  kernel/classes/ezsearch.php
 186711620e5e7c32758732f854b7f7c8  kernel/classes/ezsearchlog.php
@@ -26245,7 +26245,7 @@ a41ba7acea88bb8c2e809b2df3b4be2a  kernel/private/classes/commands/addexphelpread
 67bf0fbff762bc571b0439dd7e605cf4  kernel/private/classes/commands/adduserapproval.php
 f39c04b58a44d84b4a7a3a36d874ff9e  kernel/private/classes/commands/audit.php
 f772eaa96158ad7509f5965812dc4667  kernel/private/classes/commands/benchmark.php
-f02848b74a2a9f81b5c06a1d88809ec8  kernel/private/classes/commands/cache.php
+a04679aae52269d89062e701ef317a23  kernel/private/classes/commands/cache.php
 60c2b1853ed9ca00ff9a837c799860a1  kernel/private/classes/commands/changelog2xmltext.php
 dfaae08f33403266f7403a9a051aa223  kernel/private/classes/commands/checkclasses.php
 8a33f9e8ef55c40e230fe7ea58cdb6b5  kernel/private/classes/commands/checkdbfiles.php
@@ -26382,7 +26382,7 @@ a4df5fbfc957dabab59cdcd9274f8984  kernel/private/classes/commands/expusersession
 a99d76c97fcce502a65f98857c56efc6  kernel/private/classes/commands/expwtmigratefromezwt.php
 d3b991f3a2d8e594a366feebefd964de  kernel/private/classes/commands/ezapplytemplate.php
 e35851fb6ac4c52696a30f916db37964  kernel/private/classes/commands/ezasynchronouspublisher.php
-11becb8ddac6dd87d8ecb4c573d37fde  kernel/private/classes/commands/ezcache.php
+4495dabe97a49da5a2613eecce5dc4e9  kernel/private/classes/commands/ezcache.php
 a8e6f734574842fdc86281413166caa5  kernel/private/classes/commands/ezcheckphptag.php
 de18f211588e460209b08625db91533e  kernel/private/classes/commands/ezchecktranslation.php
 9c28a88a5fc5c8f2ed93d0a33ef3d87b  kernel/private/classes/commands/ezcontentcache.php
@@ -27568,7 +27568,7 @@ d04e5240a451c5cf5eb6dd5f06e30835  lib/eztemplate/classes/eztemplatevariableeleme
 b384975752791ce8714df369091e3430  lib/eztemplate/classes/eztemplatewhilefunction.php
 10607c2e2c9d01eab97763909da8b1d5  lib/ezutils/classes/expdebugbarreport.php
 f8893a244052407abefe9113b841059e  lib/ezutils/classes/expinfo.php
-f727ca7f8d318b57106c1fa87cac3278  lib/ezutils/classes/ezcachehelper.php
+f0cb6bdda4636b1e678ff783acd0b0ef  lib/ezutils/classes/ezcachehelper.php
 69bdf21989f21639290f9754515f76f1  lib/ezutils/classes/ezcli.php
 5fd00626ccefbe67c8c6583a6ee2ff64  lib/ezutils/classes/ezdatetimevalidator.php
 97f01fe121718fcaf60932f0acf79952  lib/ezutils/classes/ezdebug.php
@@ -27584,7 +27584,7 @@ b4970742c34f13ab1cdc4424eb9d377a  lib/ezutils/classes/ezfunctionhandler.php
 59062bf6da7cf4c909e3e06e79aa8fb8  lib/ezutils/classes/ezhttpfile.php
 ade8ed27f82b48d12a872236bc046e64  lib/ezutils/classes/ezhttppersistence.php
 f5a4eda6ea255ff017f34bec3f0ae2d4  lib/ezutils/classes/ezhttptool.php
-92252f30a4b848e6ccae96c28764a2bf  lib/ezutils/classes/ezini.php
+280ee9517d762c22b045b236c2d2aca6  lib/ezutils/classes/ezini.php
 6d5c6eca557126e6176f4f537017ea09  lib/ezutils/classes/ezinputvalidator.php
 5a862dffb5e227bcbdf8a6ed57c55a8c  lib/ezutils/classes/ezintegervalidator.php
 ce32f2d16789b0b2679e5107722340b2  lib/ezutils/classes/ezmail.php
@@ -27594,7 +27594,7 @@ fbf4f79df9f267a89ce462780823b1b4  lib/ezutils/classes/ezmath.php
 bed88eb53379b5e019376af8228653c7  lib/ezutils/classes/ezmodule.php
 0030f162b60015560c9129a02b23219d  lib/ezutils/classes/ezmodulefunctioninfo.php
 ac50c4e0270adf65256bd5fb0b94ca77  lib/ezutils/classes/ezmoduleoperationinfo.php
-51a709ae4011d25408febbe9330b0786  lib/ezutils/classes/ezmutex.php
+b26e87242f9b575a653003fc85321128  lib/ezutils/classes/ezmutex.php
 76302911dcfc1e42409667f2c7e13a3d  lib/ezutils/classes/ezoperationhandler.php
 27805d5490f6acbd6b5bba09db58be27  lib/ezutils/classes/ezoperationmemento.php
 f82fedd77d22860a067b1e5ec1483ef7  lib/ezutils/classes/ezphpcreator.php
@@ -29653,6 +29653,7 @@ b56999d6e7d077bce7ffd6bf611ae5d9  tests/tests/kernel/classes/clusterfilehandlers
 8acaa806adc7a436a9b5162313c1291f  tests/tests/kernel/classes/clusterfilehandlers/eZDFSClusterStaleCacheTest.php
 401af963e8b5f3e48f7ec47df3b74fb7  tests/tests/kernel/classes/clusterfilehandlers/eZDFSFileHandlerDFSBackendFactoryTest.php
 7878a2110aec6ecd4e50dabb4e3a3991  tests/tests/kernel/classes/clusterfilehandlers/eZDFSFileHandlerTest.php
+a63934efc6a2d234e845598ac895f05d  tests/tests/kernel/classes/clusterfilehandlers/eZFSFileHandlerPurgeTest.php
 262195977c975b4b9f95c36b7025664a  tests/tests/kernel/classes/clusterfilehandlers/eZFSFileHandlerTest.php
 6d2ace149648bb6d8166ee43ddbfb04b  tests/tests/kernel/classes/clusterfilehandlers/ezclusterfilehandler_abstract_test.php
 d871094a89a1ddedd450a1bba86d7125  tests/tests/kernel/classes/clusterfilehandlers/ezclusterstalecache_test.php
@@ -29733,6 +29734,7 @@ ab97fe0ac82727e91f2c9cd61205eedb  tests/tests/kernel/classes/debugbar/expDebugBa
 bc9114e998d51a027dc7aa756a7ba166  tests/tests/kernel/classes/debugbar/expRenderStatsCollectTest.php
 ff99204c5e4cb985fd2a7c8864243cf6  tests/tests/kernel/classes/debugbar/expRenderStatsTest.php
 6fc40b3a65923e36e5f2f6b3abb3b334  tests/tests/kernel/classes/debugbar/expRenderStatsTreeTest.php
+a4b8509f277f1d9282fae157f520f495  tests/tests/kernel/classes/eZCacheClearReportingTest.php
 c422bd54833fafdf1fe14e11961efaeb  tests/tests/kernel/classes/eZCacheValkeyINIClearTest.php
 b7c94a10c78d740486528c0b3bc50c60  tests/tests/kernel/classes/eZCollaborationItemTest.php
 118715711ab7c5dac5f8950688696439  tests/tests/kernel/classes/eZContentBrowseEditReturnTargetTest.php
@@ -29778,6 +29780,7 @@ f4867e9eb2810f98860eb40ae51f90c4  tests/tests/kernel/classes/eZExtensionWithOrde
 3637d44d4101cfe6c50a4a1e373f14f1  tests/tests/kernel/classes/eZLocationRemovalCallersTest.php
 56cf7c9cf5cf3fa1aae453d61abd92c0  tests/tests/kernel/classes/eZLocationRemovalConcurrencyTest.php
 e821a18540e2fe1e48490380f04be4f6  tests/tests/kernel/classes/eZLocationRemovalIntegrityTest.php
+71b037d542703ae571dc225dcb902556  tests/tests/kernel/classes/eZLockStealSignalTest.php
 860dae8fc11fd98b3ece0dd9b5c6a7de  tests/tests/kernel/classes/eZNamePatternResolverClassTest.php
 c9f8c47ec4efab13c92488313192f043  tests/tests/kernel/classes/eZNamePatternResolverLimitTest.php
 2d5362f37947bc4cffc3ed34139b6c61  tests/tests/kernel/classes/eZNamePatternResolverPatternTest.php
@@ -29841,7 +29844,7 @@ a401fa5d9dd552f9fe64d228262e3f3a  tests/tests/kernel/classes/engineindex/expPhar
 77b907bf4732681364d4c564b094992b  tests/tests/kernel/classes/expAnonymousPublicPoliciesTest.php
 0690950a01882540557db3addd5c427f  tests/tests/kernel/classes/expBaseDataSeedTest.php
 500a66e698181209f8cdfb596d0aa5fe  tests/tests/kernel/classes/expCacheCatalogueTest.php
-f672105a1321ff1ef6fa2822379e746a  tests/tests/kernel/classes/expCacheManagerTest.php
+4024d73e05334b9ae8c04ad67197c4fc  tests/tests/kernel/classes/expCacheManagerTest.php
 c8f107f51a93a3c53519d82a3dee6d1c  tests/tests/kernel/classes/expCacheUntilTest.php
 51c9f45d16bacf0eebe286fe1e358f20  tests/tests/kernel/classes/expContentDraftListTest.php
 44dbb8126801b5f36b7019e058042ea3  tests/tests/kernel/classes/expContentExportEntryTest.php
@@ -31197,6 +31200,7 @@ cb8a261346c57ce4272ee0cec5243b75  tests/tests/lib/ezutils/ErrorCasePageTest.php
 1cb86abbb39e758fa2ec557a149ad317  tests/tests/lib/ezutils/PHPUnitTextUICommandShimTest.php
 1a21da1eb112679c9e0f38230d0c70f8  tests/tests/lib/ezutils/RepairQueueTest.php
 067266dbbac0301b918e5eee01c312c3  tests/tests/lib/ezutils/eZCLITest.php
+bc0013550c7b1484cf3c5c0c7a7d2241  tests/tests/lib/ezutils/eZCacheHelperFailureReportTest.php
 6b8b9d326b334c493d718de8ba133d88  tests/tests/lib/ezutils/eZDebugDeprecatedTest.php
 fb4cbea751e2c3b4e34df7e6773cb2b0  tests/tests/lib/ezutils/eZDebugHandleTypeTest.php
 5bd7eee71ab7389390ff9170ec31d2c9  tests/tests/lib/ezutils/eZDebugMessagesTest.php
@@ -31228,6 +31232,7 @@ f20377775739e111c7a3132f2be71f39  tests/tests/lib/ezutils/eZMailTest.php
 78afde7dceb6b4265cada9594b59ab70  tests/tests/lib/ezutils/eZMailUserAgentTest.php
 b62730ce5c09f40be750724f264f0c99  tests/tests/lib/ezutils/eZModuleFunctionInfoTest.php
 bd3adbe7cabf998a8cf501bcff369292  tests/tests/lib/ezutils/eZModuleTest.php
+43ccb0bfd0dd1754536bb5cddbd917b3  tests/tests/lib/ezutils/eZMutexKillHolderTest.php
 3070826c439cc792adb754b7c9932a7f  tests/tests/lib/ezutils/eZPHPCreatorRoundTripTest.php
 a85a1c9685c9787a7c22d92c049cf97f  tests/tests/lib/ezutils/eZSMTPTransportTest.php
 7c41eb8d4b2a88f624ebd7b5a05718dc  tests/tests/lib/ezutils/eZSendmailEnvelopeSenderTest.php

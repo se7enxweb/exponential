@@ -61,7 +61,7 @@ behavior in the browser.
 
 ## Pitfalls
 
-- `--clear-id=ini` misses the global INI cache; use `--clear-tag=ini`.
+- `--clear-id=ini` clears only the INI cache; after a settings change use `--clear-tag=ini`, which also clears the active extensions list, the query cache and the SSL zones.
 - Velocity's workers keep classes and settings from their start until a restart or deploy.
 - A page rendered between the cache clear and the reload is cached with the old setting: clear page caches last.
 

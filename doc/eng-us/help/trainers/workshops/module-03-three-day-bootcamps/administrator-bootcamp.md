@@ -68,7 +68,7 @@ Breaks: 15 minutes mid-morning and mid-afternoon, 45 minutes lunch, each day.
 
 ## Quiz (end of bootcamp)
 
-1. What does `--clear-tag=ini` clear that `--clear-id=ini` leaves?
+1. What does `--clear-tag=ini` clear in addition to `--clear-id=ini`?
 2. Where is an error reference `ERR-...` found?
 3. A page shows maintenance after a failed install. What do you run?
 4. Why keep the 2FA policies in the roles that sign in?

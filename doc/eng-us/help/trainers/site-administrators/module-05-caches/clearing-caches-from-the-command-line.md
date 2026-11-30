@@ -58,7 +58,7 @@ Source: [Operating a site, parts 1 and 2](../../../../guides/operating-a-site.md
 **Do I need `--allow-root-user`?** Only when you run the command as the operating system root user; the scripts
 refuse root otherwise. Better: run them as the user that owns the files.
 
-**`--clear-id=ini` did not pick up my setting.** Use the tag: `--clear-tag=ini` also clears the global INI cache.
+**`--clear-id=ini` did not pick up my setting.** `--clear-id=ini` clears only the INI cache itself. Use the tag: `--clear-tag=ini` also clears the active extensions list, the query cache and the SSL zones.
 
 **Are command-line clears recorded?** Yes, one audit record per run, naming the operating system user. The Caches
 page shows them in its last-cleared column.

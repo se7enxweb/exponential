@@ -54,7 +54,7 @@ Aus `kernel/classes/ezcache.php`:
 
 | Sie haben geändert | Leeren |
 |---|---|
-| eine INI-Datei | `--clear-tag=ini` (das Tag, nicht `--clear-id=ini`, das den globalen INI-Cache stehen lässt) |
+| eine INI-Datei | `--clear-tag=ini` (das Tag leert zusätzlich die Liste der aktiven Erweiterungen, den Query-Cache und die SSL-Zonen, die `--clear-id=ini` nicht berührt) |
 | eine Erweiterung aktiviert | `--clear-tag=ini`, dann `--clear-id=design_base,template-override`, und die Autoloads neu erzeugen |
 | ein Template | meist nichts; `--clear-id=template`, wenn kompilierte Templates gecacht werden |
 | eine Template-Datei hinzugefügt, die eine Override-Regel verwendet | `--clear-id=template-override` |

@@ -64,9 +64,9 @@ Source: [Logs, INI cache and expiry timestamps per site](../../../../features/6.
    | `INICacheDir` | `global` | `site` caches the site's INI files in `<cache directory>/ini/`; `global` in `var/cache/ini/` |
 
 2. **What is cleared where** (5 minutes). The cache commands and **Setup** > **Cache management** work as before; the
-   settings only decide which directory a cache item names. The id `ini` clears `<cache directory of the site>/ini/`;
-   `global_ini` clears `var/cache/ini/`, the INI files read before a siteaccess is known and those of sites with
-   `INICacheDir=global`. "Clear all" clears the site's cache directory and `var/cache/ini/`; an `expiry.php` in
+   settings only decide which directory a cache item names. The id `ini` clears the INI cache the site reads: `var/cache/ini/` with
+   `INICacheDir=global`, `<cache directory of the site>/ini/` with `INICacheDir=site`. `global_ini` always clears
+   `var/cache/ini/`, which also holds the INI files read before a siteaccess is known. "Clear all" clears the site's cache directory and `var/cache/ini/`; an `expiry.php` in
    `ExpiryDir` stays and gets the new timestamps.
 3. **Memory file systems** (5 minutes). `CacheVarDir=var_cache` with a `tmpfs` mounted there puts the caches of every
    site in memory. `expiry.php` holds the times at which caches and image aliases were last cleared; if it were

@@ -116,7 +116,7 @@ Verzeichnis ein Cache-Eintrag bezeichnet.
 
 | Cache | Was entfernt wird |
 |---|---|
-| INI-Cache (`ini`) | `<cache directory of the site>/ini/`: mit `INICacheDir=site` nur der INI-Cache dieser Website |
+| INI-Cache (`ini`) | Der INI-Cache, den die Website liest: mit `INICacheDir=global` (Vorgabe) `var/cache/ini/`, mit `INICacheDir=site` `<cache directory of the site>/ini/`, nur der INI-Cache dieser Website |
 | Globaler INI-Cache (`global_ini`) | `var/cache/ini/`: die INI-Dateien, die gelesen werden, bevor ein Siteaccess bekannt ist, und die der Websites mit `INICacheDir=global` |
 | Per Zeitstempel geleerte Caches (Ansichts-Cache, Template-Blöcke, Benutzerinformationen, ...) | Ein Zeitstempel in der `expiry.php` der Website (in `ExpiryDir`, falls gesetzt); beim Bereinigen werden die abgelaufenen Dateien aus dem Cache-Verzeichnis entfernt |
 | Alles leeren, alles bereinigen | Alles im Cache-Verzeichnis der Website und `var/cache/ini/`; `expiry.php` in `ExpiryDir` bleibt erhalten und erhält die neuen Zeitstempel |
