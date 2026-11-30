@@ -10,6 +10,7 @@
  *   trashed()    eZContentObject::removeThis(): the object went to the trash
  *   deleted()    eZContentObject::purge(): the object is gone for good
  *   mutation()   a GraphQL mutation that succeeded (expGraphQLMutations::run())
+ *   packageEvent() an event of a kind a package registers (expGraphQLEventKinds)
  *
  * It only notes: at the end of the request (eZExecution's cleanup handler), after the transaction of the change, each
  * note becomes a record (with the content's class, nodes, parents, languages) and all of them are appended to the
@@ -179,6 +180,57 @@ class expGraphQLEventListener
     }
 
     /**
+     * An event of a kind a package registers (expGraphQLEventExtension, expGraphQLEventKinds): noted like a content
+     * event and written at the end of the request, while somebody listens. Only the fields its kind declares are kept,
+     * of their declared type and within their limits. Never fails the request: a kind that is not registered in this
+     * siteaccess, or bound to an object and given none, is logged and not noted.
+     *
+     * @param string $kind newsletter.subscription.confirmed ...
+     * @param array $fields name => value, as the kind declares them
+     * @param int $objectId the content object the event concerns (0: none)
+     * @param int[] $nodeIds the locations it concerns (default: every location of the object)
+     * @return bool it was noted
+     */
+    public static function packageEvent( $kind, array $fields = array(), $objectId = 0, array $nodeIds = array() )
+    {
+        try
+        {
+            $kind = (string)$kind;
+            $definition = expGraphQLEvents::isPackageKind( $kind ) ? expGraphQLEventKinds::forSiteAccess()->definition( $kind ) : null;
+            if ( $definition === null )
+            {
+                eZDebug::writeError( "GraphQL event $kind: no schema extension of this siteaccess registers this kind", __METHOD__ );
+                return false;
+            }
+            if ( $definition['object'] && (int)$objectId <= 0 )
+            {
+                eZDebug::writeError( "GraphQL event $kind: the kind is bound to a content object, and none was given", __METHOD__ );
+                return false;
+            }
+            if ( !self::active() )
+                return false;
+            $filtered = expGraphQLEventKinds::forSiteAccess()->filterFields( $kind, $fields );
+            foreach ( $filtered['warnings'] as $warning )
+                eZDebug::writeWarning( 'GraphQL ' . $warning, __METHOD__ );
+            if ( $filtered['error'] !== null )
+                eZDebug::writeError( 'GraphQL ' . $filtered['error'], __METHOD__ );
+            $data = array( 'event' => $kind );
+            if ( $filtered['data'] )
+                $data['data'] = $filtered['data'];
+            if ( (int)$objectId > 0 )
+                $data['objectId'] = (int)$objectId;
+            if ( $nodeIds )
+                $data['nodeIds'] = array_values( array_map( 'intval', $nodeIds ) );
+            return self::note( $data );
+        }
+        catch ( Throwable $e )
+        {
+            eZDebug::writeError( 'GraphQL event ' . $kind . ': ' . $e->getMessage(), __METHOD__ );
+            return false;
+        }
+    }
+
+    /**
      * Appends the notes of this request to the journal (the cleanup handler of the request; also callable directly).
      *
      * @return int the events written
@@ -262,24 +314,28 @@ class expGraphQLEventListener
 
     /**
      * @param array $data
+     * @return bool it was noted
      */
     protected static function note( array $data )
     {
-        if ( empty( $data['objectId'] ) && $data['event'] !== expGraphQLEvents::MUTATION )
-            return;
+        // a package event comes checked from packageEvent(): with its object, or of a kind declared without one
+        $package = expGraphQLEvents::isPackageKind( $data['event'] );
+        if ( empty( $data['objectId'] ) && $data['event'] !== expGraphQLEvents::MUTATION && !$package )
+            return false;
         if ( !self::active() )
-            return;
+            return false;
         if ( self::$migration !== null && !isset( $data['migration'] ) )
         {
             if ( self::$migration['mode'] === 'none' )
-                return;
-            if ( self::$migration['mode'] === 'summary' )
+                return false;
+            // a package event is not a content change: written on its own, never summed up
+            if ( self::$migration['mode'] === 'summary' && !$package )
             {
                 if ( !empty( $data['objectId'] ) )
                     self::$migration['objectIds'][(int)$data['objectId']] = true;
                 foreach ( isset( $data['nodeIds'] ) ? (array)$data['nodeIds'] : array() as $nodeId )
                     self::$migration['nodeIds'][(int)$nodeId] = true;
-                return;
+                return true;
             }
             $data['migration'] = self::$migration['id'];
         }
@@ -292,6 +348,7 @@ class expGraphQLEventListener
         // a command or a long process that never ends its request: at most 50 events wait
         if ( count( self::$pending ) >= 50 )
             self::flush();
+        return true;
     }
 
     /**

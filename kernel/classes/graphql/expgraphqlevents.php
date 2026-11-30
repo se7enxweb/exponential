@@ -21,7 +21,8 @@
  * An event (record()) is a flat array of scalars and lists of scalars: event, id, time, objectId, remoteId, version,
  * classIdentifier, classId, sectionId, ownerId, name, language, languages, nodeIds, mainNodeId, parentNodeIds,
  * pathStrings, stateIds, userId, siteaccess, mutation, oldParentNodeId, newParentNodeId, migration (the id of the
- * migration that made the change), objectIds (the objects of a migration's summary event).
+ * migration that made the change), objectIds (the objects of a migration's summary event), data (the declared fields
+ * of an event of a package kind, expGraphQLEventKinds).
  *
  * Plain PHP and files only: no kernel class is needed to read the journal (tests run it without a database).
  *
@@ -201,7 +202,39 @@ class expGraphQLEvents
         foreach ( $stringLists as $key )
             if ( isset( $data[$key] ) )
                 $record[$key] = array_values( array_unique( array_map( 'strval', (array)$data[$key] ) ) );
+        if ( isset( $data['data'] ) && is_array( $data['data'] ) )
+        {
+            $fields = self::dataFields( $data['data'] );
+            if ( $fields )
+                $record['data'] = $fields;
+        }
         return $record;
+    }
+
+    /**
+     * The data of an event of a package kind (its declared fields, already filtered by expGraphQLEventKinds): names
+     * like listId, each an int, a string, a bool or a list of ints or of strings; anything else is left out.
+     *
+     * @param array $data
+     * @return array
+     */
+    public static function dataFields( array $data )
+    {
+        $fields = array();
+        foreach ( $data as $name => $value )
+        {
+            if ( !is_string( $name ) || !preg_match( '/^[a-z][A-Za-z0-9]*$/', $name ) )
+                continue;
+            if ( is_int( $value ) || is_string( $value ) || is_bool( $value ) )
+                $fields[$name] = $value;
+            else if ( is_array( $value ) )
+            {
+                $list = array_values( $value );
+                if ( !$list || count( array_filter( $list, 'is_int' ) ) === count( $list ) || count( array_filter( $list, 'is_string' ) ) === count( $list ) )
+                    $fields[$name] = $list;
+            }
+        }
+        return $fields;
     }
 
     /**
@@ -484,6 +517,9 @@ class expGraphQLEvents
         foreach ( array( 'objectId', 'remoteId', 'version', 'classIdentifier', 'name', 'language', 'languages', 'nodeIds', 'mainNodeId',
                          'parentNodeIds', 'oldParentNodeId', 'newParentNodeId', 'mutation', 'migration', 'objectIds' ) as $key )
             $public[$key] = isset( $event[$key] ) ? $event[$key] : ( in_array( $key, array( 'languages', 'nodeIds', 'parentNodeIds', 'objectIds' ), true ) ? array() : null );
+        // the fields of a package event; a core event's payload stays as it was
+        if ( self::isPackageKind( $public['event'] ) )
+            $public['data'] = isset( $event['data'] ) && is_array( $event['data'] ) && $event['data'] ? $event['data'] : new stdClass();
         return $public;
     }
 

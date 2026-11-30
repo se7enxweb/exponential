@@ -48,6 +48,7 @@ class expGraphQLRealTimeTest extends PHPUnit\Framework\TestCase
         expGraphQLEventListener::$journal = null;
         expGraphQLEventListener::$forceActive = null;
         expGraphQLEventListener::reset();
+        expGraphQLEventKinds::setCurrent( null );
         // eZExecution registers its handlers when the listener asks for its cleanup handler
         while ( self::exceptionHandler() !== $this->handler && self::exceptionHandler() !== null )
             restore_exception_handler();
@@ -186,6 +187,106 @@ class expGraphQLRealTimeTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'event' => 'mutation', 'mutation' => 'createContent', 'objectId' => 5, 'nodeIds' => array( 105 ), 'version' => 1 ),
                            array_intersect_key( $pending[0], array_flip( array( 'event', 'mutation', 'objectId', 'nodeIds', 'version' ) ) ) );
         $this->assertSame( array(), expGraphQLEventListener::$journal->read( $start )['events'], 'nothing written before the end of the request' );
+    }
+
+    // ---- events of packages -----------------------------------------------------------------------------------------
+
+    /**
+     * @return expGraphQLEventKinds the kinds of the fixture extension, current for the listener and the webhooks
+     */
+    protected static function packageKinds()
+    {
+        require_once __DIR__ . '/fixtures/expGraphQLEventKindsFixtureExtension.php';
+        $kinds = expGraphQLEventKinds::fromExtensions( array( new expGraphQLEventKindsFixtureExtension() ) );
+        expGraphQLEventKinds::setCurrent( $kinds );
+        return $kinds;
+    }
+
+    public function testARecordKeepsTheDataOfAPackageEvent()
+    {
+        $record = expGraphQLEvents::record( array( 'event' => 'test.thing.happened', 'objectId' => 5,
+                                                   'data' => array( 'listId' => 7, 'state' => 'confirmed', 'confirmed' => false, 'tagIds' => array( 1, 2 ),
+                                                                    'labels' => array( 'a' ), 'nested' => array( array( 1 ) ), 'mixed' => array( 1, 'a' ),
+                                                                    'Bad-Name' => 1, 'object' => new stdClass() ) ) );
+        $this->assertSame( array( 'listId' => 7, 'state' => 'confirmed', 'confirmed' => false, 'tagIds' => array( 1, 2 ), 'labels' => array( 'a' ) ),
+                           $record['data'], 'scalars and lists of one kind of scalar keep their type; anything else is dropped' );
+        $this->assertSame( $record, expGraphQLEvents::record( $record ), 'a record read again is the same' );
+        $this->assertArrayNotHasKey( 'data', expGraphQLEvents::record( array( 'event' => 'publish', 'objectId' => 5, 'data' => array() ) ) );
+
+        $public = expGraphQLEvents::publicFields( $record );
+        $this->assertSame( 7, $public['data']['listId'] );
+        $this->assertSame( '{}', json_encode( expGraphQLEvents::publicFields( array( 'event' => 'test.account.changed' ) )['data'] ),
+                           'a package event without data has an empty object' );
+        $this->assertArrayNotHasKey( 'data', expGraphQLEvents::publicFields( expGraphQLEvents::record( self::event( 'publish', 5 ) ) ),
+                                     'the payload of a core event is as before' );
+    }
+
+    public function testAPackageEventIsNotedAndWrittenAtTheEndOfTheRequest()
+    {
+        self::packageKinds();
+        expGraphQLEventListener::$journal = $this->journal();
+        expGraphQLEventListener::$forceActive = true;
+        $start = expGraphQLEventListener::$journal->end();
+
+        // an event without object: its declared fields only
+        $this->assertTrue( expGraphQLEventListener::packageEvent( 'test.account.changed', array( 'accountId' => 14, 'email' => 'someone@example.com' ) ) );
+        $pending = expGraphQLEventListener::pending();
+        $this->assertCount( 1, $pending );
+        $this->assertSame( 'test.account.changed', $pending[0]['event'] );
+        $this->assertSame( array( 'accountId' => 14 ), $pending[0]['data'] );
+        $this->assertArrayNotHasKey( 'objectId', $pending[0] );
+        $this->assertSame( array(), expGraphQLEventListener::$journal->read( $start )['events'], 'nothing written before the end of the request' );
+        $this->assertSame( 1, expGraphQLEventListener::flush() );
+        $written = expGraphQLEventListener::$journal->read( $start )['events'];
+        $this->assertSame( 'test.account.changed', $written[0]['event'] );
+        $this->assertSame( array( 'accountId' => 14 ), $written[0]['data'] );
+        $this->assertArrayNotHasKey( 'objectId', $written[0] );
+        $this->assertStringNotContainsString( 'someone@example.com', (string)file_get_contents( expGraphQLEventListener::$journal->file( 1 ) ) );
+
+        // an event bound to an object: with it, or not at all
+        $this->assertFalse( expGraphQLEventListener::packageEvent( 'test.thing.happened', array( 'listId' => 3 ) ), 'the object is missing' );
+        $this->assertTrue( expGraphQLEventListener::packageEvent( 'test.thing.happened', array( 'listId' => 3 ), 5, array( 105 ) ) );
+        $pending = expGraphQLEventListener::pending();
+        $this->assertCount( 1, $pending );
+        $this->assertSame( array( 'event' => 'test.thing.happened', 'data' => array( 'listId' => 3 ), 'objectId' => 5, 'nodeIds' => array( 105 ) ),
+                           array_intersect_key( $pending[0], array_flip( array( 'event', 'data', 'objectId', 'nodeIds' ) ) ) );
+        expGraphQLEventListener::reset();
+
+        // an unknown kind, a core kind, too much data, nobody listening
+        $this->assertFalse( expGraphQLEventListener::packageEvent( 'test.other.happened', array() ) );
+        $this->assertFalse( expGraphQLEventListener::packageEvent( 'publish', array(), 5 ), 'core events have their own calls' );
+        $this->assertSame( array(), expGraphQLEventListener::pending() );
+        $this->assertTrue( expGraphQLEventListener::packageEvent( 'test.thing.happened', array( 'labels' => array_fill( 0, 90, str_repeat( 'y', 100 ) ) ), 5 ) );
+        $this->assertArrayNotHasKey( 'data', expGraphQLEventListener::pending()[0], 'more than 8 KB: written without data' );
+        expGraphQLEventListener::reset();
+        expGraphQLEventListener::$forceActive = false;
+        $this->assertFalse( expGraphQLEventListener::packageEvent( 'test.account.changed', array( 'accountId' => 1 ) ) );
+        $this->assertSame( array(), expGraphQLEventListener::pending(), 'nobody listens: nothing is noted' );
+    }
+
+    public function testAPackageEventDuringAMigration()
+    {
+        self::packageKinds();
+        expGraphQLEventListener::$journal = $this->journal();
+        expGraphQLEventListener::$forceActive = true;
+        expGraphQLEventListener::beginMigration( 'm-none', 'none' );
+        $this->assertFalse( expGraphQLEventListener::packageEvent( 'test.account.changed', array( 'accountId' => 1 ) ) );
+        expGraphQLEventListener::endMigration();
+        $this->assertSame( array(), expGraphQLEventListener::pending(), 'none: nothing' );
+
+        expGraphQLEventListener::beginMigration( 'm-summary', 'summary' );
+        $this->assertTrue( expGraphQLEventListener::packageEvent( 'test.account.changed', array( 'accountId' => 1 ) ) );
+        expGraphQLEventListener::endMigration();
+        $pending = expGraphQLEventListener::pending();
+        $this->assertCount( 1, $pending, 'summary: the package event on its own, never folded into the summary' );
+        $this->assertSame( 'test.account.changed', $pending[0]['event'] );
+        $this->assertSame( 'm-summary', $pending[0]['migration'] );
+        expGraphQLEventListener::reset();
+
+        expGraphQLEventListener::beginMigration( 'm-each', 'each' );
+        expGraphQLEventListener::packageEvent( 'test.account.changed', array( 'accountId' => 1 ) );
+        expGraphQLEventListener::endMigration();
+        $this->assertSame( 'm-each', expGraphQLEventListener::pending()[0]['migration'] );
     }
 
     // ---- the webhooks -----------------------------------------------------------------------------------------------
