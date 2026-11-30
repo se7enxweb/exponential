@@ -30576,7 +30576,7 @@ cb7f7c6ac1a4b4d5efcbc7df5b3d0168  tests/tests/kernel/common/eZTemplateRawURLEnco
 3472fb3f9cac758757e70f7ebf4863a6  tests/tests/kernel/common/eZWordToImageOperatorDesignThemeTest.php
 0e4292c9a688fe3c99b979a0723c9711  tests/tests/kernel/common/eZWordToImageOperatorIconRootDirectoryTest.php
 1971cefb3e2829f970b61414864e7c91  tests/tests/kernel/common/ezautolinkoperator_test.php
-7a2e8d607010fcaa665c01ba3c5cd231  tests/tests/kernel/common/ezpI18nMissingTranslationLogTest.php
+24cda5bafdbcac2ac8d56e1c9baa2c96  tests/tests/kernel/common/ezpI18nMissingTranslationLogTest.php
 7d4ad5ccd3c795ea2561143b0a4044be  tests/tests/kernel/common/ezurloperator_test.php
 d98c1235ecc1513352bc05deda059085  tests/tests/kernel/content/eZAdminFullViewCopyButtonTest.php
 281bc36163393fa3cc4a936d811c1482  tests/tests/kernel/content/eZAuditLocationTest.php
@@ -31141,8 +31141,8 @@ ce66bda5d4ee4754e371b19fd6b2db5f  tests/tests/lib/ezimage/expImageFocalPointTest
 fc0db9f9c5c2729dd829ab355e3c3ba1  tests/tests/lib/ezimage/ezimagemanager_test.php
 81264bf461fbd1d3df95b383cf0d5f9f  tests/tests/lib/ezimage/ezimageshellhandler_test.php
 f59c4c6c51230e1e2627679ec79b1e02  tests/tests/lib/ezimage/suite.php
-3a0604b9d3b7d3a53fb073d303127f5a  tests/tests/lib/ezlocale/eZLocaleFormattingTest.php
-dde37e3b65c9f78376991ccf90df9021  tests/tests/lib/ezlocale/expLocaleFilesTest.php
+68ae448eeee1e5bceca51ddd6d2f995b  tests/tests/lib/ezlocale/eZLocaleFormattingTest.php
+426024b58a190edc59df48282fad69ea  tests/tests/lib/ezlocale/expLocaleFilesTest.php
 e6fc0b44d98d9469527b3c04c7de80bb  tests/tests/lib/ezlocale/expLocaleListTest.php
 855801bff63cc17038d0ebb4c8683092  tests/tests/lib/ezlocale/expLocaleStandaloneMonthNamesTest.php
 b82698b66615be34044a5f20e99905d7  tests/tests/lib/ezlocale/expLocaleTextDirectionTest.php
