@@ -53,7 +53,7 @@ class eZUserCacheRoleChangeTest extends PHPUnit\Framework\TestCase
         eZINI::instance()->setVariable( 'FileSettings', 'ExpiryDir', '' );
         $this->assertStringStartsWith( $tempRoot, realpath( $this->varDir ) . '/', 'the test works below the system temp directory' );
         $this->assertStringStartsWith( $tempRoot, realpath( $this->varDir . '/cache' ), 'the cache directory lies below the system temp directory' );
-        $this->assertStringStartsWith( $this->varDir, eZExpiryHandler::filePath(), 'expiry.php lies in the test directory' );
+        $this->assertStringStartsWith( str_replace( '\\', '/', $this->varDir ), str_replace( '\\', '/', eZExpiryHandler::filePath() ), 'expiry.php lies in the test directory' );
 
         $this->db = new eZUserCacheRoleChangeTestDB( array( 'server' => '', 'port' => false, 'user' => '', 'password' => '', 'database' => $this->dir . '/kernel.sqlite',
                                             'use_slave_server' => false, 'slave_server' => '', 'slave_port' => false, 'slave_user' => '',

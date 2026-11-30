@@ -27574,7 +27574,7 @@ f727ca7f8d318b57106c1fa87cac3278  lib/ezutils/classes/ezcachehelper.php
 97f01fe121718fcaf60932f0acf79952  lib/ezutils/classes/ezdebug.php
 9326ff338b6cfd728e4b1e6f501262d9  lib/ezutils/classes/ezdebugsetting.php
 8b3d54bbea525f83c432661bf20a60fd  lib/ezutils/classes/ezexecution.php
-06be04df416fd27c663b37b3407538d7  lib/ezutils/classes/ezexpiryhandler.php
+39369590f18df16a077e375c55ecfdf6  lib/ezutils/classes/ezexpiryhandler.php
 09db8a739ed02dbbd51ea9c92e4c7156  lib/ezutils/classes/ezextension.php
 994ea09e5b2505282e50158645ac4fc5  lib/ezutils/classes/ezfatalusererror.php
 2f85d68eab91bb3d76957f07fd3b4dc2  lib/ezutils/classes/ezfileextensionblacklistvalidator.php
@@ -27794,7 +27794,7 @@ d41d8cd98f00b204e9800998ecf8427e  openspec/specs/.gitkeep
 40c7a22b435e0cc56484e4822baa854b  openspec/specs/admin/search-page/spec.md
 cff22610bddd02e8cf7795f65a6e682f  openspec/specs/admin/search-suggestions/spec.md
 b30a45607707aac28b209398030287b4  phpcs.xml.dist
-04af26d8a899b700abfee0cce555b5f1  phpstan-baseline.neon
+69d4313a94863ce06aee357bfd0ebed4  phpstan-baseline.neon
 76e999f56db020c395b560bbca127e8f  phpstan.neon.dist
 ec951670011dd0ee05425eecc59c989c  phpunit.xml
 c981f3e6ff32017cd87f4b02adc3dfa9  robots.txt
@@ -29828,7 +29828,7 @@ f7f737175be3fed24a98d9ee43b0fcc9  tests/tests/kernel/classes/eZURLTest.php
 f02aa436f2f5221484cacb5dbd40821d  tests/tests/kernel/classes/eZURLWildcardTest.php
 d6d32ab7c5deb4b07a8ab2447412dea3  tests/tests/kernel/classes/eZUpdateScriptCleanupFieldValueRelationsTest.php
 b077ead883a813e3fffba971f691c930  tests/tests/kernel/classes/eZUserAuthenticationTest.php
-65f729bec17c6d6c7a2786b5b14ee14c  tests/tests/kernel/classes/eZUserCacheRoleChangeTest.php
+76166c48b010badc9e9321acc64899eb  tests/tests/kernel/classes/eZUserCacheRoleChangeTest.php
 b2634f946ffd3255da4ea9c64cd1542e  tests/tests/kernel/classes/eZUserDiscountRuleTest.php
 95bdd39574ba9f4500948630a8fd082d  tests/tests/kernel/classes/eZUserEditCancelTest.php
 e3656f8c2c2f6b679b5caef1d957de6c  tests/tests/kernel/classes/eZUserLogoutTest.php
@@ -31209,7 +31209,7 @@ a372f6e5de1712c3fada5181614e3ddf  tests/tests/lib/ezutils/eZExecutionDatabaseUna
 9c724385cea52f5b979e9efbdd7e1dbf  tests/tests/lib/ezutils/eZExecutionExceptionHandlerTest.php
 64d9a92e2dbfc619fb59da22f6a75f36  tests/tests/lib/ezutils/eZExecutionPerRequestRegistrationTest.php
 cbcb2c8f605ba590f0be7688d378548f  tests/tests/lib/ezutils/eZExpiryHandlerCacheDirectoryTest.php
-9816870b4d73b360b85d390d1f9512bc  tests/tests/lib/ezutils/eZExpiryHandlerFreshReadTest.php
+c22f19740730a1447ef71ebe4fd2e02d  tests/tests/lib/ezutils/eZExpiryHandlerFreshReadTest.php
 cd0db0db70720c7f458e1053b5bfc122  tests/tests/lib/ezutils/eZExpiryHandlerLockTest.php
 8f91fc248bab73e6c8781d9c616cea9b  tests/tests/lib/ezutils/eZExtensionCountsTest.php
 417ffc9e1eca0a60e45f8a0e603c53f6  tests/tests/lib/ezutils/eZExtensionNewestFileTimeTest.php

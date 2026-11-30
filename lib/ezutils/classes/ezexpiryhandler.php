@@ -251,7 +251,7 @@ class eZExpiryHandler
         if ( !$existed )
         {
             $permissions = eZINI::instance()->variable( 'FileSettings', 'StorageFilePermissions' );
-            @chmod( $lockPath, octdec( $permissions ) );
+            @chmod( $lockPath, eZFile::fileMode( octdec( $permissions ) ) );
         }
 
         $locked = false;
