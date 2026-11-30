@@ -36,6 +36,11 @@ class eZSiteAccessMatchHostUriTest extends ezpTestCase
                 "www.example.com;admin;admin",
                 "www.example.com;engæ/foo;eng_foo",
                 "www.example.com;engæ;eng",
+                "www.example.com;de;de_site",
+                "www.example.com;de.at;de_at",
+                "www.example.com;a@b;at_b",
+                "www.example.com;a/b;a_b",
+                "www.example.com;/sl/;sl_site",
             )
         );
     }
@@ -98,6 +103,19 @@ class eZSiteAccessMatchHostUriTest extends ezpTestCase
             array( "engæøå/foo", "admin", eZSiteAccess::TYPE_DEFAULT, array() ),
             array( "engæ/fooæ", "eng", eZSiteAccess::TYPE_HTTP_HOST_URI, array( "engæ" ) ),
             array( "engæøå/fooæ", "admin", eZSiteAccess::TYPE_DEFAULT, array() ),
+            // Whole leading segments only, compared literally
+            array( "de-shop/x", "admin", eZSiteAccess::TYPE_DEFAULT, array() ),
+            array( "de", "de_site", eZSiteAccess::TYPE_HTTP_HOST_URI, array( "de" ) ),
+            array( "de/x", "de_site", eZSiteAccess::TYPE_HTTP_HOST_URI, array( "de" ) ),
+            array( "de.at/x", "de_at", eZSiteAccess::TYPE_HTTP_HOST_URI, array( "de.at" ) ),
+            array( "deXat", "admin", eZSiteAccess::TYPE_DEFAULT, array() ),
+            array( "a@b", "at_b", eZSiteAccess::TYPE_HTTP_HOST_URI, array( "a@b" ) ),
+            array( "a/b", "a_b", eZSiteAccess::TYPE_HTTP_HOST_URI, array( "a", "b" ) ),
+            array( "a/b/c", "a_b", eZSiteAccess::TYPE_HTTP_HOST_URI, array( "a", "b" ) ),
+            array( "a/bc", "admin", eZSiteAccess::TYPE_DEFAULT, array() ),
+            array( "a/b-c", "admin", eZSiteAccess::TYPE_DEFAULT, array() ),
+            array( "sl/x", "sl_site", eZSiteAccess::TYPE_HTTP_HOST_URI, array( "sl" ) ),
+            array( "DE/x", "admin", eZSiteAccess::TYPE_DEFAULT, array() ),
         );
     }
 

@@ -265,6 +265,7 @@
     "bc/6.0/seitenweise-anzeige-von-rollen-und-richtlinien.md": "bc/6.0/role-policy-paging.md",
     "bc/6.0/setup-assistent-auf-installierter-website.md": "bc/6.0/setup-wizard-on-installed-site.md",
     "bc/6.0/sicherheit-von-content-view-full.md": "bc/6.0/view_full_security.md",
+    "bc/6.0/siteaccess-wechsel-und-erkennung.md": "bc/6.0/siteaccess-switch-and-matching.md",
     "bc/6.0/soap-einstiegsskript-index-soap.md": "bc/6.0/soap-entry-script-index-soap.md",
     "bc/6.0/sql-abfrage-cache.md": "bc/6.0/sql-query-cache.md",
     "bc/6.0/sqlite-transaktionen.md": "bc/6.0/sqlite-transactions.md",

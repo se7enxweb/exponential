@@ -890,6 +890,8 @@ class eZContentLanguage extends eZPersistentObject
      * Switches on the cronjob mode. In this mode, the languages which are not in the list of the prioritized languages
      * will be automatically added to it.
      *
+     * The mode belongs to the process: it stays when the caches expire and when the process switches siteaccess.
+     *
      * \param enable Optional. If false, it will switch off the cronjob mode. True by default.
      */
     static function setCronjobMode( $enable = true )
@@ -950,6 +952,8 @@ class eZContentLanguage extends eZPersistentObject
     /**
      * Removes all caches forcing it to read from database again for next method calls.
      *
+     * The cronjob mode is not a cache: it stays as set by setCronjobMode().
+     *
      * \static
      * @param bool $expireCluster whether expire cluster or not.
      */
@@ -957,8 +961,7 @@ class eZContentLanguage extends eZPersistentObject
     {
         unset( $GLOBALS['eZContentLanguageList'],
                $GLOBALS['eZContentLanguagePrioritizedLanguages'],
-               $GLOBALS['eZContentLanguageMask'],
-               $GLOBALS['eZContentLanguageCronjobMode'] );
+               $GLOBALS['eZContentLanguageMask'] );
 
         // With the solution to #14227 we also need to clear the cached
         // list of languages

@@ -67,6 +67,7 @@ class expRemoveSubtreeMultiLocationTest extends PHPUnit\Framework\TestCase
 
     public function tearDown(): void
     {
+        eZContentLanguage::clearCronjobMode();
         if ( self::$bootError === null && $this->created )
         {
             $db = eZDB::instance();
