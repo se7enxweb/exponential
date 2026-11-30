@@ -255,6 +255,12 @@ class eZContentCache
 
     static function cleanup( $nodeList, $userId = false )
     {
+        // The counter lets a render that overlaps this clear see it.
+        if ( !empty( $nodeList ) )
+        {
+            eZExpiryHandler::increment( 'content-view-cache-sequence' );
+        }
+
         // The view-cache has a different storage structure than before:
         // var/cache/content/<siteaccess>/<extra-path>/<nodeID>-<hash>.cache
         // Also it uses the cluster file handler to delete files using a wildcard (glob style).

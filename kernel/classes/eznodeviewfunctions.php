@@ -41,6 +41,7 @@ class eZNodeviewfunctions
     static function generateCallback( $file, $args )
     {
         extract( $args );
+        $before = eZExpiryHandler::currentValues( array( 'content-view-cache', 'content-view-cache-sequence' ) );
 
         $res = eZNodeViewFunctions::generateNodeViewData( $tpl, $node, $object, $languageCode, $viewMode, $offset,
                                                           $viewParameters, $collectionAttributes, $validation );
@@ -50,6 +51,9 @@ class eZNodeviewfunctions
         $store = $res['cache_ttl'] != 0;
         // or if explicitly turned off
         if ( !$viewCacheEnabled )
+            $store = false;
+        // A render that overlapped a clear of the view cache may hold data read before it: it is only returned
+        if ( $store && eZExpiryHandler::changedSince( $before ) )
             $store = false;
         $retval = array( 'content' => $res,
                          'scope'   => 'viewcache',
@@ -792,6 +796,8 @@ class eZNodeviewfunctions
      */
     static protected function contentViewGenerateResult( $file, $args )
     {
+        // Read before anything of the node is fetched, so that a clear during the render shows up as a change
+        $before = eZExpiryHandler::currentValues( array( 'content-view-cache', 'content-view-cache-sequence' ) );
         extract( $args );
         $node = eZContentObjectTreeNode::fetch( $NodeID );
         if ( !$node instanceof eZContentObjectTreeNode )
@@ -845,6 +851,9 @@ class eZNodeviewfunctions
         $retval = array( 'content' => $result,
                          'scope'   => 'viewcache',
                          'store'   => !( isset( $noCache ) and $noCache ) );
+        // A render that overlapped a clear of the view cache may hold data read before it: it is only returned
+        if ( $retval['store'] && eZExpiryHandler::changedSince( $before ) )
+            $retval['store'] = false;
         if ( $file !== false && $retval['store'] )
             $retval['binarydata'] = serialize( self::viewCacheFileData( $result ) );
         return $retval;

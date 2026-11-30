@@ -28,7 +28,7 @@ Erweiterungen stehen unter
 | Mechanismus | Was er tut |
 |---|---|
 | `eZContentCacheManager` (`kernel/classes/ezcontentcachemanager.php`) | leert beim Veröffentlichen die View-Caches der betroffenen Knoten und löst das Event `content/cache` aus |
-| `eZExpiryHandler` (`expiry.php` im Cache-Verzeichnis) | hält Ablaufzeitstempel; ein Cache, der älter als sein Zeitstempel ist, wird neu erzeugt |
+| `eZExpiryHandler` (`expiry.php` im Cache-Verzeichnis) | hält Ablaufzeitstempel, wird bei jeder Anfrage von der Platte gelesen (nie über OPcache) und unter `expiry.php.lock` geschrieben; ein Cache, der älter als sein Zeitstempel ist, wird neu erzeugt |
 | Rollenbewusster HTTP-Cache | leert gespeicherte Ansichten bei Inhaltsänderungen (standardmäßig `ContentChangePurges=all`) |
 | SQL-Abfrage-Cache | ein Schreibvorgang in eine Tabelle macht jedes zwischengespeicherte Ergebnis veraltet, das sie gelesen hat |
 | `sevenx_valkey_cache` | umgekehrte Knoten- und Teilbaum-Indizes leeren genau die Einträge, die ein Veröffentlichen betrifft |
@@ -80,6 +80,12 @@ und dem Neuladen von PHP-FPM oder Velocity rendert, wird erneut zwischengespeich
   Sprache.
 - Ein inhaltsabhängiger Cache hört auf das Event `content/cache` oder schlüsselt nach der Änderung der Inhalte, damit ein
   Veröffentlichen ihn erreicht.
+- Ein Generator, der einen Cache aus Daten aufbaut (eine gerenderte Ansicht, ein Rechte-Cache eines Benutzers), liest
+  `eZExpiryHandler::currentValues()`, bevor er seine Daten liest, und speichert das Ergebnis nicht, wenn
+  `eZExpiryHandler::changedSince()` meldet, dass inzwischen geleert wurde; er gibt trotzdem zurück, was er gebaut hat.
+  Code, der einen solchen Cache leert, ruft zuerst `eZExpiryHandler::increment()` auf und entfernt danach die Dateien.
+  Die beiden Zähler heißen `content-view-cache-sequence` und `user-info-cache-sequence`; sie stehen in `expiry.php`, das
+  ohne OPcache gelesen und unter der Sperrdatei `expiry.php.lock` geschrieben wird.
 
 ## Verwandte Seiten
 

@@ -7748,6 +7748,7 @@ class eZContentObject extends eZPersistentObject
      */
     static function expireAllViewCache()
     {
+        eZExpiryHandler::increment( 'content-view-cache-sequence' );
         $handler = eZExpiryHandler::instance();
         $handler->setTimestamp( 'content-view-cache', time() );
         $handler->store();
@@ -7763,6 +7764,7 @@ class eZContentObject extends eZPersistentObject
      */
     static function expireAllCache()
     {
+        eZExpiryHandler::increment( 'content-view-cache-sequence' );
         $handler = eZExpiryHandler::instance();
         $handler->setTimestamp( 'content-view-cache', time() );
         $handler->setTimestamp( 'template-block-cache', time() );
