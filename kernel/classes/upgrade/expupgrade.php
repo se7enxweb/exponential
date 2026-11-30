@@ -224,6 +224,42 @@ class expUpgrade
         return '--code-applied must name a version, tag, branch or commit (letters, digits and ._/+-), not ' . substr( $value, 0, 40 );
     }
 
+    /**
+     * Why --skip-stage is refused (none when it is fine): only the stages code, libraries, database and scripts can
+     * be skipped (finish is the run's own end), and only with a reason (--reason), which the record keeps. Pure.
+     *
+     * @param string[] $skipStages
+     * @param string $reason
+     * @return string[]
+     */
+    public static function skipStageProblems( array $skipStages, $reason )
+    {
+        $problems = array();
+        $skippable = array_values( array_diff( expUpgradeRegistry::STAGES, array( 'finish' ) ) );
+        foreach ( $skipStages as $stage )
+            if ( !in_array( $stage, $skippable, true ) )
+                $problems[] = "--skip-stage: $stage is not a stage that can be skipped (" . implode( ', ', $skippable ) . ')';
+        if ( $skipStages && trim( (string)$reason ) === '' )
+            $problems[] = '--skip-stage needs --reason=<why the stage is skipped on purpose>; the reason is kept in the upgrade records';
+        if ( mb_strlen( (string)$reason ) > 500 )
+            $problems[] = '--reason is longer than 500 characters';
+        return $problems;
+    }
+
+    /**
+     * The earlier stages the stage-order check looks at: all of them but the ones skipped on purpose. Pure.
+     *
+     * @param string[] $earlier
+     * @param array $skipped stage => reason
+     * @return string[]
+     */
+    public static function stagesToCheck( array $earlier, array $skipped )
+    {
+        return array_values( array_filter( $earlier, function ( $stage ) use ( $skipped ) {
+            return !isset( $skipped[$stage] );
+        } ) );
+    }
+
     /** @return string the version of the code (eZPublishSDK) */
     public static function kernelVersion()
     {
@@ -266,6 +302,11 @@ class expUpgrade
                     $report['errors'][] = "no step $id (./console exp:upgrade:steps lists them)";
             if ( ( $problem = self::codeAppliedProblem( isset( $options['code-applied'] ) ? $options['code-applied'] : '' ) ) !== '' )
                 $report['errors'][] = $problem;
+            // stages an operator skips on purpose (--skip-stage, with --reason): recorded, so later runs do not wait for them
+            $skipStages = self::listOption( isset( $options['skip-stage'] ) ? $options['skip-stage'] : array() );
+            $skipReason = isset( $options['reason'] ) ? trim( (string)$options['reason'] ) : '';
+            foreach ( self::skipStageProblems( $skipStages, $skipReason ) as $problem )
+                $report['errors'][] = $problem;
             // a production installation is never written without a backup, unless the operator insists
             // --no-caption and --no-backup are the same (the caption is the backup); so are their --force-* forms
             $noCaption = !empty( $options['no-backup'] ) || !empty( $options['no-caption'] );
@@ -279,14 +320,32 @@ class expUpgrade
                 return $report;
             }
 
+            // the skips: this run's (written now when it applies) and the ones recorded for this kernel version
+            $skipped = expUpgradeRecord::skippedStages( expUpgradeRecord::exists( $db ) === true ? expUpgradeRecord::all( $db ) : array(), self::kernelVersion() );
+            foreach ( $skipStages as $stageName )
+            {
+                $skipped[$stageName] = $skipReason;
+                if ( $apply )
+                {
+                    if ( !expUpgradeRecord::writeSkip( $db, $stageName, $skipReason, self::kernelVersion() ) )
+                        $report['warnings'][] = "--skip-stage=$stageName holds for this run only: no table " . expUpgradeRecord::TABLE . ' to record it in yet';
+                    self::audit( 'system.upgrade.step', array( 'object' => array( 'type' => 'upgrade_step', 'id' => expUpgradeRecord::SKIP_PREFIX . $stageName ),
+                                                               'result' => 'success', 'reason' => mb_substr( $skipReason, 0, 200 ),
+                                                               'x' => array( 'stage' => $stageName, 'skipped' => true ) ) );
+                }
+            }
+            if ( $skipped )
+                $report['skipped_stages'] = $skipped;
+
             // the order of the stages: a stage left out of the run must not have pending steps before a later one writes
+            // (a stage skipped on purpose does not count)
             if ( $apply && empty( $options['force-order'] ) )
             {
                 $first = null;
                 foreach ( expUpgradeRegistry::STAGES as $i => $name )
                     if ( in_array( $name, $stages, true ) && $first === null )
                         $first = $i;
-                $earlier = array_slice( expUpgradeRegistry::STAGES, 0, (int)$first );
+                $earlier = self::stagesToCheck( array_slice( expUpgradeRegistry::STAGES, 0, (int)$first ), $skipped );
                 if ( $earlier )
                 {
                     $before = self::status( $earlier, self::orderCheckOptions( $options, $db, $registry ) );
@@ -310,6 +369,12 @@ class expUpgrade
             $outcome = array();
             foreach ( $stages as $stageName )
             {
+                // a stage this run skips on purpose: none of its steps is looked at or run
+                if ( in_array( $stageName, $skipStages, true ) )
+                {
+                    $report['stages'][] = array( 'stage' => $stageName, 'state' => 'skipped', 'pending' => 0, 'steps' => array(), 'skipped' => $skipReason );
+                    continue;
+                }
                 // the finish stage has work when this run changed something (a dry run: would change something), or
                 // when it is run on its own
                 if ( $stageName === 'finish' )
@@ -443,6 +508,19 @@ class expUpgrade
                     $stageReport['steps'][] = $entry;
                 }
                 $stageReport['state'] = self::stageState( $stageReport['steps'] );
+                if ( isset( $skipped[$stageName] ) )
+                {
+                    // a stage skipped earlier that has now run in full: its skip no longer holds
+                    if ( $apply && !$stop && in_array( $stageReport['state'], array( 'done', 'not-needed' ), true ) )
+                    {
+                        expUpgradeRecord::removeSkip( $db, $stageName );
+                        unset( $report['skipped_stages'][$stageName] );
+                        if ( empty( $report['skipped_stages'] ) )
+                            unset( $report['skipped_stages'] );
+                    }
+                    else
+                        $stageReport['skipped'] = $skipped[$stageName];
+                }
                 $report['stages'][] = $stageReport;
             }
             if ( $locked )

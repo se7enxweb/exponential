@@ -681,6 +681,43 @@ class expCacheManager
                                    . $c['records'] . ' old user records (' . $c['kept'] . ' entries kept)', array(), false, $c );
     }
 
+    /**
+     * Renews the HTTP cache contract (var/<site>/cache/exphttpcache/contract.php): the file is removed, and the next
+     * web request of a cached siteaccess writes it again from httpcache.ini and that web server's own session
+     * settings (a script never writes it: its session settings may not be the web server's). Until then the early
+     * exit answers nothing from the cache and every page is rendered. Before, renewing it meant removing the file by
+     * hand. The pages stored under the old contract are cleared too (a new generation), unless $keepPages: their
+     * keys stay valid as long as the secret (beside the contract) is kept, which it is.
+     *
+     * @param bool $dryRun
+     * @param bool $keepPages true: keep the stored pages
+     * @return array result
+     */
+    public static function renewHttpCacheContract( $dryRun = false, $keepPages = false )
+    {
+        $dir = self::httpCacheDirectory();
+        $file = $dir . '/contract.php';
+        if ( !is_file( $file ) )
+            return self::result( false, 'there is no HTTP cache contract in ' . $dir . ' (the next web request of a cached'
+                                        . ' siteaccess writes one when httpcache.ini has the cache enabled)', array(), $dryRun );
+        $contract = self::httpCacheContract();
+        $items = array( array( 'path' => $file, 'what' => 'removed; the next web request of a cached siteaccess writes it again' ) );
+        if ( $contract && !$keepPages )
+            $items[] = array( 'tag' => '*', 'what' => 'a new generation: every page stored under the old contract' );
+        if ( $dryRun )
+            return self::result( true, 'would renew the HTTP cache contract', $items, true );
+
+        // the generation first: once the contract is gone, a script can no longer reach the state through it
+        if ( $contract && !$keepPages )
+            $contract->bumpGeneration();
+        if ( !@unlink( $file ) && is_file( $file ) )
+            return self::result( false, 'the HTTP cache contract ' . $file . ' cannot be removed (permissions?)', $items );
+        if ( function_exists( 'opcache_invalidate' ) )
+            @opcache_invalidate( $file, true );
+        return self::result( true, 'The HTTP cache contract was removed; the next web request of a cached siteaccess'
+                                   . ' writes it again' . ( $contract && !$keepPages ? ', and every page is rendered again' : '' ), $items );
+    }
+
     /** Starts the hit/miss counters again (setup/info "Reset counters"). */
     public static function httpCacheResetStatistics( $dryRun = false )
     {

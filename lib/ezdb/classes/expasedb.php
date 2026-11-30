@@ -167,7 +167,7 @@ class expASEDB extends expSQLServerDB
      */
     public function prepareStatement( $sql )
     {
-        $sql = expASEDialect::rewrite( $sql );
+        $sql = expASEDialect::likeEscapeBrackets( expASEDialect::rewrite( $sql ) );
         $kind = expASEDialect::statementKind( $sql );
         $identityTable = null;
         $identityInsert = null;

@@ -3,18 +3,19 @@
 {def $group_titles = hash( 'recommended', "Recommended"|i18n("design/standard/setup/init"),
                            'tested', "Full site, tested in CI"|i18n("design/standard/setup/init"),
                            'compatible', "Full site, compatible service (same engine)"|i18n("design/standard/setup/init"),
-                           'experimental', "Experimental / not for a site"|i18n("design/standard/setup/init") )
+                           'other', "Other supported databases"|i18n("design/standard/setup/init"),
+                           'experimental', "Experimental: not yet tested against a server"|i18n("design/standard/setup/init") )
      $group_notes = hash( 'recommended', "The default, and the recommended database server."|i18n("design/standard/setup/init"),
                           'tested', "A whole site installs and runs; tested in the project's CI or measured live."|i18n("design/standard/setup/init"),
-                          'compatible', "A managed service of an engine tested above; the service itself is not tested live."|i18n("design/standard/setup/init"),
-                          'experimental', "Not tested against a server, or not usable for a site. Databases that hold data tables only are connected after the installation."|i18n("design/standard/setup/init") )
+                          'compatible', "The same engine as a database tested above, as a managed service or over another route; that service or route is not tested live."|i18n("design/standard/setup/init"),
+                          'experimental', "These can install a site but have not been proven against a live server yet. Choose a group above for a production site."|i18n("design/standard/setup/init") )
      $level_names = hash( 'default', "Default, no database server"|i18n("design/standard/setup/init"),
                           'recommended', "Recommended database server"|i18n("design/standard/setup/init"),
                           'ci', "Full site, tested"|i18n("design/standard/setup/init"),
                           'supported', "Full site, supported"|i18n("design/standard/setup/init"),
                           'service', "Same engine, service not tested live"|i18n("design/standard/setup/init"),
-                          'notforsite', "Not usable for a site (driver untested)"|i18n("design/standard/setup/init"),
-                          'experimental', "Experimental, not tested against a server"|i18n("design/standard/setup/init") )
+                          'sameengine', "Same Db2 engine as the proven site; the ODBC route is not yet tested live"|i18n("design/standard/setup/init"),
+                          'experimental', "Experimental, not yet tested against a server"|i18n("design/standard/setup/init") )
      $cluster_names = hash( 'several', "DFS cluster, any number of web servers"|i18n("design/standard/setup/init"),
                             'one', "DFS cluster on one machine"|i18n("design/standard/setup/init"),
                             'shared', "Web servers share the database, no DFS backend"|i18n("design/standard/setup/init"),
@@ -43,11 +44,21 @@
 <form method="post" action="{$script}">
 <div class="dbc">
 {foreach $database_groups as $group}
-<fieldset class="dbc-group dbc-group-{$group.identifier|wash}">
+<fieldset class="dbc-group dbc-group-{$group.identifier|wash}{if $group.folded} dbc-group-folded{/if}">
+{* a folded group is a native <details>: closed by default, open when it holds the preselected database; no JS needed *}
+{if $group.folded}
+<details class="dbc-fold"{if $group.open} open="open"{/if}>
+  <summary class="dbc-legend dbc-fold-summary">
+{else}
   <legend class="dbc-legend">
+{/if}
     <span class="dbc-legend-title">{if is_set( $group_titles[$group.identifier] )}{$group_titles[$group.identifier]}{else}{$group.identifier|wash}{/if}</span>
     <span class="dbc-legend-count">{$group.databases|count}</span>
+{if $group.folded}
+  </summary>
+{else}
   </legend>
+{/if}
   {if is_set( $group_notes[$group.identifier] )}<p class="dbc-group-note">{$group_notes[$group.identifier]}</p>{/if}
   <ul class="dbc-list">
   {foreach $group.databases as $database}
@@ -57,7 +68,7 @@
         <label class="radio dbc-label" for="eZSetupDatabase{$database.type}">
           <span class="dbc-name">{$database.name|wash}{if $database.recommended} <span class="dbc-badge">{"recommended"|i18n("design/standard/setup/init")}</span>{/if}</span>
           <span class="dbc-meta">
-            <span class="dbc-ext">{if $database.choice.extension}{$database.choice.extension|wash}{else}{$no_extension}{/if}</span>
+            {if eq( $database.choice.extension, 'none' )}<span class="dbc-ext">{$no_extension}</span>{elseif $database.choice.extension}<span class="dbc-ext">{$database.choice.extension|wash}</span>{/if}
             {if is_set( $level_names[$database.choice.level] )}<span class="dbc-level dbc-level-{$database.choice.level|wash}">{$level_names[$database.choice.level]}</span>{/if}
           </span>
         </label>
@@ -67,7 +78,7 @@
         <dl class="dbc-facts">
           {if $database.choice.covers}<dt>{"Covers"|i18n("design/standard/setup/init")}</dt><dd>{$database.choice.covers|wash}</dd>{/if}
           {if $database.choice.same_engine}<dt>{"Same engine, untested"|i18n("design/standard/setup/init")}</dt><dd>{$database.choice.same_engine|wash}</dd>{/if}
-          <dt>{"Site"|i18n("design/standard/setup/init")}</dt><dd>{if eq( $database.choice.level, 'experimental' )}{"Installs; not tested against a server"|i18n("design/standard/setup/init")}{elseif eq( $database.choice.level, 'notforsite' )}{$level_names.notforsite}{else}{"The whole site: content, administration, users"|i18n("design/standard/setup/init")}{/if}</dd>
+          <dt>{"Site"|i18n("design/standard/setup/init")}</dt><dd>{if eq( $database.choice.level, 'experimental' )}{"Installs a site; not yet tested against a server"|i18n("design/standard/setup/init")}{else}{"The whole site: content, administration, users"|i18n("design/standard/setup/init")}{/if}</dd>
           {if eq( $database.choice.transactions, 'none' )}<dt>{"Transactions"|i18n("design/standard/setup/init")}</dt><dd>{"No interactive transactions: every statement commits on its own, a ROLLBACK cannot undo"|i18n("design/standard/setup/init")}</dd>{/if}
           {if is_set( $cluster_names[$database.choice.cluster] )}<dt>{"Cluster"|i18n("design/standard/setup/init")}</dt><dd>{$cluster_names[$database.choice.cluster]}</dd>{/if}
           <dt>{"Search"|i18n("design/standard/setup/init")}</dt><dd>{"The built-in search engine"|i18n("design/standard/setup/init")}</dd>
@@ -79,6 +90,9 @@
     </li>
   {/foreach}
   </ul>
+{if $group.folded}
+</details>
+{/if}
 </fieldset>
 {/foreach}
 </div>

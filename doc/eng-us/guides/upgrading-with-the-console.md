@@ -180,6 +180,23 @@ On the way to 6.0.15 this stage also swaps the kernel's libraries: the release's
 `zetacomponents/*`, so `composer install` removes each upstream package and installs its fork. The dry run lists both.
 The classes are the same; see [Upgrade notes: the switch to Exponential Components](../bc/6.0/expcomponents.md).
 
+### Skipping a stage on purpose
+
+Some installations must never have a stage run, for example the libraries stage where the extensions are live git
+checkouts that Composer must not touch. Skip it on purpose with `--skip-stage=<stage>` and say why with `--reason`:
+
+```bash
+./console exp:upgrade --apply --stages=database,scripts --skip-stage=libraries --reason="extensions are git checkouts; vendor/ is kept by hand"
+./console exp:upgrade:status
+```
+
+The skip is recorded in the upgrade records (`skip-stage:<stage>`, state `skipped`, the reason as its message) for this
+kernel version. Later runs of the stages after it, also without the option, no longer wait for it, and the report
+lists it under `skipped_stages`. Only `code`, `libraries`, `database` and `scripts` can be skipped, and only with a
+reason. A skip holds until the kernel version changes or the stage runs in full (`--stages=libraries --apply`), which
+removes it. Unlike `--force-order`, which skips the check of every earlier stage for one run, `--skip-stage` names the
+stage and leaves the check of every other one in place.
+
 ## Captions
 
 A caption is a safe point in time: git_manager's full backup (`extension/git_manager`, the database dump and the

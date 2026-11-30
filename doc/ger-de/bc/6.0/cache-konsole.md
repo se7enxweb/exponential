@@ -126,6 +126,7 @@ cachebare. Das Crawlen ist dasselbe, das `bin/php/makestaticcache.php` und die S
 | `exp:cache httpcache purge --tag=c17,pl2` | — | Seiten mit diesen Tags (`l<node>`, `c<object>`, `pl<parent>`, `ct<class>`, `s<section>`, `p<path node>`, `dq`, `ez-all`) |
 | `exp:cache httpcache gc` | Systeminformationen, Aufräumen | entfernt abgelaufene und gelöschte Einträge, verwaiste Bodies, alte Benutzerdatensätze |
 | `exp:cache httpcache reset-stats` | Systeminformationen, Zähler zurücksetzen | startet die Zähler für Treffer und Fehlschläge neu |
+| `exp:cache httpcache renew-contract [--keep]` | — | erneuert den Vertrag (`exphttpcache/contract.php`): Die Datei wird entfernt, und die nächste Webanfrage eines gecachten Siteaccess schreibt sie neu aus `httpcache.ini` und den eigenen Sitzungseinstellungen dieses Webservers (ein Skript schreibt sie nie). Bis dahin wird nichts aus dem Cache beantwortet. Die gespeicherten Seiten werden ebenfalls geleert (eine neue Generation); `--keep` behält sie. Mit dem Siteaccess der Site (`--siteaccess=<name>`) aufrufen, wie die anderen Aktionen. Bisher musste die Datei von Hand entfernt werden |
 
 Ist der HTTP-Cache in `httpcache.ini` ausgeschaltet, antworten die leerenden Aktionen mit FAIL „switched off“, genau
 wie die Schaltfläche.

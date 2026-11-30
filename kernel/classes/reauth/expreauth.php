@@ -13,7 +13,8 @@
  * first combination whose every way the user has, by default the password AND one of their passkeys, else the
  * password and the code of their authenticator app, else the password alone, else a passkey alone (an account
  * without a password). Another combination of the same strength is offered beside it (combinations()), never a
- * weaker one.
+ * weaker one. An account listed in [PasskeySettings] PromptExcludeUserIDs[] or PromptExcludeGroupIDs[]
+ * (expPasskeyPrompts) is offered the combinations without a passkey first (quietCombinations()).
  *
  * Which requests ask: the rules of the groups of [ReauthSettings] Groups[] whose [ReauthGroup_<name>] Enabled=true
  * (expReauthRules). By default account (one's own password, passkeys, two-step sign-in, API keys and e-mail address),
@@ -159,6 +160,54 @@ class expReauth
                 $out[] = $combination;
         }
         return $out;
+    }
+
+    /**
+     * The combinations for an account that gets no passkey prompts (expPasskeyPrompts): those the user can answer
+     * without a passkey come first (combinations() of the other ways), and the lines of $factors with a passkey and
+     * as many ways follow, so a stored passkey can still be chosen on purpose ("Or:"). An account that can answer
+     * nothing without a passkey gets combinations() unchanged. Pure.
+     *
+     * @param string[] $available methods()
+     * @param array[] $factors parseFactors()
+     * @return array[]
+     */
+    public static function quietCombinations( array $available, array $factors )
+    {
+        $first = self::combinations( array_values( array_diff( $available, array( self::METHOD_PASSKEY ) ) ), $factors );
+        if ( !$first || !in_array( self::METHOD_PASSKEY, $available, true ) )
+            return $first ?: self::combinations( $available, $factors );
+        $size = count( $first[0] );
+        foreach ( $factors as $combination )
+            if ( in_array( self::METHOD_PASSKEY, $combination, true ) && count( $combination ) === $size
+                 && !array_diff( $combination, $available ) )
+                $first[] = $combination;
+        return $first;
+    }
+
+    /**
+     * The combinations offered to an account: combinations(), or quietCombinations() for an account without passkey
+     * prompts. Pure.
+     *
+     * @param string[] $available methods()
+     * @param array[] $factors parseFactors()
+     * @param bool $quiet expPasskeyPrompts::isExcluded()
+     * @return array[]
+     */
+    public static function combinationsFor( array $available, array $factors, $quiet )
+    {
+        return $quiet ? self::quietCombinations( $available, $factors ) : self::combinations( $available, $factors );
+    }
+
+    /**
+     * Whether an account gets no passkey prompts ([PasskeySettings] PromptExclude*).
+     *
+     * @param eZUser $user
+     * @return bool
+     */
+    protected static function quiet( eZUser $user )
+    {
+        return class_exists( 'expPasskeyPrompts' ) && expPasskeyPrompts::isExcluded( $user );
     }
 
     /**
@@ -347,7 +396,7 @@ class expReauth
         $settings = self::settings();
         if ( empty( $settings['enabled'] ) )
             return false;
-        if ( !self::signInCounts( self::methods( $user ), $settings['factors'], $used ) )
+        if ( !self::signInCounts( self::methods( $user ), $settings['factors'], $used, self::quiet( $user ) ) )
             return false;
         self::markFresh( $user, 'signin:' . implode( '+', $used ), $settings['minutes'] );
         return true;
@@ -360,11 +409,12 @@ class expReauth
      * @param string[] $available methods()
      * @param array[] $factors parseFactors()
      * @param string[] $used
+     * @param bool $quiet an account without passkey prompts (quietCombinations())
      * @return bool
      */
-    public static function signInCounts( array $available, array $factors, array $used )
+    public static function signInCounts( array $available, array $factors, array $used, $quiet = false )
     {
-        foreach ( self::combinations( $available, $factors ) as $combination )
+        foreach ( self::combinationsFor( $available, $factors, $quiet ) as $combination )
             if ( !array_diff( $combination, $used ) )
                 return true;
         return false;
@@ -452,7 +502,7 @@ class expReauth
     public static function offeredCombinations( eZUser $user, $settings = null )
     {
         $settings = $settings ?: self::settings();
-        return self::combinations( self::methods( $user ), $settings['factors'] );
+        return self::combinationsFor( self::methods( $user ), $settings['factors'], self::quiet( $user ) );
     }
 
     /**
@@ -841,7 +891,7 @@ class expReauth
         $methods = self::methods( $user );
         $combinations = array();
         $usesPasskey = false;
-        foreach ( self::combinations( $methods, $settings['factors'] ) as $combination )
+        foreach ( self::combinationsFor( $methods, $settings['factors'], self::quiet( $user ) ) as $combination )
         {
             $combinations[] = array( 'key' => implode( '+', $combination ), 'methods' => $combination );
             $usesPasskey = $usesPasskey || in_array( self::METHOD_PASSKEY, $combination, true );

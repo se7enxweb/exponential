@@ -55,8 +55,16 @@ class expUpgradeGit
      */
     public static function git( $path, array $arguments, $seconds = 120 )
     {
-        return self::in( $path, function ( $gm ) use ( $arguments, $seconds ) {
-            return $gm->git( $arguments, $seconds );
+        // GitManager runs git in the working tree it found when it was first made, not in the current directory:
+        // where the document root links .git to another installation's (a host sharing an installation, such as
+        // edit.<site> beside <site>), that is the installation's root, whatever directory in() changed into. git
+        // then worked on the installation's own repository instead of the checkout ("status" of the whole site:
+        // wrong answers, and tens of seconds on every dashboard). -C with the absolute path makes git work in $path.
+        $real = realpath( (string)$path );
+        if ( $real === false || !is_dir( $real ) )
+            throw new RuntimeException( "cannot enter $path" );
+        return self::in( $real, function ( $gm ) use ( $real, $arguments, $seconds ) {
+            return $gm->git( array_merge( array( '-C', $real ), $arguments ), $seconds );
         } );
     }
 

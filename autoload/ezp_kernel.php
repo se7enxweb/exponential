@@ -1908,6 +1908,7 @@ return array(
       'expPasskeyLogin'                                              => 'kernel/classes/passkey/exppasskeylogin.php',
       'expPasskeyPolicy'                                             => 'kernel/classes/passkey/exppasskeypolicy.php',
       'expPasskeyPolicyHandler'                                      => 'kernel/classes/passkey/exppasskeypolicyhandler.php',
+      'expPasskeyPrompts'                                            => 'kernel/classes/passkey/exppasskeyprompts.php',
       'expPasskeySchema'                                             => 'kernel/classes/passkey/exppasskeyschema.php',
       'expPasskeyService'                                            => 'kernel/classes/passkey/exppasskeyservice.php',
       'expPasskeySettings'                                           => 'kernel/classes/passkey/exppasskeysettings.php',

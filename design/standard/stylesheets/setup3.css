@@ -1,8 +1,8 @@
 /*
- * The setup wizard, 2026: one card on a calm dark page.
+ * The setup wizard, 2026: one card on a calm light page.
  *
  * Loaded after setup.css and setup2.css and only overrides them; no step
- * template changes. The page is a slate background with a soft glow of the
+ * template changes. The page is a light grey background with a soft glow of the
  * brand orange; the wizard is a white card with the logo, the progress (moved up
  * from the bottom, so it is seen first), the step on the left and Help and
  * Summary in a light side panel on the right, which goes under the step on
@@ -16,7 +16,7 @@
   --wz-muted: #5d6573;
   --wz-line: #e3e6eb;
   --wz-soft: #f6f7f9;
-  --wz-page: #161b25;
+  --wz-page: #eef1f5;
   --wz-radius: 14px;
 }
 
@@ -33,9 +33,9 @@ body {
   color: var(--wz-ink);
   font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   background:
-    radial-gradient(900px 520px at 85% -10%, rgba(242, 106, 33, 0.28), transparent 60%),
-    radial-gradient(700px 480px at -10% 110%, rgba(64, 120, 192, 0.22), transparent 60%),
-    linear-gradient(160deg, #1d2431 0%, #141922 100%) fixed;
+    radial-gradient(900px 520px at 85% -10%, rgba(242, 106, 33, 0.10), transparent 60%),
+    radial-gradient(700px 480px at -10% 110%, rgba(64, 120, 192, 0.08), transparent 60%),
+    linear-gradient(160deg, #f4f6f9 0%, #e9edf2 100%) fixed;
 }
 
 /* The card */
@@ -348,7 +348,8 @@ fieldset td > label.textfield { display: inline-block; padding-top: 8px; }
  * Choose database system (setup/init/database_choice.tpl): the databases in
  * groups by how proven their support is, each a card with its name, the PHP
  * extension and the level, and a native <details> with what it supports.
- * Colours only from the --dbc-* tokens, which have dark values below.
+ * Colours only from the --dbc-* tokens. Light only, like the rest of the setup
+ * wizard: the panel does not follow a dark colour scheme.
  */
 :root {
   --dbc-surface: #ffffff;
@@ -374,56 +375,6 @@ fieldset td > label.textfield { display: inline-block; padding-top: 8px; }
   --dbc-experimental-tint: #f3f4f6;
   --dbc-experimental-text: #3f4652;
   --dbc-radius: 10px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --dbc-surface: #1b212c;
-    --dbc-surface-alt: #222a37;
-    --dbc-ink: #e8ebf0;
-    --dbc-muted: #b3bbc7;
-    --dbc-line: #364052;
-    --dbc-shadow: rgba(0, 0, 0, 0.35);
-    --dbc-focus: #ff9a5c;
-    --dbc-selected: #33251b;
-    --dbc-selected-line: #f58a4b;
-    --dbc-code: #2b3443;
-    --dbc-recommended: #4cc483;
-    --dbc-recommended-tint: #16261d;
-    --dbc-recommended-text: #93e3b6;
-    --dbc-tested: #6ea2ef;
-    --dbc-tested-tint: #162236;
-    --dbc-tested-text: #b0cdf8;
-    --dbc-compatible: #e0ad4a;
-    --dbc-compatible-tint: #2a2314;
-    --dbc-compatible-text: #f2d290;
-    --dbc-experimental: #a7afbd;
-    --dbc-experimental-tint: #232831;
-    --dbc-experimental-text: #d3d8e0;
-  }
-}
-:root[data-theme="dark"] {
-  --dbc-surface: #1b212c;
-  --dbc-surface-alt: #222a37;
-  --dbc-ink: #e8ebf0;
-  --dbc-muted: #b3bbc7;
-  --dbc-line: #364052;
-  --dbc-shadow: rgba(0, 0, 0, 0.35);
-  --dbc-focus: #ff9a5c;
-  --dbc-selected: #33251b;
-  --dbc-selected-line: #f58a4b;
-  --dbc-code: #2b3443;
-  --dbc-recommended: #4cc483;
-  --dbc-recommended-tint: #16261d;
-  --dbc-recommended-text: #93e3b6;
-  --dbc-tested: #6ea2ef;
-  --dbc-tested-tint: #162236;
-  --dbc-tested-text: #b0cdf8;
-  --dbc-compatible: #e0ad4a;
-  --dbc-compatible-tint: #2a2314;
-  --dbc-compatible-text: #f2d290;
-  --dbc-experimental: #a7afbd;
-  --dbc-experimental-tint: #232831;
-  --dbc-experimental-text: #d3d8e0;
 }
 
 div.dbc-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
@@ -480,6 +431,26 @@ legend.dbc-legend {
   color: var(--dbc-accent-text);
 }
 legend.dbc-legend + * { clear: both; }
+/* a folded group (FoldedGroupList): a native <details>, its summary looks like the legend of the open groups */
+fieldset.dbc-group-folded { padding-bottom: 0; }
+details.dbc-fold[open] { padding-bottom: 12px; }
+summary.dbc-fold-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 2px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dbc-accent-text);
+}
+summary.dbc-fold-summary::-webkit-details-marker { display: none; }
+summary.dbc-fold-summary::before { content: "\25B8"; display: inline-block; width: 1em; }
+details.dbc-fold[open] > summary.dbc-fold-summary::before { content: "\25BE"; }
+summary.dbc-fold-summary:focus-visible { outline: 3px solid var(--dbc-focus); outline-offset: 2px; border-radius: 4px; }
+details.dbc-fold[open] > summary.dbc-fold-summary { padding-bottom: 0; }
 span.dbc-legend-count {
   min-width: 22px;
   padding: 0 7px;

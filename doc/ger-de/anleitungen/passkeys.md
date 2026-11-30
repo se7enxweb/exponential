@@ -114,6 +114,7 @@ Sie einen Administrator: Er kann den Passkey widerrufen (Abschnitt 7) und ein ne
 | `AuthenticatorNames[]` | leer | Namen von Authentifikatormodellen, die die eingebaute Liste nicht kennt oder anders nennt: `AuthenticatorNames[<aaguid>]=<Name>` |
 | `Policy`, `PasswordSignIn`, `GroupPolicy[]`, `GroupPasswordSignIn[]`, `UserPolicy[]`, `UserPasswordSignIn[]`, `PolicyHandlers[]`, `ExemptViews[]` | siehe Abschnitt 6 | Die Passkey-Richtlinie |
 | `ConsoleSlots[]` | leer | Templates unter der Liste auf `user/passkeys` (Abschnitt 12) |
+| `PromptExcludeUserIDs[]`, `PromptExcludeGroupIDs[]` | leer | Konten, denen nie ein Passkey angeboten wird (Abschnitt 6, „Konten ohne Passkey-Aufforderung“) |
 
 Passkeys brauchen eine sichere Seite: HTTPS oder beim Entwickeln `http://localhost`. Eine IP-Adresse ist keine
 gültige Relying-Party-ID.
@@ -169,6 +170,40 @@ Die Richtlinie greift gleich nach „Passwort bei der nächsten Anmeldung änder
 der erste Passkey fragt „Identität bestätigen“; eine Anmeldung, die schon nach dem fragte, was gefragt würde (das
 Passwort eines Kontos, das nichts weiter hat, das Passwort und der Code der Authenticator-App), zählt als diese
 Bestätigung, ein gerade angemeldeter Benutzer wird also nicht noch einmal gefragt.
+
+### Konten ohne Passkey-Aufforderung
+
+Manche Konten sollen ihre Passkeys behalten, aber nie aufgefordert werden, einen zu benutzen. Der Administrator
+nennt sie; der Benutzer kann es nicht ändern:
+
+```ini
+# settings/override/site.ini.append.php
+[PasskeySettings]
+# eine Benutzerobjekt-ID oder ein Login je Zeile
+PromptExcludeUserIDs[]=14
+# eine Benutzergruppen-Objekt-ID je Zeile
+PromptExcludeGroupIDs[]=12
+```
+
+Für ein genanntes Konto gilt:
+
+- **„Identität bestätigen“** fragt zuerst ohne Passkey: das Passwort, oder das Passwort und den Code der
+  Authenticator-App, wenn das Konto eine hat. Eine Kombination mit Passkey gleicher Stärke steht als „Oder:“ daneben,
+  ein gespeicherter Passkey lässt sich also bewusst weiter benutzen. Ein Konto, das sich nur mit einem Passkey
+  bestätigen kann (kein Passwort), behält ihn. Mit den ausgelieferten `[ReauthSettings] Factors[]` wird ein Konto mit
+  Passwort und Passkey, aber ohne Authenticator-App nur nach dem Passwort gefragt statt nach Passwort und Passkey:
+  Nennen Sie ein Konto nur, wenn das gewollt ist. Der zweite Schritt der Anmeldung (zweistufige Anmeldung) ändert
+  sich nicht.
+- **Kein Vorschlag, einen Passkey hinzuzufügen**: `Policy=preferred` (auch aus einer Gruppe) zählt als `optional`,
+  das Konto wird nach der Anmeldung nicht zu `user/passkeys` geschickt. `required` ist eine Regel, kein Vorschlag,
+  und bleibt; setzen Sie zusätzlich `UserPolicy[<id>]=optional`, um sie aufzuheben.
+- **Kein Passkey-Autofill im Anmeldeformular** eines Browsers, mit dem sich das Konto anmeldet. Das Formular erscheint,
+  bevor jemand bekannt ist; deshalb markiert das Cookie `ExpPasskeyQuiet` (HttpOnly, Pfad der Installation, etwa 400
+  Tage, keine Benutzer-ID darin) den Browser, solange ein genanntes Konto angemeldet ist, und die Markierung
+  verschwindet, wenn sich auf diesem Browser ein nicht genanntes Konto anmeldet. Das Cookie zählt nur, solange eine
+  der beiden Listen gesetzt ist. Die Schaltfläche „Mit Passkey anmelden“ bleibt. Ohne Markierung (ein neuer Browser)
+  zeigt das Autofill die Passkeys nur in den Vorschlägen des Benutzernamenfelds; es öffnet von sich aus keinen Dialog.
+- Die gespeicherten Passkeys bleiben auf `user/passkeys`, und die Anmeldung mit einem davon funktioniert weiter.
 
 ## 7. Die Passkeys eines anderen Kontos
 

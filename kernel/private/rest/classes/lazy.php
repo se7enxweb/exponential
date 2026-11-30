@@ -56,8 +56,13 @@ class ezpRestDbConfig implements ezcBaseConfigurationInitializer
 
         if ( !isset( $dbMapping[$dbType] ) )
         {
-            // @TODO: Add a proper exception type here.
-            throw new Exception( "Unknown / unmapped DB type '$dbType'" );
+            $wireType = self::wireProtocolType( $dbType );
+            if ( $wireType === null )
+            {
+                // @TODO: Add a proper exception type here.
+                throw new Exception( "Unknown / unmapped DB type '$dbType'" );
+            }
+            $dbMapping[$dbType] = $wireType;
         }
 
         $dbType = $dbMapping[$dbType];
@@ -67,12 +72,87 @@ class ezpRestDbConfig implements ezcBaseConfigurationInitializer
         $dsn = "{$dbType}://" . rawurlencode( (string)$dbUser ) . ":" . rawurlencode( (string)$dbPass ) . "@{$dsnHost}/{$dbName}";
         if ( $dbType === 'mysql' )
         {
-            // The site's own connections speak this charset; without the option
+            // The charset the site's own connections speak; without the option
             // the connection takes the server's default instead.
-            $dsn .= '?charset=' . rawurlencode( eZMySQLCharset::mapTo( 'utf-8' ) );
+            $dsn .= '?charset=' . rawurlencode( self::mysqlCharset() );
+        }
+        else if ( $dbType === 'oracle' )
+        {
+            // As the site's oci8 connection (ezoracle): without it PDO_OCI
+            // takes the client's NLS_LANG, often a single-byte charset.
+            $dsn .= '?charset=' . rawurlencode( self::oracleCharset() );
         }
 
         return $dsn;
+    }
+
+    /**
+     * The MySQL name of the charset the site's own database connections use: site.ini [DatabaseSettings] Charset,
+     * else the internal charset (as eZDB::instance() chooses it), resolved and mapped as eZMySQLiDB does. A site
+     * set to utf-8 gets utf8, one set to utf8mb4 gets utf8mb4.
+     *
+     * @return string
+     */
+    public static function mysqlCharset()
+    {
+        return eZMySQLCharset::mapTo( eZCharsetInfo::realCharsetCode( self::siteCharset() ) );
+    }
+
+    /**
+     * The site's charset for the database connections, as eZDB::instance() chooses it: site.ini [DatabaseSettings]
+     * Charset, else the internal charset.
+     *
+     * @return string
+     */
+    protected static function siteCharset()
+    {
+        $charset = (string)eZINI::instance()->variable( 'DatabaseSettings', 'Charset' );
+        return trim( $charset ) === '' ? eZTextCodec::internalCharset() : $charset;
+    }
+
+    /**
+     * The Oracle name of the charset the site's own connection uses: the mapping of the ezoracle driver when it is
+     * installed, AL32UTF8 for UTF-8 and wherever there is no mapping, as that driver falls back.
+     *
+     * @return string
+     */
+    public static function oracleCharset()
+    {
+        $charset = strtolower( eZCharsetInfo::realCharsetCode( self::siteCharset() ) );
+        if ( class_exists( 'eZOracleDB' ) )
+        {
+            $defaults = ( new ReflectionClass( 'eZOracleDB' ) )->getDefaultProperties();
+            if ( isset( $defaults['CharsetsMap'] ) && is_array( $defaults['CharsetsMap'] ) )
+            {
+                foreach ( $defaults['CharsetsMap'] as $ezCharset => $oraCharset )
+                {
+                    if ( strtolower( $ezCharset ) === $charset )
+                        return $oraCharset;
+                }
+            }
+        }
+        return 'AL32UTF8';
+    }
+
+    /**
+     * 'mysql' or 'pgsql' for an implementation whose driver speaks the MySQL or the PostgreSQL wire protocol (TiDB,
+     * Vitess, Aurora, CockroachDB, YugabyteDB, Neon ...: classes derived from eZMySQLiDB or eZPostgreSQLDB, named
+     * through site.ini [DatabaseSettings] ImplementationAlias), null for any other.
+     *
+     * @param string $implementation
+     * @return string|null
+     */
+    public static function wireProtocolType( $implementation )
+    {
+        $aliases = eZINI::instance()->variable( 'DatabaseSettings', 'ImplementationAlias' );
+        $class = ( is_array( $aliases ) && isset( $aliases[$implementation] ) ) ? $aliases[$implementation] : $implementation;
+        if ( !is_string( $class ) || $class === '' || !class_exists( $class ) )
+            return null;
+        if ( is_a( $class, 'eZMySQLiDB', true ) )
+            return 'mysql';
+        if ( is_a( $class, 'eZPostgreSQLDB', true ) )
+            return 'pgsql';
+        return null;
     }
 
     /**
@@ -119,15 +199,19 @@ class ezpRestPoConfig implements ezcBaseConfigurationInitializer
 
     /**
      * The directories holding the persistent-object definitions of the REST layer and of OAuth, as absolute
-     * paths below the installation root: they do not depend on the working directory of the process.
+     * paths: they do not depend on the working directory of the process.
+     *
+     * Taken from this file's own location, not from eZSys::rootDir(): that one is worked out from the working
+     * directory the first time it is asked, so a process that starts elsewhere (a cronjob, a console command, a
+     * test) gets the wrong root. __DIR__ is also right when the kernel runs from the engine archive.
      *
      * @return string[]
      */
     public static function definitionDirectories()
     {
-        $root = eZSys::rootDir();
-        return array( $root . '/kernel/private/rest/classes/po_maps/',
-                      $root . '/kernel/private/oauth/classes/persistentobjects/' );
+        $private = dirname( __DIR__, 2 ); // kernel/private
+        return array( $private . '/rest/classes/po_maps/',
+                      $private . '/oauth/classes/persistentobjects/' );
     }
 }
 ezpRestDbConfig::registerCallbacks();

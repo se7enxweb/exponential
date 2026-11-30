@@ -516,12 +516,22 @@ und CouchDB sind keine Site-Datenbanken und haben keinen Eintrag in den Installe
 
 Die Seite „Datenbanksystem wählen“ des Setup-Assistenten gruppiert die angebotenen Datenbanken nach den Stufen dieser
 Seite: Empfohlen (SQLite, PostgreSQL); Ganze Site, in der CI getestet (auch rqlite: 8.43 auf drei Knoten, ohne
-interaktive Transaktionen); Ganze Site, kompatibler Dienst (Turso, Neon, Supabase, Aurora PostgreSQL, Xpand, Aurora
-MySQL: dieselbe Engine, der Dienst nicht live getestet); Experimentell / nicht für eine Site (Cloudflare D1: seine API
-erlaubt 1.200 Anfragen in 5 Minuten, zu wenige für eine Site; Db2 über ODBC). Jede Datenbank hat ein Feld mit den öffentlich bekannten Datenbanken und Diensten, die sie umfasst,
-ihrer Cluster-Unterstützung und den getesteten Versionen. Die Seite liest diese Angaben aus `settings/setup.ini`
-(`[DatabaseChoiceSettings]` und ein `[DatabaseChoice_<type>]` je Datenbank); ändern Sie sie dort und auf dieser Seite
-gemeinsam.
+interaktive Transaktionen; auch IBM Db2: eine ganze Site läuft live auf Db2 12.1.6 mit PHP 8.5, Startseite,
+Administration und Suche); Ganze Site, kompatibler Dienst (Turso, Neon, Supabase, Aurora PostgreSQL, Xpand, Aurora
+MySQL: dieselbe Engine, der Dienst nicht live getestet; Db2 über ODBC: dieselbe Db2-Engine wie die erprobte Site, der
+Weg über ODBC noch nicht live getestet); Experimentell: noch nicht gegen einen Server getestet (eine Datenbank, die
+eine Site installieren kann, aber noch nicht gegen einen laufenden Server erprobt wurde; die Gruppe erscheint nur,
+wenn sie eine enthält). Alles, was der
+Assistent anbietet, ist für eine Site. Empfohlen steht offen und zuerst; die Gruppen kompatibler Dienst und
+experimentell sind eingeklappt (ein geschlossenes `<details>`, geöffnet, wenn es die vorausgewählte Datenbank enthält),
+damit neue Benutzer zuerst die empfohlenen Datenbanken sehen. Cloudflare D1 wird gar nicht angeboten: seine API
+erlaubt 1.200 Anfragen in 5 Minuten, zu wenige für eine Site; wie die Datenbanken für Datentabellen wird es nur auf
+dieser Seite genannt. Jede Datenbank hat ein Feld mit den öffentlich bekannten Datenbanken und Diensten, die sie
+umfasst, ihrer Cluster-Unterstützung und den getesteten Versionen. Die Seite liest diese Angaben aus
+`settings/setup.ini` (`[DatabaseChoiceSettings]` und ein `[DatabaseChoice_<type>]` je Datenbank); ändern Sie sie dort
+und auf dieser Seite gemeinsam. Eine Datenbank ohne ihr `[DatabaseChoice_<type>]` (ein veralteter INI-Cache, ein neuer
+Treiber) steht unter „Weitere unterstützte Datenbanken“ ohne Stufe, nie als experimentell, und ganz ohne Einstellungen
+bleiben SQLite und PostgreSQL empfohlen; die Debug-Ausgabe zeigt dann eine Warnung.
 
 Der Setup-Assistent führt die Datenbanken in dieser Reihenfolge auf (seit dem 27. November 2026): MariaDB / MySQL
 Improved, PostgreSQL, SQLite (vorausgewählt, daher oben), MongoDB und Oracle; direkt unter Oracle Microsoft SQL Server,

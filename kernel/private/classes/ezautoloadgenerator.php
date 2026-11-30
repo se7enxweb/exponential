@@ -171,6 +171,14 @@ class eZAutoloadGenerator
     const DEFAULT_EXCLUDE_FILE = '.autoloadignore';
 
     /**
+     * The .autoloadignore entries and excludeDirs of the current run, as written (relative to the installation),
+     * for linkedPackageExclusions().
+     *
+     * @var array
+     */
+    protected $excludeEntries = array();
+
+    /**
      * Undefined token value
      */
     const UNDEFINED_TOKEN = -1;
@@ -452,7 +460,8 @@ class eZAutoloadGenerator
             // false for it), so it is skipped instead of getting an expression that could only match by accident.
             if ( realpath( $packagePath ) === false )
                 continue;
-            $extraExcludeExtensionDirs = array_merge( $extraExcludeDirs, self::testsExclusions( self::exclusionBase( $packagePath ) ) );
+            $extraExcludeExtensionDirs = array_merge( $extraExcludeDirs, self::testsExclusions( self::exclusionBase( $packagePath ) ),
+                                                      self::linkedPackageExclusions( $packagePath, $this->options->basePath, $this->excludeEntries ) );
             $packageFiles = $this->buildFileList( $packagePath, $extraExcludeExtensionDirs );
             if ( is_array( $packageFiles ) )
             {
@@ -505,6 +514,47 @@ class eZAutoloadGenerator
             $expression = '[' . strtoupper( $drive[1] ) . strtolower( $drive[1] ) . ']' . substr( $expression, 1 );
         }
         return $expression;
+    }
+
+    /**
+     * The .autoloadignore entries (and excludeDirs) that name a path inside an extension package, anchored at the real
+     * path of the package as well. An extension folder that is a link out of the installation (extension/foo ->
+     * ../../shared/extension/foo, a folder several installations share) is walked under its real path, where the
+     * entries, anchored at the installation, never matched: "extension/foo/classes/kerneloverride" left the copies of
+     * kernel classes in that folder in the kernel override array (-o), and with EZP_AUTOLOAD_ALLOW_KERNEL_OVERRIDE on
+     * they replaced the kernel's classes. An entry for the package itself ("extension/foo") leaves out all of it.
+     *
+     * @param string $packagePath the package as the extension root lists it (extension/foo)
+     * @param string $basePath the installation
+     * @param array $entries the entries as written, relative to the installation
+     * @return array exclusion expressions; empty when the package's folder is not inside the installation
+     */
+    public static function linkedPackageExclusions( $packagePath, $basePath, array $entries )
+    {
+        $realBase = realpath( $basePath );
+        $realPackage = realpath( $packagePath );
+        $realParent = realpath( dirname( $packagePath ) );
+        if ( $realBase === false || $realPackage === false || $realParent === false || !$entries )
+            return array();
+        $base = strtr( $realBase, '\\', '/' );
+        $parent = strtr( $realParent, '\\', '/' );
+        if ( $parent !== $base && strpos( $parent, $base . '/' ) !== 0 )
+            return array();
+        // the package as an entry names it: extension/foo
+        $relative = ltrim( substr( $parent, strlen( $base ) ) . '/' . basename( $packagePath ), '/' );
+        $sep = self::EXCLUSION_SEPARATOR;
+        $anchor = self::pathExpression( $realPackage );
+        $expressions = array();
+        foreach ( $entries as $entry )
+        {
+            // an entry is an expression fragment (\.claude, foo\.php): its backslashes stay as written
+            $entry = (string)$entry;
+            if ( $entry === $relative )
+                $expressions[] = "@^{$anchor}($|{$sep})@";
+            else if ( strpos( $entry, $relative . '/' ) === 0 && strlen( $entry ) > strlen( $relative ) + 1 )
+                $expressions[] = "@^{$anchor}{$sep}" . substr( $entry, strlen( $relative ) + 1 ) . "@";
+        }
+        return $expressions;
     }
 
     /**
@@ -593,6 +643,7 @@ class eZAutoloadGenerator
     {
         $path = $this->options->basePath;
         $excludeDirs = $this->handleDefaultExcludeFile();
+        $this->excludeEntries = is_array( $excludeDirs ) ? array_values( $excludeDirs ) : array();
 
         // make sure ezcBaseFile::findRecursive and the exclusion filters we pass to it
         // work correctly on systems with another file seperator than the forward slash

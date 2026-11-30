@@ -29,6 +29,8 @@ dist/
 
 # Machine settings, like the EXP_ENV environment name (see config.env.php.example)
 /config.env.php
+# The audit keys an installation generates for itself (expAuditKeys): secret, and different on every installation
+/settings/override/audit.ini.append.php
 
 # Private working notes in the root, never part of the project
 /qbix.md

@@ -134,7 +134,8 @@ class expKeyValueImportLiveTest extends PHPUnit\Framework\TestCase
         $rows = $target->arrayQuery( 'SELECT doc_id, name, age, tags FROM exp_users ORDER BY doc_id' );
         $this->assertSame( array( 'u1', 'Ann', 37, null ), array( $rows[0]['doc_id'], $rows[0]['name'], (int)$rows[0]['age'], $rows[0]['tags'] ) );
         $this->assertSame( '["x"]', $rows[1]['tags'] );
-        $this->assertSame( 'hello', $target->arrayQuery( 'SELECT value FROM exp_notes' )[0]['value'] );
+        // value is a reserved word of the import engine (expAccessImport::RESERVED): the column is value_
+        $this->assertSame( 'hello', $target->arrayQuery( 'SELECT value_ FROM exp_notes' )[0]['value_'] );
     }
 
     /** KL-04 */

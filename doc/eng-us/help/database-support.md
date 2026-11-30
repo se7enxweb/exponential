@@ -497,11 +497,20 @@ installer entry.
 
 The setup wizard's page "Choose database system" groups the databases it offers by the levels of this page:
 Recommended (SQLite, PostgreSQL); Full site, tested in CI (rqlite too: 8.43 on three nodes, without interactive
-transactions); Full site, compatible service (Turso, Neon, Supabase, Aurora PostgreSQL, Xpand, Aurora MySQL: the same
-engine, the service not tested live); Experimental / not for a site (Cloudflare D1: its API allows 1,200 requests per
-5 minutes, too few for a site; Db2 over ODBC). Each database has a panel with the public databases and services it covers, its cluster support and
-the versions tested. The page reads these facts from `settings/setup.ini` (`[DatabaseChoiceSettings]` and one
-`[DatabaseChoice_<type>]` per database); change them there and on this page together.
+transactions; IBM Db2 too: a whole site runs live on Db2 12.1.6 with PHP 8.5, front page, administration and search);
+Full site, compatible service (Turso, Neon, Supabase, Aurora PostgreSQL, Xpand, Aurora MySQL: the same engine, the
+service not tested live; Db2 over ODBC: the same Db2 engine as the proven site, the ODBC route not yet tested live);
+Experimental: not yet tested against a server (a database that can install a site but has not been proven against a
+live server yet; the group is shown only when it holds one). Everything the wizard offers is for a site. Recommended is
+open and first; the compatible and the experimental groups are folded (a closed `<details>`, opened when it holds the
+preselected database), so a new user sees the recommended databases first. Cloudflare D1 is not offered at all: its
+API allows 1,200 requests per 5 minutes, too few for a site; like the data-table databases it is named only on this
+page. Each database has a panel with the public databases and services it covers, its cluster support and the
+versions tested. The page reads these facts from `settings/setup.ini` (`[DatabaseChoiceSettings]` and one
+`[DatabaseChoice_<type>]` per database); change them there and on this page together. A database without its
+`[DatabaseChoice_<type>]` (a stale INI cache, a new driver) is listed under "Other supported databases" with no level,
+never as experimental, and without settings at all SQLite and PostgreSQL stay recommended; the debug output then
+shows a warning.
 
 The setup wizard lists the databases in this order (since 27 November 2026): MariaDB / MySQL Improved, PostgreSQL,
 SQLite (preselected, so shown first), MongoDB and Oracle; right below Oracle Microsoft SQL Server, SQL Server over ODBC,

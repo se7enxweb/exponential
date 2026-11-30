@@ -207,6 +207,54 @@ class expCacheManagerTest extends ezpTestCase
         $this->assertTrue( expCacheManager::queryCacheStatus()['ok'] );
     }
 
+    /**
+     * exp:cache httpcache renew-contract: the contract is removed (the next web request of a cached siteaccess
+     * writes it again), the stored pages get a new generation unless kept, a dry run changes nothing, and without a
+     * contract there is nothing to renew. Under a throwaway cache directory.
+     */
+    public function testRenewHttpCacheContract()
+    {
+        ezpINIHelper::setINISetting( 'site.ini', 'FileSettings', 'CacheDir', 'expcachemanagertest-' . getmypid() . '/cache' );
+        $dir = expCacheManager::httpCacheDirectory();
+        $this->tmp = eZSys::rootDir() . '/' . dirname( eZSys::cacheDirectory() );
+        $file = $dir . '/contract.php';
+        $write = function () use ( $dir, $file ) {
+            $config = array( 'enabled' => true, 'secret' => str_repeat( 'ab', 32 ), 'dir' => $dir, 'apcu' => false );
+            $c = new ezpHttpCacheContract( $config );
+            $c->ensureDir( $dir );
+            $c->atomicWrite( $file, "<?php\nreturn " . var_export( $config, true ) . ";\n" );
+            return $c;
+        };
+        $generation = function () use ( $dir ) {
+            $c = new ezpHttpCacheContract( array( 'enabled' => true, 'secret' => str_repeat( 'ab', 32 ), 'dir' => $dir, 'apcu' => false ) );
+            return $c->generation();
+        };
+
+        $r = expCacheManager::renewHttpCacheContract( true );
+        $this->assertResult( $r );
+        $this->assertFalse( $r['ok'], 'no contract: nothing to renew' );
+
+        $write();
+        $before = $generation();
+        $r = expCacheManager::renewHttpCacheContract( true );
+        $this->assertTrue( $r['ok'] );
+        $this->assertTrue( $r['dry_run'] );
+        $this->assertFileExists( $file, 'a dry run changes nothing' );
+        $this->assertSame( $before, $generation() );
+
+        $r = expCacheManager::renewHttpCacheContract();
+        $this->assertTrue( $r['ok'], $r['message'] );
+        $this->assertFileDoesNotExist( $file );
+        $this->assertSame( $before + 1, $generation(), 'the pages stored under the old contract are cleared' );
+        $this->assertNull( ezpHttpCacheContract::fromDir( $dir ) );
+
+        $write();
+        $r = expCacheManager::renewHttpCacheContract( false, true );
+        $this->assertTrue( $r['ok'] );
+        $this->assertFileDoesNotExist( $file );
+        $this->assertSame( $before + 1, $generation(), '--keep keeps the stored pages' );
+    }
+
     public function testBytes()
     {
         $this->assertSame( '512 B', expCacheManager::bytes( 512 ) );

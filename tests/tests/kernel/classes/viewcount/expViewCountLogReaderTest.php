@@ -178,6 +178,37 @@ class expViewCountLogReaderTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array(), $this->run_( $b )['lines'] );
     }
 
+    /**
+     * A copy below the state directory has the same state file on every node: whether its path is written with / or
+     * with \ (the real path on Windows), and whether the directory is reached through a symbolic link.
+     */
+    public function testACopyBelowTheStateDirectoryHasOneStateFileWhateverItsPathForm()
+    {
+        $web1 = $this->viewCountDir() . '/node-web1/viewcount';
+        $web2 = $this->viewCountDir() . '/node-web2/viewcount';
+        mkdir( $web1 . '/nodes/web1/logs', 0775, true );
+        mkdir( $web2 . '/nodes/web1/logs', 0775, true );
+        $name = basename( ( new expViewCountState( $web1, $web1 . '/nodes/web1/logs/access_log' ) )->file() );
+        $this->assertSame( $name, basename( ( new expViewCountState( $web2, $web2 . '/nodes/web1/logs/access_log' ) )->file() ) );
+        $this->assertSame( $name, basename( ( new expViewCountState( $web2, str_replace( '/', '\\', $web2 ) . '\\nodes\\web1\\logs\\access_log' ) )->file() ) );
+        $this->assertNotSame( $name, basename( ( new expViewCountState( $web2, $web2 . '/nodes/web2/logs/access_log' ) )->file() ) );
+        $this->assertNotSame( $name, basename( ( new expViewCountState( $web2, $this->viewCountDir() . '/logs/access_log' ) )->file() ) );
+        if ( DIRECTORY_SEPARATOR === '/' && function_exists( 'symlink' ) && @symlink( $web2, $this->viewCountDir() . '/link' ) )
+        {
+            // the job's log is a real path (expViewCountConfiguration::logKey()), the setting names the link
+            $real = realpath( $web2 ) . '/nodes/web1/logs/access_log';
+            try
+            {
+                $this->assertSame( $name, basename( ( new expViewCountState( $this->viewCountDir() . '/link', $real ) )->file() ) );
+            }
+            finally
+            {
+                // the clean-up of the folder takes a link to a folder for a folder
+                unlink( $this->viewCountDir() . '/link' );
+            }
+        }
+    }
+
     public function testTwoSiteaccessesKeepTwoPlacesInOneLog()
     {
         $log = $this->viewCountDir() . '/logs/access_log';

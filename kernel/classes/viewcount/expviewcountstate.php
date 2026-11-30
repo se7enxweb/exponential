@@ -38,6 +38,35 @@ class expViewCountState
     private $lockHandle = null;
 
     /**
+     * The widest mode of the view count folders (StateDir, MirrorDir and the copies' folders below it): they hold
+     * the read positions and copies of access logs, which name every visitor's address, so they are never open to
+     * other users of the server, whatever [FileSettings] StorageDirPermissions allows (0777 by default).
+     */
+    const DIR_MODE_MAX = 0770;
+
+    /**
+     * The mode of a view count folder: the installation's directory mode ([FileSettings] StorageDirPermissions,
+     * within EZP_DIR_MODE_MAX), narrowed to DIR_MODE_MAX.
+     *
+     * @return int
+     */
+    public static function directoryMode()
+    {
+        return eZDir::directoryPermission() & self::DIR_MODE_MAX;
+    }
+
+    /**
+     * Makes a view count folder and its missing parents with directoryMode().
+     *
+     * @param string $dir
+     * @return bool true: the folder exists
+     */
+    public static function makeDirectory( $dir )
+    {
+        return is_dir( $dir ) || eZDir::mkdir( $dir, self::directoryMode(), true ) || is_dir( $dir );
+    }
+
+    /**
      * @param string $directory the state directory (made when the state is saved)
      * @param string $logFile the access log the state is for
      */
@@ -57,11 +86,38 @@ class expViewCountState
      */
     public function file()
     {
-        $name = preg_replace( '~[^A-Za-z0-9._-]+~', '-', basename( $this->logFile ) );
+        $name = preg_replace( '~[^A-Za-z0-9._-]+~', '-', basename( str_replace( '\\', '/', $this->logFile ) ) );
         $key = $this->logFile;
-        if ( strpos( $key, $this->directory . '/' ) === 0 )
-            $key = 'state:' . substr( $key, strlen( $this->directory ) + 1 );
+        $below = self::below( $key, $this->directory );
+        if ( $below !== null )
+            $key = 'state:' . $below;
         return $this->directory . '/' . trim( $name, '-.' ) . '-' . substr( sha1( $key ), 0, 12 ) . '.json';
+    }
+
+    /**
+     * The path of $file below $directory with / between its parts, null when it is not below it. The log of a job is
+     * its real path (expViewCountConfiguration::logKey()), so the directory is compared as written and as its real
+     * path: a state directory reached through a symbolic link, or on Windows, where the real path has \ and the
+     * settings /, still gives the same state file on every node.
+     *
+     * @param string $file
+     * @param string $directory
+     * @return string|null
+     */
+    private static function below( $file, $directory )
+    {
+        $file = str_replace( '\\', '/', (string)$file );
+        $candidates = array( str_replace( '\\', '/', (string)$directory ) );
+        $real = $directory !== '' ? @realpath( $directory ) : false;
+        if ( $real !== false )
+            $candidates[] = str_replace( '\\', '/', $real );
+        foreach ( $candidates as $candidate )
+        {
+            $candidate = rtrim( $candidate, '/' );
+            if ( $candidate !== '' && strpos( $file, $candidate . '/' ) === 0 )
+                return substr( $file, strlen( $candidate ) + 1 );
+        }
+        return null;
     }
 
     /**
@@ -74,7 +130,7 @@ class expViewCountState
     {
         if ( $this->lockHandle !== null )
             return true;
-        if ( !is_dir( $this->directory ) && !@mkdir( $this->directory, eZDir::dirMode( 0775 ), true ) && !is_dir( $this->directory ) )
+        if ( !self::makeDirectory( $this->directory ) )
             return false;
         $handle = @fopen( $this->file() . '.lock', 'c' );
         if ( !$handle )
@@ -157,7 +213,7 @@ class expViewCountState
      */
     public function save()
     {
-        if ( !is_dir( $this->directory ) && !@mkdir( $this->directory, eZDir::dirMode( 0775 ), true ) && !is_dir( $this->directory ) )
+        if ( !self::makeDirectory( $this->directory ) )
             return false;
         $file = $this->file();
         $data = array( 'format' => self::FORMAT, 'log' => $this->logFile, 'sites' => (object)$this->sites() );

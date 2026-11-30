@@ -336,6 +336,160 @@ class eZSetupStepsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'sqlite3', $list[0], 'the list itself keeps its order' );
     }
 
+    /**
+     * The database choice page with setup.ini as $edit leaves it (a copy of the instance, swapped in for the step):
+     * the groups and the warnings eZDebug was given.
+     */
+    private function databaseGroupsWith( callable $edit, array $found, $databaseInfo = null )
+    {
+        $key = 'settings-setup.ini-';
+        $copy = clone eZINI::instance( 'setup.ini' );
+        $edit( $copy );
+        $before = eZSetupStepTestINI::swap( $key, $copy );
+        $warnings = array();
+        try
+        {
+            $persistence = array( 'database_extensions' => array( 'found' => $found ) );
+            if ( $databaseInfo !== null )
+                $persistence['database_info'] = $databaseInfo;
+            $step = $this->step( 'eZStepDatabaseChoice', $persistence );
+            $step->display();
+            $warnings = eZStepDatabaseChoice::$GroupWarnings;
+        }
+        finally
+        {
+            eZSetupStepTestINI::swap( $key, $before );
+        }
+        $groups = array();
+        foreach ( $this->variable( 'database_groups' ) as $group )
+            $groups[$group['identifier']] = $group;
+        return array( $groups, $warnings );
+    }
+
+    private static function removeDatabaseChoiceSettings( eZINI $ini, $keepTypes = array(), $keepSettings = false )
+    {
+        foreach ( array_keys( $ini->groups() ) as $name )
+        {
+            if ( $name === 'DatabaseChoiceSettings' && !$keepSettings )
+                $ini->removeGroup( $name );
+            if ( strpos( $name, 'DatabaseChoice_' ) === 0 && !in_array( substr( $name, strlen( 'DatabaseChoice_' ) ), $keepTypes, true ) )
+                $ini->removeGroup( $name );
+        }
+    }
+
+    /** A stale INI cache without any database choice settings: never "experimental", never a made-up extension. */
+    public function testDatabaseChoicePageWithoutSettingsKeepsSQLiteAndPostgreSQLRecommended()
+    {
+        list( $groups, $warnings ) = $this->databaseGroupsWith( function ( eZINI $ini ) {
+            self::removeDatabaseChoiceSettings( $ini );
+        }, array( 'mysqli', 'pgsql', 'mongodb', 'sqlite3' ) );
+
+        $this->assertTrue( eZINI::instance( 'setup.ini' )->hasVariable( 'DatabaseChoiceSettings', 'GroupList' ), 'the real settings are untouched' );
+        $this->assertSame( array( 'recommended', 'other' ), array_keys( $groups ) );
+        $this->assertSame( array( 'sqlite3', 'pgsql' ), array_column( $groups['recommended']['databases'], 'type' ) );
+        $this->assertArrayNotHasKey( 'experimental', $groups, 'nothing is experimental without the settings' );
+        $this->assertContains( 'mysqli', array_column( $groups['other']['databases'], 'type' ) );
+        $this->assertContains( 'mongodb', array_column( $groups['other']['databases'], 'type' ) );
+        foreach ( $groups['other']['databases'] as $database )
+        {
+            $this->assertSame( '', $database['choice']['level'], $database['type'] . ': no level text in the neutral group' );
+            $this->assertSame( '', $database['choice']['extension'], $database['type'] . ': no extension pill' );
+        }
+        $this->assertFalse( $groups['recommended']['folded'] );
+        $this->assertFalse( $groups['other']['folded'], 'the neutral group stays open' );
+        $this->assertNotEmpty( preg_grep( '/GroupList is missing/', $warnings ), 'the stale settings are logged' );
+        $this->assertNotEmpty( preg_grep( '/no \[DatabaseChoice_<type>\]/', $warnings ) );
+        $this->assertNoPlainPHPPill( $groups );
+    }
+
+    /** Some sections missing, one with a group the list does not know: they go to the neutral group, the rest stay. */
+    public function testDatabaseChoicePageWithPartialSettings()
+    {
+        list( $groups, $warnings ) = $this->databaseGroupsWith( function ( eZINI $ini ) {
+            self::removeDatabaseChoiceSettings( $ini, array( 'sqlite3', 'mysqli', 'tidb', 'xpand', 'odbc_db2' ), true );
+            $ini->setVariable( 'DatabaseChoice_tidb', 'Group', 'nosuchgroup' );
+        }, array( 'mysqli', 'pgsql', 'sqlite3' ) );
+
+        $this->assertSame( array( 'sqlite3', 'pgsql' ), array_column( $groups['recommended']['databases'], 'type' ),
+                           'PostgreSQL stays recommended without its section' );
+        $this->assertSame( 'pgsql', $groups['recommended']['databases'][1]['choice']['extension'] );
+        $this->assertContains( 'mysqli', array_column( $groups['tested']['databases'], 'type' ) );
+        $this->assertSame( array( 'xpand' ), array_column( $groups['compatible']['databases'], 'type' ) );
+        $other = array_column( $groups['other']['databases'], 'type' );
+        $this->assertContains( 'tidb', $other, 'an unknown group is neutral' );
+        $this->assertContains( 'vitess', $other, 'a missing section is neutral' );
+        $this->assertArrayNotHasKey( 'experimental', $groups );
+        foreach ( $groups['other']['databases'] as $database )
+            $this->assertSame( '', $database['choice']['level'] );
+        $this->assertTrue( $groups['compatible']['folded'] );
+        $this->assertFalse( $groups['compatible']['open'], 'folded and closed by default' );
+        $this->assertNotEmpty( preg_grep( '/tidb/', $warnings ) );
+        $this->assertNoPlainPHPPill( $groups );
+    }
+
+    /** A folded group that holds the preselected database is open, so the checked radio button is always visible. */
+    public function testDatabaseChoicePageOpensTheFoldedGroupOfThePreselectedDatabase()
+    {
+        list( $groups ) = $this->databaseGroupsWith( function ( eZINI $ini ) {
+        }, array( 'mysqli', 'sqlite3' ), array( 'type' => 'xpand', 'name' => 'chosen before' ) );
+        $this->assertTrue( $groups['compatible']['folded'] );
+        $this->assertTrue( $groups['compatible']['open'] );
+        $this->assertFalse( $groups['recommended']['folded'] );
+
+        list( $groups ) = $this->databaseGroupsWith( function ( eZINI $ini ) {
+        }, array( 'mysqli', 'sqlite3' ) );
+        $this->assertFalse( $groups['compatible']['open'] );
+        $this->assertSame( array( 'recommended', 'tested', 'compatible' ), array_keys( $groups ) );
+        $this->assertNoPlainPHPPill( $groups );
+    }
+
+    /** Cloudflare D1 cannot hold a site: never listed, never taken from a post. MonetDB alone says "none (plain PHP)". */
+    public function testDatabaseChoicePageNeverOffersCloudflareD1()
+    {
+        eZStepDatabaseChoice::$MonetDBAvailable = true;
+        list( $groups ) = $this->databaseGroupsWith( function ( eZINI $ini ) {
+        }, array( 'sqlite3', 'curl' ) );
+        $types = array();
+        foreach ( $groups as $group )
+            $types = array_merge( $types, array_column( $group['databases'], 'type' ) );
+        $this->assertContains( 'rqlite', $types );
+        $this->assertNotContains( 'd1', $types );
+        $this->assertArrayNotHasKey( 'd1', $this->variable( 'available_databases' ) );
+        $monetdb = null;
+        foreach ( $groups['tested']['databases'] as $database )
+            if ( $database['type'] === 'monetdb' )
+                $monetdb = $database;
+        $this->assertSame( 'none', $monetdb['choice']['extension'], 'MonetDB says it needs no extension' );
+
+        $step = $this->step( 'eZStepDatabaseChoice', array( 'database_extensions' => array( 'found' => array( 'sqlite3', 'curl' ) ) ) );
+        $_POST = array( 'eZSetupDatabaseType' => 'd1' );
+        $this->assertTrue( $step->processPostData() );
+        $this->assertNotSame( 'd1', $step->PersistenceList['database_info']['type'], 'a posted d1 falls back to the default' );
+        $_POST = array();
+    }
+
+    /** Db2 is a proven full site; Db2 over ODBC is the same engine, compatible; nothing is left experimental. */
+    public function testDatabaseChoicePageListsDb2AsATestedSite()
+    {
+        list( $groups ) = $this->databaseGroupsWith( function ( eZINI $ini ) {
+        }, array( 'sqlite3', 'ibm_db2', 'pdo_odbc' ) );
+        $this->assertContains( 'db2', array_column( $groups['tested']['databases'], 'type' ), 'native Db2 with ibm_db2' );
+        $this->assertContains( 'informix', array_column( $groups['tested']['databases'], 'type' ) );
+        $this->assertContains( 'odbc_db2', array_column( $groups['compatible']['databases'], 'type' ) );
+        foreach ( $groups['compatible']['databases'] as $database )
+            if ( $database['type'] === 'odbc_db2' )
+                $this->assertSame( 'sameengine', $database['choice']['level'] );
+        $this->assertArrayNotHasKey( 'experimental', $groups, 'an empty group is not shown' );
+    }
+
+    private function assertNoPlainPHPPill( array $groups )
+    {
+        foreach ( $groups as $group )
+            foreach ( $group['databases'] as $database )
+                if ( $database['type'] !== 'monetdb' )
+                    $this->assertNotSame( 'none', $database['choice']['extension'], $database['type'] . ' shows no "none (plain PHP)"' );
+    }
+
     public function testDatabaseChoicePageListsTheDefaultFirst()
     {
         $step = $this->step( 'eZStepDatabaseChoice', array( 'database_extensions' => array( 'found' => array( 'mongodb', 'mysqli', 'sqlite3' ) ),
@@ -541,7 +695,8 @@ class eZSetupStepsTest extends PHPUnit\Framework\TestCase
         eZStepDatabaseChoice::$MonetDBAvailable = true;
         foreach ( eZStepDatabaseChoice::typesWithoutExtension() as $type )
             $reachable[$type] = true;
-        $notInTheWizard = array( 'ase' );
+        // Cloudflare D1 cannot hold a site and is never offered (eZStepDatabaseChoice::NOT_OFFERED_TYPES)
+        $notInTheWizard = array_merge( array( 'ase' ), eZStepDatabaseChoice::NOT_OFFERED_TYPES );
         foreach ( eZSetupDatabaseMap() as $type => $entry )
         {
             if ( in_array( $type, $notInTheWizard, true ) )

@@ -446,6 +446,69 @@ trait expDFSBackendParityChecks
         $this->assertFalse( $this->onDFS( $path ) );
     }
 
+    /**
+     * eZDFSFileHandler on this backend: a file the handler expired in this request is expired for every check of the
+     * request, and current again once stored again. The handler keeps each file's metadata for the request
+     * ($GLOBALS['eZClusterInfo']); an expiry or a store by the handler left it there, so after fileDelete() or delete()
+     * fileExists() and exists() said "gone" while mtime() and isExpired() still saw the live file.
+     */
+    public function testTheHandlerSeesAnExpiryAndAStoreOfTheSameRequest()
+    {
+        $property = new ReflectionProperty( 'eZDFSFileHandler', 'dbbackend' );
+        if ( PHP_VERSION_ID < 80100 )
+            $property->setAccessible( true );
+        $saved = $property->getValue();
+        $savedInfo = $GLOBALS['eZClusterInfo'] ?? null;
+        $property->setValue( null, $this->backend );
+        unset( $GLOBALS['eZClusterInfo'] );
+        try
+        {
+            $path = $this->path( 'cache/public/stylesheets/packed_all.css' );
+            $first = new eZDFSFileHandler( $path );
+            $first->fileStoreContents( $path, 'body{}', 'ezjscore', 'text/css' );
+            $mtime = $first->mtime();
+            $this->assertGreaterThan( 0, $mtime );
+            $this->assertFalse( $first->isExpired( -1, time(), null ) );
+
+            // expired by a handler of the path (as a cache clear does)
+            $first->fileDelete( $path );
+            $second = new eZDFSFileHandler( $path );
+            $this->assertFalse( $second->fileExists( $path ) );
+            $this->assertFalse( $second->exists() );
+            $this->assertTrue( $second->isExpired( -1, time(), null ), 'expired for the metadata too' );
+            $this->assertLessThan( 0, (int)$second->mtime() );
+
+            // stored again: current for every check
+            $second->fileStoreContents( $path, 'body{x}', 'ezjscore', 'text/css' );
+            $third = new eZDFSFileHandler( $path );
+            $this->assertTrue( $third->fileExists( $path ) );
+            $this->assertFalse( $third->isExpired( -1, time(), null ) );
+            $this->assertGreaterThan( 0, $third->mtime() );
+
+            // the handler's own delete(): its metadata follows
+            $third->delete();
+            $this->assertFalse( $third->exists() );
+            $this->assertTrue( $third->isExpired( -1, time(), null ) );
+
+            // a full metadata cache drops its least used entries and keeps the others by their path
+            unset( $GLOBALS['eZClusterInfo'] );
+            for ( $i = 0; $i < eZDFSFileHandler::INFOCACHE_MAX; $i++ )
+                $GLOBALS['eZClusterInfo']["filler/$i"] = array( 'cnt' => 2, 'data' => false );
+            ( new eZDFSFileHandler( $path ) )->loadMetaData();
+            $this->assertArrayHasKey( $path, $GLOBALS['eZClusterInfo'] );
+            $this->assertArrayHasKey( 'filler/0', $GLOBALS['eZClusterInfo'], 'the entries keep their paths as keys' );
+            $this->assertCount( eZDFSFileHandler::INFOCACHE_MAX, $GLOBALS['eZClusterInfo'] );
+        }
+        finally
+        {
+            $property->setValue( null, $saved );
+            if ( $savedInfo === null )
+                unset( $GLOBALS['eZClusterInfo'] );
+            else
+                $GLOBALS['eZClusterInfo'] = $savedInfo;
+        }
+    }
+
     public function testDeleteByLikeTreatsUnderscoreAsALiteral()
     {
         foreach ( array( 'item_1.txt', 'item_2.txt', 'itemX1.txt' ) as $name )

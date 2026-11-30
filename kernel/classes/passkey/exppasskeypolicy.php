@@ -162,6 +162,10 @@ class expPasskeyPolicy
                 $result = array( 'policy' => self::policyValue( isset( $changed['policy'] ) ? $changed['policy'] : $result['policy'] ),
                                  'password_sign_in' => isset( $changed['password_sign_in'] ) ? (bool)$changed['password_sign_in'] : $result['password_sign_in'] );
         }
+        // an account without passkey prompts ([PasskeySettings] PromptExclude*) is never sent to add one: "preferred"
+        // is a suggestion and counts as "optional"; "required" is a rule and stays
+        if ( $result['policy'] === self::PREFERRED && class_exists( 'expPasskeyPrompts' ) && expPasskeyPrompts::isExcluded( $user ) )
+            $result['policy'] = self::OPTIONAL;
         return $result;
     }
 

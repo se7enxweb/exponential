@@ -376,8 +376,8 @@ class expViewCountCollector
 
     private static function ensureDir( $dir )
     {
-        // the mode of the installation's settings and limits (eZDir::directoryPermission(), EZP_DIR_MODE_MAX)
-        return is_dir( $dir ) || eZDir::mkdir( $dir, false, true ) || is_dir( $dir );
+        // the installation's directory mode, never wider than 0770: the copies of the access logs are private
+        return expViewCountState::makeDirectory( $dir );
     }
 
     /**

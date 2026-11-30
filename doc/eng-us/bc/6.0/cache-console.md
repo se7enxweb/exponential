@@ -131,6 +131,7 @@ the site; the default is every cacheable one. The crawl is the one
 | `exp:cache httpcache purge --tag=c17,pl2` | — | pages carrying these tags (`l<node>`, `c<object>`, `pl<parent>`, `ct<class>`, `s<section>`, `p<path node>`, `dq`, `ez-all`) |
 | `exp:cache httpcache gc` | System information, Clean up | removes expired and purged entries, orphaned bodies, old user records |
 | `exp:cache httpcache reset-stats` | System information, Reset counters | starts the hit/miss counters again |
+| `exp:cache httpcache renew-contract [--keep]` | — | renews the contract (`exphttpcache/contract.php`): the file is removed, and the next web request of a cached siteaccess writes it again from `httpcache.ini` and that web server's own session settings (a script never writes it). Until then nothing is answered from the cache. The stored pages are cleared too (a new generation); `--keep` keeps them. Run it with the siteaccess of the site (`--siteaccess=<name>`), as the other actions. Before, the file had to be removed by hand |
 
 With the HTTP cache switched off in `httpcache.ini` the clearing actions answer
 FAIL "switched off", exactly as the button does.

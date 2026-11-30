@@ -2,10 +2,14 @@
 {if is_unset( $exceeded_limit ) }
     {def $exceeded_limit=false()}
 {/if}
+{def $refused = and( is_set( $remove_info ), is_set( $remove_info.can_remove_all ), not( $remove_info.can_remove_all ) )}
 <form action={concat($module.functions.removeobject.uri)|ezurl} method="post" name="ObjectRemove">
 
 <div class="warning">
-{if eq( $exceeded_limit, true() )}
+{if $refused}
+<h2>{'Insufficient permissions'|i18n( 'design/admin/node/removeobject' )}</h2>
+<p>{'Click the "Cancel" button and try removing only the locations that you are allowed to remove.'|i18n( 'design/admin/node/removeobject' )}</p>
+{elseif eq( $exceeded_limit, true() )}
 <h2>{'Warning:'|i18n( 'design/standard/node' )}</h2>
 <p>{'The items contain more than the maximum possible nodes for subtree removal and will not be deleted. You can remove this subtree using the ezsubtreeremove.php script.'|i18n( 'design/ezwebin/node/removeobject' )}</p>
 {else}
@@ -44,9 +48,9 @@
 
 
 <div class="buttonblock">
-{include uri="design:gui/button.tpl" name=Store id_name=ConfirmButton value="Confirm"|i18n("design/standard/node") disabled=or( $exceeded_limit, $rr_blocked )}
+{include uri="design:gui/button.tpl" name=Store id_name=ConfirmButton value="Confirm"|i18n("design/standard/node") disabled=or( $exceeded_limit, $rr_blocked, $refused )}
 {include uri="design:gui/defaultbutton.tpl" name=Discard id_name=CancelButton value="Cancel"|i18n("design/standard/node")}
 </div>
 
 </form>
-{undef $rr_blocked}
+{undef $rr_blocked $refused}

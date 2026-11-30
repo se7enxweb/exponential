@@ -69,6 +69,8 @@ Guide: doc/eng-us/guides/upgrading-with-the-console.md
 | `--rollback-on-fail` |  | Scheitert das Upgrade oder seine Prüfung, sofort auf den Sicherungspunkt vor dem Upgrade zurückrollen |
 | `--post-caption` |  | Nach einer bestandenen Prüfung einen Sicherungspunkt post anlegen: den letzten guten Stand |
 | `--no-tests` |  | Die Testsuite upgrade-smoke aus der Prüfung weglassen |
+| `--skip-stage` | erforderlich | Diese Stufen bewusst überspringen (code, libraries, database, scripts; als Komma-Liste oder wiederholt), mit --reason: das Überspringen wird für diese Kernel-Version festgehalten, sodass die späteren Stufen nicht auf sie warten |
+| `--reason` | erforderlich | Warum die Stufen von --skip-stage übersprungen werden (damit Pflicht; bleibt in den Upgrade-Einträgen) |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 

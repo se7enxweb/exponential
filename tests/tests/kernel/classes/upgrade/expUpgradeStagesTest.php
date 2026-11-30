@@ -21,6 +21,9 @@
  *        that is no version or commit is refused
  *  US-11 Composer runs on the PHP of the upgrade: that PHP's folder goes first in Composer's PATH, so a composer
  *        started through "env php" (a phar, Plesk's wrapper) does not fall back to the system's default PHP
+ *  US-12 a stage skipped on purpose (--skip-stage with --reason): only code, libraries, database, scripts and only
+ *        with a reason; the stage-order check leaves it out; a recorded skip holds for its kernel version only; the
+ *        new process gets the skip and its reason
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -300,5 +303,41 @@ class expUpgradeStagesTest extends PHPUnit\Framework\TestCase
 
         $args = \Exponential\Command\Kernel\Upgrade::childArguments( array( 'database' ), array( 'code-applied' => 'v6.0.16' ), false );
         $this->assertSame( array( '--stages=database', '--apply', '--format=json', '--no-verify', '--code-applied=v6.0.16' ), $args );
+    }
+
+    /** US-12 */
+    public function testSkipStageOnPurpose()
+    {
+        require_once self::$root . '/kernel/classes/migration/expmigrationrecord.php';
+        require_once self::$root . '/kernel/classes/upgrade/expupgraderecord.php';
+
+        // only code, libraries, database, scripts; always with a reason
+        $this->assertSame( array(), expUpgrade::skipStageProblems( array(), '' ), 'no skip, no reason needed' );
+        $this->assertSame( array(), expUpgrade::skipStageProblems( array( 'libraries' ), 'extensions are git checkouts' ) );
+        $this->assertCount( 1, expUpgrade::skipStageProblems( array( 'libraries' ), '  ' ), 'a reason is required' );
+        $this->assertCount( 1, expUpgrade::skipStageProblems( array( 'finish' ), 'x' ), 'finish cannot be skipped' );
+        $this->assertCount( 1, expUpgrade::skipStageProblems( array( 'vendor' ), 'x' ), 'no such stage' );
+        $this->assertCount( 1, expUpgrade::skipStageProblems( array( 'libraries' ), str_repeat( 'a', 501 ) ), 'a reason of at most 500 characters' );
+
+        // the stage-order check leaves a skipped stage out
+        $this->assertSame( array( 'code' ), expUpgrade::stagesToCheck( array( 'code', 'libraries' ), array( 'libraries' => 'why' ) ) );
+        $this->assertSame( array( 'code', 'libraries' ), expUpgrade::stagesToCheck( array( 'code', 'libraries' ), array() ) );
+
+        // a recorded skip holds for its kernel version only, and only in the state skipped
+        $records = array(
+            '6.0.15-libraries-install' => array( 'state' => 'done', 'version' => '6.0.15', 'message' => '' ),
+            'skip-stage:libraries' => array( 'state' => 'skipped', 'version' => '6.0.15', 'message' => 'extensions are git checkouts' ),
+            'skip-stage:code' => array( 'state' => 'skipped', 'version' => '6.0.14', 'message' => 'old' ),
+            'skip-stage:scripts' => array( 'state' => 'done', 'version' => '6.0.15', 'message' => '' ),
+            'caption:20261129-0001' => array( 'state' => 'pre', 'version' => '', 'message' => 'x' ),
+        );
+        $this->assertSame( array( 'libraries' => 'extensions are git checkouts' ), expUpgradeRecord::skippedStages( $records, '6.0.15' ) );
+        $this->assertSame( array( 'code' => 'old' ), expUpgradeRecord::skippedStages( $records, '6.0.14' ) );
+        $this->assertSame( array(), expUpgradeRecord::skippedStages( array(), '6.0.15' ) );
+
+        // the new process gets the skip and its reason
+        $args = \Exponential\Command\Kernel\Upgrade::childArguments( array( 'database', 'scripts' ),
+                                                                      array( 'skip-stage' => array( 'libraries' ), 'reason' => 'vendor/ is kept by hand' ), false );
+        $this->assertSame( array( '--stages=database,scripts', '--apply', '--format=json', '--no-verify', '--reason=vendor/ is kept by hand', '--skip-stage=libraries' ), $args );
     }
 }

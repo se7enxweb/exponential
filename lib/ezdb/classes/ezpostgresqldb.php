@@ -331,14 +331,15 @@ class eZPostgreSQLDB extends eZDBInterface
 
 
                 $column = false;
+                // Written into the SQL text: integers only, a negative limit means none (-1)
                 if ( isset( $params["limit"] ) and is_numeric( $params["limit"] ) )
                 {
-                    $limit = $params["limit"];
+                    $limit = max( -1, (int)$params["limit"] );
                 }
 
                 if ( isset( $params["offset"] ) and is_numeric( $params["offset"] ) )
                 {
-                    $offset = $params["offset"];
+                    $offset = max( 0, (int)$params["offset"] );
                 }
                 if ( isset( $params["column"] ) and ( is_numeric( $params["column"] ) or is_string( $params["column"] ) ) )
                     $column = $params["column"];

@@ -109,6 +109,7 @@ passkey (section 7) and set a new password.
 | `AuthenticatorNames[]` | empty | Names of authenticator models the built-in list lacks or names otherwise: `AuthenticatorNames[<aaguid>]=<name>` |
 | `Policy`, `PasswordSignIn`, `GroupPolicy[]`, `GroupPasswordSignIn[]`, `UserPolicy[]`, `UserPasswordSignIn[]`, `PolicyHandlers[]`, `ExemptViews[]` | see section 6 | The passkey policy |
 | `ConsoleSlots[]` | empty | Templates added below the list on `user/passkeys` (section 12) |
+| `PromptExcludeUserIDs[]`, `PromptExcludeGroupIDs[]` | empty | Accounts that are never prompted to use a passkey (section 6, "Accounts without passkey prompts") |
 
 Passkeys need a secure page: HTTPS, or `http://localhost` while developing. An IP address is not a valid relying
 party id.
@@ -164,6 +165,39 @@ The policy is enforced right after the password change at next sign-in and befor
 passkey asks "Verify it's you" too; a sign-in that already asked for what it would ask (the password of an account
 that has nothing more, the password and the authenticator app's code) counts as that confirmation, so a user who just
 signed in is not asked again.
+
+### Accounts without passkey prompts
+
+Some accounts should keep their passkeys but never be prompted to use one. The administrator lists them; the user
+cannot change it:
+
+```ini
+# settings/override/site.ini.append.php
+[PasskeySettings]
+# a user object id or a login per line
+PromptExcludeUserIDs[]=14
+# a user group object id per line
+PromptExcludeGroupIDs[]=12
+```
+
+For a listed account:
+
+- **"Verify it's you"** asks without a passkey first: the password, or the password and the code of the
+  authenticator app when the account has one. A combination with a passkey of the same strength stays beside it as
+  "Or:", so a stored passkey can still be used on purpose. An account that can confirm only with a passkey (no
+  password) keeps it. With the shipped `[ReauthSettings] Factors[]`, an account with a password and a passkey but no
+  authenticator app is asked for the password alone instead of the password and a passkey: list an account only when
+  that is wanted. The second step of the sign-in (two-step sign-in) does not change.
+- **No suggestion to add a passkey**: `Policy=preferred` (also from a group) counts as `optional`, so the account is
+  not sent to `user/passkeys` after signing in. `required` is a rule, not a suggestion, and stays; set
+  `UserPolicy[<id>]=optional` as well to lift it.
+- **No passkey autofill on the sign-in form** of a browser the account signs in with. The form is shown before anyone
+  is known, so the browser is marked with the cookie `ExpPasskeyQuiet` (HttpOnly, the installation's path, about 400
+  days, no user id in it) while a listed account is signed in, and the mark is removed when an account that is not
+  listed signs in on that browser. The cookie counts only while one of the two lists is set. The "Sign in with a
+  passkey" button stays. Without the mark (a new browser), the autofill only lists the passkeys in the user name
+  field's suggestions; it opens no dialog by itself.
+- The stored passkeys stay on `user/passkeys`, and signing in with one still works.
 
 ## 7. Another account's passkeys
 

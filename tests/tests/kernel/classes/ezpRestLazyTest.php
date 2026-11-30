@@ -75,7 +75,7 @@ class ezpRestLazyTest extends ezpTestCase
         ezpINIHelper::setINISetting( 'site.ini', 'DatabaseSettings', 'Database', 'd' );
         // Host, port, credentials and database as before; the charset of the site's own connections is appended.
         $this->assertSame(
-            'mysql://u:p@db.example:3307/d?charset=' . rawurlencode( eZMySQLCharset::mapTo( 'utf-8' ) ),
+            'mysql://u:p@db.example:3307/d?charset=' . rawurlencode( ezpRestDbConfig::mysqlCharset() ),
             $helper->invoke( null )
         );
     }

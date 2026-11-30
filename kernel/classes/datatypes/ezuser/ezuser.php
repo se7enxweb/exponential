@@ -2429,6 +2429,26 @@ WHERE user_id = '" . $userID . "' AND
         self::$accessUsersRequest = null;
     }
 
+    /**
+     * Forgets the user state of the request before (expKernelServiceScope's request reset 'user', at the start of
+     * every web request): the users accessUser() kept, a logout the request before performed (which would stop the
+     * auto-login of the next request in the same persistent worker), and the logout recording flag. The current
+     * user itself lives in $GLOBALS["eZUserGlobalInstance_"], which a persistent worker (Velocity) drops between
+     * requests (it is not among its KeepGlobals); it is cleared here too, so a worker that keeps it by setting never
+     * hands one request's user to the next.
+     */
+    static function resetRequest()
+    {
+        self::resetAccessUsers();
+        self::$userHasLoggedOut = false;
+        self::$recordingLogout = false;
+        foreach ( array_keys( $GLOBALS ) as $name )
+        {
+            if ( strpos( (string)$name, 'eZUserGlobalInstance_' ) === 0 )
+                unset( $GLOBALS[$name] );
+        }
+    }
+
     /*!
      \static
      Creates a hash out of \a $user, \a $password and \a $site according to the type \a $type.

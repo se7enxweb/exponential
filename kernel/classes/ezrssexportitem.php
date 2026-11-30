@@ -190,6 +190,8 @@ class eZRSSExportItem extends eZPersistentObject
 
     static function getAttributeMappings( $rssSources )
     {
+        // an empty list when no source node is left (they were all removed): never undefined
+        $attributeMappings = array();
         if( is_array( $rssSources ) && count( $rssSources ) )
         {
             foreach( $rssSources as $rssSource )

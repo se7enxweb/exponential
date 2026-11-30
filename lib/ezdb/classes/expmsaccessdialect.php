@@ -204,7 +204,7 @@ class expMSAccessDialect
     public static function translate( $sql )
     {
         $out = '';
-        foreach ( self::tokenize( $sql ) as $token )
+        foreach ( self::likeEscapeToBrackets( self::tokenize( $sql ) ) as $token )
         {
             if ( $token['type'] === self::COMMENT )
             {
@@ -604,6 +604,40 @@ class expMSAccessDialect
     {
         $full = $table . '_' . $name;
         return strlen( $full ) <= self::NAME_LENGTH ? $full : substr( $full, 0, 55 ) . '_' . substr( md5( $full ), 0, 8 );
+    }
+
+    /**
+     * Access SQL has no ESCAPE clause: a LIKE pattern followed by ESCAPE '<c>' is written with brackets instead
+     * ([%], [_], [[]) and the clause is left out (Exponential's like filters write ESCAPE '!').
+     *
+     * @param array[] $tokens
+     * @return array[]
+     */
+    public static function likeEscapeToBrackets( array $tokens )
+    {
+        $significant = array();
+        foreach ( $tokens as $index => $token )
+            if ( $token['type'] !== self::WS && $token['type'] !== self::COMMENT )
+                $significant[] = $index;
+        $count = count( $significant );
+        for ( $k = 0; $k + 2 < $count; $k++ )
+        {
+            $pattern = $tokens[$significant[$k]];
+            $word = $tokens[$significant[$k + 1]];
+            $escape = $tokens[$significant[$k + 2]];
+            // a token blanked by an earlier match has no text left
+            if ( $pattern['type'] !== self::STRING || substr( $pattern['text'], 0, 1 ) !== "'" || $escape['type'] !== self::STRING
+                 || $word['type'] !== self::WORD || strtoupper( $word['text'] ) !== 'ESCAPE' )
+                continue;
+            $char = str_replace( "''", "'", substr( $escape['text'], 1, -1 ) );
+            if ( strlen( $char ) !== 1 )
+                continue;
+            $value = str_replace( "''", "'", substr( $pattern['text'], 1, -1 ) );
+            $tokens[$significant[$k]]['text'] = "'" . str_replace( "'", "''", expDBSQLHelpers::likePatternWithBrackets( $value, $char ) ) . "'";
+            for ( $j = $significant[$k] + 1; $j <= $significant[$k + 2]; $j++ )
+                $tokens[$j]['text'] = '';
+        }
+        return $tokens;
     }
 }
 ?>
