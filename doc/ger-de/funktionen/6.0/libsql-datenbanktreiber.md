@@ -236,8 +236,9 @@ MySQLs `MOD( a, b )` wird zu `((a) % (b))`.
 Keiner der beiden kennt interaktive Transaktionen. `BEGIN`, `COMMIT` und `ROLLBACK` werden nur als Zustand im Transport
 geführt: Jede Anweisung wird sofort einzeln festgeschrieben, und ein `ROLLBACK` kann nicht zurücknehmen, was vorher lief
 (eine Warnung wird protokolliert). Eine fehlgeschlagene Veröffentlichung kann daher die Hälfte ihrer Zeilen
-hinterlassen. rqlite kennt kein `md5()` einer Spalte. Beide stehen im Setup-Assistenten und in `kickstart.ini`; die
-erreichten Stufen stehen in den Ergebnissen der Datenbankprüfung.
+hinterlassen. rqlite kennt kein `md5()` einer Spalte. Beide stehen in `kickstart.ini` und bei `exp:install --db=`; der
+Setup-Assistent bietet rqlite an, D1 aber nie, weil eine Anfrage je Anweisung gegen die API-Grenzen von Cloudflare keine
+Site tragen kann. Die erreichten Stufen stehen in den Ergebnissen der Datenbankprüfung.
 
 ## Wie er gebaut ist
 
