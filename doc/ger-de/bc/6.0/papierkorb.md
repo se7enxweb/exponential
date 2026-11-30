@@ -103,9 +103,10 @@ Verschiebens (die Spalte `trashed`) rückwärts vom Beginn des Laufs. Tage sind 
 Ein Element, das auf die Sekunde genau vor 90 Tagen verschoben wurde, wird gelöscht; über einen Wechsel der Sommerzeit
 verschiebt sich die Grenze um eine Stunde. Leer oder `0`, der Standard, löscht wie bisher alles. Ein Wert, der keine
 ganze Zahl von Tagen bis 36500 ist (`90 days`, `-1`), löscht nichts und meldet einen Fehler auf der Kommandozeile und
-im Fehlerprotokoll, sodass ein Tippfehler den Papierkorb nicht leeren kann. `bin/php/trashpurge.php` ist nicht
-betroffen; übergeben Sie ihm `--trashed-days=<days>`. Beide lehnen ein so großes Alter ab, dass die Datumsrechnung
-überläuft (es passte bisher auf jedes Element oder auf ein Datum, das nicht so viele Tage zurücklag).
+im Fehlerprotokoll, sodass ein Tippfehler den Papierkorb nicht leeren kann. `bin/php/trashpurge.php` nimmt
+`--trashed-days=<days>`, eine ganze Zahl von 1 bis 36500; jeder andere Wert (leer, `0`, `abc`, `-3`, `36501`) endet mit
+dem Exit-Code 2 und löscht nichts, wo er bisher den ganzen Papierkorb leerte. Beide lehnen ein so großes Alter ab, dass
+die Datumsrechnung überläuft (es passte bisher auf jedes Element oder auf ein Datum, das nicht so viele Tage zurücklag).
 
 Die Einstellung wird aus `content.ini` so gelesen, wie der Siteaccess sie sieht, für den der Cronjob läuft:
 `runcronjobs.php -s <siteaccess>`, der unter Setup > Cronjobs gewählte Siteaccess oder ohne `-s` der
@@ -241,6 +242,18 @@ Eine Website, die den Benutzer in einer eigenen Tabelle festgehalten hat (eine E
 
 ## Für Entwickler
 
+### Gespeicherte Attributzeilen
+
+`eZContentObject::purge()` und `eZContentObjectTrashNode::storeToTrash()` geben die gespeicherten Attributzeilen eines
+Objekts über `eZContentObject::visitStoredAttributes()` an ihre Datentypen. Jede Zeile, jeder Version und jeder
+Übersetzung, erreicht ihren Datentyp genau einmal, wie viele Zeilen das Objekt auch hat; die Zeilen werden nicht
+seitenweise per Offset gelesen, weil die Attribut-ID über die Versionen hinweg nicht eindeutig ist.
+
+### URL-Aliasse gelöschter Objekte
+
+Wird ein Objekt gelöscht, das noch Orte hat, entfallen die URL-Aliasse dieser Orte, wie beim Entfernen eines Ortes;
+die Pfade werden für das nächste Objekt mit demselben Namen frei.
+
 ### Filtern in PHP
 
 `eZContentObjectTrashNode::trashList()` und `trashListCount()` nehmen die passenden Parameter an: `ClassIDList`,
@@ -323,6 +336,46 @@ Ersatzverbindung, und mit `EXP_TEST_MONGO_SCRATCH=<host>:<port>/<scratch or test
 
 Die Testmatrix des Papierkorbs im Browser (Liste, Entfernen, Wiederherstellen, Leeren; unter Apache und Velocity; beide
 Admin-Designs; 960 px breit bei Skalierung 2) besteht mit der neuen Seite.
+
+## Platzierungen entfernen
+
+`eZContentObjectTreeNode::removeThis()` entfernt einen einzelnen Knoten und lehnt einen Knoten ab, unter dem noch Zeilen
+liegen. Ihn zu löschen würde die Zeilen darunter mitlöschen, und deren Objekte blieben ohne Platzierung veröffentlicht.
+Die Methode liest die Zeilen unter dem Knoten mit einem sperrenden Lesen in ihrer eigenen Transaktion; ein Kind, das
+nach dem Nachsehen des Aufrufers veröffentlicht wurde, wird deshalb gesehen. Nur MySQL und MariaDB (InnoDB) bei
+`REPEATABLE READ` verhindern zusätzlich, dass bis zum Ende der Transaktion ein neues Kind unter dem Knoten eingefügt
+wird (ihre Next-Key-Sperren); PostgreSQL, Oracle und die anderen Datenbanken sperren die vorhandenen Zeilen, nicht die
+Lücken dazwischen, und SQLite serialisiert stattdessen die Schreiber.
+
+Werden Zeilen gefunden, schreibt `removeThis()` einen Fehler ins Debug-Log und wirft eine `RuntimeException`. Sein
+eigenes Rollback beendet auch die Transaktion des Aufrufers, sodass nichts vom Entfernen des Aufrufers bleibt. Fangen
+Sie die Ausnahme nicht ab, um danach zu committen.
+
+`eZContentObjectTreeNode::fetch()` gibt eine Knoten-ID nie zweimal zurück: Passen mehrere Namenszeilen zu einem Knoten,
+liefert es einen Knoten, in der angefragten Sprache oder sonst in der am höchsten priorisierten.
+
+Code einer Erweiterung, der einen Knoten mit möglichen Kindern entfernt, darf `removeThis()` dafür nicht aufrufen.
+Verwenden Sie `eZContentObjectTreeNode::removeSubtrees()` (entfernt die tiefsten Knoten zuerst und verschiebt die
+Objekte in den Papierkorb) oder den Ablauf über `removeNodeFromTree()`.
+
+`eZContentOperationCollection::removeNodes()` (der Inhaltsjob `removelocation` und die Administration) entfernt nie die
+letzte Platzierung eines Objekts: Nennt die Liste alle Platzierungen, bleibt die Hauptplatzierung erhalten, und das
+wird protokolliert. Der Rückgabewert behält `status` und bekommt `removed` und `skipped`, die IDs der entfernten und
+der nicht entfernten Knoten (eine ID ohne Knoten, ein Knoten mit Knoten darunter, ein inzwischen von einer anderen
+Anfrage entfernter Knoten, die behaltene Platzierung). Entfernen Sie das Objekt, um es in den Papierkorb zu
+verschieben.
+
+`eZContentObject::removeThis()` archiviert ein Objekt einmal, auf welchem Weg auch immer: Das Entfernen seiner letzten
+Platzierung mit `removeNodeFromTree( true )` und das Entfernen des Objekts selbst ergeben je eine Papierkorbzeile und
+ein Papierkorbereignis. Eine zusätzliche Platzierung wird mit `removeThis()` ihres Knotens entfernt, sodass ihre
+URL-Aliase mitgehen. Eine Platzierung mit Knoten darunter lässt `removeThis()` eine `RuntimeException` werfen, bevor
+ein Ereignis, ein Audit-Eintrag oder eine Notiz für den Datenabgleich entsteht und bevor etwas geändert wird.
+
+Die Platzierungen werden mit einem sperrenden Lesen gelesen (`eZContentObjectTreeNode::lockObjectLocations()` und
+`lockRowsBelow()`), und das Entfernen folgt diesen Zeilen. Grenzen: SQLite hat keine Zeilensperren, seine
+Schreibsperre serialisiert stattdessen die Transaktionen; MongoDB hat keine Sperren, die Entscheidung beruht dort auf
+einem einfachen Lesen; bei `READ COMMITTED` gibt es keine Lückensperren, sodass ein im selben Moment unter einer
+Platzierung eingefügter Knoten bis zum Commit nicht ferngehalten wird.
 
 ## Zugehörige Korrekturen vom selben Tag
 

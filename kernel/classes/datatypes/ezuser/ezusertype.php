@@ -149,6 +149,19 @@ class eZUserType extends eZDataType
                 // validate user password
                 $ini = eZINI::instance();
                 $generatePasswordIfEmpty = $ini->variable( "UserSettings", "GeneratePasswordIfEmpty" ) == 'true';
+                // "_ezpassword" is the edit form's "unchanged", which means something only for a stored account;
+                // on a new one it would be stored as the password without any check
+                if ( $password === '_ezpassword' )
+                {
+                    $storedAccount = eZUser::fetch( $contentObjectAttribute->attribute( 'contentobject_id' ) );
+                    if ( !$storedAccount instanceof eZUser || trim( (string)$storedAccount->attribute( 'login' ) ) === '' )
+                    {
+                        $contentObjectAttribute->setValidationError( ezpI18n::tr( 'kernel/classes/datatypes',
+                                                                             'The password cannot be empty.',
+                                                                             'eZUserType' ) );
+                        return eZInputValidator::STATE_INVALID;
+                    }
+                }
                 if ( !$generatePasswordIfEmpty || ( $password != "" ) )
                 {
                     if ( $password == "" )
