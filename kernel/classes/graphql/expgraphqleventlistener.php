@@ -360,8 +360,18 @@ class expGraphQLEventListener
      */
     protected static function complete( array $data )
     {
-        $data += array( 'userId' => class_exists( 'eZUser' ) ? (int)eZUser::currentUserID() : 0,
-                        'siteaccess' => class_exists( 'expGraphQL' ) ? expGraphQL::currentSiteAccess() : '' );
+        // who and where: an event is written without them rather than lost (a process without a database)
+        $who = array( 'userId' => 0, 'siteaccess' => '' );
+        try
+        {
+            $who['userId'] = class_exists( 'eZUser' ) ? (int)eZUser::currentUserID() : 0;
+            $who['siteaccess'] = class_exists( 'expGraphQL' ) ? expGraphQL::currentSiteAccess() : '';
+        }
+        catch ( Throwable $e )
+        {
+            eZDebug::writeWarning( 'GraphQL event: the current user could not be read: ' . $e->getMessage(), __METHOD__ );
+        }
+        $data += $who;
         if ( isset( $data['classIdentifier'] ) || empty( $data['objectId'] ) )
             return $data;
         $object = eZContentObject::fetch( (int)$data['objectId'] );
