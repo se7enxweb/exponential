@@ -7147,7 +7147,7 @@ c1612437070da67fdd2723c6b1e1c2b2  doc/eng-us/features/6.0/extensions/xrowmetadat
 3f29ad01e9f5d278ca8af3fe2d21d253  doc/eng-us/features/6.0/form-expired-page.md
 c07093f263cd19afba94ebf074a3f885  doc/eng-us/features/6.0/front-design-switch.md
 116827cf0f48e6e069ac9c1f5619c8b0  doc/eng-us/features/6.0/graph-databases.md
-cce602f6e7f6f7b0440256c535d03af1  doc/eng-us/features/6.0/graphql.md
+05d06cd8e16c7242376ad7dc71cab03d  doc/eng-us/features/6.0/graphql.md
 d764ef1d7e05fc5071e8521fe1dbe843  doc/eng-us/features/6.0/help-content.md
 6f76040d22d45061631359cc18017aec  doc/eng-us/features/6.0/help-system.md
 1497f038f1fb68bf320b385032fe2e31  doc/eng-us/features/6.0/hidden-admin-tabs.md
@@ -17349,7 +17349,7 @@ b1f10199d3eaa2ca42f0dc2506b7daaa  doc/ger-de/funktionen/6.0/freigabe-von-redakte
 c86b628979e2e65666467fe3f589272a  doc/ger-de/funktionen/6.0/geheimnisspeicher.md
 eb3d2bb16f19518e5d5f40301852dfa7  doc/ger-de/funktionen/6.0/generator-fuer-den-statischen-cache.md
 9f144004af3e40c8a5a3be97243a21e8  doc/ger-de/funktionen/6.0/graph-datenbanken.md
-5265d5b7d6f20c6783896e58fd68f142  doc/ger-de/funktionen/6.0/graphql.md
+095fb276009e5ff8f5b5e0d342686069  doc/ger-de/funktionen/6.0/graphql.md
 e667b2bcfdc637b0ebf0d7ce755249e5  doc/ger-de/funktionen/6.0/handler-fuer-inhaltseinschraenkungen.md
 68d47347beaa485aeeced24a6f68bde7  doc/ger-de/funktionen/6.0/hilfeinhalte.md
 f0d8239e2e06e1134f092d3ac98bb1a1  doc/ger-de/funktionen/6.0/hilfesystem.md
@@ -25348,8 +25348,8 @@ fed12876ff6228f97c42ce145e0eab7a  kernel/classes/graphql/expgraphqlevents.php
 3bf0ff8a0fee238c1870982d75d27473  kernel/classes/graphql/expgraphqlimage.php
 bc5ddb640ac03122888bcd6f7e8dcddb  kernel/classes/graphql/expgraphqllocation.php
 412a09814b5a8d8615e2c83ce1e169fe  kernel/classes/graphql/expgraphqlmessage.php
-b027a7791f5f45809394bafbd971313e  kernel/classes/graphql/expgraphqlmutationextension.php
-0d1af74ff3e8e11c5ff0c4994ac364e1  kernel/classes/graphql/expgraphqlmutations.php
+9e81d499062baa29d6ee1aa2f7c6fc85  kernel/classes/graphql/expgraphqlmutationextension.php
+5bb547872c24bc02de18d09cca8ef43c  kernel/classes/graphql/expgraphqlmutations.php
 cce3c6214602c9a68b90faae6a58dbcb  kernel/classes/graphql/expgraphqlnaming.php
 949bfecbe16e6c13495b36ecbf75143b  kernel/classes/graphql/expgraphqlpersistedqueries.php
 01852459ab0acc7af45594d003e60094  kernel/classes/graphql/expgraphqlpreviewtoken.php
@@ -25357,15 +25357,15 @@ cd6e8b86d81e5546634068a04d0fbd17  kernel/classes/graphql/expgraphqlratelimiter.p
 2d385ca588844901aceafe688821321c  kernel/classes/graphql/expgraphqlrepository.php
 96c7d7cf77a01fb60f3681cd9580cc68  kernel/classes/graphql/expgraphqlresponsecache.php
 a032025656d86a4bef14deb0d99bb687  kernel/classes/graphql/expgraphqlrichtext.php
-527e1d9aac972ee76b43e431e00f99ee  kernel/classes/graphql/expgraphqlschemabuilder.php
+d5381611de57ac9afe4486c6ea5af5ac  kernel/classes/graphql/expgraphqlschemabuilder.php
 42db494a22543a1288701269edf5dcc5  kernel/classes/graphql/expgraphqlschemaextension.php
 fb7ab462eee187b720174d0e7e71c7ca  kernel/classes/graphql/expgraphqlschemaextensions.php
 86fa1f269b0ebe9baafe51426c644c61  kernel/classes/graphql/expgraphqlsearchconnection.php
-45a120b9dccbb20ea5728232fd638dd3  kernel/classes/graphql/expgraphqlserver.php
+e91f006a1573c8a4c45a5d81372c941c  kernel/classes/graphql/expgraphqlserver.php
 3dd91807f2a9bb5fede2a676a49b2713  kernel/classes/graphql/expgraphqlsetup.php
 788aaf9a86b5351bc5340a1e7ba20a30  kernel/classes/graphql/expgraphqlstarter.php
 714a24280da7178bd2dd560cdb1caaff  kernel/classes/graphql/expgraphqlsubscriptions.php
-2d556cb78b38890b3101889c60955da4  kernel/classes/graphql/expgraphqltypes.php
+58ed02c7f7229146fc4f9403d6ccf9a8  kernel/classes/graphql/expgraphqltypes.php
 1e7dd40ab8fb7c80e3268cdbe2ef37ba  kernel/classes/graphql/expgraphqlupload.php
 7344db13a79f3d0c52c88f20c3039895  kernel/classes/graphql/expgraphqluploadcheck.php
 1c0e69bf94445f3195cadb69197786dc  kernel/classes/graphql/expgraphqlwebhooks.php
@@ -29405,7 +29405,7 @@ f96677e1bb99cc91498abf168a30c7b1  tests/tests/design/js/subitems_no_table.js
 a9783d8fbfa1ea4ad11845ce41c8598a  tests/tests/design/js/uploader.js
 38b761d901443d5b255c1ec2c76213c3  tests/tests/design/js/visibility_status.js
 254775cf2f145a4fb5f51cb140b44f75  tests/tests/extension/bccie/ezBccieTest.php
-f272d122a2f95b0a240839ddaa62116f  tests/tests/extension/cjw_newsletter/cjwNewsletterAdminViewsTest.php
+e67a9e0974cdb74071420da7987a00ff  tests/tests/extension/cjw_newsletter/cjwNewsletterAdminViewsTest.php
 ddb2b6154e1a87f3de5356aa34374d03  tests/tests/extension/cjw_newsletter/cjwNewsletterBounceTest.php
 93a0086f8dab8574f944068e648a9569  tests/tests/extension/cjw_newsletter/cjwNewsletterClassLanguagesTest.php
 b3987147737184acf37287eefa780811  tests/tests/extension/cjw_newsletter/cjwNewsletterCommandsTest.php
@@ -29416,7 +29416,7 @@ ae21d630b4f64555135aaaed6d1779c5  tests/tests/extension/cjw_newsletter/cjwNewsle
 382c2cfa8ef9cf72f9ad25191c2ba91e  tests/tests/extension/cjw_newsletter/cjwNewsletterEditionTest.php
 07c525fb33db8ad37d7ebf61324bbada  tests/tests/extension/cjw_newsletter/cjwNewsletterEditorialTest.php
 b0c9009b1ce353ea8872d5cf447f36b4  tests/tests/extension/cjw_newsletter/cjwNewsletterFilterTest.php
-37b38427eeefe39b873db3e28945ffb0  tests/tests/extension/cjw_newsletter/cjwNewsletterFlowTest.php
+8b5a679aef16e610a37cfedf4441f483  tests/tests/extension/cjw_newsletter/cjwNewsletterFlowTest.php
 efa723bc06bf149d674075fa2df8cb19  tests/tests/extension/cjw_newsletter/cjwNewsletterGroundworkTest.php
 25bfafb08427387322b42bf091536048  tests/tests/extension/cjw_newsletter/cjwNewsletterImportExportTest.php
 ef93349942fa412c310453923ca38de7  tests/tests/extension/cjw_newsletter/cjwNewsletterIntegrationTest.php
@@ -29437,7 +29437,7 @@ dd1aea7e219545712a7f0fb7a59c8eea  tests/tests/extension/cjw_newsletter/cjwNewsle
 854cb1cebffedbfd732dbbb0cf067424  tests/tests/extension/cjw_newsletter/cjwNewsletterSmsTest.php
 c5b757e3b687e366cc19cfcd12c84190  tests/tests/extension/cjw_newsletter/cjwNewsletterStatisticsTest.php
 16e38b830cc917975bb8fa2c304b1419  tests/tests/extension/cjw_newsletter/cjwNewsletterSubscriptionTest.php
-827407040f21f5695bd4ee6c78c7137c  tests/tests/extension/cjw_newsletter/cjwNewsletterTestCase.php
+b29f4d5f74e28fbe66689caa32f77134  tests/tests/extension/cjw_newsletter/cjwNewsletterTestCase.php
 621dee3f86d8cb41f88e93edff58f006  tests/tests/extension/cjw_newsletter/cjwNewsletterTreeInstallerTest.php
 6caedf42c5e940b3eb5ee98eac81fb61  tests/tests/extension/cjw_newsletter/cjwNewsletterUiTest.php
 b4dba308ed50fa72e7db47cf6019f5f1  tests/tests/extension/cjw_newsletter/cjwNewsletterUserTest.php
@@ -30014,7 +30014,7 @@ da96b39a33e76529c4e03062352f86d3  tests/tests/kernel/classes/graphql/expGraphQLL
 2747cbf13120a40a1f8354122c219858  tests/tests/kernel/classes/graphql/expGraphQLLibraryMissingTest.php
 f1a07634f6c4a53a484b6228653af6d5  tests/tests/kernel/classes/graphql/expGraphQLMessageTest.php
 6678c1ff82f17ea3b2d77ffbd4088043  tests/tests/kernel/classes/graphql/expGraphQLMutationExtensionTest.php
-230d2551c3b75ed58c6efdceb0f4473d  tests/tests/kernel/classes/graphql/expGraphQLMutationsTest.php
+293c5080b3b9ac2bc99614d22a682854  tests/tests/kernel/classes/graphql/expGraphQLMutationsTest.php
 525c39f1afc4c5407e9616e603880a0a  tests/tests/kernel/classes/graphql/expGraphQLPersistedQueriesTest.php
 9b4c90466475e768854c7830697cd072  tests/tests/kernel/classes/graphql/expGraphQLQueryBudgetTest.php
 868d2b2221f1b538d8950a7ff59fbf4e  tests/tests/kernel/classes/graphql/expGraphQLRateLimiterTest.php
