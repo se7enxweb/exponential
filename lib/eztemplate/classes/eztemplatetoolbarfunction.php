@@ -139,9 +139,9 @@ class eZTemplateToolbarFunction
                          $parameterName == 'view' )
                         continue;
                     $parameterData =& $parameters[$parameterName];
-                    $newNodes[] = eZTemplateNodeTool::createCodePieceNode( "if ( isset( \$vars['']['$parameterName'] ) )\n".
+                    $newNodes[] = eZTemplateNodeTool::createCodePieceNode( "if ( isset( \$vars[''] ) and array_key_exists( '$parameterName', \$vars[''] ) )\n".
                                                                            "    \$restoreIncludeArray[] = array( '', '$parameterName', \$vars['']['$parameterName'] );\n".
-                                                                           "elseif ( !isset( \$vars['']['$parameterName'] ) ) \n".
+                                                                           "else\n".
                                                                            "    \$restoreIncludeArray[] = array( '', '$parameterName', 'unset' );\n" );
 
                     $newNodes[] = eZTemplateNodeTool::createVariableNode( false, $parameterData, false, array(),

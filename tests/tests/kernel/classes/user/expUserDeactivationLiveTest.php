@@ -254,7 +254,8 @@ class expUserDeactivationLiveTest extends PHPUnit\Framework\TestCase
         $id = $account['user'];
         self::bulk( 'deactivate_move', array( $id ) );
         // the second group is removed meanwhile, and the main parent is one that does not exist
-        eZContentOperationCollection::removeNodes( array( $account['b'] ) );
+        // removeNodes() keeps the last location of an object, so the group goes with its object
+        eZContentObjectTreeNode::removeSubtrees( array( $account['b'] ), false );
         $record = expUserDeactivation::remembered( $id );
         $record['main'] = 999999999;
         expUserDeactivation::remember( $id, $record );
