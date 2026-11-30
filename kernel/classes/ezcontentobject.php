@@ -16,6 +16,9 @@
  */
 class eZContentObject extends eZPersistentObject
 {
+    /** @var array ids of the objects removeThis() is archiving now, to archive each once */
+    private static $objectIDsBeingTrashed = array();
+
     public $ContentObjectAttributeArray;
     const STATUS_DRAFT = 0;
     const STATUS_PUBLISHED = 1;
@@ -2554,82 +2557,127 @@ class eZContentObject extends eZPersistentObject
     /**
      * Archives the current object and removes assigned nodes
      *
+     * The locations are read under lock inside the transaction, and the removal follows those rows, not a read from
+     * before: another request may have removed or moved a location meanwhile. Without a node id, or with the id of
+     * the main location or of the only location, every location goes and the object is archived. With the id of a
+     * secondary location only that location goes. A location that has nodes below it is not removed: a
+     * RuntimeException is thrown before anything is noted or changed, and the transaction is rolled back. Remove
+     * such a location with its subtree (eZContentObjectTreeNode::removeSubtrees()) instead.
+     *
      * Transaction unsafe. If you call several transaction unsafe methods you must enclose
      * the calls within a db transaction; thus within db->begin and db->commit.
      *
      * @param int $nodeID
+     * @throws RuntimeException when a location to remove has nodes below it
      */
     function removeThis( $nodeID = null )
     {
-        $delID = $this->ID;
-        // the live mirror of the data tables looks at the object again at the end of the request (in the trash: its
-        // rows go; another location left: they stay)
-        if ( class_exists( 'expDataSyncListener' ) )
-            expDataSyncListener::removed( array( (int)$delID ) );
-        // the GraphQL event journal (webhooks, subscriptions): the object goes to the trash (not only one of its
-        // locations); described now, while its nodes are still there
-        if ( class_exists( 'expGraphQLEventListener' ) && expGraphQLEventListener::active()
-             && ( $nodeID === null || (int)$this->attribute( 'main_node_id' ) === (int)$nodeID || count( (array)$this->attribute( 'assigned_nodes' ) ) <= 1 ) )
-            expGraphQLEventListener::trashed( $this );
+        $delID = (int)$this->ID;
+        // Removing the last location with removeNodeFromTree( true ) calls removeThis() of the object again. The
+        // outer call archives the object once, after the locations are gone.
+        if ( isset( self::$objectIDsBeingTrashed[$delID] ) )
+            return;
+        self::$objectIDsBeingTrashed[$delID] = true;
 
-        // Who moves which object to the trash (doc/eng-us/bc/6.0/audit.md, content.node.remove.trash); inside
-        // eZContentObjectTreeNode::removeNodeFromTree() the node removal is the record and this one is muted
-        if ( class_exists( 'expAuditHook' ) )
-        {
-            $self = $this;
-            expAuditHook::emit( 'content.node.remove.trash', function () use ( $self, $nodeID ) {
-                $node = $nodeID !== null ? eZContentObjectTreeNode::fetch( $nodeID ) : $self->attribute( 'main_node' );
-                $desc = $node ? expAuditHook::node( $node ) : expAuditHook::object( $self );
-                return array( 'object' => $desc, 'target' => array( 'type' => 'trash' ),
-                              'before' => array( 'parent' => $node ? (int)$node->attribute( 'parent_node_id' ) : null,
-                                                 'path' => $node ? (string)$node->attribute( 'path_string' ) : null,
-                                                 'object_id' => (int)$self->attribute( 'id' ), 'name' => (string)$self->attribute( 'name' ),
-                                                 'class' => (string)$self->attribute( 'class_identifier' ) ) );
-            } );
-        }
-
-        $nodes = $this->attribute( 'assigned_nodes' );
-
-        if ( $nodeID === null or count( $nodes ) <= 1 )
+        try
         {
             $db = eZDB::instance();
             $db->begin();
             try
             {
-                try
+                $locked = array();
+                foreach ( eZContentObjectTreeNode::lockObjectLocations( array( $delID ) ) as $row )
+                    $locked[(int)$row['node_id']] = $row;
+
+                if ( $nodeID !== null && !isset( $locked[(int)$nodeID] ) )
                 {
-                    $mainNodeKey = false;
-                    foreach ( $nodes as $key => $node )
-                    {
-                        if ( $node->attribute( 'main_node_id' ) == $node->attribute( 'node_id' ) )
-                        {
-                            $mainNodeKey = $key;
-                        }
-                        else
-                        {
-                            $node->removeThis();
-                        }
-                    }
-
-                    if ( $mainNodeKey !== false )
-                    {
-                        $nodes[$mainNodeKey]->removeNodeFromTree( true );
-                    }
-
-
-                    $this->setAttribute( 'status', eZContentObject::STATUS_ARCHIVED );
-                    eZSearch::removeObjectById( $delID );
-                    $this->store();
-                    eZContentObject::fixReverseRelations( $delID, 'trash' );
-                    // Delete stored attribute from other tables
+                    // already removed by someone else, nothing to do
+                    $db->commit();
+                    eZDebug::writeWarning( "Node $nodeID is not a location of object $delID, nothing to remove", __METHOD__ );
+                    return;
                 }
-                catch ( Throwable $e )
+
+                // The main location as the rows name it; a dangling name falls back to the first location in path order
+                $first = reset( $locked );
+                $mainNodeID = $first ? (int)$first['main_node_id'] : 0;
+                if ( $locked && !isset( $locked[$mainNodeID] ) )
+                    $mainNodeID = (int)key( $locked );
+
+                $nodes = array();
+                foreach ( $locked as $lockedID => $row )
                 {
-                    // nothing of a transaction that failed half way is committed by a later commit()
-                    if ( $db->transactionCounter() > 0 )
-                        $db->rollback();
-                    throw $e;
+                    $node = eZContentObjectTreeNode::fetchStructural( $lockedID );
+                    if ( !$node instanceof eZContentObjectTreeNode )
+                        throw new RuntimeException( "Location $lockedID of object $delID cannot be read" );
+                    $node->setAttribute( 'parent_node_id', (int)$row['parent_node_id'] );
+                    $node->setAttribute( 'main_node_id', $mainNodeID );
+                    $node->setAttribute( 'path_string', (string)$row['path_string'] );
+                    $nodes[$lockedID] = $node;
                 }
+
+                // A secondary location goes alone when another location stays; otherwise every location goes
+                $removesEveryLocation = $nodeID === null || count( $nodes ) <= 1 || (int)$nodeID === $mainNodeID;
+                $removedNodes = $removesEveryLocation ? $nodes : array( (int)$nodeID => $nodes[(int)$nodeID] );
+
+                // A location with nodes below it would take them along and leave their objects without a location.
+                // The refusal comes before the listeners below note anything, which a rollback would not undo.
+                foreach ( $removedNodes as $node )
+                {
+                    $below = eZContentObjectTreeNode::lockRowsBelow( $node );
+                    if ( $below )
+                    {
+                        eZDebug::writeError( "Refusing to remove object $delID: " . count( $below ) . " node(s) are below its location " .
+                                             $node->attribute( 'node_id' ) . ", remove the location with its subtree", __METHOD__ );
+                        throw new RuntimeException( "Object $delID has a location with nodes below it and cannot be removed" );
+                    }
+                }
+
+                // the live mirror of the data tables looks at the object again at the end of the request (in the
+                // trash: its rows go; another location left: they stay)
+                if ( class_exists( 'expDataSyncListener' ) )
+                    expDataSyncListener::removed( array( $delID ) );
+                // the GraphQL event journal (webhooks, subscriptions): the object goes to the trash (not only one of
+                // its locations); described now, while its nodes are still there
+                if ( class_exists( 'expGraphQLEventListener' ) && expGraphQLEventListener::active() && $removesEveryLocation )
+                    expGraphQLEventListener::trashed( $this );
+
+                // Who moves which object to the trash (doc/eng-us/bc/6.0/audit.md, content.node.remove.trash); inside
+                // eZContentObjectTreeNode::removeNodeFromTree() the node removal is the record and this one is muted
+                if ( class_exists( 'expAuditHook' ) )
+                {
+                    $self = $this;
+                    expAuditHook::emit( 'content.node.remove.trash', function () use ( $self, $nodeID ) {
+                        $node = $nodeID !== null ? eZContentObjectTreeNode::fetch( $nodeID ) : $self->attribute( 'main_node' );
+                        $desc = $node ? expAuditHook::node( $node ) : expAuditHook::object( $self );
+                        return array( 'object' => $desc, 'target' => array( 'type' => 'trash' ),
+                                      'before' => array( 'parent' => $node ? (int)$node->attribute( 'parent_node_id' ) : null,
+                                                         'path' => $node ? (string)$node->attribute( 'path_string' ) : null,
+                                                         'object_id' => (int)$self->attribute( 'id' ), 'name' => (string)$self->attribute( 'name' ),
+                                                         'class' => (string)$self->attribute( 'class_identifier' ) ) );
+                    } );
+                }
+
+                if ( !$removesEveryLocation )
+                {
+                    $nodes[(int)$nodeID]->removeThis();
+                    $db->commit();
+                    return;
+                }
+
+                // The secondary locations go first, with their URL aliases; the main one last, so that it takes the
+                // object to the trash as its last location.
+                foreach ( $nodes as $lockedID => $node )
+                {
+                    if ( $lockedID !== $mainNodeID )
+                        $node->removeThis();
+                }
+                if ( isset( $nodes[$mainNodeID] ) )
+                    $nodes[$mainNodeID]->removeNodeFromTree( true );
+
+                $this->setAttribute( 'status', eZContentObject::STATUS_ARCHIVED );
+                eZSearch::removeObjectById( $delID );
+                $this->store();
+                eZContentObject::fixReverseRelations( $delID, 'trash' );
             }
             catch ( Throwable $e )
             {
@@ -2639,61 +2687,10 @@ class eZContentObject extends eZPersistentObject
                 throw $e;
             }
             $db->commit();
-
         }
-        else if ( $nodeID !== null )
+        finally
         {
-            $node = eZContentObjectTreeNode::fetch( $nodeID , false );
-            if ( is_object( $node ) )
-            {
-                if ( $node->attribute( 'main_node_id' ) == $nodeID )
-                {
-                    $db = eZDB::instance();
-                    $db->begin();
-                    try
-                    {
-                        try
-                        {
-                            foreach ( $nodes as $additionalNode )
-                            {
-                                if ( $additionalNode->attribute( 'node_id' ) != $node->attribute( 'main_node_id' ) )
-                                {
-                                    $additionalNode->remove();
-                                }
-                            }
-
-                            $node->removeNodeFromTree( true );
-                            $this->setAttribute( 'status', eZContentObject::STATUS_ARCHIVED );
-                            eZSearch::removeObjectById( $delID );
-                            $this->store();
-                            eZContentObject::fixReverseRelations( $delID, 'trash' );
-                        }
-                        catch ( Throwable $e )
-                        {
-                            // nothing of a transaction that failed half way is committed by a later commit()
-                            if ( $db->transactionCounter() > 0 )
-                                $db->rollback();
-                            throw $e;
-                        }
-                    }
-                    catch ( Throwable $e )
-                    {
-                        // nothing of a transaction that failed half way is committed by a later commit()
-                        if ( $db->transactionCounter() > 0 )
-                            $db->rollback();
-                        throw $e;
-                    }
-                    $db->commit();
-                }
-                else
-                {
-                    eZContentObjectTreeNode::removeNode( $nodeID );
-                }
-            }
-        }
-        else
-        {
-            eZContentObjectTreeNode::removeNode( $nodeID );
+            unset( self::$objectIDsBeingTrashed[$delID] );
         }
     }
 

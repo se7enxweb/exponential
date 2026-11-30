@@ -259,6 +259,57 @@ class expHelpDocumentIndex
     }
 
     /**
+     * Raises PHP's memory_limit for a console build of the help (exp:help index, exp:help:content cache) to exphelp.ini
+     * [HelpSettings] CommandMemoryLimit (default 1G): the index, the search index and the help content hold every page
+     * at once, beyond the 128M a CLI PHP starts with once an installation has enough pages. A higher limit, or no limit
+     * (-1), is never lowered; an empty or unreadable setting changes nothing.
+     *
+     * @param string|null $limit the limit to raise to; null: the setting
+     * @return string the memory_limit in effect afterwards
+     */
+    public static function raiseCommandMemoryLimit( $limit = null )
+    {
+        if ( $limit === null )
+        {
+            $limit = '1G';
+            $ini = eZINI::instance( 'exphelp.ini' );
+            if ( $ini->hasVariable( 'HelpSettings', 'CommandMemoryLimit' ) )
+                $limit = trim( (string)$ini->variable( 'HelpSettings', 'CommandMemoryLimit' ) );
+        }
+        $wanted = self::memoryBytes( $limit );
+        $current = self::memoryBytes( (string)ini_get( 'memory_limit' ) );
+        if ( $wanted === null || $current === -1 || ( $wanted !== -1 && $current !== null && $current >= $wanted ) )
+            return (string)ini_get( 'memory_limit' );
+        @ini_set( 'memory_limit', $wanted === -1 ? '-1' : (string)$limit );
+        return (string)ini_get( 'memory_limit' );
+    }
+
+    /**
+     * A memory_limit value in bytes (128M, 1G, 524288, -1); null for one that is not a size.
+     *
+     * @param string $value
+     * @return int|null -1 for no limit
+     */
+    public static function memoryBytes( $value )
+    {
+        $value = trim( (string)$value );
+        if ( $value === '-1' )
+            return -1;
+        if ( !preg_match( '/^(\d+)\s*([kmg]?)$/i', $value, $m ) )
+            return null;
+        $bytes = (int)$m[1];
+        switch ( strtolower( $m[2] ) )
+        {
+            case 'g': $bytes *= 1024;
+            // no break
+            case 'm': $bytes *= 1024;
+            // no break
+            case 'k': $bytes *= 1024;
+        }
+        return $bytes;
+    }
+
+    /**
      * The index of the installation, configured by exphelp.ini; one per request (or the one given to setInstance()).
      *
      * @return expHelpDocumentIndex

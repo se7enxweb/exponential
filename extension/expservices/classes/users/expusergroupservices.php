@@ -263,7 +263,11 @@ class expUserGroupServices extends expUsersBase
             throw new expServiceException( 'A user needs at least one group; add another first or remove the user', 409 );
         if ( !$node->canRemove() )
             throw new expServiceException( 'No access to remove this membership', 403 );
-        eZContentOperationCollection::removeNodes( array( (int)$node->attribute( 'node_id' ) ) );
+        // removeNodes() skips a location that is the user's last one or has nodes below it by now (another request
+        // may have removed a membership in the meantime): the membership stays and the answer says so
+        $removal = eZContentOperationCollection::removeNodes( array( (int)$node->attribute( 'node_id' ) ) );
+        if ( !in_array( (int)$node->attribute( 'node_id' ), isset( $removal['removed'] ) ? (array)$removal['removed'] : array(), true ) )
+            throw new expServiceException( 'The membership was not removed: it is the user\'s last group or has content below it', 409 );
         self::audit( 'access.group.member.remove', array( 'object' => array( 'type' => 'user', 'id' => (int)$object->attribute( 'id' ) ),
                                                          'target' => array( 'type' => 'node', 'id' => (int)$group->attribute( 'node_id' ) ) ) );
         return self::ok( array( 'user' => (int)$object->attribute( 'id' ), 'group' => (int)$group->attribute( 'node_id' ), 'member' => false ) );

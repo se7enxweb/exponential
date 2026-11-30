@@ -152,13 +152,23 @@ class eZWishList extends eZPersistentObject
     }
 
     /*!
+     Removes the item with the given id from this wish list. Items of another
+     product collection (another wish list, a basket or an order) and unknown
+     ids are left alone.
+     \return true if the item was removed, false otherwise
      \note Transaction unsafe. If you call several transaction unsafe methods you must enclose
      the calls within a db transaction; thus within db->begin and db->commit.
      */
-    static function removeItem( $itemID )
+    function removeItem( $itemID )
     {
         $item = eZProductCollectionItem::fetch( $itemID );
+        if ( !is_object( $item ) or
+             (int)$item->attribute( 'productcollection_id' ) !== (int)$this->attribute( 'productcollection_id' ) )
+        {
+            return false;
+        }
         $item->remove();
+        return true;
     }
 
     /*!

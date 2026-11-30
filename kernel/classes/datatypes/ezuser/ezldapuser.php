@@ -33,7 +33,6 @@ class eZLDAPUser extends eZUser
             $authenticationMatch = eZUser::authenticationMatch();
 
         $loginEscaped = $db->escapeString( $login );
-        $passwordEscaped = $db->escapeString( $password );
 
         $loginLdapEscaped = self::ldap_escape( $login );
 
@@ -50,49 +49,29 @@ class eZLDAPUser extends eZUser
 
         $ini = eZINI::instance();
         $LDAPIni = eZINI::instance( 'ldap.ini' );
-        $databaseName = $db->databaseName();
-        // if mysql
-        if ( $databaseName === 'mysql' )
-        {
-            $query = "SELECT contentobject_id, password_hash, password_hash_type, email, login
-                      FROM ezuser, ezcontentobject
-                      WHERE ( $loginText ) AND
-                            ezcontentobject.status='$contentObjectStatus' AND
-                            ( ezcontentobject.id=contentobject_id OR ( password_hash_type=4 AND ( $loginText ) AND password_hash=PASSWORD('$passwordEscaped') ) )";
-        }
-        else
-        {
-            $query = "SELECT contentobject_id, password_hash, password_hash_type, email, login
-                      FROM ezuser, ezcontentobject
-                      WHERE ( $loginText ) AND
-                            ezcontentobject.status='$contentObjectStatus' AND
-                            ezcontentobject.id=contentobject_id";
-        }
+        $query = "SELECT contentobject_id, password_hash, password_hash_type, email, login
+                  FROM ezuser, ezcontentobject
+                  WHERE ( $loginText ) AND
+                        ezcontentobject.status='$contentObjectStatus' AND
+                        ezcontentobject.id=contentobject_id";
 
         $users = $db->arrayQuery( $query );
         $exists = false;
-        if ( count( $users ) >= 1 )
+        if ( is_array( $users ) and count( $users ) >= 1 )
         {
             foreach ( $users as $userRow )
             {
                 $userID = $userRow['contentobject_id'];
                 $hashType = $userRow['password_hash_type'];
                 $hash = $userRow['password_hash'];
+                // A legacy MySQL hash can only be checked by sending the typed password
+                // to the database; such an account is decided by the directory or text
+                // file only.
+                if ( $hashType == eZUser::PASSWORD_HASH_MYSQL )
+                    continue;
                 $exists = eZUser::authenticateHash( $userRow['login'], $password, eZUser::site(),
                                                     $hashType,
                                                     $hash );
-
-                // If hash type is MySql
-                if ( $hashType == eZUser::PASSWORD_HASH_MYSQL and $databaseName === 'mysql' )
-                {
-                    $queryMysqlUser = "SELECT contentobject_id, password_hash, password_hash_type, email, login
-                                       FROM ezuser, ezcontentobject
-                                       WHERE ezcontentobject.status='$contentObjectStatus' AND
-                                             password_hash_type=4 AND ( $loginText ) AND password_hash=PASSWORD('$passwordEscaped') ";
-                    $mysqlUsers = $db->arrayQuery( $queryMysqlUser );
-                    if ( count( $mysqlUsers ) >= 1 )
-                        $exists = true;
-                }
 
                  // If current user has been disabled after a few failed login attempts.
                 $canLogin = eZUser::isEnabledAfterFailedLogin( $userID );
@@ -107,7 +86,8 @@ class eZLDAPUser extends eZUser
                     $GLOBALS['eZFailedLoginAttemptUserID'] = $userID;
 
                     $userSetting = eZUserSetting::fetch( $userID );
-                    $isEnabled = $userSetting->attribute( "is_enabled" );
+                    // A missing settings row is "not enabled", as in the standard handler
+                    $isEnabled = $userSetting ? (bool) $userSetting->attribute( "is_enabled" ) : false;
                     if ( $hashType != eZUser::hashType() and
                          strtolower( $ini->variable( 'UserSettings', 'UpdateHash' ) ) == 'true' )
                     {
@@ -313,6 +293,14 @@ class eZLDAPUser extends eZUser
                     eZDebug::writeWarning( "User $userID failed to login!", __METHOD__ );
                     $user = false;
                     return $user;
+                }
+
+                // A disabled, locked or incomplete account is refused like in the standard handler, and is not
+                // updated from the directory
+                $knownUser = eZUser::fetchByName( $login );
+                if ( is_object( $knownUser ) and !self::accountCanSignIn( $knownUser->attribute( 'contentobject_id' ) ) )
+                {
+                    return self::refuseAccount( $ds, $knownUser->attribute( 'contentobject_id' ) );
                 }
 
                 $extraNodeAssignments = array();
@@ -628,6 +616,13 @@ class eZLDAPUser extends eZUser
                 $oldUser = clone eZUser::currentUser();
                 $existingUser = eZLDAPUser::publishUpdateUser( $extraNodeAssignments, $defaultUserPlacement, $userAttributes, $isUtf8Encoding );
 
+                // A new account signs in only if its publish left it usable
+                if ( !is_object( $knownUser ) and is_object( $existingUser ) and
+                     !self::accountCanSignIn( $existingUser->attribute( 'contentobject_id' ) ) )
+                {
+                    return self::refuseAccount( $ds, $existingUser->attribute( 'contentobject_id' ) );
+                }
+
                 if ( is_object( $existingUser ) )
                 {
                     eZUser::setCurrentlyLoggedInUser( $existingUser, $existingUser->attribute( 'contentobject_id' ) );
@@ -657,6 +652,23 @@ class eZLDAPUser extends eZUser
             $user = false;
             return $user;
         }
+    }
+
+    /**
+     * Refuses a sign-in the directory accepted, the way a refused standard sign-in is handled: the login view
+     * warns about the account, the failed attempt counts, and the session stays as it is.
+     *
+     * @param resource|\LDAP\Connection $ds
+     * @param int $userID
+     * @return false
+     */
+    private static function refuseAccount( $ds, $userID )
+    {
+        $GLOBALS['eZFailedLoginAttemptUserID'] = $userID;
+        eZUser::setFailedLoginAttempts( $userID );
+        eZDebug::writeWarning( "User $userID is disabled, locked or has no account settings; LDAP sign-in refused", __METHOD__ );
+        ldap_close( $ds );
+        return false;
     }
 
     /*
