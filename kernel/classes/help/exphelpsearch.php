@@ -1339,20 +1339,34 @@ class expHelpSearch
         }
         $avg = $lengths ? max( 1, array_sum( $lengths ) / count( $lengths ) ) : 1;
 
-        // postings: BM25 term frequency part per document, x100 as an integer
-        $postings = array();
-        foreach ( $tfs as $id => $tf )
+        // postings: BM25 term frequency part per document, x100 as an integer. Each term's list is built as one
+        // string, and each document's term frequencies are dropped once they are in it: an array of small strings
+        // per term, next to the frequencies of every document, took about 290 MB for 7,000 pages of 300 words
+        $terms = array();
+        $counts = array();
+        foreach ( array_keys( $tfs ) as $id )
         {
             $norm = self::K1 * ( 1 - self::B + self::B * $lengths[$id] / $avg );
-            foreach ( $tf as $term => $f )
+            foreach ( $tfs[$id] as $term => $f )
             {
                 $value = (int)round( 100 * $f * ( self::K1 + 1 ) / ( $f + $norm ) );
-                $postings[$term][] = $id . ':' . max( 1, $value );
+                $entry = $id . ':' . max( 1, $value );
+                if ( isset( $terms[$term] ) )
+                {
+                    $terms[$term] .= ' ' . $entry;
+                    $counts[$term]++;
+                }
+                else
+                {
+                    $terms[$term] = $entry;
+                    $counts[$term] = 1;
+                }
             }
+            unset( $tfs[$id] );
         }
-        $terms = array();
-        foreach ( $postings as $term => $list )
-            $terms[(string)$term] = count( $list ) . '|' . implode( ' ', $list );
+        foreach ( $terms as $term => &$list )
+            $list = $counts[$term] . '|' . $list;
+        unset( $list, $counts );
         ksort( $terms, SORT_STRING );
         return array(
             'format' => self::FORMAT,
