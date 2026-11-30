@@ -95,6 +95,8 @@ class Exphelp extends \Exponential\Runnable\Command
             switch ( $action )
             {
                 case 'index':
+                    // every page is held at once: more than a CLI PHP's 128M on a large installation
+                    \expHelpDocumentIndex::raiseCommandMemoryLimit();
                     $code = $this->index( $options, $json );
                     break;
                 case 'search':

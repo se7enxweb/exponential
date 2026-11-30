@@ -253,13 +253,21 @@ class eZURLType extends eZDataType
 
                 // In order not to have duplicated links, delete existing ones that have been created during the version creation process
                 // and create a clean one (we can't update url_id since there's no primary key). This fixes EZP-20988
+                $replaced = array();
                 if ( !empty( $objectLinkList ) )
                 {
+                    foreach ( $objectLinkList as $objectLink )
+                    {
+                        $replaced[] = (int)$objectLink->attribute( 'url_id' );
+                    }
                     eZURLObjectLink::removeURLlinkList( $objectAttributeID, $objectAttributeVersion );
                 }
 
                 $linkObjectLink = eZURLObjectLink::create( $urlID, $objectAttributeID, $objectAttributeVersion );
                 $linkObjectLink->store();
+
+                // An address this field no longer names goes unless another version or field still links it
+                eZURL::removeUnlinked( array_diff( $replaced, array( $urlID ) ) );
 
             }
             catch ( Throwable $e )

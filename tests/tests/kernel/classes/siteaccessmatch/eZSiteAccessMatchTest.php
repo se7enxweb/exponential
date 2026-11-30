@@ -18,6 +18,9 @@
 #[\PHPUnit\Framework\Attributes\Group('kernel')]
 class eZSiteAccessMatchTest extends PHPUnit\Framework\TestCase
 {
+    private $debugWasEnabled = null;
+    private $debugOutputWas = null;
+
     protected function setUp(): void
     {
         chdir( dirname( __DIR__, 5 ) );
@@ -38,6 +41,12 @@ class eZSiteAccessMatchTest extends PHPUnit\Framework\TestCase
     {
         ezpINIHelper::restoreINISettings();
         unset( $_SERVER['K1_SITEACCESS'], $_SERVER['HTTP_ACCEPT_LANGUAGE'] );
+        if ( $this->debugWasEnabled !== null )
+        {
+            $GLOBALS['eZDebugEnabled'] = $this->debugWasEnabled;
+            eZDebug::instance()->setMessageOutput( $this->debugOutputWas );
+            $this->debugWasEnabled = null;
+        }
     }
 
     private function set( $group, $name, $value )
@@ -140,6 +149,67 @@ class eZSiteAccessMatchTest extends PHPUnit\Framework\TestCase
         $this->set( 'SiteAccessSettings', 'URIMatchSubtextPre', 'site-' );
         $this->set( 'SiteAccessSettings', 'URIMatchSubtextPost', '/' );
         $this->assertAccess( 'k1eng', eZSiteAccess::TYPE_URI, $this->match( 'site-k1eng/news' ), 'news' );
+    }
+
+    /** Makes eZDebug keep its messages, from a clean list */
+    private function collectDebugMessages()
+    {
+        $debug = eZDebug::instance();
+        $this->debugWasEnabled = $GLOBALS['eZDebugEnabled'] ?? false;
+        $this->debugOutputWas = $debug->MessageOutput;
+        $GLOBALS['eZDebugEnabled'] = true;
+        $debug->setMessageOutput( eZDebug::OUTPUT_MESSAGE_STORE );
+        $debug->reset();
+    }
+
+    /** The messages eZDebug kept since the last reset, as one string */
+    private function storedDebugMessages()
+    {
+        $text = '';
+        foreach ( eZDebug::instance()->DebugStrings as $entry )
+            $text .= $entry['String'] . "\n";
+        return $text;
+    }
+
+    public function testUriTextWithOnlyAPreMarker()
+    {
+        $this->set( 'SiteAccessSettings', 'MatchOrder', 'uri' );
+        $this->set( 'SiteAccessSettings', 'URIMatchType', 'text' );
+        $this->set( 'SiteAccessSettings', 'URIMatchSubtextPre', 'site-' );
+        $this->collectDebugMessages();
+        $this->assertAccess( 'k1eng', eZSiteAccess::TYPE_URI, $this->match( 'site-k1eng' ), '' );
+        $this->assertStringNotContainsString( 'Undefined variable', $this->storedDebugMessages() );
+    }
+
+    public function testHostTextWithOnlyAPostMarker()
+    {
+        $this->set( 'SiteAccessSettings', 'MatchOrder', 'host' );
+        $this->set( 'SiteAccessSettings', 'HostMatchType', 'text' );
+        $this->set( 'SiteAccessSettings', 'HostMatchSubtextPre', '' );
+        $this->set( 'SiteAccessSettings', 'HostMatchSubtextPost', '.example.invalid' );
+        $this->collectDebugMessages();
+        $this->assertAccess( 'k1eng', eZSiteAccess::TYPE_HTTP_HOST, $this->match( 'news', 'k1eng.example.invalid' ) );
+        $this->assertStringNotContainsString( 'Undefined variable', $this->storedDebugMessages() );
+    }
+
+    public function testIndexTextWithOnlyOneMarker()
+    {
+        $this->set( 'SiteAccessSettings', 'MatchOrder', 'index' );
+        $this->set( 'SiteAccessSettings', 'IndexMatchType', 'text' );
+        $this->set( 'SiteAccessSettings', 'IndexMatchSubtextPost', '.php' );
+        $this->collectDebugMessages();
+        $access = $this->match( 'news', 'www.example.invalid', 80, 'k1ger.php' );
+        $this->assertSame( 'k1ger', $access['name'] );
+        $this->assertStringNotContainsString( 'Undefined variable', $this->storedDebugMessages() );
+    }
+
+    public function testMatchTextTreatsANonStringMarkerAsEmpty()
+    {
+        $text = 'site-k1eng/news';
+        $this->assertSame( 'k1eng/news', eZSiteAccess::matchText( $text, 'site-', false ) );
+        $text = 'a-b';
+        $this->assertNull( eZSiteAccess::matchText( $text, false, null ) );
+        $this->assertSame( 'a-b', $text );
     }
 
     public function testUriRegexp()
@@ -758,5 +828,137 @@ class eZSiteAccessMatchTest extends PHPUnit\Framework\TestCase
         $this->set( 'SiteAccessSettings', 'IndexMatchType', 'element' );
         $this->set( 'SiteAccessSettings', 'IndexMatchElement', '3' );
         $this->assertAccess( 'k1default', eZSiteAccess::TYPE_DEFAULT, $this->match( 'x', 'localhost', 80, 'index_k1ger.php' ) );
+    }
+
+    private function redirectLocationOf( $uriString, $host = 'www.example.invalid' )
+    {
+        eZSiteAccessRedirectProbe::$locations = array();
+        $this->set( 'SiteAccessSettings', 'RedirectOnNormalize', 'enabled' );
+        $this->set( 'SiteAccessSettings', 'AvailableSiteAccessList', array( 'k1default', 'k1_mobile', 'k1_mobile_de' ) );
+        $uri = new eZURI( $uriString );
+        try
+        {
+            $access = eZSiteAccessRedirectProbe::match( $uri, $host, 80, '/index.php' );
+        }
+        catch ( eZSiteAccessRedirectProbeStop $e )
+        {
+            return eZSiteAccessRedirectProbe::$locations[0];
+        }
+        return $access;
+    }
+
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    public function testANormalisedUriNameRedirectsToTheRestOfThePath()
+    {
+        $this->set( 'SiteAccessSettings', 'MatchOrder', 'uri' );
+        $this->set( 'SiteAccessSettings', 'URIMatchType', 'element' );
+        $this->set( 'SiteAccessSettings', 'URIMatchElement', '1' );
+        $location = $this->redirectLocationOf( 'k1-mobile/foo/bar' );
+        $this->assertIsString( $location );
+        $this->assertStringEndsWith( '/k1_mobile/foo/bar', $location );
+    }
+
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    public function testTwoUriElementsRedirectWithoutTheSecondElement()
+    {
+        $this->set( 'SiteAccessSettings', 'MatchOrder', 'uri' );
+        $this->set( 'SiteAccessSettings', 'URIMatchType', 'element' );
+        $this->set( 'SiteAccessSettings', 'URIMatchElement', '2' );
+        $location = $this->redirectLocationOf( 'k1-mobile/de/foo' );
+        $this->assertIsString( $location );
+        $this->assertStringEndsWith( '/k1_mobile_de/foo', $location );
+    }
+
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    public function testATextMatchRedirectsToTheRest()
+    {
+        $this->set( 'SiteAccessSettings', 'MatchOrder', 'uri' );
+        $this->set( 'SiteAccessSettings', 'URIMatchType', 'text' );
+        $this->set( 'SiteAccessSettings', 'URIMatchSubtextPre', 'site-' );
+        $this->set( 'SiteAccessSettings', 'URIMatchSubtextPost', '/' );
+        $location = $this->redirectLocationOf( 'site-k1-mobile/news' );
+        $this->assertIsString( $location );
+        $this->assertStringEndsWith( '/k1_mobile/news', $location );
+    }
+
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    public function testNothingLeftGivesNoTrailingSlash()
+    {
+        $this->set( 'SiteAccessSettings', 'MatchOrder', 'uri' );
+        $this->set( 'SiteAccessSettings', 'URIMatchType', 'element' );
+        $this->set( 'SiteAccessSettings', 'URIMatchElement', '1' );
+        $location = $this->redirectLocationOf( 'k1-mobile' );
+        $this->assertIsString( $location );
+        $this->assertStringEndsWith( '/k1_mobile', $location );
+    }
+
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    public function testAHostMatchUsesTheWashedNameWithoutRedirect()
+    {
+        $this->set( 'SiteAccessSettings', 'MatchOrder', 'host' );
+        $this->set( 'SiteAccessSettings', 'HostMatchType', 'element' );
+        $this->set( 'SiteAccessSettings', 'HostMatchElement', '0' );
+        $access = $this->redirectLocationOf( 'foo/bar', 'k1-mobile.example.invalid' );
+        $this->assertIsArray( $access, 'no redirect' );
+        $this->assertSame( array(), eZSiteAccessRedirectProbe::$locations );
+        $this->assertSame( 'k1_mobile', $access['name'] );
+        $this->assertSame( eZSiteAccess::TYPE_HTTP_HOST, $access['type'] );
+    }
+
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    public function testReachesSiteAccessNeverRedirects()
+    {
+        $this->set( 'SiteAccessSettings', 'RedirectOnNormalize', 'enabled' );
+        $this->set( 'SiteAccessSettings', 'MatchOrder', 'uri' );
+        $this->set( 'SiteAccessSettings', 'URIMatchType', 'element' );
+        $this->set( 'SiteAccessSettings', 'URIMatchElement', '1' );
+        eZSiteAccessRedirectProbe::$locations = array();
+        eZSiteAccessRedirectProbe::reachesSiteAccess( 'k1_mobile', 'k1-mobile/x', 'www.example.invalid' );
+        $this->assertSame( array(), eZSiteAccessRedirectProbe::$locations );
+    }
+
+    public function testTheStatusLineFallsBackToHttp11()
+    {
+        $before = $_SERVER['SERVER_PROTOCOL'] ?? null;
+        unset( $_SERVER['SERVER_PROTOCOL'] );
+        set_error_handler( function ( $no, $msg ) { throw new RuntimeException( $msg ); } );
+        try
+        {
+            $this->assertSame(
+                array( 'HTTP/1.1 301 Moved Permanently', 'Status: 301 Moved Permanently', 'Location: /x' ),
+                eZSiteAccessRedirectProbe::headersFor( '/x' ) );
+            $_SERVER['SERVER_PROTOCOL'] = 'HTTP/2';
+            $lines = eZSiteAccessRedirectProbe::headersFor( '/x' );
+            $this->assertStringStartsWith( 'HTTP/2 ', $lines[0] );
+        }
+        finally
+        {
+            restore_error_handler();
+            if ( $before === null )
+                unset( $_SERVER['SERVER_PROTOCOL'] );
+            else
+                $_SERVER['SERVER_PROTOCOL'] = $before;
+        }
+    }
+}
+
+class eZSiteAccessRedirectProbeStop extends RuntimeException
+{
+}
+
+/** Records the redirect the normalisation would send instead of sending it and ending the request */
+class eZSiteAccessRedirectProbe extends eZSiteAccess
+{
+    public static $locations = array();
+
+    protected static function sendNormalizeRedirect( $location )
+    {
+        self::$locations[] = $location;
+        throw new eZSiteAccessRedirectProbeStop( $location );
+    }
+
+    public static function headersFor( $location )
+    {
+        return static::normalizeRedirectHeaders( $location );
     }
 }

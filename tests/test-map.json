@@ -2210,7 +2210,8 @@
       "tests/tests/kernel/private/classes/commands/expApplyFlagMaintenanceCommandsTest.php",
       "tests/tests/kernel/private/classes/commands/expApplyFlagCronCommandsTest.php",
       "tests/tests/kernel/private/classes/commands/expApplyFlagInstallerCommandsTest.php",
-      "tests/tests/kernel/private/classes/commands/expApplyFlagDeployCommandsTest.php"
+      "tests/tests/kernel/private/classes/commands/expApplyFlagDeployCommandsTest.php",
+      "tests/tests/kernel/private/classes/commands/expTrashpurgeTrashedDaysTest.php"
     ],
     "kernel/classes/expsetupfilecopy.php": [
       "tests/tests/kernel/private/classes/commands/expSetupFilesAndConfigPhpCommandsTest.php"
@@ -4081,7 +4082,9 @@
       "tests/tests/kernel/classes/runnable/ClusterPurgeCronjobExpiryTest.php"
     ],
     "kernel/private/classes/ezscripttrashpurge.php": [
-      "tests/tests/kernel/classes/runnable/ServicesTest.php"
+      "tests/tests/kernel/classes/runnable/ServicesTest.php",
+      "tests/tests/kernel/classes/trash/TrashPurgeKeepDaysTest.php",
+      "tests/tests/kernel/private/classes/commands/expTrashpurgeTrashedDaysTest.php"
     ],
     "kernel/private/classes/httpcache/ezphttpcachecontract.php": [
       "tests/tests/kernel/classes/httpcache/ezpHttpCacheContractTest.php",

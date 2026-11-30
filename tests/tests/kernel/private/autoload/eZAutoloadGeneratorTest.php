@@ -254,6 +254,39 @@ class eZAutoloadGeneratorTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( "{$p}Keep", "{$p}Old" ), array_keys( $entries ) );
     }
 
+    public function testIgnoreEntriesApplyInsideALinkedExtension()
+    {
+        // An extension folder that links out of the installation (a folder several installations share) is walked
+        // under its real path; the entries naming paths in it must still apply there (digg.one, 2026-11-29: old
+        // copies of kernel classes in shared extensions became kernel overrides)
+        $p = $this->name;
+        $shared = "$this->dir/shared-$p";
+        foreach ( array( 'linked', 'whole' ) as $ext )
+        {
+            mkdir( "$shared/$ext/classes", 0755, true );
+            mkdir( "$shared/$ext/old", 0755, true );
+            file_put_contents( "$shared/$ext/classes/keep.php", "<?php\nclass {$p}Keep{$ext} {}\n" );
+            file_put_contents( "$shared/$ext/old/copy.php", "<?php\nclass {$p}Old{$ext} {}\n" );
+        }
+        $this->file( 'extension/own/classes/own.php', "<?php\nclass {$p}Own {}\n" );
+        $this->file( 'extension/own/old/copy.php', "<?php\nclass {$p}OwnOld {}\n" );
+        if ( !@symlink( realpath( "$shared/linked" ), "$this->dir/$p/extension/linked" )
+             || !@symlink( realpath( "$shared/whole" ), "$this->dir/$p/extension/whole" ) )
+            $this->markTestSkipped( 'symbolic links are not available here' );
+        $this->file( '.autoloadignore', "extension/own/old\nextension/linked/old\nextension/whole\n" );
+        foreach ( array( eZAutoloadGenerator::MODE_EXTENSION, eZAutoloadGenerator::MODE_KERNEL_OVERRIDE ) as $mode )
+        {
+            $generator = $this->generator();
+            $generator->setMode( $mode );
+            $generator->roots = array( "$this->dir/$p/extension" );
+            $files = array_map( 'basename', $generator->files()[$mode] );
+            sort( $files );
+            $this->assertSame( array( 'keep.php', 'own.php' ), $files, "mode $mode: " . implode( ', ', $generator->files()[$mode] ) );
+        }
+        $this->assertSame( array(), eZAutoloadGenerator::linkedPackageExclusions( "$this->dir/$p/extension/linked", "$this->dir/$p", array( 'extension/other/old', 'extensionlinked' ) ),
+                           'only the entries of that package' );
+    }
+
     public function testTestsOfAnExtensionAreLeftOutUnderARelativeExtensionRoot()
     {
         $p = $this->name;

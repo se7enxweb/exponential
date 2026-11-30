@@ -367,7 +367,8 @@ class eZShopOperationCollection
             if ( $dataType->isAddToBasketValidationRequired() )
             {
                 $errors = array();
-                if ( $attribute->validateAddToBasket( $optionList[$attribute->attribute('id')], $errors ) !== eZInputValidator::STATE_ACCEPTED )
+                // No posted option for this attribute is validated as no option, not as a read of a missing key.
+                if ( $attribute->validateAddToBasket( $optionList[$attribute->attribute('id')] ?? null, $errors ) !== eZInputValidator::STATE_ACCEPTED )
                 {
                     $description = $errors;
                     $contentClassAttribute = $attribute->contentClassAttribute();
@@ -420,20 +421,7 @@ class eZShopOperationCollection
                     {
                         break;
                     }
-                    $theSame = true;
-                    foreach ( $options as $option )
-                    {
-                        /* If any option differs, go away: */
-                        if ( ( is_array( $optionList[$option['object_attribute_id']] ) &&
-                               !in_array( $option['option_item_id'], $optionList[$option['object_attribute_id']] ) )
-                             || ( !is_array( $optionList[$option['object_attribute_id']] ) &&
-                                  $option['option_item_id'] != $optionList[$option['object_attribute_id']] ) )
-                        {
-                            $theSame = false;
-                            break;
-                        }
-                    }
-                    if ( $theSame )
+                    if ( eZShopFunctions::isSameOptionSelection( $options, $optionList ) )
                     {
                         $itemID = $item['id'];
                         break;

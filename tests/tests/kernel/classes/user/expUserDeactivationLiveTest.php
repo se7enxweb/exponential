@@ -60,6 +60,7 @@ class expUserDeactivationLiveTest extends PHPUnit\Framework\TestCase
 
     protected function tearDown(): void
     {
+        eZContentLanguage::clearCronjobMode();
         $db = eZDB::instance();
         while ( $db->transactionCounter() > 0 )
             $db->rollback();

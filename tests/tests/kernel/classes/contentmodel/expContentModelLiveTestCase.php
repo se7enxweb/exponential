@@ -47,6 +47,7 @@ abstract class expContentModelLiveTestCase extends PHPUnit\Framework\TestCase
         }
         static::$createdObjects = array();
         static::$root = null;
+        eZContentLanguage::clearCronjobMode();
         parent::tearDownAfterClass();
     }
 

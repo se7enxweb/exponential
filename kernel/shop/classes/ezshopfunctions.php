@@ -363,6 +363,38 @@ class eZShopFunctions
         return $converter->convertFromLocaleCurrency( $toCurrency, $value, true );
     }
 
+    /**
+     * Whether the stored options of a basket or wish list item are exactly the
+     * options posted for the item's attributes.
+     *
+     * An attribute the list names no option for means a different selection.
+     *
+     * @param array $itemOptions Rows of eZProductCollectionItemOption::fetchList( $itemID, false ).
+     * @param array $optionList The posted eZOption list, keyed by attribute id, each value
+     *                          one option id or a list of them.
+     * @return bool
+     */
+    static function isSameOptionSelection( array $itemOptions, array $optionList )
+    {
+        foreach ( $itemOptions as $option )
+        {
+            if ( !array_key_exists( $option['object_attribute_id'], $optionList ) )
+                return false;
+
+            $posted = $optionList[$option['object_attribute_id']];
+            if ( is_array( $posted ) )
+            {
+                if ( !in_array( $option['option_item_id'], $posted ) )
+                    return false;
+            }
+            elseif ( $option['option_item_id'] != $posted )
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
     static function updateAutoRates()
     {
         $error = array( 'code' => eZExchangeRatesUpdateHandler::OK,

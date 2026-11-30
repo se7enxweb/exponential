@@ -96,6 +96,37 @@ class eZSiteAccess
     }
 
     /**
+     * Sends the permanent redirect to the normalised siteaccess address and ends the request.
+     *
+     * @param string $location
+     */
+    protected static function sendNormalizeRedirect( $location )
+    {
+        foreach ( static::normalizeRedirectHeaders( $location ) as $header )
+        {
+            header( $header );
+        }
+        eZExecution::cleanExit();
+    }
+
+    /**
+     * The header lines of the normalising redirect. The status line follows the protocol of the request, HTTP/1.1
+     * where the server reports none (a script, a proxy that does not pass it on).
+     *
+     * @param string $location
+     * @return array(string)
+     */
+    protected static function normalizeRedirectHeaders( $location )
+    {
+        $protocol = isset( $_SERVER['SERVER_PROTOCOL'] ) && is_string( $_SERVER['SERVER_PROTOCOL'] ) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.1';
+        return array(
+            $protocol . ' 301 Moved Permanently',
+            'Status: 301 Moved Permanently',
+            'Location: ' . $location
+        );
+    }
+
+    /**
      * Goes trough the access matching rules and returns the access match.
      * The returned match is an associative array with:
      *  name     => string Name of the siteaccess (same as folder name)
@@ -225,8 +256,8 @@ class eZSiteAccess
                     else if ( $match_type == 'text' )
                     {
                         $match_item = $uri->elements();
-                        $matcher_pre = $ini->variable( 'SiteAccessSettings', 'URIMatchSubtextPre' );
-                        $matcher_post = $ini->variable( 'SiteAccessSettings', 'URIMatchSubtextPost' );
+                        $matcher_pre = self::textMarker( $ini, 'URIMatchSubtextPre' );
+                        $matcher_post = self::textMarker( $ini, 'URIMatchSubtextPost' );
                     }
                     else if ( $match_type == 'regexp' )
                     {
@@ -275,8 +306,8 @@ class eZSiteAccess
                     }
                     else if ( $match_type == 'text' )
                     {
-                        $matcher_pre = $ini->variable( 'SiteAccessSettings', 'HostMatchSubtextPre' );
-                        $matcher_post = $ini->variable( 'SiteAccessSettings', 'HostMatchSubtextPost' );
+                        $matcher_pre = self::textMarker( $ini, 'HostMatchSubtextPre' );
+                        $matcher_post = self::textMarker( $ini, 'HostMatchSubtextPost' );
                     }
                     else if ( $match_type == 'regexp' )
                     {
@@ -298,11 +329,14 @@ class eZSiteAccess
                         foreach ( $matchMapItems as $matchMapItem )
                         {
                             $matchHost       = $matchMapItem[0];
-                            $matchURI        = $matchMapItem[1];
+                            $matchURI        = trim( $matchMapItem[1], '/' );
                             $matchAccess     = $matchMapItem[2];
                             $matchHostMethod = isset( $matchMapItem[3] ) ? $matchMapItem[3] : $defaultHostMatchMethod;
 
-                            if ( $matchURI !== '' && !preg_match( "@^$matchURI\b@u", $uriString ) )
+                            // The URI part is literal text and must match whole leading path segments
+                            if ( $matchURI !== ''
+                                 && $uriString !== $matchURI
+                                 && strncmp( $uriString, $matchURI . '/', strlen( $matchURI ) + 1 ) !== 0 )
                                 continue;
 
                             if ( self::hostMatches( $host, $matchHost, $matchHostMethod ) )
@@ -339,8 +373,8 @@ class eZSiteAccess
                     }
                     else if ( $match_type == 'text' )
                     {
-                        $matcher_pre = $ini->variable( 'SiteAccessSettings', 'IndexMatchSubtextPre' );
-                        $matcher_post = $ini->variable( 'SiteAccessSettings', 'IndexMatchSubtextPost' );
+                        $matcher_pre = self::textMarker( $ini, 'IndexMatchSubtextPre' );
+                        $matcher_post = self::textMarker( $ini, 'IndexMatchSubtextPost' );
                     }
                     else if ( $match_type == 'regexp' )
                     {
@@ -367,25 +401,6 @@ class eZSiteAccess
 
                 if ( in_array( $nameClean, $siteAccessList ) )
                 {
-                    if ( $nameClean !== $name )
-                    {
-                        if ( !$ini->hasVariable( 'SiteAccessSettings', 'NormalizeSANames' ) || $ini->variable( 'SiteAccessSettings', 'NormalizeSANames' ) == 'enabled' )
-                        {
-                            $name = $nameClean;
-                            // Not while reachesSiteAccess() only asks where an address would lead
-                            if ( !self::$matchingTarget && $ini->hasVariable( 'SiteAccessSettings', 'RedirectOnNormalize' ) && $ini->variable( 'SiteAccessSettings', 'RedirectOnNormalize' ) == 'enabled' )
-                            {
-                                header( $_SERVER['SERVER_PROTOCOL'] .  " 301 Moved Permanently" );
-                                header( "Status: 301 Moved Permanently" );
-                                $uriSlice = $uri->URIArray;
-                                array_shift( $uriSlice );
-                                $newUri = $name . '/' . implode( '/' , $uriSlice );
-                                $location = eZSys::indexDir() . "/" . eZURI::encodeIRI( $newUri );
-                                header( "Location: " . $location );
-                                eZExecution::cleanExit();
-                            }
-                        }
-                    }
                     if ( $type == eZSiteAccess::TYPE_URI )
                     {
                         if ( $match_type == 'element' )
@@ -400,6 +415,22 @@ class eZSiteAccess
                         else if ( $match_type == 'text' )
                         {
                             $uri->setURIString( $match_item );
+                        }
+                    }
+                    if ( $nameClean !== $name )
+                    {
+                        if ( !$ini->hasVariable( 'SiteAccessSettings', 'NormalizeSANames' ) || $ini->variable( 'SiteAccessSettings', 'NormalizeSANames' ) == 'enabled' )
+                        {
+                            $name = $nameClean;
+                            // Only a match on the URI is redirected, and the rest of the path is kept. An address that
+                            // does not carry the name (host, port, index file) has nothing to move. Not while
+                            // reachesSiteAccess() only asks where an address would lead
+                            if ( $type === self::TYPE_URI && !self::$matchingTarget && $ini->hasVariable( 'SiteAccessSettings', 'RedirectOnNormalize' ) && $ini->variable( 'SiteAccessSettings', 'RedirectOnNormalize' ) == 'enabled' )
+                            {
+                                $rest = $uri->elements();
+                                $newUri = $name . ( $rest !== '' ? '/' . $rest : '' );
+                                static::sendNormalizeRedirect( eZSys::indexDir() . '/' . eZURI::encodeIRI( $newUri ) );
+                            }
                         }
                     }
                     $access['type']     = $type;
@@ -707,7 +738,23 @@ class eZSiteAccess
     }
 
     /**
+     * Reads a text marker setting; an unset marker is the empty string, and nothing is logged for it.
+     *
+     * @param eZINI $ini
+     * @param string $name
+     * @return string
+     */
+    private static function textMarker( eZINI $ini, $name )
+    {
+        return $ini->hasVariable( 'SiteAccessSettings', $name )
+            ? (string) $ini->variable( 'SiteAccessSettings', $name )
+            : '';
+    }
+
+    /**
      * Match a text string with pre or/or post text strings
+     *
+     * A marker that is not a string (an unset setting read as false, null) counts as empty.
      *
      * @since 4.4
      * @param string $text
@@ -717,6 +764,9 @@ class eZSiteAccess
      */
     static function matchText( &$text, $match_pre, $match_post )
     {
+        $match_pre = is_string( $match_pre ) ? $match_pre : '';
+        $match_post = is_string( $match_post ) ? $match_post : '';
+
         // Without either marker there is nothing to match
         if ( $match_pre === '' && $match_post === '' )
             return null;
@@ -769,7 +819,10 @@ class eZSiteAccess
     /**
      * Changes the site access to what's defined in $access. It will change the
      * access path in eZSys and prepend an override dir to eZINI
-     * Note: does not load extensions, use {@link eZSiteAccess::load()} if you want that
+     * Two cases: the first call of a process, a call with the name of the current siteaccess (a change of type or
+     * URI part) and a call with $siteINI only apply the settings and do not load extensions. A call with another
+     * name while a siteaccess is current is a full {@link eZSiteAccess::load()}, so the extensions and settings of
+     * the siteaccess before are dropped.
      *
      * @since 4.4
      * @param array $access An associative array with 'name' (string), 'type' (int) and 'uri_part' (array).
@@ -779,6 +832,26 @@ class eZSiteAccess
      * @return array The $access parameter
      */
     static function change( array $access, ?eZINI $siteINI = null )
+    {
+        if ( $siteINI === null
+          && isset( $GLOBALS['eZCurrentAccess']['name'] )
+          && $GLOBALS['eZCurrentAccess']['name'] !== $access['name'] )
+        {
+            return self::load( $access );
+        }
+
+        return self::changeSettings( $access, $siteINI );
+    }
+
+    /**
+     * Applies the settings of $access: the override directories, the extension siteaccesses, the INI cache and,
+     * without $siteINI, the global access path. Does not load extensions.
+     *
+     * @param array $access
+     * @param eZINI|null $siteINI
+     * @return array The $access parameter
+     */
+    private static function changeSettings( array $access, ?eZINI $siteINI )
     {
         $name = $access['name'];
         $GLOBALS['eZCurrentAccess'] =& $access;
@@ -973,8 +1046,13 @@ class eZSiteAccess
      *
      * - clears all in-memory caches used by the INI system
      * - re-builds the list of paths where INI files are searched for
-     * - runs {@link eZSiteAccess::change()}
+     * - applies the settings of the siteaccess (the bootstrap step of change())
      * - re-searches module paths {@link eZModule::setGlobalPathList()}
+     * - on a global load, resets the translations and the default content language, which are derived from the
+     *   settings and memoized, so that they are built again for the loaded siteaccess
+     *
+     * If the load throws, the siteaccess that was current before is current again (or none, if there was none). A
+     * failed global load may leave the settings partly switched: the settings before were already discarded.
      *
      * @since 4.4
      * @param array $access An associative array with 'name' (string), 'type' (int) and 'uri_part' (array).
@@ -985,42 +1063,57 @@ class eZSiteAccess
      */
     static function load( array $access, ?eZINI $siteINI = null )
     {
-        if ( isset( $GLOBALS['eZCurrentAccess'] ) )
+        $hadAccess = array_key_exists( 'eZCurrentAccess', $GLOBALS );
+        $currentSiteAccess = $hadAccess ? $GLOBALS['eZCurrentAccess'] : null;
+        unset( $GLOBALS['eZCurrentAccess'] );
+        $loaded = false;
+
+        try
         {
-            $currentSiteAccess = $GLOBALS['eZCurrentAccess'];
-            unset( $GLOBALS['eZCurrentAccess'] );
+            // Clear all ini override dirs
+            if ( $siteINI instanceof eZINI )
+            {
+                $siteINI->resetOverrideDirs();
+            }
+            else
+            {
+                eZINI::resetAllInstances();
+                eZExtension::clearActiveExtensionsMemoryCache();
+                eZTemplateDesignResource::clearInMemoryCache();
+                // The INI cache directory of the siteaccess before must not receive the site.ini read below
+                self::restoreINICacheDirectory();
+            }
+
+            // Reload extensions, siteaccess and access extensions
+            eZExtension::activateExtensions( 'default', $siteINI );
+            $access = self::changeSettings( $access, $siteINI );
+            eZExtension::activateExtensions( 'access', $siteINI );
+            $loaded = true;
         }
-        else
+        finally
         {
-            $currentSiteAccess = null;
+            // Restore the siteaccess that was current before when the changes were only to be applied to a local
+            // instance of site.ini, or when the load failed. Unset first: change() bound the global by reference.
+            if ( $siteINI instanceof eZINI || !$loaded )
+            {
+                unset( $GLOBALS['eZCurrentAccess'] );
+                if ( $hadAccess )
+                {
+                    $GLOBALS['eZCurrentAccess'] = $currentSiteAccess;
+                }
+            }
         }
 
-        // Clear all ini override dirs
-        if ( $siteINI instanceof eZINI )
-        {
-            $siteINI->resetOverrideDirs();
-        }
-        else
-        {
-            eZINI::resetAllInstances();
-            eZExtension::clearActiveExtensionsMemoryCache();
-            eZTemplateDesignResource::clearInMemoryCache();
-        }
-
-        // Reload extensions, siteaccess and access extensions
-        eZExtension::activateExtensions( 'default', $siteINI );
-        $access = self::change( $access, $siteINI );
-        eZExtension::activateExtensions( 'access', $siteINI );
-
-        // Restore current (old) siteacces if changes where only to be applied to locale instance of site.ini
-        if ( $siteINI instanceof eZINI )
-        {
-            $GLOBALS['eZCurrentAccess'] = $currentSiteAccess;
-        }
-        else
+        if ( !( $siteINI instanceof eZINI ) )
         {
             $moduleRepositories = eZModule::activeModuleRepositories();
             eZModule::setGlobalPathList( $moduleRepositories );
+
+            // Translations and the default content language are derived from the settings of the
+            // siteaccess before and memoized per process; they are rebuilt from the new settings.
+            eZTranslatorManager::resetTranslations();
+            ezpI18n::reset();
+            unset( $GLOBALS['eZContentObjectDefaultLanguage'] );
         }
 
         return $access;

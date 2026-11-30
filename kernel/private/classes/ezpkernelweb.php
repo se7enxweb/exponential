@@ -1829,6 +1829,7 @@ class ezpKernelWeb implements ezpWebBasedKernelHandler
             $this->siteBasics['db-required'] = $this->siteBasics['no-cache-adviced'] = $this->siteBasics['url-translator-allowed'] = false;
             $this->siteBasics['site-design-override'] = $ini->variable( 'SetupSettings', 'OverrideSiteDesign' );
             $this->access = eZSiteAccess::change( array( 'name' => 'setup', 'type' => eZSiteAccess::TYPE_URI ) );
+            $ini = eZINI::instance();
             eZTranslatorManager::enableDynamicTranslations();
         }
 

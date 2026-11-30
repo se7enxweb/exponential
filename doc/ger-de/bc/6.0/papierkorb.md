@@ -103,9 +103,10 @@ Verschiebens (die Spalte `trashed`) rückwärts vom Beginn des Laufs. Tage sind 
 Ein Element, das auf die Sekunde genau vor 90 Tagen verschoben wurde, wird gelöscht; über einen Wechsel der Sommerzeit
 verschiebt sich die Grenze um eine Stunde. Leer oder `0`, der Standard, löscht wie bisher alles. Ein Wert, der keine
 ganze Zahl von Tagen bis 36500 ist (`90 days`, `-1`), löscht nichts und meldet einen Fehler auf der Kommandozeile und
-im Fehlerprotokoll, sodass ein Tippfehler den Papierkorb nicht leeren kann. `bin/php/trashpurge.php` ist nicht
-betroffen; übergeben Sie ihm `--trashed-days=<days>`. Beide lehnen ein so großes Alter ab, dass die Datumsrechnung
-überläuft (es passte bisher auf jedes Element oder auf ein Datum, das nicht so viele Tage zurücklag).
+im Fehlerprotokoll, sodass ein Tippfehler den Papierkorb nicht leeren kann. `bin/php/trashpurge.php` nimmt
+`--trashed-days=<days>`, eine ganze Zahl von 1 bis 36500; jeder andere Wert (leer, `0`, `abc`, `-3`, `36501`) endet mit
+dem Exit-Code 2 und löscht nichts, wo er bisher den ganzen Papierkorb leerte. Beide lehnen ein so großes Alter ab, dass
+die Datumsrechnung überläuft (es passte bisher auf jedes Element oder auf ein Datum, das nicht so viele Tage zurücklag).
 
 Die Einstellung wird aus `content.ini` so gelesen, wie der Siteaccess sie sieht, für den der Cronjob läuft:
 `runcronjobs.php -s <siteaccess>`, der unter Setup > Cronjobs gewählte Siteaccess oder ohne `-s` der
@@ -240,6 +241,18 @@ Eine Website, die den Benutzer in einer eigenen Tabelle festgehalten hat (eine E
 `eZContentObjectTrashNode` ersetzt hat), kopiert ihn stattdessen mit SQL nach `trashed_by`.
 
 ## Für Entwickler
+
+### Gespeicherte Attributzeilen
+
+`eZContentObject::purge()` und `eZContentObjectTrashNode::storeToTrash()` geben die gespeicherten Attributzeilen eines
+Objekts über `eZContentObject::visitStoredAttributes()` an ihre Datentypen. Jede Zeile, jeder Version und jeder
+Übersetzung, erreicht ihren Datentyp genau einmal, wie viele Zeilen das Objekt auch hat; die Zeilen werden nicht
+seitenweise per Offset gelesen, weil die Attribut-ID über die Versionen hinweg nicht eindeutig ist.
+
+### URL-Aliasse gelöschter Objekte
+
+Wird ein Objekt gelöscht, das noch Orte hat, entfallen die URL-Aliasse dieser Orte, wie beim Entfernen eines Ortes;
+die Pfade werden für das nächste Objekt mit demselben Namen frei.
 
 ### Filtern in PHP
 

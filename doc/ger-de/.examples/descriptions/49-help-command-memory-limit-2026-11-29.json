@@ -1,0 +1,6 @@
+{
+    "ini:settings/exphelp.ini [HelpSettings] CommandMemoryLimit": {
+        "en": "The PHP memory_limit the console builds of the help raise themselves to (./console exp:help index,\n./console exp:help:content cache): they hold every page at once, beyond the 128M a CLI PHP starts with on an\ninstallation with many pages. A higher limit, or -1 (none), is never lowered. Empty: the limit is left as it is.",
+        "de": "Das PHP-memory_limit, auf das die Konsolen-Builds der Hilfe sich selbst anheben (./console exp:help index,\n./console exp:help:content cache): Sie halten alle Seiten auf einmal, mehr als die 128M, mit denen ein CLI-PHP auf einer\nInstallation mit vielen Seiten startet. Ein höheres Limit oder -1 (keines) wird nie gesenkt. Leer: Das Limit bleibt, wie es ist."
+    }
+}
