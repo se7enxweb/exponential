@@ -27683,7 +27683,8 @@ d54164ebae8833a681973c46174faf30  openspec/changes/add-ai-field-provenance/propo
 3c2c419a2422d895b59d246e5c96d968  openspec/changes/add-form-destinations/specs/forms/destinations/spec.md
 5090899adcdec957070b6a09dbbb8497  openspec/changes/add-graphql-package-event-kinds/design.md
 687dadd3435dcfe9a6900ffa3275bf9f  openspec/changes/add-graphql-package-event-kinds/plan.md
-5fa3ebc72878391b5ecdc20dfe32760d  openspec/changes/add-graphql-package-event-kinds/tasks.md
+a3fbef2429564d268ee4855c1f7baa99  openspec/changes/add-graphql-package-event-kinds/tasks.md
+3e3ae998e06b63feecfeba6b385dc57e  openspec/changes/add-graphql-package-event-kinds/verify.md
 13da12f557a45cb980275fc8eda89374  openspec/changes/add-mail-delivery-reports/.openspec.yaml
 42fe544f90d94f8762e516bd34602e9a  openspec/changes/add-mail-delivery-reports/design.md
 9f25224add4b8d0d496158eb91d81d59  openspec/changes/add-mail-delivery-reports/proposal.md
