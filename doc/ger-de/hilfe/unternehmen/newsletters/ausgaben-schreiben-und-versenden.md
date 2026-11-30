@@ -150,6 +150,7 @@ und [deliverability.md](https://github.com/se7enxweb/cjw_newsletter/blob/4.2.0/d
 ## Verwandte Seiten
 
 - [Newsletter für Unternehmen](README.md)
+- [Newsletter-Ausgaben aus Blöcken](ausgaben-aus-bloecken.md): eine Ausgabe aus Blöcken eines Mail-Layouts gestalten (cjw_newsletter 5.2.0)
 - [Textprüfung und KI-Hilfe für Ausgaben](textpruefung-und-ki-hilfe-fuer-ausgaben.md): Warnungen und KI-Hilfe im Versandformular (cjw_newsletter 5.1.0)
 - [Newsletter-Versand über die Job-Warteschlange](versand-ueber-die-job-warteschlange.md): was sich ändert, wenn Ausgaben über die Job-Warteschlange versendet werden (cjw_newsletter 5.0.0)
 - [Zustellung der Newsletter-Mails](zustellung-der-newsletter-mails.md)

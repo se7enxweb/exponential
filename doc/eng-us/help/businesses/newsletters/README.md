@@ -65,6 +65,7 @@ consent system of its own ([cjw_newsletter, The features of 4.2.0](../../../feat
 | [Opt-in and consent](opt-in-and-consent.md) | Double opt-in, the consent log, unsubscribe links, statistics only with consent |
 | [Sign-up consent and the newsletter on the GraphQL API](sign-up-consent-and-graphql.md) | The consent text and its version, the same answer for every address, rate limits, sign-up from a headless front end, events (cjw_newsletter 5.0.0; the API needs Exponential 6.0.15) |
 | [Writing and sending editions](writing-and-sending-editions.md) | Editions as content, test groups, approval, recurring sends, aborting a send |
+| [Newsletter editions composed of blocks](layout-editions.md) | Composing an edition from mail layout blocks, what is sent, the mail check, detaching a layout (cjw_newsletter 5.2.0 with explayouts and explayouts_ui_api) |
 | [Copy check and AI assist for editions](ai-assist-for-editions.md) | Warnings before sending, subject proposals, text review, newsletter tone, what goes to the AI service (cjw_newsletter 5.1.0) |
 | [Bounces and list hygiene](bounces-and-list-hygiene.md) | Hard and soft bounces, the blacklist and suppression list, keeping a list clean |
 | [Newsletter mail delivery](newsletter-mail-delivery.md) | Transports, rehearsing without real mail, rate limits, sender domain records |
