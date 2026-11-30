@@ -30447,7 +30447,7 @@ b78f30c542438fe4894167ffd0e9e9ca  tests/tests/kernel/classes/updatesql/SixZeroPa
 545bca455dbcd25517864554667cff29  tests/tests/kernel/classes/updatesql/UpdateSqlStorageEngineTest.php
 01d22171590d540b9ab561500fcc0037  tests/tests/kernel/classes/upgrade/expUpgradeActiveExtensionTablesTest.php
 45af94ebd995ddb3435b382aab9ebf6f  tests/tests/kernel/classes/upgrade/expUpgradeApplyResultTest.php
-79ef603f88ee6ced3b66a0811be28517  tests/tests/kernel/classes/upgrade/expUpgradeCaptionTest.php
+10d7685b24366f589ec2e46fb6447dc5  tests/tests/kernel/classes/upgrade/expUpgradeCaptionTest.php
 e0dec99dd4944eec1ad6c2b83a0453b4  tests/tests/kernel/classes/upgrade/expUpgradeCommandContractTest.php
 6cb8de81e320beb570bd2ab0c5b8c1ff  tests/tests/kernel/classes/upgrade/expUpgradeKernelTablesTest.php
 ec314851f8b7fb97fad8af6bd4e2b596  tests/tests/kernel/classes/upgrade/expUpgradeRegistryTest.php

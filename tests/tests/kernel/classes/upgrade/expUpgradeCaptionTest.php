@@ -27,6 +27,10 @@ class expUpgradeCaptionTest extends PHPUnit\Framework\TestCase
         self::$root = dirname( __DIR__, 5 );
         foreach ( array( 'expupgradestep', 'expupgraderegistry', 'expupgrade', 'expupgradebackup', 'expupgradecaption', 'expupgradeverifyafter' ) as $f )
             require_once self::$root . "/kernel/classes/upgrade/$f.php";
+        // the first look at the caption folders reads the settings, which registers the kernel's shutdown and exception
+        // handlers (eZExecution): done once here, so no test is reported for adding them (risky on a runner where this
+        // class is the first to start the kernel, as on Windows)
+        expUpgradeCaption::find( 'none' );
     }
 
     protected function setUp(): void
