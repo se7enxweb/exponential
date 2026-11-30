@@ -2,14 +2,14 @@
 title: exphelp.ini [HelpSettings]
 audience: developer, admin
 category: examples
-summary: "The settings of [HelpSettings] in exphelp.ini: Enabled, CacheDir, EditBaseURL"
-keywords: exphelp.ini, HelpSettings, INI, setting, Enabled, CacheDir, EditBaseURL
+summary: "The settings of [HelpSettings] in exphelp.ini: Enabled, CacheDir, EditBaseURL, CommandMemoryLimit"
+keywords: exphelp.ini, HelpSettings, INI, setting, Enabled, CacheDir, EditBaseURL, CommandMemoryLimit
 type: generated
 generated: exp:help:examples
 ---
 # exphelp.ini [HelpSettings]
 
-The block `[HelpSettings]` of `settings/exphelp.ini`, with 3 setting(s).
+The block `[HelpSettings]` of `settings/exphelp.ini`, with 4 setting(s).
 
 Never edit `settings/exphelp.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -56,6 +56,22 @@ Default: `https://github.com/se7enxweb/exponential/blob/main/`.
 # settings/override/exphelp.ini.append.php
 [HelpSettings]
 EditBaseURL=https://github.com/se7enxweb/exponential/blob/main/
+*/ ?>
+```
+
+## CommandMemoryLimit
+
+> The PHP memory\_limit the console builds of the help raise themselves to (./console exp:help index,  
+> ./console exp:help:content cache): they hold every page at once, beyond the 128M a CLI PHP starts with on an  
+> installation with many pages. A higher limit, or -1 (none), is never lowered. Empty: the limit is left as it is.  
+
+Default: `1G`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/exphelp.ini.append.php
+[HelpSettings]
+CommandMemoryLimit=1G
 */ ?>
 ```
 

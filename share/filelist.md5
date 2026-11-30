@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-b966171d8a769a000061131948cd712e  doc/changelogs/6.0/6.0.15.md
+49c6b4e6d45ac5942b3d235b8c03c288  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -5025,7 +5025,7 @@ cb5fde8bfc13465bde9cdcf99274ba2c  doc/eng-us/examples/ini-settings/exphelp/Audie
 3d307f778430f1bdd6462b040e20299c  doc/eng-us/examples/ini-settings/exphelp/DashboardSettings.md
 90f841d4dbe892c1f296413d1b4d0557  doc/eng-us/examples/ini-settings/exphelp/DocLanguages.md
 129f2a0f3ebae02dbea9bda88c6ecc84  doc/eng-us/examples/ini-settings/exphelp/FeaturedSettings.md
-0e61eddfd553bb8e7338120de2a880bb  doc/eng-us/examples/ini-settings/exphelp/HelpSettings.md
+8d8d581188ab949480f0d777f637b00d  doc/eng-us/examples/ini-settings/exphelp/HelpSettings.md
 f2347d930856dd94b5c94d2b8518f438  doc/eng-us/examples/ini-settings/exphelp/IndexSettings.md
 4649d57082196b1358ff8b9c309073c3  doc/eng-us/examples/ini-settings/exphelp/IssueTrackers.md
 fd91452dff4020b63c332c79c3dc3cb0  doc/eng-us/examples/ini-settings/exphelp/LandingSettings.md
@@ -5075,7 +5075,7 @@ fe2173817721329c4b06c9c1ce90b5bf  doc/eng-us/examples/ini-settings/exphelp/Landi
 c6c944212ad48406f15ae4df0adb435e  doc/eng-us/examples/ini-settings/exphelp/NavigationSettings.md
 0256e7bbdd87a90d812de0fd2a5c0b46  doc/eng-us/examples/ini-settings/exphelp/PdfSettings.md
 b29cbc56f5ad26f1024645916ee55962  doc/eng-us/examples/ini-settings/exphelp/ProjectFiles.md
-79d341152916c4afe0dcf547338eb5e4  doc/eng-us/examples/ini-settings/exphelp/README.md
+f55b37e59fc53c188d6aeea3136d280c  doc/eng-us/examples/ini-settings/exphelp/README.md
 225ea27d3ea8cf52eb393d4f95124357  doc/eng-us/examples/ini-settings/exphelp/SearchSettings.md
 a049551ead973f7c0d01d422b681c6a1  doc/eng-us/examples/ini-settings/exphelp/SecuritySettings.md
 53262cd9e15b63b8fa26ebcda97c71ee  doc/eng-us/examples/ini-settings/exphelp/SupportOrganization_7x.md
@@ -13757,6 +13757,7 @@ b77698c6eee8d107b3fef578dca0ea27  doc/ger-de/.examples/descriptions/39-url-map-i
 9b29f31eaa4e22de4a4305c02da60dd2  doc/ger-de/.examples/descriptions/46-image-alias-page-placeholders-2026-11-17.json
 fcb382714951d155b17e8e62b2e3fb59  doc/ger-de/.examples/descriptions/47-view-count-across-nodes-2026-11-28.json
 c5116995edb98ed58f67c2614bdb25a3  doc/ger-de/.examples/descriptions/48-notification-recipient-header-2026-11-29.json
+37391df70ff9ac521a5d285d4dd116ca  doc/ger-de/.examples/descriptions/49-help-command-memory-limit-2026-11-29.json
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
@@ -15214,7 +15215,7 @@ ca8b0a3325c23cb8d15cfeeff7ff52ac  doc/ger-de/beispiele/ini-einstellungen/exphelp
 042fdd336ba3bb20b30720f8cfed518d  doc/ger-de/beispiele/ini-einstellungen/exphelp/DashboardSettings.md
 f59c63f3cbd331c311a4e0d57b5358ed  doc/ger-de/beispiele/ini-einstellungen/exphelp/DocLanguages.md
 9117afc84ad0155a1030b6b3bd3087fd  doc/ger-de/beispiele/ini-einstellungen/exphelp/FeaturedSettings.md
-ecfb6edc04c5006ccb9f7c2a6d492c1c  doc/ger-de/beispiele/ini-einstellungen/exphelp/HelpSettings.md
+146489f5096326775bc06f62e5c69c6a  doc/ger-de/beispiele/ini-einstellungen/exphelp/HelpSettings.md
 4c9977330d34d60a70edd0fb9603cdec  doc/ger-de/beispiele/ini-einstellungen/exphelp/IndexSettings.md
 fbe3d63534ca82344da97c7ff03a4f03  doc/ger-de/beispiele/ini-einstellungen/exphelp/IssueTrackers.md
 daa80f917ebfab400c225f8509383239  doc/ger-de/beispiele/ini-einstellungen/exphelp/LandingSettings.md
@@ -15264,7 +15265,7 @@ b7a6a3a3d9ec112fa0ca9468eaa81a19  doc/ger-de/beispiele/ini-einstellungen/exphelp
 770986c910fa96958f30430685db1386  doc/ger-de/beispiele/ini-einstellungen/exphelp/NavigationSettings.md
 a37fbcc702be0145a254d22295f09411  doc/ger-de/beispiele/ini-einstellungen/exphelp/PdfSettings.md
 08076023d9b89505a5c1bce49b7d0071  doc/ger-de/beispiele/ini-einstellungen/exphelp/ProjectFiles.md
-44d5577c961048c3ec914997340ae680  doc/ger-de/beispiele/ini-einstellungen/exphelp/README.md
+b2ba5ea27ae40d47a1910188c94777d2  doc/ger-de/beispiele/ini-einstellungen/exphelp/README.md
 20d0a84c3383f026ebcf41e4961d7f2a  doc/ger-de/beispiele/ini-einstellungen/exphelp/SearchSettings.md
 8f42949e80479ca116dc36d462fe92a5  doc/ger-de/beispiele/ini-einstellungen/exphelp/SecuritySettings.md
 d2090489dd6847b0e141e6bfd7d459b0  doc/ger-de/beispiele/ini-einstellungen/exphelp/SupportOrganization_7x.md
@@ -25403,7 +25404,7 @@ f78fea01e5cb2f13479cac877038c138  kernel/classes/help/content/rest/exphelprestvi
 91fcfe85c64940a2decf064737fc7a5a  kernel/classes/help/exphelpcontextpageinterface.php
 762456d2c9c3e5d963d7bbfb17ce3109  kernel/classes/help/exphelpcontextproviderinterface.php
 20b715131eae68075533184b67d02573  kernel/classes/help/exphelpcontextregistry.php
-9bf942f8ba5d57219ceb0e214ffaa8a7  kernel/classes/help/exphelpdocumentindex.php
+cf2cba7ff29968219859082428ac8e7f  kernel/classes/help/exphelpdocumentindex.php
 6fd1b563b5a291179482efcb7d96d62c  kernel/classes/help/exphelpexamplesgenerator.php
 f9fad1a954fa274e0304e0b0e6735ce6  kernel/classes/help/exphelpexamplestranslation.php
 ab2342a9c007c054e587579a00187c85  kernel/classes/help/exphelpfrontmatter.php
@@ -26272,8 +26273,8 @@ b7b2dd50dcc1ba7dc7d41a64c839b18e  kernel/private/classes/commands/expgraphqlsche
 f654829043a80e9d1af81069b8063240  kernel/private/classes/commands/expgraphqlstarter.php
 bef9d0a022606d65caecf30a7867bb91  kernel/private/classes/commands/expgraphqlstatus.php
 504dec62eaf0474ab44166cfeb88e80d  kernel/private/classes/commands/expgraphqlwebhooks.php
-56ff027b820a6fce8409d428d23591e0  kernel/private/classes/commands/exphelp.php
-5095ecd92ead154b7e1f5af8cf8c00a9  kernel/private/classes/commands/exphelpcontent.php
+ccfd9d3cd0b77e226b9e70cb0c34d67c  kernel/private/classes/commands/exphelp.php
+94dc57df71729b7373afb3ed3864a767  kernel/private/classes/commands/exphelpcontent.php
 bfd204559aec1334fd01730cd2635868  kernel/private/classes/commands/exphelpexamples.php
 d1d5eca7331a0bf0da7f5001db9dd580  kernel/private/classes/commands/expimagealias.php
 c0d9741c62891173e6e5856d4b78e290  kernel/private/classes/commands/expimagealiasdrain.php
@@ -27816,7 +27817,7 @@ db2bae948264a3a4af9be5be6760321b  settings/debugbar.ini
 68d143fe1de8620b59c0a74d45d2d1d2  settings/design.ini
 b244336d7be89b1697f8232f4f0fe201  settings/editorpolicies.ini
 ab00f79238eebe7e595134867213df63  settings/error.ini
-2b068a23986dafba6052964ac84cc315  settings/exphelp.ini
+62d24a4cdf138ebb59e2dd2f483d15bc  settings/exphelp.ini
 373e2882d1581371eb4f16c2703212a0  settings/expqueue.ini
 4209ce0fc8d74237bef6f2415d450959  settings/extendedattributefilter.ini
 e87b6557bf97b4e7a43f052afcca7015  settings/ezxml.ini
@@ -29995,6 +29996,7 @@ fccd56c3cdab6ec017a1967e85b4f034  tests/tests/kernel/classes/graphql/expGraphQLR
 b5803025c77816d6cf9884d4b9dc3b1c  tests/tests/kernel/classes/help/expHelpAssetRevalidationTest.php
 f0a4cc6f11c6c7e4a00a91fb5ec90d78  tests/tests/kernel/classes/help/expHelpAudienceBoostTest.php
 6ea665641a389ecdce52df0d02085bc1  tests/tests/kernel/classes/help/expHelpCachePruneTest.php
+4d8724a9db8d9a707663558f43e44c9a  tests/tests/kernel/classes/help/expHelpCommandMemoryLimitTest.php
 f6896ea6f71458e8f6696c3ddb0cefd6  tests/tests/kernel/classes/help/expHelpCommunityAudiencesTest.php
 636807beb029405f3d4df9efabcf65be  tests/tests/kernel/classes/help/expHelpContentAccessTest.php
 93fb6e9043452d1a927683103dd67e35  tests/tests/kernel/classes/help/expHelpContentDitaTest.php
