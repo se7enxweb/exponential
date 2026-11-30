@@ -25345,7 +25345,7 @@ d5a56721e500822c221984c950c66ee1  kernel/classes/graphql/expgraphqlevents.php
 6e63aff7bcd173b3f1062fcadd0cc25a  kernel/classes/graphql/expgraphqlfieldmapper.php
 3bf0ff8a0fee238c1870982d75d27473  kernel/classes/graphql/expgraphqlimage.php
 bc5ddb640ac03122888bcd6f7e8dcddb  kernel/classes/graphql/expgraphqllocation.php
-741576bec60773847a8efe880bd4590b  kernel/classes/graphql/expgraphqlmessage.php
+412a09814b5a8d8615e2c83ce1e169fe  kernel/classes/graphql/expgraphqlmessage.php
 b027a7791f5f45809394bafbd971313e  kernel/classes/graphql/expgraphqlmutationextension.php
 0d1af74ff3e8e11c5ff0c4994ac364e1  kernel/classes/graphql/expgraphqlmutations.php
 92776d0420994425b02378f9286c8868  kernel/classes/graphql/expgraphqlnaming.php
@@ -25434,7 +25434,7 @@ af5bc4ef1565c49bd973307591a99816  kernel/classes/help/exphelppdffontsubset.php
 28528a31a35b5c5eb6507012912a703c  kernel/classes/help/exphelpreadpolicygrant.php
 d2150c598223bd4874667c1ef84c04c3  kernel/classes/help/exphelprecordrenderer.php
 ba7e897d9d1541686cef75ecb00bfda4  kernel/classes/help/exphelpremoteimages.php
-2835584f061de819fd0944271c73c4fe  kernel/classes/help/exphelpsearch.php
+a79d44498d863f7a204f0f2a7c21adc0  kernel/classes/help/exphelpsearch.php
 cb70bfb988b3041d420373fcccb25441  kernel/classes/i18n/expi18ncoveragemap.php
 4c2d0c242c7106751814abaa890ccfc0  kernel/classes/i18n/expi18nfallbackreport.php
 2bbd2e2a6884622ae18ede5f9856696d  kernel/classes/i18n/expi18ntranslationwaves.php
@@ -27796,7 +27796,7 @@ cff22610bddd02e8cf7795f65a6e682f  openspec/specs/admin/search-suggestions/spec.m
 b30a45607707aac28b209398030287b4  phpcs.xml.dist
 04af26d8a899b700abfee0cce555b5f1  phpstan-baseline.neon
 76e999f56db020c395b560bbca127e8f  phpstan.neon.dist
-6dc722ee19b164b5633d8fd6fbda7991  phpunit.xml
+ec951670011dd0ee05425eecc59c989c  phpunit.xml
 c981f3e6ff32017cd87f4b02adc3dfa9  robots.txt
 d77deb2bcef50e3568c1cbee780869f6  runcronjobs.php
 17f0220e8e577b7bf95ffbea6f562fd2  schemas/translation/ts.rng
@@ -29221,7 +29221,7 @@ dcb0be529f3de24870b2394d954788b8  tests/bin/ezptestrunner.php
 73d2fc2713b7397d800f491f5599462c  tests/bin/lint_manifest.txt
 1066ba94c6d2a1daaadb51527778b2cf  tests/bin/test_report_2026-02-21.txt
 5f0e6422e18bece875206a606cfe8003  tests/bin/tests/functional_tests.php
-78b761455b517b4d4ff39dc9354b8f54  tests/bootstrap.php
+29c58f3d83542e3994216c46e2998d1d  tests/bootstrap.php
 29513a3dd65d617fb046ffdd009e895f  tests/compat/PHPUnit/TextUI/Configuration/Registry.php
 bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 59b4689fb7226fd9c820b76ab68d979b  tests/settings/site.ini
@@ -29998,7 +29998,7 @@ dabd0190b7e61dca150b7236f9593d27  tests/tests/kernel/classes/graphql/expGraphQLB
 d3342c430a38267db60efb41d1718241  tests/tests/kernel/classes/graphql/expGraphQLDatatypesTest.php
 da96b39a33e76529c4e03062352f86d3  tests/tests/kernel/classes/graphql/expGraphQLLayoutsExtensionTest.php
 2747cbf13120a40a1f8354122c219858  tests/tests/kernel/classes/graphql/expGraphQLLibraryMissingTest.php
-006db37c291b04cc719121098e46566d  tests/tests/kernel/classes/graphql/expGraphQLMessageTest.php
+f1a07634f6c4a53a484b6228653af6d5  tests/tests/kernel/classes/graphql/expGraphQLMessageTest.php
 6678c1ff82f17ea3b2d77ffbd4088043  tests/tests/kernel/classes/graphql/expGraphQLMutationExtensionTest.php
 230d2551c3b75ed58c6efdceb0f4473d  tests/tests/kernel/classes/graphql/expGraphQLMutationsTest.php
 525c39f1afc4c5407e9616e603880a0a  tests/tests/kernel/classes/graphql/expGraphQLPersistedQueriesTest.php
@@ -30044,7 +30044,7 @@ d8e5804c7be5ac62e4f491f6e755f82b  tests/tests/kernel/classes/help/expHelpIndexSt
 80c00dcec914e94bb211befb0643aaf0  tests/tests/kernel/classes/help/expHelpLandingPagesTest.php
 b68c4039839c99d831baa18aa84e05c6  tests/tests/kernel/classes/help/expHelpLeadershipAudiencesTest.php
 2d74129f0b9eb1b09a1effe8fbb8e7cd  tests/tests/kernel/classes/help/expHelpLicenseTest.php
-218aef24507cd7abcef5bafa5ffde859  tests/tests/kernel/classes/help/expHelpLinksTest.php
+c470a61e3bc4b38798d3918c22cae36e  tests/tests/kernel/classes/help/expHelpLinksTest.php
 3bf66cae42b4062a00ad1b7c2c036add  tests/tests/kernel/classes/help/expHelpManualBuilderTest.php
 c811a4864059e7a8ee36067de2154ddb  tests/tests/kernel/classes/help/expHelpMarkdownRendererTest.php
 e45920e914ab24ba14fc71c49a7114b8  tests/tests/kernel/classes/help/expHelpMigrationDocsTest.php
@@ -30059,8 +30059,8 @@ a73a6aeadf03193a9145ca25ad338f67  tests/tests/kernel/classes/help/expHelpPdfTest
 7c5b84f42b0892b44e5f946313360911  tests/tests/kernel/classes/help/expHelpReadPolicyGrantTest.php
 96b487cc2b453bae1dd11754878ea1da  tests/tests/kernel/classes/help/expHelpRecordRendererTest.php
 e2c1da4c0abdfe8a17f50ace4d5bbe95  tests/tests/kernel/classes/help/expHelpRemoteImagesTest.php
-239a6bc9a8d48a6c115eb66c036dc27b  tests/tests/kernel/classes/help/expHelpReportLinksTest.php
-f2f3fc63e866d0812b4e5111c02de635  tests/tests/kernel/classes/help/expHelpSearchBudgetTest.php
+04c73beb7dde8664050d557d4228a2df  tests/tests/kernel/classes/help/expHelpReportLinksTest.php
+155607b6860878b4ec2ed04cc0a49e1b  tests/tests/kernel/classes/help/expHelpSearchBudgetTest.php
 9b3f5775fd4024e669ea2494967b7df2  tests/tests/kernel/classes/help/expHelpSearchContractTest.php
 c400a4746cf4d52ce9587ca3eb8a2c2c  tests/tests/kernel/classes/help/expHelpSearchHrefTest.php
 7e3c27d662e0f7780a74b3391f2077f1  tests/tests/kernel/classes/help/expHelpSearchTest.php
@@ -30371,7 +30371,7 @@ fc2e6215bfc43da99512123556c085c0  tests/tests/kernel/classes/setup/AutoloadGener
 8252a734bc584d3f33b9adbfcd507fbe  tests/tests/kernel/classes/setup/EditorSiteaccessModulesTest.php
 c1b9ac43b382d3adacd97179e3c97551  tests/tests/kernel/classes/setup/EditorSiteaccessTabsTest.php
 6ccd816db78c3b65f95f564f7854f076  tests/tests/kernel/classes/setup/ExtensionChangePlanTest.php
-029b27ea25888849c3b5531522d30269  tests/tests/kernel/classes/setup/ExtensionDownloadTest.php
+32342ef9bc37a5d7e8e0cecd538a82ff  tests/tests/kernel/classes/setup/ExtensionDownloadTest.php
 157e31cee35198f3eee571dbca53769d  tests/tests/kernel/classes/setup/ExtensionKeepNewerTest.php
 7e74ca4a184847dd67561ad97c2da1e6  tests/tests/kernel/classes/setup/KickstarterFailureReasonTest.php
 937c56228194c27c9c2fc5c4d55c899a  tests/tests/kernel/classes/setup/KickstarterIniDefaultsTest.php
@@ -31800,3 +31800,4 @@ d0540d96ba6f0c40ce0622cc08bff6d3  doc/eng-us/images/readme/admin-content-tree.we
 884e90d3cc66db03ffb528ec7031a347  doc/eng-us/images/readme/admin-folder-edit.webp
 d90c032019e042379fe671115663e85a  doc/ger-de/GETTING_STARTED.md
 44a20a77a42107cab9bda8a211a25c44  doc/ger-de/INTRODUCING.md
+3facdd3736032a007363320ff2e75726  tests/toolkit/exptestreleaseclassstatics.php
