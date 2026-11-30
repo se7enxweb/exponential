@@ -95,6 +95,11 @@ class expUsersDeclarationsTest extends expUsersTestCase
 
     public function testCatalogListsTheDomains()
     {
+        // the catalog lists the domains of the [ezjscServer_exp*] groups of ezjscore.ini, which expservices adds as an
+        // active extension (extension/expservices/settings/ezjscore.ini.append.php); a checkout where it is not active
+        // (the shipped settings) has none, though the classes load
+        if ( !expServicesCatalog::domainClasses() )
+            $this->markTestSkipped( 'needs expservices as an active extension: ezjscore.ini has no [ezjscServer_exp*] group' );
         $r = expServiceBase::invoke( 'expServicesCatalog', 'catalog', array() );
         $this->assertTrue( $r['ok'] );
         $domains = array();

@@ -29488,7 +29488,7 @@ b3a465d3c65e32fb0b58fe31e51204f5  tests/tests/extension/expservices/users/expNot
 bf92d179ff71d9ad9c34a8b6553633eb  tests/tests/extension/expservices/users/expSessionPreferencesServicesTest.php
 01ca265bbbb2f8b9153a49d545441966  tests/tests/extension/expservices/users/expUserGroupServicesTest.php
 9dfc040704860a4d2c524abe7df49e46  tests/tests/extension/expservices/users/expUserServicesTest.php
-57d366aa3520d58be93423524c61e1a6  tests/tests/extension/expservices/users/expUsersDeclarationsTest.php
+95711d124fe830c65994525bb7dfa991  tests/tests/extension/expservices/users/expUsersDeclarationsTest.php
 471818562449e20fab2a68c55b9c6514  tests/tests/extension/expservices/users/expUsersTestCase.php
 6978004c661367c59e194da6ca15858c  tests/tests/extension/ezflow/ezflowEditScriptTest.php
 63f1210778fca68d6548215d9865edef  tests/tests/extension/ezflow/js/ezflow_edit.js
