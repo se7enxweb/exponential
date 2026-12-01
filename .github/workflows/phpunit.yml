@@ -55,11 +55,19 @@ jobs:
         with:
           node-version: '22'
 
+      # The opcode cache is on for the CLI, as it is for PHP-FPM in production. Without it every class the suite
+      # loads stays compiled in the process's own memory: about 155 MB of the 267 MB the full run held up front,
+      # and the peak stood at 974-1019 MB against the 1G memory_limit (PHP 8.5 and 8.1). With it the compiled code
+      # lives in opcache's shared memory, which memory_get_peak_usage() does not count. validate_timestamps=1 and
+      # revalidate_freq=0 check every file on each include, so a test that rewrites a PHP file (expiry.php, INI and
+      # autoload caches) and includes it again reads the new code; opcache.file_update_protection (2 s, the
+      # default) keeps a file written in the last two seconds out of the cache altogether.
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, mongodb, mysqli, pdo_mysql, pdo_sqlite, sqlite3, zip
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, mongodb, mysqli, pdo_mysql, pdo_sqlite, sqlite3, zip, opcache
+          ini-values: opcache.enable_cli=1, opcache.validate_timestamps=1, opcache.revalidate_freq=0, opcache.memory_consumption=256, opcache.interned_strings_buffer=32, opcache.max_accelerated_files=40000
           coverage: xdebug
           tools: composer:v2
 
@@ -131,6 +139,7 @@ jobs:
       # has no --display-phpunit-notices, so each flag is passed where the installed PHPUnit knows it.
       - name: Run PHPUnit
         run: |
+          php -r 'exit(function_exists("opcache_get_status") && ini_get("opcache.enable_cli") ? 0 : 1);' || { echo "::error::the opcode cache is not on for the CLI"; exit 1; }
           help=$(vendor/bin/phpunit --help)
           flags=()
           for flag in --display-warnings --display-phpunit-notices; do
@@ -240,11 +249,13 @@ jobs:
         with:
           node-version: '22'
 
+      # The opcode cache as in the phpunit job above (the full suite, with a database).
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, mongodb, mysqli, pgsql, pdo_mysql, pdo_pgsql, pdo_sqlite, sqlite3, zip
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, mongodb, mysqli, pgsql, pdo_mysql, pdo_pgsql, pdo_sqlite, sqlite3, zip, opcache
+          ini-values: opcache.enable_cli=1, opcache.validate_timestamps=1, opcache.revalidate_freq=0, opcache.memory_consumption=256, opcache.interned_strings_buffer=32, opcache.max_accelerated_files=40000
           coverage: none
           tools: composer:v2
 
