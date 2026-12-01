@@ -27419,7 +27419,7 @@ bd67bbe9d36d9c60055049ad67f41ec7  lib/ezdiff/classes/ezxmltextdiff.php
 fb4a22f8b7ffe9bc58cd65caaba2753f  lib/ezfile/classes/ezbzip2compressionhandler.php
 4bcfa40b90f429e4ff5a1be8b66d115a  lib/ezfile/classes/ezcompressionhandler.php
 bf9eb59928d06d662e4dd93df70fd2e7  lib/ezfile/classes/ezdir.php
-682f481d492fdcad4f63e0df1408a824  lib/ezfile/classes/ezfile.php
+bcaf11b5fe9b3d12e14308992b1ae8ee  lib/ezfile/classes/ezfile.php
 d87b0e5504400227e7c327ea6fd5a092  lib/ezfile/classes/ezfilehandler.php
 2e82b94d85a43e683d12f1b1836c1a06  lib/ezfile/classes/ezforwardcompressionhandler.php
 3299c0f59fad392cd17fc4421d9cd631  lib/ezfile/classes/ezgzipcompressionhandler.php
@@ -31123,6 +31123,7 @@ d7164fa46b1305da59937e31451a1888  tests/tests/lib/ezfile/data/file.txt
 eb2d9c2aa877218d2852b4e392b9c88f  tests/tests/lib/ezfile/eZDirTestOutsideRootTest.php
 33915f5665c5741bdf57d77c40917051  tests/tests/lib/ezfile/eZFileDownloadShortReadTest.php
 0cf2f410641fcb1ec2969649f395800f  tests/tests/lib/ezfile/eZFileDownloadTest.php
+d0d5d1afbe9dd7ebd66f4f16d2e700ec  tests/tests/lib/ezfile/eZFileRenameReplaceTest.php
 3fda85932958b34406a16a4d6d7bdc7e  tests/tests/lib/ezfile/eZFileRenameTest.php
 3c740205d46c38b4eb9f2eac3f398316  tests/tests/lib/ezfile/eZGZIPCompressionHandlerLevelTest.php
 b0fe4c683cdab1967d4eba73a42a54d0  tests/tests/lib/ezfile/eZLogMaxSizeTest.php

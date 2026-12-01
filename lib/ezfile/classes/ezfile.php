@@ -273,7 +273,38 @@ class eZFile
     }
 
     /**
-     * Renames $srcFile to $destFile atomically on Unix, and provides a workaround for Windows.
+     * How many times rename() tries again on Windows when another process holds the destination (a sharing violation),
+     * and the pause before the first new try in microseconds; each later pause is twice the one before (10, 20, 40, 80
+     * and 160 ms: a little over 0.3 seconds in all).
+     *
+     * @see rename()
+     */
+    const RENAME_RETRIES = 5,
+          RENAME_RETRY_PAUSE = 10000;
+
+    /**
+     * The Windows system errors of a rename that another process blocks for a moment: access denied (5, also what a
+     * file gives while a reader holds it open without delete sharing, or while its deletion is pending), sharing
+     * violation (32) and lock violation (33).
+     *
+     * @see rename()
+     */
+    const RENAME_RETRY_WINDOWS_ERRORS = array( 5, 32, 33 );
+
+    /**
+     * Renames $srcFile to $destFile, replacing a destination that exists.
+     *
+     * On POSIX systems this is one rename(), which replaces the destination atomically: a reader sees the old file or
+     * the new one, never none.
+     *
+     * On Windows the destination used to be deleted first and the source renamed after it. While another process held
+     * the destination open (a request reading a cache file or a stamp) the deletion failed or was left pending, the
+     * rename failed, and the new file was lost, with the old one too when the deletion had worked. PHP 7.3 and later
+     * rename over an existing file on Windows (MoveFileEx with MOVEFILE_REPLACE_EXISTING), so the destination is no
+     * longer deleted: it stays in place until the new file replaces it. When another process holds it at that moment
+     * (access denied, a sharing or a lock violation), the rename is tried again up to RENAME_RETRIES times, after a
+     * short pause that doubles each time. A read-only destination is still made writable first, since Windows does not
+     * replace one.
      *
      * Usage example:
      * <code>
@@ -296,21 +327,35 @@ class eZFile
      */
     static function rename( $srcFile, $destFile, $mkdir = false, $flags = 0 )
     {
-        /* On windows we need to unlink the destination file first. Only an existing one: a failed unlink() raised a
-           warning that an error handler sees in spite of the @ (every first write of a cache file on Windows). */
-        if ( strtolower( substr( PHP_OS, 0, 3 ) ) == 'win' && is_file( $destFile ) )
-        {
-            // and a read-only file cannot be unlinked there: it is made writable first
-            if ( !is_writable( $destFile ) )
-                @chmod( $destFile, self::fileMode( 0666 ) );
-            @unlink( $destFile );
-        }
         if( $mkdir )
         {
             eZDir::mkdir( dirname( $destFile ), false, true );
         }
 
-        $status = rename( $srcFile, $destFile );
+        if ( static::isWindows() )
+        {
+            /* A read-only file cannot be replaced there: it is made writable first. Only an existing one: a failed
+               call raises a warning that an error handler sees in spite of the @. */
+            if ( is_file( $destFile ) && !is_writable( $destFile ) )
+                @chmod( $destFile, self::fileMode( 0666 ) );
+
+            $status = false;
+            for ( $attempt = 0; $attempt <= self::RENAME_RETRIES; ++$attempt )
+            {
+                // the tries before the last are quiet, the last one warns as a plain rename() does
+                $isLast = $attempt === self::RENAME_RETRIES;
+                $errorCode = null;
+                $status = static::renameFile( $srcFile, $destFile, !$isLast, $errorCode );
+                if ( $status || $isLast || !in_array( $errorCode, self::RENAME_RETRY_WINDOWS_ERRORS, true ) )
+                    break;
+                static::renamePause( self::RENAME_RETRY_PAUSE << $attempt );
+            }
+        }
+        else
+        {
+            $status = rename( $srcFile, $destFile );
+        }
+
         // Rename operation failed, check $flags to know what to do then
         if ( $status === false )
         {
@@ -322,6 +367,50 @@ class eZFile
         }
 
         return $status;
+    }
+
+    /**
+     * Whether rename() takes its Windows path. A seam for the tests, which run that path on any system.
+     *
+     * @return bool
+     */
+    protected static function isWindows()
+    {
+        return strtolower( substr( PHP_OS, 0, 3 ) ) === 'win';
+    }
+
+    /**
+     * One try of the Windows path of rename(). A seam for the tests.
+     *
+     * @param string $srcFile
+     * @param string $destFile
+     * @param bool $quiet Suppress the warning of a failed rename
+     * @param int|null $errorCode Set to the Windows error of a failed rename when its warning names one, else null
+     * @return bool
+     */
+    protected static function renameFile( $srcFile, $destFile, $quiet, &$errorCode )
+    {
+        $errorCode = null;
+        error_clear_last();
+        $status = $quiet ? @rename( $srcFile, $destFile ) : rename( $srcFile, $destFile );
+        if ( !$status )
+        {
+            // PHP on Windows ends the warning with the system error: "rename(a,b): Access is denied (code: 5)"
+            $error = error_get_last();
+            if ( $error !== null && preg_match( '/\(code: (\d+)\)\s*$/', $error['message'], $match ) )
+                $errorCode = (int)$match[1];
+        }
+        return $status;
+    }
+
+    /**
+     * The pause between two tries of rename() on Windows. A seam for the tests.
+     *
+     * @param int $microseconds
+     */
+    protected static function renamePause( $microseconds )
+    {
+        usleep( $microseconds );
     }
 
     /**
