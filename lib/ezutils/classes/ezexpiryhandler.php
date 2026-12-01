@@ -69,17 +69,95 @@ class eZExpiryHandler
     }
 
     /**
-     * Includes the expiry file and extracts the $Timestamps variable from it.
+     * Reads the expiry file and returns its $Timestamps array.
+     *
+     * The file is parsed as text instead of being included, so a copy kept by an opcode cache is never used and the
+     * value read is the one on disk. A file in the format written by store() is parsed directly; any other content
+     * is included as PHP. A missing, empty, damaged or non-array file gives an empty array and an error in the log.
+     *
      * @param string $path
+     * @return array
      */
     static function fetchData( $path )
     {
-        include( $path );
+        $content = @file_get_contents( $path );
+        if ( $content === false )
+        {
+            eZDebug::writeError( "The expiry file $path cannot be read", __METHOD__ );
+            return array();
+        }
+        if ( trim( $content ) === '' )
+        {
+            eZDebug::writeError( "The expiry file $path is empty (" . strlen( $content ) . " bytes)", __METHOD__ );
+            return array();
+        }
+
+        $parsed = self::parseWrittenFormat( $content );
+        if ( $parsed !== null )
+        {
+            return $parsed;
+        }
+
+        $Timestamps = null;
+        try
+        {
+            include( $path );
+        }
+        catch ( \Throwable $e )
+        {
+            $Timestamps = null;
+        }
+        if ( !is_array( $Timestamps ) )
+        {
+            eZDebug::writeError( "The expiry file $path is damaged (" . strlen( $content ) . " bytes)", __METHOD__ );
+            return array();
+        }
         return $Timestamps;
     }
 
     /**
-     * Stores the current timestamps values to cache
+     * Parses exactly what store() writes: a $Timestamps array of integer or quoted string keys with int or float
+     * values. Anything else gives null.
+     *
+     * @param string $content
+     * @return array|null
+     */
+    private static function parseWrittenFormat( $content )
+    {
+        $number = '-?(?:\d+\.\d+|\d+)(?:E[+-]?\d+)?';
+        $key = "(?:'(?:[^'\\\\]|\\\\.)*'|-?\d+)";
+        $pattern = '/\A<\?php\s+\$Timestamps\s*=\s*array\s*\(\s*((?:' . $key . '\s*=>\s*' . $number . '\s*,\s*)*)\)\s*;\s*(?:\?>\s*)?\z/';
+        if ( !preg_match( $pattern, $content, $match ) )
+        {
+            return null;
+        }
+
+        $result = array();
+        $entry = '/(' . $key . ')\s*=>\s*(' . $number . ')\s*,/';
+        preg_match_all( $entry, $match[1], $entries, PREG_SET_ORDER );
+        foreach ( $entries as $e )
+        {
+            $name = $e[1];
+            if ( $name[0] === "'" )
+            {
+                $name = strtr( substr( $name, 1, -1 ), array( "\\\\" => "\\", "\\'" => "'" ) );
+            }
+            else
+            {
+                $name = (int)$name;
+            }
+            $value = $e[2];
+            $result[$name] = ( strpbrk( $value, '.E' ) !== false ) ? (float)$value : (int)$value;
+        }
+        return $result;
+    }
+
+    /**
+     * Stores the current timestamps values to cache.
+     *
+     * The write runs under an exclusive lock on a lock file next to expiry.php: the file is read again, the values
+     * of this process are merged into it (larger wins) and written back while no other writer can do the same, so
+     * concurrent writers do not lose each other's keys.
      */
     function store()
     {
@@ -88,24 +166,176 @@ class eZExpiryHandler
             return;
         }
 
-        // EZP-23908: Restore timestamps before saving, to reduce chance of race condition issues
         $modifiedTimestamps = $this->Timestamps;
-        $this->restore();
+        self::withLock( function() use ( $modifiedTimestamps )
+        {
+            $this->mergeAndWrite( $modifiedTimestamps );
+        }, $this->CacheFile->name() );
+    }
 
-        // Apply timestamps that have been added or modified in this process
-        foreach ( $modifiedTimestamps as $name => $value )
+    /**
+     * Reads the file again, applies the given timestamps where they are larger than the stored ones and writes the
+     * result. Must run under the write lock.
+     *
+     * @param array $pending Timestamps set in this process
+     * @param array $forced Timestamps that replace the stored ones whatever their value
+     */
+    private function mergeAndWrite( array $pending, array $forced = array() )
+    {
+        $this->restore();
+        if ( !is_array( $this->Timestamps ) )
+        {
+            $this->Timestamps = array();
+        }
+
+        foreach ( $pending as $name => $value )
         {
             if ( $value > self::getTimestamp( $name, 0 ) )
             {
                 $this->setTimestamp( $name, $value );
             }
         }
+        foreach ( $forced as $name => $value )
+        {
+            $this->setTimestamp( $name, $value );
+        }
 
         if ( $this->IsModified )
         {
             $this->CacheFile->storeContents( "<?php\n\$Timestamps = " . var_export( $this->Timestamps, true ) . ";\n?>", 'expirycache', false, true );
+            $path = realpath( $this->CacheFile->name() );
+            if ( $path !== false && function_exists( 'opcache_invalidate' ) )
+            {
+                // Code that still includes the file must not be served an older copy.
+                @opcache_invalidate( $path, true );
+            }
             $this->IsModified = false;
         }
+    }
+
+    /**
+     * Runs $fn while holding an exclusive lock on "<file>.lock", so that writers of the expiry file go one after
+     * the other. The lock is waited for at most five seconds; after that, or when the lock file cannot be opened,
+     * $fn runs without the lock and a warning is written, as a hanging request is worse than a lost stamp.
+     * Locks must not be nested within one process.
+     *
+     * @param callable $fn
+     * @param string|null $filePath The expiry file, defaults to filePath()
+     * @return mixed The result of $fn
+     */
+    private static function withLock( $fn, $filePath = null )
+    {
+        if ( $filePath === null )
+        {
+            $filePath = self::filePath();
+        }
+        $directory = dirname( $filePath );
+        if ( !is_dir( $directory ) )
+        {
+            eZDir::mkdir( $directory, false, true );
+        }
+
+        $lockPath = $filePath . '.lock';
+        $existed = file_exists( $lockPath );
+        $handle = @fopen( $lockPath, 'c' );
+        if ( $handle === false )
+        {
+            // A lock file created by another user and only readable still locks.
+            $handle = @fopen( $lockPath, 'r' );
+        }
+        if ( $handle === false )
+        {
+            eZDebug::writeWarning( "The lock file $lockPath cannot be opened, writing the expiry file without a lock", __METHOD__ );
+            return call_user_func( $fn );
+        }
+        if ( !$existed )
+        {
+            $permissions = eZINI::instance()->variable( 'FileSettings', 'StorageFilePermissions' );
+            @chmod( $lockPath, eZFile::fileMode( octdec( $permissions ) ) );
+        }
+
+        $locked = false;
+        $deadline = microtime( true ) + 5;
+        while ( !( $locked = flock( $handle, LOCK_EX | LOCK_NB ) ) && microtime( true ) < $deadline )
+        {
+            usleep( 10000 );
+        }
+        if ( !$locked )
+        {
+            eZDebug::writeWarning( "The lock $lockPath was not available within 5 seconds, writing the expiry file without it", __METHOD__ );
+        }
+
+        try
+        {
+            return call_user_func( $fn );
+        }
+        finally
+        {
+            if ( $locked )
+            {
+                flock( $handle, LOCK_UN );
+            }
+            fclose( $handle );
+        }
+    }
+
+    /**
+     * Adds one to a counter and writes it to disk before returning, together with the timestamps this process has
+     * set but not stored yet. The current value is read from the file under the write lock, so parallel processes
+     * never produce the same value twice.
+     *
+     * @param string $name Counter key
+     * @return int The new value
+     */
+    static function increment( $name )
+    {
+        $handler = self::instance();
+        $pending = $handler->Timestamps;
+        return self::withLock( function() use ( $handler, $pending, $name )
+        {
+            $current = $handler->CacheFile->processFile( array( 'eZExpiryHandler', 'fetchData' ) );
+            $value = ( is_array( $current ) && isset( $current[$name] ) ? (int)$current[$name] : 0 ) + 1;
+            if ( is_array( $pending ) )
+            {
+                $handler->IsModified = true;
+            }
+            $handler->mergeAndWrite( is_array( $pending ) ? $pending : array(), array( $name => $value ) );
+            return $value;
+        }, $handler->CacheFile->name() );
+    }
+
+    /**
+     * Returns the values of the given keys as they are on disk now, not as this request read them. The shared
+     * instance is neither created nor changed.
+     *
+     * @param array $names Expiry keys
+     * @return array Key => value, null for a key that is not stored
+     */
+    static function currentValues( array $names )
+    {
+        $stored = eZClusterFileHandler::instance( self::filePath() )->processFile( array( 'eZExpiryHandler', 'fetchData' ) );
+        if ( !is_array( $stored ) )
+        {
+            $stored = array();
+        }
+        $values = array();
+        foreach ( $names as $name )
+        {
+            $values[$name] = isset( $stored[$name] ) ? $stored[$name] : null;
+        }
+        return $values;
+    }
+
+    /**
+     * Whether any of the given values differs from what is on disk now. A file that was removed since the values
+     * were read counts as a change.
+     *
+     * @param array $before Key => value as returned by currentValues()
+     * @return bool
+     */
+    static function changedSince( array $before )
+    {
+        return self::currentValues( array_keys( $before ) ) !== $before;
     }
 
     /**

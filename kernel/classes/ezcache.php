@@ -996,6 +996,7 @@ class eZCache
      */
     static function clearUserInfoCache( $cacheItem )
     {
+        eZExpiryHandler::increment( 'user-info-cache-sequence' );
         $handler = eZExpiryHandler::instance();
         $handler->setTimestamp( 'user-info-cache', time() );
         $handler->store();
@@ -1008,6 +1009,7 @@ class eZCache
      */
     static function clearContentCache( $cacheItem )
     {
+        eZExpiryHandler::increment( 'content-view-cache-sequence' );
         $now = time();
         $handler = eZExpiryHandler::instance();
         $handler->setTimestamp( 'content-view-cache', $now );

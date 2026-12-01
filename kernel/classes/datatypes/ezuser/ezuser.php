@@ -2011,16 +2011,19 @@ WHERE user_id = '" . $userID . "' AND
     static function generateUserCacheForFile( $filePath, $userId )
     {
         $failuresBefore = eZRole::$accessReadFailures;
+        $before = eZExpiryHandler::currentValues( array( 'user-info-cache', 'user-info-cache-sequence' ) );
         $cacheData = self::generateUserCacheData( $userId );
 
         if ( $cacheData !== null )
         {
             // A read of the roles, policies, limitations or values failed: the access array denies what it could not
-            // read, and is used for this request only, never stored, so the next request builds it again
+            // read, and is used for this request only, never stored, so the next request builds it again.
+            // The same holds when the rights changed or their cache was cleared meanwhile: the data may predate it.
             $cacheData = array( 'content'  => $cacheData,
                                 'scope'    => 'user-info-cache',
                                 'datatype' => 'php',
-                                'store'    => eZRole::$accessReadFailures === $failuresBefore );
+                                'store'    => eZRole::$accessReadFailures === $failuresBefore
+                                          && !eZExpiryHandler::changedSince( $before ) );
         }
 
         return $cacheData;
@@ -3535,6 +3538,7 @@ WHERE user_id = '" . $userID . "' AND
     {
         // the users kept by accessUser() for this request carry the old roles
         self::resetAccessUsers();
+        eZExpiryHandler::increment( 'user-info-cache-sequence' );
         $handler = eZExpiryHandler::instance();
         $handler->setTimestamp( 'user-info-cache', time() );
         $handler->store();

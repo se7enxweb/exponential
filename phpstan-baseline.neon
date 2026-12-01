@@ -6721,12 +6721,6 @@ parameters:
 			path: lib/ezutils/classes/ezexecution.php
 
 		-
-			message: '#^Variable \$Timestamps might not be defined\.$#'
-			identifier: variable.undefined
-			count: 1
-			path: lib/ezutils/classes/ezexpiryhandler.php
-
-		-
 			message: '#^Variable \$fileDir might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1

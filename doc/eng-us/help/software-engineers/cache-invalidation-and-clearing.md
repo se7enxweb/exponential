@@ -27,7 +27,7 @@ and for those who write code that stores something in a cache. The administratio
 | Mechanism | What it does |
 |---|---|
 | `eZContentCacheManager` (`kernel/classes/ezcontentcachemanager.php`) | on publish, clears the content view caches of the affected nodes and emits the `content/cache` event |
-| `eZExpiryHandler` (`expiry.php` in the cache directory) | keeps expiry timestamps; a cache older than its timestamp is regenerated |
+| `eZExpiryHandler` (`expiry.php` in the cache directory) | keeps expiry timestamps, read from disk on every request (never through OPcache) and written under `expiry.php.lock`; a cache older than its timestamp is regenerated |
 | Role-aware HTTP cache | purges stored views on content change (`ContentChangePurges=all` by default) |
 | SQL query cache | a write to a table makes every cached result that read it stale |
 | `sevenx_valkey_cache` | reverse node and subtree indexes purge exactly the entries a publish affects |
@@ -77,6 +77,12 @@ in this order ([Compatibility, releases and deployment](../../standards/architec
 - Key a cache on everything that changes its content: the user's access context, the siteaccess, the language.
 - A content-dependent cache listens to the `content/cache` event or keys on content modification, so a publish reaches
   it.
+- A generator that builds a cache from data (a rendered view, a user rights cache) reads
+  `eZExpiryHandler::currentValues()` before it reads its data and does not store the result when
+  `eZExpiryHandler::changedSince()` says a clear happened meanwhile; it still returns what it built. Code that clears
+  such a cache calls `eZExpiryHandler::increment()` first, then removes files. The two counters are
+  `content-view-cache-sequence` and `user-info-cache-sequence`; they are stored in `expiry.php`, which is read without
+  OPcache and written under the lock file `expiry.php.lock`.
 
 ## Related pages
 

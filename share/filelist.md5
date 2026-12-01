@@ -12089,7 +12089,7 @@ deaa858891dafda4d5030ad49c9bae04  doc/eng-us/help/software-engineers/application
 cedd9c0bed62aecf3fb0a2e4c4bc2359  doc/eng-us/help/software-engineers/architecture-overview.md
 fdc7a41b22b4149739c0afb6c8097b9a  doc/eng-us/help/software-engineers/authentication-sessions-and-2fa.md
 5c1dafaa0aa85e7f0bfea57d10ca31d7  doc/eng-us/help/software-engineers/backward-compatibility-policy.md
-5c8ece2cb5b3b8150c07099ca66ce248  doc/eng-us/help/software-engineers/cache-invalidation-and-clearing.md
+8009440609c2166923d2ec1ca32164cb  doc/eng-us/help/software-engineers/cache-invalidation-and-clearing.md
 c4695b5779163fafdc6d9c5447766fc4  doc/eng-us/help/software-engineers/caching-layers-for-engineers.md
 a268724403fc8634d2269725f4a7c927  doc/eng-us/help/software-engineers/changelogs-and-bc-notes.md
 c0bb3fb875d1319480948c195d396f73  doc/eng-us/help/software-engineers/ci-gates.md
@@ -21066,7 +21066,7 @@ f6d7722fd05bb14f5012d2a44023f56f  doc/ger-de/hilfe/softwareingenieure/api-design
 1c9e9ee95780e5c1e7d54f555e851ac6  doc/ger-de/hilfe/softwareingenieure/architekturueberblick.md
 c2ad7e04e73bc039c3529e9c93d01f23  doc/ger-de/hilfe/softwareingenieure/authentifizierung-sessions-und-2fa.md
 89024482620e56e822c9ecbfb03cc5b2  doc/ger-de/hilfe/softwareingenieure/beobachtbarkeit-logs-debug-und-audit.md
-81211003c0836e9b6b2ec6d8c9abe71e  doc/ger-de/hilfe/softwareingenieure/cache-invalidierung-und-leeren.md
+380d07c225b91ee785902141067af605  doc/ger-de/hilfe/softwareingenieure/cache-invalidierung-und-leeren.md
 7d2e552c32906a631d228928865bfd78  doc/ger-de/hilfe/softwareingenieure/caching-ebenen-fuer-ingenieure.md
 40198f9ba7b229f55f32710c55b43ba3  doc/ger-de/hilfe/softwareingenieure/changelogs-und-bc-hinweise.md
 5ca3c2ba287c0ce793a51096cd4f0379  doc/ger-de/hilfe/softwareingenieure/checkliste-fuer-code-reviews.md
@@ -25062,7 +25062,7 @@ cd5d8de9fbc655c5cc3c4953c9bd8ec8  kernel/classes/datatypes/ezurl/ezurltype.php
 d9ab87d474ed1fe5af5f03fc772fd772  kernel/classes/datatypes/ezuser/ezforgotpassword.php
 f1c694a4ad6f5a8bf44df845b34f00d0  kernel/classes/datatypes/ezuser/ezldapuser.php
 91ba17e440f5f30ce8504c17c0f8e019  kernel/classes/datatypes/ezuser/eztextfileuser.php
-ed3b6e94d2bc86bb34c68abdcb948b6b  kernel/classes/datatypes/ezuser/ezuser.php
+516c45c4787bce2d53437c2e38a148ba  kernel/classes/datatypes/ezuser/ezuser.php
 35b90470a8d399197997c67a80804e93  kernel/classes/datatypes/ezuser/ezuseraccountkey.php
 7c3ef82fa174c9d8dc331efd95bbce96  kernel/classes/datatypes/ezuser/ezuserloginhandler.php
 2d6209a1e6e18e25ba12c90f82cb1fbd  kernel/classes/datatypes/ezuser/ezusersetting.php
@@ -25197,7 +25197,7 @@ c24e7dcf70f056f427e453824859635e  kernel/classes/expwebsitesidebarmigration.php
 fabe7a6c384dfcfd7bc59e51dc61f884  kernel/classes/ezaudit.php
 cdf6dd20d2a9d623e0db83520c8ee6e2  kernel/classes/ezbasket.php
 218b81340734aebd0f08013c977c1940  kernel/classes/ezbinaryfilehandler.php
-4437cae16d811b09ea6653307abc5a36  kernel/classes/ezcache.php
+ee76c7dd646bb12eafae579733c79c58  kernel/classes/ezcache.php
 8c86ab23422c2f303ea626277b024c8b  kernel/classes/ezcachetrash.php
 79f6e353d34b110616b3a968898237a7  kernel/classes/ezclusterfilefailure.php
 017145b77971e34e223ade72656eb6c5  kernel/classes/ezclusterfilehandler.php
@@ -25217,7 +25217,7 @@ b22e1e9f1ac79c653fdfcf5addde6d46  kernel/classes/ezconfirmorderhandler.php
 1f7285e82a351f0707f1b9670c9575d6  kernel/classes/ezcontentbrowsebookmark.php
 c3ff052eca276df0e552ecf9a302e364  kernel/classes/ezcontentbrowsebookmarkfolder.php
 7bd50a3be9cbaecc62a22505ce119232  kernel/classes/ezcontentbrowserecent.php
-238c19452fe20158acf28056749739d7  kernel/classes/ezcontentcache.php
+072f124cc4dc728959f2aba52d2a4e6c  kernel/classes/ezcontentcache.php
 8ec5b943fa1502da6fbc72d1878c77ed  kernel/classes/ezcontentcachemanager.php
 01e91226a0fa8a0ab1c9d89a9a34a3a7  kernel/classes/ezcontentclass.php
 fb7d7c877d815cb6f5fd7f9c47dd71bd  kernel/classes/ezcontentclassattribute.php
@@ -25229,7 +25229,7 @@ b65694da3655c15b9163466f8d814452  kernel/classes/ezcontentclassname.php
 adacab9eca6b955ca416983e4fa5b026  kernel/classes/ezcontentclassoperations.php
 c363421d42930e0f43208d87f8de7c3a  kernel/classes/ezcontentfunctions.php
 aa1e71691fee63cecbcf9a7a7e583698  kernel/classes/ezcontentlanguage.php
-2b6c23b0a331488ecedf4afead5fa529  kernel/classes/ezcontentobject.php
+2dcf216e0722ae0daa40e5f8e22a90ed  kernel/classes/ezcontentobject.php
 8d0b64560b90445ae64fdeda995fece9  kernel/classes/ezcontentobjectassignmenthandler.php
 87eb6cd5ef0739b8d4c9a572ad89e078  kernel/classes/ezcontentobjectattribute.php
 5952412606856c73114b64187e87c938  kernel/classes/ezcontentobjectedithandler.php
@@ -25254,7 +25254,7 @@ c177b1187c67f562007719743cafbb27  kernel/classes/ezdiscountsubrulevalue.php
 e30a7ef167021bdff442cf3638f53a0a  kernel/classes/eznamepatternresolver.php
 38d4654a32facadae6e482e52f67f9d3  kernel/classes/eznavigationpart.php
 0456af9cb3776943727e133078d57a57  kernel/classes/eznodeassignment.php
-c6cc386e9cc536617b4b1f43b591fc62  kernel/classes/eznodeviewfunctions.php
+529a2d56ad37bbcd315df8789eac7af7  kernel/classes/eznodeviewfunctions.php
 e1d1026af196a7d2f39251eeb8c5c175  kernel/classes/ezorder.php
 003c52d73b1fe83286b216ff1931cb81  kernel/classes/ezorderitem.php
 2f83f9c2e4865f0edd8161a17aed4a61  kernel/classes/ezorderstatus.php
@@ -25288,7 +25288,7 @@ cb7821687ee30005e7f68b07c7162a48  kernel/classes/ezproductcollection.php
 b6fe84dd4da9c5307bec78f47844b484  kernel/classes/ezproductcollectionitem.php
 377137623c81c7c63a5adc6dfcfd3dd2  kernel/classes/ezproductcollectionitemoption.php
 feed9e17f0e8655d9fa1ae9ad54e4037  kernel/classes/ezredirectmanager.php
-0574fcdd5996f689362408b026c95f77  kernel/classes/ezrole.php
+1a702cd2b7865def3d0adfc5eb9fa638  kernel/classes/ezrole.php
 26ee7b3fa2cf9be3b55135e34a036730  kernel/classes/ezrssexport.php
 df8b1ada63fc852bcf49696f23e5b56a  kernel/classes/ezrssexportitem.php
 b21d239c308cd93aee8de3c1e45a6f1d  kernel/classes/ezrssexportopmlitem.php
@@ -27576,7 +27576,7 @@ f727ca7f8d318b57106c1fa87cac3278  lib/ezutils/classes/ezcachehelper.php
 97f01fe121718fcaf60932f0acf79952  lib/ezutils/classes/ezdebug.php
 9326ff338b6cfd728e4b1e6f501262d9  lib/ezutils/classes/ezdebugsetting.php
 8b3d54bbea525f83c432661bf20a60fd  lib/ezutils/classes/ezexecution.php
-cd758121d26c14027b4ea34188ad8c1b  lib/ezutils/classes/ezexpiryhandler.php
+39369590f18df16a077e375c55ecfdf6  lib/ezutils/classes/ezexpiryhandler.php
 09db8a739ed02dbbd51ea9c92e4c7156  lib/ezutils/classes/ezextension.php
 994ea09e5b2505282e50158645ac4fc5  lib/ezutils/classes/ezfatalusererror.php
 2f85d68eab91bb3d76957f07fd3b4dc2  lib/ezutils/classes/ezfileextensionblacklistvalidator.php
@@ -27805,7 +27805,7 @@ d41d8cd98f00b204e9800998ecf8427e  openspec/specs/.gitkeep
 cff22610bddd02e8cf7795f65a6e682f  openspec/specs/admin/search-suggestions/spec.md
 60bff9563e6bbb8301cdeb0ba64d8e99  openspec/specs/graphql/package-event-kinds/spec.md
 b30a45607707aac28b209398030287b4  phpcs.xml.dist
-04af26d8a899b700abfee0cce555b5f1  phpstan-baseline.neon
+69d4313a94863ce06aee357bfd0ebed4  phpstan-baseline.neon
 76e999f56db020c395b560bbca127e8f  phpstan.neon.dist
 ec951670011dd0ee05425eecc59c989c  phpunit.xml
 c981f3e6ff32017cd87f4b02adc3dfa9  robots.txt
@@ -29690,6 +29690,7 @@ eb135ac1e358e50726559833fdbabc0d  tests/tests/kernel/classes/contentmodel/eZCont
 2baae9bf33c2529c66fe5fc50a9b35be  tests/tests/kernel/classes/contentmodel/eZContentObjectTreeNodeFetchTest.php
 b02b6a88b80363c78c759f6f7803c0e9  tests/tests/kernel/classes/contentmodel/eZContentOperationsLiveTest.php
 577dccb1fd1205e9df41f146cdac2c53  tests/tests/kernel/classes/contentmodel/eZInformationCollectionLiveTest.php
+27e9af232dc41c0cfc2be21f86875461  tests/tests/kernel/classes/contentmodel/eZNodeviewfunctionsClearDuringRenderTest.php
 e3157730c12d4d6412ebd2e6ce121381  tests/tests/kernel/classes/contentmodel/eZRSSExportHeadsTest.php
 52b49006c15b2f56c4e6c0a50b52ae43  tests/tests/kernel/classes/contentmodel/eZRSSExportLiveTest.php
 9072b91be56a755f59e762bbbc000b2f  tests/tests/kernel/classes/contentmodel/eZSearchEngineLiveTest.php
@@ -29840,6 +29841,7 @@ f7f737175be3fed24a98d9ee43b0fcc9  tests/tests/kernel/classes/eZURLTest.php
 f02aa436f2f5221484cacb5dbd40821d  tests/tests/kernel/classes/eZURLWildcardTest.php
 d6d32ab7c5deb4b07a8ab2447412dea3  tests/tests/kernel/classes/eZUpdateScriptCleanupFieldValueRelationsTest.php
 b077ead883a813e3fffba971f691c930  tests/tests/kernel/classes/eZUserAuthenticationTest.php
+76166c48b010badc9e9321acc64899eb  tests/tests/kernel/classes/eZUserCacheRoleChangeTest.php
 b2634f946ffd3255da4ea9c64cd1542e  tests/tests/kernel/classes/eZUserDiscountRuleTest.php
 95bdd39574ba9f4500948630a8fd082d  tests/tests/kernel/classes/eZUserEditCancelTest.php
 e3656f8c2c2f6b679b5caef1d957de6c  tests/tests/kernel/classes/eZUserLogoutTest.php
@@ -31222,6 +31224,8 @@ a372f6e5de1712c3fada5181614e3ddf  tests/tests/lib/ezutils/eZExecutionDatabaseUna
 9c724385cea52f5b979e9efbdd7e1dbf  tests/tests/lib/ezutils/eZExecutionExceptionHandlerTest.php
 64d9a92e2dbfc619fb59da22f6a75f36  tests/tests/lib/ezutils/eZExecutionPerRequestRegistrationTest.php
 cbcb2c8f605ba590f0be7688d378548f  tests/tests/lib/ezutils/eZExpiryHandlerCacheDirectoryTest.php
+c22f19740730a1447ef71ebe4fd2e02d  tests/tests/lib/ezutils/eZExpiryHandlerFreshReadTest.php
+cd0db0db70720c7f458e1053b5bfc122  tests/tests/lib/ezutils/eZExpiryHandlerLockTest.php
 8f91fc248bab73e6c8781d9c616cea9b  tests/tests/lib/ezutils/eZExtensionCountsTest.php
 417ffc9e1eca0a60e45f8a0e603c53f6  tests/tests/lib/ezutils/eZExtensionNewestFileTimeTest.php
 27cb687a8e1c708e0bbce77a07cf6644  tests/tests/lib/ezutils/eZExtensionRequiredExtensionsTest.php
