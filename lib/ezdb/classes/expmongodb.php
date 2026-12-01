@@ -443,14 +443,20 @@ class expMongoDB extends eZDBInterface
      * engine decides the default it holds there (declaredDefault(),
      * withDeclaredDefault()).
      *
+     * A column qualified by the table itself or by its alias ("cjwnl_subscription.newsletter_user_id",
+     * "s.newsletter_user_id") is the table's own field, as on the SQL engines; any other qualifier is kept.
+     *
      * @param string $whereSql
      * @param string|null $table the collection the clause is applied to
+     * @param string|null $alias the name the statement gives the table ("FROM cjwnl_subscription s")
      */
-    private function parseWhereClause( $whereSql, $table = null )
+    private function parseWhereClause( $whereSql, $table = null, $alias = null )
     {
         // a subquery run while the clause is read sets its own table
         $previousTable = $this->WhereTable;
+        $previousAlias = $this->WhereAlias;
         $this->WhereTable = $table;
+        $this->WhereAlias = $alias;
         try
         {
             $filter = $this->parseWhereClauseOfTable( $whereSql );
@@ -459,11 +465,58 @@ class expMongoDB extends eZDBInterface
         finally
         {
             $this->WhereTable = $previousTable;
+            $this->WhereAlias = $previousAlias;
         }
     }
 
+    /**
+     * The words that follow a table name in FROM without being its alias (a regular expression, for a negative
+     * lookahead): "FROM ezcontentobject WHERE" names no alias, "FROM ezcontentobject o WHERE" does.
+     */
+    const NOT_AN_ALIAS = '(?:WHERE|ORDER|GROUP|LIMIT|HAVING|UNION|INNER|LEFT|RIGHT|FULL|CROSS|NATURAL|OUTER|JOIN|STRAIGHT_JOIN|ON|USING|FOR|LOCK|USE|FORCE|IGNORE)\b';
+
     /** @var string|null the table of the clause parseWhereClause() is reading */
     protected $WhereTable = null;
+
+    /** @var string|null the alias of that table in its statement, if it has one */
+    protected $WhereAlias = null;
+
+    /**
+     * Whether a qualifier names the table of the clause being read (its name or its alias), compared as the SQL
+     * engines compare names, without case.
+     *
+     * @param string $qualifier
+     * @return bool
+     */
+    protected function namesWhereTable( $qualifier )
+    {
+        if ( $this->WhereTable === null || (string)$qualifier === '' )
+            return false;
+        return strcasecmp( $qualifier, $this->WhereTable ) === 0
+            || ( $this->WhereAlias !== null && strcasecmp( $qualifier, $this->WhereAlias ) === 0 );
+    }
+
+    /**
+     * The tokens of a clause with the qualifier taken off every column of the table being read.
+     *
+     * A document has no field "cjwnl_subscription.newsletter_user_id": MongoDB reads the dot as a path into a
+     * sub-document, so "cjwnl_subscription.newsletter_user_id = 5" matched no document at all, and the newsletter
+     * listed no subscriber of a list. A qualifier of any other table (a joined one) is left as it is.
+     *
+     * @param array $tokens from tokeniseSql()
+     * @return array
+     */
+    protected function unqualifyTokens( array $tokens )
+    {
+        foreach ( $tokens as $index => $token )
+        {
+            if ( $token['type'] !== 'ident' || ( $dot = strrpos( $token['value'], '.' ) ) === false )
+                continue;
+            if ( $this->namesWhereTable( substr( $token['value'], 0, $dot ) ) )
+                $tokens[$index]['value'] = substr( $token['value'], $dot + 1 );
+        }
+        return $tokens;
+    }
 
     private function parseWhereClauseOfTable( $whereSql )
     {
@@ -487,6 +540,7 @@ class expMongoDB extends eZDBInterface
         }
         if ( !$tokens )
             return array();
+        $tokens = $this->unqualifyTokens( $tokens );
 
         $position = 0;
         $filter = $this->parseWhereOr( $tokens, $position );
@@ -502,60 +556,564 @@ class expMongoDB extends eZDBInterface
 
     /**
      * Replace "col IN ( SELECT x FROM t WHERE ... )" with the literal list the
-     * subquery returns.
+     * subquery returns, and a correlated "[NOT] EXISTS ( SELECT ... )" with the
+     * IN list it amounts to.
      *
      * MongoDB has no correlated subqueries and the grammar below has no way to
      * express one, so the inner statement is run first and its column folded
      * into an IN list - which is what the SQL engines do for an uncorrelated
-     * subquery anyway. Returns false when the inner statement cannot be run,
-     * so the outer one is refused rather than applied to every document.
+     * subquery anyway. Returns false when the inner statement of an IN cannot
+     * be run, so the outer one is refused rather than applied to every
+     * document. An EXISTS this cannot read is left in place: the clause is then
+     * refused and the statement goes to the SQL fallback as before.
+     *
+     * The subquery ends at its own closing bracket, so brackets inside it -
+     * "( c.status = 1 OR c.status = 2 )", a function call - belong to it. The
+     * newsletter's edition filter has such a group, and the old pattern, which
+     * stopped at the first bracket, left the whole subquery unread.
      */
     protected function expandInSubqueries( $whereSql )
     {
         if ( stripos( $whereSql, 'SELECT' ) === false )
             return $whereSql;
 
-        $pattern = '/\b(NOT\s+IN|IN)\s*\(\s*(SELECT\s+[^()]+?)\s*\)/is';
+        $pattern = '/\b(NOT\s+IN|IN|NOT\s+EXISTS|EXISTS)\s*\(\s*SELECT\b/is';
+        $offset = 0;
 
-        // Bounded: each pass consumes one subquery, and there are never many.
-        for ( $pass = 0; $pass < 8; $pass++ )
+        // Bounded: each pass consumes or skips one subquery, and there are never many.
+        for ( $pass = 0; $pass < 16; $pass++ )
         {
-            if ( !preg_match( $pattern, $whereSql, $m, PREG_OFFSET_CAPTURE ) )
+            if ( !preg_match( $pattern, $whereSql, $m, PREG_OFFSET_CAPTURE, $offset ) )
                 return $whereSql;
 
-            $keyword = $m[1][0];
-            $inner = $m[2][0];
-
-            $rows = $this->arrayQuery( $inner );
-            if ( $rows === false || !is_array( $rows ) )
+            $start = $m[0][1];
+            $open = strpos( $whereSql, '(', $m[1][1] + strlen( $m[1][0] ) );
+            // the words inside a quoted value are not a subquery
+            if ( self::insideQuotes( $whereSql, $start ) )
             {
-                $this->logError( 'expMongoDB::parseWhereClause could not run the subquery '
-                    . substr( $inner, 0, 200 ) );
+                $offset = $open + 1;
+                continue;
+            }
+            $close = self::closingBracket( $whereSql, $open );
+            if ( $close === false )
+            {
+                $this->logError( 'expMongoDB::parseWhereClause found no end to the subquery in '
+                    . substr( $whereSql, 0, 200 ) );
                 return false;
             }
+            $inner = trim( substr( $whereSql, $open + 1, $close - $open - 1 ) );
+            $keyword = strtoupper( preg_replace( '/\s+/', ' ', $m[1][0] ) );
 
-            $values = array();
-            foreach ( $rows as $row )
+            if ( substr( $keyword, -6 ) === 'EXISTS' )
             {
-                $row = (array)$row;
-                $value = reset( $row );
-                if ( $value === false && !$row )
+                $replacement = $this->existsAsInList( $inner, $keyword === 'NOT EXISTS' );
+                if ( $replacement === false )
+                {
+                    $offset = $close + 1;
                     continue;
-                $values[] = is_string( $value ) ? "'" . str_replace( "'", "''", $value ) . "'" : (int)$value;
+                }
             }
-            $values = array_values( array_unique( $values, SORT_REGULAR ) );
+            else
+            {
+                $values = $this->subqueryValues( $inner );
+                if ( $values === false )
+                {
+                    $this->logError( 'expMongoDB::parseWhereClause could not run the subquery '
+                        . substr( $inner, 0, 200 ) );
+                    return false;
+                }
 
-            // An empty list matches nothing, which is what SQL does too, and
-            // "IN ()" is not something the tokeniser accepts.
-            $replacement = $values
-                ? $keyword . ' ( ' . implode( ', ', $values ) . ' )'
-                : ( stripos( $keyword, 'NOT' ) === 0 ? 'IS NOT NULL' : 'IS NULL AND 1 = 0' );
+                // An empty list matches nothing, which is what SQL does too, and
+                // "IN ()" is not something the tokeniser accepts.
+                $replacement = $values
+                    ? $keyword . ' ( ' . implode( ', ', $values ) . ' )'
+                    : ( stripos( $keyword, 'NOT' ) === 0 ? 'IS NOT NULL' : 'IS NULL AND 1 = 0' );
+            }
 
-            $whereSql = substr( $whereSql, 0, $m[0][1] ) . $replacement
-                . substr( $whereSql, $m[0][1] + strlen( $m[0][0] ) );
+            $whereSql = substr( $whereSql, 0, $start ) . $replacement . substr( $whereSql, $close + 1 );
+            $offset = $start + strlen( $replacement );
         }
 
         return $whereSql;
+    }
+
+    /**
+     * The values of the first column of a subquery, as SQL literals for an IN list (NULL left out: it is never
+     * IN anything). A subquery that joins two tables is read by subqueryJoinRows(); anything else by arrayQuery().
+     *
+     * @param string $sql
+     * @return string[]|false
+     */
+    protected function subqueryValues( $sql )
+    {
+        $rows = $this->subqueryJoinRows( $sql );
+        if ( $rows === false )
+            $rows = $this->arrayQuery( $sql );
+        if ( $rows === false || !is_array( $rows ) )
+            return false;
+
+        $values = array();
+        foreach ( $rows as $row )
+        {
+            $row = (array)$row;
+            if ( !$row )
+                continue;
+            $literal = self::subqueryLiteral( reset( $row ) );
+            if ( $literal !== null )
+                $values[$literal] = $literal;
+        }
+        return array_values( $values );
+    }
+
+    /**
+     * A value as a SQL literal the tokeniser reads back unchanged: a number as it is, anything else quoted. Null for
+     * NULL.
+     *
+     * @param mixed $value
+     * @return string|null
+     */
+    static function subqueryLiteral( $value )
+    {
+        if ( $value === null )
+            return null;
+        if ( is_bool( $value ) )
+            return $value ? '1' : '0';
+        if ( is_int( $value ) || is_float( $value ) )
+            return (string)$value;
+        if ( is_object( $value ) && !method_exists( $value, '__toString' ) )
+            return null;
+        return "'" . str_replace( array( '\\', "'" ), array( '\\\\', "''" ), (string)$value ) . "'";
+    }
+
+    /**
+     * Whether a position of a statement lies inside a quoted value.
+     *
+     * @param string $sql
+     * @param int $position
+     * @return bool
+     */
+    static function insideQuotes( $sql, $position )
+    {
+        $inside = false;
+        for ( $i = 0; $i < $position; $i++ )
+        {
+            if ( $inside && $sql[$i] === '\\' )
+                $i++;
+            elseif ( $sql[$i] === "'" )
+                $inside = !$inside;
+        }
+        return $inside;
+    }
+
+    /**
+     * The position of the bracket that closes the one at $open, outside quoted values; false when there is none.
+     *
+     * @param string $sql
+     * @param int $open
+     * @return int|false
+     */
+    static function closingBracket( $sql, $open )
+    {
+        $depth = 0;
+        $inside = false;
+        $length = strlen( $sql );
+        for ( $i = $open; $i < $length; $i++ )
+        {
+            $char = $sql[$i];
+            if ( $inside )
+            {
+                if ( $char === '\\' )
+                    $i++;
+                elseif ( $char === "'" )
+                    $inside = false;
+                continue;
+            }
+            if ( $char === "'" )
+                $inside = true;
+            elseif ( $char === '(' )
+                $depth++;
+            elseif ( $char === ')' && --$depth === 0 )
+                return $i;
+        }
+        return false;
+    }
+
+    /**
+     * The terms of a condition joined by AND at its top level (outside brackets and quotes). False when an OR stands
+     * at the top level too, since splitting on AND alone would then change what the condition means.
+     *
+     * With $flatten, a term that is itself a bracketed group of ANDs ("( a.k = b.k AND a.v = b.v )", as an ON condition
+     * is written) gives its own terms.
+     *
+     * @param string $sql
+     * @param bool $flatten
+     * @return string[]|false
+     */
+    static function topLevelAndTerms( $sql, $flatten = false )
+    {
+        $terms = array();
+        $depth = 0;
+        $inside = false;
+        $current = '';
+        $length = strlen( $sql );
+        for ( $i = 0; $i < $length; $i++ )
+        {
+            $char = $sql[$i];
+            if ( $inside )
+            {
+                $current .= $char;
+                if ( $char === '\\' && $i + 1 < $length )
+                    $current .= $sql[++$i];
+                elseif ( $char === "'" )
+                    $inside = false;
+                continue;
+            }
+            if ( $char === "'" )
+                $inside = true;
+            elseif ( $char === '(' )
+                $depth++;
+            elseif ( $char === ')' )
+                $depth--;
+            elseif ( $depth === 0 && ( $i === 0 || !preg_match( '/\w/', $sql[$i - 1] ) )
+                     && preg_match( '/\G(AND|OR)\b/i', $sql, $word, 0, $i ) )
+            {
+                if ( strtoupper( $word[1] ) === 'OR' )
+                    return false;
+                $terms[] = trim( $current );
+                $current = '';
+                $i += 2;
+                continue;
+            }
+            $current .= $char;
+        }
+        $terms[] = trim( $current );
+        $flat = array();
+        foreach ( $terms as $term )
+        {
+            if ( $term === '' )
+                return false;
+            if ( $flatten && $term[0] === '(' && self::closingBracket( $term, 0 ) === strlen( $term ) - 1 )
+            {
+                $inner = self::topLevelAndTerms( substr( $term, 1, -1 ), true );
+                if ( $inner !== false )
+                {
+                    $flat = array_merge( $flat, $inner );
+                    continue;
+                }
+            }
+            $flat[] = $term;
+        }
+        return $flat;
+    }
+
+    /**
+     * The qualifiers ("a" of "a.col") of the columns a condition names, and whether it names a column without one.
+     *
+     * @param array $tokens from tokeniseSql()
+     * @param bool $unqualified set to true when a column has no qualifier
+     * @return string[] the qualifiers, lower case
+     */
+    static function qualifiersOfTokens( array $tokens, &$unqualified )
+    {
+        $unqualified = false;
+        $qualifiers = array();
+        foreach ( $tokens as $index => $token )
+        {
+            if ( $token['type'] !== 'ident' )
+                continue;
+            // a function name (LOWER( ... )) and ESCAPE '!' are not columns
+            if ( isset( $tokens[$index + 1] ) && $tokens[$index + 1]['type'] === '(' )
+                continue;
+            if ( strtoupper( $token['value'] ) === 'ESCAPE' )
+                continue;
+            $dot = strrpos( $token['value'], '.' );
+            if ( $dot === false )
+                $unqualified = true;
+            else
+                $qualifiers[strtolower( substr( $token['value'], 0, $dot ) )] = true;
+        }
+        return array_keys( $qualifiers );
+    }
+
+    /**
+     * A subquery that joins two tables, "SELECT a.col FROM t1 a, t2 b WHERE a.k = b.k AND <conditions>" or
+     * "... FROM t1 a [INNER] JOIN t2 b ON a.k = b.k WHERE ...", read without the SQL fallback: the table of the
+     * selected column is read with its own conditions, then the other one with its own conditions and the joining
+     * values found, and the rows of the first whose joining values the second has are kept. That is the edition
+     * filter of the newsletter, which joins its sends to the objects' current versions.
+     *
+     * Every condition has to belong to one of the two tables (its columns qualified by that table's name or alias)
+     * or join them with "=" on two columns; at least one has to join them. Anything else - an unqualified column,
+     * an OR between the tables, ORDER BY, GROUP BY, LIMIT, a third table - returns false, and the subquery is run
+     * as before (arrayQuery(), with the SQL fallback).
+     *
+     * @param string $sql
+     * @return array[]|false the rows, each array( column => value )
+     */
+    protected function subqueryJoinRows( $sql )
+    {
+        if ( !preg_match( '/^\s*SELECT\s+(?:DISTINCT\s+)?(\w+)\.(\w+)(?:\s+AS\s+\w+)?\s+FROM\s+(.+?)\s+WHERE\s+(.+?)\s*$/is', $sql, $m )
+             || preg_match( '/\b(?:GROUP\s+BY|ORDER\s+BY|LIMIT|HAVING|UNION|LEFT|RIGHT|OUTER|CROSS|NATURAL)\b/i', $sql ) )
+            return false;
+        $selectQualifier = strtolower( $m[1] );
+        $selectColumn = $m[2];
+        $from = trim( $m[3] );
+        $where = trim( $m[4] );
+
+        $table = '(\w+)(?:\s+(?:AS\s+)?(?!' . self::NOT_AN_ALIAS . ')(\w+))?';
+        if ( preg_match( '/^' . $table . '\s*,\s*' . $table . '$/is', $from, $f ) )
+            $on = '';
+        elseif ( preg_match( '/^' . $table . '\s+(?:INNER\s+)?JOIN\s+' . $table . '\s+ON\s+(.+)$/is', $from, $f ) )
+            $on = trim( $f[5] );
+        else
+            return false;
+
+        $sides = array();
+        foreach ( array( array( $f[1], isset( $f[2] ) ? $f[2] : '' ), array( $f[3], isset( $f[4] ) ? $f[4] : '' ) ) as $side )
+            $sides[] = array( 'table' => $side[0], 'alias' => $side[1] !== '' ? $side[1] : $side[0], 'terms' => array(), 'keys' => array() );
+        if ( strcasecmp( $sides[0]['alias'], $sides[1]['alias'] ) === 0 )
+            return false;
+        $sideOf = array( strtolower( $sides[0]['alias'] ) => 0, strtolower( $sides[1]['alias'] ) => 1 );
+        if ( !isset( $sideOf[$selectQualifier] ) )
+            return false;
+        $result = $sideOf[$selectQualifier];
+        $other = 1 - $result;
+
+        $expanded = self::topLevelAndTerms( $on !== '' ? '( ' . $on . ' ) AND ' . $where : $where, true );
+        if ( $expanded === false )
+            return false;
+
+        foreach ( $expanded as $term )
+        {
+            $tokens = self::tokeniseSql( $term );
+            if ( $tokens === false )
+                return false;
+            $qualifiers = self::qualifiersOfTokens( $tokens, $unqualified );
+            if ( $unqualified )
+                return false;
+            $named = array();
+            foreach ( $qualifiers as $qualifier )
+            {
+                if ( !isset( $sideOf[$qualifier] ) )
+                    return false;
+                $named[$sideOf[$qualifier]] = true;
+            }
+            if ( count( $named ) === 2 )
+            {
+                // a.k = b.k
+                if ( count( $tokens ) !== 3 || $tokens[0]['type'] !== 'ident' || $tokens[1]['type'] !== 'op'
+                     || $tokens[1]['value'] !== '=' || $tokens[2]['type'] !== 'ident' )
+                    return false;
+                $left = explode( '.', $tokens[0]['value'] );
+                $right = explode( '.', $tokens[2]['value'] );
+                $leftSide = $sideOf[strtolower( $left[0] )];
+                $sides[$leftSide]['keys'][] = end( $left );
+                $sides[1 - $leftSide]['keys'][] = end( $right );
+            }
+            else
+                // a condition on one table, or on none ("1 = 1"), which goes with the selected one
+                $sides[$named ? key( $named ) : $result]['terms'][] = $term;
+        }
+        if ( !$sides[$result]['keys'] )
+            return false;
+
+        // the selected table, with its own conditions
+        $columns = array_values( array_unique( array_merge( array( $selectColumn ), $sides[$result]['keys'] ) ) );
+        $rows = $this->arrayQuery( self::sideSelect( $sides[$result], $columns, $sides[$result]['terms'] ) );
+        if ( !is_array( $rows ) )
+            return false;
+        $wanted = array();
+        foreach ( $rows as $row )
+        {
+            $key = self::joinKey( $row, $sides[$result]['keys'] );
+            if ( $key !== null )
+                $wanted[$row[$sides[$result]['keys'][0]] === null ? '' : self::joinKeyPart( $row[$sides[$result]['keys'][0]] )] = $row[$sides[$result]['keys'][0]];
+        }
+        if ( !$wanted )
+            return array();
+
+        // the other table: its own conditions and the joining values of the first, a bounded list at a time
+        $found = array();
+        $firstKey = $sides[$other]['alias'] . '.' . $sides[$other]['keys'][0];
+        foreach ( array_chunk( array_values( $wanted ), 1000 ) as $chunk )
+        {
+            $literals = array();
+            foreach ( $chunk as $value )
+            {
+                foreach ( self::joinValueVariants( $value ) as $variant )
+                {
+                    $literal = self::subqueryLiteral( $variant );
+                    if ( $literal !== null )
+                        $literals[$literal] = $literal;
+                }
+            }
+            $terms = $sides[$other]['terms'];
+            $terms[] = $firstKey . ' IN ( ' . implode( ', ', $literals ) . ' )';
+            $otherRows = $this->arrayQuery( self::sideSelect( $sides[$other], array_values( array_unique( $sides[$other]['keys'] ) ), $terms ) );
+            if ( !is_array( $otherRows ) )
+                return false;
+            foreach ( $otherRows as $row )
+            {
+                $key = self::joinKey( $row, $sides[$other]['keys'] );
+                if ( $key !== null )
+                    $found[$key] = true;
+            }
+        }
+
+        $joined = array();
+        foreach ( $rows as $row )
+        {
+            $key = self::joinKey( $row, $sides[$result]['keys'] );
+            if ( $key !== null && isset( $found[$key] ) )
+                $joined[] = array( $selectColumn => array_key_exists( $selectColumn, $row ) ? $row[$selectColumn] : null );
+        }
+        return $joined;
+    }
+
+    /**
+     * The single-table SELECT of one side of a join, for subqueryJoinRows().
+     *
+     * @param array $side table, alias
+     * @param string[] $columns
+     * @param string[] $terms
+     * @return string
+     */
+    protected static function sideSelect( array $side, array $columns, array $terms )
+    {
+        $select = array();
+        foreach ( $columns as $column )
+            $select[] = $side['alias'] . '.' . $column;
+        return 'SELECT ' . implode( ', ', $select ) . ' FROM ' . $side['table'] . ' ' . $side['alias']
+            . ( $terms ? ' WHERE ' . implode( ' AND ', $terms ) : '' );
+    }
+
+    /**
+     * A joining value as SQL compares it: a number as its numeric value (10, 10.0 and '10' are one value), anything
+     * else as text.
+     *
+     * @param mixed $value
+     * @return string
+     */
+    static function joinKeyPart( $value )
+    {
+        if ( is_bool( $value ) )
+            $value = (int)$value;
+        if ( is_int( $value ) || is_float( $value ) || ( is_string( $value ) && is_numeric( $value ) ) )
+            return 'n' . ( 0 + $value );
+        return 's' . (string)$value;
+    }
+
+    /**
+     * The joining values of a row as one key, or null when one of them is NULL (NULL never equals anything).
+     *
+     * @param array $row
+     * @param string[] $columns
+     * @return string|null
+     */
+    static function joinKey( array $row, array $columns )
+    {
+        $parts = array();
+        foreach ( $columns as $column )
+        {
+            if ( !isset( $row[$column] ) || is_array( $row[$column] ) || ( is_object( $row[$column] ) && !method_exists( $row[$column], '__toString' ) ) )
+                return null;
+            $parts[] = self::joinKeyPart( $row[$column] );
+        }
+        return implode( "\0", $parts );
+    }
+
+    /**
+     * A joining value in the forms a document may hold it: a whole number as a number and as text.
+     *
+     * @param mixed $value
+     * @return array
+     */
+    static function joinValueVariants( $value )
+    {
+        if ( is_int( $value ) )
+            return array( $value, (string)$value );
+        if ( is_string( $value ) && preg_match( '/^-?\d+$/', $value ) )
+            return array( (int)$value, $value );
+        return array( $value );
+    }
+
+    /**
+     * A correlated "[NOT] EXISTS ( SELECT ... FROM t [alias] WHERE t.k = outer.col AND <conditions of t> )" as the
+     * IN list it amounts to: "col IN ( <the values of t.k> )", or NOT IN for NOT EXISTS. The subquery has to read one
+     * table, be tied to the outer table (its name or alias) by exactly one "=" between a column of each, and have no
+     * other mention of the outer table. Without a match: "1 = 0" for EXISTS, "1 = 1" for NOT EXISTS.
+     *
+     * @param string $sql the subquery
+     * @param bool $negated NOT EXISTS
+     * @return string|false the replacement, or false when the subquery is not of that form
+     */
+    protected function existsAsInList( $sql, $negated )
+    {
+        if ( $this->WhereTable === null
+             || !preg_match( '/^\s*SELECT\s+.+?\s+FROM\s+(\w+)(?:\s+(?:AS\s+)?(?!' . self::NOT_AN_ALIAS . ')(\w+))?\s+WHERE\s+(.+?)\s*$/is', $sql, $m )
+             || preg_match( '/\b(?:GROUP\s+BY|ORDER\s+BY|LIMIT|HAVING|UNION|JOIN)\b/i', $sql ) )
+            return false;
+        $innerTable = $m[1];
+        $innerAlias = isset( $m[2] ) && $m[2] !== '' ? $m[2] : $innerTable;
+        // the same name inside and out: which table a column means is not for this to guess
+        if ( $this->namesWhereTable( $innerAlias ) )
+            return false;
+        $terms = self::topLevelAndTerms( $m[3] );
+        if ( $terms === false )
+            return false;
+
+        $outerColumn = null;
+        $innerColumn = null;
+        $rest = array();
+        foreach ( $terms as $term )
+        {
+            $tokens = self::tokeniseSql( $term );
+            if ( $tokens === false )
+                return false;
+            $outerNamed = false;
+            foreach ( self::qualifiersOfTokens( $tokens, $unqualified ) as $qualifier )
+            {
+                if ( $this->namesWhereTable( $qualifier ) )
+                    $outerNamed = true;
+                elseif ( strcasecmp( $qualifier, $innerAlias ) !== 0 )
+                    return false;
+            }
+            if ( !$outerNamed )
+            {
+                $rest[] = $term;
+                continue;
+            }
+            // the correlation: inner.k = outer.col, either way round, once
+            if ( $outerColumn !== null || count( $tokens ) !== 3 || $tokens[0]['type'] !== 'ident' || $tokens[2]['type'] !== 'ident'
+                 || $tokens[1]['type'] !== 'op' || $tokens[1]['value'] !== '=' )
+                return false;
+            foreach ( array( array( 0, 2 ), array( 2, 0 ) ) as $pair )
+            {
+                $outer = $tokens[$pair[0]]['value'];
+                $inner = $tokens[$pair[1]]['value'];
+                $outerDot = strrpos( $outer, '.' );
+                $innerDot = strrpos( $inner, '.' );
+                if ( $outerDot !== false && $this->namesWhereTable( substr( $outer, 0, $outerDot ) )
+                     && ( $innerDot === false || strcasecmp( substr( $inner, 0, $innerDot ), $innerAlias ) === 0 ) )
+                {
+                    $outerColumn = substr( $outer, $outerDot + 1 );
+                    $innerColumn = $innerDot === false ? $inner : substr( $inner, $innerDot + 1 );
+                    break;
+                }
+            }
+            if ( $outerColumn === null )
+                return false;
+        }
+        if ( $outerColumn === null )
+            return false;
+
+        $values = $this->subqueryValues( 'SELECT ' . $innerAlias . '.' . $innerColumn . ' FROM ' . $innerTable . ' ' . $innerAlias
+            . ( $rest ? ' WHERE ' . implode( ' AND ', $rest ) : '' ) );
+        if ( $values === false )
+            return false;
+        if ( !$values )
+            return $negated ? '1 = 1' : '1 = 0';
+        return $outerColumn . ( $negated ? ' NOT IN ( ' : ' IN ( ' ) . implode( ', ', $values ) . ' )';
     }
 
     /**
@@ -1755,9 +2313,10 @@ class expMongoDB extends eZDBInterface
         $sql = trim( $sql );
         $this->traceStatement( 'arrayQuery: ' . $sql );
 
-        // --- SELECT col[, col...] FROM single_table WHERE conditions [ORDER BY ...] [LIMIT n] ---
+        // --- SELECT col[, col...] FROM single_table [[AS] alias] WHERE conditions [ORDER BY ...] [LIMIT n] ---
         // Only handle single-table, no JOINs, no sub-queries
-        if ( preg_match( '/^\s*SELECT\s+(?:DISTINCT\s+)?(.+?)\s+FROM\s+([\w]+)\s*'
+        if ( preg_match( '/^\s*SELECT\s+(?:DISTINCT\s+)?(.+?)\s+FROM\s+([\w]+)'
+                . '(?:\s+(?:AS\s+)?(?!' . self::NOT_AN_ALIAS . ')(\w+))?\s*'
                 . '(?:WHERE\s+(.+?))?(?:\s+ORDER\s+BY\s+(.+?))?'
                 . '(?:\s+LIMIT\s+(\d+)(?:\s*,\s*(\d+))?)?\s*$/is', $sql, $m )
              && strpos( $m[2], ',' ) === false     // single table only
@@ -1765,10 +2324,11 @@ class expMongoDB extends eZDBInterface
         {
             $selectClause = trim( $m[1] );
             $table        = trim( $m[2] );
-            $whereSql     = isset( $m[3] ) ? trim( $m[3] ) : '';
-            $orderBySql   = isset( $m[4] ) ? trim( $m[4] ) : '';
-            $limitSql     = isset( $m[5] ) && $m[5] !== '' ? (int)$m[5] : 0;
-            $limitOffset  = isset( $m[6] ) && $m[6] !== '' ? (int)$m[6] : 0;
+            $tableAlias   = isset( $m[3] ) && $m[3] !== '' ? trim( $m[3] ) : null;
+            $whereSql     = isset( $m[4] ) ? trim( $m[4] ) : '';
+            $orderBySql   = isset( $m[5] ) ? trim( $m[5] ) : '';
+            $limitSql     = isset( $m[6] ) && $m[6] !== '' ? (int)$m[6] : 0;
+            $limitOffset  = isset( $m[7] ) && $m[7] !== '' ? (int)$m[7] : 0;
 
             // "LIMIT offset, count" puts the offset first.
             if ( $limitOffset > 0 )
@@ -1787,7 +2347,7 @@ class expMongoDB extends eZDBInterface
             $aggregates = self::parseSelectAggregates( $selectClause );
             if ( $aggregates !== false )
             {
-                $filter = $whereSql !== '' ? $this->parseWhereClause( $whereSql, $table ) : array();
+                $filter = $whereSql !== '' ? $this->parseWhereClause( $whereSql, $table, $tableAlias ) : array();
                 if ( $filter === false )
                 {
                     $rows = $this->sqlFallback( $sql, $params, $handled );
@@ -1833,7 +2393,7 @@ class expMongoDB extends eZDBInterface
                 $projection = []; // no projection = all fields
             }
 
-            $filter = $whereSql !== '' ? $this->parseWhereClause( $whereSql, $table ) : array();
+            $filter = $whereSql !== '' ? $this->parseWhereClause( $whereSql, $table, $tableAlias ) : array();
             if ( $filter === false )
             {
                 $rows = $this->sqlFallback( $sql, $params, $handled );
@@ -2981,6 +3541,28 @@ class expMongoDB extends eZDBInterface
     }
 
     /**
+     * Whether a table exists here (eZDBInterface::tableExistsInSchema()): a collection of the database, or a table the
+     * .dba schema of the installation declares (declaredColumns()).
+     *
+     * MongoDB makes a collection the first time something is written to it, and reads an absent one as empty, so a
+     * declared table is ready to use before its collection is there. Asked only for the collections, the kernel's
+     * e-mail preferences (expmail_preference, expmail_consent_log ...) counted as not installed on a site that had not
+     * stored a preference yet, and every feature built on them (the newsletter's among them) switched itself off.
+     *
+     * @param string $table
+     * @return bool
+     */
+    public function tableExistsInSchema( $table )
+    {
+        $table = (string)$table;
+        if ( !preg_match( '/^[A-Za-z_][A-Za-z0-9_]{0,127}$/', $table ) )
+            return false;
+        if ( self::declaredColumns( $table ) )
+            return true;
+        return in_array( $table, $this->listCollectionNames(), true );
+    }
+
+    /**
      * The column MySQL would fill in for this collection: the single field of
      * its PRIMARY index.
      *
@@ -4112,7 +4694,10 @@ class expMongoDB extends eZDBInterface
             }
         }
 
-        $integerTypes = array( 'int', 'integer', 'bigint', 'smallint', 'tinyint', 'mediumint' );
+        // auto_increment is the .dba's type of the generated primary key, an integer on every engine: read as text, the
+        // id of every kernel table was a TEXT column in the SQL fallback's copy, where 10 = '10' is false, so a join on
+        // it ("e.id = c.edition_contentobject_id") found nothing; and a quoted id in an IN list stayed text
+        $integerTypes = array( 'int', 'integer', 'bigint', 'smallint', 'tinyint', 'mediumint', 'auto_increment' );
         $floatTypes   = array( 'float', 'double', 'decimal', 'numeric' );
 
         foreach ( $files as $file )
