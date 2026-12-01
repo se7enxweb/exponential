@@ -46,6 +46,8 @@ class cjwNewsletterPersistentClassesTest extends TestCase
         'CjwNewsletterImportMapping' => 'importexport', 'CjwNewsletterMigrationLog' => 'importexport',
         'CjwNewsletterSegment' => 'segments',
         'CjwNewsletterSeries' => 'series', 'CjwNewsletterSeriesStep' => 'series', 'CjwNewsletterSeriesMember' => 'series',
+        // classes of later releases of the package: checked once the installed package has them
+        'CjwNewsletterEditionLayout' => 'layout',
     );
 
     private static $dba;
@@ -84,11 +86,26 @@ class cjwNewsletterPersistentClassesTest extends TestCase
         $this->stored = array();
     }
 
+    /**
+     * The classes of $folders that the installed package has: a class of a later release (and the table of its .dba)
+     * is checked only once the installed package carries it.
+     *
+     * @return array class => folder
+     */
+    private static function folders()
+    {
+        $folders = array();
+        foreach ( self::$folders as $class => $folder )
+            if ( class_exists( $class ) )
+                $folders[$class] = $folder;
+        return $folders;
+    }
+
     /** @return array table => class of every table of the .dba */
     private static function classOfTable()
     {
         $map = self::$classes41;
-        foreach ( array_keys( self::$folders ) as $class )
+        foreach ( array_keys( self::folders() ) as $class )
         {
             $definition = call_user_func( array( $class, 'definition' ) );
             $map[$definition['name']] = $class;
@@ -111,7 +128,7 @@ class cjwNewsletterPersistentClassesTest extends TestCase
 
     public function testTheNewClassesLiveInTheFolderOfTheirArea()
     {
-        foreach ( self::$folders as $class => $folder )
+        foreach ( self::folders() as $class => $folder )
         {
             $file = ( new ReflectionClass( $class ) )->getFileName();
             $this->assertStringContainsString( "/extension/cjw_newsletter/classes/$folder/" . strtolower( $class ) . '.php', $file );
@@ -131,7 +148,7 @@ class cjwNewsletterPersistentClassesTest extends TestCase
     public function testEachNewClassStoresFetchesListsCountsAndRemovesARow()
     {
         $seed = getmypid() * 100;
-        foreach ( self::$folders as $class => $folder )
+        foreach ( self::folders() as $class => $folder )
         {
             $definition = call_user_func( array( $class, 'definition' ) );
             $table = $definition['name'];
