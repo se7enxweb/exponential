@@ -26,12 +26,11 @@ permissions:
 env:
   COMPOSER_ROOT_VERSION: dev-main
 
-# One group per pull request: a new push to the branch cancels the run it supersedes. A push to
-# main gets a group of its own commit, so a later push never cancels it halfway and every commit
-# on main keeps a complete result.
+# One group per branch, pull request or tag: a newer push cancels the run it supersedes, so only the newest commit
+# is tested instead of every commit waiting its turn. A release tag and a scheduled run are never cancelled.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.sha }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/') }}
 
 jobs:
   checks:

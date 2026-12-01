@@ -14,19 +14,28 @@ name: Windows
 #             folders of extensions on Windows too).
 #
 # The Linux jobs are in phpunit.yml and quality.yml.
+#
+# Two sizes of run, as in phpunit.yml: a push to main or master (core) runs one windows job, Windows Server 2025
+# on PHP 8.5; the nightly schedule, a pull request, a manual dispatch and a release tag (full) run every job and
+# every leg. The rule is  github.event_name != 'push' || startsWith(github.ref, 'refs/tags/').
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main, master ]
+  schedule:
+    - cron: '11 3 * * *'   # nightly full run, 03:11 UTC
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# One group per branch, pull request or tag: a newer push cancels the run it supersedes. A release tag and the
+# nightly schedule are never cancelled.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.sha }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/') }}
 
 # See phpunit.yml: the root package resolves as main, and the overlay keeps composer.json untouched.
 env:
@@ -43,8 +52,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ windows-2022, windows-2025 ]
-        php: [ '8.1', '8.5' ]
+        # Full run: Windows Server 2022 and 2025, PHP 8.1 and 8.5. Core run (a push to main): 2025 on PHP 8.5.
+        include: '${{ fromJSON((github.event_name != ''push'' || startsWith(github.ref, ''refs/tags/'')) && ''[{"os": "windows-2022", "php": "8.1"}, {"os": "windows-2022", "php": "8.5"}, {"os": "windows-2025", "php": "8.1"}, {"os": "windows-2025", "php": "8.5"}]'' || ''[{"os": "windows-2025", "php": "8.5"}]'') }}'
     steps:
       # The tree as it is in the repository: no CRLF conversion (the tests read templates, settings and scripts
       # byte for byte), and paths longer than 260 characters for the vendor tree.
@@ -204,6 +213,8 @@ jobs:
 
   odbc:
     name: ODBC on Windows (${{ matrix.layer }}, SQL Server LocalDB, PHP ${{ matrix.php }})
+    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
+    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
     runs-on: windows-2022
     timeout-minutes: 40
     strategy:
@@ -289,6 +300,8 @@ jobs:
 
   upgrade:
     name: Upgrade 6.0.14 -> main on Windows (${{ matrix.os }}, PHP 8.5, xne)
+    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
+    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     strategy:

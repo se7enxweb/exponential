@@ -4,22 +4,37 @@ name: PHPUnit
 # documentation too (the design rules, the translation quality, the documented cronjobs). With the
 # old filter (only *.php and composer files) a change to those ran no test at all, and the failure
 # it caused appeared on the next unrelated push.
+#
+# Two sizes of run, so a push to main does not queue some 70 jobs behind the free plan's ~20 concurrent ones:
+# - core (a push to main or master): PHPUnit on PHP 8.1 and 8.5 without a database, the database suites on MySQL
+#   and PostgreSQL 18, the DFS cluster backends on PHP 8.5 (PostgreSQL 18, MySQL, SQLite, MongoDB). Every other
+#   job stops at its "if:" and the matrices below shrink to these legs.
+# - full (the nightly schedule, a pull request, a manual dispatch, a release tag): every job, every leg.
+# Nothing loses coverage: each leg that a push skips runs every night and on every pull request and tag.
+# The rule is the expression  github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')  ("full" below).
+#
+# Where the jobs run: the DB-less and database PHPUnit jobs of a push, schedule or dispatch in se7enxweb/exponential
+# itself run on our own runner (labels self-hosted, 7x-db), an Ubuntu image like GitHub's runner with its own
+# Docker. A pull request, and so every fork's code, always runs on GitHub-hosted runners only.
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main, master ]
+  schedule:
+    - cron: '41 2 * * *'   # nightly full matrix, 02:41 UTC
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# One group per pull request: a new push to the branch cancels the run it supersedes. A push to
-# main gets a group of its own commit, so a later push never cancels it halfway and every commit
-# on main keeps a complete result.
+# One group per branch, pull request or tag: a newer push cancels the run it supersedes, so only the newest commit
+# of main is tested instead of every commit waiting its turn. A release tag and the nightly schedule are never
+# cancelled.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.sha }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/') }}
 
 # The version Composer gives the root package. On a push to main it reads "dev-main" from the
 # checked-out branch, and the branch alias "dev-main": "6.0.x-dev" in composer.json lets packages
@@ -34,14 +49,17 @@ env:
 jobs:
   phpunit:
     name: PHPUnit (PHP ${{ matrix.php }})
-    runs-on: ubuntu-latest
+    # Our runner on db (an Ubuntu image like GitHub's own runner) for a push, schedule or dispatch of
+    # se7enxweb/exponential itself; a pull request, and so any fork's code, runs on GitHub-hosted runners only
+    runs-on: ${{ (github.repository == 'se7enxweb/exponential' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')) && fromJSON('["self-hosted", "7x-db"]') || 'ubuntu-latest' }}
     # A green run takes about 6 minutes; a hung test or install stops here, not at the 6 hour default
     timeout-minutes: 30
 
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.1', '8.2', '8.3', '8.4', '8.5']   # PHPUnit 10+ needs 8.1; PHP 8.0 is checked by quality.yml (php80)
+        # PHPUnit 10+ needs 8.1; PHP 8.0 is checked by quality.yml (php80). Core run: the oldest and the newest only.
+        php: ${{ fromJSON((github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) && '["8.1", "8.2", "8.3", "8.4", "8.5"]' || '["8.1", "8.5"]') }}
 
     steps:
       - name: Checkout code
@@ -165,7 +183,8 @@ jobs:
 
   phpunit-db:
     name: Database tests (${{ matrix.db }}${{ matrix.db == 'postgresql' && format(' {0}', matrix.pg) || '' }}, PHP ${{ matrix.php }})
-    runs-on: ubuntu-latest
+    # Our runner on db as in the phpunit job above; pull requests stay on GitHub-hosted runners
+    runs-on: ${{ (github.repository == 'se7enxweb/exponential' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')) && fromJSON('["self-hosted", "7x-db"]') || 'ubuntu-latest' }}
     # A green run takes about 6 minutes; a hung test or install stops here, not at the 6 hour default
     timeout-minutes: 30
 
@@ -174,33 +193,9 @@ jobs:
       matrix:
         # pg: the PostgreSQL server of the leg (the service below; the MySQL and MongoDB legs do not use it). The
         # kernel supports 13 to 19: the oldest, the one the suites ran on alone before, and the two newest.
-        include:
-          - php: '8.3'
-            db: mysql
-            pg: '18'
-            dsn: 'mysql://root@127.0.0.1/testdb'
-          - php: '8.3'
-            db: postgresql
-            pg: '13'
-            dsn: 'postgresql://postgres@127.0.0.1/testdb'
-          - php: '8.3'
-            db: postgresql
-            pg: '15'
-            dsn: 'postgresql://postgres@127.0.0.1/testdb'
-          - php: '8.3'
-            db: postgresql
-            pg: '18'
-            dsn: 'postgresql://postgres@127.0.0.1/testdb'
-          - php: '8.3'
-            db: postgresql
-            pg: '19'
-            dsn: 'postgresql://postgres@127.0.0.1/testdb'
-          # The migration engine's checks of every step family on MongoDB (the expMigration* classes of the
-          # testsuite mongodb-live)
-          - php: '8.3'
-            db: mongodb
-            pg: '18'
-            dsn: 'mongodb://127.0.0.1:27017'
+        # Full run: MySQL, PostgreSQL 13, 15, 18 and 19, and MongoDB (the migration engine's checks of every step
+        # family, the expMigration* classes of the testsuite mongodb-live). Core run: MySQL and PostgreSQL 18.
+        include: '${{ fromJSON((github.event_name != ''push'' || startsWith(github.ref, ''refs/tags/'')) && ''[{"php": "8.3", "db": "mysql", "pg": "18", "dsn": "mysql://root@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "13", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "15", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "18", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "19", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "mongodb", "pg": "18", "dsn": "mongodb://127.0.0.1:27017"}]'' || ''[{"php": "8.3", "db": "mysql", "pg": "18", "dsn": "mysql://root@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "18", "dsn": "postgresql://postgres@127.0.0.1/testdb"}]'') }}'
 
     services:
       mysql:
@@ -267,6 +262,9 @@ jobs:
         run: |
           sudo apt-get -o Acquire::Retries=3 update
           sudo apt-get -o Acquire::Retries=3 install -y imagemagick libbson-dev libmongoc-dev
+          # The database clients (preinstalled on GitHub's runner, not in the image of our own runner)
+          command -v mysql >/dev/null || sudo apt-get -o Acquire::Retries=3 install -y mysql-client
+          command -v psql >/dev/null || sudo apt-get -o Acquire::Retries=3 install -y postgresql-client
 
       # The PostgreSQL client of the leg's server (PGDG): pg_dump refuses a server newer than itself, and the caption
       # and backup checks dump the test database (the image's own client is older than 18 and 19)
@@ -363,11 +361,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: [ '8.3' ]
-        postgres: [ '13', '14', '15', '16', '17', '18', '19' ]
-        include:
-          - php: '8.5'
-            postgres: '18'
+        # Full run: PHP 8.3 on PostgreSQL 13 to 19, and PHP 8.5 on 18. Core run (a push to main): PHP 8.5 on 18.
+        include: '${{ fromJSON((github.event_name != ''push'' || startsWith(github.ref, ''refs/tags/'')) && ''[{"php": "8.3", "postgres": "13"}, {"php": "8.3", "postgres": "14"}, {"php": "8.3", "postgres": "15"}, {"php": "8.3", "postgres": "16"}, {"php": "8.3", "postgres": "17"}, {"php": "8.3", "postgres": "18"}, {"php": "8.3", "postgres": "19"}, {"php": "8.5", "postgres": "18"}]'' || ''[{"php": "8.5", "postgres": "18"}]'') }}'
 
     services:
       postgresql:
@@ -468,6 +463,8 @@ jobs:
   # in the schema of an account of its own, and the DB-less unit test.
   cluster-oracle:
     name: DFS cluster backend (Oracle Free 23, PHP 8.3)
+    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
+    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
 
@@ -535,6 +532,8 @@ jobs:
   # needs a newer server skips on 2017).
   sqlserver:
     name: SQL Server ${{ matrix.server }} (${{ matrix.layer }}, PHP ${{ matrix.php }})
+    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
+    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
     # Microsoft's apt repository serves Ubuntu 24.04; ubuntu-latest moved to 26.04 before it did
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -658,6 +657,8 @@ jobs:
   # AWS: their live tests skip.
   mysqlwire:
     name: ${{ matrix.label }} (PHP ${{ matrix.php }})
+    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
+    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -746,6 +747,8 @@ jobs:
   # has LocalDB (it is not a promise of the image, so the job may not fail the run).
   sqlserver-windows-localdb:
     name: SQL Server LocalDB smoke (Windows, sqlsrv, PHP 8.4)
+    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
+    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
     runs-on: windows-latest
     timeout-minutes: 30
     continue-on-error: true
@@ -801,6 +804,8 @@ jobs:
   # image (FIREBIRD_DATABASE) with pages of 16 KB and UTF8, as the driver's documentation asks.
   firebird:
     name: Firebird ${{ matrix.server }} (PHP ${{ matrix.php }})
+    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
+    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -879,6 +884,8 @@ jobs:
   # The first row also installs a whole site on Db2 and renders its front page and admin login.
   db2:
     name: Db2 ${{ matrix.db2 }} and Informix ${{ matrix.informix }} (PHP ${{ matrix.php }})
+    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
+    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
@@ -1070,6 +1077,8 @@ jobs:
   # tests fail here instead of skipping: every target is configured.
   odbc:
     name: ODBC (${{ matrix.layer }}, PHP ${{ matrix.php }})
+    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
+    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -1238,6 +1247,8 @@ jobs:
   # ones (testsuite pgwire-live). Neon, Supabase and Aurora are services without a container: they have no live job.
   pgwire:
     name: PostgreSQL wire protocol (CockroachDB, YugabyteDB, Spanner emulator; PHP ${{ matrix.php }})
+    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
+    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -1312,6 +1323,8 @@ jobs:
   # embedded: the library is downloaded from DuckDB's releases, no service runs.
   duckdb:
     name: DuckDB ${{ matrix.duckdb }} (PHP ${{ matrix.php }})
+    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
+    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -1403,6 +1416,8 @@ jobs:
   # instead of skipping: both servers are configured.
   cassandra:
     name: Cassandra and ScyllaDB (PHP ${{ matrix.php }})
+    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
+    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
@@ -1482,6 +1497,8 @@ jobs:
   # no SAP ASE image to test against: the ASE driver has DB-less tests only.
   hana:
     name: SAP HANA express and SAP ASE (PHP 8.5)
+    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
+    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
 
@@ -1572,6 +1589,8 @@ jobs:
   # installed on the server over its HTTP API, its front page and the admin login. sqld 0.24.33, pinned by digest.
   libsql:
     name: libSQL sqld 0.24 (PHP ${{ matrix.php }})
+    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
+    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
@@ -1657,6 +1676,8 @@ jobs:
   # Neither is a site database (see their driver pages), so no site is installed here.
   couch:
     name: Couchbase ${{ matrix.couchbase }} and CouchDB ${{ matrix.couchdb }} (PHP ${{ matrix.php }})
+    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
+    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
@@ -1745,6 +1766,8 @@ jobs:
   # None is a site database or a data table database: they are import sources (exp:<store>:import).
   keyvalue:
     name: Key-value imports (Redis ${{ matrix.redis }}, Valkey ${{ matrix.valkey }}; PHP ${{ matrix.php }})
+    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
+    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -1830,6 +1853,8 @@ jobs:
   # extension: MonetDB is reached over its protocol MAPI in plain PHP, ClickHouse over HTTP.
   columnar:
     name: Columnar (MonetDB ${{ matrix.monetdb }}, ClickHouse ${{ matrix.clickhouse }}; PHP ${{ matrix.php }})
+    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
+    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
@@ -1929,6 +1954,8 @@ jobs:
   # artifact). The engine is a download from Microsoft, not part of the runner image, so the job may not fail the run.
   msaccess-windows:
     name: MS Access (ACE x64, ${{ matrix.os }}, PHP 8.4)
+    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
+    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     continue-on-error: true
