@@ -25527,7 +25527,7 @@ e45645ab94549855a7a1948b73284e11  kernel/classes/mailpreferences/expmailcategory
 f64f675bef68262b4e9808a91210e430  kernel/classes/mailpreferences/expmailpendingrow.php
 f28c9c40ad591643de17c76bfeb11904  kernel/classes/mailpreferences/expmailpreferencerow.php
 80bbc553ff0faf6f429173bc0ccec8e4  kernel/classes/mailpreferences/expmailpreferences.php
-e4f73ed30441a2d629e9a03af598050c  kernel/classes/mailpreferences/expmailpreferencesservice.php
+d84c285aa26a7f2b92781f450aabe991  kernel/classes/mailpreferences/expmailpreferencesservice.php
 352aaea4a2cf4f1113355da8a48514c3  kernel/classes/mailpreferences/expmailrecipient.php
 5b22c027a9f562b208b981c8b7060c55  kernel/classes/mailpreferences/expmailsecret.php
 81df4317cd9a271bd0bb76d79792a519  kernel/classes/mailpreferences/expmailsenderdetails.php
@@ -31826,3 +31826,4 @@ a7596c624e4e8865798c921b8318fd31  doc/eng-us/help/businesses/newsletters/queue-d
 6b8837d0ee8ffe676509b5919a1d05e4  doc/ger-de/hilfe/unternehmen/newsletters/versand-ueber-die-job-warteschlange.md
 ad4436f437758276c5274c2bc55c3e41  doc/eng-us/help/businesses/newsletters/layout-editions.md
 22c2a9ee888f0983f24be4ac910a4fed  doc/ger-de/hilfe/unternehmen/newsletters/ausgaben-aus-bloecken.md
+3786a344ebdec0d14d401aa07e1b1df0  tests/tests/kernel/classes/mailpreferences/MailPreferencesTableExistsTest.php
