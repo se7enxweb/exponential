@@ -50,7 +50,7 @@ its `--iteration-sleep`, `--iteration-max` and `--expiry` options (`kernel/priva
 
 | You changed | Clear |
 |---|---|
-| an `.ini` setting | `--clear-tag=ini` (not `--clear-id=ini`, which misses the global INI cache) |
+| an `.ini` setting | `--clear-tag=ini` (the tag also clears the active extensions list, the query cache and the SSL zones, which `--clear-id=ini` does not touch) |
 | a `.tpl` file | `--clear-tag=template` |
 | a new template, override rule, extension or design | `--clear-id=template-override,design_base` |
 | a stylesheet or script | `--clear-id=ezjscore-packer,template-block`, then the Velocity cache |

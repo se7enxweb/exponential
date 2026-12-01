@@ -493,9 +493,8 @@ class expVelocity
      * older than any file it was built from.
      *
      * config.php sets EZP_INI_FILEMTIME_CHECK to false, so eZINI never looks
-     * at the files again once var/cache/ini/ holds a copy -- and
-     * `ezcache --clear-id=ini` does not clear that directory (it is the
-     * global_ini entry; --clear-tag=ini or --clear-all reach both). A change to
+     * at the files again once a cached copy exists, and a cache clear does not
+     * restart a running worker, whose instance keeps what it loaded. A change to
      * velocity.ini or its override, or one written by `exp:velocity config`,
      * could therefore go unapplied through any number of restarts while every
      * start reported success: StatTtl was added, the server restarted, and the

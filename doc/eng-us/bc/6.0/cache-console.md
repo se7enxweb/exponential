@@ -57,7 +57,7 @@ Every group has its own help:
 | `--allow-root-user` | required when run as root, as for every Exponential script |
 
 The last line is `PASS <message>` or `FAIL <message>` (`DRY RUN PASS ...` for a
-dry run). Exit codes: **0** done, **1** failed, **2** usage error.
+dry run). Exit codes: **0** done, **1** failed, **2** usage error. A clear that could not remove a cache directory names the failed path in an error line, still clears the other caches of the run, and ends with status **1** (for `exp:cache clear` and for `bin/php/ezcache.php` alike).
 
 Permissions: like every Exponential script it needs shell access to the
 installation and refuses to run as root without `--allow-root-user`. Run it as
@@ -85,10 +85,10 @@ server.
 **INI caches: use the tag.** `--tag=ini` clears every configuration cache: the
 global INI cache in `var/cache/ini`, the per-site INI cache, the active
 extensions list, the query cache and the SSL zones. That is what the INI button
-does. `--id=ini` clears only the per-site INI cache and leaves `var/cache/ini`,
-where the merged settings are read from, in place: after a settings change the
-old values can still be served. `ezcache.php` behaves the same way
-(`--clear-tag=ini` versus `--clear-id=ini`).
+does. `--id=ini` clears the INI cache this site reads (`var/cache/ini`, or the
+site's own with `INICacheDir=site`) but not the active extensions list, the
+query cache or the SSL zones: after a settings change use the tag.
+`ezcache.php` behaves the same way (`--clear-tag=ini` versus `--clear-id=ini`).
 
 ```bash
 ./console exp:cache clear --tag=ini --dry-run
@@ -102,8 +102,8 @@ old values can still be served. `ezcache.php` behaves the same way
 DRY RUN PASS  would clear tag ini: 5 caches
 ```
 
-On that installation every merged setting was in `var/cache/ini`, and
-`--id=ini` would have cleared an empty directory.
+On that installation every merged setting was in `var/cache/ini`, the global
+INI cache; with `INICacheDir=site` it would be in the site's own directory.
 
 ### Static cache
 

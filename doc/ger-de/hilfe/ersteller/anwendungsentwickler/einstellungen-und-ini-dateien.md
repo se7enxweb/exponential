@@ -109,8 +109,7 @@ brechen Sie mit einer klaren Meldung ab, wenn er leer ist. Umgebungsspezifische 
 
 ## Caches
 
-Einstellungen werden gecacht. Nach einer Änderung: `php bin/php/ezcache.php --clear-tag=ini --allow-root-user` (nicht
-`--clear-id=ini`, das den globalen INI-Cache verfehlt), und starten Sie die Worker von Velocity neu
+Einstellungen werden gecacht. Nach einer Änderung: `php bin/php/ezcache.php --clear-tag=ini --allow-root-user` (das Tag leert zusätzlich die Liste der aktiven Erweiterungen, den Query-Cache und die SSL-Zonen, die `--clear-id=ini` nicht berührt), und starten Sie die Worker von Velocity neu
 (`exp:velocity deploy`).
 
 ## Verwandte Seiten

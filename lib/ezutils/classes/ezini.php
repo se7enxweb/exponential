@@ -792,6 +792,19 @@ class eZINI
     }
 
     /**
+     * The directory the compiled settings are read from and written to, with a trailing slash. Normally the shared
+     * var/cache/ini/ of the installation; an installation or a site can set it in $GLOBALS['eZINI_CONFIG_CACHE_DIR'].
+     *
+     * @return string
+     */
+    public static function configCacheDirectory()
+    {
+        if ( !isset( $GLOBALS['eZINI_CONFIG_CACHE_DIR'] ) )
+            $GLOBALS['eZINI_CONFIG_CACHE_DIR'] = self::installationRoot() . self::CONFIG_CACHE_DIR;
+        return $GLOBALS['eZINI_CONFIG_CACHE_DIR'];
+    }
+
+    /**
      * Will load a cached version of the ini file if it exists,
      * if not it will parse the original file and create the cache file.
      *
@@ -807,9 +820,7 @@ class eZINI
             $this->reset();
         // ### EXP-MULTI-SITE-OVERRIDE-SETTINGS ###
         // $cachedDir = __DIR__ . "/../../../" . self::CONFIG_CACHE_DIR;
-        if ( !isset( $GLOBALS['eZINI_CONFIG_CACHE_DIR'] ) )
-            $GLOBALS['eZINI_CONFIG_CACHE_DIR'] = self::installationRoot() . self::CONFIG_CACHE_DIR;
-        $cachedDir = $GLOBALS['eZINI_CONFIG_CACHE_DIR'];
+        $cachedDir = self::configCacheDirectory();
 
         $fileName = $this->cacheFileName( $placement );
         $cachedFile = $cachedDir . $fileName;

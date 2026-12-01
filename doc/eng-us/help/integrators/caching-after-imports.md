@@ -90,8 +90,7 @@ Static cache is off in the shipped settings; if a site switched it on, its files
 Deploying a new version of your integration extension is not an import, and needs more:
 
 1. `php bin/php/ezpgenerateautoloads.php -e` when classes were added or renamed.
-2. `php bin/php/ezcache.php --clear-tag=ini --allow-root-user` after settings changes (not `--clear-id=ini`, which
-   leaves the global INI cache).
+2. `php bin/php/ezcache.php --clear-tag=ini --allow-root-user` after settings changes (the tag also clears the active extensions list, the query cache and the SSL zones, which `--clear-id=ini` does not touch).
 3. Reload PHP-FPM, and restart Velocity: Velocity's workers keep the classes they loaded at start.
 4. Then clear the content view cache and Velocity's response cache, **after** the reload, so no page rendered by the
    old code is cached again.

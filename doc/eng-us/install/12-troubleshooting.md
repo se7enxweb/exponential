@@ -283,7 +283,7 @@ Clear the smallest cache that covers the change (`php bin/php/ezcache.php --list
 
 | You changed | Command |
 |---|---|
-| a setting (`.ini`) | `php bin/php/ezcache.php --clear-tag=ini` (not `--clear-id=ini`, which leaves the global INI cache) |
+| a setting (`.ini`) | `php bin/php/ezcache.php --clear-tag=ini` (the tag also clears the active extensions list, the query cache and the SSL zones, which `--clear-id=ini` does not touch) |
 | a template (`.tpl`) | `php bin/php/ezcache.php --clear-tag=template` |
 | added a template file, an override or an extension | `php bin/php/ezcache.php --clear-id=template-override` |
 | a stylesheet or script packed by `ezjscore` | `php bin/php/ezcache.php --clear-id=ezjscore-packer` and `--clear-id=template-block` |

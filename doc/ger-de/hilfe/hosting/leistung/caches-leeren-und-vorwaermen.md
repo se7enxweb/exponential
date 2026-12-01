@@ -34,7 +34,7 @@ Aus [Kapitel 10, Was zu leeren ist](../../../installation/10-nach-der-installati
 
 | Sie haben geändert | Leeren |
 |---|---|
-| eine `.ini`-Einstellung | `--clear-tag=ini` (nicht `--clear-id=ini`, das den globalen INI-Cache verfehlt) |
+| eine `.ini`-Einstellung | `--clear-tag=ini` (das Tag leert zusätzlich die Liste der aktiven Erweiterungen, den Query-Cache und die SSL-Zonen, die `--clear-id=ini` nicht berührt) |
 | eine `.tpl`-Datei | `--clear-tag=template` |
 | eine neue `.tpl`-Datei, eine Override-Regel, eine Erweiterung oder ein Design | `--clear-id=template-override,design_base` |
 | ein Stylesheet oder Skript | `--clear-id=ezjscore-packer,template-block`, dann den Cache von Velocity |

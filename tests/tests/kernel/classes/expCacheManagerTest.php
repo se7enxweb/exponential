@@ -68,7 +68,7 @@ class expCacheManagerTest extends ezpTestCase
         $this->assertSame( 1, $r['data']['n'] );
     }
 
-    /** --tag=ini reaches the global INI cache; --id=ini does not (why the help says: use the tag). */
+    /** --tag=ini and --id=ini both reach the INI cache the site reads; the tag also clears the derived caches. */
     public function testIniTagAndIniIdDiffer()
     {
         $m = new expCacheManager();
@@ -80,6 +80,8 @@ class expCacheManagerTest extends ezpTestCase
 
         list( $byID, ) = $m->selectItems( 'id', array( 'ini' ) );
         $this->assertSame( array( 'ini' ), array_map( function ( $i ) { return $i['id']; }, $byID ) );
+        $described = $m->describeItem( $byID[0] );
+        $this->assertSame( rtrim( eZINI::configCacheDirectory(), '/' ), rtrim( $described['path'], '/' ) );
     }
 
     public function testUnknownSelectionsAreRefusedAndNothingIsCleared()
@@ -260,5 +262,59 @@ class expCacheManagerTest extends ezpTestCase
         $this->assertSame( '512 B', expCacheManager::bytes( 512 ) );
         $this->assertSame( '1.5 KB', expCacheManager::bytes( 1536 ) );
         $this->assertSame( '2 MB', expCacheManager::bytes( 2097152 ) );
+    }
+
+    public function testFailedClearIsNotOk()
+    {
+        $refused = sys_get_temp_dir() . '/clear-reporting-' . getmypid() . '-' . mt_rand();
+        $removable = eZSys::rootDir() . '/var/tmp/clear-reporting-' . getmypid() . '-' . mt_rand();
+        mkdir( $refused, 0777, true );
+        mkdir( $removable, 0777, true );
+        file_put_contents( $refused . '/file.txt', 'x' );
+        ezpINIHelper::setINISetting( 'site.ini', 'FileSettings', 'RenameBeforeDelete', 'disabled' );
+        ezpINIHelper::setINISetting( 'site.ini', 'FileSettings', 'AllowedDeletionDirs', array() );
+        try
+        {
+            $m = new expCacheManagerFixedListForTest( array(
+                array( 'name' => 'Refused', 'id' => 'test-refused', 'tag' => array( 'test' ), 'enabled' => true, 'path' => 'test-refused',
+                       'function' => array( 'expCacheManagerFixedListForTest', 'remove' ), 'test-dir' => $refused ),
+                array( 'name' => 'Removable', 'id' => 'test-removable', 'tag' => array( 'test' ), 'enabled' => true, 'path' => 'test-removable',
+                       'function' => array( 'expCacheManagerFixedListForTest', 'remove' ), 'test-dir' => $removable ),
+            ) );
+            $r = $m->clear( 'id', array( 'test-refused', 'test-removable' ) );
+            $this->assertFalse( $r['ok'] );
+            $this->assertStringContainsString( $refused, $r['message'] );
+            $this->assertDirectoryDoesNotExist( $removable );
+        }
+        finally
+        {
+            ezpINIHelper::restoreINISettings();
+            @unlink( $refused . '/file.txt' );
+            @rmdir( $refused );
+            @rmdir( $removable );
+        }
+    }
+}
+
+/**
+ * An expCacheManager whose cache list is fixed, for tests of failing clears.
+ */
+class expCacheManagerFixedListForTest extends expCacheManager
+{
+    private $fixedList;
+
+    public function __construct( array $list )
+    {
+        $this->fixedList = $list;
+    }
+
+    public function cacheList()
+    {
+        return $this->fixedList;
+    }
+
+    public static function remove( $item )
+    {
+        eZCache::removeDirectory( $item['test-dir'] );
     }
 }

@@ -292,7 +292,7 @@ listen sie auf):
 
 | Sie haben geändert | Befehl |
 |---|---|
-| eine Einstellung (`.ini`) | `php bin/php/ezcache.php --clear-tag=ini` (nicht `--clear-id=ini`, das den globalen INI-Cache stehen lässt) |
+| eine Einstellung (`.ini`) | `php bin/php/ezcache.php --clear-tag=ini` (das Tag leert zusätzlich die Liste der aktiven Erweiterungen, den Query-Cache und die SSL-Zonen, die `--clear-id=ini` nicht berührt) |
 | ein Template (`.tpl`) | `php bin/php/ezcache.php --clear-tag=template` |
 | eine Template-Datei, einen Override oder eine Extension hinzugefügt | `php bin/php/ezcache.php --clear-id=template-override` |
 | ein Stylesheet oder Skript, das von `ezjscore` gepackt wird | `php bin/php/ezcache.php --clear-id=ezjscore-packer` und `--clear-id=template-block` |

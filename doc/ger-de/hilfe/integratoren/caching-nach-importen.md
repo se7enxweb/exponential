@@ -92,8 +92,7 @@ auch seine Dateien neu erzeugt werden ([Generator für den statischen Cache](../
 Eine neue Version Ihrer Integrationserweiterung zu deployen ist kein Import und braucht mehr:
 
 1. `php bin/php/ezpgenerateautoloads.php -e`, wenn Klassen hinzugefügt oder umbenannt wurden.
-2. `php bin/php/ezcache.php --clear-tag=ini --allow-root-user` nach Änderungen an Einstellungen (nicht
-   `--clear-id=ini`, das den globalen INI-Cache stehen lässt).
+2. `php bin/php/ezcache.php --clear-tag=ini --allow-root-user` nach Änderungen an Einstellungen (das Tag leert zusätzlich die Liste der aktiven Erweiterungen, den Query-Cache und die SSL-Zonen, die `--clear-id=ini` nicht berührt).
 3. PHP-FPM neu laden und Velocity neu starten: Die Worker von Velocity behalten die Klassen, die sie beim Start
    geladen haben.
 4. Dann den Inhalts-View-Cache und den Antwort-Cache von Velocity leeren, **nach** dem Neuladen, damit keine vom alten

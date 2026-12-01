@@ -128,7 +128,7 @@ der Installation.
 ## Caches und persistente Worker
 
 - Einstellungen werden in den INI-Cache kompiliert. Nach einer Änderung: `php bin/php/ezcache.php --clear-tag=ini`.
-  `--clear-id=ini` erfasst den globalen INI-Cache nicht.
+  `--clear-id=ini` leert den INI-Cache ebenfalls, jedoch ohne die Liste der aktiven Erweiterungen, den Query-Cache und die SSL-Zonen.
 - Unter Velocity liest ein Worker die Einstellungen einmal und behält sie; `exp:velocity deploy` leert den INI-Cache und
   startet die Worker in der richtigen Reihenfolge neu ([Persistente Velocity-Worker für PHP-Entwickler](persistente-velocity-worker-fuer-php-entwickler.md)).
 - Halten Sie einen `eZINI`-Wert nicht anfrageübergreifend in einer eigenen statischen Eigenschaft; lesen Sie ihn dort aus

@@ -462,7 +462,7 @@ daher sofort erledigt; der Cron-Teil `cache_cleanup` entfernt, was nie wieder au
 
 | Sie haben geändert | Leeren |
 |---|---|
-| eine `.ini`-Einstellung | `--clear-tag=ini` (nicht `--clear-id=ini`, das den globalen INI-Cache auslässt) |
+| eine `.ini`-Einstellung | `--clear-tag=ini` (das Tag leert zusätzlich die Liste der aktiven Erweiterungen, den Query-Cache und die SSL-Zonen, die `--clear-id=ini` nicht berührt) |
 | eine `.tpl`-Datei | `--clear-tag=template`: Kompilierte Templates werden nicht mit ihrer Quelle verglichen, außer bei `[TemplateSettings] DevelopmentMode=enabled`, das Live-Sites ausgeschaltet lassen sollten |
 | eine neue `.tpl`-Datei, eine Override-Regel, eine Extension oder ein Design | `--clear-id=template-override,design_base` |
 | ein Stylesheet oder Skript | `--clear-id=ezjscore-packer,template-block`, dann den Velocity-Cache |

@@ -123,7 +123,7 @@ Never write secrets into a file your extension ships; read them from `settings/o
 ## Caches and persistent workers
 
 - Settings are compiled into the INI cache. After a change: `php bin/php/ezcache.php --clear-tag=ini`. `--clear-id=ini`
-  misses the global INI cache.
+  clears the INI cache too, but not the active extensions list, the query cache or the SSL zones.
 - Under Velocity, a worker reads settings once and keeps them; `exp:velocity deploy` clears the INI cache and restarts
   the workers in the right order ([Velocity persistent workers for PHP developers](velocity-persistent-workers-for-php-developers.md)).
 - Do not keep an `eZINI` value in a static property of your own across requests; read it from `eZINI::instance()`

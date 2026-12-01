@@ -66,9 +66,10 @@ Quelle: [Logs, INI-Cache und Ablaufzeitstempel pro Website](../../../../funktion
    | `INICacheDir` | `global` | `site` speichert die INI-Dateien der Website in `<cache directory>/ini/`; `global` in `var/cache/ini/` |
 
 2. **Was wo geleert wird** (5 Minuten). Die Cache-Befehle und **Setup** > **Cache-Verwaltung** funktionieren wie
-   bisher; die Einstellungen bestimmen nur, welches Verzeichnis ein Cache-Eintrag nennt. Die ID `ini` leert
-   `<cache directory of the site>/ini/`; `global_ini` leert `var/cache/ini/`, die INI-Dateien, die gelesen werden,
-   bevor ein Siteaccess bekannt ist, und die der Websites mit `INICacheDir=global`. "Clear all" leert das
+   bisher; die Einstellungen bestimmen nur, welches Verzeichnis ein Cache-Eintrag nennt. Die ID `ini` leert den
+   INI-Cache, den die Website liest: `var/cache/ini/` mit `INICacheDir=global`, `<cache directory of the site>/ini/` mit
+   `INICacheDir=site`. `global_ini` leert immer `var/cache/ini/`, worin auch die INI-Dateien liegen, die gelesen werden,
+   bevor ein Siteaccess bekannt ist. "Clear all" leert das
    Cache-Verzeichnis der Website und `var/cache/ini/`; eine `expiry.php` in `ExpiryDir` bleibt und bekommt die neuen
    Zeitstempel.
 3. **Dateisysteme im Arbeitsspeicher** (5 Minuten). `CacheVarDir=var_cache` mit einem dort eingehängten `tmpfs` legt

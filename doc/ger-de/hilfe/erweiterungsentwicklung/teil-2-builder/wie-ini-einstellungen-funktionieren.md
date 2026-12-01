@@ -160,7 +160,7 @@ php bin/php/ezcache.php --clear-tag=ini
 ```
 
 `./console exp:ini` und **Setup > INI-Einstellungen** leeren ihn nach einem Schreibvorgang für Sie. Verwenden Sie
-`--clear-tag=ini`, nicht `--clear-id=ini`: Das Tag leert auch den globalen INI-Cache. Eine Installation, deren
+`--clear-tag=ini`, nicht `--clear-id=ini`: Das Tag leert zusätzlich die Liste der aktiven Erweiterungen, den Query-Cache und die SSL-Zonen. Eine Installation, deren
 `config.php` die Prüfung der Dateizeit für den INI-Cache abschaltet, sieht eine geänderte Datei **erst** nach diesem
 Leeren.
 

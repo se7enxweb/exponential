@@ -439,7 +439,7 @@ siteaccess's var directory.
 
 | You changed | Clear |
 |---|---|
-| an `.ini` setting | `--clear-tag=ini` (not `--clear-id=ini`, which misses the global INI cache) |
+| an `.ini` setting | `--clear-tag=ini` (the tag also clears the active extensions list, the query cache and the SSL zones, which `--clear-id=ini` does not touch) |
 | a `.tpl` file | `--clear-tag=template`: compiled templates are not compared with their source unless `[TemplateSettings] DevelopmentMode=enabled`, which live sites should leave off |
 | a new `.tpl` file, an override rule, an extension or design | `--clear-id=template-override,design_base` |
 | a stylesheet or script | `--clear-id=ezjscore-packer,template-block`, then the Velocity cache |

@@ -106,8 +106,7 @@ Einstellungen im Browser an und bearbeitet sie.
 
 ## Caches
 
-Einstellungen werden gecacht. Nach einer Änderung: `php bin/php/ezcache.php --clear-tag=ini` (nicht `--clear-id=ini`,
-das den globalen INI-Cache verfehlt), und starten Sie die Velocity-Worker mit `./console exp:velocity deploy` neu, denn
+Einstellungen werden gecacht. Nach einer Änderung: `php bin/php/ezcache.php --clear-tag=ini` (das Tag leert zusätzlich die Liste der aktiven Erweiterungen, den Query-Cache und die SSL-Zonen, die `--clear-id=ini` nicht berührt), und starten Sie die Velocity-Worker mit `./console exp:velocity deploy` neu, denn
 die Worker behalten die Einstellungen, die sie geladen haben.
 
 ## Im Vergleich mit anderen Frameworks

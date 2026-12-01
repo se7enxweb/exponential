@@ -111,7 +111,7 @@ The cache commands and Setup > Caches work as before; the settings only decide w
 
 | Cache | What is removed |
 |---|---|
-| INI cache (`ini`) | `<cache directory of the site>/ini/`: with `INICacheDir=site`, the INI cache of this site only |
+| INI cache (`ini`) | The INI cache the site reads: with `INICacheDir=global` (default) `var/cache/ini/`, with `INICacheDir=site` `<cache directory of the site>/ini/`, the INI cache of this site only |
 | Global INI cache (`global_ini`) | `var/cache/ini/`: the INI files read before a siteaccess is known, and those of sites with `INICacheDir=global` |
 | Caches cleared by timestamp (view cache, template blocks, user info, ...) | A timestamp in the `expiry.php` of the site (in `ExpiryDir` when set); purging removes the expired files from the cache directory |
 | Clear all, purge all | Everything in the cache directory of the site and `var/cache/ini/`; `expiry.php` in `ExpiryDir` stays and gets the new timestamps |

@@ -154,7 +154,7 @@ php bin/php/ezcache.php --clear-tag=ini
 ```
 
 `./console exp:ini` and **Setup > Ini settings** clear it for you after a write. Use `--clear-tag=ini`, not
-`--clear-id=ini`: the tag also clears the global INI cache. An installation whose `config.php` turns off the file time
+`--clear-id=ini`: the tag also clears the active extensions list, the query cache and the SSL zones. An installation whose `config.php` turns off the file time
 check of the INI cache sees a changed file **only** after that clear.
 
 > **Note**

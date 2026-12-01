@@ -70,7 +70,7 @@ Pausen: jeden Tag 15 Minuten am Vormittag und am Nachmittag, 45 Minuten Mittagsp
 
 ## Quiz (Ende des Bootcamps)
 
-1. Was leert `--clear-tag=ini`, das `--clear-id=ini` stehen lässt?
+1. Was leert `--clear-tag=ini` zusätzlich zu `--clear-id=ini`?
 2. Wo findet man eine Fehlerreferenz `ERR-...`?
 3. Eine Seite zeigt nach einer fehlgeschlagenen Installation die Wartungsseite. Was führen Sie aus?
 4. Warum gehören die 2FA-Richtlinien in die Rollen, die sich anmelden?

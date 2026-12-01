@@ -119,6 +119,10 @@ class expCacheManager
                 $path = eZTemplateCompiler::compilationDirectory();
                 $how = 'directory removed';
                 break;
+            case 'eZCache::clearSiteINICache':
+                $path = rtrim( eZINI::configCacheDirectory(), '/' );
+                $how = 'directory removed';
+                break;
             case 'eZCache::clearGlobalINICache':
             case 'eZCache::clearTextToImageCache':
                 $path = $item['path'];
@@ -337,12 +341,18 @@ class expCacheManager
             // (purgeImageAlias()), so there always is one.
             $reporter = isset( $purge['reporter'] ) && is_callable( $purge['reporter'] )
                       ? $purge['reporter'] : function ( $file, $count ) {};
+            $failedPaths = array();
+            $success = true;
             eZCacheTrash::begin();
             try
             {
                 foreach ( $items as $item )
-                    eZCache::clearItem( $item, true, $reporter,
-                                        $purge['sleep'] ?? false, $purge['max'] ?? false, $purge['expiry'] ?? time() );
+                {
+                    if ( !eZCache::clearItem( $item, true, $reporter,
+                                              $purge['sleep'] ?? false, $purge['max'] ?? false, $purge['expiry'] ?? time() ) )
+                        $success = false;
+                    $failedPaths = array_merge( $failedPaths, eZCache::lastFailedPaths() );
+                }
             }
             finally
             {
@@ -353,17 +363,30 @@ class expCacheManager
                 eZCache::auditCleared( 'purge', $by === 'all' ? array() : $names, $items, $purgeStart );
         }
         else if ( $by === 'all' )
-            eZCache::clearAll( $this->cacheList() );
+        {
+            $success = eZCache::clearAll( $this->cacheList() );
+            $failedPaths = eZCache::lastRunFailedPaths();
+        }
         else if ( $by === 'tag' )
         {
+            $success = true;
+            $failedPaths = array();
             foreach ( $names as $tag )
-                eZCache::clearByTag( $tag, $this->cacheList() );
+            {
+                if ( !eZCache::clearByTag( $tag, $this->cacheList() ) )
+                    $success = false;
+                $failedPaths = array_merge( $failedPaths, eZCache::lastRunFailedPaths() );
+            }
         }
         else
-            eZCache::clearByID( $names, $this->cacheList() );
+        {
+            $success = eZCache::clearByID( $names, $this->cacheList() );
+            $failedPaths = eZCache::lastRunFailedPaths();
+        }
 
-        return self::result( true, ( $purge !== null ? 'purged ' : 'cleared ' ) . $what . ': '
-                                   . count( $items ) . ' cache' . ( count( $items ) === 1 ? '' : 's' ), $described );
+        $notCleared = $success ? '' : '; not cleared: ' . ( $failedPaths ? implode( ', ', $failedPaths ) : 'see the error log' );
+        return self::result( $success, ( $purge !== null ? 'purged ' : 'cleared ' ) . $what . ': '
+                                   . count( $items ) . ' cache' . ( count( $items ) === 1 ? '' : 's' ) . $notCleared, $described );
     }
 
     // ── PHP caches of the server process ─────────────────────────────────

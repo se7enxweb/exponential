@@ -213,20 +213,98 @@ class eZMutex
         }
         else
         {
-            $stealPid = $stealMutex->meta( 'pid' );
-            if ( is_numeric( $stealPid ) &&
-                 $stealPid != 0 &&
-                 function_exists( 'posix_kill' ) )
-            {
-                eZDebug::writeNotice( 'Killing steal mutex process: ' . $stealPid );
-                posix_kill( $stealPid, 9 );
-            }
+            $stealMutex->killHolder();
 
             // If other steal mutex exists, kill it, and create your own.
             $this->unlock();
             return $this->lock();
         }
         return false;
+    }
+
+    /**
+     * Ends the process recorded as the holder of this mutex with signal 9.
+     *
+     * Signals only while another process holds the lock and the recorded id passes signallablePid(). Stale holder
+     * data next to a free lock, or a lock file that cannot be opened, never leads to a signal: the recorded id may
+     * by then name an unrelated process, even the stealing process or its parent.
+     *
+     * @return bool true if the signal was delivered
+     */
+    public function killHolder()
+    {
+        if ( !function_exists( 'posix_kill' ) || !$this->heldElsewhere() )
+        {
+            return false;
+        }
+        $pid = self::signallablePid( $this->meta( 'pid' ) );
+        if ( $pid === null )
+        {
+            return false;
+        }
+        eZDebug::writeNotice( "Ending lock holder process $pid" );
+        return @posix_kill( $pid, 9 );
+    }
+
+    /**
+     * Whether a lock on the mutex file is held through another open file handle right now.
+     *
+     * Probes on a handle of its own: closing or unlocking the shared handle of fp() would release a lock this
+     * process holds.
+     *
+     * @return bool false as well when the lock file cannot be opened
+     */
+    private function heldElsewhere()
+    {
+        $fp = @fopen( $this->FileName, 'c' );
+        if ( $fp === false )
+        {
+            return false;
+        }
+        $wouldBlock = 0;
+        if ( flock( $fp, LOCK_EX | LOCK_NB, $wouldBlock ) )
+        {
+            flock( $fp, LOCK_UN );
+            fclose( $fp );
+            return false;
+        }
+        fclose( $fp );
+        return $wouldBlock === 1;
+    }
+
+    /**
+     * Returns $value as a process id that may be signalled, or null.
+     *
+     * Accepts an int or a string of 1 to 10 digits. Refuses ids up to 1 (0 and negative ids signal process groups,
+     * 1 is init), ids above 2147483647 (posix_kill() takes a 32 bit id, larger values would wrap), the own process
+     * and its parent.
+     *
+     * @param mixed $value
+     * @return int|null
+     */
+    public static function signallablePid( $value )
+    {
+        if ( is_int( $value ) )
+        {
+            $pid = $value;
+        }
+        else if ( is_string( $value ) && preg_match( '/^[0-9]{1,10}\z/', $value ) )
+        {
+            $pid = (int) $value;
+        }
+        else
+        {
+            return null;
+        }
+        if ( $pid <= 1 || $pid > 2147483647 || $pid === getmypid() )
+        {
+            return null;
+        }
+        if ( function_exists( 'posix_getppid' ) && $pid === posix_getppid() )
+        {
+            return null;
+        }
+        return $pid;
     }
 
     public $Name;

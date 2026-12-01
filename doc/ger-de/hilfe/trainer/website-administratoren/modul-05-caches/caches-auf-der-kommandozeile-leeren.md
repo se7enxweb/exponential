@@ -58,8 +58,7 @@ Quelle: [Eine Website betreiben, Teile 1 und 2](../../../../anleitungen/betrieb-
 **Brauche ich `--allow-root-user`?** Nur wenn Sie den Befehl als root-Benutzer des Betriebssystems ausführen; sonst
 verweigern die Skripte root. Besser: Führen Sie sie als der Benutzer aus, dem die Dateien gehören.
 
-**`--clear-id=ini` hat meine Einstellung nicht übernommen.** Verwenden Sie den Tag: `--clear-tag=ini` leert auch den
-globalen INI-Cache.
+**`--clear-id=ini` hat meine Einstellung nicht übernommen.** `--clear-id=ini` leert nur den INI-Cache selbst. Verwenden Sie den Tag: `--clear-tag=ini` leert zusätzlich die Liste der aktiven Erweiterungen, den Query-Cache und die SSL-Zonen.
 
 **Wird das Leeren auf der Kommandozeile protokolliert?** Ja, ein Eintrag im Audit-Protokoll pro Ausführung, mit dem
 Benutzer des Betriebssystems. Die Seite Caches zeigt sie in ihrer Spalte der letzten Leerung.

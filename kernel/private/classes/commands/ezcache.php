@@ -177,7 +177,7 @@ class Ezcache extends \Exponential\Runnable\Command
             else
                 $helper->clearItems( $cacheList, false );
             $helper->auditCleared( $purge ? 'purge' : 'all', array(), $auditStart );
-            $script->shutdown( 0 );
+            $script->shutdown( $helper->reportFailures() ? 1 : 0 );
         }
 
         if ( $options['clear-tag'] )
@@ -238,7 +238,7 @@ class Ezcache extends \Exponential\Runnable\Command
         }
 
         $helper->auditCleared( $purge ? 'purge' : ( $options['clear-id'] ? 'id' : 'tag' ), $auditAsked, $auditStart );
-        $script->shutdown();
+        $script->shutdown( $helper->reportFailures() ? 1 : 0 );
     }
 }
 
