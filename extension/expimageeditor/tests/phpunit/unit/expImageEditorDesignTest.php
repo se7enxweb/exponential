@@ -10,6 +10,7 @@
  *  ID-04 - the scripts the template names exist, and the frame script is the only one the page loads at once
  *  ID-05 - the scripts build no inline code or style: no eval, new Function, string timers, innerHTML with markup
  *          from data other than the server's fragment, no setAttribute( 'style' ), no style="" in markup
+ *  ID-07 - the stylesheet reads admin4's tokens without fallbacks, and each one it reads is defined
  *
  * Run: php vendor/bin/phpunit --bootstrap tests/bootstrap.php extension/expimageeditor/tests/phpunit/unit/
  *
@@ -42,14 +43,22 @@ class expImageEditorDesignTest extends PHPUnit\Framework\TestCase
         return preg_replace( '/\{\*.*?\*\}/s', '', self::read( 'templates/' . $name ) );
     }
 
-    /** The button of an edit template, its attributes */
-    private function button( $code )
+    /** The button of an edit template, its attributes; the icon span opens its content */
+    private function button( $code, $icon )
     {
-        $this->assertSame( 1, preg_match( '/<button class="button expimageeditor-open" type="button" hidden(.*?)>/s', $code, $button ) );
+        $this->assertSame( 1, preg_match( '/<button class="a4-btn expimageeditor-open" type="button" hidden(.*?)>(.*?)<\/button>/s', $code, $button ) );
+        $this->assertStringStartsWith( '<span class="a4-icon a4-bi-' . $icon . '" aria-hidden="true"></span>', $button[2],
+            'the kernel icon opens the label, hidden from the accessible name' );
         foreach ( array( 'save', 'src', 'type', 'name' ) as $data )
             $this->assertStringContainsString( "data-expimageeditor-$data=", $button[1] );
         $this->assertStringContainsString( "concat( 'expimageeditor/save/', \$attribute.id, '/', \$attribute.version )|ezurl( 'no' )", $button[1] );
         return $button[1];
+    }
+
+    public function testTheOpenButtonStaysHiddenUntilTheScriptIsThere()
+    {
+        // .a4-btn sets a display; the attribute rule must still win over it
+        $this->assertMatchesRegularExpression( '/\.expimageeditor-open\[hidden\]\s*\{\s*display:\s*none;\s*\}/', self::read( 'stylesheets/expimageeditor.css' ) );
     }
 
     /** ID-01 */
@@ -62,7 +71,7 @@ class expImageEditorDesignTest extends PHPUnit\Framework\TestCase
         $this->assertStringStartsWith( "{if $access}", $editor );
         $this->assertStringEndsWith( '{/if}', $editor );
         $this->assertStringContainsString( $include, $editor );
-        $this->assertStringContainsString( 'data-expimageeditor-src="{$attribute.content.original.url|ezroot( \'no\' )}"', $this->button( $editor ) );
+        $this->assertStringContainsString( 'data-expimageeditor-src="{$attribute.content.original.url|ezroot( \'no\' )}"', $this->button( $editor, 'pencil' ) );
 
         $new = trim( self::code( 'content/datatype/edit/ezimage_new.tpl' ) );
         $this->assertStringStartsWith( "{if and( $access,", $new );
@@ -72,7 +81,7 @@ class expImageEditorDesignTest extends PHPUnit\Framework\TestCase
             $this->assertStringContainsString( $condition, $new, 'a new drawing only where SVG is accepted' );
         $this->assertStringEndsWith( '{/if}', $new );
         $this->assertStringContainsString( $include, $new );
-        $button = $this->button( $new );
+        $button = $this->button( $new, 'plus-lg' );
         $this->assertStringContainsString( 'data-expimageeditor-src=""', $button );
         $this->assertStringContainsString( 'data-expimageeditor-type="image/svg+xml"', $button );
         // admin4's image template includes it where there is no image, and draws nothing of its own
@@ -144,6 +153,27 @@ class expImageEditorDesignTest extends PHPUnit\Framework\TestCase
         $this->assertFileExists( self::design() . '/images/expimageeditor/icons/LICENSE' );
     }
 
+    /** ID-07 - the stylesheet reads the administration's tokens as they are: each one is defined, none has a fallback */
+    public function testEveryTokenItReadsExists()
+    {
+        $css = self::read( 'stylesheets/expimageeditor.css' );
+        $this->assertGreaterThan( 0, preg_match_all( '/var\(\s*(--a4-[a-z0-9-]+)\s*(,|\))/', $css, $reads, PREG_SET_ORDER ) );
+
+        $root = dirname( __DIR__, 5 ) . '/design/admin4/stylesheets/';
+        $defined = (string)file_get_contents( $root . 'components.css' ) . (string)file_get_contents( $root . 'admin4.css' );
+        $names = array();
+        $withFallback = array();
+        foreach ( $reads as $read )
+        {
+            $names[$read[1]] = true;
+            if ( $read[2] === ',' )
+                $withFallback[$read[1]] = true;
+        }
+        foreach ( array_keys( $names ) as $name )
+            $this->assertSame( 1, preg_match( '/^\s*' . preg_quote( $name, '/' ) . '\s*:/m', $defined ), "$name is not defined by the administration" );
+        $this->assertSame( array(), array_keys( $withFallback ), 'tokens read with a fallback of their own' );
+    }
+
     /** ID-04 */
     public function testTheScriptsTheTemplateNamesExist()
     {
@@ -185,6 +215,6 @@ class expImageEditorDesignTest extends PHPUnit\Framework\TestCase
                                                'one sideways row of tools on a phone, not three wrapped rows' );
         $this->assertMatchesRegularExpression( '/@media \(max-width: 760px\), \(pointer: coarse\) \{\s*dialog\.expimageeditor \{ --a4-control-h: 44px; \}/', $css );
         // the dialog is a child of <body>: admin4's 16px rule for #page does not reach it
-        $this->assertMatchesRegularExpression( '/@media \(pointer: coarse\) \{\s*dialog\.expimageeditor :is\([^{]*select, textarea\) \{ font-size: var\(--a4-text-l, 16px\); \}/', $css );
+        $this->assertMatchesRegularExpression( '/@media \(pointer: coarse\) \{\s*dialog\.expimageeditor :is\([^{]*select, textarea\) \{ font-size: var\(--a4-text-l\); \}/', $css );
     }
 }

@@ -8,9 +8,9 @@
          ezini( 'ImageUploadSettings', 'SanitizeSVG', 'image.ini' )|ne( 'disabled' ),
          ezini( 'EditorSettings', 'OutputMIMETypes', 'expimageeditor.ini' )|contains( 'image/svg+xml' ) )}
 {include uri='design:expimageeditor/config.tpl'}
-<button class="button expimageeditor-open" type="button" hidden
+<button class="a4-btn expimageeditor-open" type="button" hidden
         data-expimageeditor-save="{concat( 'expimageeditor/save/', $attribute.id, '/', $attribute.version )|ezurl( 'no' )}"
         data-expimageeditor-src=""
         data-expimageeditor-type="image/svg+xml"
-        data-expimageeditor-name="drawing.svg">{'New SVG drawing'|i18n( 'extension/expimageeditor' )}</button>
+        data-expimageeditor-name="drawing.svg"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'New SVG drawing'|i18n( 'extension/expimageeditor' )}</button>
 {/if}

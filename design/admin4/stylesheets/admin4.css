@@ -36,9 +36,11 @@
   /* the page slate-200 to slate-300 with the columns' edge: the white columns stand clearly off the page, as the
      classic admin's framed boxes did */
   --a4-page-color: #e2e8f0;
-  --a4-page-image: radial-gradient(1100px 620px at 88% -14%, rgba(241, 90, 40, 0.10), transparent 62%),
-                   radial-gradient(900px 560px at -12% 108%, rgba(59, 130, 246, 0.09), transparent 60%),
-                   linear-gradient(165deg, #e2e8f0 0%, #cbd5e1 100%);
+  --a4-page-color-end: #cbd5e1;      /* the far end of the page gradient */
+  --a4-page-glow: #3b82f6;           /* the second, cool glow of the page gradient */
+  --a4-page-image: radial-gradient(1100px 620px at 88% -14%, color-mix(in srgb, var(--a4-brand) 10%, transparent), transparent 62%),
+                   radial-gradient(900px 560px at -12% 108%, color-mix(in srgb, var(--a4-page-glow) 9%, transparent), transparent 60%),
+                   linear-gradient(165deg, var(--a4-page-color) 0%, var(--a4-page-color-end) 100%);
   --a4-header-bg: rgba(255, 255, 255, 0.82);
   --a4-header-line: rgba(15, 23, 42, 0.07);
   --a4-header-shadow: 0 1px 0 rgba(15, 23, 42, 0.03), 0 10px 28px rgba(15, 23, 42, 0.06);
@@ -80,9 +82,11 @@
 html[data-a4-theme="dark"] {
   /* the page slate-950, the columns slate-900: the columns stand off it */
   --a4-page-color: #020617;
-  --a4-page-image: radial-gradient(1100px 600px at 88% -12%, rgba(241, 90, 40, 0.26), transparent 60%),
-                   radial-gradient(900px 560px at -12% 108%, rgba(59, 130, 246, 0.20), transparent 60%),
-                   linear-gradient(160deg, #0f172a 0%, #020617 100%);
+  --a4-page-color-end: #0f172a;      /* the near end of the page gradient (dark mode runs it the other way) */
+  --a4-page-glow: #3b82f6;
+  --a4-page-image: radial-gradient(1100px 600px at 88% -12%, color-mix(in srgb, var(--a4-brand) 26%, transparent), transparent 60%),
+                   radial-gradient(900px 560px at -12% 108%, color-mix(in srgb, var(--a4-page-glow) 20%, transparent), transparent 60%),
+                   linear-gradient(160deg, var(--a4-page-color-end) 0%, var(--a4-page-color) 100%);
   --a4-header-bg: rgba(15, 23, 42, 0.86);
   --a4-header-line: rgba(255, 255, 255, 0.06);
   --a4-header-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
