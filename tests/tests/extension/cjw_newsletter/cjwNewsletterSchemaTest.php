@@ -219,6 +219,31 @@ class cjwNewsletterSchemaTest extends TestCase
     }
 
     /**
+     * The upgrade files of an engine after 4.3.0 (5.0, 5.1, ...), in the order of their target version: they bring
+     * the 4.3 schema to the one of the .dba of a later release.
+     *
+     * @return string[] paths
+     */
+    private static function laterUpgrades( $engine )
+    {
+        $files = array();
+        foreach ( (array)glob( self::$ext . "/update/database/$engine/*/dbupdate-*-to-*.sql" ) as $file )
+            if ( preg_match( '/-to-([0-9.]+)\.sql$/', $file, $m ) && version_compare( $m[1], '4.3.0', '>' ) )
+                $files[$m[1]] = $file;
+        uksort( $files, 'version_compare' );
+        return array_values( $files );
+    }
+
+    /** @return string the SQL of the upgrades after 4.3.0 of an engine, joined */
+    private static function laterUpgradeSql( $engine )
+    {
+        $sql = '';
+        foreach ( self::laterUpgrades( $engine ) as $file )
+            $sql .= "\n" . file_get_contents( $file );
+        return $sql;
+    }
+
+    /**
      * The 4.1 -> 4.2 upgrade of each engine: present. On SQLite: applied to the 4.1.20 schema it gives the schema of
      * the .dba, and a second run fails (it must never silently pass over an installation that already has it).
      */
@@ -244,7 +269,11 @@ class cjwNewsletterSchemaTest extends TestCase
         $this->assertArrayNotHasKey( 'series_step_id', $after42['cjwnl_edition_send']['columns'] );
         $this->assertArrayNotHasKey( 'person_tracking', $after42['cjwnl_edition_send_item']['columns'] );
         if ( self::has43() )
+        {
             $db->exec( file_get_contents( self::upgrade43( 'sqlite' ) ) );
+            foreach ( self::laterUpgrades( 'sqlite' ) as $later )
+                $db->exec( file_get_contents( $later ) );
+        }
         $this->assertSame( self::expected( $dba ), self::normalise( self::sqliteTables( $db ), $dba ) );
         $failed = false;
         try
@@ -281,6 +310,8 @@ class cjwNewsletterSchemaTest extends TestCase
         }
         $db->exec( file_get_contents( $upgrade ) );
         $db->exec( file_get_contents( self::upgrade43( 'sqlite' ) ) );
+        foreach ( self::laterUpgrades( 'sqlite' ) as $later )
+            $db->exec( file_get_contents( $later ) );
         $dba = self::dba();
         foreach ( $old as $t => $info )
         {
@@ -292,7 +323,7 @@ class cjwNewsletterSchemaTest extends TestCase
         $db->close();
     }
 
-    /** The MySQL and PostgreSQL upgrades (4.2 and 4.3 together) add exactly what the .dba has more than 4.1.20. */
+    /** The MySQL and PostgreSQL upgrades (4.2, 4.3 and the later ones together) add exactly what the .dba has more than 4.1.20. */
     public function testMysqlAndPostgresqlUpgradesTo42AddEveryNewTableAndColumn()
     {
         if ( !is_file( self::$ext . '/update/database/sqlite/4.2/dbupdate-4.1.20-to-4.2.0.sql' ) )
@@ -305,7 +336,7 @@ class cjwNewsletterSchemaTest extends TestCase
         foreach ( array( 'mysql', 'postgresql' ) as $engine )
         {
             $sql = file_get_contents( self::$ext . "/update/database/$engine/4.2/dbupdate-4.1.20-to-4.2.0.sql" )
-                 . ( self::has43() ? "\n" . file_get_contents( self::upgrade43( $engine ) ) : '' );
+                 . ( self::has43() ? "\n" . file_get_contents( self::upgrade43( $engine ) ) . self::laterUpgradeSql( $engine ) : '' );
             $created = self::sqlColumns( $sql );
             preg_match_all( '/ALTER\s+TABLE\s+(\w+)\s+ADD\s+COLUMN\s+"?(\w+)"?/i', $sql, $m, PREG_SET_ORDER );
             $added = array();
