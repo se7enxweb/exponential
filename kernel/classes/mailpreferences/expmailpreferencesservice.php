@@ -509,30 +509,26 @@ class expMailPreferencesService
         return $reason !== null && in_array( $reason, array( 'bounce', 'complaint', 'legal' ), true );
     }
 
-    /** @return bool */
+    /**
+     * Whether a table (a collection on MongoDB) of the e-mail preferences exists. A driver that answers
+     * eZDBInterface::tableExistsInSchema() decides; otherwise the engine's own catalogue (expKernelTableSchema), asked
+     * fresh because the tables can be created while the process runs; an engine whose catalogue cannot be read
+     * answers from its eZTableList().
+     *
+     * @param string $table
+     * @return bool
+     */
     public static function tableExists( $table )
     {
         $db = eZDB::instance();
-        $name = $db->escapeString( (string)$table );
         try
         {
-            // a driver that asks its own catalogue answers for itself (eZDBInterface::tableExistsInSchema())
             $answer = $db->tableExistsInSchema( (string)$table );
             if ( $answer !== null )
                 return (bool)$answer;
-            switch ( $db->databaseName() )
-            {
-                case 'sqlite':
-                    $r = $db->arrayQuery( "SELECT COUNT(*) AS c FROM sqlite_master WHERE type = 'table' AND name = '$name'" );
-                    return isset( $r[0]['c'] ) && (int)$r[0]['c'] > 0;
-                case 'mysql':
-                    $r = $db->arrayQuery( "SELECT COUNT(*) AS c FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = '$name'" );
-                    return isset( $r[0]['c'] ) && (int)$r[0]['c'] > 0;
-                case 'postgresql':
-                    $r = $db->arrayQuery( "SELECT COUNT(*) AS c FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = '$name'" );
-                    return isset( $r[0]['c'] ) && (int)$r[0]['c'] > 0;
-            }
-            // other engines (Oracle, MongoDB): the kernel's own list
+            $answer = expKernelTableSchema::exists( (string)$table, $db, true );
+            if ( $answer !== null )
+                return $answer;
             $list = $db->eZTableList();
             return is_array( $list ) && isset( $list[$table] );
         }
