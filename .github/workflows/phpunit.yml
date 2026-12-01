@@ -183,8 +183,9 @@ jobs:
 
   phpunit-db:
     name: Database tests (${{ matrix.db }}${{ matrix.db == 'postgresql' && format(' {0}', matrix.pg) || '' }}, PHP ${{ matrix.php }})
-    # Our runner on db as in the phpunit job above; pull requests stay on GitHub-hosted runners
-    runs-on: ${{ (github.repository == 'se7enxweb/exponential' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')) && fromJSON('["self-hosted", "7x-db"]') || 'ubuntu-latest' }}
+    # GitHub-hosted only. The runner on db shares db's network, so the service ports below and the 127.0.0.1
+    # addresses would reach db's own MariaDB, PostgreSQL primary and MongoDB instead of the test containers.
+    runs-on: ubuntu-latest
     # A green run takes about 6 minutes; a hung test or install stops here, not at the 6 hour default
     timeout-minutes: 30
 
