@@ -281,6 +281,27 @@ class expViewCountUpdaterTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array(), $this->written );
     }
 
+    public function testANodeCopyThatVanishedIsAWarningNotAnError()
+    {
+        // cluster mode: the job reads a node's copy in MirrorDir; it is gone by the time it is read
+        $mirrorDir = $this->viewCountDir() . '/state/nodes';
+        $copy = $mirrorDir . '/web/var/log/vcc/xa-php85-exp00000000/site-access.log';
+        $settings = array( 'nodes' => array( 'cluster', 'web' ), 'mirror_dir' => $mirrorDir );
+        $report = $this->updater( $this->config( array( $this->site( 'site', $copy ) ), $settings ) )->run();
+        $this->assertSame( expViewCountUpdater::EXIT_OK, $report['exit_code'] );
+        $this->assertSame( array(), $report['errors'] );
+        $this->assertSame( 'missing', $report['logs'][0]['state'] );
+        $this->assertStringContainsString( 'read on the next run', implode( "\n", $report['warnings'] ) );
+
+        // a log the settings name directly is still an error when it is missing, also in cluster mode
+        $direct = $this->updater( $this->config( array( $this->site( 'site', $this->viewCountDir() . '/logs/none' ) ), $settings ) )->run();
+        $this->assertSame( expViewCountUpdater::EXIT_ERROR, $direct['exit_code'] );
+
+        $this->assertTrue( expViewCountUpdater::isNodeCopy( $copy, $settings ) );
+        $this->assertFalse( expViewCountUpdater::isNodeCopy( $copy, array( 'mirror_dir' => $mirrorDir ) ), 'no nodes: not a copy' );
+        $this->assertFalse( expViewCountUpdater::isNodeCopy( $mirrorDir . 'x/web/a.log', $settings ), 'a sibling folder is not inside MirrorDir' );
+    }
+
     public function testTheReportReadsAsText()
     {
         $log = $this->log( 'access_log', array( self::combined( '/news' ) ) );

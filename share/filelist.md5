@@ -25955,7 +25955,7 @@ f17507a4e894ca634ddcb230121b0c46  kernel/classes/vathandlers/ezdefaultvathandler
 309b0e6c028ad3a297923368247feae3  kernel/classes/viewcount/expviewcountrequestfilter.php
 e472a14427e7bd1223b20ce51f6553e9  kernel/classes/viewcount/expviewcountsite.php
 2a3231524e1a2598131efeef9bd480aa  kernel/classes/viewcount/expviewcountstate.php
-272e1512c882e7ee917d5ce9f44183d9  kernel/classes/viewcount/expviewcountupdater.php
+47c401a557768c59bcbbdc394f42563d  kernel/classes/viewcount/expviewcountupdater.php
 590f1ba62f1f5b684e448e81c08c1822  kernel/classes/webauthn/expwebauthn.php
 a7992e031ac1bf3940879e4d896897b9  kernel/classes/webauthn/expwebauthncbor.php
 998c421b5555539a714636a2cea726fd  kernel/classes/webauthn/expwebauthnchallenge.php
@@ -30564,7 +30564,7 @@ d604c53d7f4b1eebaa8c6232461a22f5  tests/tests/kernel/classes/viewcount/expViewCo
 4fcbef3d039d864bc362c54b2fde77c6  tests/tests/kernel/classes/viewcount/expViewCountSiteAccessMatchTest.php
 96a1cc12026ef2dac7a44aa1b8992e87  tests/tests/kernel/classes/viewcount/expViewCountSqliteTest.php
 a318cc693e64dde4b597dd199a399406  tests/tests/kernel/classes/viewcount/expViewCountTestFiles.php
-1ba96b5b05144579276717b291b6bd40  tests/tests/kernel/classes/viewcount/expViewCountUpdaterTest.php
+7e46528f0b6ba115f8488d6b334990d0  tests/tests/kernel/classes/viewcount/expViewCountUpdaterTest.php
 a3143b58382108bb1c39775bc9b6cb88  tests/tests/kernel/classes/webauthn/expWebAuthnTest.php
 d4508ad0c5e4f94391960c5a82244313  tests/tests/kernel/classes/webauthn/fixtures/virtual-authenticator.json
 4d04300d24e0dc5c46f5bff3d7ee660d  tests/tests/kernel/classes/workflowevents/eZWorkflowEventTypesTest.php

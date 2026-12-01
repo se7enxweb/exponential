@@ -164,6 +164,17 @@ class expViewCountUpdater
             if ( $current === null )
             {
                 $log['state'] = 'missing';
+                if ( self::isNodeCopy( $job['log'], $settings ) )
+                {
+                    // A node's copy (exp:viewcount:collect) was there when the jobs were listed and is gone or not
+                    // readable now: the collector is writing it, or the node removed that log. Its lines are read
+                    // on the next run, so this is a warning, not an error.
+                    $log['warnings'][] = "the copy {$job['log']} was listed but could not be read now (exp:viewcount:collect is writing it, or the node removed that log); it is read on the next run";
+                    $report['warnings'][] = "the copy {$job['log']} could not be read in this run; it is read on the next run";
+                    $state->unlock();
+                    $report['logs'][] = $log;
+                    continue;
+                }
                 $report['errors'][] = "the access log {$job['log']} does not exist or cannot be read (logfile.ini [AccessLogFileSettings] StorageDir, LogFileName; the user the cronjob runs as)";
                 $exit = max( $exit, self::EXIT_ERROR );
                 $state->unlock();
@@ -595,6 +606,20 @@ class expViewCountUpdater
                 $existing[] = (int)$row['node_id'];
         }
         return $existing;
+    }
+
+    /**
+     * Whether a log path is a node's copy kept by exp:viewcount:collect (cluster mode: Nodes[] set, the path inside
+     * MirrorDir), not a log the settings name directly.
+     *
+     * @return bool
+     */
+    public static function isNodeCopy( $log, array $settings )
+    {
+        if ( empty( $settings['nodes'] ) || !isset( $settings['mirror_dir'] ) || $settings['mirror_dir'] === '' )
+            return false;
+        $dir = rtrim( $settings['mirror_dir'], '/' ) . '/';
+        return strpos( (string)$log, $dir ) === 0;
     }
 
     /**
