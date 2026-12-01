@@ -56,12 +56,14 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
+      # The opcode cache as in phpunit.yml, with the JIT off: setup-php turns the JIT on along with
+      # opcache.enable_cli, and on PHP 8.1 for Windows the JIT built wrong strings in LIKE pattern and template code.
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
           extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, xsl, fileinfo, exif, curl, openssl, sockets, pdo_sqlite, sqlite3, zip, opcache
-          ini-values: memory_limit=1G, opcache.enable_cli=1, opcache.validate_timestamps=1, opcache.revalidate_freq=0, opcache.memory_consumption=256, opcache.interned_strings_buffer=32, opcache.max_accelerated_files=40000
+          ini-values: memory_limit=1G, opcache.enable_cli=1, opcache.validate_timestamps=1, opcache.revalidate_freq=0, opcache.memory_consumption=256, opcache.interned_strings_buffer=32, opcache.max_accelerated_files=40000, opcache.jit=disable, opcache.jit_buffer_size=0
           coverage: none
           tools: composer:v2
 

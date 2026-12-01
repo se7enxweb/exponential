@@ -62,12 +62,16 @@ jobs:
       # revalidate_freq=0 check every file on each include, so a test that rewrites a PHP file (expiry.php, INI and
       # autoload caches) and includes it again reads the new code; opcache.file_update_protection (2 s, the
       # default) keeps a file written in the last two seconds out of the cache altogether.
+      # The JIT stays off (opcache.jit=disable, jit_buffer_size=0): setup-php turns it on by default as soon as
+      # opcache.enable_cli is set, and with it every PHP child process the tests start printed "JIT is incompatible
+      # with third party extensions" next to Xdebug, a database job crashed with a segmentation fault, and PHP 8.1
+      # on Windows built wrong strings in LIKE pattern code. The cache is wanted for its memory, not for the JIT.
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
           extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, mongodb, mysqli, pdo_mysql, pdo_sqlite, sqlite3, zip, opcache
-          ini-values: opcache.enable_cli=1, opcache.validate_timestamps=1, opcache.revalidate_freq=0, opcache.memory_consumption=256, opcache.interned_strings_buffer=32, opcache.max_accelerated_files=40000
+          ini-values: opcache.enable_cli=1, opcache.validate_timestamps=1, opcache.revalidate_freq=0, opcache.memory_consumption=256, opcache.interned_strings_buffer=32, opcache.max_accelerated_files=40000, opcache.jit=disable, opcache.jit_buffer_size=0
           coverage: xdebug
           tools: composer:v2
 
@@ -249,13 +253,13 @@ jobs:
         with:
           node-version: '22'
 
-      # The opcode cache as in the phpunit job above (the full suite, with a database).
+      # The opcode cache as in the phpunit job above (the full suite, with a database), the JIT off as there.
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
           extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, mongodb, mysqli, pgsql, pdo_mysql, pdo_pgsql, pdo_sqlite, sqlite3, zip, opcache
-          ini-values: opcache.enable_cli=1, opcache.validate_timestamps=1, opcache.revalidate_freq=0, opcache.memory_consumption=256, opcache.interned_strings_buffer=32, opcache.max_accelerated_files=40000
+          ini-values: opcache.enable_cli=1, opcache.validate_timestamps=1, opcache.revalidate_freq=0, opcache.memory_consumption=256, opcache.interned_strings_buffer=32, opcache.max_accelerated_files=40000, opcache.jit=disable, opcache.jit_buffer_size=0
           coverage: none
           tools: composer:v2
 
