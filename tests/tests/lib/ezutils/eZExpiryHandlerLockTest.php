@@ -96,8 +96,11 @@ elseif ( $action === "keys" )
 ';
         file_put_contents( $script, $code );
         $command = array_merge( array( PHP_BINARY, $script, $this->varDir ), $action );
-        $process = proc_open( $command, array( 0 => array( 'file', '/dev/null', 'r' ), 1 => array( 'pipe', 'w' ), 2 => array( 'pipe', 'w' ) ), $pipes );
+        // The child reads nothing: its stdin is a pipe closed at once, which works on every OS (a "file" descriptor
+        // on /dev/null makes proc_open() fail on Windows).
+        $process = proc_open( $command, array( 0 => array( 'pipe', 'r' ), 1 => array( 'pipe', 'w' ), 2 => array( 'pipe', 'w' ) ), $pipes );
         $this->assertIsResource( $process );
+        fclose( $pipes[0] );
         return array( $process, $pipes );
     }
 
