@@ -26010,7 +26010,7 @@ cc685aead8cb4855eac2315619942ceb  kernel/common/ezpackageoperator.php
 3a32c2c13b97a68f121cef6a49383c23  kernel/common/eztemplatedesignresource.php
 ac7e3938ab7259fdf202ac413202294f  kernel/common/eztemplatesstatisticsreporter.php
 1aa32dd9cfb3ea04f18ddc493fe13d9b  kernel/common/eztocoperator.php
-2e2ef8c87d7ea07d544fed51d759cbf5  kernel/common/eztopmenuoperator.php
+cb36361739426650a047ff6ae2fff3d1  kernel/common/eztopmenuoperator.php
 2ffca29cf163c364e6031566085e0008  kernel/common/eztreemenuoperator.php
 61928506aed368e70241a2620ac73506  kernel/common/ezurloperator.php
 87fbf7ddfa84596585ef52d0e3b3e1c5  kernel/common/ezwordtoimageoperator.php
@@ -27855,7 +27855,7 @@ ba6e66cae9f5129ae41b55cec743f423  settings/logfile.ini
 473463c7f61e8acbcf8e30e022d70c59  settings/logviewer.ini
 f38064dccc9974bbc272bd49a25b4a96  settings/mailpreferences.ini
 c1f0320332dab25bd13faf6ea46c6a74  settings/membermanagement.ini
-84339f71f3bb8790ba8acb4969b75cfe  settings/menu.ini
+1a913a8aa59f3f6ddac34daf907c69da  settings/menu.ini
 d10f5d6ed391b8a5e1285bc639953fdc  settings/migration.ini
 1ea7a5a7f850ed6ab09c189e4c9eaa40  settings/mime.ini
 409f9d6ffd0d2b030179c0d01f0a0e00  settings/module.ini
@@ -30591,6 +30591,7 @@ cb7f7c6ac1a4b4d5efcbc7df5b3d0168  tests/tests/kernel/common/eZTemplateRawURLEnco
 6955ccef32aea58eea664b637c6cd405  tests/tests/kernel/common/eZTemplatesStatisticsReporterEditUrlTest.php
 1f557d26702d7f26de473571f14a1658  tests/tests/kernel/common/eZTopMenuOperatorMissingTabGroupTest.php
 3e9fb411a7c5a45666fa3ae0f50135df  tests/tests/kernel/common/eZTopMenuOperatorSetupTabAccessTest.php
+1452355165faaa4577d76260e84ccc25  tests/tests/kernel/common/eZTopMenuOperatorPlaceTabsTest.php
 7680d3148c461b67667cdf29e81bde24  tests/tests/kernel/common/eZTopMenuOperatorSetupTabsTest.php
 6e89c447d16ed0982a7520821a037d6e  tests/tests/kernel/common/eZURLOperatorAbsoluteEscapeTest.php
 3472fb3f9cac758757e70f7ebf4863a6  tests/tests/kernel/common/eZWordToImageOperatorDesignThemeTest.php

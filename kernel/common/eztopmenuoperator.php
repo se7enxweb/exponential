@@ -106,6 +106,7 @@ class eZTopMenuOperator
         if ( $ini->hasVariable( 'TopAdminMenu', 'SetupTabs' ) && array_intersect( $tabIDs, (array)$ini->variable( 'TopAdminMenu', 'SetupTabs' ) )
              && $this->canOpenSetupOverview() )
             $tabIDs = array_values( array_diff( $tabIDs, (array)$ini->variable( 'TopAdminMenu', 'SetupTabs' ) ) );
+        $tabIDs = self::placeTabs( $tabIDs, $ini );
         foreach ( $tabIDs as $tabID )
         {
             // A tab listed without its [Topmenu_<tab>] group (a siteaccess naming the tab of an extension that is
@@ -248,6 +249,38 @@ class eZTopMenuOperator
      *
      * @return bool
      */
+    /**
+     * Moves a tab whose [Topmenu_<tab>] group sets After=<tab> or Before=<tab> next to that tab, so an extension
+     * places its own tab from its own menu.ini (its settings are read after the siteaccess's, which only appends
+     * it at the end). A tab named there that is not in the list leaves the tab where it is; After wins over Before.
+     *
+     * @param string[] $tabIDs
+     * @return string[]
+     */
+    public static function placeTabs( array $tabIDs, eZINI $ini )
+    {
+        foreach ( $tabIDs as $tabID )
+        {
+            $group = 'Topmenu_' . $tabID;
+            if ( !$ini->hasGroup( $group ) )
+                continue;
+            foreach ( array( 'After' => 1, 'Before' => 0 ) as $setting => $offset )
+            {
+                if ( !$ini->hasVariable( $group, $setting ) )
+                    continue;
+                $anchor = trim( (string)$ini->variable( $group, $setting ) );
+                if ( $anchor === '' || $anchor === $tabID || !in_array( $anchor, $tabIDs, true ) )
+                    continue;
+                $rest = array_values( array_diff( $tabIDs, array( $tabID ) ) );
+                $at = array_search( $anchor, $rest, true ) + $offset;
+                array_splice( $rest, $at, 0, array( $tabID ) );
+                $tabIDs = $rest;
+                break;
+            }
+        }
+        return $tabIDs;
+    }
+
     protected function canOpenSetupOverview()
     {
         return class_exists( 'expViewAccess' ) && expViewAccess::canOpen( 'setup/menu' );
