@@ -26247,7 +26247,7 @@ a41ba7acea88bb8c2e809b2df3b4be2a  kernel/private/classes/commands/addexphelpread
 67bf0fbff762bc571b0439dd7e605cf4  kernel/private/classes/commands/adduserapproval.php
 f39c04b58a44d84b4a7a3a36d874ff9e  kernel/private/classes/commands/audit.php
 f772eaa96158ad7509f5965812dc4667  kernel/private/classes/commands/benchmark.php
-4f37fe3d373e1ef97b9b45f713a86a6d  kernel/private/classes/commands/cache.php
+276bb8ec0ae84cf88bcf6d0b6f41e43b  kernel/private/classes/commands/cache.php
 60c2b1853ed9ca00ff9a837c799860a1  kernel/private/classes/commands/changelog2xmltext.php
 dfaae08f33403266f7403a9a051aa223  kernel/private/classes/commands/checkclasses.php
 8a33f9e8ef55c40e230fe7ea58cdb6b5  kernel/private/classes/commands/checkdbfiles.php

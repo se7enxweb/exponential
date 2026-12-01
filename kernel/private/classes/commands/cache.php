@@ -33,97 +33,7 @@ class Cache extends \Exponential\Runnable\Command
 
         // ── Help, one text per group, readable without a database ────────────────
 
-        $groupHelp = array(
-            'list' => array( 'list [--sizes]',
-                "Every cache of the cache list (kernel and extensions): id, enabled, tags,\n" .
-                "how it is cleared and where it lives. --sizes counts its files and bytes.\n\n" .
-                "  exp:cache list\n  exp:cache list --sizes --json" ),
-            'tags' => array( 'tags',
-                "Every tag and the caches a clear by that tag reaches.\n\n  exp:cache tags" ),
-            'status' => array( 'status',
-                "Everything at a glance: the cache list, the static cache, the HTTP cache,\n" .
-                "the SQL query cache, Velocity's response cache, precompressed static files,\n" .
-                "and OPcache/APCu of this process.\n\n  exp:cache status --json" ),
-            'clear' => array( 'clear --all | --tag=<t>[,<t>] | --id=<id>[,<id>] [--purge [--expiry=<when>]]',
-                "Clears caches of the cache list, as Setup > Cache does:\n" .
-                "  --all             every cache (\"Clear all caches\")\n" .
-                "  --tag=content     every cache with that tag (\"Clear content caches\"; also\n" .
-                "                    template, ini, i18n, image, user, codepage ...)\n" .
-                "  --id=a,b          exactly these caches (\"Clear selected\")\n" .
-                "  The packed scripts and style sheets (ezjscore-packer) are cleared only by\n" .
-                "  --id=ezjscore-packer or --all, never by a tag; --id=ezjscore-packer clears\n" .
-                "  content, exphttpcache and template-block right after it, and keeps packed\n" .
-                "  files younger than ezjscore.ini [Packer] ClearGracePeriod (1 day).\n" .
-                "  --purge           remove the files for real instead of expiring them\n" .
-                "  --expiry=<when>   with --purge: only entries older than this ('-2 days')\n" .
-                "  --iteration-sleep=<s> --iteration-max=<n>  pace a purge\n\n" .
-                "INI: --id=ini clears the INI cache this site reads (var/cache/ini, or the\n" .
-                "site's own with INICacheDir=site). --tag=ini also clears the active\n" .
-                "extensions list, the query cache and the SSL zones, which is what the INI\n" .
-                "button does; use it after a settings change.\n\n" .
-                "  exp:cache clear --tag=ini --dry-run\n  exp:cache clear --id=template-override,template\n" .
-                "  exp:cache clear --all" ),
-            'content'  => array( 'content',  "Shortcut for clear --tag=content (\"Clear content caches\").\n\n  exp:cache content --dry-run" ),
-            'template' => array( 'template', "Shortcut for clear --tag=template (\"Clear template caches\": compiled\ntemplates, override cache, template blocks, design base).\n\n  exp:cache template" ),
-            'ini'      => array( 'ini',      "Shortcut for clear --tag=ini (\"Clear Ini caches\"; see clear --help about\n--id=ini).\n\n  exp:cache ini" ),
-            'all'      => array( 'all',      "Shortcut for clear --all (\"Clear all caches\").\n\n  exp:cache all --dry-run" ),
-            'imagealias' => array( 'imagealias [clear|purge]',
-                "Image aliases. clear (the default) expires every alias, so each is made\n" .
-                "again when next viewed; purge deletes the alias files of every image\n" .
-                "attribute and keeps the originals.\n\n" .
-                "To make, remake or remove the aliases of some images (a node, a subtree,\n" .
-                "classes, attributes, aliases, changed since), as background jobs or here,\n" .
-                "and to see how aliases are made on demand: exp:image:alias (status,\n" .
-                "generate, regenerate, purge, resync, test), or Setup > Image aliases\n" .
-                "(setup/aliases) in the administration.\n\n" .
-                "  exp:cache imagealias\n  exp:cache imagealias purge --dry-run\n  exp:image:alias status" ),
-            'static' => array( 'static status|regenerate|clear [--site=<siteaccess>] [--path=<p>[,<p>]] [--node=<id>[,<id>]]',
-                "The static cache (html files the web server answers with):\n" .
-                "  status              where pages are written and what each site holds\n" .
-                "  regenerate          every page the site links to (\"Create new\"): its stored\n" .
-                "                      pages are removed first unless --keep\n" .
-                "  regenerate --path=/about-us   only these pages (relative to the site)\n" .
-                "  regenerate --node=62          only the pages of these nodes\n" .
-                "  clear [--path|--node]         remove stored pages (all of the site's by default)\n" .
-                "  --site=<siteaccess>  one site; default every cacheable one\n" .
-                "  --max-pages=<n> --max-depth=<n>  crawl limits for a full regeneration\n\n" .
-                "  exp:cache static status\n  exp:cache static regenerate --site=site --dry-run\n" .
-                "  exp:cache static regenerate --node=2\n  exp:cache static clear --site=site" ),
-            'httpcache' => array( 'httpcache status|clear|purge|gc|reset-stats|renew-contract [--url=<u>] [--node=<id>] [--tag=<t>] [--keep]',
-                "The role-aware HTTP cache (httpcache.ini, exphttpcache):\n" .
-                "  status             enabled, entries on disk, generation, hit rate\n" .
-                "  clear              every page in every context (\"Clear HTTP cache\")\n" .
-                "  purge --node=62    the pages of these nodes (tag l62)\n" .
-                "  purge --url=/about-us   the page a url shows (resolved to its node)\n" .
-                "  purge --tag=c17,pl2     pages carrying these tags\n" .
-                "  gc                 remove expired and purged entries from disk\n" .
-                "  reset-stats        start the hit/miss counters again\n" .
-                "  renew-contract     the contract (contract.php) is written again: removed\n" .
-                "                     here, the next web request of a cached siteaccess writes\n" .
-                "                     it from httpcache.ini and its own session settings; the\n" .
-                "                     stored pages are cleared too (--keep keeps them)\n\n" .
-                "  exp:cache httpcache status\n  exp:cache httpcache purge --url=https://example.com/about-us --dry-run\n" .
-                "  exp:cache httpcache renew-contract --siteaccess=<name> --dry-run" ),
-            'querycache' => array( 'querycache status|clear',
-                "The SQL query cache (querycache.ini). clear starts a new generation: every\n" .
-                "stored result is stale at once (\"Clear query cache\").\n\n  exp:cache querycache clear" ),
-            'velocity' => array( 'velocity status|clear',
-                "Velocity's response cache; the same functions as exp:velocity cache stats\n" .
-                "and exp:velocity cache clear. clear touches the generation marker, so every\n" .
-                "page stored before now is rendered again; no restart is needed.\n\n  exp:cache velocity status\n  exp:cache velocity clear" ),
-            'precompress' => array( 'precompress status|clear',
-                "Precompressed static files Velocity keeps (velocity.ini PrecompressStatic,\n" .
-                "var/tmp/precompress). clear removes them; the server compresses a file again\n" .
-                "on its next request. The engine has no rebuild of its own: files are built\n" .
-                "on first request, and an edited file gets a new entry by itself.\n\n  exp:cache precompress status\n  exp:cache precompress clear --dry-run" ),
-            'opcache' => array( 'opcache status|reset',
-                "OPcache of THIS process. A command-line script has its own OPcache (if\n" .
-                "opcache.enable_cli is on), so this never reaches a web server: reset the\n" .
-                "web server's on Setup > Cache, or reload that server.\n\n  exp:cache opcache status" ),
-            'apcu' => array( 'apcu status|clear',
-                "APCu of THIS process; like opcache, a command-line script has its own.\n" .
-                "Empty the web server's on Setup > Cache.\n\n  exp:cache apcu status" ),
-        );
+        $groupHelp = self::groupHelp();
 
         $cacheArgv = array_slice( $_SERVER['argv'], 1 );
         $positional = array_values( array_filter( $cacheArgv, function ( $a ) { return $a === '' || $a[0] !== '-'; } ) );
@@ -261,6 +171,106 @@ class Cache extends \Exponential\Runnable\Command
         $this->runGroup();
 
         $script->shutdown( 0 );
+    }
+
+    /**
+     * The help of each group: its usage line and its text, readable without a database.
+     *
+     * @return array group => array( usage, text )
+     */
+    protected static function groupHelp()
+    {
+        return array(
+            'list' => array( 'list [--sizes]',
+                "Every cache of the cache list (kernel and extensions): id, enabled, tags,\n" .
+                "how it is cleared and where it lives. --sizes counts its files and bytes.\n\n" .
+                "  exp:cache list\n  exp:cache list --sizes --json" ),
+            'tags' => array( 'tags',
+                "Every tag and the caches a clear by that tag reaches.\n\n  exp:cache tags" ),
+            'status' => array( 'status',
+                "Everything at a glance: the cache list, the static cache, the HTTP cache,\n" .
+                "the SQL query cache, Velocity's response cache, precompressed static files,\n" .
+                "and OPcache/APCu of this process.\n\n  exp:cache status --json" ),
+            'clear' => array( 'clear --all | --tag=<t>[,<t>] | --id=<id>[,<id>] [--purge [--expiry=<when>]]',
+                "Clears caches of the cache list, as Setup > Cache does:\n" .
+                "  --all             every cache (\"Clear all caches\")\n" .
+                "  --tag=content     every cache with that tag (\"Clear content caches\"; also\n" .
+                "                    template, ini, i18n, image, user, codepage ...)\n" .
+                "  --id=a,b          exactly these caches (\"Clear selected\")\n" .
+                "  The packed scripts and style sheets (ezjscore-packer) are cleared only by\n" .
+                "  --id=ezjscore-packer or --all, never by a tag; --id=ezjscore-packer clears\n" .
+                "  content, exphttpcache and template-block right after it, and keeps packed\n" .
+                "  files younger than ezjscore.ini [Packer] ClearGracePeriod (1 day).\n" .
+                "  --purge           remove the files for real instead of expiring them\n" .
+                "  --expiry=<when>   with --purge: only entries older than this ('-2 days')\n" .
+                "  --iteration-sleep=<s> --iteration-max=<n>  pace a purge\n\n" .
+                "INI: --id=ini clears the INI cache this site reads (var/cache/ini, or the\n" .
+                "site's own with INICacheDir=site). --tag=ini also clears the active\n" .
+                "extensions list, the query cache and the SSL zones, which is what the INI\n" .
+                "button does; use it after a settings change.\n\n" .
+                "  exp:cache clear --tag=ini --dry-run\n  exp:cache clear --id=template-override,template\n" .
+                "  exp:cache clear --all" ),
+            'content'  => array( 'content',  "Shortcut for clear --tag=content (\"Clear content caches\").\n\n  exp:cache content --dry-run" ),
+            'template' => array( 'template', "Shortcut for clear --tag=template (\"Clear template caches\": compiled\ntemplates, override cache, template blocks, design base).\n\n  exp:cache template" ),
+            'ini'      => array( 'ini',      "Shortcut for clear --tag=ini (\"Clear Ini caches\"; see clear --help about\n--id=ini).\n\n  exp:cache ini" ),
+            'all'      => array( 'all',      "Shortcut for clear --all (\"Clear all caches\").\n\n  exp:cache all --dry-run" ),
+            'imagealias' => array( 'imagealias [clear|purge]',
+                "Image aliases. clear (the default) expires every alias, so each is made\n" .
+                "again when next viewed; purge deletes the alias files of every image\n" .
+                "attribute and keeps the originals.\n\n" .
+                "To make, remake or remove the aliases of some images (a node, a subtree,\n" .
+                "classes, attributes, aliases, changed since), as background jobs or here,\n" .
+                "and to see how aliases are made on demand: exp:image:alias (status,\n" .
+                "generate, regenerate, purge, resync, test), or Setup > Image aliases\n" .
+                "(setup/aliases) in the administration.\n\n" .
+                "  exp:cache imagealias\n  exp:cache imagealias purge --dry-run\n  exp:image:alias status" ),
+            'static' => array( 'static status|regenerate|clear [--site=<siteaccess>] [--path=<p>[,<p>]] [--node=<id>[,<id>]]',
+                "The static cache (html files the web server answers with):\n" .
+                "  status              where pages are written and what each site holds\n" .
+                "  regenerate          every page the site links to (\"Create new\"): its stored\n" .
+                "                      pages are removed first unless --keep\n" .
+                "  regenerate --path=/about-us   only these pages (relative to the site)\n" .
+                "  regenerate --node=62          only the pages of these nodes\n" .
+                "  clear [--path|--node]         remove stored pages (all of the site's by default)\n" .
+                "  --site=<siteaccess>  one site; default every cacheable one\n" .
+                "  --max-pages=<n> --max-depth=<n>  crawl limits for a full regeneration\n\n" .
+                "  exp:cache static status\n  exp:cache static regenerate --site=site --dry-run\n" .
+                "  exp:cache static regenerate --node=2\n  exp:cache static clear --site=site" ),
+            'httpcache' => array( 'httpcache status|clear|purge|gc|reset-stats|renew-contract [--url=<u>] [--node=<id>] [--tag=<t>] [--keep]',
+                "The role-aware HTTP cache (httpcache.ini, exphttpcache):\n" .
+                "  status             enabled, entries on disk, generation, hit rate\n" .
+                "  clear              every page in every context (\"Clear HTTP cache\")\n" .
+                "  purge --node=62    the pages of these nodes (tag l62)\n" .
+                "  purge --url=/about-us   the page a url shows (resolved to its node)\n" .
+                "  purge --tag=c17,pl2     pages carrying these tags\n" .
+                "  gc                 remove expired and purged entries from disk\n" .
+                "  reset-stats        start the hit/miss counters again\n" .
+                "  renew-contract     the contract (contract.php) is written again: removed\n" .
+                "                     here, the next web request of a cached siteaccess writes\n" .
+                "                     it from httpcache.ini and its own session settings; the\n" .
+                "                     stored pages are cleared too (--keep keeps them)\n\n" .
+                "  exp:cache httpcache status\n  exp:cache httpcache purge --url=https://example.com/about-us --dry-run\n" .
+                "  exp:cache httpcache renew-contract --siteaccess=<name> --dry-run" ),
+            'querycache' => array( 'querycache status|clear',
+                "The SQL query cache (querycache.ini). clear starts a new generation: every\n" .
+                "stored result is stale at once (\"Clear query cache\").\n\n  exp:cache querycache clear" ),
+            'velocity' => array( 'velocity status|clear',
+                "Velocity's response cache; the same functions as exp:velocity cache stats\n" .
+                "and exp:velocity cache clear. clear touches the generation marker, so every\n" .
+                "page stored before now is rendered again; no restart is needed.\n\n  exp:cache velocity status\n  exp:cache velocity clear" ),
+            'precompress' => array( 'precompress status|clear',
+                "Precompressed static files Velocity keeps (velocity.ini PrecompressStatic,\n" .
+                "var/tmp/precompress). clear removes them; the server compresses a file again\n" .
+                "on its next request. The engine has no rebuild of its own: files are built\n" .
+                "on first request, and an edited file gets a new entry by itself.\n\n  exp:cache precompress status\n  exp:cache precompress clear --dry-run" ),
+            'opcache' => array( 'opcache status|reset',
+                "OPcache of THIS process. A command-line script has its own OPcache (if\n" .
+                "opcache.enable_cli is on), so this never reaches a web server: reset the\n" .
+                "web server's on Setup > Cache, or reload that server.\n\n  exp:cache opcache status" ),
+            'apcu' => array( 'apcu status|clear',
+                "APCu of THIS process; like opcache, a command-line script has its own.\n" .
+                "Empty the web server's on Setup > Cache.\n\n  exp:cache apcu status" ),
+        );
     }
 
     /**
