@@ -148,6 +148,8 @@ class eZFSFileHandlerPurgeTest extends ezpTestCase
     {
         if ( $this->isRoot() )
             $this->markTestSkipped( 'The superuser can delete from a read-only directory.' );
+        if ( PHP_OS_FAMILY === 'Windows' )
+            $this->markTestSkipped( 'A read-only directory does not stop a delete on Windows.' );
         $dir = $this->baseDir . '/locked';
         mkdir( $dir );
         $file = $dir . '/stays.cache';
@@ -172,6 +174,8 @@ class eZFSFileHandlerPurgeTest extends ezpTestCase
     {
         if ( $this->isRoot() )
             $this->markTestSkipped( 'The superuser can delete from a read-only directory.' );
+        if ( PHP_OS_FAMILY === 'Windows' )
+            $this->markTestSkipped( 'A read-only directory does not stop a delete on Windows.' );
         mkdir( $this->cacheDir, 0777, true );
         file_put_contents( $this->cacheDir . '/stays.cache', 'x' );
         chmod( $this->cacheDir, 0555 );
