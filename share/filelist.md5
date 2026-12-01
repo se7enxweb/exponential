@@ -31839,3 +31839,4 @@ ad4436f437758276c5274c2bc55c3e41  doc/eng-us/help/businesses/newsletters/layout-
 3786a344ebdec0d14d401aa07e1b1df0  tests/tests/kernel/classes/mailpreferences/MailPreferencesTableExistsTest.php
 474ccfa8e862a550d3a1f02bc5baf39f  tests/tests/lib/ezdb/mongodb/expMongoDBQualifiedColumnAndSubqueryTest.php
 a69bed6d302c1485c959a494c856751f  tests/tests/lib/ezdb/mongodb/expMongoDBQueryTranslationLiveTest.php
+6b0834b1eebcb4ad8a8aaed20a884419  tests/tests/design/AdminComponentClassClashTest.php
