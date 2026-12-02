@@ -18,7 +18,7 @@ people who made the original is not, and is unfair even where the law is unclear
 |---|---|
 | The extension and design names | Folder, `DesignExtensions[]`, `SiteDesign` documentation ([Naming your theme extension](../extensions/naming-your-theme-extension.md)) |
 | The human name | `ezinfo.php` `Name`, `extension.xml` `<name>`, README |
-| The package name | `composer.json` `name`, `extra.ezpublish-legacy-extension-name` |
+| The package name | `composer.json` `name`, `extra.exponential-extension-name` |
 | Your website and support | `Info_url`, `homepage`, `support` |
 | Your own new work | Add your copyright line for it |
 

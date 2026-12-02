@@ -182,6 +182,16 @@ role-aware HTTP cache now keeps such pages for the time that is left (clear it o
 `settings/override/site.ini.append.php` (the update does not change it). See
 [Pages that expire on time (BC)](bc/6.0/cache-until.md).
 
+**Updating to 6.0.15 or later: the extension package type `exponential-extension`.** From
+`se7enxweb/exponential-legacy-installer` 2.2.6 on, extensions use the Composer type `exponential-extension` and name
+their folder with `extra.exponential-extension-name`; the se7enxweb extensions were republished that way and require
+the installer `^2.2.6`. `composer update` brings that installer along, because the root requires it. Nothing else
+changes: the original type `ezpublish-legacy-extension` and key `extra.ezpublish-legacy-extension-name` are still
+accepted, every extension lands in the same `extension/<name>` folder as before, and your own extensions need no
+change. If your `composer.json` pins the installer below 2.2.6, raise the pin: the republished extensions require
+`^2.2.6`, so Composer would not install their new releases. Switching your own extensions is optional; see
+[composer.json for an extension](help/extension-development/part-3-extension-developer/composer-json-for-extensions.md#the-type-exponential-extension-and-the-older-ezpublish-legacy-extension).
+
 ## 5. Update the database
 
 The database update files are in `update/database/<engine>/6.0/`:

@@ -55,7 +55,7 @@ Reference: [Extension list: sort, inspect and download](../features/6.0/extensio
 
 Pick the way that fits. All three end with the same folder under `extension/`.
 
-**With Composer** (the extension's package declares the `ezpublish-legacy-extension` install type; see the extension's
+**With Composer** (the extension's package declares the `exponential-extension` install type; see the extension's
 page for the package name):
 
 ```bash

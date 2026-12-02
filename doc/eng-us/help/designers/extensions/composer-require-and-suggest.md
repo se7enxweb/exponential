@@ -24,7 +24,7 @@ This page is for designers deciding what their theme's `composer.json` should pu
 - `sevenx_themes_media` requires only PHP (`^8.0 || ^8.1 || ^8.2 || ^8.3 || ^8.4`) and **suggests**
   `se7enxweb/explayouts` (renders the layout structure its templates are written for), `se7enxweb/expsite-data-media`
   (the content model and data it renders) and `se7enxweb/expsite-api`.
-- `ezwebin` **requires** `se7enxweb/ezpublish-legacy-installer` and `se7enxweb/expui`, and suggests three smaller
+- `ezwebin` **requires** `se7enxweb/exponential-legacy-installer` (`^2.2.6`) and `se7enxweb/expui`, and suggests three smaller
   extensions with a `~5.3` constraint.
 
 Both are reasonable: the media theme leaves the choice of data to the site; ezwebin cannot draw without expui.

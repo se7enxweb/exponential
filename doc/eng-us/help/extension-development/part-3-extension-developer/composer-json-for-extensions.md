@@ -4,7 +4,7 @@ audience: developer, app-creator
 category: extension-development
 order: 60
 summary: The composer.json that installs an extension into extension/<name>: package type, installer, extension name, PHP and kernel requirements, license, authors, with two real examples.
-keywords: composer.json, composer, packagist, ezpublish-legacy-extension, ezpublish-legacy-extension-name, installer, require, php version, license, authors, support, package name
+keywords: composer.json, composer, packagist, exponential-extension, ezpublish-legacy-extension, exponential-extension-name, ezpublish-legacy-extension-name, installer, require, php version, license, authors, support, package name
 type: help
 ---
 # composer.json for an extension
@@ -20,7 +20,7 @@ Packagist. This chapter explains the fields that matter for an extension, using 
 {
     "name": "se7enxweb/expqueue",
     "description": "The Exponential job queue: a generic, database-backed job queue ...",
-    "type": "ezpublish-legacy-extension",
+    "type": "exponential-extension",
     "homepage": "https://github.com/se7enxweb/expqueue",
     "license": "GPL-2.0-or-later",
     "authors": [
@@ -35,10 +35,10 @@ Packagist. This chapter explains the fields that matter for an extension, using 
         "ext-json": "*",
         "ext-mbstring": "*",
         "se7enxweb/exponential": "^6.0.14",
-        "se7enxweb/ezpublish-legacy-installer": "*"
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
     },
     "extra": {
-        "ezpublish-legacy-extension-name": "expqueue"
+        "exponential-extension-name": "expqueue"
     }
 }
 ```
@@ -48,10 +48,10 @@ Packagist. This chapter explains the fields that matter for an extension, using 
 | Field | What to write | Why |
 |---|---|---|
 | `name` | `<vendor>/<package>`, lower case | the Packagist name; usually the repository name |
-| `type` | `ezpublish-legacy-extension` | tells the installer to put the package in `extension/` |
-| `extra.ezpublish-legacy-extension-name` | the folder name | the installer names the folder after it; without it the package name is used |
+| `type` | `exponential-extension` | tells the installer to put the package in `extension/` |
+| `extra.exponential-extension-name` | the folder name | the installer names the folder after it; without it the package name is used |
 | `require.php` | the PHP versions you tested | `>=8.0`, or a list such as `^8.0 \|\| ^8.1 \|\| ^8.2 \|\| ^8.3 \|\| ^8.4` |
-| `require` of a legacy installer | `se7enxweb/ezpublish-legacy-installer` or `se7enxweb/exponential-legacy-installer` | the Composer plugin that knows the extension type (the kernel's `composer.json` requires both) |
+| `require` of the installer | `"se7enxweb/exponential-legacy-installer": "^2.2.6"` | the Composer plugin that knows the extension type; 2.2.6 is the first version that knows `exponential-extension` (an older one would put the package in `vendor/`) |
 | `require.se7enxweb/exponential` | the kernel versions your code needs, when it uses new kernel APIs | Composer refuses an installation with an older kernel |
 | `require.ext-*` | PHP extensions you call | a clear error instead of a fatal at run time |
 | `license` | an SPDX identifier: `GPL-2.0-or-later` | Packagist and tools read it |
@@ -62,6 +62,30 @@ Packagist. This chapter explains the fields that matter for an extension, using 
 Do not put `version` into `composer.json` unless you keep it in step with every tag: Packagist takes versions from
 tags. If you keep one, bump it with `ezinfo.php` and `extension.xml`
 ([Bumping ezinfo.php and extension.xml](../part-7-releasing/bumping-ezinfo-and-extension-xml.md)).
+
+## The type `exponential-extension` and the older `ezpublish-legacy-extension`
+
+From `se7enxweb/exponential-legacy-installer` 2.2.6 on, the extension type is `exponential-extension` and the folder
+key is `extra.exponential-extension-name`. The setup wizards write both from Exponential 6.0.15 on, and the
+se7enxweb extensions were republished with them.
+
+> **Note: the old type and key keep working.** This is not a break in compatibility. The installer still accepts
+> the original type `ezpublish-legacy-extension` and the original key `extra.ezpublish-legacy-extension-name`, so
+> every package published with them installs exactly as before, into the same folder. When a package carries both
+> keys, `exponential-extension-name` wins. The only requirement of the new type is the installer: with an installer
+> older than 2.2.6, a package of type `exponential-extension` is not recognized and lands in `vendor/`.
+
+To switch an extension you maintain:
+
+1. Set `"type": "exponential-extension"`.
+2. Require `"se7enxweb/exponential-legacy-installer": "^2.2.6"`; drop a requirement of
+   `ezsystems/ezpublish-legacy-installer` or `se7enxweb/ezpublish-legacy-installer` (2.2.6 replaces both).
+3. Add `"exponential-extension-name": "<folder>"` under `extra`, with exactly the folder name the extension has today.
+   You may keep `ezpublish-legacy-extension-name` next to it with the same value; the se7enxweb packages do.
+4. Run `composer validate`, install the package in a test installation and check that it lands in the same
+   `extension/<folder>`, then tag a new release. Never change the tag of a release already published.
+
+Nothing forces the switch: an extension that keeps the old type keeps installing.
 
 ## Crediting the original author
 

@@ -20,7 +20,7 @@ the fix. For problems inside templates, see [Debugging a design](../theme-design
 | A new `.tpl` file is ignored; the page is empty | The template override cache still has the old list | `php bin/php/ezcache.php --clear-id=template-override --allow-root-user` |
 | Another theme's template wins | Loading order | [Loading order and which theme wins](loading-order-for-themes.md) |
 | The About page shows a dash for the version | `ezinfo.php` or `extension.xml` lacks it, or `extension.xml` has another value | [Keeping every version field in sync](keeping-version-fields-in-sync.md) |
-| Composer puts the theme into `extension/my-theme` | `extra.ezpublish-legacy-extension-name` is missing | [The Composer installer and the folder name](composer-installer-and-extension-name.md) |
+| Composer puts the theme into `extension/my-theme` | `extra.exponential-extension-name` is missing | [The Composer installer and the folder name](composer-installer-and-extension-name.md) |
 | "Unknown template operator" for the theme's operator | `autoloads/eztemplateautoload.php` or `ExtensionAutoloadPath[]` is missing | [Template operators in a theme](template-operators-in-a-theme.md) |
 | A new PHP class is not found | Autoload array not regenerated, or the PHP service not reloaded | `php bin/php/ezpgenerateautoloads.php -e`, then reload PHP-FPM or Velocity |
 | Theme texts stay in English | `TranslationExtensions[]` missing, or the translation cache | [Translations in a theme](translations-in-a-theme.md) |

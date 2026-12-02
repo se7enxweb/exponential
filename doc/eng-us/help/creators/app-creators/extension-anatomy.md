@@ -50,7 +50,7 @@ The real catalogue of every extension point, with the INI line that registers it
 |---|---|
 | `extension.xml` | `<metadata>` with `name`, `version`, `copyright`, `license`, `info_url`; `<dependencies>` with `<requires><extension name="..."/></requires>` |
 | `ezinfo.php` | class `<extension>Info` with a static `info()` returning `Name`, `Version`, `Copyright`, `License`, `Info_url` |
-| `composer.json` | the Composer package, type `ezpublish-legacy-extension`, license, requirements |
+| `composer.json` | the Composer package, type `exponential-extension`, license, requirements |
 
 The about page (`/ezinfo/about`) reads `extension.xml` first, so both files must state the same version
 ([About and package pages](../../../features/6.0/about-and-package-pages.md),

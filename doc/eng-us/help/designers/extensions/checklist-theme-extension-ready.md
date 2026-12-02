@@ -30,7 +30,7 @@ This page is for designers about to release or hand over a theme. Copy the list 
 
 ## Packaging
 
-- [ ] `composer validate` passes; `extra.ezpublish-legacy-extension-name` names the folder.
+- [ ] `composer validate` passes; `extra.exponential-extension-name` names the folder.
 - [ ] A test install with Composer lands in the right folder and renders.
 - [ ] Bundled `.ezpkg` files validate and install on a test site.
 

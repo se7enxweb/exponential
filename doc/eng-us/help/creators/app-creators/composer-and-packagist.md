@@ -4,7 +4,7 @@ audience: app-creator, developer
 category: app-creation
 order: 450
 summary: Publish an extension as a Composer package - the package name and type, version constraints, tags, Packagist and its webhook, installing a package into an installation, and updating safely.
-keywords: Composer, Packagist, composer.json, package, version constraint, tilde, tag, webhook, composer require, composer update, ezpublish-legacy-extension, app creator
+keywords: Composer, Packagist, composer.json, package, version constraint, tilde, tag, webhook, composer require, composer update, exponential-extension, ezpublish-legacy-extension, app creator
 type: help
 ---
 # Composer packages and Packagist
@@ -25,8 +25,8 @@ Exponential and every extension it ships are Composer packages on [Packagist](ht
 | Key | Value |
 |---|---|
 | `name` | `vendor/name` in lower case |
-| `type` | `ezpublish-legacy-extension` |
-| `extra.ezpublish-legacy-extension-name` | the directory name under `extension/` |
+| `type` | `exponential-extension` |
+| `extra.exponential-extension-name` | the directory name under `extension/` |
 | `license` | an SPDX id, for example `GPL-2.0-or-later` |
 | `require` | PHP version and libraries |
 

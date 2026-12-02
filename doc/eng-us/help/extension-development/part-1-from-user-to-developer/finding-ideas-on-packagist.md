@@ -4,7 +4,7 @@ audience: user, developer, designer, app-creator
 category: extension-development
 order: 100
 summary: Packagist lists every package of the extension type: how to find them, read versions, requirements and licenses, and install one on a development installation.
-keywords: packagist, composer, ezpublish-legacy-extension, package type, versions, require, license, composer show, composer require, vendor se7enxweb
+keywords: packagist, composer, exponential-extension, ezpublish-legacy-extension, package type, versions, require, license, composer show, composer require, vendor se7enxweb
 type: help
 ---
 # Finding ideas on Packagist
@@ -16,35 +16,46 @@ someone looking for ideas it is a second catalogue, organized by package rather 
 ## The extension package type
 
 Composer packages say what they are with a `type`. Extensions for this code base use the type
-`ezpublish-legacy-extension`; the installer package (`se7enxweb/exponential-legacy-installer`) recognizes that type
-and puts the package into `extension/<name>` instead of `vendor/`. The name of the folder comes from
-`extra.ezpublish-legacy-extension-name` in the package's `composer.json`, for example:
+`exponential-extension`; the installer package (`se7enxweb/exponential-legacy-installer`, 2.2.6 or later) recognizes
+that type and puts the package into `extension/<name>` instead of `vendor/`. The name of the folder comes from
+`extra.exponential-extension-name` in the package's `composer.json`, for example:
 
 ```json
 {
     "name": "se7enxweb/str_replace",
-    "type": "ezpublish-legacy-extension",
+    "type": "exponential-extension",
     "license": "GPL-2.0-or-later",
+    "require": {
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
+    },
     "extra": {
-        "ezpublish-legacy-extension-name": "str_replace"
+        "exponential-extension-name": "str_replace"
     }
 }
 ```
 
+Many packages, most of them older, still use the original type `ezpublish-legacy-extension` and the key
+`extra.ezpublish-legacy-extension-name`. The installer accepts both, so they install the same way; look for both
+types when you search.
+
 ## List every extension package
 
 Packagist has a listing by type. In a browser:
+[packagist.org/packages/list.json?type=exponential-extension](https://packagist.org/packages/list.json?type=exponential-extension)
+and
 [packagist.org/packages/list.json?type=ezpublish-legacy-extension](https://packagist.org/packages/list.json?type=ezpublish-legacy-extension).
 From a terminal:
 
 ```bash
+curl -s 'https://packagist.org/packages/list.json?type=exponential-extension' | grep -o '"[^"]*/[^"]*"' | wc -l
 curl -s 'https://packagist.org/packages/list.json?type=ezpublish-legacy-extension' | grep -o '"[^"]*/[^"]*"' | wc -l
 curl -s 'https://packagist.org/packages/list.json?vendor=se7enxweb' | grep -o '"se7enxweb/[^"]*"'
 ```
 
-When this page was written (October 2026), Packagist listed 398 packages of the extension type, 127 of them under
-the `se7enxweb` vendor, and 218 packages under `se7enxweb` in total (the rest are libraries, distributions and
-bundles). The numbers change; run the commands for today's.
+When this page was first written (October 2026), Packagist listed 398 packages of the type
+`ezpublish-legacy-extension`, 127 of them under the `se7enxweb` vendor, and 218 packages under `se7enxweb` in total
+(the rest are libraries, distributions and bundles). With installer 2.2.6, 139 se7enxweb extensions were republished with
+the type `exponential-extension`. The numbers change; run the commands for today's.
 
 ## Read a package
 

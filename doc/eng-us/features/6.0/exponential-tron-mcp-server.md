@@ -48,7 +48,7 @@ templates, prompts, pagination and structured content.
 ## How it reaches an installation
 
 - **Composer.** The root `composer.json` requires `se7enxweb/tron`. The package is of type
-  `ezpublish-legacy-extension` and is installed into `extension/tron`, like the other required extensions.
+  `exponential-extension` and is installed into `extension/tron`, like the other required extensions.
 - **The protocol layer.** On PHP 8.2 and later, when the package `mcp/sdk` (the official MCP PHP SDK, Apache 2.0) and
   a PSR-7 implementation such as `nyholm/psr7` are installed, Tron hands JSON-RPC, version negotiation, the lifecycle and
   both transports to the SDK. `se7enxweb/exponential-php-floor` 1.3.14, the line for PHP 8.4 and later, brings

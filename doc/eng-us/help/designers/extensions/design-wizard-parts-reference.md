@@ -72,15 +72,17 @@ registered: add the file yourself ([Template operators in a theme](template-oper
 |---|---|---|
 | **ezinfo.php** | on | `ezinfo.php` ([ezinfo.php](ezinfo-php.md)) |
 | **extension.xml** | on | `extension.xml` ([extension.xml](extension-xml.md)) |
-| **composer.json** | on | `composer.json` with `name` = `<vendor>/<name with dashes>`, `type` = `ezpublish-legacy-extension`, `license`, `require.php` = `>=7.4`, `extra.ezpublish-legacy-extension-name` and `extra.installer-name` = `<name>` |
+| **composer.json** | on | `composer.json` with `name` = `<vendor>/<name with dashes>`, `type` = `exponential-extension`, `license`, `require.php` = `>=7.4`, `require.se7enxweb/exponential-legacy-installer` = `^2.2.6`, `extra.exponential-extension-name` and `extra.installer-name` = `<name>` |
 | **README.md** | on | What it is, how to switch it on, what is inside |
 | **.gitignore** | on | Keeps editor leftovers and build output out of the repository |
 | **LICENSE** | on | The text of the license you chose |
 
 Raise `require.php` in `composer.json` to the PHP versions you really test. From 6.0.15 on the wizard writes
-`extra.ezpublish-legacy-extension-name`, the key the installer reads, so the package installs into `extension/<name>`.
-A `composer.json` from an older wizard has only `installer-name`, which the installer does not read: add
-`"ezpublish-legacy-extension-name": "<name>"` to `extra` ([The Composer installer and the folder name](composer-installer-and-extension-name.md)).
+`extra.exponential-extension-name`, the key the installer reads, so the package installs into `extension/<name>`.
+The type `exponential-extension` needs the installer 2.2.6 or later, which is why the wizard requires it; an older
+installer would put the package in `vendor/`. A `composer.json` from an older wizard has the original type
+`ezpublish-legacy-extension`, which still works, and only `installer-name`, which the installer does not read: add
+`"exponential-extension-name": "<name>"` to `extra` ([The Composer installer and the folder name](composer-installer-and-extension-name.md)).
 
 ## Related pages
 

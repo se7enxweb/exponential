@@ -130,7 +130,7 @@ how to find and fix every case.
 `ezinfo.php` names the extension, version `1.0.0`, the copyright of 7x and of the original author (2005), and the
 license. Its `info()` method is not declared `static`, which still works but differs from the convention the kernel
 reads best; see [ezinfo.php](../part-3-extension-developer/ezinfo-php.md). `composer.json` declares the package
-`se7enxweb/str_replace` of type `ezpublish-legacy-extension`, `GPL-2.0-or-later`, and requires `"php": ">=5.0.0"`,
+`se7enxweb/str_replace` of type `exponential-extension`, `GPL-2.0-or-later`, and requires `"php": ">=5.0.0"`,
 another sign of its age: a modernized package states the PHP versions it was tested on.
 
 ## Extension 2: owsimpleoperator

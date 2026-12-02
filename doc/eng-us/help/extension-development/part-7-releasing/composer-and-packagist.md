@@ -4,7 +4,7 @@ audience: developer, designer, app-creator
 category: extension-development
 order: 50
 summary: Register an extension on Packagist so sites can install it with composer require - the composer.json it needs, submitting the repository, how versions come from tags, and how users install and update it.
-keywords: Composer, Packagist, composer require, submit package, composer.json, tags, versions, ezpublish-legacy-extension, installer, update
+keywords: Composer, Packagist, composer require, submit package, composer.json, tags, versions, exponential-extension, ezpublish-legacy-extension, installer, update
 type: help
 ---
 # Composer and Packagist
@@ -17,8 +17,8 @@ what users then do.
 
 - The repository is public on GitHub (or another host Packagist can read).
 - `composer.json` is valid and complete ([composer.json for an extension](../part-3-extension-developer/composer-json-for-extensions.md)):
-  `name`, `description`, `type` `ezpublish-legacy-extension`, `license`, `require` with `php` and an installer, and
-  `extra.ezpublish-legacy-extension-name`.
+  `name`, `description`, `type` `exponential-extension`, `license`, `require` with `php` and an installer, and
+  `extra.exponential-extension-name`.
 - `composer validate` passes.
 - There is at least one tag ([Choosing the next version number](choosing-the-next-version.md)).
 
@@ -54,7 +54,7 @@ composer require your-account/myext:^1.2
 
 Composer finds the package, checks that its requirements fit the site (PHP version, other packages), downloads it,
 and the legacy installer plugin puts it into `extension/myext/` (the name from
-`extra.ezpublish-legacy-extension-name`). Then the user activates it and clears the caches, as your README says.
+`extra.exponential-extension-name`). Then the user activates it and clears the caches, as your README says.
 
 Later:
 

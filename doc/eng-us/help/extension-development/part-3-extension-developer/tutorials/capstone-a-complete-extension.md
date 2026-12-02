@@ -63,15 +63,15 @@ extension/mysite_hello/
 {
     "name": "your-organization/mysite_hello",
     "description": "Greetings, a rating field and a nightly digest for Exponential.",
-    "type": "ezpublish-legacy-extension",
+    "type": "exponential-extension",
     "license": "GPL-2.0-or-later",
     "authors": [ { "name": "Your Organization", "role": "Author" } ],
     "require": {
         "php": ">=8.0",
         "se7enxweb/exponential": "^6.0.14",
-        "se7enxweb/ezpublish-legacy-installer": "*"
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
     },
-    "extra": { "ezpublish-legacy-extension-name": "mysite_hello" },
+    "extra": { "exponential-extension-name": "mysite_hello" },
     "support": { "issues": "https://github.com/your-organization/mysite_hello/issues" }
 }
 ```

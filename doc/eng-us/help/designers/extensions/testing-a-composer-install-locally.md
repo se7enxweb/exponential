@@ -34,7 +34,7 @@ it. Use a throwaway installation, never a live site.
    Expected: Composer reports installing `yourvendor/mytheme` from the path repository.
 
 3. Check the folder: `ls extension/mytheme/ezinfo.php extension/mytheme/extension.xml`. If the folder has another
-   name, fix `extra.ezpublish-legacy-extension-name`
+   name, fix `extra.exponential-extension-name`
    ([The Composer installer and the folder name](composer-installer-and-extension-name.md)).
 4. Activate the theme, regenerate the autoloads, clear the caches, and open a page of a siteaccess that uses it
    ([Activating a theme](activating-a-theme-extension.md)).

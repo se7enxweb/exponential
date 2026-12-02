@@ -116,7 +116,7 @@ The curated description of every entry is [Extension points](../../../bc/6.0/rad
 | It is not | Because |
 |---|---|
 | A change to a file in `kernel/` | That is lost at the next upgrade. Use a setting, an override or an event instead. |
-| A Composer library | A library under `vendor/` is plain PHP code. An extension can *be* installed by Composer (its package type is `ezpublish-legacy-extension`), but it still lands in `extension/`. |
+| A Composer library | A library under `vendor/` is plain PHP code. An extension can *be* installed by Composer (its package type is `exponential-extension`), but it still lands in `extension/`. |
 | Content | Content lives in the database. An extension can *create* content classes or ship sample content in a package, but the content itself belongs to the site. |
 | Automatically safe | An extension runs with the same rights as the kernel. Read [Evaluating an old extension](evaluating-an-old-extension.md) before you install one you do not know. |
 

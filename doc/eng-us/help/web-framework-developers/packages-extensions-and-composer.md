@@ -4,7 +4,7 @@ audience: web-framework-developer, developer
 category: web-frameworks
 order: 390
 summary: The extension is Exponential's unit of code, like a Symfony bundle, a Laravel package, a Django app or a Rails engine - its directory layout, metadata, activation globally or per siteaccess, loading order, installing it with Composer from Packagist, and using ordinary Composer libraries inside it.
-keywords: extension, bundle, package, Django app, Rails engine, Composer, Packagist, ezpublish-legacy-extension, extension.xml, ezinfo.php, ActiveExtensions, ActiveAccessExtensions, autoloads, loading order, web framework developer
+keywords: extension, bundle, package, Django app, Rails engine, Composer, Packagist, exponential-extension, ezpublish-legacy-extension, extension.xml, ezinfo.php, ActiveExtensions, ActiveAccessExtensions, autoloads, loading order, web framework developer
 type: help
 ---
 # Packages: extensions, Composer and bundles
@@ -44,7 +44,7 @@ Composer packages ([Anatomy of an extension](../creators/app-creators/extension-
 |---|---|
 | `extension.xml` | `<metadata>` with name, version, copyright, license, info URL; `<dependencies>` on other extensions |
 | `ezinfo.php` | class `<extension>Info` with a static `info()` (Name, Version, Copyright, License, Info_url) |
-| `composer.json` | the Composer package, type `ezpublish-legacy-extension`, with `extra.ezpublish-legacy-extension-name` |
+| `composer.json` | the Composer package, type `exponential-extension`, with `extra.exponential-extension-name` |
 
 The about page (`/ezinfo/about`) reads `extension.xml` first, so both version fields must agree
 ([Versions and releases](../creators/app-creators/versions-and-releases.md)).
@@ -66,7 +66,7 @@ composer require yourvendor/expdemo:~1.0.0
 php bin/php/ezpgenerateautoloads.php -e
 ```
 
-The package lands in `extension/<name>`, the name given by `extra.ezpublish-legacy-extension-name`. Versions come from Git tags;
+The package lands in `extension/<name>`, the name given by `extra.exponential-extension-name`. Versions come from Git tags;
 a published tag is permanent ([Composer packages and Packagist](../creators/app-creators/composer-and-packagist.md)).
 `autoload.php` loads Composer's autoloader, so ordinary libraries required by your extension's `composer.json` are
 available to its classes.

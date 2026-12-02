@@ -49,9 +49,12 @@ Leave it where it is history: a changelog entry of 2012 says what the product wa
 header that names the old product as the work it was written for stays as written (it is part of the license notice).
 
 > **Note**
-> Do not change text inside a string that is an identifier: a `composer.json` `type` of `ezpublish-legacy-extension`
-> or an `extra` key `ezpublish-legacy-extension-name` are names the Composer installer looks for. They stay exactly
-> as they are.
+> Do not change text inside a string that is an identifier just because it carries the old name. The `composer.json`
+> `type` and the `extra` key are names the Composer installer looks for, so change them only to the names it knows:
+> `ezpublish-legacy-extension` may become `exponential-extension`, and `ezpublish-legacy-extension-name` may become
+> `exponential-extension-name`, together with a requirement of `se7enxweb/exponential-legacy-installer` `^2.2.6`
+> ([switching the type](../part-3-extension-developer/composer-json-for-extensions.md#the-type-exponential-extension-and-the-older-ezpublish-legacy-extension)).
+> The old names keep working, so leaving them is fine too. Any other spelling breaks the install.
 
 ## The ez prefix and new code
 

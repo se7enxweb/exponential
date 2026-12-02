@@ -4,7 +4,7 @@ audience: trainer, designer, developer
 category: training
 order: 74
 summary: Learners put their theme in a repository of its own with a .gitignore, make a first commit with a changelog prefix, and add a composer.json that installs the theme into the right extension folder. 45 minutes.
-keywords: theme design, git, git init, repository per theme, gitignore, commit message, Added, Updated, Removed, Renamed, Fixed, composer.json, ezpublish-legacy-extension, ezpublish-legacy-extension-name, composer validate, SPDX license
+keywords: theme design, git, git init, repository per theme, gitignore, commit message, Added, Updated, Removed, Renamed, Fixed, composer.json, exponential-extension, ezpublish-legacy-extension, exponential-extension-name, ezpublish-legacy-extension-name, composer validate, SPDX license
 type: help
 ---
 # Lesson 7.4: A theme under Git, with a composer.json
@@ -48,8 +48,8 @@ Sources: [Putting a theme under Git](../../../designers/extensions/putting-a-the
 3. **Commit messages** (3 minutes). What changed for the user and why, with a prefix, so the changelog can be built
    from the history. Example: `Fixed: The map popup escapes the address and the title`.
 4. **composer.json** (6 minutes). The fields that matter: `name` (`vendor/package`, lower case), `description`,
-   `type: ezpublish-legacy-extension`, `license` as an SPDX identifier equal to `LICENSE`, `authors`, `homepage`,
-   `support`, `require` (PHP and the installer plugin), and `extra.ezpublish-legacy-extension-name` (the folder name
+   `type: exponential-extension`, `license` as an SPDX identifier equal to `LICENSE`, `authors`, `homepage`,
+   `support`, `require` (PHP and the installer plugin), and `extra.exponential-extension-name` (the folder name
    below `extension/`). `version` is usually left out: Packagist reads it from the tag.
 
 ### Common questions
@@ -88,14 +88,14 @@ On your own training installation. Nothing is pushed anywhere.
    {
        "name": "training/training_theme",
        "description": "Training theme built in the Theme design course",
-       "type": "ezpublish-legacy-extension",
+       "type": "exponential-extension",
        "license": "GPL-2.0-or-later",
        "require": {
            "php": ">=8.0",
-           "se7enxweb/ezpublish-legacy-installer": "*"
+           "se7enxweb/exponential-legacy-installer": "^2.2.6"
        },
        "extra": {
-           "ezpublish-legacy-extension-name": "training_theme"
+           "exponential-extension-name": "training_theme"
        }
    }
    ```
@@ -117,7 +117,7 @@ On your own training installation. Nothing is pushed anywhere.
 
 1. Give two reasons for a repository per theme.
 2. Which `composer.json` field makes the installer place the package below `extension/`?
-   A. `name` B. `type: ezpublish-legacy-extension` C. `homepage` D. `version`
+   A. `name` B. `type: exponential-extension` C. `homepage` D. `version`
 3. Which field sets the folder name below `extension/`?
 4. Why is `version` usually left out of a theme's `composer.json`?
 5. Write a commit message for a change that makes the breadcrumb wrap on phones.
@@ -129,7 +129,7 @@ On your own training installation. Nothing is pushed anywhere.
    can be public while the site stays private
    ([Putting a theme under Git](../../../designers/extensions/putting-a-theme-under-git.md)).
 2. **B.**
-3. `extra.ezpublish-legacy-extension-name`.
+3. `extra.exponential-extension-name`.
 4. Packagist reads the version from the Git tag; a field in the file would have to be kept in sync by hand.
 5. For example `Updated: The breadcrumb wraps on narrow screens instead of overflowing`.
 

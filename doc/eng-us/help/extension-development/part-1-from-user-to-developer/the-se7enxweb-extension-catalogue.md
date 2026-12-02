@@ -147,7 +147,7 @@ feature is split into a domain core, an API, a user interface and pluggable quer
 
 | Package | What it does |
 |---|---|
-| [exponential-legacy-installer](https://github.com/se7enxweb/exponential-legacy-installer) | The Composer installer for packages of type `ezpublish-legacy-extension`: it puts each one into `extension/<name>` |
+| [exponential-legacy-installer](https://github.com/se7enxweb/exponential-legacy-installer) | The Composer installer for packages of type `exponential-extension`: it puts each one into `extension/<name>` |
 
 ## Suggested, not required
 

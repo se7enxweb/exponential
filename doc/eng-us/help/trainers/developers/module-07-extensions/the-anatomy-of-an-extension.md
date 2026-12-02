@@ -62,7 +62,7 @@ Source: [What an extension is](../../../extension-development/part-1-from-user-t
 3. **The switch** (3 minutes). `ActiveExtensions[]` for the whole installation, `ActiveAccessExtensions[]` for one
    siteaccess. Lesson 7.3 goes deeper.
 4. **What an extension is not** (2 minutes). Not a change in `kernel/`, not a Composer library (though Composer can
-   install it, with the package type `ezpublish-legacy-extension`), not content.
+   install it, with the package type `exponential-extension`), not content.
 
 ### Common questions
 

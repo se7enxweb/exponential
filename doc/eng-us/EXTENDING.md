@@ -75,7 +75,7 @@ Pick the smallest way that does the job. Each one keeps working across updates.
 | A different look of a page | A template override in a design | the `design/<design>/override/templates/` of an extension, with `override.ini.append.php` |
 | A theme of its own | A design extension | `extension/<name>/design/<design>/`, listed in `DesignExtensions[]` |
 | New pages, content types, operators, commands, jobs | A full extension | `extension/<name>/` |
-| The same, shared with other installations | A Composer package of that extension | its own repository, type `ezpublish-legacy-extension` |
+| The same, shared with other installations | A Composer package of that extension | its own repository, type `exponential-extension` |
 
 An extension is a folder named after the extension. The parts it may have:
 

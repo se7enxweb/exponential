@@ -4,7 +4,7 @@ audience: trainer, designer, developer
 category: training
 order: 73
 summary: Learners choose how to ship a theme (Composer, Composer with .ezpkg inside, or .ezpkg only), export their theme as an .ezpkg with ezpm after switching extension export on for it, inspect the archive, and switch export off again. 45 minutes.
-keywords: theme design, package, ezpkg, Composer, composer.json, ezpublish-legacy-extension, ezpm.php, create, add, export, ezextension, ExtensionExportSettings, AllowedExtensions, package/export_extension, secret check, site style, Setup Packages
+keywords: theme design, package, ezpkg, Composer, composer.json, exponential-extension, ezpublish-legacy-extension, ezpm.php, create, add, export, ezextension, ExtensionExportSettings, AllowedExtensions, package/export_extension, secret check, site style, Setup Packages
 type: help
 ---
 # Lesson 7.3: A Composer package or an .ezpkg
@@ -68,7 +68,7 @@ file that is handed around. The secret check refuses those, and the allow-list m
 **Can I ship the theme's content classes with Composer?** Yes, as `.ezpkg` class packages in the theme's `packages/`
 folder, imported by the installer ([Bundling content class packages](../../../designers/extensions/bundling-content-class-packages.md)).
 
-**What does `composer.json` need?** `type: ezpublish-legacy-extension` and `extra.ezpublish-legacy-extension-name`
+**What does `composer.json` need?** `type: exponential-extension` and `extra.exponential-extension-name`
 with the folder name ([composer.json for a theme](../../../designers/extensions/composer-json-for-a-theme.md)).
 
 ### Pitfalls

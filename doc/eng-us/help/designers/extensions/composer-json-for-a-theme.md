@@ -3,8 +3,8 @@ title: "composer.json for a theme"
 audience: designer, developer
 category: theme-extensions
 order: 300
-summary: Write the composer.json that makes a theme installable with composer require - name, description, type ezpublish-legacy-extension, license, authors, support, require, suggest and the extension name - with a complete example from a published theme.
-keywords: composer.json, composer, Packagist, ezpublish-legacy-extension, type, extra, ezpublish-legacy-extension-name, license, authors, support, composer validate
+summary: Write the composer.json that makes a theme installable with composer require - name, description, type exponential-extension, license, authors, support, require, suggest and the extension name - with a complete example from a published theme.
+keywords: composer.json, composer, Packagist, exponential-extension, ezpublish-legacy-extension, type, extra, exponential-extension-name, ezpublish-legacy-extension-name, license, authors, support, composer validate
 type: help
 ---
 # composer.json for a theme
@@ -20,7 +20,7 @@ This page is for designers who want users to install their theme with one comman
 {
     "name": "se7enxweb/cjw_themes_jumper",
     "description": "CJW Themes Jumper: the design starter for Exponential, served by the starter siteaccesses (port of the Nexus v2 starter look)",
-    "type": "ezpublish-legacy-extension",
+    "type": "exponential-extension",
     "keywords": [ "Exponential", "Exponential 6", "legacy extension", "design", "theme" ],
     "homepage": "https://github.com/se7enxweb/cjw_themes_jumper",
     "license": "GPL-2.0-or-later",
@@ -33,10 +33,10 @@ This page is for designers who want users to install their theme with one comman
     },
     "require": {
         "php": ">=8.0",
-        "se7enxweb/ezpublish-legacy-installer": "*"
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
     },
     "extra": {
-        "ezpublish-legacy-extension-name": "cjw_themes_jumper"
+        "exponential-extension-name": "cjw_themes_jumper"
     }
 }
 ```
@@ -47,12 +47,12 @@ This page is for designers who want users to install their theme with one comman
 |---|---|
 | `name` | `vendor/package`, lower case. It is the name users require and Packagist lists |
 | `description` | Shown on Packagist and in search results |
-| `type: ezpublish-legacy-extension` | Makes the legacy installer place the package below `extension/` |
+| `type: exponential-extension` | Makes the legacy installer place the package below `extension/` |
 | `license` | An SPDX identifier, the same license as the `LICENSE` file |
 | `authors`, `homepage`, `support` | Who made it and where to ask |
 | `require` | PHP versions, the installer plugin, extensions the theme cannot work without |
 | `suggest` | Extensions it works better with ([require and suggest](composer-require-and-suggest.md)) |
-| `extra.ezpublish-legacy-extension-name` | The folder name below `extension/` ([The Composer installer and the folder name](composer-installer-and-extension-name.md)) |
+| `extra.exponential-extension-name` | The folder name below `extension/` ([The Composer installer and the folder name](composer-installer-and-extension-name.md)) |
 | `version` | Usually left out: Packagist reads the version from the tag. If you keep it, keep it in sync |
 
 ## Step by step

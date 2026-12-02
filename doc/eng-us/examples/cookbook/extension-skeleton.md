@@ -84,22 +84,22 @@ builds on (`<extends>`); with `site.ini [ExtensionSettings] ExtensionOrdering=en
 
 ## 4. composer.json
 
-Only needed when the extension is installed with Composer. The package type `ezpublish-legacy-extension` and the
-`ezpublish-legacy-extension-name` make the installer put it in `extension/expexample`:
+Only needed when the extension is installed with Composer. The package type `exponential-extension` and the
+`exponential-extension-name` make the installer put it in `extension/expexample`:
 
 ```json
 {
     "name": "example/expexample",
     "description": "An example extension for Exponential 6",
-    "type": "ezpublish-legacy-extension",
+    "type": "exponential-extension",
     "license": "GPL-2.0-or-later",
     "require": {
         "php": ">=8.0",
         "se7enxweb/exponential": "^6.0",
-        "se7enxweb/ezpublish-legacy-installer": "*"
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
     },
     "extra": {
-        "ezpublish-legacy-extension-name": "expexample"
+        "exponential-extension-name": "expexample"
     }
 }
 ```

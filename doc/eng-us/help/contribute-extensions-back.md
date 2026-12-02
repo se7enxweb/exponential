@@ -141,11 +141,11 @@ Composer installs the extension into `extension/<name>/` through the installer t
 {
     "name": "yourvendor/myextension",
     "description": "What it does, in one sentence.",
-    "type": "ezpublish-legacy-extension",
+    "type": "exponential-extension",
     "license": "GPL-2.0-or-later",
     "authors": [ { "name": "Your Name" } ],
-    "require": { "se7enxweb/ezpublish-legacy-installer": "*" },
-    "extra": { "ezpublish-legacy-extension-name": "myextension" }
+    "require": { "se7enxweb/exponential-legacy-installer": "^2.2.6" },
+    "extra": { "exponential-extension-name": "myextension" }
 }
 ```
 

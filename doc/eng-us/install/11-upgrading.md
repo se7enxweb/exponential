@@ -489,6 +489,9 @@ admin's **Setup > Extensions** list shows it ([Extension list](../features/6.0/e
 order in which extensions load changed in 2026: [Extension loading order](../features/6.0/extension-loading-order.md).
 Composer-installed extensions are updated with their package: `composer update se7enxweb/<package>`, after reading
 the package's notes in the [extensions' release notes](../../changelogs/extensions/README.md).
+Since `se7enxweb/exponential-legacy-installer` 2.2.6 the extension package type is `exponential-extension`; the
+original type `ezpublish-legacy-extension` keeps working, so your own extensions need no change
+([composer.json for an extension](../help/extension-development/part-3-extension-developer/composer-json-for-extensions.md#the-type-exponential-extension-and-the-older-ezpublish-legacy-extension)).
 
 Some classic extensions have their own upgrade scripts in `bin/php/`:
 

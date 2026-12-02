@@ -315,15 +315,20 @@ Velocity is also published as operating system packages (`.deb`, `.rpm`) and as 
 
 ## 3.5 Extensions are Composer packages
 
-Every extension except the four kernel-shipped ones is a Composer package of type `ezpublish-legacy-extension`. The
+Every extension except the four kernel-shipped ones is a Composer package of type `exponential-extension`. The
 installer plugin `se7enxweb/exponential-legacy-installer` (required by `composer.json`) places such a package in
 `extension/<name>`:
 
 | The package says | It is installed in |
 |---|---|
-| `"extra": { "ezpublish-legacy-extension-name": "eztags" }` (package `se7enxweb/eztags`) | `extension/eztags` |
-| `"extra": { "ezpublish-legacy-extension-name": "explayouts_ui" }` (package `se7enxweb/explayouts-ui`) | `extension/explayouts_ui` |
-| no `ezpublish-legacy-extension-name` (package `vendor/name`) | `extension/name` |
+| `"extra": { "exponential-extension-name": "eztags" }` (package `se7enxweb/eztags`) | `extension/eztags` |
+| `"extra": { "exponential-extension-name": "explayouts_ui" }` (package `se7enxweb/explayouts-ui`) | `extension/explayouts_ui` |
+| no `exponential-extension-name` (package `vendor/name`) | `extension/name` |
+
+The type `exponential-extension` and the key `exponential-extension-name` are known to the installer from 2.2.6 on.
+Packages that still use the original type `ezpublish-legacy-extension` and key `ezpublish-legacy-extension-name`
+install exactly as before; when a package has both keys, `exponential-extension-name` wins
+([composer.json for an extension](../help/extension-development/part-3-extension-developer/composer-json-for-extensions.md#the-type-exponential-extension-and-the-older-ezpublish-legacy-extension)).
 
 So `composer.json` decides which extensions an installation has, and their versions:
 

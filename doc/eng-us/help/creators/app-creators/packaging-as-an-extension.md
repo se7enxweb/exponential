@@ -4,7 +4,7 @@ audience: app-creator, developer
 category: app-creation
 order: 440
 summary: Turn an application into an installable extension - repository layout, composer.json with the extension type, extension.xml and ezinfo.php, license and copyright, install steps, settings defaults, documentation and the checklist before others use it.
-keywords: packaging, extension, composer.json, ezpublish-legacy-extension, extension.xml, ezinfo.php, license, GPL, install, README, distribution, app creator
+keywords: packaging, extension, composer.json, exponential-extension, ezpublish-legacy-extension, extension.xml, ezinfo.php, license, GPL, install, README, distribution, app creator
 type: help
 ---
 # Packaging your application as an extension
@@ -41,17 +41,17 @@ expdemo/
 
 ## composer.json
 
-Extensions are Composer packages of type `ezpublish-legacy-extension`; the installer plugin places them in
+Extensions are Composer packages of type `exponential-extension`; the installer plugin places them in
 `extension/<name>` ([3.5 Extensions are Composer packages](../../../install/03-getting-the-code.md#35-extensions-are-composer-packages)):
 
 ```json
 {
     "name": "yourvendor/expdemo",
     "description": "Demo application for Exponential",
-    "type": "ezpublish-legacy-extension",
+    "type": "exponential-extension",
     "license": "GPL-2.0-or-later",
     "require": { "php": ">=8.0" },
-    "extra": { "ezpublish-legacy-extension-name": "expdemo" }
+    "extra": { "exponential-extension-name": "expdemo" }
 }
 ```
 

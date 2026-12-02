@@ -31,7 +31,7 @@ Follow it once, in order; at the end you have a theme that renders and a clean f
 
    Expected: `No syntax errors detected` and no output from `xmllint`.
 
-3. **Fix `composer.json`**: check that `extra` has `"ezpublish-legacy-extension-name": "mytheme"` (written by the
+3. **Fix `composer.json`**: check that `extra` has `"exponential-extension-name": "mytheme"` (written by the
    wizard from Exponential 6.0.15 on; add it to the output of an older wizard), set the PHP versions
    you test, add `homepage`, `support` and `authors`
    ([composer.json for a theme](composer-json-for-a-theme.md)). Check: `composer validate extension/mytheme/composer.json`.

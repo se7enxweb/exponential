@@ -40,8 +40,8 @@ General Public License, version 2 or later (`composer.json`: `"license": "GPL-2.
 
 > **A note on names.** Exponential grew out of a product with an older name. Some identifiers keep that history on
 > purpose: kernel classes start with `eZ` (`eZINI`, `eZDB`, `eZContentObject`), many extensions start with `ez`
-> (`ezjscore`, `ezoe`, `eztags`), the Composer package types are `ezpublish-legacy` and
-> `ezpublish-legacy-extension`, and the database rows that hold the version are called `ezpublish-version` and
+> (`ezjscore`, `ezoe`, `eztags`), the Composer package type of the kernel is `ezpublish-legacy` (extensions use
+> `exponential-extension`, and the original `ezpublish-legacy-extension` is still accepted), and the database rows that hold the version are called `ezpublish-version` and
 > `ezpublish-release`. They are names of code, not of the product, and this book writes them exactly as the code
 > does, because a command or a setting only works when it is spelled the way the code expects. The product itself is
 > always called Exponential. [Rebranding to Exponential](../features/6.0/rebranding-to-exponential.md) tells the
@@ -117,11 +117,12 @@ Extensions arrive in two ways:
 | Way | Which | Where they come from |
 |---|---|---|
 | Shipped inside the kernel repository | `ezjscore` (scripts, styles, jQuery, server functions), `ezoe` (the online editor), `ezformtoken` (form protection), `expservices` (remote services) | the `extension/` directory of the repository itself |
-| Installed by Composer | everything else `composer.json` requires, for example `eztags`, `ezflow`, `ezwebin`, `ezoracle`, `cjw_newsletter`, the `explayouts*` and `expsite*` packages, `sevenx_dse`, `sevenx_themes_simple` and `sevenx_themes_media` (package `se7enxweb/sevenx-themes-media`) | Packagist; each is a Composer package of type `ezpublish-legacy-extension` |
+| Installed by Composer | everything else `composer.json` requires, for example `eztags`, `ezflow`, `ezwebin`, `ezoracle`, `cjw_newsletter`, the `explayouts*` and `expsite*` packages, `sevenx_dse`, `sevenx_themes_simple` and `sevenx_themes_media` (package `se7enxweb/sevenx-themes-media`) | Packagist; each is a Composer package of type `exponential-extension` |
 
 The Composer plugin `se7enxweb/exponential-legacy-installer` places every package of type
-`ezpublish-legacy-extension` in `extension/<name>`, where `<name>` is the package's
-`extra.ezpublish-legacy-extension-name` or, when that is not set, the part of the package name after the slash. That
+`exponential-extension` (or of the original type `ezpublish-legacy-extension`, still accepted) in `extension/<name>`,
+where `<name>` is the package's
+`extra.exponential-extension-name` or, when that is not set, the part of the package name after the slash. That
 is why `se7enxweb/explayouts-ui` lands in `extension/explayouts_ui`: the package names its directory explicitly.
 [Chapter 3](03-getting-the-code.md#35-extensions-are-composer-packages) explains this in detail. The extensions and
 what each one does are listed in [Extensions](../features/6.0/extensions/README.md); building your own is covered by
