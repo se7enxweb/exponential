@@ -315,10 +315,12 @@ class expExtensionWizardBaseTest extends PHPUnit\Framework\TestCase
     {
         $data = json_decode( expExtensionWizardBaseTestWizard::call( 'composerJson', $this->settings( array( 'licence' => 'MIT' ) ) ), true );
         $this->assertSame( 'acme/k1e-base', $data['name'] );
-        $this->assertSame( 'ezpublish-legacy-extension', $data['type'] );
+        $this->assertSame( 'exponential-extension', $data['type'] );
+        // the installer knows the type from 2.2.6 on; an older one would put the package in vendor/
+        $this->assertSame( '^2.2.6', $data['require']['se7enxweb/exponential-legacy-installer'] );
         $this->assertSame( 'MIT', $data['license'] );
-        // the legacy extension installer reads ezpublish-legacy-extension-name, else the dashed name behind the slash
-        $this->assertSame( array( 'ezpublish-legacy-extension-name' => 'k1e_base', 'installer-name' => 'k1e_base' ), $data['extra'] );
+        // the legacy extension installer reads exponential-extension-name, else the dashed name behind the slash
+        $this->assertSame( array( 'exponential-extension-name' => 'k1e_base', 'installer-name' => 'k1e_base' ), $data['extra'] );
         $this->assertSame( array( array( 'name' => 'Ada Example' ) ), $data['authors'] );
         $data = json_decode( expExtensionWizardBaseTestWizard::call( 'composerJson', $this->settings( array( 'author' => '' ) ) ), true );
         $this->assertArrayNotHasKey( 'authors', $data );

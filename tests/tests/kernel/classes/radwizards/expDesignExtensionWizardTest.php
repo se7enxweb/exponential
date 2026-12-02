@@ -204,14 +204,15 @@ class expDesignExtensionWizardTest extends PHPUnit\Framework\TestCase
     }
 
     /**
-     * The folder the legacy extension installer puts the package in, by the rule of
-     * LegacyExtensionInstaller::getInstallPath(): extra.ezpublish-legacy-extension-name, else the part of the
-     * package name behind the slash.
+     * The folder the legacy extension installer puts the package in, by the rule of its getInstallPath()
+     * (ExponentialExtensionInstaller from 2.2.6 on, LegacyExtensionInstaller before): extra.exponential-extension-name,
+     * else extra.ezpublish-legacy-extension-name, else the part of the package name behind the slash.
      */
     private static function installerFolder( array $composer )
     {
-        if ( isset( $composer['extra']['ezpublish-legacy-extension-name'] ) )
-            return $composer['extra']['ezpublish-legacy-extension-name'];
+        foreach ( array( 'exponential-extension-name', 'ezpublish-legacy-extension-name' ) as $key )
+            if ( isset( $composer['extra'][$key] ) )
+                return $composer['extra'][$key];
         list( , $folder ) = explode( '/', $composer['name'], 2 );
         return $folder;
     }
@@ -220,15 +221,25 @@ class expDesignExtensionWizardTest extends PHPUnit\Framework\TestCase
     {
         $composer = json_decode( $this->generated()['composer.json'], true );
 
-        $this->assertSame( 'ezpublish-legacy-extension', $composer['type'] );
+        $this->assertSame( 'exponential-extension', $composer['type'] );
+        $this->assertSame( '^2.2.6', $composer['require']['se7enxweb/exponential-legacy-installer'] );
         $this->assertSame( 'acme/k1e-design-tpl', $composer['name'] );
         $this->assertSame( self::NAME, self::installerFolder( $composer ) );
 
-        // the rule above is the installer's: it reads this key and no other
-        $installer = expRadWizardTestHelper::root() . '/vendor/se7enxweb/exponential-legacy-installer/src/eZ/Publish/Composer/LegacyExtensionInstaller.php';
-        if ( is_file( $installer ) )
+        // the rule above is the installer's: it reads these keys and no other (2.2.6 and later: the new class;
+        // the installer of the project may still be older, then only the original key is checked)
+        $dir = expRadWizardTestHelper::root() . '/vendor/se7enxweb/exponential-legacy-installer/src/eZ/Publish/Composer/';
+        if ( is_file( $dir . 'ExponentialExtensionInstaller.php' ) )
         {
-            $source = file_get_contents( $installer );
+            $source = file_get_contents( $dir . 'ExponentialExtensionInstaller.php' );
+            $this->assertStringContainsString( "'exponential-extension-name'", $source );
+            $this->assertStringContainsString( "'ezpublish-legacy-extension-name'", $source );
+            $this->assertStringContainsString( "'exponential-extension'", $source );
+            $this->assertStringNotContainsString( 'installer-name', $source );
+        }
+        elseif ( is_file( $dir . 'LegacyExtensionInstaller.php' ) )
+        {
+            $source = file_get_contents( $dir . 'LegacyExtensionInstaller.php' );
             $this->assertStringContainsString( "\$extra['ezpublish-legacy-extension-name']", $source );
             $this->assertStringNotContainsString( 'installer-name', $source );
         }

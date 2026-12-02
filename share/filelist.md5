@@ -27098,7 +27098,7 @@ f6fa89e2db636a6b45c0c1eac0c1faf0  kernel/setup/expcontentextensionwizard.php
 8322fad8bec5594d7373d3217fd4a638  kernel/setup/expcronjobrunner.php
 4698ecdd18aed1a60e6fd2febbd66a09  kernel/setup/expdatatypewizard.php
 f2b4092b412261e00a58f1bff7264802  kernel/setup/expdesignextensionwizard.php
-04b63e545c1d31b3960dbb77ede9bc5b  kernel/setup/expextensionwizard.php
+eaaef6dc93a7c2922a118823457448b3  kernel/setup/expextensionwizard.php
 118f5dbf9baada103fb63eec1a3a5a11  kernel/setup/exphandlerwizard.php
 4639f259ca838e8c4887cd5324fa9b7a  kernel/setup/expkerneloverridewizard.php
 2241773abf5b2c970ee8eda347d141c5  kernel/setup/expmoduleextensionwizard.php
@@ -30333,8 +30333,8 @@ fc460c7b983e3d9bed6149086dbd747d  tests/tests/kernel/classes/permissions/eZUserA
 dd0fd5598f5041c4419d9efa03b210fd  tests/tests/kernel/classes/processtools/ExpPreloadStartUrlsTest.php
 57e7e1a7a4ca08d28c9348b683fa522d  tests/tests/kernel/classes/processtools/ExpProcessToolsTest.php
 0d15cbf0ed8896a8ce8fae3bd6ffc1a8  tests/tests/kernel/classes/radwizards/expContentExtensionWizardTest.php
-d67f76f1665b8a9945651b3efd6e8c15  tests/tests/kernel/classes/radwizards/expDesignExtensionWizardTest.php
-333de11bfe42367a948413436b854804  tests/tests/kernel/classes/radwizards/expExtensionWizardBaseTest.php
+ade480647507b3c1135e0b637f5a8ff1  tests/tests/kernel/classes/radwizards/expDesignExtensionWizardTest.php
+a4c95d070f59aae8c3a21e2e7c471d9e  tests/tests/kernel/classes/radwizards/expExtensionWizardBaseTest.php
 51d2b3f7e49dcd837f4a041c5826bd2f  tests/tests/kernel/classes/radwizards/expModuleExtensionWizardTest.php
 de9111a81ec80d9f0c79000d96768d6c  tests/tests/kernel/classes/radwizards/expModuleWizardTest.php
 a5e9511411952917c069bbff3b45e10c  tests/tests/kernel/classes/radwizards/expRadSurveyHelpersTest.php

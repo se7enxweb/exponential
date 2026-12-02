@@ -391,8 +391,11 @@ abstract class expExtensionWizard
     /**
      * composer.json for the extension.
      *
-     * The legacy extension installer (type ezpublish-legacy-extension) names the folder below extension/ after
-     * extra.ezpublish-legacy-extension-name, and without it after the part of the package name behind the slash,
+     * The package type is exponential-extension, which the legacy extension installer places below extension/ from
+     * se7enxweb/exponential-legacy-installer 2.2.6 on (older installers know only the original name
+     * ezpublish-legacy-extension and would put the package in vendor/), so the package requires that installer.
+     * The installer names the folder after extra.exponential-extension-name (or the original
+     * ezpublish-legacy-extension-name), and without it after the part of the package name behind the slash,
      * which has dashes where the extension name has underscores. So the key is always written, and the folder
      * is the extension name. installer-name is kept for installers that read that key instead.
      *
@@ -404,10 +407,10 @@ abstract class expExtensionWizard
         $package = array(
             'name'        => $settings['vendor'] . '/' . str_replace( '_', '-', $settings['name'] ),
             'description' => $settings['summary'],
-            'type'        => 'ezpublish-legacy-extension',
+            'type'        => 'exponential-extension',
             'license'     => $settings['licence'],
-            'require'     => array( 'php' => '>=7.4' ),
-            'extra'       => array( 'ezpublish-legacy-extension-name' => $settings['name'],
+            'require'     => array( 'php' => '>=7.4', 'se7enxweb/exponential-legacy-installer' => '^2.2.6' ),
+            'extra'       => array( 'exponential-extension-name' => $settings['name'],
                                     'installer-name' => $settings['name'] ),
         );
 
