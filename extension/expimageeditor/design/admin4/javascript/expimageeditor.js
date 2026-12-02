@@ -62,6 +62,11 @@
         return node;
     }
 
+    /** The kernel's Bootstrap Icon for an action button (the editor's own set below serves the tools) */
+    function actionIcon(name) {
+        return el('span', { 'class': 'a4-icon a4-bi-' + name, 'aria-hidden': 'true' });
+    }
+
     function icon(name) {
         return el('span', { 'class': 'expimageeditor-icon expimageeditor-icon-' + name, 'aria-hidden': 'true' });
     }
@@ -178,9 +183,9 @@
         this.stage = el('div', { 'class': 'expimageeditor-stage', id: 'expimageeditor-stage' });
         this.panel = el('div', { 'class': 'expimageeditor-panel', role: 'group', hidden: true });
         // admin4's controls (components.css): .a4-btn, .a4-btn-primary, .a4-icon-btn, .a4-field
-        this.saveButton = el('button', { type: 'button', 'class': 'a4-btn a4-btn-primary expimageeditor-save', disabled: true, text: t('save') });
-        this.cancelButton = el('button', { type: 'button', 'class': 'a4-btn expimageeditor-cancel', text: t('cancel') });
-        this.discardButton = el('button', { type: 'button', 'class': 'a4-btn a4-btn-outline-danger expimageeditor-discard', text: t('discard') });
+        this.saveButton = el('button', { type: 'button', 'class': 'a4-btn a4-btn-primary expimageeditor-save', disabled: true }, [actionIcon('floppy'), t('save')]);
+        this.cancelButton = el('button', { type: 'button', 'class': 'a4-btn expimageeditor-cancel' }, [actionIcon('x-lg'), t('cancel')]);
+        this.discardButton = el('button', { type: 'button', 'class': 'a4-btn a4-btn-outline-danger expimageeditor-discard' }, [actionIcon('x-lg'), t('discard')]);
         this.keepButton = el('button', { type: 'button', 'class': 'a4-btn expimageeditor-keep', text: t('keep_editing') });
         this.closeButton = el('button', { type: 'button', 'class': 'a4-icon-btn expimageeditor-close', title: t('cancel'), 'aria-label': t('cancel') }, [icon('x-lg')]);
         this.confirm = el('div', { 'class': 'expimageeditor-confirm', role: 'alert', hidden: true }, [
@@ -388,7 +393,8 @@
             },
             /** A plain button for the panel */
             action: function (text, handler, primary) {
-                var button = el('button', { type: 'button', 'class': 'a4-btn a4-btn-small' + (primary ? ' a4-btn-primary' : ''), text: text });
+                var iconName = (text === t('apply') || text === t('crop')) ? 'check-lg' : (text === t('reset') ? 'arrow-counterclockwise' : '');
+                var button = el('button', { type: 'button', 'class': 'a4-btn a4-btn-small' + (primary ? ' a4-btn-primary' : '') }, [iconName ? actionIcon(iconName) : null, text]);
                 button.addEventListener('click', handler);
                 return button;
             },

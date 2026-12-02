@@ -27,6 +27,14 @@ Two editors share one frame:
 Everything runs without jQuery and under the admin's Content Security Policy: no inline script, no inline style,
 no `eval()`. The libraries are loaded only when the editor of their kind opens for the first time.
 
+## Look
+
+The dialog reads admin4's `--a4-*` tokens without fallbacks of its own; a test requires every token the stylesheet
+reads to exist in admin4's stylesheets. The two open buttons (**Edit image**, **New SVG drawing**) use admin4's
+button classes with the kernel's Bootstrap Icons (`a4-icon a4-bi-pencil`, `a4-bi-plus-lg`), and so do the footer
+buttons and the **Apply** / **Reset** buttons of the tool panels. The tools keep the editor's own icon set
+(`images/expimageeditor/icons/`).
+
 ## Requirements
 
 - Exponential 6 with SVG support in the image datatype (`expSvgSanitizer`, `eZImageType::imageFileError()`,
@@ -291,7 +299,8 @@ The same call runs as the step `expimageeditor` of `.github/workflows/tests.yml`
   uploads, same kind, output types, SVG through the sanitizer, maximum file size, own draft and edit access.
 - `expImageEditorDesignTest` (ID-01 … ID-05): the design files as files — the template behind the policy and its
   data, every text a script asks for is in `data-labels` and every label is used, every icon has its file and CSS
-  class, the scripts the template names exist, and the scripts build no inline code or style.
+  class, the scripts the template names exist, the scripts build no inline code or style, and the stylesheet reads
+  only tokens that exist and gives none a fallback of its own (`testEveryTokenItReadsExists`).
 
 ### Checks
 

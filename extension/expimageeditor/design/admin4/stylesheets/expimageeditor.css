@@ -8,6 +8,8 @@
  */
 
 .expimageeditor-open[hidden] { display: none; }
+/* Beside admin4's "Remove image" in the same row: same control height (.a4-btn), a gap between the two. */
+.expimageeditor-open { margin-inline-end: var(--a4-space-2); vertical-align: top; }
 
 /* The frame follows admin4's dialogs (expui's exp-dialog as admin4 draws it): a card on the overlay, header and
    footer on the soft background, the close button in the header; the controls are admin4's own (.a4-btn,
@@ -21,36 +23,36 @@ dialog.expimageeditor {
     max-height: none;
     margin: auto;
     padding: 0;
-    border: 1px solid var(--a4-line, #e1e6ec);
-    border-radius: var(--a4-radius, 10px);
-    background: var(--a4-card, #fff);
-    color: var(--a4-ink, #1d2b3a);
-    font-family: var(--a4-font, inherit);
-    font-size: var(--a4-text-m, .95rem);
-    box-shadow: var(--a4-shadow-up, 0 8px 24px rgba(16, 24, 40, .12));
+    border: 1px solid var(--a4-line);
+    border-radius: var(--a4-radius);
+    background: var(--a4-card);
+    color: var(--a4-ink);
+    font-family: var(--a4-font);
+    font-size: var(--a4-text-m);
+    box-shadow: var(--a4-shadow-up);
     overflow: hidden;
 }
 dialog.expimageeditor[open] {
     display: grid;
     grid-template-rows: auto auto minmax(0, 1fr) auto;
 }
-dialog.expimageeditor::backdrop { background: var(--a4-overlay, rgba(16, 24, 40, .45)); }
+dialog.expimageeditor::backdrop { background: var(--a4-overlay); }
 
 .expimageeditor-head {
     display: flex;
     align-items: center;
-    gap: var(--a4-space-3, .75rem);
-    padding-block: var(--a4-space-2, .5rem);
-    padding-inline: var(--a4-space-4, 1rem) var(--a4-space-3, .75rem);
-    border-bottom: 1px solid var(--a4-line, #e1e6ec);
-    background: var(--a4-soft, #f5f7fa);
+    gap: var(--a4-space-3);
+    padding-block: var(--a4-space-2);
+    padding-inline: var(--a4-space-4) var(--a4-space-3);
+    border-bottom: 1px solid var(--a4-line);
+    background: var(--a4-soft);
 }
 .expimageeditor-heading {
     display: flex;
     flex: 1 1 auto;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0 var(--a4-space-3, .75rem);
+    gap: 0 var(--a4-space-3);
     min-width: 0;
 }
 .expimageeditor-head h2 {
@@ -58,8 +60,8 @@ dialog.expimageeditor::backdrop { background: var(--a4-overlay, rgba(16, 24, 40,
     padding: 0;
     border: 0;
     background: none;
-    color: var(--a4-ink, #1d2b3a);
-    font-size: var(--a4-text-l, 1.05rem);
+    color: var(--a4-ink);
+    font-size: var(--a4-text-l);
     font-weight: var(--a4-weight-heading);
     line-height: 1.3;
     overflow-wrap: anywhere;
@@ -68,52 +70,52 @@ dialog.expimageeditor::backdrop { background: var(--a4-overlay, rgba(16, 24, 40,
 .expimageeditor-close .expimageeditor-icon { width: 1rem; height: 1rem; }
 .expimageeditor-status {
     margin: 0;
-    color: var(--a4-muted, #66768a);
-    font-size: var(--a4-text-s, .875rem);
+    color: var(--a4-muted);
+    font-size: var(--a4-text-s);
 }
-.expimageeditor-status.is-error { color: var(--a4-bad, #9a1f1f); font-weight: var(--a4-weight-heading); }
+.expimageeditor-status.is-error { color: var(--a4-bad); font-weight: var(--a4-weight-heading); }
 
 /* toolbar: groups of icon buttons in admin4's icon-button manner, the chosen tool in the accent */
 .expimageeditor-toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--a4-space-1, .25rem) var(--a4-space-3, .75rem);
-    padding: var(--a4-space-2, .5rem) var(--a4-space-4, 1rem);
-    border-bottom: 1px solid var(--a4-line, #e1e6ec);
-    background: var(--a4-card, #fff);
+    gap: var(--a4-space-1) var(--a4-space-3);
+    padding: var(--a4-space-2) var(--a4-space-4);
+    border-bottom: 1px solid var(--a4-line);
+    background: var(--a4-card);
 }
 .expimageeditor-group {
     display: flex;
     gap: 2px;
-    padding-inline-end: var(--a4-space-3, .75rem);
-    border-inline-end: 1px solid var(--a4-line, #e1e6ec);
+    padding-inline-end: var(--a4-space-3);
+    border-inline-end: 1px solid var(--a4-line);
 }
 .expimageeditor-group:last-child { border-inline-end: 0; padding-inline-end: 0; }
 .expimageeditor-tool {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: var(--a4-control-h, 2.25rem);
-    height: var(--a4-control-h, 2.25rem);
+    width: var(--a4-control-h);
+    height: var(--a4-control-h);
     margin: 0;
     padding: 0;
     border: 1px solid transparent;
-    border-radius: var(--a4-radius-s, 6px);
+    border-radius: var(--a4-radius-s);
     background: none;
-    color: var(--a4-muted, #66768a);
+    color: var(--a4-muted);
     cursor: pointer;
 }
-.expimageeditor-tool:hover:not(:disabled) { background: var(--a4-soft, #f5f7fa); color: var(--a4-accent-text, #b54708); }
+.expimageeditor-tool:hover:not(:disabled) { background: var(--a4-soft); color: var(--a4-accent-text); }
 .expimageeditor-tool[aria-pressed="true"],
 .expimageeditor-tool[aria-pressed="true"]:hover {
-    border-color: var(--a4-accent-strong, #d4561a);
-    background: var(--a4-accent-strong, #d4561a);
-    color: var(--a4-on-accent, #fff);
+    border-color: var(--a4-accent-strong);
+    background: var(--a4-accent-strong);
+    color: var(--a4-on-accent);
 }
-.expimageeditor-tool:disabled { color: var(--a4-disabled, #a0abb8); cursor: not-allowed; }
+.expimageeditor-tool:disabled { color: var(--a4-disabled); cursor: not-allowed; }
 .expimageeditor-tool:focus-visible,
-.expimageeditor-stage:focus-visible { outline: 3px solid var(--a4-ring, rgba(242, 106, 33, .35)); outline-offset: 1px; }
+.expimageeditor-stage:focus-visible { outline: 3px solid var(--a4-ring); outline-offset: 1px; }
 
 .expimageeditor-icon {
     display: inline-block;
@@ -136,10 +138,10 @@ dialog.expimageeditor::backdrop { background: var(--a4-overlay, rgba(16, 24, 40,
     min-height: 0;
     overflow: hidden;
     /* a checkerboard shows transparency */
-    background-color: var(--a4-soft, #f5f7fa);
+    background-color: var(--a4-soft);
     background-image:
-        linear-gradient(45deg, rgba(127, 127, 127, .14) 25%, transparent 25%, transparent 75%, rgba(127, 127, 127, .14) 75%),
-        linear-gradient(45deg, rgba(127, 127, 127, .14) 25%, transparent 25%, transparent 75%, rgba(127, 127, 127, .14) 75%);
+        linear-gradient(45deg, color-mix(in srgb, var(--a4-muted) 14%, transparent) 25%, transparent 25%, transparent 75%, color-mix(in srgb, var(--a4-muted) 14%, transparent) 75%),
+        linear-gradient(45deg, color-mix(in srgb, var(--a4-muted) 14%, transparent) 25%, transparent 25%, transparent 75%, color-mix(in srgb, var(--a4-muted) 14%, transparent) 75%);
     background-size: 20px 20px;
     background-position: 0 0, 10px 10px;
 }
@@ -148,52 +150,52 @@ dialog.expimageeditor::backdrop { background: var(--a4-overlay, rgba(16, 24, 40,
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: var(--a4-space-3, .75rem);
+    gap: var(--a4-space-3);
     width: 18rem;
     max-width: 40vw;
-    padding: var(--a4-space-4, 1rem);
-    border-inline-start: 1px solid var(--a4-line, #e1e6ec);
-    background: var(--a4-card, #fff);
+    padding: var(--a4-space-4);
+    border-inline-start: 1px solid var(--a4-line);
+    background: var(--a4-card);
     overflow-y: auto;
 }
 .expimageeditor-panel[hidden] { display: none; }
-.expimageeditor-panel-title { margin: 0; color: var(--a4-ink, #1d2b3a); font-size: var(--a4-text-m, .95rem); font-weight: var(--a4-weight-heading); }
-.expimageeditor-panel p { margin: 0; color: var(--a4-muted, #66768a); font-size: var(--a4-text-s, .875rem); line-height: var(--a4-leading, 1.45); }
+.expimageeditor-panel-title { margin: 0; color: var(--a4-ink); font-size: var(--a4-text-m); font-weight: var(--a4-weight-heading); }
+.expimageeditor-panel p { margin: 0; color: var(--a4-muted); font-size: var(--a4-text-s); line-height: var(--a4-leading); }
 .expimageeditor-panel p[hidden] { display: none; }
 /* the fields: .a4-field draws label and control; ranges, radios and checkboxes in the accent */
 .expimageeditor-panel input[type="range"],
 .expimageeditor-panel input[type="radio"],
-.expimageeditor-panel input[type="checkbox"] { accent-color: var(--a4-accent-strong, #d4561a); }
-.expimageeditor-field-range { display: grid; grid-template-columns: minmax(0, 1fr) 3rem; align-items: center; column-gap: var(--a4-space-2, .5rem); }
+.expimageeditor-panel input[type="checkbox"] { accent-color: var(--a4-accent-strong); }
+.expimageeditor-field-range { display: grid; grid-template-columns: minmax(0, 1fr) 3rem; align-items: center; column-gap: var(--a4-space-2); }
 .expimageeditor-field-range label { grid-column: 1 / -1; }
 .expimageeditor-field-range input[type="range"] { width: 100%; margin: 0; }
-.expimageeditor-field-range output { text-align: end; font-variant-numeric: tabular-nums; font-size: var(--a4-text-s, .875rem); }
-.expimageeditor-radio { display: flex; align-items: center; gap: var(--a4-space-2, .5rem); min-height: 1.75rem; }
-.expimageeditor-radio label { font-size: var(--a4-text-s, .875rem); font-weight: normal; }
-.expimageeditor-field-checkbox { flex-direction: row; align-items: center; gap: var(--a4-space-2, .5rem); }
-.expimageeditor-field-checkbox label { font-size: var(--a4-text-s, .875rem); font-weight: normal; }
+.expimageeditor-field-range output { text-align: end; font-variant-numeric: tabular-nums; font-size: var(--a4-text-s); }
+.expimageeditor-radio { display: flex; align-items: center; gap: var(--a4-space-2); min-height: 1.75rem; }
+.expimageeditor-radio label { font-size: var(--a4-text-s); font-weight: normal; }
+.expimageeditor-field-checkbox { flex-direction: row; align-items: center; gap: var(--a4-space-2); }
+.expimageeditor-field-checkbox label { font-size: var(--a4-text-s); font-weight: normal; }
 .expimageeditor-field input[type="color"] {
     width: 3rem;
-    height: var(--a4-control-h, 2.25rem);
+    height: var(--a4-control-h);
     padding: 2px;
-    border: 1px solid var(--a4-field-line, #c8ccd2);
-    border-radius: var(--a4-radius-s, 6px);
-    background: var(--a4-field, #fff);
+    border: 1px solid var(--a4-field-line);
+    border-radius: var(--a4-radius-s);
+    background: var(--a4-field);
 }
-.expimageeditor-actions { display: flex; flex-wrap: wrap; gap: var(--a4-space-2, .5rem); }
+.expimageeditor-actions { display: flex; flex-wrap: wrap; gap: var(--a4-space-2); }
 
 .expimageeditor-foot {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
     align-items: center;
-    gap: var(--a4-space-2, .5rem);
-    padding: var(--a4-space-3, .75rem) var(--a4-space-4, 1rem);
-    border-top: 1px solid var(--a4-line, #e1e6ec);
-    background: var(--a4-soft, #f5f7fa);
+    gap: var(--a4-space-2);
+    padding: var(--a4-space-3) var(--a4-space-4);
+    border-top: 1px solid var(--a4-line);
+    background: var(--a4-soft);
 }
 .expimageeditor-foot > .a4-btn[hidden] { display: none; }
-.expimageeditor-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-2, .5rem); font-weight: var(--a4-weight-heading); }
+.expimageeditor-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-2); font-weight: var(--a4-weight-heading); }
 .expimageeditor-confirm[hidden] { display: none; }
 /* an option of saving (ctx.foot), at the start of the footer */
 .expimageeditor-foot .expimageeditor-foot-option { margin: 0 auto 0 0; }
@@ -201,7 +203,7 @@ dialog.expimageeditor::backdrop { background: var(--a4-overlay, rgba(16, 24, 40,
 
 /* raster editor: Cropper.js fills the stage */
 .expimageeditor-raster cropper-canvas { width: 100%; height: 100%; }
-.expimageeditor-raster cropper-selection { outline-color: var(--a4-accent, #f26a21); }
+.expimageeditor-raster cropper-selection { outline-color: var(--a4-accent); }
 .expimageeditor-raster .expimageeditor-preview {
     position: absolute;
     inset: 0;
@@ -230,7 +232,7 @@ dialog.expimageeditor::backdrop { background: var(--a4-overlay, rgba(16, 24, 40,
 .expimageeditor-svg-host[data-mode="text"],
 .expimageeditor-svg-host[data-mode="textedit"] { cursor: text; }
 /* the page of the drawing: a sheet with a thin edge, in both themes */
-.expimageeditor-svg-host #canvasBackground > rect { stroke: var(--a4-line, #c8ccd2); }
+.expimageeditor-svg-host #canvasBackground > rect { stroke: var(--a4-line); }
 .expimageeditor-svg .expimageeditor-field input[type="color"]:disabled { opacity: .4; }
 
 /* Phones: the dialog takes the window. 100dvh where the browser knows it: on iOS 100vh is the height with Safari's
@@ -242,7 +244,7 @@ dialog.expimageeditor::backdrop { background: var(--a4-overlay, rgba(16, 24, 40,
     .expimageeditor-toolbar { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
     .expimageeditor-toolbar > * { flex: none; }
     .expimageeditor-body { grid-template-columns: 1fr; grid-template-rows: minmax(10rem, 1fr) auto; }
-    .expimageeditor-panel { width: auto; max-width: none; max-height: 45vh; max-height: 45dvh; border-inline-start: 0; border-top: 1px solid var(--a4-line, #c8ccd2); }
+    .expimageeditor-panel { width: auto; max-width: none; max-height: 45vh; max-height: 45dvh; border-inline-start: 0; border-top: 1px solid var(--a4-line); }
 }
 
 /* Touch screens and phones: 44px targets (Apple's minimum) for the tools, the panel's buttons and the footer, instead
@@ -258,7 +260,7 @@ dialog.expimageeditor::backdrop { background: var(--a4-overlay, rgba(16, 24, 40,
 /* Touch screens: fields with 16px text. Below that a phone's browser zooms in when a field gets the focus; admin4's
    own rule for this covers #page only, and the dialog is a child of <body>. */
 @media (pointer: coarse) {
-    dialog.expimageeditor :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), select, textarea) { font-size: var(--a4-text-l, 16px); }
+    dialog.expimageeditor :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), select, textarea) { font-size: var(--a4-text-l); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

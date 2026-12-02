@@ -541,6 +541,56 @@ not on the list with inline CSS fails, and a listed template that no longer has 
 list. Never add an entry to make a change pass. Extension and theme repositories of their own check the same rule in
 their CI workflow.
 
+## Icons for actions
+
+Every action button carries its Bootstrap Icon. The table is the rule, and every row is mandatory:
+
+| Action | Icon class |
+|---|---|
+| New, create, add | `.a4-bi-plus-lg` |
+| Edit | `.a4-bi-pencil` |
+| Remove, delete | `.a4-bi-trash` |
+| Search, apply a filter | `.a4-bi-search` |
+| Export, download | `.a4-bi-download` |
+| Import, upload | `.a4-bi-upload` |
+| Save, store | `.a4-bi-floppy` |
+| Apply, OK, confirm | `.a4-bi-check-lg` |
+| Cancel, discard, close | `.a4-bi-x-lg` |
+| Back | `.a4-bi-arrow-left` |
+| Up one level | `.a4-bi-arrow-90deg-up` |
+| Preview | `.a4-bi-eye` |
+| Publish | `.a4-bi-send` |
+| Send (mail) | `.a4-bi-envelope` |
+| Send a test mail | `.a4-bi-envelope-paper` |
+| Copy, duplicate | `.a4-bi-files` |
+| Move | `.a4-bi-arrows-move` |
+| Sort, change order | `.a4-bi-arrow-down-up` |
+| Settings, configure | `.a4-bi-gear` |
+| Refresh, recalculate, synchronise | `.a4-bi-arrow-clockwise` |
+| Undo, reset | `.a4-bi-arrow-counterclockwise` |
+| Approve | `.a4-bi-person-check` |
+| Reject | `.a4-bi-x-circle-fill` |
+| Start, resume | `.a4-bi-play-fill` |
+| Pause | `.a4-bi-pause-fill` |
+| Next step | `.a4-bi-chevron-right` |
+| Open elsewhere | `.a4-bi-box-arrow-up-right` |
+| Statistics | `.a4-bi-bar-chart-line` |
+| Help | `.a4-bi-question-circle` |
+
+Publish takes `send`, not `upload`: `upload` already means import or upload, and one icon per action keeps the
+mapping unambiguous (an "Upload" and a "Publish" button side by side must look different). Mail keeps
+`envelope`. `floppy`, `arrow-left` and `send` are in `share/icons/bootstrap-icons/svg/`, with `.a4-bi-floppy` and the
+others in `components.css`.
+
+The icon is the first child of the button, then the label text (see `design/admin4/templates/oauthadmin/view.tpl`):
+
+```html
+<button class="a4-btn a4-btn-primary" type="submit" name="EditButton" value="Edit"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>Edit</button>
+```
+
+An icon-only control is an `.a4-icon-btn` with `aria-label` and `title`. An `<input type="submit" class="a4-btn">`
+cannot carry an icon: use a `<button>`.
+
 ## Checked in CI
 
 `tests/tests/design/AdminStylingRulesTest.php` (testsuite `design`, no database) fails when:
@@ -637,6 +687,7 @@ For every template or stylesheet change in an administration design or an extens
       (or the extension's) class names, and holds only what the components cannot do.
 - [ ] Icons are `.a4-icon` with a `.a4-bi-*` class: no GIF or PNG icon through `ezimage`, no inline `<svg>`, no
       `<input type="image">` (`tests/tests/design/AdminIconsTest.php` checks admin4).
+- [ ] Every action button carries the icon of its action (see "Icons for actions").
 - [ ] A popup or menu reuses the context menu (`ezpopupmenu.js`, `div.popupmenu`): it gets the menu roles and the
       keyboard handling there; nothing opens a menu that only a mouse reaches (`AdminContextMenuTest`).
 - [ ] A control that has no visible text has a name (`aria-label`, or `.a4-sr-only` text inside it); a header cell

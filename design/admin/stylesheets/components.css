@@ -1434,6 +1434,33 @@ fieldset.a4-field > legend + * { clear: both; }
 .a4-notice p + p, .a4-notice p + ul, .a4-notice ul + p { margin-top: var(--a4-space-2); }
 .a4-notice ul { margin: var(--a4-space-2) 0 0; padding-inline-start: var(--a4-space-4); }
 .a4-notice li + li { margin-top: var(--a4-space-1); }
+/* A notice's close button (data-a4-dismiss, a4_actions.js): a frameless cross in the notice's colour at the top end,
+   not an unstyled button on a line of its own. */
+.a4-notice:has(> [data-a4-dismiss]) {
+  position: relative;
+  padding-inline-end: calc(var(--a4-space-3) + var(--a4-control-h));
+}
+.a4-notice > [data-a4-dismiss] {
+  position: absolute;
+  inset-inline-end: var(--a4-space-1);
+  top: var(--a4-space-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--a4-control-h);
+  height: var(--a4-control-h);
+  padding: 0;
+  border: 0;
+  border-radius: var(--a4-radius-s);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.a4-notice > [data-a4-dismiss]:hover { background-color: color-mix(in srgb, currentColor 12%, transparent); }
+.a4-notice > [data-a4-dismiss]:focus-visible { outline: 3px solid var(--a4-ring); outline-offset: 1px; }
 /* The state shows as an icon too, not by colour alone (WCAG 1.4.1): a Bootstrap icon in the state's colour left of
    the text. .a4-notice-title is the bold first line; .no-icon leaves the icon out (a notice that brings its own). */
 .a4-notice:is(.is-ok, .is-bad, .is-warn, .is-info):not(.no-icon) {
@@ -1886,6 +1913,7 @@ a.a4-icon-btn, a.a4-icon-btn:visited { color: var(--a4-muted); }
 .a4-bi-arrow-down { -webkit-mask-image: url(../../../share/icons/bootstrap-icons/svg/arrow-down.svg); mask-image: url(../../../share/icons/bootstrap-icons/svg/arrow-down.svg); }
 .a4-bi-arrow-down-up { -webkit-mask-image: url(../../../share/icons/bootstrap-icons/svg/arrow-down-up.svg); mask-image: url(../../../share/icons/bootstrap-icons/svg/arrow-down-up.svg); }
 .a4-bi-arrow-down-right { -webkit-mask-image: url(../../../share/icons/bootstrap-icons/svg/arrow-down-right.svg); mask-image: url(../../../share/icons/bootstrap-icons/svg/arrow-down-right.svg); }
+.a4-bi-arrow-left { -webkit-mask-image: url(../../../share/icons/bootstrap-icons/svg/arrow-left.svg); mask-image: url(../../../share/icons/bootstrap-icons/svg/arrow-left.svg); }
 .a4-bi-arrow-up { -webkit-mask-image: url(../../../share/icons/bootstrap-icons/svg/arrow-up.svg); mask-image: url(../../../share/icons/bootstrap-icons/svg/arrow-up.svg); }
 .a4-bi-arrow-up-circle { -webkit-mask-image: url(../../../share/icons/bootstrap-icons/svg/arrow-up-circle.svg); mask-image: url(../../../share/icons/bootstrap-icons/svg/arrow-up-circle.svg); }
 .a4-bi-arrow-up-right { -webkit-mask-image: url(../../../share/icons/bootstrap-icons/svg/arrow-up-right.svg); mask-image: url(../../../share/icons/bootstrap-icons/svg/arrow-up-right.svg); }
@@ -1941,6 +1969,7 @@ a.a4-icon-btn, a.a4-icon-btn:visited { color: var(--a4-muted); }
 .a4-bi-file-earmark-pdf { -webkit-mask-image: url(../../../share/icons/bootstrap-icons/svg/file-earmark-pdf.svg); mask-image: url(../../../share/icons/bootstrap-icons/svg/file-earmark-pdf.svg); }
 .a4-bi-files { -webkit-mask-image: url(../../../share/icons/bootstrap-icons/svg/files.svg); mask-image: url(../../../share/icons/bootstrap-icons/svg/files.svg); }
 .a4-bi-film { -webkit-mask-image: url(../../../share/icons/bootstrap-icons/svg/film.svg); mask-image: url(../../../share/icons/bootstrap-icons/svg/film.svg); }
+.a4-bi-floppy { -webkit-mask-image: url(../../../share/icons/bootstrap-icons/svg/floppy.svg); mask-image: url(../../../share/icons/bootstrap-icons/svg/floppy.svg); }
 .a4-bi-folder { -webkit-mask-image: url(../../../share/icons/bootstrap-icons/svg/folder.svg); mask-image: url(../../../share/icons/bootstrap-icons/svg/folder.svg); }
 .a4-bi-gear { -webkit-mask-image: url(../../../share/icons/bootstrap-icons/svg/gear.svg); mask-image: url(../../../share/icons/bootstrap-icons/svg/gear.svg); }
 .a4-bi-geo-alt { -webkit-mask-image: url(../../../share/icons/bootstrap-icons/svg/geo-alt.svg); mask-image: url(../../../share/icons/bootstrap-icons/svg/geo-alt.svg); }
@@ -1993,6 +2022,7 @@ a.a4-icon-btn, a.a4-icon-btn:visited { color: var(--a4-muted); }
 .a4-bi-question-circle { -webkit-mask-image: url(../../../share/icons/bootstrap-icons/svg/question-circle.svg); mask-image: url(../../../share/icons/bootstrap-icons/svg/question-circle.svg); }
 .a4-bi-rss { -webkit-mask-image: url(../../../share/icons/bootstrap-icons/svg/rss.svg); mask-image: url(../../../share/icons/bootstrap-icons/svg/rss.svg); }
 .a4-bi-search { -webkit-mask-image: url(../../../share/icons/bootstrap-icons/svg/search.svg); mask-image: url(../../../share/icons/bootstrap-icons/svg/search.svg); }
+.a4-bi-send { -webkit-mask-image: url(../../../share/icons/bootstrap-icons/svg/send.svg); mask-image: url(../../../share/icons/bootstrap-icons/svg/send.svg); }
 .a4-bi-shield-fill-check { -webkit-mask-image: url(../../../share/icons/bootstrap-icons/svg/shield-fill-check.svg); mask-image: url(../../../share/icons/bootstrap-icons/svg/shield-fill-check.svg); }
 .a4-bi-shield-lock { -webkit-mask-image: url(../../../share/icons/bootstrap-icons/svg/shield-lock.svg); mask-image: url(../../../share/icons/bootstrap-icons/svg/shield-lock.svg); }
 .a4-bi-signpost-split { -webkit-mask-image: url(../../../share/icons/bootstrap-icons/svg/signpost-split.svg); mask-image: url(../../../share/icons/bootstrap-icons/svg/signpost-split.svg); }

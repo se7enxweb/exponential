@@ -380,7 +380,7 @@
                 onInput: function (v) { preview('fill', v); }, onChange: function (v) { commit('fill', v); } }),
             noFill: ctx.field({ label: t('svg_no_fill'), type: 'checkbox', value: false,
                 onChange: function (none) { commit('fill', none ? 'none' : input(fields.fill).value); } }),
-            stroke: ctx.field({ label: t('svg_stroke'), type: 'color', value: '#1d2129',
+            stroke: ctx.field({ label: t('svg_stroke'), type: 'color', value: '#0f172a',
                 onInput: function (v) { preview('stroke', v); }, onChange: function (v) { commit('stroke', v); } }),
             strokeWidth: ctx.field({ label: t('svg_stroke_width'), type: 'number', value: 2, min: 0, max: 200, step: 1,
                 onChange: function (v) { commit('stroke-width', v); } }),
