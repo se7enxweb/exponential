@@ -493,7 +493,7 @@ b85be7774f406553186dbc720d2914a9  design/admin/override/templates/embed_image.tp
 e0c996a801b1373df9824852298b20d9  design/admin/override/templates/tiny_image.tpl
 a2c561e93ef63c93201e81acd4f32741  design/admin/override/templates/window_controls_user.tpl
 f2ca9f0ba6ba3907c6329fdf324f3b91  design/admin/override/templates/windows_user.tpl
-75d5eacc5094a4fef35329f57c3cb426  design/admin/stylesheets/components.css
+41237108989d3181a505303fb63bf945  design/admin/stylesheets/components.css
 74c4546c22cf2c24230dfa64314f4740  design/admin/stylesheets/content.css
 57a6c6137002ae3eeaf1e05958ecb19a  design/admin/stylesheets/core.css
 e4286f3980c415c880cdb413793a0eea  design/admin/stylesheets/ezinfo.css
@@ -1326,9 +1326,9 @@ b85be7774f406553186dbc720d2914a9  design/admin4/override/templates/embed_image.t
 03505c55345b654eeb275f3b614a92bf  design/admin4/override/templates/thumbnail/image.tpl
 6971adb19c3c39b21f245c72b7f73305  design/admin4/override/templates/thumbnail/image_browse.tpl
 e0c996a801b1373df9824852298b20d9  design/admin4/override/templates/tiny_image.tpl
-07a896dcb276909e263086d2e16fa84b  design/admin4/stylesheets/admin4.css
-f8e19af11b1a7baa6d4abd6fb31acf44  design/admin4/stylesheets/base.css
-75d5eacc5094a4fef35329f57c3cb426  design/admin4/stylesheets/components.css
+5c69043570193f236b0437511d3c0114  design/admin4/stylesheets/admin4.css
+a4ecb2603609410551c57783ef6f3c47  design/admin4/stylesheets/base.css
+41237108989d3181a505303fb63bf945  design/admin4/stylesheets/components.css
 005d3f98e2671b2f9ea348032aaae860  design/admin4/stylesheets/core.css
 79bfd7f0041431e3d99f1f446678dbc0  design/admin4/stylesheets/editor_content.css
 e26094514c3dac416b5fb6be0a9d9e21  design/admin4/stylesheets/ezinfo.css
@@ -1339,7 +1339,7 @@ ad39b6d6686649da879ae5c11dc6d148  design/admin4/stylesheets/modules/people.css
 870f0f020eb45e6b5b306b731e3371bf  design/admin4/stylesheets/modules/structure.css
 3f6cb52db7363b1107114a1554b38a99  design/admin4/stylesheets/modules/workflow.css
 62655eab02017f2ff9eac6379e50922d  design/admin4/stylesheets/packagecompare.css
-2d745e434fa0edbb3fe462a8dd43378d  design/admin4/stylesheets/theme/modalwindow.css
+519bafe3a429e16f91afafd832e12cc4  design/admin4/stylesheets/theme/modalwindow.css
 729301f6f8de6eabf3973961e25d7fda  design/admin4/stylesheets/visual-templateview.css
 022eb4fed292327e7a10f4812af68540  design/admin4/templates/ajaxuploader/browse.tpl
 66e556ddbb2a268470dd9b7c34d65393  design/admin4/templates/ajaxuploader/location.tpl
@@ -3746,7 +3746,7 @@ cdbe0fdc9c9011438bf808f4842b0982  doc/eng-us/bc/5.90/relation_indexing.md
 2caa3bcb7212945a93a3859ef2ca51b9  doc/eng-us/bc/6.0/LAYOUTS.md
 25cddcdc2e48cc6bf8bb275938a23cde  doc/eng-us/bc/6.0/MONGODB_KERNEL_SUPPORT_EXPANSION.md
 d95203ddf57747c5dcb15b6923bd0356  doc/eng-us/bc/6.0/SUBITEMS_MENU_MORE_ACTIONS_MENU_EXPANSION_HIDE_UNHIDE.md
-5d781af084a8ef54a29f3ca45c04b413  doc/eng-us/bc/6.0/admin4-styling.md
+73f22c3e45e8dc92bb12439165e54e4d  doc/eng-us/bc/6.0/admin4-styling.md
 a98f04025a77698f04dcc7f7114859a2  doc/eng-us/bc/6.0/admin4l.md
 2fdc25f2d9a0e0d333eec6045a319e6a  doc/eng-us/bc/6.0/anonymous-public-policies.md
 f0b57cd68a5b41cc14ca22727186740c  doc/eng-us/bc/6.0/api-keys.md
@@ -13966,7 +13966,7 @@ b11036b869ecce50514c58fd208067d5  doc/ger-de/bc/5.2/aenderungen-5.2.txt
 9a2363742ead21d40c5d8a8741b42385  doc/ger-de/bc/5.90/indizierung-von-beziehungen.md
 dcf1b0b94d93bc43a5091638826844ee  doc/ger-de/bc/5.90/passwortlaenge.md
 039ce123c1a0a75a7c9e730e577e0136  doc/ger-de/bc/5.90/php7.md
-f89f3ec979ee56ec02a130d58e43e6d1  doc/ger-de/bc/6.0/admin4-gestaltung.md
+1b2ca8f95b6bc95026e966c0086fc646  doc/ger-de/bc/6.0/admin4-gestaltung.md
 5a4621981bfe41d7b35285f2ddc481b7  doc/ger-de/bc/6.0/admin4l.md
 6baf470262178ee00f324eb48d320e5d  doc/ger-de/bc/6.0/anmeldehandler-kontozustand.md
 4e78fa65819106fb7b5ad9c32bbd555c  doc/ger-de/bc/6.0/anonymous-rolle-richtlinien.md
@@ -23679,7 +23679,7 @@ b09f1f23ad8851037391227378101eda  extension/exphelpsite/design/standard/override
 9636739038ce2043f4144f5c53e4c22e  extension/exphelpsite/ezinfo.php
 e826afb3eb994f3ec2d0878d22874d69  extension/exphelpsite/settings/design.ini.append.php
 789084ae472765b53c9cb25ea78a55bf  extension/exphelpsite/settings/override.ini.append.php
-a6e729765e24fc3f09f4b01a28c89016  extension/expimageeditor/README.md
+8f4e735b2a0ce55cb98760aca810eb63  extension/expimageeditor/README.md
 2730721904972ab492acba349ee5f792  extension/expimageeditor/build/opentype/README.md
 283c3cb39c6dddb710a7dc7a04ed7ec9  extension/expimageeditor/build/opentype/build.mjs
 58124764d009ef3d3673f342ada24bad  extension/expimageeditor/build/opentype/package-lock.json
@@ -23738,9 +23738,9 @@ ec34821f2393ca85a988253f93d15b39  extension/expimageeditor/design/admin4/images/
 42f6bcf67634be40404938b84143f80a  extension/expimageeditor/design/admin4/images/expimageeditor/icons/zoom-in.svg
 402e8de9553101d1fbe6e0386fd3e541  extension/expimageeditor/design/admin4/images/expimageeditor/icons/zoom-out.svg
 2d7bc128a23f8bc6aeaa3b69e8877ac4  extension/expimageeditor/design/admin4/javascript/cropper.min.js
-dc671ecd709c2d7d86a664a48d93fcb8  extension/expimageeditor/design/admin4/javascript/expimageeditor.js
+5142d07c2f819ce66fdbc55d5a2a48a8  extension/expimageeditor/design/admin4/javascript/expimageeditor.js
 ae4d9c529d5ca784f7e2168c73c79628  extension/expimageeditor/design/admin4/javascript/expimageeditor_raster.js
-00f2843103559250532a68e13ffc85ce  extension/expimageeditor/design/admin4/javascript/expimageeditor_svg.js
+c83c95c6b2dc83a798f18905f19f4ee4  extension/expimageeditor/design/admin4/javascript/expimageeditor_svg.js
 c46b629f604ce3c2679571c1a59f298a  extension/expimageeditor/design/admin4/javascript/licenses/cropperjs-LICENSE
 f62fc31712fdd0ecd9ca7c2cd4c0f52c  extension/expimageeditor/design/admin4/javascript/licenses/opentype-LICENSE
 4321e31562880e756c701675229a7645  extension/expimageeditor/design/admin4/javascript/licenses/pathseg-LICENSE
@@ -23748,9 +23748,9 @@ dc68ad63014838b2b146ebf6f7129bc4  extension/expimageeditor/design/admin4/javascr
 9e3a041ed5f3f1d795271af7b4f52159  extension/expimageeditor/design/admin4/javascript/licenses/tiny-inflate-LICENSE
 2fdcd025e935ae8e10dafa6d1764637f  extension/expimageeditor/design/admin4/javascript/opentype.min.js
 ad40dcd9062eabeaee9fe3ea63923302  extension/expimageeditor/design/admin4/javascript/svgcanvas.min.js
-2bb0dff74e13a4bec182938a19602d60  extension/expimageeditor/design/admin4/stylesheets/expimageeditor.css
-e430511c54f225965eb4298b4cfbb45c  extension/expimageeditor/design/admin4/templates/content/datatype/edit/ezimage_editor.tpl
-e95ea046c3ddd09ac1791df2db30dcf9  extension/expimageeditor/design/admin4/templates/content/datatype/edit/ezimage_new.tpl
+4cc4960fbe3ca1e089e836940cb1c462  extension/expimageeditor/design/admin4/stylesheets/expimageeditor.css
+d630e7e9d7bf5e7533857ebe10cb4ad3  extension/expimageeditor/design/admin4/templates/content/datatype/edit/ezimage_editor.tpl
+62ac012814042ab6d1e88886b9455095  extension/expimageeditor/design/admin4/templates/content/datatype/edit/ezimage_new.tpl
 90bd00be4c7aec0d0be0a4629e91d087  extension/expimageeditor/design/admin4/templates/expimageeditor/config.tpl
 64589e0a6590d5277c2c778cb24fea37  extension/expimageeditor/extension.xml
 8d8488e1136404e8f01e2a81a1144c4c  extension/expimageeditor/ezinfo.php
@@ -23761,7 +23761,7 @@ f6c151a9b4b8ccb902242d28c85e2297  extension/expimageeditor/settings/design.ini.a
 acf6de35119a2b77b584d087c3e6441c  extension/expimageeditor/settings/expimageeditor.ini.append.php
 48ad4cc1502bb4d039cb96c045e9f49a  extension/expimageeditor/settings/module.ini.append.php
 21a4a7c978ea02b3d33ed19fb3cf0ad9  extension/expimageeditor/settings/site.ini.append.php
-5e836617028ba70d02dafc06d1db75b6  extension/expimageeditor/tests/phpunit/unit/expImageEditorDesignTest.php
+aa36a64e529aeb394c05dc8f0a26f266  extension/expimageeditor/tests/phpunit/unit/expImageEditorDesignTest.php
 67c99bdf880296d07611e798fc4ceed8  extension/expimageeditor/tests/phpunit/unit/expImageEditorStoreTest.php
 1b9be054c4e0042471c5879e0e580dee  extension/expimageeditor/translations/afr-ZA/translation.ts
 5320821d505c208a602d2f504551d62f  extension/expimageeditor/translations/aka-GH/translation.ts
@@ -27833,7 +27833,7 @@ ea68c5ba8eb753c5292a1c4dd3a5b2bc  settings/datetime.ini
 647e15582fe7000e0b941f901ee42444  settings/dbschema.ini
 0c09e0bf093c0f1f18f97705355d487c  settings/debug.ini
 db2bae948264a3a4af9be5be6760321b  settings/debugbar.ini
-68d143fe1de8620b59c0a74d45d2d1d2  settings/design.ini
+6b56ad9a24b5e112226b320732686f00  settings/design.ini
 b244336d7be89b1697f8232f4f0fe201  settings/editorpolicies.ini
 ab00f79238eebe7e595134867213df63  settings/error.ini
 1053d0db82849fdcd0c53000002d5da6  settings/exphelp.ini
@@ -31841,3 +31841,6 @@ ad4436f437758276c5274c2bc55c3e41  doc/eng-us/help/businesses/newsletters/layout-
 474ccfa8e862a550d3a1f02bc5baf39f  tests/tests/lib/ezdb/mongodb/expMongoDBQualifiedColumnAndSubqueryTest.php
 a69bed6d302c1485c959a494c856751f  tests/tests/lib/ezdb/mongodb/expMongoDBQueryTranslationLiveTest.php
 6b0834b1eebcb4ad8a8aaed20a884419  tests/tests/design/AdminComponentClassClashTest.php
+ca0c01b1346e4d4ac1a2b75ce9a290fe  share/icons/bootstrap-icons/svg/arrow-left.svg
+8be4c113ab10023d3dfffa48539a2284  share/icons/bootstrap-icons/svg/floppy.svg
+b8aa8a8d1bc5f7ccbfb4b54e9e227506  share/icons/bootstrap-icons/svg/send.svg
