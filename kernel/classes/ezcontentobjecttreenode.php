@@ -44,6 +44,13 @@ class eZContentObjectTreeNode extends eZPersistentObject
      */
     const PERMISSION_SQL_OR_GROUP_SIZE = 100;
 
+    /**
+     * The values of site.ini [ContentSettings] NodeListDistinct, see nodeListNeedsDistinct(): auto leaves DISTINCT
+     * out of a node list query that cannot repeat a node, always keeps it in every one.
+     */
+    const NODE_LIST_DISTINCT_AUTO = 'auto';
+    const NODE_LIST_DISTINCT_ALWAYS = 'always';
+
     public function __construct( $row = array() )
     {
         parent::__construct( $row );
@@ -1752,6 +1759,98 @@ class eZContentObjectTreeNode extends eZPersistentObject
     }
 
     /**
+     * site.ini [ContentSettings] NodeListDistinct: 'auto' (the default, also when the setting is missing) or 'always'.
+     * Any other value counts as 'always', the behaviour every release before had.
+     *
+     * @return string 'auto' or 'always'
+     */
+    static function nodeListDistinctMode()
+    {
+        $ini = eZINI::instance();
+        if ( !$ini->hasVariable( 'ContentSettings', 'NodeListDistinct' ) )
+        {
+            return self::NODE_LIST_DISTINCT_AUTO;
+        }
+        $mode = strtolower( trim( (string)$ini->variable( 'ContentSettings', 'NodeListDistinct' ) ) );
+        return $mode === self::NODE_LIST_DISTINCT_AUTO ? self::NODE_LIST_DISTINCT_AUTO : self::NODE_LIST_DISTINCT_ALWAYS;
+    }
+
+    /**
+     * Whether a node list query (subTreeByNodeID(), subTreeCountByNodeID(), subTreeMultiPaths()) needs DISTINCT.
+     *
+     * The query always joins ezcontentobject_tree to ezcontentobject (its primary key id), to ezcontentclass (its
+     * primary key id and version, version 0) and to ezcontentobject_name (the object's version, with the language
+     * condition of eZContentLanguage::sqlFilter()). Each node row then meets one object row and one class row. The
+     * language condition lets through one name row of the version at most: the rows of two prioritized languages
+     * cannot both pass, as the weight of the higher one is more than the sum of all lower weights and the always
+     * available bit; a row of a language that is not prioritized passes only with the always available bit and when
+     * the object has no prioritized language at all, and one name row of a version carries that bit, the row of the
+     * object's initial language. So every node gives one row, and DISTINCT has nothing to remove: it only makes the
+     * database collect every matching row in a temporary table before it can sort and apply the limit.
+     *
+     * Anything else that adds a table can give a node more rows, and keeps DISTINCT: a sort that joins a table (an
+     * attribute, the class name, an object state), an attribute filter that joins one (an attribute, the class
+     * name), an extended attribute filter (its tables, joins, columns or GROUP BY), a permission condition that joins
+     * (a Group limitation's temporary table, StateGroup limitations) and a GROUP BY. Conditions in the WHERE clause
+     * (node and object columns, path, depth, class, section, owner, visibility, main node only, name filter, the
+     * Subtree, Node, Class, Section and Owner limitations) never add a row and do not count.
+     *
+     * @param array $parts the parts of the query as the builders return them, all optional:
+     *                     'sorting' (createSortingSQLStrings()), 'attribute_filter' (createAttributeFilterSQLStrings()),
+     *                     'extended_attribute_filter' (createExtendedAttributeFilterSQLStrings()),
+     *                     'permission' (createPermissionCheckingSQL()), 'group_by' (the GROUP BY text)
+     * @param string|null $mode 'auto' or 'always'; null reads site.ini [ContentSettings] NodeListDistinct
+     * @return bool true when the query keeps DISTINCT
+     */
+    static function nodeListNeedsDistinct( array $parts, $mode = null )
+    {
+        if ( $mode === null )
+        {
+            $mode = self::nodeListDistinctMode();
+        }
+        if ( $mode !== self::NODE_LIST_DISTINCT_AUTO )
+        {
+            return true;
+        }
+
+        $joining = array(
+            'sorting'                   => array( 'attributeFromSQL', 'attributeTargetSQL', 'attributeWhereSQL' ),
+            'attribute_filter'          => array( 'from' ),
+            'extended_attribute_filter' => array( 'tables', 'joins', 'columns', 'group_by' ),
+            'permission'                => array( 'from', 'temp_tables' ),
+        );
+        foreach ( $joining as $part => $keys )
+        {
+            if ( !isset( $parts[$part] ) )
+            {
+                continue;
+            }
+            // a builder that did not return its array: nothing is known about it
+            if ( !is_array( $parts[$part] ) )
+            {
+                return true;
+            }
+            foreach ( $keys as $key )
+            {
+                if ( !isset( $parts[$part][$key] ) )
+                {
+                    continue;
+                }
+                $value = $parts[$part][$key];
+                if ( is_array( $value ) ? count( $value ) > 0 : trim( (string)$value ) !== '' )
+                {
+                    return true;
+                }
+            }
+        }
+        if ( isset( $parts['group_by'] ) && trim( (string)$parts['group_by'] ) !== '' )
+        {
+            return true;
+        }
+        return false;
+    }
+
+    /**
      * ORs the parts of a permission condition. Up to PERMISSION_SQL_OR_GROUP_SIZE parts this is the plain OR the
      * condition always had; beyond, the parts are put into parenthesised groups of that size (and the groups into
      * groups again), so that no OR chain is longer than that. The database reads a chain of n ORs as an expression
@@ -2961,7 +3060,11 @@ class eZContentObjectTreeNode extends eZPersistentObject
         // Determine whether we should show invisible nodes.
         $showInvisibleNodesCond = eZContentObjectTreeNode::createShowInvisibleSQLString( !$ignoreVisibility );
 
-        $query = "SELECT DISTINCT " .
+        // DISTINCT only where a join can repeat a node (site.ini [ContentSettings] NodeListDistinct)
+        $distinct = eZContentObjectTreeNode::nodeListNeedsDistinct( array( 'sorting' => $sortingInfo, 'attribute_filter' => $attributeFilter,
+                                                                           'extended_attribute_filter' => $extendedAttributeFilter,
+                                                                           'permission' => $sqlPermissionChecking, 'group_by' => $groupBySQL ) ) ? 'DISTINCT ' : '';
+        $query = "SELECT $distinct" .
             "ezcontentobject.contentclass_id, ezcontentobject.current_version, ezcontentobject.id, ezcontentobject.initial_language_id, ezcontentobject.language_mask, " .
             "ezcontentobject.modified, ezcontentobject.owner_id, ezcontentobject.published, ezcontentobject.remote_id AS object_remote_id, ezcontentobject.section_id, ezcontentobject.status, " .
             "ezcontentobject_tree.contentobject_is_published, ezcontentobject_tree.contentobject_version, ezcontentobject_tree.depth, " .
@@ -3250,6 +3353,8 @@ class eZContentObjectTreeNode extends eZPersistentObject
         $sortBy = $listParams['SortBy'];
 
         $queryNodes = '';
+        // the parts of every path: the query keeps DISTINCT when one of them can repeat a node
+        $distinctParts = array();
 
         foreach( $nodesParams as $nodeParams )
         {
@@ -3328,6 +3433,8 @@ class eZContentObjectTreeNode extends eZPersistentObject
             $limitation = ( isset( $nodeParams['Limitation']  ) && is_array( $nodeParams['Limitation']  ) ) ? $nodeParams['Limitation']: false;
             $limitationList = eZContentObjectTreeNode::getLimitationList( $limitation );
             $sqlPermissionChecking = eZContentObjectTreeNode::createPermissionCheckingSQL( $limitationList );
+            $distinctParts[] = array( 'sorting' => $sortingInfo, 'attribute_filter' => $attributeFilter,
+                                      'extended_attribute_filter' => $extendedAttributeFilter, 'permission' => $sqlPermissionChecking );
 
             // Determine whether we should show invisible nodes.
             $showInvisibleNodesCond = eZContentObjectTreeNode::createShowInvisibleSQLString( !$ignoreVisibility );
@@ -3360,7 +3467,18 @@ class eZContentObjectTreeNode extends eZPersistentObject
             eZDebug::writeError( "Cannot use group_by parameter together with extended attribute filter which sets group_by!", __METHOD__ );
         }
 
-        $query = "SELECT DISTINCT " .
+        // DISTINCT only where a join of one of the paths can repeat a node (site.ini [ContentSettings] NodeListDistinct)
+        $distinct = '';
+        $distinctParts[] = array( 'group_by' => $groupBySQL );
+        foreach ( $distinctParts as $parts )
+        {
+            if ( eZContentObjectTreeNode::nodeListNeedsDistinct( $parts ) )
+            {
+                $distinct = 'DISTINCT ';
+                break;
+            }
+        }
+        $query = "SELECT $distinct" .
             "ezcontentobject.contentclass_id, ezcontentobject.current_version, ezcontentobject.id, ezcontentobject.initial_language_id, ezcontentobject.language_mask, " .
             "ezcontentobject.modified, ezcontentobject.owner_id, ezcontentobject.published, ezcontentobject.remote_id AS object_remote_id, " .
             "ezcontentobject.section_id, ezcontentobject.status, ezcontentobject_tree.contentobject_is_published, ezcontentobject_tree.contentobject_version, " .
@@ -3599,8 +3717,14 @@ class eZContentObjectTreeNode extends eZPersistentObject
         }
 
         $groupSelect = $groupByParent ? 'ezcontentobject_tree.parent_node_id AS parent_node_id,' : '';
+        // the nodes counted once each: COUNT(*) where no join can repeat a node, as for the list
+        // (site.ini [ContentSettings] NodeListDistinct); the GROUP BY of GroupByParent groups nodes, it repeats none
+        $countExpression = eZContentObjectTreeNode::nodeListNeedsDistinct( array( 'attribute_filter' => $attributeFilter,
+                                                                                  'extended_attribute_filter' => $extendedAttributeFilter,
+                                                                                  'permission' => $sqlPermissionChecking ) )
+            ? 'count( DISTINCT ezcontentobject_tree.node_id )' : 'count( * )';
         $query = "SELECT $groupSelect
-                        count( DISTINCT ezcontentobject_tree.node_id ) as count
+                        $countExpression as count
                   FROM
                        ezcontentobject_tree
                        INNER JOIN ezcontentobject ON (ezcontentobject.id = ezcontentobject_tree.contentobject_id)
