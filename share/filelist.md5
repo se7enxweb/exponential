@@ -31,7 +31,7 @@ da08b7036fa3ea877d5b1208eeb18149  CONTRIBUTING.md
 480b67b6ce7d69d1e98ab8179c0102cc  Makefile
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
-fec8e184c046898f71a24fa2008c767f  autoload.php
+e47588123e94f7a00f4641be32cfb7ac  autoload.php
 20083f8c480d6e860d76c1a3bdd40215  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
@@ -30491,6 +30491,7 @@ c057599bd2e049a42b96f6fb0aca3ce1  tests/tests/kernel/classes/updatesql/KernelSch
 b443457ea0c55aff9252b4c47b1614a1  tests/tests/kernel/classes/updatesql/PasswordHashWideningUpdateSqlTest.php
 b78f30c542438fe4894167ffd0e9e9ca  tests/tests/kernel/classes/updatesql/SixZeroPathSchemaUpdateSqlTest.php
 545bca455dbcd25517864554667cff29  tests/tests/kernel/classes/updatesql/UpdateSqlStorageEngineTest.php
+ca1743e6a3d0c4785fce733f9f6fbedd  tests/tests/kernel/classes/upgrade/expAutoloadOwnVendorFirstTest.php
 01d22171590d540b9ab561500fcc0037  tests/tests/kernel/classes/upgrade/expUpgradeActiveExtensionTablesTest.php
 45af94ebd995ddb3435b382aab9ebf6f  tests/tests/kernel/classes/upgrade/expUpgradeApplyResultTest.php
 7c60f00ddbc80e4b62b1d89f32941336  tests/tests/kernel/classes/upgrade/expUpgradeCaptionTest.php

@@ -170,15 +170,19 @@ if ( !defined( 'EZCBASE_ENABLED' ) )
     {
         // do nothing
     }
-    // Composer if in eZ Platform context
-    else if ( file_exists( __DIR__ . "/../vendor/autoload.php" ) )
-    {
-        require_once __DIR__ . "/../vendor/autoload.php";
-    }
-    // Composer if in eZ Publish legacy context
+    // The installation's own Composer libraries come first. An installation kept in a folder of another
+    // installation (public_html/share.example.com inside public_html, which has its own vendor/) otherwise
+    // loaded the other installation's autoloader: its classes, its Composer "files" (that tree's autoload.php
+    // and config.php) and none of this release's libraries.
     else if ( file_exists( __DIR__ . "/vendor/autoload.php" ) )
     {
         require_once __DIR__ . "/vendor/autoload.php";
+    }
+    // Composer of the Platform (Symfony) project when this installation is its legacy folder, without a vendor/
+    // of its own
+    else if ( file_exists( __DIR__ . "/../vendor/autoload.php" ) )
+    {
+        require_once __DIR__ . "/../vendor/autoload.php";
     }
 }
 
