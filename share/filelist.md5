@@ -25254,7 +25254,7 @@ c177b1187c67f562007719743cafbb27  kernel/classes/ezdiscountsubrulevalue.php
 e30a7ef167021bdff442cf3638f53a0a  kernel/classes/eznamepatternresolver.php
 38d4654a32facadae6e482e52f67f9d3  kernel/classes/eznavigationpart.php
 0456af9cb3776943727e133078d57a57  kernel/classes/eznodeassignment.php
-529a2d56ad37bbcd315df8789eac7af7  kernel/classes/eznodeviewfunctions.php
+aa36c5f3c66fe0fc9fb420928098500a  kernel/classes/eznodeviewfunctions.php
 e1d1026af196a7d2f39251eeb8c5c175  kernel/classes/ezorder.php
 003c52d73b1fe83286b216ff1931cb81  kernel/classes/ezorderitem.php
 2f83f9c2e4865f0edd8161a17aed4a61  kernel/classes/ezorderstatus.php
@@ -26662,7 +26662,7 @@ ed7411022fa17dc849c0365f0e549c5b  kernel/private/classes/views/content/urlexport
 4ec53fb98e41b99518d49a3ea5750dbb  kernel/private/classes/views/content/urlimporthistory.php
 bc972cd17c4971cae00f4ea4c56256f5  kernel/private/classes/views/content/urlredirects.php
 b4e904cb2961b0272af4716cecd7b226  kernel/private/classes/views/content/versionview.php
-ac0494fe8e9cb6e679d64ab1f8e3afe0  kernel/private/classes/views/content/view.php
+6890aca4b95a3ecaf7c478b74d05866d  kernel/private/classes/views/content/view.php
 83e422424dd54b9957ca9d09618210a9  kernel/private/classes/views/contentcheck/brokenrelations.php
 27206fc56dc9604d3fd83d73b95d1d04  kernel/private/classes/views/contentcheck/fixfiles.php
 c7868ec552739192289f02a963cd7da9  kernel/private/classes/views/contentcheck/scope.php
@@ -31844,3 +31844,4 @@ a69bed6d302c1485c959a494c856751f  tests/tests/lib/ezdb/mongodb/expMongoDBQueryTr
 ca0c01b1346e4d4ac1a2b75ce9a290fe  share/icons/bootstrap-icons/svg/arrow-left.svg
 8be4c113ab10023d3dfffa48539a2284  share/icons/bootstrap-icons/svg/floppy.svg
 b8aa8a8d1bc5f7ccbfb4b54e9e227506  share/icons/bootstrap-icons/svg/send.svg
+9adeeb8210bdc373fa22b8ffc32d3092  tests/tests/kernel/classes/eZNodeviewfunctionsSharedViewCacheTest.php

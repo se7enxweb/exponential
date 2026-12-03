@@ -363,6 +363,41 @@ class eZNodeviewfunctions
     }
 
     /**
+     * How long a generated view is kept in the view cache shared in Valkey (sevenx_valkey_cache), in seconds;
+     * false when it is not stored at all.
+     *
+     * Not stored: a render that may not be kept ('store' false: the cache said no_cache, or the view cache was
+     * cleared during the render), a view whose template set cache_ttl=0 (no_cache), and a view whose expiry
+     * ({cache_until()}, cache_expires) has already come. A positive cache_ttl is the lifetime, otherwise
+     * $default; an earlier cache_expires shortens it.
+     *
+     * @param array $data what contentViewGenerate() returned ('content' => the view's $Result, 'store')
+     * @param int $now
+     * @param int $default the lifetime of a view without cache_ttl
+     * @return int|false
+     */
+    static function sharedViewCacheLifetime( $data, $now, $default = 3600 )
+    {
+        if ( !is_array( $data ) || empty( $data['store'] ) || !isset( $data['content'] ) || !is_array( $data['content'] ) )
+            return false;
+        $result = $data['content'];
+        if ( !empty( $result['no_cache'] ) )
+            return false;
+        $cacheTTL = isset( $result['cache_ttl'] ) && is_numeric( $result['cache_ttl'] ) ? (int)$result['cache_ttl'] : -1;
+        if ( isset( $result['cache_ttl'] ) && $cacheTTL === 0 )
+            return false;
+        $lifetime = $cacheTTL > 0 ? $cacheTTL : (int)$default;
+        if ( isset( $result['cache_expires'] ) && is_numeric( $result['cache_expires'] ) )
+        {
+            $left = (int)$result['cache_expires'] - (int)$now;
+            if ( $left <= 0 )
+                return false;
+            $lifetime = min( $lifetime, $left );
+        }
+        return $lifetime;
+    }
+
+    /**
      * The ViewCacheTweaks of a node (site.ini [ContentSettings] ViewCacheTweaks[<node id>], else ViewCacheTweaks[global]),
      * '' when none is set.
      *

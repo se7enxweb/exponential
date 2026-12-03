@@ -108,6 +108,14 @@ class View extends \Exponential\Runnable\ModuleView
                 $viewCacheOffReason = '[ContentSettings] ViewCacheTweaks[' . (int)$NodeID . '] contains disabled';
             }
         }
+        // Signed-in visitors neither read nor write the view cache shared in Valkey: under ViewCacheTweaks
+        // ignore_userroles its key leaves out their roles, so what they see (edit and remove buttons) would be
+        // served to everybody. They render live. The file view cache, keyed by roles, is unchanged.
+        if ( $viewCacheEnabled && class_exists( 'sevenxValkeyCacheBlock' ) && \eZUser::isCurrentUserRegistered() )
+        {
+            $viewCacheEnabled = false;
+            $viewCacheOffReason = 'signed-in visitors do not use the view cache shared in Valkey';
+        }
         if ( !$viewCacheEnabled )
             class_exists( 'expRenderStats' ) && \expRenderStats::noteViewCacheOff( $viewCacheOffReason, $NodeID, $ViewMode );
 
@@ -238,16 +246,23 @@ class View extends \Exponential\Runnable\ModuleView
 
                         $result = $data['content']; // Return the $Result array
 
-                        if ( !isset( $result['no_cache'] ) || !$result['no_cache'] )
+                        // Not stored: a view whose template set cache_ttl=0 (no_cache), an expiry already passed,
+                        // or a render that may not be kept; a positive cache_ttl is the lifetime
+                        $lifetime = \eZNodeviewfunctions::sharedViewCacheLifetime( $data, time() );
+                        if ( $lifetime !== false )
                         {
-                            $sevenxValkeyCacheBlock->put( $cacheFileArray['cache_path'], $result, 3600, 0, $NodeID );
+                            $sevenxValkeyCacheBlock->put( $cacheFileArray['cache_path'], $result, $lifetime, 0, $NodeID );
                             class_exists( 'expRenderStats' ) && \expRenderStats::noteViewGenerated( $cacheFileArray['cache_path'] );
                         }
-                        else if ( method_exists( $sevenxValkeyCacheBlock, 'releaseLock' ) )
+                        else
                         {
                             // get() took the generation lock for this key; a result that is not stored must give it
-                            // back, or every other request for the page waits for it until the lock expires
-                            $sevenxValkeyCacheBlock->releaseLock( $cacheFileArray['cache_path'] );
+                            // back, or every other request for the page waits for it until the lock expires.
+                            // sevenx_valkey_cache 1.0.2.x has no releaseLock(): purge() drops the key and its lock.
+                            if ( method_exists( $sevenxValkeyCacheBlock, 'releaseLock' ) )
+                                $sevenxValkeyCacheBlock->releaseLock( $cacheFileArray['cache_path'] );
+                            else
+                                $sevenxValkeyCacheBlock->purge( $cacheFileArray['cache_path'] );
                         }
                     }
                     else
