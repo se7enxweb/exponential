@@ -25414,7 +25414,7 @@ e49cb8cbd6b8c7cd3147f6f2b79f9920  kernel/classes/help/exphelpaudience.php
 91fcfe85c64940a2decf064737fc7a5a  kernel/classes/help/exphelpcontextpageinterface.php
 762456d2c9c3e5d963d7bbfb17ce3109  kernel/classes/help/exphelpcontextproviderinterface.php
 20b715131eae68075533184b67d02573  kernel/classes/help/exphelpcontextregistry.php
-cf2cba7ff29968219859082428ac8e7f  kernel/classes/help/exphelpdocumentindex.php
+f709ac66ba0edb326a0eb27c7d4d5ae0  kernel/classes/help/exphelpdocumentindex.php
 6fd1b563b5a291179482efcb7d96d62c  kernel/classes/help/exphelpexamplesgenerator.php
 f9fad1a954fa274e0304e0b0e6735ce6  kernel/classes/help/exphelpexamplestranslation.php
 ab2342a9c007c054e587579a00187c85  kernel/classes/help/exphelpfrontmatter.php

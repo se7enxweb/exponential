@@ -50,8 +50,9 @@
 class expHelpDocumentIndex
 {
     /** Bumped when the entries change shape, so an old cache file is not read (3: language, fallback; 4: the language
-     *  directories eng-us, ger-de; 5: blob, changed_from, and the date of a page changed since the last commit) */
-    const FORMAT = 5;
+     *  directories eng-us, ger-de; 5: blob, changed_from, and the date of a page changed since the last commit; 6: an
+     *  extension's doc/<language>/ translates its pages instead of being pages of its own) */
+    const FORMAT = 6;
 
     /** The longest summary, in characters */
     const SUMMARY_LENGTH = 220;
@@ -502,7 +503,11 @@ class expHelpDocumentIndex
                 return $this->languages->isUnconfiguredLanguagePath( $path ) ? null : $rest;
             }
             if ( preg_match( '#^extension/([^/]+)/doc$#', $root, $m ) )
-                return 'ext/' . $m[1] . '/' . $rest;
+            {
+                // a translation in the extension's doc/<language>/ (doc/ger-de/x.md) is the same page as doc/x.md
+                $split = $this->extensionLanguageSplit( $rest );
+                return 'ext/' . $m[1] . '/' . ( $split !== null ? $split[1] : $rest );
+            }
             return $path;
         }
         // README.md, CHANGELOG, LICENSE ... at the top of an extension whose documentation is shown
@@ -542,6 +547,14 @@ class expHelpDocumentIndex
                 $files = $this->files();
                 if ( !isset( $files['extension/' . $m[1] . '/doc/' . $m[2]] ) && isset( $files['extension/' . $m[1] . '/' . $m[2]] ) )
                     return 'extension/' . $m[1] . '/' . $m[2];
+            }
+            // the reader's language when the extension has the page in doc/<language>/ (doc/ger-de/x.md)
+            if ( $this->language !== $this->languages->defaultDirectory() )
+            {
+                $files = $this->files();
+                $translated = 'extension/' . $m[1] . '/doc/' . $this->language . '/' . $m[2];
+                if ( isset( $files[$translated] ) )
+                    return $translated;
             }
             return 'extension/' . $m[1] . '/doc/' . $m[2];
         }
@@ -1966,7 +1979,32 @@ class expHelpDocumentIndex
         // a project file is English only and never translated, like doc/changelogs/: in no language directory
         if ( $this->allowlist->isProjectPath( (string)$path ) )
             return '';
+        // an extension's translation (extension/foo/doc/ger-de/x.md); its other pages are in no language directory
+        if ( preg_match( '#^extension/[^/]+/doc/(.+)$#', (string)$path, $m ) )
+        {
+            $split = $this->extensionLanguageSplit( $m[1] );
+            if ( $split !== null )
+                return $split[0];
+        }
         return strncmp( (string)$path, expHelpLanguage::DOC_ROOT . '/', strlen( expHelpLanguage::DOC_ROOT ) + 1 ) === 0 ? '' : null;
+    }
+
+    /**
+     * The translation directory a path below an extension's doc/ starts with (ger-de/x.md -> array( 'ger-de',
+     * 'x.md' )): a configured language other than the default, whose files translate the extension's pages of the
+     * same name. Null for any other path (the default language's directory of an extension, doc/eng-us/, keeps its
+     * own page ids).
+     *
+     * @param string $rest the path below the extension's doc/
+     * @return array|null
+     */
+    protected function extensionLanguageSplit( $rest )
+    {
+        $default = $this->languages->defaultDirectory();
+        foreach ( $this->languages->directories() as $directory )
+            if ( $directory !== $default && strncmp( $rest, $directory . '/', strlen( $directory ) + 1 ) === 0 )
+                return array( $directory, substr( $rest, strlen( $directory ) + 1 ) );
+        return null;
     }
 
     /**
