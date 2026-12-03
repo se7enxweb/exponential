@@ -89,6 +89,7 @@ an arbitrary package in front of a visitor. A package is shown only if:
 - it is not installed by default (section 1): neither on the release line's list nor a requirement of the kernel or
   the PHP floor of the installation itself. Component libraries (zetacomponents, expcomponents) that are installed by
   default are always hidden;
+- it is not an eZ Platform, Ibexa or Exponential Platform bundle (Symfony bundles are not offered at this time);
 - it is not excluded by name, pattern or type;
 - it is on the owner-reviewed allow list (`ApprovedPackages[]`).
 

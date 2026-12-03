@@ -91,6 +91,7 @@ Packagist-Suche kann einem Besucher ein beliebiges Paket vorlegen. Ein Paket ers
 - es nicht standardmäßig installiert ist (Abschnitt 1): weder auf der Liste der Release-Linie noch eine Abhängigkeit
   des Kernels oder der PHP-Untergrenze der Installation selbst. Standardmäßig installierte Komponentenbibliotheken
   (zetacomponents, expcomponents) sind immer ausgeblendet;
+- es kein Bundle von eZ Platform, Ibexa oder Exponential Platform ist (Symfony-Bundles werden derzeit nicht angeboten);
 - es nicht über Name, Muster oder Typ ausgeschlossen ist;
 - es auf der vom Eigentümer geprüften Freigabeliste (`ApprovedPackages[]`) steht.
 
