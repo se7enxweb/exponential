@@ -1263,6 +1263,48 @@ must not buffer the answer (`X-Accel-Buffering: no` is sent for nginx) and must 
 - **Off until switched on**, per siteaccess: a siteaccess without it answers `404` with `DISABLED`, and nothing else
   changes.
 
+### Browser clients: CORS and keys per siteaccess
+
+A front end in a browser on another host (a Next.js or Nuxt site, an Expo web build, the TypeScript SDK in a page)
+calls `/api/graphql` across origins. Three settings decide what it may do, and all three can differ per siteaccess:
+put them in `settings/siteaccess/<siteaccess>/<file>.append.php`, and the siteaccess the request names
+(`X-Siteaccess`, or its host) answers with its own. A preflight (`OPTIONS`) carries no `X-Siteaccess`: the siteaccess
+of its host answers it, so give the API a host per siteaccess, or give the siteaccess of the API host the CORS
+settings of every front end it serves.
+
+| What | Where | For a browser front end |
+|---|---|---|
+| Who may call | `rest.ini [CorsSettings]`: `Cors=enabled`, `AllowedOrigins[]` (exact origins, never `*` with credentials) | the origins of the front end, per siteaccess: the public site's origin in the public siteaccess, the editors' preview host only in the siteaccess that serves drafts |
+| What a script may read | `rest.ini [CorsSettings] ExposedHeaders[]` | `X-Exponential-Cache-Tags` (the [cache tags](#speed)), `X-GraphQL-Schema`, `X-GraphQL-Cache`, `X-Request-Id`, `ETag`, `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`, `Retry-After`: without them a script sees none of these headers |
+| What the API offers | `graphql.ini [GraphQLSettings]`: `Enabled` and `SiteAccessList[]`, `MutationsEnabled`, `AnonymousMutations`, `Introspection`, `PersistedQueriesOnly`, `RateLimitAnonymous` | a public siteaccess that only reads: `MutationsEnabled=disabled`, `PersistedQueriesOnly=anonymous`; the editing siteaccess with mutations |
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/siteaccess/site/rest.ini.append.php
+[CorsSettings]
+Cors=enabled
+AllowedOrigins[]
+AllowedOrigins[]=https://www.example.com
+ExposedHeaders[]
+ExposedHeaders[]=X-Exponential-Cache-Tags
+ExposedHeaders[]=X-GraphQL-Schema
+ExposedHeaders[]=X-Request-Id
+ExposedHeaders[]=ETag
+ExposedHeaders[]=X-RateLimit-Remaining
+ExposedHeaders[]=Retry-After
+*/ ?>
+```
+
+**Keys and their scopes.** Reading anonymously needs no key: the request reads what the role Anonymous allows in that
+siteaccess, under `RateLimitAnonymous` per address. That is the public read path of a browser; never ship a personal
+API key in a page, since anybody can read it there. A key is for servers and build steps: `graphql:read` for queries
+(a code generator reading [`contentClasses`](#content-classes-for-code-generators), a static build),
+`graphql:write` for [mutations](#mutations) (with the owner's policies on each change), and the REST scopes
+(`read`, `publish`, `edit`, `remove`) for REST v2. A key is not bound to one siteaccess: it reads in every siteaccess
+whose `graphql.ini` enables the API, with its owner's policies, which a role assignment can limit by subtree or
+section. Visitors who sign in on a front end use OAuth tokens of their own account, which their own policies limit.
+CORS and scopes are checked before a query runs, and refused requests count against the rate limits.
+
 ## Speed
 
 A query asks for a whole page at once, so the API reads the content of a page the way a page is read, in groups, not

@@ -1300,6 +1300,50 @@ und muss sie `SubscriptionMaxDuration` lang offen lassen.
 - **Aus, bis sie eingeschaltet wird**, je Siteaccess: Ein Siteaccess ohne sie antwortet mit `404` und `DISABLED`, und
   sonst ändert sich nichts.
 
+### Browser-Clients: CORS und Schlüssel je Siteaccess
+
+Ein Frontend im Browser auf einem anderen Host (eine Next.js- oder Nuxt-Site, ein Expo-Web-Build, das TypeScript-SDK in
+einer Seite) ruft `/api/graphql` über Origin-Grenzen hinweg auf. Drei Einstellungen entscheiden, was es darf, und alle
+drei können sich je Siteaccess unterscheiden: Legen Sie sie in `settings/siteaccess/<siteaccess>/<datei>.append.php` ab,
+dann antwortet der Siteaccess, den die Anfrage nennt (`X-Siteaccess` oder sein Host), mit seinen eigenen. Ein Preflight (`OPTIONS`) trägt kein
+`X-Siteaccess`: Ihn beantwortet der Siteaccess seines Hosts. Geben Sie der API deshalb einen Host je Siteaccess, oder
+geben Sie dem Siteaccess des API-Hosts die CORS-Einstellungen aller Frontends, die er bedient.
+
+| Was | Wo | Für ein Browser-Frontend |
+|---|---|---|
+| Wer aufrufen darf | `rest.ini [CorsSettings]`: `Cors=enabled`, `AllowedOrigins[]` (genaue Origins, nie `*` mit Anmeldedaten) | die Origins des Frontends, je Siteaccess: die Origin der öffentlichen Site im öffentlichen Siteaccess, den Vorschau-Host der Redaktion nur in dem Siteaccess, der Entwürfe ausliefert |
+| Was ein Skript lesen darf | `rest.ini [CorsSettings] ExposedHeaders[]` | `X-Exponential-Cache-Tags` (die [Cache-Tags](#geschwindigkeit)), `X-GraphQL-Schema`, `X-GraphQL-Cache`, `X-Request-Id`, `ETag`, `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`, `Retry-After`: ohne sie sieht ein Skript keinen dieser Header |
+| Was die API anbietet | `graphql.ini [GraphQLSettings]`: `Enabled` und `SiteAccessList[]`, `MutationsEnabled`, `AnonymousMutations`, `Introspection`, `PersistedQueriesOnly`, `RateLimitAnonymous` | ein öffentlicher Siteaccess, der nur liest: `MutationsEnabled=disabled`, `PersistedQueriesOnly=anonymous`; der Redaktions-Siteaccess mit Mutationen |
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/siteaccess/site/rest.ini.append.php
+[CorsSettings]
+Cors=enabled
+AllowedOrigins[]
+AllowedOrigins[]=https://www.example.com
+ExposedHeaders[]
+ExposedHeaders[]=X-Exponential-Cache-Tags
+ExposedHeaders[]=X-GraphQL-Schema
+ExposedHeaders[]=X-Request-Id
+ExposedHeaders[]=ETag
+ExposedHeaders[]=X-RateLimit-Remaining
+ExposedHeaders[]=Retry-After
+*/ ?>
+```
+
+**Schlüssel und ihre Scopes.** Anonymes Lesen braucht keinen Schlüssel: Die Anfrage liest, was die Rolle Anonymous in
+diesem Siteaccess erlaubt, unter `RateLimitAnonymous` je Adresse. Das ist der öffentliche Leseweg eines Browsers;
+liefern Sie nie einen persönlichen API-Schlüssel in einer Seite aus, dort kann ihn jeder lesen. Ein Schlüssel ist für
+Server und Build-Schritte: `graphql:read` für Abfragen (ein Codegenerator, der
+[`contentClasses`](#inhaltsklassen-für-codegeneratoren) liest, ein statischer Build), `graphql:write` für
+[Mutationen](#mutationen) (mit den Richtlinien des Besitzers bei jeder Änderung) und die REST-Scopes (`read`,
+`publish`, `edit`, `remove`) für REST v2. Ein Schlüssel ist nicht an einen Siteaccess gebunden: Er liest in jedem
+Siteaccess, dessen `graphql.ini` die API einschaltet, mit den Richtlinien seines Besitzers, die eine Rollenzuweisung
+nach Teilbaum oder Sektion begrenzen kann. Besucher, die sich an einem Frontend anmelden, verwenden OAuth-Token ihres
+eigenen Kontos, die ihre eigenen Richtlinien begrenzen. CORS und Scopes werden geprüft, bevor eine Abfrage läuft, und
+abgelehnte Anfragen zählen gegen die Ratenbegrenzung.
+
 ## Geschwindigkeit
 
 Eine Abfrage fragt eine ganze Seite auf einmal ab, also liest die API den Inhalt einer Seite so, wie eine Seite gelesen
