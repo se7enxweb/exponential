@@ -13,7 +13,8 @@ class cjwNewsletterEditionTest extends cjwNewsletterTestCase
         $this->assertSame( array( 0 => 'HTML', 1 => 'Text' ), CjwNewsletterList::getAvailableOutputFormatArray() );
         $this->assertContains( 'default', $list->getAvailableSkinArray() );
         // the siteaccess the list is sent from: one of the site's (site where the tests were written)
-        $this->assertContains( $list->attribute( 'main_siteaccess' ), eZINI::instance()->variable( 'SiteAccessSettings', 'AvailableSiteAccessList' ) );
+        $this->assertNotSame( '', (string)$list->attribute( 'main_siteaccess' ) );
+        $this->assertSame( eZINI::instance()->variable( 'DatabaseSettings', 'Database' ), eZSiteAccess::getIni( $list->attribute( 'main_siteaccess' ), 'site.ini' )->variable( 'DatabaseSettings', 'Database' ), 'a siteaccess of this database' );
     }
 
     public function testListFetchOfAnythingElseIsFalse()

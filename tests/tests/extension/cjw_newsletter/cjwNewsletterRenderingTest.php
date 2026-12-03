@@ -638,7 +638,7 @@ class cjwNewsletterRenderingTest extends cjwNewsletterTestCase
         $this->assertViewOk( $r, 'interest_list' );
         $this->assertStringContainsString( 'NLTEST View Interest', $r['content'] );
         $r = $this->runView( 'interest_list', array(), array( 'RemoveButton' => array( $interest->attribute( 'id' ) => 'Remove' ) ) );
-        $this->assertStringContainsString( 'nl-confirm', $r['content'] );
+        $this->assertStringContainsString( 'name="ConfirmRemoveButton[', $r['content'], 'the removal asks first' );
         $r = $this->runView( 'interest_list', array(), array( 'ConfirmRemoveButton' => array( $interest->attribute( 'id' ) => 'Yes' ) ) );
         $this->assertNull( CjwNewsletterInterest::fetch( $interest->attribute( 'id' ) ) );
         $this->assertViewClean( $this->runView( 'interest_edit', array( 999999999 ) ), 'a missing interest' );
