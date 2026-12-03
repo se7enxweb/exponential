@@ -120,6 +120,7 @@ class cjwNewsletterVirtualListTest extends cjwNewsletterTestCase
     public function testFilterTextEscapesValues()
     {
         $text = CjwNewsletterSubscriptionVirtual::filterText( array( 'cjwnl_user.email' => array( 'like', "x' OR '1'='1" ) ) );
-        $this->assertStringContainsString( "x'' OR ''1''=''1", $text, 'the quote is doubled, the value stays one string' );
+        // escaped the way the database escapes a string (a doubled quote, or a backslash on MySQL)
+        $this->assertStringContainsString( "'" . eZDB::instance()->escapeString( "x' OR '1'='1" ) . "'", $text, 'the value stays one string' );
     }
 }

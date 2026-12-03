@@ -771,7 +771,7 @@ class cjwNewsletterDeliverabilityTest extends cjwNewsletterTestCase
         $this->assertCount( 1, $groups );
         $r = $this->runView( 'test_group_edit', array( $groups[0]->attribute( 'id' ) ), array( 'StoreButton' => '1', 'name' => '', 'email_list' => '' ) );
         $this->assertViewOk( $r, 'errors are shown' );
-        $this->assertStringContainsString( 'nl-field-error', $r['content'] );
+        $this->assertPageShows( $r['content'], self::SHOWS_FIELD_ERROR );
         $r = $this->runView( 'test_group_edit', array( $groups[0]->attribute( 'id' ) ), array( 'RemoveButton' => '1' ) );
         $this->assertStringContainsString( 'ConfirmRemoveButton', $r['content'] );
         $this->runView( 'test_group_edit', array( $groups[0]->attribute( 'id' ) ), array( 'ConfirmRemoveButton' => '1' ) );
@@ -797,7 +797,7 @@ class cjwNewsletterDeliverabilityTest extends cjwNewsletterTestCase
         {
             $s = $this->newEmail( 'viewsup' );
             $r = $this->runView( 'suppression_import', array(), array( 'CheckButton' => '1', 'SuppressionText' => $s, 'Reason' => 'legal' ) );
-            $this->assertStringContainsString( 'message-warning', $r['content'] );
+            $this->assertPageShows( $r['content'], self::SHOWS_WARNING );
             $this->assertFalse( expMailSuppression::isSuppressed( $s ) );
             $this->runView( 'suppression_import', array(), array( 'ImportButton' => '1', 'SuppressionText' => $s, 'Reason' => 'legal' ) );
             $this->assertSame( 'legal', expMailSuppression::reason( $s ) );
@@ -818,7 +818,7 @@ class cjwNewsletterDeliverabilityTest extends cjwNewsletterTestCase
         $this->assertContains( 'transport_paused', $codes, 'a paused transport is a problem on the dashboard' );
         $r = $this->runView( 'index' );
         $this->assertViewOk( $r );
-        $this->assertStringContainsString( 'nl-area-deliverability', $r['content'] );
+        $this->assertPageShows( $r['content'], array( 'nl-area-deliverability', '<h2 class="a4-h2">Deliverability</h2>' ) );
         $this->assertStringContainsString( 'newsletter/throttle', $r['content'] );
     }
 

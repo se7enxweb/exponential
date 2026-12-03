@@ -36,6 +36,18 @@ abstract class cjwNewsletterTestCase extends PHPUnit\Framework\TestCase
     }
 
     /**
+     * The main siteaccess of the test list (site on the installation the tests were written on).
+     *
+     * @return string
+     */
+    protected static function listSiteaccess()
+    {
+        $list = CjwNewsletterList::fetchByListObjectVersion( self::listObjectId(), 0 );
+        $access = $list ? (string)$list->attribute( 'main_siteaccess' ) : '';
+        return $access !== '' ? $access : 'site';
+    }
+
+    /**
      * The consent fields a sign-up form posts: the version of every consent that applies to the lists, shown
      * (Subscription_ConsentVersion[]) and ticked (Subscription_ConsentTicked[]). A package without consents
      * (no CjwNewsletterConsent) gets version 1, which its form ignores.
@@ -54,6 +66,33 @@ abstract class cjwNewsletterTestCase extends PHPUnit\Framework\TestCase
         }
         $versions = array_values( array_unique( $versions ) );
         return array( 'Subscription_ConsentVersion' => $versions, 'Subscription_ConsentTicked' => $versions );
+    }
+
+    /** The markers of a notice or a refused field: the standard design first, then admin4 */
+    const SHOWS_ERROR = array( 'message-error', 'a4-notice is-bad' );
+    const SHOWS_WARNING = array( 'message-warning', 'a4-notice is-warn' );
+    const SHOWS_FEEDBACK = array( 'message-feedback', 'a4-notice is-ok' );
+    const SHOWS_FIELD_ERROR = array( 'nl-field-error', 'aria-invalid="true"' );
+
+    /**
+     * Asserts that a page holds one of the markers. The administration of a site renders the standard design or
+     * admin4, whose markup differs; a test names the marker of each design.
+     *
+     * @param string $content
+     * @param string[] $markers
+     * @param string $message
+     */
+    protected function assertPageShows( $content, array $markers, $message = '' )
+    {
+        foreach ( $markers as $marker )
+        {
+            if ( strpos( (string)$content, $marker ) !== false )
+            {
+                $this->addToAssertionCount( 1 );
+                return;
+            }
+        }
+        $this->fail( ( $message !== '' ? $message . ': ' : '' ) . 'none of "' . implode( '", "', $markers ) . '" in the page' );
     }
 
     /**

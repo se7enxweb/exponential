@@ -212,7 +212,7 @@ class cjwNewsletterAdminViewsTest extends cjwNewsletterTestCase
             $r = $this->runView( 'blacklist_item_add', array(), array( 'AddButton' => 'Add', 'Email' => $bad ) );
             $this->assertViewOk( $r );
             $this->assertSame( eZModule::STATUS_OK, $r['exit'], 'the form is shown again for "' . substr( $bad, 0, 20 ) . '"' );
-            $this->assertStringContainsString( 'nl-field-error', $r['content'] );
+            $this->assertPageShows( $r['content'], self::SHOWS_FIELD_ERROR );
         }
         $this->assertSame( 0, (int)eZDB::instance()->arrayQuery( "SELECT COUNT(*) AS c FROM cjwnl_blacklist_item WHERE email = 'bad address'" )[0]['c'] );
     }

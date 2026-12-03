@@ -177,7 +177,8 @@ class cjwNewsletterRunnerTest extends cjwNewsletterTestCase
         $maxAttr = $db->arrayQuery( 'SELECT MAX( id ) AS m FROM ezcontentobject_attribute' );
         $attributeId = (int)$maxAttr[0]['m'] + 1000000;
         $this->assertFalse( eZContentObject::exists( $objectId ) );
-        $db->query( "INSERT INTO cjwnl_list ( contentobject_attribute_id, contentobject_attribute_version, contentobject_id, contentclass_id ) VALUES ( $attributeId, 1, $objectId, 0 )" );
+        // the two text columns have no default (refused by MySQL in strict mode when left out)
+        $db->query( "INSERT INTO cjwnl_list ( contentobject_attribute_id, contentobject_attribute_version, contentobject_id, contentclass_id, user_data_fields, virtual_filter ) VALUES ( $attributeId, 1, $objectId, 0, '', '' )" );
         try
         {
             $errorsBefore = isset( $GLOBALS['eZDebugErrorCount'] ) ? (int)$GLOBALS['eZDebugErrorCount'] : 0;

@@ -12,7 +12,8 @@ class cjwNewsletterEditionTest extends cjwNewsletterTestCase
         $this->assertSame( array( 0 => 'HTML', 1 => 'Text' ), $list->attribute( 'output_format_array' ) );
         $this->assertSame( array( 0 => 'HTML', 1 => 'Text' ), CjwNewsletterList::getAvailableOutputFormatArray() );
         $this->assertContains( 'default', $list->getAvailableSkinArray() );
-        $this->assertSame( 'site', $list->attribute( 'main_siteaccess' ) );
+        // the siteaccess the list is sent from: one of the site's (site where the tests were written)
+        $this->assertContains( $list->attribute( 'main_siteaccess' ), eZINI::instance()->variable( 'SiteAccessSettings', 'AvailableSiteAccessList' ) );
     }
 
     public function testListFetchOfAnythingElseIsFalse()
@@ -100,7 +101,7 @@ class cjwNewsletterEditionTest extends cjwNewsletterTestCase
         $send = $content->createNewsletterSendObject( time() - 10 );
         $this->assertSame( CjwNewsletterEditionSend::STATUS_WAIT_FOR_SCHEDULE, (int)$send->attribute( 'status' ) );
         $this->assertMatchesRegularExpression( '/^[0-9a-f]{32}$/', $send->attribute( 'hash' ) );
-        $this->assertSame( $send->attribute( 'id' ), CjwNewsletterEditionSend::fetchByHash( $send->attribute( 'hash' ) )->attribute( 'id' ) );
+        $this->assertSame( (int)$send->attribute( 'id' ), (int)CjwNewsletterEditionSend::fetchByHash( $send->attribute( 'hash' ) )->attribute( 'id' ) );
         $this->assertCount( 1, CjwNewsletterEditionSend::fetchByEditionContentObjectId( $edition->attribute( 'id' ) ) );
         $this->assertCount( 1, CjwNewsletterEditionSend::fetchByEditionContentObjectIdVersion( $edition->attribute( 'id' ), 1 ) );
         $this->assertCount( 1, CjwNewsletterEditionSend::fetchByEditionContentObjectIdAndStatus( $edition->attribute( 'id' ), array( CjwNewsletterEditionSend::STATUS_WAIT_FOR_SCHEDULE ) ) );
@@ -126,8 +127,8 @@ class cjwNewsletterEditionTest extends cjwNewsletterTestCase
         $this->assertCount( 1, CjwNewsletterEditionSendItem::fetchListByNewsletterUserIdAndStatus( 0, 0, $user->attribute( 'id' ), CjwNewsletterEditionSendItem::STATUS_NEW ) );
         $this->assertGreaterThanOrEqual( 1, CjwNewsletterEditionSendItem::fetchListByStatusCount( CjwNewsletterEditionSendItem::STATUS_NEW ) );
         $this->assertSame( 0, CjwNewsletterEditionSendItem::fetchListByNewsletterIdCount( 'not a number' ) );
-        $this->assertSame( $user->attribute( 'id' ), $item->getNewsletterUserObject()->attribute( 'id' ) );
-        $this->assertSame( $edition->attribute( 'id' ), $item->getNewsletterEditionObject()->attribute( 'id' ) );
+        $this->assertSame( (int)$user->attribute( 'id' ), (int)$item->getNewsletterUserObject()->attribute( 'id' ) );
+        $this->assertSame( (int)$edition->attribute( 'id' ), (int)$item->getNewsletterEditionObject()->attribute( 'id' ) );
         $this->assertFalse( $item->isSubscriptionVirtual() );
         $this->assertSame( 'New', $item->getStatusString() );
 

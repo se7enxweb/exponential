@@ -403,18 +403,20 @@ class cjwNewsletterRenderingTest extends cjwNewsletterTestCase
         $prefix = 'ContentObjectAttribute_CjwNewsletterList_';
         $postfix = '_' . $list->attribute( 'contentobject_attribute_id' );
         $other = $this->otherLanguage();
+        // the main language of the list on this site (eng-GB where the tests were written)
+        $main = CjwNewsletterRendering::mainLanguage( $list );
         $_POST = array( $prefix . 'RenderingPart' . $postfix => '1', $prefix . 'SkinNameArray' . $postfix => array( 'company', 'nosuchskin' ),
-                        $prefix . 'LanguageArray' . $postfix => array( $other, 'xxx-XX' ), $prefix . 'MainLanguage' . $postfix => 'eng-GB',
+                        $prefix . 'LanguageArray' . $postfix => array( $other, 'xxx-XX' ), $prefix . 'MainLanguage' . $postfix => $main,
                         $prefix . 'InterestSource' . $postfix => 'topics' );
         $copy = clone $list;
         $copy->setAttribute( 'skin_name', 'company' );
         $errors = CjwNewsletterRenderingHooks::listAttributeInput( $copy, eZHTTPTool::instance(), $prefix, $postfix, null );
         $this->assertSame( array(), $errors );
         $this->assertSame( ';company;', $copy->attribute( 'skin_name_array_string' ) );
-        $this->assertSame( 'eng-GB', $copy->attribute( 'main_language' ) );
+        $this->assertSame( $main, $copy->attribute( 'main_language' ) );
         $this->assertStringContainsString( ';' . $other . ';', $copy->attribute( 'language_array_string' ) );
         $this->assertStringNotContainsString( 'xxx-XX', $copy->attribute( 'language_array_string' ) );
-        $this->assertStringContainsString( ';eng-GB;', $copy->attribute( 'language_array_string' ), 'the main language is one of the languages' );
+        $this->assertStringContainsString( ';' . $main . ';', $copy->attribute( 'language_array_string' ), 'the main language is one of the languages' );
         $this->assertSame( 'topics', $copy->attribute( 'interest_source' ) );
 
         $_POST[$prefix . 'MainLanguage' . $postfix] = 'xxx-XX';
@@ -631,7 +633,7 @@ class cjwNewsletterRenderingTest extends cjwNewsletterTestCase
         $r = $this->runView( 'interest_edit', array( 0 ), array( 'StoreButton' => 'Save', 'Interest_name' => 'Again',
             'Interest_identifier' => 'nltest_view', 'Interest_list_contentobject_id' => (string)self::listObjectId() ) );
         $this->assertViewOk( $r, 'a duplicate identifier' );
-        $this->assertStringContainsString( 'message-error', $r['content'] );
+        $this->assertPageShows( $r['content'], self::SHOWS_ERROR );
         $r = $this->runView( 'interest_list' );
         $this->assertViewOk( $r, 'interest_list' );
         $this->assertStringContainsString( 'NLTEST View Interest', $r['content'] );

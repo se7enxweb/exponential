@@ -139,11 +139,13 @@ class cjwNewsletterCsvTest extends cjwNewsletterTestCase
         $r = $this->runView( 'subscription_list_csvexport', array( self::listNodeId() ) );
         $this->assertViewOk( $r );
         $this->assertStringContainsString( $user->attribute( 'email' ), $r['content'] );
-        $this->assertTrue( function_exists( 'getDataForCsv' ) || function_exists( '\\getDataForCsv' ) );
-        $data = getDataForCsv( self::listObjectId(), 0 );
+        // the data function of the view: its name since the views are classes, else the old one
+        $dataForCsv = function_exists( 'expModuleViewNewsletterSubscriptionListCsvexportDataForCsv' ) ? 'expModuleViewNewsletterSubscriptionListCsvexportDataForCsv' : 'getDataForCsv';
+        $this->assertTrue( function_exists( $dataForCsv ), $dataForCsv );
+        $data = $dataForCsv( self::listObjectId(), 0 );
         $this->assertIsArray( $data );
         $this->assertContains( 'email', $data[0] );
-        $this->assertCount( 1, array_slice( getDataForCsv( self::listObjectId(), 1 ), 1 ), 'the limit applies' );
+        $this->assertCount( 1, array_slice( $dataForCsv( self::listObjectId(), 1 ), 1 ), 'the limit applies' );
     }
 
     public function testImportViewShowsTheUploadFormAndRefusesAnUnknownList()
@@ -222,8 +224,8 @@ class cjwNewsletterCsvTest extends cjwNewsletterTestCase
         $import->store();
         $this->createdImportIds[] = (int)$import->attribute( 'id' );
         $this->assertFalse( $import->isImported() );
-        $this->assertSame( $import->attribute( 'id' ), CjwNewsletterImport::fetch( $import->attribute( 'id' ) )->attribute( 'id' ) );
-        $this->assertSame( $import->attribute( 'id' ), CjwNewsletterImport::fetchByRemoteId( 'nltest-remote' )->attribute( 'id' ) );
+        $this->assertSame( (int)$import->attribute( 'id' ), (int)CjwNewsletterImport::fetch( $import->attribute( 'id' ) )->attribute( 'id' ) );
+        $this->assertSame( (int)$import->attribute( 'id' ), (int)CjwNewsletterImport::fetchByRemoteId( 'nltest-remote' )->attribute( 'id' ) );
         $this->assertGreaterThanOrEqual( 1, CjwNewsletterImport::fetchAllImportItemsCount() );
         $this->assertNotEmpty( CjwNewsletterImport::fetchAllImportItems( 0 ) );
         $this->assertNotEmpty( CjwNewsletterImport::fetchAllImportItems( 5, 0 ) );

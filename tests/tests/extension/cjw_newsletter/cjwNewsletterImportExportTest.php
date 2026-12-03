@@ -623,7 +623,7 @@ class cjwNewsletterImportExportTest extends cjwNewsletterTestCase
         $r = $this->runView( 'import_mapping', array( (int)$import->attribute( 'id' ) ),
                              array( 'Mapping' => array( 'email' ), 'HasHeader' => '1', 'ConsentSource' => '', 'ImportButton' => '1' ) );
         $this->assertViewOk( $r );
-        $this->assertStringContainsString( 'message-error', $r['content'] );
+        $this->assertPageShows( $r['content'], self::SHOWS_ERROR );
         $this->assertFalse( CjwNewsletterUser::fetchByEmail( $new ) );
     }
 
@@ -634,8 +634,8 @@ class cjwNewsletterImportExportTest extends cjwNewsletterTestCase
         $this->assertViewOk( $r, 'export form' );
         $this->assertStringContainsString( 'name="Columns[]"', $r['content'] );
         // the preview holds the first ten rows of the list, which other test data may fill: check the table and the count
-        $this->assertStringContainsString( 'nl-ie-preview', $r['content'], 'the preview' );
-        $this->assertMatchesRegularExpression( '#<span class="nl-pill is-info">[1-9][0-9]* rows</span>#', $r['content'], 'the row count' );
+        $this->assertPageShows( $r['content'], array( 'nl-ie-preview', 'id="nl-se-preview"' ), 'the preview' );
+        $this->assertMatchesRegularExpression( '#<span class="(nl-pill|a4-badge) is-info">[1-9][0-9]* rows</span>#', $r['content'], 'the row count' );
         $this->assertViewClean( $this->runView( 'subscriber_export', array( 1 ) ), 'not a list' );
 
         $file = $this->oldDatabase();

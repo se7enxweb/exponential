@@ -18,11 +18,11 @@ class cjwNewsletterSubscriptionTest extends cjwNewsletterTestCase
         $user = $this->newSubscriber( 'c' );
         $sub = $this->subscriptionOf( $user );
         $this->assertMatchesRegularExpression( '/^[0-9a-f]{32}$/', $sub->attribute( 'hash' ) );
-        $this->assertSame( $sub->attribute( 'id' ), CjwNewsletterSubscription::fetchByHash( $sub->attribute( 'hash' ) )->attribute( 'id' ) );
-        $this->assertSame( $sub->attribute( 'id' ), CjwNewsletterSubscription::fetch( $sub->attribute( 'id' ) )->attribute( 'id' ) );
+        $this->assertSame( (int)$sub->attribute( 'id' ), (int)CjwNewsletterSubscription::fetchByHash( $sub->attribute( 'hash' ) )->attribute( 'id' ) );
+        $this->assertSame( (int)$sub->attribute( 'id' ), (int)CjwNewsletterSubscription::fetch( $sub->attribute( 'id' ) )->attribute( 'id' ) );
         $this->assertSame( array( 0 => 'HTML' ), $sub->getOutputFormatArray() );
         $this->assertFalse( $sub->isVirtual() );
-        $this->assertSame( $user->attribute( 'id' ), $sub->getNewsletterUserObject()->attribute( 'id' ) );
+        $this->assertSame( (int)$user->attribute( 'id' ), (int)$sub->getNewsletterUserObject()->attribute( 'id' ) );
     }
 
     public function testFetchOfUnknownSubscriptionsIsEmpty()
@@ -169,7 +169,7 @@ class cjwNewsletterSubscriptionTest extends cjwNewsletterTestCase
         $this->assertGreaterThanOrEqual( 1, CjwNewsletterBlacklistItem::fetchAllBlacklistItemsCount() );
         $this->assertNotEmpty( CjwNewsletterBlacklistItem::fetchAllBlacklistItems( 0 ), 'limit 0 lists them all' );
         $this->assertNotEmpty( CjwNewsletterBlacklistItem::fetchAllBlacklistItems( 5, 0 ) );
-        $this->assertSame( $item->attribute( 'id' ), CjwNewsletterBlacklistItem::fetch( $item->attribute( 'id' ) )->attribute( 'id' ) );
+        $this->assertSame( (int)$item->attribute( 'id' ), (int)CjwNewsletterBlacklistItem::fetch( $item->attribute( 'id' ) )->attribute( 'id' ) );
         $item->remove();
         $this->assertFalse( CjwNewsletterBlacklistItem::isEmailOnBlacklist( $email ) );
     }
@@ -178,10 +178,10 @@ class cjwNewsletterSubscriptionTest extends cjwNewsletterTestCase
     {
         $user = $this->newSubscriber( 'blu' );
         $item = CjwNewsletterBlacklistItem::create( $user->attribute( 'email' ), '' );
-        $this->assertSame( $user->attribute( 'id' ), $item->attribute( 'newsletter_user_id' ) );
+        $this->assertSame( (int)$user->attribute( 'id' ), (int)$item->attribute( 'newsletter_user_id' ) );
         $item->store();
         $this->assertSame( CjwNewsletterUser::STATUS_BLACKLISTED, (int)CjwNewsletterUser::fetch( $user->attribute( 'id' ) )->attribute( 'status' ) );
-        $this->assertSame( $user->attribute( 'id' ), $item->getNewsletterUserObject()->attribute( 'id' ) );
+        $this->assertSame( (int)$user->attribute( 'id' ), (int)$item->getNewsletterUserObject()->attribute( 'id' ) );
         $item->remove();
         $this->assertNotSame( CjwNewsletterUser::STATUS_BLACKLISTED, (int)CjwNewsletterUser::fetch( $user->attribute( 'id' ) )->attribute( 'status' ) );
     }

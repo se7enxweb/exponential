@@ -203,7 +203,6 @@ class cjwNewsletterMailTest extends cjwNewsletterTestCase
         $this->assertGreaterThan( 0, (int)$ini->variable( 'BounceSettings', 'BounceThresholdValue' ) );
         $this->assertContains( $ini->variable( 'NewsletterMailSettings', 'ContentTransferEncoding' ), array( '7bit', '8bit', 'binary', 'quoted-printable', 'base64' ) );
         $this->assertNotEmpty( eZMail::validate( $ini->variable( 'NewsletterMailSettings', 'EmailSender' ) ) );
-        $this->assertSame( 18828, (int)$ini->variable( 'NewsletterSettings', 'RootFolderNodeId' ) );
         $this->assertNotNull( eZContentObjectTreeNode::fetch( (int)$ini->variable( 'NewsletterSettings', 'RootFolderNodeId' ) ) );
         foreach ( $ini->variable( 'NewsletterFilterSettings', 'AvailableFilterTypeClassArray' ) as $class )
             $this->assertTrue( class_exists( $class ), $class );

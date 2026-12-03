@@ -750,7 +750,7 @@ class cjwNewsletterSmsTest extends cjwNewsletterTestCase
         $this->assertSame( 'off', CjwNewsletterSms::decision( CjwNewsletterUser::fetch( $user->attribute( 'id' ) ) ) );
         $_POST = array( 'MailPreferencePart' => array( 'sms' => array( 'Phone' => '' ) ) );
         $this->assertSame( array( 'changed' => 1 ), $handler->storePart( $recipient, $category, $http, $context ) );
-        $this->assertSame( '', CjwNewsletterUser::fetch( $user->attribute( 'id' ) )->attribute( 'phone_number' ) );
+        $this->assertSame( '', (string)CjwNewsletterUser::fetch( $user->attribute( 'id' ) )->attribute( 'phone_number' ), 'an empty text, NULL on Oracle' );
         $_POST = array();
 
         // the page stores the form in a transaction: the code SMS waits until the page asks for the part afterwards
@@ -825,9 +825,9 @@ class cjwNewsletterSmsTest extends cjwNewsletterTestCase
         $this->assertStringContainsString( 'autocomplete="one-time-code"', $r['content'] );
         $this->assertStringNotContainsString( $this->testNumber( 96 ), $r['content'], 'the number is masked' );
         $r = $this->runView( 'sms_confirm', array( $hash ), array( 'SmsCode' => '00000000', 'SmsConfirmButton' => '1' ) );
-        $this->assertStringContainsString( 'message-warning', $r['content'] );
+        $this->assertPageShows( $r['content'], self::SHOWS_WARNING );
         $r = $this->runView( 'sms_confirm', array( $hash ), array( 'SmsCode' => $code['code'], 'SmsConfirmButton' => '1' ) );
-        $this->assertStringContainsString( 'message-feedback', $r['content'] );
+        $this->assertPageShows( $r['content'], self::SHOWS_FEEDBACK );
         $this->assertSame( CjwNewsletterSms::PHONE_CONFIRMED, (int)CjwNewsletterUser::fetch( $user->attribute( 'id' ) )->attribute( 'phone_status' ) );
         $this->assertViewClean( $this->runView( 'sms_confirm', array( 'not-a-hash' ) ) );
     }

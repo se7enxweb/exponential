@@ -802,7 +802,7 @@ class cjwNewsletterEditorialTest extends cjwNewsletterTestCase
         $this->setIni( 'cjw_newsletter.ini', 'ScheduleSettings', 'Schedules', 'enabled' );
         $r = $this->runView( 'index' );
         $this->assertViewOk( $r );
-        $this->assertStringContainsString( 'nl-area-editorial', $r['content'] );
+        $this->assertPageShows( $r['content'], array( 'nl-area-editorial', '<h2 class="a4-h2">Editorial</h2>' ) );
         $this->assertStringContainsString( 'NLTEST dashboard', $r['content'] );
     }
 
@@ -815,7 +815,7 @@ class cjwNewsletterEditorialTest extends cjwNewsletterTestCase
         // a bad form is shown again with the errors
         $r = $this->runView( 'schedule_edit', array( 0 ), array( 'StoreButton' => 1, 'ListId' => 0, 'Mode' => 'copy', 'SendTime' => '25:99', 'RecurrenceType' => 'd' ) );
         $this->assertViewOk( $r );
-        $this->assertStringContainsString( 'message-error', $r['content'] );
+        $this->assertPageShows( $r['content'], self::SHOWS_ERROR );
         $before = CjwNewsletterSchedule::fetchListCount();
         $r = $this->runView( 'schedule_edit', array( 0 ), array( 'StoreButton' => 1, 'ListId' => self::listObjectId(), 'Mode' => 'copy',
             'TemplateEditionId' => $template->attribute( 'id' ), 'RecurrenceType' => 'd', 'Weekdays' => array( '2', '4', '9', 'x' ),
@@ -849,7 +849,7 @@ class cjwNewsletterEditorialTest extends cjwNewsletterTestCase
 
         // the pools
         $r = $this->runView( 'article_pool_edit', array( 0 ), array( 'StoreButton' => 1, 'Name' => '', 'ParentNodeIds' => '999999999' ) );
-        $this->assertStringContainsString( 'message-error', $r['content'] );
+        $this->assertPageShows( $r['content'], self::SHOWS_ERROR );
         $r = $this->runView( 'article_pool_edit', array( 0 ), array( 'PreviewButton' => 1, 'Name' => 'NLTEST view pool', 'ParentNodeIds' => (string)$template->attribute( 'main_node_id' ),
             'ClassIdentifiers' => array( 'cjw_newsletter_article', 'nosuchclass' ), 'MaxItems' => '5', 'SortBy' => 'name' ) );
         $this->assertStringContainsString( 'NLTEST article title', $r['content'], 'the preview lists what the pool finds' );

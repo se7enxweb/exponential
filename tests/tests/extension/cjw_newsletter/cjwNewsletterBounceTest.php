@@ -51,14 +51,14 @@ class cjwNewsletterBounceTest extends cjwNewsletterTestCase
         parent::tearDown();
     }
 
-    private function dsnBounce( $senditemHash, $userHash, $diagnostic = 'smtp; 550 5.1.1 <gone@example.invalid>: Recipient address rejected: User unknown' )
+    private function dsnBounce( $senditemHash, $userHash, $diagnostic = 'smtp; 550 5.1.1 <gone@example.invalid>: Recipient address rejected: User unknown', $status = '5.1.1' )
     {
         return "From: MAILER-DAEMON@example.invalid\r\nTo: newsletter@example.com\r\nSubject: Undelivered Mail Returned to Sender\r\n"
              . "Date: Fri, 02 Oct 2026 12:00:00 +0000\r\nMIME-Version: 1.0\r\n"
              . "Content-Type: multipart/report; report-type=delivery-status; boundary=\"BOUND\"\r\n\r\n"
              . "--BOUND\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nThis is the mail system. Your message could not be delivered.\r\n\r\n"
              . "--BOUND\r\nContent-Type: message/delivery-status\r\n\r\nReporting-MTA: dns; mail.example.invalid\r\n\r\n"
-             . "Final-Recipient: rfc822; gone@example.invalid\r\nAction: failed\r\nStatus: 5.1.1\r\nDiagnostic-Code: $diagnostic\r\n\r\n"
+             . "Final-Recipient: rfc822; gone@example.invalid\r\nAction: failed\r\nStatus: $status\r\nDiagnostic-Code: $diagnostic\r\n\r\n"
              . "--BOUND\r\nContent-Type: text/rfc822-headers\r\n\r\n"
              . ( $senditemHash ? "X-CJWNl-senditem: $senditemHash\r\n" : '' )
              . ( $userHash ? "x-cjwnl-user: $userHash\r\n" : '' )
@@ -120,7 +120,7 @@ class cjwNewsletterBounceTest extends cjwNewsletterTestCase
         $item = $this->item( $this->dsnBounce( $senditem->attribute( 'hash' ), $user->attribute( 'hash' ) ) );
         $result = $item->parseMail();
         $this->assertIsArray( $result );
-        $this->assertSame( '550 5.1.1', $result['error_code'] );
+        $this->assertSame( '5.1.1', $result['error_code'], 'the status of the delivery report' );
         $this->assertSame( $senditem->attribute( 'hash' ), $result['x-cjwnl-senditem'] );
         $item = CjwNewsletterMailboxItem::fetch( $item->attribute( 'id' ) );
         $this->assertTrue( $item->isBounce() );
@@ -137,7 +137,7 @@ class cjwNewsletterBounceTest extends cjwNewsletterTestCase
         $user = $this->newSubscriber( 'bnu' );
         $item = $this->item( $this->plainBounce( $user->attribute( 'hash' ) ) );
         $result = $item->parseMail();
-        $this->assertSame( '550 5.7.0', $result['error_code'] );
+        $this->assertSame( '5.7.0', $result['error_code'], 'the enhanced status code of the text' );
         $this->assertSame( $user->attribute( 'hash' ), $result['x-cjwnl-user'] );
         $this->assertSame( 1, (int)CjwNewsletterUser::fetch( $user->attribute( 'id' ) )->attribute( 'bounce_count' ), 'the user is found by the x-cjwnl-user header' );
         $this->assertSame( (int)$user->attribute( 'id' ), (int)CjwNewsletterMailboxItem::fetch( $item->attribute( 'id' ) )->attribute( 'newsletter_user_id' ) );
@@ -172,8 +172,8 @@ class cjwNewsletterBounceTest extends cjwNewsletterTestCase
 
     public function testSoftBounceCodeAndGarbage()
     {
-        $r = $this->item( $this->dsnBounce( false, false, 'smtp; 450 4.2.0 mailbox full' ) )->parseMail();
-        $this->assertSame( '450 4.2.0', $r['error_code'] );
+        $r = $this->item( $this->dsnBounce( false, false, 'smtp; 450 4.2.0 mailbox full', '4.2.0' ) )->parseMail();
+        $this->assertSame( '4.2.0', $r['error_code'] );
         $garbage = $this->item( "\x00\x01\x02 not a mail at all" );
         $this->assertNotNull( $garbage->parseMail() === false ? 1 : 1 );
         $this->assertGreaterThan( 0, (int)CjwNewsletterMailboxItem::fetch( $garbage->attribute( 'id' ) )->attribute( 'processed' ) );

@@ -42,10 +42,10 @@ class cjwNewsletterMiscTest extends cjwNewsletterTestCase
     {
         $filter = new CjwNewsletterListFilter();
         $this->assertSame( array( 'tables' => false, 'joins' => false, 'columns' => false ), $filter->createSqlParts( array() ) );
-        $GLOBALS['eZCurrentAccess']['name'] = 'site';
+        $GLOBALS['eZCurrentAccess']['name'] = self::listSiteaccess();
         $parts = $filter->createSqlParts( array( 'siteaccess' => 'current_siteaccess' ) );
         $this->assertStringContainsString( 'ezcontentobject_tree.contentobject_id IN (', $parts['joins'] );
-        $this->assertStringContainsString( (string)self::listObjectId(), $parts['joins'], 'the test list is on siteaccess site' );
+        $this->assertStringContainsString( (string)self::listObjectId(), $parts['joins'], 'the test list is on its main siteaccess' );
         $parts = $filter->createSqlParts( array( 'siteaccess' => array( 'a', 'b' ) ) );
         $this->assertIsString( $parts['joins'] );
         $parts = $filter->createSqlParts( array( 'siteaccess' => "x' OR '1'='1" ) );
@@ -55,9 +55,10 @@ class cjwNewsletterMiscTest extends cjwNewsletterTestCase
     public function testListFilterWithSeveralSiteaccessesUsesAllOfThem()
     {
         $filter = new CjwNewsletterListFilter();
-        $GLOBALS['eZCurrentAccess']['name'] = 'site';
-        $one = $filter->createSqlParts( array( 'siteaccess' => array( 'site' ) ) );
-        $two = $filter->createSqlParts( array( 'siteaccess' => array( 'site', 'no_such_access' ) ) );
+        $access = self::listSiteaccess();
+        $GLOBALS['eZCurrentAccess']['name'] = $access;
+        $one = $filter->createSqlParts( array( 'siteaccess' => array( $access ) ) );
+        $two = $filter->createSqlParts( array( 'siteaccess' => array( $access, 'no_such_access' ) ) );
         $this->assertStringContainsString( (string)self::listObjectId(), $one['joins'] );
         $this->assertStringNotContainsString( (string)self::listObjectId(), $two['joins'], 'a list must be on every named siteaccess' );
     }

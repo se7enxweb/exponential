@@ -718,7 +718,7 @@ class cjwNewsletterStatisticsTest extends cjwNewsletterTestCase
 
         $view = $this->runView( 'report', array( $sendId ) );
         $this->assertViewOk( $view );
-        $this->assertStringContainsString( 'nl-stat-kpis', $view['content'] );
+        $this->assertPageShows( $view['content'], array( 'nl-stat-kpis', 'a4-figures' ) );
         $this->assertStringContainsString( htmlspecialchars( self::LINK ), $view['content'] );
         $this->assertStringNotContainsString( (string)$user->attribute( 'email' ), $view['content'], 'no address on the report' );
         $list = $this->runView( 'report' );
@@ -727,7 +727,7 @@ class cjwNewsletterStatisticsTest extends cjwNewsletterTestCase
         $this->assertSame( eZModule::STATUS_FAILED, $this->runView( 'report', array( 999999999 ) )['exit'] );
 
         $index = $this->runView( 'index' );
-        $this->assertStringContainsString( 'nl-area-statistics', $index['content'], 'the dashboard block' );
+        $this->assertPageShows( $index['content'], array( 'nl-area-statistics', '<h2 class="a4-h2">Statistics</h2>' ), 'the dashboard block' );
 
         $csv = \Exponential\View\Extension\CjwNewsletter\Newsletter\StatisticsExport::export( $sendId, 'sends' );
         $this->assertStringStartsWith( "\xEF\xBB\xBF" . 'edition_send_id,', $csv['csv'] );
