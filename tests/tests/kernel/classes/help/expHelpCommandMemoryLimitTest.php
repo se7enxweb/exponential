@@ -71,11 +71,13 @@ class expHelpCommandMemoryLimitTest extends PHPUnit\Framework\TestCase
         $this->assertNotFalse( ini_set( 'memory_limit', $kept ) );
         $this->assertSame( $kept, expHelpDocumentIndex::raiseCommandMemoryLimit( self::limitAboveUsage( 1024 ) ) );
         $this->assertNotFalse( ini_set( 'memory_limit', '-1' ) );
-        $this->assertSame( '-1', expHelpDocumentIndex::raiseCommandMemoryLimit( '1G' ) );
+        // "no limit" as PHP grants it: -1, or PHP 8.5's max_memory_limit when that is set (memory_limit is held to it)
+        $none = (string)ini_get( 'memory_limit' );
+        $this->assertSame( $none, expHelpDocumentIndex::raiseCommandMemoryLimit( '1G' ) );
         $this->assertNotFalse( ini_set( 'memory_limit', $kept ) );
         $this->assertSame( $kept, expHelpDocumentIndex::raiseCommandMemoryLimit( '' ) );
         $this->assertSame( $kept, expHelpDocumentIndex::raiseCommandMemoryLimit( 'lots' ) );
-        $this->assertSame( '-1', expHelpDocumentIndex::raiseCommandMemoryLimit( '-1' ), 'no limit asked for: none' );
+        $this->assertSame( $none, expHelpDocumentIndex::raiseCommandMemoryLimit( '-1' ), 'no limit asked for: none (or the most PHP grants)' );
     }
 
     /** HM-04 */
