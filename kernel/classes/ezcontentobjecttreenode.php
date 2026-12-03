@@ -4742,12 +4742,11 @@ class eZContentObjectTreeNode extends eZPersistentObject
                             [ '$eq' => [ '$contentobject_id', '$$oid' ] ],
                             [ '$eq' => [ '$content_version',  '$$ver' ] ],
                         ] ] ] ],
-                        [ '$limit' => 1 ],
+                        [ '$project' => [ '_id' => 0, 'name' => 1, 'real_translation' => 1 ] ],
                     ],
-                    'as' => '_name',
+                    'as' => '_names',
                 ],
             ],
-            [ '$unwind' => [ 'path' => '$_name', 'preserveNullAndEmptyArrays' => true ] ],
         ];
 
         $rows = $db->aggregate( 'ezcontentobject_tree', $pipeline );
@@ -4759,6 +4758,11 @@ class eZContentObjectTreeNode extends eZPersistentObject
         $nodeListArray = [];
         foreach ( $rows as $r )
         {
+            // the name row of the language the SQL filter picks (every translation of the version is read)
+            $names = array();
+            foreach ( isset( $r['_names'] ) ? $r['_names'] : array() as $nameRow )
+                $names[] = is_array( $nameRow ) ? $nameRow : iterator_to_array( $nameRow );
+            $name = eZContentObject::mongoPickNameRow( $names, $lang, isset( $r['_obj']['initial_language_id'] ) ? (int)$r['_obj']['initial_language_id'] : 0 );
             $row = [
                 // from ezcontentobject
                 'contentclass_id'              => $r['_obj']['contentclass_id']  ?? null,
@@ -4794,8 +4798,8 @@ class eZContentObjectTreeNode extends eZPersistentObject
                 'class_identifier'             => $r['_cls']['identifier']            ?? null,
                 'is_container'                 => $r['_cls']['is_container']          ?? null,
                 // from ezcontentobject_name
-                'name'                         => $r['_name']['name']                 ?? ( $r['_obj']['name'] ?? '' ),
-                'real_translation'             => $r['_name']['real_translation']     ?? null,
+                'name'                         => $name['name'] ?? ( $r['_obj']['name'] ?? '' ),
+                'real_translation'             => $name['real_translation'] ?? null,
             ];
             $nodeListArray[] = $row;
         }
