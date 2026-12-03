@@ -87722,6 +87722,22 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Ein Ort kann nicht unter sich selbst verschoben werden.</translation>
     </message>
     <message>
+        <source>scope is subtree or object.</source>
+        <translation>scope ist subtree oder object.</translation>
+    </message>
+    <message>
+        <source>There is no such section.</source>
+        <translation>Diese Sektion gibt es nicht.</translation>
+    </message>
+    <message>
+        <source>states names at least one group/state.</source>
+        <translation>states nennt mindestens eine Gruppe/einen Zustand.</translation>
+    </message>
+    <message>
+        <source>There is no object state %state.</source>
+        <translation>Den Objektzustand %state gibt es nicht.</translation>
+    </message>
+    <message>
         <source>The content has a location below %parentId already.</source>
         <translation>Der Inhalt hat bereits einen Ort unter %parentId.</translation>
     </message>

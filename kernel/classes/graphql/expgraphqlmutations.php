@@ -276,6 +276,31 @@ class expGraphQLMutations
                         function ( expGraphQLWriter $writer ) use ( $args ) { return $writer->addLocation( $args['id'], $args['parentId'] ); } );
                 },
             ),
+            'assignSection' => array(
+                'type' => $payload,
+                'description' => 'Puts the content of a location (with scope subtree, the default: and everything below it) into a section (section/assign).',
+                'args' => array( 'nodeId' => array( 'type' => Type::nonNull( Type::int() ), 'description' => 'The location.' ),
+                                 'sectionId' => array( 'type' => Type::nonNull( Type::int() ), 'description' => 'The section id.' ),
+                                 'scope' => array( 'type' => Type::string(), 'defaultValue' => 'subtree',
+                                                   'description' => 'subtree: the location and everything below it; object: only the content of the location.' ) ),
+                'resolve' => function ( $root, $args, expGraphQLContext $ctx ) {
+                    return expGraphQLMutations::run( 'assignSection', $ctx, $args, array( 'type' => 'node', 'id' => (int)$args['nodeId'] ),
+                        function ( expGraphQLWriter $writer ) use ( $args ) {
+                            return $writer->assignSection( $args['nodeId'], $args['sectionId'], isset( $args['scope'] ) ? (string)$args['scope'] : 'subtree' );
+                        } );
+                },
+            ),
+            'setObjectStates' => array(
+                'type' => $payload,
+                'description' => 'Sets object states of content (state/assign), each as group/state by identifier (review/approved).',
+                'args' => array( 'id' => array( 'type' => Type::nonNull( Type::int() ), 'description' => 'The content object id.' ),
+                                 'states' => array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( Type::string() ) ) ),
+                                                    'description' => 'The states, as group identifier / state identifier.' ) ),
+                'resolve' => function ( $root, $args, expGraphQLContext $ctx ) {
+                    return expGraphQLMutations::run( 'setObjectStates', $ctx, $args, array( 'type' => 'object', 'id' => (int)$args['id'] ),
+                        function ( expGraphQLWriter $writer ) use ( $args ) { return $writer->setObjectStates( $args['id'], (array)$args['states'] ); } );
+                },
+            ),
             'uploadImage' => array(
                 'type' => $payload,
                 'description' => 'Creates an image from a file sent with the request (a multipart request, the variable of type Upload).',

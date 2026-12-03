@@ -696,13 +696,13 @@ every mutation is held to the same rules as the administration:
 - **The policies of the user.** Each mutation checks the rights of the user it runs as on the content it changes:
   `content/create` below the parent (for the class and the language), `content/edit` of the object (in the language),
   `content/remove` of every location it removes, `content/edit` and `content/remove` of a location it moves and
-  `content/create` below the new parent, `content/hide`. Content the user may not read is answered `NOT_FOUND`, as a
+  `content/create` below the new parent, `content/hide`, `section/assign` for the section, `state/assign` for each state. Content the user may not read is answered `NOT_FOUND`, as a
   query answers it as not there; content the user may read but not change is `FORBIDDEN`. A class the schema does not
   show (the user accounts, `ExcludedClassList[]`) is never written, nor is a hidden field or datatype
   (`HiddenFieldList[]`, `HiddenDatatypeList[]`: the user account, the password). A top-level location is never removed
   or moved.
 - **The workflows.** A mutation runs the kernel's own operations, `content/publish`, `content/delete`, `content/move`,
-  `content/hide` and `content/addlocation`, so the workflows triggered on them run as they do in the administration.
+  `content/hide`, `content/addlocation`, `content/updatesection` and `content/updateobjectstate`, so the workflows triggered on them run as they do in the administration.
   A publish an approval workflow holds answers `PENDING`; one a workflow cancels answers `CANCELLED`.
 - **Who may send one.** A mutation is sent with `POST`, never `GET`. An anonymous request is refused (`FORBIDDEN`)
   unless `AnonymousMutations=enabled`, and then the role Anonymous decides; the one exception is an operation whose
@@ -732,6 +732,8 @@ every mutation is held to the same rules as the administration:
 | `moveContent(nodeId, newParentId)` | moves a location below another |
 | `hideContent(nodeId)`, `revealContent(nodeId)` | hides or reveals a location and the content below it |
 | `addLocation(id, parentId)` | places content at one more location |
+| `assignSection(nodeId, sectionId, scope)` | puts the content of a location into a section: `scope` `subtree` (the default, also everything below it that the user may assign) or `object`; only a section `section/assign` allows for the object |
+| `setObjectStates(id, states)` | sets object states, each as `group/state` by identifier (`review/approved`); refused as a whole when one is unknown (`BAD_USER_INPUT`) or `state/assign` does not allow it (`FORBIDDEN`); the kernel's own groups (`ez...`) are not set here |
 | `uploadImage(parentId, file, name, alt, classIdentifier, fieldIdentifier, nameIdentifier, language, publish)` | creates an image from a file sent with the request |
 | `uploadFromUrl(parentId, url, ...)` | creates an image from an `https` address on a host of `UploadFromUrlHostList[]` (imports; off while the list is empty) |
 | `createPreviewToken(id, version, language, ttl)` | a short-lived token to read a version (a draft) with `preview(token:)` |

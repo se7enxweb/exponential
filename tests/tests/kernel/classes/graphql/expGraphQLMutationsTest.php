@@ -72,6 +72,8 @@ class expGraphQLMutationsTestWriter extends expGraphQLWriter
     public function move( $nodeId, $newParentId ) { return $this->answer( 'move', array( $nodeId, $newParentId ), self::DONE ); }
     public function visibility( $nodeId, $hide ) { return $this->answer( 'visibility', array( $nodeId, $hide ), self::DONE ); }
     public function addLocation( $id, $parentId ) { return $this->answer( 'addLocation', array( $id, $parentId ), self::DONE ); }
+    public function assignSection( $nodeId, $sectionId, $scope = 'subtree' ) { return $this->answer( 'assignSection', array( $nodeId, $sectionId, $scope ), self::DONE ); }
+    public function setObjectStates( $id, array $states ) { return $this->answer( 'setObjectStates', array( $id, $states ), self::DONE ); }
 
     public function previewTarget( $id, $versionNumber, $language )
     {
@@ -271,7 +273,8 @@ class expGraphQLMutationsTest extends PHPUnit\Framework\TestCase
         $mutation = self::builder()->schema()->getMutationType();
         $this->assertNotNull( $mutation );
         $this->assertSame( array( 'createContent', 'updateContent', 'translateContent', 'publishDraft', 'deleteContent', 'moveContent', 'hideContent',
-                                  'revealContent', 'addLocation', 'uploadImage', 'uploadFromUrl', 'createPreviewToken' ), array_keys( $mutation->getFields() ) );
+                                  'revealContent', 'addLocation', 'assignSection', 'setObjectStates', 'uploadImage', 'uploadFromUrl', 'createPreviewToken' ),
+                           array_keys( $mutation->getFields() ) );
         $sdl = self::builder()->sdl();
         foreach ( array( 'scalar Upload', 'input FieldInput', 'enum FieldFormat', 'enum MutationStatus', 'type ContentPayload', 'type PreviewToken' ) as $type )
             $this->assertStringContainsString( $type, $sdl );
@@ -319,16 +322,21 @@ class expGraphQLMutationsTest extends PHPUnit\Framework\TestCase
             h: hideContent(nodeId: 11) { status }
             r: revealContent(nodeId: 11) { status }
             a: addLocation(id: 101, parentId: 5) { status }
+            s: assignSection(nodeId: 11, sectionId: 3) { status }
+            o: setObjectStates(id: 101, states: ["review/approved"]) { status }
         }', $context );
         $this->assertArrayNotHasKey( 'errors', $answer, json_encode( $answer ) );
-        $this->assertSame( array( 'update', 'translate', 'publishDraft', 'remove', 'move', 'visibility', 'visibility', 'addLocation' ),
+        $this->assertSame( array( 11, 3, 'subtree' ), $context->writer->calls[8][1], 'subtree is the default scope' );
+        $this->assertSame( array( 101, array( 'review/approved' ) ), $context->writer->calls[9][1] );
+        $this->assertSame( array( 'update', 'translate', 'publishDraft', 'remove', 'move', 'visibility', 'visibility', 'addLocation',
+                                  'assignSection', 'setObjectStates' ),
                            array_column( $context->writer->calls, 0 ) );
         $this->assertFalse( $context->writer->calls[0][1][0]['publish'] );
         $this->assertSame( array( 11, true ), $context->writer->calls[5][1] );
         $this->assertSame( array( 11, false ), $context->writer->calls[6][1] );
         $this->assertTrue( $context->writer->calls[3][1][0]['trash'], 'to the trash unless the mutation says' );
         $this->assertSame( 'TRASHED', $answer['data']['d']['status'] );
-        $this->assertSame( 8, $this->expired );
+        $this->assertSame( 10, $this->expired, 'every mutation that changed something expires the response cache' );
     }
 
     public function testRefusals()

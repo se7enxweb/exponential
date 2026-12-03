@@ -14,7 +14,7 @@ administration or REST v1.
 
 - `assignSection(nodeId, sectionId, scope: SUBTREE|NODE)`: the kernel operation `content/updatesection`, with its
   workflows; the policy `section/assign` with its limitations, as the administration checks it.
-- `setObjectStates(id, states: [{ group, state }])`: the operation `content/updateobjectstate`; the policy
+- `setObjectStates(id, states: ["group/state"])`: the operation `content/updateobjectstate`; the policy
   `state/assign` with its limitations per group and state; groups and states by identifier.
 - `restoreContent(id, parentId)`: an object of the trash back to its original location, or below `parentId`; the
   policies `content/restore` and `content/create` below the parent, as the restore view checks them.

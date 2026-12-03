@@ -20,5 +20,5 @@ content and the new section. `state/assign`: `eZContentObject::allowedAssignStat
 `$object->checkAccess( 'restore' )` and `canCreate` below the target parent.
 
 ### D3 Names, not ids, for states
-`states: [{ group: "review", state: "approved" }]` by identifier (stable across installations), resolved with
+`states: ["review/approved"]` by identifier (a string per state, so the schema needs no new input type) (stable across installations), resolved with
 `eZContentObjectStateGroup::fetchByIdentifier()`.

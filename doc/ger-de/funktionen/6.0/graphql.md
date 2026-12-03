@@ -707,14 +707,14 @@ Solange sie eingeschaltet sind, gelten für jede Mutation dieselben Regeln wie i
 - **Die Richtlinien des Benutzers.** Jede Mutation prüft die Rechte des Benutzers, als der sie läuft, an dem Inhalt,
   den sie ändert: `content/create` unter dem Elternknoten (für die Klasse und die Sprache), `content/edit` am Objekt (in
   der Sprache), `content/remove` an jedem Ort, den sie entfernt, `content/edit` und `content/remove` an einem Ort, den
-  sie verschiebt, und `content/create` unter dem neuen Elternknoten, `content/hide`. Inhalt, den der Benutzer nicht
+  sie verschiebt, und `content/create` unter dem neuen Elternknoten, `content/hide`, `section/assign` für die Sektion, `state/assign` für jeden Zustand. Inhalt, den der Benutzer nicht
   lesen darf, wird mit `NOT_FOUND` beantwortet, so wie eine Abfrage ihn als nicht vorhanden beantwortet; Inhalt, den er
   lesen, aber nicht ändern darf, mit `FORBIDDEN`. Eine Klasse, die das Schema nicht zeigt (die Benutzerkonten,
   `ExcludedClassList[]`), wird nie geschrieben, ebenso wenig ein verborgenes Feld oder ein verborgener Datentyp
   (`HiddenFieldList[]`, `HiddenDatatypeList[]`: das Benutzerkonto, das Passwort). Ein Ort der obersten Ebene wird nie
   entfernt oder verschoben.
 - **Die Workflows.** Eine Mutation führt die eigenen Operationen des Kernels aus, `content/publish`, `content/delete`,
-  `content/move`, `content/hide` und `content/addlocation`, also laufen die Workflows, die daran hängen, wie in der
+  `content/move`, `content/hide`, `content/addlocation`, `content/updatesection` und `content/updateobjectstate`, also laufen die Workflows, die daran hängen, wie in der
   Administration. Eine Veröffentlichung, die ein Freigabe-Workflow anhält, antwortet `PENDING`; eine, die ein Workflow
   abbricht, `CANCELLED`.
 - **Wer eine senden darf.** Eine Mutation wird mit `POST` gesendet, nie mit `GET`. Eine anonyme Anfrage wird abgelehnt
@@ -746,6 +746,8 @@ Solange sie eingeschaltet sind, gelten für jede Mutation dieselben Regeln wie i
 | `moveContent(nodeId, newParentId)` | verschiebt einen Ort unter einen anderen |
 | `hideContent(nodeId)`, `revealContent(nodeId)` | verbirgt einen Ort samt dem Inhalt darunter oder macht ihn wieder sichtbar |
 | `addLocation(id, parentId)` | gibt Inhalt einen weiteren Ort |
+| `assignSection(nodeId, sectionId, scope)` | legt den Inhalt eines Orts in eine Sektion: `scope` `subtree` (der Standard, auch alles darunter, was der Benutzer zuweisen darf) oder `object`; nur eine Sektion, die `section/assign` für das Objekt erlaubt |
+| `setObjectStates(id, states)` | setzt Objektzustände, jeden als `gruppe/zustand` nach Bezeichner (`review/approved`); als Ganzes abgelehnt, wenn einer unbekannt ist (`BAD_USER_INPUT`) oder `state/assign` ihn nicht erlaubt (`FORBIDDEN`); die eigenen Gruppen des Kernels (`ez...`) werden hier nicht gesetzt |
 | `uploadImage(parentId, file, name, alt, classIdentifier, fieldIdentifier, nameIdentifier, language, publish)` | legt ein Bild aus einer mit der Anfrage gesendeten Datei an |
 | `uploadFromUrl(parentId, url, ...)` | legt ein Bild aus einer `https`-Adresse auf einem Host aus `UploadFromUrlHostList[]` an (Importe; aus, solange die Liste leer ist) |
 | `createPreviewToken(id, version, language, ttl)` | ein kurzlebiges Token, um eine Version (einen Entwurf) mit `preview(token:)` zu lesen |

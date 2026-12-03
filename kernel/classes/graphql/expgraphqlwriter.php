@@ -295,6 +295,92 @@ class expGraphQLWriter
     }
 
     /**
+     * Puts the content of a location into a section through the kernel's operation content/updatesection (its
+     * workflows run): only a section the user may assign to the object (section/assign, as the administration offers
+     * them); with scope subtree the objects below it that the user may not assign keep theirs.
+     *
+     * @param int $nodeId
+     * @param int $sectionId
+     * @param string $scope subtree or object
+     * @return array
+     */
+    public function assignSection( $nodeId, $sectionId, $scope = 'subtree' )
+    {
+        if ( !in_array( (string)$scope, array( eZSection::SCOPE_SUBTREE, eZSection::SCOPE_OBJECT ), true ) )
+            throw new expGraphQLError( expGraphQLMessage::tr( 'scope is subtree or object.' ), expGraphQLError::BAD_USER_INPUT );
+        $node = $this->readableNode( $nodeId );
+        $this->exposedClass( (string)$node->attribute( 'class_identifier' ) );
+        $object = $node->object();
+        $section = eZSection::fetch( (int)$sectionId );
+        if ( !$object instanceof eZContentObject || !$section instanceof eZSection )
+            throw new expGraphQLError( expGraphQLMessage::tr( 'There is no such section.' ), expGraphQLError::BAD_USER_INPUT );
+        $allowed = array();
+        foreach ( (array)$object->allowedAssignSectionList() as $item )
+            $allowed[] = (int)( is_array( $item ) ? $item['id'] : $item->attribute( 'id' ) );
+        if ( !in_array( (int)$sectionId, $allowed, true ) )
+            throw self::forbidden();
+        $objectId = (int)$object->attribute( 'id' );
+        $params = array( 'node_id' => (int)$node->attribute( 'node_id' ), 'selected_section_id' => (int)$sectionId, 'update_search_indexes' => true,
+                         'scope' => (string)$scope, 'old_section_id' => false, 'check_access' => true );
+        if ( eZOperationHandler::operationIsAvailable( 'content_updatesection' ) )
+        {
+            $result = eZOperationHandler::execute( 'content', 'updatesection', $params, null, true );
+            $status = self::workflowStatus( $result, self::DONE );
+            if ( $status !== self::DONE )
+                return array( 'status' => $status, 'contentId' => $objectId, 'nodeId' => (int)$nodeId, 'version' => null, 'content' => null );
+        }
+        else
+            eZContentOperationCollection::updateSection( $params['node_id'], $params['selected_section_id'], true, $params['scope'], false, true );
+        eZContentObject::clearCache( array( $objectId ) );
+        return array( 'status' => self::DONE, 'contentId' => $objectId, 'nodeId' => (int)$nodeId, 'version' => null,
+                      'content' => $this->repository->contentByNodeId( (int)$nodeId ) );
+    }
+
+    /**
+     * Sets object states through the kernel's operation content/updateobjectstate (its workflows run): each as
+     * group/state by identifier; refused as a whole when one is not known (BAD_USER_INPUT) or the user may not assign
+     * it (state/assign, FORBIDDEN). The kernel's own groups (ez...) are not set here.
+     *
+     * @param int $id
+     * @param string[] $states group/state
+     * @return array
+     */
+    public function setObjectStates( $id, array $states )
+    {
+        $object = $this->readableObject( $id );
+        $this->exposedClass( (string)$object->attribute( 'class_identifier' ) );
+        if ( !$states )
+            throw new expGraphQLError( expGraphQLMessage::tr( 'states names at least one group/state.' ), expGraphQLError::BAD_USER_INPUT );
+        $ids = array();
+        foreach ( $states as $name )
+        {
+            $parts = explode( '/', (string)$name );
+            $group = count( $parts ) === 2 && strpos( $parts[0], 'ez' ) !== 0 ? eZContentObjectStateGroup::fetchByIdentifier( $parts[0] ) : null;
+            $state = $group instanceof eZContentObjectStateGroup ? $group->stateByIdentifier( $parts[1] ) : null;
+            if ( !$state instanceof eZContentObjectState )
+                throw new expGraphQLError( expGraphQLMessage::tr( 'There is no object state %state.', array( '%state' => (string)$name ) ), expGraphQLError::BAD_USER_INPUT );
+            $ids[(int)$group->attribute( 'id' )] = (int)$state->attribute( 'id' );
+        }
+        $allowed = array_map( 'intval', (array)$object->allowedAssignStateIDList() );
+        if ( array_diff( array_values( $ids ), $allowed ) )
+            throw self::forbidden();
+        $objectId = (int)$object->attribute( 'id' );
+        $nodeId = (int)$object->attribute( 'main_node_id' );
+        if ( eZOperationHandler::operationIsAvailable( 'content_updateobjectstate' ) )
+        {
+            $result = eZOperationHandler::execute( 'content', 'updateobjectstate', array( 'object_id' => $objectId, 'state_id_list' => array_values( $ids ) ), null, true );
+            $status = self::workflowStatus( $result, self::DONE );
+            if ( $status !== self::DONE )
+                return array( 'status' => $status, 'contentId' => $objectId, 'nodeId' => $nodeId, 'version' => null, 'content' => null );
+        }
+        else
+            eZContentOperationCollection::updateObjectState( $objectId, array_values( $ids ) );
+        eZContentObject::clearCache( array( $objectId ) );
+        return array( 'status' => self::DONE, 'contentId' => $objectId, 'nodeId' => $nodeId, 'version' => null,
+                      'content' => $this->repository->contentById( $objectId ) );
+    }
+
+    /**
      * @param int $id
      * @param int $parentId
      * @return array
