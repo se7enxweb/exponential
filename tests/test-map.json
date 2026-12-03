@@ -310,7 +310,9 @@
     ],
     "kernel/classes/ezcontentobjecttreenode.php": [
       "tests/tests/kernel/classes/eZContentObjectTreeNodeMissingPathLogTest.php",
-      "tests/tests/kernel/classes/eZContentObjectTreeNodeMongoAttributeFilterTest.php"
+      "tests/tests/kernel/classes/eZContentObjectTreeNodeMongoAttributeFilterTest.php",
+      "tests/tests/kernel/classes/eZContentObjectTreeNodeDistinctTest.php",
+      "tests/tests/kernel/classes/eZContentObjectTreeNodeDistinctSqliteTest.php"
     ],
     "kernel/common/ezpi18n.php": [
       "tests/tests/kernel/common/ezpI18nMissingTranslationLogTest.php"
