@@ -1477,6 +1477,10 @@ class eZContentObjectVersion extends eZPersistentObject
 
             if ( empty( $attrRows ) )
                 return array();
+            // without a language, one attribute per class attribute in the language the SQL filter picks (it returned
+            // every translation, and the last one won in a data map)
+            if ( !$language )
+                $attrRows = self::mongoPickAttributeLanguage( $attrRows );
 
             // Step 2: collect distinct contentclassattribute_ids and fetch class attributes
             $classAttrIDs = array_values( array_unique( array_map( 'intval', array_column( $attrRows, 'contentclassattribute_id' ) ) ) );
@@ -1559,6 +1563,37 @@ class eZContentObjectVersion extends eZPersistentObject
             $returnAttributeArray[] = $attr;
         }
         return $returnAttributeArray;
+    }
+
+    /**
+     * MongoDB: of the attribute rows of one version in several languages, the row per class attribute that the SQL
+     * language filter picks: the most prioritized language of the siteaccess, else the always-available language
+     * (bit 1 of language_id), else the first row.
+     *
+     * @param array $rows ezcontentobject_attribute rows with contentclassattribute_id, language_code, language_id
+     * @param string[]|null $prioritized language codes, most wanted first (default: the siteaccess's)
+     * @return array the rows kept, in their order
+     */
+    public static function mongoPickAttributeLanguage( array $rows, $prioritized = null )
+    {
+        $rank = array_flip( $prioritized === null ? eZContentLanguage::prioritizedLanguageCodes() : $prioritized );
+        $best = array();
+        foreach ( $rows as $index => $row )
+        {
+            $key = (int)$row['contentclassattribute_id'];
+            $code = isset( $row['language_code'] ) ? (string)$row['language_code'] : '';
+            $score = isset( $rank[$code] ) ? $rank[$code] : ( ( (int)( isset( $row['language_id'] ) ? $row['language_id'] : 0 ) & 1 ) ? PHP_INT_MAX - 1 : PHP_INT_MAX );
+            if ( !isset( $best[$key] ) || $score < $best[$key][0] )
+                $best[$key] = array( $score, $index );
+        }
+        $keep = array();
+        foreach ( $best as $pick )
+            $keep[$pick[1]] = true;
+        $result = array();
+        foreach ( $rows as $index => $row )
+            if ( isset( $keep[$index] ) )
+                $result[] = $row;
+        return $result;
     }
 
     /*!

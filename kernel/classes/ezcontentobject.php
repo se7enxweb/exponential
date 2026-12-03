@@ -1534,22 +1534,33 @@ class eZContentObject extends eZPersistentObject
                             [ '$eq' => [ '$contentobject_id', '$$oid' ] ],
                             [ '$eq' => [ '$content_version', '$$ver' ] ],
                         ] ] ] ],
-                        [ '$limit' => 1 ],
+                        [ '$project' => [ '_id' => 0, 'name' => 1, 'real_translation' => 1 ] ],
                     ],
-                    'as'           => '_name',
+                    'as'           => '_names',
                 ] ],
-                [ '$unwind' => [ 'path' => '$_name', 'preserveNullAndEmptyArrays' => true ] ],
                 [ '$addFields' => [
                     'class_serialized_name_list' => '$_cls.serialized_name_list',
-                    'name'                       => '$_name.name',
-                    'real_translation'           => '$_name.real_translation',
                     'contentclass_identifier'    => '$_cls.identifier',
                     'is_container'               => '$_cls.is_container',
                 ] ],
-                [ '$project' => [ '_id' => 0, '_cls' => 0, '_name' => 0 ] ],
+                [ '$project' => [ '_id' => 0, '_cls' => 0 ] ],
             ];
             $resRowArray = $db->aggregate( 'ezcontentobject', $pipeline );
             if ( $resRowArray === false ) $resRowArray = [];
+            // the name and translation of each object in the language the SQL filter picks: $lang, else the most
+            // prioritized language the object has, else its initial language (the first name row was any language)
+            foreach ( $resRowArray as $index => $row )
+            {
+                $row = is_array( $row ) ? $row : iterator_to_array( $row );
+                $names = array();
+                foreach ( isset( $row['_names'] ) ? $row['_names'] : array() as $nameRow )
+                    $names[] = is_array( $nameRow ) ? $nameRow : iterator_to_array( $nameRow );
+                unset( $row['_names'] );
+                $picked = self::mongoPickNameRow( $names, $lang, isset( $row['initial_language_id'] ) ? (int)$row['initial_language_id'] : 0 );
+                $row['name'] = $picked ? $picked['name'] : null;
+                $row['real_translation'] = $picked ? $picked['real_translation'] : null;
+                $resRowArray[$index] = $row;
+            }
         }
         else
         {
@@ -1591,6 +1602,52 @@ class eZContentObject extends eZPersistentObject
             }
         }
         return $objectRetArray;
+    }
+
+    /**
+     * The name row of an object's version that the SQL language filter would pick, for MongoDB, which reads every
+     * name row of the version: the language asked for, else the most prioritized language of the siteaccess the
+     * object has a name in, else the object's initial language, else the first row.
+     *
+     * @param array $nameRows rows with name and real_translation
+     * @param string|bool $lang a language code to put first, or false
+     * @param int $initialLanguageID the object's initial_language_id
+     * @param string[]|null $prioritized language codes, most wanted first (default: the siteaccess's)
+     * @param string $initialLocale the locale of the initial language (default: read by its id)
+     * @return array|null the row, null without rows
+     */
+    public static function mongoPickNameRow( array $nameRows, $lang = false, $initialLanguageID = 0, $prioritized = null, $initialLocale = null )
+    {
+        if ( !$nameRows )
+            return null;
+        if ( $lang )
+        {
+            foreach ( $nameRows as $row )
+                if ( isset( $row['real_translation'] ) && $row['real_translation'] === $lang )
+                    return $row;
+        }
+        $rank = array_flip( $prioritized === null ? eZContentLanguage::prioritizedLanguageCodes() : $prioritized );
+        $best = null;
+        foreach ( $nameRows as $row )
+        {
+            $code = isset( $row['real_translation'] ) ? (string)$row['real_translation'] : '';
+            if ( isset( $rank[$code] ) && ( $best === null || $rank[$code] < $rank[(string)$best['real_translation']] ) )
+                $best = $row;
+        }
+        if ( $best !== null )
+            return $best;
+        if ( $initialLocale === null && $initialLanguageID )
+        {
+            $initial = eZContentLanguage::fetch( $initialLanguageID );
+            $initialLocale = $initial ? $initial->attribute( 'locale' ) : null;
+        }
+        if ( $initialLocale )
+        {
+            foreach ( $nameRows as $row )
+                if ( isset( $row['real_translation'] ) && $row['real_translation'] === $initialLocale )
+                    return $row;
+        }
+        return $nameRows[0];
     }
 
     /**
