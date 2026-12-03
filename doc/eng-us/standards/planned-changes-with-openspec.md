@@ -57,6 +57,7 @@ When the change is merged it moves to `openspec/changes/archive/` and its specs 
 | `add-newsletter-queue-delivery`, `add-newsletter-graphql`, `add-newsletter-ai-assist`, `add-newsletter-layout-editions` | Planned: cjw_newsletter connected to expqueue, the GraphQL API, expai and Exponential Layouts; build guide `openspec/handoff/newsletter-modernisation-16820.md` |
 | `archive/2026-11-02-add-admin-search` | Finished: search suggestions while typing and the search page with its filter bar; specs in `openspec/specs/admin/` |
 | `archive/2026-11-30-add-graphql-package-event-kinds` | Finished: packages register event kinds of their own for GraphQL webhooks and subscriptions; specs in `openspec/specs/graphql/` |
+| `archive/2026-12-03-add-graphql-content-classes` | Finished: the GraphQL API describes its content classes for code generators (`contentClasses`); specs in `openspec/specs/graphql/` |
 
 This table is the one index of `openspec/changes/`. A change directory gets its row in the pull request that adds it.
 The pull request that finishes a change moves the directory to `archive/<date>-<name>/`, merges its specs into

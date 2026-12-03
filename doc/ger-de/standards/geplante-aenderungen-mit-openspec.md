@@ -61,6 +61,7 @@ Ist die Änderung gemergt, wandert sie nach `openspec/changes/archive/`, und ihr
 | `add-newsletter-queue-delivery`, `add-newsletter-graphql`, `add-newsletter-ai-assist`, `add-newsletter-layout-editions` | Geplant: cjw_newsletter, verbunden mit expqueue, der GraphQL-API, expai und Exponential Layouts; Bauanleitung `openspec/handoff/newsletter-modernisation-16820.md` |
 | `archive/2026-11-02-add-admin-search` | Fertig: Suchvorschläge beim Tippen und die Suchseite mit ihrer Filterleiste; Specs in `openspec/specs/admin/` |
 | `archive/2026-11-30-add-graphql-package-event-kinds` | Fertig: Pakete registrieren eigene Ereignisarten für GraphQL-Webhooks und -Subscriptions; Specs in `openspec/specs/graphql/` |
+| `archive/2026-12-03-add-graphql-content-classes` | Fertig: die GraphQL-API beschreibt ihre Inhaltsklassen für Codegeneratoren (`contentClasses`); Specs in `openspec/specs/graphql/` |
 
 Die Artefakte von OpenSpec selbst sind auf Englisch geschrieben.
 

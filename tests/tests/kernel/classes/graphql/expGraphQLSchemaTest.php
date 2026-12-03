@@ -433,6 +433,41 @@ class expGraphQLSchemaTest extends PHPUnit\Framework\TestCase
         $this->assertMatchesRegularExpression( '/^[0-9a-f]{16}$/', $answer['extensions']['requestId'] );
     }
 
+    public function testContentClassesDescribeTheSchemaForCodeGenerators()
+    {
+        $query = '{ contentClasses(identifiers: ["article", "user"]) { identifier typeName name description container '
+               . 'fields { identifier fieldName name datatype graphqlType mapped required translatable searchable options { id name } } } }';
+        $this->assertSame( array( 'INTROSPECTION_DISABLED' ), self::codes( self::query( $query, expGraphQLContext::AUTH_ANONYMOUS ) ),
+                           'the classes are the schema: only where introspection is allowed' );
+        $answer = self::query( $query, expGraphQLContext::AUTH_API_KEY );
+        $this->assertArrayNotHasKey( 'errors', $answer, json_encode( $answer ) );
+        $classes = $answer['data']['contentClasses'];
+        $this->assertSame( array( 'article' ), array_column( $classes, 'identifier' ), 'an excluded class is not listed, even when named' );
+        $this->assertSame( 'article', $classes[0]['typeName'] );
+        $this->assertSame( 'A news article', $classes[0]['description'] );
+        $this->assertFalse( $classes[0]['container'], 'a catalogue without container reads as false' );
+        $fields = array();
+        foreach ( $classes[0]['fields'] as $field )
+            $fields[$field['identifier']] = $field;
+        $this->assertArrayNotHasKey( 'score', $fields, 'a hidden field is not listed' );
+        $this->assertSame( 'String', $fields['title']['graphqlType'] );
+        $this->assertSame( 'RichText', $fields['intro']['graphqlType'] );
+        $this->assertSame( '[SelectionOption!]!', $fields['kind']['graphqlType'] );
+        $this->assertSame( array( array( 'id' => 1, 'name' => 'News' ), array( 'id' => 2, 'name' => 'Opinion' ) ), $fields['kind']['options'] );
+        $this->assertSame( 'ezgmaplocation', $fields['location']['datatype'] );
+        $this->assertSame( 'location_field', $fields['location']['fieldName'] );
+        $this->assertSame( 'GeoLocation', $fields['location']['graphqlType'] );
+        $this->assertTrue( $fields['title']['translatable'] );
+        $this->assertTrue( $fields['title']['searchable'] );
+        $this->assertFalse( $fields['title']['required'] );
+
+        $all = self::query( '{ contentClasses { identifier typeName } }', expGraphQLContext::AUTH_CONSOLE )['data']['contentClasses'];
+        $this->assertSame( array( 'folder', 'article', 'image', 'news-item' ), array_column( $all, 'identifier' ) );
+        $this->assertSame( 'news_item', $all[3]['typeName'] );
+        $pascal = self::query( '{ contentClasses(identifiers: ["image"]) { typeName } }', expGraphQLContext::AUTH_CONSOLE, null, self::builder( 'pascal' ) );
+        $this->assertSame( 'ImageContent', $pascal['data']['contentClasses'][0]['typeName'] );
+    }
+
     public function testErrorsCarryTheirCode()
     {
         $this->assertSame( array( 'VALIDATION' ), self::codes( self::query( '{ node(id: 2) { nosuchfield } }' ) ) );

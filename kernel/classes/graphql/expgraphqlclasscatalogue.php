@@ -3,9 +3,12 @@
  * The content classes the GraphQL schema is generated from: every defined class with its attributes, as plain
  * arrays, filtered by graphql.ini (ClassList[], ExcludedClassList[], HiddenFieldList[], HiddenDatatypeList[]).
  *
- * A class:     array( 'id', 'identifier', 'name', 'description', 'attributes' => array( <attribute>, ... ) )
- * An attribute: array( 'id', 'identifier', 'datatype', 'name', 'description', 'required', 'options' )
- *              (options: the choices of a selection, id => name)
+ * A class:     array( 'id', 'identifier', 'name', 'description', 'container', 'attributes' => array( <attribute>, ... ) )
+ * An attribute: array( 'id', 'identifier', 'datatype', 'name', 'description', 'required', 'translatable', 'searchable',
+ *              'options' ) (options: the choices of a selection, id => name)
+ *
+ * container, translatable and searchable came later: a catalogue without them (a fixture, a cache file of an older
+ * version) reads as false, true and true.
  *
  * fromDatabase() reads the classes; filter() and the rest need no database, so a test builds the schema from a
  * fixture catalogue.
@@ -60,12 +63,15 @@ class expGraphQLClassCatalogue
                                        'name' => (string)$classAttribute->attribute( 'name' ),
                                        'description' => (string)$classAttribute->attribute( 'description' ),
                                        'required' => (bool)$classAttribute->attribute( 'is_required' ),
+                                       'translatable' => (bool)$classAttribute->attribute( 'can_translate' ),
+                                       'searchable' => (bool)$classAttribute->attribute( 'is_searchable' ),
                                        'options' => $options );
             }
             $classes[] = array( 'id' => (int)$class->attribute( 'id' ),
                                 'identifier' => (string)$class->attribute( 'identifier' ),
                                 'name' => (string)$class->attribute( 'name' ),
                                 'description' => (string)$class->attribute( 'description' ),
+                                'container' => (bool)$class->attribute( 'is_container' ),
                                 'attributes' => $attributes );
         }
         return self::filtered( $classes, self::settings() );
@@ -83,7 +89,7 @@ class expGraphQLClassCatalogue
     {
         $handler = eZExpiryHandler::instance();
         $classTime = $handler->hasTimestamp( 'class-identifier-cache' ) ? (int)$handler->timestamp( 'class-identifier-cache' ) : 0;
-        $key = substr( sha1( json_encode( array( 1, expGraphQL::currentSiteAccess(), self::settings(), $classTime,
+        $key = substr( sha1( json_encode( array( 2, expGraphQL::currentSiteAccess(), self::settings(), $classTime,
                                                  array_values( (array)eZContentLanguage::prioritizedLanguageCodes() ) ) ) ), 0, 20 );
         $dir = self::cacheDirectory();
         $file = $dir . '/catalogue-' . $key . '.php';

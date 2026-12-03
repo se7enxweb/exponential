@@ -493,6 +493,34 @@ class expGraphQLTypes
                                  array( 'id' => array( Type::nonNull( Type::int() ), 'id' ), 'name' => array( Type::string(), 'name' ) ) );
     }
 
+    /** @return ObjectType a content class as the schema shows it (the root query contentClasses) */
+    public function contentClass()
+    {
+        $types = $this;
+        $string = Type::nonNull( Type::string() );
+        return $this->arrayType( 'ContentClass', 'A content class of the schema: its type and a field per attribute (for code generators).', array(
+            'identifier' => array( $string, 'identifier' ),
+            'typeName' => array( $string, 'type' ),
+            'name' => array( $string, 'name' ),
+            'description' => array( $string, 'description' ),
+            'container' => array( Type::nonNull( Type::boolean() ), 'container' ),
+            'fields' => array( Type::nonNull( Type::listOf( Type::nonNull( $this->arrayType( 'ContentClassField',
+                'An attribute of a content class and the field of the class type it is.', array(
+                    'identifier' => array( $string, 'attribute' ),
+                    'fieldName' => array( $string, 'field' ),
+                    'name' => array( $string, 'name' ),
+                    'description' => array( $string, 'description' ),
+                    'datatype' => array( $string, 'datatype' ),
+                    'graphqlType' => array( Type::string(), 'graphqlType' ),
+                    'mapped' => array( Type::nonNull( Type::boolean() ), 'mapped' ),
+                    'required' => array( Type::nonNull( Type::boolean() ), 'required' ),
+                    'translatable' => array( Type::nonNull( Type::boolean() ), 'translatable' ),
+                    'searchable' => array( Type::nonNull( Type::boolean() ), 'searchable' ),
+                    'options' => array( Type::nonNull( Type::listOf( Type::nonNull( $types->selectionOption() ) ) ), 'options' ),
+                ) ) ) ) ), 'fields' ),
+        ) );
+    }
+
     /** @return ObjectType */
     public function country()
     {

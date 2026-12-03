@@ -207,6 +207,7 @@ type Query {
   currentUser: User!
   siteaccess: SiteAccess!
   translations: [Language!]!
+  contentClasses(identifiers: [String!]): [ContentClass!]!                     # wo Introspection erlaubt ist
 }
 ```
 
@@ -221,6 +222,42 @@ type Query {
 | `currentUser` | `id`, `login`, `name`, `anonymous`, `signedInBy` des Benutzers, als der die Anfrage läuft |
 | `siteaccess` | `name`, `languages`, `rootNodeId`, `schemaHash` |
 | `translations` | den Inhaltssprachen der Installation: `code` und `name` |
+| `contentClasses` | den Inhaltsklassen des Schemas, für Codegeneratoren (siehe [Inhaltsklassen für Codegeneratoren](#inhaltsklassen-für-codegeneratoren)) |
+
+### Inhaltsklassen für Codegeneratoren
+
+Ein Codegenerator (`codegen` des TypeScript-SDK, ein Plugin des GraphQL Code Generator, ein eigenes Skript) muss mehr
+wissen, als die Schemasprache sagt: für welche Klasse ein Typ steht, welches Attribut ein Feld ist, sein Datentyp, ob
+es Pflicht oder übersetzbar ist, und die Auswahlmöglichkeiten einer Auswahl. `contentClasses` beantwortet genau das,
+im Benennungsstil des Siteaccess, für die Klassen und Attribute, die das Schema zeigt (`ClassList[]`,
+`ExcludedClassList[]`, `HiddenFieldList[]` und `HiddenDatatypeList[]` gelten wie überall):
+
+```graphql
+{
+  siteaccess { name languages schemaHash }
+  translations { code name }
+  contentClasses(identifiers: ["ng_article"]) {
+    identifier typeName name description container
+    fields { identifier fieldName name datatype graphqlType mapped required translatable searchable options { id name } }
+  }
+}
+```
+
+| Feld | |
+|---|---|
+| `identifier`, `typeName` | der Bezeichner der Klasse und der Name ihres Typs im Schema (`ng_article`, oder `NgArticle` im Stil `pascal`) |
+| `name`, `description`, `container` | wie die Klassendefinition sie hat |
+| `fields[].identifier`, `fields[].fieldName` | der Bezeichner des Attributs und der Name seines Felds (`name` wird `name_field`, siehe [Benennungsstile](#benennungsstile)) |
+| `fields[].datatype`, `fields[].graphqlType` | der Datentyp (`ezimage`) und der Typ des Felds im Schema (`Image`, `[SelectionOption!]!`) |
+| `fields[].mapped` | `false`, wenn der Datentyp keine eigene Abbildung hat und das Feld sein Text ist (`String`) |
+| `fields[].required`, `translatable`, `searchable` | wie das Klassenattribut sie hat |
+| `fields[].options` | die Auswahlmöglichkeiten eines Attributs `ezselection` (`id`, `name`); leer bei jedem anderen Datentyp |
+
+Die Antwort ist das Schema, deshalb ist sie dort erlaubt, wo [Introspection](#sicherheit) es ist: standardmäßig für
+angemeldete Anfragen (`Introspection=signed-in`), sonst abgelehnt mit `INTROSPECTION_DISABLED`. Ein Generator meldet
+sich mit einem persönlichen API-Schlüssel an (`graphql:read` genügt), liest `contentClasses` und
+`siteaccess { schemaHash }` zusammen und schreibt seine Typen nur dann neu, wenn sich der Hash geändert hat. Dieselbe
+Übersicht, ohne Anmeldung, gibt `./console exp:graphql:schema --format=summary --siteaccess=<siteaccess>`.
 
 ### Inhalte: ein Typ je Klasse
 
