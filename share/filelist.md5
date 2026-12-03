@@ -25278,7 +25278,7 @@ f92ba0b8f7be2dda4c648449f2936a0b  kernel/classes/ezpackagedownload.php
 cfce9b94699f98b51fde5bb6d4566497  kernel/classes/ezpathelement.php
 b370f012b26ae8e608e05ae8e0f839a2  kernel/classes/ezpdfexport.php
 015565b91f69dfab73d367ae71575337  kernel/classes/ezpendingactions.php
-7fe8188460db29c30d0817df4e000f88  kernel/classes/ezpersistentobject.php
+4ecc4e6a0a452ec3f451e2ae7580535c  kernel/classes/ezpersistentobject.php
 0e407a6467b0ec6babbdb0e03e0557b4  kernel/classes/ezpolicy.php
 a5b02290b53590871c796939418351c6  kernel/classes/ezpolicylimitation.php
 21846d376d4d9d74c8ce26999e03b67a  kernel/classes/ezpolicylimitationvalue.php
@@ -31846,3 +31846,4 @@ ca0c01b1346e4d4ac1a2b75ce9a290fe  share/icons/bootstrap-icons/svg/arrow-left.svg
 b8aa8a8d1bc5f7ccbfb4b54e9e227506  share/icons/bootstrap-icons/svg/send.svg
 9adeeb8210bdc373fa22b8ffc32d3092  tests/tests/kernel/classes/eZNodeviewfunctionsSharedViewCacheTest.php
 5e6750539a84517537662ab164ed5901  tests/tests/kernel/classes/eZContentObjectMongoLanguagePickTest.php
+dd5d84deec39299194de3ad7841911e9  tests/tests/kernel/classes/eZPersistentObjectMongoNextIDTest.php

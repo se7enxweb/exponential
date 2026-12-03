@@ -404,6 +404,28 @@ class eZPersistentObject
      * @param string|null $dtype
      * @return mixed
      */
+    /**
+     * The id of a new row on MongoDB: from the table's sequence counter, which only grows, as an auto_increment
+     * column does on the other databases. The highest id plus one gave a removed row's id to the next new row, so rows
+     * that still pointed to the removed one (a newsletter subscription of a removed subscriber) belonged to the new
+     * one; two writers could also take the same id.
+     *
+     * @param object $db the MongoDB database handler
+     * @param string $table
+     * @param string $column the increment key
+     * @return int
+     */
+    public static function mongoNextID( $db, $table, $column )
+    {
+        if ( method_exists( $db, 'nextAtomicID' ) )
+        {
+            $id = $db->nextAtomicID( $table . '.' . $column, $table, $column );
+            if ( $id )
+                return (int)$id;
+        }
+        return (int)$db->nextSeqID( $table, $column );
+    }
+
     protected static function mongoValue( $value, $dtype )
     {
         if ( $value !== null && !is_array( $value ) && ( $dtype === 'integer' || $dtype === 'int' ) )
@@ -645,7 +667,7 @@ class eZPersistentObject
                     $inc = $def['increment_key'];
                     if ( !( $obj->attribute( $inc ) > 0 ) )
                     {
-                        $newID = $db->nextSeqID( $table, $inc );
+                        $newID = self::mongoNextID( $db, $table, $inc );
                         $doc[$inc] = $newID;
                         $obj->setAttribute( $inc, $newID );
                     }
