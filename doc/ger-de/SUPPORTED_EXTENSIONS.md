@@ -38,6 +38,10 @@ Komponentenbibliotheken expcomponents-archive, -authentication, -base, -cache, -
 
 Bibliotheken von Drittanbietern: smarty/smarty, symfony/yaml und die symfony-Polyfills für PHP 7.3, 8.0 und 8.1.
 
+Eingebaute Funktionen des Kernels brauchen keine Erweiterung und erscheinen nie im App Store: sie sind mit dem Kernel
+bereits installiert. Beispiele sind Smarty-Templates (über smarty/smarty, neben der Template-Sprache von Exponential),
+das Hilfezentrum, die REST- und GraphQL-Schnittstellen, der Setup-Assistent und die Datenbanktreiber.
+
 Die PHP-Untergrenze ergänzt (das neueste Release jeder Linie, 03.12.2026):
 
 | php-floor-Linie | PHP | ergänzte Pakete |
@@ -72,7 +76,7 @@ Jedes Exponential-Paket gibt einen von vier offiziellen Status an, gleich an dre
 | **Officially Supported** (offiziell unterstützt) | Von 7x oder der Exponential Foundation als Teil der Plattform gepflegt und für die aktuelle Release-Linie veröffentlicht. | sichtbar |
 | **Officially Approved** (offiziell zugelassen) | Für den App Store geprüft und angenommen; von seinem Autor gepflegt. | sichtbar |
 | **Official Community Project** (offizielles Community-Projekt) | Auf Packagist und in den Registries veröffentlicht, von der Community gepflegt. | nicht sichtbar (ein Store kann sie im Einzelfall zeigen) |
-| **Deprecated** (abgekündigt) | Nicht mehr empfohlen, meist durch ein anderes Paket ersetzt. | nie sichtbar, auch nicht in Bibliothek oder Updates einer Site |
+| **Officially Deprecated** (offiziell abgekündigt) | Nicht mehr empfohlen, meist durch ein anderes Paket ersetzt. | nie sichtbar, auch nicht in Bibliothek oder Updates einer Site |
 
 ## 3. Was der App Store zeigt
 
