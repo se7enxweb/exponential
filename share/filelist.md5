@@ -29,7 +29,7 @@ da08b7036fa3ea877d5b1208eeb18149  CONTRIBUTING.md
 761c87979ac8e92df40378abdecee23c  LICENSE
 70a6fb77793402ca3a6cb15cb42d56f2  LICENSE.md
 480b67b6ce7d69d1e98ab8179c0102cc  Makefile
-5680aa61f9dd8221ed4ef2bc9edaf22d  README.md
+0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 fec8e184c046898f71a24fa2008c767f  autoload.php
 20083f8c480d6e860d76c1a3bdd40215  autoload/ezp_kernel.php
@@ -31856,3 +31856,5 @@ eadfac687b59ef61a11180f5a6f89530  tests/tests/kernel/classes/eZContentObjectTree
 820d20692ddc29aef9e39cb1e426c256  tests/tests/kernel/classes/eZContentObjectTreeNodeDistinctSqliteTest.php
 60e37084c9745228f48903f0441c96a8  tests/tests/kernel/classes/eZContentObjectTreeNodeDistinctTest.php
 6349b6eab86fae32799423a3e1a06717  tests/tests/lib/ezdb/mongodb/eZContentObjectTreeNodeDistinctMongoDBTest.php
+f0887332bada53fb093268a109335cfd  doc/eng-us/SUPPORTED_EXTENSIONS.md
+edace19016b9faf20747df673a6e68ad  doc/ger-de/SUPPORTED_EXTENSIONS.md
