@@ -238,7 +238,9 @@ class expGraphQLSchemaBuilder
                                   + $types->listArguments() + $byArgs,
                         'resolve' => function ( $root, $args, expGraphQLContext $ctx ) {
                             $language = isset( $args['language'] ) ? (string)$args['language'] : false;
-                            return new expGraphQLConnection( $ctx->repository, $ctx->repository->locationById( $args['parentId'], $language ), $args );
+                            $parent = $ctx->repository->locationById( $args['parentId'], $language );
+                            expGraphQLTypes::noteListTags( $ctx, $parent, $args );
+                            return new expGraphQLConnection( $ctx->repository, $parent, $args );
                         },
                     ) + $types->childrenField( function ( $root ) { return null; }, 'The content below a location (the user must be allowed to read the location).' ),
                     'search' => array(
@@ -265,6 +267,8 @@ class expGraphQLSchemaBuilder
                                  && empty( $args['publishedAfter'] ) && empty( $args['publishedBefore'] ) )
                                 throw new expGraphQLError( expGraphQLMessage::tr( 'search needs a text or a filter (classes, subtree, sections, publishedAfter, publishedBefore).' ),
                                                            expGraphQLError::BAD_USER_INPUT );
+                            // what a search finds can change with any content: dq, purged by every change
+                            $ctx->noteCacheTags( array( 'dq' ) );
                             return new expGraphQLSearchConnection( $ctx->repository, $args );
                         },
                     ),

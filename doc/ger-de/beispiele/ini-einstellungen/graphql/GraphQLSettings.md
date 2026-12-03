@@ -3,13 +3,13 @@ title: graphql.ini [GraphQLSettings]
 audience: developer, admin
 category: examples
 summary: "Die Einstellungen von [GraphQLSettings] in graphql.ini: Enabled, SiteAccessList, LibraryPath, NamingStyle, ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList ..."
-keywords: Einstellung, graphql.ini, GraphQLSettings, INI, setting, Enabled, SiteAccessList, LibraryPath, NamingStyle, ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList, Introspection, MaxDepth, MaxComplexity, MaxListLimit, DefaultListLimit, PersistedQueries, AutomaticPersistedQueries, MaxPersistedQueries, PersistedQueriesOnly, PersistedQueryDirectoryList, MaxQueryLength, ResponseCache, ResponseCacheTtl, CredentialCacheTtl, RateLimit, RateLimitAnonymous, RateLimitWindow, SchemaExtensionList, ImageAliasList, MutationsEnabled, AnonymousMutations, MaxUploadSize
+keywords: Einstellung, graphql.ini, GraphQLSettings, INI, setting, Enabled, SiteAccessList, LibraryPath, NamingStyle, ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList, Introspection, MaxDepth, MaxComplexity, MaxListLimit, DefaultListLimit, PersistedQueries, AutomaticPersistedQueries, MaxPersistedQueries, PersistedQueriesOnly, PersistedQueryDirectoryList, MaxQueryLength, ResponseCache, ResponseCacheTtl, CredentialCacheTtl, CacheTags, RateLimit, RateLimitAnonymous, RateLimitWindow, SchemaExtensionList, ImageAliasList, MutationsEnabled, AnonymousMutations
 type: generated
 generated: exp:help:examples
 ---
 # graphql.ini [GraphQLSettings]
 
-Der Block `[GraphQLSettings]` von `settings/graphql.ini`, mit 45 Einstellung(en).
+Der Block `[GraphQLSettings]` von `settings/graphql.ini`, mit 46 Einstellung(en).
 
 Bearbeiten Sie `settings/graphql.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -377,6 +377,25 @@ Standard: `60`.
 # settings/override/graphql.ini.append.php
 [GraphQLSettings]
 CredentialCacheTtl=60
+*/ ?>
+```
+
+## CacheTags
+
+> Cache-Tags: Die Antwort einer Abfrage nennt die Purge-Tags dessen, was sie zeigt, so wie der HTTP-Cache des Kernels  
+> sie nennt (ez-all, c<Objekt>, ct<Klasse>, s<Sektion>, l<Ort>, pl<übergeordneter Ort>, p<Knoten des Pfads>, dq für die  
+> Suche), durch Leerzeichen getrennt, im Header X-Exponential-Cache-Tags, damit ein Client (das TypeScript-SDK, ein  
+> Next.js-Frontend, ein CDN-Worker) seinen eigenen Cache markieren und ihn bei den Ereignissen der API leeren kann. Nennt  
+> httpcache.ini \[HttpCacheSettings\] TagHeader einen Header für einen purgenden Proxy davor (xkey, Surrogate-Key,  
+> Cache-Tag), gehen dieselben Tags auch dorthin. Eine Mutation nennt keine. enabled (der Standard) oder disabled.  
+
+Standard: `enabled`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/graphql.ini.append.php
+[GraphQLSettings]
+CacheTags=enabled
 */ ?>
 ```
 

@@ -468,6 +468,55 @@ class expGraphQLSchemaTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'ImageContent', $pascal['data']['contentClasses'][0]['typeName'] );
     }
 
+    public function testAnAnswerNamesThePurgeTagsOfWhatItShows()
+    {
+        $builder = self::builder();
+        $user = new eZUser( array( 'contentobject_id' => 14, 'login' => 'admin', 'email' => '', 'password_hash' => '', 'password_hash_type' => 2 ) );
+        $context = new expGraphQLContext( $user, expGraphQLContext::AUTH_TOKEN, self::repository( $builder ), 'https://example.com' );
+        $answer = ( new expGraphQLServer( $builder ) )->execute( '{ node(id: 2) { name children(limit: 2) { nodes { name } } } }', null, null, $context );
+        $this->assertArrayNotHasKey( 'errors', $answer, json_encode( $answer ) );
+        $tags = $context->cacheTags();
+        $this->assertSame( 'ez-all', $tags[0], 'ez-all first, as the pages of the HTTP cache' );
+        foreach ( array( 'c1', 's1', 'l2', 'pl1', 'p2', 'c101', 'l11', 'p11', 'c102', 'l12' ) as $tag )
+            $this->assertContains( $tag, $tags );
+        $this->assertNotContains( 'c103', $tags, 'only what the answer shows' );
+        $this->assertSame( count( $tags ), count( array_unique( $tags ) ) );
+
+        $deep = new expGraphQLContext( $user, expGraphQLContext::AUTH_TOKEN, self::repository( $builder ), 'https://example.com' );
+        ( new expGraphQLServer( $builder ) )->execute( '{ children(parentId: 2, depth: 3, limit: 1) { nodes { id } } }', null, null, $deep );
+        $this->assertContains( 'pl2', $deep->cacheTags(), 'a list names its parent' );
+        $this->assertContains( 'p2', $deep->cacheTags(), 'a list deeper than the children names the subtree' );
+
+        $many = new expGraphQLContext( $user, expGraphQLContext::AUTH_TOKEN, self::repository( $builder ), 'https://example.com' );
+        $many->noteCacheTags( array( 'c1', 'BAD', 'x y', 'l2' ) );
+        $this->assertSame( array( 'ez-all', 'c1', 'l2' ), $many->cacheTags(), 'a tag that is not one is left out' );
+        $many->noteCacheTags( array_map( function ( $n ) { return 'c' . $n; }, range( 1, expGraphQLContext::MAX_CACHE_TAGS + 1 ) ) );
+        $this->assertSame( array( 'ez-all' ), $many->cacheTags(), 'too many tags: ez-all only' );
+
+        $this->assertSame( array( 'X-Exponential-Cache-Tags' => 'ez-all c1 l2' ), expGraphQLResponseCache::cacheTagHeaders( array( 'ez-all', 'c1', 'l2' ), '', 'enabled' ) );
+        $this->assertSame( array( 'X-Exponential-Cache-Tags' => 'ez-all c1', 'xkey' => 'ez-all c1' ),
+                           expGraphQLResponseCache::cacheTagHeaders( array( 'ez-all', 'c1' ), 'xkey', 'enabled' ), 'TagHeader of httpcache.ini for a proxy' );
+        $this->assertSame( array(), expGraphQLResponseCache::cacheTagHeaders( array( 'ez-all', 'c1' ), 'xkey', 'disabled' ) );
+        $headers = expGraphQLResponseCache::headers( array( 'etag' => '"e"', 'schemaHash' => 'h',
+            'tagHeaders' => array( 'X-Exponential-Cache-Tags' => 'ez-all c1', 'Bad Name' => 'c1', 'xkey' => "c1\r\nX: y", 'ETag' => 'c1' ) ), 'HIT', true );
+        $this->assertSame( 'ez-all c1', $headers['X-Exponential-Cache-Tags'], 'a cached answer sends the tags it was stored with' );
+        $this->assertArrayNotHasKey( 'Bad Name', $headers );
+        $this->assertArrayNotHasKey( 'xkey', $headers, 'no header value with a line break' );
+        $this->assertSame( '"e"', $headers['ETag'], 'a tag header never replaces one of the answer' );
+
+        $this->setting( 'CacheTags', 'enabled' );
+        $http = ( new expGraphQLServer( $builder ) )->respond( array( 'query' => '{ node(id: 11) { name } }', 'method' => 'POST' ),
+            new expGraphQLContext( $user, expGraphQLContext::AUTH_TOKEN, self::repository( $builder ), 'https://example.com' ), array() );
+        $this->assertContains( 'c101', explode( ' ', $http['headers']['X-Exponential-Cache-Tags'] ) );
+        $mutation = ( new expGraphQLServer( $builder ) )->respond( array( 'query' => 'mutation { nothing }', 'method' => 'POST' ),
+            new expGraphQLContext( $user, expGraphQLContext::AUTH_TOKEN, self::repository( $builder ), 'https://example.com' ), array() );
+        $this->assertArrayNotHasKey( 'X-Exponential-Cache-Tags', $mutation['headers'], 'only a query names tags' );
+        $this->setting( 'CacheTags', 'disabled' );
+        $off = ( new expGraphQLServer( $builder ) )->respond( array( 'query' => '{ node(id: 11) { name } }', 'method' => 'POST' ),
+            new expGraphQLContext( $user, expGraphQLContext::AUTH_TOKEN, self::repository( $builder ), 'https://example.com' ), array() );
+        $this->assertArrayNotHasKey( 'X-Exponential-Cache-Tags', $off['headers'] );
+    }
+
     public function testErrorsCarryTheirCode()
     {
         $this->assertSame( array( 'VALIDATION' ), self::codes( self::query( '{ node(id: 2) { nosuchfield } }' ) ) );

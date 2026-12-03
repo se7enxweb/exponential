@@ -207,9 +207,28 @@ class expGraphQLTypes
             'complexity' => function ( $childrenComplexity, $args ) { return 1 + $childrenComplexity * expGraphQLConnection::complexityCount( $args ); },
             'resolve' => function ( $value, $args, expGraphQLContext $ctx ) use ( $locationOf ) {
                 $location = $locationOf( $value );
+                self::noteListTags( $ctx, $location, $args );
                 return new expGraphQLConnection( $ctx->repository, $location, $args );
             },
         );
+    }
+
+    /**
+     * Notes the purge tags of a list below a location: pl<parent> (a child added, moved or removed purges it), and
+     * p<parent> for a list deeper than the children (a change anywhere in the subtree).
+     *
+     * @param expGraphQLContext $ctx
+     * @param expGraphQLLocation|null $location
+     * @param array $args the list arguments (depth)
+     */
+    public static function noteListTags( expGraphQLContext $ctx, $location, array $args )
+    {
+        if ( !$location instanceof expGraphQLLocation )
+            return;
+        $tags = array( 'pl' . (int)$location->id() );
+        if ( isset( $args['depth'] ) && (int)$args['depth'] > 1 )
+            $tags[] = 'p' . (int)$location->id();
+        $ctx->noteCacheTags( $tags );
     }
 
     /**
@@ -239,8 +258,13 @@ class expGraphQLTypes
                 'name' => 'Content',
                 'description' => 'A content object, read in one translation, reached by one of its locations. Every content class is a type implementing it.',
                 'fields' => function () use ( $types ) { return $types->contentFields(); },
-                'resolveType' => function ( $value ) use ( $resolver ) {
-                    return $value instanceof expGraphQLContent ? $resolver( $value->classIdentifier() ) : null;
+                // every content of the answer passes here once: the answer names its purge tags (cache tags)
+                'resolveType' => function ( $value, $ctx = null ) use ( $resolver ) {
+                    if ( !$value instanceof expGraphQLContent )
+                        return null;
+                    if ( $ctx instanceof expGraphQLContext )
+                        $ctx->noteContent( $value );
+                    return $resolver( $value->classIdentifier() );
                 },
             ) );
         } );

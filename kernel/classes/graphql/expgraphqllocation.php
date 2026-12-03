@@ -105,6 +105,25 @@ class expGraphQLLocation
     {
         return (array)$this->node->sortArray();
     }
+
+    /**
+     * The purge tags of the location, as the HTTP cache of the kernel names them: l<node>, pl<parent> and p<node> for
+     * every node of its path (the subtree tags: a change below a node can purge every answer that shows it).
+     *
+     * @return string[]
+     */
+    public function cacheTags()
+    {
+        $tags = array( 'l' . (int)$this->id() );
+        if ( (int)$this->parentId() > 0 )
+            $tags[] = 'pl' . (int)$this->parentId();
+        foreach ( explode( '/', trim( (string)$this->pathString(), '/' ) ) as $nodeId )
+        {
+            if ( ctype_digit( $nodeId ) && (int)$nodeId > 1 )
+                $tags[] = 'p' . (int)$nodeId;
+        }
+        return $tags;
+    }
 }
 
 ?>

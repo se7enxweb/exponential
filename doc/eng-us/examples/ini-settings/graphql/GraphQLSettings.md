@@ -3,13 +3,13 @@ title: graphql.ini [GraphQLSettings]
 audience: developer, admin
 category: examples
 summary: "The settings of [GraphQLSettings] in graphql.ini: Enabled, SiteAccessList, LibraryPath, NamingStyle, ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList ..."
-keywords: graphql.ini, GraphQLSettings, INI, setting, Enabled, SiteAccessList, LibraryPath, NamingStyle, ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList, Introspection, MaxDepth, MaxComplexity, MaxListLimit, DefaultListLimit, PersistedQueries, AutomaticPersistedQueries, MaxPersistedQueries, PersistedQueriesOnly, PersistedQueryDirectoryList, MaxQueryLength, ResponseCache, ResponseCacheTtl, CredentialCacheTtl, RateLimit, RateLimitAnonymous, RateLimitWindow, SchemaExtensionList, ImageAliasList, MutationsEnabled, AnonymousMutations, MaxUploadSize
+keywords: graphql.ini, GraphQLSettings, INI, setting, Enabled, SiteAccessList, LibraryPath, NamingStyle, ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList, Introspection, MaxDepth, MaxComplexity, MaxListLimit, DefaultListLimit, PersistedQueries, AutomaticPersistedQueries, MaxPersistedQueries, PersistedQueriesOnly, PersistedQueryDirectoryList, MaxQueryLength, ResponseCache, ResponseCacheTtl, CredentialCacheTtl, CacheTags, RateLimit, RateLimitAnonymous, RateLimitWindow, SchemaExtensionList, ImageAliasList, MutationsEnabled, AnonymousMutations
 type: generated
 generated: exp:help:examples
 ---
 # graphql.ini [GraphQLSettings]
 
-The block `[GraphQLSettings]` of `settings/graphql.ini`, with 45 setting(s).
+The block `[GraphQLSettings]` of `settings/graphql.ini`, with 46 setting(s).
 
 Never edit `settings/graphql.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -376,6 +376,25 @@ Default: `60`.
 # settings/override/graphql.ini.append.php
 [GraphQLSettings]
 CredentialCacheTtl=60
+*/ ?>
+```
+
+## CacheTags
+
+> Cache tags: the answer of a query names the purge tags of what it shows, as the kernel's HTTP cache names them  
+> (ez-all, c<object>, ct<class>, s<section>, l<location>, pl<parent location>, p<node of the path>, dq for search),  
+> separated by spaces, in the header X-Exponential-Cache-Tags, so a client (the TypeScript SDK, a Next.js front end,  
+> a CDN worker) can tag its own cache and purge it on the events of the API. When httpcache.ini \[HttpCacheSettings\]  
+> TagHeader names a header for a purging proxy (xkey, Surrogate-Key, Cache-Tag), the same tags go there too. A  
+> mutation names none. enabled (the default) or disabled.  
+
+Default: `enabled`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/graphql.ini.append.php
+[GraphQLSettings]
+CacheTags=enabled
 */ ?>
 ```
 

@@ -150,6 +150,31 @@ class expGraphQLContent
         return (int)$this->object->attribute( 'section_id' );
     }
 
+    /** @return int the id of the class (0: not known) */
+    public function classId()
+    {
+        return $this->object instanceof eZContentObject ? (int)$this->object->attribute( 'contentclass_id' ) : 0;
+    }
+
+    /**
+     * The purge tags of the content, as the HTTP cache of the kernel names them for a page that shows it: c<object>,
+     * ct<class>, s<section>, l<location>, pl<parent location> and p<node> for every node of its path (its subtree).
+     *
+     * @return string[]
+     */
+    public function cacheTags()
+    {
+        $tags = array( 'c' . (int)$this->id() );
+        if ( $this->classId() > 0 )
+            $tags[] = 'ct' . $this->classId();
+        if ( (int)$this->sectionId() > 0 )
+            $tags[] = 's' . (int)$this->sectionId();
+        $location = $this->location();
+        if ( $location instanceof expGraphQLLocation )
+            $tags = array_merge( $tags, $location->cacheTags() );
+        return $tags;
+    }
+
     /**
      * @return eZContentObjectAttribute[] attribute identifier => attribute, of the translation read
      */

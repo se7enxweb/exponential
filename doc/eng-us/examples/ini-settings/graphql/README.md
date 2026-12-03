@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # graphql.ini
 
-The shipped settings of `settings/graphql.ini`: 4 blocks, 56 settings.
+The shipped settings of `settings/graphql.ini`: 4 blocks, 57 settings.
 
 > The GraphQL API of the kernel: one end point per siteaccess (/api/graphql), a schema generated from the content  
 > classes, the users, roles and policies of the administration, the OAuth tokens and personal API keys of the REST  
@@ -19,7 +19,7 @@ The shipped settings of `settings/graphql.ini`: 4 blocks, 56 settings.
 
 | Block | Settings |
 |---|---|
-| [GraphQLSettings](GraphQLSettings.md) | 45 |
+| [GraphQLSettings](GraphQLSettings.md) | 46 |
 | [GraphQLNaming](GraphQLNaming.md) | 2 |
 | [GraphQLEvents](GraphQLEvents.md) | 2 |
 | [GraphQLWebhooks](GraphQLWebhooks.md) | 7 |

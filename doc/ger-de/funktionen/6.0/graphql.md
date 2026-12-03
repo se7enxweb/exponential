@@ -1360,6 +1360,32 @@ Abfragen](#gespeicherte-abfragen) in `var/cache/graphql/responses/`:
   `private, no-cache`. Die Anfrage-Id einer gecachten Antwort steht im Header `X-Request-Id`, nicht im Body, also ist
   der Body für jede Anfrage derselbe.
 
+**Cache-Tags.** Die Antwort einer Abfrage nennt die Purge-Tags dessen, was sie zeigt, im Header
+`X-Exponential-Cache-Tags` (`[GraphQLSettings] CacheTags=enabled`, der Standard), mit den Namen, die der HTTP-Cache des
+Kernels seinen Seiten gibt:
+
+| Tag | Genannt für |
+|---|---|
+| `ez-all` | jede Antwort (von jeder Inhaltsänderung geleert, solange `httpcache.ini ContentChangePurges=all` gilt, der Standard) |
+| `c<Objekt>`, `ct<Klasse>`, `s<Sektion>` | jeden Inhalt der Antwort, seine Klasse und seine Sektion |
+| `l<Knoten>`, `pl<übergeordneter Knoten>`, `p<Knoten>` | den Ort, über den er erreicht wurde, dessen Elternknoten und jeden Knoten seines Pfads (die Teilbaum-Tags) |
+| `pl<Knoten>`, und `p<Knoten>` bei `depth` über 1 | eine Liste unterhalb eines Orts (`children`): ein Kind kommt hinzu, wird verschoben oder entfernt |
+| `dq` | eine `search` oder die Inhalte eines Tags: Was sie finden, kann sich mit jedem Inhalt ändern |
+
+```http
+X-Exponential-Cache-Tags: ez-all c58 ct16 s1 l60 pl2 p2 p60 pl60 c312 l868 pl556 p556 p868
+```
+
+Ein Client markiert damit seinen eigenen Cache (`fetch(url, { next: { tags } })` in Next.js, ein Key-Value-Speicher
+am Edge) und leert ihn nach den Ereignissen der [Webhooks](#webhooks) und [Subscriptions](#subscriptions): Ein Ereignis
+`publish`, `update`, `move`, `hide`, `reveal`, `trash` oder `delete` nennt das Objekt (`c<objectId>`), seine Knoten
+(`l<nodeId>`) und deren Eltern (`pl<parentNodeId>`). Eine Antwort mit mehr als 500 Tags nennt nur `ez-all`. Eine
+Mutation nennt keine. Nennt `httpcache.ini [HttpCacheSettings] TagHeader` einen Header für einen purgenden Proxy davor
+(`xkey`, `Surrogate-Key`, `Cache-Tag`), gehen dieselben Tags auch dorthin, sodass Varnish, Fastly oder Cloudflare
+API-Antworten und Seiten gleichermaßen leeren können. Eine gecachte Antwort behält ihre Tags: Die frühe Antwort von
+`index_rest.php` sendet sie wie der Kernel. Die Tags nennen interne IDs, wie die Antworten auch; `CacheTags=disabled`
+sendet keine.
+
 **Messen Sie es** mit [`exp:graphql:bench`](../../beispiele/befehle/expgraphqlbench.md), gegen jeden Endpunkt:
 
 ```bash
@@ -1707,7 +1733,7 @@ lesen.
 (`Enabled`, `SiteAccessList[]`, `LibraryPath`, `NamingStyle`, `ClassList[]`, `ExcludedClassList[]`,
 `HiddenFieldList[]`, `HiddenDatatypeList[]`, `Introspection`, `MaxDepth`, `MaxComplexity`, `MaxListLimit`,
 `DefaultListLimit`, `PersistedQueries`, `AutomaticPersistedQueries`, `MaxPersistedQueries`, `PersistedQueriesOnly`,
-`PersistedQueryDirectoryList[]`, `MaxQueryLength`, `ResponseCache`, `ResponseCacheTtl`, `CredentialCacheTtl`, `RateLimit`,
+`PersistedQueryDirectoryList[]`, `MaxQueryLength`, `ResponseCache`, `ResponseCacheTtl`, `CredentialCacheTtl`, `CacheTags`, `RateLimit`,
 `RateLimitAnonymous`, `RateLimitWindow`, `SchemaExtensionList[]`, `ImageAliasList[]`, `MutationsEnabled`,
 `AnonymousMutations`, `MaxUploadSize`, `UploadCheckList[]`, `FileDatatypeList[]`, `UploadFromUrlHostList[]`,
 `PreviewTokenTtl`, `MaxPreviewTokenTtl`, `Subscriptions`, `AnonymousSubscriptions`, `MaxSubscriptions`,

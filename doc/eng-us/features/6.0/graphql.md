@@ -1316,6 +1316,30 @@ queries](#persisted-queries), in `var/cache/graphql/responses/`:
   it but must ask again), a signed-in one `private, no-cache`. The request id of a cached answer is in the header
   `X-Request-Id`, not in the body, so the body is the same for every request.
 
+**Cache tags.** The answer of a query names the purge tags of what it shows in the header `X-Exponential-Cache-Tags`
+(`[GraphQLSettings] CacheTags=enabled`, the default), with the names the kernel's HTTP cache gives its pages:
+
+| Tag | Named for |
+|---|---|
+| `ez-all` | every answer (purged by every content change while `httpcache.ini ContentChangePurges=all`, the default) |
+| `c<object>`, `ct<class>`, `s<section>` | each content of the answer, its class and its section |
+| `l<node>`, `pl<parent>`, `p<node>` | the location it was reached by, its parent and every node of its path (the subtree tags) |
+| `pl<node>`, and `p<node>` for `depth` above 1 | a list below a location (`children`): a child added, moved or removed |
+| `dq` | a `search` or the content of a tag: what it finds can change with any content |
+
+```http
+X-Exponential-Cache-Tags: ez-all c58 ct16 s1 l60 pl2 p2 p60 pl60 c312 l868 pl556 p556 p868
+```
+
+A client tags its own cache with them (`fetch(url, { next: { tags } })` in Next.js, a key-value store at the edge)
+and purges by the events of the [webhooks](#webhooks) and [subscriptions](#subscriptions): a `publish`, `update`,
+`move`, `hide`, `reveal`, `trash` or `delete` event names the object (`c<objectId>`), its nodes (`l<nodeId>`) and
+their parents (`pl<parentNodeId>`). An answer with more than 500 tags names `ez-all` only. A mutation names none.
+When `httpcache.ini [HttpCacheSettings] TagHeader` names a header for a purging proxy in front (`xkey`,
+`Surrogate-Key`, `Cache-Tag`), the same tags go there too, so Varnish, Fastly or Cloudflare can purge API answers and
+pages alike. A cached answer keeps its tags: the early answer of `index_rest.php` sends them as the kernel did. The
+tags name internal ids, as the answers do; `CacheTags=disabled` sends none.
+
 **Measure it** with [`exp:graphql:bench`](../../examples/commands/expgraphqlbench.md), against any end point:
 
 ```bash
@@ -1648,7 +1672,7 @@ The API keeps no state between requests (only the fact that the library is loade
 (`Enabled`, `SiteAccessList[]`, `LibraryPath`, `NamingStyle`, `ClassList[]`, `ExcludedClassList[]`,
 `HiddenFieldList[]`, `HiddenDatatypeList[]`, `Introspection`, `MaxDepth`, `MaxComplexity`, `MaxListLimit`,
 `DefaultListLimit`, `PersistedQueries`, `AutomaticPersistedQueries`, `MaxPersistedQueries`, `PersistedQueriesOnly`,
-`PersistedQueryDirectoryList[]`, `MaxQueryLength`, `ResponseCache`, `ResponseCacheTtl`, `CredentialCacheTtl`, `RateLimit`,
+`PersistedQueryDirectoryList[]`, `MaxQueryLength`, `ResponseCache`, `ResponseCacheTtl`, `CredentialCacheTtl`, `CacheTags`, `RateLimit`,
 `RateLimitAnonymous`, `RateLimitWindow`, `SchemaExtensionList[]`, `ImageAliasList[]`, `MutationsEnabled`,
 `AnonymousMutations`, `MaxUploadSize`, `UploadCheckList[]`, `FileDatatypeList[]`, `UploadFromUrlHostList[]`,
 `PreviewTokenTtl`, `MaxPreviewTokenTtl`, `Subscriptions`, `AnonymousSubscriptions`, `MaxSubscriptions`,

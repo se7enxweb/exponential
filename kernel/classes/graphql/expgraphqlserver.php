@@ -195,6 +195,8 @@ class expGraphQLServer
                              'extensions' => array( 'requestId' => $context->requestId, 'schemaHash' => $this->builder->schemaHash() ) );
         else
             $answer = $this->execute( $resolved['query'], $request['variables'], $request['operationName'], $context );
+        // the purge tags of what a query answered (never of a mutation, whose answer is not kept anywhere)
+        $tagHeaders = $context->operationType === 'query' ? expGraphQLResponseCache::cacheTagHeaders( $context->cacheTags() ) : array();
         if ( $cache !== null && expGraphQLResponseCache::storable( $answer, $resolved['query'], !$anonymous, $request['operationName'] ) )
         {
             // the same body for every request it answers: the request id is in the header X-Request-Id only
@@ -205,8 +207,9 @@ class expGraphQLServer
                                                'ttl' => (int)expGraphQL::setting( 'ResponseCacheTtl', 86400 ),
                                                'rateLimit' => $anonymous ? (int)expGraphQL::setting( 'RateLimitAnonymous', 120 ) : 0,
                                                'rateWindow' => expGraphQL::intSetting( 'RateLimitWindow', 60 ),
-                                               'cors' => self::corsHeaders( $server ) ) );
-            return self::httpAnswer( $body, $etag, $headers + expGraphQLResponseCache::headers( array( 'etag' => $etag, 'schemaHash' => $this->builder->schemaHash() ),
+                                               'cors' => self::corsHeaders( $server ), 'tagHeaders' => $tagHeaders ) );
+            return self::httpAnswer( $body, $etag, $headers + expGraphQLResponseCache::headers( array( 'etag' => $etag, 'schemaHash' => $this->builder->schemaHash(),
+                                                                                                          'tagHeaders' => $tagHeaders ),
                                                                                                    'MISS', $anonymous ), $server );
         }
         $body = expGraphQLRestResponse::encode( $answer );
@@ -215,6 +218,7 @@ class expGraphQLServer
         unset( $withoutId['extensions']['requestId'] );
         $etag = 'W/' . expGraphQLResponseCache::etag( expGraphQLRestResponse::encode( $withoutId ) );
         $headers += array( 'Content-Type' => 'application/json; charset=UTF-8', 'ETag' => $etag, 'Cache-Control' => 'private, no-store' );
+        $headers += $tagHeaders;
         if ( $cache !== null )
             $headers['X-GraphQL-Cache'] = 'BYPASS';
         return self::httpAnswer( $body, $etag, $headers, $server );

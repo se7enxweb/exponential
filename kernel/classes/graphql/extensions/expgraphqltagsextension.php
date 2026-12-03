@@ -163,6 +163,7 @@ class expGraphQLTagsExtension implements expGraphQLSchemaExtension
                                              'resolve' => function ( array $t ) use ( $source ) { return $t['mainTagId'] > 0 ? array() : $source->synonyms( $t['id'], $t['language'] ); } ),
                         'content' => array( 'resolve' => function ( array $t, $args, expGraphQLContext $ctx ) {
                                          $root = $ctx->repository->locationById( (int)$ctx->repository->siteAccess()['rootNodeId'] );
+                                         $ctx->noteCacheTags( array( 'dq' ) );
                                          return new expGraphQLConnection( $ctx->repository, $root, $args,
                                                                           array( 'depth' => 0, 'tagIds' => array( $t['mainTagId'] > 0 ? $t['mainTagId'] : $t['id'] ) ) );
                                      } ) + $types->childrenField( function ( array $t ) { return null; },
