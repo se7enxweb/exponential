@@ -25236,7 +25236,7 @@ f3d25f31f00781bf00701a0e5438ab47  kernel/classes/ezcontentobject.php
 8f7544be47cae4af37cb84d75fff631a  kernel/classes/ezcontentobjectoperations.php
 3e181e965109cb4dfeff2a196257e5aa  kernel/classes/ezcontentobjecttranslation.php
 289ed6141ab064a8fc009619b45d0257  kernel/classes/ezcontentobjecttrashnode.php
-7e4516689fc9f46a8a731286221508c1  kernel/classes/ezcontentobjecttreenode.php
+300b340875cdd98cb5d346abb0936864  kernel/classes/ezcontentobjecttreenode.php
 3b975497595006bc5072f64e3feee784  kernel/classes/ezcontentobjecttreenodeoperations.php
 eb7790a3161235e3137a9d478ab5c9e2  kernel/classes/ezcontentobjectversion.php
 7acd56101c3c0f53787d312e93b9c687  kernel/classes/ezcontentupload.php
