@@ -22,15 +22,16 @@ if ( class_exists( 'Composer\Autoload\ClassLoader', false ) )
 {
     // Do nothing, composer autoload already loaded
 }
-// Composer if in eZ Platform context
-else if ( file_exists( "{$platformVendorDir}/autoload.php" ) )
-{
-    require_once "{$platformVendorDir}/autoload.php";
-}
-// Composer if in Exponential legacy context
+// The installation's own Composer libraries first, as autoload.php does: an installation kept in a folder of another
+// installation (a site under public_html, which has its own vendor/) otherwise loaded the other one's autoloader
 else if ( file_exists( "{$legacyVendorDir}/autoload.php" ) )
 {
     require_once "{$legacyVendorDir}/autoload.php";
+}
+// Composer of the Platform (Symfony) project when this installation is its legacy folder, without a vendor/ of its own
+else if ( file_exists( "{$platformVendorDir}/autoload.php" ) )
+{
+    require_once "{$platformVendorDir}/autoload.php";
 }
 
 // The code is in kernel/private/classes/commands/ezpgenerateautoloads.php (#207); this file is the entry point.

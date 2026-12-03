@@ -35,4 +35,18 @@ class expAutoloadOwnVendorFirstTest extends PHPUnit\Framework\TestCase
             '#else if \( file_exists\( __DIR__ \. "/vendor/autoload\.php" \) \)\s*\{\s*require_once __DIR__ \. "/vendor/autoload\.php";\s*\}\s*(//[^\n]*\n\s*)*else if \( file_exists\( __DIR__ \. "/\.\./vendor/autoload\.php" \) \)#',
             $source );
     }
+
+    /**
+     * bin/php/ezpgenerateautoloads.php loads Composer itself (it runs as Composer's post-update script) and had the
+     * same order: under a parent installation the libraries stage of an upgrade stopped in its post-update-cmd.
+     */
+    public function testAutoloadGeneratorEntryPointChecksItsOwnVendorFirst()
+    {
+        $source = file_get_contents( dirname( __DIR__, 5 ) . '/bin/php/ezpgenerateautoloads.php' );
+        $own = strpos( $source, 'file_exists( "{$legacyVendorDir}/autoload.php" )' );
+        $above = strpos( $source, 'file_exists( "{$platformVendorDir}/autoload.php" )' );
+        $this->assertNotFalse( $own );
+        $this->assertNotFalse( $above );
+        $this->assertLessThan( $above, $own, 'the own vendor/ comes first' );
+    }
 }

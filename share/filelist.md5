@@ -216,7 +216,7 @@ ae7f0e4f4c4f70c3b3e22747e0b01de8  bin/php/ezexec.php
 b3b53a626f5b21747680c73ddf1254c7  bin/php/ezflowupgrade.php
 969ecd571274440988de5b1c2a618bb9  bin/php/ezgeneratetranslationcache.php
 fd11a1b660832ef3bd8a3e38b597cc78  bin/php/ezimportdbafile.php
-95516c12c6b48049d82dfa347e45b189  bin/php/ezpgenerateautoloads.php
+b1c033c4842eed1b905663b011f37e3f  bin/php/ezpgenerateautoloads.php
 0a229adea9d8a7082d0186508473ed34  bin/php/ezpublishingbenchmark.php
 cfaeebc2d168688220a8853052866c63  bin/php/ezrequestrules.php
 1a7d41646580543c64f42fa1eb656dad  bin/php/ezsessiongc.php
@@ -30491,7 +30491,7 @@ c057599bd2e049a42b96f6fb0aca3ce1  tests/tests/kernel/classes/updatesql/KernelSch
 b443457ea0c55aff9252b4c47b1614a1  tests/tests/kernel/classes/updatesql/PasswordHashWideningUpdateSqlTest.php
 b78f30c542438fe4894167ffd0e9e9ca  tests/tests/kernel/classes/updatesql/SixZeroPathSchemaUpdateSqlTest.php
 545bca455dbcd25517864554667cff29  tests/tests/kernel/classes/updatesql/UpdateSqlStorageEngineTest.php
-ca1743e6a3d0c4785fce733f9f6fbedd  tests/tests/kernel/classes/upgrade/expAutoloadOwnVendorFirstTest.php
+a5071ba15e0125de3db0798ef7e444ea  tests/tests/kernel/classes/upgrade/expAutoloadOwnVendorFirstTest.php
 01d22171590d540b9ab561500fcc0037  tests/tests/kernel/classes/upgrade/expUpgradeActiveExtensionTablesTest.php
 45af94ebd995ddb3435b382aab9ebf6f  tests/tests/kernel/classes/upgrade/expUpgradeApplyResultTest.php
 7c60f00ddbc80e4b62b1d89f32941336  tests/tests/kernel/classes/upgrade/expUpgradeCaptionTest.php
