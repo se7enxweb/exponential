@@ -103,8 +103,8 @@ The full list is in [Introducing Exponential](doc/eng-us/INTRODUCING.md#what-is-
 - **[The help center](doc/)** ships with every installation under `doc/` and in the administration interface.
 - Start with [Introducing Exponential](doc/eng-us/INTRODUCING.md), [Getting Started](doc/eng-us/GETTING_STARTED.md),
   [Installing](doc/eng-us/INSTALL.md), [Configuring](doc/eng-us/CONFIGURING.md), [Updating](doc/eng-us/UPDATE.md),
-  [Extending](doc/eng-us/EXTENDING.md), [Distributions](doc/eng-us/DISTRIBUTIONS.md) and
-  [History](doc/eng-us/HISTORY.md).
+  [Extending](doc/eng-us/EXTENDING.md), [Supported Extensions](doc/eng-us/SUPPORTED_EXTENSIONS.md),
+  [Distributions](doc/eng-us/DISTRIBUTIONS.md) and [History](doc/eng-us/HISTORY.md).
 
 The documentation is published under the [GNU Free Documentation License, version 1.3 or any later
 version](https://doc.exponential.earth/documentation-license).
