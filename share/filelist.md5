@@ -13689,7 +13689,7 @@ f9c1b32a75bd2edbc8184732bf534afa  doc/eng-us/standards/patterns/module-view.md
 aa57a726dc0740993dd6d133be08b6f5  doc/eng-us/standards/patterns/value-object.md
 96f72b089201975aefdf81972c112f5a  doc/eng-us/standards/patterns/workflow-event.md
 9c4512b5494338d752c1d6de747a2878  doc/eng-us/standards/php-and-composer.md
-e5975f2a82823d511e5e063efe75f888  doc/eng-us/standards/planned-changes-with-openspec.md
+829beca23bb2fe9d5be1eb8756438573  doc/eng-us/standards/planned-changes-with-openspec.md
 31a8b4b37b1e81858be9ab41d77db05a  doc/eng-us/standards/privacy.md
 fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
@@ -23470,7 +23470,7 @@ abde9c42a1d4341895fe65062fdf54ff  doc/ger-de/spezifikationen/trunk/webdav/design
 895087530b3b9a0d16ffd2c63a217928  doc/ger-de/standards/datenbanken-und-sql.md
 182aa838e35c4d7562910e0049130398  doc/ger-de/standards/datenschutz.md
 169104cdf8d670bcd81533d69c602ca6  doc/ger-de/standards/dokumentation-und-veroeffentlichung.md
-06836e46f568e3b709a64adfcab9a56f  doc/ger-de/standards/geplante-aenderungen-mit-openspec.md
+f40b7448e94c2dc58a160e55bb1178f8  doc/ger-de/standards/geplante-aenderungen-mit-openspec.md
 fa3f046274916cda2ef3f9d4f2556b93  doc/ger-de/standards/internationalisierung.md
 ea1da7df313d79fe60797487451d4584  doc/ger-de/standards/kopfzeile.txt
 cb1b1be62c82c33a8d2e77dc6ef248f4  doc/ger-de/standards/muster/README.md
@@ -31890,3 +31890,8 @@ acf2fbf48dd470eb36ebc89fafae9bae  doc/eng-us/examples/ini-settings/expqueue/JobT
 77028154c4d9b4a07c153c00fd4db1b6  doc/ger-de/.examples/descriptions/51-graphql-webhook-queue-2026-12-03.json
 cb2c6e6ea4172861a625928039a850e5  doc/ger-de/beispiele/ini-einstellungen/expqueue/JobType_graphql.webhook.md
 5c2a78c1587333ec1620efc5aaab58de  kernel/classes/graphql/expgraphqlwebhookqueuehandler.php
+11bb6c7b4b027fdcdc7cdf0f8513057e  openspec/changes/add-graphql-mutations-sections-states-trash/.openspec.yaml
+b9eabc7b29eadba2c4357ad60e93a107  openspec/changes/add-graphql-mutations-sections-states-trash/design.md
+fd40f8cb4f0bd073b4ad660c7936b288  openspec/changes/add-graphql-mutations-sections-states-trash/proposal.md
+b1fae8bde98388e60877561f1cec96a6  openspec/changes/add-graphql-mutations-sections-states-trash/specs/graphql/mutations-sections-states-trash/spec.md
+b78b12be6dfab2ebb5b1dad7b24ab0fc  openspec/changes/add-graphql-mutations-sections-states-trash/tasks.md
