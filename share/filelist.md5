@@ -13689,7 +13689,7 @@ f9c1b32a75bd2edbc8184732bf534afa  doc/eng-us/standards/patterns/module-view.md
 aa57a726dc0740993dd6d133be08b6f5  doc/eng-us/standards/patterns/value-object.md
 96f72b089201975aefdf81972c112f5a  doc/eng-us/standards/patterns/workflow-event.md
 9c4512b5494338d752c1d6de747a2878  doc/eng-us/standards/php-and-composer.md
-5660e16bfd4a78d72e99d2736ef3e227  doc/eng-us/standards/planned-changes-with-openspec.md
+2a33aa3c525a7489498bf6893377710b  doc/eng-us/standards/planned-changes-with-openspec.md
 31a8b4b37b1e81858be9ab41d77db05a  doc/eng-us/standards/privacy.md
 fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
@@ -23470,7 +23470,7 @@ abde9c42a1d4341895fe65062fdf54ff  doc/ger-de/spezifikationen/trunk/webdav/design
 895087530b3b9a0d16ffd2c63a217928  doc/ger-de/standards/datenbanken-und-sql.md
 182aa838e35c4d7562910e0049130398  doc/ger-de/standards/datenschutz.md
 169104cdf8d670bcd81533d69c602ca6  doc/ger-de/standards/dokumentation-und-veroeffentlichung.md
-0bd057adfb8513a97d15786a7b359f6d  doc/ger-de/standards/geplante-aenderungen-mit-openspec.md
+c4c701d4894fb84bde6414a7e5127d97  doc/ger-de/standards/geplante-aenderungen-mit-openspec.md
 fa3f046274916cda2ef3f9d4f2556b93  doc/ger-de/standards/internationalisierung.md
 ea1da7df313d79fe60797487451d4584  doc/ger-de/standards/kopfzeile.txt
 cb1b1be62c82c33a8d2e77dc6ef248f4  doc/ger-de/standards/muster/README.md
@@ -31876,3 +31876,13 @@ d537c5c29db4df6cfebf96ac721b217f  openspec/changes/archive/2026-12-03-add-graphq
 acc28d6fcd82edb4c76a7cf7ba58bb04  openspec/changes/archive/2026-12-03-add-graphql-cache-tags/tasks.md
 6c2a6399d6fbad4ee107226a6740b572  openspec/changes/archive/2026-12-03-add-graphql-cache-tags/verify.md
 d537c5c29db4df6cfebf96ac721b217f  openspec/specs/graphql/cache-tags/spec.md
+11bb6c7b4b027fdcdc7cdf0f8513057e  openspec/changes/add-api-key-siteaccess-limit/.openspec.yaml
+ec0d32c8ec957f0e271df4449b020731  openspec/changes/add-api-key-siteaccess-limit/design.md
+307cf9e8b9267458340f164069013c63  openspec/changes/add-api-key-siteaccess-limit/proposal.md
+9f8bb43941fe4ac8bb14c8780e116124  openspec/changes/add-api-key-siteaccess-limit/specs/api-keys/siteaccess-limit/spec.md
+4b0b283ed7a605e9240ac950ad367bf3  openspec/changes/add-api-key-siteaccess-limit/tasks.md
+11bb6c7b4b027fdcdc7cdf0f8513057e  openspec/changes/add-graphql-event-feed-for-front-ends/.openspec.yaml
+c618f0157b2b12571c68f516eca93f8d  openspec/changes/add-graphql-event-feed-for-front-ends/design.md
+054a4caf5a16af5fdf90015d2d8f7c4b  openspec/changes/add-graphql-event-feed-for-front-ends/proposal.md
+1cc09c08d1a47faccb904881c6cc7ec6  openspec/changes/add-graphql-event-feed-for-front-ends/specs/graphql/event-feed/spec.md
+f6cba179e5ab8409458955ea34e6d205  openspec/changes/add-graphql-event-feed-for-front-ends/tasks.md
