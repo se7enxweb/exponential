@@ -373,6 +373,44 @@ class expGraphQLRealTimeTest extends PHPUnit\Framework\TestCase
         $this->assertNull( json_decode( $body, true )['data']['contentEvent']['objectId'] );
     }
 
+    public function testACacheClearIsOneEventSentOnlyWhereItIsNamed()
+    {
+        expGraphQLEventListener::$journal = $this->journal();
+        expGraphQLEventListener::$forceActive = true;
+        $start = expGraphQLEventListener::$journal->end();
+        expGraphQLEventListener::cacheCleared( 'graphql' );
+        expGraphQLEventListener::cacheCleared( 'content' );
+        expGraphQLEventListener::cacheCleared( 'graphql' );
+        $pending = expGraphQLEventListener::pending();
+        $this->assertCount( 1, $pending, 'once per request' );
+        $this->assertSame( array( 'scope' => 'content' ), $pending[0]['data'], 'the widest scope' );
+        $this->assertSame( 1, expGraphQLEventListener::flush() );
+        $written = expGraphQLEventListener::$journal->read( $start )['events'];
+        $this->assertSame( 'clear', $written[0]['event'] );
+        $this->assertSame( array( 'scope' => 'content' ), $written[0]['data'] );
+
+        $clear = expGraphQLEvents::record( array( 'event' => 'clear', 'data' => array( 'scope' => 'content' ) ) );
+        $this->assertTrue( expGraphQLEvents::isEvent( 'clear' ) );
+        $this->assertNotContains( 'clear', expGraphQLEvents::ALL, 'not among the kinds a receiver that names none gets' );
+        $this->assertTrue( expGraphQLEvents::matches( $clear, array( 'events' => array( 'clear' ), 'classes' => array( 'article' ), 'subtreeId' => 43 ) ),
+                           'a clear concerns every content' );
+        $this->assertFalse( expGraphQLEvents::matches( $clear, array( 'events' => array( 'publish' ) ) ) );
+
+        $webhooks = $this->webhooks( array( 'all' => array( 'URL' => 'https://all.example.com/' ),
+                                            'clear' => array( 'URL' => 'https://clear.example.com/', 'Events' => array( 'publish', 'clear' ), 'ClassList' => array( 'article' ) ) ) );
+        $all = $webhooks->all();
+        $this->assertSame( '', $all['clear']['problem'] );
+        $this->assertFalse( $webhooks->wants( $all['all'], $clear ), 'no events named: no clear' );
+        $this->assertTrue( $webhooks->wants( $all['clear'], $clear ), 'named: sent, whatever the class filter' );
+        list( $body, $headers ) = $webhooks->request( $all['clear'], $clear, 'd-1', 1, 'k', 1767225601 );
+        $payload = json_decode( $body, true );
+        $this->assertSame( 'clear', $payload['data']['contentEvent']['event'] );
+        $this->assertSame( array( 'scope' => 'content' ), $payload['data']['contentEvent']['data'] );
+        $this->assertContains( 'X-Exponential-Event: clear', $headers );
+        $core = json_decode( $webhooks->request( $all['all'], expGraphQLEvents::record( self::event( 'publish', 5 ) ), 'd-2', 1, 'k', 1767225601 )[0], true );
+        $this->assertArrayNotHasKey( 'data', $core['data']['contentEvent'], 'the payload of the other kernel kinds is unchanged' );
+    }
+
     public function testTheSignatureAndItsCheck()
     {
         $signature = expGraphQLWebhooks::signature( 'k', 1767225600, '{"a":1}' );

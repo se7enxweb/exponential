@@ -15,8 +15,8 @@ $payload, $options )` with `idempotency_key`, `resource`, `max_attempts`; handle
 ### D1 `clear` is a kernel kind delivered only when named
 `expGraphQLEvents::CLEAR = 'clear'` joins a new list `EXPLICIT` (kinds an empty filter does not include), not `ALL`,
 so `matches()` with an empty `events` filter keeps its old answer. `note()` lets it through without object; the
-filters by class, subtree, siteaccess root and language do not apply to it. Subscriptions deliver it to subscribers
-who may read the root node of the siteaccess.
+filters by class, subtree, siteaccess root and language do not apply to it. Subscriptions deliver it to every
+subscriber who named it: it names no content, so there is nothing to check against the policies.
 
 ### D2 One event per clear, at the end of the request
 The listener notes `clear` from `eZContentCacheManager::clearAllContentCache()` and from the `content` and `graphql`

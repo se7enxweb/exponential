@@ -252,7 +252,7 @@ class expGraphQLWebhooks
     {
         $kind = (string)$kind;
         if ( !$events )
-            return expGraphQLEvents::isEvent( $kind );
+            return in_array( $kind, expGraphQLEvents::ALL, true );
         foreach ( $events as $event )
         {
             if ( $event === $kind || expGraphQLEvents::inNamespace( $kind, $event ) )
@@ -275,7 +275,7 @@ class expGraphQLWebhooks
         foreach ( $endpoint['events'] as $event )
         {
             if ( !self::isEventName( $event ) )
-                return "unknown event $event (" . implode( ', ', expGraphQLEvents::ALL ) . ', or a package kind such as newsletter.subscription.confirmed or newsletter.*)';
+                return "unknown event $event (" . implode( ', ', array_merge( expGraphQLEvents::ALL, expGraphQLEvents::EXPLICIT ) ) . ', or a package kind such as newsletter.subscription.confirmed or newsletter.*)';
         }
         if ( $endpoint['payload'] !== 'event' && $endpoint['payload'] !== 'query' )
             return 'Payload must be event or query';

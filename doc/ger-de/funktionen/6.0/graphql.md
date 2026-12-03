@@ -905,6 +905,7 @@ nach `var/<site>/graphql/events/`:
 | `move` | ein Ort wird unter einen anderen Elternknoten verschoben |
 | `hide`, `reveal` | ein Ort wird verborgen oder wieder sichtbar |
 | `mutation` | eine GraphQL-Mutation war erfolgreich (`mutation` nennt sie: `createContent`, `moveContent` ...) |
+| `clear` | die Inhalts-Caches wurden als Ganzes geleert (jeder View-Cache oder der GraphQL-Cache): `data.scope` ist `content` oder `graphql`; ohne Inhaltsobjekt, einmal je Anfrage; nur an einen Webhook oder eine Subscription, die es nennen |
 
 Ein Ereignis enthält die Objekt-ID und die Remote-ID, die Version, die Klasse, den Namen, die Sprache und die Sprachen
 der Version, die Orte und ihre Elternknoten und die Zeit. Aus der Anfrage, die den Inhalt geändert hat, wird nichts
@@ -928,6 +929,24 @@ Subscription (`ContentEvent.migration`). Eine Migration, die Tausende Objekte ä
 Eine Migration, die scheitert und zurückgerollt wird, hinterlässt keines ihrer Ereignisse (keines, das noch nicht
 geschrieben war: ein Befehl schreibt alle 50). Ein Lauf von Migrationen selbst erreicht andere Systeme über das
 Audit-Protokoll (`system.migration.*`, die Webhook-Senke von `audit.ini`), nicht über das Journal.
+
+### Ereignisse für Frontends
+
+Ein Frontend, das die API cacht (Next.js, ein CDN-Worker, eine App), validiert bei diesen Ereignissen neu. Das
+TypeScript-SDK (`@exponentialcms/client`) gibt ihnen die Namen, die Frontends verwenden, und macht aus jedem die
+[Cache-Tags](#geschwindigkeit), die zu leeren sind:
+
+| SDK-Name | Arten | Leeren |
+|---|---|---|
+| `content.published` | `publish`, `update` | `c<objectId>`, `l<nodeId>`, `pl<parentNodeId>` |
+| `node.moved` | `move` | wie oben, mit dem alten und dem neuen Elternknoten |
+| `node.hidden`, `node.revealed` | `hide`, `reveal` | wie oben |
+| `node.deleted` | `trash`, `delete` | wie oben |
+| `cache.cleared` | `clear` | `ez-all` |
+
+Ein Webhook für ein Frontend nennt die Arten, auf die es reagiert, `clear` darunter:
+`./console exp:graphql:webhooks --add=front --url=https://front.example.com/api/revalidate
+--events=publish,update,move,hide,reveal,trash,delete,clear --apply`.
 
 ### Ereignisarten von Paketen
 
@@ -1031,7 +1050,8 @@ Secret=graphql.webhook.shop
 Payload=event
 ```
 
-`Events[]` leer: jedes Ereignis der Arten des Kernels; die [Arten von Paketen](#ereignisarten-von-paketen) nur, wenn
+`Events[]` leer: jedes Ereignis der Arten des Kernels außer `clear` (genannt: `Events[]=clear`, das kein Filter nach
+Klasse, Teilbaum oder Siteaccess auslässt, denn es betrifft jeden Inhalt); die [Arten von Paketen](#ereignisarten-von-paketen) nur, wenn
 sie genannt sind, einzeln (`Events[]=shop.order.paid`) oder per Namensraum (`Events[]=shop.*`). Eine genannte Art, die
 keine Schema-Erweiterung des Siteaccess registriert, der die Einstellungen liest, ist eine Warnung (in der Liste von
 `exp:graphql:webhooks` und in Setup > GraphQL), keine Ablehnung: Das Journal wird von jedem Siteaccess geschrieben. Ein

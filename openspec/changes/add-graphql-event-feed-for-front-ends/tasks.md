@@ -2,13 +2,16 @@
 
 ## 1. The `clear` event
 
-- [ ] 1.1 `expGraphQLEvents::CLEAR`, `EXPLICIT`; `matches()` lets an explicit kind through only when named, and
-      ignores the content filters for it
-- [ ] 1.2 `expGraphQLEventListener::cacheCleared( $scope )`, once per request; hooks in `clearAllContentCache()` and
-      the `content` and `graphql` cache entries
-- [ ] 1.3 Webhooks (`problem()`, the Setup form), subscriptions (enum value, delivery to readers of the root node)
-- [ ] 1.4 Tests in `expGraphQLRealTimeTest`; contract test (`expGraphQLCommandContractTest` list of kinds)
-- [ ] 1.5 Docs EN/DE: the event table, "Events for front ends" with the SDK names
+- [x] 1.1 `expGraphQLEvents::CLEAR`, `EXPLICIT`, `isExplicitKind()`; `matches()` ignores the content filters for it;
+      `expGraphQLWebhooks::asksFor()` gives a receiver that names no events `ALL` only
+- [x] 1.2 `expGraphQLEventListener::cacheCleared( $scope )`, once per request, widest scope; hooks in
+      `eZContentCacheManager::clearAllContentCache()` and `expGraphQLResponseCache::clearCacheItem()` (ezcache
+      `--clear-id=graphql`); the scope travels in `data.scope`
+- [x] 1.3 Webhooks (`problem()`, the Setup form offers it), subscriptions (enum value `clear`; delivered to who
+      subscribed to it by name: it names no content)
+- [x] 1.4 `expGraphQLRealTimeTest::testACacheClearIsOneEventSentOnlyWhereItIsNamed`, `expGraphQLCommandContractTest`,
+      `expGraphQLSetupTest`
+- [x] 1.5 Docs EN/DE: the event table, `Events[]`, "Events for front ends" with the SDK names
 
 ## 2. Queue delivery
 

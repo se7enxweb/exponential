@@ -11,6 +11,7 @@
  *   deleted()    eZContentObject::purge(): the object is gone for good
  *   mutation()   a GraphQL mutation that succeeded (expGraphQLMutations::run())
  *   packageEvent() an event of a kind a package registers (expGraphQLEventKinds)
+ *   cacheCleared() the content caches were cleared as a whole (clear; sent only where it is named)
  *
  * It only notes: at the end of the request (eZExecution's cleanup handler), after the transaction of the change, each
  * note becomes a record (with the content's class, nodes, parents, languages) and all of them are appended to the
@@ -159,6 +160,31 @@ class expGraphQLEventListener
     {
         if ( $object instanceof eZContentObject && self::active() )
             self::note( array( 'event' => expGraphQLEvents::DELETE ) + self::describe( $object ) );
+    }
+
+    /** The scopes of a cache clear, widest first. */
+    const CLEAR_SCOPES = array( 'content', 'graphql' );
+
+    /**
+     * The content caches were cleared as a whole (scope content: every view cache, eZContentCacheManager::
+     * clearAllContentCache(); scope graphql: the answers of the GraphQL API, ezcache --clear-id=graphql). Noted once per
+     * request, with the widest scope. Never for the caches a publish clears: its own events say what changed.
+     *
+     * @param string $scope content or graphql
+     */
+    public static function cacheCleared( $scope )
+    {
+        $scope = in_array( (string)$scope, self::CLEAR_SCOPES, true ) ? (string)$scope : 'content';
+        foreach ( self::$pending as $i => $data )
+        {
+            if ( $data['event'] === expGraphQLEvents::CLEAR )
+            {
+                if ( array_search( $scope, self::CLEAR_SCOPES, true ) < array_search( $data['data']['scope'], self::CLEAR_SCOPES, true ) )
+                    self::$pending[$i]['data']['scope'] = $scope;
+                return;
+            }
+        }
+        self::note( array( 'event' => expGraphQLEvents::CLEAR, 'data' => array( 'scope' => $scope ) ) );
     }
 
     /**
@@ -320,7 +346,7 @@ class expGraphQLEventListener
     {
         // a package event comes checked from packageEvent(): with its object, or of a kind declared without one
         $package = expGraphQLEvents::isPackageKind( $data['event'] );
-        if ( empty( $data['objectId'] ) && $data['event'] !== expGraphQLEvents::MUTATION && !$package )
+        if ( empty( $data['objectId'] ) && $data['event'] !== expGraphQLEvents::MUTATION && $data['event'] !== expGraphQLEvents::CLEAR && !$package )
             return false;
         if ( !self::active() )
             return false;
@@ -328,8 +354,8 @@ class expGraphQLEventListener
         {
             if ( self::$migration['mode'] === 'none' )
                 return false;
-            // a package event is not a content change: written on its own, never summed up
-            if ( self::$migration['mode'] === 'summary' && !$package )
+            // a package event or a cache clear is not a content change: written on its own, never summed up
+            if ( self::$migration['mode'] === 'summary' && !$package && $data['event'] !== expGraphQLEvents::CLEAR )
             {
                 if ( !empty( $data['objectId'] ) )
                     self::$migration['objectIds'][(int)$data['objectId']] = true;

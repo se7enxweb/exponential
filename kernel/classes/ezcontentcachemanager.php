@@ -1244,6 +1244,9 @@ class eZContentCacheManager
             eZContentObject::expireAllCache();
             if ( class_exists( 'expGraphQLResponseCache' ) )
                 expGraphQLResponseCache::expireIfAvailable();
+            // front ends that cache the API (webhooks, subscriptions) hear that every content may have changed
+            if ( class_exists( 'expGraphQLEventListener' ) )
+                expGraphQLEventListener::cacheCleared( 'content' );
 
             ezpEvent::getInstance()->notify( 'content/cache/all' );
             eZCache::notifyCacheItemCleared( 'content' );

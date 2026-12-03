@@ -183,11 +183,11 @@ class expGraphQLSetupTest extends PHPUnit\Framework\TestCase
         require_once __DIR__ . '/fixtures/expGraphQLEventKindsFixtureExtension.php';
         $kinds = expGraphQLEventKinds::fromExtensions( array( new expGraphQLEventKindsFixtureExtension() ) );
         $choices = expGraphQLSetup::webhookEventChoices( $kinds );
-        $this->assertSame( expGraphQLEvents::ALL, $choices['core'] );
+        $this->assertSame( array_merge( expGraphQLEvents::ALL, array( 'clear' ) ), $choices['core'], 'the kernel kinds, clear (sent only where named) last' );
         $this->assertSame( array( array( 'kind' => 'test.thing.happened', 'description' => 'A thing happened to the content.', 'extension' => 'test/events' ),
                                   array( 'kind' => 'test.account.changed', 'description' => 'An account changed.', 'extension' => 'test/events' ) ), $choices['kinds'] );
         $this->assertSame( array( 'test.*' ), $choices['namespaces'] );
-        $this->assertSame( array( 'core' => expGraphQLEvents::ALL, 'kinds' => array(), 'namespaces' => array() ),
+        $this->assertSame( array( 'core' => array_merge( expGraphQLEvents::ALL, expGraphQLEvents::EXPLICIT ), 'kinds' => array(), 'namespaces' => array() ),
                            expGraphQLSetup::webhookEventChoices( expGraphQLEventKinds::fromExtensions( array() ) ) );
 
         // saving keeps every name an end point accepts, in the order of the form, once

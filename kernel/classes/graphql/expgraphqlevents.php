@@ -45,8 +45,14 @@ class expGraphQLEvents
     /** A webhook's test event (exp:graphql:webhooks --test, the Test button); never in the journal. */
     const PING = 'ping';
 
-    /** Every event a webhook or a subscription may ask for. */
+    /** The content caches were cleared as a whole (data.scope: content or graphql); no content object. */
+    const CLEAR = 'clear';
+
+    /** The kernel's kinds a receiver that names no events gets (a webhook without Events[], contentEvents without events). */
     const ALL = array( self::PUBLISH, self::UPDATE, self::TRASH, self::DELETE, self::MOVE, self::HIDE, self::REVEAL, self::MUTATION );
+
+    /** The kernel's kinds a receiver gets only when it names them: they concern no content, and older receivers never asked. */
+    const EXPLICIT = array( self::CLEAR );
 
     /** The JSON of a journal line: version 1. */
     const VERSION = 1;
@@ -111,7 +117,18 @@ class expGraphQLEvents
      */
     public static function isEvent( $event )
     {
-        return in_array( (string)$event, self::ALL, true );
+        return in_array( (string)$event, self::ALL, true ) || in_array( (string)$event, self::EXPLICIT, true );
+    }
+
+    /**
+     * Whether a kind of the kernel is sent only where it is named (EXPLICIT).
+     *
+     * @param string $event
+     * @return bool
+     */
+    public static function isExplicitKind( $event )
+    {
+        return in_array( (string)$event, self::EXPLICIT, true );
     }
 
     /**
@@ -450,6 +467,9 @@ class expGraphQLEvents
         $name = isset( $event['event'] ) ? (string)$event['event'] : '';
         if ( !empty( $filter['events'] ) && !in_array( $name, (array)$filter['events'], true ) )
             return false;
+        // a whole cache clear concerns every content: no filter by class, place or language leaves it out
+        if ( $name === self::CLEAR )
+            return true;
         if ( !empty( $filter['classes'] )
              && !( isset( $event['classIdentifier'] ) && in_array( (string)$event['classIdentifier'], (array)$filter['classes'], true ) ) )
             return false;
@@ -518,7 +538,7 @@ class expGraphQLEvents
                          'parentNodeIds', 'oldParentNodeId', 'newParentNodeId', 'mutation', 'migration', 'objectIds' ) as $key )
             $public[$key] = isset( $event[$key] ) ? $event[$key] : ( in_array( $key, array( 'languages', 'nodeIds', 'parentNodeIds', 'objectIds' ), true ) ? array() : null );
         // the fields of a package event; a core event's payload stays as it was
-        if ( self::isPackageKind( $public['event'] ) )
+        if ( self::isPackageKind( $public['event'] ) || $public['event'] === self::CLEAR )
             $public['data'] = isset( $event['data'] ) && is_array( $event['data'] ) && $event['data'] ? $event['data'] : new stdClass();
         return $public;
     }

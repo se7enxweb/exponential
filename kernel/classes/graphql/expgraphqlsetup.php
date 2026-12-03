@@ -376,7 +376,7 @@ class expGraphQLSetup
         $list = array();
         foreach ( $kinds->known() as $definition )
             $list[] = array( 'kind' => $definition['kind'], 'description' => $definition['description'], 'extension' => $definition['extension'] );
-        return array( 'core' => expGraphQLEvents::ALL, 'kinds' => $list, 'namespaces' => $kinds->namespaces() );
+        return array( 'core' => array_merge( expGraphQLEvents::ALL, expGraphQLEvents::EXPLICIT ), 'kinds' => $list, 'namespaces' => $kinds->namespaces() );
     }
 
     /**

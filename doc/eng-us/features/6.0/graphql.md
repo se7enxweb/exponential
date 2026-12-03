@@ -885,6 +885,7 @@ it, and at the end of that request, after its transaction, writes one JSON line 
 | `move` | a location moves to another parent |
 | `hide`, `reveal` | a location is hidden or revealed |
 | `mutation` | a GraphQL mutation succeeded (`mutation` names it: `createContent`, `moveContent` ...) |
+| `clear` | the content caches were cleared as a whole (every view cache, or the GraphQL cache): `data.scope` is `content` or `graphql`; no content object, once per request; sent only to a webhook or a subscription that names it |
 
 An event carries the object id and remote id, the version, the class, the name, the language and languages of the
 version, the locations and their parents, and the time. Nothing is sent from the request that changed the content:
@@ -908,6 +909,23 @@ A migration that changes thousands of objects says in its header what its change
 A migration that fails and is rolled back leaves none of its events (those not written yet: a command writes every
 50). A run of migrations itself reaches other systems through the audit log (`system.migration.*`, the webhook sink of
 `audit.ini`), not through the journal.
+
+### Events for front ends
+
+A front end that caches the API (Next.js, a CDN worker, an app) revalidates on these events. The TypeScript SDK
+(`@exponentialcms/client`) gives them the names front ends use, and turns each into the [cache tags](#speed) to purge:
+
+| SDK name | Kinds | Purge |
+|---|---|---|
+| `content.published` | `publish`, `update` | `c<objectId>`, `l<nodeId>`, `pl<parentNodeId>` |
+| `node.moved` | `move` | as above, with the old and the new parent |
+| `node.hidden`, `node.revealed` | `hide`, `reveal` | as above |
+| `node.deleted` | `trash`, `delete` | as above |
+| `cache.cleared` | `clear` | `ez-all` |
+
+A webhook for a front end names the kinds it acts on, `clear` among them:
+`./console exp:graphql:webhooks --add=front --url=https://front.example.com/api/revalidate
+--events=publish,update,move,hide,reveal,trash,delete,clear --apply`.
 
 ### Event kinds of packages
 
@@ -1008,7 +1026,8 @@ Secret=graphql.webhook.shop
 Payload=event
 ```
 
-`Events[]` empty: every event of the kernel's kinds; the [kinds of packages](#event-kinds-of-packages) only when
+`Events[]` empty: every event of the kernel's kinds but `clear` (named: `Events[]=clear`, which no class, subtree or
+siteaccess filter leaves out, since it concerns every content); the [kinds of packages](#event-kinds-of-packages) only when
 named, one by one (`Events[]=shop.order.paid`) or by namespace (`Events[]=shop.*`). A named kind that no schema
 extension of the siteaccess reading the settings registers is a warning (in the list of `exp:graphql:webhooks` and
 in Setup > GraphQL), not a refusal: the journal is written by every siteaccess. An event without a content object

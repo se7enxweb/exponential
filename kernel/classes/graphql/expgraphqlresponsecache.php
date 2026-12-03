@@ -535,6 +535,9 @@ class expGraphQLResponseCache
         $catalogues = class_exists( 'eZSys', false ) ? eZSys::cacheDirectory() . '/graphql' : null;
         foreach ( $catalogues !== null && is_dir( $catalogues ) ? (array)glob( $catalogues . '/catalogue-*.php' ) : array() as $file )
             @unlink( $file );
+        // front ends that cache the API hear that its answers were dropped
+        if ( class_exists( 'expGraphQLEventListener' ) )
+            expGraphQLEventListener::cacheCleared( 'graphql' );
     }
 
     /**

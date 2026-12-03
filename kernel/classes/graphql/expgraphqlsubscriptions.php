@@ -164,7 +164,7 @@ class expGraphQLSubscriptions
     {
         return $types->register( 'ContentEventKind', function () use ( $types ) {
             $values = array();
-            foreach ( expGraphQLEvents::ALL as $event )
+            foreach ( array_merge( expGraphQLEvents::ALL, expGraphQLEvents::EXPLICIT ) as $event )
                 $values[$event] = array( 'value' => $event );
             // the kinds packages register: every dot an underscore (newsletter_subscription_confirmed)
             foreach ( $types->eventKinds()->known() as $kind => $definition )
@@ -796,6 +796,10 @@ class expGraphQLSubscriptions
             $access = function ( $module, $function ) use ( $user ) { return $user->hasAccessTo( $module, $function ); };
             if ( $definition === null || !self::packageEventReadable( $definition, $event, $access, $readable ) )
                 return null;
+        }
+        else if ( $kind === expGraphQLEvents::CLEAR )
+        {
+            // the caches were cleared: no content, nothing to read; the subscriber named the kind
         }
         else if ( in_array( $kind, array( expGraphQLEvents::TRASH, expGraphQLEvents::DELETE ), true ) )
         {

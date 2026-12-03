@@ -139,6 +139,7 @@ class expGraphQLCommandContractTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'exp-graphql-bench/1', Exponential\Command\Kernel\Expgraphqlbench::SCHEMA );
         $this->assertSame( 'exp-graphql-webhook/1', expGraphQLWebhooks::SCHEMA );
         self::sameSet( array( 'publish', 'update', 'trash', 'delete', 'move', 'hide', 'reveal', 'mutation' ), expGraphQLEvents::ALL, 'an event of the journal' );
+        self::sameSet( array( 'clear' ), expGraphQLEvents::EXPLICIT, 'an event of the journal sent only where it is named' );
         self::sameSet( array( 'get', '304', 'post', 'kernel', 'uncached' ), expGraphQLBench::ROWS, 'a row of exp:graphql:bench' );
         self::sameSet( array( 'sdl', 'json', 'summary' ), Exponential\Command\Kernel\Expgraphqlschema::FORMATS, 'a format of exp:graphql:schema' );
         self::sameSet( array( 'html', 'next', 'nuxt', 'astro', 'expo' ), expGraphQLStarter::kits(), 'a kit of exp:graphql:starter' );
