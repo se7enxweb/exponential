@@ -84,6 +84,12 @@ class expGraphQLWebhooks
     /** @var int|null a fixed time (tests) */
     public $now = null;
 
+    /** @var callable|null function( string $type, array $payload, array $options ): object, stands in for expQueue::enqueue() (tests) */
+    public $enqueue = null;
+
+    /** The job type of a delivery by the job queue (settings/expqueue.ini [JobType_graphql.webhook]). */
+    const JOB_TYPE = 'graphql.webhook';
+
     /** @var array siteaccess => scope, asked once per run */
     protected $scopes = array();
 
@@ -190,6 +196,8 @@ class expGraphQLWebhooks
             'query' => trim( (string)( isset( $settings['Query'] ) ? $settings['Query'] : '' ) ),
             'user' => trim( (string)( isset( $settings['QueryUser'] ) ? $settings['QueryUser'] : '' ) ),
             'enabled' => ( isset( $settings['Enabled'] ) ? (string)$settings['Enabled'] : 'enabled' ) !== 'disabled',
+            // queue: each delivery is a job of the job queue (expqueue) while it is active, else the outbox
+            'delivery' => ( isset( $settings['Delivery'] ) ? trim( (string)$settings['Delivery'] ) : '' ) === 'queue' ? 'queue' : 'outbox',
         );
         if ( $endpoint['secret'] === '' )
             $endpoint['secret'] = self::defaultSecretName( $name );
@@ -465,16 +473,94 @@ class expGraphQLWebhooks
      */
     public function queue( $endpoint, array $event )
     {
-        $dir = $this->dir . '/outbox';
-        if ( !expGraphQLEvents::ensureDirectory( $dir ) )
-            return null;
         $id = expGraphQLEvents::newId();
         $entry = array( 'id' => $id, 'endpoint' => (string)$endpoint, 'event' => $event, 'attempts' => 0, 'next' => $this->now(),
                         'created' => $this->now(), 'lastStatus' => null, 'lastError' => null );
+        // Delivery=queue: a job of the job queue, run by its workers with their leases, retries and dead letter; the
+        // outbox when the queue is not there or refuses the job
+        if ( isset( $this->endpoints[$endpoint]['delivery'] ) && $this->endpoints[$endpoint]['delivery'] === 'queue' && $this->queueAvailable() )
+        {
+            try
+            {
+                $this->enqueueDelivery( $entry );
+                return $id;
+            }
+            catch ( Throwable $e )
+            {
+                if ( class_exists( 'eZDebug' ) )
+                    eZDebug::writeWarning( "GraphQL webhook $endpoint: the job queue refused delivery $id, it goes to the outbox: " . $e->getMessage(), __METHOD__ );
+            }
+        }
+        $dir = $this->dir . '/outbox';
+        if ( !expGraphQLEvents::ensureDirectory( $dir ) )
+            return null;
         $path = $dir . '/' . $id . '-' . $endpoint . '.json';
         if ( !self::writeJson( $path, $entry ) )
             return null;
         return $id;
+    }
+
+    /**
+     * Whether deliveries can go to the job queue: expqueue is active with its tables, and expqueue.ini names the job
+     * type graphql.webhook (the kernel's settings/expqueue.ini does).
+     *
+     * @return bool
+     */
+    public function queueAvailable()
+    {
+        if ( $this->enqueue !== null )
+            return true;
+        if ( !class_exists( 'expQueue' ) || !class_exists( 'expQueueConfig' ) || !class_exists( 'expGraphQLWebhookQueueHandler' ) )
+            return false;
+        try
+        {
+            return expQueue::installed() && expQueueConfig::instance()->jobType( self::JOB_TYPE ) !== null;
+        }
+        catch ( Throwable $e )
+        {
+            return false;
+        }
+    }
+
+    /**
+     * Puts a delivery in the job queue: one job per delivery and end point, keyed by the delivery id (queueing it
+     * again returns the same job), at most MaxAttempts tries, one resource per end point. The payload carries the
+     * event, never the secret: the worker reads the secret store by the end point's name.
+     *
+     * @param array $entry id, endpoint, event
+     * @return object the job
+     */
+    protected function enqueueDelivery( array $entry )
+    {
+        $payload = array( 'id' => (string)$entry['id'], 'endpoint' => (string)$entry['endpoint'], 'event' => $entry['event'],
+                          'created' => (int)$entry['created'] );
+        $options = array( 'idempotency_key' => 'graphql-webhook:' . $entry['id'],
+                          'resource' => 'graphql-webhook:' . $entry['endpoint'],
+                          'max_attempts' => max( 1, (int)$this->settings['MaxAttempts'] ),
+                          'timeout' => max( 30, (int)$this->settings['Timeout'] * 3 ) );
+        if ( $this->enqueue !== null )
+            return call_user_func( $this->enqueue, self::JOB_TYPE, $payload, $options );
+        return expQueue::enqueue( self::JOB_TYPE, $payload, $options );
+    }
+
+    /**
+     * One try of a delivery the job queue runs: the request, the signature, the log line as for the outbox.
+     *
+     * @param array $payload of enqueueDelivery()
+     * @param int $attempt the attempt the queue is making (1 for the first)
+     * @return array result (sent, retry, gaveUp), retryAfter (seconds, for retry), error
+     */
+    public function deliverQueued( array $payload, $attempt )
+    {
+        $entry = array( 'id' => (string)$payload['id'], 'endpoint' => (string)$payload['endpoint'], 'event' => (array)$payload['event'],
+                        'attempts' => max( 0, (int)$attempt - 1 ), 'next' => $this->now(),
+                        'created' => isset( $payload['created'] ) ? (int)$payload['created'] : $this->now(), 'lastStatus' => null, 'lastError' => null );
+        $result = $this->attempt( $entry );
+        if ( $result === 'sent' )
+            return array( 'result' => 'sent', 'retryAfter' => 0, 'error' => null );
+        if ( $result === 'gaveUp' )
+            return array( 'result' => 'gaveUp', 'retryAfter' => 0, 'error' => 'the delivery was given up' );
+        return array( 'result' => 'retry', 'retryAfter' => max( 0, (int)$result['next'] - $this->now() ), 'error' => (string)$result['lastError'] );
     }
 
     /**

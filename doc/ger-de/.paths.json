@@ -1493,6 +1493,7 @@
     "beispiele/ini-einstellungen/exphelp/Tracker_velocity.md": "examples/ini-settings/exphelp/Tracker_velocity.md",
     "beispiele/ini-einstellungen/exphelp/TreeSettings.md": "examples/ini-settings/exphelp/TreeSettings.md",
     "beispiele/ini-einstellungen/exphelp/TypeSettings.md": "examples/ini-settings/exphelp/TypeSettings.md",
+    "beispiele/ini-einstellungen/expqueue/JobType_graphql.webhook.md": "examples/ini-settings/expqueue/JobType_graphql.webhook.md",
     "beispiele/ini-einstellungen/expqueue/JobType_image.alias.bulk.md": "examples/ini-settings/expqueue/JobType_image.alias.bulk.md",
     "beispiele/ini-einstellungen/expqueue/JobType_image.alias.generate.md": "examples/ini-settings/expqueue/JobType_image.alias.generate.md",
     "beispiele/ini-einstellungen/expqueue/JobType_image.alias.resync.md": "examples/ini-settings/expqueue/JobType_image.alias.resync.md",

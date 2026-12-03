@@ -1094,6 +1094,22 @@ are not followed. Every attempt is a line of `var/<site>/graphql/webhooks/delive
 result, status, milliseconds, error; never a body or a secret). A first run starts at the end of the journal: an end
 point gets what happens after it was set up.
 
+**Delivery by the job queue.** With `Delivery=queue` in its block, an end point's deliveries are jobs of
+[expqueue](extensions/expqueue.md) instead of files of the outbox, while expqueue is active with its
+tables: one job of the type `graphql.webhook` (`settings/expqueue.ini`) per delivery, keyed by the delivery id (queued
+twice, it is one job), with the resource `graphql-webhook:<name>` (so `[QueueResource_graphql-webhook:<name>]
+MaxConcurrent` limits how many go to one receiver at once) and `MaxAttempts` tries. The queue's workers send it with
+the same body, signature, headers and log line; a failed try is retried no sooner than the end point's backoff, and
+the last one goes to the dead letter of Setup > Job queue, where it can be retried by hand. The workers, not the
+cronjob part, send them, on whichever node runs one; the job carries the event, never the secret. While expqueue is
+not active, or refuses a job (a quota), the delivery goes to the outbox as before.
+
+```ini
+[GraphQLWebhook_front]
+URL=https://front.example.com/api/revalidate
+Delivery=queue
+```
+
 **The signing secret** is never written into a settings file, a log or a page after it was made: `--add` and Setup >
 GraphQL make 32 random bytes, keep them in the kernel's [secret store](secret-store.md) (encrypted, Setup > Secrets)
 under the name `Secret` gives (`graphql.webhook.<name>`), and show them once. `Secret=env:SHOP_HOOK_SECRET` reads an

@@ -24,10 +24,10 @@ cache entries of `eZCache` (once per request, the widest scope wins), and writes
 the request. Smart view cache clears of a publish do not note it: their events are the publish events.
 
 ### D3 Queue delivery behind an interface
-`expGraphQLWebhooks::enqueueDelivery()` asks `class_exists( 'expQueue' )` and the extension's activation; it enqueues
+`expGraphQLWebhooks::queueAvailable()` asks for expqueue, its tables and the job type; it enqueues
 `graphql.webhook` with the delivery as payload (never the secret: the handler reads the secret store by the end
 point's `Secret` name), `idempotency_key` = delivery id, `resource` = `graphql-webhook:<name>`, `max_attempts` =
-`MaxAttempts`. The handler `expGraphQLWebhookJobHandler` calls the same `send()` as the cronjob part and maps the
+`MaxAttempts`. The handler `expGraphQLWebhookQueueHandler` calls the same `send()` as the cronjob part and maps the
 retry decision to `expQueueRetryableException` (with the backoff) or success. The job type is declared in
 `settings/expqueue.ini` of the kernel only if expqueue reads kernel settings; otherwise in the package.
 

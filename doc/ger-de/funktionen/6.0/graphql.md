@@ -1122,6 +1122,24 @@ wird mindestens einmal. Weiterleitungen werden nicht verfolgt. Jeder Versuch ist
 ein Body oder ein Geheimnis). Ein erster Lauf beginnt am Ende des Journals: Ein Endpunkt bekommt, was nach seiner
 Einrichtung geschieht.
 
+**Zustellung über die Job-Warteschlange.** Mit `Delivery=queue` in seinem Block werden die Zustellungen eines
+Endpunkts Jobs von [expqueue](erweiterungen/expqueue.md) statt Dateien des Postausgangs, solange expqueue mit
+seinen Tabellen aktiv ist: ein Job des Typs `graphql.webhook` (`settings/expqueue.ini`) je Zustellung, geschlüsselt
+nach der Zustellungs-ID (zweimal eingereiht ist es ein Job), mit der Ressource `graphql-webhook:<name>` (so begrenzt
+`[QueueResource_graphql-webhook:<name>] MaxConcurrent`, wie viele gleichzeitig an einen Empfänger gehen) und
+`MaxAttempts` Versuchen. Die Worker der Warteschlange senden ihn mit demselben Body, derselben Signatur, denselben
+Headern und derselben Protokollzeile; ein fehlgeschlagener Versuch wird frühestens nach dem Backoff des Endpunkts
+wiederholt, und der letzte kommt in den Dead Letter von Setup > Job-Warteschlange, wo er von Hand wiederholt werden
+kann. Die Worker senden sie, nicht der Cronjob-Teil, auf dem Knoten, auf dem einer läuft; der Job trägt das Ereignis,
+nie das Geheimnis. Solange expqueue nicht aktiv ist oder einen Job ablehnt (ein Kontingent), geht die Zustellung wie
+bisher in den Postausgang.
+
+```ini
+[GraphQLWebhook_front]
+URL=https://front.example.com/api/revalidate
+Delivery=queue
+```
+
 **Das Signiergeheimnis** steht nie in einer Einstellungsdatei, einem Protokoll oder, nachdem es erzeugt wurde, auf einer
 Seite: `--add` und Setup > GraphQL erzeugen 32 Zufallsbytes, legen sie im [Geheimnisspeicher](geheimnisspeicher.md) des
 Kernels ab (verschlüsselt, Setup > Secrets) unter dem Namen, den `Secret` nennt (`graphql.webhook.<name>`), und zeigen

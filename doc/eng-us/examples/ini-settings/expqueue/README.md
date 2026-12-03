@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # expqueue.ini
 
-The shipped settings of `settings/expqueue.ini`: 3 blocks, 16 settings.
+The shipped settings of `settings/expqueue.ini`: 4 blocks, 20 settings.
 
 > The job types of the kernel for expqueue, the job queue (an extension). They are read only while expqueue is active  
 > and its tables are installed; without it the kernel runs the same work at once where it may (a script, the  
@@ -26,6 +26,7 @@ The shipped settings of `settings/expqueue.ini`: 3 blocks, 16 settings.
 | [JobType_image.alias.generate](JobType_image.alias.generate.md) | 7 |
 | [JobType_image.alias.bulk](JobType_image.alias.bulk.md) | 5 |
 | [JobType_image.alias.resync](JobType_image.alias.resync.md) | 4 |
+| [JobType_graphql.webhook](JobType_graphql.webhook.md) | 4 |
 
 - [All examples](../../README.md)
 

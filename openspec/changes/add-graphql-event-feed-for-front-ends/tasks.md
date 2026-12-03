@@ -15,10 +15,14 @@
 
 ## 2. Queue delivery
 
-- [ ] 2.1 `[GraphQLWebhook_<name>] Delivery=outbox|queue`; `expGraphQLWebhooks::enqueueDelivery()` and the fallback
-- [ ] 2.2 `expGraphQLWebhookJobHandler` (same `send()`, retry mapping); the job type declaration
-- [ ] 2.3 Tests with a fake queue (no database); a live test against expqueue on SQLite
-- [ ] 2.4 Docs EN/DE: "Sending, retries, the log" with the queue mode; `exp:graphql:webhooks` shows the mode
+- [x] 2.1 `[GraphQLWebhook_<name>] Delivery=outbox|queue`; `expGraphQLWebhooks::queueAvailable()`, `enqueueDelivery()`
+      and the fallback to the outbox (queue missing, or the job refused)
+- [x] 2.2 `expGraphQLWebhookQueueHandler` (`deliverQueued()`: the same request and log line; retry with the end
+      point's backoff, dead letter at the last attempt); `[JobType_graphql.webhook]` in `settings/expqueue.ini`
+- [x] 2.3 `expGraphQLRealTimeTest::testAnEndPointWithDeliveryQueueHandsItsDeliveriesToTheJobQueue` (a fake queue)
+- [ ] 2.3b A live test against expqueue on SQLite (a worker runs the job)
+- [x] 2.4 Docs EN/DE: "Delivery by the job queue"; the generated expqueue.ini pages
+- [ ] 2.4b `exp:graphql:webhooks` and Setup > GraphQL show the delivery mode
 
 ## 3. Close
 

@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # expqueue.ini
 
-Die ausgelieferten Einstellungen von `settings/expqueue.ini`: 3 Blöcke, 16 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/expqueue.ini`: 4 Blöcke, 20 Einstellungen.
 
 > Die Job-Typen des Kernels für expqueue, die Job-Warteschlange (eine Erweiterung). Sie werden nur gelesen, solange expqueue aktiv ist  
 > und seine Tabellen installiert sind; ohne expqueue erledigt der Kernel dieselbe Arbeit sofort, wo er darf (ein Skript, die  
@@ -26,6 +26,7 @@ Die ausgelieferten Einstellungen von `settings/expqueue.ini`: 3 Blöcke, 16 Eins
 | [JobType_image.alias.generate](JobType_image.alias.generate.md) | 7 |
 | [JobType_image.alias.bulk](JobType_image.alias.bulk.md) | 5 |
 | [JobType_image.alias.resync](JobType_image.alias.resync.md) | 4 |
+| [JobType_graphql.webhook](JobType_graphql.webhook.md) | 4 |
 
 - [Alle Beispiele](../../README.md)
 

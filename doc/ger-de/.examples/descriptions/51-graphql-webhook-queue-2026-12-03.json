@@ -1,0 +1,6 @@
+{
+    "ini:settings/expqueue.ini [JobType_graphql.webhook]": {
+        "en": "GraphQL webhooks (graphql.ini [GraphQLWebhook_<name>] Delivery=queue): one job per delivery of an event to an end\npoint, sent and signed as by the outbox; the queue retries it no sooner than the end point's backoff, at most\nMaxAttempts times (graphql.ini [GraphQLWebhooks]), then the job goes to the dead letter.",
+        "de": "GraphQL-Webhooks (graphql.ini [GraphQLWebhook_<name>] Delivery=queue): ein Job je Zustellung eines Ereignisses an\neinen Endpunkt, gesendet und signiert wie über den Postausgang; die Warteschlange versucht ihn frühestens nach dem\nBackoff des Endpunkts erneut, höchstens MaxAttempts-mal (graphql.ini [GraphQLWebhooks]), dann kommt der Job in den\nDead Letter."
+    }
+}

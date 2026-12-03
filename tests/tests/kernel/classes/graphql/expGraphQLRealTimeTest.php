@@ -411,6 +411,61 @@ class expGraphQLRealTimeTest extends PHPUnit\Framework\TestCase
         $this->assertArrayNotHasKey( 'data', $core['data']['contentEvent'], 'the payload of the other kernel kinds is unchanged' );
     }
 
+    public function testAnEndPointWithDeliveryQueueHandsItsDeliveriesToTheJobQueue()
+    {
+        $webhooks = $this->webhooks( array( 'queued' => array( 'URL' => 'https://queued.example.com/hook', 'Delivery' => 'queue' ),
+                                            'outbox' => array( 'URL' => 'https://outbox.example.com/hook' ),
+                                            'odd' => array( 'URL' => 'https://odd.example.com/hook', 'Delivery' => 'carrier pigeon' ) ) );
+        $all = $webhooks->all();
+        $this->assertSame( 'queue', $all['queued']['delivery'] );
+        $this->assertSame( 'outbox', $all['outbox']['delivery'] );
+        $this->assertSame( 'outbox', $all['odd']['delivery'], 'anything but queue is the outbox' );
+
+        $jobs = array();
+        $webhooks->enqueue = function ( $type, array $payload, array $options ) use ( &$jobs ) {
+            $jobs[] = array( $type, $payload, $options );
+            return (object)array( 'id' => count( $jobs ) );
+        };
+        $journal = $this->journal();
+        $webhooks->dispatch();
+        $journal->append( array( self::event( 'publish', 7 ) ) );
+        $this->assertSame( 3, $webhooks->dispatch()['queued'] );
+        $this->assertCount( 1, $jobs, 'one job: the end point with Delivery=queue' );
+        list( $type, $payload, $options ) = $jobs[0];
+        $this->assertSame( 'graphql.webhook', $type );
+        $this->assertSame( 'queued', $payload['endpoint'] );
+        $this->assertSame( 7, $payload['event']['objectId'] );
+        $this->assertArrayNotHasKey( 'secret', $payload, 'never the secret' );
+        $this->assertSame( 'graphql-webhook:' . $payload['id'], $options['idempotency_key'] );
+        $this->assertSame( 'graphql-webhook:queued', $options['resource'] );
+        $this->assertSame( 3, $options['max_attempts'], 'the end points\' MaxAttempts' );
+        $this->assertCount( 2, $webhooks->outbox(), 'the others go to the outbox' );
+
+        // a queue that refuses the job: the outbox takes it
+        $webhooks->enqueue = function () { throw new RuntimeException( 'quota reached' ); };
+        $journal->append( array( self::event( 'publish', 8 ) ) );
+        $webhooks->dispatch();
+        $this->assertCount( 5, $webhooks->outbox() );
+
+        // the worker's try: sent, retried after the backoff, given up at the last attempt
+        $status = 200;
+        $sent = array();
+        $webhooks->transport = function ( $url, $body, array $headers, $timeout ) use ( &$status, &$sent ) {
+            $sent[] = array( $url, $headers );
+            return array( $status, null );
+        };
+        $this->assertSame( 'sent', $webhooks->deliverQueued( $payload, 1 )['result'] );
+        $this->assertSame( 'https://queued.example.com/hook', $sent[0][0] );
+        $this->assertContains( 'X-Exponential-Delivery: ' . $payload['id'], $sent[0][1] );
+        $status = 503;
+        $retry = $webhooks->deliverQueued( $payload, 2 );
+        $this->assertSame( 'retry', $retry['result'] );
+        $this->assertSame( 60, $retry['retryAfter'], 'the backoff after the second try' );
+        $this->assertSame( 'gaveUp', $webhooks->deliverQueued( $payload, 3 )['result'], 'MaxAttempts' );
+        $log = $webhooks->recent( 10 );
+        $this->assertSame( array( 'sent', 'retry', 'gave-up' ), array_slice( array_column( $log, 'result' ), -3 ), 'the delivery log, oldest first' );
+    }
+
     public function testTheSignatureAndItsCheck()
     {
         $signature = expGraphQLWebhooks::signature( 'k', 1767225600, '{"a":1}' );

@@ -1461,6 +1461,7 @@ return array(
       'expGraphQLTypes'                                              => 'kernel/classes/graphql/expgraphqltypes.php',
       'expGraphQLUpload'                                             => 'kernel/classes/graphql/expgraphqlupload.php',
       'expGraphQLUploadCheck'                                        => 'kernel/classes/graphql/expgraphqluploadcheck.php',
+      'expGraphQLWebhookQueueHandler'                                => 'kernel/classes/graphql/expgraphqlwebhookqueuehandler.php',
       'expGraphQLWebhooks'                                           => 'kernel/classes/graphql/expgraphqlwebhooks.php',
       'expGraphQLWriter'                                             => 'kernel/classes/graphql/expgraphqlwriter.php',
       'expHandlerWizard'                                             => 'kernel/setup/exphandlerwizard.php',
