@@ -45,6 +45,7 @@ HTTP 404 erhalten, schalten Sie die API zuerst ein: [Betrieb, „Die API einscha
 | 2k | [Die Webhooks-API](webhooks-api.md) | der Bereich webhooks: Endpunkte mit Zustand, das Zustellprotokoll, ein signierter Test-Ping, alle Ereignisarten; nie ein Geheimnis oder Token in einer Antwort |
 | 2l | [Konten (Selbstbedienung)](konten.md) | der Bereich account: wer bin ich, Einstellungen, die eine Site öffnet, die eigenen API-Schlüssel (ein API-Schlüssel legt nie einen an; kein 2FA über die API) |
 | 2m | [Mehrere Sites](mehrere-sites.md) | der Bereich sites: die sichtbaren Siteaccesses mit Sprachen, Wurzelknoten, Design und Adresse, geprüfte Einstellungen (nie ein Geheimnis) |
+| 2n | [Analyse und Audit](analyse-und-audit.md) | die Bereiche analytics und audit: Aufrufzahlen, beliebte Inhalte, Veröffentlichungen pro Tag; das Audit-Log mit den Filtern der Konsole, Kettenzustände |
 | 2a | [Datentypen in GraphQL](datentypen.md) | die GraphQL-Form jedes Datentyps beim Lesen und das String-Format jedes Datentyps beim Schreiben |
 | 3 | [Authentifizierung](authentifizierung.md) | anonymer Zugriff, persönliche API-Schlüssel, öffentliche Leseschlüssel, auf Siteaccesses beschränkte Schlüssel, OAuth-Token, Sessions; Rotation; die benötigten Rollen und Richtlinien |
 | 4 | [Cache-Tags und Invalidierung](caching-und-invalidierung.md) | der Antwort-Cache, ETags, HTTP-Caching, das Leeren des CDN und der Cache des SDK |

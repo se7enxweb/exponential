@@ -32,7 +32,7 @@ da08b7036fa3ea877d5b1208eeb18149  CONTRIBUTING.md
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-aaa38f281c92c17817ffa02210f67024  autoload/ezp_kernel.php
+add3ad853a4cadfc67c4f18a6265bcbd  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -24849,6 +24849,7 @@ c77419e5d2bef3925fd14205557cedb8  index_rest.php
 23199a6fb3be54374088270e25cde1dd  index_soap.php
 d2f54252bdcc2678c5b5397c7e4611fc  index_treemenu.php
 8fa25acab39ab6c22dc46b10f9c27b16  index_webdav.php
+0566553473307888a74b2897483f27c1  kernel/analytics/module.php
 8ee6578c8296520a949a47efa024d53f  kernel/apikey/function_definition.php
 60cb4c636cbc1ee46a628b7f558cc6d0  kernel/apikey/list.php
 b1d701690314de892328661595e6a3f4  kernel/apikey/module.php
@@ -24890,6 +24891,8 @@ e0077a223f2e708fb5d5ab51639d98f4  kernel/classes/api/expapioperationcatalogue.ph
 4bfaea2e407e437ee6c7787c2ecc50dc  kernel/classes/api/ezjscore/expapifunction.php
 b904993619d3f5d2fb671d176a4f8deb  kernel/classes/api/rest/expapioperationrestcontroller.php
 61759aee4af6c5b5a7225c3e5c0daa12  kernel/classes/api/sets/expapiaccountoperations.php
+aff49465767d1493865576806c630b7b  kernel/classes/api/sets/expapianalyticsoperations.php
+c1b40345a7e4662d4b036fd3ed14daf9  kernel/classes/api/sets/expapiauditoperations.php
 83c8028740c48403e935fa87d00fa66e  kernel/classes/api/sets/expapihealthoperations.php
 99c2ee8694617e4bed2c43edb1b2ead7  kernel/classes/api/sets/expapii18noperations.php
 4c4a395871534f3ca2f1a1d8e293cf9b  kernel/classes/api/sets/expapimediaoperations.php
@@ -27719,6 +27722,9 @@ d54164ebae8833a681973c46174faf30  openspec/changes/add-ai-field-provenance/propo
 5435e15d4590c5e933b243d417612aeb  openspec/changes/add-api-account/proposal.md
 b5bc2a12da4630143d3301c75c1d551d  openspec/changes/add-api-account/specs/api/account/spec.md
 a60495b00a5340a8259bc2aebc4cf4a0  openspec/changes/add-api-account/tasks.md
+2fd045acd2f47d0679489566c99b58f6  openspec/changes/add-api-analytics-audit/proposal.md
+a4b12fe60cb5f2b35d1c11fc135b391e  openspec/changes/add-api-analytics-audit/specs/api/analytics-audit/spec.md
+07ebe82f0b8a146bf798987f63984bc3  openspec/changes/add-api-analytics-audit/tasks.md
 bc52a1f24ce91c0c6206329fe63a1966  openspec/changes/add-api-ezjscore-bridge/proposal.md
 424f6461d67aa3df91f90ff2cf0cf2d7  openspec/changes/add-api-ezjscore-bridge/specs/api/ezjscore-bridge/spec.md
 f38cec2610f1fb84b51a2678e115c54f  openspec/changes/add-api-ezjscore-bridge/tasks.md
@@ -27932,7 +27938,7 @@ c1f0320332dab25bd13faf6ea46c6a74  settings/membermanagement.ini
 1a913a8aa59f3f6ddac34daf907c69da  settings/menu.ini
 d10f5d6ed391b8a5e1285bc639953fdc  settings/migration.ini
 1ea7a5a7f850ed6ab09c189e4c9eaa40  settings/mime.ini
-409f9d6ffd0d2b030179c0d01f0a0e00  settings/module.ini
+43b2786155db556c16bdb1ff053d96f1  settings/module.ini
 f20e78a0043d3ffb23e4b39dec11118c  settings/notification.ini
 ebc1c25ced143cfaaa5d343350676ecc  settings/override.ini
 cd6e72f7a165cd2867446bc7bc7aad5a  settings/package.ini
@@ -27942,7 +27948,7 @@ cd6e72f7a165cd2867446bc7bc7aad5a  settings/package.ini
 21696fbd63b02afd759ad1e39c5a8e8a  settings/rad.ini
 ed3939b3ee8263c326063584d635acc9  settings/requestclassifier.ini
 f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
-f81488616fb42b471e53af1f7f9b67c4  settings/rest.ini
+bf6adb1b978cc99f02b22e6571cc8f4c  settings/rest.ini
 0e25e6140fca0aab71d94cdb05352146  settings/secrets.ini
 b75d6cc4813cbfb205d287d31c50890a  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
@@ -29675,6 +29681,7 @@ ce237e45c84bc6e21c392934fe4a2192  tests/tests/extension/sevenx_dse/SevenxDseData
 ed1dddf79a6686df4ef67e935cbc7bbe  tests/tests/kernel/classes/SettingsToolbarViewTest.php
 1f4224c76e2da45206bd04191d247d87  tests/tests/kernel/classes/SiteAccessDesignAndAdminViewWarningsTest.php
 bf56578b142362c83092d921158e2d7a  tests/tests/kernel/classes/api/expApiAccountOperationsTest.php
+fdbab4541fae7d18d96987e6b1b23f69  tests/tests/kernel/classes/api/expApiAnalyticsAuditOperationsTest.php
 67b91e3ab560fe3ef5f58e8b606b2b80  tests/tests/kernel/classes/api/expApiEzjscoreBridgeTest.php
 726fc49dc9613f2b6adcee12bd1ab4d6  tests/tests/kernel/classes/api/expApiHealthOperationsTest.php
 615336ab79509367e7e7f8ef40a4fafd  tests/tests/kernel/classes/api/expApiI18nOperationsTest.php
@@ -32033,8 +32040,9 @@ da9dbd968566c4bcbb2c6b6b9ad2de39  openspec/specs/newsletter/graphql-api/spec.md
 7f74bf556949e404896bda63dfefd596  openspec/specs/newsletter/layout-editions/spec.md
 dd9f94fa956861a416027ecc3facbb60  openspec/specs/newsletter/queue-delivery/spec.md
 1e640deae4327abcc0f0ea8997d5d5bd  openspec/specs/newsletter/signup-consent/spec.md
-42c1138ebad14b128ef898c45f0f77a5  doc/eng-us/headless/README.md
+6d20e67911ae5735b63bc08bb14a2d32  doc/eng-us/headless/README.md
 0becbe3e3b416a6c5c642f59b3b8ce03  doc/eng-us/headless/accounts.md
+3afdbd91b4320ffc08e4feedded2305b  doc/eng-us/headless/analytics-and-audit.md
 7018768cc2d0879991e617c173509afd  doc/eng-us/headless/overview.md
 b41e1d6b451e01975edbff7adaec3b2d  doc/eng-us/headless/graphql-reference.md
 d1b8cf5d68ef01ae409a363e84abb84d  doc/eng-us/headless/datatypes.md
@@ -32060,7 +32068,8 @@ f1d702c5811e6e8375d03dba93afeea4  doc/ger-de/headless/graphql-referenz.md
 e79cb68d4ee57c36f7262627dd7dbb13  doc/ger-de/headless/leitfaden-fuer-maintainer.md
 3bd4ce3bb9b6e11023a947064a6778f4  doc/ger-de/headless/medien.md
 66056dcee7f76eadd84caadd48c9b0b0  doc/ger-de/headless/mehrere-sites.md
-5a709cb2c0af8f5a118654bde490b319  doc/ger-de/headless/README.md
+e4b732c31ad5bd25893e7ef667bc4cb1  doc/ger-de/headless/README.md
+aa948bd9c810de631efa9e1e35c6a247  doc/ger-de/headless/analyse-und-audit.md
 0f5da1250c859431153b14b3b1c8b560  doc/ger-de/headless/rezepte.md
 0e69c9c16ebfc9df7ae68f9d58cceda3  doc/ger-de/headless/seo-und-routing.md
 b2ce112bc3973ff241673bd49d2f6abf  doc/ger-de/headless/sprachen-i18n.md

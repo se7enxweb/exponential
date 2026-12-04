@@ -1224,6 +1224,8 @@ return array(
       'expAdminPagination'                                           => 'kernel/classes/expadminpagination.php',
       'expAnonymousPublicPolicies'                                   => 'kernel/classes/expanonymouspublicpolicies.php',
       'expApiAccountOperations'                                      => 'kernel/classes/api/sets/expapiaccountoperations.php',
+      'expApiAnalyticsOperations'                                    => 'kernel/classes/api/sets/expapianalyticsoperations.php',
+      'expApiAuditOperations'                                        => 'kernel/classes/api/sets/expapiauditoperations.php',
       'expApiCoreOperations'                                         => 'kernel/classes/api/expapicoreoperations.php',
       'expApiEzjscoreBridge'                                         => 'kernel/classes/api/ezjscore/expapiezjscorebridge.php',
       'expApiEzjscoreInventory'                                      => 'kernel/classes/api/ezjscore/expapiezjscoreinventory.php',
