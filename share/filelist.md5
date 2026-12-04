@@ -16,7 +16,7 @@ a65c763ef0340e232cfe8c274f56fca0  .github/FUNDING.yml
 3ad227203cbaeb04fb419dd65705a914  .github/workflows/mysqlwire-engines.yml
 7b14c3fc679b38939404ba07c35fb46e  .github/workflows/odbc-platforms.yml
 f6d2e90fc321498d48898102e07b6c97  .github/workflows/performance.yml
-7e2532f0d8d83ad984f44945b4f027a4  .github/workflows/phpunit.yml
+b5128e613bffeacd9754f1eac5ca9de7  .github/workflows/phpunit.yml
 5c0e5e28aa0765fa353cda8a9ced88a1  .github/workflows/quality.yml
 c33c61efb91660d7431de8bd342f5619  .github/workflows/windows.yml
 e0789eab0276845d6e161898fbc6aef7  .gitignore
@@ -27789,6 +27789,13 @@ d874c060c1a379a18c87ff11c08e40a8  openspec/changes/fix-newsletter-bounce-handlin
 87988d36c29fc3a3550d6c923659cee5  openspec/changes/fix-newsletter-bounce-handling/specs/mail-bounce-classification/spec.md
 4fd88337045338ae115a2193efe0a72e  openspec/changes/fix-newsletter-bounce-handling/specs/newsletter-bounce-mailbox/spec.md
 aa4672c4eeb43132e53f9f66e045a381  openspec/changes/fix-newsletter-bounce-handling/tasks.md
+de1b8d244c473833d1a24a17d491b294  openspec/changes/fix-workflow-process-orphans/.openspec.yaml
+9b3effde0085f64341d7490e1fc5ae52  openspec/changes/fix-workflow-process-orphans/design.md
+41576a647fc25090f81a2ba9518cde4c  openspec/changes/fix-workflow-process-orphans/owner-questions.md
+2223b856292258b545eaab3b1712f2ce  openspec/changes/fix-workflow-process-orphans/plan.md
+c46cfbf7e825955cf4978e89cd5e43dd  openspec/changes/fix-workflow-process-orphans/proposal.md
+1a6e9d91cdf9f3de4da748dcf943742c  openspec/changes/fix-workflow-process-orphans/specs/kernel-workflow/waiting-processes/spec.md
+1da25194c7a13e2603e6613e5c56fa78  openspec/changes/fix-workflow-process-orphans/tasks.md
 13da12f557a45cb980275fc8eda89374  openspec/changes/remove-newsletter-legacy-bounce-parser/.openspec.yaml
 b131bdb333f0de985cf0864d57427f5e  openspec/changes/remove-newsletter-legacy-bounce-parser/design.md
 a10adc05f74149c4c7d4c84855324b97  openspec/changes/remove-newsletter-legacy-bounce-parser/proposal.md
@@ -27796,6 +27803,7 @@ a10adc05f74149c4c7d4c84855324b97  openspec/changes/remove-newsletter-legacy-boun
 3f533958d5d65432a40dca9ba4f93129  openspec/config.yaml
 04a5d777e49153273b82afc9b4926aed  openspec/handoff/expworkflow-16702-spec.md
 d17127e2c2dedfa63e693c1002d1fa9b  openspec/handoff/marketing-automation-16741.md
+ce54f5dcf8570ba3e19101d7f896225f  openspec/handoff/newsletter-modernisation-16820.md
 d2099ee507ef5304403819477605cdc8  openspec/handoff/workflow-designer.png
 f6f9ebc358d7e2c077840ace51019435  openspec/schemas/plan-driven/SOURCE
 d235439c71d3e8034a731b663f17f873  openspec/schemas/plan-driven/schema.yaml

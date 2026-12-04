@@ -692,9 +692,12 @@ jobs:
               echo "EXP_TEST_TIDB_PORT=4000" >> "$GITHUB_ENV"
               echo "CI_DB_PORT=4000" >> "$GITHUB_ENV" ;;
             vitess)
-              docker run -d --name ci-mysqlwire -p 33577:33577 vitess/vttestserver:mysql80 /vt/bin/vttestserver \
-                --alsologtostderr --port=33574 --mysql_bind_host=0.0.0.0 --keyspaces=exptest_mysqlwire --num_shards=1 \
-                --foreign_key_mode=disallow --queryserver-config-transaction-timeout=600s
+              # A released version, never the floating mysql80 tag: that tag follows Vitess main, and its 25.0.0
+              # snapshot of 2026-12-04 dropped --alsologtostderr and the underscore flag names, so vttestserver
+              # exited at once. The dashed flag names are the ones 24 documents and 25 requires.
+              docker run -d --name ci-mysqlwire -p 33577:33577 vitess/vttestserver:v24.0.6-mysql80 /vt/bin/vttestserver \
+                --port=33574 --mysql-bind-host=0.0.0.0 --keyspaces=exptest_mysqlwire --num-shards=1 \
+                --foreign-key-mode=disallow --queryserver-config-transaction-timeout=600s
               echo "EXP_TEST_VITESS_HOST=127.0.0.1" >> "$GITHUB_ENV"
               echo "EXP_TEST_VITESS_PORT=33577" >> "$GITHUB_ENV"
               echo "CI_DB_PORT=33577" >> "$GITHUB_ENV" ;;
