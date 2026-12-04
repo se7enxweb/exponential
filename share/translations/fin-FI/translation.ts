@@ -87525,4 +87525,146 @@ Solmun luokka on vaihdettava vaihtotoiminnolla.</translation>
         <translation>Tee julkaisun jälkeen myös WebP- ja AVIF-variantit.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Ilmoitukset</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Kaikki ilmoitukset</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Ei uusia ilmoituksia</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Sulje</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tyyppi</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Kaikki tyypit</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tila</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Kaikki</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Lukemattomat</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Luetut</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Alkaen</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Päättyen</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Käytä suodatinta</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count ilmoitusta</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Merkitse kaikki luetuiksi</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Tila</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Otsikko</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Teksti</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Päivämäärä</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Toiminnot</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Uusi</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Merkitse lukemattomaksi</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Merkitse luetuksi</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Poista</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Poistetaanko tämä ilmoitus?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Ilmoituksia ei löytynyt</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Mikään ei vastaa suodatinta, tai sinulle ei ole vielä lähetetty mitään.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Ilmoitukset</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Ilmoitukset: %count uutta</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Sisältöä ei ole enää olemassa.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Sinulla ei ole enää oikeutta lukea tätä sisältöä.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Tuntematon ilmoitus</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Tuntemattoman tyyppinen ilmoitus</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Avaa</translation>
+    </message>
+</context>
 </TS>

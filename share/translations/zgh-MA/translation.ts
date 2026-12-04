@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>ⵙⵏⵓⵍⴼⵓ ⴷ ⵜⵏⵓⵖⵍⵉⵏ WebP ⴷ AVIF ⴷⴼⴼⵉⵔ ⵓⵙⵓⵖⵍ.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ⵉⵏⵖⵎⵉⵙⵏ</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>ⴽⵓⵍⵍⵓ ⵉⵏⵖⵎⵉⵙⵏ</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>ⵓⵔ ⵍⵍⵉⵏ ⵉⵏⵖⵎⵉⵙⵏ ⵉⵎⴰⵢⵏⵓⵜⵏ</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>ⵔⴳⵍ</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>ⴰⵏⴰⵡ</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>ⴽⵓⵍⵍⵓ ⵉⵏⴰⵡⵏ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ⴰⴷⴷⴰⴷ</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ⴽⵓⵍⵍⵓ</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>ⵓⵔ ⵜⵜⵓⵖⵔⵉⵏ</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>ⵜⵜⵓⵖⵔⵉⵏ</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>ⵙⴳ</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>ⴰⵔ</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>ⵙⵙⵎⵔⵙ ⴰⵙⵏⴼⵍⵓⵍ</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count ⵉⵏⵖⵎⵉⵙⵏ</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>ⵙⵙⴽⵏ ⴽⵓⵍⵍⵓ ⴰⵎ ⵜⵜⵓⵖⵔⵉⵏ</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>ⴰⵙⵡⵉⵔ</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>ⴰⵣⵡⵍ</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>ⴰⴹⵕⵉⵚ</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>ⴰⵙⴰⴽⵓ</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>ⵉⵙⴽⵔⵏ</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>ⴰⵎⴰⵢⵏⵓ</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>ⵙⵙⴽⵏ ⴰⵎ ⵓⵔ ⵜⵜⵓⵖⵔⵉⵏ</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>ⵙⵙⴽⵏ ⴰⵎ ⵜⵜⵓⵖⵔⵉⵏ</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>ⵙⵙⴼⴹ</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>ⵙⵙⴼⴹ ⵜⴰⵏⵖⵎⵉⵙⵜ ⵜⴰⵢⵉ?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>ⵓⵔ ⵜⵜⵓⴼⴰ ⵓⵍⴰ ⴰⵏⵖⵎⵉⵙ</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>ⵓⵔ ⵉⵍⵍⵉ ⵓⵍⴰ ⵎⴰⵢ ⵉⵎⵎⵓⵏⵏ ⴷ ⴰⵙⵏⴼⵍⵓⵍ, ⵏⵖ ⵓⵔ ⴷ ⵜⵜⵓⵣⵏⵏ ⵓⵍⴰ ⵎⴰⵢ ⵖⵔⴽ.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ⵉⵏⵖⵎⵉⵙⵏ</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>ⵉⵏⵖⵎⵉⵙⵏ: %count ⵉⵎⴰⵢⵏⵓⵜⵏ</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>ⴰⵎⴰⴹⴰⵍ ⵓⵔ ⴷ ⵉⵍⵍⵉ ⵜⴰⵢ.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>ⵓⵔ ⵜⵣⵎⵔⴷ ⴰⴷ ⵜⵖⵔⴷ ⴰⵎⴰⴹⴰⵍ ⴰⴷ ⵜⴰⵢ.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>ⴰⵏⵖⵎⵉⵙ ⵓⵔ ⵉⵜⵜⵓⵙⵙⵏ</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>ⴰⵏⵖⵎⵉⵙ ⵏ ⵓⵏⴰⵡ ⵓⵔ ⵉⵜⵜⵓⵙⵙⵏ</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>ⵔⵥⵎ</translation>
+    </message>
+</context>
 </TS>

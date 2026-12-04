@@ -87525,4 +87525,146 @@ Klasu čvora morat ćete promijeniti pomoću funkcije zamjene.</translation>
         <translation>Napravi nakon objavljivanja i WebP i AVIF varijante.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Obavještenja</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Sva obavještenja</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Nema novih obavještenja</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Odbaci</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tip</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Svi tipovi</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stanje</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Sve</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Nepročitano</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Pročitano</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Od</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Do</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Primijeni filter</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Obavještenja: %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Označi sve kao pročitano</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Naslov</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Tekst</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Datum</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Radnje</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Novo</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Označi kao nepročitano</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Označi kao pročitano</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Izbriši</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Izbrisati ovo obavještenje?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Nije pronađeno nijedno obavještenje</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Ništa ne odgovara filteru ili vam još ništa nije poslano.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Obavještenja</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Obavještenja: %count novih</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Sadržaj više ne postoji.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Više ne smijete čitati ovaj sadržaj.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Nepoznato obavještenje</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Obavještenje nepoznatog tipa</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Otvori</translation>
+    </message>
+</context>
 </TS>

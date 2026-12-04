@@ -87495,4 +87495,146 @@ Me whakarerekē koe i te karaehe o te pona mā te whakamahi i te āhei whakawhit
         <translation>Hangaia hoki ngā momo WebP me AVIF i muri i te whakaputa.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Ngā whakamōhiotanga</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Ngā whakamōhiotanga katoa</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Karekau he whakamōhiotanga hou</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Katia</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Momo</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Ngā momo katoa</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tūnga</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Katoa</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Kāore anō i pānuitia</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Kua pānuitia</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Mai i</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Ki</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Whakamahia te tātari</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count ngā whakamōhiotanga</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Tohua katoa kua pānuitia</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Tūnga</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Taitara</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Kupu</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Rā</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Ngā mahi</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Hou</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Tohua kāore anō kia pānuitia</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Tohua kua pānuitia</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Mukua</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Mukua tēnei whakamōhiotanga?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Kāore he whakamōhiotanga i kitea</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Kāore he mea e rite ana ki te tātari, kāore rānei he mea kia tukua ki a koe.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Ngā whakamōhiotanga</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Ngā whakamōhiotanga: %count hou</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Kua kore te ihirangi.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Kāore koe e whai whakaaetanga ki te pānui i tēnei ihirangi.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Whakamōhiotanga āhua kore mōhiotia</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Whakamōhiotanga o tētahi momo kāore e mōhiotia</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Whakatuwheratia</translation>
+    </message>
+</context>
 </TS>

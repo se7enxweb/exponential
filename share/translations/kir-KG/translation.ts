@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Жарыялагандан кийин WebP жана AVIF варианттарын да жасоо.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Билдирмелер</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Бардык билдирмелер</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Жаңы билдирмелер жок</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Жабуу</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Түрү</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Бардык түрлөр</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Абалы</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Бардыгы</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Окула элек</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Окулган</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Кимден</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Кимге чейин</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Чыпканы колдонуу</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count билдирме</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Баарын окулду деп белгилөө</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Абалы</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Аталышы</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Текст</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Датасы</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Аракеттер</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Жаңы</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Окула элек деп белгилөө</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Окулду деп белгилөө</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Өчүрүү</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Бул билдирме өчүрүлсүнбү?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Билдирмелер табылган жок</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Чыпкага эч нерсе туура келбейт же сизге азырынча эч нерсе жөнөтүлө элек.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Билдирмелер</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Билдирмелер: %count жаңы</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Мазмун мындан ары жок.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Бул мазмунду мындан ары окууга уруксатыңыз жок.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Белгисиз билдирме</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Белгисиз түрдөгү билдирме</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Ачуу</translation>
+    </message>
+</context>
 </TS>

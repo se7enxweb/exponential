@@ -1046,14 +1046,56 @@ body,
 }
 .a4-header-count[hidden],
 .a4-header-panel-empty[hidden] { display: none; }
-.a4-header-panel { min-width: 18rem; }
-.a4-header-panel .a4-header-panel-heading { margin-top: 0; border-top: 0; }
+/* The panel: a heading bar, entries as rows with a dot (the feed lists unread entries only) and at most two lines of
+   text, the page of all entries as a footer link. */
+.a4-header-panel { width: 22rem; min-width: 18rem; padding: 0; }
+.a4-header-panel .a4-header-panel-heading {
+  margin: 0;
+  padding: var(--a4-space-3) var(--a4-space-4) var(--a4-space-2);
+  border-top: 0;
+  border-bottom: 1px solid var(--a4-line);
+}
+.a4-header-panel .a4-header-panel-list { padding: var(--a4-space-1); }
+.a4-header-panel .a4-header-panel-list a {
+  position: relative;
+  gap: 2px;
+  padding: var(--a4-space-2) var(--a4-space-3) var(--a4-space-2) calc(var(--a4-space-3) + var(--a4-space-4));
+}
+.a4-header-panel .a4-header-panel-list a::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--a4-space-2) + 0.5em);
+  inset-inline-start: var(--a4-space-3);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--a4-accent);
+}
+.a4-header-panel .a4-header-panel-list .a4-site-menu-name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-weight: var(--a4-weight-medium);
+  line-height: var(--a4-leading-tight);
+}
 .a4-header-panel-empty {
   margin: 0;
-  padding: var(--a4-space-2) var(--a4-space-3);
+  padding: var(--a4-space-4);
   color: var(--a4-muted);
+  text-align: center;
 }
-.a4-header-panel .a4-header-panel-all { margin: var(--a4-space-1) 0 0; }
+.a4-header-panel .a4-header-panel-all {
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border-top: 1px solid var(--a4-line);
+  border-radius: 0;
+  background-color: transparent;
+}
+.a4-header-panel .a4-header-panel-all .a4-site-menu-name { color: var(--a4-accent-text); font-size: var(--a4-text-s); }
+.a4-header-panel .a4-header-panel-all:hover { background-color: var(--a4-soft); }
 @media (forced-colors: active) {
   .a4-header-count {
     border-color: CanvasText;
@@ -1062,6 +1104,43 @@ body,
     forced-color-adjust: none;
   }
 }
+/* One-time notices of a header item's feed: a polite live region after the header, a line with a close button each.
+   The header is fixed, so the region is fixed just below it, at the end of the window: in the flow it sat behind the
+   header and only pushed the page down. Under the header's layer, so an open panel of the header covers it. */
+.a4-header-notices {
+  position: fixed;
+  top: calc(var(--header-height) + var(--a4-space-2));
+  inset-inline-end: var(--a4-space-4);
+  z-index: var(--a4-z-header-notice);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--a4-space-1);
+  max-width: min(26rem, calc(100vw - 2 * var(--a4-space-4)));
+}
+.a4-header-notice {
+  box-shadow: var(--a4-shadow-m);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--a4-space-2);
+  padding: var(--a4-space-2) var(--a4-space-3);
+  border: 1px solid var(--a4-line-strong);
+  border-radius: var(--a4-radius-s);
+  background-color: var(--a4-card);
+  color: var(--a4-ink);
+}
+.a4-header-notice-close {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: var(--a4-text-xl);
+  line-height: var(--a4-leading-none);
+  cursor: pointer;
+}
+.a4-header-notice-close:focus-visible,
+.a4-header-notice-text:focus-visible { outline: 2px solid var(--a4-accent-strong); outline-offset: 2px; }
 /* The Help menu (parts/a4_header_help.tpl): the site menu's panel and entries, with a search of the help on top and
    the Help center at the end */
 .a4-help-menu { min-width: 18rem; }

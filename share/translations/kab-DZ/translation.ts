@@ -87495,4 +87495,146 @@ Yessefk ad tbeddleḍ asmil n tkerrist s useqdec n tawuri n ubeddel.</translatio
         <translation>Xdem daɣen inawen-nniḍen WebP d AVIF deffir usuffeɣ.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Ilɣuyen</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Akk ilɣuyen</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Ulac ilɣuyen imaynuten</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Mdel</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Anaw</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Akk anawen</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Addad</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Akk</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Ur ttwaɣraen ara</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Yettwaɣra</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Seg</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Ar</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Snes imsizdeg</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count n yilɣuyen</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Creḍ akk am wid yettwaɣran</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Addad</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Azwel</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Aḍris</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Azemz</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Tigawin</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Amaynut</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Creḍ am ur yettwaɣra ara</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Creḍ am yettwaɣra</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Kkes</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Kkes alɣu-agi?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Ulac alɣu yettwafen</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Ulac ayen yemṣadan d umsizdeg, neɣ ur yettwazen yiwen ɣer-k akka tura.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Ilɣuyen</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Ilɣuyen: %count imaynuten</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Agbur ur yettili ara ugar.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Ur tezmireḍ ara ad teɣreḍ agbur-agi ugar.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Alɣu arussin</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Alɣu n unaw arussin</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Ldi</translation>
+    </message>
+</context>
 </TS>

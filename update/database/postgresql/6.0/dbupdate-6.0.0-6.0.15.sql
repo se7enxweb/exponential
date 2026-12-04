@@ -1308,3 +1308,66 @@ BEGIN
     END IF;
 END
 $$;
+
+-- Stored user notifications and their queued deliveries.
+--
+-- New tables only; nothing existing changes. Each block creates its table only when it is missing, so running
+-- this statement again changes nothing.
+DO $$
+BEGIN
+    IF NOT EXISTS ( SELECT 1 FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'expusernotif' ) THEN
+        IF NOT EXISTS ( SELECT 1 FROM information_schema.sequences WHERE sequence_schema = current_schema() AND sequence_name = 'expusernotif_id_seq' ) THEN
+            CREATE SEQUENCE expusernotif_id_seq START 1 INCREMENT 1 MAXVALUE 9223372036854775807 MINVALUE 1 CACHE 1;
+        END IF;
+        CREATE TABLE expusernotif (
+          browser_pending integer DEFAULT 0 NOT NULL,
+          contentobject_id integer DEFAULT 0 NOT NULL,
+          created integer DEFAULT 0 NOT NULL,
+          data text,
+          event_key character varying(64) DEFAULT ''::character varying NOT NULL,
+          id integer DEFAULT nextval('expusernotif_id_seq'::text) NOT NULL,
+          is_pending integer DEFAULT 0 NOT NULL,
+          listed integer DEFAULT 0 NOT NULL,
+          owner_id integer DEFAULT 0 NOT NULL,
+          read_at integer DEFAULT 0 NOT NULL,
+          reference character varying(100) DEFAULT ''::character varying NOT NULL,
+          source character varying(50) DEFAULT ''::character varying NOT NULL,
+          type character varying(100) DEFAULT ''::character varying NOT NULL
+        );
+        ALTER TABLE ONLY expusernotif ADD CONSTRAINT expusernotif_pkey PRIMARY KEY ( id );
+        CREATE INDEX expusernotif_owner ON expusernotif USING btree ( owner_id, listed, is_pending, created );
+        CREATE INDEX expusernotif_event ON expusernotif USING btree ( owner_id, type, event_key );
+        CREATE INDEX expusernotif_created ON expusernotif USING btree ( created );
+        CREATE INDEX expusernotif_object ON expusernotif USING btree ( contentobject_id );
+        CREATE INDEX expusernotif_ref ON expusernotif USING btree ( source, reference );
+    END IF;
+END
+$$;
+DO $$
+BEGIN
+    IF NOT EXISTS ( SELECT 1 FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'expusernotif_delivery' ) THEN
+        IF NOT EXISTS ( SELECT 1 FROM information_schema.sequences WHERE sequence_schema = current_schema() AND sequence_name = 'expusernotif_delivery_id_seq' ) THEN
+            CREATE SEQUENCE expusernotif_delivery_id_seq START 1 INCREMENT 1 MAXVALUE 9223372036854775807 MINVALUE 1 CACHE 1;
+        END IF;
+        CREATE TABLE expusernotif_delivery (
+          attempts integer DEFAULT 0 NOT NULL,
+          channel character varying(20) DEFAULT ''::character varying NOT NULL,
+          created integer DEFAULT 0 NOT NULL,
+          id integer DEFAULT nextval('expusernotif_delivery_id_seq'::text) NOT NULL,
+          modified integer DEFAULT 0 NOT NULL,
+          notification_id integer DEFAULT 0 NOT NULL,
+          payload text,
+          reason character varying(100) DEFAULT ''::character varying NOT NULL,
+          reference character varying(100) DEFAULT ''::character varying NOT NULL,
+          siteaccess character varying(100) DEFAULT ''::character varying NOT NULL,
+          source character varying(50) DEFAULT ''::character varying NOT NULL,
+          state character varying(20) DEFAULT ''::character varying NOT NULL,
+          transport character varying(50) DEFAULT ''::character varying NOT NULL,
+          type character varying(100) DEFAULT ''::character varying NOT NULL
+        );
+        ALTER TABLE ONLY expusernotif_delivery ADD CONSTRAINT expusernotif_delivery_pkey PRIMARY KEY ( id );
+        CREATE INDEX expusernotif_dlv_state ON expusernotif_delivery USING btree ( state, siteaccess, created );
+        CREATE INDEX expusernotif_dlv_notif ON expusernotif_delivery USING btree ( notification_id );
+    END IF;
+END
+$$;

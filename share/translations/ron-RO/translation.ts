@@ -87525,4 +87525,146 @@ Va trebui să schimbați clasa nodului folosind funcția de interschimbare.</tra
         <translation>Creează și variantele WebP și AVIF după publicare.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificări</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Toate notificările</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Nicio notificare nouă</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Închide</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tip</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Toate tipurile</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stare</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Toate</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Necitite</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Citite</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>De la</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Până la</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Aplică filtrul</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count notificări</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Marchează toate ca citite</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Titlu</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Text</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Dată</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Acțiuni</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Nou</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Marchează ca necitit</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Marchează ca citit</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Șterge</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Ștergi această notificare?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Nicio notificare găsită</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Nimic nu corespunde filtrului sau încă nu ți s-a trimis nimic.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificări</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Notificări: %count noi</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Conținutul nu mai există.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Nu mai ai voie să citești acest conținut.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Notificare necunoscută</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Notificare de un tip necunoscut</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Deschide</translation>
+    </message>
+</context>
 </TS>

@@ -87525,4 +87525,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Δημιουργία και των παραλλαγών WebP και AVIF μετά τη δημοσίευση.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Ειδοποιήσεις</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Όλες οι ειδοποιήσεις</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Καμία νέα ειδοποίηση</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Απόρριψη</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Τύπος</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Όλοι οι τύποι</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Κατάσταση</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Όλες</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Μη αναγνωσμένες</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Αναγνωσμένες</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Από</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Έως</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Εφαρμογή φίλτρου</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count ειδοποιήσεις</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Επισήμανση όλων ως αναγνωσμένων</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Κατάσταση</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Τίτλος</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Κείμενο</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Ημερομηνία</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Ενέργειες</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Νέα</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Επισήμανση ως μη αναγνωσμένης</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Επισήμανση ως αναγνωσμένης</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Διαγραφή</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Να διαγραφεί αυτή η ειδοποίηση;</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Δεν βρέθηκαν ειδοποιήσεις</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Τίποτα δεν ταιριάζει με το φίλτρο ή δεν σας έχει σταλεί ακόμη τίποτα.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Ειδοποιήσεις</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Ειδοποιήσεις: %count νέες</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Το περιεχόμενο δεν υπάρχει πλέον.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Δεν μπορείτε πλέον να διαβάσετε αυτό το περιεχόμενο.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Άγνωστη ειδοποίηση</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Ειδοποίηση άγνωστου τύπου</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Άνοιγμα</translation>
+    </message>
+</context>
 </TS>

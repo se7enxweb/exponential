@@ -87504,4 +87504,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>עבד אף טופסא ד WebP ו AVIF בתר נשרא.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ܡܘܕܥܢܐ</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>ܟܠܗܘܢ ܡܘܕܥܢܐ</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>ܠܝܬ ܡܘܕܥܢܐ ܚܕܬܐ</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>ܣܓܘܪ</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>ܓܘܢܣܐ</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>ܟܠܗܘܢ ܓܘܢܣܐ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ܐܝܟܢܝܘܬܐ</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ܟܠ</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>ܠܐ ܩܪܝܐ</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>ܩܪܝܐ</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>ܡܢ</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>ܥܕܡܐ ܠ</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>ܣܝܡ ܡܨܦܝܬܐ</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count ܡܘܕܥܢܐ</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>ܣܝܡ ܟܠ ܐܝܟ ܩܪܝܐ</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>ܡܥܡܕܢܘܬܐ</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>ܟܘܢܝܐ</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>ܟܬܒܐ</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>ܬܐܪܝܟܐ</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>ܥܒܕܐ</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>ܚܕܬܐ</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>ܣܝܡ ܐܝܟ ܠܐ ܩܪܝܐ</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>ܣܝܡ ܐܝܟ ܩܪܝܐ</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>ܫܘܦ</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>ܠܡܫܦ ܡܘܕܥܢܐ ܗܢܐ؟</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>ܠܐ ܐܫܬܟܚ ܡܘܕܥܢܐ</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>ܡܕܡ ܠܐ ܡܬܚܡ ܥܡ ܡܨܦܝܬܐ، ܐܘ ܠܐ ܐܫܬܕܪ ܠܟ ܡܕܡ ܥܕܡܐ ܗܫܐ.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ܡܘܕܥܢܐ</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>ܡܘܕܥܢܐ: %count ܚܕܬܐ</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>ܡܕܡ ܠܐ ܐܝܬ ܗܫܐ ܐܝܬܘܬܐ ܠܗܢܐ ܡܬܚܘܝܢܐ.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>ܠܐ ܡܬܟܫܪ ܗܫܐ ܠܟ ܠܡܩܪܝܘ ܡܬܚܘܝܢܐ ܗܢܐ.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>ܡܘܕܥܢܐ ܠܐ ܝܕܝܥܐ</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>ܡܘܕܥܢܐ ܡܢ ܓܘܢܣܐ ܠܐ ܝܕܝܥܐ</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>ܦܬܚ</translation>
+    </message>
+</context>
 </TS>

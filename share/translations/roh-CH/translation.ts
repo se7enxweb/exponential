@@ -87495,4 +87495,146 @@ Vus stuais midar la classa dal nod cun la funcziun da barat.</translation>
         <translation>Crear er las variantas WebP ed AVIF suenter la publicaziun.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Annunzias</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Tut las annunzias</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Nagina nova annunzia</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Serrar</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tip</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Tut ils tips</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tut</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Betg legidas</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Legidas</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Da</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Fin</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Applitgar il filter</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count annunzias</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Marcar tut sco legì</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Titel</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Text</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Data</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Acziuns</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Nov</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Marcar sco betg legì</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Marcar sco legì</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Stizzar</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Stizzar questa annunzia?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Naginas annunzias chattadas</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Nagut na correspunda al filter, u i n&apos;è anc nagut vegnì tramess a Vus.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Annunzias</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Annunzias: %count novas</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Il cuntegn n&apos;exista betg pli.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Vus na dastgais betg pli leger quest cuntegn.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Annunzia nunenconuschenta</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Annunzia d&apos;in tip nunenconuschent</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Avrir</translation>
+    </message>
+</context>
 </TS>

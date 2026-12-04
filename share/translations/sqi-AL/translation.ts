@@ -87525,4 +87525,146 @@ Duhet ta ndryshoni klasën e nyjes duke përdorur funksionin e shkëmbimit.</tra
         <translation>Krijo edhe variantet WebP dhe AVIF pas publikimit.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Njoftimet</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Të gjitha njoftimet</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Nuk ka njoftime të reja</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Mbylle</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Lloji</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Të gjitha llojet</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Gjendja</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Të gjitha</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Të palexuara</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Të lexuara</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Nga</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Deri</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Zbato filtrin</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count njoftime</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Shëno të gjitha si të lexuara</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Statusi</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Titulli</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Teksti</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Data</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Veprimet</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>E re</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Shëno si të palexuar</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Shëno si të lexuar</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Fshi</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Ta fshij këtë njoftim?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Nuk u gjet asnjë njoftim</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Asgjë nuk përputhet me filtrin, ose ende nuk të është dërguar asgjë.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Njoftimet</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Njoftimet: %count të reja</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Përmbajtja nuk ekziston më.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Nuk ke më të drejtë ta lexosh këtë përmbajtje.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Njoftim i panjohur</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Njoftim i një lloji të panjohur</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Hap</translation>
+    </message>
+</context>
 </TS>
