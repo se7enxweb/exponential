@@ -31988,7 +31988,7 @@ d86413f05fc62b7410eb2398bd539ada  doc/ger-de/headless/astro-react-in-10-minuten.
 ee62d87e1fef55df6da57f45db1bf125  doc/ger-de/headless/rest-und-openapi.md
 f64b47c031b27dc712f83642e097215b  kernel/classes/contentapi/expcontentapi.php
 b750385b3895195b51c97ff1935d589e  kernel/classes/contentapi/expcontentapicontext.php
-419d762f20ea5b69a9c41dd52cc551f2  kernel/classes/contentapi/expcontentapifieldmapper.php
+41d94237cb829ec61006ae77b5a2eaa1  kernel/classes/contentapi/expcontentapifieldmapper.php
 94e2bfe240ea6c8a051ef3dd217d63e4  kernel/classes/contentapi/expcontentapiopenapi.php
 96c02a4e911800dd414929246fc1df2e  kernel/classes/contentapi/expcontentapiserializer.php
 ce226838396423e1a7a8905f88ef3712  kernel/classes/contentapi/rest/expcontentapirestcontroller.php
@@ -31999,6 +31999,6 @@ ce226838396423e1a7a8905f88ef3712  kernel/classes/contentapi/rest/expcontentapire
 83610368797ebf715141ab20c9b467b1  kernel/private/classes/commands/expapicontractcheck.php
 d6421417ceee93609aa1d4cc3eb7b029  kernel/private/classes/commands/expapiopenapiexport.php
 c79c212a6d185e21626ea794a963b3e2  kernel/private/classes/commands/expgraphqlschemaexport.php
-90beee4d7c59a3991ae7ba7e19446027  share/api/exponential-core.openapi.json
+eb9e2752aec820c81523231736a64934  share/api/exponential-core.openapi.json
 f1a0f6ffdc1df38b00a031378d18951c  tests/tests/kernel/NoNodeInDefaultInstallTest.php
 bf359938bcdd04a670891635d5de30fb  tests/tests/kernel/classes/contentapi/expContentApiOpenApiTest.php

@@ -100,7 +100,7 @@ class expContentApiFieldMapper
                 'title' => $nString, 'description' => $nString, 'keywords' => self::listOf( $string ), 'priority' => $nString,
                 'change' => $nString, 'sitemapUse' => array( 'type' => array( 'boolean', 'null' ) ), 'canonicalUrl' => $nString ) ),
             'EnhancedLink' => $object( 'An enhanced link field (ngenhancedlink): a link to content of the site or to an address outside it.', array(
-                'type' => $nString + array( 'description' => 'internal or external.' ),
+                'type' => array( 'type' => array( 'string', 'null' ), 'enum' => array( 'internal', 'external', null ), 'description' => 'internal or external.' ),
                 'url' => $nString + array( 'description' => 'The address: of the content in this siteaccess, or the external one.' ),
                 'label' => $nString, 'target' => $nString, 'suffix' => $nString, 'rel' => $nString,
                 'content' => self::nullable( self::ref( 'ContentReference' ) ) ) ),
