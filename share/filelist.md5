@@ -31877,10 +31877,10 @@ acc28d6fcd82edb4c76a7cf7ba58bb04  openspec/changes/archive/2026-12-03-add-graphq
 6c2a6399d6fbad4ee107226a6740b572  openspec/changes/archive/2026-12-03-add-graphql-cache-tags/verify.md
 d537c5c29db4df6cfebf96ac721b217f  openspec/specs/graphql/cache-tags/spec.md
 11bb6c7b4b027fdcdc7cdf0f8513057e  openspec/changes/add-api-key-siteaccess-limit/.openspec.yaml
-ec0d32c8ec957f0e271df4449b020731  openspec/changes/add-api-key-siteaccess-limit/design.md
-307cf9e8b9267458340f164069013c63  openspec/changes/add-api-key-siteaccess-limit/proposal.md
+bab596e39828bbcddefac5e40f575aef  openspec/changes/add-api-key-siteaccess-limit/design.md
+0ff728d2853bd60fece1919e20b86eb0  openspec/changes/add-api-key-siteaccess-limit/proposal.md
 9f8bb43941fe4ac8bb14c8780e116124  openspec/changes/add-api-key-siteaccess-limit/specs/api-keys/siteaccess-limit/spec.md
-4b0b283ed7a605e9240ac950ad367bf3  openspec/changes/add-api-key-siteaccess-limit/tasks.md
+84fcd6b0f41d63597b2107107aed728b  openspec/changes/add-api-key-siteaccess-limit/tasks.md
 11bb6c7b4b027fdcdc7cdf0f8513057e  openspec/changes/add-graphql-event-feed-for-front-ends/.openspec.yaml
 6717ec3abb24d194fb701006c0e333c2  openspec/changes/add-graphql-event-feed-for-front-ends/design.md
 054a4caf5a16af5fdf90015d2d8f7c4b  openspec/changes/add-graphql-event-feed-for-front-ends/proposal.md

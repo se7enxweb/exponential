@@ -25,7 +25,7 @@ the editing siteaccess.
 
 ## Impact
 
-- Kernel: the API key model and its table (a column `siteaccess_list`, an upgrade script for every database engine),
+- Kernel: the API key model (no table change: the siteaccesses ride in the scope string, design D1),
   the REST key resolution, the API access pages (admin and admin4), `rest.ini [ApiKeySettings]`, the API keys guide
   EN/DE, tests.
 
