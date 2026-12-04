@@ -587,6 +587,10 @@ class expGraphQLResponseCache
         $entry = $cache->read( $key );
         if ( $entry === null )
             return false;
+        // a key limited to siteaccesses is never answered from an entry another siteaccess made (the kernel refuses it)
+        if ( isset( $known ) && is_array( $known ) && !empty( $known['siteaccesses'] ) && is_array( $known['siteaccesses'] )
+             && !in_array( isset( $entry['siteaccess'] ) ? (string)$entry['siteaccess'] : '', $known['siteaccesses'], true ) )
+            return false;
         if ( $rate === null )
             $rate = array( !empty( $entry['rateLimit'] ) ? (int)$entry['rateLimit'] : 0, isset( $entry['rateWindow'] ) ? (int)$entry['rateWindow'] : 60 );
         $rateHeaders = array();

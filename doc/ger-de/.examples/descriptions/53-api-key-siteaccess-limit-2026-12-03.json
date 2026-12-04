@@ -1,0 +1,10 @@
+{
+    "command:expgraphqlenable --key-limited": {
+        "en": "the key works only in the siteaccesses of --siteaccess (default: every siteaccess)",
+        "de": "der Schlüssel gilt nur in den Siteaccesses aus --siteaccess (Standard: in jedem Siteaccess)"
+    },
+    "command:expgraphqlkeys --key-siteaccess": {
+        "en": "the only siteaccesses the new key works in, comma separated (default: every siteaccess)",
+        "de": "die einzigen Siteaccesses, in denen der neue Schlüssel gilt, durch Kommas getrennt (Standard: jeder Siteaccess)"
+    }
+}

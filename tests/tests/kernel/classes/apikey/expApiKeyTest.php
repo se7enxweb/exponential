@@ -18,6 +18,7 @@
  *  AK-09 the key is read from "Bearer" or "OAuth" in the Authorization header only
  *  AK-10 basic authentication checks every password hash type the way the sign-in does
  *  AK-11 the scope catalogue comes from rest.ini, malformed entries left out
+ *  AK-12 siteaccess limits: stored as siteaccess:<name> entries, never shown as scopes, empty means every siteaccess
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -222,5 +223,28 @@ class expApiKeyTest extends ezpTestCase
         foreach ( $catalogue as $id => $scope )
             $this->assertMatchesRegularExpression( '#^[a-z0-9_]+/[a-z0-9_*]+$#i', $scope['policy'], $id );
         $this->assertSame( 'read', $ini->variable( 'ApiKeySettings', 'DefaultReadScope' ) );
+    }
+
+    /** AK-12 */
+    public function testSiteAccessLimit()
+    {
+        $this->assertSame( array( 'siteaccess:site', 'siteaccess:eng_us' ),
+                           expApiKey::siteAccessEntries( array( 'site', ' eng_us ', 'site', '', 'a b', 'x:y', '../admin', null ) ),
+                           'names a siteaccess may have, once each' );
+        $this->assertSame( array(), expApiKey::siteAccessEntries( array() ) );
+        $this->assertSame( array( 'site', 'eng_us' ), expApiKey::siteAccessesOf( 'read siteaccess:site publish,siteaccess:eng_us siteaccess: siteaccess:site' ) );
+        $this->assertSame( array(), expApiKey::siteAccessesOf( 'read publish' ), 'a key made before the limit existed' );
+
+        $key = new expApiKey( array( 'scopes' => 'read publish siteaccess:site siteaccess:eng_us' ) );
+        $this->assertSame( array( 'read', 'publish' ), $key->scopeList(), 'the limit is not a scope' );
+        $this->assertSame( array( 'site', 'eng_us' ), $key->siteAccessList() );
+        $this->assertSame( array( 'site', 'eng_us' ), $key->attribute( 'siteaccess_list' ) );
+        $this->assertSame( array(), ( new expApiKey( array( 'scopes' => 'read' ) ) )->siteAccessList() );
+
+        $this->assertTrue( expApiKey::siteAccessAllowed( array(), 'admin' ), 'no limit: every siteaccess' );
+        $this->assertTrue( expApiKey::siteAccessAllowed( array( 'site', 'eng_us' ), 'eng_us' ) );
+        $this->assertFalse( expApiKey::siteAccessAllowed( array( 'site' ), 'admin' ) );
+        $this->assertFalse( expApiKey::siteAccessAllowed( array( 'site' ), '' ), 'no siteaccess known: refused' );
+        $this->assertFalse( expApiKey::siteAccessAllowed( array( 'site' ), 'Site' ), 'names are compared exactly' );
     }
 }

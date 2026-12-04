@@ -240,6 +240,29 @@ class expGraphQLResponseCacheTest extends PHPUnit\Framework\TestCase
         $this->assertNull( $cache->readCredential( 'cd', microtime( true ) + 61 ), 'past CredentialCacheTtl' );
     }
 
+    public function testAKeyLimitedToSiteAccessesIsAnsweredEarlyOnlyFromEntriesOfThem()
+    {
+        $here = expGraphQL::currentSiteAccess();
+        foreach ( array( 'here' => array( $here, true ), 'elsewhere' => array( 'not-' . $here . 'x', false ), 'unlimited' => array( null, true ) ) as $case => $limit )
+        {
+            $root = $this->dir . '/root-' . $case;
+            $cache = new expGraphQLResponseCache( expGraphQLResponseCache::directoryOf( $root ) );
+            $store = new expGraphQLPersistedQueries( $this->dir . '/store-' . $case );
+            $store->store( '{ node(id: 2) { name } }', 'home' );
+            $server = self::get( array( 'HTTP_AUTHORIZATION' => 'Bearer key-' . $case ) );
+            $miss = self::respondWith( $cache, $store, expGraphQLContext::AUTH_API_KEY, array( 'id' => 'home' ), $server,
+                                       $limit[0] === null ? array() : array( $limit[0] ) );
+            $this->assertSame( 'MISS', $miss['headers']['X-GraphQL-Cache'], $case );
+            $known = $cache->readCredential( expGraphQLResponseCache::credential( $server ) );
+            $this->assertSame( $limit[0] === null ? array() : array( $limit[0] ), $known['siteaccesses'], $case );
+            ob_start();
+            $served = expGraphQLResponseCache::serveEarly( $root, $server );
+            $body = ob_get_clean();
+            $this->assertSame( $limit[1], $served, $case );
+            $this->assertSame( $limit[1] ? $miss['body'] : '', $body, $case . ': the kernel answers (and refuses) the key' );
+        }
+    }
+
     public function testTheFilesAreWritableByEveryProcessOfTheSite()
     {
         // PHP-FPM runs as the site's user and Velocity as another: both write answers, counters and stamps
@@ -332,7 +355,7 @@ class expGraphQLResponseCacheTest extends PHPUnit\Framework\TestCase
      * @param array $server
      * @return array status, body, headers
      */
-    protected static function respondWith( $cache, $store, $authMode, array $request, array $server )
+    protected static function respondWith( $cache, $store, $authMode, array $request, array $server, $siteAccesses = null )
     {
         $catalogue = expGraphQLClassCatalogue::filtered( array( array( 'id' => 1, 'identifier' => 'folder', 'name' => 'Folder', 'description' => '',
             'attributes' => array( array( 'id' => 1, 'identifier' => 'short_name', 'datatype' => 'ezstring', 'name' => 'Short name', 'description' => '',
@@ -346,6 +369,11 @@ class expGraphQLResponseCacheTest extends PHPUnit\Framework\TestCase
         $user = new eZUser( array( 'contentobject_id' => $userId, 'login' => 'x' ) );
         $context = new expGraphQLContext( $user, $authMode, $repository, 'https://example.com' );
         $context->roleHash = 'roles-of-' . $userId; // no database
+        if ( $siteAccesses !== null )
+        {
+            $context->apiKeyId = 7;
+            $context->apiKeySiteAccesses = $siteAccesses;
+        }
         $graphql = new expGraphQLServer( $builder );
         $graphql->useStorage( $cache, $store );
         return $graphql->respond( $request, $context, $server );

@@ -55,6 +55,9 @@ class expGraphQLContext
     /** @var string[]|null the scopes of that key (graphql:read, graphql:write ...) */
     public $apiKeyScopes = null;
 
+    /** @var string[]|null the siteaccesses that key is limited to (empty: every siteaccess) */
+    public $apiKeySiteAccesses = null;
+
     /** @var string|null GET or POST: the HTTP method of the request (null: the console) */
     public $httpMethod = null;
 

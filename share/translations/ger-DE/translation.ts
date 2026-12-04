@@ -79606,6 +79606,14 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Bereiche</translation>
     </message>
     <message>
+        <source>Siteaccesses</source>
+        <translation>Siteaccesses</translation>
+    </message>
+    <message>
+        <source>None chosen: the key works in every siteaccess. Choose some to keep it out of the others.</source>
+        <translation>Keiner gewählt: Der Schlüssel gilt in jedem Siteaccess. Wählen Sie welche, um ihn aus den anderen herauszuhalten.</translation>
+    </message>
+    <message>
         <source>Made</source>
         <translation>Erstellt</translation>
     </message>

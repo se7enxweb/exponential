@@ -43,12 +43,13 @@ class Expgraphqlkeys extends \Exponential\Runnable\Command
                               'use-session' => false,
                               'use-modules' => true,
                               'use-extensions' => true ) );
-        $options = $this->startup( '[list][create][for:][name:][scope:][days:][revoke:][format:][apply]', '',
+        $options = $this->startup( '[list][create][for:][name:][scope:][key-siteaccess:][days:][revoke:][format:][apply]', '',
                                    array( 'list' => 'list the keys (the default)',
                                           'create' => 'make a key (with --for)',
                                           'for' => 'the owner of the new key (a login)',
                                           'name' => 'the name of the new key (default: GraphQL)',
                                           'scope' => 'the scopes of the new key, comma separated: graphql:read (the default), graphql:write',
+                                          'key-siteaccess' => 'the only siteaccesses the new key works in, comma separated (default: every siteaccess)',
                                           'days' => 'the lifetime of the new key in days (rest.ini [ApiKeySettings] ExpiryChoices[]; default 90)',
                                           'revoke' => 'revoke the key of this prefix (expk_...) or id',
                                           'format' => 'text (the default) or json (with --list)',
@@ -83,13 +84,18 @@ class Expgraphqlkeys extends \Exponential\Runnable\Command
             if ( $expires === false )
                 $this->usage( '--days must be one of ' . implode( ', ', \expApiKey::expiryChoices() ) );
             $name = isset( $options['name'] ) && $options['name'] ? (string)$options['name'] : 'GraphQL';
+            $siteAccesses = Expgraphqlenable::listOption( $options, 'key-siteaccess' );
+            foreach ( $siteAccesses as $siteAccess )
+                if ( !in_array( $siteAccess, \expIniEditor::knownSiteAccesses(), true ) )
+                    $this->usage( "--key-siteaccess: there is no siteaccess $siteAccess" );
             if ( !$apply )
             {
                 $out->output( 'DRY RUN would make the key "' . $name . '" for ' . $options['for'] . ' with ' . implode( ' ', $scopes )
+                              . ( $siteAccesses ? ', in the siteaccesses ' . implode( ', ', $siteAccesses ) : '' )
                               . ( $expires ? ', valid until ' . date( 'Y-m-d', $expires ) : ', never expiring' ) . '; run again with --apply' );
                 $this->shutdown( self::EXIT_OK );
             }
-            $made = self::make( $owner, $name, $scopes, $expires );
+            $made = self::make( $owner, $name, $scopes, $expires, $siteAccesses );
             if ( $made === null )
             {
                 $out->error( 'FAIL the key could not be made' );
@@ -160,14 +166,15 @@ class Expgraphqlkeys extends \Exponential\Runnable\Command
      * @param string $name
      * @param string[] $scopes checked already
      * @param int $expires
+     * @param string[] $siteAccesses the only siteaccesses the key works in (empty: every one)
      * @return array|null prefix, token
      */
-    public static function make( \eZUser $owner, $name, array $scopes, $expires )
+    public static function make( \eZUser $owner, $name, array $scopes, $expires, array $siteAccesses = array() )
     {
         try
         {
             $by = \eZUser::currentUser();
-            $made = \expApiKey::create( (int)$owner->attribute( 'contentobject_id' ), $name, $scopes, (int)$expires, (int)$by->attribute( 'contentobject_id' ) );
+            $made = \expApiKey::create( (int)$owner->attribute( 'contentobject_id' ), $name, $scopes, (int)$expires, (int)$by->attribute( 'contentobject_id' ), $siteAccesses );
         }
         catch ( \Exception $e )
         {

@@ -119,6 +119,7 @@
                 <div><dt>{'Scopes'|i18n( 'design/standard/apikey' )}</dt><dd>
                     <ul class="ak-badges">{foreach $key.scope_list as $scope}<li class="ak-badge ak-badge-info">{if is_set( $scope_catalogue[$scope] )}{$scope_catalogue[$scope].name|wash}{else}{$scope|wash}{/if}</li>{/foreach}</ul>
                 </dd></div>
+                {if $key.siteaccess_list|count}<div><dt>{'Siteaccesses'|i18n( 'design/standard/apikey' )}</dt><dd><ul class="ak-badges">{foreach $key.siteaccess_list as $sa}<li class="ak-badge">{$sa|wash}</li>{/foreach}</ul></dd></div>{/if}
                 <div><dt>{'Made'|i18n( 'design/standard/apikey' )}</dt><dd>{$key.created|l10n( shortdatetime )}</dd></div>
                 <div><dt>{'Last used'|i18n( 'design/standard/apikey' )}</dt><dd>{if $key.last_used|gt(0)}{$key.last_used|l10n( shortdatetime )}{if $key.last_ip|ne('')}<br /><span class="ak-muted">{'from %address'|i18n( 'design/standard/apikey',, hash( '%address', $key.last_ip ) )|wash}</span>{/if}{else}<span class="ak-muted">{'Never'|i18n( 'design/standard/apikey' )}</span>{/if}</dd></div>
                 <div><dt>{if $ak_status|eq('revoked')}{'Revoked'|i18n( 'design/standard/apikey' )}{else}{'Expires'|i18n( 'design/standard/apikey' )}{/if}</dt><dd>
@@ -164,6 +165,20 @@
             {/foreach}
             </ul>
         </fieldset>
+        {if $known_siteaccesses|count|gt(1)}
+        <fieldset class="ak-field">
+            <legend>{'Siteaccesses'|i18n( 'design/standard/apikey' )}</legend>
+            <p class="ak-hint">{'None chosen: the key works in every siteaccess. Choose some to keep it out of the others.'|i18n( 'design/standard/apikey' )}</p>
+            <ul class="ak-scopes">
+            {foreach $known_siteaccesses as $sa}
+                <li class="ak-scope">
+                    <input type="checkbox" id="ak-sa-{$sa|wash}" name="ApiKeySiteAccesses[]" value="{$sa|wash}"{if $form.siteaccesses|contains( $sa )} checked="checked"{/if} />
+                    <label for="ak-sa-{$sa|wash}">{$sa|wash}</label>
+                </li>
+            {/foreach}
+            </ul>
+        </fieldset>
+        {/if}
         <div class="ak-field">
             <label for="ak-expiry">{'Valid for'|i18n( 'design/standard/apikey' )}</label>
             <select id="ak-expiry" name="ApiKeyExpiry">

@@ -178,7 +178,10 @@ Die REST-Schicht liest die Zugangsdaten, wie bei jeder Route unter `/api/`:
   und sein Eigentümer muss `content/read` weiterhin haben. Ein Schlüssel nur mit dem Bereich `read` wird an
   `/api/graphql` abgelehnt. Bereichs-IDs dürfen jetzt einen Namensraum tragen (`graphql:read`); siehe
   [API-Schlüssel, Bereiche](../../anleitungen/api-schluessel.md#6-bereiche). Senden Sie den Schlüssel im Header
-  `Authorization`: Ein Schlüssel in der Adresse wird abgelehnt.
+  `Authorization`: Ein Schlüssel in der Adresse wird abgelehnt. Ein Schlüssel für ein Frontend lässt sich auf die
+  Siteaccesses beschränken, die es liest (`exp:graphql:keys --key-siteaccess`, `exp:graphql:enable --key-limited`
+  oder die Schlüsselseite); siehe
+  [API-Schlüssel, Siteaccesses](../../anleitungen/api-schluessel.md#61-einen-schlüssel-auf-siteaccesses-beschränken).
 - **Der Bereich `graphql:write`.** Ein Schlüssel, der [Mutationen](#mutationen) sendet, braucht zusätzlich
   `graphql:write` (`Scopes[graphql:write]=content/edit`); jede Mutation prüft weiterhin die Richtlinien des Eigentümers
   an dem Inhalt, den sie ändert.

@@ -52,6 +52,7 @@ missing; 2 wrong options (an unknown siteaccess or user, an origin that is not o
 | `--mutations` |  | die Mutationen wieder einschalten (in den Siteaccesses aus --siteaccess); sie sind standardmäßig eingeschaltet |
 | `--key-for` | erforderlich | einen persönlichen API-Schlüssel für diesen Benutzer erzeugen (ein Login) |
 | `--key-name` | erforderlich | der Name des Schlüssels (Standard: GraphQL front end) |
+| `--key-limited` |  | der Schlüssel gilt nur in den Siteaccesses aus --siteaccess (Standard: in jedem Siteaccess) |
 | `--scope` | erforderlich | die Bereiche des Schlüssels: graphql:read (der Standard), graphql:write (der Standard mit --mutations) |
 | `--days` | erforderlich | die Lebensdauer des Schlüssels in Tagen (rest.ini [ApiKeySettings] ExpiryChoices[]; Standard 90) |
 | `--apply` |  | schreiben; ohne diese Option wird nichts geändert |

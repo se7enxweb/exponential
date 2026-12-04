@@ -45,7 +45,7 @@ Hostnamen sind gekürzt oder durch Dokumentationswerte ersetzt (`example.com`, `
 3. [Einen Schlüssel mit curl benutzen](#3-einen-schlüssel-mit-curl-benutzen): [Routen](#31-routen-des-providers-ezp), [Berechtigungen](#32-berechtigungen-der-rest-schnittstelle)
 4. [Ihre Schlüssel rotieren und widerrufen](#4-ihre-schlüssel-rotieren-und-widerrufen)
 5. [Schlüssel für Ihre Benutzer einschalten](#5-schlüssel-für-ihre-benutzer-einschalten)
-6. [Bereiche](#6-bereiche)
+6. [Bereiche](#6-bereiche): [Siteaccesses](#61-einen-schlüssel-auf-siteaccesses-beschränken)
 7. [Die Administration: jeder Schlüssel, ein Benutzer, Widerruf](#7-die-administration-jeder-schlüssel-ein-benutzer-widerruf)
 8. [Audit und Grenzen](#8-audit-und-grenzen)
 9. [Wie die REST-Schicht einen Schlüssel auflöst](#9-wie-die-rest-schicht-einen-schlüssel-auflöst)
@@ -160,7 +160,7 @@ Skript behandeln muss:
 | 400 | `{"error":"invalid_request","error_message":...}` | ein Feld eines Schreibzugriffs fehlt oder nennt eine Klasse oder Sprache, die es nicht gibt |
 | 403 | `{"error":"access_denied","error_message":...}` | der Eigentümer darf diesen Inhalt nicht lesen oder schreiben (content/read, create, edit, remove; [3.2](#32-berechtigungen-der-rest-schnittstelle)) |
 | 404 | `{"error":"not_found",...}` | der Knoten oder das Objekt existiert nicht |
-| 401 | `{"error":"invalid_token"}` | kein Schlüssel, ein unbekannter Schlüssel, ein falsches Geheimnis, ein widerrufener Schlüssel, ein deaktivierter Eigentümer oder ein in der Adresse gesendeter Schlüssel |
+| 401 | `{"error":"invalid_token"}` | kein Schlüssel, ein unbekannter Schlüssel, ein falsches Geheimnis, ein widerrufener Schlüssel, ein deaktivierter Eigentümer, ein Siteaccess, für den der Schlüssel nicht gilt, oder ein in der Adresse gesendeter Schlüssel |
 | 401 | `{"error":"expired_token"}` | der Schlüssel hat sein Enddatum überschritten |
 | 403 | `{"error":"insufficient_scope"}` | dem Schlüssel fehlt der Bereich, den diese Route braucht, oder sein Eigentümer hat die Berechtigung dahinter verloren |
 | 429 | `{"error":"rate_limited",...}` mit `Retry-After` | der Schlüssel hat in dieser Minute mehr Anfragen gesendet, als die Site erlaubt |
@@ -354,6 +354,28 @@ Die Anfrage läuft dann als Eigentümer, sodass auch jede Richtlinienprüfung de
 > ein Schreibzugriff, der keinen oder einen unbekannten Knoten nennt, geht weiter an den Controller, der mit `400`
 > oder `404` antwortet, wie er es bei einem Token tut.
 
+### 6.1 Einen Schlüssel auf Siteaccesses beschränken
+
+Ein Schlüssel gilt in jedem Siteaccess, solange er nicht beschränkt ist. Hat die Installation mehr als einen
+Siteaccess, zeigt die Schlüsselseite **Siteaccesses**: Haken Sie die an, für die der Schlüssel gedacht ist, und er wird
+in allen anderen abgelehnt. Lassen Sie alle frei für einen Schlüssel, der überall gilt (jeder Schlüssel, der vor 6.0.15
+erzeugt wurde, ist ein solcher). Die Konsole macht dasselbe:
+
+```bash
+./console exp:graphql:keys --create --for=frontend --scope=graphql:read --key-siteaccess=site,eng_us --apply
+./console exp:graphql:enable --siteaccess=site --key-for=frontend --key-limited --apply   # der Schlüssel nur in site
+```
+
+- Die Beschränkung steht in der Spalte `scopes` des Schlüssels als Einträge `siteaccess:<name>`; die Tabelle ändert
+  sich nicht. Als Bereiche werden sie nie angezeigt oder geprüft.
+- Die REST-Schicht prüft sie nach dem Eigentümer und vor der Ratenbegrenzung, in dem Siteaccess, in dem die Anfrage
+  beantwortet wird (der Host oder der Header `X-Siteaccess`). Eine Ablehnung antwortet mit `401 invalid_token` und wird
+  als `access.apikey.use.failed` mit dem Grund `siteaccess` aufgezeichnet.
+- Der Antwort-Cache von GraphQL hält die Beschränkung beim geprüften Zugangsnachweis fest, sodass eine frühe Antwort
+  einem beschränkten Schlüssel nie eine Antwort liefert, die ein anderer Siteaccess erzeugt hat.
+- Die Beschränkung wird beim Erzeugen festgelegt. Um einen Schlüssel in andere Siteaccesses zu verlegen, erzeugen Sie
+  einen neuen und widerrufen den alten.
+
 ## 7. Die Administration: jeder Schlüssel, ein Benutzer, Widerruf
 
 **Setup > oAuth-Verwaltung** (`/oauthadmin/list`) hat zwei Reiter.
@@ -391,7 +413,7 @@ Vier Ereignisse des Audit-Kanals `access`, standardmäßig eingeschaltet ([Audit
 | `access.apikey.create` | ein Schlüssel wird erstellt | die ID, den Namen, das Präfix und den Eigentümer des Schlüssels; seine Bereiche und sein Enddatum |
 | `access.apikey.revoke` | ein Schlüssel wird widerrufen | dasselbe; wer ihn widerrufen hat (`by`: Eigentümer oder Administrator) |
 | `access.apikey.use` | ein Schlüssel wird zum ersten Mal benutzt | den Schlüssel; seine Bereiche |
-| `access.apikey.use.failed` | ein Schlüssel wird abgelehnt | den Grund: `malformed`, `unknown`, `secret`, `revoked`, `expired`, `owner`, `transport`, `scope`, `policy`, `permission`, `rate_limited`; bei einer Ablehnung wegen des Bereichs die Route |
+| `access.apikey.use.failed` | ein Schlüssel wird abgelehnt | den Grund: `malformed`, `unknown`, `secret`, `revoked`, `expired`, `owner`, `siteaccess`, `transport`, `scope`, `policy`, `permission`, `rate_limited`; bei einer Ablehnung wegen des Bereichs die Route |
 
 Nie aufgezeichnet werden das Geheimnis, sein Hash oder sein Salt. Ein unbekannter Schlüssel wird mit dem Präfix
 aufgezeichnet, das er vorgibt. Ein Schlüssel über seiner Ratenbegrenzung wird einmal pro Minute aufgezeichnet, nicht

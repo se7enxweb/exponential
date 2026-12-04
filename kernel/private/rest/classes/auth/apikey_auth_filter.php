@@ -80,6 +80,11 @@ class expApiKeyAuthFilter extends ezcAuthenticationFilter
              || !eZUser::isEnabledAfterFailedLogin( $owner->attribute( 'contentobject_id' ) ) )
             return $this->refuse( 'owner', ezpOauthFilter::STATUS_TOKEN_INVALID, $key->auditObject() );
 
+        // a key limited to siteaccesses works only in them (the siteaccess the REST kernel chose: X-Siteaccess or the host)
+        $current = class_exists( 'eZSiteAccess' ) ? eZSiteAccess::current() : null;
+        if ( !expApiKey::siteAccessAllowed( $key->siteAccessList(), is_array( $current ) && isset( $current['name'] ) ? (string)$current['name'] : '' ) )
+            return $this->refuse( 'siteaccess', ezpOauthFilter::STATUS_TOKEN_INVALID, $key->auditObject() );
+
         if ( expApiKey::overRateLimit( $key->attribute( 'id' ), (int)expApiKey::setting( 'RateLimitPerMinute', 0 ), $now ) )
             return $this->refuse( 'rate_limited', self::STATUS_RATE_LIMITED, $key->auditObject(), false );
 

@@ -42,7 +42,7 @@ addresses and host names are shortened or replaced by documentation values (`exa
 3. [Using a key with curl](#3-using-a-key-with-curl): [routes](#31-routes-of-the-ezp-provider), [permissions](#32-permissions-of-the-rest-interface)
 4. [Rotating and revoking your keys](#4-rotating-and-revoking-your-keys)
 5. [Switching keys on for your users](#5-switching-keys-on-for-your-users)
-6. [Scopes](#6-scopes)
+6. [Scopes](#6-scopes): [siteaccesses](#61-limiting-a-key-to-siteaccesses)
 7. [The administration: every key, one user, revoking](#7-the-administration-every-key-one-user-revoking)
 8. [Auditing and limits](#8-auditing-and-limits)
 9. [How the REST layer resolves a key](#9-how-the-rest-layer-resolves-a-key)
@@ -151,7 +151,7 @@ must handle:
 | 400 | `{"error":"invalid_request","error_message":...}` | a field of a write is missing, or names a class or language that does not exist |
 | 403 | `{"error":"access_denied","error_message":...}` | the owner may not read or write this content (content/read, create, edit, remove; [3.2](#32-permissions-of-the-rest-interface)) |
 | 404 | `{"error":"not_found",...}` | the node or object does not exist |
-| 401 | `{"error":"invalid_token"}` | no key, an unknown key, a wrong secret, a revoked key, a disabled owner, or a key sent in the address |
+| 401 | `{"error":"invalid_token"}` | no key, an unknown key, a wrong secret, a revoked key, a disabled owner, a siteaccess the key is not for, or a key sent in the address |
 | 401 | `{"error":"expired_token"}` | the key passed its end date |
 | 403 | `{"error":"insufficient_scope"}` | the key lacks the scope this route needs, or its owner lost the permission behind it |
 | 429 | `{"error":"rate_limited",...}` with `Retry-After` | the key sent more requests this minute than the site allows |
@@ -332,6 +332,26 @@ The request then runs as the owner, so every policy check of the controller appl
 > `access.apikey.use.failed` with the reason `permission`); a write that names no node, or an unknown one, goes on to
 > the controller, which answers `400` or `404` as it does for a token.
 
+### 6.1 Limiting a key to siteaccesses
+
+A key works in every siteaccess unless it is limited. On the key page, an installation with more than one siteaccess
+shows **Siteaccesses**: tick the ones the key is for, and it is refused in all the others. Leave them all unticked for a
+key that works everywhere (every key made before 6.0.15 is such a key). The console does the same:
+
+```bash
+./console exp:graphql:keys --create --for=frontend --scope=graphql:read --key-siteaccess=site,eng_us --apply
+./console exp:graphql:enable --siteaccess=site --key-for=frontend --key-limited --apply   # the key only in site
+```
+
+- The limit is stored in the key's `scopes` column as `siteaccess:<name>` entries, so the table does not change.
+  They are never shown or checked as scopes.
+- The REST layer checks it after the owner and before the rate limit, in the siteaccess the request is answered in
+  (the host, or the `X-Siteaccess` header). A refusal answers `401 invalid_token` and is recorded as
+  `access.apikey.use.failed` with the reason `siteaccess`.
+- The GraphQL response cache keeps the limit with the checked credential, so an early answer never serves a limited
+  key an answer another siteaccess made.
+- The limit is fixed when the key is made. To move a key to other siteaccesses, make a new one and revoke the old.
+
 ## 7. The administration: every key, one user, revoking
 
 **Setup > oAuth admin** (`/oauthadmin/list`) has two tabs.
@@ -365,7 +385,7 @@ Four events of the audit's `access` channel, on by default ([audit](../bc/6.0/au
 | `access.apikey.create` | a key is made | the key's id, name, prefix and owner; its scopes and end date |
 | `access.apikey.revoke` | a key is revoked | the same; who revoked it (`by`: owner or administrator) |
 | `access.apikey.use` | a key is used for the first time | the key; its scopes |
-| `access.apikey.use.failed` | a key is refused | the reason: `malformed`, `unknown`, `secret`, `revoked`, `expired`, `owner`, `transport`, `scope`, `policy`, `permission`, `rate_limited`; the route for a scope refusal |
+| `access.apikey.use.failed` | a key is refused | the reason: `malformed`, `unknown`, `secret`, `revoked`, `expired`, `owner`, `siteaccess`, `transport`, `scope`, `policy`, `permission`, `rate_limited`; the route for a scope refusal |
 
 Never recorded: the secret, its hash or its salt. An unknown key is recorded by the prefix it claims. A key over its
 rate limit is recorded once per minute, not once per refused request.

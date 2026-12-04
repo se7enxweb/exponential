@@ -174,7 +174,9 @@ The REST layer reads the credentials, as for every route of `/api/`:
   `RouteScopes[expGraphQLRestController_query]=graphql:read`: a personal API key needs this scope, and its owner must
   still hold `content/read`. A key with only the scope `read` is refused at `/api/graphql`. Scope ids may now carry a
   namespace (`graphql:read`); see [API keys, Scopes](../../guides/api-keys.md#6-scopes). Send the key in the
-  `Authorization` header: a key in the address is refused.
+  `Authorization` header: a key in the address is refused. A key for one front end can be limited to the siteaccesses
+  it reads (`exp:graphql:keys --key-siteaccess`, `exp:graphql:enable --key-limited`, or the key page); see
+  [API keys, siteaccesses](../../guides/api-keys.md#61-limiting-a-key-to-siteaccesses).
 - **The scope `graphql:write`.** A key that sends [mutations](#mutations) needs `graphql:write` as well
   (`Scopes[graphql:write]=content/edit`); each mutation still checks the owner's policies on the content it changes.
 - **OAuth tokens** come from the REST interface's OAuth flow: [REST API v1 and v2](../../guides/rest-api-v1-and-v2.md).

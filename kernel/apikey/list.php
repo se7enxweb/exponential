@@ -55,13 +55,18 @@ $newKey = null;
 $newToken = null;
 $message = null;
 $confirmKey = null;
-$form = array( 'name' => '', 'scopes' => $allowedScopes ? array( $allowedScopes[0] ) : array(), 'expiry' => $defaultDays );
+$form = array( 'name' => '', 'scopes' => $allowedScopes ? array( $allowedScopes[0] ) : array(), 'expiry' => $defaultDays, 'siteaccesses' => array() );
+// the siteaccesses a key can be limited to
+$knownSiteAccesses = class_exists( 'expIniEditor' ) ? array_values( (array)expIniEditor::knownSiteAccesses() ) : array();
 
 if ( $module->isCurrentAction( 'CreateKey' ) && expApiKey::enabled() )
 {
     $form['name'] = expApiKey::cleanName( $module->actionParameter( 'Name' ) );
     $form['scopes'] = expApiKey::normaliseScopes( (array)$module->actionParameter( 'Scopes' ), $catalogue );
     $form['expiry'] = $module->actionParameter( 'Expiry' );
+    // none chosen: the key works in every siteaccess
+    $form['siteaccesses'] = $module->hasActionParameter( 'SiteAccesses' )
+        ? array_values( array_intersect( $knownSiteAccesses, (array)$module->actionParameter( 'SiteAccesses' ) ) ) : array();
     $nonce = (string)$module->actionParameter( 'Nonce' );
     $expected = $http->hasSessionVariable( 'ExpApiKeyNonce' ) ? (string)$http->sessionVariable( 'ExpApiKeyNonce' ) : '';
 
@@ -87,14 +92,14 @@ if ( $module->isCurrentAction( 'CreateKey' ) && expApiKey::enabled() )
         if ( !$errors )
         {
             $http->removeSessionVariable( 'ExpApiKeyNonce' );
-            $made = expApiKey::create( $userID, $form['name'], $scopes, $expires, $userID );
+            $made = expApiKey::create( $userID, $form['name'], $scopes, $expires, $userID, $form['siteaccesses'] );
             $newKey = $made['key'];
             $newToken = $made['token'];
             if ( class_exists( 'expAudit' ) )
                 expAudit::event( 'access.apikey.create', array( 'object' => $newKey->auditObject(),
-                                                                 'after' => array( 'scopes' => $scopes,
+                                                                 'after' => array( 'scopes' => $scopes, 'siteaccesses' => $form['siteaccesses'],
                                                                                    'expires' => (int)$expires ) ) );
-            $form = array( 'name' => '', 'scopes' => $allowedScopes ? array( $allowedScopes[0] ) : array(), 'expiry' => $defaultDays );
+            $form = array( 'name' => '', 'scopes' => $allowedScopes ? array( $allowedScopes[0] ) : array(), 'expiry' => $defaultDays, 'siteaccesses' => array() );
         }
     }
 }
@@ -155,6 +160,7 @@ $tpl->setVariable( 'expiry_choices', $choices );
 $tpl->setVariable( 'max_keys', $maxKeys );
 $tpl->setVariable( 'active_count', expApiKey::activeCountForUser( $userID ) );
 $tpl->setVariable( 'form', $form );
+$tpl->setVariable( 'known_siteaccesses', $knownSiteAccesses );
 $tpl->setVariable( 'errors', $errors );
 $tpl->setVariable( 'message', $message );
 $tpl->setVariable( 'new_key', $newKey );

@@ -50,6 +50,7 @@ missing; 2 wrong options (an unknown siteaccess or user, an origin that is not o
 | `--mutations` |  | switch the mutations on again (in the siteaccesses of --siteaccess); they are on by default |
 | `--key-for` | required | make a personal API key for this user (a login) |
 | `--key-name` | required | the name of the key (default: GraphQL front end) |
+| `--key-limited` |  | the key works only in the siteaccesses of --siteaccess (default: every siteaccess) |
 | `--scope` | required | the scopes of the key: graphql:read (the default), graphql:write (the default with --mutations) |
 | `--days` | required | the lifetime of the key in days (rest.ini [ApiKeySettings] ExpiryChoices[]; default 90) |
 | `--apply` |  | write; without it nothing is changed |

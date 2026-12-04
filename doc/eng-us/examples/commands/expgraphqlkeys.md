@@ -49,6 +49,7 @@ user or key, a scope the user may not have, a lifetime that is not offered).
 | `--for` | required | the owner of the new key (a login) |
 | `--name` | required | the name of the new key (default: GraphQL) |
 | `--scope` | required | the scopes of the new key, comma separated: graphql:read (the default), graphql:write |
+| `--key-siteaccess` | required | the only siteaccesses the new key works in, comma separated (default: every siteaccess) |
 | `--days` | required | the lifetime of the new key in days (rest.ini [ApiKeySettings] ExpiryChoices[]; default 90) |
 | `--revoke` | required | revoke the key of this prefix (expk_...) or id |
 | `--format` | required | text (the default) or json (with --list) |

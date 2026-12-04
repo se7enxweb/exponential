@@ -48,6 +48,7 @@ class expGraphQLRestController extends ezpRestMvcController
         $context = new expGraphQLContext( $user, $mode, new expGraphQLRepository( $builder->catalogue() ), expGraphQLContext::requestBaseUrl() );
         $context->apiKeyId = $key !== null ? (int)$key->attribute( 'id' ) : null;
         $context->apiKeyScopes = $key !== null ? $key->scopeList() : null;
+        $context->apiKeySiteAccesses = $key !== null ? $key->siteAccessList() : null;
         $http = ( new expGraphQLServer( $builder ) )->respond( $request, $context, $_SERVER );
         $result = new ezpRestMvcResult();
         $result->status = new expGraphQLRestResponse( $http['status'], $http['body'], $http['headers'] + $rateHeaders );
@@ -86,6 +87,7 @@ class expGraphQLRestController extends ezpRestMvcController
         $context = new expGraphQLContext( $user, $mode, new expGraphQLRepository( $builder->catalogue() ), expGraphQLContext::requestBaseUrl() );
         $context->apiKeyId = $key !== null ? (int)$key->attribute( 'id' ) : null;
         $context->apiKeyScopes = $key !== null ? $key->scopeList() : null;
+        $context->apiKeySiteAccesses = $key !== null ? $key->siteAccessList() : null;
         $context->httpMethod = $this->request->originalProtocol === 'http-get' ? 'GET' : 'POST';
 
         $subscriptions = expGraphQLSubscriptions::fromSettings();

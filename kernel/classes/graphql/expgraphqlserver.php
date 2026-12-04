@@ -177,7 +177,9 @@ class expGraphQLServer
                     $cache->writeCredential( $credential, array( 'roleHash' => $context->roleHash(),
                         'identity' => $context->apiKeyId ? 'key:' . (int)$context->apiKeyId : 'user:' . ( $context->user instanceof eZUser ? (int)$context->user->id() : 0 ),
                         'rateLimit' => (int)expGraphQL::setting( 'RateLimit', 600 ), 'rateWindow' => expGraphQL::intSetting( 'RateLimitWindow', 60 ),
-                        'ttl' => (int)expGraphQL::setting( 'CredentialCacheTtl', 60 ) ) );
+                        'ttl' => (int)expGraphQL::setting( 'CredentialCacheTtl', 60 ),
+                        // a key limited to siteaccesses: the early answer serves it entries of those only
+                        'siteaccesses' => is_array( $context->apiKeySiteAccesses ) ? array_values( $context->apiKeySiteAccesses ) : array() ) );
                 }
             }
             if ( $key === null )
@@ -207,7 +209,8 @@ class expGraphQLServer
                                                'ttl' => (int)expGraphQL::setting( 'ResponseCacheTtl', 86400 ),
                                                'rateLimit' => $anonymous ? (int)expGraphQL::setting( 'RateLimitAnonymous', 120 ) : 0,
                                                'rateWindow' => expGraphQL::intSetting( 'RateLimitWindow', 60 ),
-                                               'cors' => self::corsHeaders( $server ), 'tagHeaders' => $tagHeaders ) );
+                                               'cors' => self::corsHeaders( $server ), 'tagHeaders' => $tagHeaders,
+                                               'siteaccess' => expGraphQL::currentSiteAccess() ) );
             return self::httpAnswer( $body, $etag, $headers + expGraphQLResponseCache::headers( array( 'etag' => $etag, 'schemaHash' => $this->builder->schemaHash(),
                                                                                                           'tagHeaders' => $tagHeaders ),
                                                                                                    'MISS', $anonymous ), $server );

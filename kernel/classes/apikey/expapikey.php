@@ -78,6 +78,7 @@ class expApiKey extends eZPersistentObject
                 'function_attributes' => array(
                     'status' => 'status',
                     'scope_list' => 'scopeList',
+                    'siteaccess_list' => 'siteAccessList',
                     'owner' => 'owner',
                     'owner_name' => 'ownerName',
                     'owner_login' => 'ownerLogin',
@@ -684,9 +685,10 @@ class expApiKey extends eZPersistentObject
      * @param string[] $scopes already checked against what the owner may give
      * @param int $expires timestamp, 0 = never
      * @param int $createdBy the user who made it (the owner, or an administrator)
+     * @param string[] $siteAccesses the only siteaccesses it works in (empty: every one), stored as siteaccess:<name>
      * @return array key (expApiKey), token (string, the only copy of the secret)
      */
-    public static function create( $userID, $name, array $scopes, $expires, $createdBy )
+    public static function create( $userID, $name, array $scopes, $expires, $createdBy, array $siteAccesses = array() )
     {
         $new = self::newToken();
         $key = new expApiKey( array(
@@ -695,7 +697,7 @@ class expApiKey extends eZPersistentObject
             'key_prefix' => $new['prefix'],
             'secret_hash' => $new['secret_hash'],
             'salt' => $new['salt'],
-            'scopes' => implode( ' ', $scopes ),
+            'scopes' => implode( ' ', array_merge( $scopes, self::siteAccessEntries( $siteAccesses ) ) ),
             'created' => time(),
             'created_by' => (int)$createdBy,
             'expires' => (int)$expires,
@@ -749,7 +751,65 @@ class expApiKey extends eZPersistentObject
      */
     public function scopeList()
     {
-        return preg_split( '/[\s,]+/', (string)$this->attribute( 'scopes' ), -1, PREG_SPLIT_NO_EMPTY );
+        return array_values( array_filter( preg_split( '/[\s,]+/', (string)$this->attribute( 'scopes' ), -1, PREG_SPLIT_NO_EMPTY ),
+                                           function ( $scope ) { return strpos( $scope, self::SITEACCESS_PREFIX ) !== 0; } ) );
+    }
+
+    /** The prefix of the entries of the scope string that limit a key to siteaccesses (siteaccess:site). */
+    const SITEACCESS_PREFIX = 'siteaccess:';
+
+    /**
+     * The siteaccesses the key is limited to: the siteaccess:<name> entries of its scope string. Empty: every
+     * siteaccess (every key made before the limit existed).
+     *
+     * @return string[]
+     */
+    public function siteAccessList()
+    {
+        return self::siteAccessesOf( (string)$this->attribute( 'scopes' ) );
+    }
+
+    /**
+     * @param string $scopes a stored scope string
+     * @return string[] the siteaccesses of its siteaccess:<name> entries
+     */
+    public static function siteAccessesOf( $scopes )
+    {
+        $out = array();
+        foreach ( preg_split( '/[\s,]+/', (string)$scopes, -1, PREG_SPLIT_NO_EMPTY ) as $entry )
+        {
+            if ( strpos( $entry, self::SITEACCESS_PREFIX ) === 0 && strlen( $entry ) > strlen( self::SITEACCESS_PREFIX ) )
+                $out[] = substr( $entry, strlen( self::SITEACCESS_PREFIX ) );
+        }
+        return array_values( array_unique( $out ) );
+    }
+
+    /**
+     * @param string[] $siteAccesses the limit of a key (empty: none)
+     * @param string $siteAccess the siteaccess a request is answered in
+     * @return bool the key may be used there
+     */
+    public static function siteAccessAllowed( array $siteAccesses, $siteAccess )
+    {
+        return !$siteAccesses || in_array( (string)$siteAccess, $siteAccesses, true );
+    }
+
+    /**
+     * The scope entries of siteaccesses for create(): only names a siteaccess may have, once each.
+     *
+     * @param string[] $siteAccesses
+     * @return string[] siteaccess:<name>
+     */
+    public static function siteAccessEntries( array $siteAccesses )
+    {
+        $out = array();
+        foreach ( $siteAccesses as $name )
+        {
+            $name = trim( (string)$name );
+            if ( preg_match( '/^[A-Za-z0-9_-]+$/', $name ) )
+                $out[self::SITEACCESS_PREFIX . $name] = true;
+        }
+        return array_keys( $out );
     }
 
     /**
