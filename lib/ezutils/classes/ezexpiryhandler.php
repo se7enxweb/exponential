@@ -215,8 +215,11 @@ class eZExpiryHandler
 
     /**
      * Runs $fn while holding an exclusive lock on "<file>.lock", so that writers of the expiry file go one after
-     * the other. The lock is waited for at most five seconds; after that, or when the lock file cannot be opened,
-     * $fn runs without the lock and a warning is written, as a hanging request is worse than a lost stamp.
+     * the other. The lock is waited for as long as it takes (a blocking flock(): writers hold it for a few
+     * milliseconds and the system releases it when its process ends, so the wait always ends); a wait over five
+     * seconds is logged. A writer never writes without the lock while another holds it: the old five second
+     * fallback did, and a slow writer then lost the keys of the one before it. Only when the lock file cannot be
+     * opened or the file system refuses locks does $fn run unlocked, with a warning.
      * Locks must not be nested within one process.
      *
      * @param callable $fn
@@ -254,15 +257,16 @@ class eZExpiryHandler
             @chmod( $lockPath, eZFile::fileMode( octdec( $permissions ) ) );
         }
 
-        $locked = false;
-        $deadline = microtime( true ) + 5;
-        while ( !( $locked = flock( $handle, LOCK_EX | LOCK_NB ) ) && microtime( true ) < $deadline )
-        {
-            usleep( 10000 );
-        }
+        $start = microtime( true );
+        $locked = flock( $handle, LOCK_EX );
+        $waited = microtime( true ) - $start;
         if ( !$locked )
         {
-            eZDebug::writeWarning( "The lock $lockPath was not available within 5 seconds, writing the expiry file without it", __METHOD__ );
+            eZDebug::writeWarning( "The file system refused the lock $lockPath, writing the expiry file without it", __METHOD__ );
+        }
+        elseif ( $waited > 5 )
+        {
+            eZDebug::writeWarning( sprintf( "Waited %.1f seconds for the lock %s", $waited, $lockPath ), __METHOD__ );
         }
 
         try

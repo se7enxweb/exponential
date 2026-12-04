@@ -161,6 +161,25 @@ elseif ( $action === "keys" )
         $this->waitForChildWhileHeldLock();
     }
 
+    /**
+     * A writer that waits longer than five seconds still waits: the old fallback wrote without the lock after five
+     * seconds and lost the keys of the writer holding it (testParallelDistinctKeys failed on a busy CI runner).
+     */
+    public function testWriterStillWaitsAfterFiveSeconds()
+    {
+        $this->writeFile( array( 'held' => 1 ) );
+        $handle = $this->holdLock();
+        $child = $this->startChild( array( 'set', 'a', '5' ) );
+        usleep( 6000000 );
+        $this->assertSame( array( 'a' => null ), eZExpiryHandler::currentValues( array( 'a' ) ), 'the writer wrote without the lock' );
+        // what the lock holder writes now must survive the waiting writer
+        $this->writeFile( array( 'held' => 2 ) );
+        flock( $handle, LOCK_UN );
+        fclose( $handle );
+        $this->finishChild( $child );
+        $this->assertSame( array( 'held' => 2, 'a' => 5 ), eZExpiryHandler::currentValues( array( 'held', 'a' ) ) );
+    }
+
     public function testReadOnlyLockFileStillLocks()
     {
         touch( $this->lockPath() );
