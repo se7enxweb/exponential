@@ -3751,7 +3751,7 @@ d95203ddf57747c5dcb15b6923bd0356  doc/eng-us/bc/6.0/SUBITEMS_MENU_MORE_ACTIONS_M
 a98f04025a77698f04dcc7f7114859a2  doc/eng-us/bc/6.0/admin4l.md
 2fdc25f2d9a0e0d333eec6045a319e6a  doc/eng-us/bc/6.0/anonymous-public-policies.md
 f0b57cd68a5b41cc14ca22727186740c  doc/eng-us/bc/6.0/api-keys.md
-dc2f34d53993ddf32f85abfcba245fe6  doc/eng-us/bc/6.0/audit.md
+3cedeebb43f426c62f07c7e7679ef56a  doc/eng-us/bc/6.0/audit.md
 ae36ca4cd0badc551841af1a15c85de9  doc/eng-us/bc/6.0/backend_ezjscore_services.md
 74bf211249c836e582f29414b8e78479  doc/eng-us/bc/6.0/behaviour-changes-2026-07-08.md
 41b5bdd9a600e99203e97c58f9fb160d  doc/eng-us/bc/6.0/behaviour-changes-2026-09b.md
@@ -13697,7 +13697,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 41a3731b93dee006e4593fb5992003f7  doc/eng-us/standards/testing-and-ci.md
 d540df62aa49e479062d2e4c943f13b8  doc/eng-us/standards/web-platform.md
-a3d6f5a507f4aadafaa39614e5baf7c1  doc/eng-us/translation-waves.md
+2a08b39923c9f6126e6adc316bdbcfc9  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 5326137e7fef823ead0a674a13e47dc1  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 0e81113b726d51b19af7e2cfe986c37e  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -23669,7 +23669,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 ecd415f499f69f84a2f915b4ca964df0  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 9e515575ffc50620e08b29cbb7a63894  doc/ger-de/standards/webplattform.md
-32601eae291c862bba7890fceecb89d4  doc/ger-de/uebersetzungswellen.md
+36609c64b7ca62e74473cb3b28f413e7  doc/ger-de/uebersetzungswellen.md
 d9e9ce839a81021a31411fb57ae96eba  doc/ger-de/wettbewerb/README.md
 fe69325110b28a3d4f93bea4c20e0564  doc/ger-de/wettbewerb/andere-sprachen.md
 6c44cb5435a6f2a5302356e0175921cb  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -24910,10 +24910,10 @@ e5283ed7e55717fe396c27b86ac94b39  kernel/classes/audit/format/expauditgzipformat
 d8e795774e61ad866d374ca070815443  kernel/classes/audit/format/expauditzipformat.php
 ad22b946784fdbbab023cb796882ebe7  kernel/classes/audit/format/expauditzstdformat.php
 e28beee8c6ea0a5aaf0cebefb40c5804  kernel/classes/audit/hook/expaudithook.php
-e21e86d5fcbc248306d60f481ffe913c  kernel/classes/audit/index/expauditindexer.php
+a3798e5f82d480d38265508f35bcf7f4  kernel/classes/audit/index/expauditindexer.php
 31077f9609ff03bee38819f7b4ea9f54  kernel/classes/audit/index/expauditindexrow.php
 8db227a412557394f7684bb436c4d064  kernel/classes/audit/index/expauditindexschema.php
-e932e720af96bb1859c0f238e5f5af0b  kernel/classes/audit/index/expauditindexsettings.php
+547cc5bf3cc10a984dfe631578e2ad04  kernel/classes/audit/index/expauditindexsettings.php
 75ae7e915d96126d89ef513df10d629b  kernel/classes/audit/index/expauditquery.php
 120b46717bc1caf491027566acc1161b  kernel/classes/audit/sinks/expauditmailrecipients.php
 f04c4e7a37a2895785e95c800782bf01  kernel/classes/audit/sinks/expauditmailsink.php
@@ -25298,7 +25298,7 @@ df8b1ada63fc852bcf49696f23e5b56a  kernel/classes/ezrssexportitem.php
 b21d239c308cd93aee8de3c1e45a6f1d  kernel/classes/ezrssexportopmlitem.php
 42deb8284e60f06dd844ea97bf460318  kernel/classes/ezrssimport.php
 d7534a7428cf22b00769f65ac9c1cfd6  kernel/classes/ezruncronjobs.php
-8e4e9898df4b65be85d60bb443f96b8b  kernel/classes/ezscript.php
+3554e743c755c37805fd32d8b746ea06  kernel/classes/ezscript.php
 b9e9539994357e5af600405fdb5a31be  kernel/classes/ezsearch.php
 186711620e5e7c32758732f854b7f7c8  kernel/classes/ezsearchlog.php
 204acb718240693cf8c61de041d554cc  kernel/classes/ezsection.php
@@ -27817,7 +27817,7 @@ c981f3e6ff32017cd87f4b02adc3dfa9  robots.txt
 d77deb2bcef50e3568c1cbee780869f6  runcronjobs.php
 17f0220e8e577b7bf95ffbea6f562fd2  schemas/translation/ts.rng
 f51119798b587a9318fc43b18aeec244  settings/admininterface.ini
-42a15a6b4357ea5a832a1a3cb04ee1d5  settings/audit.ini
+1caf1765187005c3722986ec3afd9c1a  settings/audit.ini
 1b4240b9c4d8b7cfa57f7c76b8e2d1a7  settings/binaryfile.ini
 5cbf86de4c0657325adbc4d8b7fd2d7b  settings/bookmark.ini
 81da50b81b54d740603e97a9591443ff  settings/browse.ini
@@ -29244,7 +29244,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-86dafe34426e5048e116b44572fcc099  tests/test-map.json
+c4bf4d1c698c93b855cc913e7b5d4191  tests/test-map.json
 9917402d25f8419adb652d9a634bac4a  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -29622,7 +29622,7 @@ e6ef238ab145101d5fa2d62eea796d46  tests/tests/kernel/classes/audit/expAuditExpor
 d155f5e9bb46f442bce3af6f028b8036  tests/tests/kernel/classes/audit/expAuditForkTest.php
 79af269e0a42014d64cc8d3e0719520b  tests/tests/kernel/classes/audit/expAuditHookTest.php
 0eb70022199648255fdc2b6d3b3fbb70  tests/tests/kernel/classes/audit/expAuditImportTest.php
-7ece4da85f0dd3ba6a89adb0d367ccfe  tests/tests/kernel/classes/audit/expAuditIndexTest.php
+2b7b8aceb6311788b2f668315d57281f  tests/tests/kernel/classes/audit/expAuditIndexTest.php
 4cb256406eb77491570adb414095a067  tests/tests/kernel/classes/audit/expAuditMailRecipientsTest.php
 9eb8c1b8430ad44d3ce88f6b2840fba1  tests/tests/kernel/classes/audit/expAuditPrivacyTest.php
 44d1a5f7340006bdf825bce4fbf8e7ad  tests/tests/kernel/classes/audit/expAuditReaderChunkTest.php
@@ -32036,3 +32036,5 @@ b22e61dad6d22ae5280fb3fd11fd8171  tests/tests/kernel/classes/usernotification/ex
 dd9cff852f7973c6484796c01db20395  tests/tests/kernel/classes/usernotification/expUserNotificationViewsTest.php
 6f27ca114ce103096833a7b87d152dfe  tests/tests/kernel/private/classes/commands/expUserNotificationSubscriptionsCommandTest.php
 bc281c736a46abce3e41ee5ff7f729dc  tests/tests/lib/usernotification/expUserNotificationSettingsGuardTest.php
+dd2736a20114bc30dccc46342628ccdd  tests/tests/kernel/classes/audit/expAuditIndexFileKeyTest.php
+746b42ee0abf75c01947eea08464dd07  tests/tests/kernel/classes/eZScriptOwnSiteAccessOptionTest.php
