@@ -26,12 +26,12 @@ Eine Installation erhält ihre Standarderweiterungen über Composer, in zwei Tei
 
 ### Exponential 6.0.15 (main, in Entwicklung)
 
-Der Kernel verlangt diese se7enxweb-Pakete (49):
+Der Kernel verlangt diese se7enxweb-Pakete (50):
 
 bcgooglesitemaps, bcwebsitestatistics, birthday, enhancedezbinaryfile, enhancedselection2, exp_app_store,
 exp_request_shield, exponential-legacy-installer, expui, ezautosave, ezdemo, ezflow, ezgmaplocation, ezie, ezmbpaex,
 ezmultiupload, ezoracle, ezpaypal, ezprestapi, ezstarrating, ezupdate, ezurlmultisite, ezwebin, hcaptcha, ngclasslist,
-owsimpleoperator, powercontent, recaptcha, sevenx_themes_simple, swark, tron, xrowmetadata und die 17
+owsimpleoperator, powercontent, recaptcha, sevenx_smarty, sevenx_themes_simple, swark, tron, xrowmetadata und die 17
 Komponentenbibliotheken expcomponents-archive, -authentication, -base, -cache, -configuration, -console-tools,
 -database, -debug, -event-log, -feed, -image-conversion, -mail, -mvc-tools, -persistent-object, -signal-slot,
 -system-information und -webdav.
@@ -41,6 +41,12 @@ Bibliotheken von Drittanbietern: smarty/smarty, symfony/yaml und die symfony-Pol
 Eingebaute Funktionen des Kernels brauchen keine Erweiterung und erscheinen nie im App Store: sie sind mit dem Kernel
 bereits installiert. Beispiele sind Smarty-Templates (über smarty/smarty, neben der Template-Sprache von Exponential),
 das Hilfezentrum, die REST- und GraphQL-Schnittstellen, der Setup-Assistent und die Datenbanktreiber.
+
+sevenx_smarty, die Smarty-Erweiterung, wird ebenfalls standardmäßig installiert und aktiviert (Offiziell unterstützt).
+In 6.0.15 fügt sie der Smarty-Funktion nichts hinzu und ersetzt sie nie: Die Engine ist die des Kernels (`lib/smarty`,
+die `[SmartySettings]` der `smarty.ini`), und der Autoload-Generator lässt das Verzeichnis der Erweiterung aus
+(`.autoloadignore`), sodass keine Klasse doppelt registriert wird. Die Erweiterung bringt die Engine nur in
+Installationen, deren Kernel keine eigene Smarty-Funktion hat. Der App Store zeigt sie nie.
 
 Die PHP-Untergrenze ergänzt (das neueste Release jeder Linie, 03.12.2026):
 

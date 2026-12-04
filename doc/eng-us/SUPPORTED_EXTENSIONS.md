@@ -24,21 +24,27 @@ An installation gets its default extensions from Composer, in two parts:
 
 ### Exponential 6.0.15 (main, in development)
 
-The kernel requires these se7enxweb packages (49):
+The kernel requires these se7enxweb packages (50):
 
 bcgooglesitemaps, bcwebsitestatistics, birthday, enhancedezbinaryfile, enhancedselection2, exp_app_store,
 exp_request_shield, exponential-legacy-installer, expui, ezautosave, ezdemo, ezflow, ezgmaplocation, ezie, ezmbpaex,
 ezmultiupload, ezoracle, ezpaypal, ezprestapi, ezstarrating, ezupdate, ezurlmultisite, ezwebin, hcaptcha, ngclasslist,
-owsimpleoperator, powercontent, recaptcha, sevenx_themes_simple, swark, tron, xrowmetadata, and the 17 component
-libraries expcomponents-archive, -authentication, -base, -cache, -configuration, -console-tools, -database, -debug,
--event-log, -feed, -image-conversion, -mail, -mvc-tools, -persistent-object, -signal-slot, -system-information and
--webdav.
+owsimpleoperator, powercontent, recaptcha, sevenx_smarty, sevenx_themes_simple, swark, tron, xrowmetadata, and the 17
+component libraries expcomponents-archive, -authentication, -base, -cache, -configuration, -console-tools, -database,
+-debug, -event-log, -feed, -image-conversion, -mail, -mvc-tools, -persistent-object, -signal-slot, -system-information
+and -webdav.
 
 Third-party libraries: smarty/smarty, symfony/yaml and the symfony polyfills for PHP 7.3, 8.0 and 8.1.
 
 Built-in kernel features need no extension and never appear in the App Store: they are already installed with the
 kernel. Smarty templates (through smarty/smarty, next to the template language of Exponential), the help center, the
 REST and GraphQL interfaces, the setup wizard and the database drivers are examples.
+
+sevenx_smarty, the Smarty extension, is installed and activated by default as well (Officially Supported). On 6.0.15
+it adds nothing to the Smarty feature and never replaces it: the engine is the kernel's (`lib/smarty`, the
+`[SmartySettings]` of `smarty.ini`), and the autoload generator leaves the extension's directory alone
+(`.autoloadignore`), so no class is registered twice. The extension brings the engine only to installations whose
+kernel has no Smarty feature of its own. The App Store never shows it.
 
 The PHP floor adds (the newest release of each line, 2026-12-03):
 

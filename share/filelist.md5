@@ -1,4 +1,4 @@
-934392700e61017c15bf5cd69238ee7c  .autoloadignore
+4d7a5c2eadaf4f053068cc6db67a9a93  .autoloadignore
 d3c3da531de3f903a6857f522f3ba0db  .gitattributes
 32f48afaec23888d0a87636ff802ab1a  .githooks/check-commit-range
 292f9b52b050864b2fada11c7844c88d  .githooks/commit-msg
@@ -327,7 +327,7 @@ bbaf8a3648252c445900da0976d68858  bin/startup/rhel/ezasynchronouspublisher
 48b0a8f89e5095abc1f6a0e056fd3108  bin/startup/rhel/ezasynchronouspublisher.defaults
 b974dde24700fd18ba9d30714509893a  composer.dev.json
 7e531407fc8efd6cf497d4260dd8897c  composer.dev.lock
-02cd11597a4bf548688a4ea0802b958d  composer.json
+3d8f69b1fd49076d0369b6306a6056aa  composer.json
 c6a8ab130bde48b99099f2ddac0c1720  composer.json.dist
 493b236b88d569268b7381a695b9b22a  config.env.php.example
 41291f5ed06ef9f1031d746a24f7c112  config.php-RECOMMENDED
@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-36a1131715996b50ddb180fd976cf494  doc/changelogs/6.0/6.0.15.md
+87bd350428c987c50e0600ed14d84fa2  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -27149,7 +27149,7 @@ a456b6cd95469b00072d6d6008005d78  kernel/setup/settingsextension.php
 e1f1e3367eaa39f82acad5c70b42286e  kernel/setup/setupmenu.php
 fe14b77184ccbafe5fdbd76a0bea9428  kernel/setup/sitedata.php
 72be9314636b1a293c5be6efa675cd04  kernel/setup/staticcachestream.php
-9c50ad2c92af4dc15a1e19aa4bac6f0a  kernel/setup/steps/ezstep_create_sites.php
+31886b2a0c7cbd2c1a1f336d1b2741f1  kernel/setup/steps/ezstep_create_sites.php
 df68e5e07841432d9e6e51b23e5ae234  kernel/setup/steps/ezstep_data.php
 e8b7dc36bcb54bcc32a3e483c4e1ecdc  kernel/setup/steps/ezstep_database_choice.php
 b8dc42a702c3dba1f852d8706fa5ae14  kernel/setup/steps/ezstep_database_init.php
@@ -30727,7 +30727,7 @@ c180086b69ad2bf9f6dbcf2cba9ea491  tests/tests/kernel/logviewer/expLogTailTest.ph
 85bb01b9626567a8d02f7b9f7473e370  tests/tests/kernel/logviewer/expLogViewerTestFixtures.php
 b30d41d661c2cbeecff3207eaaef9812  tests/tests/kernel/logviewer/expLogWebServerFormatsTest.php
 915b0159309b2b0a7d6a3185965ecd2d  tests/tests/kernel/logviewer/expLogWrapPreferenceTest.php
-69f45eba1ee86b3f42fe34f0385d3a67  tests/tests/kernel/private/autoload/eZAutoloadGeneratorTest.php
+10354df667ea068a83abb11636baa977  tests/tests/kernel/private/autoload/eZAutoloadGeneratorTest.php
 3b436289e6603bf3f85dd06a8320c4de  tests/tests/kernel/private/classes/ContentSearchPathPrefixSubTreeTest.php
 5c1e00eecf1f5e6fd36de05512d36fd3  tests/tests/kernel/private/classes/ContentSearchRequestTest.php
 46082e8cfdf366ee3204ae014910258b  tests/tests/kernel/private/classes/WebDAVPathsTest.php
@@ -31856,8 +31856,8 @@ eadfac687b59ef61a11180f5a6f89530  tests/tests/kernel/classes/eZContentObjectTree
 820d20692ddc29aef9e39cb1e426c256  tests/tests/kernel/classes/eZContentObjectTreeNodeDistinctSqliteTest.php
 60e37084c9745228f48903f0441c96a8  tests/tests/kernel/classes/eZContentObjectTreeNodeDistinctTest.php
 6349b6eab86fae32799423a3e1a06717  tests/tests/lib/ezdb/mongodb/eZContentObjectTreeNodeDistinctMongoDBTest.php
-f0887332bada53fb093268a109335cfd  doc/eng-us/SUPPORTED_EXTENSIONS.md
-edace19016b9faf20747df673a6e68ad  doc/ger-de/SUPPORTED_EXTENSIONS.md
+6ec7b24427dd1c8deaa68ea80e3eca6a  doc/eng-us/SUPPORTED_EXTENSIONS.md
+0135e2dd63201db536991bade600ed1f  doc/ger-de/SUPPORTED_EXTENSIONS.md
 11bb6c7b4b027fdcdc7cdf0f8513057e  openspec/changes/archive/2026-12-03-add-graphql-content-classes/.openspec.yaml
 1bf4cf677f2e0b3499eaf79245da6c2b  openspec/changes/archive/2026-12-03-add-graphql-content-classes/design.md
 801ec0c4fe127344346267c6cbd2aa9b  openspec/changes/archive/2026-12-03-add-graphql-content-classes/plan.md

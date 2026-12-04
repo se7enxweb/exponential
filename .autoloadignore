@@ -32,8 +32,9 @@ var
 # ("No method 'fetchViewBookmark' in class 'eZContentFunctionCollection'").
 extension/nxc_powercontent/modules
 #
-# sevenx_smarty was the Smarty extension; its classes are lib/smarty now (same names), so the generator must not
-# map its copies. The directory stays until it is deleted.
+# sevenx_smarty is the Smarty extension, installed by default (composer.json). Its engine is lib/smarty in this
+# kernel (same class names), so the generator must never map a copy of it from the extension: with this entry the
+# kernel's classes are the only ones, whatever a release of the extension ships for installations without lib/smarty.
 extension/sevenx_smarty
 
 # exp_request_shield (in the default installation) bundles request-shield as single files in lib/requestshield/,
