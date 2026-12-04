@@ -141,8 +141,10 @@ type RichTextLink { urlId: Int  url: String  nodeId: Int  objectId: Int  nodeRem
   to. The stored XML names an external address by an entry of the table `ezurl` (`<link url_id="12">`) and content by
   its node or object id, so `xml` alone cannot be rendered with working links; `links` resolves them with the rights
   of the reader:
-  - `url`: the external address of `url_id` (or of an `href` attribute): `http`, `https`, `mailto`, `tel` or
-    relative; any other scheme (`javascript:`, `data:`, `ftp:` ...) gives `null`.
+  - `url`: the external address of `url_id` (or of an `href` attribute) as stored, as data: `http`, `https`,
+    `mailto`, `tel` or relative; any other scheme (`javascript:`, `data:`, `ftp:` ...) and a protocol-relative
+    address (`//host`, `\\host`: another host) give `null`. Entities, also numeric ones without a `;`, do not hide a
+    scheme. Link with `href`, not with `url`.
   - `href`: the address to link to: `url` (a relative one as an address of the siteaccess, as the site's `ezurl`
     makes it), or the URL alias of the node (of the main node of an object) in the siteaccess that answers,
     `content/view/<view>/<node>` when the link names a view; `#<anchor>` is added. `null` when the reader may not
@@ -150,7 +152,14 @@ type RichTextLink { urlId: Int  url: String  nodeId: Int  objectId: Int  nodeRem
   - `nodeId`, `objectId`, `nodeRemoteId`, `objectRemoteId`: as stored, completed from the content when the reader may
     read it; nothing more about content the reader may not read.
   - `anchor`: the `anchor_name` of the link (already in `href`). A link with only an anchor has `href: "#<anchor>"`.
-  - The purge tags of the linked locations are part of the answer's tags: renaming a linked page purges it.
+  - As everywhere in the API, a hidden or invisible node resolves when the reader's rights (`canRead()`) allow it.
+  - The purge tags of the linked locations are part of the answer's tags: renaming a linked page purges it. An id the
+    XML names that does not resolve (missing, or not readable) adds `l<node>` or `c<object>`, so its later publish
+    purges the answer too. An edit of an `ezurl` entry purges nothing: the kernel has no purge tag for it.
+  - Cost: a fixed number of queries per field (the addresses, each kind of remote id, the main nodes of objects, the
+    nodes, the objects and the URL aliases), whatever the number of links. At most 500 links of a field are
+    resolved; the others are listed as stored with `href: null`. For the query complexity, the fields of `links`
+    count as often as a list without a limit (`DefaultListLimit`).
 
   Pass the list to `@exponentialcms/richtext` (`toHtml(doc, { links })`), `@exponentialcms/react` (`<RichText links>`)
   or `@exponentialcms/vue` (`<ExpRichText :links>`), which take a link's address from it.

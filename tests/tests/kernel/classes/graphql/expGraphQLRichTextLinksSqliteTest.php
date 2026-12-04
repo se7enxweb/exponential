@@ -14,6 +14,25 @@
 
 use PHPUnit\Framework\TestCase;
 
+/** The SQLite driver, counting the statements it runs (to show the cost of links does not grow with their number). */
+class expGraphQLRichTextLinksCountingDB extends eZSQLite3DB
+{
+    /** @var string[] */
+    public $statements = array();
+
+    function query( $sql, $server = false )
+    {
+        $this->statements[] = (string)$sql;
+        return parent::query( $sql, $server );
+    }
+
+    function arrayQuery( $sql, $params = array(), $server = false )
+    {
+        $this->statements[] = (string)$sql;
+        return parent::arrayQuery( $sql, $params, $server );
+    }
+}
+
 #[\PHPUnit\Framework\Attributes\Group('kernel')]
 class expGraphQLRichTextLinksSqliteTest extends TestCase
 {
@@ -21,7 +40,7 @@ class expGraphQLRichTextLinksSqliteTest extends TestCase
     const ANONYMOUS = 10;
     const ADMIN = 14;
 
-    /** @var eZSQLite3DB|null */
+    /** @var expGraphQLRichTextLinksCountingDB|null */
     private $db;
 
     /** @var string|null */
@@ -41,7 +60,7 @@ class expGraphQLRichTextLinksSqliteTest extends TestCase
         restore_exception_handler();
         // nothing here may ask the installation's database: a run without one (the DB-less suite) has none
         $this->saved = array( 'db' => array_key_exists( 'eZDBGlobalInstance', $GLOBALS ) ? array( $GLOBALS['eZDBGlobalInstance'] ) : null, 'handler' => $handler );
-        $this->db = new eZSQLite3DB( array( 'server' => '', 'port' => false, 'user' => '', 'password' => '', 'database' => $this->dir . '/kernel.sqlite',
+        $this->db = new expGraphQLRichTextLinksCountingDB( array( 'server' => '', 'port' => false, 'user' => '', 'password' => '', 'database' => $this->dir . '/kernel.sqlite',
                                             'use_slave_server' => false, 'slave_server' => '', 'slave_port' => false, 'slave_user' => '',
                                             'slave_password' => '', 'slave_database' => '', 'socket' => false, 'charset' => 'utf-8',
                                             'is_internal_charset' => false, 'builtin_encoding' => false, 'connect_retries' => 1,
@@ -161,6 +180,63 @@ class expGraphQLRichTextLinksSqliteTest extends TestCase
         $this->assertSame( array( 'urlId' => null, 'url' => null, 'nodeId' => $media[0], 'objectId' => null, 'nodeRemoteId' => null, 'objectRemoteId' => null,
                                   'href' => null, 'anchor' => 'list' ), $links[2], 'nothing about the media node but what the XML says' );
         $this->assertSame( array( null, $media[1], null ), array( $links[3]['nodeId'], $links[3]['objectId'], $links[3]['href'] ) );
+    }
+
+    /**
+     * @param int[] $nodeIds
+     * @param int $userId
+     * @return array( statements run, links )
+     */
+    private function statementsFor( array $nodeIds, array $objectIds, array $nodeRemoteIds, $userId )
+    {
+        $context = $this->contextOf( $userId );
+        $body = '';
+        foreach ( $nodeIds as $id )
+            $body .= '<link node_id="' . $id . '">n</link>';
+        foreach ( $objectIds as $id )
+            $body .= '<link object_id="' . $id . '">o</link>';
+        foreach ( $nodeRemoteIds as $id )
+            $body .= '<link node_remote_id="' . htmlspecialchars( $id, ENT_QUOTES ) . '">r</link>';
+        $xml = '<?xml version="1.0" encoding="utf-8"?><section><paragraph>' . $body . '</paragraph></section>';
+        $resolver = new expGraphQLRichTextLinks( function ( $url ) use ( $context ) { return $context->siteUrl( $url ); } );
+        $before = count( $this->db->statements );
+        $links = $resolver->linksOf( $xml );
+        return array( array_slice( $this->db->statements, $before ), $links, $resolver->cacheTags() );
+    }
+
+    public function testTheNumberOfQueriesDoesNotGrowWithTheNumberOfLinks()
+    {
+        $rows = $this->db->arrayQuery( 'SELECT node_id, contentobject_id, remote_id FROM ezcontentobject_tree WHERE node_id = main_node_id AND depth >= 1 ORDER BY node_id',
+                                       array( 'limit' => 12 ) );
+        $this->assertGreaterThanOrEqual( 12, count( $rows ), 'the clean data has a dozen main nodes' );
+        $nodes = array_map( function ( $r ) { return (int)$r['node_id']; }, $rows );
+        $objects = array_map( function ( $r ) { return (int)$r['contentobject_id']; }, $rows );
+        $remotes = array_map( function ( $r ) { return (string)$r['remote_id']; }, $rows );
+        // the policies of the user are read once, whatever the links: warm them first
+        $this->statementsFor( array( $nodes[0] ), array( $objects[0] ), array( $remotes[0] ), self::ADMIN );
+        eZContentObject::clearCache();
+        list( $few, $fewLinks ) = $this->statementsFor( array( $nodes[1] ), array( $objects[2] ), array( $remotes[3] ), self::ADMIN );
+        eZContentObject::clearCache();
+        list( $many, $manyLinks ) = $this->statementsFor( array_slice( $nodes, 4, 4 ), array_slice( $objects, 8, 2 ), array_slice( $remotes, 10, 2 ), self::ADMIN );
+        $this->assertCount( 3, $fewLinks );
+        $this->assertCount( 8, $manyLinks );
+        foreach ( array_merge( $fewLinks, $manyLinks ) as $link )
+            $this->assertNotNull( $link['href'], 'every one of them resolves for the administrator' );
+        $this->assertLessThanOrEqual( count( $few ), count( $many ), "the same queries for 8 links as for 3:\n" . implode( "\n", $many ) );
+        $this->assertLessThanOrEqual( 12, count( $many ), "a fixed number of queries:\n" . implode( "\n", $many ) );
+    }
+
+    public function testIdsThatDoNotResolveAreTaggedSoTheirPublishPurges()
+    {
+        list( , $links, $tags ) = $this->statementsFor( array( 99999 ), array( 88888 ), array( 'no-such-remote-id' ), self::ADMIN );
+        $this->assertSame( array( null, null, null ), array_column( $links, 'href' ) );
+        $this->assertContains( 'l99999', $tags );
+        $this->assertContains( 'c88888', $tags );
+        list( $xml, , , $media ) = $this->document();
+        $context = $this->contextOf( self::ANONYMOUS );
+        ( new expGraphQLRichText( $xml ) )->links( $context );
+        $this->assertContains( 'l' . $media[0], $context->cacheTags(), 'a node the reader may not read: its later change purges too' );
+        $this->assertContains( 'c' . $media[1], $context->cacheTags() );
     }
 
     public function testTheQueryAnswersTheLinksOfAField()

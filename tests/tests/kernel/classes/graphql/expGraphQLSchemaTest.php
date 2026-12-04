@@ -658,5 +658,9 @@ class expGraphQLSchemaTest extends PHPUnit\Framework\TestCase
         $answer = self::query( '{ node(id: 11) { ... on article { intro { links { href } } } } }' );
         $this->assertArrayNotHasKey( 'errors', $answer );
         $this->assertSame( array(), $answer['data']['node']['intro']['links'], 'a text without links lists none' );
+        $links = self::builder()->schema()->getType( 'RichText' )->getField( 'links' );
+        $this->assertIsCallable( $links->complexityFn, 'links has a cost of its own' );
+        $this->assertSame( 1 + 2 * expGraphQLConnection::complexityCount( array() ), call_user_func( $links->complexityFn, 2, array() ),
+                           'its fields count as often as a list without a limit' );
     }
 }

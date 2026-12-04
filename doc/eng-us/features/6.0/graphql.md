@@ -502,7 +502,9 @@ body { xml links { urlId url nodeId objectId href anchor } }   # the XML and the
 The stored XML names an external address by an entry of the table `ezurl` (`<link url_id="12">`) and content by its
 node or object id. `links` gives each link the address the site itself links to (`href`), resolved with the rights
 of the reader: an external address only when it is `http`, `https`, `mailto`, `tel` or relative, the URL alias of
-the content in the siteaccess that answers, and `null` for content the reader may not read.
+the content in the siteaccess that answers, and `null` for content the reader may not read. `url` is the stored
+address as data (never `//host`); link with `href`. At most 500 links of a field are resolved, in a fixed number of
+queries.
 
 ```json
 "links": [ { "urlId": 12, "url": "https://exponential.earth/", "nodeId": null, "objectId": null, "href": "https://exponential.earth/", "anchor": null },

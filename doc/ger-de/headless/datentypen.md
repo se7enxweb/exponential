@@ -143,8 +143,10 @@ type RichTextLink { urlId: Int  url: String  nodeId: Int  objectId: Int  nodeRem
   selbst verlinkt. Das gespeicherte XML nennt eine externe Adresse über einen Eintrag der Tabelle `ezurl`
   (`<link url_id="12">`) und Inhalte über ihre Knoten- oder Objekt-ID; `xml` allein lässt sich daher nicht mit
   funktionierenden Links rendern. `links` löst sie mit den Rechten des Lesers auf:
-  - `url`: die externe Adresse von `url_id` (oder eines `href`-Attributs): `http`, `https`, `mailto`, `tel` oder
-    relativ; jedes andere Schema (`javascript:`, `data:`, `ftp:` ...) ergibt `null`.
+  - `url`: die externe Adresse von `url_id` (oder eines `href`-Attributs) wie gespeichert, als Daten: `http`,
+    `https`, `mailto`, `tel` oder relativ; jedes andere Schema (`javascript:`, `data:`, `ftp:` ...) und eine
+    protokollrelative Adresse (`//host`, `\\host`: ein anderer Host) ergeben `null`. Entities, auch numerische ohne
+    `;`, verbergen kein Schema. Verlinken Sie mit `href`, nicht mit `url`.
   - `href`: die Adresse für den Link: `url` (eine relative als Adresse des Siteaccess, wie `ezurl` der Site sie
     bildet), oder der URL-Alias des Knotens (des Hauptknotens eines Objekts) im antwortenden Siteaccess,
     `content/view/<view>/<node>`, wenn der Link eine Ansicht nennt; `#<anchor>` wird angehängt. `null`, wenn der
@@ -152,8 +154,16 @@ type RichTextLink { urlId: Int  url: String  nodeId: Int  objectId: Int  nodeRem
   - `nodeId`, `objectId`, `nodeRemoteId`, `objectRemoteId`: wie gespeichert, ergänzt aus dem Inhalt, wenn der Leser
     ihn lesen darf; über Inhalte, die er nicht lesen darf, nichts weiter.
   - `anchor`: der `anchor_name` des Links (schon in `href`). Ein Link nur mit Anker hat `href: "#<anchor>"`.
+  - Wie überall in der API wird ein versteckter oder unsichtbarer Knoten aufgelöst, wenn die Rechte des Lesers
+    (`canRead()`) es erlauben.
   - Die Purge-Tags der verlinkten Orte gehören zu den Tags der Antwort: Wird eine verlinkte Seite umbenannt, wird die
-    Antwort gelöscht.
+    Antwort gelöscht. Eine ID im XML, die sich nicht auflösen lässt (fehlt oder ist nicht lesbar), fügt `l<node>` oder
+    `c<object>` hinzu, sodass auch ihre spätere Veröffentlichung die Antwort löscht. Eine Änderung eines
+    `ezurl`-Eintrags löscht nichts: Der Kernel hat dafür keinen Purge-Tag.
+  - Kosten: eine feste Zahl von Abfragen je Feld (die Adressen, jede Art Remote-ID, die Hauptknoten der Objekte, die
+    Knoten, die Objekte und die URL-Aliase), unabhängig von der Zahl der Links. Höchstens 500 Links eines Feldes werden
+    aufgelöst; die übrigen stehen wie gespeichert mit `href: null` in der Liste. Für die Komplexität der Abfrage zählen
+    die Felder von `links` so oft wie eine Liste ohne Limit (`DefaultListLimit`).
 
   Geben Sie die Liste an `@exponentialcms/richtext` (`toHtml(doc, { links })`), `@exponentialcms/react`
   (`<RichText links>`) oder `@exponentialcms/vue` (`<ExpRichText :links>`) weiter; sie nehmen die Adresse eines Links

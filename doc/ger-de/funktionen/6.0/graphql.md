@@ -511,7 +511,8 @@ Das gespeicherte XML nennt eine externe Adresse über einen Eintrag der Tabelle 
 Inhalte über ihre Knoten- oder Objekt-ID. `links` gibt jedem Link die Adresse, auf die die Website selbst verlinkt
 (`href`), mit den Rechten des Lesers aufgelöst: eine externe Adresse nur, wenn sie `http`, `https`, `mailto`, `tel`
 oder relativ ist, den URL-Alias des Inhalts im antwortenden Siteaccess und `null` für Inhalte, die der Leser nicht
-lesen darf.
+lesen darf. `url` ist die gespeicherte Adresse als Daten (nie `//host`); verlinken Sie mit `href`. Höchstens 500 Links
+eines Feldes werden aufgelöst, mit einer festen Zahl von Abfragen.
 
 ```json
 "links": [ { "urlId": 12, "url": "https://exponential.earth/", "nodeId": null, "objectId": null, "href": "https://exponential.earth/", "anchor": null },

@@ -459,7 +459,9 @@ class expGraphQLTypes
                                         'args' => array( 'length' => array( 'type' => Type::int(), 'defaultValue' => 200 ) ),
                                         'resolve' => function ( expGraphQLRichText $r, $args ) { return $r->excerpt( $args['length'] ); } ),
                     'links' => array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( $this->richTextLink() ) ) ),
-                                      'description' => 'Every link of the stored XML, in the order of the document, with the address the site links to (resolved with the reader\'s rights).',
+                                      'description' => 'Every link of the stored XML, in the order of the document, with the address the site links to (resolved with the reader\'s rights; at most 500 links are resolved, the others have href null).',
+                                      // a list: its fields count as often as a list without a limit (DefaultListLimit)
+                                      'complexity' => function ( $childrenComplexity ) { return 1 + $childrenComplexity * expGraphQLConnection::complexityCount( array() ); },
                                       'resolve' => function ( expGraphQLRichText $r, $args, $ctx ) { return $r->links( $ctx instanceof expGraphQLContext ? $ctx : null ); } ),
                 ),
             ) );
@@ -479,7 +481,7 @@ class expGraphQLTypes
                 'description' => 'A link of a rich text field (a <link> of the stored XML) and the address the site itself links to.',
                 'fields' => array(
                     'urlId' => $field( Type::int(), 'urlId', 'The url_id of the link: an entry of the table of external addresses.' ),
-                    'url' => $field( Type::string(), 'url', 'The external address (of url_id, or the href of the link): http, https, mailto, tel or relative; null for any other scheme.' ),
+                    'url' => $field( Type::string(), 'url', 'The external address as stored (of url_id, or the href of the link), as data: http, https, mailto, tel or relative; null for any other scheme and for //host. Link with href.' ),
                     'nodeId' => $field( Type::int(), 'nodeId', 'The node the link names (node_id), or the node of the content the reader may read.' ),
                     'objectId' => $field( Type::int(), 'objectId', 'The content object the link names (object_id), or the one of the node the reader may read.' ),
                     'nodeRemoteId' => $field( Type::string(), 'nodeRemoteId', 'The remote id of the node (as stored, or of the node the reader may read).' ),
