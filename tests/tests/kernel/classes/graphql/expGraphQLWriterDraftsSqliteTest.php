@@ -153,7 +153,7 @@ class expGraphQLWriterDraftsSqliteTest extends TestCase
         $version = $draft['version'];
         $count = count( $this->versions( $objectId ) );
 
-        $answer = $this->writer( 14 )->updateDraft( array( 'id' => $objectId, 'version' => $version, 'fields' => self::nameField( 'Second save' ) ) );
+        $answer = $this->writer( 14 )->saveDraft( array( 'id' => $objectId, 'version' => $version, 'fields' => self::nameField( 'Second save' ) ) );
         $this->assertSame( array( expGraphQLWriter::DRAFT, $version ), array( $answer['status'], $answer['version'] ) );
         $this->assertSame( $count, count( $this->versions( $objectId ) ), 'no new version' );
         $this->assertSame( 'Second save', $this->nameIn( $objectId, $version ) );
@@ -165,7 +165,7 @@ class expGraphQLWriterDraftsSqliteTest extends TestCase
         {
             try
             {
-                $this->writer( $case[0] )->updateDraft( array( 'id' => $objectId, 'version' => $case[1], 'fields' => self::nameField( 'No' ) ) );
+                $this->writer( $case[0] )->saveDraft( array( 'id' => $objectId, 'version' => $case[1], 'fields' => self::nameField( 'No' ) ) );
                 $this->fail( 'refused: user ' . $case[0] . ', version ' . $case[1] );
             }
             catch ( expGraphQLError $e )
@@ -176,7 +176,7 @@ class expGraphQLWriterDraftsSqliteTest extends TestCase
         $this->assertSame( 'Second save', $this->nameIn( $objectId, $version ), 'nothing refused was written' );
         try
         {
-            $this->writer( 14 )->updateDraft( array( 'id' => $objectId, 'version' => $version, 'fields' => self::nameField( 'x' ), 'language' => 'nor-NO' ) );
+            $this->writer( 14 )->saveDraft( array( 'id' => $objectId, 'version' => $version, 'fields' => self::nameField( 'x' ), 'language' => 'nor-NO' ) );
             $this->fail( 'a language the draft has no translation in' );
         }
         catch ( expGraphQLError $e )

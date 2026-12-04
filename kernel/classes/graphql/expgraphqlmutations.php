@@ -382,7 +382,7 @@ class expGraphQLMutations
                                      'language' => array( 'type' => Type::string(), 'description' => 'A translation of the draft (default: the language the draft was made in).' ) ),
                     'resolve' => function ( $root, $args, expGraphQLContext $ctx ) {
                         return expGraphQLMutations::run( 'updateDraft', $ctx, $args, array( 'type' => 'object', 'id' => (int)$args['id'] ),
-                            function ( expGraphQLWriter $writer ) use ( $args ) { return $writer->updateDraft( $args ); } );
+                            function ( expGraphQLWriter $writer ) use ( $args ) { return $writer->saveDraft( $args ); } );
                     },
                 ),
                 'discardDraft' => array(

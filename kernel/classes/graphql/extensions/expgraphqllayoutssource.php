@@ -381,20 +381,37 @@ class expGraphQLLayoutsSource
     public function draftBlock( array $draft, $blockId, $uuid )
     {
         $block = null;
-        if ( $uuid !== null && (string)$uuid !== '' && method_exists( 'expLayoutsBlock', 'fetchByUuid' ) )
-            $block = expLayoutsBlock::fetchByUuid( (int)$draft['id'], (string)$uuid, self::DRAFT );
+        if ( $uuid !== null && (string)$uuid !== '' )
+            $block = self::blockByUuid( (int)$draft['id'], (string)$uuid );
         else if ( $blockId !== null && (int)$blockId > 0 )
         {
             $block = expLayoutsBlock::fetch( (int)$blockId );
             if ( $block instanceof expLayoutsBlock && (int)$block->attribute( 'layout_id' ) === (int)$draft['publishedId']
                  && (int)$block->attribute( 'status' ) === self::PUBLISHED && $block->hasAttribute( 'uuid' )
                  && (string)$block->attribute( 'uuid' ) !== '' )
-                $block = expLayoutsBlock::fetchByUuid( (int)$draft['id'], (string)$block->attribute( 'uuid' ), self::DRAFT );
+                $block = self::blockByUuid( (int)$draft['id'], (string)$block->attribute( 'uuid' ) );
         }
         if ( !$block instanceof expLayoutsBlock )
             return null;
         $own = (int)$block->attribute( 'layout_id' ) === (int)$draft['id'] && (int)$block->attribute( 'status' ) === self::DRAFT;
         return array( 'block' => $this->block( $block ), 'owner' => $own ? 'own' : 'linked' );
+    }
+
+    /**
+     * The block of a draft by its uuid, through expLayoutsBlock::fetchByUuid() of an explayouts that has the column
+     * uuid; an older explayouts (no uuid, no fetchByUuid) finds none.
+     *
+     * @param int $draftId
+     * @param string $uuid
+     * @return expLayoutsBlock|null
+     */
+    protected static function blockByUuid( $draftId, $uuid )
+    {
+        $fetch = array( 'expLayoutsBlock', 'fetchByUuid' );
+        if ( !is_callable( $fetch ) )
+            return null;
+        $block = call_user_func( $fetch, (int)$draftId, (string)$uuid, self::DRAFT );
+        return $block instanceof expLayoutsBlock ? $block : null;
     }
 
     /**

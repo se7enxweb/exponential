@@ -267,7 +267,7 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
             return array();
         $source = $this->source;
         $draftPayload = $this->draftPayloadType( $types );
-        $guard = function ( expGraphQLContext $ctx ) use ( $source ) {
+        $guard = function ( expGraphQLContext $ctx ) {
             $refusal = expGraphQLMutations::refusal( $ctx );
             if ( $refusal !== null )
                 throw new expGraphQLError( $refusal[0], $refusal[1] );

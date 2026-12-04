@@ -68,7 +68,7 @@ class expGraphQLMutationsTestWriter extends expGraphQLWriter
     public function create( array $args ) { return $this->answer( 'create', array( $args ) ); }
     public function update( array $args, $translate = false ) { return $this->answer( $translate ? 'translate' : 'update', array( $args ) ); }
     public function publishDraft( $id, $versionNumber, $expectedVersion = null ) { return $this->answer( 'publishDraft', array( $id, $versionNumber, $expectedVersion ) ); }
-    public function updateDraft( array $args ) { return $this->answer( 'updateDraft', array( $args ), self::DRAFT ); }
+    public function saveDraft( array $args ) { return $this->answer( 'saveDraft', array( $args ), self::DRAFT ); }
     public function discardDraft( $id, $versionNumber ) { return $this->answer( 'discardDraft', array( $id, $versionNumber ), self::DELETED ); }
     public function remove( array $args ) { return $this->answer( 'remove', array( $args ), self::TRASHED ); }
     public function move( $nodeId, $newParentId ) { return $this->answer( 'move', array( $nodeId, $newParentId ), self::DONE ); }
@@ -91,6 +91,16 @@ class expGraphQLMutationsTestWriter extends expGraphQLWriter
         $this->calls[] = array( 'preview', array( $token ) );
         return new expGraphQLMutationsTestContent( $token['objectId'], 'Draft ' . $token['version'] );
     }
+}
+
+/**
+ * A writer of a released extension (expwt 0.1.3, expwtWriter) declares updateDraft( $id, $versionNumber, $language,
+ * array $fields ): the kernel's writer must never declare a method of that name with another signature, or that class
+ * no longer loads (a fatal error at boot). Declaring this class is the check.
+ */
+class expGraphQLMutationsTestExtensionWriter extends expGraphQLWriter
+{
+    public function updateDraft( $id, $versionNumber, $language, array $fields ) { return array( $id, $versionNumber, $language, $fields ); }
 }
 
 class expGraphQLMutationsTestCheck implements expGraphQLUploadCheck
@@ -360,7 +370,7 @@ class expGraphQLMutationsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 101, array( 'review/approved' ) ), $context->writer->calls[9][1] );
         $this->assertSame( array( 101, null ), $context->writer->calls[10][1], 'the original parent unless parentId is given' );
         $this->assertSame( array( 'update', 'translate', 'publishDraft', 'remove', 'move', 'visibility', 'visibility', 'addLocation',
-                                  'assignSection', 'setObjectStates', 'restore', 'updateDraft', 'publishDraft', 'discardDraft' ),
+                                  'assignSection', 'setObjectStates', 'restore', 'saveDraft', 'publishDraft', 'discardDraft' ),
                            array_column( $context->writer->calls, 0 ) );
         $this->assertSame( array( 101, 3, null ), $context->writer->calls[2][1], 'no expectedVersion: no check' );
         $this->assertSame( array( 101, 3, 2 ), $context->writer->calls[12][1], 'the expected version reaches the writer' );
@@ -771,6 +781,14 @@ class expGraphQLMutationsTest extends PHPUnit\Framework\TestCase
             $this->assertSame( 'on', $catalogue[$name]['default'] );
             $this->assertSame( 'content', $catalogue[$name]['channel'] );
         }
+    }
+
+    public function testTheWriterLeavesTheNameUpdateDraftToExtensions()
+    {
+        $this->assertTrue( method_exists( 'expGraphQLWriter', 'saveDraft' ), 'the mutation updateDraft runs saveDraft' );
+        $this->assertFalse( method_exists( 'expGraphQLWriter', 'updateDraft' ), 'expwt 0.1.3 declares updateDraft with its own signature' );
+        $method = new ReflectionMethod( 'expGraphQLMutationsTestExtensionWriter', 'updateDraft' );
+        $this->assertSame( 4, $method->getNumberOfParameters() );
     }
 }
 

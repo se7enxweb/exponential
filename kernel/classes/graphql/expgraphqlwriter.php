@@ -204,12 +204,13 @@ class expGraphQLWriter
 
     /**
      * Writes fields into a draft of the user's own, the same version (no new one): the saves of an editor go into one
-     * draft.
+     * draft. The mutation updateDraft runs it; the method is not called updateDraft because a released extension's
+     * writer (expwt, expwtWriter) declares a method of that name with its own arguments.
      *
      * @param array $args id, version, fields, language (default: the language the draft was made in)
      * @return array status DRAFT
      */
-    public function updateDraft( array $args )
+    public function saveDraft( array $args )
     {
         list( $object, $version, $own ) = $this->draftOf( $args['id'], $args['version'] );
         if ( !$own )
