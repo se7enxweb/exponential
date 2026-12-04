@@ -46,6 +46,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 2l | [Accounts (self-service)](accounts.md) | the set account: who am I, preferences a site opens, the own API keys (an API key never makes a key; no 2FA through the API) |
 | 2m | [Multi-site](multi-site.md) | the set sites: the siteaccesses a requester may see with languages, root node, design and address, reviewed settings (never a secret) |
 | 2n | [Analytics and audit](analytics-and-audit.md) | the sets analytics and audit: view counts, popular content, publishing per day; the audit log with the console's filters, chain states |
+| 2o | [Bulk operations and content jobs](bulk-and-jobs.md) | the set bulk: plan (dry run), start, follow and cancel the kernel's content jobs (subtree remove, copy, move, hide, section, state, locations) |
 | 2a | [Datatypes in GraphQL](datatypes.md) | the GraphQL shape of every datatype when read, and the string format of every datatype when written |
 | 3 | [Authentication](authentication.md) | anonymous access, personal API keys, public read keys, keys limited to siteaccesses, OAuth tokens, sessions; rotation; the roles and policies needed |
 | 4 | [Cache tags and invalidation](caching.md) | the response cache, ETags, HTTP caching, CDN purging and the SDK's cache |
