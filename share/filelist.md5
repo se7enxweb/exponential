@@ -32,7 +32,7 @@ da08b7036fa3ea877d5b1208eeb18149  CONTRIBUTING.md
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-a2a774bfaabbc6b0eb0a03f165a9759e  autoload/ezp_kernel.php
+8f992a89c5bc615d81867729d0388bba  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -24892,6 +24892,7 @@ b904993619d3f5d2fb671d176a4f8deb  kernel/classes/api/rest/expapioperationrestcon
 99c2ee8694617e4bed2c43edb1b2ead7  kernel/classes/api/sets/expapii18noperations.php
 4c4a395871534f3ca2f1a1d8e293cf9b  kernel/classes/api/sets/expapimediaoperations.php
 9440e9f6fd4b33e1455ab77e2b2accbb  kernel/classes/api/sets/expapisearchoperations.php
+b5dd8adc355bc0ac7916102da979e625  kernel/classes/api/sets/expapiseooperations.php
 010b205a0e88dbce9e0a67b7738242a2  kernel/classes/api/sets/expapitronoperations.php
 fe73ae53d07e1a5002fe13607495bce9  kernel/classes/apikey/expapikey.php
 b5290b3c5b37afb954a6248a7c0608e1  kernel/classes/apikey/expapikeyfunctioncollection.php
@@ -27729,6 +27730,9 @@ c159f94c6719e1645e7381525176c90b  openspec/changes/add-api-operation-catalogue/t
 b575645170dea6d896b8a137a49da0fb  openspec/changes/add-api-search/proposal.md
 4030705a8bd96449c81af6cb869a17d4  openspec/changes/add-api-search/specs/api/search/spec.md
 5d2a50d47e2bbb2823f1695697b234d3  openspec/changes/add-api-search/tasks.md
+4d0645b94672bc650b51d5d1983c0f5d  openspec/changes/add-api-seo/proposal.md
+bae4eeb7494ba8b46eb43e9eb0fa4942  openspec/changes/add-api-seo/specs/api/seo/spec.md
+60b7baeea315aa451b8c15794bfbcc90  openspec/changes/add-api-seo/tasks.md
 e0cedd8e7df28c4840d18fb5db133508  openspec/changes/add-api-tron-catalogue/proposal.md
 38bc276bd140e7269a784b4238d414a9  openspec/changes/add-api-tron-catalogue/specs/api/tron/spec.md
 eaefdd3ef4630a7f87d83a6733c82420  openspec/changes/add-api-tron-catalogue/tasks.md
@@ -27925,7 +27929,7 @@ cd6e72f7a165cd2867446bc7bc7aad5a  settings/package.ini
 21696fbd63b02afd759ad1e39c5a8e8a  settings/rad.ini
 ed3939b3ee8263c326063584d635acc9  settings/requestclassifier.ini
 f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
-1af2267483698b20149dbe5d608bc400  settings/rest.ini
+1ab1a554f5f12f3c48ab87431f5a067c  settings/rest.ini
 0e25e6140fca0aab71d94cdb05352146  settings/secrets.ini
 b75d6cc4813cbfb205d287d31c50890a  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
@@ -29663,6 +29667,7 @@ ed1dddf79a6686df4ef67e935cbc7bbe  tests/tests/kernel/classes/SettingsToolbarView
 e71a1552564241e1bca53545879f7fa2  tests/tests/kernel/classes/api/expApiMediaOperationsTest.php
 2e5959d928c45a59d576ac0d26938866  tests/tests/kernel/classes/api/expApiOperationTest.php
 e8a53d9066ede77253da37754428e19c  tests/tests/kernel/classes/api/expApiSearchOperationsTest.php
+7c3fb5beaa8ab1c106bb5067aec22769  tests/tests/kernel/classes/api/expApiSeoOperationsTest.php
 09d2205467e93525b8808a22db5d672b  tests/tests/kernel/classes/api/expApiTronOperationsTest.php
 db34746340d69ed15d1a7a9c9128af2a  tests/tests/kernel/classes/apikey/ApiKeyLiveTest.php
 954faadf9e0d3d09b31c7c8b503cbc58  tests/tests/kernel/classes/apikey/ApiKeySchemaSqlTest.php
@@ -32012,7 +32017,7 @@ da9dbd968566c4bcbb2c6b6b9ad2de39  openspec/specs/newsletter/graphql-api/spec.md
 7f74bf556949e404896bda63dfefd596  openspec/specs/newsletter/layout-editions/spec.md
 dd9f94fa956861a416027ecc3facbb60  openspec/specs/newsletter/queue-delivery/spec.md
 1e640deae4327abcc0f0ea8997d5d5bd  openspec/specs/newsletter/signup-consent/spec.md
-056c8cc3f95697532263650eb4b2115b  doc/eng-us/headless/README.md
+16e661c95d5fb5164a56478b64242965  doc/eng-us/headless/README.md
 7018768cc2d0879991e617c173509afd  doc/eng-us/headless/overview.md
 b41e1d6b451e01975edbff7adaec3b2d  doc/eng-us/headless/graphql-reference.md
 d1b8cf5d68ef01ae409a363e84abb84d  doc/eng-us/headless/datatypes.md
@@ -32035,8 +32040,9 @@ f1d702c5811e6e8375d03dba93afeea4  doc/ger-de/headless/graphql-referenz.md
 3d9e566d08caeaddf4bb441d85bff659  doc/ger-de/headless/kompatibilitaet-und-upgrades.md
 e79cb68d4ee57c36f7262627dd7dbb13  doc/ger-de/headless/leitfaden-fuer-maintainer.md
 3bd4ce3bb9b6e11023a947064a6778f4  doc/ger-de/headless/medien.md
-9da2dd10a9dfa7051918bf544ec21f48  doc/ger-de/headless/README.md
+24dbfaf9c089e4dbefae93ea9e70a26b  doc/ger-de/headless/README.md
 0f5da1250c859431153b14b3b1c8b560  doc/ger-de/headless/rezepte.md
+0e69c9c16ebfc9df7ae68f9d58cceda3  doc/ger-de/headless/seo-und-routing.md
 b2ce112bc3973ff241673bd49d2f6abf  doc/ger-de/headless/sprachen-i18n.md
 cfa7490af4d93515d3b84fff22455be7  doc/ger-de/headless/suche.md
 f81bb9f1cf07b0e236b204500bfb2e2e  doc/ger-de/headless/tron-werkzeuge.md
@@ -32049,6 +32055,7 @@ f81bb9f1cf07b0e236b204500bfb2e2e  doc/ger-de/headless/tron-werkzeuge.md
 f651620b1710457770abf166111e670b  doc/eng-us/headless/astro-react-in-10-minutes.md
 e28adb37bd583738a26268c19100ff4a  doc/eng-us/headless/rest-and-openapi.md
 e34fe002b52f70b5346173ad63be87e5  doc/eng-us/headless/search.md
+a2af0495b54c0b6e41ce02e6c58e8d6f  doc/eng-us/headless/seo-and-routing.md
 d86413f05fc62b7410eb2398bd539ada  doc/ger-de/headless/astro-react-in-10-minuten.md
 ee62d87e1fef55df6da57f45db1bf125  doc/ger-de/headless/rest-und-openapi.md
 f64b47c031b27dc712f83642e097215b  kernel/classes/contentapi/expcontentapi.php
