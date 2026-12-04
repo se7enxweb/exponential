@@ -8,7 +8,7 @@
  *   translateContent(id, language, fields, publish)       a new translation, copied from the main language
  *   publishDraft(id, version, expectedVersion)           CONFLICT when another version is published now
  *   updateDraft(id, version, fields, language)          fields into a draft of the user's own, the same version
- *   discardDraft(id, version)                           removes a draft
+ *   discardDraft(id, version)                           removes a draft (both: DraftEditing=enabled)
  *   deleteContent(id | nodeId, trash)                     to the trash by default
  *   moveContent(nodeId, newParentId)
  *   hideContent(nodeId), revealContent(nodeId)
@@ -55,6 +55,15 @@ class expGraphQLMutations
     public static function enabled()
     {
         return expGraphQL::setting( 'MutationsEnabled', 'enabled' ) === 'enabled';
+    }
+
+    /**
+     * @return bool the mutations of the drafts of one editor, updateDraft and discardDraft, are in the schema
+     *              (graphql.ini [GraphQLSettings] DraftEditing=enabled; disabled by default)
+     */
+    public static function draftEditingEnabled()
+    {
+        return expGraphQL::setting( 'DraftEditing', 'disabled' ) === 'enabled';
     }
 
     /**
@@ -231,28 +240,6 @@ class expGraphQLMutations
                         } );
                 },
             ),
-            'updateDraft' => array(
-                'type' => $payload,
-                'description' => 'Writes fields into a draft of the user\'s own, the same version (no new one); the draft stays a draft.',
-                'args' => array( 'id' => array( 'type' => Type::nonNull( Type::int() ), 'description' => 'The content object id.' ),
-                                 'version' => array( 'type' => Type::nonNull( Type::int() ), 'description' => 'The version number of the draft.' ),
-                                 'fields' => array( 'type' => Type::nonNull( $fields ), 'description' => 'The fields to change; the others keep the draft\'s value.' ),
-                                 'language' => array( 'type' => Type::string(), 'description' => 'A translation of the draft (default: the language the draft was made in).' ) ),
-                'resolve' => function ( $root, $args, expGraphQLContext $ctx ) {
-                    return expGraphQLMutations::run( 'updateDraft', $ctx, $args, array( 'type' => 'object', 'id' => (int)$args['id'] ),
-                        function ( expGraphQLWriter $writer ) use ( $args ) { return $writer->updateDraft( $args ); } );
-                },
-            ),
-            'discardDraft' => array(
-                'type' => $payload,
-                'description' => 'Removes a draft (one of the user\'s, or one the user may edit); the draft of content never published takes the content with it. Status DELETED.',
-                'args' => array( 'id' => array( 'type' => Type::nonNull( Type::int() ), 'description' => 'The content object id.' ),
-                                 'version' => array( 'type' => Type::nonNull( Type::int() ), 'description' => 'The version number of the draft.' ) ),
-                'resolve' => function ( $root, $args, expGraphQLContext $ctx ) {
-                    return expGraphQLMutations::run( 'discardDraft', $ctx, $args, array( 'type' => 'object', 'id' => (int)$args['id'] ),
-                        function ( expGraphQLWriter $writer ) use ( $args ) { return $writer->discardDraft( $args['id'], $args['version'] ); } );
-                },
-            ),
             'deleteContent' => array(
                 'type' => $payload,
                 'description' => 'Removes content (content/remove): one location (nodeId) or every location of an object (id); to the trash unless trash is false.',
@@ -381,6 +368,35 @@ class expGraphQLMutations
                 },
             ),
         );
+        // the drafts of one editor, after publishDraft (DraftEditing=enabled)
+        if ( self::draftEditingEnabled() )
+        {
+            $position = array_search( 'publishDraft', array_keys( $kernel ), true ) + 1;
+            $kernel = array_slice( $kernel, 0, $position, true ) + array(
+                'updateDraft' => array(
+                    'type' => $payload,
+                    'description' => 'Writes fields into a draft of the user\'s own, the same version (no new one); the draft stays a draft.',
+                    'args' => array( 'id' => array( 'type' => Type::nonNull( Type::int() ), 'description' => 'The content object id.' ),
+                                     'version' => array( 'type' => Type::nonNull( Type::int() ), 'description' => 'The version number of the draft.' ),
+                                     'fields' => array( 'type' => Type::nonNull( $fields ), 'description' => 'The fields to change; the others keep the draft\'s value.' ),
+                                     'language' => array( 'type' => Type::string(), 'description' => 'A translation of the draft (default: the language the draft was made in).' ) ),
+                    'resolve' => function ( $root, $args, expGraphQLContext $ctx ) {
+                        return expGraphQLMutations::run( 'updateDraft', $ctx, $args, array( 'type' => 'object', 'id' => (int)$args['id'] ),
+                            function ( expGraphQLWriter $writer ) use ( $args ) { return $writer->updateDraft( $args ); } );
+                    },
+                ),
+                'discardDraft' => array(
+                    'type' => $payload,
+                    'description' => 'Removes a draft (one of the user\'s, or one the user may edit); the draft of content never published takes the content with it. Status DELETED.',
+                    'args' => array( 'id' => array( 'type' => Type::nonNull( Type::int() ), 'description' => 'The content object id.' ),
+                                     'version' => array( 'type' => Type::nonNull( Type::int() ), 'description' => 'The version number of the draft.' ) ),
+                    'resolve' => function ( $root, $args, expGraphQLContext $ctx ) {
+                        return expGraphQLMutations::run( 'discardDraft', $ctx, $args, array( 'type' => 'object', 'id' => (int)$args['id'] ),
+                            function ( expGraphQLWriter $writer ) use ( $args ) { return $writer->discardDraft( $args['id'], $args['version'] ); } );
+                    },
+                ),
+            ) + array_slice( $kernel, $position, null, true );
+        }
         if ( $kernelOnly )
             return $kernel;
         // the mutations of schema extensions (expGraphQLMutationExtension) after the kernel's; they apply the rules of

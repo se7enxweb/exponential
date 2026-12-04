@@ -26,7 +26,9 @@ Switch the GraphQL API on
 Sets graphql.ini [GraphQLSettings] Enabled=enabled in settings/override, adds the siteaccesses of
 --siteaccess to SiteAccessList[] (without it the API answers in every siteaccess); the mutations
 come on with it (MutationsEnabled=enabled, the default), and --mutations writes that too, where
-exp:graphql:disable --mutations switched them off. Lets a front end's origin call it with
+exp:graphql:disable --mutations switched them off. --draft-editing and --layout-editor switch on the
+optional parts off by default (DraftEditing, LayoutEditor) in the same siteaccesses. Lets a front
+end's origin call it with
 --origin (rest.ini [CorsSettings]), makes a personal API key for a user with --key-for (the token
 is shown once), checks that the schema builds, and prints the end point, a curl example and the
 playground. Shows the changes as a diff and writes nothing without --apply; with --apply each file
@@ -36,6 +38,7 @@ is backed up first and the INI caches are cleared.
 ./console exp:graphql:enable --siteaccess=site --apply
 ./console exp:graphql:enable --siteaccess=site --origin=https://shop.example.com --key-for=frontend --apply
 ./console exp:graphql:enable --siteaccess=site --mutations --key-for=editor --apply
+./console exp:graphql:enable --draft-editing --layout-editor --apply   (the live editor; every siteaccess)
 
 Exit code: 0 done (or shown); 1 a file could not be written, or the key not made; 3 the library is
 missing; 2 wrong options (an unknown siteaccess or user, an origin that is not one).
@@ -48,6 +51,8 @@ missing; 2 wrong options (an unknown siteaccess or user, an origin that is not o
 | `--siteaccess` | required | the siteaccesses it answers in, comma separated (default: every siteaccess) |
 | `--origin` | required | the origin of a front end allowed to call it from a browser (CORS), comma separated |
 | `--mutations` |  | switch the mutations on again (in the siteaccesses of --siteaccess); they are on by default |
+| `--draft-editing` |  | switch on updateDraft and discardDraft (DraftEditing=enabled; off by default) |
+| `--layout-editor` |  | switch on the layout editor: layoutDraft, layoutPreview, its mutations and the event layout.publish (LayoutEditor=enabled; off by default) |
 | `--key-for` | required | make a personal API key for this user (a login) |
 | `--key-name` | required | the name of the key (default: GraphQL front end) |
 | `--key-limited` |  | the key works only in the siteaccesses of --siteaccess (default: every siteaccess) |

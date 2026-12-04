@@ -9,7 +9,8 @@
  *   layoutPreview(token, language): Layout       the draft (else the published layout) a layout preview token names,
  *                                                with the content versions it names; no sign-in needed
  *
- * and, with explayouts_core, the mutations of the layout editor (each under explayouts_ui_api/edit, the rules of
+ * and, with explayouts_core and graphql.ini LayoutEditor=enabled (disabled by default; without it layoutDraft,
+ * layoutPreview, the mutations and the event kind are not in the schema), the mutations of the layout editor (each under explayouts_ui_api/edit, the rules of
  * every mutation, recorded in the audit as content.graphql.mutation, expiring the response cache):
  *
  *   createLayoutDraft(id | identifier)                           the draft, made from the published layout
@@ -68,7 +69,16 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
 
     public function name()
     {
-        return 'explayouts/2';
+        return 'explayouts/2' . ( self::editorEnabled() ? '+editor' : '' );
+    }
+
+    /**
+     * @return bool the layout editor is in the API: layoutDraft, layoutPreview, the mutations and the event kind
+     *              layout.publish (graphql.ini [GraphQLSettings] LayoutEditor=enabled; disabled by default)
+     */
+    public static function editorEnabled()
+    {
+        return expGraphQL::setting( 'LayoutEditor', 'disabled' ) === 'enabled';
     }
 
     public function datatypes()
@@ -86,6 +96,8 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
      */
     public function eventKinds()
     {
+        if ( !self::editorEnabled() )
+            return array();
         return array(
             self::EVENT_PUBLISH => array(
                 'description' => 'A layout of the page builder was published (its draft, through the layout editor or publishLayout); purge tag lay<layoutId>.',
@@ -115,7 +127,7 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
         if ( count( self::$published ) > 1000 )
             self::$published = array();
         self::$published[$key] = true;
-        if ( class_exists( 'expGraphQLEventListener' ) )
+        if ( self::editorEnabled() && class_exists( 'expGraphQLEventListener' ) )
             expGraphQLEventListener::packageEvent( self::EVENT_PUBLISH, array( 'layoutId' => (int)$layout['id'],
                                                                               'identifier' => isset( $layout['identifier'] ) ? (string)$layout['identifier'] : '',
                                                                               'shared' => !empty( $layout['shared'] ) ),
@@ -147,7 +159,7 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
     public function queryFields( expGraphQLTypes $types )
     {
         $source = $this->source;
-        return array(
+        $fields = array(
             'layout' => array(
                 'type' => $this->layoutType( $types ),
                 'description' => 'A published layout of the page builder (explayouts), by exactly one of: its id, its identifier, or the URL alias of a page (the layout its rules give that page; "" is the front page).',
@@ -165,6 +177,10 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
                     return expGraphQLLayoutsExtension::noted( $ctx, $source->layoutForPath( $args['urlAlias'] ) );
                 },
             ),
+        );
+        if ( !self::editorEnabled() )
+            return $fields;
+        return $fields + array(
             'layoutDraft' => array(
                 'type' => $this->draftType( $types ),
                 'description' => 'The draft of a layout of the layout editor, by exactly one of: the id of the layout (published or draft) or its identifier; null when it has none. Needs the policy explayouts_ui_api/edit.',
@@ -247,7 +263,7 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
 
     public function mutationFields( expGraphQLTypes $types )
     {
-        if ( !$this->source->canWrite() )
+        if ( !self::editorEnabled() || !$this->source->canWrite() )
             return array();
         $source = $this->source;
         $draftPayload = $this->draftPayloadType( $types );

@@ -3615,7 +3615,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-24d0bce8995204e7cb20e5be5a332b34  doc/changelogs/6.0/6.0.15.md
+32418e9bb988baad3bf9db32bd05685b  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -3922,7 +3922,7 @@ a58cc265c13421886884ad65010c98ca  doc/eng-us/examples/commands/expcouchbaseimpor
 bf66b4b9145212157d8ce068d252ba37  doc/eng-us/examples/commands/expfetch.md
 dd8c099e9ba309af6f5534443c974716  doc/eng-us/examples/commands/expgraphqlbench.md
 d96ffa7df29c05c9c65ba32799d63d2d  doc/eng-us/examples/commands/expgraphqldisable.md
-f6599cf0b8472b1a1c4df4044f37e8f1  doc/eng-us/examples/commands/expgraphqlenable.md
+ce8c421dd96b58bbf48a13a9cfa00e64  doc/eng-us/examples/commands/expgraphqlenable.md
 60eb4ef0a2971c03c1772f49cfd074c8  doc/eng-us/examples/commands/expgraphqlkeys.md
 7b5670f042252ad416ae684006f637d7  doc/eng-us/examples/commands/expgraphqlpersist.md
 542a8e09ad3f8994cce2489700773320  doc/eng-us/examples/commands/expgraphqlpublickey.md
@@ -5148,9 +5148,9 @@ bf32564c7a1a92b4de72ca42c5a07e96  doc/eng-us/examples/ini-settings/file/PassThro
 7cbb7f77367dec1ab11ad550ee401254  doc/eng-us/examples/ini-settings/file/eZDFSClusteringSettings.md
 c987012e08fd33ce02b1a5e63fbf2c14  doc/eng-us/examples/ini-settings/graphql/GraphQLEvents.md
 998449df227f74f196c6aeaa4cf4b60d  doc/eng-us/examples/ini-settings/graphql/GraphQLNaming.md
-b7b4fc48e4aaaff0402fb10eda24abb0  doc/eng-us/examples/ini-settings/graphql/GraphQLSettings.md
+6dac378400101ef4b9b930a94809b81e  doc/eng-us/examples/ini-settings/graphql/GraphQLSettings.md
 913bdac68f4e53feba4195b7a3780fc6  doc/eng-us/examples/ini-settings/graphql/GraphQLWebhooks.md
-98486a2e968659c5cc2c83040407d1fd  doc/eng-us/examples/ini-settings/graphql/README.md
+0e4f7ef389465f24ed1e498eba35e7a7  doc/eng-us/examples/ini-settings/graphql/README.md
 3250285baff9a36f88e9822cf7527757  doc/eng-us/examples/ini-settings/httpcache/HttpCacheSettings.md
 bda01f27ef8df106b962e007848b7f62  doc/eng-us/examples/ini-settings/httpcache/README.md
 eed63982fe34e9b64c9c374ecb284e5f  doc/eng-us/examples/ini-settings/i18n/CharacterSettings.md
@@ -7149,7 +7149,7 @@ c1612437070da67fdd2723c6b1e1c2b2  doc/eng-us/features/6.0/extensions/xrowmetadat
 3f29ad01e9f5d278ca8af3fe2d21d253  doc/eng-us/features/6.0/form-expired-page.md
 c07093f263cd19afba94ebf074a3f885  doc/eng-us/features/6.0/front-design-switch.md
 116827cf0f48e6e069ac9c1f5619c8b0  doc/eng-us/features/6.0/graph-databases.md
-29ef5272d50e9b6d5687b5258fb725c5  doc/eng-us/features/6.0/graphql.md
+4621a8ab0ebce035cad3270ad4d3127b  doc/eng-us/features/6.0/graphql.md
 d764ef1d7e05fc5071e8521fe1dbe843  doc/eng-us/features/6.0/help-content.md
 6f76040d22d45061631359cc18017aec  doc/eng-us/features/6.0/help-system.md
 1497f038f1fb68bf320b385032fe2e31  doc/eng-us/features/6.0/hidden-admin-tabs.md
@@ -13765,6 +13765,7 @@ fcb382714951d155b17e8e62b2e3fb59  doc/ger-de/.examples/descriptions/47-view-coun
 c5116995edb98ed58f67c2614bdb25a3  doc/ger-de/.examples/descriptions/48-notification-recipient-header-2026-11-29.json
 37391df70ff9ac521a5d285d4dd116ca  doc/ger-de/.examples/descriptions/49-help-command-memory-limit-2026-11-29.json
 8a402beaf3193e249aff30a8a3f81dd2  doc/ger-de/.examples/descriptions/55-graphql-public-key-command-2026-12-04.json
+ffeaaeac254b37c752ca4f4bad18cc5a  doc/ger-de/.examples/descriptions/56-graphql-draft-editing-layout-editor-2026-12-04.json
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
@@ -14143,7 +14144,7 @@ efaecffc3693f2340b8177d9eb704fe1  doc/ger-de/beispiele/befehle/expclusterdisable
 982242f96f8558a44a6a4d2693d04c4e  doc/ger-de/beispiele/befehle/expfetch.md
 3d67d4f3f1177b7c8f8a8f847c4f42de  doc/ger-de/beispiele/befehle/expgraphqlbench.md
 20cf31fdd0757a238fe62c95098b5fec  doc/ger-de/beispiele/befehle/expgraphqldisable.md
-fea410866a24879f0f8aee28a6fa8375  doc/ger-de/beispiele/befehle/expgraphqlenable.md
+9c2c140a69fc2c4279b4be2317f337a3  doc/ger-de/beispiele/befehle/expgraphqlenable.md
 41a80172f0af2b679bf5839be52f2d7c  doc/ger-de/beispiele/befehle/expgraphqlkeys.md
 2bb7b2337b6f9876625ed10aa0c41dad  doc/ger-de/beispiele/befehle/expgraphqlpersist.md
 70998ae9f22bc99d1273f9bfecc661dd  doc/ger-de/beispiele/befehle/expgraphqlpublickey.md
@@ -15344,9 +15345,9 @@ c417cc736ef99d340cf8f6d178c5584c  doc/ger-de/beispiele/ini-einstellungen/file/RE
 e44886f8e35477ca16c01b5255d7491d  doc/ger-de/beispiele/ini-einstellungen/file/eZDFSClusteringSettings.md
 c9cd65aabd71a5afd1ffdd726db4b918  doc/ger-de/beispiele/ini-einstellungen/graphql/GraphQLEvents.md
 89faf5ff6bcbd7bb591a09a9744befd0  doc/ger-de/beispiele/ini-einstellungen/graphql/GraphQLNaming.md
-26dabf3f554a842cbc002c13b16a84b9  doc/ger-de/beispiele/ini-einstellungen/graphql/GraphQLSettings.md
+6d41de66192af48282c21373df309ba4  doc/ger-de/beispiele/ini-einstellungen/graphql/GraphQLSettings.md
 49542e493a02ac3a7065340e75d24be2  doc/ger-de/beispiele/ini-einstellungen/graphql/GraphQLWebhooks.md
-ac19ddda7fb6a8556a370330069cb0ee  doc/ger-de/beispiele/ini-einstellungen/graphql/README.md
+8449fc1dc26f436b9633b654d22997ef  doc/ger-de/beispiele/ini-einstellungen/graphql/README.md
 60909174464f920bbfa8e7aae530a5fb  doc/ger-de/beispiele/ini-einstellungen/httpcache/HttpCacheSettings.md
 9110779766990470f6b8a414a2949cd5  doc/ger-de/beispiele/ini-einstellungen/httpcache/README.md
 8a52650b2fb15ea0a492e8650b7166bc  doc/ger-de/beispiele/ini-einstellungen/i18n/CharacterSettings.md
@@ -17353,7 +17354,7 @@ b1f10199d3eaa2ca42f0dc2506b7daaa  doc/ger-de/funktionen/6.0/freigabe-von-redakte
 c86b628979e2e65666467fe3f589272a  doc/ger-de/funktionen/6.0/geheimnisspeicher.md
 eb3d2bb16f19518e5d5f40301852dfa7  doc/ger-de/funktionen/6.0/generator-fuer-den-statischen-cache.md
 9f144004af3e40c8a5a3be97243a21e8  doc/ger-de/funktionen/6.0/graph-datenbanken.md
-e9b67e8ffed2588137171ee00fd9cd45  doc/ger-de/funktionen/6.0/graphql.md
+5a3111776844c35727f3a7f57825e61f  doc/ger-de/funktionen/6.0/graphql.md
 e667b2bcfdc637b0ebf0d7ce755249e5  doc/ger-de/funktionen/6.0/handler-fuer-inhaltseinschraenkungen.md
 68d47347beaa485aeeced24a6f68bde7  doc/ger-de/funktionen/6.0/hilfeinhalte.md
 f0d8239e2e06e1134f092d3ac98bb1a1  doc/ger-de/funktionen/6.0/hilfesystem.md
@@ -25353,7 +25354,7 @@ ad4312efff4c474edcc9274348376317  kernel/classes/graphql/expgraphqleventextensio
 469861dde4581be72657108a6271a866  kernel/classes/graphql/expgraphqllocation.php
 412a09814b5a8d8615e2c83ce1e169fe  kernel/classes/graphql/expgraphqlmessage.php
 9e81d499062baa29d6ee1aa2f7c6fc85  kernel/classes/graphql/expgraphqlmutationextension.php
-341c9beca8d87db2a077495b985104c9  kernel/classes/graphql/expgraphqlmutations.php
+e43a3526a49173b3bd7121d5abc7fe7c  kernel/classes/graphql/expgraphqlmutations.php
 dea2630ad87eb63d33e1aa81dce42764  kernel/classes/graphql/expgraphqlnaming.php
 949bfecbe16e6c13495b36ecbf75143b  kernel/classes/graphql/expgraphqlpersistedqueries.php
 1ceccd60f8d2c4915a5657b04eff887e  kernel/classes/graphql/expgraphqlpreviewtoken.php
@@ -25362,12 +25363,12 @@ af3c660af301795afe2eab03a53daef1  kernel/classes/graphql/expgraphqlratelimiter.p
 2d385ca588844901aceafe688821321c  kernel/classes/graphql/expgraphqlrepository.php
 6b64d72fbc43bac0922aaaff367bb80e  kernel/classes/graphql/expgraphqlresponsecache.php
 a032025656d86a4bef14deb0d99bb687  kernel/classes/graphql/expgraphqlrichtext.php
-ed4907f14c876a8ac569e0b581ef63a2  kernel/classes/graphql/expgraphqlschemabuilder.php
+9751f5c075d34ba1b2aaef7c0f0f9f4a  kernel/classes/graphql/expgraphqlschemabuilder.php
 42db494a22543a1288701269edf5dcc5  kernel/classes/graphql/expgraphqlschemaextension.php
 fb7ab462eee187b720174d0e7e71c7ca  kernel/classes/graphql/expgraphqlschemaextensions.php
 86fa1f269b0ebe9baafe51426c644c61  kernel/classes/graphql/expgraphqlsearchconnection.php
 138517757c173e18faa304d4637c440e  kernel/classes/graphql/expgraphqlserver.php
-61aa032afb5969766209d627e9dc121f  kernel/classes/graphql/expgraphqlsetup.php
+782311ac79ab91ccac45650875effeb9  kernel/classes/graphql/expgraphqlsetup.php
 788aaf9a86b5351bc5340a1e7ba20a30  kernel/classes/graphql/expgraphqlstarter.php
 1bedec4faf8a09b55404965dd4fd6414  kernel/classes/graphql/expgraphqlsubscriptions.php
 c277ae74fa04cc9030144003481c3c5b  kernel/classes/graphql/expgraphqltypes.php
@@ -25375,7 +25376,7 @@ c277ae74fa04cc9030144003481c3c5b  kernel/classes/graphql/expgraphqltypes.php
 7344db13a79f3d0c52c88f20c3039895  kernel/classes/graphql/expgraphqluploadcheck.php
 17abc1c21b1c9957c837aac8de7c40f2  kernel/classes/graphql/expgraphqlwebhooks.php
 5ef371b49ecd7037c98f50f392944161  kernel/classes/graphql/expgraphqlwriter.php
-27fd625d60b63087a3a730eee0cc5c56  kernel/classes/graphql/extensions/expgraphqllayoutsextension.php
+801984118386eb597a51765d7593edf0  kernel/classes/graphql/extensions/expgraphqllayoutsextension.php
 01672f83a3e97d9dea944b5460874adb  kernel/classes/graphql/extensions/expgraphqllayoutssource.php
 ee50a43f841150ad469290b14dab4d95  kernel/classes/graphql/extensions/expgraphqltagsextension.php
 7cc12b7c83a2c0492effe32563d66ad1  kernel/classes/graphql/extensions/expgraphqltagssource.php
@@ -26280,7 +26281,7 @@ d40e8d4c3d4f04c4695f542045e36569  kernel/private/classes/commands/expdynamodbimp
 9dd27ede4440fb18fd84481789e2bb4b  kernel/private/classes/commands/expgraphimportbase.php
 8bd9562fb02bbfca37ff9cb448a4eef9  kernel/private/classes/commands/expgraphqlbench.php
 e28facf3db34acaa4d36f38fd380b71e  kernel/private/classes/commands/expgraphqldisable.php
-6b55c6258b22b66b272571b878cd11ba  kernel/private/classes/commands/expgraphqlenable.php
+26e409c97c9cf62d3c0738d74868f4dc  kernel/private/classes/commands/expgraphqlenable.php
 e5176f0072a92d0ee461f306bc6997cb  kernel/private/classes/commands/expgraphqlkeys.php
 f4776307db4371489f21cecb2db7448e  kernel/private/classes/commands/expgraphqlpersist.php
 de14d7d4a7dfa39fa74478a71912aa63  kernel/private/classes/commands/expgraphqlpublickey.php
@@ -27847,7 +27848,7 @@ ab00f79238eebe7e595134867213df63  settings/error.ini
 e87b6557bf97b4e7a43f052afcca7015  settings/ezxml.ini
 fb2495206b5c7b42cdef926446b6f7c0  settings/fetchalias.ini
 5d07de6f4954ad62af07d0cbeb5b9660  settings/file.ini
-83735e7e52e639356f35ab2407c284d6  settings/graphql.ini
+f38ea1b9ea75505e79c57a0514a8f608  settings/graphql.ini
 dbf595563aaff6035bb474fb7b00247d  settings/httpcache.ini
 7950720aa3badcf77219100657347b45  settings/i18n.ini
 23933bf2a339997bfa0b5571b5bcc123  settings/icon.ini
@@ -28969,7 +28970,7 @@ b9e32e3429d60b16f4401664faa82de0  share/translations/ful-SN/translation.ts
 ccf8758ef6ea0b6f639323dd1573c204  share/translations/ger-DE/GUIDE.md
 109960e8e1491b81891da3dcce66c170  share/translations/ger-DE/phrasebook.qph
 f5931abbf601f1654073a3de6f2bbc0d  share/translations/ger-DE/readme.txt
-1b7383460a041b0b742c2c703c657ede  share/translations/ger-DE/translation.ts
+6a80749c952c9a8d789ea3773aa2726a  share/translations/ger-DE/translation.ts
 1663811be417a845709468b796268b8e  share/translations/gla-GB/GUIDE.md
 b724314f0bdbe1c09e17116a50fc25a2  share/translations/gla-GB/translation.ts
 c9c96be6fea59b4e6e70919f636e2de8  share/translations/gle-IE/GUIDE.md
@@ -30021,13 +30022,13 @@ ada12a27bcfadf71919b4c8019d3cafd  tests/tests/kernel/classes/ezxFormTokenCompare
 dabd0190b7e61dca150b7236f9593d27  tests/tests/kernel/classes/graphql/expGraphQLBenchTest.php
 d3342c430a38267db60efb41d1718241  tests/tests/kernel/classes/graphql/expGraphQLDatatypesTest.php
 892a0cf653747c07d4b40858094f11cd  tests/tests/kernel/classes/graphql/expGraphQLEventKindsTest.php
-58ad4acb3db2f39e6f4e7c3a063cffe4  tests/tests/kernel/classes/graphql/expGraphQLLayoutsEditorSqliteTest.php
-119a1f32ea37edaa13904a4892c96949  tests/tests/kernel/classes/graphql/expGraphQLLayoutsEditorTest.php
+449462b599cadffb1034baa5f9b0bada  tests/tests/kernel/classes/graphql/expGraphQLLayoutsEditorSqliteTest.php
+8c24231e2b25dfb5475a17832bcf4fa9  tests/tests/kernel/classes/graphql/expGraphQLLayoutsEditorTest.php
 37d5a006561e30c2ce9075407d015cf8  tests/tests/kernel/classes/graphql/expGraphQLLayoutsExtensionTest.php
 2747cbf13120a40a1f8354122c219858  tests/tests/kernel/classes/graphql/expGraphQLLibraryMissingTest.php
 f1a07634f6c4a53a484b6228653af6d5  tests/tests/kernel/classes/graphql/expGraphQLMessageTest.php
 6678c1ff82f17ea3b2d77ffbd4088043  tests/tests/kernel/classes/graphql/expGraphQLMutationExtensionTest.php
-7baddcb15eb76bb2a5801982e72997b1  tests/tests/kernel/classes/graphql/expGraphQLMutationsTest.php
+ead0a6ecc2a2b9a39a54d19a98ff1de4  tests/tests/kernel/classes/graphql/expGraphQLMutationsTest.php
 525c39f1afc4c5407e9616e603880a0a  tests/tests/kernel/classes/graphql/expGraphQLPersistedQueriesTest.php
 44d18301569e9899f9513679c4ca7550  tests/tests/kernel/classes/graphql/expGraphQLPublicKeySqliteTest.php
 9b4c90466475e768854c7830697cd072  tests/tests/kernel/classes/graphql/expGraphQLQueryBudgetTest.php
@@ -30037,7 +30038,7 @@ c5a79d1dbc7bbcab3f15578e41931b50  tests/tests/kernel/classes/graphql/expGraphQLR
 fccd56c3cdab6ec017a1967e85b4f034  tests/tests/kernel/classes/graphql/expGraphQLRestTest.php
 c6e2c7f4b4e949a165154e4685a145f8  tests/tests/kernel/classes/graphql/expGraphQLSchemaTest.php
 9577b4ba82f5096dfd7588c0983283a7  tests/tests/kernel/classes/graphql/expGraphQLSearchTest.php
-3c856a99f6c097b2f28160311306a694  tests/tests/kernel/classes/graphql/expGraphQLSetupTest.php
+1332d7fbe07e380ecbdde0c6f344d03c  tests/tests/kernel/classes/graphql/expGraphQLSetupTest.php
 7df218d6b071b73587cd597d88ce1a2d  tests/tests/kernel/classes/graphql/expGraphQLStarterTest.php
 507ac4eeb2ad61a17de0c65087d469db  tests/tests/kernel/classes/graphql/expGraphQLTagsExtensionTest.php
 fdc45755878446744e3c468c6fe9cbc2  tests/tests/kernel/classes/graphql/expGraphQLWriterDraftsSqliteTest.php
@@ -30747,7 +30748,7 @@ d8b60f2c3ca7e287b201e47a9098a9ce  tests/tests/kernel/private/classes/commands/ex
 814c9fbc081c1422b94d4d639de588f3  tests/tests/kernel/private/classes/commands/expApplyFlagDeployCommandsTest.php
 398ec354906f51df4f0f8ac365391471  tests/tests/kernel/private/classes/commands/expApplyFlagInstallerCommandsTest.php
 4a1e19d90dd5f778c611cb43da5260f1  tests/tests/kernel/private/classes/commands/expApplyFlagMaintenanceCommandsTest.php
-74d0a05d9635ac3d425bf8e120f0541e  tests/tests/kernel/private/classes/commands/expGraphQLCommandContractTest.php
+1cbd5f58eeddce3312832382b3ad7c04  tests/tests/kernel/private/classes/commands/expGraphQLCommandContractTest.php
 9119893c268ca800b508907f7e0adba8  tests/tests/kernel/private/classes/commands/expImageAliasCommandTest.php
 778b73da577caa311402fd8f210170ec  tests/tests/kernel/private/classes/commands/expMailBounceOutputsDelayedTest.php
 4e8edb344bd305e467fd56a4526705c9  tests/tests/kernel/private/classes/commands/expSetupFilesAndConfigPhpCommandsTest.php
@@ -31959,7 +31960,7 @@ dd9f94fa956861a416027ecc3facbb60  openspec/specs/newsletter/queue-delivery/spec.
 1e640deae4327abcc0f0ea8997d5d5bd  openspec/specs/newsletter/signup-consent/spec.md
 e9d338ab92335faa3e68834e1a6b350d  doc/eng-us/headless/README.md
 7018768cc2d0879991e617c173509afd  doc/eng-us/headless/overview.md
-b23fc7a9835b8b5218c253be529bcaf7  doc/eng-us/headless/graphql-reference.md
+97513e8d8ff49968abc7cc0a472d2838  doc/eng-us/headless/graphql-reference.md
 d1b8cf5d68ef01ae409a363e84abb84d  doc/eng-us/headless/datatypes.md
 4447701f90a78f49e40f67cf477f5e9c  doc/eng-us/headless/authentication.md
 bf554361ae5b6bc6a7502e5d374004c7  doc/eng-us/headless/caching.md
@@ -31975,7 +31976,7 @@ e67f1ac8d4eacbedd8d8789ca7effd60  doc/ger-de/headless/betrieb.md
 cb79dc50b88fd488f904ddbfc289cb68  doc/ger-de/headless/cors-ratenlimits-und-request-shield.md
 4e34b546e2a57270705fcf68b3c03543  doc/ger-de/headless/datentypen.md
 511a3ff1ee7aad4b41181241ef2f52fc  doc/ger-de/headless/ereignisse-und-webhooks.md
-ba2c18f0ba4a663c2580826b76333a9d  doc/ger-de/headless/graphql-referenz.md
+9ccfe0bb10ede7de26f1dfe371ecb0f8  doc/ger-de/headless/graphql-referenz.md
 8cfa1991c5bff43239aac2f2a1970c34  doc/ger-de/headless/kompatibilitaet-und-upgrades.md
 651fb706908f5b132f23f042aa75eabe  doc/ger-de/headless/leitfaden-fuer-maintainer.md
 bc7ae1b1582f63442b16e78cdd78386d  doc/ger-de/headless/README.md

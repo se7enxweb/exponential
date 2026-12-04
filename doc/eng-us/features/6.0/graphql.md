@@ -621,8 +621,13 @@ blocks, so a front end can lay out a page as the site does.
 
 ### Changing layouts: drafts, blocks, publish
 
-With explayouts_core, the schema extension of explayouts adds the editor's drafts to the API, for a live editor that
-changes a page where it is shown. Every one of these needs the policy of the layout editor, `explayouts_ui_api/edit`
+With explayouts_core and `LayoutEditor=enabled` (graphql.ini `[GraphQLSettings]`; **disabled by default**), the
+schema extension of explayouts adds the editor's drafts to the API, for a live editor that changes a page where it is
+shown. Switched off, `layoutDraft`, `layoutPreview`, the mutations below and the event kind `layout.publish` are not in
+the schema (a query of them is `VALIDATION`), and the extension reports `explayouts/2` instead of `explayouts/2+editor`;
+`uuid`, `sourceLayoutId`, `sourceZone` and the `lay<id>` tags are there either way. Switch it on with
+`./console exp:graphql:enable --layout-editor --apply` (with `--siteaccess=`, also in the administration's siteaccess:
+a publish in the layout editor notes `layout.publish` where it runs). Every one of these needs the policy of the layout editor, `explayouts_ui_api/edit`
 (`FORBIDDEN` without it), and the mutations are held to the [rules of every mutation](#mutations): `POST`, signed in,
 `graphql:write` for an API key, the form token for a session, recorded in the audit as `content.graphql.mutation`
 (the object is `layout`), the response cache expired.
@@ -793,8 +798,8 @@ every mutation is held to the same rules as the administration:
 | `updateContent(id, fields, language, publish)` | writes the fields given into a new version (the others keep their value) and publishes it, or leaves a draft |
 | `translateContent(id, language, fields, publish)` | adds a translation: a new version in the language, copied from the main language |
 | `publishDraft(id, version, expectedVersion)` | publishes a draft (one of the user's, or one the user may read and edit); with `expectedVersion`, refused with `CONFLICT` when another version than that one is published now |
-| `updateDraft(id, version, fields, language)` | writes the fields given into a draft of the user's own, the same version (no new one); the draft stays a draft |
-| `discardDraft(id, version)` | removes a draft (one of the user's, or one the user may edit; the draft of content never published takes the content with it), status `DELETED` |
+| `updateDraft(id, version, fields, language)` | (`DraftEditing=enabled`) writes the fields given into a draft of the user's own, the same version (no new one); the draft stays a draft |
+| `discardDraft(id, version)` | (`DraftEditing=enabled`) removes a draft (one of the user's, or one the user may edit; the draft of content never published takes the content with it), status `DELETED` |
 | `deleteContent(id \| nodeId, trash)` | removes one location (`nodeId`) or every location of an object (`id`); to the trash unless `trash: false` |
 | `moveContent(nodeId, newParentId)` | moves a location below another |
 | `hideContent(nodeId)`, `revealContent(nodeId)` | hides or reveals a location and the content below it |
@@ -845,7 +850,8 @@ mutation { createPreviewToken(id: 59338, version: 2, ttl: 600) { token expires }
 mutation { publishDraft(id: 59338, version: 2) { status content { name } } }
 ```
 
-An editor that saves often writes into one draft: the first save with `updateContent(publish: false)`, every later
+With `DraftEditing=enabled` (graphql.ini `[GraphQLSettings]`; **disabled by default**, switched on with
+`./console exp:graphql:enable --draft-editing --apply`) an editor that saves often writes into one draft: the first save with `updateContent(publish: false)`, every later
 one with `updateDraft(id:, version:)`, which writes into the same version instead of making a new one from the
 published version each time. `discardDraft` removes a draft that is not wanted (the Discard button). For editors
 working at once, read `currentVersion` with the content when the draft starts and give it to `publishDraft` as
@@ -1852,7 +1858,7 @@ The API keeps no state between requests (only the fact that the library is loade
 `DefaultListLimit`, `PersistedQueries`, `AutomaticPersistedQueries`, `MaxPersistedQueries`, `PersistedQueriesOnly`,
 `PersistedQueryDirectoryList[]`, `MaxQueryLength`, `ResponseCache`, `ResponseCacheTtl`, `CredentialCacheTtl`, `CacheTags`, `RateLimit`,
 `RateLimitAnonymous`, `RateLimitWindow`, `RateLimitPublicKey`, `SchemaExtensionList[]`, `ImageAliasList[]`, `MutationsEnabled`,
-`AnonymousMutations`, `MaxUploadSize`, `UploadCheckList[]`, `FileDatatypeList[]`, `UploadFromUrlHostList[]`,
+`AnonymousMutations`, `DraftEditing`, `LayoutEditor`, `MaxUploadSize`, `UploadCheckList[]`, `FileDatatypeList[]`, `UploadFromUrlHostList[]`,
 `PreviewTokenTtl`, `MaxPreviewTokenTtl`, `Subscriptions`, `AnonymousSubscriptions`, `MaxSubscriptions`,
 `MaxSubscriptionsPerUser`, `MaxSubscriptionsPerAddress`, `SubscriptionHeartbeat`, `SubscriptionMaxDuration`,
 `SubscriptionIdleTimeout`, `SubscriptionPollInterval`, `Debug`), [[GraphQLNaming]](../../examples/ini-settings/graphql/GraphQLNaming.md)

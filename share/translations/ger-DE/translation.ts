@@ -87925,6 +87925,10 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <source>The draft has no translation in %language.</source>
         <translation>Der Entwurf hat keine Übersetzung in %language.</translation>
     </message>
+    <message>
+        <source>No such part of the API to switch on: %setting</source>
+        <translation>Keinen solchen Teil der API zum Einschalten: %setting</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/dashboard/migrations</name>

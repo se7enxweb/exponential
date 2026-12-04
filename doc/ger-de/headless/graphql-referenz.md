@@ -252,7 +252,7 @@ berechnet: Ein `limit: $n` zählt als `$n`.
 | `tag` | genau eines von `id`, `remoteId`, `path` (Schlüsselwörter von oben, `food/pasta`); `language` | `Tag` | eztags, solange die Erweiterung aktiv ist |
 | `tags` | `parentId = 0`, `keyword`, `limit`, `offset`, `language` | `[Tag!]!` | eztags: die Tags unter einem Tag, oder jedes Tag mit einem Schlüsselwort |
 | `layout` | genau eines von `id`, `identifier`, `urlAlias` (ein ausdrückliches `null` ist keines: `BAD_USER_INPUT`) | `Layout` | Exponential Layouts (explayouts): ein veröffentlichtes Layout, oder das Layout, das seine Regeln einer Seite geben |
-| `layoutDraft` | genau eines von `id`, `identifier` | `LayoutDraft` | der Entwurf eines Layouts (die Felder von `Layout` und `publishedId`), mit `explayouts_ui_api/edit` |
+| `layoutDraft` | genau eines von `id`, `identifier` | `LayoutDraft` | mit `LayoutEditor=enabled` (standardmäßig aus, wie der ganze Layout-Editor): der Entwurf eines Layouts (die Felder von `Layout` und `publishedId`), mit `explayouts_ui_api/edit` |
 | `layoutPreview` | `token: String!`, `language` | `Layout` | der Entwurf (sonst das veröffentlichte Layout), den ein Layout-Vorschau-Token nennt, mit den Inhaltsversionen, die es nennt; ohne Anmeldung |
 | `migrationStatus`, `migrations`, `migrationRuns`, `migrationRun` | siehe [unten](#tags-layouts-migrationen-und-die-website-seitenleiste) | | die Migrationen, für Benutzer mit `migration/read` |
 | `expwtRead` | `action: String!`, `input: String` | `ExpwtAnswer!` | eine lesende Aktion der Website-Seitenleiste (expwt) |
@@ -588,8 +588,8 @@ Dann prüft jede Mutation die Richtlinien des Benutzers für den Inhalt, den sie
 | `updateContent` | `id: Int!`, `fields: [FieldInput!]!`, `language`, `publish = true` | `content/edit` |
 | `translateContent` | `id: Int!`, `language: String!`, `fields: [FieldInput!]`, `publish = true` | `content/edit` in der neuen Sprache (eine auf Sprachen beschränkte Rolle muss sie einschließen) |
 | `publishDraft` | `id: Int!`, `version: Int!`, `expectedVersion: Int` | der eigene Entwurf des Benutzers, oder einer, den der Benutzer lesen und bearbeiten darf; `CONFLICT`, wenn `expectedVersion` angegeben ist und jetzt eine andere Version veröffentlicht ist |
-| `updateDraft` | `id: Int!`, `version: Int!`, `fields: [FieldInput!]!`, `language` | der eigene Entwurf des Benutzers (dieselbe Version wird geschrieben, keine neue), `content/edit` in der Sprache |
-| `discardDraft` | `id: Int!`, `version: Int!` | der eigene Entwurf des Benutzers, oder einer, den der Benutzer bearbeiten darf; Status `DELETED` |
+| `updateDraft` | `id: Int!`, `version: Int!`, `fields: [FieldInput!]!`, `language` | mit `DraftEditing=enabled` (standardmäßig aus): der eigene Entwurf des Benutzers (dieselbe Version wird geschrieben, keine neue), `content/edit` in der Sprache |
+| `discardDraft` | `id: Int!`, `version: Int!` | mit `DraftEditing=enabled` (standardmäßig aus): der eigene Entwurf des Benutzers, oder einer, den der Benutzer bearbeiten darf; Status `DELETED` |
 | `deleteContent` | genau eines von `id: Int` (jeder Ort) und `nodeId: Int` (einer); `trash = true` | `content/remove` |
 | `moveContent` | `nodeId: Int!`, `newParentId: Int!` | `content/edit` und `content/remove` hier, `content/create` dort |
 | `hideContent` / `revealContent` | `nodeId: Int!` | `content/hide` |

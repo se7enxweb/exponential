@@ -275,12 +275,34 @@ class expGraphQLMutationsTest extends PHPUnit\Framework\TestCase
         $this->assertNotSame( $off, self::builder()->schemaHash(), 'the schema hash changes with the mutations' );
         $mutation = self::builder()->schema()->getMutationType();
         $this->assertNotNull( $mutation );
-        $this->assertSame( array( 'createContent', 'updateContent', 'translateContent', 'publishDraft', 'updateDraft', 'discardDraft', 'deleteContent', 'moveContent', 'hideContent',
+        $this->assertSame( array( 'createContent', 'updateContent', 'translateContent', 'publishDraft', 'deleteContent', 'moveContent', 'hideContent',
                                   'revealContent', 'addLocation', 'assignSection', 'setObjectStates', 'restoreContent', 'uploadImage', 'uploadFromUrl', 'createPreviewToken' ),
                            array_keys( $mutation->getFields() ) );
         $sdl = self::builder()->sdl();
         foreach ( array( 'scalar Upload', 'input FieldInput', 'enum FieldFormat', 'enum MutationStatus', 'type ContentPayload', 'type PreviewToken' ) as $type )
             $this->assertStringContainsString( $type, $sdl );
+    }
+
+    public function testTheDraftsOfOneEditorAreOffByDefault()
+    {
+        $this->setting( 'MutationsEnabled', 'enabled' );
+        $this->setting( 'DraftEditing', 'disabled' );
+        $fields = array_keys( self::builder()->schema()->getMutationType()->getFields() );
+        $this->assertNotContains( 'updateDraft', $fields );
+        $this->assertNotContains( 'discardDraft', $fields );
+        $sdl = self::builder()->sdl();
+        $this->assertStringContainsString( 'expectedVersion: Int', $sdl, 'the check of publishDraft is there either way' );
+        $this->assertStringContainsString( 'currentVersion: Int!', $sdl );
+        $context = $this->context();
+        $answer = $this->runQuery( 'mutation { updateDraft(id: 101, version: 3, fields: [{identifier: "title", value: "x"}]) { status } }', $context );
+        $this->assertSame( 'VALIDATION', $answer['errors'][0]['extensions']['code'], 'not in the schema' );
+        $this->assertSame( array(), $context->writer->calls );
+        $off = self::builder()->schemaHash();
+
+        $this->setting( 'DraftEditing', 'enabled' );
+        $fields = array_keys( self::builder()->schema()->getMutationType()->getFields() );
+        $this->assertSame( array( 'publishDraft', 'updateDraft', 'discardDraft' ), array_slice( $fields, 3, 3 ), 'after publishDraft' );
+        $this->assertNotSame( $off, self::builder()->schemaHash(), 'the schema hash changes with them' );
     }
 
     public function testCreateRunsAuditsAndExpiresTheCache()
@@ -315,6 +337,7 @@ class expGraphQLMutationsTest extends PHPUnit\Framework\TestCase
     public function testEveryMutationReachesTheWriter()
     {
         $this->setting( 'MutationsEnabled', 'enabled' );
+        $this->setting( 'DraftEditing', 'enabled' );
         $context = $this->context();
         $answer = $this->runQuery( 'mutation {
             u: updateContent(id: 101, fields: [{identifier: "rating", value: "5"}], publish: false) { status }

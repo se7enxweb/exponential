@@ -5,7 +5,8 @@
  * it is published (new ids each time), a copied layout gets new uuids, a block is found in the draft by its uuid or by
  * the id of the published block, a block of a linked zone belongs to the shared layout, a block changed in the draft
  * goes live with the publish, a draft is discarded, the end of a zone's link chain is named, and the uuids of blocks
- * stored before them are backfilled with the draft matched to the published layout.
+ * stored before them are backfilled with the draft matched to the published layout. Code deployed before the
+ * database update (no column uuid) reads and writes layouts without uuids, and nothing fails.
  *
  * Needs explayouts 1.4.58 and explayouts_core 1.0.16 (the uuid column): the installation's, or the folder of
  * EXP_TEST_EXPLAYOUTS_PATH holding both, else the test is skipped.
@@ -94,11 +95,33 @@ class expGraphQLLayoutsEditorSqliteTest extends TestCase
                                             'is_internal_charset' => false, 'builtin_encoding' => false, 'connect_retries' => 1,
                                             'use_persistent_connection' => false, 'show_errors' => false ) );
         $GLOBALS['eZDBGlobalInstance'] = $this->db;
-        $messages = array();
-        $this->assertTrue( expKernelTableSchema::install( array(), $this->db, $base . '/explayouts/share/db_schema.dba', $messages ),
-                           'the tables of explayouts: ' . implode( '; ', $messages ) );
+        $this->base = $base;
+        $this->install( true );
         $this->source = new expGraphQLLayoutsSource();
         expGraphQLLayoutsExtension::resetPublished();
+    }
+
+    /** @var string the folder of explayouts and explayouts_core */
+    private $base;
+
+    /**
+     * Makes the tables of explayouts in the database of the test.
+     *
+     * @param bool $uuid with the column uuid of explayouts_block (false: as before the database update 1.4.57 to 1.4.58)
+     */
+    private function install( $uuid )
+    {
+        $schema = expKernelTableSchema::read( $this->base . '/explayouts/share/db_schema.dba' );
+        if ( !$uuid )
+        {
+            unset( $schema['explayouts_block']['fields']['uuid'], $schema['explayouts_block']['indexes']['idx_block_uuid'] );
+            foreach ( array_keys( $schema ) as $table )
+                $this->db->query( "DROP TABLE IF EXISTS $table" );
+        }
+        $messages = array();
+        $this->assertTrue( expKernelTableSchema::install( array(), $this->db, $schema, $messages ), 'the tables of explayouts: ' . implode( '; ', $messages ) );
+        expLayoutsBlock::resetUuidColumn();
+        $this->assertSame( $uuid, expLayoutsBlock::hasUuidColumn() );
     }
 
     protected function tearDown(): void
@@ -110,6 +133,8 @@ class expGraphQLLayoutsEditorSqliteTest extends TestCase
             else
                 $GLOBALS['eZDBGlobalInstance'] = $this->saved['db'][0];
             // the kernel's code sets an exception handler of its own; the one before the test comes back
+            if ( class_exists( 'expLayoutsBlock', false ) && method_exists( 'expLayoutsBlock', 'resetUuidColumn' ) )
+                expLayoutsBlock::resetUuidColumn();
             for ( $i = 0; $i < 5; $i++ )
             {
                 $now = set_exception_handler( null );
@@ -286,6 +311,25 @@ class expGraphQLLayoutsEditorSqliteTest extends TestCase
         $theirs = array_keys( $this->blocksOf( array( 'id' => (int)$copy->attribute( 'id' ), 'status' => (int)$copy->attribute( 'status' ) ) ) );
         $this->assertCount( 3, $theirs );
         $this->assertSame( array(), array_intersect( $mine, $theirs ), 'a copy is a layout of its own' );
+    }
+
+    public function testCodeDeployedBeforeTheDatabaseUpdateKeepsWorking()
+    {
+        $this->install( false );
+        $f = $this->fixture();
+        $homeId = (int)$f['home']->attribute( 'id' );
+        $this->assertFalse( $f['title']->hasAttribute( 'uuid' ), 'no column, no attribute' );
+        $published = $this->source->layoutById( $homeId );
+        $this->assertSame( 'home', $published['identifier'] );
+        $draft = $this->source->createDraft( $homeId )['layout'];
+        $blocks = $this->source->blocks( $this->source->zones( $draft['id'], 1 )[1]['sourceZoneId'], 1 );
+        $this->assertSame( array( '', '' ), array_column( $blocks, 'uuid' ), 'the blocks of the draft have no uuid' );
+        $this->assertNull( $this->source->draftBlock( $draft, null, 'any' ), 'nothing is found by a uuid' );
+        $found = $this->source->draftBlock( $draft, $blocks[0]['id'], null );
+        $this->assertSame( 'own', $found['owner'], 'by its id it is' );
+        $this->source->updateBlock( $blocks[0]['id'], array( 'name' => 'Still works' ) );
+        $this->assertSame( $homeId, $this->source->publishDraft( $draft['id'] )['id'] );
+        $this->assertSame( array( 'assigned' => 0, 'matched' => 0, 'missing' => true ), expLayoutsBlock::backfillUuids(), 'the backfill waits for the column' );
     }
 
     public function testTheUuidsOfOlderBlocksAreBackfilled()

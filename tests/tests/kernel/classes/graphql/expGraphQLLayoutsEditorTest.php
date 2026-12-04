@@ -161,6 +161,9 @@ class expGraphQLLayoutsEditorTest extends PHPUnit\Framework\TestCase
     /** @var string|null MutationsEnabled before the test */
     protected $mutations = null;
 
+    /** @var string|null LayoutEditor before the test */
+    protected $editor = null;
+
     public static function setUpBeforeClass(): void
     {
         if ( !expGraphQL::loadLibrary() )
@@ -175,12 +178,15 @@ class expGraphQLLayoutsEditorTest extends PHPUnit\Framework\TestCase
     {
         $this->mutations = expGraphQL::setting( 'MutationsEnabled' );
         expGraphQL::ini()->setVariable( 'GraphQLSettings', 'MutationsEnabled', 'enabled' );
+        $this->editor = expGraphQL::setting( 'LayoutEditor' );
+        expGraphQL::ini()->setVariable( 'GraphQLSettings', 'LayoutEditor', 'enabled' );
         expGraphQLLayoutsExtension::resetPublished();
     }
 
     protected function tearDown(): void
     {
         expGraphQL::ini()->setVariable( 'GraphQLSettings', 'MutationsEnabled', $this->mutations === null ? 'enabled' : $this->mutations );
+        expGraphQL::ini()->setVariable( 'GraphQLSettings', 'LayoutEditor', $this->editor === null ? 'disabled' : $this->editor );
     }
 
     /**
@@ -248,6 +254,32 @@ class expGraphQLLayoutsEditorTest extends PHPUnit\Framework\TestCase
             $this->assertStringContainsString( $part, $sdl );
         foreach ( array( 'LayoutDraft', 'LayoutDraftPayload', 'LayoutBlockPayload', 'LayoutBlockParameterInput', 'LayoutPreviewToken', 'PreviewVersion', 'PreviewVersionInput' ) as $type )
             $this->assertContains( $type, expGraphQLNaming::RESERVED_TYPES, 'a content class never takes the name ' . $type );
+    }
+
+    public function testTheLayoutEditorIsOffByDefault()
+    {
+        $this->assertMatchesRegularExpression( '/^LayoutEditor=disabled$/m', file_get_contents( dirname( __DIR__, 5 ) . '/settings/graphql.ini' ) );
+        expGraphQL::ini()->setVariable( 'GraphQLSettings', 'LayoutEditor', 'disabled' );
+        $source = new expGraphQLTestLayoutsEditorSource();
+        $source->hasDraft = true;
+        $extension = new expGraphQLLayoutsExtension( $source );
+        list( $builder ) = $this->request( $source );
+        $sdl = $builder->sdl();
+        foreach ( array( 'layoutDraft', 'layoutPreview', 'createLayoutDraft', 'updateLayoutBlock', 'publishLayout', 'discardLayoutDraft',
+                         'createLayoutPreviewToken', 'LayoutDraft', 'LayoutPreviewToken' ) as $absent )
+            $this->assertStringNotContainsString( $absent, $sdl );
+        foreach ( array( 'uuid: String!', 'sourceLayoutId: Int', 'sourceZone: String' ) as $kept )
+            $this->assertStringContainsString( $kept, $sdl, 'the fields that only read are there either way' );
+        $this->assertSame( array(), $extension->eventKinds(), 'no event kind layout.publish' );
+        $this->assertSame( 'explayouts/2', $extension->name() );
+        $off = $builder->schemaHash();
+        foreach ( array( '{ layoutDraft(id: 9) { id } }', 'mutation { createLayoutDraft(id: 9) { status } }' ) as $query )
+            $this->assertSame( 'VALIDATION', $this->run_( $query, $source )['errors'][0]['extensions']['code'], $query );
+        $this->assertSame( array(), $source->changes );
+
+        expGraphQL::ini()->setVariable( 'GraphQLSettings', 'LayoutEditor', 'enabled' );
+        $this->assertSame( 'explayouts/2+editor', $extension->name() );
+        $this->assertNotSame( $off, $this->request( $source )[0]->schemaHash(), 'the schema hash changes with it' );
     }
 
     public function testNoMutationsWithoutExplayoutsCore()

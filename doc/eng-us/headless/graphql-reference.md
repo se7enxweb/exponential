@@ -251,7 +251,7 @@ names no operation of the document."). The complexity of a query is computed wit
 | `tag` | exactly one of `id`, `remoteId`, `path` (keywords from the top, `food/pasta`); `language` | `Tag` | eztags, while the extension is active |
 | `tags` | `parentId = 0`, `keyword`, `limit`, `offset`, `language` | `[Tag!]!` | eztags: the tags below a tag, or every tag with a keyword |
 | `layout` | exactly one of `id`, `identifier`, `urlAlias` (an explicit `null` is none: `BAD_USER_INPUT`) | `Layout` | Exponential Layouts (explayouts): a published layout, or the layout its rules give a page |
-| `layoutDraft` | exactly one of `id`, `identifier` | `LayoutDraft` | the draft of a layout (the fields of `Layout` and `publishedId`), for `explayouts_ui_api/edit` |
+| `layoutDraft` | exactly one of `id`, `identifier` | `LayoutDraft` | with `LayoutEditor=enabled` (off by default, as all of the layout editor): the draft of a layout (the fields of `Layout` and `publishedId`), for `explayouts_ui_api/edit` |
 | `layoutPreview` | `token: String!`, `language` | `Layout` | the draft (else the published layout) a layout preview token names, with the content versions it names; no sign-in |
 | `migrationStatus`, `migrations`, `migrationRuns`, `migrationRun` | see [below](#tags-layouts-migrations-and-the-website-sidebar) | | the migrations, for users with `migration/read` |
 | `expwtRead` | `action: String!`, `input: String` | `ExpwtAnswer!` | a reading action of the website sidebar (expwt) |
@@ -578,8 +578,8 @@ to this content.", content that is not there or not readable is `NOT_FOUND`.
 | `updateContent` | `id: Int!`, `fields: [FieldInput!]!`, `language`, `publish = true` | `content/edit` |
 | `translateContent` | `id: Int!`, `language: String!`, `fields: [FieldInput!]`, `publish = true` | `content/edit` in the new language (a role limited to languages must include it) |
 | `publishDraft` | `id: Int!`, `version: Int!`, `expectedVersion: Int` | the user's own draft, or one the user may read and edit; `CONFLICT` when `expectedVersion` is given and another version is published now |
-| `updateDraft` | `id: Int!`, `version: Int!`, `fields: [FieldInput!]!`, `language` | the user's own draft (the same version is written, no new one), `content/edit` in the language |
-| `discardDraft` | `id: Int!`, `version: Int!` | the user's own draft, or one the user may edit; status `DELETED` |
+| `updateDraft` | `id: Int!`, `version: Int!`, `fields: [FieldInput!]!`, `language` | with `DraftEditing=enabled` (off by default): the user's own draft (the same version is written, no new one), `content/edit` in the language |
+| `discardDraft` | `id: Int!`, `version: Int!` | with `DraftEditing=enabled` (off by default): the user's own draft, or one the user may edit; status `DELETED` |
 | `deleteContent` | exactly one of `id: Int` (every location) and `nodeId: Int` (one); `trash = true` | `content/remove` |
 | `moveContent` | `nodeId: Int!`, `newParentId: Int!` | `content/edit` and `content/remove` here, `content/create` there |
 | `hideContent` / `revealContent` | `nodeId: Int!` | `content/hide` |

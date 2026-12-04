@@ -28,7 +28,9 @@ Switch the GraphQL API on
 Sets graphql.ini [GraphQLSettings] Enabled=enabled in settings/override, adds the siteaccesses of
 --siteaccess to SiteAccessList[] (without it the API answers in every siteaccess); the mutations
 come on with it (MutationsEnabled=enabled, the default), and --mutations writes that too, where
-exp:graphql:disable --mutations switched them off. Lets a front end's origin call it with
+exp:graphql:disable --mutations switched them off. --draft-editing and --layout-editor switch on the
+optional parts off by default (DraftEditing, LayoutEditor) in the same siteaccesses. Lets a front
+end's origin call it with
 --origin (rest.ini [CorsSettings]), makes a personal API key for a user with --key-for (the token
 is shown once), checks that the schema builds, and prints the end point, a curl example and the
 playground. Shows the changes as a diff and writes nothing without --apply; with --apply each file
@@ -38,6 +40,7 @@ is backed up first and the INI caches are cleared.
 ./console exp:graphql:enable --siteaccess=site --apply
 ./console exp:graphql:enable --siteaccess=site --origin=https://shop.example.com --key-for=frontend --apply
 ./console exp:graphql:enable --siteaccess=site --mutations --key-for=editor --apply
+./console exp:graphql:enable --draft-editing --layout-editor --apply   (the live editor; every siteaccess)
 
 Exit code: 0 done (or shown); 1 a file could not be written, or the key not made; 3 the library is
 missing; 2 wrong options (an unknown siteaccess or user, an origin that is not one).
@@ -50,6 +53,8 @@ missing; 2 wrong options (an unknown siteaccess or user, an origin that is not o
 | `--siteaccess` | erforderlich | die Siteaccesses, in denen sie antwortet, durch Kommas getrennt (Standard: jeder Siteaccess) |
 | `--origin` | erforderlich | der Origin eines Frontends, das sie aus einem Browser aufrufen darf (CORS), durch Kommas getrennt |
 | `--mutations` |  | die Mutationen wieder einschalten (in den Siteaccesses aus --siteaccess); sie sind standardmäßig eingeschaltet |
+| `--draft-editing` |  | updateDraft und discardDraft einschalten (DraftEditing=enabled; standardmäßig aus) |
+| `--layout-editor` |  | den Layout-Editor einschalten: layoutDraft, layoutPreview, seine Mutationen und das Ereignis layout.publish (LayoutEditor=enabled; standardmäßig aus) |
 | `--key-for` | erforderlich | einen persönlichen API-Schlüssel für diesen Benutzer erzeugen (ein Login) |
 | `--key-name` | erforderlich | der Name des Schlüssels (Standard: GraphQL front end) |
 | `--key-limited` |  | der Schlüssel gilt nur in den Siteaccesses aus --siteaccess (Standard: in jedem Siteaccess) |

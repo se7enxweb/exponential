@@ -634,8 +634,13 @@ Seitenbaukastens, seine Zonen und deren Blöcke, damit ein Frontend eine Seite s
 
 ### Layouts ändern: Entwürfe, Blöcke, Veröffentlichen
 
-Mit explayouts_core bringt die Schema-Erweiterung von explayouts die Entwürfe des Layout-Editors in die API, für einen
-Live-Editor, der eine Seite dort ändert, wo sie gezeigt wird. Jedes dieser Felder braucht die Richtlinie des
+Mit explayouts_core und `LayoutEditor=enabled` (graphql.ini `[GraphQLSettings]`; **standardmäßig ausgeschaltet**) bringt
+die Schema-Erweiterung von explayouts die Entwürfe des Layout-Editors in die API, für einen Live-Editor, der eine Seite
+dort ändert, wo sie gezeigt wird. Ausgeschaltet sind `layoutDraft`, `layoutPreview`, die Mutationen unten und die
+Ereignisart `layout.publish` nicht im Schema (eine Abfrage danach ist `VALIDATION`), und die Erweiterung meldet
+`explayouts/2` statt `explayouts/2+editor`; `uuid`, `sourceLayoutId`, `sourceZone` und die Tags `lay<id>` gibt es in
+beiden Fällen. Einschalten mit `./console exp:graphql:enable --layout-editor --apply` (mit `--siteaccess=` auch im
+Siteaccess der Administration: ein Veröffentlichen im Layout-Editor vermerkt `layout.publish` dort, wo es läuft). Jedes dieser Felder braucht die Richtlinie des
 Layout-Editors, `explayouts_ui_api/edit` (ohne sie `FORBIDDEN`), und die Mutationen folgen den
 [Regeln jeder Mutation](#mutationen): `POST`, angemeldet, `graphql:write` für einen API-Schlüssel, das Formular-Token
 für eine Sitzung, im Audit als `content.graphql.mutation` erfasst (das Objekt ist `layout`), der Antwort-Cache wird
@@ -814,8 +819,8 @@ Solange sie eingeschaltet sind, gelten für jede Mutation dieselben Regeln wie i
 | `updateContent(id, fields, language, publish)` | schreibt die angegebenen Felder in eine neue Version (die anderen behalten ihren Wert) und veröffentlicht sie, oder lässt einen Entwurf |
 | `translateContent(id, language, fields, publish)` | fügt eine Übersetzung hinzu: eine neue Version in der Sprache, kopiert aus der Hauptsprache |
 | `publishDraft(id, version, expectedVersion)` | veröffentlicht einen Entwurf (einen eigenen, oder einen, den der Benutzer lesen und bearbeiten darf); mit `expectedVersion` mit `CONFLICT` abgelehnt, wenn jetzt eine andere als diese Version veröffentlicht ist |
-| `updateDraft(id, version, fields, language)` | schreibt die angegebenen Felder in einen eigenen Entwurf, dieselbe Version (keine neue); der Entwurf bleibt ein Entwurf |
-| `discardDraft(id, version)` | entfernt einen Entwurf (einen eigenen, oder einen, den der Benutzer bearbeiten darf; der Entwurf eines nie veröffentlichten Inhalts nimmt den Inhalt mit), Status `DELETED` |
+| `updateDraft(id, version, fields, language)` | (`DraftEditing=enabled`) schreibt die angegebenen Felder in einen eigenen Entwurf, dieselbe Version (keine neue); der Entwurf bleibt ein Entwurf |
+| `discardDraft(id, version)` | (`DraftEditing=enabled`) entfernt einen Entwurf (einen eigenen, oder einen, den der Benutzer bearbeiten darf; der Entwurf eines nie veröffentlichten Inhalts nimmt den Inhalt mit), Status `DELETED` |
 | `deleteContent(id \| nodeId, trash)` | entfernt einen Ort (`nodeId`) oder jeden Ort eines Objekts (`id`); in den Papierkorb, außer mit `trash: false` |
 | `moveContent(nodeId, newParentId)` | verschiebt einen Ort unter einen anderen |
 | `hideContent(nodeId)`, `revealContent(nodeId)` | verbirgt einen Ort samt dem Inhalt darunter oder macht ihn wieder sichtbar |
@@ -867,7 +872,8 @@ mutation { createPreviewToken(id: 59338, version: 2, ttl: 600) { token expires }
 mutation { publishDraft(id: 59338, version: 2) { status content { name } } }
 ```
 
-Ein Editor, der oft speichert, schreibt in einen Entwurf: das erste Speichern mit `updateContent(publish: false)`, jedes
+Mit `DraftEditing=enabled` (graphql.ini `[GraphQLSettings]`; **standardmäßig ausgeschaltet**, eingeschaltet mit
+`./console exp:graphql:enable --draft-editing --apply`) schreibt ein Editor, der oft speichert, in einen Entwurf: das erste Speichern mit `updateContent(publish: false)`, jedes
 weitere mit `updateDraft(id:, version:)`, das in dieselbe Version schreibt, statt jedes Mal eine neue aus der
 veröffentlichten anzulegen. `discardDraft` entfernt einen Entwurf, der nicht gebraucht wird (die Schaltfläche
 Verwerfen). Arbeiten mehrere Redakteure zugleich, lesen Sie beim Beginn des Entwurfs `currentVersion` mit dem Inhalt
@@ -1926,7 +1932,7 @@ lesen.
 `DefaultListLimit`, `PersistedQueries`, `AutomaticPersistedQueries`, `MaxPersistedQueries`, `PersistedQueriesOnly`,
 `PersistedQueryDirectoryList[]`, `MaxQueryLength`, `ResponseCache`, `ResponseCacheTtl`, `CredentialCacheTtl`, `CacheTags`, `RateLimit`,
 `RateLimitAnonymous`, `RateLimitWindow`, `RateLimitPublicKey`, `SchemaExtensionList[]`, `ImageAliasList[]`, `MutationsEnabled`,
-`AnonymousMutations`, `MaxUploadSize`, `UploadCheckList[]`, `FileDatatypeList[]`, `UploadFromUrlHostList[]`,
+`AnonymousMutations`, `DraftEditing`, `LayoutEditor`, `MaxUploadSize`, `UploadCheckList[]`, `FileDatatypeList[]`, `UploadFromUrlHostList[]`,
 `PreviewTokenTtl`, `MaxPreviewTokenTtl`, `Subscriptions`, `AnonymousSubscriptions`, `MaxSubscriptions`,
 `MaxSubscriptionsPerUser`, `MaxSubscriptionsPerAddress`, `SubscriptionHeartbeat`, `SubscriptionMaxDuration`,
 `SubscriptionIdleTimeout`, `SubscriptionPollInterval`, `Debug`), [[GraphQLNaming]](../../beispiele/ini-einstellungen/graphql/GraphQLNaming.md)

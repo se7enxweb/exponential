@@ -27,7 +27,7 @@ use GraphQL\Type\Schema;
 class expGraphQLSchemaBuilder
 {
     /** The kernel's own schema: raised when its types or the mapping of a datatype change, so the hash does. */
-    const VERSION = 3;
+    const VERSION = 4;
 
     /** @var expGraphQLClassCatalogue */
     protected $catalogue;
@@ -99,7 +99,8 @@ class expGraphQLSchemaBuilder
     public function schemaHash()
     {
         $hashed = self::VERSION . '|' . $this->catalogue->hash() . '|' . $this->naming->style() . '|' . json_encode( $this->typeNames )
-                  . ( expGraphQLMutations::enabled() ? '|mutations' : '' ) . ( expGraphQLSubscriptions::enabled() ? '|subscriptions' : '' );
+                  . ( expGraphQLMutations::enabled() ? '|mutations' . ( expGraphQLMutations::draftEditingEnabled() ? '|drafts' : '' ) : '' )
+                  . ( expGraphQLSubscriptions::enabled() ? '|subscriptions' : '' );
         if ( $this->extensions )
             $hashed .= '|' . implode( ',', expGraphQLSchemaExtensions::names( $this->extensions ) );
         // a new version of a package can add an event kind under the same extension name
