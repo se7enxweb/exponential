@@ -1,0 +1,2005 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Exponential content API",
+        "description": "The content REST API of an Exponential site, generated from its content classes. Version 1 of the API; the build metadata of info.version is the schema hash.",
+        "version": "1.0.0+616b61329b92",
+        "license": {
+            "name": "GPL-2.0-or-later",
+            "identifier": "GPL-2.0-or-later"
+        },
+        "x-exponential-schema-hash": "616b61329b92"
+    },
+    "security": [
+        {},
+        {
+            "bearer": []
+        }
+    ],
+    "tags": [
+        {
+            "name": "contract",
+            "description": "The contract: versions, hashes, this document."
+        },
+        {
+            "name": "content",
+            "description": "Content and locations."
+        },
+        {
+            "name": "classes",
+            "description": "The content classes and their items."
+        }
+    ],
+    "paths": {
+        "/classes": {
+            "get": {
+                "operationId": "listClasses",
+                "tags": [
+                    "classes"
+                ],
+                "summary": "The content classes of the API and their fields.",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "headers": {
+                            "ETag": {
+                                "$ref": "#/components/headers/ETag"
+                            },
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            },
+                            "X-Exponential-Cache-Tags": {
+                                "$ref": "#/components/headers/X-Exponential-Cache-Tags"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ContentClassList"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "$ref": "#/components/responses/NotModified"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    }
+                }
+            }
+        },
+        "/classes/{identifier}": {
+            "get": {
+                "operationId": "getClass",
+                "tags": [
+                    "classes"
+                ],
+                "summary": "One content class.",
+                "parameters": [
+                    {
+                        "name": "identifier",
+                        "in": "path",
+                        "required": true,
+                        "description": "The class identifier.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "headers": {
+                            "ETag": {
+                                "$ref": "#/components/headers/ETag"
+                            },
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            },
+                            "X-Exponential-Cache-Tags": {
+                                "$ref": "#/components/headers/X-Exponential-Cache-Tags"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ContentClass"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "$ref": "#/components/responses/NotModified"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    }
+                }
+            }
+        },
+        "/content/remote/{remoteId}": {
+            "get": {
+                "operationId": "getContentByRemoteId",
+                "tags": [
+                    "content"
+                ],
+                "summary": "Content by its remote id.",
+                "parameters": [
+                    {
+                        "name": "remoteId",
+                        "in": "path",
+                        "required": true,
+                        "description": "The remote id of the content object.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "$ref": "#/components/parameters/Language"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ImageAliases"
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "headers": {
+                            "ETag": {
+                                "$ref": "#/components/headers/ETag"
+                            },
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            },
+                            "X-Exponential-Cache-Tags": {
+                                "$ref": "#/components/headers/X-Exponential-Cache-Tags"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Content"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "$ref": "#/components/responses/NotModified"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                }
+            }
+        },
+        "/content/{contentId}": {
+            "get": {
+                "operationId": "getContent",
+                "tags": [
+                    "content"
+                ],
+                "summary": "Content by its id.",
+                "parameters": [
+                    {
+                        "name": "contentId",
+                        "in": "path",
+                        "required": true,
+                        "description": "The content object id.",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "$ref": "#/components/parameters/Language"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ImageAliases"
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "headers": {
+                            "ETag": {
+                                "$ref": "#/components/headers/ETag"
+                            },
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            },
+                            "X-Exponential-Cache-Tags": {
+                                "$ref": "#/components/headers/X-Exponential-Cache-Tags"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Content"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "$ref": "#/components/responses/NotModified"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                }
+            }
+        },
+        "/locations/{locationId}": {
+            "get": {
+                "operationId": "getLocation",
+                "tags": [
+                    "content"
+                ],
+                "summary": "The content at a location.",
+                "parameters": [
+                    {
+                        "name": "locationId",
+                        "in": "path",
+                        "required": true,
+                        "description": "The location (node) id.",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "$ref": "#/components/parameters/Language"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ImageAliases"
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "headers": {
+                            "ETag": {
+                                "$ref": "#/components/headers/ETag"
+                            },
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            },
+                            "X-Exponential-Cache-Tags": {
+                                "$ref": "#/components/headers/X-Exponential-Cache-Tags"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Content"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "$ref": "#/components/responses/NotModified"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                }
+            }
+        },
+        "/locations/{locationId}/children": {
+            "get": {
+                "operationId": "listChildren",
+                "tags": [
+                    "content"
+                ],
+                "summary": "The content below a location.",
+                "parameters": [
+                    {
+                        "name": "locationId",
+                        "in": "path",
+                        "required": true,
+                        "description": "The location (node) id.",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "$ref": "#/components/parameters/Language"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ImageAliases"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Limit"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Offset"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Cursor"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Sort"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Order"
+                    },
+                    {
+                        "name": "class",
+                        "in": "query",
+                        "required": false,
+                        "description": "Comma separated class identifiers: only these.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "depth",
+                        "in": "query",
+                        "required": false,
+                        "description": "How deep (default 1: the children).",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 10
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "headers": {
+                            "ETag": {
+                                "$ref": "#/components/headers/ETag"
+                            },
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            },
+                            "X-Exponential-Cache-Tags": {
+                                "$ref": "#/components/headers/X-Exponential-Cache-Tags"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ContentPage"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "$ref": "#/components/responses/NotModified"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                }
+            }
+        },
+        "/openapi.json": {
+            "get": {
+                "operationId": "getOpenApiDocument",
+                "tags": [
+                    "contract"
+                ],
+                "summary": "This document (also at /api/openapi.json).",
+                "responses": {
+                    "200": {
+                        "description": "The OpenAPI document.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "$ref": "#/components/responses/NotModified"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    }
+                }
+            }
+        },
+        "/resolve": {
+            "get": {
+                "operationId": "resolvePath",
+                "tags": [
+                    "content"
+                ],
+                "summary": "The content at a URL alias of the site (/about/company).",
+                "parameters": [
+                    {
+                        "name": "path",
+                        "in": "query",
+                        "required": true,
+                        "description": "The URL alias; / is the root of the siteaccess.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "$ref": "#/components/parameters/Language"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ImageAliases"
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "headers": {
+                            "ETag": {
+                                "$ref": "#/components/headers/ETag"
+                            },
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            },
+                            "X-Exponential-Cache-Tags": {
+                                "$ref": "#/components/headers/X-Exponential-Cache-Tags"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Content"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "$ref": "#/components/responses/NotModified"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                }
+            }
+        },
+        "/search": {
+            "get": {
+                "operationId": "search",
+                "tags": [
+                    "content"
+                ],
+                "summary": "Search with the search engine of the site.",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": true,
+                        "description": "The words to search for.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "class",
+                        "in": "query",
+                        "required": false,
+                        "description": "Comma separated class identifiers: only these.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "$ref": "#/components/parameters/Parent"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Language"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ImageAliases"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Limit"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Offset"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Cursor"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "headers": {
+                            "ETag": {
+                                "$ref": "#/components/headers/ETag"
+                            },
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            },
+                            "X-Exponential-Cache-Tags": {
+                                "$ref": "#/components/headers/X-Exponential-Cache-Tags"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ContentPage"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "$ref": "#/components/responses/NotModified"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/version": {
+            "get": {
+                "operationId": "getVersion",
+                "tags": [
+                    "contract"
+                ],
+                "summary": "The API version, the kernel version and the schema hashes.",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "headers": {
+                            "ETag": {
+                                "$ref": "#/components/headers/ETag"
+                            },
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            },
+                            "X-Exponential-Cache-Tags": {
+                                "$ref": "#/components/headers/X-Exponential-Cache-Tags"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Version"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "$ref": "#/components/responses/NotModified"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Author": {
+                "type": "object",
+                "description": "An author of an authors field.",
+                "required": [
+                    "name"
+                ],
+                "properties": {
+                    "name": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "BinaryFile": {
+                "type": "object",
+                "description": "A file field.",
+                "required": [
+                    "fileName",
+                    "mimeType",
+                    "size",
+                    "url"
+                ],
+                "properties": {
+                    "fileName": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "mimeType": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "size": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "Content": {
+                "description": "Content of any class.",
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/ContentBase"
+                    }
+                ]
+            },
+            "ContentBase": {
+                "type": "object",
+                "description": "What every content has; the fields depend on its class.",
+                "required": [
+                    "id",
+                    "remoteId",
+                    "classIdentifier",
+                    "className",
+                    "name",
+                    "language",
+                    "languages",
+                    "mainLanguage",
+                    "published",
+                    "modified",
+                    "ownerId",
+                    "sectionId",
+                    "mainLocationId",
+                    "url",
+                    "location",
+                    "href",
+                    "fields"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "The content object id."
+                    },
+                    "remoteId": {
+                        "type": "string"
+                    },
+                    "classIdentifier": {
+                        "type": "string"
+                    },
+                    "className": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "The name, in the translation read."
+                    },
+                    "language": {
+                        "type": "string",
+                        "description": "The translation the fields are read in (eng-GB)."
+                    },
+                    "languages": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "mainLanguage": {
+                        "type": "string"
+                    },
+                    "published": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "modified": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "ownerId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "sectionId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "mainLocationId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The address on the site, in this siteaccess."
+                    },
+                    "location": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/Location"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "href": {
+                        "type": "string",
+                        "description": "This content in the API."
+                    },
+                    "fields": {
+                        "type": "object",
+                        "additionalProperties": true
+                    }
+                }
+            },
+            "ContentClass": {
+                "type": "object",
+                "required": [
+                    "identifier",
+                    "name",
+                    "schema",
+                    "graphqlType",
+                    "container",
+                    "fields",
+                    "itemsHref"
+                ],
+                "properties": {
+                    "identifier": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "schema": {
+                        "type": "string",
+                        "description": "Its component schema in this document."
+                    },
+                    "graphqlType": {
+                        "type": "string"
+                    },
+                    "container": {
+                        "type": "boolean"
+                    },
+                    "fields": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ContentClassField"
+                        }
+                    },
+                    "itemsHref": {
+                        "type": "string"
+                    }
+                }
+            },
+            "ContentClassField": {
+                "type": "object",
+                "required": [
+                    "identifier",
+                    "name",
+                    "datatype",
+                    "required",
+                    "translatable",
+                    "searchable"
+                ],
+                "properties": {
+                    "identifier": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "datatype": {
+                        "type": "string"
+                    },
+                    "required": {
+                        "type": "boolean"
+                    },
+                    "translatable": {
+                        "type": "boolean"
+                    },
+                    "searchable": {
+                        "type": "boolean"
+                    },
+                    "options": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SelectionOption"
+                        }
+                    }
+                }
+            },
+            "ContentClassList": {
+                "type": "object",
+                "required": [
+                    "items",
+                    "schemaHash"
+                ],
+                "properties": {
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ContentClass"
+                        }
+                    },
+                    "schemaHash": {
+                        "type": "string"
+                    }
+                }
+            },
+            "ContentPage": {
+                "type": "object",
+                "description": "A page of content of any class.",
+                "required": [
+                    "items",
+                    "total",
+                    "limit",
+                    "offset",
+                    "nextCursor",
+                    "links"
+                ],
+                "properties": {
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Content"
+                        }
+                    },
+                    "total": {
+                        "type": "integer"
+                    },
+                    "limit": {
+                        "type": "integer"
+                    },
+                    "offset": {
+                        "type": "integer"
+                    },
+                    "nextCursor": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Pass as cursor for the next page; null on the last."
+                    },
+                    "links": {
+                        "$ref": "#/components/schemas/PageLinks"
+                    }
+                }
+            },
+            "ContentReference": {
+                "type": "object",
+                "description": "Content a relation field points to, when the user may read it: follow href for all of it.",
+                "required": [
+                    "id",
+                    "remoteId",
+                    "classIdentifier",
+                    "name",
+                    "mainLocationId",
+                    "url",
+                    "href"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "remoteId": {
+                        "type": "string"
+                    },
+                    "classIdentifier": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "mainLocationId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "href": {
+                        "type": "string"
+                    }
+                }
+            },
+            "Country": {
+                "type": "object",
+                "description": "A country.",
+                "required": [
+                    "code",
+                    "name"
+                ],
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "CurrencyPrice": {
+                "type": "object",
+                "description": "A price of a multi-price field (ezmultiprice) in one currency.",
+                "required": [
+                    "currency",
+                    "value",
+                    "type"
+                ],
+                "properties": {
+                    "currency": {
+                        "type": "string"
+                    },
+                    "value": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "type": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "EnhancedLink": {
+                "type": "object",
+                "description": "An enhanced link field (ngenhancedlink): a link to content of the site or to an address outside it.",
+                "required": [
+                    "type",
+                    "url",
+                    "label",
+                    "target",
+                    "suffix",
+                    "rel",
+                    "content"
+                ],
+                "properties": {
+                    "type": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "internal",
+                            "external",
+                            null
+                        ],
+                        "description": "internal or external."
+                    },
+                    "url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The address: of the content in this siteaccess, or the external one."
+                    },
+                    "label": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "target": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "suffix": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "rel": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "content": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/ContentReference"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    }
+                }
+            },
+            "EnumValue": {
+                "type": "object",
+                "description": "A chosen value of an enumeration field (ezenum).",
+                "required": [
+                    "element",
+                    "value"
+                ],
+                "properties": {
+                    "element": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "value": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "GeoLocation": {
+                "type": "object",
+                "description": "A map location field (ezgmaplocation).",
+                "required": [
+                    "latitude",
+                    "longitude",
+                    "address"
+                ],
+                "properties": {
+                    "latitude": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "longitude": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "address": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "Image": {
+                "type": "object",
+                "description": "An image field: the original and the aliases asked for (imageAliases).",
+                "required": [
+                    "alt",
+                    "url",
+                    "width",
+                    "height",
+                    "mimeType",
+                    "variations"
+                ],
+                "properties": {
+                    "alt": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "width": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "height": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "mimeType": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "variations": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ImageVariation"
+                        }
+                    }
+                }
+            },
+            "ImageVariation": {
+                "type": "object",
+                "description": "An image in one alias of image.ini.",
+                "required": [
+                    "alias",
+                    "url",
+                    "width",
+                    "height",
+                    "mimeType"
+                ],
+                "properties": {
+                    "alias": {
+                        "type": "string"
+                    },
+                    "url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "width": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "height": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "mimeType": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "Link": {
+                "type": "object",
+                "description": "A URL field.",
+                "required": [
+                    "url",
+                    "text"
+                ],
+                "properties": {
+                    "url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "text": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "Location": {
+                "type": "object",
+                "description": "A location of the content tree (a node).",
+                "required": [
+                    "id",
+                    "remoteId",
+                    "parentId",
+                    "contentId",
+                    "depth",
+                    "pathString",
+                    "priority",
+                    "hidden",
+                    "invisible",
+                    "urlAlias",
+                    "href",
+                    "childrenHref"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "remoteId": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "parentId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "contentId": {
+                        "type": "integer"
+                    },
+                    "depth": {
+                        "type": "integer"
+                    },
+                    "pathString": {
+                        "type": "string"
+                    },
+                    "priority": {
+                        "type": "integer"
+                    },
+                    "hidden": {
+                        "type": "boolean"
+                    },
+                    "invisible": {
+                        "type": "boolean"
+                    },
+                    "urlAlias": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "href": {
+                        "type": "string"
+                    },
+                    "childrenHref": {
+                        "type": "string"
+                    }
+                }
+            },
+            "Matrix": {
+                "type": "object",
+                "description": "A matrix field: its column names and its rows.",
+                "required": [
+                    "columns",
+                    "rows"
+                ],
+                "properties": {
+                    "columns": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "rows": {
+                        "type": "array",
+                        "items": {
+                            "type": "array",
+                            "items": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "Metadata": {
+                "type": "object",
+                "description": "A meta data field (xrowmetadata): what search engines and sitemaps read.",
+                "required": [
+                    "title",
+                    "description",
+                    "keywords",
+                    "priority",
+                    "change",
+                    "sitemapUse",
+                    "canonicalUrl"
+                ],
+                "properties": {
+                    "title": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "description": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "keywords": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "priority": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "change": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "sitemapUse": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ]
+                    },
+                    "canonicalUrl": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "Option": {
+                "type": "object",
+                "description": "A choice of an option field (ezoption).",
+                "required": [
+                    "id",
+                    "value",
+                    "additionalPrice"
+                ],
+                "properties": {
+                    "id": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "value": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "additionalPrice": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "OptionGroup": {
+                "type": "object",
+                "description": "A group of a multi-option field (ezmultioption).",
+                "required": [
+                    "name",
+                    "options"
+                ],
+                "properties": {
+                    "name": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "options": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Option"
+                        }
+                    }
+                }
+            },
+            "OptionList": {
+                "type": "object",
+                "description": "An option field (ezoption): its name and its choices.",
+                "required": [
+                    "name",
+                    "options"
+                ],
+                "properties": {
+                    "name": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "options": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Option"
+                        }
+                    }
+                }
+            },
+            "PageLinks": {
+                "type": "object",
+                "required": [
+                    "self",
+                    "next",
+                    "prev"
+                ],
+                "properties": {
+                    "self": {
+                        "type": "string"
+                    },
+                    "next": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "prev": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "Price": {
+                "type": "object",
+                "description": "A price field.",
+                "required": [
+                    "price",
+                    "incVat",
+                    "exVat",
+                    "vatPercent"
+                ],
+                "properties": {
+                    "price": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "incVat": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "exVat": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "vatPercent": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "Problem": {
+                "type": "object",
+                "description": "An error (RFC 9457, application/problem+json).",
+                "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code"
+                ],
+                "properties": {
+                    "type": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "integer"
+                    },
+                    "detail": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "bad_request",
+                            "unauthorized",
+                            "forbidden",
+                            "not_found",
+                            "not_acceptable",
+                            "rate_limited",
+                            "disabled",
+                            "internal"
+                        ]
+                    },
+                    "requestId": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "Range": {
+                "type": "object",
+                "description": "A range option field (ezrangeoption).",
+                "required": [
+                    "name",
+                    "start",
+                    "stop",
+                    "step"
+                ],
+                "properties": {
+                    "name": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "start": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "stop": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "step": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "Rating": {
+                "type": "object",
+                "description": "A star rating field (ezsrrating): the average of the votes and how many there are.",
+                "required": [
+                    "average",
+                    "count"
+                ],
+                "properties": {
+                    "average": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "count": {
+                        "type": "integer"
+                    }
+                }
+            },
+            "RichText": {
+                "type": "object",
+                "description": "A rich text field (ezxmltext).",
+                "required": [
+                    "html",
+                    "text",
+                    "xml"
+                ],
+                "properties": {
+                    "html": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Rendered HTML, as the site shows it."
+                    },
+                    "text": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Plain text."
+                    },
+                    "xml": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The stored XML."
+                    }
+                }
+            },
+            "SelectionOption": {
+                "type": "object",
+                "description": "A chosen option of a selection field.",
+                "required": [
+                    "id",
+                    "name"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "name": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "Version": {
+                "type": "object",
+                "description": "The contract: versions and hashes, to detect drift.",
+                "required": [
+                    "api",
+                    "apiVersions",
+                    "openapi",
+                    "schemaHash",
+                    "graphql",
+                    "kernel",
+                    "siteaccess",
+                    "classes"
+                ],
+                "properties": {
+                    "api": {
+                        "type": "integer",
+                        "description": "The major version of this API."
+                    },
+                    "apiVersions": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        }
+                    },
+                    "openapi": {
+                        "type": "object",
+                        "required": [
+                            "version",
+                            "url",
+                            "hash"
+                        ],
+                        "properties": {
+                            "version": {
+                                "type": "string"
+                            },
+                            "url": {
+                                "type": "string"
+                            },
+                            "hash": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "schemaHash": {
+                        "type": "string",
+                        "description": "The hash of the OpenAPI document (X-Exponential-Schema)."
+                    },
+                    "graphql": {
+                        "type": "object",
+                        "required": [
+                            "enabled",
+                            "url",
+                            "sdlUrl",
+                            "schemaHash"
+                        ],
+                        "properties": {
+                            "enabled": {
+                                "type": "boolean"
+                            },
+                            "url": {
+                                "type": "string"
+                            },
+                            "sdlUrl": {
+                                "type": "string"
+                            },
+                            "schemaHash": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        }
+                    },
+                    "kernel": {
+                        "type": "string"
+                    },
+                    "siteaccess": {
+                        "type": "string"
+                    },
+                    "classes": {
+                        "type": "integer"
+                    }
+                }
+            }
+        },
+        "parameters": {
+            "Language": {
+                "name": "lang",
+                "in": "query",
+                "required": false,
+                "description": "The translation to read (eng-GB); default: the siteaccess languages in order.",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            "ImageAliases": {
+                "name": "imageAliases",
+                "in": "query",
+                "required": false,
+                "description": "Comma separated image aliases each image field lists (default rest.ini ImageAliases[]).",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            "Limit": {
+                "name": "limit",
+                "in": "query",
+                "required": false,
+                "description": "Items per page (rest.ini DefaultLimit, at most MaxLimit).",
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1
+                }
+            },
+            "Offset": {
+                "name": "offset",
+                "in": "query",
+                "required": false,
+                "description": "Items to skip.",
+                "schema": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            },
+            "Cursor": {
+                "name": "cursor",
+                "in": "query",
+                "required": false,
+                "description": "The nextCursor of the page before (instead of offset).",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            "Sort": {
+                "name": "sort",
+                "in": "query",
+                "required": false,
+                "description": "What the list is sorted by; default: the sorting of the parent location.",
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "PATH",
+                        "PUBLISHED",
+                        "MODIFIED",
+                        "SECTION",
+                        "DEPTH",
+                        "CLASS_IDENTIFIER",
+                        "CLASS_NAME",
+                        "PRIORITY",
+                        "NAME",
+                        "NODE_ID"
+                    ]
+                }
+            },
+            "Order": {
+                "name": "order",
+                "in": "query",
+                "required": false,
+                "description": "ASC or DESC (with sort).",
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "ASC",
+                        "DESC"
+                    ]
+                }
+            },
+            "Parent": {
+                "name": "parentLocationId",
+                "in": "query",
+                "required": false,
+                "description": "Only items below this location (default: the root of the siteaccess).",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            "IfNoneMatch": {
+                "name": "If-None-Match",
+                "in": "header",
+                "required": false,
+                "description": "The ETag of an answer the client has: 304 when it is still current.",
+                "schema": {
+                    "type": "string"
+                }
+            }
+        },
+        "responses": {
+            "NotModified": {
+                "description": "Not modified: the ETag of If-None-Match is current."
+            },
+            "BadRequest": {
+                "description": "A parameter is not valid.",
+                "content": {
+                    "application/problem+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Problem"
+                        }
+                    }
+                }
+            },
+            "Unauthorized": {
+                "description": "The key or token is not valid.",
+                "content": {
+                    "application/problem+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Problem"
+                        }
+                    }
+                }
+            },
+            "Forbidden": {
+                "description": "Not allowed for this user.",
+                "content": {
+                    "application/problem+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Problem"
+                        }
+                    }
+                }
+            },
+            "NotFound": {
+                "description": "Not there, or not readable by this user.",
+                "content": {
+                    "application/problem+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Problem"
+                        }
+                    }
+                }
+            },
+            "TooManyRequests": {
+                "description": "Over the rate limit; see Retry-After.",
+                "content": {
+                    "application/problem+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Problem"
+                        }
+                    }
+                }
+            }
+        },
+        "headers": {
+            "ETag": {
+                "description": "The version of this answer, for If-None-Match.",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            "X-Exponential-Schema": {
+                "description": "The schema hash of the OpenAPI document the answer follows.",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            "X-Exponential-Cache-Tags": {
+                "description": "The cache tags of the answer, for purging.",
+                "schema": {
+                    "type": "string"
+                }
+            }
+        },
+        "securitySchemes": {
+            "bearer": {
+                "type": "http",
+                "scheme": "bearer",
+                "description": "A personal API key (expk_...) with the scope read or graphql:read, or an OAuth2 access token. Without it the request runs as the anonymous user."
+            }
+        }
+    },
+    "x-exponential-api-version": 1
+}

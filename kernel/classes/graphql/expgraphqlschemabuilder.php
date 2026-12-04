@@ -310,6 +310,12 @@ class expGraphQLSchemaBuilder
                                 throw new expGraphQLError( expGraphQLMessage::tr( 'This request may not read the schema (introspection).' ),
                                                            expGraphQLError::INTROSPECTION_DISABLED );
                             $classes = $builder->summary()['classes'];
+                            // only the classes this user may read (the rule of the OpenAPI document of the content API)
+                            $readable = array_flip( $builder->catalogue()->readableBy( $ctx->authMode === expGraphQLContext::AUTH_CONSOLE ? null : $ctx->user,
+                                                                                       $ctx->isPublic() )->identifiers() );
+                            $classes = array_values( array_filter( $classes, function ( $class ) use ( $readable ) {
+                                return isset( $readable[$class['identifier']] );
+                            } ) );
                             if ( isset( $args['identifiers'] ) && is_array( $args['identifiers'] ) )
                             {
                                 $wanted = array_flip( $args['identifiers'] );

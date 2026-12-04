@@ -32,6 +32,8 @@ HTTP 404 erhalten, schalten Sie die API zuerst ein: [Betrieb, „Die API einscha
 |---|---|---|
 | 1 | [Headless-Überblick](ueberblick.md) | die Architektur, wie die Daten fließen und welcher Ansatz (einfaches fetch, das SDK, gespeicherte Abfragen, Webhooks, Subscriptions) zu welchem Projekt passt |
 | 2 | [GraphQL-API-Referenz](graphql-referenz.md) | jede Query, Mutation, Subscription, jeder Typ, jedes Argument und jeder Fehler, mit Beispielen für curl, fetch und das SDK |
+| 0 | [Exponential headless mit Astro und React in 10 Minuten](astro-react-in-10-minuten.md) | der schnellste Einstieg: Headless einschalten, Typen aus der Website erzeugen, eine typisierte React-App und eine Astro-Website |
+| 2b | [Die Inhalts-REST-API und der Vertrag](rest-und-openapi.md) | `/api/content/v1`, das OpenAPI-3.1-Dokument und das GraphQL-SDL, aus den Klassen erzeugt, Hashes, Veraltung, die Vertragsprüfung, erzeugte Clients |
 | 2a | [Datentypen in GraphQL](datentypen.md) | die GraphQL-Form jedes Datentyps beim Lesen und das String-Format jedes Datentyps beim Schreiben |
 | 3 | [Authentifizierung](authentifizierung.md) | anonymer Zugriff, persönliche API-Schlüssel, öffentliche Leseschlüssel, auf Siteaccesses beschränkte Schlüssel, OAuth-Token, Sessions; Rotation; die benötigten Rollen und Richtlinien |
 | 4 | [Cache-Tags und Invalidierung](caching-und-invalidierung.md) | der Antwort-Cache, ETags, HTTP-Caching, das Leeren des CDN und der Cache des SDK |

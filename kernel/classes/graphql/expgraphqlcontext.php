@@ -268,6 +268,14 @@ class expGraphQLContext
     }
 
     /**
+     * @return bool a public request: anonymous, or signed in with a public read key (it never sees internal classes)
+     */
+    public function isPublic()
+    {
+        return $this->authMode === self::AUTH_ANONYMOUS || !empty( $this->apiKeyPublic );
+    }
+
+    /**
      * @return bool introspection is allowed for this request (graphql.ini [GraphQLSettings] Introspection)
      */
     public function allowsIntrospection()

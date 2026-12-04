@@ -136,7 +136,11 @@ class expGraphQLFieldMapper
             };
         };
         $config = $this->mapping( $attribute );
-        return array( 'type' => $config[0], 'description' => $description, 'resolve' => $read( $config[1] ) );
+        $field = array( 'type' => $config[0], 'description' => $description, 'resolve' => $read( $config[1] ) );
+        // graphql.ini DeprecatedFieldList[]: @deprecated here, deprecated: true in the OpenAPI document
+        if ( isset( $attribute['deprecated'] ) && $attribute['deprecated'] !== '' )
+            $field['deprecationReason'] = (string)$attribute['deprecated'];
+        return $field;
     }
 
     /**

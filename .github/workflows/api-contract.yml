@@ -1,0 +1,51 @@
+# The contract of the headless APIs (doc/eng-us/headless/rest-and-openapi.md): the committed core OpenAPI document
+# (share/api/exponential-core.openapi.json, kept current by expContentApiOpenApiTest) is valid OpenAPI 3.1, and
+# TypeScript generated from it with @exponentialcms/codegen type-checks in strict mode. Node runs here only, in CI:
+# the kernel itself never needs it.
+name: API contract
+
+on:
+  push:
+    branches: [main]
+    paths: ['share/api/**', 'kernel/classes/contentapi/**', '.github/workflows/api-contract.yml']
+  pull_request:
+    paths: ['share/api/**', 'kernel/classes/contentapi/**', '.github/workflows/api-contract.yml']
+
+permissions:
+  contents: read
+
+env:
+  CODEGEN_COMMIT: 95266765ab7a4942ba81e4bb318ddd3399465af0
+
+jobs:
+  openapi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The core document is valid OpenAPI 3.1
+        run: |
+          mkdir -p "$RUNNER_TEMP/contract" && cd "$RUNNER_TEMP/contract"
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund @seriousme/openapi-schema-validator@2.12.0 typescript@5.9.3
+          cat > validate.mjs <<'JS'
+          import { Validator } from '@seriousme/openapi-schema-validator';
+          import { readFileSync } from 'node:fs';
+          const validator = new Validator();
+          const result = await validator.validate(JSON.parse(readFileSync(process.argv[2], 'utf8')));
+          if (!result.valid) { console.error(JSON.stringify(result.errors, null, 2)); process.exit(1); }
+          console.log(`PASS valid OpenAPI ${validator.version}`);
+          JS
+          node validate.mjs "$GITHUB_WORKSPACE/share/api/exponential-core.openapi.json"
+      - name: TypeScript generated from it type-checks
+        run: |
+          cd "$RUNNER_TEMP/contract"
+          # the generator at a fixed commit (raise it when the generator changes), so this check is reproducible
+          git init -q codegen && cd codegen
+          git fetch -q --depth 1 https://github.com/se7enxweb/exponentialcms-codegen.git "$CODEGEN_COMMIT" && git checkout -q FETCH_HEAD
+          npm ci --no-audit --no-fund && npm run build && cd ..
+          node codegen/dist/esm/cli.js --openapi "$GITHUB_WORKSPACE/share/api/exponential-core.openapi.json" --out generated/exponential.ts
+          npx tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --noUnusedLocals --target ES2022 \
+            --module NodeNext --moduleResolution NodeNext --lib ES2022,DOM --noEmit generated/exponential.ts
