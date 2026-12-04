@@ -1794,6 +1794,9 @@ This is not part of 6.0.15 yet. The names released stay as they are; the later p
 
 ## Related pages
 
+- [Headless Exponential: start here](../../headless/README.md): the overview, the complete API reference, every
+  datatype, authentication, cache tags, events and webhooks, CORS and the request shield, operations, the
+  compatibility policy, a maintainer guide and a cookbook of 30 recipes
 - [A front end on the GraphQL API, step by step](../../guides/graphql-walkthrough.md): from switched off to a running
   starter project
 - [GraphQL recipes](../../guides/graphql-recipes.md): a blog, a mobile app, a static build, an AI agent

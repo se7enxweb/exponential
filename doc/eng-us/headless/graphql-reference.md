@@ -851,7 +851,7 @@ the message.
 | `COMPLEXITY_LIMIT` | 200 | more complex than `MaxComplexity` | lower `limit`/`first`, split nested lists |
 | `INTROSPECTION_DISABLED` | 200 | this request may not read the schema | sign in, or use the console |
 | `DISABLED` | 404 (200 for mutations) | the API is off in this siteaccess, mutations or subscriptions are off | switch it on, or use the right siteaccess |
-| `FORBIDDEN` | 200 | a mutation the request may not send, a change the policies do not allow, an invalid preview token, a subscription without sign-in | sign in, give the key `graphql:write`, give the role the policy |
+| `FORBIDDEN` | 200 (403 at `/api/graphql/subscribe`) | a mutation the request may not send, a change the policies do not allow, an invalid preview token, a subscription without sign-in | sign in, give the key `graphql:write`, give the role the policy |
 | `NOT_FOUND` | 200 | a mutation on content that is not there or not readable (a query answers `null` instead) | check the id and the user's read rights |
 | `INTERNAL` | 200 (503 without the library) | an error in the code | quote the request id; the server log has the details |
 | `PERSISTED_QUERY_NOT_FOUND` | 200 | no persisted query has this id or hash | store it, or send the text |

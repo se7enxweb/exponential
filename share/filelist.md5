@@ -7147,7 +7147,7 @@ c1612437070da67fdd2723c6b1e1c2b2  doc/eng-us/features/6.0/extensions/xrowmetadat
 3f29ad01e9f5d278ca8af3fe2d21d253  doc/eng-us/features/6.0/form-expired-page.md
 c07093f263cd19afba94ebf074a3f885  doc/eng-us/features/6.0/front-design-switch.md
 116827cf0f48e6e069ac9c1f5619c8b0  doc/eng-us/features/6.0/graph-databases.md
-f784cbd9de0fe18954e19a23df72829d  doc/eng-us/features/6.0/graphql.md
+07ac56e9dcde8d0ebf010c0acf77d4d2  doc/eng-us/features/6.0/graphql.md
 d764ef1d7e05fc5071e8521fe1dbe843  doc/eng-us/features/6.0/help-content.md
 6f76040d22d45061631359cc18017aec  doc/eng-us/features/6.0/help-system.md
 1497f038f1fb68bf320b385032fe2e31  doc/eng-us/features/6.0/hidden-admin-tabs.md
@@ -31948,7 +31948,7 @@ dd9f94fa956861a416027ecc3facbb60  openspec/specs/newsletter/queue-delivery/spec.
 1e640deae4327abcc0f0ea8997d5d5bd  openspec/specs/newsletter/signup-consent/spec.md
 e9d338ab92335faa3e68834e1a6b350d  doc/eng-us/headless/README.md
 7018768cc2d0879991e617c173509afd  doc/eng-us/headless/overview.md
-761c75455a969f9b114823394f01478a  doc/eng-us/headless/graphql-reference.md
+093a3583548bb42c24ea74f840aeb573  doc/eng-us/headless/graphql-reference.md
 d1b8cf5d68ef01ae409a363e84abb84d  doc/eng-us/headless/datatypes.md
 73ecb6eef15608107e5736400e72b4b8  doc/eng-us/headless/authentication.md
 fa53ce4bb011609e69c33c68334ae40f  doc/eng-us/headless/caching.md
