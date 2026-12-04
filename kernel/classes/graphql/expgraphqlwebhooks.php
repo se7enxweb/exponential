@@ -54,6 +54,9 @@ class expGraphQLWebhooks
     /** The schema of the body's extensions, and of exp:graphql:webhooks --format=json. */
     const SCHEMA = 'exp-graphql-webhook/1';
 
+    /** The classes an end point without ClassList[] hears nothing of, when the settings do not say: the user accounts. */
+    const DEFAULT_EXCLUDED_CLASSES = array( 'user', 'user_group' );
+
     /** The seconds a receiver accepts a timestamp (verify()). */
     const TOLERANCE = 300;
 
@@ -104,8 +107,10 @@ class expGraphQLWebhooks
         $this->dir = rtrim( (string)$dir, '/' );
         $this->journal = $journal;
         $this->endpoints = $endpoints;
+        // ExcludedClasses: the classes an end point without ClassList[] hears nothing of (graphql.ini [GraphQLSettings]
+        // ExcludedClassList[]: the user accounts and groups, whose names are persons' names, and the settings classes)
         $this->settings = $settings + array( 'Timeout' => 10, 'MaxAttempts' => 8, 'RetryBackoff' => 30, 'MaxBackoff' => 3600, 'BatchSize' => 200,
-                                             'LogMaxBytes' => 1048576 );
+                                             'LogMaxBytes' => 1048576, 'ExcludedClasses' => self::DEFAULT_EXCLUDED_CLASSES );
     }
 
     /**
@@ -124,6 +129,8 @@ class expGraphQLWebhooks
         }
         if ( $ini->hasVariable( 'GraphQLWebhooks', 'LogMaxBytes' ) && expGraphQLEvents::bytes( $ini->variable( 'GraphQLWebhooks', 'LogMaxBytes' ) ) > 0 )
             $settings['LogMaxBytes'] = expGraphQLEvents::bytes( $ini->variable( 'GraphQLWebhooks', 'LogMaxBytes' ) );
+        if ( $ini->hasVariable( 'GraphQLSettings', 'ExcludedClassList' ) )
+            $settings['ExcludedClasses'] = array_values( array_filter( array_map( 'trim', (array)$ini->variable( 'GraphQLSettings', 'ExcludedClassList' ) ), 'strlen' ) );
         return new self( eZSys::varDirectory() . '/graphql/webhooks', expGraphQLEvents::fromSettings(), self::endpoints( $ini ), $settings );
     }
 
@@ -391,6 +398,11 @@ class expGraphQLWebhooks
             return false;
         if ( !self::asksFor( $endpoint['events'], isset( $event['event'] ) ? $event['event'] : '' )
              || !expGraphQLEvents::matches( $event, array( 'classes' => $endpoint['classes'], 'subtrees' => $endpoint['subtrees'] ) ) )
+            return false;
+        // the user accounts (and the other classes the schema never shows) only to an end point that names them in
+        // ClassList[]: an event carries the object's name, a person's name for an account
+        if ( !$endpoint['classes'] && isset( $event['classIdentifier'] )
+             && in_array( (string)$event['classIdentifier'], (array)$this->settings['ExcludedClasses'], true ) )
             return false;
         if ( !$endpoint['siteAccesses'] )
             return true;

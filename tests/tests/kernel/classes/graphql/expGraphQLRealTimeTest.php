@@ -575,6 +575,26 @@ class expGraphQLRealTimeTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( 'not set', $missing[0]['error'] );
     }
 
+    /**
+     * The user accounts (and the other classes of [GraphQLSettings] ExcludedClassList[]) reach only an end point that
+     * names them in ClassList[]: their events carry a person's name.
+     */
+    public function testUserAccountEventsOnlyWhereTheEndPointAsksForThem()
+    {
+        $webhooks = $this->webhooks( array( 'all' => array( 'URL' => 'https://all.example.com/' ),
+                                            'accounts' => array( 'URL' => 'https://crm.example.com/', 'ClassList' => array( 'user' ) ) ) );
+        $account = self::event( 'publish', 61948, array( 'classIdentifier' => 'user' ) );
+        $group = self::event( 'update', 12, array( 'classIdentifier' => 'user_group' ) );
+        $this->assertFalse( $webhooks->wants( $webhooks->all()['all'], $account ), 'no ClassList[]: no user account' );
+        $this->assertFalse( $webhooks->wants( $webhooks->all()['all'], $group ), 'no ClassList[]: no user group' );
+        $this->assertTrue( $webhooks->wants( $webhooks->all()['all'], self::event( 'publish', 5 ) ), 'other content still' );
+        $this->assertTrue( $webhooks->wants( $webhooks->all()['accounts'], $account ), 'named in ClassList[]: sent' );
+        // the classes come from [GraphQLSettings] ExcludedClassList[] when the settings name them
+        $custom = $this->webhooks( array( 'all' => array( 'URL' => 'https://all.example.com/' ) ), array( 'ExcludedClasses' => array( 'member' ) ) );
+        $this->assertFalse( $custom->wants( $custom->all()['all'], self::event( 'publish', 7, array( 'classIdentifier' => 'member' ) ) ) );
+        $this->assertTrue( $custom->wants( $custom->all()['all'], $account ), 'only the classes of the setting' );
+    }
+
     public function testAnEndPointOfSiteaccessesGetsTheirContentOnly()
     {
         $webhooks = $this->webhooks( array( 'ger' => array( 'URL' => 'https://ger.example.com/', 'SiteAccessList' => array( 'ger' ) ) ) );

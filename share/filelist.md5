@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-4cbf09a9085829b842155927f3b1eaa9  doc/changelogs/6.0/6.0.15.md
+4147a383da6c9ace16e7ec42b693bc0a  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -25368,7 +25368,7 @@ fb7ab462eee187b720174d0e7e71c7ca  kernel/classes/graphql/expgraphqlschemaextensi
 23ee9774341b41b04c8235b93536b94d  kernel/classes/graphql/expgraphqltypes.php
 1e7dd40ab8fb7c80e3268cdbe2ef37ba  kernel/classes/graphql/expgraphqlupload.php
 7344db13a79f3d0c52c88f20c3039895  kernel/classes/graphql/expgraphqluploadcheck.php
-ef55a58b26459856fafde744a98a56a2  kernel/classes/graphql/expgraphqlwebhooks.php
+17abc1c21b1c9957c837aac8de7c40f2  kernel/classes/graphql/expgraphqlwebhooks.php
 2d09ca387c14d6798319c1c478f5f265  kernel/classes/graphql/expgraphqlwriter.php
 065006ad71aa23b929318305122d7ddf  kernel/classes/graphql/extensions/expgraphqllayoutsextension.php
 629559723fe360acc7d00a92d5824a07  kernel/classes/graphql/extensions/expgraphqllayoutssource.php
@@ -27841,7 +27841,7 @@ ab00f79238eebe7e595134867213df63  settings/error.ini
 e87b6557bf97b4e7a43f052afcca7015  settings/ezxml.ini
 fb2495206b5c7b42cdef926446b6f7c0  settings/fetchalias.ini
 5d07de6f4954ad62af07d0cbeb5b9660  settings/file.ini
-e5e6e2e05129da1b34084d2468b48478  settings/graphql.ini
+83735e7e52e639356f35ab2407c284d6  settings/graphql.ini
 dbf595563aaff6035bb474fb7b00247d  settings/httpcache.ini
 7950720aa3badcf77219100657347b45  settings/i18n.ini
 23933bf2a339997bfa0b5571b5bcc123  settings/icon.ini
@@ -30022,7 +30022,7 @@ f1a07634f6c4a53a484b6228653af6d5  tests/tests/kernel/classes/graphql/expGraphQLM
 525c39f1afc4c5407e9616e603880a0a  tests/tests/kernel/classes/graphql/expGraphQLPersistedQueriesTest.php
 9b4c90466475e768854c7830697cd072  tests/tests/kernel/classes/graphql/expGraphQLQueryBudgetTest.php
 a449c93f8113c0766b621e201007b5d8  tests/tests/kernel/classes/graphql/expGraphQLRateLimiterTest.php
-176703e98477878fb98f9bfd2eafa0d0  tests/tests/kernel/classes/graphql/expGraphQLRealTimeTest.php
+71d46a4b66416ae00c0dc7f5f47c1ab7  tests/tests/kernel/classes/graphql/expGraphQLRealTimeTest.php
 c5a79d1dbc7bbcab3f15578e41931b50  tests/tests/kernel/classes/graphql/expGraphQLResponseCacheTest.php
 fccd56c3cdab6ec017a1967e85b4f034  tests/tests/kernel/classes/graphql/expGraphQLRestTest.php
 c6e2c7f4b4e949a165154e4685a145f8  tests/tests/kernel/classes/graphql/expGraphQLSchemaTest.php
