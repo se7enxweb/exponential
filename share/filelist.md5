@@ -25111,7 +25111,7 @@ c0dc0b97fed4661fb024b25f2074be9c  kernel/classes/expcacheuntil.php
 d6859163df05b73368a26adcce9445d7  kernel/classes/expcachewarm.php
 736400e351b66168a072a2bb604125a5  kernel/classes/expcleanuprss.php
 14b2fe5845361feee0a11b91e7348dd9  kernel/classes/expcollaborationgroupmanager.php
-37cfe9471bfa15f91114cef827389f19  kernel/classes/expcollaborationinbox.php
+0c6f93e4ca076f1d2780308193cb7aa2  kernel/classes/expcollaborationinbox.php
 fd4e80bcf0574a75788bd60c83f16d86  kernel/classes/expcollaborationsampledata.php
 fa979fadca3253c1e238940b981844df  kernel/classes/expconfigphpcatalogue.php
 200151555fe40ddbbdeebcb50763bbc0  kernel/classes/expconfigphpeditor.php
@@ -31977,3 +31977,4 @@ e79cb68d4ee57c36f7262627dd7dbb13  doc/ger-de/headless/leitfaden-fuer-maintainer.
 bc7ae1b1582f63442b16e78cdd78386d  doc/ger-de/headless/README.md
 0f5da1250c859431153b14b3b1c8b560  doc/ger-de/headless/rezepte.md
 29b69d819c5a8661dc140869444c69f5  doc/ger-de/headless/ueberblick.md
+590e19ef82e8c8fafa78cf045782eec6  tests/tests/kernel/classes/collaboration/expCollaborationInboxApproverTest.php
