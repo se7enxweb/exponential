@@ -1120,6 +1120,15 @@ from a cache block kept per user, so the count is not drawn with the page: the i
 3. The feed answers `{ "count": 3, "label": "Notifications: 3 new", "items": [ { "text": "...", "url": "...",
    "meta": "..." } ] }`, or the same in `content`, as an ezjscore call answers. It checks the user's access itself.
 
+   A feed may add `"notices": [ { "text": "...", "url": "..." } ]` for one-time notices, which the feed's server shows
+   once (marking them read is the feed's own business). A non-empty array is shown in one `aria-live="polite"` region,
+   `#a4-header-notices`, created once after the header and kept (empty) once it exists; each notice is a link (with a
+   relative or http(s) `url`; any other scheme such as `javascript:` stays plain text) or plain text, made with
+   `textContent`, with a close button that removes it and moves the focus to the next close button, else to the
+   header button. Identical text and url are one notice per page: shown once, and not shown again after being closed. An empty or missing
+   `notices` leaves the region alone. The close button is named by the optional `item_dismiss` input of the part
+   (`data-a4-header-dismiss` on the toggle button), for example `item_dismiss='Dismiss'|i18n( 'extension/myext' )`.
+
 Without the script the item is a link to `item_url`. With it, a disclosure button takes the link's place:
 `aria-expanded` and `aria-controls`, the Arrow keys, Home, End and Escape as in the site and Help menus. The count is
 part of the button's name ("Notifications: 3 new"), the badge itself is `aria-hidden`. The entries are made with

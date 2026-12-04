@@ -90,3 +90,5 @@ SELECT setval('expmail_consent_log_id_seq', max(id)) , 'expmail_consent_log' as 
 SELECT setval('expmail_pending_id_seq', max(id)) , 'expmail_pending' as tablename FROM expmail_pending;
 SELECT setval('expmail_preference_id_seq', max(id)) , 'expmail_preference' as tablename FROM expmail_preference;
 SELECT setval('expmail_suppression_id_seq', max(id)) , 'expmail_suppression' as tablename FROM expmail_suppression;
+SELECT setval('expusernotif_id_seq', max(id)) , 'expusernotif' as tablename FROM expusernotif;
+SELECT setval('expusernotif_delivery_id_seq', max(id)) , 'expusernotif_delivery' as tablename FROM expusernotif_delivery;
