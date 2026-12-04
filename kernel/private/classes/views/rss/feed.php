@@ -58,6 +58,8 @@ class Feed extends \Exponential\Runnable\ModuleView
         $cacheTime = intval( $config->variable( 'RSSSettings', 'CacheTime' ) );
 
         $lastModified = gmdate( 'D, d M Y H:i:s', time() ) . ' GMT';
+        // how old the document sent is: 0 when rendered now, the age of the RSS cache file otherwise
+        $feedAge = 0;
 
         \eZURI::setTransformURIMode( 'full' );
 
@@ -90,6 +92,7 @@ class Feed extends \Exponential\Runnable\ModuleView
             else
             {
                 $lastModified = gmdate( 'D, d M Y H:i:s', $cacheFile->mtime() ) . ' GMT';
+                $feedAge = max( 0, time() - $cacheFile->mtime() );
 
                 if( isset( $_SERVER['HTTP_IF_MODIFIED_SINCE'] ) )
                 {
@@ -140,6 +143,19 @@ class Feed extends \Exponential\Runnable\ModuleView
 
             default:
                 header( 'Content-Type: application/rss+xml; charset=' . $httpCharset );
+        }
+
+        // A feed is the same for every visitor: a shared cache in front of the site (Exponential Velocity's
+        // response cache, a proxy, a CDN) may keep it for [RSSSettings] HTTPCacheMaxAge seconds, CacheTime when
+        // that is not set, less the age of the copy sent, so no copy outlives that lifetime. 0 keeps the
+        // no-cache headers. Crawlers ask for the same feeds many times an hour; a kept copy costs no worker.
+        $httpMaxAge = $config->hasVariable( 'RSSSettings', 'HTTPCacheMaxAge' ) ? trim( (string)$config->variable( 'RSSSettings', 'HTTPCacheMaxAge' ) ) : '';
+        $httpMaxAge = ( $httpMaxAge === '' ? $cacheTime : (int)$httpMaxAge ) - $feedAge;
+        if ( $httpMaxAge > 0 )
+        {
+            header( 'Cache-Control: public, max-age=' . $httpMaxAge );
+            header( 'Expires: ' . gmdate( 'D, d M Y H:i:s', time() + $httpMaxAge ) . ' GMT' );
+            header_remove( 'Pragma' );
         }
 
         header( 'Content-Length: ' . strlen( $rssContent ) );

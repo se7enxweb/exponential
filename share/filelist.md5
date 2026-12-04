@@ -26758,7 +26758,7 @@ c6b6a4eb3ecc7c6b952f02a3bde1959e  kernel/private/classes/views/role/policyedit.p
 262a998a98c6111bb330d7aacb07e172  kernel/private/classes/views/role/view.php
 b527e7e4257c9e92f6475b62ab904663  kernel/private/classes/views/rss/edit_export.php
 8e506755f8473ada559a5b167e8e0833  kernel/private/classes/views/rss/edit_import.php
-3fe82d2223f0e455d6543a9bea0f9f75  kernel/private/classes/views/rss/feed.php
+8f47f0e747c75468736a6b4ea76f3981  kernel/private/classes/views/rss/feed.php
 4197ae3573c4056b0ece5e28b27a8cd0  kernel/private/classes/views/rss/list.php
 d6eecebf1c39c58bd8cff7d8b28e2265  kernel/private/classes/views/search/stats.php
 14e145e8a862abbb82da66d6d5501bab  kernel/private/classes/views/secrets/list.php
