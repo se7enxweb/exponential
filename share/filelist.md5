@@ -32,7 +32,7 @@ da08b7036fa3ea877d5b1208eeb18149  CONTRIBUTING.md
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-eb4f5888ded4b652f0920d6ada694621  autoload/ezp_kernel.php
+f709ccee84f99f617a994f628d47d629  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -167,6 +167,7 @@ e4d3e6318e2d802a00c31e2cae00cf15  bin/php/exptemplateconvertstpltotpl.php
 06d9e27ec180757881c9ad8be499db5a  bin/php/exptemplateconverttwigtostpl.php
 1057579c42e8d68b84ad6c1271a71341  bin/php/exptemplateconverttwigtotpl.php
 f037d948036d6e664f73b7711d70b441  bin/php/exptemplateengines.php
+4d433821c93e9daa3a3bb3a5ac76597f  bin/php/exptroncatalogueexport.php
 62de68406caa25c2d0d17848e3d87d04  bin/php/expurlbatches.php
 a7f08f4836f991652e9898c0bb587b32  bin/php/expurlexport.php
 f6f4d49fd7e6cd8158c4d6d58d162f68  bin/php/expurlfrom404.php
@@ -7466,6 +7467,7 @@ ba6c6e3806e95b1fc79ffa6020f4bac3  doc/eng-us/guides/your-devices-and-sessions.md
 b3574232eba67e5957ec6fa97f3a912f  doc/eng-us/headless/feature-sets.md
 7547292d23359433013bdd264cd1e885  doc/eng-us/headless/health-and-status.md
 67825c0ed2419cb9420e6423d6c4d5e7  doc/eng-us/headless/services-bridge.md
+1c81757d060b7e379ad2e1008e1868d0  doc/eng-us/headless/tron-tools.md
 a0d62b5b3e7a416de558b43dd76beda9  doc/eng-us/help/README.md
 c0dbadb03afd2d838c4286bd16213561  doc/eng-us/help/accounts-and-sign-in.md
 5cff2f12f2c8368c488e37fa2c691f31  doc/eng-us/help/admin-tour.md
@@ -24886,6 +24888,7 @@ e0077a223f2e708fb5d5ab51639d98f4  kernel/classes/api/expapioperationcatalogue.ph
 4bfaea2e407e437ee6c7787c2ecc50dc  kernel/classes/api/ezjscore/expapifunction.php
 b904993619d3f5d2fb671d176a4f8deb  kernel/classes/api/rest/expapioperationrestcontroller.php
 83c8028740c48403e935fa87d00fa66e  kernel/classes/api/sets/expapihealthoperations.php
+010b205a0e88dbce9e0a67b7738242a2  kernel/classes/api/sets/expapitronoperations.php
 fe73ae53d07e1a5002fe13607495bce9  kernel/classes/apikey/expapikey.php
 b5290b3c5b37afb954a6248a7c0608e1  kernel/classes/apikey/expapikeyfunctioncollection.php
 2d1b3b926dec020cd6afc179dfe8a3c8  kernel/classes/apikey/expapikeyschema.php
@@ -26373,6 +26376,7 @@ a33cecedebca678d6e56a27ff16981ca  kernel/private/classes/commands/exptemplatecon
 96b634ef1702f42c5b442d5e46ef4e36  kernel/private/classes/commands/exptemplateconverttwigtostpl.php
 6175f450b928cc4ed57c4d0893bbfd31  kernel/private/classes/commands/exptemplateconverttwigtotpl.php
 658820939172b56885544236c53dc128  kernel/private/classes/commands/exptemplateengines.php
+fdb556ed264b69a6997986f3438b8092  kernel/private/classes/commands/exptroncatalogueexport.php
 6623d95fe467d3b116d1997993fd9e1b  kernel/private/classes/commands/expurlbase.php
 9fe760f0c4abdc9c5065d038e9ba956d  kernel/private/classes/commands/expurlbatches.php
 55c38a864900d29ebe1ec4c4bd9e780f  kernel/private/classes/commands/expurlexport.php
@@ -27712,6 +27716,9 @@ a15d5f32c852908c7d475f3bbfc5fa04  openspec/changes/add-api-health/specs/api/heal
 5ef856c3c22ea81b16f137a740438228  openspec/changes/add-api-operation-catalogue/proposal.md
 3cc3212480c5c34d9cfa15353da5c582  openspec/changes/add-api-operation-catalogue/specs/api/operation-catalogue/spec.md
 c159f94c6719e1645e7381525176c90b  openspec/changes/add-api-operation-catalogue/tasks.md
+e0cedd8e7df28c4840d18fb5db133508  openspec/changes/add-api-tron-catalogue/proposal.md
+38bc276bd140e7269a784b4238d414a9  openspec/changes/add-api-tron-catalogue/specs/api/tron/spec.md
+eaefdd3ef4630a7f87d83a6733c82420  openspec/changes/add-api-tron-catalogue/tasks.md
 93de05d5f58e75b432b660d1fba0c5fc  openspec/changes/add-channel-posts/.openspec.yaml
 75a9a28d402274cbd1a07ce34852288e  openspec/changes/add-channel-posts/proposal.md
 310a72f1b6602a73afa59ab3acde40ac  openspec/changes/add-channel-posts/specs/channels/destinations/spec.md
@@ -27905,7 +27912,7 @@ cd6e72f7a165cd2867446bc7bc7aad5a  settings/package.ini
 21696fbd63b02afd759ad1e39c5a8e8a  settings/rad.ini
 ed3939b3ee8263c326063584d635acc9  settings/requestclassifier.ini
 f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
-95cfb6eb481bee4d4bb3dacc325c721f  settings/rest.ini
+637c1d81c3cd91dac9e0d0bc0056ff07  settings/rest.ini
 0e25e6140fca0aab71d94cdb05352146  settings/secrets.ini
 b75d6cc4813cbfb205d287d31c50890a  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
@@ -29640,6 +29647,7 @@ ed1dddf79a6686df4ef67e935cbc7bbe  tests/tests/kernel/classes/SettingsToolbarView
 67b91e3ab560fe3ef5f58e8b606b2b80  tests/tests/kernel/classes/api/expApiEzjscoreBridgeTest.php
 726fc49dc9613f2b6adcee12bd1ab4d6  tests/tests/kernel/classes/api/expApiHealthOperationsTest.php
 2e5959d928c45a59d576ac0d26938866  tests/tests/kernel/classes/api/expApiOperationTest.php
+09d2205467e93525b8808a22db5d672b  tests/tests/kernel/classes/api/expApiTronOperationsTest.php
 db34746340d69ed15d1a7a9c9128af2a  tests/tests/kernel/classes/apikey/ApiKeyLiveTest.php
 954faadf9e0d3d09b31c7c8b503cbc58  tests/tests/kernel/classes/apikey/ApiKeySchemaSqlTest.php
 4b9f52ff4c0649aab92815286d7a0ba9  tests/tests/kernel/classes/apikey/RestContentPermissionLiveTest.php
@@ -31988,7 +31996,7 @@ da9dbd968566c4bcbb2c6b6b9ad2de39  openspec/specs/newsletter/graphql-api/spec.md
 7f74bf556949e404896bda63dfefd596  openspec/specs/newsletter/layout-editions/spec.md
 dd9f94fa956861a416027ecc3facbb60  openspec/specs/newsletter/queue-delivery/spec.md
 1e640deae4327abcc0f0ea8997d5d5bd  openspec/specs/newsletter/signup-consent/spec.md
-b6c3c8c3953a59a90cc18b9a4f3bc827  doc/eng-us/headless/README.md
+81f5301ca5227b83b920f4ac4b1adf29  doc/eng-us/headless/README.md
 7018768cc2d0879991e617c173509afd  doc/eng-us/headless/overview.md
 b41e1d6b451e01975edbff7adaec3b2d  doc/eng-us/headless/graphql-reference.md
 d1b8cf5d68ef01ae409a363e84abb84d  doc/eng-us/headless/datatypes.md
@@ -32009,8 +32017,9 @@ d537bdc9c76260e2f191168985a1679c  doc/ger-de/headless/ereignisse-und-webhooks.md
 f1d702c5811e6e8375d03dba93afeea4  doc/ger-de/headless/graphql-referenz.md
 3d9e566d08caeaddf4bb441d85bff659  doc/ger-de/headless/kompatibilitaet-und-upgrades.md
 e79cb68d4ee57c36f7262627dd7dbb13  doc/ger-de/headless/leitfaden-fuer-maintainer.md
-cc2ff2b6b951f95194e88ea3035c7896  doc/ger-de/headless/README.md
+23dbb5e3d7e834e2cdd1f53c588aaad1  doc/ger-de/headless/README.md
 0f5da1250c859431153b14b3b1c8b560  doc/ger-de/headless/rezepte.md
+f81bb9f1cf07b0e236b204500bfb2e2e  doc/ger-de/headless/tron-werkzeuge.md
 29b69d819c5a8661dc140869444c69f5  doc/ger-de/headless/ueberblick.md
 4a82e921cadc8ddef4135729b93279c5  .github/workflows/api-contract.yml
 5edc726a64fb386dca3c3c63a7091ee6  bin/php/expapicontract.php
