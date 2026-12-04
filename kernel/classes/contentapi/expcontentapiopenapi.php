@@ -39,6 +39,9 @@ class expContentApiOpenApi
     /** @var array|null the document without servers */
     protected $document = null;
 
+    /** @var expApiOperationCatalogue|null the operations of the feature sets (expApiOperationCatalogue::addToDocument()) */
+    protected $operations = null;
+
     /**
      * @param expGraphQLClassCatalogue $catalogue
      * @param expGraphQLNaming $naming
@@ -87,7 +90,8 @@ class expContentApiOpenApi
      */
     public static function fromSettings()
     {
-        return new self( expGraphQLClassCatalogue::cached(), expGraphQLNaming::fromSettings() );
+        $generator = new self( expGraphQLClassCatalogue::cached(), expGraphQLNaming::fromSettings() );
+        return class_exists( 'expApiOperationCatalogue' ) ? $generator->withOperations( expApiOperationCatalogue::fromSettings() ) : $generator;
     }
 
     /**
@@ -96,6 +100,20 @@ class expContentApiOpenApi
     public static function core()
     {
         return new self( new expGraphQLClassCatalogue( array() ), new expGraphQLNaming() );
+    }
+
+    /**
+     * Adds the operations of the feature sets to the document (the paths, tags and schemas of the operations, which
+     * count in the hash). The core document has none.
+     *
+     * @param expApiOperationCatalogue $operations
+     * @return self
+     */
+    public function withOperations( expApiOperationCatalogue $operations )
+    {
+        $this->operations = $operations;
+        $this->document = null;
+        return $this;
     }
 
     /**
@@ -223,6 +241,8 @@ class expContentApiOpenApi
                                                                                   'description' => 'A personal API key (expk_...) with the scope read or graphql:read, or an OAuth2 access token. Without it the request runs as the anonymous user.' ) ) ),
             'x-exponential-api-version' => expContentApi::VERSION,
         );
+        if ( $this->operations !== null )
+            $this->document = $this->operations->addToDocument( $this->document );
         return $this->document;
     }
 
@@ -480,7 +500,9 @@ class expContentApiOpenApi
     {
         $catalogue = expGraphQLClassCatalogue::cached()->readableBy( $user, $public );
         $naming = expGraphQLNaming::fromSettings();
-        $key = substr( sha1( json_encode( array( self::GENERATOR, $catalogue->hash(), $catalogue->identifiers(), $naming->style(), expGraphQL::currentSiteAccess() ) ) ), 0, 20 );
+        $operations = class_exists( 'expApiOperationCatalogue' ) ? expApiOperationCatalogue::fromSettings()->visibleTo( $user, $public ) : null;
+        $key = substr( sha1( json_encode( array( self::GENERATOR, $catalogue->hash(), $catalogue->identifiers(), $naming->style(), expGraphQL::currentSiteAccess(),
+                                                 $operations !== null ? $operations->hash() : '' ) ) ), 0, 20 );
         $dir = expGraphQLClassCatalogue::cacheDirectory();
         $file = $dir . '/openapi-' . $key . '.php';
         if ( is_file( $file ) )
@@ -490,6 +512,8 @@ class expContentApiOpenApi
                 return array( $cached['json'], $cached['hash'] );
         }
         $generator = new self( $catalogue, $naming );
+        if ( $operations !== null )
+            $generator->withOperations( $operations );
         $json = $generator->json();
         $hash = $generator->hash();
         eZFile::create( basename( $file ), $dir, "<?php\n// OpenAPI document of the content API, generated; removed by ezcache --clear-id=graphql\nreturn "
@@ -623,10 +647,24 @@ class expContentApiOpenApi
         $newPaths = isset( $new['paths'] ) && is_array( $new['paths'] ) ? $new['paths'] : array();
         foreach ( $oldPaths as $path => $operations )
         {
-            if ( !isset( $newPaths[$path] ) )
-                $result['breaking'][] = "path $path removed";
-            else if ( isset( $operations['get']['operationId'], $newPaths[$path]['get']['operationId'] ) && $operations['get']['operationId'] !== $newPaths[$path]['get']['operationId'] )
-                $result['breaking'][] = "path $path renamed its operation " . $operations['get']['operationId'];
+            // an operation of a feature set marked deprecated may go (deprecate first, remove later)
+            foreach ( array( 'get', 'post', 'put', 'patch', 'delete' ) as $method )
+            {
+                if ( !isset( $operations[$method] ) )
+                    continue;
+                $label = strtoupper( $method ) . " $path";
+                if ( !isset( $newPaths[$path][$method] ) )
+                {
+                    if ( !empty( $operations[$method]['deprecated'] ) )
+                        $result['additive'][] = "$label removed after it was deprecated";
+                    else
+                        $result['breaking'][] = isset( $newPaths[$path] ) ? "$label removed" : "path $path removed";
+                }
+                else if ( isset( $operations[$method]['operationId'], $newPaths[$path][$method]['operationId'] ) && $operations[$method]['operationId'] !== $newPaths[$path][$method]['operationId'] )
+                    $result['breaking'][] = ( $method === 'get' ? "path $path" : $label ) . ' renamed its operation ' . $operations[$method]['operationId'];
+                else if ( empty( $operations[$method]['deprecated'] ) && !empty( $newPaths[$path][$method]['deprecated'] ) )
+                    $result['deprecated'][] = "$label is deprecated now";
+            }
         }
         foreach ( array_diff_key( $newPaths, $oldPaths ) as $path => $operations )
             $result['additive'][] = "path $path added";

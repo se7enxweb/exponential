@@ -10,7 +10,8 @@
 /**
  * Checks decoded JSON (json_decode( ..., true )) against a JSON Schema (draft 2020-12), for the keywords the
  * kernel's own schemas use: type, enum, const, required, properties, additionalProperties, patternProperties,
- * propertyNames, minProperties, items, prefixItems, minItems, maxItems, minLength, maxLength, pattern, oneOf,
+ * propertyNames, minProperties, items, prefixItems, minItems, maxItems, minLength, maxLength, pattern, minimum, maximum,
+ * exclusiveMinimum, exclusiveMaximum, oneOf,
  * anyOf, allOf, not, $ref (to "#" and "#/$defs/<name>"). Other keywords ($schema, $id, title, description,
  * examples, $comment, format) are ignored.
  *
@@ -181,6 +182,17 @@ class expJsonSchemaValidator
                 $this->error( $path, 'longer than ' . $schema['maxLength'] );
             if ( isset( $schema['pattern'] ) && !preg_match( self::regex( $schema['pattern'] ), $data ) )
                 $this->error( $path, 'does not match ' . $schema['pattern'] );
+        }
+        if ( $type === 'integer' || $type === 'number' )
+        {
+            if ( isset( $schema['minimum'] ) && $data < $schema['minimum'] )
+                $this->error( $path, 'less than ' . $schema['minimum'] );
+            if ( isset( $schema['maximum'] ) && $data > $schema['maximum'] )
+                $this->error( $path, 'greater than ' . $schema['maximum'] );
+            if ( isset( $schema['exclusiveMinimum'] ) && is_numeric( $schema['exclusiveMinimum'] ) && $data <= $schema['exclusiveMinimum'] )
+                $this->error( $path, 'not greater than ' . $schema['exclusiveMinimum'] );
+            if ( isset( $schema['exclusiveMaximum'] ) && is_numeric( $schema['exclusiveMaximum'] ) && $data >= $schema['exclusiveMaximum'] )
+                $this->error( $path, 'not less than ' . $schema['exclusiveMaximum'] );
         }
         if ( $type === 'object' )
         {
