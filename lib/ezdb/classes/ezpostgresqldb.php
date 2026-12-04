@@ -753,7 +753,8 @@ class eZPostgreSQLDB extends eZDBInterface
     public static function isReplicaReadable( $sql )
     {
         $sql = ltrim( (string)$sql, " \t\r\n(" );
-        if ( strncasecmp( $sql, 'select', 6 ) !== 0 || !preg_match( '/^select\b/i', $sql ) )
+        if ( strncasecmp( $sql, 'select', 6 ) !== 0 || !preg_match( '/^select\b/i', $sql )
+             || !self::isSingleReplicaStatement( $sql ) )
             return false;
         return !preg_match( '/\b(?:nextval|currval|setval|lastval|pg_advisory\w*|pg_try_advisory\w*|txid_current\w*'
                           . '|pg_current_\w+|pg_notify|set_config|lo_\w+|dblink\w*|pg_sleep\w*)\s*\('

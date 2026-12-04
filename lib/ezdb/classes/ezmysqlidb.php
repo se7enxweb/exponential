@@ -1131,7 +1131,8 @@ class eZMySQLiDB extends eZDBInterface
     public static function isReplicaReadable( $sql )
     {
         $sql = ltrim( (string)$sql, " \t\r\n(" );
-        if ( strncasecmp( $sql, 'select', 6 ) !== 0 || !preg_match( '/^select\b/i', $sql ) )
+        if ( strncasecmp( $sql, 'select', 6 ) !== 0 || !preg_match( '/^select\b/i', $sql )
+             || !self::isSingleReplicaStatement( $sql ) )
             return false;
         return !preg_match( '/\b(?:get_lock|release_lock|release_all_locks|is_free_lock|is_used_lock|last_insert_id'
                           . '|nextval|lastval|setval|master_pos_wait|source_pos_wait'

@@ -56,6 +56,21 @@ class eZDBInterface
     }
 
     /**
+     * Whether a statement is one statement and not a batch, the test every driver's isReplicaReadable() makes
+     * before looking at the SELECT: pg_query() runs "SELECT 1; UPDATE ..." as a whole, so a batch that starts
+     * with a SELECT must still go to the primary. A trailing semicolon is allowed; a semicolon inside a literal
+     * or a comment also counts as a second statement, which costs a round trip to the primary, never correctness.
+     *
+     * @param string $sql
+     * @return bool
+     * @since 6.0.15
+     */
+    public static function isSingleReplicaStatement( $sql )
+    {
+        return strpos( rtrim( (string)$sql, " \t\r\n;" ), ';' ) === false;
+    }
+
+    /**
      * Whether this request may read from a read replica at all: a web request (PHP-FPM, Apache or a Velocity
      * worker; never cronjobs and scripts), GET or HEAD, of a visitor who is not signed in (no is_logged_in cookie:
      * editors always read the primary, so they see their own work at once). The same rule for every driver.

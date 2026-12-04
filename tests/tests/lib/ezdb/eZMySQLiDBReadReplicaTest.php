@@ -147,6 +147,8 @@ class eZMySQLiDBReadReplicaTest extends PHPUnit\Framework\TestCase
             array( "  select id\nfrom ezcontentobject_tree" ),
             array( '(SELECT 1) UNION (SELECT 2)' ),
             array( 'SELECT count(*) AS count FROM ezuser WHERE login = \'editor\'' ),
+            array( 'SELECT id FROM ezurl WHERE id = 1;' ),
+            array( "\n\t select id from ezurl ;  \n" ),
             array( 'SELECT SQL_CALC_FOUND_ROWS id FROM ezurl LIMIT 10' ),
             array( 'SELECT FOUND_ROWS()' ),
             array( 'SELECT @@server_id' ),
@@ -180,6 +182,26 @@ class eZMySQLiDBReadReplicaTest extends PHPUnit\Framework\TestCase
             array( 'SELECT NEXTVAL(ezurl_s)' ),
             array( 'SELECT NEXT VALUE FOR ezurl_s' ),
             array( "SELECT MASTER_GTID_WAIT('0-1-1', 1)" ),
+            // the writes of a page view, also written in lower case, indented or after a comment
+            array( 'UPDATE ezuservisit SET current_visit_timestamp=-ABS(current_visit_timestamp) WHERE user_id=10' ),
+            array( "INSERT INTO eznotificationevent (status, event_type_string) VALUES(0, 'ezcurrencyupdate')" ),
+            array( "INSERT INTO expaudit_event (id, channel) VALUES ('a', 'audit')" ),
+            array( "  insert into ezuservisit (user_id) values (10)" ),
+            array( "\n\tupdate ezuservisit set login_count = 1" ),
+            array( '/* audit */ SELECT 1' ),
+            array( '-- note' . "\n" . 'SELECT 1' ),
+            array( 'MERGE INTO ezurl u USING ezurl s ON u.id = s.id WHEN MATCHED THEN DELETE' ),
+            array( 'CREATE TABLE ezx ( id int )' ),
+            array( 'ALTER TABLE ezurl ADD COLUMN x int' ),
+            array( 'DROP TABLE ezx' ),
+            array( 'TRUNCATE ezsession' ),
+            array( 'EXPLAIN ANALYZE DELETE FROM ezsession' ),
+            // a batch that starts with a SELECT
+            array( 'SELECT 1; UPDATE ezuservisit SET login_count = 1' ),
+            array( "select id from ezurl;\ndelete from ezurl" ),
+            array( "INSERT INTO ezpreferences (user_id) VALUES (1) ON DUPLICATE KEY UPDATE value = 'x'" ),
+            array( 'INSERT IGNORE INTO ezurl (url) VALUES (\'x\')' ),
+            array( "SELECT SETVAL(ezurl_s, 10)" ),
             array( 'SELECTED' ),
             array( '' ),
         );
@@ -218,6 +240,18 @@ class eZMySQLiDBReadReplicaTest extends PHPUnit\Framework\TestCase
         $this->assertFalse( $db->ReplicaPinned, 'a SELECT on the primary does not pin' );
         $this->call( $db, 'notePrimaryStatement', array( 'UPDATE ezcontentobject SET modified = 1' ) );
         $this->assertTrue( $db->ReplicaPinned );
+        $this->assertFalse( $this->call( $db, 'replicaConnectionFor', array( 'SELECT 1', false ) ) );
+    }
+
+    /** RR-04 @dataProvider primaryStatements */
+    #[\PHPUnit\Framework\Attributes\DataProvider('primaryStatements')]
+    public function testEveryPrimaryStatementIsRoutedToThePrimaryAndPinsTheRequest( $sql )
+    {
+        $db = $this->driver();
+        $this->assertFalse( $this->call( $db, 'replicaConnectionFor', array( $sql, false ) ), 'no replica for: ' . $sql );
+        $this->assertNull( $db->ReplicaState, 'a write never opens or asks the replica' );
+        $this->call( $db, 'notePrimaryStatement', array( $sql ) );
+        $this->assertTrue( $db->ReplicaPinned, 'reads after it stay on the primary: ' . $sql );
         $this->assertFalse( $this->call( $db, 'replicaConnectionFor', array( 'SELECT 1', false ) ) );
     }
 

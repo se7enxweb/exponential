@@ -60,6 +60,8 @@ class eZPostgreSQLDBReadReplicaTest extends PHPUnit\Framework\TestCase
             array( "  select id\nfrom ezcontentobject_tree" ),
             array( '(SELECT 1) UNION (SELECT 2)' ),
             array( 'SELECT count(*) AS count FROM ezuser WHERE login = \'editor\'' ),
+            array( 'SELECT id FROM ezurl WHERE id = 1;' ),
+            array( "\n\t select id from ezurl ;  \n" ),
         );
     }
 
@@ -83,6 +85,27 @@ class eZPostgreSQLDBReadReplicaTest extends PHPUnit\Framework\TestCase
             array( 'SELECT pg_advisory_lock(42)' ),
             array( 'SELECT pg_try_advisory_xact_lock(42)' ),
             array( 'SELECT txid_current()' ),
+            // the writes of a page view, also written in lower case, indented or after a comment
+            array( 'UPDATE ezuservisit SET current_visit_timestamp=-ABS(current_visit_timestamp) WHERE user_id=10' ),
+            array( "INSERT INTO eznotificationevent (status, event_type_string) VALUES(0, 'ezcurrencyupdate')" ),
+            array( "INSERT INTO expaudit_event (id, channel) VALUES ('a', 'audit')" ),
+            array( "  insert into ezuservisit (user_id) values (10)" ),
+            array( "\n\tupdate ezuservisit set login_count = 1" ),
+            array( '/* audit */ SELECT 1' ),
+            array( '-- note' . "\n" . 'SELECT 1' ),
+            array( 'MERGE INTO ezurl u USING ezurl s ON u.id = s.id WHEN MATCHED THEN DELETE' ),
+            array( 'CREATE TABLE ezx ( id int )' ),
+            array( 'ALTER TABLE ezurl ADD COLUMN x int' ),
+            array( 'DROP TABLE ezx' ),
+            array( 'TRUNCATE ezsession' ),
+            array( 'EXPLAIN ANALYZE DELETE FROM ezsession' ),
+            // a batch that starts with a SELECT
+            array( 'SELECT 1; UPDATE ezuservisit SET login_count = 1' ),
+            array( "select id from ezurl;\ndelete from ezurl" ),
+            array( 'INSERT INTO ezdfsfile_cache (name_hash) VALUES ($1) ON CONFLICT (name_hash) DO NOTHING' ),
+            array( 'WITH v AS (SELECT 1) UPDATE ezurl SET modified = 1' ),
+            array( 'SELECT * FROM ezcontentobject WHERE id = 1 FOR NO KEY UPDATE' ),
+            array( "SELECT lastval()" ),
             array( 'SELECTED' ),
             array( '' ),
         );
@@ -122,6 +145,29 @@ class eZPostgreSQLDBReadReplicaTest extends PHPUnit\Framework\TestCase
         $this->call( $db, 'notePrimaryStatement', array( 'UPDATE ezcontentobject SET modified = 1' ) );
         $this->assertTrue( $db->ReplicaPinned );
         $this->assertFalse( $this->call( $db, 'replicaConnectionFor', array( 'SELECT 1', false ) ) );
+    }
+
+    /** @dataProvider primaryStatements */
+    #[\PHPUnit\Framework\Attributes\DataProvider('primaryStatements')]
+    public function testEveryPrimaryStatementIsRoutedToThePrimaryAndPinsTheRequest( $sql )
+    {
+        $db = $this->driver();
+        $this->assertFalse( $this->call( $db, 'replicaConnectionFor', array( $sql, false ) ), 'no replica for: ' . $sql );
+        $this->assertNull( $db->ReplicaState, 'a write never opens or asks the replica' );
+        $this->call( $db, 'notePrimaryStatement', array( $sql ) );
+        $this->assertTrue( $db->ReplicaPinned, 'reads after it stay on the primary: ' . $sql );
+        $this->assertFalse( $this->call( $db, 'replicaConnectionFor', array( 'SELECT 1', false ) ) );
+    }
+
+    public function testATransactionBegunOnThePrimaryKeepsItsReadsThere()
+    {
+        $db = $this->driver();
+        $this->call( $db, 'notePrimaryStatement', array( 'BEGIN WORK' ) );
+        $this->assertTrue( $db->ReplicaPinned );
+        $db->ReplicaPinned = false;
+        $db->TransactionCounter = 2;
+        $this->assertFalse( $this->call( $db, 'replicaConnectionFor', array( 'SELECT id FROM ezurl', false ) ) );
+        $this->assertNull( $db->ReplicaState );
     }
 
     public function testNothingIsPinnedWithoutAReplica()
