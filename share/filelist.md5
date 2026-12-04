@@ -31891,7 +31891,7 @@ acf2fbf48dd470eb36ebc89fafae9bae  doc/eng-us/examples/ini-settings/expqueue/JobT
 cb2c6e6ea4172861a625928039a850e5  doc/ger-de/beispiele/ini-einstellungen/expqueue/JobType_graphql.webhook.md
 5c2a78c1587333ec1620efc5aaab58de  kernel/classes/graphql/expgraphqlwebhookqueuehandler.php
 b527e674fd6e3bdbcd4dfb5df972d302  doc/ger-de/.examples/descriptions/52-graphql-webhook-delivery-option-2026-12-03.json
-9575e62af0ce43ea4185da361b14e192  tests/tests/kernel/classes/graphql/expGraphQLWriterSectionsStatesSqliteTest.php
+ec816c0024412271c454d84d98388ef4  tests/tests/kernel/classes/graphql/expGraphQLWriterSectionsStatesSqliteTest.php
 11bb6c7b4b027fdcdc7cdf0f8513057e  openspec/changes/archive/2026-12-03-add-graphql-mutations-sections-states-trash/.openspec.yaml
 a33b59a726d98da03b382850621d6e78  openspec/changes/archive/2026-12-03-add-graphql-mutations-sections-states-trash/design.md
 3f5fe98fc5dea4a298e0910c4977b5bc  openspec/changes/archive/2026-12-03-add-graphql-mutations-sections-states-trash/plan.md
