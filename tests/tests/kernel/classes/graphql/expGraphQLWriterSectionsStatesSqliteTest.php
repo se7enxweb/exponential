@@ -259,4 +259,78 @@ class expGraphQLWriterSectionsStatesSqliteTest extends TestCase
             $this->assertSame( expGraphQLError::NOT_FOUND, $e->errorCode() );
         }
     }
+
+    /**
+     * The events of the journal a removal writes, with a journal of the test's own.
+     *
+     * @param callable $remove
+     * @return array[] the records written
+     */
+    private function journalOf( callable $remove )
+    {
+        expGraphQLEventListener::reset();
+        expGraphQLEventListener::$forceActive = true;
+        expGraphQLEventListener::$journal = new expGraphQLEvents( $this->dir . '/events' );
+        try
+        {
+            $remove();
+            expGraphQLEventListener::flush();
+        }
+        finally
+        {
+            expGraphQLEventListener::$forceActive = null;
+            expGraphQLEventListener::$journal = null;
+            expGraphQLEventListener::reset();
+        }
+        $records = array();
+        foreach ( (array)glob( $this->dir . '/events/*.jsonl' ) as $file )
+        {
+            foreach ( file( $file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES ) as $line )
+                $records[] = json_decode( $line, true );
+        }
+        foreach ( (array)glob( $this->dir . '/events/*' ) as $file )
+            @unlink( $file );
+        @rmdir( $this->dir . '/events' );
+        return $records;
+    }
+
+    /**
+     * A trash or delete event names the locations the object had and their parents: they are gone when the event is
+     * noted, and a receiver purges the parent's lists by them.
+     */
+    public function testTrashAndDeleteEventsNameTheLocationsTheObjectHad()
+    {
+        list( $nodeId, $objectId ) = $this->folderNode();
+        $rows = $this->db->arrayQuery( 'SELECT parent_node_id, path_string FROM ezcontentobject_tree WHERE node_id = ' . (int)$nodeId );
+        $parentId = (int)$rows[0]['parent_node_id'];
+        $this->writer( 14 );
+
+        $records = $this->journalOf( function () use ( $nodeId ) { eZContentObjectTreeNode::removeSubtrees( array( $nodeId ), true ); } );
+        $trash = array_values( array_filter( $records, function ( $r ) use ( $objectId ) { return $r['event'] === 'trash' && (int)$r['objectId'] === $objectId; } ) );
+        $this->assertCount( 1, $trash, 'one trash event: ' . json_encode( $records ) );
+        $this->assertSame( array( $nodeId ), $trash[0]['nodeIds'], 'the location it had' );
+        $this->assertSame( array( $parentId ), $trash[0]['parentNodeIds'], 'the parent of that location' );
+        $this->assertSame( array( (string)$rows[0]['path_string'] ), $trash[0]['pathStrings'] );
+        $this->assertSame( $nodeId, (int)$trash[0]['mainNodeId'] );
+
+        // purged from the trash later, in another request: the trash node still knows where it was
+        eZContentObject::clearCache();
+        $records = $this->journalOf( function () use ( $objectId ) { eZContentObject::fetch( $objectId )->purge(); } );
+        $delete = array_values( array_filter( $records, function ( $r ) use ( $objectId ) { return $r['event'] === 'delete' && (int)$r['objectId'] === $objectId; } ) );
+        $this->assertCount( 1, $delete, 'one delete event: ' . json_encode( $records ) );
+        $this->assertSame( array( $nodeId ), $delete[0]['nodeIds'] );
+        $this->assertSame( array( $parentId ), $delete[0]['parentNodeIds'] );
+    }
+
+    public function testADeleteWithoutTheTrashNamesTheLocationsTheObjectHad()
+    {
+        list( $nodeId, $objectId ) = $this->folderNode();
+        $rows = $this->db->arrayQuery( 'SELECT parent_node_id FROM ezcontentobject_tree WHERE node_id = ' . (int)$nodeId );
+        $this->writer( 14 );
+        $records = $this->journalOf( function () use ( $nodeId ) { eZContentObjectTreeNode::removeSubtrees( array( $nodeId ), false ); } );
+        $delete = array_values( array_filter( $records, function ( $r ) use ( $objectId ) { return $r['event'] === 'delete' && (int)$r['objectId'] === $objectId; } ) );
+        $this->assertCount( 1, $delete, 'one delete event: ' . json_encode( $records ) );
+        $this->assertSame( array( $nodeId ), $delete[0]['nodeIds'] );
+        $this->assertSame( array( (int)$rows[0]['parent_node_id'] ), $delete[0]['parentNodeIds'] );
+    }
 }

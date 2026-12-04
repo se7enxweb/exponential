@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-87bd350428c987c50e0600ed14d84fa2  doc/changelogs/6.0/6.0.15.md
+4cbf09a9085829b842155927f3b1eaa9  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -25236,7 +25236,7 @@ f3d25f31f00781bf00701a0e5438ab47  kernel/classes/ezcontentobject.php
 8f7544be47cae4af37cb84d75fff631a  kernel/classes/ezcontentobjectoperations.php
 3e181e965109cb4dfeff2a196257e5aa  kernel/classes/ezcontentobjecttranslation.php
 289ed6141ab064a8fc009619b45d0257  kernel/classes/ezcontentobjecttrashnode.php
-300b340875cdd98cb5d346abb0936864  kernel/classes/ezcontentobjecttreenode.php
+776c0ac18b77d12c6ceaa16e4f26aba8  kernel/classes/ezcontentobjecttreenode.php
 3b975497595006bc5072f64e3feee784  kernel/classes/ezcontentobjecttreenodeoperations.php
 eb7790a3161235e3137a9d478ab5c9e2  kernel/classes/ezcontentobjectversion.php
 7acd56101c3c0f53787d312e93b9c687  kernel/classes/ezcontentupload.php
@@ -25341,7 +25341,7 @@ b2b0338003a7d87fe8661d1d9a9d6389  kernel/classes/graphql/expgraphqlclasscatalogu
 a12cd3c3a5346a7be5a6b90696637aad  kernel/classes/graphql/expgraphqlerror.php
 ad4312efff4c474edcc9274348376317  kernel/classes/graphql/expgraphqleventextension.php
 41531dd90a34f66d496020f454042957  kernel/classes/graphql/expgraphqleventkinds.php
-821238d92d9621f0f76247bb1e031906  kernel/classes/graphql/expgraphqleventlistener.php
+0f503a4dfc7ba74038f15a963e11c615  kernel/classes/graphql/expgraphqleventlistener.php
 2b04c616fe25be6c0bbe265c9eeae5d5  kernel/classes/graphql/expgraphqlevents.php
 9aabbcc2f68917fd956c6147767aeca5  kernel/classes/graphql/expgraphqlfieldinput.php
 6e63aff7bcd173b3f1062fcadd0cc25a  kernel/classes/graphql/expgraphqlfieldmapper.php
@@ -31880,7 +31880,7 @@ acf2fbf48dd470eb36ebc89fafae9bae  doc/eng-us/examples/ini-settings/expqueue/JobT
 cb2c6e6ea4172861a625928039a850e5  doc/ger-de/beispiele/ini-einstellungen/expqueue/JobType_graphql.webhook.md
 5c2a78c1587333ec1620efc5aaab58de  kernel/classes/graphql/expgraphqlwebhookqueuehandler.php
 b527e674fd6e3bdbcd4dfb5df972d302  doc/ger-de/.examples/descriptions/52-graphql-webhook-delivery-option-2026-12-03.json
-ec816c0024412271c454d84d98388ef4  tests/tests/kernel/classes/graphql/expGraphQLWriterSectionsStatesSqliteTest.php
+ee144d50282dae52e46effbc1efe2150  tests/tests/kernel/classes/graphql/expGraphQLWriterSectionsStatesSqliteTest.php
 11bb6c7b4b027fdcdc7cdf0f8513057e  openspec/changes/archive/2026-12-03-add-graphql-mutations-sections-states-trash/.openspec.yaml
 a33b59a726d98da03b382850621d6e78  openspec/changes/archive/2026-12-03-add-graphql-mutations-sections-states-trash/design.md
 3f5fe98fc5dea4a298e0910c4977b5bc  openspec/changes/archive/2026-12-03-add-graphql-mutations-sections-states-trash/plan.md

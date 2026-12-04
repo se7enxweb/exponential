@@ -5512,6 +5512,9 @@ class eZContentObjectTreeNode extends eZPersistentObject
         $object = $this->object();
         $nodeID = $this->attribute( 'node_id' );
         $objectID = $object->attribute( 'id' );
+        // the GraphQL event journal: the location as it is now, for the trash or delete event that follows its removal
+        if ( class_exists( 'expGraphQLEventListener' ) )
+            expGraphQLEventListener::locationRemoving( $this );
         // Audit: the callers record the removal as a whole (removeNodeFromTree(), removeSubtrees(),
         // eZContentOperationCollection::removeNodes(); doc/eng-us/bc/6.0/audit.md, content.node.remove*)
 

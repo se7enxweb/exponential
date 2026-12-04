@@ -52,6 +52,11 @@ class expGraphQLEventListener
     /** @var array|null the migration running: id, mode (each, summary, none), start (the notes before it), objectIds, nodeIds */
     protected static $migration = null;
 
+    /** @var array object id => node id => array( parent node id, path string, main node id ): the locations removed in
+     *       this request, remembered while they were still there (locationRemoving()), so the trash and delete events
+     *       that follow name them */
+    protected static $removedLocations = array();
+
     /** The most objects and nodes a summary event lists. */
     const SUMMARY_MAX_IDS = 1000;
 
@@ -160,6 +165,35 @@ class expGraphQLEventListener
     {
         if ( $object instanceof eZContentObject && self::active() )
             self::note( array( 'event' => expGraphQLEvents::DELETE ) + self::describe( $object ) );
+    }
+
+    /**
+     * A location is about to be removed (eZContentObjectTreeNode::removeThis(), before its row goes): remembered for
+     * this request, so the trash or delete event of its object, noted after the location is gone, still names it and
+     * its parent (receivers purge the parent's lists by them).
+     *
+     * @param eZContentObjectTreeNode $node
+     */
+    public static function locationRemoving( $node )
+    {
+        if ( !$node instanceof eZContentObjectTreeNode || !self::active() )
+            return;
+        $objectId = (int)$node->attribute( 'contentobject_id' );
+        $nodeId = (int)$node->attribute( 'node_id' );
+        if ( $objectId > 0 && $nodeId > 0 )
+            self::$removedLocations[$objectId][$nodeId] = array( (int)$node->attribute( 'parent_node_id' ),
+                                                                 (string)$node->attribute( 'path_string' ),
+                                                                 (int)$node->attribute( 'main_node_id' ) );
+    }
+
+    /**
+     * @param int $objectId
+     * @return array node id => array( parent node id, path string, main node id ): the locations of an object removed
+     *               in this request (tests read it too)
+     */
+    public static function removedLocations( $objectId )
+    {
+        return isset( self::$removedLocations[(int)$objectId] ) ? self::$removedLocations[(int)$objectId] : array();
     }
 
     /** The scopes of a cache clear, widest first. */
@@ -295,6 +329,7 @@ class expGraphQLEventListener
     public static function reset()
     {
         self::$pending = array();
+        self::$removedLocations = array();
         self::$migration = null;
         self::$active = null;
         self::$request = '';
@@ -322,6 +357,7 @@ class expGraphQLEventListener
         {
             self::$request = $request;
             self::$active = null;
+            self::$removedLocations = array();
         }
         if ( self::$active === null )
         {
@@ -442,6 +478,28 @@ class expGraphQLEventListener
             $described['pathStrings'][] = (string)$node->attribute( 'path_string' );
         }
         $described['mainNodeId'] = (int)$object->attribute( 'main_node_id' );
+        // an object whose locations are gone (moved to the trash, removed for good): the locations it had, as
+        // remembered when they were removed in this request, else as its trash node keeps them
+        if ( !$described['nodeIds'] )
+        {
+            $removed = self::removedLocations( (int)$object->attribute( 'id' ) );
+            if ( !$removed && class_exists( 'eZContentObjectTrashNode' ) )
+            {
+                $trashNode = eZContentObjectTrashNode::fetchByContentObjectID( (int)$object->attribute( 'id' ) );
+                if ( $trashNode instanceof eZContentObjectTrashNode )
+                    $removed[(int)$trashNode->attribute( 'node_id' )] = array( (int)$trashNode->attribute( 'parent_node_id' ),
+                                                                               (string)$trashNode->attribute( 'path_string' ),
+                                                                               (int)$trashNode->attribute( 'main_node_id' ) );
+            }
+            foreach ( $removed as $nodeId => $location )
+            {
+                $described['nodeIds'][] = (int)$nodeId;
+                $described['parentNodeIds'][] = (int)$location[0];
+                $described['pathStrings'][] = (string)$location[1];
+                if ( $described['mainNodeId'] <= 0 && (int)$location[2] > 0 )
+                    $described['mainNodeId'] = (int)$location[2];
+            }
+        }
         if ( method_exists( $object, 'stateIDArray' ) )
             $described['stateIds'] = array_values( array_map( 'intval', (array)$object->stateIDArray() ) );
         return $described;
