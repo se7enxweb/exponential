@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-1f8778b72f42a40c139978b2d5ad8535  doc/changelogs/6.0/6.0.15.md
+77fb6b958e34d0eff4534cace0a74fee  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -13689,7 +13689,7 @@ f9c1b32a75bd2edbc8184732bf534afa  doc/eng-us/standards/patterns/module-view.md
 aa57a726dc0740993dd6d133be08b6f5  doc/eng-us/standards/patterns/value-object.md
 96f72b089201975aefdf81972c112f5a  doc/eng-us/standards/patterns/workflow-event.md
 9c4512b5494338d752c1d6de747a2878  doc/eng-us/standards/php-and-composer.md
-584577bd732ac59a7914714c299c7eec  doc/eng-us/standards/planned-changes-with-openspec.md
+721b1181ba1dcc6b66e286d1a31f6a16  doc/eng-us/standards/planned-changes-with-openspec.md
 31a8b4b37b1e81858be9ab41d77db05a  doc/eng-us/standards/privacy.md
 fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
@@ -23470,7 +23470,7 @@ abde9c42a1d4341895fe65062fdf54ff  doc/ger-de/spezifikationen/trunk/webdav/design
 895087530b3b9a0d16ffd2c63a217928  doc/ger-de/standards/datenbanken-und-sql.md
 182aa838e35c4d7562910e0049130398  doc/ger-de/standards/datenschutz.md
 169104cdf8d670bcd81533d69c602ca6  doc/ger-de/standards/dokumentation-und-veroeffentlichung.md
-8eebf6a353e377c8a24d296b3235ae24  doc/ger-de/standards/geplante-aenderungen-mit-openspec.md
+a9608729b9d82e6d72ed2f829122a65b  doc/ger-de/standards/geplante-aenderungen-mit-openspec.md
 fa3f046274916cda2ef3f9d4f2556b93  doc/ger-de/standards/internationalisierung.md
 ea1da7df313d79fe60797487451d4584  doc/ger-de/standards/kopfzeile.txt
 cb1b1be62c82c33a8d2e77dc6ef248f4  doc/ger-de/standards/muster/README.md
@@ -29600,7 +29600,7 @@ ce237e45c84bc6e21c392934fe4a2192  tests/tests/extension/sevenx_dse/SevenxDseData
 9b9e2624830e302e3d2d4a9c14996ffd  tests/tests/extension/syndication/ezSyndicationTest.php
 ed1dddf79a6686df4ef67e935cbc7bbe  tests/tests/kernel/classes/SettingsToolbarViewTest.php
 1f4224c76e2da45206bd04191d247d87  tests/tests/kernel/classes/SiteAccessDesignAndAdminViewWarningsTest.php
-3fb365d5a540499a010f0e5a64b8ce11  tests/tests/kernel/classes/apikey/ApiKeyLiveTest.php
+db34746340d69ed15d1a7a9c9128af2a  tests/tests/kernel/classes/apikey/ApiKeyLiveTest.php
 954faadf9e0d3d09b31c7c8b503cbc58  tests/tests/kernel/classes/apikey/ApiKeySchemaSqlTest.php
 4b9f52ff4c0649aab92815286d7a0ba9  tests/tests/kernel/classes/apikey/RestContentPermissionLiveTest.php
 2ace9ab3d0496eb906c05bfdbb2beab0  tests/tests/kernel/classes/apikey/expApiKeyTest.php
@@ -31881,11 +31881,6 @@ bab596e39828bbcddefac5e40f575aef  openspec/changes/add-api-key-siteaccess-limit/
 0ff728d2853bd60fece1919e20b86eb0  openspec/changes/add-api-key-siteaccess-limit/proposal.md
 9f8bb43941fe4ac8bb14c8780e116124  openspec/changes/add-api-key-siteaccess-limit/specs/api-keys/siteaccess-limit/spec.md
 a412fe6e4b6995b705079624e011f824  openspec/changes/add-api-key-siteaccess-limit/tasks.md
-11bb6c7b4b027fdcdc7cdf0f8513057e  openspec/changes/add-graphql-event-feed-for-front-ends/.openspec.yaml
-6717ec3abb24d194fb701006c0e333c2  openspec/changes/add-graphql-event-feed-for-front-ends/design.md
-054a4caf5a16af5fdf90015d2d8f7c4b  openspec/changes/add-graphql-event-feed-for-front-ends/proposal.md
-1cc09c08d1a47faccb904881c6cc7ec6  openspec/changes/add-graphql-event-feed-for-front-ends/specs/graphql/event-feed/spec.md
-17fb458b40c4f5bb818427d4d25bef1f  openspec/changes/add-graphql-event-feed-for-front-ends/tasks.md
 acf2fbf48dd470eb36ebc89fafae9bae  doc/eng-us/examples/ini-settings/expqueue/JobType_graphql.webhook.md
 77028154c4d9b4a07c153c00fd4db1b6  doc/ger-de/.examples/descriptions/51-graphql-webhook-queue-2026-12-03.json
 cb2c6e6ea4172861a625928039a850e5  doc/ger-de/beispiele/ini-einstellungen/expqueue/JobType_graphql.webhook.md
@@ -31901,3 +31896,11 @@ b913f879602c730ae59865efd432223b  openspec/changes/archive/2026-12-03-add-graphq
 e812675e7b827f5fbf02a6d20133eb1b  openspec/changes/archive/2026-12-03-add-graphql-mutations-sections-states-trash/verify.md
 1c318cb4178a9ca511e2f70731fe346d  openspec/specs/graphql/mutations-sections-states-trash/spec.md
 c15aef4b8e6be14624b03d9dc122cf22  doc/ger-de/.examples/descriptions/53-api-key-siteaccess-limit-2026-12-03.json
+11bb6c7b4b027fdcdc7cdf0f8513057e  openspec/changes/archive/2026-12-03-add-graphql-event-feed-for-front-ends/.openspec.yaml
+6717ec3abb24d194fb701006c0e333c2  openspec/changes/archive/2026-12-03-add-graphql-event-feed-for-front-ends/design.md
+054a4caf5a16af5fdf90015d2d8f7c4b  openspec/changes/archive/2026-12-03-add-graphql-event-feed-for-front-ends/proposal.md
+1cc09c08d1a47faccb904881c6cc7ec6  openspec/changes/archive/2026-12-03-add-graphql-event-feed-for-front-ends/specs/graphql/event-feed/spec.md
+11757ba3fa0ac7ebedc8c462de8078e3  openspec/changes/archive/2026-12-03-add-graphql-event-feed-for-front-ends/tasks.md
+745de078b8e8eeb4e9a763d52104761b  openspec/changes/archive/2026-12-03-add-graphql-event-feed-for-front-ends/verify.md
+1cc09c08d1a47faccb904881c6cc7ec6  openspec/specs/graphql/event-feed/spec.md
+81aa2d28f3e6988d9936a8e9f22f2b6f  tests/tests/kernel/classes/graphql/expGraphQLWebhookQueueLiveTest.php

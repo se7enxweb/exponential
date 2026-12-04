@@ -14,7 +14,8 @@
  * Not part of the normal run (group network-live): it needs a live installation reachable over HTTP. Run it with
  *   php vendor/bin/phpunit --group network-live tests/tests/kernel/classes/apikey/ApiKeyLiveTest.php
  * Env: APIKEY_LIVE_BASES (comma separated), APIKEY_LIVE_SITEACCESS (site), APIKEY_LIVE_ADMIN_SITEACCESS (admin),
- * APIKEY_LIVE_ADMIN_PASSWORD (AL-06 is skipped without it), APIKEY_LIVE_REST_PATH (default from expApiKey::examplePath()).
+ * APIKEY_LIVE_ADMIN_PASSWORD (AL-06 is skipped without it), APIKEY_LIVE_REST_PATH (default from expApiKey::examplePath()),
+ * APIKEY_LIVE_OTHER_SITEACCESS (AL-08; default: the first other siteaccess of the installation).
  *
  *  AL-01 the page asks a signed out visitor to sign in or register, and makes no key
  *  AL-02 a key is made on the page: shown once (no-store), stored as a hash, recorded as access.apikey.create
@@ -23,6 +24,7 @@
  *  AL-05 revoked on the page: refused on every server from then on, recorded as access.apikey.revoke
  *  AL-06 revoked by the administrator on oauthadmin/keys after the confirmation
  *  AL-07 basic authentication checks the password of a modern hash, and counts a wrong one as a failed login
+ *  AL-08 a key limited to a siteaccess reads there (X-Siteaccess) and is refused in another one (401, audit reason siteaccess)
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -441,5 +443,45 @@ class ApiKeyLiveTest extends expContentModelLiveTestCase
         eZUser::setFailedLoginAttempts( static::$user['object'], 0, true );
         $this->assertSame( expRestPasswordAuthFilter::STATUS_INVALID_CREDENTIALS,
                            $filter->run( new ezcAuthenticationPasswordCredentials( 'nobody-' . uniqid(), 'x' ) ) );
+    }
+
+    /** AL-08 */
+    public function testAKeyLimitedToASiteAccessIsRefusedInAnother()
+    {
+        $other = (string)getenv( 'APIKEY_LIVE_OTHER_SITEACCESS' );
+        if ( $other === '' )
+            foreach ( expIniEditor::knownSiteAccesses() as $name )
+                if ( $name !== static::$siteAccess )
+                {
+                    $other = $name;
+                    break;
+                }
+        if ( $other === '' )
+            $this->markTestSkipped( 'needs a second siteaccess' );
+        // made directly, as the page and the console do (the form needs more than one siteaccess to offer the choice)
+        $made = expApiKey::create( static::$user['object'], 'Live test limited', array( 'read' ), time() + 3600, static::$user['object'],
+                                   array( static::$siteAccess ) );
+        $token = $made['token'];
+        list( $prefix ) = expApiKey::parseToken( $token );
+        $this->assertSame( array( static::$siteAccess ), $this->keyRow( $token ) ? expApiKey::siteAccessesOf( $this->keyRow( $token )[0]['scopes'] ) : null );
+        $path = eZINI::instance( 'rest.ini' )->variable( 'System', 'ApiPrefix' ) . static::$restPath;
+        foreach ( static::$bases as $base )
+        {
+            list( $status, , $body ) = static::http( $base, 'GET', $path, null, array( 'Authorization: Bearer ' . $token, 'X-Siteaccess: ' . static::$siteAccess ), false );
+            $this->assertSame( 200, $status, "$base: the key reads in " . static::$siteAccess . ': ' . substr( $body, 0, 200 ) );
+            list( $status, $headers, $body ) = static::http( $base, 'GET', $path, null, array( 'Authorization: Bearer ' . $token, 'X-Siteaccess: ' . $other ), false );
+            $this->assertSame( 401, $status, "$base: the key is refused in $other: " . substr( $body, 0, 200 ) );
+            $this->assertStringContainsString( 'invalid_token', isset( $headers['www-authenticate'] ) ? $headers['www-authenticate'] : $body );
+        }
+        $names = $this->auditNames( $prefix );
+        $this->assertGreaterThanOrEqual( count( static::$bases ), isset( $names['access.apikey.use.failed'] ) ? $names['access.apikey.use.failed'] : 0,
+                                         'one siteaccess refusal per server' );
+        $reasons = array();
+        expAudit::flush();
+        foreach ( glob( expAuditConfig::siteLogDir() . '/access-' . gmdate( 'Y-m-d' ) . '*.jsonl' ) ?: array() as $file )
+            foreach ( file( $file, FILE_IGNORE_NEW_LINES ) as $line )
+                if ( strpos( $line, $prefix ) !== false && strpos( $line, 'access.apikey.use.failed' ) !== false )
+                    $reasons[] = $line;
+        $this->assertNotEmpty( array_filter( $reasons, function ( $line ) { return strpos( $line, '"siteaccess"' ) !== false; } ), 'recorded with the reason siteaccess' );
     }
 }
