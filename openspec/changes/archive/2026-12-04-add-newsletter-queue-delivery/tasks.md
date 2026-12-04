@@ -21,52 +21,52 @@ Test addresses only `example.org`/`example.net`/`example.invalid`.
 
 ## 1. Availability and the queue bridge
 
-- [ ] 1.1 `[QueueDeliverySettings]` in `cjw_newsletter.ini` (`QueueDelivery`, `EditionClass`, `SeriesClass`,
+- [x] 1.1 `[QueueDeliverySettings]` in `cjw_newsletter.ini` (`QueueDelivery`, `EditionClass`, `SeriesClass`,
       `CreateClass`, `ClaimTimeout`) and `CjwNewsletterQueueDelivery::inEffect()` / `reason()` (D2); unit test
       `cjwNewsletterQueueDeliveryAvailabilityTest` (off, on without expqueue active, on without tables, on).
-- [ ] 1.2 Interface `CjwNewsletterQueue`, implementation `CjwNewsletterExpQueue`, test fake (D1);
+- [x] 1.2 Interface `CjwNewsletterQueue`, implementation `CjwNewsletterExpQueue`, test fake (D1);
       `settings/expqueue.ini.append.php` with the three job types and the transport resources (D3, D5); autoloads.
-- [ ] 1.3 `ensureDelivery()` under the dispatcher lock with `external_ref` (D4); unit test
+- [x] 1.3 `ensureDelivery()` under the dispatcher lock with `external_ref` (D4); unit test
       `cjwNewsletterQueueEnsureDeliveryTest` (none active → one job; active → none; done → new job; dead → none).
 
 ## 2. The claim and the item states
 
-- [ ] 2.1 `STATUS_SENDING`, `STATUS_UNKNOWN`; claim and guarded writes in `CjwNewsletterDeliverability` (D7);
+- [x] 2.1 `STATUS_SENDING`, `STATUS_UNKNOWN`; claim and guarded writes in `CjwNewsletterDeliverability` (D7);
       `startBatch( $send, $cli, $always )` (D6); database test `cjwNewsletterSendItemClaimDbTest`.
-- [ ] 2.2 Stale claims → unknown; `getSendItemsStatistic()` with `items_sending`/`items_unknown`; the finishing rule;
+- [x] 2.2 Stale claims → unknown; `getSendItemsStatistic()` with `items_sending`/`items_unknown`; the finishing rule;
       same database test, plus a unit test that the 4.3 figures are unchanged without the new states.
-- [ ] 2.3 `CjwNewsletterRunner::processSend()` extracted from `doQueueProcess()` with claims when
+- [x] 2.3 `CjwNewsletterRunner::processSend()` extracted from `doQueueProcess()` with claims when
       `QueueDelivery=enabled`; the existing newsletter tests stay green (NL over `extension/cjw_newsletter/tests/`).
 
 ## 3. The handlers
 
-- [ ] 3.1 `CjwNewsletterDeliverSendHandler` and the pure defer computation (D4); unit test
+- [x] 3.1 `CjwNewsletterDeliverSendHandler` and the pure defer computation (D4); unit test
       `cjwNewsletterDeliverDeferTest`, handler test `cjwNewsletterDeliverSendHandlerTest` (file transport).
-- [ ] 3.2 `CjwNewsletterQueueCreateHandler` (D3); handler test (runs `queueCreate()` once, a held lock → `defer( 30 )`).
-- [ ] 3.3 `CjwNewsletterSystemMailHandler` and the hand-off in `sendSubcriptionMail()` (D9); unit test
+- [x] 3.2 `CjwNewsletterQueueCreateHandler` (D3); handler test (runs `queueCreate()` once, a held lock → `defer( 30 )`).
+- [x] 3.3 `CjwNewsletterSystemMailHandler` and the hand-off in `sendSubcriptionMail()` (D9); unit test
       `cjwNewsletterSystemMailHandoffTest` (temporary → queued without address; permanent → not queued; off → as before).
 
 ## 4. Hooks and the cron path
 
-- [ ] 4.1 `CjwNewsletterQueueDeliveryHooks` (D10) in its own `[ExtensionPointSettings]` block after the series block;
+- [x] 4.1 `CjwNewsletterQueueDeliveryHooks` (D10) in its own `[ExtensionPointSettings]` block after the series block;
       unit test `cjwNewsletterQueueDeliveryHooksTest` (send now, scheduled, series step due at entry, bulk, not in effect).
-- [ ] 4.2 `doQueueProcess()` dispatch mode (D8): no mail sent, `queueProcessBefore` still called, dead job → nothing;
+- [x] 4.2 `doQueueProcess()` dispatch mode (D8): no mail sent, `queueProcessBefore` still called, dead job → nothing;
       unit test `cjwNewsletterQueueDispatchTest`. How it reaches a server: no new cronjob part, no new table; the INI
       switch and an expqueue worker (`doc/queue-delivery.md`).
 
 ## 5. Admin, console, documentation
 
-- [ ] 5.1 `design:newsletter/queue/send_state.tpl` in design/standard and design/admin4, included in the send
+- [x] 5.1 `design:newsletter/queue/send_state.tpl` in design/standard and design/admin4, included in the send
       statistic; view `newsletter/send_unknown` (policy `newsletter/send`, form token, audit event) (D11);
       `cjwNewsletterAdmin4Test` extended, template test for the standard design.
-- [ ] 5.2 `ext:cjw_newsletter:queue --unknown` and `--resolve-unknown=<id> --action=resend|close` (D11); test of the
+- [x] 5.2 `ext:cjw_newsletter:queue --unknown` and `--resolve-unknown=<id> --action=resend|close` (D11); test of the
       option parsing and the resolution.
-- [ ] 5.3 `doc/queue-delivery.md` (switch, workers, classes, resources and the overshoot, unknown items, fallback),
+- [x] 5.3 `doc/queue-delivery.md` (switch, workers, classes, resources and the overshoot, unknown items, fallback),
       `doc/deliverability.md` cross-reference, README, CHANGELOG (`Unreleased`), upgrade note on status values 2 and 3;
       translations of the new strings (ger-DE at least, the others through the package's translation round).
 
 ## 6. Verify and carry to the package
 
-- [ ] 6.1 NL over `extension/cjw_newsletter/tests/`, NLDB for the database tests, LINT, REF; write `verify.md`.
-- [ ] 6.2 Same diff to PKG on a branch, package tests there, PR to `se7enxweb/cjw_newsletter`; archive this change
+- [x] 6.1 NL over `extension/cjw_newsletter/tests/`, NLDB for the database tests, LINT, REF; write `verify.md`.
+- [x] 6.2 Same diff to PKG on a branch, package tests there, PR to `se7enxweb/cjw_newsletter`; archive this change
       once `composer.json` here requires the release that carries it.
