@@ -370,7 +370,7 @@ Für ein Release, das die Headless-Funktionen ändert:
 | neue Mutation | `exponentialcms-write` |
 | neue Ereignisart oder neues Ereignisfeld | `exponentialcms-client` (`events.ts`, `cache-tags.ts`) |
 | neuer Header | `exponentialcms-client` (`ClientResult`), die CORS-Hinweise (`ExposedHeaders[]`) |
-| neue Tag-Art | `exponentialcms-client` (`tagsForEvent()`), die Framework-Pakete |
+| neue Tag-Art | `expGraphQLEvents::purgeTags()` des Kernels, `exponentialcms-client` (`tagsForEvent()`), die Framework-Pakete |
 
 ## Verwandte Seiten
 

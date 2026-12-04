@@ -1004,7 +1004,7 @@ type ContentEvent {
   id: ID!  event: ContentEventKind!  time: String!  objectId: Int  remoteId: String  version: Int
   classIdentifier: String  name: String  language: String  languages: [String!]!  nodeIds: [Int!]!
   mainNodeId: Int  parentNodeIds: [Int!]!  oldParentNodeId: Int  newParentNodeId: Int
-  mutation: String  migration: String  objectIds: [Int!]!  data: [ContentEventDatum!]!
+  mutation: String  migration: String  objectIds: [Int!]!  purgeTags: [String!]!  data: [ContentEventDatum!]!
   content(language: String): Content
 }
 type ContentEventDatum { name: String!  value: String  values: [String!] }

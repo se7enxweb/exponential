@@ -178,13 +178,9 @@ teilen, statt dass die Adresse jedes Besuchers unter `RateLimitAnonymous` zählt
 ./console exp:graphql:enable --siteaccess=site --key-for=frontend-reader --key-public --apply
 ```
 
-> [!IMPORTANT]
-> Jeder Schlüssel, öffentliche eingeschlossen, wird auch vom eigenen Schlüssel-Limit der REST-Schicht gezählt,
-> `rest.ini [ApiKeySettings] RateLimitPerMinute` (standardmäßig 120 pro Minute, gezählt in APCu je PHP-FPM-Pool oder
-> Velocity-Server; ohne APCu nicht durchgesetzt). Anfragen, die früh aus dem GraphQL-Response-Cache beantwortet werden,
-> erreichen es nie, nicht zwischengespeicherte Anfragen dagegen schon. Für einen öffentlichen Schlüssel vor einer
-> stark besuchten Website erhöhen Sie `RateLimitPerMinute` (es gilt für jeden Schlüssel) oder setzen es auf `0` und
-> verlassen sich auf `RateLimitPublicKey`.
+Ein öffentlicher Leseschlüssel wird vom eigenen Schlüssel-Limit der REST-Schicht (`rest.ini [ApiKeySettings]
+RateLimitPerMinute`, das jeder andere Schlüssel hat) nicht gezählt: `RateLimitPublicKey` allein begrenzt ihn, bei frühen
+Antworten des Response-Cache ebenso wie bei Anfragen, die den Kernel erreichen.
 
 Ein öffentlicher Leseschlüssel ist in einem Sinn dennoch ein Geheimnis: Wer ihn kopiert, erhält das Budget Ihres
 Frontends. Widerrufen und ersetzen Sie ihn, wenn er missbraucht wird; das Frontend braucht dann ein Deployment mit dem
@@ -329,7 +325,7 @@ Recht, das sein Besitzer nicht besitzt.
 | Schlüssel abgelaufen | `401 expired_token` | `expired` |
 | Besitzer deaktiviert, anonym oder nach fehlgeschlagenen Anmeldungen gesperrt | `401 invalid_token` | `owner` |
 | Schlüssel auf andere Siteaccesses beschränkt | `401 invalid_token` | `siteaccess` |
-| Schlüssel über `RateLimitPerMinute` | `429 rate_limited` (mit `Retry-After`) | `rate_limited` (einmal pro Minute) |
+| Schlüssel über `RateLimitPerMinute` (kein öffentlicher Leseschlüssel) | `429 rate_limited` (mit `Retry-After`) | `rate_limited` (einmal pro Minute) |
 | Schlüssel im Query-String oder Body gesendet | `401 invalid_token` | `transport` |
 | Schlüssel ohne `graphql:read` | `403 insufficient_scope` | `scope` |
 | Besitzer hat `content/read` verloren | `403 insufficient_scope` | `policy` |
@@ -373,7 +369,7 @@ Recht, das sein Besitzer nicht besitzt.
 | `DefaultExpiryDays` / `MaxExpiryDays` | 90 / 365 | |
 | `MaxKeysPerUser` | 10 | aktive Schlüssel je Benutzer; 0 keine Begrenzung |
 | `LastUsedInterval` | 60 | Sekunden zwischen Schreibvorgängen der letzten Verwendung |
-| `RateLimitPerMinute` | 120 | je Schlüssel, in APCu; 0 keine Begrenzung |
+| `RateLimitPerMinute` | 120 | je Schlüssel außer öffentlichen Leseschlüsseln, in APCu; 0 keine Begrenzung |
 | `Scopes[graphql:read]`, `Scopes[graphql:write]` | `content/read`, `content/edit` | die Richtlinie hinter jedem Scope |
 | `RouteScopes[expGraphQLRestController_query]`, `[..._subscribe]` | `graphql:read` | der Scope, den die Routen brauchen |
 | `graphql.ini [GraphQLSettings] Introspection` | `signed-in` | wer das Schema lesen darf |

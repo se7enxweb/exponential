@@ -357,7 +357,7 @@ For a release that changes the headless features:
 | new mutation | `exponentialcms-write` |
 | new event kind or field | `exponentialcms-client` (`events.ts`, `cache-tags.ts`) |
 | new header | `exponentialcms-client` (`ClientResult`), the CORS guidance (`ExposedHeaders[]`) |
-| new tag kind | `exponentialcms-client` (`tagsForEvent()`), the framework packages |
+| new tag kind | the kernel's `expGraphQLEvents::purgeTags()`, `exponentialcms-client` (`tagsForEvent()`), the framework packages |
 
 ## Related pages
 

@@ -103,12 +103,11 @@ des Kernels `publish`, `update`, `trash`, `delete`, `move`, `hide`, `reveal`, `m
 Paketen werden nur an Empfänger gesendet, die sie nennen (`Events[]=clear`, `Events[]=newsletter.*`): Ältere Empfänger
 haben nie danach gefragt.
 
-**Bekannte Einschränkung (6.0.15): trash-Ereignisse ohne Locations.** Ein `trash`-Ereignis und die meisten
-`delete`-Ereignisse tragen leere `nodeIds` und `parentNodeIds` (und `mainNodeId` 0): Die Locations sind bereits weg,
-wenn das Objekt beschrieben wird. Leeren Sie nach `c<objectId>`, was jede gecachte Antwort verwirft, die das Objekt
-gezeigt hat (Listen, die es gezeigt haben, tragen ebenfalls sein `c`-Tag). Listen, die es nicht gezeigt haben (eine
-spätere Seite, ein `totalCount`), brauchen eine TTL oder das `pl`-Tag des Elternknotens aus Ihren eigenen
-Aufzeichnungen. Siehe [Cache-Tags und Invalidierung](caching-und-invalidierung.md#from-an-event-to-the-tags-to-purge).
+**trash- und delete-Ereignisse nennen die Locations, die das Objekt hatte.** Der Kernel merkt sich jede Location, kurz
+bevor sie entfernt wird, sodass ein `trash`- oder `delete`-Ereignis die `nodeIds`, `parentNodeIds` und `mainNodeId`
+trägt, die das Objekt hatte; ein Objekt, das später aus dem Papierkorb gelöscht wird, wird über seinen
+Papierkorbknoten beschrieben. Jedes Ereignis trägt außerdem `purgeTags`, die zu leerenden Cache-Tags
+([Cache-Tags und Invalidierung](caching-und-invalidierung.md#from-an-event-to-the-tags-to-purge)).
 
 ## Der Ereignisdatensatz
 
@@ -134,6 +133,7 @@ jedem Schlüssel:
 | `mutation` | string oder null | die GraphQL-Mutation, oder `migration` für die Zusammenfassung einer Migration |
 | `migration` | string oder null | die ID der Migration, die die Änderung vorgenommen hat |
 | `objectIds` | int[] | die Zusammenfassung einer Migration: die Objekte, die sie geändert hat (höchstens 1000) |
+| `purgeTags` | string[] | die Cache-Tags der Antworten, die das Ereignis veraltet haben kann: `c<object>`, `l<node>`, `pl`, `l` und `p` der Elternknoten, `p<node>` jedes Knotens seiner Pfade, `dq`; `ez-all` bei `clear`; leer bei `ping` und Paketereignissen |
 | `data` | object | die deklarierten Felder eines Paketereignisses; `clear`: `{"scope": "content"}`; fehlt bei den übrigen Arten des Kernels |
 
 **Was das Journal speichert** (Version 1 des Zeilenformats, `"v": 1`): die Felder oben, mit `time` als Unix-Zeit mit
@@ -252,7 +252,7 @@ Enabled=enabled
 | `URL` | | `https://` (oder `http://`, für einen Empfänger im selben Netz), mit einem Host, ohne Benutzer oder Passwort; Weiterleitungen werden nicht verfolgt |
 | `Events[]` | jede Art des Kernels außer `clear` | Arten, Paketarten oder Namensräume (`shop.*`); eine unbekannte Paketart ist eine Warnung und wird trotzdem gesendet |
 | `SiteAccessList[]` | jeder Siteaccess | nur Inhalte unterhalb des Wurzelknotens dieser Siteaccesses (`content.ini [NodeSettings] RootNode`), in ihren Sprachen (`SiteLanguageList[]`) |
-| `ClassList[]` | jede Klasse | nur diese Klassenbezeichner |
+| `ClassList[]` | jede Klasse außer denen aus `[GraphQLSettings] ExcludedClassList[]` (Benutzerkonten und -gruppen, Einstellungsklassen) | nur diese Klassenbezeichner; nennen Sie hier `user` oder `user_group`, um Ereignisse zu Konten zu empfangen |
 | `SubtreeList[]` | der ganze Baum | nur Inhalte an oder unterhalb dieser Knoten |
 | `Secret` | `graphql.webhook.<name>` | der **Name** des Signaturgeheimnisses im Geheimnisspeicher (Setup > Secrets), oder `env:VARIABLE` |
 | `Payload` | `event` | `event`: das Ereignis; `query`: die Antwort einer gespeicherten Abfrage |
@@ -303,7 +303,8 @@ zu ändern, setzen Sie in Setup > Secrets und auf dem Empfänger einen neuen Wer
 {"data":{"contentEvent":{"id":"1796376216010281-d9f6e3ce","event":"publish","time":"2026-12-04T09:23:36.010Z",
   "objectId":312,"remoteId":"8f2c4b1e...","version":1,"classIdentifier":"ng_article","name":"Ten minutes a day",
   "language":"eng-US","languages":["eng-US"],"nodeIds":[868],"mainNodeId":868,"parentNodeIds":[556],
-  "oldParentNodeId":null,"newParentNodeId":null,"mutation":null,"migration":null,"objectIds":[]}},
+  "oldParentNodeId":null,"newParentNodeId":null,"mutation":null,"migration":null,"objectIds":[],
+  "purgeTags":["c312","l868","pl556","l556","p556","p2","p868","dq"]}},
  "extensions":{"schema":"exp-graphql-webhook/1","webhook":"front","delivery":"1796376240004112-c41d9e02","attempt":1}}
 ```
 
@@ -697,10 +698,10 @@ seine eigenen Clients.
 
 ## Datenschutz
 
-- Ein Ereignis trägt den `name` des Objekts. Inhalte jeder Klasse erzeugen Ereignisse, **Benutzerkonten
-  eingeschlossen** (ihr Name ist der Name der Person), obwohl die Klassen `user` und `user_group` nicht im Schema sind.
-  Ein Webhook ohne `ClassList[]` empfängt sie. **Setzen Sie `ClassList[]`** (oder `SubtreeList[]`/`SiteAccessList[]`
-  unterhalb des Inhaltsbaums) für jeden Endpunkt außerhalb Ihrer eigenen Infrastruktur.
+- Ein Ereignis trägt den `name` des Objekts. Inhalte jeder Klasse erzeugen Ereignisse im Journal, **Benutzerkonten
+  eingeschlossen** (ihr Name ist der Name der Person). Ein Webhook ohne `ClassList[]` empfängt die Ereignisse der
+  Klassen aus `[GraphQLSettings] ExcludedClassList[]` (standardmäßig `user`, `user_group` und die Einstellungsklassen)
+  **nicht**; für einen Endpunkt, der sie braucht (ein CRM-Abgleich), nennen Sie sie ausdrücklich in `ClassList[]`. Halten Sie solche Endpunkte innerhalb Ihrer eigenen Infrastruktur.
 - Subscriptions prüfen die Leserechte des Abonnenten je Ereignis; anonyme Abonnenten sehen Benutzerkonten nie, es sei
   denn, die Rolle *Anonymous* darf sie lesen.
 - Paketereignisarten tragen nur deklarierte Felder (nach Konvention IDs und Zustände).

@@ -172,43 +172,29 @@ With the SDK: `result.cacheTags` (parsed), `parseCacheTags(header)`, and `CACHE_
 
 ## From an event to the tags to purge
 
-A [webhook or a subscription event](events-and-webhooks.md) carries the ids of what changed. The tags to purge:
+A [webhook or a subscription event](events-and-webhooks.md) carries `purgeTags`: the tags of every answer the event may
+have made stale, computed by the kernel (`expGraphQLEvents::purgeTags()`), which knows the content's paths:
 
-| Event | Tags |
+| Event | `purgeTags` |
 |---|---|
-| `publish`, `update` | `c<objectId>`, `l<n>` for every `nodeIds`, `pl<p>` and `l<p>` for every `parentNodeIds`, and `dq` |
-| `trash`, `delete` | the same (the content leaves its parents' lists) |
-| `move` | `c<objectId>`, `l<n>`, `pl` and `l` of `oldParentNodeId` and `newParentNodeId`, and `dq` |
-| `hide`, `reveal` | `c<objectId>`, `l<n>`, `pl` and `l` of the parents, and `dq` |
-| `mutation` | as the event it caused (a mutation also writes its own `publish`, `move` ... event) |
+| `publish`, `update`, `hide`, `reveal` | `c<objectId>`, `l<n>` for every node, `pl<p>`, `l<p>` and `p<p>` for every parent, `p<n>` for every node of the content's paths, and `dq` |
+| `trash`, `delete` | the same, for the locations the object had (the kernel remembers them before removing them) |
+| `move` | the same, with `pl`, `l` and `p` of `oldParentNodeId` and `newParentNodeId` |
+| `mutation` | the same for the content it changed (a mutation also writes its own `publish`, `move` ... event); a migration's summary: `c` of each of its `objectIds` |
 | `clear` | `ez-all` |
-| a package event | what your code knows it concerns |
+| `ping`, a package event | none (your code knows what a package event concerns) |
 
-The SDK's `tagsForEvent(event)` returns exactly `c`, `l` and the parents' `pl` and `l` (and `ez-all` for `clear`).
-Two things it does not return, which you add when your pages need them:
+`p<ancestor>` drops the lists deeper than the children (`children(depth: 4)`, `Tag.content`), which are tagged with the
+ancestor they list below; `dq` drops search answers.
 
-1. **`dq`** for search answers: add it for every content event if you cache search results.
-2. **`p<ancestor>`** for lists deeper than the children (`children(depth: 4)`, `Tag.content`): the event has no path.
-   Either fetch the content's path in the receiver, or keep such lists on a short TTL, or let a webhook with
-   `Payload=query` deliver the path (see the cookbook recipe
-   [Webhooks with a query payload](cookbook.md#20-a-search-index-from-webhooks-with-a-query-payload)).
+The SDK's `tagsForEvent(event)` returns the same set: the event's `purgeTags`, and the tags it can compute from the ids
+for older servers. Purge exactly those:
 
 ```ts
-import { tagsForEvent, type ContentEvent } from '@exponentialcms/client';
+import { tagsForEvent, type WebhookPayload } from '@exponentialcms/client';
 
-async function tagsToPurge(event: ContentEvent): Promise<string[]> {
-  const tags = new Set(tagsForEvent(event));
-  if (event.event !== 'clear') tags.add('dq');
-  // the ancestors, for subtree lists: ask where the content is now (after a delete it is gone; its parents are enough)
-  if (event.objectId && event.event !== 'delete' && event.event !== 'trash') {
-    const { content } = await serverClient.request<{ content: { locations: { pathString: string }[] } | null }>(
-      'query($id: Int!) { content(id: $id) { locations { pathString } } }', { id: event.objectId });
-    for (const location of content?.locations ?? []) {
-      for (const id of location.pathString.split('/').filter(Boolean)) if (Number(id) > 1) tags.add(`p${id}`);
-    }
-  }
-  for (const parent of event.parentNodeIds ?? []) tags.add(`p${parent}`);
-  return [...tags];
+function onWebhook(payload: WebhookPayload) {
+  for (const tag of tagsForEvent(payload.data.contentEvent)) purgeTag(tag);
 }
 ```
 
@@ -326,7 +312,7 @@ export function purge(tags: string[]) {
 | Project | Strategy |
 |---|---|
 | Small site, SSR | no cache of your own; persisted queries; the server's response cache does the work |
-| Busy site, SSR or ISR | framework cache tagged with `cacheTags`, a webhook receiver purging `tagsToPurge(event)`, a CDN in front of the pages with the same tags |
+| Busy site, SSR or ISR | framework cache tagged with `cacheTags`, a webhook receiver purging `tagsForEvent(event)`, a CDN in front of the pages with the same tags |
 | Static site | rebuild on webhook, debounced (one build per minute at most); tags not needed |
 | SPA | anonymous persisted `GET` + `ETag`; the browser revalidates |
 | App | its own store, refreshed on resume and on push messages your server sends from webhooks |

@@ -658,14 +658,14 @@ import { revalidateTag } from 'next/cache';
 import { createWebhookReceiver, webhookResponse } from '@exponentialcms/client';
 const receive = createWebhookReceiver({
   secret: process.env.EXPONENTIAL_WEBHOOK_SECRET!,
-  invalidate: (tags) => { for (const tag of tags) revalidateTag(tag); revalidateTag('dq'); },
+  invalidate: (tags) => { for (const tag of tags) revalidateTag(tag); },   // tagsForEvent(): c, l, pl, p der Pfade, dq
 });
 export async function POST(request: Request) { return webhookResponse(await receive(request)); }
 ```
 
 Hinweise: [@exponentialcms/next](https://github.com/se7enxweb/exponentialcms-next) verpackt dieses Muster (Tags für
-gecachte Funktionen, die Webhook-Route, Vorschauen). Leeren Sie auch `p<ancestor>`-Tags, wenn Seiten tiefe Teilbäume
-auflisten ([Caching](caching-und-invalidierung.md#from-an-event-to-the-tags-to-purge)).
+gecachte Funktionen, die Webhook-Route, Vorschauen). Die Tags eines Ereignisses enthalten `p<ancestor>` der Pfade des
+Inhalts und `dq`, sodass auch Teilbaumlisten und Suchseiten neu validiert werden.
 
 ## 19. Ein CDN nach Tag leeren
 

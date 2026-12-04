@@ -221,7 +221,7 @@ genaue Anfrage, ihre Zeit, ihren Client und ihren Status.
 | `401` `{"error":"invalid_token"}` | Schlüssel falsch, widerrufen, auf einen anderen Siteaccess beschränkt, Besitzer deaktiviert; oder ein Schlüssel in der URL | den Schlüssel prüfen (`exp:graphql:keys --list`), den Siteaccess, den Header |
 | `401` `expired_token` | Schlüssel oder OAuth-Token abgelaufen | ein neuer Schlüssel; das Token erneuern |
 | `403` `insufficient_scope` | Schlüssel ohne `graphql:read`, oder der Besitzer hat `content/read` verloren | ein Schlüssel mit dem Scope; die Rolle zurückgeben |
-| `429` `{"error":"rate_limited"}` | `rest.ini [ApiKeySettings] RateLimitPerMinute` | erhöhen; für einen öffentlichen Schlüssel 0 setzen |
+| `429` `{"error":"rate_limited"}` | `rest.ini [ApiKeySettings] RateLimitPerMinute` (jeder Schlüssel außer öffentlichen Leseschlüsseln) | erhöhen |
 | `429` `RATE_LIMITED` | das GraphQL-Ratenlimit | `Retry-After` beachten; das Limit erhöhen; vertrauenswürdige Proxys |
 | `429` mit `Request-Shield-Challenge` | die Browserprüfung des Shield | `challenge-exempt /api/**` |
 | ein Schlüssel scheint ignoriert zu werden, `signedInBy: anonymous` | der Webserver verwirft `Authorization` | den Header an PHP durchreichen |

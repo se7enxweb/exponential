@@ -183,44 +183,30 @@ Mit dem SDK: `result.cacheTags` (geparst), `parseCacheTags(header)` und `CACHE_T
 
 ## Vom Ereignis zu den zu leerenden Tags
 
-Ein [Webhook- oder Subscription-Ereignis](ereignisse-und-webhooks.md) trägt die Ids dessen, was sich geändert hat. Die
-zu leerenden Tags:
+Ein [Webhook- oder Subscription-Ereignis](ereignisse-und-webhooks.md) trägt `purgeTags`: die Tags jeder Antwort, die
+das Ereignis veraltet haben kann, berechnet vom Kernel (`expGraphQLEvents::purgeTags()`), der die Pfade des Inhalts
+kennt:
 
-| Ereignis | Tags |
+| Ereignis | `purgeTags` |
 |---|---|
-| `publish`, `update` | `c<objectId>`, `l<n>` für alle `nodeIds`, `pl<p>` und `l<p>` für alle `parentNodeIds` und `dq` |
-| `trash`, `delete` | dieselben (der Inhalt verlässt die Listen seiner Elternknoten) |
-| `move` | `c<objectId>`, `l<n>`, `pl` und `l` von `oldParentNodeId` und `newParentNodeId` und `dq` |
-| `hide`, `reveal` | `c<objectId>`, `l<n>`, `pl` und `l` der Elternknoten und `dq` |
-| `mutation` | wie das Ereignis, das sie ausgelöst hat (eine Mutation schreibt auch ihr eigenes `publish`-, `move`- ... Ereignis) |
+| `publish`, `update`, `hide`, `reveal` | `c<objectId>`, `l<n>` für jeden Knoten, `pl<p>`, `l<p>` und `p<p>` für jeden Elternknoten, `p<n>` für jeden Knoten der Pfade des Inhalts und `dq` |
+| `trash`, `delete` | dieselben, für die Locations, die das Objekt hatte (der Kernel merkt sie sich, bevor er sie entfernt) |
+| `move` | dieselben, mit `pl`, `l` und `p` von `oldParentNodeId` und `newParentNodeId` |
+| `mutation` | dieselben für den Inhalt, den sie geändert hat (eine Mutation schreibt auch ihr eigenes `publish`-, `move`- ... Ereignis); die Zusammenfassung einer Migration: `c` jeder ihrer `objectIds` |
 | `clear` | `ez-all` |
-| ein Paketereignis | was Ihr Code darüber weiß, was es betrifft |
+| `ping`, ein Paketereignis | keine (Ihr Code weiß, was ein Paketereignis betrifft) |
 
-`tagsForEvent(event)` des SDK liefert genau `c`, `l` und `pl` und `l` der Elternknoten (und `ez-all` für `clear`).
-Zwei Dinge liefert es nicht; fügen Sie sie hinzu, wenn Ihre Seiten sie brauchen:
+`p<ancestor>` verwirft die Listen, die tiefer als die Kinder reichen (`children(depth: 4)`, `Tag.content`) und mit dem
+Vorfahren getaggt sind, unterhalb dessen sie auflisten; `dq` verwirft Suchantworten.
 
-1. **`dq`** für Suchantworten: Fügen Sie es bei jedem Inhaltsereignis hinzu, wenn Sie Suchergebnisse cachen.
-2. **`p<ancestor>`** für Listen, die tiefer als die Kinder reichen (`children(depth: 4)`, `Tag.content`): Das Ereignis
-   hat keinen Pfad. Lesen Sie entweder den Pfad des Inhalts im Empfänger, halten Sie solche Listen auf einer kurzen TTL,
-   oder lassen Sie einen Webhook mit `Payload=query` den Pfad liefern (siehe das Rezept
-   [Webhooks mit einer Abfrage als Payload](rezepte.md#20-a-search-index-from-webhooks-with-a-query-payload)).
+`tagsForEvent(event)` des SDK liefert dieselbe Menge: die `purgeTags` des Ereignisses und, für ältere Server, die Tags,
+die es aus den Ids berechnen kann. Leeren Sie genau diese:
 
 ```ts
-import { tagsForEvent, type ContentEvent } from '@exponentialcms/client';
+import { tagsForEvent, type WebhookPayload } from '@exponentialcms/client';
 
-async function tagsToPurge(event: ContentEvent): Promise<string[]> {
-  const tags = new Set(tagsForEvent(event));
-  if (event.event !== 'clear') tags.add('dq');
-  // die Vorfahren, für Teilbaumlisten: fragen, wo der Inhalt jetzt ist (nach einem delete ist er weg; seine Elternknoten genügen)
-  if (event.objectId && event.event !== 'delete' && event.event !== 'trash') {
-    const { content } = await serverClient.request<{ content: { locations: { pathString: string }[] } | null }>(
-      'query($id: Int!) { content(id: $id) { locations { pathString } } }', { id: event.objectId });
-    for (const location of content?.locations ?? []) {
-      for (const id of location.pathString.split('/').filter(Boolean)) if (Number(id) > 1) tags.add(`p${id}`);
-    }
-  }
-  for (const parent of event.parentNodeIds ?? []) tags.add(`p${parent}`);
-  return [...tags];
+function onWebhook(payload: WebhookPayload) {
+  for (const tag of tagsForEvent(payload.data.contentEvent)) purgeTag(tag);
 }
 ```
 
@@ -340,7 +326,7 @@ export function purge(tags: string[]) {
 | Projekt | Strategie |
 |---|---|
 | Kleine Site, SSR | kein eigener Cache; gespeicherte Abfragen; der Antwort-Cache des Servers erledigt die Arbeit |
-| Stark besuchte Site, SSR oder ISR | Framework-Cache, getaggt mit `cacheTags`, ein Webhook-Empfänger, der `tagsToPurge(event)` leert, ein CDN vor den Seiten mit denselben Tags |
+| Stark besuchte Site, SSR oder ISR | Framework-Cache, getaggt mit `cacheTags`, ein Webhook-Empfänger, der `tagsForEvent(event)` leert, ein CDN vor den Seiten mit denselben Tags |
 | Statische Site | Neuaufbau bei einem Webhook, gedrosselt (höchstens ein Build pro Minute); Tags nicht nötig |
 | SPA | anonymes gespeichertes `GET` + `ETag`; der Browser prüft erneut |
 | App | ein eigener Speicher, aufgefrischt beim Fortsetzen und bei Push-Nachrichten, die Ihr Server aus Webhooks sendet |

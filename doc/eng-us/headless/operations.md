@@ -218,7 +218,7 @@ request, its time, its client and its status.
 | `401` `{"error":"invalid_token"}` | key wrong, revoked, limited to another siteaccess, owner disabled; or a key in the URL | check the key (`exp:graphql:keys --list`), the siteaccess, the header |
 | `401` `expired_token` | key or OAuth token expired | a new key; refresh the token |
 | `403` `insufficient_scope` | key without `graphql:read`, or the owner lost `content/read` | a key with the scope; give the role back |
-| `429` `{"error":"rate_limited"}` | `rest.ini [ApiKeySettings] RateLimitPerMinute` | raise it; for a public key set 0 |
+| `429` `{"error":"rate_limited"}` | `rest.ini [ApiKeySettings] RateLimitPerMinute` (every key but public read keys) | raise it |
 | `429` `RATE_LIMITED` | the GraphQL rate limit | honor `Retry-After`; raise the limit; trusted proxies |
 | `429` with `Request-Shield-Challenge` | the shield's browser check | `challenge-exempt /api/**` |
 | a key seems ignored, `signedInBy: anonymous` | the web server drops `Authorization` | pass it through to PHP |

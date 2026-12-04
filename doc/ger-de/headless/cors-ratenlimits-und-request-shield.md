@@ -165,7 +165,7 @@ gemeinsamer Speicher).
 | Identität | Limit | Standard je `RateLimitWindow` (60 s) |
 |---|---|---|
 | ein persönlicher API-Schlüssel (je Schlüssel) | `RateLimit` | 600 |
-| ein öffentlicher Leseschlüssel (je Schlüssel, alle Besucher zusammen) | `RateLimitPublicKey` | 3000 |
+| ein öffentlicher Leseschlüssel (je Schlüssel, alle Besucher zusammen; nicht von `RateLimitPerMinute` gezählt) | `RateLimitPublicKey` | 3000 |
 | ein angemeldeter Benutzer mit einem OAuth-Token oder einer Sitzung (je Benutzer) | `RateLimit` | 600 |
 | anonym (je IP-Adresse) | `RateLimitAnonymous` | 120 |
 | die Konsole | keines | |
@@ -191,8 +191,8 @@ Die Anfrage kostet nichts über das Zählen hinaus: Es wird kein Schema gebaut u
 `[ApiKeySettings] RateLimitPerMinute` (120) begrenzt jeden persönlichen API-Schlüssel je Minute, gezählt in APCu (je
 PHP-FPM-Pool oder je Velocity-Server; ohne APCu wird es nicht durchgesetzt, und `oauthadmin/keys` weist darauf hin).
 Darüber: `429` `{"error":"rate_limited"}` mit `Retry-After` bis zum Ende der Minute. Frühe Antworten des
-GraphQL-Antwort-Cache erreichen diese Prüfung nie. Für einen öffentlichen Leseschlüssel vor einer stark besuchten Site
-erhöhen Sie es oder setzen es auf `0` und verlassen sich auf `RateLimitPublicKey`.
+GraphQL-Antwort-Cache erreichen diese Prüfung nie. Ein öffentlicher Leseschlüssel wird hier nicht gezählt:
+`RateLimitPublicKey` begrenzt ihn.
 
 ### Bemessung
 
@@ -292,7 +292,7 @@ shield auf Ablehnungen unter `/api/`.
 | `429` mit `Request-Shield-Challenge` | die Browserprüfung des Shield auf `/api/` | `challenge-exempt /api/**` |
 | `403` bei Cross-Origin-`POST` | `post-origin same` des Shield | `post-origin except /api/**` |
 | `429` `RATE_LIMITED` für alle Besucher zugleich | das anonyme Limit zählt die Adresse des Proxys | vertrauenswürdige Proxys |
-| `429` `{"error":"rate_limited"}` mit einem Schlüssel | `rest.ini RateLimitPerMinute` | erhöhen oder auf 0 setzen |
+| `429` `{"error":"rate_limited"}` mit einem Schlüssel | `rest.ini RateLimitPerMinute` (nicht für öffentliche Leseschlüssel) | erhöhen oder auf 0 setzen |
 | ein Schlüssel wird ignoriert (anonym) | `Authorization` wird nicht an PHP weitergegeben | den Header durch den Webserver durchreichen |
 
 ## Einstellungen
@@ -307,7 +307,7 @@ shield auf Ablehnungen unter `/api/`.
 | `MaxAge` | `600` | Sekunden, die ein Browser einen Preflight behält; 0 keine |
 | `AllowCredentials` | `disabled` | Cookies bei Cross-Origin-Anfragen |
 | `graphql.ini [GraphQLSettings] RateLimit` / `RateLimitAnonymous` / `RateLimitPublicKey` / `RateLimitWindow` | 600 / 120 / 3000 / 60 | |
-| `rest.ini [ApiKeySettings] RateLimitPerMinute` | `120` | je Schlüssel, APCu |
+| `rest.ini [ApiKeySettings] RateLimitPerMinute` | `120` | je Schlüssel außer öffentlichen Leseschlüsseln, APCu |
 | Regeln des Request Shield | `exponential.rules` + die Datei der Site | siehe die Referenz der Erweiterung |
 
 ## Verwandte Seiten

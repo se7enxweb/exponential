@@ -641,14 +641,14 @@ import { revalidateTag } from 'next/cache';
 import { createWebhookReceiver, webhookResponse } from '@exponentialcms/client';
 const receive = createWebhookReceiver({
   secret: process.env.EXPONENTIAL_WEBHOOK_SECRET!,
-  invalidate: (tags) => { for (const tag of tags) revalidateTag(tag); revalidateTag('dq'); },
+  invalidate: (tags) => { for (const tag of tags) revalidateTag(tag); },   // tagsForEvent(): c, l, pl, p of the paths, dq
 });
 export async function POST(request: Request) { return webhookResponse(await receive(request)); }
 ```
 
 Notes: [@exponentialcms/next](https://github.com/se7enxweb/exponentialcms-next) packages this pattern (tags for cached
-functions, the webhook route, previews). Purge `p<ancestor>` tags too if pages list deep subtrees
-([caching](caching.md#from-an-event-to-the-tags-to-purge)).
+functions, the webhook route, previews). The tags of an event include `p<ancestor>` of the content's paths and `dq`,
+so subtree listings and search pages are revalidated too.
 
 ## 19. Purging a CDN by tag
 

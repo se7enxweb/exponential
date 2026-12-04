@@ -164,12 +164,9 @@ instead of each visitor's address counting under `RateLimitAnonymous`.
 ./console exp:graphql:enable --siteaccess=site --key-for=frontend-reader --key-public --apply
 ```
 
-> [!IMPORTANT]
-> Every key, public ones included, is also counted by the REST layer's own key limit, `rest.ini [ApiKeySettings]
-> RateLimitPerMinute` (120 a minute by default, counted in APCu per PHP-FPM pool or Velocity server; not enforced
-> without APCu). Requests answered early from the GraphQL response cache never reach it, but uncached requests do.
-> For a public key in front of a busy site, raise `RateLimitPerMinute` (it applies to every key) or set it to `0`,
-> and rely on `RateLimitPublicKey`.
+A public read key is not counted by the REST layer's own per-key limit (`rest.ini [ApiKeySettings]
+RateLimitPerMinute`, which every other key has): `RateLimitPublicKey` alone limits it, in early answers of the response
+cache and in requests that reach the kernel alike.
 
 A public read key is still a secret in one sense: anyone who copies it gets your front end's budget. Revoke and
 replace it when it is abused; the front end needs a deploy with the new key.
@@ -304,7 +301,7 @@ for a key that only creates products. A key never gets a right its owner does no
 | key expired | `401 expired_token` | `expired` |
 | owner disabled, anonymous, or locked after failed logins | `401 invalid_token` | `owner` |
 | key limited to other siteaccesses | `401 invalid_token` | `siteaccess` |
-| key over `RateLimitPerMinute` | `429 rate_limited` (with `Retry-After`) | `rate_limited` (once a minute) |
+| key over `RateLimitPerMinute` (not a public read key) | `429 rate_limited` (with `Retry-After`) | `rate_limited` (once a minute) |
 | key sent in the query string or body | `401 invalid_token` | `transport` |
 | key without `graphql:read` | `403 insufficient_scope` | `scope` |
 | owner lost `content/read` | `403 insufficient_scope` | `policy` |
@@ -343,7 +340,7 @@ with status `401`: fix the key, do not retry.
 | `DefaultExpiryDays` / `MaxExpiryDays` | 90 / 365 | |
 | `MaxKeysPerUser` | 10 | active keys per user; 0 no limit |
 | `LastUsedInterval` | 60 | seconds between writes of last use |
-| `RateLimitPerMinute` | 120 | per key, in APCu; 0 no limit |
+| `RateLimitPerMinute` | 120 | per key except public read keys, in APCu; 0 no limit |
 | `Scopes[graphql:read]`, `Scopes[graphql:write]` | `content/read`, `content/edit` | the policy behind each scope |
 | `RouteScopes[expGraphQLRestController_query]`, `[..._subscribe]` | `graphql:read` | the scope the routes need |
 | `graphql.ini [GraphQLSettings] Introspection` | `signed-in` | who may read the schema |

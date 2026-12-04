@@ -101,11 +101,10 @@ kinds `publish`, `update`, `trash`, `delete`, `move`, `hide`, `reveal`, `mutatio
 are sent only to receivers that name them (`Events[]=clear`, `Events[]=newsletter.*`): older receivers never asked
 for them.
 
-**Known limitation (6.0.15): trash events without locations.** A `trash` event, and most `delete` events, carry
-empty `nodeIds` and `parentNodeIds` (and `mainNodeId` 0): the locations are already gone when the object is
-described. Purge by `c<objectId>`, which drops every cached answer that showed the object (lists that showed it carry
-its `c` tag too). Lists that did not show it (a later page, a `totalCount`) need a TTL or the parent's `pl` tag from
-your own records. See [Cache tags and invalidation](caching.md#from-an-event-to-the-tags-to-purge).
+**Trash and delete events name the locations the object had.** The kernel remembers each location just before it is
+removed, so a `trash` or `delete` event carries the `nodeIds`, `parentNodeIds` and `mainNodeId` the object had; an
+object purged from the trash later is described by its trash node. Every event also carries `purgeTags`, the cache
+tags to purge ([Cache tags and invalidation](caching.md#from-an-event-to-the-tags-to-purge)).
 
 ## The event record
 
@@ -130,6 +129,7 @@ your own records. See [Cache tags and invalidation](caching.md#from-an-event-to-
 | `mutation` | string or null | the GraphQL mutation, or `migration` for a migration's summary |
 | `migration` | string or null | the id of the migration that made the change |
 | `objectIds` | int[] | a migration's summary: the objects it changed (at most 1000) |
+| `purgeTags` | string[] | the cache tags of the answers the event may have made stale: `c<object>`, `l<node>`, the parents' `pl`, `l` and `p`, `p<node>` of every node of its paths, `dq`; `ez-all` for `clear`; empty for `ping` and package events |
 | `data` | object | a package event's declared fields; `clear`: `{"scope": "content"}`; absent for the kernel's other kinds |
 
 **What the journal stores** (version 1 of the line format, `"v": 1`): the fields above with `time` as a Unix time
@@ -244,7 +244,7 @@ Enabled=enabled
 | `URL` | | `https://` (or `http://`, for a receiver on the same network), with a host, without a user or password; redirects are not followed |
 | `Events[]` | every kernel kind but `clear` | kinds, package kinds, or namespaces (`shop.*`); an unknown package kind is a warning, still sent |
 | `SiteAccessList[]` | every siteaccess | only content below the root node of these siteaccesses (`content.ini [NodeSettings] RootNode`), in their languages (`SiteLanguageList[]`) |
-| `ClassList[]` | every class | only these class identifiers |
+| `ClassList[]` | every class but those of `[GraphQLSettings] ExcludedClassList[]` (user accounts and groups, settings classes) | only these class identifiers; name `user` or `user_group` here to receive account events |
 | `SubtreeList[]` | the whole tree | only content at or below these nodes |
 | `Secret` | `graphql.webhook.<name>` | the **name** of the signing secret in the secret store (Setup > Secrets), or `env:VARIABLE` |
 | `Payload` | `event` | `event`: the event; `query`: the answer of a persisted query |
@@ -293,7 +293,8 @@ process instead. To change a secret, set a new value in Setup > Secrets and on t
 {"data":{"contentEvent":{"id":"1796376216010281-d9f6e3ce","event":"publish","time":"2026-12-04T09:23:36.010Z",
   "objectId":312,"remoteId":"8f2c4b1e...","version":1,"classIdentifier":"ng_article","name":"Ten minutes a day",
   "language":"eng-US","languages":["eng-US"],"nodeIds":[868],"mainNodeId":868,"parentNodeIds":[556],
-  "oldParentNodeId":null,"newParentNodeId":null,"mutation":null,"migration":null,"objectIds":[]}},
+  "oldParentNodeId":null,"newParentNodeId":null,"mutation":null,"migration":null,"objectIds":[],
+  "purgeTags":["c312","l868","pl556","l556","p556","p2","p868","dq"]}},
  "extensions":{"schema":"exp-graphql-webhook/1","webhook":"front","delivery":"1796376240004112-c41d9e02","attempt":1}}
 ```
 
@@ -679,10 +680,11 @@ reliability and low latency uses a webhook, and pushes to its own clients from t
 
 ## Privacy
 
-- An event carries the object's `name`. Content of every class produces events, **user accounts included** (their
-  name is the person's name), although the classes `user` and `user_group` are not in the schema. A webhook without
-  `ClassList[]` receives them. **Set `ClassList[]`** (or `SubtreeList[]`/`SiteAccessList[]` below the content tree) for
-  every end point outside your own infrastructure.
+- An event carries the object's `name`. Content of every class produces events in the journal, **user accounts
+  included** (their name is the person's name). A webhook without `ClassList[]` does **not** receive the events of the
+  classes of `[GraphQLSettings] ExcludedClassList[]` (`user`, `user_group` and the settings classes by default); an end
+  point that needs them (a CRM sync) opts in by naming them in `ClassList[]`. Keep such end points inside your own
+  infrastructure.
 - Subscriptions check the subscriber's read rights per event; anonymous subscribers never see user accounts unless
   the role *Anonymous* may read them.
 - Package event kinds carry only declared fields (ids and states by convention).

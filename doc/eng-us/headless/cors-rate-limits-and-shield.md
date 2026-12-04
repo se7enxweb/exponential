@@ -158,7 +158,7 @@ PHP-FPM and Velocity worker of one server counts the same requests (no database,
 | Identity | Limit | Default per `RateLimitWindow` (60 s) |
 |---|---|---|
 | a personal API key (by key) | `RateLimit` | 600 |
-| a public read key (by key, every visitor together) | `RateLimitPublicKey` | 3000 |
+| a public read key (by key, every visitor together; not counted by `RateLimitPerMinute`) | `RateLimitPublicKey` | 3000 |
 | a signed-in user with an OAuth token or a session (by user) | `RateLimit` | 600 |
 | anonymous (by IP address) | `RateLimitAnonymous` | 120 |
 | the console | none | |
@@ -184,8 +184,7 @@ The request costs nothing beyond the count: no schema is built and no query runs
 `[ApiKeySettings] RateLimitPerMinute` (120) limits every personal API key per minute, counted in APCu (per PHP-FPM
 pool or per Velocity server; without APCu it is not enforced, and `oauthadmin/keys` says so). Over it: `429`
 `{"error":"rate_limited"}` with `Retry-After` until the minute ends. Early answers of the GraphQL response cache never
-reach this check. For a public read key in front of a busy site, raise it or set it to `0` and rely on
-`RateLimitPublicKey`.
+reach this check. A public read key is not counted here: `RateLimitPublicKey` limits it.
 
 ### Sizing
 
@@ -280,7 +279,7 @@ its `doc/cli.md`), and watch Setup > Request shield for refusals on `/api/`.
 | `429` with `Request-Shield-Challenge` | the shield's browser check on `/api/` | `challenge-exempt /api/**` |
 | `403` on cross-origin `POST` | the shield's `post-origin same` | `post-origin except /api/**` |
 | `429` `RATE_LIMITED` for all visitors at once | the anonymous limit counts the proxy's address | trusted proxies |
-| `429` `{"error":"rate_limited"}` with a key | `rest.ini RateLimitPerMinute` | raise it or set 0 |
+| `429` `{"error":"rate_limited"}` with a key | `rest.ini RateLimitPerMinute` (not for public read keys) | raise it or set 0 |
 | a key is ignored (anonymous) | `Authorization` not passed to PHP | pass the header through the web server |
 
 ## Settings
@@ -295,7 +294,7 @@ its `doc/cli.md`), and watch Setup > Request shield for refusals on `/api/`.
 | `MaxAge` | `600` | seconds a browser keeps a preflight; 0 none |
 | `AllowCredentials` | `disabled` | cookies on cross-origin requests |
 | `graphql.ini [GraphQLSettings] RateLimit` / `RateLimitAnonymous` / `RateLimitPublicKey` / `RateLimitWindow` | 600 / 120 / 3000 / 60 | |
-| `rest.ini [ApiKeySettings] RateLimitPerMinute` | `120` | per key, APCu |
+| `rest.ini [ApiKeySettings] RateLimitPerMinute` | `120` | per key except public read keys, APCu |
 | request shield rules | `exponential.rules` + the site's file | see the extension's reference |
 
 ## Related pages
