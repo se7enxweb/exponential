@@ -169,6 +169,57 @@ CREATE TABLE IF NOT EXISTS expmail_suppression (
   CONSTRAINT expmail_suppression_hash UNIQUE ( email_hash )
 );
 
+CREATE SEQUENCE expusernotif_id_seq AS INTEGER START WITH 1;
+CREATE TABLE IF NOT EXISTS expusernotif (
+  browser_pending integer DEFAULT 0 NOT NULL,
+  contentobject_id integer DEFAULT 0 NOT NULL,
+  created integer DEFAULT 0 NOT NULL,
+  data text DEFAULT NULL,
+  event_key character varying(64) DEFAULT '' NOT NULL,
+  id integer DEFAULT NEXT VALUE FOR expusernotif_id_seq NOT NULL,
+  is_pending integer DEFAULT 0 NOT NULL,
+  listed integer DEFAULT 0 NOT NULL,
+  owner_id integer DEFAULT 0 NOT NULL,
+  read_at integer DEFAULT 0 NOT NULL,
+  reference character varying(100) DEFAULT '' NOT NULL,
+  source character varying(50) DEFAULT '' NOT NULL,
+  "type" character varying(100) DEFAULT '' NOT NULL,
+  PRIMARY KEY ( id )
+);
+CREATE INDEX expusernotif_created ON expusernotif ( created );
+
+CREATE INDEX expusernotif_event ON expusernotif ( owner_id, "type", event_key );
+
+CREATE INDEX expusernotif_object ON expusernotif ( contentobject_id );
+
+CREATE INDEX expusernotif_owner ON expusernotif ( owner_id, listed, is_pending, created );
+
+CREATE INDEX expusernotif_ref ON expusernotif ( source, reference );
+
+
+CREATE SEQUENCE expusernotif_delivery_id_seq AS INTEGER START WITH 1;
+CREATE TABLE IF NOT EXISTS expusernotif_delivery (
+  attempts integer DEFAULT 0 NOT NULL,
+  channel character varying(20) DEFAULT '' NOT NULL,
+  created integer DEFAULT 0 NOT NULL,
+  id integer DEFAULT NEXT VALUE FOR expusernotif_delivery_id_seq NOT NULL,
+  modified integer DEFAULT 0 NOT NULL,
+  notification_id integer DEFAULT 0 NOT NULL,
+  payload text DEFAULT NULL,
+  reason character varying(100) DEFAULT '' NOT NULL,
+  reference character varying(100) DEFAULT '' NOT NULL,
+  siteaccess character varying(100) DEFAULT '' NOT NULL,
+  source character varying(50) DEFAULT '' NOT NULL,
+  state character varying(20) DEFAULT '' NOT NULL,
+  transport character varying(50) DEFAULT '' NOT NULL,
+  "type" character varying(100) DEFAULT '' NOT NULL,
+  PRIMARY KEY ( id )
+);
+CREATE INDEX expusernotif_dlv_notif ON expusernotif_delivery ( notification_id );
+
+CREATE INDEX expusernotif_dlv_state ON expusernotif_delivery ( state, siteaccess, created );
+
+
 CREATE SEQUENCE ezapprove_items_id_seq AS INTEGER START WITH 1;
 CREATE TABLE IF NOT EXISTS ezapprove_items (
   collaboration_id integer DEFAULT 0 NOT NULL,
