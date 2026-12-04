@@ -19,7 +19,7 @@ class expApiOperation
 
     /** The keys a descriptor may have. */
     const KEYS = array( 'id', 'kind', 'http', 'summary', 'description', 'input', 'output', 'policy', 'scope', 'handler', 'deprecated',
-                        'internal', 'events' );
+                        'internal', 'events', 'access' );
 
     /**
      * @param string $set
@@ -83,6 +83,8 @@ class expApiOperation
             $errors[] = "$label: summary is missing";
         if ( !isset( $descriptor['handler'] ) || !is_callable( $descriptor['handler'] ) )
             $errors[] = "$label: handler is not callable";
+        if ( isset( $descriptor['access'] ) && !is_callable( $descriptor['access'] ) )
+            $errors[] = "$label: access is not callable";
 
         $input = isset( $descriptor['input'] ) ? $descriptor['input'] : array( 'type' => 'object', 'properties' => array() );
         if ( !is_array( $input ) || !isset( $input['type'] ) || $input['type'] !== 'object' )
@@ -121,7 +123,7 @@ class expApiOperation
 
         $policy = isset( $descriptor['policy'] ) ? $descriptor['policy'] : null;
         if ( !( $policy === 'public' || $policy === 'user' || ( is_array( $policy ) && count( $policy ) === 2
-                && preg_match( '/^[a-z0-9_]+$/i', (string)$policy[0] ) && preg_match( '/^[a-z0-9_]+$/i', (string)$policy[1] ) ) ) )
+                && preg_match( '/^[a-z0-9_]+$/i', (string)$policy[0] ) && preg_match( '/^([a-z0-9_]+|\*)$/i', (string)$policy[1] ) ) ) )
             $errors[] = "$label: policy must be 'public', 'user' or array( module, function )";
         $scope = isset( $descriptor['scope'] ) ? (string)$descriptor['scope'] : ( $kind === 'query' ? 'read' : 'edit' );
         if ( !preg_match( '/^[a-z][a-z0-9_]*(?::[a-z][a-z0-9_]*)?$/', $scope ) )
@@ -149,6 +151,7 @@ class expApiOperation
             'deprecated' => $deprecated === '' ? 'deprecated' : $deprecated,
             'internal' => !empty( $descriptor['internal'] ),
             'events' => isset( $descriptor['events'] ) ? array_values( array_map( 'strval', (array)$descriptor['events'] ) ) : array(),
+            'access' => isset( $descriptor['access'] ) ? $descriptor['access'] : null,
         ), array() );
     }
 
@@ -194,7 +197,7 @@ class expApiOperation
      */
     public static function describe( array $operation )
     {
-        unset( $operation['handler'] );
+        unset( $operation['handler'], $operation['access'] );
         return $operation;
     }
 }

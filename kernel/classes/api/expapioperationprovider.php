@@ -25,6 +25,8 @@
  *   'deprecated' null, or the reason (OpenAPI deprecated, GraphQL @deprecated; the contract check allows the removal)
  *   'internal'   true: never shown to a public request (anonymous or a public read key)
  *   'events'     the event kinds it can emit (documentation and the event registry)
+ *   'access'     optional: function( eZUser $user ): bool, a check beside the policy (a limitation the policy alone
+ *                cannot express, such as ezjscore/call with a FunctionList); false hides and refuses the operation
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)

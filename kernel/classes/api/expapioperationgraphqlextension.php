@@ -190,6 +190,7 @@ class expApiOperationGraphQLExtension implements expGraphQLSchemaExtension, expG
         $call = new expApiOperationCall( $operation, $user, $key, $public,
                                          $console ? expApiOperationCall::TRANSPORT_CONSOLE : expApiOperationCall::TRANSPORT_GRAPHQL,
                                          $ctx instanceof expGraphQLContext ? $ctx->baseUrl : '' );
+        $call->bearer = $ctx instanceof expGraphQLContext && in_array( $ctx->authMode, array( expGraphQLContext::AUTH_API_KEY, expGraphQLContext::AUTH_TOKEN ), true );
         // GraphQL gives absent arguments as missing and explicit nulls as null: the schema check treats null as a value
         $args = self::plain( $args );
         try
