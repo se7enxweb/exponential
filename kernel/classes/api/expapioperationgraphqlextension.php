@@ -9,7 +9,9 @@
  * Type mapping: string String (an enum of valid names an enum type), integer Int, number Float, boolean Boolean, array
  * a list, an object with properties an object type (an input object type, named <Name>Input, in arguments), any other
  * object, oneOf or anyOf the scalar JSONValue. A property is non-null when it is required and its type does not admit
- * null. Inline objects are named <Operation><Property> (searchSuggest.items: SearchSuggestItems).
+ * null. Inline objects are named <Operation><Property> (searchSuggest.items: SearchSuggestItems). A component schema
+ * with x-graphql-name is the GraphQL type of that name instead (a set that took over GraphQL fields an extension
+ * defined before keeps their type names, an input type without the suffix Input); the catalogue checks the name.
  *
  * The schema shows only the operations the request may call (expApiOperationCatalogue::visibleTo()); the console
  * (exp:graphql:schema:export) shows all of them. The name of the extension carries the hash of what it shows, so the
@@ -191,6 +193,7 @@ class expApiOperationGraphQLExtension implements expGraphQLSchemaExtension, expG
                                          $console ? expApiOperationCall::TRANSPORT_CONSOLE : expApiOperationCall::TRANSPORT_GRAPHQL,
                                          $ctx instanceof expGraphQLContext ? $ctx->baseUrl : '' );
         $call->bearer = $ctx instanceof expGraphQLContext && in_array( $ctx->authMode, array( expGraphQLContext::AUTH_API_KEY, expGraphQLContext::AUTH_TOKEN ), true );
+        $call->context = $ctx instanceof expGraphQLContext ? $ctx : null;
         // GraphQL gives absent arguments as missing and explicit nulls as null: the schema check treats null as a value
         $args = self::plain( $args );
         try
@@ -294,6 +297,8 @@ class expApiOperationGraphQLExtension implements expGraphQLSchemaExtension, expG
         if ( is_array( $type ) || isset( $schema['oneOf'] ) || isset( $schema['anyOf'] ) )
             return self::json( $types );
         $name = isset( $schema['x-name'] ) ? (string)$schema['x-name'] : $hint;
+        // a component may keep a GraphQL type name it had before the catalogue (an input type without the suffix Input)
+        $graphqlName = isset( $schema['x-graphql-name'] ) && is_string( $schema['x-graphql-name'] ) ? $schema['x-graphql-name'] : null;
         switch ( $type )
         {
             case 'string':
@@ -303,8 +308,9 @@ class expApiOperationGraphQLExtension implements expGraphQLSchemaExtension, expG
                     foreach ( $schema['enum'] as $value )
                         $values[(string)$value] = array( 'value' => (string)$value );
                     $description = isset( $schema['description'] ) ? (string)$schema['description'] : null;
-                    return $types->register( $name, function () use ( $name, $values, $description ) {
-                        return new EnumType( array( 'name' => $name, 'description' => $description, 'values' => $values ) );
+                    $enumName = $graphqlName !== null ? $graphqlName : $name;
+                    return $types->register( $enumName, function () use ( $enumName, $values, $description ) {
+                        return new EnumType( array( 'name' => $enumName, 'description' => $description, 'values' => $values ) );
                     } );
                 }
                 return Type::string();
@@ -321,7 +327,7 @@ class expApiOperationGraphQLExtension implements expGraphQLSchemaExtension, expG
             case 'object':
                 if ( !isset( $schema['properties'] ) || !is_array( $schema['properties'] ) || !$schema['properties'] )
                     return self::json( $types );
-                $typeName = $input ? $name . 'Input' : $name;
+                $typeName = $graphqlName !== null ? $graphqlName : ( $input ? $name . 'Input' : $name );
                 $description = isset( $schema['description'] ) ? (string)$schema['description'] : null;
                 $extension = $this;
                 $required = isset( $schema['required'] ) ? (array)$schema['required'] : array();

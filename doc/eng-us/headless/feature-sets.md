@@ -49,7 +49,8 @@ php bin/php/ezcache.php --clear-tag=ini --allow-root-user
 php bin/php/ezcache.php --clear-id=graphql --allow-root-user
 ```
 
-The set `operations` comes with the first set you switch on. Which sets exist depends on the kernel version and the
+The set `operations` comes with the first set you switch on that is there: a set an extension switches on for
+itself (`cjw_newsletter`'s `newsletter`) adds nothing, not even `operations`, while its own switch is still off. Which sets exist depends on the kernel version and the
 active extensions; `./console exp:api:openapi:export` lists their paths, and every set has its own page in this
 section.
 
@@ -134,7 +135,9 @@ REST answers `application/problem+json` (RFC 9457); GraphQL gives the error with
 | 429 | `rate_limited` | `RATE_LIMITED` | over the rate limit |
 | 500 | `internal`, `contract_violation` | `INTERNAL` | the operation failed (the site's error log has the reason), or answered outside its output schema while `ValidateAnswers=enabled` |
 
-A set may add codes of its own; its page lists them. A code, once released, stays.
+A set may add codes of its own; its page lists them. A code, once released, stays. A set that took over GraphQL
+fields an extension defined before keeps their `extensions.code` (`DISABLED`, say) with the fifth argument of
+`expApiProblem( status, detail, code, extra, graphqlCode )`.
 
 ## Writing a feature set (for extension authors)
 
@@ -216,7 +219,9 @@ The handler gets the input already checked against the input schema (the kernel'
 `enum`, `required`, `additionalProperties`, lengths, `pattern`, `minimum`/`maximum`, `items`, `oneOf` ...). It reads
 through the rights of `$call->user`, as every kernel read does. `$call->public` is true for anonymous requests and
 public read keys; never answer internal data then. To refuse, throw `expApiProblem( status, detail, code )`. Any
-other exception becomes a 500 with the reason in the error log only.
+other exception becomes a 500 with the reason in the error log only. Over GraphQL, `$call->context` is the
+`expGraphQLContext` of the request (how it signed in, its HTTP method, the form token check, the request id, the
+audit), for a set that applies the GraphQL API's own rules; over REST and in the console it is `null`.
 
 A provider with one fault (a schema without the set prefix, a reference to a missing schema, an id of another set, a
 path the content API already has, a `GET` argument that is an object ...) is left out whole, with the reason in the
@@ -238,6 +243,23 @@ error log, so a broken set never becomes half a contract.
 | object of free form, `oneOf`, `anyOf` | the same | the scalar `JSONValue` |
 | component `<Name>` | `#/components/schemas/<Name>` | type `<Name>` |
 | `deprecated` | `deprecated: true` | `@deprecated(reason:)` |
+
+### Taking over fields an extension defined before
+
+An extension that had hand-written GraphQL fields moves them onto the catalogue under the same names, so there is one
+contract and existing clients keep working:
+
+- the operation ids give the old names (`newsletter.subscribe`: `newsletterSubscribe`);
+- the component schemas carry the old type names; a component used only as an argument keeps a name without the
+  suffix `Input` with `'x-graphql-name' => '<Name>'` (checked like a component name: the set prefix, not taken);
+- an optional argument that clients may send as `null` is typed `array( '<type>', 'null' )`;
+- an answer that was nullable is `'output' => array( 'oneOf' => array( array( '$ref' => ... ), array( 'type' => 'null' ) ) )`;
+- refusals keep their GraphQL codes (the fifth argument of `expApiProblem`), and `$call->context` gives the GraphQL
+  request where the old rules need it;
+- the hand-written fields step aside on a kernel with the catalogue (their schema extension answers `isAvailable()`
+  false), so no field is defined twice.
+
+A parity test of the extension compares the SDL of both. `cjw_newsletter` 5.2.1 is the first such set.
 
 Extensions beside the standard: every OpenAPI operation of a set has `x-exponential-operation` (the id),
 `x-graphql-field` (`Query.<name>` or `Mutation.<name>`) and `x-exponential-scope`; the document has

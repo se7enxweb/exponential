@@ -39,6 +39,9 @@ class expApiOperationCatalogue
     /** @var self[] siteaccess => catalogue of the settings (per request) */
     protected static $instances = array();
 
+    /** @var array the x-graphql-name of the components => the component */
+    protected $graphqlNames = array();
+
     /**
      * @param expApiOperationProvider[] $providers
      * @param string[] $reservedPaths paths the operations may not take (the content API's own)
@@ -71,6 +74,21 @@ class expApiOperationCatalogue
                     $problems[] = "$set: the schema $name is not a JSON Schema";
                 else
                     $schemas[$name] = $schema;
+            }
+            // x-graphql-name: the GraphQL type name of a component, which takes it like a component name
+            $graphqlNames = array();
+            foreach ( $schemas as $name => $schema )
+            {
+                if ( !isset( $schema['x-graphql-name'] ) )
+                    continue;
+                $graphqlName = $schema['x-graphql-name'];
+                if ( !is_string( $graphqlName ) || strpos( $graphqlName, $prefix ) !== 0 || !preg_match( '/^[A-Z][A-Za-z0-9]*$/', $graphqlName ) )
+                    $problems[] = "$set: the x-graphql-name of the schema $name must be PascalCase and start with $prefix";
+                else if ( ( $graphqlName !== $name && ( isset( $schemas[$graphqlName] ) || isset( $this->schemas[$graphqlName] ) ) )
+                          || isset( $reservedLower[strtolower( $graphqlName )] ) || isset( $this->graphqlNames[$graphqlName] ) || isset( $graphqlNames[$graphqlName] ) )
+                    $problems[] = "$set: the x-graphql-name $graphqlName of the schema $name is taken";
+                else
+                    $graphqlNames[$graphqlName] = $name;
             }
             $known = array_merge( array_keys( $schemas ), $reservedSchemas );
             $operations = array();
@@ -110,6 +128,7 @@ class expApiOperationCatalogue
             $this->sets[$set] = array( 'description' => (string)$provider->description(), 'version' => (string)$provider->version() );
             $this->schemas += $schemas;
             $this->operations += $operations;
+            $this->graphqlNames += $graphqlNames;
         }
         ksort( $this->operations );
         ksort( $this->schemas );
@@ -144,6 +163,10 @@ class expApiOperationCatalogue
                 if ( ( $provider->set() === 'operations' || in_array( $provider->set(), $enabled, true ) ) && $provider->isAvailable() )
                     $providers[] = $provider;
             }
+            // the list of operations only beside a set that is there (or where it is switched on itself): a set an
+            // extension switches on, whose own switch is still off, adds nothing to the contract
+            if ( count( $providers ) === 1 && $providers[0]->set() === 'operations' && !in_array( 'operations', $enabled, true ) )
+                $providers = array();
         }
         $catalogue = new self( $providers, self::reservedPaths(), self::reservedSchemas() );
         foreach ( $catalogue->errors() as $error )

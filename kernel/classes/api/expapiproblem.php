@@ -33,19 +33,25 @@ class expApiProblem extends Exception
     /** @var array more members of the problem document (errors: the failed checks of the input) */
     public $extra;
 
+    /** @var string|null the GraphQL code when it is not the one of the status (null: the status's) */
+    public $graphqlCodeOverride;
+
     /**
      * @param int $status an HTTP status of STATUSES
      * @param string $detail a sentence for a human
      * @param string|null $code a stable code (lower snake case); null: the default code of the status
      * @param array $extra
+     * @param string|null $graphqlCode extensions.code in GraphQL when it is not the one of the status: a set that took
+     *        over GraphQL fields keeps the codes they answered before (DISABLED ...); upper snake case
      */
-    public function __construct( $status, $detail, $code = null, array $extra = array() )
+    public function __construct( $status, $detail, $code = null, array $extra = array(), $graphqlCode = null )
     {
         $status = isset( self::STATUSES[(int)$status] ) ? (int)$status : 500;
         parent::__construct( (string)$detail );
         $this->status = $status;
         $this->problemCode = $code !== null && $code !== '' ? (string)$code : self::STATUSES[$status][0];
         $this->extra = $extra;
+        $this->graphqlCodeOverride = is_string( $graphqlCode ) && preg_match( '/^[A-Z][A-Z0-9_]*$/', $graphqlCode ) ? $graphqlCode : null;
     }
 
     /**
@@ -53,6 +59,8 @@ class expApiProblem extends Exception
      */
     public function graphqlCode()
     {
+        if ( $this->graphqlCodeOverride !== null )
+            return $this->graphqlCodeOverride;
         return self::STATUSES[$this->status][1];
     }
 
