@@ -41,6 +41,15 @@ class expGraphQLTestLocation extends expGraphQLLocation
     public function sortArray() { return $this->data['sortArray']; }
 }
 
+/** The administrator of the tests: content/read on every class, as the Administrator role gives it. */
+class expGraphQLTestAdminUser extends eZUser
+{
+    public function hasAccessTo( $module, $function = false )
+    {
+        return array( 'accessWord' => 'yes' );
+    }
+}
+
 class expGraphQLTestContent extends expGraphQLContent
 {
     /** @var array */
@@ -290,8 +299,10 @@ class expGraphQLSchemaTest extends PHPUnit\Framework\TestCase
     {
         $builder = $builder ?: self::builder();
         $userId = $authMode === expGraphQLContext::AUTH_ANONYMOUS ? (int)eZINI::instance()->variable( 'UserSettings', 'AnonymousUserID' ) : 14;
-        $user = new eZUser( array( 'contentobject_id' => $userId, 'login' => $userId === 14 ? 'admin' : 'anonymous', 'email' => '', 'password_hash' => '',
-                                   'password_hash_type' => 2 ) );
+        $row = array( 'contentobject_id' => $userId, 'login' => $userId === 14 ? 'admin' : 'anonymous', 'email' => '', 'password_hash' => '',
+                      'password_hash_type' => 2 );
+        // the administrator reads every class (contentClasses lists the classes the user may read; no roles without a database)
+        $user = $userId === 14 ? new expGraphQLTestAdminUser( $row ) : new eZUser( $row );
         $context = new expGraphQLContext( $user, $authMode, self::repository( $builder ), 'https://example.com' );
         $server = new expGraphQLServer( $builder );
         return $server->execute( $query, $variables, null, $context );
