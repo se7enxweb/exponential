@@ -13,9 +13,11 @@ name: PHPUnit
 # Nothing loses coverage: each leg that a push skips runs every night and on every pull request and tag.
 # The rule is the expression  github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')  ("full" below).
 #
-# Where the jobs run: the DB-less and database PHPUnit jobs of a push, schedule or dispatch in se7enxweb/exponential
-# itself run on our own runner (labels self-hosted, 7x-db), an Ubuntu image like GitHub's runner with its own
-# Docker. A pull request, and so every fork's code, always runs on GitHub-hosted runners only.
+# Where the jobs run: every job of this workflow runs on GitHub-hosted runners (the repository is public, so they
+# cost nothing). The DB-less PHPUnit job ran on our own runner on db until 2026-12-04; that one runner took the legs
+# one after the other and, on a busy db, a leg passed its 30 minutes. The databases are service containers of the
+# jobs that need them. The DB-less job is split into three shards per PHP version (kernel-classes, lib, and every
+# other suite), so each one ends well inside its time limit.
 on:
   push:
     branches: [ main, master ]
@@ -48,11 +50,9 @@ env:
 
 jobs:
   phpunit:
-    name: PHPUnit (PHP ${{ matrix.php }})
-    # Our runner on db (an Ubuntu image like GitHub's own runner) for a push, schedule or dispatch of
-    # se7enxweb/exponential itself; a pull request, and so any fork's code, runs on GitHub-hosted runners only
-    runs-on: ${{ (github.repository == 'se7enxweb/exponential' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')) && fromJSON('["self-hosted", "7x-db"]') || 'ubuntu-latest' }}
-    # A green run takes about 6 minutes; a hung test or install stops here, not at the 6 hour default
+    name: PHPUnit (PHP ${{ matrix.php }}, ${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    # A shard takes well under 15 minutes; a hung test or install stops here, not at the 6 hour default
     timeout-minutes: 30
 
     strategy:
@@ -60,6 +60,9 @@ jobs:
       matrix:
         # PHPUnit 10+ needs 8.1; PHP 8.0 is checked by quality.yml (php80). Core run: the oldest and the newest only.
         php: ${{ fromJSON((github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) && '["8.1", "8.2", "8.3", "8.4", "8.5"]' || '["8.1", "8.5"]') }}
+        # The suites of phpunit.xml in three parallel parts: the two largest on their own, every other suite in the
+        # third (--exclude-testsuite), so a suite added to phpunit.xml is run without a change here.
+        shard: [kernel-classes, lib, other]
 
     steps:
       - name: Checkout code
@@ -167,6 +170,10 @@ jobs:
           for flag in --display-warnings --display-phpunit-notices; do
             grep -q -- "$flag" <<< "$help" && flags+=("$flag")
           done
+          case "${{ matrix.shard }}" in
+            other) flags+=(--exclude-testsuite kernel-classes,lib) ;;
+            *)     flags+=(--testsuite "${{ matrix.shard }}") ;;
+          esac
           vendor/bin/phpunit --colors=always "${flags[@]}"
 
       # The Twig performance guard compares two engines in one process and skips itself while
@@ -175,6 +182,7 @@ jobs:
       # stood at 2.0-2.5 on PHP 8.2-8.5 from the day the guard arrived (budget 2.0), against 1.2-1.4 on PHP 8.5
       # with xdebug.mode=off. Here Xdebug stays loaded but does nothing (mode off), as on a production system.
       - name: Run the performance guard without Xdebug
+        if: matrix.shard == 'other'
         run: php -d xdebug.mode=off vendor/bin/phpunit --colors=always tests/tests/lib/twig/expTwigPerformanceGuardTest.php
 
       - name: Clean CI Composer overlay

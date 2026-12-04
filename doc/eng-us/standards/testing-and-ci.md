@@ -88,13 +88,12 @@ and 8.3, the `composer.json` range (13) on PHP 8.4 and 8.5. `phpunit.xml` refere
 
 ## GitHub Actions workflows
 
-**What it is.** GitHub Actions runs the workflows in `.github/workflows/` on GitHub-hosted runners, and the core
-PHPUnit jobs of a push, a nightly or a manual run on the project's own runner (below).
+**What it is.** GitHub Actions runs the workflows in `.github/workflows/` on GitHub-hosted runners.
 
 | Workflow | Trigger | Jobs (PHP) | Blocks |
 |---|---|---|---|
 | `quality.yml` | push and pull request to `main`/`master`, by hand | `checks` (8.3, Node.js 22): PHP syntax of changed files, JavaScript syntax of changed files, file manifest, commit messages, code style (warning only); `phpstan` (8.3); `sniffs` (8.4): `phpunit --testsuite quality`; `php80` (8.0): `make lint80-all`, `composer install --no-dev`, boot smoke test `tests/bin/bootsmoke.php` | yes, except code style; the manifest is a warning on a pull request |
-| `phpunit.yml` | push and pull request to `main`/`master`, release tags `v*`, nightly 02:41 UTC, by hand; no paths filter | full run: `phpunit` matrix 8.1, 8.2, 8.3, 8.4, 8.5 (Node.js 22, ImageMagick, xdebug); `phpunit-db` on MySQL 8.0, PostgreSQL 13, 15, 18, 19 and MongoDB with PHP 8.3, `date.timezone=America/Los_Angeles`; the cluster backends and every other database job. Core run (a push to a branch): `phpunit` 8.1 and 8.5, `phpunit-db` MySQL and PostgreSQL 18, cluster backends PHP 8.5 | yes |
+| `phpunit.yml` | push and pull request to `main`/`master`, release tags `v*`, nightly 02:41 UTC, by hand; no paths filter | full run: `phpunit` matrix 8.1, 8.2, 8.3, 8.4, 8.5, each in three shards (`kernel-classes`, `lib`, every other suite) (Node.js 22, ImageMagick, xdebug); `phpunit-db` on MySQL 8.0, PostgreSQL 13, 15, 18, 19 and MongoDB with PHP 8.3, `date.timezone=America/Los_Angeles`; the cluster backends and every other database job. Core run (a push to a branch): `phpunit` 8.1 and 8.5, `phpunit-db` MySQL and PostgreSQL 18, cluster backends PHP 8.5 | yes |
 | `windows.yml` | as `phpunit.yml` (nightly 03:11 UTC) | full run: `windows` on Windows Server 2022 and 2025 with PHP 8.1 and 8.5, `odbc`, `upgrade`. Core run: `windows` on 2025 with PHP 8.5 | yes |
 | `performance.yml` | push and pull request changing PHP, templates, `settings/`, the German translation or `tests/benchmark/` | `micro` (8.5): `bin/php/benchmark.php micro` against `tests/benchmark/baseline.json`, one remeasure | no (`continue-on-error`) |
 | `ci-health.yml` | Mondays 06:17 UTC, by hand | `report`: `.github/scripts/ci_health_report.py` (pass rates, failing steps and tests, flaky runs) | no, reports only |
@@ -111,12 +110,12 @@ Common properties, all read from the workflow files:
   whole account, and a full run is some 70). Every leg a push skips runs in the nightly full run, on every pull
   request, on a manual dispatch and on a release tag, so nothing loses coverage. The rule, in each job's `if:` and
   matrix: `github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')`.
-- The project's own runner (labels `self-hosted`, `7x-db`) takes the `phpunit` and `phpunit-db` jobs of a push,
-  schedule or dispatch in `se7enxweb/exponential` itself. It runs in the image
-  `ghcr.io/catthehacker/ubuntu:act-24.04`, which mirrors GitHub's Ubuntu runner, on a Docker of its own, so the
-  jobs and their services on `127.0.0.1` work unchanged; containers, volumes and the workspace of a job are removed
-  before the next one starts. A pull request never runs there, so code from a fork only ever runs on GitHub-hosted runners, and a
-  first-time or outside contributor's pull request waits for approval before any workflow runs.
+- Every job runs on GitHub-hosted runners, the databases as service containers of the job. Until 2026-12-04 the
+  `phpunit` job of a push ran on the project's own runner (labels `self-hosted`, `7x-db`); that single runner took
+  the legs one after the other and, on a busy host, a leg passed its 30 minutes. The `phpunit` job is now split into
+  three shards per PHP version (`--testsuite kernel-classes`, `--testsuite lib`, and
+  `--exclude-testsuite kernel-classes,lib` for every other suite, so a new suite in `phpunit.xml` runs without a
+  workflow change). A first-time or outside contributor's pull request waits for approval before any workflow runs.
 - Every job has a timeout (20 or 30 minutes); Composer steps retry three times.
 - The PHPUnit jobs resolve dependencies fresh on every run (`composer.ci-phpunit.json`, not committed), so a new
   dependency release can change a result without a change in the repository.
