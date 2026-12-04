@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-3bc112408692b002f06a227f56fcc7e4  doc/changelogs/6.0/6.0.15.md
+6f5b70608e3e6164fb0d22e909a63069  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -31633,7 +31633,7 @@ ca2edd7518efd920fad847af48fee7c7  tests/tests/lib/ezdb/duckdb/expDuckDBDBTest.ph
 ee4a8315e7992d3485225e286e4527ab  tests/tests/lib/ezdb/duckdb/expDuckDBTestKit.php
 dad18aef64bd8021f413046018d795a0  tests/tests/lib/ezdb/duckdb/live/expDuckDBLiveTest.php
 b2531752edba78fe46c24719ca1c3089  .github/workflows/docker.yml
-eaea59683a426ae97bb6e8dfe401f972  docker/Dockerfile
+34a94be3d8f0e4b16a2d42d669721435  docker/Dockerfile
 ab51a8bca81f10abe0d938af084c72af  docker/Dockerfile.dockerignore
 eaa472aeb7d3100960df2d0d7ddcb9c2  docker/apache/exponential.conf
 254806f13923641d549da94da6597d8d  docker/apache/ports.conf

@@ -82,6 +82,17 @@ RUN set -eux; \
             --ignore-platform-req=ext-mongodb --ignore-platform-req=ext-oci8 && break; \
         [ "$attempt" = 3 ] && exit 1; sleep $((attempt * 15)); \
     done; \
+    # The GraphQL API runs on webonyx/graphql-php, which composer.json only suggests (and requires for development):
+    # the image carries it, so the API can be switched on in a container (exp:graphql:enable). composer.json stays as
+    # committed, so the upgrade check of the installation does not list it as changed.
+    cp composer.json /tmp/composer.json.committed; \
+    for attempt in 1 2 3; do \
+        composer require --update-no-dev --no-progress --no-interaction \
+            --ignore-platform-req=ext-mongodb --ignore-platform-req=ext-oci8 'webonyx/graphql-php:^15.32.3' && break; \
+        [ "$attempt" = 3 ] && exit 1; sleep $((attempt * 15)); \
+    done; \
+    cp /tmp/composer.json.committed composer.json; rm -f /tmp/composer.json.committed; \
+    test -f vendor/webonyx/graphql-php/src/GraphQL.php; \
     composer clear-cache; \
     # What the image must not carry: the Git metadata and the test suites.
     rm -rf .git tests; \
