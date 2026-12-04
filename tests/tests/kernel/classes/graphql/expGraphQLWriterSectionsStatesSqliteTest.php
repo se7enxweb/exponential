@@ -1,6 +1,6 @@
 <?php
 /**
- * The writer of the GraphQL mutations assignSection and setObjectStates on SQLite: a database file of its own with
+ * The writer of the GraphQL mutations assignSection, setObjectStates and restoreContent on SQLite: a database file of its own with
  * the kernel schema and the clean data, the administrator and the anonymous user of the clean data, a state group made
  * for the test. No installation and no GraphQL library needed.
  *
@@ -45,6 +45,9 @@ class expGraphQLWriterSectionsStatesSqliteTest extends TestCase
         $this->saved['access'] = array_key_exists( 'eZCurrentAccess', $GLOBALS ) ? array( $GLOBALS['eZCurrentAccess'] ) : null;
         if ( $this->saved['access'] === null )
             $GLOBALS['eZCurrentAccess'] = array( 'name' => 'test', 'type' => 1 );
+        // the kernel's operations (content/publish of a restore) are read from the kernel's modules
+        $this->saved['modules'] = eZModule::globalPathList();
+        eZModule::setGlobalPathList( array( 'kernel' ) );
         $GLOBALS['eZDBGlobalInstance'] = $this->db;
         $messages = array();
         $this->assertTrue( expKernelTableSchema::install( array(), $this->db, $root . '/share/db_schema.dba', $messages ), 'the kernel schema' );
@@ -60,6 +63,7 @@ class expGraphQLWriterSectionsStatesSqliteTest extends TestCase
         {
             if ( $this->saved['access'] === null )
                 unset( $GLOBALS['eZCurrentAccess'] );
+            eZModule::setGlobalPathList( $this->saved['modules'] );
             if ( $this->saved['db'] === null )
                 unset( $GLOBALS['eZDBGlobalInstance'] );
             else
@@ -213,6 +217,46 @@ class expGraphQLWriterSectionsStatesSqliteTest extends TestCase
             {
                 $this->assertSame( expGraphQLError::BAD_USER_INPUT, $e->errorCode(), 'unknown, not group/state, or a kernel group' );
             }
+        }
+    }
+
+    public function testContentIsRestoredFromTheTrash()
+    {
+        list( $nodeId, $objectId ) = $this->folderNode();
+        $parentRows = $this->db->arrayQuery( 'SELECT parent_node_id FROM ezcontentobject_tree WHERE node_id = ' . (int)$nodeId );
+        $parentId = (int)$parentRows[0]['parent_node_id'];
+        $this->writer( 14 );
+        eZContentObjectTreeNode::removeSubtrees( array( $nodeId ), true );
+        eZContentObject::clearCache();
+        $this->assertSame( eZContentObject::STATUS_ARCHIVED, (int)eZContentObject::fetch( $objectId )->attribute( 'status' ), 'in the trash' );
+
+        try
+        {
+            $this->writer( 10 )->restore( $objectId );
+            $this->fail( 'the anonymous user may not restore' );
+        }
+        catch ( expGraphQLError $e )
+        {
+            $this->assertSame( expGraphQLError::FORBIDDEN, $e->errorCode() );
+        }
+
+        $answer = $this->writer( 14 )->restore( $objectId );
+        $this->assertSame( expGraphQLWriter::PUBLISHED, $answer['status'] );
+        eZContentObject::clearCache();
+        $object = eZContentObject::fetch( $objectId );
+        $this->assertSame( eZContentObject::STATUS_PUBLISHED, (int)$object->attribute( 'status' ) );
+        $main = eZContentObjectTreeNode::fetch( (int)$object->attribute( 'main_node_id' ) );
+        $this->assertSame( $parentId, (int)$main->attribute( 'parent_node_id' ), 'back below its original parent' );
+        $this->assertNull( eZContentObjectTrashNode::fetchByContentObjectID( $objectId ), 'out of the trash' );
+
+        try
+        {
+            $this->writer( 14 )->restore( $objectId );
+            $this->fail( 'what is not in the trash is not restored' );
+        }
+        catch ( expGraphQLError $e )
+        {
+            $this->assertSame( expGraphQLError::NOT_FOUND, $e->errorCode() );
         }
     }
 }

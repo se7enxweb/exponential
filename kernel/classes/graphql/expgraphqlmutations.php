@@ -301,6 +301,18 @@ class expGraphQLMutations
                         function ( expGraphQLWriter $writer ) use ( $args ) { return $writer->setObjectStates( $args['id'], (array)$args['states'] ); } );
                 },
             ),
+            'restoreContent' => array(
+                'type' => $payload,
+                'description' => 'Restores content from the trash, below its original parent or below parentId (content/restore, content/create there).',
+                'args' => array( 'id' => array( 'type' => Type::nonNull( Type::int() ), 'description' => 'The content object id.' ),
+                                 'parentId' => array( 'type' => Type::int(), 'description' => 'The node id of the parent (default: the original one).' ) ),
+                'resolve' => function ( $root, $args, expGraphQLContext $ctx ) {
+                    return expGraphQLMutations::run( 'restoreContent', $ctx, $args, array( 'type' => 'object', 'id' => (int)$args['id'] ),
+                        function ( expGraphQLWriter $writer ) use ( $args ) {
+                            return $writer->restore( $args['id'], isset( $args['parentId'] ) ? (int)$args['parentId'] : null );
+                        } );
+                },
+            ),
             'uploadImage' => array(
                 'type' => $payload,
                 'description' => 'Creates an image from a file sent with the request (a multipart request, the variable of type Upload).',

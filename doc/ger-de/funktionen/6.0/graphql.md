@@ -748,6 +748,7 @@ Solange sie eingeschaltet sind, gelten für jede Mutation dieselben Regeln wie i
 | `addLocation(id, parentId)` | gibt Inhalt einen weiteren Ort |
 | `assignSection(nodeId, sectionId, scope)` | legt den Inhalt eines Orts in eine Sektion: `scope` `subtree` (der Standard, auch alles darunter, was der Benutzer zuweisen darf) oder `object`; nur eine Sektion, die `section/assign` für das Objekt erlaubt |
 | `setObjectStates(id, states)` | setzt Objektzustände, jeden als `gruppe/zustand` nach Bezeichner (`review/approved`); als Ganzes abgelehnt, wenn einer unbekannt ist (`BAD_USER_INPUT`) oder `state/assign` ihn nicht erlaubt (`FORBIDDEN`); die eigenen Gruppen des Kernels (`ez...`) werden hier nicht gesetzt |
+| `restoreContent(id, parentId)` | stellt Inhalt aus dem Papierkorb wieder her, unter seinem ursprünglichen Elternknoten oder unter `parentId` (nötig, wenn der ursprüngliche nicht mehr da ist): `content/restore` und `content/create` unter dem Elternknoten; veröffentlicht über `content/publish`, also laufen dessen Workflows |
 | `uploadImage(parentId, file, name, alt, classIdentifier, fieldIdentifier, nameIdentifier, language, publish)` | legt ein Bild aus einer mit der Anfrage gesendeten Datei an |
 | `uploadFromUrl(parentId, url, ...)` | legt ein Bild aus einer `https`-Adresse auf einem Host aus `UploadFromUrlHostList[]` an (Importe; aus, solange die Liste leer ist) |
 | `createPreviewToken(id, version, language, ttl)` | ein kurzlebiges Token, um eine Version (einen Entwurf) mit `preview(token:)` zu lesen |

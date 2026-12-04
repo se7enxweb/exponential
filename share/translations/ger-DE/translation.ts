@@ -87738,6 +87738,10 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Den Objektzustand %state gibt es nicht.</translation>
     </message>
     <message>
+        <source>The original location is gone: name the parentId to restore it below.</source>
+        <translation>Der ursprüngliche Ort ist nicht mehr da: Nennen Sie die parentId, unter der der Inhalt wiederhergestellt wird.</translation>
+    </message>
+    <message>
         <source>The content has a location below %parentId already.</source>
         <translation>Der Inhalt hat bereits einen Ort unter %parentId.</translation>
     </message>

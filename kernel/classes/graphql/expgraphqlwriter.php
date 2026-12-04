@@ -381,6 +381,84 @@ class expGraphQLWriter
     }
 
     /**
+     * Restores an object of the trash as the restore view of the administration does: back below its original parent,
+     * or below $parentId (needed when the original parent is gone), under content/restore and content/create below the
+     * parent; published through the kernel's operation content/publish (its workflows run).
+     *
+     * @param int $id
+     * @param int|null $parentId
+     * @return array
+     */
+    public function restore( $id, $parentId = null )
+    {
+        $object = (int)$id > 0 ? eZContentObject::fetch( (int)$id ) : null;
+        if ( !$object instanceof eZContentObject || (int)$object->attribute( 'status' ) !== eZContentObject::STATUS_ARCHIVED )
+            throw self::notFound();
+        $access = eZUser::currentUser()->hasAccessTo( 'content', 'restore' );
+        if ( $access['accessWord'] === 'no' )
+            throw self::forbidden();
+        $this->exposedClass( (string)$object->attribute( 'class_identifier' ) );
+        if ( $parentId !== null )
+            $parent = $this->readableNode( $parentId );
+        else
+        {
+            $trashNode = eZContentObjectTrashNode::fetchByContentObjectID( (int)$id );
+            $parent = $trashNode instanceof eZContentObjectTrashNode ? $trashNode->attribute( 'original_parent' ) : null;
+            if ( !$parent instanceof eZContentObjectTreeNode )
+                throw new expGraphQLError( expGraphQLMessage::tr( 'The original location is gone: name the parentId to restore it below.' ), expGraphQLError::BAD_USER_INPUT );
+            if ( !$parent->canRead() )
+                throw self::notFound();
+        }
+        $parentObject = $parent->attribute( 'object' );
+        if ( $parent->checkAccess( 'create', (int)$object->attribute( 'contentclass_id' ), (int)$parentObject->attribute( 'contentclass_id' ), false, false, $this->userId() ) != 1 )
+            throw self::forbidden();
+        $objectId = (int)$object->attribute( 'id' );
+        $version = $object->attribute( 'current' );
+        $db = eZDB::instance();
+        $db->begin();
+        try
+        {
+            foreach ( $version->attribute( 'node_assignments' ) as $assignment )
+                $assignment->purge();
+            $version->assignToNode( (int)$parent->attribute( 'node_id' ), true );
+            $object->setAttribute( 'status', eZContentObject::STATUS_DRAFT );
+            $object->store();
+            $version->setAttribute( 'status', eZContentObjectVersion::STATUS_DRAFT );
+            $version->store();
+            $object->restoreObjectAttributes();
+            $publish = function () use ( $objectId, $version ) {
+                return eZOperationHandler::execute( 'content', 'publish', array( 'object_id' => $objectId, 'version' => (int)$version->attribute( 'version' ) ) );
+            };
+            $result = class_exists( 'expAuditHook' )
+                ? expAuditHook::muted( array( 'content.object.create', 'content.object.publish', 'content.object.translate' ), $publish )
+                : $publish();
+            $status = self::workflowStatus( $result, self::PUBLISHED );
+            // out of the trash unless a workflow cancelled the publish
+            if ( $status !== self::CANCELLED )
+                eZContentObjectTrashNode::purgeForObject( $objectId );
+            eZContentObject::fixReverseRelations( $objectId, 'restore', false );
+        }
+        catch ( Throwable $e )
+        {
+            if ( $db->transactionCounter() > 0 )
+                $db->rollback();
+            throw $e;
+        }
+        $db->commit();
+        eZContentObject::clearCache( array( $objectId ) );
+        $restored = eZContentObject::fetch( $objectId );
+        $nodeId = $restored instanceof eZContentObject ? (int)$restored->attribute( 'main_node_id' ) : 0;
+        if ( class_exists( 'expAuditHook' ) )
+            expAuditHook::emit( 'content.object.restore', function () use ( $restored, $nodeId, $parent ) {
+                return array( 'object' => expAuditHook::object( $restored ), 'target' => array( 'type' => 'node', 'id' => (int)$parent->attribute( 'node_id' ) ),
+                              'after' => array( 'node' => $nodeId, 'parent' => (int)$parent->attribute( 'node_id' ) ) );
+            } );
+        eZContentCacheManager::clearContentCacheIfNeeded( $objectId, (int)$version->attribute( 'version' ) );
+        return array( 'status' => $status, 'contentId' => $objectId, 'nodeId' => $nodeId ?: null, 'version' => (int)$version->attribute( 'version' ),
+                      'content' => $status === self::PUBLISHED && $nodeId ? $this->repository->contentByNodeId( $nodeId ) : null );
+    }
+
+    /**
      * @param int $id
      * @param int $parentId
      * @return array

@@ -734,6 +734,7 @@ every mutation is held to the same rules as the administration:
 | `addLocation(id, parentId)` | places content at one more location |
 | `assignSection(nodeId, sectionId, scope)` | puts the content of a location into a section: `scope` `subtree` (the default, also everything below it that the user may assign) or `object`; only a section `section/assign` allows for the object |
 | `setObjectStates(id, states)` | sets object states, each as `group/state` by identifier (`review/approved`); refused as a whole when one is unknown (`BAD_USER_INPUT`) or `state/assign` does not allow it (`FORBIDDEN`); the kernel's own groups (`ez...`) are not set here |
+| `restoreContent(id, parentId)` | restores content from the trash below its original parent, or below `parentId` (needed when the original parent is gone): `content/restore` and `content/create` below the parent; published through `content/publish`, so its workflows run |
 | `uploadImage(parentId, file, name, alt, classIdentifier, fieldIdentifier, nameIdentifier, language, publish)` | creates an image from a file sent with the request |
 | `uploadFromUrl(parentId, url, ...)` | creates an image from an `https` address on a host of `UploadFromUrlHostList[]` (imports; off while the list is empty) |
 | `createPreviewToken(id, version, language, ttl)` | a short-lived token to read a version (a draft) with `preview(token:)` |
