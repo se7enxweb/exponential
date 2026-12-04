@@ -9,6 +9,13 @@
  * BatchSize and the cursor moves in the same transaction, so a crash never indexes a line twice or skips one.
  * Records written by the 4.x import (<LogDir>/imported/) are indexed too, without a chain check.
  *
+ * File keys: every node of a cluster writes its own live files, under the same names, each with a chain and line
+ * numbers of its own, while the nodes share one database. A live file's rows, cursor and state are therefore kept
+ * under "<node>/<file>" (audit.ini [AuditIndexSettings] NodeName, default the short host name), so two nodes never
+ * claim the same (channel, file_name, seq). A cursor of an older release (the file name alone) is taken over when
+ * the record before its offset in this node's file carries its last hash; otherwise the file is read from its start
+ * and the records already in the index are skipped by their id.
+ *
  * Nothing here runs at request time: the cronjob part (cronjobs/auditindex.php), the console when it opens,
  * exp:audit reindex and the upgrade script call it. One run at a time, under <LogDir>/.index.lock.
  *
@@ -49,6 +56,15 @@ class expAuditIndexer
     /** @var callable|null progress callback( string $message ) */
     protected $progress = null;
 
+    /** @var string|null this node's name in the file keys */
+    protected $node = null;
+
+    /** Longest node name in a file key (file_name holds 64 characters) */
+    const NODE_MAX = 24;
+
+    /** How far back a cursor's last record is looked for, in bytes */
+    const FIT_MAX = 4194304;
+
     /**
      * @param eZDBInterface|null $db
      * @param array|null $config expAuditConfig::get()
@@ -73,6 +89,119 @@ class expAuditIndexer
     public function logDir()
     {
         return $this->config['logDir'];
+    }
+
+    /** @return string this node's name in the file keys */
+    public function nodeName()
+    {
+        if ( $this->node === null )
+        {
+            $configured = isset( $this->settings['nodeName'] ) ? (string)$this->settings['nodeName'] : '';
+            $this->node = self::cleanNodeName( $configured !== '' ? $configured : ( function_exists( 'gethostname' ) ? (string)gethostname() : '' ), $configured === '' );
+        }
+        return $this->node;
+    }
+
+    /**
+     * A node name as the file keys use it: letters, digits, "-" and "_", at most NODE_MAX characters; "node" when
+     * nothing is left.
+     *
+     * @param string $name
+     * @param bool $hostName true: a host name, of which only the part before the first dot is kept
+     * @return string
+     */
+    public static function cleanNodeName( $name, $hostName = false )
+    {
+        $name = (string)$name;
+        if ( $hostName && strpos( $name, '.' ) !== false )
+            $name = (string)strstr( $name, '.', true );
+        $name = substr( (string)preg_replace( '/[^A-Za-z0-9_-]/', '', $name ), 0, self::NODE_MAX );
+        return $name !== '' ? $name : 'node';
+    }
+
+    /**
+     * The key a source's rows, cursor and state are stored under, and the cursor to go on from.
+     *
+     * A live file: "<node>/<file>"; its own cursor, else the cursor of an older release under the file name alone
+     * when it follows this node's file (cursorFitsFile()), else none (the file is read from its start). A file of
+     * the 4.x import keeps its name ("imported/<file>").
+     *
+     * @param array $src a sources() entry
+     * @param array $cursors cursors()
+     * @param string $node cleanNodeName()
+     * @return array key (string), cursor (array|null), adopted (bool: the cursor is the older release's, there is
+     *               none under key yet)
+     */
+    public static function startFor( array $src, array $cursors, $node )
+    {
+        if ( empty( $src['chained'] ) )
+        {
+            $k = $src['channel'] . "\n" . $src['file'];
+            return array( 'key' => $src['file'], 'cursor' => isset( $cursors[$k] ) ? $cursors[$k] : null, 'adopted' => false );
+        }
+        $key = $node . '/' . $src['file'];
+        $own = $src['channel'] . "\n" . $key;
+        if ( isset( $cursors[$own] ) )
+            return array( 'key' => $key, 'cursor' => $cursors[$own], 'adopted' => false );
+        $old = $src['channel'] . "\n" . $src['file'];
+        if ( isset( $cursors[$old] ) && self::cursorFitsFile( $src['path'], $cursors[$old] ) )
+            return array( 'key' => $key, 'cursor' => $cursors[$old], 'adopted' => true );
+        return array( 'key' => $key, 'cursor' => null, 'adopted' => false );
+    }
+
+    /**
+     * Whether a cursor follows a file: its offset ends a line of the file and that line is the record of the
+     * cursor's last hash. A cursor at the start always fits; a cursor beyond the end, or whose last record is
+     * another one (a file of the same name written by another node), does not.
+     *
+     * @param string $path
+     * @param array $cursor byte_offset, last_hash
+     * @return bool
+     */
+    public static function cursorFitsFile( $path, array $cursor )
+    {
+        $offset = isset( $cursor['byte_offset'] ) ? (int)$cursor['byte_offset'] : 0;
+        $hash = isset( $cursor['last_hash'] ) ? (string)$cursor['last_hash'] : '';
+        if ( $offset <= 0 )
+            return true;
+        clearstatcache( true, $path );
+        if ( (int)@filesize( $path ) < $offset )
+            return false;
+        $h = @fopen( $path, 'rb' );
+        if ( !$h )
+            return false;
+        fseek( $h, $offset - 1 );
+        if ( fread( $h, 1 ) !== "\n" )
+        {
+            fclose( $h );
+            return false;
+        }
+        // the line that ends at the offset (without its "\n"), read backwards
+        $end = $offset - 1;
+        $pos = $end;
+        $buf = '';
+        $found = false;
+        while ( $pos > 0 && strlen( $buf ) < self::FIT_MAX )
+        {
+            $n = min( 65536, $pos );
+            $pos -= $n;
+            fseek( $h, $pos );
+            $buf = (string)fread( $h, $n ) . $buf;
+            $nl = strrpos( $buf, "\n" );
+            if ( $nl !== false )
+            {
+                $buf = substr( $buf, $nl + 1 );
+                $found = true;
+                break;
+            }
+        }
+        fclose( $h );
+        if ( !$found && $pos > 0 )
+            return false;
+        if ( $hash === '' )
+            return true;
+        $rec = json_decode( $buf, true );
+        return is_array( $rec ) && isset( $rec['hash'] ) && (string)$rec['hash'] === $hash;
     }
 
     /**
@@ -169,10 +298,15 @@ class expAuditIndexer
         $lastHashOfChannel = array();
         $read = 0; // records read (rows already in the index are read but not inserted)
 
+        $node = $this->nodeName();
         foreach ( $this->sources( isset( $options['channel'] ) ? $options['channel'] : null ) as $src )
         {
-            $key = $src['channel'] . "\n" . $src['file'];
-            $cursor = isset( $cursors[$key] ) ? $cursors[$key] : null;
+            $from = self::startFor( $src, $cursors, $node );
+            $src['key'] = $from['key'];
+            $key = $src['channel'] . "\n" . $src['key'];
+            $cursor = $from['cursor'];
+            // a cursor taken over from an older release is written under the new key (an INSERT) at the first batch
+            $hasCursor = $cursor !== null && !$from['adopted'];
             $offset = $cursor ? (int)$cursor['byte_offset'] : 0;
             $lastSeq = $cursor ? (int)$cursor['last_seq'] : 0;
             $lastHash = $cursor ? (string)$cursor['last_hash'] : '';
@@ -216,7 +350,7 @@ class expAuditIndexer
                     if ( $line === '' )
                         continue;
                     $rec = json_decode( $line, true );
-                    $row = is_array( $rec ) ? expAuditIndexRow::fromRecord( $rec, $line, $src['file'] ) : null;
+                    $row = is_array( $rec ) ? expAuditIndexRow::fromRecord( $rec, $line, $src['key'] ) : null;
                     if ( $row === null )
                     {
                         // a torn line (the writer repairs after it) or a line that is not a record: the chain
@@ -239,8 +373,8 @@ class expAuditIndexer
                     $batch[] = $row;
                     if ( count( $batch ) >= $this->settings['batchSize'] || $read + count( $batch ) >= $maxRows )
                     {
-                        $stats['rows'] += $this->commitBatch( $src, $batch, $pos, $lastSeq, $lastHash, $broken, $breakLine, $cursor !== null, $state !== null );
-                        $cursor = $cursor ?: array();
+                        $stats['rows'] += $this->commitBatch( $src, $batch, $pos, $lastSeq, $lastHash, $broken, $breakLine, $hasCursor, $state !== null );
+                        $hasCursor = true;
                         $state = $state ?: array();
                         $read += count( $batch );
                         $stats['batches']++;
@@ -254,7 +388,7 @@ class expAuditIndexer
             fclose( $h );
             if ( $batch || $pos > $offset )
             {
-                $stats['rows'] += $this->commitBatch( $src, $batch, $pos, $lastSeq, $lastHash, $broken, $breakLine, $cursor !== null, $state !== null );
+                $stats['rows'] += $this->commitBatch( $src, $batch, $pos, $lastSeq, $lastHash, $broken, $breakLine, $hasCursor, $state !== null );
                 $read += count( $batch );
                 if ( $batch )
                     $stats['batches']++;
@@ -310,7 +444,7 @@ class expAuditIndexer
                 }
                 $now = (int)round( microtime( true ) * 1000 );
                 $ch = "'" . $db->escapeString( $src['channel'] ) . "'";
-                $fn = "'" . $db->escapeString( $src['file'] ) . "'";
+                $fn = "'" . $db->escapeString( isset( $src['key'] ) ? $src['key'] : $src['file'] ) . "'";
                 $hash = $lastHash === '' ? 'NULL' : "'" . $db->escapeString( $lastHash ) . "'";
                 if ( $hasCursor )
                     $db->query( 'UPDATE ' . expAuditIndexSchema::CURSOR . ' SET byte_offset = ' . (int)$offset . ', last_seq = ' . (int)$lastSeq
@@ -396,13 +530,23 @@ class expAuditIndexer
         return $out;
     }
 
-    /** @return array "channel\nfile" => expaudit_file row */
-    public function fileStates()
+    /**
+     * @param bool $aliases also this node's states ("<node>/<file>") under "channel\nfile", over a state of an
+     *                      older release there (the console looks a live file up by its name)
+     * @return array "channel\nfile key" => expaudit_file row
+     */
+    public function fileStates( $aliases = true )
     {
         $out = array();
+        $prefix = $this->nodeName() . '/';
+        $mine = array();
         foreach ( (array)expAuditIndexSchema::tryArrayQuery( $this->db, 'SELECT * FROM ' . expAuditIndexSchema::FILE ) as $r )
+        {
             $out[$r['channel'] . "\n" . $r['file_name']] = $r;
-        return $out;
+            if ( $aliases && strpos( (string)$r['file_name'], $prefix ) === 0 )
+                $mine[$r['channel'] . "\n" . substr( (string)$r['file_name'], strlen( $prefix ) )] = $r;
+        }
+        return array_merge( $out, $mine );
     }
 
     /**
@@ -414,12 +558,13 @@ class expAuditIndexer
     {
         $cursors = expAuditIndexSchema::isInstalled( $this->db ) ? $this->cursors() : array();
         $out = array( 'bytes' => 0, 'files' => 0, 'channels' => array() );
+        $node = $this->nodeName();
         foreach ( $this->sources() as $src )
         {
             clearstatcache( true, $src['path'] );
             $size = (int)@filesize( $src['path'] );
-            $key = $src['channel'] . "\n" . $src['file'];
-            $behind = $size - ( isset( $cursors[$key] ) ? (int)$cursors[$key]['byte_offset'] : 0 );
+            $from = self::startFor( $src, $cursors, $node );
+            $behind = $size - ( $from['cursor'] ? (int)$from['cursor']['byte_offset'] : 0 );
             if ( $behind > 0 )
             {
                 $out['bytes'] += $behind;
@@ -449,6 +594,7 @@ class expAuditIndexer
         elseif ( isset( $f['channel'] ) )
             $f['channels'] = array( $f['channel'] );
         $rows = array();
+        $node = $this->nodeName();
         foreach ( $this->sources() as $src )
         {
             if ( !$src['chained'] )
@@ -457,8 +603,8 @@ class expAuditIndexer
                 continue;
             clearstatcache( true, $src['path'] );
             $size = (int)@filesize( $src['path'] );
-            $key = $src['channel'] . "\n" . $src['file'];
-            $offset = isset( $cursors[$key] ) ? (int)$cursors[$key]['byte_offset'] : 0;
+            $from = self::startFor( $src, $cursors, $node );
+            $offset = $from['cursor'] ? (int)$from['cursor']['byte_offset'] : 0;
             if ( $size <= $offset )
                 continue;
             $from = max( $offset, $size - $maxBytes );
@@ -475,7 +621,7 @@ class expAuditIndexer
             foreach ( $lines as $line )
             {
                 $rec = $line === '' ? null : json_decode( $line, true );
-                $row = is_array( $rec ) ? expAuditIndexRow::fromRecord( $rec, $line, $src['file'] ) : null;
+                $row = is_array( $rec ) ? expAuditIndexRow::fromRecord( $rec, $line, $from['key'] ) : null;
                 if ( $row !== null && expAuditIndexRow::matches( $row, $f ) )
                     $rows[] = $row;
             }
@@ -756,7 +902,8 @@ class expAuditIndexer
         if ( !expAuditIndexSchema::isInstalled( $this->db ) || empty( $result['files'] ) )
             return;
         $db = $this->db;
-        $states = $this->fileStates();
+        $states = $this->fileStates( false );
+        $node = $this->nodeName();
         $breakAt = array();
         foreach ( (array)$result['breaks'] as $b )
             if ( !isset( $breakAt[$b['file']] ) )
@@ -774,9 +921,10 @@ class expAuditIndexer
                 continue;
             $verified = isset( $breakAt[$file] ) ? 'broken' : ( isset( $repaired[$file] ) ? 'repaired' : 'intact' );
             $ch = "'" . $db->escapeString( $channel ) . "'";
-            $fn = "'" . $db->escapeString( $file ) . "'";
+            $key = $node . '/' . $file;
+            $fn = "'" . $db->escapeString( $key ) . "'";
             $line = isset( $breakAt[$file] ) ? $breakAt[$file] : 0;
-            if ( isset( $states[$channel . "\n" . $file] ) )
+            if ( isset( $states[$channel . "\n" . $key] ) )
                 expAuditIndexSchema::tryQuery( $db, 'UPDATE ' . expAuditIndexSchema::FILE . " SET verified = '$verified', verified_ms = $now, break_line = $line"
                                                     . " WHERE channel = $ch AND file_name = $fn" );
             else
