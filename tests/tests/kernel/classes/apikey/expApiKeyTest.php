@@ -19,6 +19,7 @@
  *  AK-10 basic authentication checks every password hash type the way the sign-in does
  *  AK-11 the scope catalogue comes from rest.ini, malformed entries left out
  *  AK-12 siteaccess limits: stored as siteaccess:<name> entries, never shown as scopes, empty means every siteaccess
+ *  AK-13 public read keys: only graphql:read, at least one siteaccess, an owner who only reads; stored as the entry public
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -246,5 +247,39 @@ class expApiKeyTest extends ezpTestCase
         $this->assertFalse( expApiKey::siteAccessAllowed( array( 'site' ), 'admin' ) );
         $this->assertFalse( expApiKey::siteAccessAllowed( array( 'site' ), '' ), 'no siteaccess known: refused' );
         $this->assertFalse( expApiKey::siteAccessAllowed( array( 'site' ), 'Site' ), 'names are compared exactly' );
+    }
+
+    /** AK-13 */
+    public function testPublicReadKeys()
+    {
+        $this->assertSame( '', expApiKey::publicProblem( array( 'graphql:read' ), array( 'site' ) ) );
+        $this->assertSame( '', expApiKey::publicProblem( array( 'graphql:read', 'graphql:read' ), array( 'site', 'eng_us' ) ) );
+        $this->assertStringContainsString( 'graphql:read', expApiKey::publicProblem( array( 'graphql:read', 'graphql:write' ), array( 'site' ) ), 'never a write scope' );
+        $this->assertStringContainsString( 'graphql:read', expApiKey::publicProblem( array( 'read' ), array( 'site' ) ), 'never a REST scope' );
+        $this->assertStringContainsString( 'graphql:read', expApiKey::publicProblem( array(), array( 'site' ) ) );
+        $this->assertStringContainsString( 'siteaccess', expApiKey::publicProblem( array( 'graphql:read' ), array() ), 'at least one siteaccess' );
+        $this->assertStringContainsString( 'siteaccess', expApiKey::publicProblem( array( 'graphql:read' ), array( '../x' ) ), 'a name a siteaccess may have' );
+
+        $key = new expApiKey( array( 'scopes' => 'graphql:read siteaccess:site public' ) );
+        $this->assertTrue( $key->isPublic() );
+        $this->assertTrue( $key->attribute( 'is_public' ) );
+        $this->assertSame( array( 'graphql:read' ), $key->scopeList(), 'public is not a scope' );
+        $this->assertSame( array( 'site' ), $key->siteAccessList() );
+        $this->assertFalse( ( new expApiKey( array( 'scopes' => 'graphql:read siteaccess:site' ) ) )->isPublic() );
+        $this->assertFalse( ( new expApiKey( array( 'scopes' => 'graphql:read publicity' ) ) )->isPublic(), 'the whole entry only' );
+
+        // create() refuses a public key with other scopes or without a siteaccess before it stores anything
+        foreach ( array( array( array( 'graphql:read', 'graphql:write' ), array( 'site' ) ), array( array( 'graphql:read' ), array() ) ) as $case )
+        {
+            try
+            {
+                expApiKey::create( 14, 'x', $case[0], 0, 14, $case[1], true );
+                $this->fail( 'a public key with ' . json_encode( $case ) );
+            }
+            catch ( InvalidArgumentException $e )
+            {
+                $this->assertNotSame( '', $e->getMessage() );
+            }
+        }
     }
 }

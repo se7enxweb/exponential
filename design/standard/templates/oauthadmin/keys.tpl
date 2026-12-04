@@ -129,6 +129,8 @@
             {foreach $key.scope_list as $scope}
                 <li class="exp-badge is-info" title="{if is_set( $scope_catalogue[$scope] )}{$scope_catalogue[$scope].name|wash} ({$scope_catalogue[$scope].policy|wash}){/if}">{$scope|wash}</li>
             {/foreach}
+            {if $key.is_public}<li class="exp-badge is-warn">{'Public'|i18n( 'design/admin/staticpublish' )}</li>{/if}
+            {foreach $key.siteaccess_list as $sa}<li class="exp-badge">{$sa|wash}</li>{/foreach}
             </ul>
         </div>
         <div class="exp-key-cell">

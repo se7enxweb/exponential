@@ -1273,7 +1273,8 @@ must not buffer the answer (`X-Accel-Buffering: no` is sent for nginx) and must 
 - **Persisted queries only**, for anonymous requests or for all (`PersistedQueriesOnly`, [above](#persisted-queries)):
   a production front end that only ever sends its own stored queries leaves nothing else to try.
 - **Rate limits.** A signed-in user or a personal API key may send `RateLimit` requests (600) in `RateLimitWindow`
-  seconds (60), an anonymous IP address `RateLimitAnonymous` (120); `0` switches a limit off. A request over its
+  seconds (60), an anonymous IP address `RateLimitAnonymous` (120), a public read key `RateLimitPublicKey` (3000); `0`
+  switches a limit off. A request over its
   limit is answered `429 Too Many Requests` with `RATE_LIMITED` and `Retry-After`, before any schema is built or
   query runs; every answer carries `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset`. The counters
   are small files in `var/cache/graphql/rate/` with an exclusive lock, so every PHP-FPM and every
@@ -1342,9 +1343,13 @@ siteaccess, under `RateLimitAnonymous` per address. That is the public read path
 API key in a page, since anybody can read it there. A key is for servers and build steps: `graphql:read` for queries
 (a code generator reading [`contentClasses`](#content-classes-for-code-generators), a static build),
 `graphql:write` for [mutations](#mutations) (with the owner's policies on each change), and the REST scopes
-(`read`, `publish`, `edit`, `remove`) for REST v2. A key is not bound to one siteaccess: it reads in every siteaccess
-whose `graphql.ini` enables the API, with its owner's policies, which a role assignment can limit by subtree or
-section. Visitors who sign in on a front end use OAuth tokens of their own account, which their own policies limit.
+(`read`, `publish`, `edit`, `remove`) for REST v2. A key reads in every siteaccess whose `graphql.ini` enables the API,
+with its owner's policies (which a role assignment can limit by subtree or section), unless it is
+[limited to siteaccesses](../../guides/api-keys.md#61-limiting-a-key-to-siteaccesses). The one key a page may carry is
+a **public read key** (`exp:graphql:keys --create --public --scope=graphql:read --key-siteaccess=site`): only
+`graphql:read`, only the siteaccesses it names, an owner whose roles only read (no `content/create`, `edit` or
+`remove`), and a rate limit of its own (`RateLimitPublicKey`) instead of the visitors' addresses sharing
+`RateLimitAnonymous`; see [API keys, public read keys](../../guides/api-keys.md#62-public-read-keys). Visitors who sign in on a front end use OAuth tokens of their own account, which their own policies limit.
 CORS and scopes are checked before a query runs, and refused requests count against the rate limits.
 
 ## Speed
@@ -1757,7 +1762,7 @@ The API keeps no state between requests (only the fact that the library is loade
 `HiddenFieldList[]`, `HiddenDatatypeList[]`, `Introspection`, `MaxDepth`, `MaxComplexity`, `MaxListLimit`,
 `DefaultListLimit`, `PersistedQueries`, `AutomaticPersistedQueries`, `MaxPersistedQueries`, `PersistedQueriesOnly`,
 `PersistedQueryDirectoryList[]`, `MaxQueryLength`, `ResponseCache`, `ResponseCacheTtl`, `CredentialCacheTtl`, `CacheTags`, `RateLimit`,
-`RateLimitAnonymous`, `RateLimitWindow`, `SchemaExtensionList[]`, `ImageAliasList[]`, `MutationsEnabled`,
+`RateLimitAnonymous`, `RateLimitWindow`, `RateLimitPublicKey`, `SchemaExtensionList[]`, `ImageAliasList[]`, `MutationsEnabled`,
 `AnonymousMutations`, `MaxUploadSize`, `UploadCheckList[]`, `FileDatatypeList[]`, `UploadFromUrlHostList[]`,
 `PreviewTokenTtl`, `MaxPreviewTokenTtl`, `Subscriptions`, `AnonymousSubscriptions`, `MaxSubscriptions`,
 `MaxSubscriptionsPerUser`, `MaxSubscriptionsPerAddress`, `SubscriptionHeartbeat`, `SubscriptionMaxDuration`,

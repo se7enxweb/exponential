@@ -80,6 +80,12 @@ class expGraphQLRateLimiterTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'user:14', $user['identity'] );
         $this->assertSame( (int)expGraphQL::setting( 'RateLimit', 600 ), $user['limit'] );
         $this->assertSame( 'key:7', expGraphQLRateLimiter::forRequest( expGraphQLContext::AUTH_API_KEY, $admin, 7, '192.0.2.9' )['identity'] );
+        $public = expGraphQLRateLimiter::forRequest( expGraphQLContext::AUTH_API_KEY, $admin, 7, '192.0.2.9', true );
+        $this->assertSame( 'key:7', $public['identity'], 'a public read key is counted by its id' );
+        $this->assertSame( (int)expGraphQL::setting( 'RateLimitPublicKey', 3000 ), $public['limit'], 'with a limit of its own' );
+        $this->assertSame( 3000, expGraphQLRateLimiter::publicKeyLimit(), 'graphql.ini RateLimitPublicKey' );
+        $this->assertSame( (int)expGraphQL::setting( 'RateLimit', 600 ), expGraphQLRateLimiter::forRequest( expGraphQLContext::AUTH_TOKEN, $admin, null, '', true )['limit'],
+                           'only a key can be public' );
         $this->assertNull( expGraphQLRateLimiter::forRequest( expGraphQLContext::AUTH_CONSOLE, $admin, null, '' )['identity'] );
     }
 }

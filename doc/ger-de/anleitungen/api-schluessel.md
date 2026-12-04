@@ -45,7 +45,7 @@ Hostnamen sind gekürzt oder durch Dokumentationswerte ersetzt (`example.com`, `
 3. [Einen Schlüssel mit curl benutzen](#3-einen-schlüssel-mit-curl-benutzen): [Routen](#31-routen-des-providers-ezp), [Berechtigungen](#32-berechtigungen-der-rest-schnittstelle)
 4. [Ihre Schlüssel rotieren und widerrufen](#4-ihre-schlüssel-rotieren-und-widerrufen)
 5. [Schlüssel für Ihre Benutzer einschalten](#5-schlüssel-für-ihre-benutzer-einschalten)
-6. [Bereiche](#6-bereiche): [Siteaccesses](#61-einen-schlüssel-auf-siteaccesses-beschränken)
+6. [Bereiche](#6-bereiche): [Siteaccesses](#61-einen-schlüssel-auf-siteaccesses-beschränken), [öffentliche Leseschlüssel](#62-öffentliche-leseschlüssel)
 7. [Die Administration: jeder Schlüssel, ein Benutzer, Widerruf](#7-die-administration-jeder-schlüssel-ein-benutzer-widerruf)
 8. [Audit und Grenzen](#8-audit-und-grenzen)
 9. [Wie die REST-Schicht einen Schlüssel auflöst](#9-wie-die-rest-schicht-einen-schlüssel-auflöst)
@@ -375,6 +375,32 @@ erzeugt wurde, ist ein solcher). Die Konsole macht dasselbe:
   einem beschränkten Schlüssel nie eine Antwort liefert, die ein anderer Siteaccess erzeugt hat.
 - Die Beschränkung wird beim Erzeugen festgelegt. Um einen Schlüssel in andere Siteaccesses zu verlegen, erzeugen Sie
   einen neuen und widerrufen den alten.
+
+### 6.2 Öffentliche Leseschlüssel
+
+Jeder Schlüssel in einer Seite ist öffentlich: Jeder kann ihn dort lesen. Ein Frontend, das im Browser einen eigenen
+Schlüssel will (eine eigene Ratenbegrenzung und eine eigene Audit-Spur, statt dass jede Besucheradresse unter
+`RateLimitAnonymous` fällt), verwendet einen **öffentlichen Leseschlüssel**. Er wird nur auf der Konsole erzeugt:
+
+```bash
+./console exp:graphql:keys --create --for=frontend-reader --scope=graphql:read --key-siteaccess=site --public --apply
+./console exp:graphql:enable --siteaccess=site --key-for=frontend-reader --scope=graphql:read --key-public --apply
+```
+
+Ein öffentlicher Schlüssel wird beim Erzeugen abgelehnt, wenn nicht alles davon gilt:
+
+- sein einziger Bereich ist `graphql:read`, er kann also nie eine Mutation senden oder eine REST-Route verwenden;
+- er nennt mindestens einen Siteaccess ([6.1](#61-einen-schlüssel-auf-siteaccesses-beschränken)), liest also nie im
+  Redaktions-Siteaccess;
+- sein Besitzer liest nur: kein `content/create`, `content/edit` oder `content/remove` irgendeiner Art. Geben Sie den
+  Schlüssel einem eigenen Benutzer, dessen Rollen `content/read` (und `apikey/create`) gewähren und nichts weiter; eine
+  später zugewiesene Rolle wird nicht erneut geprüft, halten Sie dieses Konto also nur lesend.
+
+Seine Anfragen werden je Schlüssel unter `graphql.ini [GraphQLSettings] RateLimitPublicKey` gezählt (3000 in
+`RateLimitWindow` Sekunden; `0`: keine Grenze), alle Besucher des Frontends zusammen; die frühe Antwort des
+Antwort-Caches verwendet dieselbe Grenze. `exp:graphql:keys --list` und die Schlüssellisten der Administration
+kennzeichnen ihn als *Öffentlich* mit seinen Siteaccesses. Widerrufen Sie ihn wie jeden anderen Schlüssel, wenn das
+Frontend ihn wechselt.
 
 ## 7. Die Administration: jeder Schlüssel, ein Benutzer, Widerruf
 

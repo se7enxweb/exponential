@@ -42,7 +42,7 @@ addresses and host names are shortened or replaced by documentation values (`exa
 3. [Using a key with curl](#3-using-a-key-with-curl): [routes](#31-routes-of-the-ezp-provider), [permissions](#32-permissions-of-the-rest-interface)
 4. [Rotating and revoking your keys](#4-rotating-and-revoking-your-keys)
 5. [Switching keys on for your users](#5-switching-keys-on-for-your-users)
-6. [Scopes](#6-scopes): [siteaccesses](#61-limiting-a-key-to-siteaccesses)
+6. [Scopes](#6-scopes): [siteaccesses](#61-limiting-a-key-to-siteaccesses), [public read keys](#62-public-read-keys)
 7. [The administration: every key, one user, revoking](#7-the-administration-every-key-one-user-revoking)
 8. [Auditing and limits](#8-auditing-and-limits)
 9. [How the REST layer resolves a key](#9-how-the-rest-layer-resolves-a-key)
@@ -351,6 +351,31 @@ key that works everywhere (every key made before 6.0.15 is such a key). The cons
 - The GraphQL response cache keeps the limit with the checked credential, so an early answer never serves a limited
   key an answer another siteaccess made.
 - The limit is fixed when the key is made. To move a key to other siteaccesses, make a new one and revoke the old.
+
+### 6.2 Public read keys
+
+Every key in a page is public: anybody can read it there. A front end that wants a key of its own in the browser
+(its own rate limit and its own audit trail, instead of every visitor's address under `RateLimitAnonymous`) uses a
+**public read key**. It is made on the console only:
+
+```bash
+./console exp:graphql:keys --create --for=frontend-reader --scope=graphql:read --key-siteaccess=site --public --apply
+./console exp:graphql:enable --siteaccess=site --key-for=frontend-reader --scope=graphql:read --key-public --apply
+```
+
+A public key is refused when it is made unless all of these hold:
+
+- its only scope is `graphql:read`, so it can never send a mutation or use a REST route;
+- it names at least one siteaccess ([6.1](#61-limiting-a-key-to-siteaccesses)), so it never reads in the editing
+  siteaccess;
+- its owner only reads: no `content/create`, `content/edit` or `content/remove` of any kind. Give the key to a user of
+  its own whose roles grant `content/read` (and `apikey/create`) and nothing more; a role assigned later is not
+  checked again, so keep that account read-only.
+
+Its requests are counted by the key under `graphql.ini [GraphQLSettings] RateLimitPublicKey` (3000 in
+`RateLimitWindow` seconds; `0`: no limit), every visitor of the front end together; the early answer of the response
+cache uses the same limit. `exp:graphql:keys --list` and the key lists of the administration mark it *Public* with its
+siteaccesses. Revoke it like any other key when the front end changes it.
 
 ## 7. The administration: every key, one user, revoking
 

@@ -1310,7 +1310,8 @@ und muss sie `SubscriptionMaxDuration` lang offen lassen.
   [oben](#gespeicherte-abfragen)): Ein Frontend in Produktion, das immer nur seine eigenen gespeicherten Abfragen
   sendet, lässt nichts anderes zum Ausprobieren übrig.
 - **Ratenbegrenzung.** Ein angemeldeter Benutzer oder ein persönlicher API-Schlüssel darf `RateLimit` Anfragen (600) in
-  `RateLimitWindow` Sekunden (60) senden, eine anonyme IP-Adresse `RateLimitAnonymous` (120); `0` schaltet eine Grenze
+  `RateLimitWindow` Sekunden (60) senden, eine anonyme IP-Adresse `RateLimitAnonymous` (120), ein öffentlicher
+  Leseschlüssel `RateLimitPublicKey` (3000); `0` schaltet eine Grenze
   ab. Eine Anfrage über ihrer Grenze wird mit `429 Too Many Requests`, `RATE_LIMITED` und `Retry-After` beantwortet,
   bevor ein Schema gebaut wird oder eine Abfrage läuft; jede Antwort trägt `X-RateLimit-Limit`,
   `X-RateLimit-Remaining` und `X-RateLimit-Reset`. Die Zähler sind kleine Dateien in `var/cache/graphql/rate/` mit
@@ -1383,9 +1384,14 @@ liefern Sie nie einen persönlichen API-Schlüssel in einer Seite aus, dort kann
 Server und Build-Schritte: `graphql:read` für Abfragen (ein Codegenerator, der
 [`contentClasses`](#inhaltsklassen-für-codegeneratoren) liest, ein statischer Build), `graphql:write` für
 [Mutationen](#mutationen) (mit den Richtlinien des Besitzers bei jeder Änderung) und die REST-Scopes (`read`,
-`publish`, `edit`, `remove`) für REST v2. Ein Schlüssel ist nicht an einen Siteaccess gebunden: Er liest in jedem
-Siteaccess, dessen `graphql.ini` die API einschaltet, mit den Richtlinien seines Besitzers, die eine Rollenzuweisung
-nach Teilbaum oder Sektion begrenzen kann. Besucher, die sich an einem Frontend anmelden, verwenden OAuth-Token ihres
+`publish`, `edit`, `remove`) für REST v2. Ein Schlüssel liest in jedem Siteaccess, dessen `graphql.ini` die API
+einschaltet, mit den Richtlinien seines Besitzers (die eine Rollenzuweisung nach Teilbaum oder Sektion begrenzen kann),
+es sei denn, er ist [auf Siteaccesses beschränkt](../../anleitungen/api-schluessel.md#61-einen-schlüssel-auf-siteaccesses-beschränken).
+Der einzige Schlüssel, den eine Seite tragen darf, ist ein **öffentlicher Leseschlüssel** (`exp:graphql:keys --create
+--public --scope=graphql:read --key-siteaccess=site`): nur `graphql:read`, nur die Siteaccesses, die er nennt, ein
+Besitzer, dessen Rollen nur lesen (kein `content/create`, `edit` oder `remove`), und eine eigene Ratenbegrenzung
+(`RateLimitPublicKey`), statt dass sich die Adressen der Besucher `RateLimitAnonymous` teilen; siehe
+[API-Schlüssel, öffentliche Leseschlüssel](../../anleitungen/api-schluessel.md#62-öffentliche-leseschlüssel). Besucher, die sich an einem Frontend anmelden, verwenden OAuth-Token ihres
 eigenen Kontos, die ihre eigenen Richtlinien begrenzen. CORS und Scopes werden geprüft, bevor eine Abfrage läuft, und
 abgelehnte Anfragen zählen gegen die Ratenbegrenzung.
 
@@ -1823,7 +1829,7 @@ lesen.
 `HiddenFieldList[]`, `HiddenDatatypeList[]`, `Introspection`, `MaxDepth`, `MaxComplexity`, `MaxListLimit`,
 `DefaultListLimit`, `PersistedQueries`, `AutomaticPersistedQueries`, `MaxPersistedQueries`, `PersistedQueriesOnly`,
 `PersistedQueryDirectoryList[]`, `MaxQueryLength`, `ResponseCache`, `ResponseCacheTtl`, `CredentialCacheTtl`, `CacheTags`, `RateLimit`,
-`RateLimitAnonymous`, `RateLimitWindow`, `SchemaExtensionList[]`, `ImageAliasList[]`, `MutationsEnabled`,
+`RateLimitAnonymous`, `RateLimitWindow`, `RateLimitPublicKey`, `SchemaExtensionList[]`, `ImageAliasList[]`, `MutationsEnabled`,
 `AnonymousMutations`, `MaxUploadSize`, `UploadCheckList[]`, `FileDatatypeList[]`, `UploadFromUrlHostList[]`,
 `PreviewTokenTtl`, `MaxPreviewTokenTtl`, `Subscriptions`, `AnonymousSubscriptions`, `MaxSubscriptions`,
 `MaxSubscriptionsPerUser`, `MaxSubscriptionsPerAddress`, `SubscriptionHeartbeat`, `SubscriptionMaxDuration`,

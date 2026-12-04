@@ -260,6 +260,7 @@ class expGraphQLSetup
                 $keys[] = array( 'id' => (int)$key->attribute( 'id' ), 'prefix' => (string)$key->attribute( 'key_prefix' ),
                                  'name' => (string)$key->attribute( 'name' ), 'owner' => (string)$key->ownerLogin(),
                                  'scopes' => array_values( array_intersect( $key->scopeList(), self::KEY_SCOPES ) ),
+                                 'siteaccesses' => $key->siteAccessList(), 'public' => $key->isPublic(),
                                  'status' => (string)$key->status(), 'created' => (int)$key->attribute( 'created' ),
                                  'expires' => (int)$key->attribute( 'expires' ), 'lastUsed' => (int)$key->attribute( 'last_used' ) );
             }

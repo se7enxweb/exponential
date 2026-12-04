@@ -135,6 +135,8 @@
             {foreach $key.scope_list as $scope}
                 <li class="a4-badge is-info" title="{if is_set( $scope_catalogue[$scope] )}{$scope_catalogue[$scope].name|wash} ({$scope_catalogue[$scope].policy|wash}){/if}">{$scope|wash}</li>
             {/foreach}
+            {if $key.is_public}<li class="a4-badge is-warn">{'Public'|i18n( 'design/admin/staticpublish' )}</li>{/if}
+            {foreach $key.siteaccess_list as $sa}<li class="a4-badge">{$sa|wash}</li>{/foreach}
             </ul>
         </td>
         <td data-label="{'Last used'|i18n( 'design/admin/oauthadmin' )|wash}">

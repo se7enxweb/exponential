@@ -156,11 +156,12 @@ class expGraphQLRateLimiter
      * @param string $authMode
      * @param eZUser|null $user
      * @param int|null $apiKeyId
+     * @param bool $publicKey the key is a public read key: its limit is RateLimitPublicKey
      * @return array|null the answer of hit(), null when the request is not limited
      */
-    public static function hitRequest( $authMode, $user, $apiKeyId )
+    public static function hitRequest( $authMode, $user, $apiKeyId, $publicKey = false )
     {
-        $rate = self::forRequest( $authMode, $user, $apiKeyId, isset( $_SERVER['REMOTE_ADDR'] ) ? (string)$_SERVER['REMOTE_ADDR'] : '' );
+        $rate = self::forRequest( $authMode, $user, $apiKeyId, isset( $_SERVER['REMOTE_ADDR'] ) ? (string)$_SERVER['REMOTE_ADDR'] : '', $publicKey );
         if ( $rate['identity'] === null || $rate['limit'] <= 0 )
             return null;
         $limiter = new self( self::directoryOf( expGraphQL::rootDir() ) );
@@ -205,9 +206,10 @@ class expGraphQLRateLimiter
      * @param eZUser|null $user
      * @param int|null $apiKeyId
      * @param string $address the client's IP address
+     * @param bool $publicKey the key is a public read key (expApiKey::isPublic()): graphql.ini RateLimitPublicKey
      * @return array identity, limit, window; null identity: not limited (the console)
      */
-    public static function forRequest( $authMode, $user, $apiKeyId, $address )
+    public static function forRequest( $authMode, $user, $apiKeyId, $address, $publicKey = false )
     {
         $window = expGraphQL::intSetting( 'RateLimitWindow', 60 );
         if ( $authMode === expGraphQLContext::AUTH_CONSOLE )
@@ -215,7 +217,18 @@ class expGraphQLRateLimiter
         if ( $authMode === expGraphQLContext::AUTH_ANONYMOUS || !$user instanceof eZUser || $user->isAnonymous() )
             return array( 'identity' => 'ip:' . (string)$address, 'limit' => (int)expGraphQL::setting( 'RateLimitAnonymous', 120 ), 'window' => $window );
         $identity = $apiKeyId ? 'key:' . (int)$apiKeyId : 'user:' . (int)$user->id();
-        return array( 'identity' => $identity, 'limit' => (int)expGraphQL::setting( 'RateLimit', 600 ), 'window' => $window );
+        // a public read key serves every visitor of a front end: a limit of its own
+        $limit = $apiKeyId && $publicKey ? self::publicKeyLimit() : (int)expGraphQL::setting( 'RateLimit', 600 );
+        return array( 'identity' => $identity, 'limit' => $limit, 'window' => $window );
+    }
+
+    /**
+     * @return int the requests one public read key may send in RateLimitWindow seconds (graphql.ini
+     *             RateLimitPublicKey, default 3000; 0: no limit)
+     */
+    public static function publicKeyLimit()
+    {
+        return (int)expGraphQL::setting( 'RateLimitPublicKey', 3000 );
     }
 }
 

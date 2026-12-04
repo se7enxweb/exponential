@@ -58,6 +58,9 @@ class expGraphQLContext
     /** @var string[]|null the siteaccesses that key is limited to (empty: every siteaccess) */
     public $apiKeySiteAccesses = null;
 
+    /** @var bool that key is a public read key (its rate limit: graphql.ini RateLimitPublicKey) */
+    public $apiKeyPublic = false;
+
     /** @var string|null GET or POST: the HTTP method of the request (null: the console) */
     public $httpMethod = null;
 

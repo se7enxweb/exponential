@@ -176,7 +176,8 @@ class expGraphQLServer
                 {
                     $cache->writeCredential( $credential, array( 'roleHash' => $context->roleHash(),
                         'identity' => $context->apiKeyId ? 'key:' . (int)$context->apiKeyId : 'user:' . ( $context->user instanceof eZUser ? (int)$context->user->id() : 0 ),
-                        'rateLimit' => (int)expGraphQL::setting( 'RateLimit', 600 ), 'rateWindow' => expGraphQL::intSetting( 'RateLimitWindow', 60 ),
+                        'rateLimit' => $context->apiKeyPublic && $context->apiKeyId ? expGraphQLRateLimiter::publicKeyLimit() : (int)expGraphQL::setting( 'RateLimit', 600 ),
+                        'rateWindow' => expGraphQL::intSetting( 'RateLimitWindow', 60 ),
                         'ttl' => (int)expGraphQL::setting( 'CredentialCacheTtl', 60 ),
                         // a key limited to siteaccesses: the early answer serves it entries of those only
                         'siteaccesses' => is_array( $context->apiKeySiteAccesses ) ? array_values( $context->apiKeySiteAccesses ) : array() ) );

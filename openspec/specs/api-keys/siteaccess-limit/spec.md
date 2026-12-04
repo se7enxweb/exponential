@@ -28,4 +28,5 @@ limit of its own.
 
 #### Scenario: Making a public key with a write scope
 - **WHEN** a user makes a public key with `graphql:write`
-- **THEN** the key is not made and the form says why
+- **THEN** the key is not made and the reason is given (`exp:graphql:keys --public`, `exp:graphql:enable --key-public`;
+  public keys are made on the console)

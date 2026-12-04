@@ -42,13 +42,14 @@ class Expgraphqlenable extends \Exponential\Runnable\Command
                               'use-session' => false,
                               'use-modules' => true,
                               'use-extensions' => true ) );
-        $options = $this->startup( '[siteaccess:][origin:][mutations][key-for:][key-name:][key-limited][scope:][days:][apply]', '',
+        $options = $this->startup( '[siteaccess:][origin:][mutations][key-for:][key-name:][key-limited][key-public][scope:][days:][apply]', '',
                                    array( 'siteaccess' => 'the siteaccesses it answers in, comma separated (default: every siteaccess)',
                                           'origin' => 'the origin of a front end allowed to call it from a browser (CORS), comma separated',
                                           'mutations' => 'switch the mutations on again (in the siteaccesses of --siteaccess); they are on by default',
                                           'key-for' => 'make a personal API key for this user (a login)',
                                           'key-name' => 'the name of the key (default: GraphQL front end)',
                                           'key-limited' => 'the key works only in the siteaccesses of --siteaccess (default: every siteaccess)',
+                                          'key-public' => 'a public read key a front end may ship (only graphql:read, the siteaccesses of --siteaccess, an owner who only reads)',
                                           'scope' => 'the scopes of the key: graphql:read (the default), graphql:write (the default with --mutations)',
                                           'days' => 'the lifetime of the key in days (rest.ini [ApiKeySettings] ExpiryChoices[]; default 90)',
                                           'apply' => 'write; without it nothing is changed' ) );
@@ -62,7 +63,10 @@ class Expgraphqlenable extends \Exponential\Runnable\Command
                 $this->usage( "no siteaccess $siteAccess (" . implode( ', ', $known ) . ')' );
         }
         $mutations = !empty( $options['mutations'] );
-        $keySiteAccesses = !empty( $options['key-limited'] ) ? $siteAccesses : array();
+        $keyPublic = !empty( $options['key-public'] );
+        $keySiteAccesses = !empty( $options['key-limited'] ) || $keyPublic ? $siteAccesses : array();
+        if ( $keyPublic && ( !$siteAccesses || empty( $options['key-for'] ) ) )
+            $this->usage( '--key-public needs --key-for and --siteaccess' );
         if ( !empty( $options['key-limited'] ) && ( !$siteAccesses || empty( $options['key-for'] ) ) )
             $this->usage( '--key-limited needs --key-for and --siteaccess' );
         $owner = null;
@@ -88,6 +92,8 @@ class Expgraphqlenable extends \Exponential\Runnable\Command
             if ( array_diff( $scopes, $allowed ) )
                 $this->usage( 'the user ' . $options['key-for'] . ' may not have a key with ' . implode( ', ', array_diff( $scopes, $allowed ) )
                               . ' (the policies its scopes need, and the Scope limitation of apikey/create)' );
+            if ( $keyPublic && ( $problem = \expApiKey::publicProblem( $scopes, $keySiteAccesses, $owner ) ) !== '' )
+                $this->usage( "--key-public: $problem" );
         }
         if ( !\expGraphQL::loadLibrary() )
         {
@@ -116,11 +122,11 @@ class Expgraphqlenable extends \Exponential\Runnable\Command
         {
             if ( !$apply )
                 $out->output( 'DRY RUN would make an API key for ' . $options['key-for'] . ' with ' . implode( ' ', $scopes )
-                              . ( $keySiteAccesses ? ', only in ' . implode( ', ', $keySiteAccesses ) : '' ) );
+                              . ( $keySiteAccesses ? ', only in ' . implode( ', ', $keySiteAccesses ) : '' ) . ( $keyPublic ? ', public' : '' ) );
             else if ( !$failed )
             {
                 $made = Expgraphqlkeys::make( $owner, isset( $options['key-name'] ) && $options['key-name'] ? (string)$options['key-name'] : 'GraphQL front end',
-                                              $scopes, $expires, $keySiteAccesses );
+                                              $scopes, $expires, $keySiteAccesses, $keyPublic );
                 if ( $made === null )
                 {
                     $out->error( 'FAIL the API key could not be made (rest.ini [ApiKeySettings] ApiKeys, the table exp_api_key)' );

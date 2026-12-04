@@ -43,13 +43,14 @@ class Expgraphqlkeys extends \Exponential\Runnable\Command
                               'use-session' => false,
                               'use-modules' => true,
                               'use-extensions' => true ) );
-        $options = $this->startup( '[list][create][for:][name:][scope:][key-siteaccess:][days:][revoke:][format:][apply]', '',
+        $options = $this->startup( '[list][create][for:][name:][scope:][key-siteaccess:][public][days:][revoke:][format:][apply]', '',
                                    array( 'list' => 'list the keys (the default)',
                                           'create' => 'make a key (with --for)',
                                           'for' => 'the owner of the new key (a login)',
                                           'name' => 'the name of the new key (default: GraphQL)',
                                           'scope' => 'the scopes of the new key, comma separated: graphql:read (the default), graphql:write',
                                           'key-siteaccess' => 'the only siteaccesses the new key works in, comma separated (default: every siteaccess)',
+                                          'public' => 'a public read key a front end may ship: only graphql:read, at least one --key-siteaccess, an owner who only reads; its own rate limit (graphql.ini RateLimitPublicKey)',
                                           'days' => 'the lifetime of the new key in days (rest.ini [ApiKeySettings] ExpiryChoices[]; default 90)',
                                           'revoke' => 'revoke the key of this prefix (expk_...) or id',
                                           'format' => 'text (the default) or json (with --list)',
@@ -88,20 +89,27 @@ class Expgraphqlkeys extends \Exponential\Runnable\Command
             foreach ( $siteAccesses as $siteAccess )
                 if ( !in_array( $siteAccess, \expIniEditor::knownSiteAccesses(), true ) )
                     $this->usage( "--key-siteaccess: there is no siteaccess $siteAccess" );
+            $public = !empty( $options['public'] );
+            if ( $public )
+            {
+                $problem = \expApiKey::publicProblem( $scopes, $siteAccesses, $owner );
+                if ( $problem !== '' )
+                    $this->usage( "--public: $problem" );
+            }
             if ( !$apply )
             {
-                $out->output( 'DRY RUN would make the key "' . $name . '" for ' . $options['for'] . ' with ' . implode( ' ', $scopes )
+                $out->output( 'DRY RUN would make the ' . ( $public ? 'public read key "' : 'key "' ) . $name . '" for ' . $options['for'] . ' with ' . implode( ' ', $scopes )
                               . ( $siteAccesses ? ', in the siteaccesses ' . implode( ', ', $siteAccesses ) : '' )
                               . ( $expires ? ', valid until ' . date( 'Y-m-d', $expires ) : ', never expiring' ) . '; run again with --apply' );
                 $this->shutdown( self::EXIT_OK );
             }
-            $made = self::make( $owner, $name, $scopes, $expires, $siteAccesses );
+            $made = self::make( $owner, $name, $scopes, $expires, $siteAccesses, $public );
             if ( $made === null )
             {
                 $out->error( 'FAIL the key could not be made' );
                 $this->shutdown( self::EXIT_ERRORS );
             }
-            $out->output( 'PASS made the key ' . $made['prefix'] . ' "' . $name . '" for ' . $options['for'] . ' (' . implode( ' ', $scopes )
+            $out->output( 'PASS made the ' . ( $public ? 'public read key ' : 'key ' ) . $made['prefix'] . ' "' . $name . '" for ' . $options['for'] . ' (' . implode( ' ', $scopes )
                           . "). The token, shown this once:\n\n    " . $made['token'] . "\n\nSend it as: Authorization: Bearer <token>" );
             $this->shutdown( self::EXIT_OK );
         }
@@ -142,7 +150,8 @@ class Expgraphqlkeys extends \Exponential\Runnable\Command
         {
             foreach ( $keys as $key )
                 $out->output( sprintf( '%-18s %-8s %-28s %-16s %-28s %s', $key['prefix'], $key['status'], mb_substr( $key['name'], 0, 28 ), $key['owner'],
-                                       implode( ' ', $key['scopes'] ), $key['lastUsed'] ? 'used ' . date( 'Y-m-d', $key['lastUsed'] ) : 'never used' ) );
+                                       implode( ' ', $key['scopes'] ) . ( $key['public'] ? ' public' : '' ) . ( $key['siteaccesses'] ? ' (' . implode( ',', $key['siteaccesses'] ) . ')' : '' ),
+                                       $key['lastUsed'] ? 'used ' . date( 'Y-m-d', $key['lastUsed'] ) : 'never used' ) );
             $out->output( 'PASS ' . count( $keys ) . ' keys with a scope of the GraphQL API' );
         }
         $this->shutdown( self::EXIT_OK );
@@ -167,14 +176,15 @@ class Expgraphqlkeys extends \Exponential\Runnable\Command
      * @param string[] $scopes checked already
      * @param int $expires
      * @param string[] $siteAccesses the only siteaccesses the key works in (empty: every one)
+     * @param bool $public a public read key (checked already: expApiKey::publicProblem())
      * @return array|null prefix, token
      */
-    public static function make( \eZUser $owner, $name, array $scopes, $expires, array $siteAccesses = array() )
+    public static function make( \eZUser $owner, $name, array $scopes, $expires, array $siteAccesses = array(), $public = false )
     {
         try
         {
             $by = \eZUser::currentUser();
-            $made = \expApiKey::create( (int)$owner->attribute( 'contentobject_id' ), $name, $scopes, (int)$expires, (int)$by->attribute( 'contentobject_id' ), $siteAccesses );
+            $made = \expApiKey::create( (int)$owner->attribute( 'contentobject_id' ), $name, $scopes, (int)$expires, (int)$by->attribute( 'contentobject_id' ), $siteAccesses, $public );
         }
         catch ( \Exception $e )
         {
@@ -183,7 +193,8 @@ class Expgraphqlkeys extends \Exponential\Runnable\Command
         }
         if ( class_exists( 'expAudit' ) )
             \expAudit::event( 'access.apikey.create', array( 'object' => $made['key']->auditObject(),
-                                                              'after' => array( 'scopes' => $scopes, 'expires' => (int)$expires, 'by' => 'console' ) ) );
+                                                              'after' => array( 'scopes' => $scopes, 'siteaccesses' => $siteAccesses, 'public' => (bool)$public,
+                                                                                'expires' => (int)$expires, 'by' => 'console' ) ) );
         return array( 'prefix' => (string)$made['key']->attribute( 'key_prefix' ), 'token' => (string)$made['token'] );
     }
 

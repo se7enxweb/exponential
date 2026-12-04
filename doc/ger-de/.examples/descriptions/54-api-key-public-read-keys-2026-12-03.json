@@ -1,0 +1,14 @@
+{
+    "command:expgraphqlkeys --public": {
+        "en": "a public read key a front end may ship: only graphql:read, at least one --key-siteaccess, an owner who only reads; its own rate limit (graphql.ini RateLimitPublicKey)",
+        "de": "ein öffentlicher Leseschlüssel, den ein Frontend ausliefern darf: nur graphql:read, mindestens ein --key-siteaccess, ein Besitzer, der nur liest; eine eigene Ratenbegrenzung (graphql.ini RateLimitPublicKey)"
+    },
+    "command:expgraphqlenable --key-public": {
+        "en": "a public read key a front end may ship (only graphql:read, the siteaccesses of --siteaccess, an owner who only reads)",
+        "de": "ein öffentlicher Leseschlüssel, den ein Frontend ausliefern darf (nur graphql:read, die Siteaccesses aus --siteaccess, ein Besitzer, der nur liest)"
+    },
+    "ini:settings/graphql.ini [GraphQLSettings] RateLimitPublicKey": {
+        "en": "The requests one public read key (exp:graphql:keys --create --public) may send in RateLimitWindow seconds: it\nserves every visitor of a front end, so it has a limit of its own; 0: no limit.",
+        "de": "Die Anfragen, die ein öffentlicher Leseschlüssel (exp:graphql:keys --create --public) in RateLimitWindow Sekunden\nsenden darf: Er bedient jeden Besucher eines Frontends und hat deshalb eine eigene Grenze; 0: keine Grenze."
+    }
+}

@@ -117,7 +117,7 @@
             <dl class="ak-facts">
                 <div><dt>{'Key'|i18n( 'design/standard/apikey' )}</dt><dd><code>{$key.key_prefix|wash}_&hellip;</code></dd></div>
                 <div><dt>{'Scopes'|i18n( 'design/standard/apikey' )}</dt><dd>
-                    <ul class="ak-badges">{foreach $key.scope_list as $scope}<li class="ak-badge ak-badge-info">{if is_set( $scope_catalogue[$scope] )}{$scope_catalogue[$scope].name|wash}{else}{$scope|wash}{/if}</li>{/foreach}</ul>
+                    <ul class="ak-badges">{foreach $key.scope_list as $scope}<li class="ak-badge ak-badge-info">{if is_set( $scope_catalogue[$scope] )}{$scope_catalogue[$scope].name|wash}{else}{$scope|wash}{/if}</li>{/foreach}{if $key.is_public}<li class="ak-badge ak-badge-warn">{'Public'|i18n( 'design/admin/staticpublish' )}</li>{/if}</ul>
                 </dd></div>
                 {if $key.siteaccess_list|count}<div><dt>{'Siteaccesses'|i18n( 'design/admin/setup/info' )}</dt><dd><ul class="ak-badges">{foreach $key.siteaccess_list as $sa}<li class="ak-badge">{$sa|wash}</li>{/foreach}</ul></dd></div>{/if}
                 <div><dt>{'Made'|i18n( 'design/standard/apikey' )}</dt><dd>{$key.created|l10n( shortdatetime )}</dd></div>

@@ -79,6 +79,7 @@ class expApiKey extends eZPersistentObject
                     'status' => 'status',
                     'scope_list' => 'scopeList',
                     'siteaccess_list' => 'siteAccessList',
+                    'is_public' => 'isPublic',
                     'owner' => 'owner',
                     'owner_name' => 'ownerName',
                     'owner_login' => 'ownerLogin',
@@ -686,10 +687,18 @@ class expApiKey extends eZPersistentObject
      * @param int $expires timestamp, 0 = never
      * @param int $createdBy the user who made it (the owner, or an administrator)
      * @param string[] $siteAccesses the only siteaccesses it works in (empty: every one), stored as siteaccess:<name>
+     * @param bool $public a public read key (publicProblem() of its scopes and siteaccesses must be ''), stored as public
      * @return array key (expApiKey), token (string, the only copy of the secret)
+     * @throws InvalidArgumentException a public key with other scopes or without a siteaccess
      */
-    public static function create( $userID, $name, array $scopes, $expires, $createdBy, array $siteAccesses = array() )
+    public static function create( $userID, $name, array $scopes, $expires, $createdBy, array $siteAccesses = array(), $public = false )
     {
+        if ( $public )
+        {
+            $problem = self::publicProblem( $scopes, $siteAccesses );
+            if ( $problem !== '' )
+                throw new InvalidArgumentException( $problem );
+        }
         $new = self::newToken();
         $key = new expApiKey( array(
             'user_id' => (int)$userID,
@@ -697,7 +706,7 @@ class expApiKey extends eZPersistentObject
             'key_prefix' => $new['prefix'],
             'secret_hash' => $new['secret_hash'],
             'salt' => $new['salt'],
-            'scopes' => implode( ' ', array_merge( $scopes, self::siteAccessEntries( $siteAccesses ) ) ),
+            'scopes' => implode( ' ', array_merge( $scopes, self::siteAccessEntries( $siteAccesses ), $public ? array( self::PUBLIC_ENTRY ) : array() ) ),
             'created' => time(),
             'created_by' => (int)$createdBy,
             'expires' => (int)$expires,
@@ -752,7 +761,50 @@ class expApiKey extends eZPersistentObject
     public function scopeList()
     {
         return array_values( array_filter( preg_split( '/[\s,]+/', (string)$this->attribute( 'scopes' ), -1, PREG_SPLIT_NO_EMPTY ),
-                                           function ( $scope ) { return strpos( $scope, self::SITEACCESS_PREFIX ) !== 0; } ) );
+                                           function ( $scope ) { return strpos( $scope, self::SITEACCESS_PREFIX ) !== 0 && $scope !== self::PUBLIC_ENTRY; } ) );
+    }
+
+    /** The entry of the scope string that marks a public read key. */
+    const PUBLIC_ENTRY = 'public';
+
+    /** The one scope a public read key has. */
+    const PUBLIC_SCOPE = 'graphql:read';
+
+    /**
+     * @return bool a public read key: one a front end may ship in its pages (only graphql:read, only its
+     *              siteaccesses, its own rate limit graphql.ini RateLimitPublicKey)
+     */
+    public function isPublic()
+    {
+        return in_array( self::PUBLIC_ENTRY, preg_split( '/[\s,]+/', (string)$this->attribute( 'scopes' ), -1, PREG_SPLIT_NO_EMPTY ), true );
+    }
+
+    /**
+     * Why a key with these scopes, siteaccesses and owner cannot be public ('' when it can): exactly the scope
+     * graphql:read, at least one siteaccess, and an owner whose roles only read (no content/create, content/edit or
+     * content/remove of any kind): whoever reads the pages of the front end has the key.
+     *
+     * @param string[] $scopes
+     * @param string[] $siteAccesses
+     * @param eZUser|null $owner null: the owner is not checked (create() checks the rest)
+     * @return string
+     */
+    public static function publicProblem( array $scopes, array $siteAccesses, $owner = null )
+    {
+        if ( array_values( array_unique( $scopes ) ) !== array( self::PUBLIC_SCOPE ) )
+            return 'a public key has the scope ' . self::PUBLIC_SCOPE . ' and no other';
+        if ( !self::siteAccessEntries( $siteAccesses ) )
+            return 'a public key names at least one siteaccess';
+        if ( $owner instanceof eZUser )
+        {
+            foreach ( array( 'create', 'edit', 'remove' ) as $function )
+            {
+                $access = $owner->hasAccessTo( 'content', $function );
+                if ( !isset( $access['accessWord'] ) || $access['accessWord'] !== 'no' )
+                    return 'the owner of a public key may only read: it may content/' . $function;
+            }
+        }
+        return '';
     }
 
     /** The prefix of the entries of the scope string that limit a key to siteaccesses (siteaccess:site). */
