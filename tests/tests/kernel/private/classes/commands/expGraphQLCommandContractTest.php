@@ -67,11 +67,11 @@ class expGraphQLCommandContractTest extends PHPUnit\Framework\TestCase
 
     const ERROR_CODES = array( 'FORBIDDEN', 'NOT_FOUND', 'VALIDATION', 'PARSE', 'BAD_USER_INPUT', 'DEPTH_LIMIT', 'COMPLEXITY_LIMIT',
                                'INTROSPECTION_DISABLED', 'RATE_LIMITED', 'DISABLED', 'INTERNAL', 'PERSISTED_QUERY_NOT_FOUND',
-                               'PERSISTED_QUERY_NOT_SUPPORTED', 'PERSISTED_QUERY_REQUIRED', 'SUBSCRIPTION_LIMIT' );
+                               'PERSISTED_QUERY_NOT_SUPPORTED', 'PERSISTED_QUERY_REQUIRED', 'SUBSCRIPTION_LIMIT', 'CONFLICT' );
 
     const CONTENT_FIELDS = array( 'id', 'remoteId', 'name', 'classIdentifier', 'className', 'published', 'modified', 'language',
                                   'languages', 'mainLanguage', 'ownerId', 'ownerName', 'sectionId', 'url', 'urlAlias', 'location',
-                                  'mainLocation', 'locations', 'parent', 'children' );
+                                  'mainLocation', 'locations', 'parent', 'children', 'currentVersion' );
 
     const RESERVED_TYPES = array( 'Query', 'Mutation', 'Subscription', 'Content', 'Location', 'ContentConnection', 'ContentEdge',
                                   'PageInfo', 'ContentSortField', 'SortOrder', 'Image', 'ImageVariation', 'RichText', 'BinaryFile',

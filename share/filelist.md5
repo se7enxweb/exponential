@@ -25339,10 +25339,10 @@ d67f217d290f7bf82732cb19d84ea86c  kernel/classes/ezworkflowgrouptype.php
 2cf736895871dbdb9ff57c8d710f4c35  kernel/classes/graphql/expgraphqlbench.php
 b2b0338003a7d87fe8661d1d9a9d6389  kernel/classes/graphql/expgraphqlclasscatalogue.php
 42bb22b9be07621a791c2cbf92c5d6fb  kernel/classes/graphql/expgraphqlconnection.php
-8aa1e5d52eb476fe06ce23d065c4e6bb  kernel/classes/graphql/expgraphqlcontent.php
+97f450beca72790542919c2895b124eb  kernel/classes/graphql/expgraphqlcontent.php
 3d07beae29511162ba6bcb1ee409db28  kernel/classes/graphql/expgraphqlcontext.php
 46dbcc3cbc6861fd28264a803bff4ef4  kernel/classes/graphql/expgraphqldraftcontent.php
-a12cd3c3a5346a7be5a6b90696637aad  kernel/classes/graphql/expgraphqlerror.php
+3b4fe26ad4d16a51b40ac3cff28eeee3  kernel/classes/graphql/expgraphqlerror.php
 ad4312efff4c474edcc9274348376317  kernel/classes/graphql/expgraphqleventextension.php
 41531dd90a34f66d496020f454042957  kernel/classes/graphql/expgraphqleventkinds.php
 0f503a4dfc7ba74038f15a963e11c615  kernel/classes/graphql/expgraphqleventlistener.php
@@ -25353,8 +25353,8 @@ ad4312efff4c474edcc9274348376317  kernel/classes/graphql/expgraphqleventextensio
 469861dde4581be72657108a6271a866  kernel/classes/graphql/expgraphqllocation.php
 412a09814b5a8d8615e2c83ce1e169fe  kernel/classes/graphql/expgraphqlmessage.php
 9e81d499062baa29d6ee1aa2f7c6fc85  kernel/classes/graphql/expgraphqlmutationextension.php
-8424520e51577c152f47c251862b4614  kernel/classes/graphql/expgraphqlmutations.php
-bc6707a7c4f2c5ceb92e5eb0caf79494  kernel/classes/graphql/expgraphqlnaming.php
+341c9beca8d87db2a077495b985104c9  kernel/classes/graphql/expgraphqlmutations.php
+6917fc1a76ac034b2819083fdff11c3f  kernel/classes/graphql/expgraphqlnaming.php
 949bfecbe16e6c13495b36ecbf75143b  kernel/classes/graphql/expgraphqlpersistedqueries.php
 01852459ab0acc7af45594d003e60094  kernel/classes/graphql/expgraphqlpreviewtoken.php
 506d3aa653de9785e6613274ba2d1005  kernel/classes/graphql/expgraphqlpublickey.php
@@ -25370,11 +25370,11 @@ fb7ab462eee187b720174d0e7e71c7ca  kernel/classes/graphql/expgraphqlschemaextensi
 61aa032afb5969766209d627e9dc121f  kernel/classes/graphql/expgraphqlsetup.php
 788aaf9a86b5351bc5340a1e7ba20a30  kernel/classes/graphql/expgraphqlstarter.php
 1bedec4faf8a09b55404965dd4fd6414  kernel/classes/graphql/expgraphqlsubscriptions.php
-23ee9774341b41b04c8235b93536b94d  kernel/classes/graphql/expgraphqltypes.php
+c277ae74fa04cc9030144003481c3c5b  kernel/classes/graphql/expgraphqltypes.php
 1e7dd40ab8fb7c80e3268cdbe2ef37ba  kernel/classes/graphql/expgraphqlupload.php
 7344db13a79f3d0c52c88f20c3039895  kernel/classes/graphql/expgraphqluploadcheck.php
 17abc1c21b1c9957c837aac8de7c40f2  kernel/classes/graphql/expgraphqlwebhooks.php
-2d09ca387c14d6798319c1c478f5f265  kernel/classes/graphql/expgraphqlwriter.php
+5ef371b49ecd7037c98f50f392944161  kernel/classes/graphql/expgraphqlwriter.php
 065006ad71aa23b929318305122d7ddf  kernel/classes/graphql/extensions/expgraphqllayoutsextension.php
 629559723fe360acc7d00a92d5824a07  kernel/classes/graphql/extensions/expgraphqllayoutssource.php
 ee50a43f841150ad469290b14dab4d95  kernel/classes/graphql/extensions/expgraphqltagsextension.php
@@ -28969,7 +28969,7 @@ b9e32e3429d60b16f4401664faa82de0  share/translations/ful-SN/translation.ts
 ccf8758ef6ea0b6f639323dd1573c204  share/translations/ger-DE/GUIDE.md
 109960e8e1491b81891da3dcce66c170  share/translations/ger-DE/phrasebook.qph
 f5931abbf601f1654073a3de6f2bbc0d  share/translations/ger-DE/readme.txt
-99b1fc3b4a1dc78efe5cd8717b0e9fca  share/translations/ger-DE/translation.ts
+67873b6211ada15491517d99a76fdc14  share/translations/ger-DE/translation.ts
 1663811be417a845709468b796268b8e  share/translations/gla-GB/GUIDE.md
 b724314f0bdbe1c09e17116a50fc25a2  share/translations/gla-GB/translation.ts
 c9c96be6fea59b4e6e70919f636e2de8  share/translations/gle-IE/GUIDE.md
@@ -30025,7 +30025,7 @@ da96b39a33e76529c4e03062352f86d3  tests/tests/kernel/classes/graphql/expGraphQLL
 2747cbf13120a40a1f8354122c219858  tests/tests/kernel/classes/graphql/expGraphQLLibraryMissingTest.php
 f1a07634f6c4a53a484b6228653af6d5  tests/tests/kernel/classes/graphql/expGraphQLMessageTest.php
 6678c1ff82f17ea3b2d77ffbd4088043  tests/tests/kernel/classes/graphql/expGraphQLMutationExtensionTest.php
-4d57e3094cca80207f245f33466c0e80  tests/tests/kernel/classes/graphql/expGraphQLMutationsTest.php
+7baddcb15eb76bb2a5801982e72997b1  tests/tests/kernel/classes/graphql/expGraphQLMutationsTest.php
 525c39f1afc4c5407e9616e603880a0a  tests/tests/kernel/classes/graphql/expGraphQLPersistedQueriesTest.php
 44d18301569e9899f9513679c4ca7550  tests/tests/kernel/classes/graphql/expGraphQLPublicKeySqliteTest.php
 9b4c90466475e768854c7830697cd072  tests/tests/kernel/classes/graphql/expGraphQLQueryBudgetTest.php
@@ -30038,6 +30038,7 @@ c6e2c7f4b4e949a165154e4685a145f8  tests/tests/kernel/classes/graphql/expGraphQLS
 3c856a99f6c097b2f28160311306a694  tests/tests/kernel/classes/graphql/expGraphQLSetupTest.php
 7df218d6b071b73587cd597d88ce1a2d  tests/tests/kernel/classes/graphql/expGraphQLStarterTest.php
 507ac4eeb2ad61a17de0c65087d469db  tests/tests/kernel/classes/graphql/expGraphQLTagsExtensionTest.php
+fdc45755878446744e3c468c6fe9cbc2  tests/tests/kernel/classes/graphql/expGraphQLWriterDraftsSqliteTest.php
 9acebe13f50fa2a72585bf8b26de47d7  tests/tests/kernel/classes/graphql/expMigrationGraphQLExtensionTest.php
 feadd303fd52184a8397b94420129725  tests/tests/kernel/classes/graphql/fixtures/expGraphQLEventKindsFixtureExtension.php
 9bfd5dde42df34757ac073d1f750d63d  tests/tests/kernel/classes/graphql/fixtures/migration-schema.graphql
@@ -30744,7 +30745,7 @@ d8b60f2c3ca7e287b201e47a9098a9ce  tests/tests/kernel/private/classes/commands/ex
 814c9fbc081c1422b94d4d639de588f3  tests/tests/kernel/private/classes/commands/expApplyFlagDeployCommandsTest.php
 398ec354906f51df4f0f8ac365391471  tests/tests/kernel/private/classes/commands/expApplyFlagInstallerCommandsTest.php
 4a1e19d90dd5f778c611cb43da5260f1  tests/tests/kernel/private/classes/commands/expApplyFlagMaintenanceCommandsTest.php
-cd86630418a0861b8dcb42a5447c305a  tests/tests/kernel/private/classes/commands/expGraphQLCommandContractTest.php
+ae55812c7f067daf74dac28c5a2093b8  tests/tests/kernel/private/classes/commands/expGraphQLCommandContractTest.php
 9119893c268ca800b508907f7e0adba8  tests/tests/kernel/private/classes/commands/expImageAliasCommandTest.php
 778b73da577caa311402fd8f210170ec  tests/tests/kernel/private/classes/commands/expMailBounceOutputsDelayedTest.php
 4e8edb344bd305e467fd56a4526705c9  tests/tests/kernel/private/classes/commands/expSetupFilesAndConfigPhpCommandsTest.php

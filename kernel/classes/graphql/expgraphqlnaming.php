@@ -39,7 +39,7 @@ class expGraphQLNaming
     /** The fields every content type has (the interface Content): an attribute of the same name gets _field. */
     const CONTENT_FIELDS = array( 'id', 'remoteId', 'name', 'classIdentifier', 'className', 'published', 'modified', 'language',
                                   'languages', 'mainLanguage', 'ownerId', 'ownerName', 'sectionId', 'url', 'urlAlias', 'location',
-                                  'mainLocation', 'locations', 'parent', 'children' );
+                                  'mainLocation', 'locations', 'parent', 'children', 'currentVersion' );
 
     /** @var string */
     protected $style;

@@ -67,7 +67,9 @@ class expGraphQLMutationsTestWriter extends expGraphQLWriter
 
     public function create( array $args ) { return $this->answer( 'create', array( $args ) ); }
     public function update( array $args, $translate = false ) { return $this->answer( $translate ? 'translate' : 'update', array( $args ) ); }
-    public function publishDraft( $id, $versionNumber ) { return $this->answer( 'publishDraft', array( $id, $versionNumber ) ); }
+    public function publishDraft( $id, $versionNumber, $expectedVersion = null ) { return $this->answer( 'publishDraft', array( $id, $versionNumber, $expectedVersion ) ); }
+    public function updateDraft( array $args ) { return $this->answer( 'updateDraft', array( $args ), self::DRAFT ); }
+    public function discardDraft( $id, $versionNumber ) { return $this->answer( 'discardDraft', array( $id, $versionNumber ), self::DELETED ); }
     public function remove( array $args ) { return $this->answer( 'remove', array( $args ), self::TRASHED ); }
     public function move( $nodeId, $newParentId ) { return $this->answer( 'move', array( $nodeId, $newParentId ), self::DONE ); }
     public function visibility( $nodeId, $hide ) { return $this->answer( 'visibility', array( $nodeId, $hide ), self::DONE ); }
@@ -273,7 +275,7 @@ class expGraphQLMutationsTest extends PHPUnit\Framework\TestCase
         $this->assertNotSame( $off, self::builder()->schemaHash(), 'the schema hash changes with the mutations' );
         $mutation = self::builder()->schema()->getMutationType();
         $this->assertNotNull( $mutation );
-        $this->assertSame( array( 'createContent', 'updateContent', 'translateContent', 'publishDraft', 'deleteContent', 'moveContent', 'hideContent',
+        $this->assertSame( array( 'createContent', 'updateContent', 'translateContent', 'publishDraft', 'updateDraft', 'discardDraft', 'deleteContent', 'moveContent', 'hideContent',
                                   'revealContent', 'addLocation', 'assignSection', 'setObjectStates', 'restoreContent', 'uploadImage', 'uploadFromUrl', 'createPreviewToken' ),
                            array_keys( $mutation->getFields() ) );
         $sdl = self::builder()->sdl();
@@ -326,20 +328,28 @@ class expGraphQLMutationsTest extends PHPUnit\Framework\TestCase
             s: assignSection(nodeId: 11, sectionId: 3) { status }
             o: setObjectStates(id: 101, states: ["review/approved"]) { status }
             x: restoreContent(id: 101) { status }
+            w: updateDraft(id: 101, version: 3, fields: [{identifier: "title", value: "Again"}]) { status version }
+            e: publishDraft(id: 101, version: 3, expectedVersion: 2) { status }
+            q: discardDraft(id: 101, version: 4) { status }
         }', $context );
         $this->assertArrayNotHasKey( 'errors', $answer, json_encode( $answer ) );
         $this->assertSame( array( 11, 3, 'subtree' ), $context->writer->calls[8][1], 'subtree is the default scope' );
         $this->assertSame( array( 101, array( 'review/approved' ) ), $context->writer->calls[9][1] );
         $this->assertSame( array( 101, null ), $context->writer->calls[10][1], 'the original parent unless parentId is given' );
         $this->assertSame( array( 'update', 'translate', 'publishDraft', 'remove', 'move', 'visibility', 'visibility', 'addLocation',
-                                  'assignSection', 'setObjectStates', 'restore' ),
+                                  'assignSection', 'setObjectStates', 'restore', 'updateDraft', 'publishDraft', 'discardDraft' ),
                            array_column( $context->writer->calls, 0 ) );
+        $this->assertSame( array( 101, 3, null ), $context->writer->calls[2][1], 'no expectedVersion: no check' );
+        $this->assertSame( array( 101, 3, 2 ), $context->writer->calls[12][1], 'the expected version reaches the writer' );
+        $this->assertSame( 3, $context->writer->calls[11][1][0]['version'] );
+        $this->assertSame( array( 'DRAFT', 'DELETED' ), array( $answer['data']['w']['status'], $answer['data']['q']['status'] ) );
+        $this->assertSame( array( 101, 4 ), $context->writer->calls[13][1] );
         $this->assertFalse( $context->writer->calls[0][1][0]['publish'] );
         $this->assertSame( array( 11, true ), $context->writer->calls[5][1] );
         $this->assertSame( array( 11, false ), $context->writer->calls[6][1] );
         $this->assertTrue( $context->writer->calls[3][1][0]['trash'], 'to the trash unless the mutation says' );
         $this->assertSame( 'TRASHED', $answer['data']['d']['status'] );
-        $this->assertSame( 11, $this->expired, 'every mutation that changed something expires the response cache' );
+        $this->assertSame( 14, $this->expired, 'every mutation that changed something expires the response cache' );
     }
 
     public function testRefusals()

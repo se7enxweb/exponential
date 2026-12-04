@@ -87849,6 +87849,18 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <source>Send mutations to /api/graphql.</source>
         <translation>Senden Sie Mutationen an /api/graphql.</translation>
     </message>
+    <message>
+        <source>Version %current is published now, not %expected: read the content again before you publish.</source>
+        <translation>Veröffentlicht ist jetzt Version %current, nicht %expected: lesen Sie den Inhalt erneut, bevor Sie veröffentlichen.</translation>
+    </message>
+    <message>
+        <source>Only a draft of your own is written into; make one with updateContent (publish: false).</source>
+        <translation>Geschrieben wird nur in einen eigenen Entwurf; legen Sie einen mit updateContent (publish: false) an.</translation>
+    </message>
+    <message>
+        <source>The draft has no translation in %language.</source>
+        <translation>Der Entwurf hat keine Übersetzung in %language.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/dashboard/migrations</name>
