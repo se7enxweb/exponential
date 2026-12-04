@@ -91,9 +91,9 @@ class Expgraphqlenable extends \Exponential\Runnable\Command
             $allowed = \expApiKey::scopesForUser( $owner );
             if ( array_diff( $scopes, $allowed ) )
                 $this->usage( 'the user ' . $options['key-for'] . ' may not have a key with ' . implode( ', ', array_diff( $scopes, $allowed ) )
-                              . ' (the policies its scopes need, and the Scope limitation of apikey/create)' );
+                              . ' (the policies its scopes need, and the Scope limitation of apikey/create)' . ( $keyPublic ? Expgraphqlpublickey::HINT : '' ) );
             if ( $keyPublic && ( $problem = \expApiKey::publicProblem( $scopes, $keySiteAccesses, $owner ) ) !== '' )
-                $this->usage( "--key-public: $problem" );
+                $this->usage( "--key-public: $problem" . Expgraphqlpublickey::HINT );
         }
         if ( !\expGraphQL::loadLibrary() )
         {

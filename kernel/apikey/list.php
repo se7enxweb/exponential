@@ -46,9 +46,7 @@ $allowedScopes = $canCreate ? expApiKey::scopesForUser( $user, $catalogue ) : ar
 $maxKeys = (int)expApiKey::setting( 'MaxKeysPerUser', 10 );
 $maxDays = (int)expApiKey::setting( 'MaxExpiryDays', 365 );
 $choices = expApiKey::expiryChoices();
-$defaultDays = (int)expApiKey::setting( 'DefaultExpiryDays', 90 );
-if ( !in_array( $defaultDays, $choices, true ) )
-    $defaultDays = $choices ? $choices[0] : 0;
+$defaultDays = expApiKey::defaultExpiryDays();
 
 $errors = array();
 $newKey = null;

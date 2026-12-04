@@ -42,7 +42,7 @@ addresses and host names are shortened or replaced by documentation values (`exa
 3. [Using a key with curl](#3-using-a-key-with-curl): [routes](#31-routes-of-the-ezp-provider), [permissions](#32-permissions-of-the-rest-interface)
 4. [Rotating and revoking your keys](#4-rotating-and-revoking-your-keys)
 5. [Switching keys on for your users](#5-switching-keys-on-for-your-users)
-6. [Scopes](#6-scopes): [siteaccesses](#61-limiting-a-key-to-siteaccesses), [public read keys](#62-public-read-keys)
+6. [Scopes](#6-scopes): [siteaccesses](#61-limiting-a-key-to-siteaccesses), [public read keys](#62-public-read-keys), [a public key in one command](#63-a-public-key-and-its-owner-in-one-command)
 7. [The administration: every key, one user, revoking](#7-the-administration-every-key-one-user-revoking)
 8. [Auditing and limits](#8-auditing-and-limits)
 9. [How the REST layer resolves a key](#9-how-the-rest-layer-resolves-a-key)
@@ -376,6 +376,41 @@ Its requests are counted by the key under `graphql.ini [GraphQLSettings] RateLim
 `RateLimitWindow` seconds; `0`: no limit), every visitor of the front end together; the early answer of the response
 cache uses the same limit. `exp:graphql:keys --list` and the key lists of the administration mark it *Public* with its
 siteaccesses. Revoke it like any other key when the front end changes it.
+
+### 6.3 A public key and its owner in one command
+
+A fresh installation has no user that may own a public key, and granting `apikey/create` to the anonymous role would
+reach every visitor. `exp:graphql:public-key` makes that owner once and then the key. Nothing is written without
+`--apply`:
+
+```bash
+./console exp:graphql:public-key --siteaccess=site                    # what would be made
+./console exp:graphql:public-key --siteaccess=site --name='Shop front end' --apply
+./console exp:graphql:public-key --list                               # prefix, status, siteaccesses, expiry, owner
+./console exp:graphql:public-key --revoke=expk_4f2a9c1d7e3b --apply
+```
+
+The first run with `--apply` makes:
+
+- the role **GraphQL public reader**: `content/read` with the same policies and limitations as the anonymous user of
+  the siteaccesses (`site.ini [UserSettings] AnonymousUserID`) reads with, so the key reads no more than a visitor who
+  is not signed in, and `apikey/create` with the Scope limitation `graphql:read`. It has no `user/login`: the owner
+  cannot sign in on any siteaccess. Siteaccesses whose anonymous users read different content are refused; make a key
+  for each. An anonymous user that reads nothing is refused too;
+- the hidden user group **GraphQL public readers** below the user root node, with the role assigned;
+- the user **graphql-public** in that group, enabled (a disabled owner ends its keys), with a random password that is
+  never shown or kept;
+
+then the key, with `graphql:read` and the siteaccesses of `--siteaccess`, valid for `--days` (default
+`[ApiKeySettings] DefaultExpiryDays`, as on the key page). The token is shown once. A second run reuses the role, the
+group and the user, changes none of them (a role an administrator changed is reported, not rewritten; one that may
+write refuses the key), and makes no second key for the same siteaccesses unless `--new`. `--revoke` takes only public
+keys. Making and revoking are recorded as `access.apikey.create` and `access.apikey.revoke`, the role as
+`access.role.create`, its policies and assignment as `access.policy.add` and `access.role.assign`.
+
+> **Failed sign-ins.** With `site.ini [UserSettings] MaxNumberOfFailedLogin` above `0`, anybody who knows the login can
+> lock `graphql-public` with wrong passwords, and a locked owner ends its keys. The command warns about it; unlock the
+> account in the administration if it happens, or keep the limit at `0` (the default).
 
 ## 7. The administration: every key, one user, revoking
 

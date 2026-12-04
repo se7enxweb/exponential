@@ -45,7 +45,7 @@ Hostnamen sind gekürzt oder durch Dokumentationswerte ersetzt (`example.com`, `
 3. [Einen Schlüssel mit curl benutzen](#3-einen-schlüssel-mit-curl-benutzen): [Routen](#31-routen-des-providers-ezp), [Berechtigungen](#32-berechtigungen-der-rest-schnittstelle)
 4. [Ihre Schlüssel rotieren und widerrufen](#4-ihre-schlüssel-rotieren-und-widerrufen)
 5. [Schlüssel für Ihre Benutzer einschalten](#5-schlüssel-für-ihre-benutzer-einschalten)
-6. [Bereiche](#6-bereiche): [Siteaccesses](#61-einen-schlüssel-auf-siteaccesses-beschränken), [öffentliche Leseschlüssel](#62-öffentliche-leseschlüssel)
+6. [Bereiche](#6-bereiche): [Siteaccesses](#61-einen-schlüssel-auf-siteaccesses-beschränken), [öffentliche Leseschlüssel](#62-öffentliche-leseschlüssel), [ein öffentlicher Schlüssel mit einem Befehl](#63-ein-öffentlicher-schlüssel-und-sein-besitzer-mit-einem-befehl)
 7. [Die Administration: jeder Schlüssel, ein Benutzer, Widerruf](#7-die-administration-jeder-schlüssel-ein-benutzer-widerruf)
 8. [Audit und Grenzen](#8-audit-und-grenzen)
 9. [Wie die REST-Schicht einen Schlüssel auflöst](#9-wie-die-rest-schicht-einen-schlüssel-auflöst)
@@ -401,6 +401,45 @@ Seine Anfragen werden je Schlüssel unter `graphql.ini [GraphQLSettings] RateLim
 Antwort-Caches verwendet dieselbe Grenze. `exp:graphql:keys --list` und die Schlüssellisten der Administration
 kennzeichnen ihn als *Öffentlich* mit seinen Siteaccesses. Widerrufen Sie ihn wie jeden anderen Schlüssel, wenn das
 Frontend ihn wechselt.
+
+### 6.3 Ein öffentlicher Schlüssel und sein Besitzer mit einem Befehl
+
+Eine frische Installation hat keinen Benutzer, der einen öffentlichen Schlüssel besitzen darf, und `apikey/create` für
+die anonyme Rolle würde jeden Besucher erreichen. `exp:graphql:public-key` legt diesen Besitzer einmal an und dann den
+Schlüssel. Ohne `--apply` wird nichts geschrieben:
+
+```bash
+./console exp:graphql:public-key --siteaccess=site                    # what would be made
+./console exp:graphql:public-key --siteaccess=site --name='Shop front end' --apply
+./console exp:graphql:public-key --list                               # prefix, status, siteaccesses, expiry, owner
+./console exp:graphql:public-key --revoke=expk_4f2a9c1d7e3b --apply
+```
+
+Der erste Lauf mit `--apply` legt an:
+
+- die Rolle **GraphQL public reader**: `content/read` mit denselben Richtlinien und Einschränkungen, mit denen der
+  anonyme Benutzer der Siteaccesses (`site.ini [UserSettings] AnonymousUserID`) liest, sodass der Schlüssel nicht mehr
+  liest als ein nicht angemeldeter Besucher, und `apikey/create` mit der Scope-Einschränkung `graphql:read`. Sie hat
+  kein `user/login`: Der Besitzer kann sich in keinem Siteaccess anmelden. Siteaccesses, deren anonyme Benutzer
+  unterschiedliche Inhalte lesen, werden abgelehnt; erzeugen Sie für jeden einen Schlüssel. Ein anonymer Benutzer, der
+  nichts liest, wird ebenfalls abgelehnt;
+- die verborgene Benutzergruppe **GraphQL public readers** unter dem Wurzelknoten der Benutzer, mit der zugewiesenen
+  Rolle;
+- den Benutzer **graphql-public** in dieser Gruppe, aktiviert (ein deaktivierter Besitzer beendet seine Schlüssel),
+  mit einem zufälligen Passwort, das nie gezeigt oder aufbewahrt wird;
+
+danach den Schlüssel, mit `graphql:read` und den Siteaccesses aus `--siteaccess`, gültig für `--days` (Standard
+`[ApiKeySettings] DefaultExpiryDays`, wie auf der Schlüsselseite). Das Token wird einmal gezeigt. Ein zweiter Lauf
+verwendet Rolle, Gruppe und Benutzer wieder, ändert keines davon (eine von einem Administrator geänderte Rolle wird
+gemeldet, nicht neu geschrieben; eine, die schreiben darf, verhindert den Schlüssel) und erzeugt für dieselben
+Siteaccesses ohne `--new` keinen zweiten Schlüssel. `--revoke` nimmt nur öffentliche Schlüssel. Erzeugen und Widerrufen
+werden als `access.apikey.create` und `access.apikey.revoke` aufgezeichnet, die Rolle als `access.role.create`, ihre
+Richtlinien und ihre Zuweisung als `access.policy.add` und `access.role.assign`.
+
+> **Fehlgeschlagene Anmeldungen.** Ist `site.ini [UserSettings] MaxNumberOfFailedLogin` größer als `0`, kann jeder, der
+> den Login kennt, `graphql-public` mit falschen Passwörtern sperren, und ein gesperrter Besitzer beendet seine
+> Schlüssel. Der Befehl warnt davor; entsperren Sie das Konto in der Administration, wenn es passiert, oder lassen Sie
+> die Grenze bei `0` (dem Standard).
 
 ## 7. Die Administration: jeder Schlüssel, ein Benutzer, Widerruf
 

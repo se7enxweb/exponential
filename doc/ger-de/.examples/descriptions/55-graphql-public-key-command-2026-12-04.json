@@ -1,0 +1,30 @@
+{
+    "command:expgraphqlpublickey": {
+        "en": "Make the public read key of a front end in one command: a role, a user group and a user that only read, then the key (shown once); list or revoke the public keys; a dry run unless --apply",
+        "de": "Erzeugt den öffentlichen Leseschlüssel eines Frontends mit einem Befehl: eine Rolle, eine Benutzergruppe und einen Benutzer, die nur lesen, dann den Schlüssel (einmal gezeigt); listet die öffentlichen Schlüssel auf oder widerruft einen; ein Probelauf ohne --apply"
+    },
+    "command:expgraphqlpublickey --days": {
+        "en": "the lifetime of the key in days (rest.ini [ApiKeySettings] ExpiryChoices[]; default DefaultExpiryDays, as on the key page)",
+        "de": "die Lebensdauer des Schlüssels in Tagen (rest.ini [ApiKeySettings] ExpiryChoices[]; Standard DefaultExpiryDays, wie auf der Schlüsselseite)"
+    },
+    "command:expgraphqlpublickey --list": {
+        "en": "list the public read keys: prefix, status, siteaccesses, expiry, owner",
+        "de": "die öffentlichen Leseschlüssel auflisten: Präfix, Status, Siteaccesses, Ablauf, Besitzer"
+    },
+    "command:expgraphqlpublickey --name": {
+        "en": "the name of the key (default: GraphQL public key)",
+        "de": "der Name des Schlüssels (Standard: GraphQL public key)"
+    },
+    "command:expgraphqlpublickey --new": {
+        "en": "make another key although an active public key for these siteaccesses exists",
+        "de": "einen weiteren Schlüssel erzeugen, obwohl es für diese Siteaccesses schon einen aktiven öffentlichen Schlüssel gibt"
+    },
+    "command:expgraphqlpublickey --revoke": {
+        "en": "revoke the public read key of this prefix (expk_...)",
+        "de": "den öffentlichen Leseschlüssel mit diesem Präfix (expk_...) widerrufen"
+    },
+    "command:expgraphqlpublickey --siteaccess": {
+        "en": "the siteaccesses the key works in, comma separated (required to make a key)",
+        "de": "die Siteaccesses, in denen der Schlüssel gilt, durch Kommas getrennt (erforderlich, um einen Schlüssel zu erzeugen)"
+    }
+}
