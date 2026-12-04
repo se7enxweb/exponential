@@ -31977,7 +31977,7 @@ e79cb68d4ee57c36f7262627dd7dbb13  doc/ger-de/headless/leitfaden-fuer-maintainer.
 566d9b250a17c9d71ae0a75e1ad5f08c  doc/ger-de/headless/README.md
 0f5da1250c859431153b14b3b1c8b560  doc/ger-de/headless/rezepte.md
 29b69d819c5a8661dc140869444c69f5  doc/ger-de/headless/ueberblick.md
-22ebfa08e8efff00c89864e2054990e0  .github/workflows/api-contract.yml
+4a82e921cadc8ddef4135729b93279c5  .github/workflows/api-contract.yml
 5edc726a64fb386dca3c3c63a7091ee6  bin/php/expapicontract.php
 92b36a713a0c695bdd3b68d2d510b5b0  bin/php/expapicontractcheck.php
 36fd1351e338507346fd2ba772f3a275  bin/php/expapiopenapiexport.php

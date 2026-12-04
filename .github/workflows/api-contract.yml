@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 env:
-  CODEGEN_COMMIT: 64483e325b58a2eda10e2ef02d05fb9c43186837
+  CODEGEN_COMMIT: 95266765ab7a4942ba81e4bb318ddd3399465af0
 
 jobs:
   openapi:
