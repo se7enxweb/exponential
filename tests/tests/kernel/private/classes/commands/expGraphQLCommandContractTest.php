@@ -45,7 +45,7 @@ class expGraphQLCommandContractTest extends PHPUnit\Framework\TestCase
         'expgraphqlstarter' => array( 'kit', 'to', 'endpoint', 'list', 'apply' ),
         'expgraphqlbench' => array( 'url', 'id', 'variables', 'query-file', 'requests', 'runs', 'rows', 'siteaccess-header', 'insecure', 'format' ),
         'expgraphqlwebhooks' => array( 'list', 'add', 'remove', 'test', 'deliver', 'log', 'url', 'events', 'siteaccess', 'classes', 'subtree', 'payload',
-                                       'query', 'as', 'secret-name', 'limit', 'format', 'apply' ),
+                                       'query', 'as', 'secret-name', 'delivery', 'limit', 'format', 'apply' ),
     );
 
     /** command class => exit code constants */
