@@ -44,7 +44,7 @@ class Expgraphqlwebhooks extends \Exponential\Runnable\Command
                               'use-session' => false,
                               'use-modules' => true,
                               'use-extensions' => true ) );
-        $options = $this->startup( '[list][add:][remove:][test:][deliver][log][url:][events:][siteaccess:][classes:][subtree:][payload:][query:][as:][secret-name:][limit:][format:][apply]', '',
+        $options = $this->startup( '[list][add:][remove:][test:][deliver][log][url:][events:][siteaccess:][classes:][subtree:][payload:][delivery:][query:][as:][secret-name:][limit:][format:][apply]', '',
                                    array( 'list' => 'list the webhooks (the default)',
                                           'add' => 'add the webhook of this name, or change it (lower case letters, digits and _)',
                                           'remove' => 'remove the webhook of this name (and its signing secret)',
@@ -57,6 +57,7 @@ class Expgraphqlwebhooks extends \Exponential\Runnable\Command
                                           'classes' => 'only these class identifiers, comma separated',
                                           'subtree' => 'only content at or below these node ids, comma separated',
                                           'payload' => 'event (the default): the event and its ids; query: the answer of a persisted query',
+                                          'delivery' => 'outbox (the default): files sent by the cronjob part; queue: a job of the job queue (expqueue) per delivery',
                                           'query' => 'the name or SHA-256 of the persisted query (--payload=query)',
                                           'as' => 'the user the persisted query runs as (a login; default: anonymous)',
                                           'secret-name' => 'the name of the signing secret in the secret store, or env:VARIABLE (default graphql.webhook.<name>)',
@@ -103,7 +104,7 @@ class Expgraphqlwebhooks extends \Exponential\Runnable\Command
         {
             $secret = $endpoint['secret'];
             $list[] = array( 'name' => $name, 'url' => $endpoint['url'], 'events' => $endpoint['events'], 'siteAccesses' => $endpoint['siteAccesses'],
-                             'classes' => $endpoint['classes'], 'subtrees' => $endpoint['subtrees'], 'payload' => $endpoint['payload'],
+                             'classes' => $endpoint['classes'], 'subtrees' => $endpoint['subtrees'], 'payload' => $endpoint['payload'], 'delivery' => $endpoint['delivery'],
                              'query' => $endpoint['query'], 'secret' => $secret, 'secretSet' => class_exists( '\expSecrets' ) && \expSecrets::has( $secret ),
                              'enabled' => $endpoint['enabled'], 'problem' => $endpoint['problem'], 'warnings' => $endpoint['warnings'],
                              'waiting' => isset( $stats[$name] ) ? $stats[$name]['waiting'] : 0, 'failed' => isset( $stats[$name] ) ? $stats[$name]['failed'] : 0,
@@ -120,7 +121,8 @@ class Expgraphqlwebhooks extends \Exponential\Runnable\Command
                               . ( $w['siteAccesses'] ? '; siteaccesses ' . implode( ',', $w['siteAccesses'] ) : '' )
                               . ( $w['classes'] ? '; classes ' . implode( ',', $w['classes'] ) : '' )
                               . ( $w['subtrees'] ? '; subtrees ' . implode( ',', $w['subtrees'] ) : '' )
-                              . '; payload ' . $w['payload'] . ( $w['payload'] === 'query' ? ' ' . $w['query'] : '' ) );
+                              . '; payload ' . $w['payload'] . ( $w['payload'] === 'query' ? ' ' . $w['query'] : '' )
+                              . '; delivery ' . $w['delivery'] );
                 $out->output( '                 secret ' . $w['secret'] . ( $w['secretSet'] ? ' (set)' : ' (NOT SET)' ) . '; ' . $w['waiting'] . ' waiting, '
                               . $w['failed'] . ' given up' . ( $w['last'] ? '; last ' . $w['last']['result'] . ' ' . date( 'Y-m-d H:i', (int)$w['last']['time'] ) : '' ) );
                 if ( $w['problem'] !== '' )
@@ -150,6 +152,12 @@ class Expgraphqlwebhooks extends \Exponential\Runnable\Command
                            'Payload' => isset( $options['payload'] ) && $options['payload'] ? (string)$options['payload'] : 'event',
                            'Query' => isset( $options['query'] ) && $options['query'] ? (string)$options['query'] : '',
                            'QueryUser' => isset( $options['as'] ) && $options['as'] ? (string)$options['as'] : '' );
+        if ( isset( $options['delivery'] ) && $options['delivery'] )
+        {
+            if ( !in_array( (string)$options['delivery'], array( 'outbox', 'queue' ), true ) )
+                $this->usage( '--delivery must be outbox or queue: ' . $options['delivery'] );
+            $settings['Delivery'] = (string)$options['delivery'];
+        }
         $known = \expIniEditor::knownSiteAccesses();
         foreach ( $settings['SiteAccessList'] as $siteAccess )
             if ( !in_array( $siteAccess, $known, true ) )

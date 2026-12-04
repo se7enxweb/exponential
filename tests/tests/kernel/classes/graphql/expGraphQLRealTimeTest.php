@@ -420,6 +420,10 @@ class expGraphQLRealTimeTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'queue', $all['queued']['delivery'] );
         $this->assertSame( 'outbox', $all['outbox']['delivery'] );
         $this->assertSame( 'outbox', $all['odd']['delivery'], 'anything but queue is the outbox' );
+        $this->assertContains( array( 'scope' => 'global', 'file' => 'graphql', 'op' => 'set', 'block' => 'GraphQLWebhook_queued', 'variable' => 'Delivery', 'value' => 'queue' ),
+                               expGraphQLWebhooks::addChanges( 'queued', array( 'URL' => 'https://queued.example.com/hook', 'Delivery' => 'queue' ) ) );
+        $this->assertSame( array(), array_values( array_filter( expGraphQLWebhooks::addChanges( 'plain', array( 'URL' => 'https://plain.example.com/hook' ) ),
+            function ( $c ) { return $c['variable'] === 'Delivery'; } ) ), 'an end point that names no delivery gets no Delivery line' );
 
         $jobs = array();
         $webhooks->enqueue = function ( $type, array $payload, array $options ) use ( &$jobs ) {

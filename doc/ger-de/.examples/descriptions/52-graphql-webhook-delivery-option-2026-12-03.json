@@ -1,0 +1,6 @@
+{
+    "command:expgraphqlwebhooks --delivery": {
+        "en": "outbox (the default): files sent by the cronjob part; queue: a job of the job queue (expqueue) per delivery",
+        "de": "outbox (der Standard): Dateien, die der Cronjob-Teil sendet; queue: ein Job der Job-Warteschlange (expqueue) je Zustellung"
+    }
+}

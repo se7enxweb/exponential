@@ -151,6 +151,7 @@ class Playground extends \Exponential\Runnable\ModuleView
                     $warnings[$m[1]] = $warning;
             $list[] = array( 'name' => $name, 'url' => $endpoint['url'], 'events' => $endpoint['events'], 'siteaccesses' => $endpoint['siteAccesses'],
                              'classes' => $endpoint['classes'], 'enabled' => $endpoint['enabled'], 'problem' => $endpoint['problem'],
+                             'delivery' => $endpoint['delivery'],
                              'warnings' => $warnings,
                              'secret_set' => class_exists( '\expSecrets' ) && \expSecrets::has( $endpoint['secret'] ),
                              'waiting' => isset( $stats[$name] ) ? (int)$stats[$name]['waiting'] : 0,

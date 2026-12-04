@@ -1134,7 +1134,8 @@ Headern und derselben Protokollzeile; ein fehlgeschlagener Versuch wird frühest
 wiederholt, und der letzte kommt in den Dead Letter von Setup > Job-Warteschlange, wo er von Hand wiederholt werden
 kann. Die Worker senden sie, nicht der Cronjob-Teil, auf dem Knoten, auf dem einer läuft; der Job trägt das Ereignis,
 nie das Geheimnis. Solange expqueue nicht aktiv ist oder einen Job ablehnt (ein Kontingent), geht die Zustellung wie
-bisher in den Postausgang.
+bisher in den Postausgang. Gesetzt wird es mit `--delivery=queue` von `exp:graphql:webhooks --add`; die Liste des
+Befehls (`delivery queue`) und die Webhooks von Setup > GraphQL (das Tag *job queue*) zeigen den Modus.
 
 ```ini
 [GraphQLWebhook_front]

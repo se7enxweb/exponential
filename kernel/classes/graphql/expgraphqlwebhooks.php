@@ -1015,6 +1015,9 @@ class expGraphQLWebhooks
         }
         $changes[] = $change( 'set', $block, 'Secret', $endpoint['secret'] );
         $changes[] = $change( 'set', $block, 'Payload', $endpoint['payload'] );
+        // the delivery mode: written for queue, and for outbox when the settings name it (a change back from queue)
+        if ( $endpoint['delivery'] === 'queue' || isset( $settings['Delivery'] ) )
+            $changes[] = $change( 'set', $block, 'Delivery', $endpoint['delivery'] );
         if ( $endpoint['payload'] === 'query' )
         {
             $changes[] = $change( 'set', $block, 'Query', $endpoint['query'] );

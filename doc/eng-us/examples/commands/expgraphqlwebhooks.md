@@ -60,6 +60,7 @@ not answered with 2xx; 2 wrong options (an unknown webhook, a URL or an event th
 | `--classes` | required | only these class identifiers, comma separated |
 | `--subtree` | required | only content at or below these node ids, comma separated |
 | `--payload` | required | event (the default): the event and its ids; query: the answer of a persisted query |
+| `--delivery` | required | outbox (the default): files sent by the cronjob part; queue: a job of the job queue (expqueue) per delivery |
 | `--query` | required | the name or SHA-256 of the persisted query (--payload=query) |
 | `--as` | required | the user the persisted query runs as (a login; default: anonymous) |
 | `--secret-name` | required | the name of the signing secret in the secret store, or env:VARIABLE (default graphql.webhook.<name>) |

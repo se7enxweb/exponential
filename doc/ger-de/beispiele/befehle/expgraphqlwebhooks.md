@@ -62,6 +62,7 @@ not answered with 2xx; 2 wrong options (an unknown webhook, a URL or an event th
 | `--classes` | erforderlich | nur diese Klassenbezeichner, durch Kommas getrennt |
 | `--subtree` | erforderlich | nur Inhalte an oder unter diesen Knoten-IDs, durch Kommas getrennt |
 | `--payload` | erforderlich | event (der Standard): das Ereignis und seine IDs; query: die Antwort einer gespeicherten Abfrage |
+| `--delivery` | erforderlich | outbox (der Standard): Dateien, die der Cronjob-Teil sendet; queue: ein Job der Job-Warteschlange (expqueue) je Zustellung |
 | `--query` | erforderlich | der Name oder SHA-256 der gespeicherten Abfrage (--payload=query) |
 | `--as` | erforderlich | der Benutzer, als der die gespeicherte Abfrage läuft (ein Login; Standard: anonym) |
 | `--secret-name` | erforderlich | der Name des Signiergeheimnisses im Geheimnisspeicher oder env:VARIABLE (Standard graphql.webhook.<name>) |

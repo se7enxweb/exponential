@@ -1104,7 +1104,9 @@ MaxConcurrent` limits how many go to one receiver at once) and `MaxAttempts` tri
 the same body, signature, headers and log line; a failed try is retried no sooner than the end point's backoff, and
 the last one goes to the dead letter of Setup > Job queue, where it can be retried by hand. The workers, not the
 cronjob part, send them, on whichever node runs one; the job carries the event, never the secret. While expqueue is
-not active, or refuses a job (a quota), the delivery goes to the outbox as before.
+not active, or refuses a job (a quota), the delivery goes to the outbox as before. Set it with `--delivery=queue` of
+`exp:graphql:webhooks --add`; the list of the command (`delivery queue`) and the webhooks of Setup > GraphQL (the tag
+*job queue*) show the mode.
 
 ```ini
 [GraphQLWebhook_front]

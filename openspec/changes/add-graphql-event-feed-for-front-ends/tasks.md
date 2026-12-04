@@ -22,7 +22,7 @@
 - [x] 2.3 `expGraphQLRealTimeTest::testAnEndPointWithDeliveryQueueHandsItsDeliveriesToTheJobQueue` (a fake queue)
 - [ ] 2.3b A live test against expqueue on SQLite (a worker runs the job)
 - [x] 2.4 Docs EN/DE: "Delivery by the job queue"; the generated expqueue.ini pages
-- [ ] 2.4b `exp:graphql:webhooks` and Setup > GraphQL show the delivery mode
+- [x] 2.4b `exp:graphql:webhooks` (`--delivery`, the list, JSON) and Setup > GraphQL (the tag *job queue*) show the delivery mode
 
 ## 3. Close
 

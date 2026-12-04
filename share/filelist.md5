@@ -732,7 +732,7 @@ bd05c133e0b29674a8ba49d9c709cd22  design/admin/templates/exphelp/state_confirm.t
 c7dee35bae919a16f172db12dbc38215  design/admin/templates/exphelp/viewer.tpl
 1416b96e06d51497b25248747bdf6918  design/admin/templates/ezinfo/about.tpl
 2d985d8fbe5909fb46f6433fa17da76b  design/admin/templates/ezinfo/copyright.tpl
-2575c599f47438c19e769a71f8a8e688  design/admin/templates/graphql/playground.tpl
+39c9bf74839344d7032e6b04c0ac93de  design/admin/templates/graphql/playground.tpl
 be642b13d020aa2e44360d60c283fbc5  design/admin/templates/infocollection_validation.tpl
 077c07093a9ce159754474dbac2837a5  design/admin/templates/infocollector/collectionlist.tpl
 8f8b7d70c41a6658c9be431faf7e5d73  design/admin/templates/infocollector/confirmremoval.tpl
@@ -1589,7 +1589,7 @@ bd05c133e0b29674a8ba49d9c709cd22  design/admin4/templates/exphelp/state_confirm.
 c7dee35bae919a16f172db12dbc38215  design/admin4/templates/exphelp/viewer.tpl
 77a9cc3a3fb139e1b90c2677228fce3e  design/admin4/templates/ezinfo/about.tpl
 2d985d8fbe5909fb46f6433fa17da76b  design/admin4/templates/ezinfo/copyright.tpl
-2575c599f47438c19e769a71f8a8e688  design/admin4/templates/graphql/playground.tpl
+39c9bf74839344d7032e6b04c0ac93de  design/admin4/templates/graphql/playground.tpl
 1930afe53fb5c2737daf2736356f4ca7  design/admin4/templates/infocollection_validation.tpl
 72abfe665421f43e983aacf2c464d832  design/admin4/templates/infocollector/collectionlist.tpl
 8f8b7d70c41a6658c9be431faf7e5d73  design/admin4/templates/infocollector/confirmremoval.tpl
@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-253583be435f6cbf40651f3648a6f449  doc/changelogs/6.0/6.0.15.md
+3bc112408692b002f06a227f56fcc7e4  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -3928,7 +3928,7 @@ b791538120cc3622e7d2268eee2a4ab9  doc/eng-us/examples/commands/expgraphqlquery.m
 405a8f4e53ef0b4123b3ae38b08b9ed8  doc/eng-us/examples/commands/expgraphqlschema.md
 da3556f0306e10c9ebb391766a13b36c  doc/eng-us/examples/commands/expgraphqlstarter.md
 c147eb81b588ba2ab38af6dde1cab996  doc/eng-us/examples/commands/expgraphqlstatus.md
-c8f27941b0977c941afd67473262bcf1  doc/eng-us/examples/commands/expgraphqlwebhooks.md
+ccedcd49f9f2b3910f378fe01b1027f1  doc/eng-us/examples/commands/expgraphqlwebhooks.md
 2a96d87ec7adfc6b06de711aaac45f9b  doc/eng-us/examples/commands/exphelp.md
 e8d9f6e06e1709a34a8e2b131e7a8b8a  doc/eng-us/examples/commands/exphelpcontent.md
 da36319ce9b473e688815ba1ef0871ae  doc/eng-us/examples/commands/exphelpexamples.md
@@ -7147,7 +7147,7 @@ c1612437070da67fdd2723c6b1e1c2b2  doc/eng-us/features/6.0/extensions/xrowmetadat
 3f29ad01e9f5d278ca8af3fe2d21d253  doc/eng-us/features/6.0/form-expired-page.md
 c07093f263cd19afba94ebf074a3f885  doc/eng-us/features/6.0/front-design-switch.md
 116827cf0f48e6e069ac9c1f5619c8b0  doc/eng-us/features/6.0/graph-databases.md
-0dcd46f52de06094e7854cbfebad4022  doc/eng-us/features/6.0/graphql.md
+d5fb28390625ffa1c97639e8c519276b  doc/eng-us/features/6.0/graphql.md
 d764ef1d7e05fc5071e8521fe1dbe843  doc/eng-us/features/6.0/help-content.md
 6f76040d22d45061631359cc18017aec  doc/eng-us/features/6.0/help-system.md
 1497f038f1fb68bf320b385032fe2e31  doc/eng-us/features/6.0/hidden-admin-tabs.md
@@ -13689,7 +13689,7 @@ f9c1b32a75bd2edbc8184732bf534afa  doc/eng-us/standards/patterns/module-view.md
 aa57a726dc0740993dd6d133be08b6f5  doc/eng-us/standards/patterns/value-object.md
 96f72b089201975aefdf81972c112f5a  doc/eng-us/standards/patterns/workflow-event.md
 9c4512b5494338d752c1d6de747a2878  doc/eng-us/standards/php-and-composer.md
-91100d5c69638b429e0b8890df43f17c  doc/eng-us/standards/planned-changes-with-openspec.md
+faef4a6b89146bc326a41662f7266cec  doc/eng-us/standards/planned-changes-with-openspec.md
 31a8b4b37b1e81858be9ab41d77db05a  doc/eng-us/standards/privacy.md
 fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
@@ -14147,7 +14147,7 @@ e3afdbd74005a91be067f38955dc8cf5  doc/ger-de/beispiele/befehle/expgraphqlenable.
 f57f59e5a76051a0e23e94efd9b4ab26  doc/ger-de/beispiele/befehle/expgraphqlschema.md
 421bdc41e86c63e50124c2b0655fa258  doc/ger-de/beispiele/befehle/expgraphqlstarter.md
 ae3cf5941fc4f3486455dc7a938250e3  doc/ger-de/beispiele/befehle/expgraphqlstatus.md
-8875a91ea0336df6e0c7ef21abc9b4c8  doc/ger-de/beispiele/befehle/expgraphqlwebhooks.md
+ce5a486cdfbe9e30bbdb39fb16319174  doc/ger-de/beispiele/befehle/expgraphqlwebhooks.md
 5e2995400b904dc3c107fe8dfeb64705  doc/ger-de/beispiele/befehle/exphelp.md
 cfae99e30e49125b83c0ec01171d96a8  doc/ger-de/beispiele/befehle/exphelpcontent.md
 58988a3fdec2f3125b5d8701b0d29f1c  doc/ger-de/beispiele/befehle/exphelpexamples.md
@@ -17349,7 +17349,7 @@ b1f10199d3eaa2ca42f0dc2506b7daaa  doc/ger-de/funktionen/6.0/freigabe-von-redakte
 c86b628979e2e65666467fe3f589272a  doc/ger-de/funktionen/6.0/geheimnisspeicher.md
 eb3d2bb16f19518e5d5f40301852dfa7  doc/ger-de/funktionen/6.0/generator-fuer-den-statischen-cache.md
 9f144004af3e40c8a5a3be97243a21e8  doc/ger-de/funktionen/6.0/graph-datenbanken.md
-c1674f218de945e73dd45d688a54d676  doc/ger-de/funktionen/6.0/graphql.md
+23de0321d67915653fd01beb55049104  doc/ger-de/funktionen/6.0/graphql.md
 e667b2bcfdc637b0ebf0d7ce755249e5  doc/ger-de/funktionen/6.0/handler-fuer-inhaltseinschraenkungen.md
 68d47347beaa485aeeced24a6f68bde7  doc/ger-de/funktionen/6.0/hilfeinhalte.md
 f0d8239e2e06e1134f092d3ac98bb1a1  doc/ger-de/funktionen/6.0/hilfesystem.md
@@ -23470,7 +23470,7 @@ abde9c42a1d4341895fe65062fdf54ff  doc/ger-de/spezifikationen/trunk/webdav/design
 895087530b3b9a0d16ffd2c63a217928  doc/ger-de/standards/datenbanken-und-sql.md
 182aa838e35c4d7562910e0049130398  doc/ger-de/standards/datenschutz.md
 169104cdf8d670bcd81533d69c602ca6  doc/ger-de/standards/dokumentation-und-veroeffentlichung.md
-9cc3b097255b99d71dceab768ec8e603  doc/ger-de/standards/geplante-aenderungen-mit-openspec.md
+c0377f73414416d502d2b51508c513fb  doc/ger-de/standards/geplante-aenderungen-mit-openspec.md
 fa3f046274916cda2ef3f9d4f2556b93  doc/ger-de/standards/internationalisierung.md
 ea1da7df313d79fe60797487451d4584  doc/ger-de/standards/kopfzeile.txt
 cb1b1be62c82c33a8d2e77dc6ef248f4  doc/ger-de/standards/muster/README.md
@@ -25368,7 +25368,7 @@ aa9bf904446b83f9eeb418e5d3c0a240  kernel/classes/graphql/expgraphqlserver.php
 23ee9774341b41b04c8235b93536b94d  kernel/classes/graphql/expgraphqltypes.php
 1e7dd40ab8fb7c80e3268cdbe2ef37ba  kernel/classes/graphql/expgraphqlupload.php
 7344db13a79f3d0c52c88f20c3039895  kernel/classes/graphql/expgraphqluploadcheck.php
-e2e49f19cb2dd792fe0a04ca812eb703  kernel/classes/graphql/expgraphqlwebhooks.php
+ef55a58b26459856fafde744a98a56a2  kernel/classes/graphql/expgraphqlwebhooks.php
 0307dafa75cc5476cb4c44a6c083a00d  kernel/classes/graphql/expgraphqlwriter.php
 065006ad71aa23b929318305122d7ddf  kernel/classes/graphql/extensions/expgraphqllayoutsextension.php
 629559723fe360acc7d00a92d5824a07  kernel/classes/graphql/extensions/expgraphqllayoutssource.php
@@ -26282,7 +26282,7 @@ f4776307db4371489f21cecb2db7448e  kernel/private/classes/commands/expgraphqlpers
 b7b2dd50dcc1ba7dc7d41a64c839b18e  kernel/private/classes/commands/expgraphqlschema.php
 f654829043a80e9d1af81069b8063240  kernel/private/classes/commands/expgraphqlstarter.php
 cbf8587b2ee67adb40813489e756be55  kernel/private/classes/commands/expgraphqlstatus.php
-58b79fb1f4187fa098947a3e0149866c  kernel/private/classes/commands/expgraphqlwebhooks.php
+131ff69c6919716a2891d7741db3ed6a  kernel/private/classes/commands/expgraphqlwebhooks.php
 ccfd9d3cd0b77e226b9e70cb0c34d67c  kernel/private/classes/commands/exphelp.php
 94dc57df71729b7373afb3ed3864a767  kernel/private/classes/commands/exphelpcontent.php
 bfd204559aec1334fd01730cd2635868  kernel/private/classes/commands/exphelpexamples.php
@@ -26702,7 +26702,7 @@ dcc3248a1741d952a221ca2ab63e864b  kernel/private/classes/views/exphelp/topic.php
 886607c33308d2af93e4ba68d2d5d194  kernel/private/classes/views/ezinfo/about.php
 585eaf351ac7e94f4cbeb309fabb5147  kernel/private/classes/views/ezinfo/copyright.php
 99c9a5f99353a75a569f65d8103db666  kernel/private/classes/views/ezinfo/isalive.php
-e9c3a903363f2bd6938dd5854c052e7a  kernel/private/classes/views/graphql/playground.php
+80a5455e403cac8429e627703118ca3f  kernel/private/classes/views/graphql/playground.php
 2a109e987eae7d4e412d9611afc09d13  kernel/private/classes/views/graphql/query.php
 d9d8856d900ade231050ab7998d4dc98  kernel/private/classes/views/infocollector/collectionlist.php
 883f78674ddaf8b4f90bd57b0ca186f3  kernel/private/classes/views/infocollector/export.php
@@ -30023,7 +30023,7 @@ c63ae98e2f7a14c36f1c70b170e1e9a3  tests/tests/kernel/classes/graphql/expGraphQLM
 525c39f1afc4c5407e9616e603880a0a  tests/tests/kernel/classes/graphql/expGraphQLPersistedQueriesTest.php
 9b4c90466475e768854c7830697cd072  tests/tests/kernel/classes/graphql/expGraphQLQueryBudgetTest.php
 868d2b2221f1b538d8950a7ff59fbf4e  tests/tests/kernel/classes/graphql/expGraphQLRateLimiterTest.php
-1bd9ca7af306c6ff633246833c8e0747  tests/tests/kernel/classes/graphql/expGraphQLRealTimeTest.php
+176703e98477878fb98f9bfd2eafa0d0  tests/tests/kernel/classes/graphql/expGraphQLRealTimeTest.php
 671e48e0dbbc76a882213aefacf52010  tests/tests/kernel/classes/graphql/expGraphQLResponseCacheTest.php
 fccd56c3cdab6ec017a1967e85b4f034  tests/tests/kernel/classes/graphql/expGraphQLRestTest.php
 c6e2c7f4b4e949a165154e4685a145f8  tests/tests/kernel/classes/graphql/expGraphQLSchemaTest.php
@@ -31885,7 +31885,7 @@ ec0d32c8ec957f0e271df4449b020731  openspec/changes/add-api-key-siteaccess-limit/
 6717ec3abb24d194fb701006c0e333c2  openspec/changes/add-graphql-event-feed-for-front-ends/design.md
 054a4caf5a16af5fdf90015d2d8f7c4b  openspec/changes/add-graphql-event-feed-for-front-ends/proposal.md
 1cc09c08d1a47faccb904881c6cc7ec6  openspec/changes/add-graphql-event-feed-for-front-ends/specs/graphql/event-feed/spec.md
-94d2016637b0d7d04bf57d1fddea67a0  openspec/changes/add-graphql-event-feed-for-front-ends/tasks.md
+17fb458b40c4f5bb818427d4d25bef1f  openspec/changes/add-graphql-event-feed-for-front-ends/tasks.md
 acf2fbf48dd470eb36ebc89fafae9bae  doc/eng-us/examples/ini-settings/expqueue/JobType_graphql.webhook.md
 77028154c4d9b4a07c153c00fd4db1b6  doc/ger-de/.examples/descriptions/51-graphql-webhook-queue-2026-12-03.json
 cb2c6e6ea4172861a625928039a850e5  doc/ger-de/beispiele/ini-einstellungen/expqueue/JobType_graphql.webhook.md
@@ -31895,3 +31895,4 @@ a33b59a726d98da03b382850621d6e78  openspec/changes/add-graphql-mutations-section
 ae075bbff1e20335145a649c2096be2f  openspec/changes/add-graphql-mutations-sections-states-trash/proposal.md
 b1fae8bde98388e60877561f1cec96a6  openspec/changes/add-graphql-mutations-sections-states-trash/specs/graphql/mutations-sections-states-trash/spec.md
 20f195a9572e4dabe0e2ac97c48da55c  openspec/changes/add-graphql-mutations-sections-states-trash/tasks.md
+b527e674fd6e3bdbcd4dfb5df972d302  doc/ger-de/.examples/descriptions/52-graphql-webhook-delivery-option-2026-12-03.json
