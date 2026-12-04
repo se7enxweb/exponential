@@ -983,6 +983,21 @@ class expApiKey extends eZPersistentObject
     // ------------------------------------------------------------------------------------------------------------
 
     /**
+     * The requests per minute rest.ini [ApiKeySettings] RateLimitPerMinute allows a key: none for a public read key,
+     * which graphql.ini [GraphQLSettings] RateLimitPublicKey limits instead.
+     *
+     * @param expApiKey $key
+     * @param int $configured RateLimitPerMinute
+     * @return int 0 = no limit
+     */
+    public static function perMinuteLimit( expApiKey $key, $configured )
+    {
+        // a public read key serves every visitor of a front end: graphql.ini [GraphQLSettings] RateLimitPublicKey counts
+        // it (expGraphQLRateLimiter), and the per-key limit of the REST layer would cut it at a few visitors' traffic
+        return $key->isPublic() ? 0 : max( 0, (int)$configured );
+    }
+
+    /**
      * Counts a request of a key in the current minute and says whether it is over the limit. The count lives in
      * APCu (shared by the processes of one PHP-FPM pool, or of one application server); without APCu the limit is
      * not enforced, and the administration says so.

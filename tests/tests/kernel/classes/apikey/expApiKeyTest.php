@@ -159,6 +159,21 @@ class expApiKeyTest extends ezpTestCase
     }
 
     /** AK-08 */
+    /**
+     * A public read key is not limited per minute by the REST layer: graphql.ini RateLimitPublicKey limits it (it
+     * serves every visitor of a front end); every other key keeps rest.ini RateLimitPerMinute.
+     */
+    public function testAPublicKeyIsLimitedByRateLimitPublicKeyNotPerMinute()
+    {
+        $public = new expApiKey( array( 'id' => 1, 'user_id' => 14, 'scopes' => 'graphql:read siteaccess:site public' ) );
+        $server = new expApiKey( array( 'id' => 2, 'user_id' => 14, 'scopes' => 'graphql:read siteaccess:site' ) );
+        $this->assertTrue( $public->isPublic() );
+        $this->assertSame( 0, expApiKey::perMinuteLimit( $public, 120 ), 'no per-minute limit for a public key' );
+        $this->assertSame( 120, expApiKey::perMinuteLimit( $server, 120 ) );
+        $this->assertSame( 0, expApiKey::perMinuteLimit( $server, 0 ), '0 stays no limit' );
+        $this->assertSame( 0, expApiKey::perMinuteLimit( $server, -5 ) );
+    }
+
     public function testRouteScope()
     {
         $routes = array( 'ezp7xRestContentController_CreateContentNode' => 'publish',

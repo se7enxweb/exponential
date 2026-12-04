@@ -85,7 +85,7 @@ class expApiKeyAuthFilter extends ezcAuthenticationFilter
         if ( !expApiKey::siteAccessAllowed( $key->siteAccessList(), is_array( $current ) && isset( $current['name'] ) ? (string)$current['name'] : '' ) )
             return $this->refuse( 'siteaccess', ezpOauthFilter::STATUS_TOKEN_INVALID, $key->auditObject() );
 
-        if ( expApiKey::overRateLimit( $key->attribute( 'id' ), (int)expApiKey::setting( 'RateLimitPerMinute', 0 ), $now ) )
+        if ( expApiKey::overRateLimit( $key->attribute( 'id' ), expApiKey::perMinuteLimit( $key, (int)expApiKey::setting( 'RateLimitPerMinute', 0 ) ), $now ) )
             return $this->refuse( 'rate_limited', self::STATUS_RATE_LIMITED, $key->auditObject(), false );
 
         $firstUse = $key->isNeverUsed();

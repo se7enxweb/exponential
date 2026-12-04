@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-4147a383da6c9ace16e7ec42b693bc0a  doc/changelogs/6.0/6.0.15.md
+98bbaecc65b0bf16dd2b42d8e0d01d22  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -24861,7 +24861,7 @@ ff7d72939f7b5e4e76c7ca762652e931  kernel/class/removeclass.php
 c5188de008a60ae4b354456a073df619  kernel/class/removegroup.php
 fb1e0597273b52296e7c6721b3e8e29b  kernel/class/translation.php
 a72711fe3c6fc7f46df5fc5c483a2e7b  kernel/class/view.php
-a10db8e4da25dd5f0fdb4fc6e146ee86  kernel/classes/apikey/expapikey.php
+97e16ee0a6950eaf9f35cef3ad2c8707  kernel/classes/apikey/expapikey.php
 b5290b3c5b37afb954a6248a7c0608e1  kernel/classes/apikey/expapikeyfunctioncollection.php
 2d1b3b926dec020cd6afc179dfe8a3c8  kernel/classes/apikey/expapikeyschema.php
 11165998bf7fb74e207a1e711b9b3a0f  kernel/classes/audit/alerts/expauditalertevaluator.php
@@ -26951,7 +26951,7 @@ a2eca9cb531b404084af9fadd761db0f  kernel/private/oauth/classes/restclient.php
 8270d46ee4e263143187e7d32c4c2093  kernel/private/oauth/classes/tokenmanager.php
 85cdcfba15de74a0091ca217791154fd  kernel/private/options/ezpautoloadgeneratoroptions.php
 ed06dbe66db298f563ed062390a71006  kernel/private/options/ezpextensionoptions.php
-311709cba5038d0e776fd6bb3b7c07c9  kernel/private/rest/classes/auth/apikey_auth_filter.php
+0ba222f0624a15021acccd5275bac79d  kernel/private/rest/classes/auth/apikey_auth_filter.php
 be6530f116db60a7860b610023494a1f  kernel/private/rest/classes/auth/apikey_rest.php
 27b876a140d138f238c58d70786d0b7c  kernel/private/rest/classes/auth/auth_configuration.php
 debb9f7a84b9abe7d3602c2a395b77f7  kernel/private/rest/classes/auth/auth_provider.php
@@ -27867,7 +27867,7 @@ cd6e72f7a165cd2867446bc7bc7aad5a  settings/package.ini
 21696fbd63b02afd759ad1e39c5a8e8a  settings/rad.ini
 ed3939b3ee8263c326063584d635acc9  settings/requestclassifier.ini
 f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
-fab0b95424f1f85dc539d73f65d8b92c  settings/rest.ini
+01025b1de59c7687a4e86e3b5568ba78  settings/rest.ini
 0e25e6140fca0aab71d94cdb05352146  settings/secrets.ini
 b75d6cc4813cbfb205d287d31c50890a  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
@@ -29602,7 +29602,7 @@ ed1dddf79a6686df4ef67e935cbc7bbe  tests/tests/kernel/classes/SettingsToolbarView
 db34746340d69ed15d1a7a9c9128af2a  tests/tests/kernel/classes/apikey/ApiKeyLiveTest.php
 954faadf9e0d3d09b31c7c8b503cbc58  tests/tests/kernel/classes/apikey/ApiKeySchemaSqlTest.php
 4b9f52ff4c0649aab92815286d7a0ba9  tests/tests/kernel/classes/apikey/RestContentPermissionLiveTest.php
-9e022c48c64363dd65a83954b33f812c  tests/tests/kernel/classes/apikey/expApiKeyTest.php
+60981ab145b86626409ab955df601675  tests/tests/kernel/classes/apikey/expApiKeyTest.php
 a1feb3631ab6d0a0496a833d9fd9a80a  tests/tests/kernel/classes/apikey/expRestLiveTestCleanup.php
 8dc4b59f4e38d87335213f3e902b80e7  tests/tests/kernel/classes/audit/expAuditAlertsTest.php
 09515900ad3403d824d62c1628b7f3a8  tests/tests/kernel/classes/audit/expAuditArchiveTest.php
