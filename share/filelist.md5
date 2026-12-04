@@ -31952,3 +31952,9 @@ e9d338ab92335faa3e68834e1a6b350d  doc/eng-us/headless/README.md
 d1b8cf5d68ef01ae409a363e84abb84d  doc/eng-us/headless/datatypes.md
 73ecb6eef15608107e5736400e72b4b8  doc/eng-us/headless/authentication.md
 fa53ce4bb011609e69c33c68334ae40f  doc/eng-us/headless/caching.md
+736125de7b2926704eda723175285888  doc/eng-us/headless/events-and-webhooks.md
+152abce8ca1350b604f314bbde2f05ed  doc/eng-us/headless/cors-rate-limits-and-shield.md
+565f2d030084f4799433e25c1561564d  doc/eng-us/headless/operations.md
+9c8f557204f9d08be8b5b3df452e16ab  doc/eng-us/headless/compatibility-and-upgrades.md
+79ce0df0b008cbd5496eaf162332180f  doc/eng-us/headless/maintainer-guide.md
+d2d0ade845f3f8d1a8a89fe8418c7ec4  doc/eng-us/headless/cookbook.md
