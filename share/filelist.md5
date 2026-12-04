@@ -32,7 +32,7 @@ da08b7036fa3ea877d5b1208eeb18149  CONTRIBUTING.md
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-a182df6cf83009ba25d7ddfd5e00c781  autoload/ezp_kernel.php
+eb4f5888ded4b652f0920d6ada694621  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -85,6 +85,7 @@ e6058bfc92697d018943266d60375f71  bin/php/clusterpurge.php
 c527088ea1272cd1981b299019c75373  bin/php/dfscleanup.php
 1567e8da8ad61a29e1bed969bb31b0ec  bin/php/expaccessimport.php
 d99b1e59afe9c29effb0b283264ab777  bin/php/expapiezjscoreinventory.php
+b0bf365602520b5b59110c5eb999d5b6  bin/php/expapioperationsexport.php
 c4863f57b4501aae467406925933333f  bin/php/exparangodbimport.php
 db795025ef01da564bb30256a15d732b  bin/php/expbackfillordersiteaccess.php
 d7ab6bd76c196b775998b653518cdfe6  bin/php/expclusterdisable.php
@@ -7463,6 +7464,7 @@ f09668b1488cc3ed0c3ae2609fa01911  doc/eng-us/guides/view-count-statistics.md
 7fba65b563b7ccee1cae999f9aeb75f6  doc/eng-us/guides/writing-content-from-php.md
 ba6c6e3806e95b1fc79ffa6020f4bac3  doc/eng-us/guides/your-devices-and-sessions.md
 b3574232eba67e5957ec6fa97f3a912f  doc/eng-us/headless/feature-sets.md
+7547292d23359433013bdd264cd1e885  doc/eng-us/headless/health-and-status.md
 67825c0ed2419cb9420e6423d6c4d5e7  doc/eng-us/headless/services-bridge.md
 a0d62b5b3e7a416de558b43dd76beda9  doc/eng-us/help/README.md
 c0dbadb03afd2d838c4286bd16213561  doc/eng-us/help/accounts-and-sign-in.md
@@ -17829,6 +17831,7 @@ e462cda8d5b6e1e0d0d0185eecad9e94  doc/ger-de/geschichte/velocity/installer-und-p
 0b12f8c9cec9891722e9218b7fa46d6c  doc/ger-de/glossar.md
 f3a31efb87a6b05aa2e4b778e258a747  doc/ger-de/headless/dienste-bruecke.md
 7fbb19d6076585292ec871d6b65694de  doc/ger-de/headless/funktionsbereiche.md
+95829c09ce01bfbc7ca2aaab77469b7d  doc/ger-de/headless/zustand-und-status.md
 f1e77ad7bc51864e3061b699ca35812e  doc/ger-de/hilfe/README.md
 184a29662c44eee5ace950f8eff0cd18  doc/ger-de/hilfe/administratorpasswort-aendern.md
 576cb2fcc82b008d018d872d90666a88  doc/ger-de/hilfe/anmelden-im-editor.md
@@ -24873,7 +24876,7 @@ a72711fe3c6fc7f46df5fc5c483a2e7b  kernel/class/view.php
 ca22b117445181dbbc99bab874c01079  kernel/classes/api/expapicoreoperations.php
 a65d2071e3c979cca1f025f76cf746ad  kernel/classes/api/expapioperation.php
 f14a6127f47372a9640aeaba01f39639  kernel/classes/api/expapioperationcall.php
-56cb0cc1cf9237fb0442291f21da84b3  kernel/classes/api/expapioperationcatalogue.php
+e0077a223f2e708fb5d5ab51639d98f4  kernel/classes/api/expapioperationcatalogue.php
 2a3bf9ad58f29149ec3822e8a070a4ec  kernel/classes/api/expapioperationgraphqlextension.php
 16e025547741de205acb61022517c74d  kernel/classes/api/expapioperationprovider.php
 467b13c2e40c651eb24f5e0ab02c8374  kernel/classes/api/expapiproblem.php
@@ -24882,6 +24885,7 @@ f14a6127f47372a9640aeaba01f39639  kernel/classes/api/expapioperationcall.php
 2ccb6de477fe027ea04ac3de2f6d4e55  kernel/classes/api/ezjscore/expapiezjscoreschemas.php
 4bfaea2e407e437ee6c7787c2ecc50dc  kernel/classes/api/ezjscore/expapifunction.php
 b904993619d3f5d2fb671d176a4f8deb  kernel/classes/api/rest/expapioperationrestcontroller.php
+83c8028740c48403e935fa87d00fa66e  kernel/classes/api/sets/expapihealthoperations.php
 fe73ae53d07e1a5002fe13607495bce9  kernel/classes/apikey/expapikey.php
 b5290b3c5b37afb954a6248a7c0608e1  kernel/classes/apikey/expapikeyfunctioncollection.php
 2d1b3b926dec020cd6afc179dfe8a3c8  kernel/classes/apikey/expapikeyschema.php
@@ -26286,6 +26290,7 @@ b9d38fa5bf962d67ef4040f3177f0752  kernel/private/classes/commands/convertezenumt
 648ceb089a6da55fc7c37bba271384e9  kernel/private/classes/commands/dfscleanup.php
 b55fbde9cba144bb2ea35e7342952883  kernel/private/classes/commands/expaccessimport.php
 b407f033648be8a718b93e28bffc50f9  kernel/private/classes/commands/expapiezjscoreinventory.php
+5312c01904ba6982210c3d65cd0f9e54  kernel/private/classes/commands/expapioperationsexport.php
 b96a40859c70ecbf882507750c303eda  kernel/private/classes/commands/exparangodbimport.php
 c51639e76d6a75c9439bfe335fa93d6c  kernel/private/classes/commands/expbackfillordersiteaccess.php
 2e742bbc5f37c07bf764d55e83226720  kernel/private/classes/commands/expclusterdisable.php
@@ -27701,6 +27706,9 @@ d54164ebae8833a681973c46174faf30  openspec/changes/add-ai-field-provenance/propo
 bc52a1f24ce91c0c6206329fe63a1966  openspec/changes/add-api-ezjscore-bridge/proposal.md
 424f6461d67aa3df91f90ff2cf0cf2d7  openspec/changes/add-api-ezjscore-bridge/specs/api/ezjscore-bridge/spec.md
 f38cec2610f1fb84b51a2678e115c54f  openspec/changes/add-api-ezjscore-bridge/tasks.md
+8d5c1cb551fc72041197091267d53214  openspec/changes/add-api-health/proposal.md
+a15d5f32c852908c7d475f3bbfc5fa04  openspec/changes/add-api-health/specs/api/health/spec.md
+11b737c7cb540a292708f61d5fb9a8a2  openspec/changes/add-api-health/tasks.md
 5ef856c3c22ea81b16f137a740438228  openspec/changes/add-api-operation-catalogue/proposal.md
 3cc3212480c5c34d9cfa15353da5c582  openspec/changes/add-api-operation-catalogue/specs/api/operation-catalogue/spec.md
 c159f94c6719e1645e7381525176c90b  openspec/changes/add-api-operation-catalogue/tasks.md
@@ -27897,7 +27905,7 @@ cd6e72f7a165cd2867446bc7bc7aad5a  settings/package.ini
 21696fbd63b02afd759ad1e39c5a8e8a  settings/rad.ini
 ed3939b3ee8263c326063584d635acc9  settings/requestclassifier.ini
 f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
-fdb019af1b83e0ee34b22c41b16b7266  settings/rest.ini
+95cfb6eb481bee4d4bb3dacc325c721f  settings/rest.ini
 0e25e6140fca0aab71d94cdb05352146  settings/secrets.ini
 b75d6cc4813cbfb205d287d31c50890a  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
@@ -29630,6 +29638,7 @@ ce237e45c84bc6e21c392934fe4a2192  tests/tests/extension/sevenx_dse/SevenxDseData
 ed1dddf79a6686df4ef67e935cbc7bbe  tests/tests/kernel/classes/SettingsToolbarViewTest.php
 1f4224c76e2da45206bd04191d247d87  tests/tests/kernel/classes/SiteAccessDesignAndAdminViewWarningsTest.php
 67b91e3ab560fe3ef5f58e8b606b2b80  tests/tests/kernel/classes/api/expApiEzjscoreBridgeTest.php
+726fc49dc9613f2b6adcee12bd1ab4d6  tests/tests/kernel/classes/api/expApiHealthOperationsTest.php
 2e5959d928c45a59d576ac0d26938866  tests/tests/kernel/classes/api/expApiOperationTest.php
 db34746340d69ed15d1a7a9c9128af2a  tests/tests/kernel/classes/apikey/ApiKeyLiveTest.php
 954faadf9e0d3d09b31c7c8b503cbc58  tests/tests/kernel/classes/apikey/ApiKeySchemaSqlTest.php
@@ -31979,7 +31988,7 @@ da9dbd968566c4bcbb2c6b6b9ad2de39  openspec/specs/newsletter/graphql-api/spec.md
 7f74bf556949e404896bda63dfefd596  openspec/specs/newsletter/layout-editions/spec.md
 dd9f94fa956861a416027ecc3facbb60  openspec/specs/newsletter/queue-delivery/spec.md
 1e640deae4327abcc0f0ea8997d5d5bd  openspec/specs/newsletter/signup-consent/spec.md
-737430373b07d8746db2d4ffdd4e9761  doc/eng-us/headless/README.md
+b6c3c8c3953a59a90cc18b9a4f3bc827  doc/eng-us/headless/README.md
 7018768cc2d0879991e617c173509afd  doc/eng-us/headless/overview.md
 b41e1d6b451e01975edbff7adaec3b2d  doc/eng-us/headless/graphql-reference.md
 d1b8cf5d68ef01ae409a363e84abb84d  doc/eng-us/headless/datatypes.md
@@ -32000,7 +32009,7 @@ d537bdc9c76260e2f191168985a1679c  doc/ger-de/headless/ereignisse-und-webhooks.md
 f1d702c5811e6e8375d03dba93afeea4  doc/ger-de/headless/graphql-referenz.md
 3d9e566d08caeaddf4bb441d85bff659  doc/ger-de/headless/kompatibilitaet-und-upgrades.md
 e79cb68d4ee57c36f7262627dd7dbb13  doc/ger-de/headless/leitfaden-fuer-maintainer.md
-3940da8127594acf69bf1100f2a791b7  doc/ger-de/headless/README.md
+cc2ff2b6b951f95194e88ea3035c7896  doc/ger-de/headless/README.md
 0f5da1250c859431153b14b3b1c8b560  doc/ger-de/headless/rezepte.md
 29b69d819c5a8661dc140869444c69f5  doc/ger-de/headless/ueberblick.md
 4a82e921cadc8ddef4135729b93279c5  .github/workflows/api-contract.yml
