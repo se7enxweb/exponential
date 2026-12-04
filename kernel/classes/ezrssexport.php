@@ -1915,9 +1915,11 @@ class eZRSSExport extends eZPersistentObject
 
                 if( !$doesMatch )
                 {
-                    // no match
-                    eZDebug::writeError( 'Cannot find matching RSS attributes for datamap on node: ' . $node->attribute( 'node_id' ), __METHOD__ );
-                    return null;
+                    // no export item maps this node (its class or its place changed since the export was made): the
+                    // item is left out and the rest of the feed is still given, as the podcast feed does
+                    eZDebug::writeWarning( 'RSS export ' . $this->attribute( 'access_url' ) . ': no export item maps node '
+                                           . $node->attribute( 'node_id' ) . '; the item is left out', __METHOD__ );
+                    continue;
                 }
                 if ( !$title instanceof eZContentObjectAttribute )
                 {

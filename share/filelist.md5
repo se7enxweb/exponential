@@ -25289,7 +25289,7 @@ b6fe84dd4da9c5307bec78f47844b484  kernel/classes/ezproductcollectionitem.php
 377137623c81c7c63a5adc6dfcfd3dd2  kernel/classes/ezproductcollectionitemoption.php
 feed9e17f0e8655d9fa1ae9ad54e4037  kernel/classes/ezredirectmanager.php
 1a702cd2b7865def3d0adfc5eb9fa638  kernel/classes/ezrole.php
-26ee7b3fa2cf9be3b55135e34a036730  kernel/classes/ezrssexport.php
+87fd920cdfc9b08dfd7340038e4aa303  kernel/classes/ezrssexport.php
 df8b1ada63fc852bcf49696f23e5b56a  kernel/classes/ezrssexportitem.php
 b21d239c308cd93aee8de3c1e45a6f1d  kernel/classes/ezrssexportopmlitem.php
 42deb8284e60f06dd844ea97bf460318  kernel/classes/ezrssimport.php
