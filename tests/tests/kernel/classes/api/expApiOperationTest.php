@@ -560,6 +560,8 @@ class expApiOperationTest extends PHPUnit\Framework\TestCase
         $this->assertContains( 'expApiOperationGraphQLExtension', (array)eZINI::instance( 'graphql.ini' )->variable( 'GraphQLSettings', 'SchemaExtensionList' ) );
         $routes = (array)$ini->variable( 'ApiKeySettings', 'RouteScopes' );
         $this->assertArrayHasKey( 'expApiOperationRestController_operation', $routes );
+        // anonymous requests reach the route; the operation's policy decides (public operations answer without a key)
+        $this->assertContains( 'expApiOperationRestController_operation', (array)$ini->variable( 'RouteSettings', 'OptionalAuthentication' ) );
     }
 }
 
