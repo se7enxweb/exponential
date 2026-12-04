@@ -91,7 +91,7 @@
         "symfony/polyfill-php80": "^1.27",
         "symfony/polyfill-php81": "^1.27",
         "symfony/yaml": "^5.4 || ^6.4 || ^7.0",
-        "symfony/notifier": "^7.4 || ^8.0",
+        "symfony/notifier": "^5.4 || ^6.4 || ^7.4 || ^8.0",
         "smarty/smarty": "^5",
         "se7enxweb/expcomponents-archive": "~1.5.4",
         "se7enxweb/expcomponents-authentication": "~1.4.3",
