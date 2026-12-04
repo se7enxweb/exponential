@@ -319,6 +319,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: se7enxweb/xne
+          ref: fix/exponential-extension-type
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
