@@ -119,6 +119,20 @@ for db in "${dbs[@]}"; do
         else
             say "FAIL  $db: runs as root or the code is writable"; fail=1
         fi
+        # the Authorization header must reach PHP: a key that does not exist is refused (401), never read as anonymous
+        if docker exec "$c" php bin/php/console exp:graphql:enable --apply >/dev/null 2>&1; then
+            code=$(docker exec "$c" curl -sS -o /tmp/body -w '%{http_code}' --max-time 60 -H 'Content-Type: application/json' \
+                   -H 'Authorization: Bearer expk_not_a_key_of_this_site' -d '{"query":"{ currentUser { login } }"}' \
+                   http://127.0.0.1:8080/api/graphql || echo 000)
+            if [ "$code" = 401 ]; then
+                say "PASS  $db: the Authorization header reaches PHP (unknown API key -> 401)"
+            else
+                say "FAIL  $db: an unknown API key answered $code, not 401: the web server does not pass the Authorization header"
+                fail=1
+            fi
+        else
+            say "SKIP  $db: exp:graphql:enable is not available, Authorization check left out"
+        fi
     else
         check "$c" "$db setup wizard" / '200' 'setup|install'
     fi

@@ -31634,7 +31634,7 @@ dad18aef64bd8021f413046018d795a0  tests/tests/lib/ezdb/duckdb/live/expDuckDBLive
 b2531752edba78fe46c24719ca1c3089  .github/workflows/docker.yml
 34a94be3d8f0e4b16a2d42d669721435  docker/Dockerfile
 ab51a8bca81f10abe0d938af084c72af  docker/Dockerfile.dockerignore
-eaa472aeb7d3100960df2d0d7ddcb9c2  docker/apache/exponential.conf
+e6a641a56867bcf04088a064d5b12abf  docker/apache/exponential.conf
 254806f13923641d549da94da6597d8d  docker/apache/ports.conf
 e0aba334a4f1cea7db1fd910b55385b8  docker/compose.mariadb.yml
 bade6c8305e3f4d1d6a374bacddb199b  docker/compose.postgresql.yml
@@ -31643,7 +31643,7 @@ c5cb040be82f6221f6cbeecaa83a5d3e  docker/compose.sqlite.yml
 ef7566ae328ce9a9bc1059c957e694e5  docker/healthcheck.sh
 db6d92c5c7e9450239663c7b4cad0c31  docker/php/exponential.ini
 8195ab19b32135f6de2e4c1e3a4a3d6c  docker/php/zzz-exponential-fpm.conf
-1a9f5e4d12bdb5610a3bfea2e9a36183  docker/test-image.sh
+bedba428b1b464163fa62738e1e8a6db  docker/test-image.sh
 67a1133c5b5275d4389a3058504ad8a7  doc/eng-us/features/6.0/db2-database-driver.md
 cf1a6b66e56089599a689061142ce6ec  doc/eng-us/features/6.0/informix-database-driver.md
 2b722bf205a235558f97d0ce4bb3ff53  doc/ger-de/funktionen/6.0/db2-datenbanktreiber.md
