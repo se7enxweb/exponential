@@ -3,7 +3,7 @@
  * The view of a notification for one viewer: a name is only ever loaded for content that exists and that the viewer may
  * read, and the answer is injectable so no database is needed.
  *
- * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x. All rights reserved.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
  * @package tests
  */

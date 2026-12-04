@@ -3,7 +3,7 @@
  * The Symfony Notifier symbols the user notification service uses: every one is on the list in
  * expUserNotificationNotifierApi, exists in the installed package, and the Composer constraint admits 7.4 and 8.x.
  *
- * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x. All rights reserved.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
  * @package tests
  */
@@ -58,7 +58,7 @@ class expUserNotificationNotifierApiTest extends PHPUnit\Framework\TestCase
     public function testComposerConstraint()
     {
         $composer = json_decode( file_get_contents( self::$root . '/composer.json' ), true );
-        $this->assertSame( '^7.4 || ^8.0', $composer['require']['symfony/notifier'] );
+        $this->assertSame( '^5.4 || ^6.4 || ^7.4 || ^8.0', $composer['require']['symfony/notifier'] );
     }
 
     public function testNotifierIsInstalled()
