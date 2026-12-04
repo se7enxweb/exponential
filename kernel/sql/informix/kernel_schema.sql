@@ -149,6 +149,48 @@ CREATE TABLE expmail_suppression (
 ALTER TABLE expmail_suppression ADD CONSTRAINT PRIMARY KEY (id) CONSTRAINT pk_expmail_suppression;
 CREATE UNIQUE INDEX expmail_suppression_hash ON expmail_suppression (email_hash);
 
+CREATE TABLE expusernotif (
+  browser_pending INTEGER DEFAULT 0 NOT NULL,
+  contentobject_id INTEGER DEFAULT 0 NOT NULL,
+  created INTEGER DEFAULT 0 NOT NULL,
+  data LVARCHAR(30633) DEFAULT NULL,
+  event_key LVARCHAR(256) DEFAULT '' NOT NULL,
+  id SERIAL NOT NULL,
+  is_pending INTEGER DEFAULT 0 NOT NULL,
+  listed INTEGER DEFAULT 0 NOT NULL,
+  owner_id INTEGER DEFAULT 0 NOT NULL,
+  read_at INTEGER DEFAULT 0 NOT NULL,
+  reference LVARCHAR(400) DEFAULT '' NOT NULL,
+  source VARCHAR(200) DEFAULT '' NOT NULL,
+  type LVARCHAR(400) DEFAULT '' NOT NULL
+);
+ALTER TABLE expusernotif ADD CONSTRAINT PRIMARY KEY (id) CONSTRAINT pk_expusernotif;
+CREATE INDEX expusernotif_created ON expusernotif (created);
+CREATE INDEX expusernotif_event ON expusernotif (owner_id, type, event_key);
+CREATE INDEX expusernotif_object ON expusernotif (contentobject_id);
+CREATE INDEX expusernotif_owner ON expusernotif (owner_id, listed, is_pending, created);
+CREATE INDEX expusernotif_ref ON expusernotif (source, reference);
+
+CREATE TABLE expusernotif_delivery (
+  attempts INTEGER DEFAULT 0 NOT NULL,
+  channel VARCHAR(80) DEFAULT '' NOT NULL,
+  created INTEGER DEFAULT 0 NOT NULL,
+  id SERIAL NOT NULL,
+  modified INTEGER DEFAULT 0 NOT NULL,
+  notification_id INTEGER DEFAULT 0 NOT NULL,
+  payload LVARCHAR(29753) DEFAULT NULL,
+  reason LVARCHAR(400) DEFAULT '' NOT NULL,
+  reference LVARCHAR(400) DEFAULT '' NOT NULL,
+  siteaccess LVARCHAR(400) DEFAULT '' NOT NULL,
+  source VARCHAR(200) DEFAULT '' NOT NULL,
+  state VARCHAR(80) DEFAULT '' NOT NULL,
+  transport VARCHAR(200) DEFAULT '' NOT NULL,
+  type LVARCHAR(400) DEFAULT '' NOT NULL
+);
+ALTER TABLE expusernotif_delivery ADD CONSTRAINT PRIMARY KEY (id) CONSTRAINT pk_expusernotif_delivery;
+CREATE INDEX expusernotif_delivery_expusernotif_dlv_notif ON expusernotif_delivery (notification_id);
+CREATE INDEX expusernotif_delivery_expusernotif_dlv_state ON expusernotif_delivery (state, siteaccess, created);
+
 CREATE TABLE ezapprove_items (
   collaboration_id INTEGER DEFAULT 0 NOT NULL,
   id SERIAL NOT NULL,
