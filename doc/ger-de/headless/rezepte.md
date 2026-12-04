@@ -455,8 +455,10 @@ const html = layout.zones.map((z: any) => z.blocks.map((b: any) => (components[b
 
 Hinweise: `items` sind die von Hand platzierten Elemente; die Abfrage einer **dynamischen** Sammlung
 (`collectionType: "dynamic"`) läuft nur, wenn die klassische Seite rendert: Bilden Sie sie mit `children` oder `search`
-aus den Parametern des Blocks nach. Änderungen an Layouts schreiben kein Inhaltsereignis: Geben Sie Layout-Seiten eine
-kurze Cache-TTL.
+aus den Parametern des Blocks nach. Versehen Sie die Seite mit den Tags der Antwort (`lay<id>` des Layouts und der
+geteilten Layouts, die es zeigt) und leeren Sie sie beim Ereignis `layout.publish`; der Entwurf eines Layouts, seine
+Blöcke und eine Layout-Vorschau stehen auf
+[der GraphQL-Seite](../funktionen/6.0/graphql.md#layouts-ändern-entwürfe-blöcke-veröffentlichen).
 
 ## 13. Ein Sprachumschalter
 

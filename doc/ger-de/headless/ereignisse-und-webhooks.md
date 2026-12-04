@@ -93,7 +93,8 @@ damit ein Webhook-Empfänger, der einen Tag lang ausfällt, keine Ereignisse ver
 | `mutation` | eine GraphQL-Mutation war erfolgreich (auch die Mutation eines Pakets), oder die Zusammenfassung einer Migration | `mutation` nennt sie (`createContent`, `newsletterUnsubscribed`, `migration`) | der Inhalt jetzt |
 | `clear` | die Inhalts-Caches wurden als Ganzes geleert | kein Objekt; `data.scope` ist `content` oder `graphql` | `null` |
 | `ping` | ein Webhook-Test (`--test`, die Schaltfläche Test); nie im Journal | kein Objekt | |
-| `<package>.<name>` | ein Ereignis, das ein Paket registriert (`newsletter.subscription.confirmed`) | die Felder, die die Art in `data` deklariert | |
+| `<package>.<name>` | ein Ereignis, das ein Paket registriert (`newsletter.subscription.confirmed`) | die Felder, die die Art in `data` deklariert; `purgeTags` die Tags, die das Paket nennt | |
+| `layout.publish` | ein Layout von Exponential Layouts wurde veröffentlicht (im Editor oder mit `publishLayout`); von der Layouts-Erweiterung des Kernels angemeldet, zu hören mit `explayouts_ui_api/read` | `data`: `layoutId`, `identifier`, `shared`; `purgeTags`: `lay<layoutId>` | |
 
 Eine Mutation schreibt **zwei** Ereignisse: das Inhaltsereignis, das sie verursacht hat (`publish`, `move` ...), und
 ein `mutation`-Ereignis, das die Mutation nennt. Empfänger, die Caches leeren, können `mutation` ignorieren.

@@ -80,7 +80,7 @@ every release.
 - **Wire formats** carry their own versions: the webhook body `exp-graphql-webhook/1`, the journal line `"v": 1`,
   preview tokens `exp1.`, the webhook `User-Agent` `Exponential-GraphQL-Webhooks/1`. A version is raised only for an
   incompatible change, and the old one stays readable for at least one release line.
-- **Schema extensions** report a version in `exp:graphql:status` (`eztags/1`, `explayouts/1`); a raise means their
+- **Schema extensions** report a version in `exp:graphql:status` (`eztags/1`, `explayouts/2`); a raise means their
   part of the schema changed.
 - **The SDK** (`@exponentialcms/*`) follows semantic versioning: a major version for breaking changes of its API;
   each package states the kernel features it needs.

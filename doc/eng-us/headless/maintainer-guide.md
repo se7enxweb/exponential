@@ -299,6 +299,8 @@ Add new texts to the catalogues (the translation tests list missing ones).
 | `expGraphQLRateLimiterTest` | rate limits |
 | `expGraphQLRealTimeTest`, `expGraphQLEventKindsTest`, `expGraphQLWebhookQueueLiveTest` | the journal, webhooks, subscriptions, package kinds, queue delivery |
 | `expGraphQLTagsExtensionTest`, `expGraphQLLayoutsExtensionTest`, `expMigrationGraphQLExtensionTest` | the shipped extensions |
+| `expGraphQLLayoutsEditorTest`, `expGraphQLLayoutsEditorSqliteTest` | the layout editor: drafts, blocks by uuid, publish, previews, `lay<id>` (the SQLite test needs explayouts 1.4.58 through `EXP_TEST_EXPLAYOUTS_PATH`) |
+| `expGraphQLWriterDraftsSqliteTest` | `updateDraft`, `discardDraft`, `publishDraft(expectedVersion:)` on SQLite |
 | `expGraphQLMessageTest` | translated messages |
 | `expGraphQLSetupTest`, `expGraphQLStarterTest`, `expGraphQLBenchTest` | administration, starters, bench |
 | `expGraphQLLibraryMissingTest` | the API without the library |
