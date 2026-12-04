@@ -328,7 +328,7 @@ bbaf8a3648252c445900da0976d68858  bin/startup/rhel/ezasynchronouspublisher
 48b0a8f89e5095abc1f6a0e056fd3108  bin/startup/rhel/ezasynchronouspublisher.defaults
 b974dde24700fd18ba9d30714509893a  composer.dev.json
 7e531407fc8efd6cf497d4260dd8897c  composer.dev.lock
-cdfbb583ba0639a4e80546715caeda7a  composer.json
+8ab7cea276f3e7efa82f7fac4cd35b5d  composer.json
 c6a8ab130bde48b99099f2ddac0c1720  composer.json.dist
 493b236b88d569268b7381a695b9b22a  config.env.php.example
 41291f5ed06ef9f1031d746a24f7c112  config.php-RECOMMENDED
@@ -31996,7 +31996,7 @@ b0bb88eeaa799f65b8622902f155c4bd  kernel/classes/usernotification/expusernotific
 e0a5e30be79a956b49914fb0b2a2a334  kernel/classes/usernotification/expusernotificationfunctioncollection.php
 6a556c297c2421c10779108e3ecc637f  kernel/classes/usernotification/expusernotificationlogchannel.php
 4af84e22b1ff8581f60977273bbb3c74  kernel/classes/usernotification/expusernotificationmessage.php
-3849370b81f034392116c67d132952b6  kernel/classes/usernotification/expusernotificationnotifierapi.php
+d288bb1bb65775908afbb8f3b6bb4bab  kernel/classes/usernotification/expusernotificationnotifierapi.php
 843abbf262f4bc367c72b9aacb689236  kernel/classes/usernotification/expusernotificationoutward.php
 2c9d34b912cabbed053e1af1fa05b344  kernel/classes/usernotification/expusernotificationoutwardchannel.php
 7fe06b3b08f78a10c076838e42ab8ea7  kernel/classes/usernotification/expusernotificationresult.php
