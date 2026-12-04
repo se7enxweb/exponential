@@ -348,6 +348,7 @@
     "beispiele/befehle/expgraphqlenable.md": "examples/commands/expgraphqlenable.md",
     "beispiele/befehle/expgraphqlkeys.md": "examples/commands/expgraphqlkeys.md",
     "beispiele/befehle/expgraphqlpersist.md": "examples/commands/expgraphqlpersist.md",
+    "beispiele/befehle/expgraphqlpublickey.md": "examples/commands/expgraphqlpublickey.md",
     "beispiele/befehle/expgraphqlquery.md": "examples/commands/expgraphqlquery.md",
     "beispiele/befehle/expgraphqlschema.md": "examples/commands/expgraphqlschema.md",
     "beispiele/befehle/expgraphqlstarter.md": "examples/commands/expgraphqlstarter.md",

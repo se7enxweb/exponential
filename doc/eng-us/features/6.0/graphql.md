@@ -22,7 +22,7 @@ over SSE and WebSocket. What later phases add is listed under [What comes next](
 | Real time | webhooks (signed POSTs of publish, update, trash, delete, move, hide, reveal and mutation events, with retries) and subscriptions (`/api/graphql/subscribe`: SSE everywhere, a WebSocket with `graphql-transport-ws` on Velocity), each event checked against the subscriber's rights; packages add [event kinds of their own](#event-kinds-of-packages) (since 6.0.15) |
 | Rights | the user's roles and policies, always; the schema settings decide what can be asked at all |
 | Administration | Setup > GraphQL (policy `graphql/playground`): the end points, the schema, the siteaccesses, the limits, the response cache, the persisted queries, the keys and a playground; switches with `graphql/administrate` |
-| Console | `exp:graphql:enable`, `exp:graphql:disable`, `exp:graphql:status`, `exp:graphql:schema`, `exp:graphql:query`, `exp:graphql:persist`, `exp:graphql:keys`, `exp:graphql:starter`, `exp:graphql:bench`, `exp:graphql:webhooks` |
+| Console | `exp:graphql:enable`, `exp:graphql:disable`, `exp:graphql:status`, `exp:graphql:schema`, `exp:graphql:query`, `exp:graphql:persist`, `exp:graphql:keys`, `exp:graphql:public-key`, `exp:graphql:starter`, `exp:graphql:bench`, `exp:graphql:webhooks` |
 | Settings | [graphql.ini [GraphQLSettings]](../../examples/ini-settings/graphql/GraphQLSettings.md), [[GraphQLNaming]](../../examples/ini-settings/graphql/GraphQLNaming.md), [[GraphQLEvents]](../../examples/ini-settings/graphql/GraphQLEvents.md), [[GraphQLWebhooks]](../../examples/ini-settings/graphql/GraphQLWebhooks.md) |
 
 ## Contents
@@ -1349,7 +1349,7 @@ with its owner's policies (which a role assignment can limit by subtree or secti
 a **public read key** (`exp:graphql:keys --create --public --scope=graphql:read --key-siteaccess=site`): only
 `graphql:read`, only the siteaccesses it names, an owner whose roles only read (no `content/create`, `edit` or
 `remove`), and a rate limit of its own (`RateLimitPublicKey`) instead of the visitors' addresses sharing
-`RateLimitAnonymous`; see [API keys, public read keys](../../guides/api-keys.md#62-public-read-keys). Visitors who sign in on a front end use OAuth tokens of their own account, which their own policies limit.
+`RateLimitAnonymous`; see [API keys, public read keys](../../guides/api-keys.md#62-public-read-keys); `exp:graphql:public-key --siteaccess=site --apply` makes such an owner and the key in one step. Visitors who sign in on a front end use OAuth tokens of their own account, which their own policies limit.
 CORS and scopes are checked before a query runs, and refused requests count against the rate limits.
 
 ## Speed
@@ -1632,6 +1632,7 @@ list the extensions that answer.
 | [`exp:graphql:disable`](../../examples/commands/expgraphqldisable.md) | switches it off, everywhere or for `--siteaccess=`; `--mutations` switches only the mutations off (a read-only API); a dry run unless `--apply` |
 | [`exp:graphql:starter`](../../examples/commands/expgraphqlstarter.md) | generates a starter front end into a new directory (`--kit=html\|next\|nuxt\|astro\|expo`, `--to=`, `--endpoint=`, `--list`): the kit's files and queries generated from the schema (the menu, a page by URL alias, every field of each class), each checked against the schema first; see [step by step](../../guides/graphql-walkthrough.md); a dry run unless `--apply` |
 | [`exp:graphql:keys`](../../examples/commands/expgraphqlkeys.md) | the personal API keys with a GraphQL scope: the list (`--format=text\|json`), `--create --for=<login>` (`--name`, `--scope`, `--days`; the token is shown once), `--revoke=<prefix or id>`; a dry run unless `--apply` |
+| [`exp:graphql:public-key`](../../examples/commands/expgraphqlpublickey.md) | a [public read key](../../guides/api-keys.md#63-a-public-key-and-its-owner-in-one-command) and its owner in one command: `--siteaccess=` (required) makes once the role *GraphQL public reader* (`content/read` as the anonymous user reads, `apikey/create` with Scope `graphql:read`), the hidden group *GraphQL public readers* and the user `graphql-public` that cannot sign in, then the key (`--name`, `--days`; the token is shown once; no second one for the same siteaccesses without `--new`); `--list`, `--revoke=<prefix>`; a dry run unless `--apply` |
 | [`exp:graphql:bench`](../../examples/commands/expgraphqlbench.md) | measures the speed of an end point against decision 18 ([Speed](#speed)): cached `GET`, `304`, cached `POST`, a cached answer through the kernel, uncached (`--query-file`); median, p95 and max per row, PASS or FAIL against the 33 ms hard limit; `--format=text\|json` |
 | [`exp:graphql:webhooks`](../../examples/commands/expgraphqlwebhooks.md) | the [webhooks](#webhooks): the list (`--format=text\|json`), `--add=<name> --url=` (`--events`, `--siteaccess`, `--classes`, `--subtree`, `--payload=event\|query`, `--query`, `--as`, `--secret-name`; a new signing secret is shown once), `--remove=<name>`, `--test=<name>` (sent now), `--deliver` (the cronjob part's work, now), `--log` (`--limit`); a dry run unless `--apply` |
 
@@ -1668,7 +1669,7 @@ names a login.
 
 `exp:graphql:enable` answers 0 when done or shown, 1 when a file could not be written or the key not made, 2 for wrong
 options (an unknown siteaccess or user, an origin that is not one, a scope the user may not have), 3 when the library
-is missing; `exp:graphql:disable`, `exp:graphql:keys` and `exp:graphql:webhooks` answer 0, 1 and 2 the same way
+is missing; `exp:graphql:disable`, `exp:graphql:keys`, `exp:graphql:public-key` and `exp:graphql:webhooks` answer 0, 1 and 2 the same way
 (`exp:graphql:webhooks` 1 also when a test is not answered with 2xx or a delivery fails). The settings commands write
 through the kernel's INI editor, as `exp:ini` does: line by line, a backup in `var/backup/ini/` first, recorded in the
 audit, refused where the configuration is managed.

@@ -94,7 +94,7 @@ class Expgraphqlkeys extends \Exponential\Runnable\Command
             {
                 $problem = \expApiKey::publicProblem( $scopes, $siteAccesses, $owner );
                 if ( $problem !== '' )
-                    $this->usage( "--public: $problem" );
+                    $this->usage( "--public: $problem" . Expgraphqlpublickey::HINT );
             }
             if ( !$apply )
             {
@@ -130,15 +130,11 @@ class Expgraphqlkeys extends \Exponential\Runnable\Command
                 $out->output( 'DRY RUN would revoke ' . $key->attribute( 'key_prefix' ) . ' "' . $key->attribute( 'name' ) . '" of ' . $key->ownerLogin() . '; run again with --apply' );
                 $this->shutdown( self::EXIT_OK );
             }
-            $by = \eZUser::currentUser();
-            if ( !$key->revoke( (int)$by->attribute( 'contentobject_id' ) ) )
+            if ( !self::revoke( $key ) )
             {
                 $out->error( "FAIL $id could not be revoked" );
                 $this->shutdown( self::EXIT_ERRORS );
             }
-            if ( class_exists( 'expAudit' ) )
-                \expAudit::event( 'access.apikey.revoke', array( 'object' => $key->auditObject(), 'before' => array( 'status' => 'active' ),
-                                                                  'after' => array( 'status' => 'revoked', 'by' => 'console' ) ) );
             $out->output( 'PASS revoked ' . $key->attribute( 'key_prefix' ) . '; requests with it are refused from now on' );
             $this->shutdown( self::EXIT_OK );
         }
@@ -196,6 +192,23 @@ class Expgraphqlkeys extends \Exponential\Runnable\Command
                                                               'after' => array( 'scopes' => $scopes, 'siteaccesses' => $siteAccesses, 'public' => (bool)$public,
                                                                                 'expires' => (int)$expires, 'by' => 'console' ) ) );
         return array( 'prefix' => (string)$made['key']->attribute( 'key_prefix' ), 'token' => (string)$made['token'] );
+    }
+
+    /**
+     * Revokes a key and records it in the audit.
+     *
+     * @param \expApiKey $key an active key
+     * @return bool revoked
+     */
+    public static function revoke( \expApiKey $key )
+    {
+        $by = \eZUser::currentUser();
+        if ( !$key->revoke( (int)$by->attribute( 'contentobject_id' ) ) )
+            return false;
+        if ( class_exists( 'expAudit' ) )
+            \expAudit::event( 'access.apikey.revoke', array( 'object' => $key->auditObject(), 'before' => array( 'status' => 'active' ),
+                                                              'after' => array( 'status' => 'revoked', 'by' => 'console' ) ) );
+        return true;
     }
 
     /**

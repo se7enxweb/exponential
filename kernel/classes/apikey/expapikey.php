@@ -483,6 +483,21 @@ class expApiKey extends eZPersistentObject
         return array_values( array_unique( $out ) );
     }
 
+    /**
+     * The lifetime the key page offers first: [ApiKeySettings] DefaultExpiryDays when it is one of expiryChoices(),
+     * else the first choice (0 when there is none).
+     *
+     * @return int days
+     */
+    public static function defaultExpiryDays()
+    {
+        $choices = self::expiryChoices();
+        $days = (int)self::setting( 'DefaultExpiryDays', 90 );
+        if ( !in_array( $days, $choices, true ) )
+            $days = $choices ? $choices[0] : 0;
+        return $days;
+    }
+
     // ------------------------------------------------------------------------------------------------------------
     // Rows
     // ------------------------------------------------------------------------------------------------------------
