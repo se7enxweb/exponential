@@ -32,7 +32,8 @@ class expGraphQLNaming
                                   'Int', 'Float', 'String', 'Boolean', 'ID',
                                   'GeoLocation', 'Rating', 'Metadata', 'EnhancedLink', 'Option', 'OptionList', 'OptionGroup', 'Range',
                                   'CurrencyPrice', 'EnumValue', 'SearchResult', 'SearchFacet', 'SearchFacetValue', 'Tag', 'Layout',
-                                  'LayoutZone', 'LayoutBlock', 'LayoutBlockParameter',
+                                  'LayoutZone', 'LayoutBlock', 'LayoutBlockParameter', 'LayoutDraft', 'LayoutDraftPayload', 'LayoutBlockPayload',
+                                  'LayoutBlockParameterInput', 'LayoutPreviewToken', 'PreviewVersion', 'PreviewVersionInput',
                                   'Upload', 'FieldInput', 'FieldFormat', 'MutationStatus', 'ContentPayload', 'PreviewToken',
                                   'ContentEvent', 'ContentEventKind', 'ContentEventDatum', 'ContentClass', 'ContentClassField', 'Migration', 'MigrationStatus', 'MigrationRun', 'MigrationRunEntry' );
 

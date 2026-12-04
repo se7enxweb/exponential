@@ -13,6 +13,9 @@
  *
  *   exp1.<base64url of {"o":58,"v":4,"l":"eng-GB","u":14,"e":1767229200}>.<base64url of the HMAC>
  *
+ * A layout preview token (issueLayout(), createLayoutPreviewToken) names a layout by its identifier and content
+ * versions to show in it, under its own prefix expl1, so neither kind of token is taken for the other.
+ *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
  * @package kernel
@@ -101,6 +104,61 @@ class expGraphQLPreviewToken
             return null;
         return array( 'objectId' => (int)$data['o'], 'version' => (int)$data['v'], 'language' => (string)$data['l'],
                       'userId' => (int)$data['u'], 'expires' => (int)$data['e'] );
+    }
+
+    /** The prefix of a layout preview token (createLayoutPreviewToken); never accepted as a content token, nor back. */
+    const LAYOUT_PREFIX = 'expl1';
+
+    /** The longest layout preview token: its content versions make it longer than a content token. */
+    const LAYOUT_MAX_LENGTH = 4096;
+
+    /**
+     * A token to read a layout with layoutPreview(token:): its draft (else the published layout), with these content
+     * versions in place of the published ones.
+     *
+     *   expl1.<base64url of {"y":"home","c":[[58,4],[61,2]],"u":14,"e":1767229200}>.<base64url of the HMAC>
+     *
+     * @param string $identifier the identifier of the layout
+     * @param array $contents content object id => version
+     * @param int $userId the user who makes the token
+     * @param int $expires a Unix time
+     * @return string
+     */
+    public function issueLayout( $identifier, array $contents, $userId, $expires )
+    {
+        $pairs = array();
+        foreach ( $contents as $objectId => $version )
+            $pairs[] = array( (int)$objectId, (int)$version );
+        $payload = self::base64url( json_encode( array( 'y' => (string)$identifier, 'c' => $pairs, 'u' => (int)$userId, 'e' => (int)$expires ) ) );
+        return self::LAYOUT_PREFIX . '.' . $payload . '.' . self::base64url( hash_hmac( 'sha256', self::LAYOUT_PREFIX . '.' . $payload, $this->key, true ) );
+    }
+
+    /**
+     * @param string $token
+     * @param int|null $now
+     * @return array|null identifier, contents (content object id => version), userId, expires; null when the token is
+     *                    not a layout preview token, its signature does not match, or it has expired
+     */
+    public function verifyLayout( $token, $now = null )
+    {
+        $parts = explode( '.', (string)$token );
+        if ( count( $parts ) !== 3 || $parts[0] !== self::LAYOUT_PREFIX || strlen( (string)$token ) > self::LAYOUT_MAX_LENGTH )
+            return null;
+        $expected = self::base64url( hash_hmac( 'sha256', $parts[0] . '.' . $parts[1], $this->key, true ) );
+        if ( !hash_equals( $expected, $parts[2] ) )
+            return null;
+        $data = json_decode( (string)self::unbase64url( $parts[1] ), true );
+        if ( !is_array( $data ) || !isset( $data['y'], $data['u'], $data['e'] ) || !isset( $data['c'] ) || !is_array( $data['c'] ) )
+            return null;
+        if ( (int)$data['e'] < ( $now === null ? time() : (int)$now ) )
+            return null;
+        $contents = array();
+        foreach ( $data['c'] as $pair )
+        {
+            if ( is_array( $pair ) && count( $pair ) === 2 )
+                $contents[(int)$pair[0]] = (int)$pair[1];
+        }
+        return array( 'identifier' => (string)$data['y'], 'contents' => $contents, 'userId' => (int)$data['u'], 'expires' => (int)$data['e'] );
     }
 
     /**

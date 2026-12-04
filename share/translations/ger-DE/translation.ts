@@ -87850,6 +87850,70 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Senden Sie Mutationen an /api/graphql.</translation>
     </message>
     <message>
+        <source>%field needs exactly one of id and identifier.</source>
+        <translation>%field braucht genau eines von id und identifier.</translation>
+    </message>
+    <message>
+        <source>You may not change layouts (explayouts_ui_api/edit).</source>
+        <translation>Sie dürfen keine Layouts ändern (explayouts_ui_api/edit).</translation>
+    </message>
+    <message>
+        <source>The layout is not there.</source>
+        <translation>Das Layout gibt es nicht.</translation>
+    </message>
+    <message>
+        <source>The layout has no draft: make one with createLayoutDraft.</source>
+        <translation>Das Layout hat keinen Entwurf: legen Sie einen mit createLayoutDraft an.</translation>
+    </message>
+    <message>
+        <source>The layout was never published: its draft is all there is.</source>
+        <translation>Das Layout wurde nie veröffentlicht: sein Entwurf ist alles, was es gibt.</translation>
+    </message>
+    <message>
+        <source>updateLayoutBlock needs exactly one of blockId and uuid.</source>
+        <translation>updateLayoutBlock braucht genau eines von blockId und uuid.</translation>
+    </message>
+    <message>
+        <source>The block is not in the draft of this layout.</source>
+        <translation>Der Block ist nicht im Entwurf dieses Layouts.</translation>
+    </message>
+    <message>
+        <source>This block belongs to a shared layout: change it in the draft of that layout.</source>
+        <translation>Dieser Block gehört zu einem geteilten Layout: ändern Sie ihn im Entwurf jenes Layouts.</translation>
+    </message>
+    <message>
+        <source>%value is not a %field of the block definition %definition.</source>
+        <translation>%value ist kein %field der Blockdefinition %definition.</translation>
+    </message>
+    <message>
+        <source>The name is longer than 255 characters.</source>
+        <translation>Der Name ist länger als 255 Zeichen.</translation>
+    </message>
+    <message>
+        <source>At most %count parameters at once.</source>
+        <translation>Höchstens %count Parameter auf einmal.</translation>
+    </message>
+    <message>
+        <source>The parameter name %name is not one (letters, digits, _ . -, starting with a letter).</source>
+        <translation>Der Parametername %name ist keiner (Buchstaben, Ziffern, _ . -, am Anfang ein Buchstabe).</translation>
+    </message>
+    <message>
+        <source>The value of the parameter %name is too long.</source>
+        <translation>Der Wert des Parameters %name ist zu lang.</translation>
+    </message>
+    <message>
+        <source>Give at least one of parameters, viewType, itemViewType and name.</source>
+        <translation>Geben Sie mindestens eines von parameters, viewType, itemViewType und name an.</translation>
+    </message>
+    <message>
+        <source>At most %count content versions in one layout preview.</source>
+        <translation>Höchstens %count Inhaltsversionen in einer Layout-Vorschau.</translation>
+    </message>
+    <message>
+        <source>The block is not a block of a draft.</source>
+        <translation>Der Block ist kein Block eines Entwurfs.</translation>
+    </message>
+    <message>
         <source>Version %current is published now, not %expected: read the content again before you publish.</source>
         <translation>Veröffentlicht ist jetzt Version %current, nicht %expected: lesen Sie den Inhalt erneut, bevor Sie veröffentlichen.</translation>
     </message>

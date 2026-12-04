@@ -225,6 +225,18 @@ class expGraphQLEvents
             if ( $fields )
                 $record['data'] = $fields;
         }
+        // the purge tags a package names for an event of its kind (lay<id> of layout.publish): tags as the answers name them
+        if ( isset( $data['tags'] ) && is_array( $data['tags'] ) )
+        {
+            $tags = array();
+            foreach ( $data['tags'] as $tag )
+            {
+                if ( is_string( $tag ) && preg_match( '/^[a-z-]+\d*$/', $tag ) && count( $tags ) < 100 )
+                    $tags[$tag] = true;
+            }
+            if ( $tags )
+                $record['tags'] = array_keys( $tags );
+        }
         return $record;
     }
 
@@ -553,8 +565,8 @@ class expGraphQLEvents
      * (X-Exponential-Cache-Tags): c<object> (every answer that showed it, lists included), l<node> of its locations,
      * pl<parent> and l<parent> of their parents and of both parents of a move (the lists of children), p<node> of every
      * node of its paths and of both parents of a move (the lists deeper than the children, which name the ancestor
-     * they list below), and dq (search answers). A cache clear is ez-all; a ping or an event of a package kind purges
-     * nothing (the package knows what its events concern).
+     * they list below), and dq (search answers). A cache clear is ez-all; a ping purges nothing, an event of a package
+     * kind the tags its package named when it noted it (lay<id> of layout.publish), else nothing.
      *
      * @param array $event a record of the journal (the paths make the p tags), or the public fields of one
      * @return string[]
@@ -564,6 +576,8 @@ class expGraphQLEvents
         $kind = isset( $event['event'] ) ? (string)$event['event'] : '';
         if ( $kind === self::CLEAR )
             return array( 'ez-all' );
+        if ( self::isPackageKind( $kind ) )
+            return isset( $event['tags'] ) && is_array( $event['tags'] ) ? array_values( array_map( 'strval', $event['tags'] ) ) : array();
         if ( !in_array( $kind, self::CONTENT_KINDS, true ) )
             return array();
         $tags = array();
