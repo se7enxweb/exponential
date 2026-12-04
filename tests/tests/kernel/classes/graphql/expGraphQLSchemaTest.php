@@ -649,4 +649,14 @@ class expGraphQLSchemaTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'word word…', $text->excerpt( 12 ) );
         $this->assertNull( $text->html(), 'no field, no HTML' );
     }
+
+    public function testRichTextListsItsLinks()
+    {
+        $flat = preg_replace( '/\s*"[^"\n]*"\s*|\s+/', ' ', self::builder()->sdl() );
+        $this->assertStringContainsString( 'links: [RichTextLink!]!', $flat );
+        $this->assertStringContainsString( 'type RichTextLink { urlId: Int url: String nodeId: Int objectId: Int nodeRemoteId: String objectRemoteId: String href: String anchor: String }', $flat );
+        $answer = self::query( '{ node(id: 11) { ... on article { intro { links { href } } } } }' );
+        $this->assertArrayNotHasKey( 'errors', $answer );
+        $this->assertSame( array(), $answer['data']['node']['intro']['links'], 'a text without links lists none' );
+    }
 }

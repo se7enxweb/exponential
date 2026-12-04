@@ -128,7 +128,9 @@ ein; der Versatz hält sie exakt. Ein nicht gesetztes Datum ist `null`.
 ### Rich Text: `ezxmltext` → `RichText`
 
 ```graphql
-type RichText { html: String  text: String  xml: String  excerpt(length: Int = 200): String }
+type RichText { html: String  text: String  xml: String  excerpt(length: Int = 200): String  links: [RichTextLink!]! }
+type RichTextLink { urlId: Int  url: String  nodeId: Int  objectId: Int  nodeRemoteId: String  objectRemoteId: String
+                    href: String  anchor: String }
 ```
 
 - `html`: so gerendert, wie die Site es rendert (die Templates des Siteaccess für eigene Tags und Einbettungen). Links
@@ -137,9 +139,28 @@ type RichText { html: String  text: String  xml: String  excerpt(length: Int = 2
 - `xml`: das gespeicherte XML, für Ihren eigenen Renderer (`@exponentialcms/richtext` zerlegt es in einen typisierten
   Baum und rendert HTML, Text oder Markdown mit Ihren eigenen Links und Einbettungen).
 - `excerpt(length:)`: der Anfang des reinen Texts, an einer Wortgrenze abgeschnitten, höchstens `length` Zeichen.
+- `links`: jeder `<link>` des gespeicherten XML, in der Reihenfolge des Dokuments, mit der Adresse, auf die die Site
+  selbst verlinkt. Das gespeicherte XML nennt eine externe Adresse über einen Eintrag der Tabelle `ezurl`
+  (`<link url_id="12">`) und Inhalte über ihre Knoten- oder Objekt-ID; `xml` allein lässt sich daher nicht mit
+  funktionierenden Links rendern. `links` löst sie mit den Rechten des Lesers auf:
+  - `url`: die externe Adresse von `url_id` (oder eines `href`-Attributs): `http`, `https`, `mailto`, `tel` oder
+    relativ; jedes andere Schema (`javascript:`, `data:`, `ftp:` ...) ergibt `null`.
+  - `href`: die Adresse für den Link: `url` (eine relative als Adresse des Siteaccess, wie `ezurl` der Site sie
+    bildet), oder der URL-Alias des Knotens (des Hauptknotens eines Objekts) im antwortenden Siteaccess,
+    `content/view/<view>/<node>`, wenn der Link eine Ansicht nennt; `#<anchor>` wird angehängt. `null`, wenn der
+    Leser den Inhalt nicht lesen darf, er nicht existiert oder die Adresse unsicher ist.
+  - `nodeId`, `objectId`, `nodeRemoteId`, `objectRemoteId`: wie gespeichert, ergänzt aus dem Inhalt, wenn der Leser
+    ihn lesen darf; über Inhalte, die er nicht lesen darf, nichts weiter.
+  - `anchor`: der `anchor_name` des Links (schon in `href`). Ein Link nur mit Anker hat `href: "#<anchor>"`.
+  - Die Purge-Tags der verlinkten Orte gehören zu den Tags der Antwort: Wird eine verlinkte Seite umbenannt, wird die
+    Antwort gelöscht.
+
+  Geben Sie die Liste an `@exponentialcms/richtext` (`toHtml(doc, { links })`), `@exponentialcms/react`
+  (`<RichText links>`) oder `@exponentialcms/vue` (`<ExpRichText :links>`) weiter; sie nehmen die Adresse eines Links
+  daraus.
 
 ```graphql
-{ node(urlAlias: "about") { ... on ng_landing_page { full_intro { html text excerpt(length: 160) } } } }
+{ node(urlAlias: "about") { ... on ng_landing_page { full_intro { html text excerpt(length: 160) links { url nodeId href } } } } }
 ```
 
 Verwenden Sie `html`, wenn Ihr Frontend das Markup der Site zeigen darf; verwenden Sie `xml` mit Ihrem eigenen

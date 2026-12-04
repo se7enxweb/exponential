@@ -126,7 +126,9 @@ the offset keeps them exact. An unset date is `null`.
 ### Rich text: `ezxmltext` → `RichText`
 
 ```graphql
-type RichText { html: String  text: String  xml: String  excerpt(length: Int = 200): String }
+type RichText { html: String  text: String  xml: String  excerpt(length: Int = 200): String  links: [RichTextLink!]! }
+type RichTextLink { urlId: Int  url: String  nodeId: Int  objectId: Int  nodeRemoteId: String  objectRemoteId: String
+                    href: String  anchor: String }
 ```
 
 - `html`: rendered as the site renders it (the siteaccess's templates for custom tags and embeds). Links to content
@@ -135,9 +137,26 @@ type RichText { html: String  text: String  xml: String  excerpt(length: Int = 2
 - `xml`: the stored XML, for your own renderer (`@exponentialcms/richtext` parses it into a typed tree and renders
   HTML, text or Markdown with your own links and embeds).
 - `excerpt(length:)`: the start of the plain text, cut at a word, at most `length` characters.
+- `links`: every `<link>` of the stored XML, in the order of the document, with the address the site itself links
+  to. The stored XML names an external address by an entry of the table `ezurl` (`<link url_id="12">`) and content by
+  its node or object id, so `xml` alone cannot be rendered with working links; `links` resolves them with the rights
+  of the reader:
+  - `url`: the external address of `url_id` (or of an `href` attribute): `http`, `https`, `mailto`, `tel` or
+    relative; any other scheme (`javascript:`, `data:`, `ftp:` ...) gives `null`.
+  - `href`: the address to link to: `url` (a relative one as an address of the siteaccess, as the site's `ezurl`
+    makes it), or the URL alias of the node (of the main node of an object) in the siteaccess that answers,
+    `content/view/<view>/<node>` when the link names a view; `#<anchor>` is added. `null` when the reader may not
+    read the content, it does not exist, or the address is unsafe.
+  - `nodeId`, `objectId`, `nodeRemoteId`, `objectRemoteId`: as stored, completed from the content when the reader may
+    read it; nothing more about content the reader may not read.
+  - `anchor`: the `anchor_name` of the link (already in `href`). A link with only an anchor has `href: "#<anchor>"`.
+  - The purge tags of the linked locations are part of the answer's tags: renaming a linked page purges it.
+
+  Pass the list to `@exponentialcms/richtext` (`toHtml(doc, { links })`), `@exponentialcms/react` (`<RichText links>`)
+  or `@exponentialcms/vue` (`<ExpRichText :links>`), which take a link's address from it.
 
 ```graphql
-{ node(urlAlias: "about") { ... on ng_landing_page { full_intro { html text excerpt(length: 160) } } } }
+{ node(urlAlias: "about") { ... on ng_landing_page { full_intro { html text excerpt(length: 160) links { url nodeId href } } } } }
 ```
 
 Use `html` when your front end may show the site's markup; use `xml` with your own renderer when it must control

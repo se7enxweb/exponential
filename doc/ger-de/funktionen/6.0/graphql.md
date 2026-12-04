@@ -327,7 +327,7 @@ Wählen Sie den Stil, bevor Clients sich darauf verlassen: Die Abfragen eines Cl
 | `ezdate` | `String`, `2026-10-29` |
 | `ezdatetime` | `String`, ISO 8601 |
 | `eztime` | `String`, `13:45:00` |
-| `ezxmltext` | `RichText`: `html`, `text`, `xml`, `excerpt(length: 200)` |
+| `ezxmltext` | `RichText`: `html`, `text`, `xml`, `excerpt(length: 200)`, `links` (`RichTextLink`: `urlId`, `url`, `nodeId`, `objectId`, `nodeRemoteId`, `objectRemoteId`, `href`, `anchor`) |
 | `ezimage` | `Image`: `url(alias:)`, `width`, `height`, `mimeType` (jeweils mit `alias`), `alt`, `variations(aliases:)` |
 | `ezbinaryfile`, `ezmedia` | `BinaryFile`: `fileName`, `mimeType`, `size`, `url` (die Download-Adresse) |
 | `ezprice` | `Price`: `price`, `incVat`, `exVat`, `vatPercent` |
@@ -504,6 +504,18 @@ body { html }                  # gerendertes HTML, wie die Website es zeigt
 body { text }                  # reiner Text, eine Zeile je Block
 body { xml }                   # das gespeicherte XML
 teaser_intro { excerpt(length: 80) }   # der Anfang des reinen Texts, an einem Wort gekürzt, endet mit …
+body { xml links { urlId url nodeId objectId href anchor } }   # das XML und die Adresse jedes Links darin
+```
+
+Das gespeicherte XML nennt eine externe Adresse über einen Eintrag der Tabelle `ezurl` (`<link url_id="12">`) und
+Inhalte über ihre Knoten- oder Objekt-ID. `links` gibt jedem Link die Adresse, auf die die Website selbst verlinkt
+(`href`), mit den Rechten des Lesers aufgelöst: eine externe Adresse nur, wenn sie `http`, `https`, `mailto`, `tel`
+oder relativ ist, den URL-Alias des Inhalts im antwortenden Siteaccess und `null` für Inhalte, die der Leser nicht
+lesen darf.
+
+```json
+"links": [ { "urlId": 12, "url": "https://exponential.earth/", "nodeId": null, "objectId": null, "href": "https://exponential.earth/", "anchor": null },
+           { "urlId": null, "url": null, "nodeId": 58, "objectId": 57, "href": "https://example.com/about/company", "anchor": null } ]
 ```
 
 ```json
