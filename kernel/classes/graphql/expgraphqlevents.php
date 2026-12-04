@@ -537,10 +537,74 @@ class expGraphQLEvents
         foreach ( array( 'objectId', 'remoteId', 'version', 'classIdentifier', 'name', 'language', 'languages', 'nodeIds', 'mainNodeId',
                          'parentNodeIds', 'oldParentNodeId', 'newParentNodeId', 'mutation', 'migration', 'objectIds' ) as $key )
             $public[$key] = isset( $event[$key] ) ? $event[$key] : ( in_array( $key, array( 'languages', 'nodeIds', 'parentNodeIds', 'objectIds' ), true ) ? array() : null );
+        // what a receiver purges: computed from the record, which also knows the paths the public fields leave out
+        $public['purgeTags'] = self::purgeTags( $event );
         // the fields of a package event; a core event's payload stays as it was
         if ( self::isPackageKind( $public['event'] ) || $public['event'] === self::CLEAR )
             $public['data'] = isset( $event['data'] ) && is_array( $event['data'] ) && $event['data'] ? $event['data'] : new stdClass();
         return $public;
+    }
+
+    /** The kinds that change content, so every search answer (tag dq) may have changed. */
+    const CONTENT_KINDS = array( self::PUBLISH, self::UPDATE, self::TRASH, self::DELETE, self::MOVE, self::HIDE, self::REVEAL, self::MUTATION );
+
+    /**
+     * The purge tags of the answers an event may have made stale, in the vocabulary of the cache tags the API sends
+     * (X-Exponential-Cache-Tags): c<object> (every answer that showed it, lists included), l<node> of its locations,
+     * pl<parent> and l<parent> of their parents and of both parents of a move (the lists of children), p<node> of every
+     * node of its paths and of both parents of a move (the lists deeper than the children, which name the ancestor
+     * they list below), and dq (search answers). A cache clear is ez-all; a ping or an event of a package kind purges
+     * nothing (the package knows what its events concern).
+     *
+     * @param array $event a record of the journal (the paths make the p tags), or the public fields of one
+     * @return string[]
+     */
+    public static function purgeTags( array $event )
+    {
+        $kind = isset( $event['event'] ) ? (string)$event['event'] : '';
+        if ( $kind === self::CLEAR )
+            return array( 'ez-all' );
+        if ( !in_array( $kind, self::CONTENT_KINDS, true ) )
+            return array();
+        $tags = array();
+        $ints = function ( $key ) use ( $event ) {
+            return isset( $event[$key] ) && is_array( $event[$key] ) ? array_map( 'intval', $event[$key] ) : array();
+        };
+        foreach ( array_merge( !empty( $event['objectId'] ) ? array( (int)$event['objectId'] ) : array(), $ints( 'objectIds' ) ) as $objectId )
+        {
+            if ( $objectId > 0 )
+                $tags['c' . $objectId] = true;
+        }
+        foreach ( array_merge( $ints( 'nodeIds' ), !empty( $event['mainNodeId'] ) ? array( (int)$event['mainNodeId'] ) : array() ) as $nodeId )
+        {
+            if ( $nodeId > 0 )
+                $tags['l' . $nodeId] = true;
+        }
+        $parents = $ints( 'parentNodeIds' );
+        foreach ( array( 'oldParentNodeId', 'newParentNodeId' ) as $key )
+        {
+            if ( !empty( $event[$key] ) )
+                $parents[] = (int)$event[$key];
+        }
+        foreach ( $parents as $parentId )
+        {
+            if ( $parentId > 0 )
+            {
+                $tags['pl' . $parentId] = true;
+                $tags['l' . $parentId] = true;
+                $tags['p' . $parentId] = true;
+            }
+        }
+        foreach ( isset( $event['pathStrings'] ) && is_array( $event['pathStrings'] ) ? $event['pathStrings'] : array() as $path )
+        {
+            foreach ( explode( '/', trim( (string)$path, '/' ) ) as $nodeId )
+            {
+                if ( ctype_digit( $nodeId ) && (int)$nodeId > 1 )
+                    $tags['p' . (int)$nodeId] = true;
+            }
+        }
+        $tags['dq'] = true;
+        return array_keys( $tags );
     }
 
     /**

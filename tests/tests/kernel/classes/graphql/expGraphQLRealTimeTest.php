@@ -153,6 +153,40 @@ class expGraphQLRealTimeTest extends PHPUnit\Framework\TestCase
         $this->assertArrayNotHasKey( 'pathStrings', $public );
     }
 
+    /**
+     * The purge tags of an event: c, l, the parents' pl, l and p, p of every node of the paths (lists deeper than the
+     * children), and dq (search answers); a move both parents; a clear ez-all; a ping or a package event nothing.
+     * They are in the public fields (webhooks) as purgeTags.
+     */
+    public function testThePurgeTagsOfAnEvent()
+    {
+        $publish = expGraphQLEvents::record( self::event( 'publish', 5, array( 'nodeIds' => array( 105 ), 'mainNodeId' => 105,
+                                                                             'parentNodeIds' => array( 60 ), 'pathStrings' => array( '/1/2/60/105/' ) ) ) );
+        $tags = expGraphQLEvents::purgeTags( $publish );
+        sort( $tags );
+        $this->assertSame( array( 'c5', 'dq', 'l105', 'l60', 'p105', 'p2', 'p60', 'pl60' ), $tags );
+        $this->assertSame( expGraphQLEvents::purgeTags( $publish ), expGraphQLEvents::publicFields( $publish )['purgeTags'], 'sent with the event' );
+
+        $move = expGraphQLEvents::purgeTags( array( 'event' => 'move', 'objectId' => 312, 'nodeIds' => array( 868 ), 'parentNodeIds' => array( 557 ),
+                                                    'oldParentNodeId' => 556, 'newParentNodeId' => 557, 'pathStrings' => array( '/1/2/557/868/' ) ) );
+        foreach ( array( 'c312', 'l868', 'pl556', 'l556', 'p556', 'pl557', 'l557', 'p557', 'p2', 'dq' ) as $tag )
+            $this->assertContains( $tag, $move, 'a move purges both parents and the path' );
+
+        $trash = expGraphQLEvents::purgeTags( array( 'event' => 'trash', 'objectId' => 7, 'nodeIds' => array( 107 ), 'parentNodeIds' => array( 2 ),
+                                                     'pathStrings' => array( '/1/2/107/' ) ) );
+        foreach ( array( 'c7', 'l107', 'pl2', 'l2', 'p2', 'dq' ) as $tag )
+            $this->assertContains( $tag, $trash );
+
+        $summary = expGraphQLEvents::purgeTags( array( 'event' => 'mutation', 'mutation' => 'migration', 'objectIds' => array( 8, 9 ), 'nodeIds' => array( 108 ) ) );
+        foreach ( array( 'c8', 'c9', 'l108', 'dq' ) as $tag )
+            $this->assertContains( $tag, $summary, 'a migration summary purges what it changed' );
+
+        $this->assertSame( array( 'ez-all' ), expGraphQLEvents::purgeTags( array( 'event' => 'clear', 'data' => array( 'scope' => 'content' ) ) ) );
+        $this->assertSame( array(), expGraphQLEvents::purgeTags( array( 'event' => 'ping' ) ) );
+        $this->assertSame( array(), expGraphQLEvents::purgeTags( array( 'event' => 'newsletter.subscription.confirmed', 'objectId' => 5 ) ) );
+        $this->assertNotContains( 'p1', expGraphQLEvents::purgeTags( $publish ), 'never the top node 1' );
+    }
+
     public function testTheFiltersOfWebhooksAndSubscriptions()
     {
         $event = self::event( 'publish', 5 );
