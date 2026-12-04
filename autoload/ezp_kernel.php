@@ -1241,6 +1241,7 @@ return array(
       'expApiOperationProvider'                                      => 'kernel/classes/api/expapioperationprovider.php',
       'expApiOperationRestController'                                => 'kernel/classes/api/rest/expapioperationrestcontroller.php',
       'expApiProblem'                                                => 'kernel/classes/api/expapiproblem.php',
+      'expApiSearchOperations'                                       => 'kernel/classes/api/sets/expapisearchoperations.php',
       'expApiTronOperations'                                         => 'kernel/classes/api/sets/expapitronoperations.php',
       'expAudit'                                                     => 'kernel/classes/audit/expaudit.php',
       'expAuditAlertEvaluator'                                       => 'kernel/classes/audit/alerts/expauditalertevaluator.php',

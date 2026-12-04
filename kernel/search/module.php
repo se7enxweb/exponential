@@ -19,4 +19,9 @@ $ViewList["stats"] = array(
     "params" => array( ),
     "unordered_params" => array( "offset" => "Offset", "sort" => "Sort", "show" => "Show", "q" => "Query" ) );
 
+// stats: read the search statistics through the API (the operation search.top of the set search,
+// doc/eng-us/headless/search.md); the view above keeps its module-wide check
+$FunctionList = array();
+$FunctionList['stats'] = array();
+
 ?>

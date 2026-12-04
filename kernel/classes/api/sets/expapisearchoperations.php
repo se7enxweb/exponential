@@ -1,0 +1,622 @@
+<?php
+/**
+ * The set search (doc/eng-us/headless/search.md): search for front ends, on the contract, with the search engine of the
+ * siteaccess (the kernel's own, or Solr through ezfind).
+ *
+ *   GET /api/content/v1/search/query     searchQuery     hits with highlights, sort, filters, facets (class, section)
+ *   GET /api/content/v1/search/suggest   searchSuggest   type-ahead: titles of content and phrases others searched for
+ *   GET /api/content/v1/search/top       searchTop       the phrases searched for most (search/stats, never public)
+ *
+ * Hits are what the engine finds with the requester's read rights, of the classes the contract shows to the requester
+ * (so a public request never finds a user account). Facets come from the engine where it has them (ezfind); with the
+ * kernel's engine the set counts classes and sections over the first [SearchApiSettings] FacetScanLimit hits and says
+ * whether the counts are exact.
+ *
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ * @package kernel
+ */
+
+class expApiSearchOperations implements expApiOperationProvider
+{
+    /** The sort orders of searchQuery: name => array( kernel SortArray, ezfind SortBy ) */
+    const SORTS = array(
+        'relevance' => array( null, null ),
+        'published' => array( array( 'published', false ), array( 'published' => 'desc' ) ),
+        'modified' => array( array( 'modified', false ), array( 'modified' => 'desc' ) ),
+        'name' => array( array( 'name', true ), array( 'name' => 'asc' ) ),
+    );
+
+    /** The longest snippet, in characters. */
+    const SNIPPET_LENGTH = 200;
+
+    /**
+     * @var callable|null tests: function( string $text, array $params ): array the engine's answer (SearchResult,
+     *                    SearchCount, SearchExtras) instead of eZSearch::search()
+     */
+    public static $engine = null;
+
+    /**
+     * @var callable|null tests: function( string $prefix, int $limit ): array[] phrase rows (phrase, phrase_count,
+     *                    result_count) instead of the search log table
+     */
+    public static $phraseSource = null;
+
+    public function set()
+    {
+        return 'search';
+    }
+
+    public function description()
+    {
+        return 'Search for front ends: hits with highlights, sort, filters and facets, type-ahead suggestions, top phrases.';
+    }
+
+    public function version()
+    {
+        return '1';
+    }
+
+    public function isAvailable()
+    {
+        return true;
+    }
+
+    public function schemas()
+    {
+        $string = array( 'type' => 'string' );
+        $nullableString = array( 'type' => array( 'string', 'null' ) );
+        $int = array( 'type' => 'integer' );
+        return array(
+            'SearchHit' => array( 'type' => 'object',
+                                  'required' => array( 'nodeId', 'contentId', 'remoteId', 'name', 'classIdentifier', 'sectionId', 'urlAlias', 'published', 'modified', 'highlight', 'snippet' ),
+                                  'properties' => array(
+                                      'nodeId' => $int, 'contentId' => $int, 'remoteId' => $string, 'name' => $string,
+                                      'classIdentifier' => $string, 'sectionId' => $int,
+                                      'urlAlias' => array( 'type' => 'string', 'description' => 'The URL alias of the location, without a leading slash.' ),
+                                      'published' => array( 'type' => 'string', 'description' => 'ISO 8601.' ),
+                                      'modified' => array( 'type' => 'string', 'description' => 'ISO 8601.' ),
+                                      'highlight' => array( 'type' => 'string', 'description' => 'The name as HTML: escaped, the words searched for in <mark>.' ),
+                                      'snippet' => array( 'type' => array( 'string', 'null' ), 'description' => 'A passage of a text field as HTML (escaped, the words in <mark>); null when no text field holds them.' ),
+                                  ) ),
+            'SearchFacetValue' => array( 'type' => 'object', 'required' => array( 'value', 'name', 'count' ),
+                                         'properties' => array( 'value' => $string, 'name' => $string, 'count' => $int ) ),
+            'SearchFacet' => array( 'type' => 'object', 'required' => array( 'field', 'values' ),
+                                    'properties' => array( 'field' => array( 'type' => 'string', 'enum' => array( 'class', 'section' ) ),
+                                                           'values' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/SearchFacetValue' ) ) ) ),
+            'SearchResults' => array( 'type' => 'object', 'required' => array( 'query', 'total', 'offset', 'limit', 'engine', 'hits', 'facets', 'facetsExact' ),
+                                      'properties' => array(
+                                          'query' => $string, 'total' => $int, 'offset' => $int, 'limit' => $int,
+                                          'engine' => array( 'type' => 'string', 'description' => 'kernel (the built-in engine) or solr (ezfind).' ),
+                                          'hits' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/SearchHit' ) ),
+                                          'facets' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/SearchFacet' ) ),
+                                          'facetsExact' => array( 'type' => 'boolean', 'description' => 'false when the kernel engine counted only the first FacetScanLimit hits.' ),
+                                      ) ),
+            'SearchSuggestion' => array( 'type' => 'object', 'required' => array( 'text', 'kind', 'nodeId', 'urlAlias', 'classIdentifier' ),
+                                         'properties' => array(
+                                             'text' => $string,
+                                             'kind' => array( 'type' => 'string', 'enum' => array( 'content', 'phrase' ) ),
+                                             'nodeId' => array( 'type' => array( 'integer', 'null' ) ),
+                                             'urlAlias' => $nullableString, 'classIdentifier' => $nullableString,
+                                         ) ),
+            'SearchSuggestions' => array( 'type' => 'object', 'required' => array( 'query', 'items' ),
+                                          'properties' => array( 'query' => $string,
+                                                                 'items' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/SearchSuggestion' ) ) ) ),
+            'SearchTopPhrase' => array( 'type' => 'object', 'required' => array( 'phrase', 'count', 'averageHits' ),
+                                        'properties' => array( 'phrase' => $string, 'count' => $int,
+                                                               'averageHits' => array( 'type' => 'number', 'description' => 'Hits per search, on average.' ) ) ),
+            'SearchTopPhrases' => array( 'type' => 'object', 'required' => array( 'items' ),
+                                         'properties' => array( 'items' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/SearchTopPhrase' ) ) ) ),
+        );
+    }
+
+    public function operations()
+    {
+        $ints = array( 'type' => 'array', 'items' => array( 'type' => 'integer', 'minimum' => 1 ) );
+        return array(
+            array( 'id' => 'search.query', 'http' => array( 'GET', '/query' ),
+                   'summary' => 'Search: hits with highlights, filters, sort and facets.',
+                   'input' => array( 'type' => 'object', 'additionalProperties' => false, 'properties' => array(
+                       'q' => array( 'type' => 'string', 'maxLength' => 500, 'description' => 'The text; empty finds everything the filters allow.' ),
+                       'classes' => array( 'type' => 'array', 'items' => array( 'type' => 'string', 'pattern' => '^[a-z0-9_]+$' ), 'description' => 'Class identifiers.' ),
+                       'subtree' => $ints + array( 'description' => 'Node ids: only below these.' ),
+                       'sections' => $ints + array( 'description' => 'Section ids.' ),
+                       'publishedAfter' => array( 'type' => 'string', 'description' => 'ISO 8601 date or time.' ),
+                       'publishedBefore' => array( 'type' => 'string', 'description' => 'ISO 8601 date or time.' ),
+                       'language' => array( 'type' => 'string', 'pattern' => '^[a-z]{3}-[A-Z]{2}$' ),
+                       'sort' => array( 'type' => 'string', 'enum' => array_keys( self::SORTS ), 'default' => 'relevance' ),
+                       'facets' => array( 'type' => 'array', 'items' => array( 'type' => 'string', 'enum' => array( 'class', 'section' ) ) ),
+                       'limit' => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 100, 'default' => 10 ),
+                       'offset' => array( 'type' => 'integer', 'minimum' => 0, 'maximum' => 10000, 'default' => 0 ),
+                   ) ),
+                   'output' => array( '$ref' => '#/components/schemas/SearchResults' ), 'policy' => 'public',
+                   'handler' => array( __CLASS__, 'query' ) ),
+            array( 'id' => 'search.suggest', 'http' => array( 'GET', '/suggest' ),
+                   'summary' => 'Type-ahead: titles of content and phrases others searched for that start like the text.',
+                   'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'q' ), 'properties' => array(
+                       'q' => array( 'type' => 'string', 'minLength' => 1, 'maxLength' => 100 ),
+                       'limit' => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 20, 'default' => 6 ),
+                   ) ),
+                   'output' => array( '$ref' => '#/components/schemas/SearchSuggestions' ), 'policy' => 'public',
+                   'handler' => array( __CLASS__, 'suggest' ) ),
+            array( 'id' => 'search.top', 'http' => array( 'GET', '/top' ),
+                   'summary' => 'The phrases searched for most, with how many hits they got on average.',
+                   'input' => array( 'type' => 'object', 'additionalProperties' => false, 'properties' => array(
+                       'limit' => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 200, 'default' => 20 ),
+                       'offset' => array( 'type' => 'integer', 'minimum' => 0, 'default' => 0 ),
+                       'zeroHits' => array( 'type' => 'boolean', 'description' => 'true: only phrases that found nothing (content to write).' ),
+                   ) ),
+                   'output' => array( '$ref' => '#/components/schemas/SearchTopPhrases' ), 'policy' => array( 'search', 'stats' ),
+                   'internal' => true, 'handler' => array( __CLASS__, 'top' ) ),
+        );
+    }
+
+    // ------------------------------------------------------------------ settings
+
+    /**
+     * @return int how many hits the kernel engine's facets are counted over (rest.ini [SearchApiSettings] FacetScanLimit)
+     */
+    public static function facetScanLimit()
+    {
+        $ini = eZINI::instance( 'rest.ini' );
+        $limit = $ini->hasVariable( 'SearchApiSettings', 'FacetScanLimit' ) ? (int)$ini->variable( 'SearchApiSettings', 'FacetScanLimit' ) : 200;
+        return max( 0, min( 2000, $limit ) );
+    }
+
+    /**
+     * @return bool the engine of the siteaccess is ezfind's (facets, SortBy)
+     */
+    public static function isSolr()
+    {
+        return in_array( expGraphQLRepository::searchEngineName(), array( 'eZSolr', 'ezpSolr' ), true );
+    }
+
+    // ------------------------------------------------------------------ search.query
+
+    public static function query( array $input, expApiOperationCall $call )
+    {
+        $repository = new expGraphQLRepository( expGraphQLClassCatalogue::cached()->readableBy( $call->user, $call->public ) );
+        $text = isset( $input['q'] ) ? trim( (string)$input['q'] ) : '';
+        $limit = isset( $input['limit'] ) ? (int)$input['limit'] : 10;
+        $offset = isset( $input['offset'] ) ? (int)$input['offset'] : 0;
+        $facets = isset( $input['facets'] ) ? array_values( array_unique( (array)$input['facets'] ) ) : array();
+        $solr = self::isSolr();
+        $answer = array( 'query' => $text, 'total' => 0, 'offset' => $offset, 'limit' => $limit, 'engine' => $solr ? 'solr' : 'kernel',
+                         'hits' => array(), 'facets' => array(), 'facetsExact' => true );
+        $classIds = self::classIds( $repository, isset( $input['classes'] ) ? (array)$input['classes'] : array() );
+        if ( !$classIds )
+            return $answer;
+        $params = self::engineParams( $input, $classIds, $solr );
+        $params['SearchOffset'] = $offset;
+        $params['SearchLimit'] = $limit;
+        if ( $solr && $facets )
+        {
+            $params['Facet'] = array();
+            foreach ( $facets as $field )
+                $params['Facet'][] = array( 'field' => $field, 'limit' => 20 );
+        }
+        $result = self::runEngine( $text, $params );
+        $terms = self::terms( $text );
+        foreach ( self::contents( $repository, $result, isset( $input['language'] ) ? $input['language'] : false ) as $content )
+            $answer['hits'][] = self::hit( $content, $terms );
+        $answer['total'] = isset( $result['SearchCount'] ) ? (int)$result['SearchCount'] : count( $answer['hits'] );
+        // the search statistics, as the search page keeps them (site.ini [SearchSettings] LogSearchStats): first pages only
+        if ( $text !== '' && $offset === 0 && self::$engine === null && eZINI::instance()->variable( 'SearchSettings', 'LogSearchStats' ) === 'enabled' )
+            eZSearchLog::addPhrase( $text, $answer['total'] );
+        if ( $facets )
+        {
+            if ( $solr )
+                $answer['facets'] = self::namedFacets( expGraphQLRepository::searchFacets( isset( $result['SearchExtras'] ) ? $result['SearchExtras'] : null, $facets ) );
+            else
+            {
+                $scanLimit = self::facetScanLimit();
+                $scan = $params;
+                $scan['SearchOffset'] = 0;
+                $scan['SearchLimit'] = $scanLimit;
+                $rows = array();
+                foreach ( self::contents( $repository, $scanLimit > 0 ? self::runEngine( $text, $scan ) : array(), false ) as $content )
+                    $rows[] = array( 'class' => $content->classIdentifier(), 'section' => $content->sectionId() );
+                $answer['facets'] = self::countFacets( $rows, $facets, self::facetNames( $repository ) );
+                $answer['facetsExact'] = $answer['total'] <= $scanLimit;
+            }
+        }
+        $call->addTags( array( 'exp-search' ) );
+        return $answer;
+    }
+
+    /**
+     * @param expGraphQLRepository $repository
+     * @param string[] $identifiers the classes asked for (none: every class the contract shows the requester)
+     * @return int[] the class ids to search; empty: nothing to find
+     */
+    public static function classIds( expGraphQLRepository $repository, array $identifiers )
+    {
+        $identifiers = array_values( array_filter( array_map( 'strval', $identifiers ), 'strlen' ) );
+        if ( !$identifiers )
+            $identifiers = $repository->catalogue()->identifiers();
+        $ids = array();
+        foreach ( $identifiers as $identifier )
+        {
+            $class = $repository->catalogue()->classByIdentifier( $identifier );
+            if ( $class !== null && !empty( $class['id'] ) )
+                $ids[] = (int)$class['id'];
+        }
+        return array_values( array_unique( $ids ) );
+    }
+
+    /**
+     * @param array $input the validated input of search.query
+     * @param int[] $classIds
+     * @param bool $solr
+     * @return array the parameters of eZSearch::search() (without offset and limit)
+     * @throws expApiProblem 400 for a date that is not one
+     */
+    public static function engineParams( array $input, array $classIds, $solr )
+    {
+        $params = array( 'SearchContentClassID' => $classIds );
+        if ( !empty( $input['subtree'] ) )
+            $params['SearchSubTreeArray'] = array_values( array_map( 'intval', (array)$input['subtree'] ) );
+        if ( !empty( $input['sections'] ) )
+            $params['SearchSectionID'] = array_values( array_map( 'intval', (array)$input['sections'] ) );
+        $after = self::time( isset( $input['publishedAfter'] ) ? $input['publishedAfter'] : null, 'publishedAfter' );
+        $before = self::time( isset( $input['publishedBefore'] ) ? $input['publishedBefore'] : null, 'publishedBefore' );
+        if ( $after !== null || $before !== null )
+        {
+            $params['SearchDate'] = 5;
+            $params['SearchTimestamp'] = $before !== null ? array( $after !== null ? $after : 1, $before ) : $after;
+            $params['Filter'] = array( 'meta_published_dt:[' . ( $after !== null ? gmdate( 'Y-m-d\TH:i:s\Z', $after ) : '*' ) . ' TO '
+                                       . ( $before !== null ? gmdate( 'Y-m-d\TH:i:s\Z', $before ) : '*' ) . ']' );
+        }
+        if ( !empty( $input['language'] ) )
+            $params['SearchLanguages'] = array( (string)$input['language'] );
+        $sort = isset( $input['sort'], self::SORTS[$input['sort']] ) ? self::SORTS[$input['sort']] : self::SORTS['relevance'];
+        if ( $solr && $sort[1] !== null )
+            $params['SortBy'] = $sort[1];
+        else if ( !$solr && $sort[0] !== null )
+            $params['SortArray'] = array( $sort[0] );
+        return $params;
+    }
+
+    /**
+     * @param string|null $value
+     * @param string $name
+     * @return int|null
+     * @throws expApiProblem
+     */
+    protected static function time( $value, $name )
+    {
+        if ( $value === null || $value === '' )
+            return null;
+        $time = strtotime( (string)$value );
+        if ( $time === false )
+            throw new expApiProblem( 400, "$name is not a date (ISO 8601, 2026-10-30).", 'bad_request' );
+        return $time;
+    }
+
+    /**
+     * @return array the engine's answer
+     */
+    protected static function runEngine( $text, array $params )
+    {
+        if ( self::$engine !== null )
+            return (array)call_user_func( self::$engine, $text, $params );
+        $result = eZSearch::search( $text, $params );
+        return is_array( $result ) ? $result : array();
+    }
+
+    /**
+     * @param expGraphQLRepository $repository
+     * @param array $result
+     * @param string|false $language
+     * @return expGraphQLContent[] the hits the contract shows
+     */
+    protected static function contents( expGraphQLRepository $repository, array $result, $language )
+    {
+        $out = array();
+        foreach ( isset( $result['SearchResult'] ) ? (array)$result['SearchResult'] : array() as $node )
+        {
+            if ( !$node instanceof eZContentObjectTreeNode )
+                continue;
+            $object = $node->object();
+            if ( $object instanceof eZContentObject && $repository->isExposed( (string)$object->attribute( 'class_identifier' ) ) )
+                $out[] = new expGraphQLContent( $object, $node, $language );
+        }
+        return $out;
+    }
+
+    /**
+     * @param expGraphQLContent $content
+     * @param string[] $terms
+     * @return array a SearchHit
+     */
+    public static function hit( expGraphQLContent $content, array $terms )
+    {
+        $location = $content->location();
+        $name = $content->name();
+        return array(
+            'nodeId' => $location ? (int)$location->id() : 0,
+            'contentId' => (int)$content->id(),
+            'remoteId' => (string)$content->remoteId(),
+            'name' => $name,
+            'classIdentifier' => (string)$content->classIdentifier(),
+            'sectionId' => (int)$content->sectionId(),
+            'urlAlias' => $location ? ltrim( (string)$location->urlAlias(), '/' ) : '',
+            'published' => gmdate( 'c', $content->published() ),
+            'modified' => gmdate( 'c', $content->modified() ),
+            'highlight' => self::highlight( $name, $terms ),
+            'snippet' => self::snippet( self::texts( $content ), $terms ),
+        );
+    }
+
+    /**
+     * @param expGraphQLContent $content
+     * @return string[] the plain texts of its text fields (string, text, rich text), in class order
+     */
+    protected static function texts( expGraphQLContent $content )
+    {
+        $texts = array();
+        foreach ( (array)$content->dataMap() as $attribute )
+        {
+            if ( !$attribute instanceof eZContentObjectAttribute )
+                continue;
+            $type = (string)$attribute->attribute( 'data_type_string' );
+            if ( in_array( $type, array( 'ezstring', 'eztext' ), true ) )
+                $texts[] = (string)$attribute->attribute( 'data_text' );
+            else if ( $type === 'ezxmltext' || $type === 'ezrichtext' )
+                $texts[] = trim( preg_replace( '/\s+/u', ' ', html_entity_decode( strip_tags( str_replace( '>', '> ', (string)$attribute->attribute( 'data_text' ) ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) );
+        }
+        return $texts;
+    }
+
+    // ------------------------------------------------------------------ highlights (pure)
+
+    /**
+     * @param string $text what was searched for
+     * @return string[] the words to mark: without operators, quotes or wildcards, at least two characters, unique
+     */
+    public static function terms( $text )
+    {
+        $words = preg_split( '/[\s"()+]+/u', mb_strtolower( (string)$text, 'UTF-8' ), -1, PREG_SPLIT_NO_EMPTY );
+        $terms = array();
+        foreach ( $words as $word )
+        {
+            $word = trim( $word, "*?-" );
+            if ( mb_strlen( $word, 'UTF-8' ) >= 2 && !in_array( $word, array( 'and', 'or', 'not' ), true ) )
+                $terms[$word] = true;
+        }
+        return array_keys( $terms );
+    }
+
+    /**
+     * @param string $text
+     * @param string[] $terms
+     * @return string the text as HTML: escaped, every word that starts with a term in <mark>
+     */
+    public static function highlight( $text, array $terms )
+    {
+        $text = (string)$text;
+        if ( !$terms )
+            return htmlspecialchars( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+        $pattern = '/(' . implode( '|', array_map( function ( $term ) { return preg_quote( $term, '/' ); }, $terms ) ) . ')/iu';
+        $parts = preg_split( $pattern, $text, -1, PREG_SPLIT_DELIM_CAPTURE );
+        $html = '';
+        foreach ( $parts as $index => $part )
+        {
+            $escaped = htmlspecialchars( $part, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+            $html .= ( $index % 2 === 1 ) ? '<mark>' . $escaped . '</mark>' : $escaped;
+        }
+        return $html;
+    }
+
+    /**
+     * @param string[] $texts
+     * @param string[] $terms
+     * @return string|null a passage of at most SNIPPET_LENGTH characters around the first term of the first text that
+     *                     holds one, as highlight(); null when none does
+     */
+    public static function snippet( array $texts, array $terms )
+    {
+        if ( !$terms )
+            return null;
+        foreach ( $texts as $text )
+        {
+            $lower = mb_strtolower( $text, 'UTF-8' );
+            $first = null;
+            foreach ( $terms as $term )
+            {
+                $at = mb_strpos( $lower, $term, 0, 'UTF-8' );
+                if ( $at !== false && ( $first === null || $at < $first ) )
+                    $first = $at;
+            }
+            if ( $first === null )
+                continue;
+            $length = mb_strlen( $text, 'UTF-8' );
+            $start = max( 0, $first - (int)( self::SNIPPET_LENGTH / 3 ) );
+            if ( $start > 0 )
+            {
+                // begin at a word
+                $space = mb_strpos( $text, ' ', $start, 'UTF-8' );
+                if ( $space !== false && $space < $first )
+                    $start = $space + 1;
+            }
+            $passage = mb_substr( $text, $start, self::SNIPPET_LENGTH, 'UTF-8' );
+            return ( $start > 0 ? '… ' : '' ) . self::highlight( $passage, $terms ) . ( $start + self::SNIPPET_LENGTH < $length ? ' …' : '' );
+        }
+        return null;
+    }
+
+    // ------------------------------------------------------------------ facets (pure)
+
+    /**
+     * @param array[] $rows class (identifier) and section (id) per hit
+     * @param string[] $fields class, section
+     * @param array $names field => value => name
+     * @return array[] SearchFacet, values by count (then by value)
+     */
+    public static function countFacets( array $rows, array $fields, array $names )
+    {
+        $facets = array();
+        foreach ( $fields as $field )
+        {
+            $counts = array();
+            foreach ( $rows as $row )
+            {
+                $value = (string)$row[$field];
+                $counts[$value] = isset( $counts[$value] ) ? $counts[$value] + 1 : 1;
+            }
+            $values = array();
+            foreach ( $counts as $value => $count )
+                $values[] = array( 'value' => (string)$value, 'name' => isset( $names[$field][$value] ) ? (string)$names[$field][$value] : (string)$value, 'count' => $count );
+            usort( $values, function ( $a, $b ) { return $b['count'] - $a['count'] ?: strcmp( $a['value'], $b['value'] ); } );
+            $facets[] = array( 'field' => $field, 'values' => $values );
+        }
+        return $facets;
+    }
+
+    /**
+     * @param array[] $facets expGraphQLRepository::searchFacets()
+     * @return array[] SearchFacet
+     */
+    protected static function namedFacets( array $facets )
+    {
+        $out = array();
+        foreach ( $facets as $facet )
+        {
+            $values = array();
+            foreach ( (array)$facet['values'] as $value )
+                $values[] = array( 'value' => (string)$value['value'], 'name' => (string)$value['name'], 'count' => (int)$value['count'] );
+            $out[] = array( 'field' => (string)$facet['field'], 'values' => $values );
+        }
+        return $out;
+    }
+
+    /**
+     * @return array field => value => name: class names, section names
+     */
+    protected static function facetNames( expGraphQLRepository $repository )
+    {
+        $names = array( 'class' => array(), 'section' => array() );
+        foreach ( $repository->catalogue()->identifiers() as $identifier )
+        {
+            $class = $repository->catalogue()->classByIdentifier( $identifier );
+            if ( $class !== null )
+                $names['class'][$identifier] = isset( $class['name'] ) ? (string)$class['name'] : $identifier;
+        }
+        foreach ( (array)eZSection::fetchList() as $section )
+        {
+            if ( $section instanceof eZSection )
+                $names['section'][(string)$section->attribute( 'id' )] = (string)$section->attribute( 'name' );
+        }
+        return $names;
+    }
+
+    // ------------------------------------------------------------------ search.suggest
+
+    public static function suggest( array $input, expApiOperationCall $call )
+    {
+        $text = trim( (string)$input['q'] );
+        $limit = isset( $input['limit'] ) ? (int)$input['limit'] : 6;
+        $items = array();
+        $repository = new expGraphQLRepository( expGraphQLClassCatalogue::cached()->readableBy( $call->user, $call->public ) );
+        $classIds = self::classIds( $repository, array() );
+        if ( $classIds && mb_strlen( $text, 'UTF-8' ) >= 2 )
+        {
+            $ini = eZINI::instance();
+            $wildcard = $ini->hasVariable( 'SearchSettings', 'EnableWildcard' ) && $ini->variable( 'SearchSettings', 'EnableWildcard' ) === 'true';
+            $minimum = $ini->hasVariable( 'SearchSettings', 'MinCharacterWildcard' ) ? (int)$ini->variable( 'SearchSettings', 'MinCharacterWildcard' ) : 3;
+            $result = self::runEngine( expSearchSuggest::searchText( $text, 'auto', $wildcard, $minimum ),
+                                       array( 'SearchContentClassID' => $classIds, 'SearchOffset' => 0, 'SearchLimit' => $limit ) );
+            foreach ( self::contents( $repository, $result, false ) as $content )
+            {
+                $location = $content->location();
+                $items[] = array( 'text' => $content->name(), 'kind' => 'content', 'nodeId' => $location ? (int)$location->id() : null,
+                                  'urlAlias' => $location ? ltrim( (string)$location->urlAlias(), '/' ) : null,
+                                  'classIdentifier' => (string)$content->classIdentifier() );
+            }
+        }
+        $phrases = self::phrases( $text, $limit );
+        return array( 'query' => $text, 'items' => self::mergeSuggestions( $items, $phrases, $limit ) );
+    }
+
+    /**
+     * @param array[] $content content suggestions
+     * @param string[] $phrases phrases that start like the text, most searched first
+     * @param int $limit
+     * @return array[] content first, then phrases not already a title, at most $limit
+     */
+    public static function mergeSuggestions( array $content, array $phrases, $limit )
+    {
+        $items = array_slice( $content, 0, $limit );
+        $seen = array();
+        foreach ( $items as $item )
+            $seen[mb_strtolower( $item['text'], 'UTF-8' )] = true;
+        foreach ( $phrases as $phrase )
+        {
+            if ( count( $items ) >= $limit )
+                break;
+            $key = mb_strtolower( $phrase, 'UTF-8' );
+            if ( isset( $seen[$key] ) )
+                continue;
+            $seen[$key] = true;
+            $items[] = array( 'text' => $phrase, 'kind' => 'phrase', 'nodeId' => null, 'urlAlias' => null, 'classIdentifier' => null );
+        }
+        return $items;
+    }
+
+    /**
+     * @param string $prefix
+     * @param int $limit
+     * @return string[] logged phrases that start with the prefix and found something, most searched first
+     */
+    public static function phrases( $prefix, $limit )
+    {
+        $prefix = trim( (string)$prefix );
+        if ( $prefix === '' )
+            return array();
+        if ( self::$phraseSource !== null )
+            $rows = (array)call_user_func( self::$phraseSource, $prefix, $limit );
+        else
+        {
+            $db = eZDB::instance();
+            if ( $db->databaseName() === 'mongo' )
+                return array();
+            $like = $db->escapeString( str_replace( array( '\\', '%', '_' ), array( '\\\\', '\\%', '\\_' ), mb_strtolower( $prefix, 'UTF-8' ) ) );
+            $rows = $db->arrayQuery( "SELECT phrase, phrase_count, result_count FROM ezsearch_search_phrase
+                                      WHERE phrase LIKE '$like%' AND result_count > 0 ORDER BY phrase_count DESC",
+                                     array( 'limit' => (int)$limit, 'offset' => 0 ) );
+        }
+        $out = array();
+        foreach ( (array)$rows as $row )
+        {
+            if ( isset( $row['phrase'], $row['result_count'] ) && (int)$row['result_count'] > 0 )
+                $out[] = (string)$row['phrase'];
+        }
+        return $out;
+    }
+
+    // ------------------------------------------------------------------ search.top
+
+    public static function top( array $input, expApiOperationCall $call )
+    {
+        $limit = isset( $input['limit'] ) ? (int)$input['limit'] : 20;
+        $offset = isset( $input['offset'] ) ? (int)$input['offset'] : 0;
+        $zero = !empty( $input['zeroHits'] );
+        $rows = array();
+        $db = eZDB::instance();
+        if ( $db->databaseName() === 'mongo' || !$zero )
+        {
+            $rows = (array)eZSearchLog::mostFrequentPhraseArray( array( 'limit' => $zero ? 0 : $limit, 'offset' => $zero ? 0 : $offset ) );
+            if ( $zero )
+                $rows = array_slice( array_values( array_filter( $rows, function ( $row ) { return (float)$row['result_count'] == 0.0; } ) ), $offset, $limit );
+        }
+        else
+            $rows = $db->arrayQuery( 'SELECT phrase, phrase_count, 0 AS result_count FROM ezsearch_search_phrase WHERE result_count = 0 ORDER BY phrase_count DESC',
+                                     array( 'limit' => $limit, 'offset' => $offset ) );
+        $items = array();
+        foreach ( $rows as $row )
+            $items[] = array( 'phrase' => (string)$row['phrase'], 'count' => (int)$row['phrase_count'], 'averageHits' => round( (float)$row['result_count'], 2 ) );
+        return array( 'items' => $items );
+    }
+}
+
+?>
