@@ -32,6 +32,8 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 |---|---|---|
 | 1 | [Headless overview](overview.md) | the architecture, how data flows, and which approach (plain fetch, the SDK, persisted queries, webhooks, subscriptions) fits which project |
 | 2 | [GraphQL API reference](graphql-reference.md) | every query, mutation, subscription, type, argument and error, with curl, fetch and SDK examples |
+| 0 | [Headless with Astro and React in 10 minutes](astro-react-in-10-minutes.md) | the fastest start: switch headless on, generate types from the site, a typed React app and an Astro site |
+| 2b | [The content REST API and the contract](rest-and-openapi.md) | `/api/content/v1`, the OpenAPI 3.1 document and the GraphQL SDL generated from the classes, hashes, deprecation, the contract check, generated clients |
 | 2a | [Datatypes in GraphQL](datatypes.md) | the GraphQL shape of every datatype when read, and the string format of every datatype when written |
 | 3 | [Authentication](authentication.md) | anonymous access, personal API keys, public read keys, keys limited to siteaccesses, OAuth tokens, sessions; rotation; the roles and policies needed |
 | 4 | [Cache tags and invalidation](caching.md) | the response cache, ETags, HTTP caching, CDN purging and the SDK's cache |
