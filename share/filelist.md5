@@ -13697,7 +13697,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 41a3731b93dee006e4593fb5992003f7  doc/eng-us/standards/testing-and-ci.md
 d540df62aa49e479062d2e4c943f13b8  doc/eng-us/standards/web-platform.md
-2a08b39923c9f6126e6adc316bdbcfc9  doc/eng-us/translation-waves.md
+5d80fdfe6d57bf9a2016a5bf10640556  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 5326137e7fef823ead0a674a13e47dc1  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 0e81113b726d51b19af7e2cfe986c37e  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -23669,7 +23669,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 ecd415f499f69f84a2f915b4ca964df0  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 9e515575ffc50620e08b29cbb7a63894  doc/ger-de/standards/webplattform.md
-36609c64b7ca62e74473cb3b28f413e7  doc/ger-de/uebersetzungswellen.md
+20e8e867ddaf658bb31ba78621cf942f  doc/ger-de/uebersetzungswellen.md
 d9e9ce839a81021a31411fb57ae96eba  doc/ger-de/wettbewerb/README.md
 fe69325110b28a3d4f93bea4c20e0564  doc/ger-de/wettbewerb/andere-sprachen.md
 6c44cb5435a6f2a5302356e0175921cb  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -31023,8 +31023,8 @@ d1be0474d26d0296eb5ec6979a203130  tests/tests/lib/ezdb/columnar/expClickHouseSch
 f41ef6a1b2cda0a7d205054b454a2fa3  tests/tests/lib/ezdb/columnar/expMonetDBDialectTest.php
 d01ee9288e0d3308514766d9f4f54f56  tests/tests/lib/ezdb/columnar/expMonetDBMapiTest.php
 5d7b489c29b5e94c0f7eb5bcdac82e06  tests/tests/lib/ezdb/columnar/expMonetDBSchemaTest.php
-e03cdf8bb3eed515e32cad6709bd266c  tests/tests/lib/ezdb/columnar/live/expClickHouseLiveTest.php
-e87872ac16a99e34f15c5318249019ee  tests/tests/lib/ezdb/columnar/live/expMonetDBLiveTest.php
+8c6f3f686151d5f7410e957a7c0a59b2  tests/tests/lib/ezdb/columnar/live/expClickHouseLiveTest.php
+a1d3184a0b2486fdacad303ba93b53a2  tests/tests/lib/ezdb/columnar/live/expMonetDBLiveTest.php
 7849a6b87943976f5080a2b907d3ed7e  tests/tests/lib/ezdb/eZDBExceptionCodeTest.php
 ec0b2fa1ea54fbe89dfb0108bcb21722  tests/tests/lib/ezdb/eZDBInterfaceHelpersTest.php
 c9f8655269a6d767e56cc39b7544f715  tests/tests/lib/ezdb/eZDBInterfaceTest.php
