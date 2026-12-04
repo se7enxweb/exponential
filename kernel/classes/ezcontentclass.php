@@ -1243,6 +1243,9 @@ You will need to change the class of the node by using the swap functionality.' 
             $handler->setTimestamp( 'class-identifier-cache', $time );
             $handler->setTimestamp( 'sort-key-cache', $time );
             $handler->store();
+            // a defined class changed: the contract of the APIs (OpenAPI document, GraphQL schema) changes with it
+            if ( (int)$version === eZContentClass::VERSION_STATUS_DEFINED && class_exists( 'expContentApi' ) )
+                expContentApi::classChanged( array( (int)$this->ID ) );
 
             $this->setAttribute( 'serialized_name_list', $this->NameList->serializeNames() );
             $this->setAttribute( 'serialized_description_list', $this->DescriptionList->serializeNames() );

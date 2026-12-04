@@ -533,8 +533,12 @@ class expGraphQLResponseCache
         $cache = new self( self::directoryOf( dirname( __DIR__, 3 ) ) );
         $cache->clear();
         $catalogues = class_exists( 'eZSys', false ) ? eZSys::cacheDirectory() . '/graphql' : null;
-        foreach ( $catalogues !== null && is_dir( $catalogues ) ? (array)glob( $catalogues . '/catalogue-*.php' ) : array() as $file )
-            @unlink( $file );
+        // the class catalogues, and what is made from them: the OpenAPI documents and the SDLs of the content API
+        foreach ( array( 'catalogue-*.php', 'openapi-*.php', 'sdl-*.graphql' ) as $pattern )
+        {
+            foreach ( $catalogues !== null && is_dir( $catalogues ) ? (array)glob( $catalogues . '/' . $pattern ) : array() as $file )
+                @unlink( $file );
+        }
         // front ends that cache the API hear that its answers were dropped
         if ( class_exists( 'expGraphQLEventListener' ) )
             expGraphQLEventListener::cacheCleared( 'graphql' );
