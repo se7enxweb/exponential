@@ -9,7 +9,7 @@
  * line would be a fatal error on the older ones. expUserNotificationNotifierApiTest fails when the code names a
  * Notifier class that is not listed here. Extend the list only after comparing the new symbol in every version.
  *
- * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x. All rights reserved.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
  * @package kernel
  */
