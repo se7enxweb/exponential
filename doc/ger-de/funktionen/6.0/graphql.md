@@ -1862,6 +1862,9 @@ hinzu.
 
 ## Verwandte Seiten
 
+- [Headless Exponential: Beginnen Sie hier](../../headless/README.md): der Überblick, die vollständige API-Referenz,
+  jeder Datentyp, Authentifizierung, Purge-Tags, Ereignisse und Webhooks, CORS und der Request Shield, der Betrieb,
+  die Kompatibilitätsregeln, ein Leitfaden für Maintainer und 30 Rezepte
 - [Ein Frontend auf der GraphQL-API, Schritt für Schritt](../../anleitungen/graphql-schritt-fuer-schritt.md): von
   ausgeschaltet bis zum laufenden Starter-Projekt
 - [GraphQL-Rezepte](../../anleitungen/graphql-rezepte.md): ein Blog, eine mobile App, ein statischer Build, ein KI-Agent
