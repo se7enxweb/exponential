@@ -1223,6 +1223,7 @@ return array(
       'eZi18nOperator'                                               => 'kernel/common/ezi18noperator.php',
       'expAdminPagination'                                           => 'kernel/classes/expadminpagination.php',
       'expAnonymousPublicPolicies'                                   => 'kernel/classes/expanonymouspublicpolicies.php',
+      'expApiAccountOperations'                                      => 'kernel/classes/api/sets/expapiaccountoperations.php',
       'expApiCoreOperations'                                         => 'kernel/classes/api/expapicoreoperations.php',
       'expApiEzjscoreBridge'                                         => 'kernel/classes/api/ezjscore/expapiezjscorebridge.php',
       'expApiEzjscoreInventory'                                      => 'kernel/classes/api/ezjscore/expapiezjscoreinventory.php',

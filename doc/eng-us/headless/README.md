@@ -43,6 +43,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 2i | [Languages (i18n)](i18n.md) | the set i18n: the fallback order of a siteaccess, the translations of an item (outdated, missing), translation coverage of a subtree |
 | 2j | [SEO and routing](seo-and-routing.md) | the set seo: resolve every address as the site does (redirects, aliases, wildcards, not found), hreflang alternates, sitemap entries, the redirects of old addresses |
 | 2k | [The webhooks API](webhooks-api.md) | the set webhooks: end points with their state, the delivery log, a signed test ping, every event kind; never a secret or token in an answer |
+| 2l | [Accounts (self-service)](accounts.md) | the set account: who am I, preferences a site opens, the own API keys (an API key never makes a key; no 2FA through the API) |
 | 2a | [Datatypes in GraphQL](datatypes.md) | the GraphQL shape of every datatype when read, and the string format of every datatype when written |
 | 3 | [Authentication](authentication.md) | anonymous access, personal API keys, public read keys, keys limited to siteaccesses, OAuth tokens, sessions; rotation; the roles and policies needed |
 | 4 | [Cache tags and invalidation](caching.md) | the response cache, ETags, HTTP caching, CDN purging and the SDK's cache |
