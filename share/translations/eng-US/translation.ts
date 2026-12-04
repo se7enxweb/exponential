@@ -87617,4 +87617,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Make the WebP and AVIF variants after publishing too.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notifications</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>All notifications</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>No new notifications</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Dismiss</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>All types</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>State</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>All</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Unread</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Read</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>From</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>To</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Apply filter</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count notifications</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Mark all as read</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Title</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Text</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Date</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Actions</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>New</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Mark as unread</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Mark as read</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Delete</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Delete this notification?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>No notifications found</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Nothing matches the filter, or nothing has been sent to you yet.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notifications</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Notifications: %count new</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>The content no longer exists.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>You may no longer read this content.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Unknown notification</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Notification of an unknown type</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Open</translation>
+    </message>
+</context>
 </TS>

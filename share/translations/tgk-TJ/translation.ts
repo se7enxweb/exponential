@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Пас аз нашр вариантҳои WebP ва AVIF-ро низ созед.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Огоҳиномаҳо</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Ҳамаи огоҳиномаҳо</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Огоҳиномаи нав нест</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Пӯшидан</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Навъ</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Ҳамаи навъҳо</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Ҳолат</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Ҳама</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Нохондашуда</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Хондашуда</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Аз</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>То</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Татбиқи филтр</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Огоҳиномаҳо: %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Ҳамаро хондашуда қайд кардан</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Статус</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Сарлавҳа</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Матн</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Сана</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Амалҳо</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Нав</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Нохондашуда қайд кардан</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Хондашуда қайд кардан</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Нест кардан</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Ин огоҳиномаро нест кунем?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Огоҳиномае ёфт нашуд</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Ҳеҷ чиз ба филтр мувофиқ нест, ё ҳанӯз ба шумо чизе фиристода нашудааст.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Огоҳиномаҳо</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Огоҳиномаҳо: %count нав</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Мундариҷа дигар вуҷуд надорад.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Шумо дигар ҳуқуқи хондани ин мундариҷаро надоред.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Огоҳиномаи ношинос</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Огоҳиномаи навъи ношинос</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Кушодан</translation>
+    </message>
+</context>
 </TS>

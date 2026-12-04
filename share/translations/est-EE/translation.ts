@@ -87525,4 +87525,146 @@ Peate sõlme klassi vahetamisfunktsiooniga muutma.</translation>
         <translation>Tee pärast avaldamist ka WebP ja AVIF variandid.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Teavitused</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Kõik teavitused</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Uusi teavitusi pole</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Sulge</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tüüp</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Kõik tüübid</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Olek</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Kõik</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Lugemata</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Loetud</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Alates</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Kuni</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Rakenda filter</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count teavitust</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Märgi kõik loetuks</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Staatus</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Pealkiri</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Tekst</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Kuupäev</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Toimingud</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Uus</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Märgi lugemata</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Märgi loetuks</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Kustuta</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Kas kustutada see teavitus?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Teavitusi ei leitud</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Ükski ei vasta filtrile või sulle pole veel midagi saadetud.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Teavitused</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Teavitused: %count uut</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Sisu pole enam olemas.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Sul pole enam õigust seda sisu lugeda.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Tundmatu teavitus</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Tundmatut tüüpi teavitus</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Ava</translation>
+    </message>
+</context>
 </TS>

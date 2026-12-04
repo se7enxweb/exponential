@@ -87495,4 +87495,146 @@ Vi devos ŝanĝi la klason de la nodo per la interŝanĝa funkcio.</translation>
         <translation>Krei ankaŭ la variantojn WebP kaj AVIF post publikigo.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Sciigoj</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Ĉiuj sciigoj</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Neniu nova sciigo</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Fermi</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Ĉiuj tipoj</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stato</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Ĉiuj</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Nelegitaj</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Legitaj</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>De</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Ĝis</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Apliki filtrilon</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count sciigoj</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Marki ĉion kiel legitan</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Statuso</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Titolo</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Teksto</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Dato</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Agoj</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Nova</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Marki kiel nelegitan</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Marki kiel legitan</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Forigi</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Ĉu forigi ĉi tiun sciigon?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Neniu sciigo trovita</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Nenio kongruas kun la filtrilo, aŭ ankoraŭ nenio estis sendita al vi.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Sciigoj</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Sciigoj: %count novaj</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>La enhavo ne plu ekzistas.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Vi ne plu rajtas legi ĉi tiun enhavon.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Nekonata sciigo</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Sciigo de nekonata tipo</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Malfermi</translation>
+    </message>
+</context>
 </TS>

@@ -87503,4 +87503,146 @@ Anjeun kedah ngarobih kelas simpul éta nganggo fungsi tukeur.</translation>
         <translation>Jieun ogé varian WebP jeung AVIF sanggeus medalkeun.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Béwara</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Sakabéh béwara</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Euweuh béwara anyar</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Tutup</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Jenis</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Sakabéh jenis</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Kaayaan</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Kabéh</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Can dibaca</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Geus dibaca</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Ti</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Nepi ka</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Larapkeun saringan</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count béwara</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Tandaan sadayana geus dibaca</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Judul</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Téks</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Tanggal</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Aksi</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Anyar</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Tandaan can dibaca</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Tandaan geus dibaca</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Pupus</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Pupus béwara ieu?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Teu aya béwara kapanggih</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Taya nu cocog jeung saringan, atawa can aya nu dikirim ka anjeun.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Béwara</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Béwara: %count anyar</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Eusina geus euweuh.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Anjeun geus teu meunang maca eusi ieu.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Béwara teu dikenal</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Béwara tina jenis nu teu dikenal</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Buka</translation>
+    </message>
+</context>
 </TS>

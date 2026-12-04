@@ -87525,4 +87525,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Búa einnig til WebP- og AVIF-afbrigðin eftir útgáfu.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Tilkynningar</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Allar tilkynningar</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Engar nýjar tilkynningar</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Loka</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tegund</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Allar tegundir</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Staða</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Allt</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Ólesið</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Lesið</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Frá</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Til</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Beita síu</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count tilkynningar</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Merkja allt sem lesið</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Staða</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Titill</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Texti</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Dagsetning</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Aðgerðir</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Nýtt</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Merkja sem ólesið</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Merkja sem lesið</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Eyða</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Eyða þessari tilkynningu?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Engar tilkynningar fundust</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Ekkert passar við síuna, eða ekkert hefur enn verið sent til þín.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Tilkynningar</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Tilkynningar: %count nýjar</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Efnið er ekki lengur til.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Þú hefur ekki lengur leyfi til að lesa þetta efni.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Óþekkt tilkynning</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Tilkynning af óþekktri tegund</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Opna</translation>
+    </message>
+</context>
 </TS>

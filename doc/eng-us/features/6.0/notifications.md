@@ -136,6 +136,7 @@ These mails were made on a test installation and written to files; none was sent
 
 ## Related pages
 
+- [User notifications: the user's guide](user-notifications.md): the bell and list page in the admin for messages addressed to you (tasks waiting and the like); this page is about e-mail about content you follow
 - [The administrator's guide](../../guides/notifications-administrator.md), [the developer's guide](../../guides/notifications-developer.md)
 - [The specification](../../specifications/6.0/notifications.md), [the commands](../../specifications/6.0/notifications-cli.md)
 - [Upgrade notes](../../bc/6.0/notification-ui-and-commands.md)

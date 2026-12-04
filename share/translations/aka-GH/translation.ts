@@ -87495,4 +87495,146 @@ Esɛ sɛ wosesa nkɔmmɔbea no kuo de swap dwumadie no di dwuma.</translation>
         <translation>Yɛ WebP ne AVIF nsakraeɛ no nso wɔ publish akyi.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Nkaebɔ</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Nkaebɔ nyinaa</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Nkaebɔ foforo biara nni hɔ</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Fa to nkyɛn</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Ahorow</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Ahorow nyinaa</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tebea</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Nyinaa</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Wɔnkenkaa</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Wɔakenkan</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Efi</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Kosi</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Fa nhwehwɛmu no di dwuma</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Nkaebɔ %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Fa nyinaa to so sɛ wɔakenkan</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Dwumadi tebea</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Ti</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Kyerɛw</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Da</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Nneyɛe</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Foforo</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Fa to so sɛ wɔnkenkaa</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Fa to so sɛ wɔakenkan</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Pepa</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Wopepa nkaebɔ yi anaa?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Wonhuu nkaebɔ biara</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Hwee nne nhwehwɛmu no, anaasɛ wɔmfaa hwee amma wo bi.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Nkaebɔ</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Nkaebɔ: %count foforo</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Nsɛm no nni hɔ bio.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Wunni kwan sɛ wokenkan nsɛm yi bio.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Nkaebɔ a wonnim</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Nkaebɔ a ne suban nnim</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Bue</translation>
+    </message>
+</context>
 </TS>

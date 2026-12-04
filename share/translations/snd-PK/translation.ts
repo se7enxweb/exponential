@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>شايع ڪرڻ کانپوءِ WebP ۽ AVIF قسم به ٺاهيو.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>اطلاعون</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>سڀ اطلاعون</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>ڪي نيون اطلاعون ناهن</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>بند ڪريو</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>قسم</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>سڀ قسم</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>حالت</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>سڀ</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>اڻ پڙهيل</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>پڙهيل</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>کان</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>تائين</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>فلٽر لاڳو ڪريو</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count اطلاعون</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>سڀ کي پڙهيل نشان ڪريو</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>حالت</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>عنوان</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>متن</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>تاريخ</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>عمل</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>نئون</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>اڻ پڙهيل نشان ڪريو</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>پڙهيل نشان ڪريو</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>ختم ڪريو</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>هي اطلاع ختم ڪريون؟</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>ڪا اطلاع نه ملي</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>فلٽر سان ڪجهه به نه ٿو ملي، يا اڃا توهان ڏانهن ڪجهه به نه موڪليو ويو آهي.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>اطلاعون</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>اطلاعون: %count نيون</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>مواد هاڻي موجود ناهي.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>توهان کي هاڻي هي مواد پڙهڻ جي اجازت ناهي.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>اڻڄاتل اطلاع</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>اڻڄاتل قسم جو اطلاع</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>کوليو</translation>
+    </message>
+</context>
 </TS>

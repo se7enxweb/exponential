@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>प्रकासनि उनाव WebP आरो AVIF रोखोमफोरखौबो खालाम।</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>नोटिफिकेसन</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>गासै नोटिफिकेसन</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>गोदान नोटिफिकेसन गैया</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>बन्द खालाम</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>धरन</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>गासै धरन</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>अवस्था</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>गासै</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>फरायनाय गैयै</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>फरायनाय जादों</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>निफ्राय</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>सिमा</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>फिल्टार लाजाम</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count नोटिफिकेसन</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>गासैखौ फरायनाय जादों बाहायनो</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>स्टेटास</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>बिजिरनाय</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>लिरनाय</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>सान</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>खामानि</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>गोदान</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>फरायनाय गैयै बाहाय</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>फरायनाय जादों बाहाय</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>मेटा</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>बे नोटिफिकेसनखौ मेटानो हागोन्ना?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>नोटिफिकेसन मोनाखै</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>फिल्टारआव गाहाय गैया, बेखौबा नाङा आबुं थाखाय सोंखार्नाय गैयै।</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>नोटिफिकेसन</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>नोटिफिकेसन: %count गोदान</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>बे लाइजाव आबुं गैया।</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>नों जेब्लाबो बे लाइजाव फरायनो हायाखै।</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>सिनायथि गैयै नोटिफिकेसन</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>सिनायथि गैयै धरनि नोटिफिकेसन</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>खेव</translation>
+    </message>
+</context>
 </TS>

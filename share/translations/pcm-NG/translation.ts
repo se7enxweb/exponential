@@ -87503,4 +87503,146 @@ You go need change di class of di node wit di swap functionality.</translation>
         <translation>Make di WebP and AVIF variants too afta publishing.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notifikeshon dem</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>All notifikeshon dem</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>No new notifikeshon</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>All type dem</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>All</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Wey dem never read</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Wey dem don read</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>From</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>To</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Use filter</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count notifikeshon</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Mark all as dem don read</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Title</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Tex</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Date</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Wetin you fit do</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>New</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Mark am as dem never read</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Mark am as dem don read</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Comot am</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Comot dis notifikeshon?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>We no see any notifikeshon</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Nothing match di filter, or dem never send you anything.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notifikeshon dem</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Notifikeshon dem: %count new</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Di content no dey again.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>You no fit read dis content again.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Notifikeshon wey we no sabi</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Notifikeshon of type wey we no sabi</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Open</translation>
+    </message>
+</context>
 </TS>

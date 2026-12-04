@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>پس از انتشار گونه‌های WebP و AVIF را هم بساز.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>اعلان‌ها</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>همه اعلان‌ها</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>اعلان جدیدی وجود ندارد</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>بستن</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>نوع</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>همه نوع‌ها</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>وضعیت</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>همه</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>ناخوانده</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>خوانده‌شده</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>از</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>تا</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>اعمال فلتر</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count اعلان</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>همه را خوانده‌شده نشان بده</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>وضعیت</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>عنوان</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>متن</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>تاریخ</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>اقدامات</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>جدید</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>نشان‌گذاری به‌عنوان ناخوانده</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>نشان‌گذاری به‌عنوان خوانده‌شده</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>این اعلان حذف شود؟</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>هیچ اعلانی یافت نشد</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>هیچ چیز با فلتر مطابقت ندارد، یا هنوز چیزی برای شما فرستاده نشده است.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>اعلان‌ها</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>اعلان‌ها: %count جدید</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>محتوا دیگر وجود ندارد.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>شما دیگر اجازهٔ خواندن این محتوا را ندارید.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>اعلان نامعلوم</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>اعلان از نوع نامعلوم</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>باز کردن</translation>
+    </message>
+</context>
 </TS>

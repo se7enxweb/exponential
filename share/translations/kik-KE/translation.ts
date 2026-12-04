@@ -87495,4 +87495,146 @@ Nĩũgũkĩrĩrwo nĩ gũcenjia kĩrathi kĩa nodi ũhũthĩrĩte wĩra wa gũti
         <translation>Thondeka o na mĩthemba ya WebP na AVIF thutha wa gũtangĩrĩria.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Mĩmenyithio</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Mĩmenyithio yothe</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Gũtirĩ mĩmenyithio mĩerũ</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Thiria</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Mũthemba</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Mĩthemba yothe</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Gĩkĩrĩra</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Ciothe</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Itarĩtwo</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Ĩtarĩtwo</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Kuuma</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Nginya</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Handĩka kĩnyitĩrĩri</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Mĩmenyithio %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Ĩkia ciothe ta itarĩtwo</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Gĩkĩrĩra</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Mũtwe</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Kĩandĩkĩtwo</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Gĩkĩria</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Mawĩra</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Mũgeni</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Ĩkia ta ĩtarĩtwo</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Ĩkia ta ĩtarĩtwo</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Thiria</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Thiria mĩmenyithio ĩno?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Gũtirĩ mĩmenyithio ĩnyuĩte</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Gũtirĩ kĩndũ gĩgwatanĩte na kĩnyitĩrĩri, kana gũtirĩ kĩndũ kĩratũmĩrwo harĩ wee naruo.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Mĩmenyithio</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Mĩmenyithio: %count mĩerũ</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Ũndũ ũcio ndũkwĩ rĩngĩ.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Ndũhotaga rĩngĩ gũthoma ũndũ ũyũ.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Mũmenyithio ũtamenyeketwo</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Mũmenyithio wa mũthemba ũtamenyeketwo</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Hingũra</translation>
+    </message>
+</context>
 </TS>

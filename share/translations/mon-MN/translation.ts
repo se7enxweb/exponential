@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Нийтэлсний дараа WebP ба AVIF хувилбаруудыг мөн үүсгэх.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Мэдэгдлүүд</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Бүх мэдэгдэл</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Шинэ мэдэгдэл алга</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Хаах</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Төрөл</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Бүх төрөл</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Төлөв</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Бүгд</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Уншаагүй</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Уншсан</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Хэнээс</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Хүртэл</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Шүүлтүүр хэрэглэх</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count мэдэгдэл</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Бүгдийг уншсан гэж тэмдэглэх</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Төлөв</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Гарчиг</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Текст</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Огноо</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Үйлдлүүд</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Шинэ</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Уншаагүй гэж тэмдэглэх</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Уншсан гэж тэмдэглэх</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Устгах</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Энэ мэдэгдлийг устгах уу?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Мэдэгдэл олдсонгүй</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Шүүлтүүрт тохирох зүйл алга, эсвэл танд одоогоор юу ч илгээгдээгүй байна.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Мэдэгдлүүд</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Мэдэгдэл: %count шинэ</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Агуулга байхгүй болсон.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Та энэ агуулгыг дахин унших эрхгүй.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Үл мэдэгдэх мэдэгдэл</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Үл мэдэгдэх төрлийн мэдэгдэл</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Нээх</translation>
+    </message>
+</context>
 </TS>

@@ -87495,4 +87495,146 @@ Bydd angen i chi newid dosbarth y nod gan ddefnyddio'r swyddogaeth cyfnewid.</tr
         <translation>Gwneud yr amrywiadau WebP ac AVIF ar ôl cyhoeddi hefyd.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Hysbysiadau</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Pob hysbysiad</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Dim hysbysiadau newydd</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Cau</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Math</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Pob math</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Cyflwr</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Y cyfan</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Heb eu darllen</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Wedi&apos;u darllen</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>O</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Hyd at</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Cymhwyso&apos;r hidl</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count hysbysiad</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Nodi pob un fel wedi&apos;i ddarllen</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Statws</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Teitl</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Testun</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Dyddiad</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Gweithredoedd</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Newydd</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Nodi fel heb ei ddarllen</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Nodi fel wedi&apos;i ddarllen</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Dileu</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Dileu&apos;r hysbysiad hwn?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Dim hysbysiadau wedi&apos;u canfod</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Dim byd yn cyfateb i&apos;r hidl, neu does dim wedi&apos;i anfon atoch eto.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Hysbysiadau</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Hysbysiadau: %count newydd</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Nid yw&apos;r cynnwys yn bodoli mwyach.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Does gennych ddim hawl i ddarllen y cynnwys hwn mwyach.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Hysbysiad anhysbys</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Hysbysiad o fath anhysbys</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Agor</translation>
+    </message>
+</context>
 </TS>
