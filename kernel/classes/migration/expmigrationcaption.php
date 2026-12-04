@@ -53,6 +53,8 @@ class expMigrationCaption
 
     /** A SQLite database larger than this is not read row by row for the marker: no reuse. */
     const SQLITE_MARKER_MAX_BYTES = 268435456;
+    /** The rows of a SQLite table read at a time for the marker: its memory stays the same whatever the table's size. */
+    const SQLITE_MARKER_PAGE_ROWS = 2000;
 
     /** @var expMigrationContext */
     protected $context;
@@ -413,8 +415,17 @@ class expMigrationCaption
                     if ( !$keep( $name ) )
                         continue;
                     hash_update( $hash, "\n#" . $name . "\n" );
-                    foreach ( (array)$db->arrayQuery( 'SELECT * FROM "' . str_replace( '"', '""', $name ) . '"' ) as $r )
-                        hash_update( $hash, serialize( array_values( (array)$r ) ) );
+                    // a page at a time: ezsearch_object_word_link of a fresh demo site has some 100 000 rows, read at
+                    // once they took more than the 128 MB of a PHP without a php.ini (the static PHP of the installer)
+                    $sql = 'SELECT * FROM "' . str_replace( '"', '""', $name ) . '"';
+                    for ( $offset = 0; ; $offset += self::SQLITE_MARKER_PAGE_ROWS )
+                    {
+                        $rows = (array)$db->arrayQuery( $sql, array( 'limit' => self::SQLITE_MARKER_PAGE_ROWS, 'offset' => $offset ) );
+                        foreach ( $rows as $r )
+                            hash_update( $hash, serialize( array_values( (array)$r ) ) );
+                        if ( count( $rows ) < self::SQLITE_MARKER_PAGE_ROWS )
+                            break;
+                    }
                 }
                 return 'sqlite:' . hash_final( $hash );
             case 'postgresql':

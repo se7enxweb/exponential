@@ -25541,7 +25541,7 @@ c98fcef51c957d1c64d795ff2da47c30  kernel/classes/mailpreferences/expmailsuppress
 3b3547c2957f4a2399506a6de05c5699  kernel/classes/migration/expmigration.php
 9b2ec0b24cbc14b24310b191ba9957c3  kernel/classes/migration/expmigrationadmin.php
 b9a30a660ee03260ef169edd5dad58b4  kernel/classes/migration/expmigrationafterrun.php
-fd5cae89c8aa1da0079312c196c0b0e6  kernel/classes/migration/expmigrationcaption.php
+b75de4541231370ba77154e793029ea6  kernel/classes/migration/expmigrationcaption.php
 d168ada19575ab3502436a5f013ac64b  kernel/classes/migration/expmigrationcheck.php
 07328f95c21e8f380f9b088ba3d277dd  kernel/classes/migration/expmigrationcheckpoint.php
 7bee36f64b25fd6e26dbe5a8176f93fa  kernel/classes/migration/expmigrationcondition.php
@@ -25560,13 +25560,13 @@ ed575a07aa68f53929c2a49a1cbc2fe6  kernel/classes/migration/expmigrationgraphqlex
 8f5f0a454c8be32795116f300b951eef  kernel/classes/migration/expmigrationidentifier.php
 d376bf6e157d6fcfed490d72b31fca67  kernel/classes/migration/expmigrationidmap.php
 4ba302e5d7a4daedc131d6a7c106ca4b  kernel/classes/migration/expmigrationini.php
-9d73c90dec1af73d51c6d09234e360f8  kernel/classes/migration/expmigrationinstall.php
+07d890c3bb3e5e64a73a2e35f6bdca5f  kernel/classes/migration/expmigrationinstall.php
 fadb3303d93c4d49bb888022e02fb1a9  kernel/classes/migration/expmigrationjob.php
 bf88d239f3138a32d955e6184350d77f  kernel/classes/migration/expmigrationlocator.php
 fb76583d4b0170eadb91f9800532810c  kernel/classes/migration/expmigrationlock.php
 7a64f64aacc6929994af9e5efed484ff  kernel/classes/migration/expmigrationpartlyrevertiblesteptype.php
 45ecc334c7049775835841fa12f4ce43  kernel/classes/migration/expmigrationphp.php
-449d94d74f9bf61ea4ab15565d193e79  kernel/classes/migration/expmigrationprocess.php
+2e3c49942ae9971b8e294b8510ba989c  kernel/classes/migration/expmigrationprocess.php
 f68ab52eb5ce309ad5684d6e0e4994ce  kernel/classes/migration/expmigrationprogress.php
 c9e1f5c21830254b65e2c32f98fc9667  kernel/classes/migration/expmigrationqueuehandler.php
 ad29728fdcb81203dd4deab8b19f767a  kernel/classes/migration/expmigrationrecord.php
@@ -30223,6 +30223,7 @@ acff27be5fef0a9a25cd751ad10f0b5d  tests/tests/kernel/classes/migration/expMigrat
 9503a91d565225e11ba5c519371017bc  tests/tests/kernel/classes/migration/expMigrationSqlSettingsStepsEngineChecks.php
 fabe2f13e76d3d3f1cd48d104d55f954  tests/tests/kernel/classes/migration/expMigrationSqlSettingsStepsSqliteTest.php
 16f55d1c45bb53b7c42cd57255f3c205  tests/tests/kernel/classes/migration/expMigrationSqlSettingsStepsTest.php
+74885fa69bf6df8fcce571a80056aeb8  tests/tests/kernel/classes/migration/expMigrationStaticPhpTest.php
 748387cc149f5c54c8c38bac31fac3a7  tests/tests/kernel/classes/migration/expMigrationStatusMirrorTest.php
 30784c737030f4146593c89a702172ac  tests/tests/kernel/classes/migration/expMigrationStructureStepsDatabaseTest.php
 b6e06cea7d3973f68ff364fa7e5053b5  tests/tests/kernel/classes/migration/expMigrationStructureStepsEngineChecks.php
