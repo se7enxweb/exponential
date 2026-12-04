@@ -39,6 +39,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 2e | [Health and status](health-and-status.md) | the set health: live and ready probes for monitors, the status of versions, contract hashes, extensions, queue and webhooks for dashboards |
 | 2f | [The tron tool catalogue](tron-tools.md) | the set tron: the MCP tools of tron a requester may run, with input and output JSON Schemas, a hash per tool and for the catalogue, the export the AI tools SDK is generated from |
 | 2g | [Search](search.md) | the set search: hits with highlighted names and snippets, filters, sort orders, facets (also with the kernel engine), type-ahead suggestions, the phrases people search for |
+| 2h | [Media](media.md) | the set media: the image alias catalogue, an image field with its variations, srcset, focal point and crop, file metadata (EXIF without position, PDF pages) |
 | 2a | [Datatypes in GraphQL](datatypes.md) | the GraphQL shape of every datatype when read, and the string format of every datatype when written |
 | 3 | [Authentication](authentication.md) | anonymous access, personal API keys, public read keys, keys limited to siteaccesses, OAuth tokens, sessions; rotation; the roles and policies needed |
 | 4 | [Cache tags and invalidation](caching.md) | the response cache, ETags, HTTP caching, CDN purging and the SDK's cache |

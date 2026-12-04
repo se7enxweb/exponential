@@ -39,6 +39,7 @@ HTTP 404 erhalten, schalten Sie die API zuerst ein: [Betrieb, „Die API einscha
 | 2e | [Zustand und Status](zustand-und-status.md) | der Bereich health: Live- und Ready-Proben für Monitore, der Status von Versionen, Vertrags-Hashes, Erweiterungen, Queue und Webhooks für Dashboards |
 | 2f | [Der Werkzeugkatalog von tron](tron-werkzeuge.md) | der Bereich tron: die MCP-Werkzeuge von tron, die ein Anfragender ausführen darf, mit JSON Schemas für Ein- und Ausgabe, einem Hash pro Werkzeug und für den Katalog, der Export, aus dem das AI-Tools-SDK generiert wird |
 | 2g | [Suche](suche.md) | der Bereich search: Treffer mit hervorgehobenen Namen und Textausschnitten, Filter, Sortierungen, Facetten (auch mit der Suchmaschine des Kernels), Vorschläge beim Tippen, die häufigsten Suchbegriffe |
+| 2h | [Medien](medien.md) | der Bereich media: der Aliaskatalog, ein Bildfeld mit seinen Varianten, srcset, Fokuspunkt und Zuschnitt, Datei-Metadaten (EXIF ohne Standort, PDF-Seiten) |
 | 2a | [Datentypen in GraphQL](datentypen.md) | die GraphQL-Form jedes Datentyps beim Lesen und das String-Format jedes Datentyps beim Schreiben |
 | 3 | [Authentifizierung](authentifizierung.md) | anonymer Zugriff, persönliche API-Schlüssel, öffentliche Leseschlüssel, auf Siteaccesses beschränkte Schlüssel, OAuth-Token, Sessions; Rotation; die benötigten Rollen und Richtlinien |
 | 4 | [Cache-Tags und Invalidierung](caching-und-invalidierung.md) | der Antwort-Cache, ETags, HTTP-Caching, das Leeren des CDN und der Cache des SDK |
