@@ -13765,7 +13765,7 @@ c5116995edb98ed58f67c2614bdb25a3  doc/ger-de/.examples/descriptions/48-notificat
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-3e4e7289458225d2afce14aa07e2ebe1  doc/ger-de/.paths.json
+93b2b710be87eb61681eef8f79f90835  doc/ger-de/.paths.json
 e29cbba05edde96733382d2bbaf0af9b  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 25d910b62226fc69ff96814718b5979d  doc/ger-de/DISTRIBUTIONS.md
@@ -31958,3 +31958,15 @@ fa53ce4bb011609e69c33c68334ae40f  doc/eng-us/headless/caching.md
 9c8f557204f9d08be8b5b3df452e16ab  doc/eng-us/headless/compatibility-and-upgrades.md
 79ce0df0b008cbd5496eaf162332180f  doc/eng-us/headless/maintainer-guide.md
 d2d0ade845f3f8d1a8a89fe8418c7ec4  doc/eng-us/headless/cookbook.md
+00ae4bd9dd537e427fd33d71d2e29c57  doc/ger-de/headless/authentifizierung.md
+b21a9250db633a829a915d5c8838de0e  doc/ger-de/headless/betrieb.md
+58a76ef662cf730b2fe28857bdf59c2c  doc/ger-de/headless/caching-und-invalidierung.md
+5b244fc0fcd08b36adbc14ecbaa88b7e  doc/ger-de/headless/cors-ratenlimits-und-request-shield.md
+4e34b546e2a57270705fcf68b3c03543  doc/ger-de/headless/datentypen.md
+d03ef9faab47f30f318f1732041e3310  doc/ger-de/headless/ereignisse-und-webhooks.md
+52b4f5e2a571335a660914ca55b34d9f  doc/ger-de/headless/graphql-referenz.md
+3d9e566d08caeaddf4bb441d85bff659  doc/ger-de/headless/kompatibilitaet-und-upgrades.md
+e713374b8c79338bb9441241c7e9c917  doc/ger-de/headless/leitfaden-fuer-maintainer.md
+bc7ae1b1582f63442b16e78cdd78386d  doc/ger-de/headless/README.md
+b6411be4377029ca89e357cb68c787cb  doc/ger-de/headless/rezepte.md
+29b69d819c5a8661dc140869444c69f5  doc/ger-de/headless/ueberblick.md

@@ -1,0 +1,145 @@
+# Headless Exponential: Beginnen Sie hier
+
+**Was das ist.** Die Dokumentation all dessen, was ein Programm braucht, um eine Exponential-Installation als
+Headless-Content-Repository zu verwenden: die GraphQL-API unter `/api/graphql`, ihre Schlüssel und Token, ihre
+Cache-Tags, ihr Ereignisjournal mit Webhooks und Subscriptions sowie die Regeln für CORS, Ratenlimits und den Request
+Shield, die vor ihr stehen. Das [@exponentialcms TypeScript SDK](https://github.com/se7enxweb/exponentialcms-client)
+baut genau auf diesen Funktionen auf, daher sind diese Seiten auch die Referenz hinter jedem SDK-Paket.
+
+**Wann Sie es verwenden.** Lesen Sie diesen Abschnitt, wenn Sie ein Frontend, eine App, eine statische Website, einen
+Suchindex oder eine Integration auf Basis von Exponential-Inhalten bauen; wenn Sie eine Installation betreiben, die
+solche Clients bedient; oder wenn Sie den Kernel-Code pflegen, der ihnen antwortet.
+
+**Eine erste Anfrage** (anonym, nur lesend; ersetzen Sie den Host durch Ihre eigene Website):
+
+```bash
+curl -s https://www.example.com/api/graphql \
+  -H 'Content-Type: application/json' \
+  -d '{"query":"{ siteaccess { name languages rootNodeId schemaHash } }"}'
+```
+
+```json
+{"data":{"siteaccess":{"name":"site","languages":["eng-US"],"rootNodeId":89,"schemaHash":"19deb36636de"}},
+ "extensions":{"requestId":"78f2afed30f21b72","schemaHash":"19deb36636de"}}
+```
+
+Wenn Sie `{"errors":[{"message":"The GraphQL API is switched off in this siteaccess." ... "code":"DISABLED"}]}` mit
+HTTP 404 erhalten, schalten Sie die API zuerst ein: [Betrieb, „Die API einschalten“](betrieb.md#switching-the-api-on).
+
+## Die Seiten
+
+| # | Seite | Was sie beantwortet |
+|---|---|---|
+| 1 | [Headless-Überblick](ueberblick.md) | die Architektur, wie die Daten fließen und welcher Ansatz (einfaches fetch, das SDK, gespeicherte Abfragen, Webhooks, Subscriptions) zu welchem Projekt passt |
+| 2 | [GraphQL-API-Referenz](graphql-referenz.md) | jede Query, Mutation, Subscription, jeder Typ, jedes Argument und jeder Fehler, mit Beispielen für curl, fetch und das SDK |
+| 2a | [Datentypen in GraphQL](datentypen.md) | die GraphQL-Form jedes Datentyps beim Lesen und das String-Format jedes Datentyps beim Schreiben |
+| 3 | [Authentifizierung](authentifizierung.md) | anonymer Zugriff, persönliche API-Schlüssel, öffentliche Leseschlüssel, auf Siteaccesses beschränkte Schlüssel, OAuth-Token, Sessions; Rotation; die benötigten Rollen und Richtlinien |
+| 4 | [Cache-Tags und Invalidierung](caching-und-invalidierung.md) | der Antwort-Cache, ETags, HTTP-Caching, das Leeren des CDN und der Cache des SDK |
+| 5 | [Ereignisse, Webhooks und Subscriptions](ereignisse-und-webhooks.md) | das Ereignisjournal, die Nutzdaten jedes Ereignisses, Signieren und Prüfen von Webhooks (Node, PHP), Wiederholungen, Reihenfolge, Idempotenz, erneutes Abspielen, die Job-Warteschlange |
+| 6 | [CORS, Ratenlimits und der Request Shield](cors-ratenlimits-und-request-shield.md) | die API aus Browsern und Programmen aufrufen, ohne abgewiesen zu werden |
+| 7 | [Betrieb](betrieb.md) | Einschalten, Überwachung, Logs, Fehlersuche (eine Tabelle mit Fehlern und Lösungen), Leistungsoptimierung |
+| 8 | [Kompatibilität und Upgrades](kompatibilitaet-und-upgrades.md) | was stabil bleibt, wie etwas als veraltet markiert wird, welche PHP- und Exponential-Versionen unterstützt werden, wie Sie sicher aktualisieren |
+| 9 | [Leitfaden für Maintainer](leitfaden-fuer-maintainer.md) | wo der Code liegt; wie Sie ein Feld, einen Datentyp, eine Mutation oder eine Ereignisart hinzufügen; die Tests; die Release-Checkliste |
+| 10 | [Rezepte](rezepte.md) | 30 vollständige Rezepte: Listen, Menüs, Suche, Bilder, Formulare, Vorschauen, Multisite, Sprachen, Sitemaps, statische Neuaufbauten und mehr |
+
+Jede Seite steht für sich: Die Fakten, die eine Seite braucht, werden dort wiederholt, und jede Seite verweist auf die
+Seite, die tiefer geht. Die Funktionsseite [Die GraphQL-API](../funktionen/6.0/graphql.md) ist die ursprüngliche
+Beschreibung der Funktion und bleibt gültig; diese Seiten ordnen sie nach Aufgaben neu und erweitern sie.
+
+## Beginnen Sie hier: ein Lesepfad für Ihre Rolle
+
+### Site Builder (Sie richten eine Installation für ein Frontend-Team ein)
+
+1. [Headless-Überblick](ueberblick.md): was die API ist und was sie nicht ist.
+2. [Betrieb, „Die API einschalten“](betrieb.md#switching-the-api-on): `exp:graphql:enable`, der Siteaccess, eine
+   nur lesende API.
+3. [Authentifizierung](authentifizierung.md): welchen Schlüssel oder welches Token jeder Client erhält und welche
+   Rolle sein Benutzer braucht.
+4. [CORS, Ratenlimits und der Request Shield](cors-ratenlimits-und-request-shield.md): die Browser-Origins und der
+   API-Pfad im Shield.
+5. [Ereignisse, Webhooks und Subscriptions, „Einen Webhook einrichten“](ereignisse-und-webhooks.md#setting-up-a-webhook):
+   Teilen Sie dem Frontend mit, wann sich Inhalte ändern.
+6. [Betrieb, „Checkliste vor dem Livegang“](betrieb.md#checklist-before-go-live).
+
+### Frontend-Entwickler (Sie bauen auf der API auf)
+
+1. [Headless-Überblick, „Einen Ansatz wählen“](ueberblick.md#choosing-an-approach).
+2. [GraphQL-API-Referenz](graphql-referenz.md), ab „Ihre erste Query“ abwärts; halten Sie
+   [Datentypen in GraphQL](datentypen.md) daneben geöffnet.
+3. [Cache-Tags und Invalidierung](caching-und-invalidierung.md): Versehen Sie Ihren Cache mit Tags und leeren Sie ihn
+   anhand von Ereignissen.
+4. [Rezepte](rezepte.md): Kopieren Sie das Rezept, das Ihrer Seite am nächsten kommt.
+5. [Authentifizierung, „Welche Zugangsdaten für welchen Client“](authentifizierung.md#which-credential-for-which-client):
+   Liefern Sie niemals einen schreibenden Schlüssel an einen Browser aus.
+
+### Betrieb (Sie betreiben die Server)
+
+1. [Betrieb](betrieb.md): Überwachung, die Dateien unter `var/`, Logs, die Fehlertabelle, Optimierung.
+2. [CORS, Ratenlimits und der Request Shield](cors-ratenlimits-und-request-shield.md).
+3. [Ereignisse, Webhooks und Subscriptions, „Webhooks betreiben“](ereignisse-und-webhooks.md#operating-webhooks).
+4. [Kompatibilität und Upgrades, „Sicher aktualisieren“](kompatibilitaet-und-upgrades.md#upgrading-safely).
+
+### Maintainer (Sie ändern den Kernel-Code)
+
+1. [Leitfaden für Maintainer](leitfaden-fuer-maintainer.md).
+2. [Kompatibilität und Upgrades](kompatibilitaet-und-upgrades.md): der Vertrag, den Sie nicht brechen dürfen.
+3. [GraphQL-API-Referenz, „Fehler“](graphql-referenz.md#errors): die stabilen Fehlercodes.
+4. [Ereignisse, Webhooks und Subscriptions, „Der Ereignisdatensatz“](ereignisse-und-webhooks.md#the-event-record): das
+   Format des Journals, Version 1.
+
+## Glossar
+
+Dieselben Wörter bedeuten auf jeder Seite dieses Abschnitts dasselbe.
+
+| Begriff | Bedeutung |
+|---|---|
+| **Siteaccess** | Eine konfigurierte Erscheinungsform einer Installation (ein Host, ein Pfadpräfix oder ein Header wählt sie aus): ihre Sprachen, ihr Wurzelknoten, ihre Einstellungen. Die API antwortet je Siteaccess; ein Client wählt einen über den Host, den Pfad oder den Header `X-Siteaccess`. |
+| **Inhaltsobjekt** | Ein Inhalt (ein Artikel, ein Bild) mit Versionen und Übersetzungen. Seine ID ist in GraphQL `Content.id` (`objectId` in Ereignissen). |
+| **Location (Knoten)** | Ein Platz eines Inhaltsobjekts im Inhaltsbaum. Ein Objekt kann mehrere Locations haben; eine davon ist seine Haupt-Location. Ihre ID ist `Location.id` (`nodeId` in Ereignissen und Mutationen). Knoten-IDs und Objekt-IDs sind verschiedene Zahlen. |
+| **Inhaltsklasse** | Der Typ eines Inhaltsobjekts (`article`, `image`), mit Attributen. Jede im Schema gezeigte Klasse ist ein GraphQL-Typ, der das Interface `Content` implementiert. |
+| **Attribut / Feld** | Ein Teil einer Klasse (`title`, `image`). In GraphQL ist jedes Attribut ein Feld des Klassentyps; sein Datentyp bestimmt seinen GraphQL-Typ. |
+| **Datentyp** | Die Art des Werts, den ein Attribut enthält (`ezstring`, `ezimage`, `ezxmltext` ...). Siehe [Datentypen in GraphQL](datentypen.md). |
+| **Übersetzung / Sprache** | Inhaltssprachen sind Codes wie `eng-GB`, `ger-DE`. Eine Query liest eine Übersetzung; `Content.language` sagt, welche. |
+| **Remote-ID** | Eine stabile, von der Installation unabhängige String-ID eines Objekts oder einer Location, nützlich über Umgebungen hinweg. |
+| **URL-Alias** | Der Pfad einer Location in einem Siteaccess (`about/company`); `""` ist die Startseite. |
+| **Sektion** | Eine Gruppierung von Inhalten, die von Richtlinien verwendet wird (wer was lesen darf). `Content.sectionId`. |
+| **Objektzustand** | Ein Zustand in einer Zustandsgruppe (`review/approved`), von dem Richtlinien abhängen können. |
+| **Rolle / Richtlinie / Einschränkung** | Die Zugriffsregeln: Eine Rolle ist eine Menge von Richtlinien (`content/read`, `content/edit` ...), jede mit Einschränkungen (Klasse, Sektion, Teilbaum, Zustand). Jede Anfrage läuft als ein Benutzer, und dessen Rollen entscheiden. |
+| **Anonymer Benutzer** | Der Benutzer, als der eine Anfrage ohne Zugangsdaten läuft; die Rolle *Anonymous* entscheidet, was er liest. |
+| **Persönlicher API-Schlüssel** | Ein Schlüssel `expk_<12 characters>_<40 characters>`, den ein Benutzer für Programme anlegt; die Anfrage läuft als dieser Benutzer, beschränkt auf die Scopes des Schlüssels. |
+| **Scope** | Wofür ein Schlüssel verwendet werden darf: `graphql:read` (Queries, Subscriptions), `graphql:write` (Mutationen) und die Scopes der anderen REST-Routen. |
+| **Öffentlicher Leseschlüssel** | Ein Schlüssel nur mit `graphql:read`, auf Siteaccesses beschränkt, im Besitz eines Benutzers, der nur liest, mit eigenem Ratenlimit; dafür gedacht, in einem Frontend ausgeliefert zu werden. |
+| **OAuth-Token** | Ein Bearer-Token des OAuth-Servers der REST-Schicht, für eine angemeldete Person, die eine App verwendet. |
+| **Gespeicherte Abfrage (Persisted Query)** | Eine Query, die auf dem Server gespeichert ist und über einen Namen oder ihren SHA-256 aufgerufen wird; die einzige Art von Query, die der Antwort-Cache aufbewahrt. |
+| **Automatic Persisted Query (APQ)** | Das Protokoll von Apollo: Der Client sendet einen SHA-256 und, wenn der Server ihn nicht kennt, den Text dazu, wodurch dieser gespeichert wird. |
+| **Antwort-Cache** | Der serverseitige Cache der Antworten gespeicherter Abfragen unter `var/cache/graphql/responses/`, der bei jeder Veröffentlichung verfällt. |
+| **Cache-Tag (Purge-Tag)** | Ein kurzer Name für etwas, das eine Antwort zeigt (`c57` das Objekt 57, `l59` der Knoten 59 ...), gesendet in `X-Exponential-Cache-Tags`, damit ein Client oder ein CDN genau die Antworten verwerfen kann, die ein Ereignis betrifft. |
+| **Schema-Hash** | Ein Hash aus 12 Zeichen über das Schema eines Siteaccess (`X-GraphQL-Schema`, `extensions.schemaHash`). Er ändert sich, wenn sich eine Klasse, die Benennung oder die Erweiterungen ändern: Erzeugen Sie dann Ihre Typen neu. |
+| **Ereignisjournal** | Die Dateien `var/<site>/graphql/events/events-<generation>.jsonl`: eine JSON-Zeile je Inhaltsänderung, gelesen von Webhooks und Subscriptions. |
+| **Ereignis / Ereignisart** | Eine Zeile des Journals; ihre Art ist `publish`, `update`, `trash`, `delete`, `move`, `hide`, `reveal`, `mutation`, `clear` oder eine Art, die ein Paket registriert (`newsletter.subscription.confirmed`). |
+| **Position** | `<generation>.<byte offset>` im Journal: die ID eines Ereignisses in einem Subscription-Stream (`Last-Event-ID`) und der Cursor der Webhooks. |
+| **Webhook / Endpunkt** | Eine URL, an die die Installation signierte Ereignisse per POST sendet, konfiguriert als `[GraphQLWebhook_<name>]` in `graphql.ini`. |
+| **Zustellung** | Ein Ereignis, das an einen Endpunkt gesendet wird, mit eigener ID (`X-Exponential-Delivery`), die über seine Wiederholungen hinweg erhalten bleibt. |
+| **Outbox** | Die Dateien `var/<site>/graphql/webhooks/outbox/`, die Zustellungen enthalten, die auf den Versand warten (die Standardzustellung). |
+| **expqueue** | Die Erweiterung für die Job-Warteschlange; mit `Delivery=queue` ist jede Zustellung ein Job `graphql.webhook` mit den Wiederholungen und dem Dead Letter der Warteschlange. |
+| **Subscription** | Eine GraphQL-Subscription über Server-Sent Events (`/api/graphql/subscribe`) oder einen WebSocket über Velocity. |
+| **Vorschau-Token** | `exp1.<payload>.<signature>`: eine kurzlebige Erlaubnis, eine Version (einen Entwurf) ohne Anmeldung zu lesen. |
+| **Request Shield** | Die Erweiterung `exp_request_shield`, eine kleine Web Application Firewall, die über jede Anfrage vor dem Kernel entscheidet. |
+| **Velocity** | Der eigene Anwendungsserver von Exponential (persistente PHP-Worker), eine Alternative zu PHP-FPM; er trägt auch WebSockets. |
+| **Request-ID** | 16 hexadezimale Zeichen in `X-Request-Id` und `extensions.requestId`; geben Sie sie an, wenn Sie ein Problem melden. |
+
+Das allgemeine Glossar von Exponential ist [glossar.md](../glossar.md).
+
+## Wo der Code und die übrige Dokumentation liegen
+
+| Was | Wo |
+|---|---|
+| Der GraphQL-Kernel-Code | `kernel/classes/graphql/` (die Klassen `expGraphQL*`), `kernel/classes/graphql/rest/` (der REST-Controller), `kernel/classes/graphql/extensions/` (Tags, Layouts) |
+| Einstellungen | `settings/graphql.ini`, `settings/rest.ini` (`[ApiKeySettings]`, `[CorsSettings]`), `settings/expqueue.ini` (der Job-Typ `graphql.webhook`) |
+| Konsolenbefehle | `bin/php/expgraphql*.php`, ausgeführt als `./console exp:graphql:<name>` |
+| Tests | `tests/tests/kernel/classes/graphql/` |
+| Die Funktionsseite | [Die GraphQL-API](../funktionen/6.0/graphql.md) |
+| Persönliche API-Schlüssel | [Persönliche API-Schlüssel](../anleitungen/api-schluessel.md) (Anleitung), [api-schluessel.md](../bc/6.0/api-schluessel.md) (Upgrade-Hinweise) |
+| CORS der REST-Schicht | [CORS für die REST-API](../bc/6.0/cors-fuer-die-rest-api.md) |
+| Der Request Shield | [Der Request Shield](../funktionen/6.0/request-shield.md), [Den Request Shield einrichten](../anleitungen/request-shield.md) |
+| Das SDK | [exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client) und die Framework-Pakete, die im [Überblick](ueberblick.md#the-typescript-sdk) aufgeführt sind |
