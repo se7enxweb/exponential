@@ -31946,3 +31946,9 @@ da9dbd968566c4bcbb2c6b6b9ad2de39  openspec/specs/newsletter/graphql-api/spec.md
 7f74bf556949e404896bda63dfefd596  openspec/specs/newsletter/layout-editions/spec.md
 dd9f94fa956861a416027ecc3facbb60  openspec/specs/newsletter/queue-delivery/spec.md
 1e640deae4327abcc0f0ea8997d5d5bd  openspec/specs/newsletter/signup-consent/spec.md
+e9d338ab92335faa3e68834e1a6b350d  doc/eng-us/headless/README.md
+7018768cc2d0879991e617c173509afd  doc/eng-us/headless/overview.md
+761c75455a969f9b114823394f01478a  doc/eng-us/headless/graphql-reference.md
+d1b8cf5d68ef01ae409a363e84abb84d  doc/eng-us/headless/datatypes.md
+73ecb6eef15608107e5736400e72b4b8  doc/eng-us/headless/authentication.md
+fa53ce4bb011609e69c33c68334ae40f  doc/eng-us/headless/caching.md
