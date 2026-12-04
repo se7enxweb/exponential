@@ -732,7 +732,7 @@ bd05c133e0b29674a8ba49d9c709cd22  design/admin/templates/exphelp/state_confirm.t
 c7dee35bae919a16f172db12dbc38215  design/admin/templates/exphelp/viewer.tpl
 1416b96e06d51497b25248747bdf6918  design/admin/templates/ezinfo/about.tpl
 2d985d8fbe5909fb46f6433fa17da76b  design/admin/templates/ezinfo/copyright.tpl
-39c9bf74839344d7032e6b04c0ac93de  design/admin/templates/graphql/playground.tpl
+a567d397c509c9d52c3cc8c34069107b  design/admin/templates/graphql/playground.tpl
 be642b13d020aa2e44360d60c283fbc5  design/admin/templates/infocollection_validation.tpl
 077c07093a9ce159754474dbac2837a5  design/admin/templates/infocollector/collectionlist.tpl
 8f8b7d70c41a6658c9be431faf7e5d73  design/admin/templates/infocollector/confirmremoval.tpl
@@ -1589,7 +1589,7 @@ bd05c133e0b29674a8ba49d9c709cd22  design/admin4/templates/exphelp/state_confirm.
 c7dee35bae919a16f172db12dbc38215  design/admin4/templates/exphelp/viewer.tpl
 77a9cc3a3fb139e1b90c2677228fce3e  design/admin4/templates/ezinfo/about.tpl
 2d985d8fbe5909fb46f6433fa17da76b  design/admin4/templates/ezinfo/copyright.tpl
-39c9bf74839344d7032e6b04c0ac93de  design/admin4/templates/graphql/playground.tpl
+a567d397c509c9d52c3cc8c34069107b  design/admin4/templates/graphql/playground.tpl
 1930afe53fb5c2737daf2736356f4ca7  design/admin4/templates/infocollection_validation.tpl
 72abfe665421f43e983aacf2c464d832  design/admin4/templates/infocollector/collectionlist.tpl
 8f8b7d70c41a6658c9be431faf7e5d73  design/admin4/templates/infocollector/confirmremoval.tpl
@@ -2482,7 +2482,7 @@ d1425ca84a6cb4b23aee651bab3b73eb  design/standard/stylesheets/setup3.css
 5a662d34e6ef5a7f2c147c6500ac33ac  design/standard/stylesheets/style.css
 0e348305d6c828290c39ab83639ca718  design/standard/stylesheets/treemenu.css
 0626e1e7a915368cdbd3a34f139ecc4d  design/standard/stylesheets/user_sessions.css
-325eb0399f752ac67bd8e82284dac794  design/standard/templates/apikey/list.tpl
+3c43582b4ec2eac16157a583f35fcaa3  design/standard/templates/apikey/list.tpl
 0dafb578b8c085af1948e09c376a4d90  design/standard/templates/apikey/parts/account_link.tpl
 bf10f75146b395c672f63bb0d24f2934  design/standard/templates/apikey/parts/page_end.tpl
 c57fa5b494c59a0ee259483f8a73eae4  design/standard/templates/apikey/parts/page_start.tpl
@@ -3614,7 +3614,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-59df71819df3e74e833fc348d04f02bc  doc/changelogs/6.0/6.0.15.md
+1f8778b72f42a40c139978b2d5ad8535  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -28964,7 +28964,7 @@ c71d3c4cd779d8ad39de3d27ffa92d56  share/translations/fre-FR/translation.ts
 ccf8758ef6ea0b6f639323dd1573c204  share/translations/ger-DE/GUIDE.md
 109960e8e1491b81891da3dcce66c170  share/translations/ger-DE/phrasebook.qph
 f5931abbf601f1654073a3de6f2bbc0d  share/translations/ger-DE/readme.txt
-c44df40fba536f3609864a1ea4670043  share/translations/ger-DE/translation.ts
+25a5eebd159c4c6e6d725b483a72e229  share/translations/ger-DE/translation.ts
 1663811be417a845709468b796268b8e  share/translations/gla-GB/GUIDE.md
 13bf7bc2d45528a18ca1b82c8116d58b  share/translations/gla-GB/translation.ts
 c9c96be6fea59b4e6e70919f636e2de8  share/translations/gle-IE/GUIDE.md

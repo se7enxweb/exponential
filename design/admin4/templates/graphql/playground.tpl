@@ -184,7 +184,7 @@
             <td>{if $w.problem}<span class="a4-badge is-bad" title="{$w.problem|wash}">{'broken'|i18n( 'design/admin/graphql' )}</span>
                 {elseif $w.secret_set|not}<span class="a4-badge is-warn">{'no secret'|i18n( 'design/admin/graphql' )}</span>
                 {elseif $w.enabled}<span class="a4-badge is-ok">{'on'|i18n( 'design/admin/graphql' )}</span>
-                {else}<span class="a4-badge">{'off'|i18n( 'design/admin/graphql' )}</span>{/if}{if eq( $w.delivery, 'queue' )} <span class="a4-tag" title="{'Delivered by the job queue (Delivery=queue)'|i18n( 'design/admin/graphql' )|wash}">{'job queue'|i18n( 'design/admin/graphql' )}</span>{/if}</td>
+                {else}<span class="a4-badge">{'off'|i18n( 'design/admin/graphql' )}</span>{/if}{if eq( $w.delivery, 'queue' )} <span class="a4-tag">{'Job queue'|i18n( 'design/admin/setup/aliases' )}</span>{/if}</td>
             <td>{$w.waiting|wash}{if $w.failed} <span class="a4-badge is-bad">{'%count given up'|i18n( 'design/admin/graphql',, hash( '%count', $w.failed ) )|wash}</span>{/if}</td>
             <td>{if $w.last}{$w.last.time|l10n( 'shortdatetime' )} <span class="a4-badge{if eq( $w.last.result, 'sent' )} is-ok{elseif eq( $w.last.result, 'retry' )} is-warn{else} is-bad{/if}">{$w.last.result|wash}</span>{else}<span class="a4-muted">{'never'|i18n( 'design/admin/graphql' )}</span>{/if}</td>
             {if $can_administrate}
