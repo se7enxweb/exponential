@@ -13768,7 +13768,7 @@ c5116995edb98ed58f67c2614bdb25a3  doc/ger-de/.examples/descriptions/48-notificat
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-f9dba2352d6f74d16f933699c97c07fe  doc/ger-de/.paths.json
+a3123c79b43b4e806271130853c3f67c  doc/ger-de/.paths.json
 e29cbba05edde96733382d2bbaf0af9b  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 25d910b62226fc69ff96814718b5979d  doc/ger-de/DISTRIBUTIONS.md
@@ -30743,7 +30743,7 @@ d8b60f2c3ca7e287b201e47a9098a9ce  tests/tests/kernel/private/classes/commands/ex
 814c9fbc081c1422b94d4d639de588f3  tests/tests/kernel/private/classes/commands/expApplyFlagDeployCommandsTest.php
 398ec354906f51df4f0f8ac365391471  tests/tests/kernel/private/classes/commands/expApplyFlagInstallerCommandsTest.php
 4a1e19d90dd5f778c611cb43da5260f1  tests/tests/kernel/private/classes/commands/expApplyFlagMaintenanceCommandsTest.php
-cd86630418a0861b8dcb42a5447c305a  tests/tests/kernel/private/classes/commands/expGraphQLCommandContractTest.php
+ed7813077dd9bb7fd7e2c422562dafd0  tests/tests/kernel/private/classes/commands/expGraphQLCommandContractTest.php
 9119893c268ca800b508907f7e0adba8  tests/tests/kernel/private/classes/commands/expImageAliasCommandTest.php
 778b73da577caa311402fd8f210170ec  tests/tests/kernel/private/classes/commands/expMailBounceOutputsDelayedTest.php
 4e8edb344bd305e467fd56a4526705c9  tests/tests/kernel/private/classes/commands/expSetupFilesAndConfigPhpCommandsTest.php
@@ -31993,7 +31993,7 @@ b750385b3895195b51c97ff1935d589e  kernel/classes/contentapi/expcontentapicontext
 41d94237cb829ec61006ae77b5a2eaa1  kernel/classes/contentapi/expcontentapifieldmapper.php
 94e2bfe240ea6c8a051ef3dd217d63e4  kernel/classes/contentapi/expcontentapiopenapi.php
 96c02a4e911800dd414929246fc1df2e  kernel/classes/contentapi/expcontentapiserializer.php
-ce226838396423e1a7a8905f88ef3712  kernel/classes/contentapi/rest/expcontentapirestcontroller.php
+ca581c93c194181b0f65a380244cb9bb  kernel/classes/contentapi/rest/expcontentapirestcontroller.php
 40aa285214372767f87422c093e6ec75  kernel/classes/contentapi/rest/expcontentapirestprovider.php
 19cb27da277f92fac595704cc5cd8238  kernel/classes/contentapi/rest/expcontentapirestresponse.php
 16697e9c31f9afd9c63637f30464418d  kernel/classes/contentapi/rest/expcontentapispecprovider.php
