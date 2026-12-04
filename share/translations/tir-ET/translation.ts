@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>ድሕሪ ህትመት ዓይነታት WebP ን AVIF ን እውን ኣዳሉ።</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ኣፍልጦታት</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>ኩሎም ኣፍልጦታት</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>ሓደሽቲ ኣፍልጦታት የለዉን</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>ዕጾ</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>ዓይነት</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>ኩሎም ዓይነታት</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ኩነታት</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ኩሉ</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>ዘይተነበበ</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>ዝተነበበ</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>ካብ</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>ክሳብ</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>ጻሪፊ ተግብር</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count ኣፍልጦታት</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>ኩሉ ከም ዝተነበበ ምልክት ግበር</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>ኩነታት</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>ኣርእስቲ</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>ጽሑፍ</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>ዕለት</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>ተግባራት</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>ሓዲሽ</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>ከም ዘይተነበበ ምልክት ግበር</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>ከም ዝተነበበ ምልክት ግበር</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>ደምስስ</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>እዚ ኣፍልጦ ይደምሰስ?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>ዋላ ሓደ ኣፍልጦ ኣይተረኽበን</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>ምስ ጻሪፊ ዝሰማማዕ የለን፡ ወይ ገና ዝተለኣኸ የለን።</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ኣፍልጦታት</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>ኣፍልጦታት፡ %count ሓደሽቲ</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>እቲ ትሕዝቶ ኣብዚ የለን።</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>ነዚ ትሕዝቶ ደጊምካ ከተንብቦ ፍቓድ የብልካን።</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>ዘይፍለጥ ኣፍልጦ</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>ዘይፍለጥ ዓይነት ዘለዎ ኣፍልጦ</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>ክፈት</translation>
+    </message>
+</context>
 </TS>

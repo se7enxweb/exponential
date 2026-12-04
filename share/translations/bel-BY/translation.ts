@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Ствараць пасля публікацыі таксама варыянты WebP і AVIF.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Апавяшчэнні</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Усе апавяшчэнні</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Няма новых апавяшчэнняў</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Закрыць</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Тып</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Усе тыпы</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Стан</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Усе</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Непрачытаныя</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Прачытаныя</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Ад</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Да</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Ужыць фільтр</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Апавяшчэнняў: %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Пазначыць усе як прачытаныя</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Статус</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Загаловак</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Тэкст</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Дата</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Дзеянні</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Новае</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Пазначыць як непрачытанае</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Пазначыць як прачытанае</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Выдаліць</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Выдаліць гэта апавяшчэнне?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Апавяшчэнняў не знойдзена</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Нічога не адпавядае фільтру, або вам яшчэ нічога не адпраўлялі.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Апавяшчэнні</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Апавяшчэнні: %count новых</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Змест больш не існуе.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Вы больш не можаце чытаць гэты змест.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Невядомае апавяшчэнне</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Апавяшчэнне невядомага тыпу</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Адкрыць</translation>
+    </message>
+</context>
 </TS>

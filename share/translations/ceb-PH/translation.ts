@@ -87495,4 +87495,146 @@ Kinahanglan nimong usbon ang klase sa node gamit ang swap functionality.</transl
         <translation>Himoa usab ang mga lahi nga WebP ug AVIF human sa pagmantala.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Mga pahibalo</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Tanang pahibalo</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Walay bag-ong pahibalo</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Isalikway</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Matang</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Tanang matang</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Kahimtang</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tanan</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Wala pa mabasa</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Nabasa na</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Gikan sa</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Hangtod sa</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Ipadapat ang filter</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count ka pahibalo</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Markahi tanan nga nabasa na</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Titulo</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Teksto</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Petsa</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Mga aksyon</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Bag-o</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Markahi nga wala pa mabasa</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Markahi nga nabasa na</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Papasa</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Papason kini nga pahibalo?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Walay nakitang pahibalo</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Walay motakdo sa filter, o wala pay gipadala kanimo.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Mga pahibalo</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Mga pahibalo: %count bag-o</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Wala na ang sulod.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Dili ka na makabasa niini nga sulod.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Wala mailhing pahibalo</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Pahibalo nga wala mailhing matang</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Ablihi</translation>
+    </message>
+</context>
 </TS>

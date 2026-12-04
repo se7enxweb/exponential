@@ -87495,4 +87495,146 @@ Khipup t'aqanta t'ikrachiy rurayta llamk'achispa hukchanayki.</translation>
         <translation>Pawblikasqamanta qhipa WebP hinaspa AVIF hukniraykunatapas ruway.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Willakuykuna</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Llapan willakuykuna</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Mana musuq willakuykuna kanchu</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Wichqay</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Rikch&apos;aq</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Llapan rikch&apos;aykuna</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Kayniyuq</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Llapan</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Mana ñawinchasqa</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Ñawinchasqa</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Manta</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Kama</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Sullq&apos;ana churay</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count willakuykuna</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Llapanta ñawinchasqata unanchay</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Kayniyuq</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Sutin</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Qillqa</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>P&apos;unchaw</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Ruwaykuna</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Musuq</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Mana ñawinchasqata unanchay</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Ñawinchasqata unanchay</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Qulluy</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Kay willakuytachu qulluyta munanki?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Mana willakuykuna tarikurqanchu</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Mana imapas sullq&apos;anawan rikch&apos;akunchu, icha manaraq imapas qanman kachasqachu.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Willakuykuna</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Willakuykuna: %count musuq</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Chay ukhu manaña kanchu.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Kay ukhuta manaña ñawinchayta atinkichu.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Mana riqsisqa willakuy</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Mana riqsisqa rikch&apos;aq willakuy</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Kichay</translation>
+    </message>
+</context>
 </TS>

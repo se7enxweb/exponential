@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>प्रसिद्ध केल्या उपरांत WebP आनी AVIF प्रकारूय तयार करात.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>सुचोवण्यो</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>सगळ्यो सुचोवण्यो</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>नवी सुचोवणी ना</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>बंद करात</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>प्रकार</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>सगळे प्रकार</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>स्थिती</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>सगळें</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>वाचूंक ना</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>वाचलें</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>कडल्यान</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>मेरेन</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>फिल्टर लागू करात</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count सुचोवण्यो</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>सगळें वाचलें अशें खुणाय करात</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>स्थिती</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>मथळो</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>मजकूर</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>तारीख</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>कृती</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>नवें</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>न-वाचलें अशें खुणाय करात</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>वाचलें अशें खुणाय करात</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>मेटयात</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>ही सुचोवणी मेटोवची?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>सुचोवण्यो मेळूक ना</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>फिल्टरांत कांयच जुळना, वा तुमकां अजून कांयच धाडलें ना.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>सुचोवण्यो</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>सुचोवण्यो: %count नवी</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>हो मजकूर आतां उरूंक ना.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>तुमकां हो मजकूर आतां वाचपाची परवानगी ना.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>अप्रसिध्द सुचोवणी</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>अप्रसिध्द प्रकारची सुचोवणी</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>उगडात</translation>
+    </message>
+</context>
 </TS>

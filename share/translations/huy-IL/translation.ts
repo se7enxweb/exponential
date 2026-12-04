@@ -87504,4 +87504,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>עבד אף טופסא ד WebP ו AVIF בתר נשרא.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>מודענותא</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>כולה מודענותא</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>ליתלה מודענותא חדתא</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>סגורי</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>סוגא</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>כולה סוגא</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>מצבא</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>כולא</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>ללא קריא</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>קריא</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>מן</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>עד</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>בעדי פלטרא</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count מודענותא</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>סמני כולא קריא</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>מצבא</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>כותרא</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>כתבא</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>תאריכא</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>פעולתא</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>חדתא</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>סמני ללא קריא</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>סמני קריא</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>שיפא</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>שיפא להדא מודענתא?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>לא אשכחלה מודענותא</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>ליתלה מידי דמתאם לפלטרא, או עד השתא ליתלה מידי דשדיר לך.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>מודענותא</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>מודענותא: %count חדתא</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>תוכנא ליתלה עוד.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>ליתלך עוד רשותא לקריי תוכנא הדא.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>מודענתא לא ידיעתא</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>מודענתא מן סוגא לא ידיעא</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>פתחי</translation>
+    </message>
+</context>
 </TS>

@@ -87495,4 +87495,146 @@ Nodoaren klasea aldatu beharko duzu trukatze-funtzioa erabiliz.</translation>
         <translation>Egin WebP eta AVIF aldaerak ere argitaratu ondoren.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Jakinarazpenak</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Jakinarazpen guztiak</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Jakinarazpen berririk ez</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Baztertu</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Mota</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Mota guztiak</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Egoera</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Guztiak</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Irakurri gabeak</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Irakurriak</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Noiztik</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Noiz arte</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Aplikatu iragazkia</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count jakinarazpen</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Markatu guztiak irakurritzat</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Estatusa</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Izenburua</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Testua</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Data</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Ekintzak</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Berria</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Markatu irakurri gabetzat</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Markatu irakurritzat</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Ezabatu</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Jakinarazpen hau ezabatu nahi duzu?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Ez da jakinarazpenik aurkitu</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Ezerk ez du iragazkiarekin bat egiten, edo oraindik ez zaizu ezer bidali.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Jakinarazpenak</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Jakinarazpenak: %count berri</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Edukia ez dago jada.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Jada ezin duzu eduki hau irakurri.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Jakinarazpen ezezaguna</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Mota ezezaguneko jakinarazpena</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Ireki</translation>
+    </message>
+</context>
 </TS>

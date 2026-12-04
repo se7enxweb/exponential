@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Бастырганнан соң WebP һәм AVIF вариантларын да ясарга.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Белдерүләр</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Бөтен белдерүләр</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Яңа белдерүләр юк</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Ябу</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Төр</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Бөтен төрләр</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Хәл</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Барысы</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Укылмаганнар</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Укылганнар</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Башлап</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Кадәр</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Фильтр куллану</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Белдерүләр: %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Барысын да укылган дип билгеләү</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Статус</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Исем</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Текст</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Дата</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Гамәлләр</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Яңа</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Укылмаган дип билгеләү</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Укылган дип билгеләү</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Бетерү</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Бу белдерүне бетерергәме?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Белдерүләр табылмады</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Фильтрга һични дә туры килми, яисә сезгә әле берни дә җибәрелмәгән.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Белдерүләр</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Белдерүләр: %count яңа</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Эчтәлек инде юк.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Сезгә бу эчтәлекне укырга инде рөхсәт ителми.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Билгесез белдерү</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Билгесез төрдәге белдерү</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Ачу</translation>
+    </message>
+</context>
 </TS>

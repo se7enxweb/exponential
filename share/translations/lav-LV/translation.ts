@@ -87525,4 +87525,146 @@ Mezgla klase jāmaina, izmantojot apmaiņas funkciju.</translation>
         <translation>Pēc publicēšanas izveidot arī WebP un AVIF variantus.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Paziņojumi</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Visi paziņojumi</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Nav jaunu paziņojumu</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Aizvērt</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Veids</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Visi veidi</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Statuss</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Visi</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Nelasīti</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Lasīti</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>No</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Līdz</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Lietot filtru</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Paziņojumi: %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Atzīmēt visus kā lasītus</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Statuss</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Nosaukums</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Teksts</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Datums</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Darbības</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Jauns</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Atzīmēt kā nelasītu</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Atzīmēt kā lasītu</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Dzēst</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Vai dzēst šo paziņojumu?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Paziņojumi nav atrasti</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Filtram nekas neatbilst, vai arī jums vēl nekas nav nosūtīts.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Paziņojumi</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Paziņojumi: %count jauni</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Satura vairs nav.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Jums vairs nav atļauts lasīt šo saturu.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Nezināms paziņojums</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Nezināma veida paziņojums</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Atvērt</translation>
+    </message>
+</context>
 </TS>

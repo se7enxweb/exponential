@@ -87467,4 +87467,146 @@ Remoambuevaerã nódo klase swap tembiapo rupive.</translation>
         <translation>Ejapo avei WebP ha AVIF mba'eichagua ñemoherakuã rire.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Ñemomarandu</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Opaite ñemomarandu</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Ndaipóri ñemomarandu pyahu</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Mboty</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Mba’e</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Opaite mba’e</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Mba’eichaitépa</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Opaite</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Ojelee’ỹva</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Ojelee’ypyre</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Gui</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Peve</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Eipuru pyvu</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count ñemomarandu</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Emoĩ opaite ojelee’ypyre</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Mba’eichaitépa</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Teratee</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Ñe’ẽmbyrã</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Ára</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Rembiapo</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Pyahu</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Emoĩ ojelee’ỹva</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Emoĩ ojelee’ypyre</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Embogue</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Embogue piko ko ñemomarandu?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Ndojejuhúi ñemomarandu</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Mba’eve ndojoguái pyvu ndive, térã ndojepoi gueteri ndéve mba’eve.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Ñemomarandu</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Ñemomarandu: %count pyahu</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Ko mba’e ndaipóri uvei.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Nde ndaikatuvéima reikuaa ko mba’e.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Ñemomarandu ojekuaa’ỹva</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Ñemomarandu mba’e ojekuaa’ỹva</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Embojuruja</translation>
+    </message>
+</context>
 </TS>

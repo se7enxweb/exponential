@@ -87495,4 +87495,146 @@ War nga soppi klaasu noo bi ak fonksiyoŋu wuutu bi.</translation>
         <translation>Defar itam xeeti WebP ak AVIF ginnaaw publikasiyoŋ.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Yégle yi</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Yégle yépp</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Amul yégle yu bees</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Tëj</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Xeet</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Xeet yépp</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Anam</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Yépp</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Jàngagul</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Jàng na</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Dale ci</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Ba ci</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Jëfandikool filtar bi</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count yégle</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Màndargaal yépp ni jàng nañu</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Anam gi</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Tur</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Mbind</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Bés</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Jëf yi</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Bees</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Màndargaal ni jàngagul</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Màndargaal ni jàng na</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Far</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Far yégle bii?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Amul yégle gu ñu gis</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Amul dara ju méngoo ak filtar bi, walla kenn yónnee la dara ba léegi.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Yégle yi</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Yégle yi: %count yu bees</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Li nekk ci biir amatul.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Yaa ngi amatul sañ-sañ ngir jàng li nekk ci biir.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Yégle bu ñu xamul</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Yégle bu xeetam ñu xamul</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Ubbil</translation>
+    </message>
+</context>
 </TS>

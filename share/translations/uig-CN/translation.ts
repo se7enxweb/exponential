@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>ئېلان قىلغاندىن كېيىن WebP ۋە AVIF خىللىرىنىمۇ ياسا.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ئۇقتۇرۇشلار</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>بارلىق ئۇقتۇرۇشلار</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>يېڭى ئۇقتۇرۇش يوق</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>يېپىش</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>تۈرى</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>بارلىق تۈرلەر</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ھالەت</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ھەممىسى</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>ئوقۇلمىغان</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>ئوقۇلغان</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>دىن</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>غىچە</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>سۈزگۈچنى قوللىنىش</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count ئۇقتۇرۇش</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>ھەممىنى ئوقۇلدى دەپ بەلگىلەش</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>ھالەت</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>ماۋزۇ</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>تېكىست</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>چېسلا</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>مەشغۇلاتلار</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>يېڭى</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>ئوقۇلمىدى دەپ بەلگىلەش</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>ئوقۇلدى دەپ بەلگىلەش</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>ئۆچۈرۈش</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>بۇ ئۇقتۇرۇشنى ئۆچۈرەمسىز؟</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>ئۇقتۇرۇش تېپىلمىدى</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>سۈزگۈچكە ماس كېلىدىغان ھېچنېمە يوق، ياكى سىزگە تېخى ھېچنېمە ئەۋەتىلمىگەن.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ئۇقتۇرۇشلار</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>ئۇقتۇرۇشلار: %count يېڭى</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>مەزمۇن ئەمدى مەۋجۇت ئەمەس.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>سىز ئەمدى بۇ مەزمۇننى ئوقۇيالمايسىز.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>نامەلۇم ئۇقتۇرۇش</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>نامەلۇم تۈردىكى ئۇقتۇرۇش</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>ئېچىش</translation>
+    </message>
+</context>
 </TS>
