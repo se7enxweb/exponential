@@ -63,6 +63,7 @@ HTTP 404 erhalten, schalten Sie die API zuerst ein: [Betrieb, „Die API einscha
 | 2z | [Links](links.md) | der Bereich links: die externen Links veröffentlichter Inhalte, defekt oder nie geprüft, wo jeder verwendet wird, einen gültig oder ungültig markieren (url/*) |
 | 2z | [Rollen](rollen.md) | der Bereich roles: Rollen mit ihren Richtlinien und Einschränkungen, und wem jede zugewiesen ist; nur lesend (role/*) |
 | 2z | [Workflows](workflows.md) | der Bereich workflows: Workflows mit Ereignissen und Auslösern, die Workflow-Prozesse und worauf jeder wartet, einen wartenden abbrechen (workflow/*) |
+| 2z | [Inhaltsklassen](inhaltsklassen.md) | der Bereich contentclasses: die Klassendefinitionen wie die Klassenseiten sie zeigen (Gruppen, Muster, Standardsortierung, Übersetzungen, Objektzahlen, jedes Attribut, Datentypen); nur lesend (class/*) |
 | 2z | [URL-Aliase und Platzhalter](url-aliase.md) | der Bereich urlaliases: die erzeugten und eigenen Aliase eines Knotens, URL-Platzhalter; hinzufügen und entfernen wie die URL-Alias-Seiten (content/urltranslator) |
 | 2z | [Benachrichtigungen](benachrichtigungen.md) | der Bereich notifications: die eigenen Benutzer-Benachrichtigungen, ungelesen, gelesen, entfernen, Typen |
 | 2a | [Datentypen in GraphQL](datentypen.md) | die GraphQL-Form jedes Datentyps beim Lesen und das String-Format jedes Datentyps beim Schreiben |

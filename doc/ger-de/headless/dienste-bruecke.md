@@ -223,6 +223,18 @@ Benutzer liefert (Benutzer-Suchen, -Listen, -Profile, Anmeldestatus, Rollen, Gru
 fremde Einstellungen, Warenkörbe und Merklisten). **Eine Site, die eine Funktion zu `ExposedFunctionList[]` hinzufügt,
 übernimmt die Verantwortung dafür, was sie liefert.**
 
+### Eine Funktion, die ein Funktionsbereich ersetzt
+
+Erledigt ein Funktionsbereich die Arbeit überbrückter Funktionen mit einer eigenen typisierten Operation, wird die
+überbrückte Funktion als veraltet markiert, nie auf einmal entfernt. `[EzjscoreBridgeSettings]
+SupersededFunctionList[<section>::<method>]=<Operations-ID>` behält ihre Operation und markiert sie als veraltet mit
+der Operation, die stattdessen zu verwenden ist (`"deprecated": true` im OpenAPI-Dokument,
+`@deprecated(reason: "Use the operation contentclasses.get instead.")` im SDL), so bricht kein Client, und die
+Vertragsprüfung lässt ein späteres Release sie entfernen. Die ausgelieferte Liste markiert 25 Funktionen von
+`expclass` und `expclassgroup` zugunsten des Bereichs [`contentclasses`](inhaltsklassen.md) als veraltet;
+`expclass::drafts` und die Änderungen des Klasseneditors haben noch keinen Ersatz und stehen nicht darin, ebenso wenig
+`expattribute::dataTypes` (offen für alle Angemeldeten, ein anderes Publikum).
+
 ## Fehler
 
 Die Fehler aus [Funktionsbereiche](funktionsbereiche.md#fehler), dazu:
@@ -243,6 +255,7 @@ EnabledSetList[]=services          # standardmäßig aus
 
 [EzjscoreBridgeSettings]
 ExposedFunctionList[]=<section>::<method>
+SupersededFunctionList[<section>::<method>]=<Operations-ID>   # veraltet zugunsten der Operation eines Funktionsbereichs
 ```
 
 ## Tests und Nachweis

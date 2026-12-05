@@ -12,6 +12,10 @@
  * write; GraphQL services<Section><Method>). Its answer is typed by the declaration's output, by
  * expApiEzjscoreSchemas, or by #[expApiFunction]; an expservices answer keeps its envelope's data and meta.
  *
+ * A function whose job a feature set does with its own typed operation is deprecated, never removed at once:
+ * [EzjscoreBridgeSettings] SupersededFunctionList[<section>::<method>]=<operation id> marks its operation deprecated with
+ * the operation to use instead, so the contract check lets a later release drop it.
+ *
  * A call runs under ezjscore's own permission model (ezjscServerRouter: the block's Functions[] against ezjscore/call
  * with the FunctionList limitation), the expservices access declaration (guard()), the operation's policy and the
  * scope of the API key. A write needs POST and either a form token (a session) or a bearer key or token: a request
@@ -30,6 +34,9 @@ class expApiEzjscoreBridge implements expApiOperationProvider
     /** @var string[]|null <section>::<method> */
     protected $allowlist;
 
+    /** @var array|null <section>::<method> => the operation id that replaces it */
+    protected $superseded;
+
     /** @var array|null the descriptors, made once */
     protected $operations = null;
 
@@ -39,11 +46,32 @@ class expApiEzjscoreBridge implements expApiOperationProvider
     /**
      * @param expApiEzjscoreInventory|null $inventory null: the siteaccess'
      * @param string[]|null $allowlist null: [EzjscoreBridgeSettings] ExposedFunctionList[]
+     * @param array|null $superseded null: [EzjscoreBridgeSettings] SupersededFunctionList[]
      */
-    public function __construct( $inventory = null, $allowlist = null )
+    public function __construct( $inventory = null, $allowlist = null, $superseded = null )
     {
         $this->inventory = $inventory;
         $this->allowlist = $allowlist;
+        $this->superseded = $superseded;
+    }
+
+    /**
+     * @return array <section>::<method> => the operation id of a feature set that does its job
+     */
+    public function superseded()
+    {
+        if ( $this->superseded === null )
+        {
+            $ini = eZINI::instance( 'rest.ini' );
+            $list = $ini->hasVariable( 'EzjscoreBridgeSettings', 'SupersededFunctionList' ) ? (array)$ini->variable( 'EzjscoreBridgeSettings', 'SupersededFunctionList' ) : array();
+            $this->superseded = array();
+            foreach ( $list as $function => $operation )
+            {
+                if ( is_string( $function ) && trim( (string)$operation ) !== '' )
+                    $this->superseded[trim( $function )] = trim( (string)$operation );
+            }
+        }
+        return $this->superseded;
     }
 
     public function set()
@@ -279,6 +307,9 @@ class expApiEzjscoreBridge implements expApiOperationProvider
                 return $bridge->call( $row, $map, $input, $call );
             },
         );
+        $superseded = $this->superseded();
+        if ( isset( $superseded[$row['section'] . '::' . $row['method']] ) )
+            $descriptor['deprecated'] = 'Use the operation ' . $superseded[$row['section'] . '::' . $row['method']] . ' instead.';
         if ( $checked )
         {
             // ezjscore's own permission: the block's Functions[] as limitation of ezjscore/call (the current user)

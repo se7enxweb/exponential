@@ -271,6 +271,34 @@ class expApiEzjscoreBridgeTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array(), self::bridge( array() )->operations() );
     }
 
+    public function testAFunctionAFeatureSetReplacesIsDeprecatedNotRemoved()
+    {
+        $bridge = new expApiEzjscoreBridge( self::inventory(), array( 'exptest::get', 'exptest::list' ), array( 'exptest::get' => 'things.get' ) );
+        $operations = array();
+        foreach ( $bridge->operations() as $operation )
+            $operations[$operation['id']] = $operation;
+        $this->assertSame( array( 'services.exptest.get', 'services.exptest.list' ), array_keys( $operations ), 'still served' );
+        $this->assertSame( 'Use the operation things.get instead.', $operations['services.exptest.get']['deprecated'] );
+        $this->assertArrayNotHasKey( 'deprecated', $operations['services.exptest.list'] );
+        $catalogue = new expApiOperationCatalogue( array( new expApiCoreOperations(), $bridge ), expApiOperationCatalogue::reservedPaths(), expApiOperationCatalogue::reservedSchemas() );
+        $this->assertSame( array(), $catalogue->errors() );
+        $all = $catalogue->operations();
+        $this->assertSame( 'Use the operation things.get instead.', $all['services.exptest.get']['deprecated'] );
+    }
+
+    public function testTheShippedSupersededFunctionsAreAllowlisted()
+    {
+        $ini = eZINI::instance( 'rest.ini' );
+        $allowlist = (array)$ini->variable( 'EzjscoreBridgeSettings', 'ExposedFunctionList' );
+        $superseded = ( new expApiEzjscoreBridge( self::inventory(), array() ) )->superseded();
+        $this->assertNotEmpty( $superseded );
+        foreach ( $superseded as $function => $operation )
+        {
+            $this->assertContains( $function, $allowlist, "$function is deprecated, so it is still served" );
+            $this->assertMatchesRegularExpression( '/^[a-z0-9]+(\.[a-zA-Z0-9]+)+$/', $operation, "$function names an operation id" );
+        }
+    }
+
     public function testTheDescriptorsAreTypedFromTheDeclarations()
     {
         $bridge = self::bridge( array( 'exptest::get', 'exptest::list', 'exptest::rename', 'ezjsctest::rating' ) );
