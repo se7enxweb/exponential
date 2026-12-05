@@ -21,7 +21,9 @@
  *       (state email) and enable refuses it; approve activates it; another is rejected and removed; a second approve
  *       is refused
  *  UE-6 delete: the administrator, the anonymous user and the last administrator are refused; an account is removed
- *       with its locations; find() names the account by id, login and e-mail address
+ *       with its locations and its own rows (preferences, browse history, bookmarks with their folders and system
+ *       page addresses, API keys), another account's rows stay; find() names the account by id, login and e-mail
+ *       address
  *  UE-7 list: the filters search, group, enabled and disabled, the paging, and show() never holds a password hash
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -380,6 +382,37 @@ trait expUserManagerEngineChecks
         $this->assertSame( '', expUserManager::refusal( $bossID, $adminID ), 'another administrator remains' );
         $this->assertTrue( expUserManager::isLastAdministrator( $bossID, array( $bossID ) ) );
 
+        // the account's own rows, and the same rows of the administrator, which must stay
+        foreach ( array( $id, $adminID ) as $owner )
+        {
+            eZPreferences::setValue( 'ue6_preference', 'kept until removed', $owner );
+            eZContentBrowseRecent::createNew( $owner, 2, 'UE-6 recent' );
+            $folder = eZContentBrowseBookmarkFolder::createNew( $owner, 'UE-6 folder' );
+            $this->assertInstanceOf( eZContentBrowseBookmarkFolder::class, $folder );
+            eZContentBrowseBookmark::createNew( $owner, 2, 'UE-6 node bookmark', $folder->attribute( 'id' ) );
+            $this->assertInstanceOf( eZContentBrowseBookmark::class, expBookmarkView::createNew( $owner, 'setup/info', 'UE-6 page bookmark' ) );
+            expApiKey::create( $owner, 'UE-6 key', array(), 0, $adminID );
+        }
+        $rows = function ( $owner ) {
+            $db = eZDB::instance();
+            $out = array();
+            foreach ( array( 'ezpreferences' => "user_id = $owner AND name = 'ue6_preference'",
+                             'ezcontentbrowserecent' => "user_id = $owner AND name = 'UE-6 recent'",
+                             'ezcontentbrowsebookmark' => "user_id = $owner AND name LIKE 'UE-6 %'",
+                             'expbookmark_folder' => "user_id = $owner AND name = 'UE-6 folder'",
+                             'expbookmark_view' => "user_id = $owner",
+                             'expapikey' => "user_id = $owner AND name = 'UE-6 key'" ) as $table => $where )
+            {
+                $r = $db->arrayQuery( "SELECT COUNT(*) AS c FROM $table WHERE $where" );
+                $out[$table] = (int)$r[0]['c'];
+            }
+            return $out;
+        };
+        $made = array( 'ezpreferences' => 1, 'ezcontentbrowserecent' => 1, 'ezcontentbrowsebookmark' => 2,
+                       'expbookmark_folder' => 1, 'expbookmark_view' => 1, 'expapikey' => 1 );
+        $this->assertSame( $made, $rows( $id ), 'the rows of the account were made' );
+        $adminRows = $rows( $adminID );
+
         $dry = expUserManager::delete( $user, $adminID, false );
         $this->assertSame( array(), $dry['errors'] );
         $this->assertInstanceOf( eZUser::class, eZUser::fetch( $id ), 'a dry run removes nothing' );
@@ -389,6 +422,19 @@ trait expUserManagerEngineChecks
         eZContentObject::clearCache();
         $this->assertNull( eZUser::fetch( $id ) );
         $this->assertNull( eZUserSetting::fetch( $id ) );
+        $this->assertSame( array_fill_keys( array_keys( $made ), 0 ), $rows( $id ), 'no row of the removed account is left' );
+        $this->assertSame( $adminRows, $rows( $adminID ), "another account's rows stay" );
+        // the administrator's test rows only, never its other ones
+        $db = eZDB::instance();
+        $db->query( "DELETE FROM ezpreferences WHERE user_id = $adminID AND name = 'ue6_preference'" );
+        $db->query( "DELETE FROM ezcontentbrowserecent WHERE user_id = $adminID AND name = 'UE-6 recent'" );
+        foreach ( eZContentBrowseBookmark::fetchTreeListForUser( $adminID ) as $bookmark )
+        {
+            if ( strpos( (string)$bookmark->attribute( 'name' ), 'UE-6 ' ) === 0 )
+                $bookmark->remove();
+        }
+        $db->query( "DELETE FROM expbookmark_folder WHERE user_id = $adminID AND name = 'UE-6 folder'" );
+        $db->query( "DELETE FROM expapikey WHERE user_id = $adminID AND name = 'UE-6 key'" );
         $this->userEnd();
     }
 
