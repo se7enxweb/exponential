@@ -29843,7 +29843,8 @@ ff99204c5e4cb985fd2a7c8864243cf6  tests/tests/kernel/classes/debugbar/expRenderS
 966ad5918f1cebf67a7ad1b2791cabc7  tests/tests/kernel/classes/eZCachePackerOutOfTagsTest.php
 a4b8509f277f1d9282fae157f520f495  tests/tests/kernel/classes/eZCacheClearReportingTest.php
 c422bd54833fafdf1fe14e11961efaeb  tests/tests/kernel/classes/eZCacheValkeyINIClearTest.php
-b7c94a10c78d740486528c0b3bc50c60  tests/tests/kernel/classes/eZCollaborationItemTest.php
+5f72a45b58c20cf3281cde8ceaaa7c28  tests/tests/kernel/classes/eZCollaborationItemGroupParticipantTest.php
+019dbb1c734b5f036e8acbac9bbc3746  tests/tests/kernel/classes/eZCollaborationItemTest.php
 118715711ab7c5dac5f8950688696439  tests/tests/kernel/classes/eZContentBrowseEditReturnTargetTest.php
 dc002642b45fc0912014492b4aced525  tests/tests/kernel/classes/eZContentCacheEventSendersTest.php
 8f018acc5bc52ac2fa7578f263cd729c  tests/tests/kernel/classes/eZContentCacheManagerClearCacheBlocksTest.php
