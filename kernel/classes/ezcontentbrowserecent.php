@@ -231,6 +231,21 @@ class eZContentBrowseRecent extends eZPersistentObject
 
     /*!
      \static
+     Removes every recent entry of the user \a $userID. eZUser::removeUser() calls it, so a removed account leaves
+     no browse history behind.
+     \note Transaction unsafe. If you call several transaction unsafe methods you must enclose
+     the calls within a db transaction; thus within db->begin and db->commit.
+    */
+    static function removeByUserID( $userID )
+    {
+        $userID = (int)$userID;
+        if ( $userID <= 0 )
+            return;
+        eZPersistentObject::removeObject( eZContentBrowseRecent::definition(), array( 'user_id' => $userID ) );
+    }
+
+    /*!
+     \static
      Removes all recent entries for all users.
      \note Transaction unsafe. If you call several transaction unsafe methods you must enclose
      the calls within a db transaction; thus within db->begin and db->commit.
