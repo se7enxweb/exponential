@@ -183,25 +183,19 @@ class Playground extends \Exponential\Runnable\ModuleView
                                'SiteAccessList' => $siteAccess !== '' && in_array( $siteAccess, \expIniEditor::knownSiteAccesses(), true ) ? array( $siteAccess ) : array() );
             try
             {
-                if ( !preg_match( \expGraphQLWebhooks::NAME_PATTERN, $name ) )
-                    throw new \expGraphQLError( 'the name must be lower case letters, digits and _, starting with a letter', \expGraphQLError::BAD_USER_INPUT );
-                $changes = \expGraphQLWebhooks::addChanges( $name, $settings );
+                $saved = \expGraphQLWebhooks::save( $name, $settings );
             }
             catch ( \expGraphQLError $e )
             {
                 return array( array( 'kind' => 'bad', 'text' => $t( 'The webhook could not be added: %error', array( '%error' => $e->getMessage() ) ) ) );
             }
-            $result = \expGraphQLSetup::apply( $changes, false );
-            if ( !$result['ok'] )
-                return array( array( 'kind' => 'bad', 'text' => $t( 'The webhook could not be added: %error', array( '%error' => implode( '; ', array_filter( array_column( $result['files'], 'error' ) ) ) ) ) ) );
-            \expGraphQLWebhooks::fromSettings()->startCursor();
-            $endpoint = \expGraphQLWebhooks::endpoint( $name, $settings );
-            if ( \expSecrets::has( $endpoint['secret'] ) )
+            if ( $saved['state'] === 'not_written' )
+                return array( array( 'kind' => 'bad', 'text' => $t( 'The webhook could not be added: %error', array( '%error' => $saved['error'] ) ) ) );
+            if ( $saved['state'] === 'kept' )
                 return array( array( 'kind' => 'ok', 'text' => $t( 'The webhook %name was changed; its signing secret stays.', array( '%name' => $name ) ) ) );
-            $secret = \expGraphQLWebhooks::newSecret();
-            if ( !\expGraphQLWebhooks::storeSecret( $endpoint, $secret ) )
+            if ( $saved['state'] === 'secret_not_stored' )
                 return array( array( 'kind' => 'bad', 'text' => $t( 'The signing secret could not be stored (Setup > Secrets).' ) ) );
-            return array( array( 'kind' => 'ok', 'text' => $t( 'The webhook %name was added. Its signing secret, shown this once: %secret', array( '%name' => $name, '%secret' => $secret ) ) ) );
+            return array( array( 'kind' => 'ok', 'text' => $t( 'The webhook %name was added. Its signing secret, shown this once: %secret', array( '%name' => $name, '%secret' => $saved['secret'] ) ) ) );
         }
         if ( $http->hasPostVariable( 'TestWebhookButton' ) )
         {
@@ -221,11 +215,9 @@ class Playground extends \Exponential\Runnable\ModuleView
                 return array( array( 'kind' => 'bad', 'text' => $t( 'There is no webhook %name.', array( '%name' => $name ) ) ) );
             if ( !isset( $confirmed[$name] ) )
                 return array( array( 'kind' => 'warn', 'text' => $t( 'Tick the box beside the webhook to remove it.' ) ) );
-            $result = \expGraphQLSetup::apply( \expGraphQLWebhooks::removeChanges( $name ), false );
-            if ( !$result['ok'] )
-                return array( array( 'kind' => 'bad', 'text' => $t( 'The settings could not be written: %error', array( '%error' => implode( '; ', array_filter( array_column( $result['files'], 'error' ) ) ) ) ) ) );
-            if ( $all[$name]['secret'] === \expGraphQLWebhooks::defaultSecretName( $name ) )
-                \expSecrets::remove( $all[$name]['secret'] );
+            $error = \expGraphQLWebhooks::removeEndpoint( $all[$name] );
+            if ( $error !== null )
+                return array( array( 'kind' => 'bad', 'text' => $t( 'The settings could not be written: %error', array( '%error' => $error ) ) ) );
             return array( array( 'kind' => 'ok', 'text' => $t( 'The webhook %name was removed.', array( '%name' => $name ) ) ) );
         }
         return null;

@@ -42,7 +42,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 2h | [Media](media.md) | the set media: the image alias catalogue, an image field with its variations, srcset, focal point and crop, file metadata (EXIF without position, PDF pages) |
 | 2i | [Languages (i18n)](i18n.md) | the set i18n: the fallback order of a siteaccess, the translations of an item (outdated, missing), translation coverage of a subtree |
 | 2j | [SEO and routing](seo-and-routing.md) | the set seo: resolve every address as the site does (redirects, aliases, wildcards, not found), hreflang alternates, sitemap entries, the redirects of old addresses |
-| 2k | [The webhooks API](webhooks-api.md) | the set webhooks: end points with their state, the delivery log, a signed test ping, every event kind; never a secret or token in an answer |
+| 2k | [The webhooks API](webhooks-api.md) | the set webhooks: end points with their state, the delivery log, a signed test ping, every event kind; create, update and delete end points, rotate the signing secret (shown once); never a stored secret or token in an answer |
 | 2l | [Accounts (self-service)](accounts.md) | the set account: who am I, preferences a site opens, the own API keys (an API key never makes a key; no 2FA through the API) |
 | 2m | [Multi-site](multi-site.md) | the set sites: the siteaccesses a requester may see with languages, root node, design and address, reviewed settings (never a secret) |
 | 2n | [Analytics and audit](analytics-and-audit.md) | the sets analytics and audit: view counts, popular content, publishing per day; the audit log with the console's filters, chain states |

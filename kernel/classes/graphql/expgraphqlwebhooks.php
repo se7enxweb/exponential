@@ -1056,6 +1056,9 @@ class expGraphQLWebhooks
                 $changes[] = $change( 'add', $block, $variable, $value );
         }
         $changes[] = $change( 'set', $block, 'Secret', $endpoint['secret'] );
+        // switched off and on again: written only when the settings name it (webhooks.update)
+        if ( isset( $settings['Enabled'] ) )
+            $changes[] = $change( 'set', $block, 'Enabled', $endpoint['enabled'] ? 'enabled' : 'disabled' );
         $changes[] = $change( 'set', $block, 'Payload', $endpoint['payload'] );
         // the delivery mode: written for queue, and for outbox when the settings name it (a change back from queue)
         if ( $endpoint['delivery'] === 'queue' || isset( $settings['Delivery'] ) )
@@ -1079,6 +1082,67 @@ class expGraphQLWebhooks
     {
         return array( array( 'scope' => 'global', 'file' => 'graphql', 'op' => 'remove', 'block' => 'GraphQLWebhooks', 'variable' => 'EndpointList', 'value' => (string)$name ),
                       array( 'scope' => 'global', 'file' => 'graphql', 'op' => 'removeBlock', 'block' => 'GraphQLWebhook_' . $name, 'variable' => '', 'value' => '' ) );
+    }
+
+    /**
+     * Adds or changes an end point in settings/override and, when its signing secret is not stored yet, makes one, as
+     * Setup > GraphQL does (graphql/playground) and the set webhooks of the API (webhooks.create, webhooks.update).
+     *
+     * @param string $name
+     * @param array $settings as addChanges()
+     * @return array( 'state' => 'new' (a new secret, in 'secret', to be shown this once) | 'kept' (the stored secret
+     *                stays) | 'not_written' (the settings, 'error' says why) | 'secret_not_stored', 'secret' => string|null,
+     *                'error' => string|null, 'endpoint' => array|null )
+     * @throws expGraphQLError BAD_USER_INPUT when the name or the end point would not work
+     */
+    public static function save( $name, array $settings )
+    {
+        if ( !preg_match( self::NAME_PATTERN, (string)$name ) )
+            throw new expGraphQLError( 'the name must be lower case letters, digits and _, starting with a letter', expGraphQLError::BAD_USER_INPUT );
+        $changes = self::addChanges( $name, $settings );
+        $result = expGraphQLSetup::apply( $changes, false );
+        if ( !$result['ok'] )
+            return array( 'state' => 'not_written', 'secret' => null, 'endpoint' => null,
+                          'error' => implode( '; ', array_filter( array_column( $result['files'], 'error' ) ) ) );
+        self::fromSettings()->startCursor();
+        $endpoint = self::endpoint( $name, $settings );
+        if ( expSecrets::has( $endpoint['secret'] ) )
+            return array( 'state' => 'kept', 'secret' => null, 'endpoint' => $endpoint, 'error' => null );
+        $secret = self::newSecret();
+        if ( !self::storeSecret( $endpoint, $secret ) )
+            return array( 'state' => 'secret_not_stored', 'secret' => null, 'endpoint' => $endpoint, 'error' => null );
+        return array( 'state' => 'new', 'secret' => $secret, 'endpoint' => $endpoint, 'error' => null );
+    }
+
+    /**
+     * Removes an end point from settings/override, and its signing secret when it is the end point's own (the default
+     * name), as Setup > GraphQL does and webhooks.delete.
+     *
+     * @param array $endpoint endpoint()
+     * @return string|null why the settings could not be written; null when it is removed
+     */
+    public static function removeEndpoint( array $endpoint )
+    {
+        $result = expGraphQLSetup::apply( self::removeChanges( $endpoint['name'] ), false );
+        if ( !$result['ok'] )
+            return implode( '; ', array_filter( array_column( $result['files'], 'error' ) ) );
+        if ( $endpoint['secret'] === self::defaultSecretName( $endpoint['name'] ) )
+            expSecrets::remove( $endpoint['secret'] );
+        return null;
+    }
+
+    /**
+     * Replaces the signing secret of an end point with a new one (webhooks.secret.rotate). Deliveries are signed when
+     * they are sent, so every delivery from now on, waiting ones included, carries the new signature.
+     *
+     * @param array $endpoint endpoint()
+     * @return string|null the new secret, to be shown this once; null when the secret is read from the environment
+     *                     (env:VARIABLE) or could not be stored
+     */
+    public static function rotateSecret( array $endpoint )
+    {
+        $secret = self::newSecret();
+        return self::storeSecret( $endpoint, $secret ) ? $secret : null;
     }
 
     /**
