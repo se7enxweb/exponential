@@ -191,6 +191,9 @@ class eZApproveCollaborationHandler extends eZCollaborationItemHandler
 
         // Create the notification
         $collaborationItem->createNotificationEvent();
+        // the event approval.requested of the API set editorial, where that set is served (never fails)
+        if ( class_exists( 'expApiEditorialEvents' ) )
+            expApiEditorialEvents::approvalRequested( $collaborationItem );
         return $collaborationItem;
     }
 
@@ -285,6 +288,9 @@ class eZApproveCollaborationHandler extends eZCollaborationItemHandler
             }
         }
         $collaborationItem->sync();
+        // the event approval.decided of the API set editorial, where that set is served (never fails)
+        if ( isset( $status ) && class_exists( 'expApiEditorialEvents' ) )
+            expApiEditorialEvents::approvalDecided( $collaborationItem, $status == self::STATUS_ACCEPTED, (int)eZUser::currentUserID() );
         // An item of the event "Approve user accounts": recorded, and the workflow continues now instead of at the
         // next run of the workflow cronjob (doc/eng-us/bc/6.0/user-account-approval.md)
         if ( isset( $status ) && class_exists( 'expUserApproval' ) )

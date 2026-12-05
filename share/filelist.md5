@@ -32,7 +32,7 @@ da08b7036fa3ea877d5b1208eeb18149  CONTRIBUTING.md
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-40d4d1699b9dd4bdddd28307182342e0  autoload/ezp_kernel.php
+2c5f00730cef13c3dd9d066c64dc8641  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -24978,7 +24978,7 @@ dca63696f6279b3c4056f72e6ef5ec24  kernel/classes/cloudnosql/expdynamodbreader.ph
 8f0475278828472dd3c1ed70ab355dd2  kernel/classes/cluster/expclustersetup.php
 6b7db9abd89a682ec3b07f4d40e464a2  kernel/classes/clusterfilehandlers/dbbackends/mysqlbackenderror.php
 1ba2fa2a41ee0127f9bda78ec6fce8e7  kernel/classes/clusterfilehandlers/ezfsfilehandler.php
-4c970b7c0217d8e0fcdb83fa82050d7f  kernel/classes/collaborationhandlers/ezapprove/ezapprovecollaborationhandler.php
+c3a40dc145d2088b786f0c43c87f30ed  kernel/classes/collaborationhandlers/ezapprove/ezapprovecollaborationhandler.php
 87f5fd76e5b202e15c3b0f5061fa5fb1  kernel/classes/confirmorderhandlers/ezdefaultconfirmorderhandler.php
 5b069f24e66ee2b7e62d4477ea4a209c  kernel/classes/contentcheck/expcontentcheck.php
 76abd3900a3df3edd06339a91903a620  kernel/classes/contentcheck/expcontentcheckbrokenrelations.php
@@ -25269,7 +25269,7 @@ b65694da3655c15b9163466f8d814452  kernel/classes/ezcontentclassname.php
 39a0500a696009d0cb46471a8640500a  kernel/classes/ezcontentclassoperations.php
 c363421d42930e0f43208d87f8de7c3a  kernel/classes/ezcontentfunctions.php
 aa1e71691fee63cecbcf9a7a7e583698  kernel/classes/ezcontentlanguage.php
-f3d25f31f00781bf00701a0e5438ab47  kernel/classes/ezcontentobject.php
+30267ee5cd0885e0bf6a9084c884cb27  kernel/classes/ezcontentobject.php
 8d0b64560b90445ae64fdeda995fece9  kernel/classes/ezcontentobjectassignmenthandler.php
 87eb6cd5ef0739b8d4c9a572ad89e078  kernel/classes/ezcontentobjectattribute.php
 5952412606856c73114b64187e87c938  kernel/classes/ezcontentobjectedithandler.php

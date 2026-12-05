@@ -16,6 +16,9 @@ Veröffentlichungsplan, den Kollaborations-Eingang und die Entscheidungen von Fr
 | `editorial.approval.approve` | `POST .../approvals/{itemId}/approve` | `editorialApprovalApprove` | gibt eine wartende Freigabe frei (optional `comment`); der Freigabe-Workflow veröffentlicht dann |
 | `editorial.approval.reject` | `POST .../approvals/{itemId}/reject` | `editorialApprovalReject` | lehnt sie ab |
 | `editorial.approval.comment` | `POST .../approvals/{itemId}/comments` | `editorialApprovalComment` | ergänzt einen Kommentar (`text`) |
+| `editorial.schedule.set` | `POST .../objects/{objectId}/versions/{version}/schedule` | `editorialScheduleSet` | schreibt `publishAt` (ISO 8601; fehlt oder null: jetzt) und `takeDownAt` (fehlt: bleibt; null: gelöscht) in einen eigenen Entwurf; mit `publish: true` wird er über content/publish veröffentlicht, wo ein „Warten bis Datum“-Ereignis ihn bis zum Datum hält (`status` pending, `deferred` true) |
+| `editorial.drafts.publish` | `POST .../objects/{objectId}/versions/{version}/publish` | `editorialDraftsPublish` | veröffentlicht einen eigenen Entwurf über content/publish: `status` published, pending (ein Workflow wartet: Freigabe, Datum) oder cancelled |
+| `editorial.editing` | `GET .../objects/{objectId}/editing` | `editorialEditing` | wer bearbeitet: die in den letzten 60 Minuten geänderten Entwürfe mit `version`, `language`, `creatorId`, `mine`, `modified` |
 
 **Rechte.** Versionen: `content/versionread` und die Prüfung jeder Version (`canVersionRead()`). Unterschied:
 `content/diff`. Entwürfe: `content/edit`; Verwerfen braucht `canVersionRemove()`. Plan: `content/edit`. Eingang,
@@ -24,7 +27,20 @@ wartenden Freigabe (per Rolle oder Gruppe, `inboxIsApprover`). Was der Anfragend
 etwas Unbekanntes. Benutzer- und Passwortfelder erscheinen nie in einem Unterschied.
 
 **Fehler.** 404 nicht gefunden oder nicht sichtbar; 403 Recht fehlt; 409 `not_a_draft`, `not_an_approval`,
-`decided`; 422 `invalid`.
+`decided`, `no_publish_date`, `no_take_down_date`, `take_down_before_publish`; 422 `invalid`.
+
+**Planen.** Die Daten landen dort, wo der Kernel sie liest (`expContentSchedule`): das Veröffentlichungsdatum im
+Datumsfeld der Klasse, das ein „Warten bis Datum“-Ereignis des Workflows an content/publish nennt, das Ablaufdatum im
+Feld aus `content.ini [HideSettings] HideDateAttributeList[<Klasse>]`. Nur der Autor des Entwurfs, der das Objekt
+bearbeiten darf, plant oder veröffentlicht ihn.
+
+**Ereignisse.** Der Bereich bringt vier Arten ins Ereignisjournal, notiert, wo immer es geschieht (Administration, API,
+Workflow), solange der Bereich angeboten wird, jeweils an das Objekt und `content/versionread` gebunden:
+`version.created` (`version`, `language`, `creatorId`, `fromVersion`), `version.scheduled` (`version`, `publishAt`,
+`takeDownAt`, `deferred`, `status`), `approval.requested` (`itemId`, `version`, `authorId`), `approval.decided`
+(`itemId`, `version`, `decision`: approved oder denied, `deciderId`). Webhooks, GraphQL-Subscriptions und `events.feed`
+bieten sie an. Eine Freigabe von „Benutzerkonten freigeben“ über die API setzt ihren Workflow sofort fort, wie die
+Freigabeseite.
 
 **Standardmäßig aus.** Je Siteaccess einschalten:
 

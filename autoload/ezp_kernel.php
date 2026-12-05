@@ -1236,6 +1236,7 @@ return array(
       'expApiCommerceOperations'                                     => 'kernel/classes/api/sets/expapicommerceoperations.php',
       'expApiCommunityOperations'                                    => 'kernel/classes/api/sets/expapicommunityoperations.php',
       'expApiCoreOperations'                                         => 'kernel/classes/api/expapicoreoperations.php',
+      'expApiEditorialEvents'                                        => 'kernel/classes/api/expapieditorialevents.php',
       'expApiEditorialOperations'                                    => 'kernel/classes/api/sets/expapieditorialoperations.php',
       'expApiEventOperations'                                        => 'kernel/classes/api/sets/expapieventoperations.php',
       'expApiExportOperations'                                       => 'kernel/classes/api/sets/expapiexportoperations.php',
