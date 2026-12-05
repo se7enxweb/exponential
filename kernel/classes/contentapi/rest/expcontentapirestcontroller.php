@@ -13,6 +13,11 @@
  *   404 not_found     not there, not readable, or not in the API; disabled: the API is off in this siteaccess
  *   429 rate_limited  over the rate limit of the GraphQL API (one budget for both)
  *
+ * @property-read string $identifier the route's :identifier (a class identifier)
+ * @property-read string $contentId the route's :contentId
+ * @property-read string $remoteId the route's :remoteId
+ * @property-read string $locationId the route's :locationId
+ *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
  * @package kernel
