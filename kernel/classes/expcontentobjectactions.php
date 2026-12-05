@@ -13,7 +13,8 @@
  *
  * - updateStates(): the states of an object (state/assign, also per object of a subtree);
  * - partitionSectionNodes() and assignSectionToSubtrees(): a section for items and their subtrees (section/assign);
- * - restoreFromTrash(): an object of the trash back below parents (content/restore).
+ * - restoreFromTrash(): an object of the trash back below parents (content/restore);
+ * - addRelations(), addRelation() and removeRelations(): the related objects of a draft (the edit form's relations).
  *
  * Purging from the trash is Exponential\Service\Trash (content/trash, bin/php/trashpurge.php, the cronjob).
  *
@@ -181,6 +182,101 @@ class expContentObjectActions
 
         return array( 'status' => is_array( $operationResult ) && array_key_exists( 'status', $operationResult ) ? $operationResult['status'] : null,
                       'main_node_id' => $mainNodeID ? (int)$mainNodeID : null, 'version' => (int)$version->attribute( 'version' ) );
+    }
+
+    /**
+     * Adds object relations (common) to a version of an object, as Add related objects of the edit form does: the
+     * object itself and objects it already relates to in that version are left out; one transaction.
+     *
+     * @param eZContentObject $object
+     * @param int $editVersion the version (a draft) the relations belong to
+     * @param int[] $objectIDs the objects to relate to
+     * @return int[] the ids that were added
+     */
+    public static function addRelations( eZContentObject $object, $editVersion, array $objectIDs )
+    {
+        $objectID = $object->attribute( 'id' );
+        $relatedObjectIDArray = array();
+        foreach ( $object->relatedContentObjectArray( $editVersion, false, 0, array( 'AllRelations' => eZContentObject::RELATION_COMMON ) ) as $relatedObject )
+            $relatedObjectIDArray[] = $relatedObject->attribute( 'id' );
+
+        $added = array();
+        $db = eZDB::instance();
+        $db->begin();
+        try
+        {
+            foreach ( $objectIDs as $selectedObjectID )
+            {
+                if ( $selectedObjectID != $objectID && !in_array( $selectedObjectID, $relatedObjectIDArray ) )
+                {
+                    $object->addContentObjectRelation( $selectedObjectID, $editVersion );
+                    $relatedObjectIDArray[] = $selectedObjectID;
+                    $added[] = (int)$selectedObjectID;
+                }
+            }
+        }
+        catch ( Throwable $e )
+        {
+            // nothing of a transaction that failed half way is committed by a later commit()
+            if ( $db->transactionCounter() > 0 )
+                $db->rollback();
+            throw $e;
+        }
+        $db->commit();
+        return $added;
+    }
+
+    /**
+     * Adds one object relation (common) to a version, as the edit form does for an object it has just uploaded; one
+     * transaction.
+     *
+     * @param eZContentObject $object
+     * @param int $editVersion
+     * @param int $relatedObjectID
+     */
+    public static function addRelation( eZContentObject $object, $editVersion, $relatedObjectID )
+    {
+        $db = eZDB::instance();
+        $db->begin();
+        try
+        {
+            $object->addContentObjectRelation( $relatedObjectID, $editVersion );
+        }
+        catch ( Throwable $e )
+        {
+            // nothing of a transaction that failed half way is committed by a later commit()
+            if ( $db->transactionCounter() > 0 )
+                $db->rollback();
+            throw $e;
+        }
+        $db->commit();
+    }
+
+    /**
+     * Removes object relations (common) from a version, as Remove selected of the edit form's related objects does;
+     * one transaction. Embed, link and attribute relations stay: they come from the fields.
+     *
+     * @param eZContentObject $object
+     * @param int $editVersion
+     * @param int[] $objectIDs
+     */
+    public static function removeRelations( eZContentObject $object, $editVersion, array $objectIDs )
+    {
+        $db = eZDB::instance();
+        $db->begin();
+        try
+        {
+            foreach ( $objectIDs as $relationObjectID )
+                $object->removeContentObjectRelation( $relationObjectID, $editVersion );
+        }
+        catch ( Throwable $e )
+        {
+            // nothing of a transaction that failed half way is committed by a later commit()
+            if ( $db->transactionCounter() > 0 )
+                $db->rollback();
+            throw $e;
+        }
+        $db->commit();
     }
 }
 

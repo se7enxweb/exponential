@@ -52,7 +52,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 2r | [Commerce](commerce.md) | the set commerce: products with prices (VAT, discounts, another currency) and options, the customer's own orders, basket (token or user), checkout through the shop's operations and gateways, wish list |
 | 2s | [Access: what may I do?](access.md) | the set access: per node what the requester may do (edit, remove, move, create which classes, translate which languages), and module functions as yes, limited or no |
 | 2t | [Navigation](navigation.md) | the set navigation: menus (menu.ini classes, depth) and the breadcrumb from the site's root, as the requester may read them |
-| 2u | [Relations, states, sections and the trash](objects.md) | the set objects: relations both ways with their kind, an object's states, the sections, the trash; set states, assign a section, restore from and purge the trash as the administration pages do |
+| 2u | [Relations, states, sections and the trash](objects.md) | the set objects: relations both ways with their kind, an object's states, the sections, the trash; set states, assign a section, restore from and purge the trash as the administration pages do; relations added to and removed from a draft as the edit form does |
 | 2v | [Cache: state and purge](cache.md) | the set cache: the state of the HTTP caches, purging them by cache tag (setup/managecache, key scope cache) |
 | 2w | [E-mail preferences and consent](mail-preferences.md) | the set mailpreferences: categories, frequencies, unsubscribe and "send me a link", signed in or by a mail's link, logged as consent |
 | 2x | [Bookmarks](bookmarks.md) | the set bookmarks: the signed-in user's bookmarks of content and their folders |

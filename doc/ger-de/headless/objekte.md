@@ -26,10 +26,29 @@ Die Seiten verhalten sich wie bisher.
 | `objects.sections.assign` | `POST /api/content/v1/objects/sections/{sectionId}/assign` `{"nodeId":61,"scope":"subtree"}` | `objectsSectionsAssign` | `section/assign`, `edit` | die Sektion für das Objekt des Knotens und, je nach `scope`, darunter: `subtree` (Standard, alles), `inherited` (wo es die Sektion des Knotens hat), `object` (nur es); Objekte darunter, denen die Person die Sektion nicht geben darf, behalten ihre, wie auf der Seite |
 | `objects.trash.restore` | `POST /api/content/v1/objects/trash/{objectId}/restore` `{"parentNodeId":2}` | `objectsTrashRestore` | `content/restore`, `publish` | zurück unter den ursprünglichen Elternknoten oder unter `parentNodeId`; `content/create` dort wird zuerst geprüft; veröffentlicht über content/publish und als Wiederherstellung protokolliert |
 | `objects.trash.purge` | `POST /api/content/v1/objects/trash/purge` `{"objectIds":[123,124]}` | `objectsTrashPurge` | `content/cleantrash`, `remove` | löscht bis zu 100 Objekte des Papierkorbs endgültig; eine ID, die nicht im Papierkorb ist, steht in `skipped` und wird nie angefasst |
+| `objects.relations.add` | `POST /api/content/v1/objects/relations/{objectId}/drafts/{version}/add` `{"objectIds":[57,58]}` | `objectsRelationsAdd` | `content/edit`, `edit` | verbindet bis zu 50 Objekte mit dem eigenen Entwurf der anfragenden Person (allgemeine Beziehungen), wie „Verbundene Objekte hinzufügen" im Bearbeitungsformular; das Objekt selbst und Objekte, mit denen der Entwurf schon verbunden ist, stehen in `skipped` |
+| `objects.relations.remove` | `POST /api/content/v1/objects/relations/{objectId}/drafts/{version}/remove` `{"objectIds":[57]}` | `objectsRelationsRemove` | `content/edit`, `edit` | nimmt allgemeine Beziehungen vom eigenen Entwurf, wie „Entfernen" bei den verbundenen Objekten des Bearbeitungsformulars; eine ID ohne Beziehung steht in `skipped`; Einbettungs-, Link- und Attributbeziehungen bleiben, sie kommen aus den Feldern |
 
 `status` ist `done`, `waiting` (ein Workflow der Operation hält die Änderung, etwa eine Freigabe) oder `cancelled` (ein
 Workflow hat sie abgelehnt). Zustände setzen führt die Workflows von content/updateobjectstate aus, wie die
 GraphQL-Mutation; die Seite state/assign tut das wie bisher nicht.
+
+**Beziehungen eines Entwurfs.** Objektbeziehungen gehören zu einer Version: Sie werden an einem Entwurf hinzugefügt
+und entfernt und mit ihm veröffentlicht. Der Entwurf muss ein eigener der anfragenden Person sein
+(`editorial.drafts.create`, [Versionen und Redaktion](versionen-und-redaktion.md)), von einem Objekt, das sie in der
+Sprache des Entwurfs bearbeiten darf, so wie das Bearbeitungsformular nur die eigenen Entwürfe öffnet. Ein Objekt, mit
+dem verbunden wird, muss veröffentlicht und für die Person lesbar sein (das Formular bietet es über die Auswahlseite
+an). Beide Operationen liefern `changed`, `skipped` und die Beziehungen des Entwurfs danach (`items`, die lesbaren);
+das Veröffentlichen des Entwurfs (`editorial.drafts.publish`) macht sie zu den Beziehungen des Objekts.
+
+```bash
+curl -s -X POST -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' \
+  -d '{"objectIds":[57,58]}' https://www.example.com/api/content/v1/objects/relations/329/drafts/4/add
+```
+
+```graphql
+mutation { objectsRelationsAdd(objectId: 329, version: 4, objectIds: [57, 58]) { changed skipped items { objectId name kinds } } }
+```
 
 Ein großer Teilbaum ist, was die Seite bestätigen lässt und als Hintergrund-Job anbietet: hat der Teilbaum von
 `objects.sections.assign` mehr Objekte als `content.ini [ContentJobSettings] NowLimit`, ist die Antwort 409
@@ -42,8 +61,9 @@ Content-API und ihren Klassenregeln gehören; diese Operationen handeln wie die 
 
 | HTTP | `code` | Wann |
 |---|---|---|
-| 403 | `forbidden` | ein Zustand, eine Sektion oder ein Elternknoten, den die Person nicht verwenden darf |
-| 404 | `not_found` | ein Objekt, das die Person nicht lesen darf, ein Knoten, eine Sektion oder Zustandsgruppe, die es nicht gibt; ein Objekt, das nicht im Papierkorb ist (Wiederherstellen) |
+| 403 | `forbidden` | ein Zustand, eine Sektion oder ein Elternknoten, den die Person nicht verwenden darf; ein Entwurf einer anderen Person oder eines Objekts, das sie nicht bearbeiten darf |
+| 404 | `not_found` | ein Objekt, das die Person nicht lesen darf, ein Knoten, eine Sektion oder Zustandsgruppe, die es nicht gibt; ein Objekt, das nicht im Papierkorb ist (Wiederherstellen); eine Version, die es nicht gibt, ein zu verbindendes Objekt, das nicht veröffentlicht oder nicht lesbar ist |
+| 409 | `not_a_draft` | die Version einer Beziehungsänderung ist kein Entwurf |
 | 409 | `original_location_gone` | Wiederherstellen ohne `parentNodeId`, wenn der ursprüngliche Elternknoten fehlt |
 | 409 | `use_content_job` | eine Sektion für mehr Objekte als `NowLimit` |
 | 422 | `invalid` | ein unbekanntes `group/state`; zwei Zustände einer Gruppe |

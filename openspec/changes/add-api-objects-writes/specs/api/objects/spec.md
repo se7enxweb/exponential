@@ -32,3 +32,20 @@ functions as the pages state/assign, section/assign and content/restore.
 #### Scenario: A large subtree
 - **WHEN** a section is assigned to a node whose subtree exceeds NowLimit with scope subtree
 - **THEN** nothing changes and the answer is 409 `use_content_job`
+
+### Requirement: Relations only on the requester's own draft
+`objects.relations.add` and `objects.relations.remove` SHALL change only a draft created by the requester of an object
+the requester may edit in the draft's language, through the functions the edit form uses.
+
+#### Scenario: Someone else's draft
+- **WHEN** an editor adds a relation to a draft created by another user
+- **THEN** the answer is 403 `forbidden` and the draft's relations do not change
+
+#### Scenario: A published version
+- **WHEN** the version named is published
+- **THEN** the answer is 409 `not_a_draft`
+
+#### Scenario: Add and remove
+- **WHEN** the author adds objects 57 and 58 to their draft, one of them already related
+- **THEN** `changed` holds the new one, `skipped` the other, and removing it again leaves embed, link and attribute
+  relations of the draft untouched

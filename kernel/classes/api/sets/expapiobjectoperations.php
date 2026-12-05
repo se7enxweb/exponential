@@ -15,6 +15,8 @@
  *   POST /api/content/v1/objects/sections/{sectionId}/assign   objectsSectionsAssign   a section for an item and below, as section/assign
  *   POST /api/content/v1/objects/trash/{objectId}/restore      objectsTrashRestore     back from the trash, as content/restore
  *   POST /api/content/v1/objects/trash/purge                   objectsTrashPurge       purge trashed objects, as the trash's Remove (content/cleantrash)
+ *   POST /api/content/v1/objects/relations/{objectId}/drafts/{version}/add      objectsRelationsAdd     related objects on the requester's own draft, as the edit form
+ *   POST /api/content/v1/objects/relations/{objectId}/drafts/{version}/remove   objectsRelationsRemove  and taken off it again
  *
  * The GraphQL API keeps its own mutations (restoreContent, assignSection, setObjectStates), which belong to the content
  * API and its class rules. A relation is answered only when the requester may read the object at its other end, and
@@ -35,6 +37,12 @@ class expApiObjectOperations implements expApiOperationProvider
 
     /** The most objects one objects.trash.purge takes */
     const PURGE_MAX = 100;
+
+    /** The most objects one objects.relations.add or .remove takes */
+    const RELATIONS_MAX = 50;
+
+    /** ezcontentobject_version.status of a draft and of an internal draft */
+    const DRAFT_STATUSES = array( 0, 5 );
 
     public function set()
     {
@@ -97,6 +105,13 @@ class expApiObjectOperations implements expApiOperationProvider
             'ObjectsPurged' => array( 'type' => 'object', 'required' => array( 'purged', 'skipped' ),
                                       'properties' => array( 'purged' => array( 'type' => 'integer', 'description' => 'Objects purged for good.' ),
                                                              'skipped' => array( 'type' => 'array', 'items' => $int, 'description' => 'Ids that are not in the trash: untouched.' ) ) ),
+            'ObjectsDraftRelations' => array( 'type' => 'object', 'required' => array( 'objectId', 'version', 'changed', 'skipped', 'items' ),
+                                              'properties' => array( 'objectId' => $int, 'version' => $int,
+                                                                     'changed' => array( 'type' => 'array', 'items' => $int, 'description' => 'The ids added or removed.' ),
+                                                                     'skipped' => array( 'type' => 'array', 'items' => $int,
+                                                                                         'description' => 'Ids left as they were: the object itself, a relation the draft has already (add), or one it does not have (remove).' ),
+                                                                     'items' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/ObjectsRelation' ),
+                                                                                       'description' => 'The draft\'s relations after the change (out), those the requester may read.' ) ) ),
             'ObjectsTrash' => array( 'type' => 'object', 'required' => array( 'total', 'offset', 'limit', 'items' ),
                                      'properties' => array( 'total' => $int, 'offset' => $int, 'limit' => $int,
                                                             'items' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/ObjectsTrashItem' ) ) ) ),
@@ -106,6 +121,9 @@ class expApiObjectOperations implements expApiOperationProvider
     public function operations()
     {
         $objectId = array( 'type' => 'integer', 'minimum' => 1 );
+        $draftRelations = array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'objectId', 'version', 'objectIds' ), 'properties' => array(
+            'objectId' => $objectId, 'version' => array( 'type' => 'integer', 'minimum' => 1, 'description' => 'A draft of the requester (editorial.drafts.create).' ),
+            'objectIds' => array( 'type' => 'array', 'minItems' => 1, 'maxItems' => self::RELATIONS_MAX, 'uniqueItems' => true, 'items' => $objectId ) ) );
         return array(
             array( 'id' => 'objects.relations', 'http' => array( 'GET', '/relations/{objectId}' ),
                    'summary' => 'The objects related to an object, outgoing and reverse, with the kind of relation (common, embed, link, attribute).',
@@ -159,6 +177,18 @@ class expApiObjectOperations implements expApiOperationProvider
                        'objectIds' => array( 'type' => 'array', 'minItems' => 1, 'maxItems' => self::PURGE_MAX, 'uniqueItems' => true, 'items' => $objectId ) ) ),
                    'output' => array( '$ref' => '#/components/schemas/ObjectsPurged' ), 'policy' => array( 'content', 'cleantrash' ), 'internal' => true, 'scope' => 'remove',
                    'problems' => array( 403 => array( 'forbidden' ) ), 'handler' => array( __CLASS__, 'purge' ) ),
+            array( 'id' => 'objects.relations.add', 'kind' => 'mutation', 'http' => array( 'POST', '/relations/{objectId}/drafts/{version}/add' ),
+                   'summary' => 'Relates objects to the requester\'s own draft (common relations), as Add related objects of the edit form; the object itself and relations it has already are skipped.',
+                   'input' => $draftRelations, 'output' => array( '$ref' => '#/components/schemas/ObjectsDraftRelations' ), 'policy' => array( 'content', 'edit' ),
+                   'internal' => true, 'scope' => 'edit',
+                   'problems' => array( 403 => array( 'forbidden' ), 404 => array( 'not_found' ), 409 => array( 'not_a_draft' ) ),
+                   'handler' => array( __CLASS__, 'addRelations' ) ),
+            array( 'id' => 'objects.relations.remove', 'kind' => 'mutation', 'http' => array( 'POST', '/relations/{objectId}/drafts/{version}/remove' ),
+                   'summary' => 'Takes common relations off the requester\'s own draft, as Remove of the edit form\'s related objects; relations from the fields (embed, link, attribute) stay.',
+                   'input' => $draftRelations, 'output' => array( '$ref' => '#/components/schemas/ObjectsDraftRelations' ), 'policy' => array( 'content', 'edit' ),
+                   'internal' => true, 'scope' => 'edit',
+                   'problems' => array( 403 => array( 'forbidden' ), 404 => array( 'not_found' ), 409 => array( 'not_a_draft' ) ),
+                   'handler' => array( __CLASS__, 'removeRelations' ) ),
         );
     }
 
@@ -222,13 +252,14 @@ class expApiObjectOperations implements expApiOperationProvider
     /**
      * @return array[] the link rows of one direction: other, type, attribute
      */
-    protected static function links( eZContentObject $object, $direction )
+    protected static function links( eZContentObject $object, $direction, $version = null )
     {
         $db = eZDB::instance();
         $id = (int)$object->attribute( 'id' );
         if ( $direction === 'out' )
             $sql = 'SELECT l.to_contentobject_id AS other, l.relation_type AS type, l.contentclassattribute_id AS attribute_id
-                    FROM ezcontentobject_link l WHERE l.from_contentobject_id=' . $id . ' AND l.from_contentobject_version=' . (int)$object->attribute( 'current_version' );
+                    FROM ezcontentobject_link l WHERE l.from_contentobject_id=' . $id . ' AND l.from_contentobject_version='
+                 . (int)( $version !== null ? $version : $object->attribute( 'current_version' ) );
         else
             $sql = 'SELECT l.from_contentobject_id AS other, l.relation_type AS type, l.contentclassattribute_id AS attribute_id
                     FROM ezcontentobject_link l, ezcontentobject o
@@ -445,6 +476,80 @@ class expApiObjectOperations implements expApiOperationProvider
             require_once 'kernel/private/classes/services/trash.php';
         $purged = $archived ? (int)\Exponential\Service\Trash::purgeObjects( $archived ) : 0;
         return array( 'purged' => $purged, 'skipped' => array_values( array_diff( $ids, $archived ) ) );
+    }
+
+    /**
+     * A draft of the requester of an object they may edit in the draft's language, as the edit form opens only the
+     * user's own drafts.
+     *
+     * @return array( eZContentObject, eZContentObjectVersion )
+     */
+    protected static function ownDraft( array $input, expApiOperationCall $call )
+    {
+        $object = eZContentObject::fetch( (int)$input['objectId'] );
+        if ( !$object instanceof eZContentObject || !$object->canRead() )
+            throw new expApiProblem( 404, 'There is no object ' . (int)$input['objectId'] . '.' );
+        $version = $object->version( (int)$input['version'] );
+        if ( !$version instanceof eZContentObjectVersion || !$version->canVersionRead() )
+            throw new expApiProblem( 404, 'There is no version ' . (int)$input['version'] . ' of object ' . (int)$object->attribute( 'id' ) . '.' );
+        if ( !in_array( (int)$version->attribute( 'status' ), self::DRAFT_STATUSES, true ) )
+            throw new expApiProblem( 409, 'Version ' . (int)$input['version'] . ' is not a draft.', 'not_a_draft' );
+        if ( (int)$version->attribute( 'creator_id' ) !== (int)$call->user->attribute( 'contentobject_id' )
+             || !$object->canEdit( false, false, false, (string)$version->initialLanguageCode() ) )
+            throw new expApiProblem( 403, 'Only the author of the draft who may edit the object changes its relations.' );
+        return array( $object, $version );
+    }
+
+    /**
+     * The draft's outgoing relations the requester may read.
+     */
+    protected static function draftRelations( eZContentObject $object, $version, expApiOperationCall $call )
+    {
+        $items = array();
+        foreach ( self::merge( self::links( $object, 'out', $version ) ) as $otherId => $relation )
+        {
+            $other = eZContentObject::fetch( $otherId );
+            if ( !$other instanceof eZContentObject || (int)$other->attribute( 'status' ) !== eZContentObject::STATUS_PUBLISHED || !$other->canRead() )
+                continue;
+            $items[] = self::objectFields( $other ) + array( 'direction' => 'out', 'kinds' => $relation['kinds'], 'attribute' => $relation['attribute'] );
+        }
+        return $items;
+    }
+
+    public static function addRelations( array $input, expApiOperationCall $call )
+    {
+        list( $object, $version ) = self::ownDraft( $input, $call );
+        $ids = array_values( array_unique( array_map( 'intval', (array)$input['objectIds'] ) ) );
+        // only objects the requester may read: the edit form offers them through the browse page
+        foreach ( $ids as $id )
+        {
+            $other = eZContentObject::fetch( $id );
+            if ( !$other instanceof eZContentObject || (int)$other->attribute( 'status' ) !== eZContentObject::STATUS_PUBLISHED || !$other->canRead() )
+                throw new expApiProblem( 404, 'There is no object ' . $id . ' to relate to.' );
+        }
+        self::actions();
+        $versionNo = (int)$version->attribute( 'version' );
+        $added = expContentObjectActions::addRelations( $object, $versionNo, $ids );
+        return array( 'objectId' => (int)$object->attribute( 'id' ), 'version' => $versionNo, 'changed' => $added,
+                      'skipped' => array_values( array_diff( $ids, $added ) ), 'items' => self::draftRelations( $object, $versionNo, $call ) );
+    }
+
+    public static function removeRelations( array $input, expApiOperationCall $call )
+    {
+        list( $object, $version ) = self::ownDraft( $input, $call );
+        $ids = array_values( array_unique( array_map( 'intval', (array)$input['objectIds'] ) ) );
+        $versionNo = (int)$version->attribute( 'version' );
+        // the common relations the draft has: the others are skipped, never touched
+        $common = array();
+        foreach ( self::links( $object, 'out', $versionNo ) as $row )
+            if ( (int)$row['type'] & eZContentObject::RELATION_COMMON )
+                $common[] = (int)$row['other'];
+        $remove = array_values( array_intersect( $ids, $common ) );
+        self::actions();
+        if ( $remove )
+            expContentObjectActions::removeRelations( $object, $versionNo, $remove );
+        return array( 'objectId' => (int)$object->attribute( 'id' ), 'version' => $versionNo, 'changed' => $remove,
+                      'skipped' => array_values( array_diff( $ids, $remove ) ), 'items' => self::draftRelations( $object, $versionNo, $call ) );
     }
 }
 

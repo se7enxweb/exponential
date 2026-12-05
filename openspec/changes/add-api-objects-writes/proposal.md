@@ -1,7 +1,8 @@
 # Proposal
 
 The set `objects` gains the changes the administration makes to an object outside its edit form: set states, assign
-a section, restore from the trash, purge from the trash. Each runs the code of its page, moved into shared functions.
+a section, restore from the trash, purge from the trash; and the related objects of a draft, as the edit form adds and
+removes them. Each runs the code of its page, moved into shared functions.
 Meant for upstream.
 
 ## Why
@@ -17,6 +18,9 @@ so the page and the mutation could drift apart. The operations of the contract r
 - `objects.states.set` (state/assign, scope edit), `objects.sections.assign` (section/assign, edit),
   `objects.trash.restore` (content/restore, publish), `objects.trash.purge` (content/cleantrash, remove), never public,
   problems named; status done, waiting or cancelled from the workflows of the kernel operation.
+- `objects.relations.add` and `objects.relations.remove` (content/edit, scope edit) on the requester's own draft of an
+  object they may edit; the edit form's relation actions (kernel/content/relation_edit.php) move into
+  `expContentObjectActions::addRelations()`, `addRelation()` and `removeRelations()`, and the form behaves as before.
 - A section for a subtree above `[ContentJobSettings] NowLimit` answers 409 `use_content_job` (the page offers a
   background job there).
 - The purge takes only objects that are in the trash; any other id is skipped and never touched (the trash page's
@@ -29,5 +33,5 @@ so the page and the mutation could drift apart. The operations of the contract r
 
 ## Impact
 
-Kernel: `kernel/classes/expcontentobjectactions.php`, the three page views, `expapiobjectoperations.php`,
+Kernel: `kernel/classes/expcontentobjectactions.php`, the three page views, `kernel/content/relation_edit.php`, `expapiobjectoperations.php`,
 `autoload/ezp_kernel.php`, EN and DE documentation, tests. No schema change.
