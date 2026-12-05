@@ -141,6 +141,8 @@ class expAuditTaxonomy
         'access.user.enable' => array( 'severity' => 'notice', 'default' => 'on', 'channel' => 'access' ),
         'access.user.disable' => array( 'severity' => 'notice', 'default' => 'on', 'channel' => 'access' ),
         'access.user.remove' => array( 'severity' => 'notice', 'default' => 'on', 'channel' => 'access' ),
+        'access.user.deletion.request' => array( 'severity' => 'notice', 'default' => 'on', 'channel' => 'access', 'label' => 'Account deletion requested by its user' ),
+        'access.user.deletion.cancel' => array( 'severity' => 'notice', 'default' => 'on', 'channel' => 'access', 'label' => 'Account deletion request cancelled' ),
         'access.user.change' => array( 'severity' => 'notice', 'default' => 'on', 'channel' => 'access', 'label' => 'User account change' ),
         'access.user.move' => array( 'severity' => 'notice', 'default' => 'on', 'channel' => 'access', 'label' => 'User group change' ),
         'access.user.approval.request' => array( 'severity' => 'notice', 'default' => 'on', 'channel' => 'access', 'label' => 'User account approval requested' ),

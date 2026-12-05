@@ -79,7 +79,7 @@ class expApiFieldPrivacyTest extends PHPUnit\Framework\TestCase
                 continue;
             $this->assertMatchesRegularExpression( '/fieldShown\(|showsField\(/', $source, "$class reads content fields: it must apply expApiOperationCall::fieldShown() or \$call->showsField()" );
         }
-        foreach ( array( 'expApiSearchOperations', 'expApiCommunityOperations', 'expApiCommerceOperations', 'expApiEditorialOperations', 'expContentJobContentExport' ) as $class )
+        foreach ( array( 'expApiSearchOperations', 'expApiCommunityOperations', 'expApiCommerceOperations', 'expApiEditorialOperations', 'expApiAccountOperations', 'expContentJobContentExport' ) as $class )
             $this->assertContains( $class, $checked, "$class is walked" );
     }
 
