@@ -29262,7 +29262,7 @@ ebe5f3aee09a156ee8ceebe72819baa1  tests/tests/design/AdminClassEditMoveTest.php
 a7cdb01a404d991a4e4811c9d30dbd51  tests/tests/design/AdminContentEditAttributeKindsTest.php
 d54353089c071ddb2921d6e9362c40aa  tests/tests/design/AdminContentEditFormsTest.php
 5a28e58526c722bea04ca05abb3e6efe  tests/tests/design/AdminContentJobScriptsTest.php
-9f13fae26ba2e719ad5c8fa4f6793765  tests/tests/design/AdminContentSecurityPolicyTest.php
+887a88789d75867145991352dee40dd2  tests/tests/design/AdminContentSecurityPolicyTest.php
 2a77b36b436e338e1b28b803dc84ed4c  tests/tests/design/AdminContextMenuNestedSubmenuTest.php
 7cf53e46d101bff7e21f9fc1ec081728  tests/tests/design/AdminContextMenuTest.php
 e93ad105e66bcdee1cd8cac7c982b959  tests/tests/design/AdminCopyQueuedLockedTemplatesTest.php
