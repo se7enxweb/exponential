@@ -160,6 +160,27 @@ class expApiOperationCatalogue
     }
 
     /**
+     * The reference catalogue: every available provider of ProviderList[], whatever EnabledSetList[] says. What the
+     * generated SDK (@exponentialcms/api) is made from: exp:api:operations:export.
+     *
+     * @return self
+     */
+    public static function reference()
+    {
+        $providers = array();
+        foreach ( array_unique( array_merge( array( 'expApiCoreOperations' ), self::listSetting( 'ProviderList' ) ) ) as $class )
+        {
+            if ( class_exists( $class ) && is_subclass_of( $class, 'expApiOperationProvider' ) )
+            {
+                $provider = new $class();
+                if ( $provider->isAvailable() )
+                    $providers[] = $provider;
+            }
+        }
+        return new self( $providers, self::reservedPaths(), self::reservedSchemas() );
+    }
+
+    /**
      * @param string $name
      * @return string[] a list setting of rest.ini [ApiOperationSettings]
      */
@@ -283,17 +304,38 @@ class expApiOperationCatalogue
      */
     public function visibleTo( $user, $public = false )
     {
-        $visible = clone $this;
-        $visible->operations = array();
+        return $this->filter( function ( array $operation ) use ( $user, $public ) {
+            return expApiOperationCatalogue::allows( $operation, $user, $public );
+        } );
+    }
+
+    /**
+     * @param string[] $sets
+     * @return self only the operations of these sets, with the schemas they name
+     */
+    public function onlySets( array $sets )
+    {
+        return $this->filter( function ( array $operation ) use ( $sets ) {
+            return in_array( $operation['set'], $sets, true );
+        } );
+    }
+
+    /**
+     * @param callable $keep function( array $operation ): bool
+     * @return self the operations kept, with only the schemas they name (and what those name in turn)
+     */
+    public function filter( callable $keep )
+    {
+        $kept = clone $this;
+        $kept->operations = array();
         foreach ( $this->operations as $id => $operation )
         {
-            if ( self::allows( $operation, $user, $public ) )
-                $visible->operations[$id] = $operation;
+            if ( $keep( $operation ) )
+                $kept->operations[$id] = $operation;
         }
-        // only the schemas the visible operations name, and what those name in turn
         $needed = array();
         $queue = array();
-        foreach ( $visible->operations as $operation )
+        foreach ( $kept->operations as $operation )
             $queue = array_merge( $queue, expApiOperation::references( array( $operation['input'], $operation['output'] ) ) );
         while ( $queue )
         {
@@ -303,8 +345,8 @@ class expApiOperationCatalogue
             $needed[$name] = true;
             $queue = array_merge( $queue, expApiOperation::references( $this->schemas[$name] ) );
         }
-        $visible->schemas = array_intersect_key( $this->schemas, $needed );
-        return $visible;
+        $kept->schemas = array_intersect_key( $this->schemas, $needed );
+        return $kept;
     }
 
     // ------------------------------------------------------------------ OpenAPI
