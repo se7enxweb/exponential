@@ -512,6 +512,20 @@ class expApiKey extends eZPersistentObject
     }
 
     /**
+     * Removes every key of a user. eZUser::removeUser() calls it, so a removed account leaves no key (and no
+     * secret hash) behind; an installation whose database has no expapikey table yet removes nothing.
+     *
+     * @param int $userID
+     */
+    public static function removeForUser( $userID )
+    {
+        $userID = (int)$userID;
+        if ( $userID <= 0 || expApiKeySchema::exists() !== true )
+            return;
+        eZPersistentObject::removeObject( self::definition(), array( 'user_id' => $userID ) );
+    }
+
+    /**
      * @param string $prefix expk_<id>
      * @return expApiKey|null
      */
