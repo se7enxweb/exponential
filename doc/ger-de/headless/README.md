@@ -47,6 +47,7 @@ HTTP 404 erhalten, schalten Sie die API zuerst ein: [Betrieb, „Die API einscha
 | 2m | [Mehrere Sites](mehrere-sites.md) | der Bereich sites: die sichtbaren Siteaccesses mit Sprachen, Wurzelknoten, Design und Adresse, geprüfte Einstellungen (nie ein Geheimnis) |
 | 2n | [Analyse und Audit](analyse-und-audit.md) | die Bereiche analytics und audit: Aufrufzahlen, beliebte Inhalte, Veröffentlichungen pro Tag; das Audit-Log mit den Filtern der Konsole, Kettenzustände |
 | 2o | [Massenoperationen und Content-Jobs](massenoperationen-und-jobs.md) | der Bereich bulk: Content-Jobs des Kernels planen (Probelauf), starten, verfolgen und abbrechen (Teilbaum löschen, kopieren, verschieben, verbergen, Sektion, Zustand, Orte) |
+| 2p | [Der Ereignis-Feed](ereignis-feed.md) | der Bereich events: das Ereignisjournal als seitenweiser Feed nach einem Cursor, wie der Anfragende es lesen darf (das Abfrage-Gegenstück zu Subscriptions und Webhooks) |
 | 2a | [Datentypen in GraphQL](datentypen.md) | die GraphQL-Form jedes Datentyps beim Lesen und das String-Format jedes Datentyps beim Schreiben |
 | 3 | [Authentifizierung](authentifizierung.md) | anonymer Zugriff, persönliche API-Schlüssel, öffentliche Leseschlüssel, auf Siteaccesses beschränkte Schlüssel, OAuth-Token, Sessions; Rotation; die benötigten Rollen und Richtlinien |
 | 4 | [Cache-Tags und Invalidierung](caching-und-invalidierung.md) | der Antwort-Cache, ETags, HTTP-Caching, das Leeren des CDN und der Cache des SDK |

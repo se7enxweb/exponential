@@ -344,7 +344,8 @@ class expGraphQLEventListener
     }
 
     /**
-     * Whether events are noted: the API is switched on and somebody listens (subscriptions, or a webhook).
+     * Whether events are noted: the API is switched on and somebody listens (subscriptions, a webhook, or the feed of
+     * the API set events, rest.ini [ApiOperationSettings] EnabledSetList[]=events).
      *
      * @return bool
      */
@@ -364,7 +365,8 @@ class expGraphQLEventListener
             try
             {
                 self::$active = class_exists( 'eZINI' ) && expGraphQL::setting( 'Enabled', 'disabled' ) === 'enabled'
-                                && ( expGraphQLSubscriptions::enabled() || expGraphQLWebhooks::configuredNames() );
+                                && ( expGraphQLSubscriptions::enabled() || expGraphQLWebhooks::configuredNames()
+                                     || ( class_exists( 'expApiEventOperations' ) && expApiEventOperations::enabled() ) );
             }
             catch ( Throwable $e )
             {
