@@ -36,7 +36,28 @@ they change only the requester's own inbox.
 EnabledSetList[]=notifications
 ```
 
-Live delivery (a stream per recipient) and per-user channel preferences follow; today the channels are chosen per
-siteaccess in usernotification.ini.
+## The live stream per recipient
+
+Every stored notification notes the event `notification.created` (fields `id`, `type`, `source`, `reference`) for its
+owner. The kind is declared for one **recipient**: only the user the notification is for hears it, never another
+user (an administrator neither), never a webhook end point; the recipient is not a field of the event. A client
+follows its own bell live over the GraphQL subscription stream, as SSE at `/api/graphql/subscribe` (or a WebSocket
+through Velocity), and fetches the row with `notificationsGet`:
+
+```bash
+curl -N -H 'Authorization: Bearer expk_...' -H 'Accept: text/event-stream' -H 'Content-Type: application/json' \
+     -d '{"query":"subscription { contentEvents(events: [notification_created]) { id event time data { name value } } }"}' \
+     https://www.example.com/api/graphql/subscribe
+# event: next
+# data: {"data":{"contentEvents":{"event":"notification_created","data":[{"name":"id","value":"14"},
+#        {"name":"type","value":"sandbox.test"},{"name":"source","value":"test"},{"name":"reference","value":"stream-1"}]}}}
+```
+
+A client without a stream polls `events.feed` (`GET /api/content/v1/events/feed?after=<position>&events=notification.created`)
+with the same rule. Both need `usernotification/use`, the set notifications switched on and the event journal
+(subscriptions, webhooks or the set events). Behind PHP-FPM, the web server must pass the stream through unbuffered
+(Apache `flushpackets=on` for the FastCGI proxy, nginx `X-Accel-Buffering: no`); Velocity streams without settings.
+
+Per-user channel preferences follow; today the channels are chosen per siteaccess in usernotification.ini.
 
 Tests: `tests/tests/kernel/classes/api/expApiNotificationOperationsTest.php` (no database).

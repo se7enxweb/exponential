@@ -466,6 +466,9 @@ class expGraphQLWebhooks
         foreach ( $read['events'] as $event )
         {
             unset( $event['_position'] );
+            // an event for one recipient (a notification) is that user's alone: never sent to an end point
+            if ( !empty( $event['recipientId'] ) )
+                continue;
             foreach ( $this->endpoints as $endpoint )
             {
                 if ( $this->wants( $endpoint, $event ) && $this->queue( $endpoint['name'], $event ) )

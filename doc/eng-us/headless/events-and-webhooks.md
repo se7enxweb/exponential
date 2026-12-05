@@ -167,7 +167,8 @@ public function eventKinds()
 
 and notes each event with `expGraphQLEventListener::packageEvent( $kind, array( 'listId' => 18830, 'status' =>
 'confirmed' ), $objectId )`. Rules the kernel enforces: at least two dot-separated segments of lower-case letters and
-digits, at most 64 characters, `object` and/or `policy`, at most 20 fields; only declared fields of the declared type
+digits, at most 64 characters, `object` and/or `policy` (or `recipient` => true: the event is for one user, given as the
+fifth argument of `packageEvent()`, heard by that user only and never sent to a webhook), at most 20 fields; only declared fields of the declared type
 are kept; at most 8 KB of `data`. In the GraphQL enum `ContentEventKind` a package kind is spelled with underscores
 (`newsletter_subscription_confirmed`). `./console exp:graphql:status` lists the registered kinds and refused
 declarations. The fields are the review point that keeps personal data out of the journal: ids and states only, never

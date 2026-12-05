@@ -228,7 +228,8 @@ class expApiEventOperations implements expApiOperationProvider
         {
             $definition = expGraphQLEventKinds::forSiteAccess()->definition( $kind );
             return $definition !== null && expGraphQLSubscriptions::packageEventReadable( $definition, $event,
-                function ( $module, $function ) use ( $user ) { return $user->hasAccessTo( $module, $function ); }, $contentReadable );
+                function ( $module, $function ) use ( $user ) { return $user->hasAccessTo( $module, $function ); }, $contentReadable,
+                $call->public ? 0 : (int)$user->attribute( 'contentobject_id' ) );
         }
         if ( $kind === expGraphQLEvents::CLEAR )
             return true;

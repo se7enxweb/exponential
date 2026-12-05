@@ -26,4 +26,24 @@ anderen ergibt 404 wie eine unbekannte. Als gelesen markieren und entfernen brau
 EnabledSetList[]=notifications
 ```
 
+## Der Live-Strom je Empfänger
+
+Jede gespeicherte Benachrichtigung notiert das Ereignis `notification.created` (Felder `id`, `type`, `source`,
+`reference`) für ihren Besitzer. Die Art ist für einen **Empfänger** deklariert: nur der Benutzer, für den die
+Benachrichtigung ist, erhält sie, nie ein anderer Benutzer (auch kein Administrator), nie ein Webhook-Endpunkt; der
+Empfänger ist kein Feld des Ereignisses. Ein Client folgt seiner eigenen Glocke live über den Strom der
+GraphQL-Subscriptions, als SSE unter `/api/graphql/subscribe` (oder WebSocket über Velocity), und holt die Zeile mit
+`notificationsGet`:
+
+```bash
+curl -N -H 'Authorization: Bearer expk_...' -H 'Accept: text/event-stream' -H 'Content-Type: application/json' \
+     -d '{"query":"subscription { contentEvents(events: [notification_created]) { id event time data { name value } } }"}' \
+     https://www.example.com/api/graphql/subscribe
+```
+
+Ein Client ohne Strom fragt `events.feed` ab (`GET /api/content/v1/events/feed?after=<Position>&events=notification.created`),
+mit derselben Regel. Beides braucht `usernotification/use`, den eingeschalteten Bereich notifications und das
+Ereignisjournal. Hinter PHP-FPM muss der Webserver den Strom ungepuffert durchreichen (Apache `flushpackets=on` für den
+FastCGI-Proxy, nginx `X-Accel-Buffering: no`); Velocity streamt ohne Einstellungen.
+
 Tests: `tests/tests/kernel/classes/api/expApiNotificationOperationsTest.php` (ohne Datenbank).
