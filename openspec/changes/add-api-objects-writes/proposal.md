@@ -23,8 +23,8 @@ so the page and the mutation could drift apart. The operations of the contract r
   `expContentObjectActions::addRelations()`, `addRelation()` and `removeRelations()`, and the form behaves as before.
 - A section for a subtree above `[ContentJobSettings] NowLimit` answers 409 `use_content_job` (the page offers a
   background job there).
-- The purge takes only objects that are in the trash; any other id is skipped and never touched (the trash page's
-  Remove purges any id it is posted).
+- The purge takes only objects that are in the trash (`Exponential\Service\Trash::trashedIDs()`, the kernel's rule
+  that the trash page's Remove follows too since main 42cf1c2ce1); any other id is skipped and never touched.
 
 ## Capabilities
 

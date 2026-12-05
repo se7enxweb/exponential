@@ -91,7 +91,7 @@ class expApiObjectOperationsTest extends PHPUnit\Framework\TestCase
         foreach ( array( 'updateStates(', 'partitionSectionNodes(', 'assignSectionToSubtrees(', 'restoreFromTrash(', 'Trash::purgeObjects(',
                          'expContentObjectActions::addRelations(', 'expContentObjectActions::removeRelations(' ) as $call )
             $this->assertStringContainsString( $call, $api );
-        $this->assertStringContainsString( "'status' => eZContentObject::STATUS_ARCHIVED", $api, 'purges only what is in the trash' );
+        $this->assertStringContainsString( 'Trash::trashedIDs( $ids )', $api, 'purges only what is in the trash, by the kernel\'s own rule' );
     }
 
     public function testKindsAndMerging()

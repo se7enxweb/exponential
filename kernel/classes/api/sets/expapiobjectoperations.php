@@ -467,13 +467,10 @@ class expApiObjectOperations implements expApiOperationProvider
     public static function purge( array $input, expApiOperationCall $call )
     {
         $ids = array_values( array_unique( array_map( 'intval', (array)$input['objectIds'] ) ) );
-        // only what is in the trash: the trash page's Remove purges any id it is given
-        $archived = array();
-        foreach ( (array)eZPersistentObject::fetchObjectList( eZContentObject::definition(), array( 'id' ),
-                                                              array( 'id' => array( $ids ), 'status' => eZContentObject::STATUS_ARCHIVED ), null, null, false ) as $row )
-            $archived[] = (int)$row['id'];
         if ( !class_exists( '\\Exponential\\Service\\Trash' ) )
             require_once 'kernel/private/classes/services/trash.php';
+        // only what is in the trash (the kernel's own rule, which the trash page's Remove follows too); the rest is skipped
+        $archived = \Exponential\Service\Trash::trashedIDs( $ids );
         $purged = $archived ? (int)\Exponential\Service\Trash::purgeObjects( $archived ) : 0;
         return array( 'purged' => $purged, 'skipped' => array_values( array_diff( $ids, $archived ) ) );
     }
