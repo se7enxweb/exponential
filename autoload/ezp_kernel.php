@@ -2342,6 +2342,7 @@ return array(
       'expUserNotificationMessage'                                   => 'kernel/classes/usernotification/expusernotificationmessage.php',
       'expUserNotificationNotifierApi'                               => 'kernel/classes/usernotification/expusernotificationnotifierapi.php',
       'expUserNotificationOutward'                                   => 'kernel/classes/usernotification/expusernotificationoutward.php',
+      'expUserNotificationPreferences'                               => 'kernel/classes/usernotification/expusernotificationpreferences.php',
       'expUserNotificationOutwardChannel'                            => 'kernel/classes/usernotification/expusernotificationoutwardchannel.php',
       'expUserNotificationResult'                                    => 'kernel/classes/usernotification/expusernotificationresult.php',
       'expUserNotificationServerFunctions'                           => 'kernel/classes/usernotification/expusernotificationserverfunctions.php',

@@ -190,24 +190,43 @@ class expUserNotificationService
             // The other channels refer to the stored row, so the system channel goes first.
             if ( in_array( 'system', $resolved['channels'], true ) )
                 $resolved['channels'] = array_merge( array( 'system' ), array_values( array_diff( $resolved['channels'], array( 'system' ) ) ) );
-            $message = new expUserNotificationMessage( $type, $remaining, $data,
-                                                       array( 'source' => $source,
-                                                              'reference' => $reference,
-                                                              'eventKey' => $eventKey,
-                                                              'contentObjectId' => isset( $options['contentObjectId'] ) ? (int)$options['contentObjectId'] : 0,
-                                                              'json' => $json,
-                                                              'outward' => !empty( $options['outward'] ),
-                                                              'service' => $this,
-                                                              'result' => $result ),
-                                                       $resolved['channels'] );
-            foreach ( array_keys( $resolved['skipped'] ) as $name )
+            // The channels each recipient switched off for this type (expUserNotificationPreferences): recipients with the
+            // same channels share one message. Read only when the type goes to a channel that can be switched off.
+            $groups = array();
+            foreach ( $remaining as $userId )
             {
-                if ( expUserNotificationOutward::isOutwardChannel( $name ) )
-                    expUserNotificationOutward::recordUnavailable( $message, $name );
+                $channels = expUserNotificationPreferences::anyOptional( $resolved['channels'] )
+                            ? expUserNotificationPreferences::effective( $resolved['channels'], expUserNotificationPreferences::off( $userId ), (string)$type )
+                            : $resolved['channels'];
+                $groups[implode( ';', $channels )][] = $userId;
             }
-            if ( $resolved['channels'] === array() )
-                return $result;
-            expUserNotificationChannelRegistry::notifier( $resolved['channels'] )->send( $message );
+            $context = array( 'source' => $source,
+                              'reference' => $reference,
+                              'eventKey' => $eventKey,
+                              'contentObjectId' => isset( $options['contentObjectId'] ) ? (int)$options['contentObjectId'] : 0,
+                              'json' => $json,
+                              'outward' => !empty( $options['outward'] ),
+                              'service' => $this,
+                              'result' => $result );
+            foreach ( $groups as $key => $userIds )
+            {
+                $channels = $key === '' ? array() : explode( ';', $key );
+                $message = new expUserNotificationMessage( $type, $userIds, $data, $context, $channels );
+                foreach ( array_keys( $resolved['skipped'] ) as $name )
+                {
+                    if ( expUserNotificationOutward::isOutwardChannel( $name ) )
+                        expUserNotificationOutward::recordUnavailable( $message, $name );
+                }
+                if ( $channels === array() )
+                {
+                    // the site sends the type nowhere, or (without the system channel) the user switched off every channel
+                    if ( $resolved['channels'] !== array() )
+                        foreach ( $userIds as $userId )
+                            $result->addSkipped( $userId, 'channels_off' );
+                    continue;
+                }
+                expUserNotificationChannelRegistry::notifier( $channels )->send( $message );
+            }
         }
         catch ( Throwable $e )
         {

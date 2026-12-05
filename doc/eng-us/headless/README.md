@@ -67,7 +67,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 2z | [Users directory](users.md) | the set users: the user accounts for administrators as the page Check user accounts lists them (state, last sign-in, groups, roles, role assignments, profile fields by the field rule), the user groups; read only (user/hygiene) |
 | 2z | [Content classes](content-classes.md) | the set contentclasses: the class definitions as the class pages show them (groups, patterns, default sort, translations, object counts, every attribute, datatypes); read only (class/*) |
 | 2z | [URL aliases and wildcards](url-aliases.md) | the set urlaliases: the generated and custom aliases of a node, URL wildcards; add and remove as the URL alias pages do (content/urltranslator) |
-| 2z | [Notifications](notifications.md) | the set notifications: the requester's user notifications, unread count, read, dismiss, types |
+| 2z | [Notifications](notifications.md) | the set notifications: the requester's user notifications, unread count, read, dismiss, types, one's own channel preferences per type |
 | 2a | [Datatypes in GraphQL](datatypes.md) | the GraphQL shape of every datatype when read, and the string format of every datatype when written |
 | 3 | [Authentication](authentication.md) | anonymous access, personal API keys, public read keys, keys limited to siteaccesses, OAuth tokens, sessions; rotation; the roles and policies needed |
 | 4 | [Cache tags and invalidation](caching.md) | the response cache, ETags, HTTP caching, CDN purging and the SDK's cache |

@@ -23,7 +23,8 @@ class expApiNotificationOperationsTest extends PHPUnit\Framework\TestCase
         $catalogue = new expApiOperationCatalogue( array( new expApiNotificationOperations() ), expApiOperationCatalogue::reservedPaths(), expApiOperationCatalogue::reservedSchemas() );
         $this->assertSame( array(), $catalogue->errors() );
         $this->assertSame( array( 'notifications.dismiss', 'notifications.get', 'notifications.list', 'notifications.markAllRead', 'notifications.markRead',
-                                  'notifications.types', 'notifications.unreadCount' ), array_keys( $catalogue->operations() ) );
+                                  'notifications.preferences', 'notifications.preferences.set', 'notifications.types', 'notifications.unreadCount' ),
+                           array_keys( $catalogue->operations() ) );
         foreach ( $catalogue->operations() as $id => $operation )
         {
             $this->assertSame( array( 'usernotification', 'use' ), $operation['policy'], $id );

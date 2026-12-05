@@ -12,6 +12,8 @@ Apps die eigenen Benutzer-Benachrichtigungen des Anfragenden, die der admin4-Glo
 | `notifications.markAllRead` | `POST /api/content/v1/notifications/read-all` | `notificationsMarkAllRead` | alle ungelesenen, optional eines `type` oder einer `source` |
 | `notifications.dismiss` | `DELETE .../notifications/{id}` | `notificationsDismiss` | entfernt eine |
 | `notifications.types` | `GET /api/content/v1/notifications/types` | `notificationsTypes` | die Typen der Installation und ihre Kanäle hier |
+| `notifications.preferences` | `GET /api/content/v1/notifications/preferences` | `notificationsPreferences` | je Typ die Kanäle, an die die Site ihn sendet, und ob jeder für den Anfragenden an ist |
+| `notifications.preferences.set` | `PUT /api/content/v1/notifications/preferences` `{"type":"search.saved_matched","channel":"email","enabled":false}` | `notificationsPreferencesSet` | schaltet einen Kanal eines Typs für das eigene Konto an oder aus |
 
 **Zeilen.** Gebaut von `expUserNotificationFeed::row()`, wie Glocke und Listenseite sie bauen: die Texte des Typs, kein
 Link für Inhalte, die weg sind oder die der Anfragende nicht lesen darf.
@@ -25,6 +27,25 @@ anderen ergibt 404 wie eine unbekannte. Als gelesen markieren und entfernen brau
 [ApiOperationSettings]
 EnabledSetList[]=notifications
 ```
+
+## Kanal-Einstellungen
+
+Die Site legt fest, wohin ein Typ geht (`usernotification.ini [Subscriptions] Channels[<Typ>]`, sonst `Channels[*]`).
+Ein Benutzer kann einen Kanal dieser Liste für sein eigenes Konto ausschalten, nie einen hinzufügen und nie `system`
+ausschalten: dieser Kanal führt die Liste, die Glocke und `notifications.list`, auf die sich die anderen Kanäle beziehen.
+Die Wahl liegt in der Benutzereinstellung `usernotification_channels_off` (`expUserNotificationPreferences`), eine
+JSON-Zuordnung je Benutzer; der Kernel wendet sie beim Senden an (`expUserNotificationService::notifyUsers()`:
+Empfänger mit denselben Kanälen teilen sich eine Nachricht). Eine Site, die nur an `system` sendet, liest keine
+Einstellung.
+
+```bash
+curl -s -X PUT -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' \
+     -d '{"type":"search.saved_matched","channel":"email","enabled":false}' https://www.example.com/api/content/v1/notifications/preferences
+```
+
+Die Eingabe hat keine Benutzer-ID: eine Anfrage ändert nur das eigene Konto. Der Schlüssel-Scope `read` genügt, wie beim
+Markieren als gelesen. Probleme: 404 `unknown_type`; 422 `not_a_channel` (die Site sendet den Typ nicht dorthin); 409
+`required_channel` (`system`); 500 `not_stored`.
 
 ## Der Live-Strom je Empfänger
 
