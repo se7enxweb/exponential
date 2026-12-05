@@ -42,7 +42,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 2h | [Media](media.md) | the set media: the image alias catalogue, an image field with its variations, srcset, focal point and crop, file metadata (EXIF without position, PDF pages) |
 | 2i | [Languages (i18n)](i18n.md) | the set i18n: the fallback order of a siteaccess, the translations of an item (outdated, missing), translation coverage of a subtree |
 | 2j | [SEO and routing](seo-and-routing.md) | the set seo: resolve every address as the site does (redirects, aliases, wildcards, not found), hreflang alternates, sitemap entries, the redirects of old addresses |
-| 2k | [The webhooks API](webhooks-api.md) | the set webhooks: end points with their state, the delivery log, a signed test ping, every event kind; never a secret or token in an answer |
+| 2k | [The webhooks API](webhooks-api.md) | the set webhooks: end points with their state, the delivery log, a signed test ping, every event kind; create, update and delete end points, rotate the signing secret (shown once); never a stored secret or token in an answer |
 | 2l | [Accounts (self-service)](accounts.md) | the set account: who am I, preferences a site opens, the own API keys (an API key never makes a key; no 2FA through the API) |
 | 2m | [Multi-site](multi-site.md) | the set sites: the siteaccesses a requester may see with languages, root node, design and address, reviewed settings (never a secret) |
 | 2n | [Analytics and audit](analytics-and-audit.md) | the sets analytics and audit: view counts, popular content, publishing per day; the audit log with the console's filters, chain states |
@@ -52,7 +52,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 2r | [Commerce](commerce.md) | the set commerce: products with prices (VAT, discounts, another currency) and options, the customer's own orders, basket (token or user), checkout through the shop's operations and gateways, wish list |
 | 2s | [Access: what may I do?](access.md) | the set access: per node what the requester may do (edit, remove, move, create which classes, translate which languages), and module functions as yes, limited or no |
 | 2t | [Navigation](navigation.md) | the set navigation: menus (menu.ini classes, depth) and the breadcrumb from the site's root, as the requester may read them |
-| 2u | [Relations, states, sections and the trash](objects.md) | the set objects: relations both ways with their kind, an object's states, the sections, the trash |
+| 2u | [Relations, states, sections and the trash](objects.md) | the set objects: relations both ways with their kind, an object's states, the sections, the trash; set states, assign a section, restore from and purge the trash as the administration pages do; relations added to and removed from a draft as the edit form does |
 | 2v | [Cache: state and purge](cache.md) | the set cache: the state of the HTTP caches, purging them by cache tag (setup/managecache, key scope cache) |
 | 2w | [E-mail preferences and consent](mail-preferences.md) | the set mailpreferences: categories, frequencies, unsubscribe and "send me a link", signed in or by a mail's link, logged as consent |
 | 2x | [Bookmarks](bookmarks.md) | the set bookmarks: the signed-in user's bookmarks of content and their folders |

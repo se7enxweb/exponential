@@ -90,8 +90,8 @@ the user agent are never answered.
 | `account.avatar.delete` | `DELETE /api/content/v1/account/avatar` | `accountAvatarDelete` | remove the picture |
 
 - Fields are answered only where the field rules of the API allow them (`expApiOperationCall::fieldShown()`,
-  graphql.ini `HiddenFieldList[]`, `HiddenDatatypeList[]` ...); the account itself (`ezuser`) and passwords never,
-  whatever those rules say. An image field is answered as the address of its original.
+  graphql.ini `HiddenFieldList[]`, `HiddenDatatypeList[]` ...); the account itself (`ezuser`), passwords and the
+  two-factor setup (`sevenxauthentication2fa`) never, whatever those rules say. An image field is answered as the address of its original.
 - Only the fields of `[AccountApiSettings] ProfileFieldList[]` (none by default) are changed, and only text-like
   datatypes: `ezstring`, `eztext`, `ezinteger`, `ezfloat`, `ezboolean` (`0`/`1`), `ezurl` (http or https), `ezemail`.
   A value is checked before anything is written (one line for `ezstring` and its length, numbers, no control

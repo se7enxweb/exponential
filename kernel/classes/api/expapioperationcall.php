@@ -63,13 +63,20 @@ class expApiOperationCall
         $this->baseUrl = (string)$baseUrl;
     }
 
+    /**
+     * Datatypes never answered, whatever graphql.ini says: the second factor of a sign-in (sevenxauthentication2fa)
+     * belongs to the web form only (doc/eng-us/headless/account.md), so a site's own HiddenDatatypeList[] cannot let it out.
+     */
+    const NEVER_DATATYPES = array( 'sevenxauthentication2fa' );
+
     /** @var array|null the field rules of graphql.ini (fieldRules()), per request */
     protected static $fieldRules = null;
 
     /**
      * The rules every operation that answers content fields applies, the same the GraphQL API applies (graphql.ini
-     * [GraphQLSettings]): HiddenFieldList[] (<class>/<attribute>, or a star for every class) and HiddenDatatypeList[] are never
-     * answered; a field of a datatype of AnonymousHiddenDatatypeList[] (ezemail by default, also where the setting is
+     * [GraphQLSettings]): HiddenFieldList[] (<class>/<attribute>, or a star for every class) and HiddenDatatypeList[] (ezuser,
+     * ezpassword and sevenxauthentication2fa by default) are never
+     * answered, nor ever a datatype of NEVER_DATATYPES (the second factor); a field of a datatype of AnonymousHiddenDatatypeList[] (ezemail by default, also where the setting is
      * missing) is answered to signed-in requests only, unless AnonymousAllowedFieldList[] names it.
      *
      * @param array|null $rules tests: the rules instead of graphql.ini (null: forget the ones read)
@@ -99,7 +106,7 @@ class expApiOperationCall
     /** @return array the rules where graphql.ini says nothing */
     protected static function defaultFieldRules()
     {
-        return array( 'HiddenFieldList' => array(), 'HiddenDatatypeList' => array( 'ezuser', 'ezpassword' ),
+        return array( 'HiddenFieldList' => array(), 'HiddenDatatypeList' => array( 'ezuser', 'ezpassword', 'sevenxauthentication2fa' ),
                       'AnonymousHiddenDatatypeList' => array( 'ezemail' ), 'AnonymousAllowedFieldList' => array() );
     }
 
@@ -119,6 +126,8 @@ class expApiOperationCall
         $named = function ( array $list ) use ( $class, $attribute ) {
             return in_array( $class . '/' . $attribute, $list, true ) || in_array( '*/' . $attribute, $list, true );
         };
+        if ( in_array( (string)$datatype, self::NEVER_DATATYPES, true ) )
+            return false;
         if ( in_array( (string)$datatype, $rules['HiddenDatatypeList'], true ) || $named( $rules['HiddenFieldList'] ) )
             return false;
         if ( !$signedIn && in_array( (string)$datatype, $rules['AnonymousHiddenDatatypeList'], true ) && !$named( $rules['AnonymousAllowedFieldList'] ) )

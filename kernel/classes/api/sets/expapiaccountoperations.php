@@ -389,7 +389,7 @@ class expApiAccountOperations implements expApiOperationEventProvider
     const PROFILE_DATATYPES = array( 'ezstring', 'eztext', 'ezinteger', 'ezfloat', 'ezboolean', 'ezurl', 'ezemail' );
 
     /** Datatypes never answered or written by the profile, whatever graphql.ini says */
-    const NEVER_DATATYPES = array( 'ezuser', 'ezpassword' );
+    const NEVER_DATATYPES = array( 'ezuser', 'ezpassword', 'sevenxauthentication2fa' );
 
     /** The picture types taken */
     const AVATAR_TYPES = array( 'image/jpeg', 'image/png', 'image/gif', 'image/webp' );
@@ -449,6 +449,9 @@ class expApiAccountOperations implements expApiOperationEventProvider
      */
     public static function fieldEditable( $class, $identifier, $datatype, array $list )
     {
+        // never the account, a password or the second factor, whatever ProfileFieldList[] names
+        if ( in_array( (string)$datatype, self::NEVER_DATATYPES, true ) )
+            return false;
         return in_array( (string)$identifier, $list, true ) && in_array( (string)$datatype, self::PROFILE_DATATYPES, true )
             && expApiOperationCall::fieldShown( (string)$class, (string)$identifier, (string)$datatype, true );
     }
@@ -532,6 +535,20 @@ class expApiAccountOperations implements expApiOperationEventProvider
         return $object;
     }
 
+    /**
+     * Whether account.profile.get answers a field: the field rules of the API (graphql.ini), and never the account, a
+     * password or the second factor (NEVER_DATATYPES), whatever those rules say.
+     *
+     * @param eZContentObjectAttribute $attribute
+     * @param string $class
+     * @param expApiOperationCall $call
+     * @return bool
+     */
+    public static function shownInProfile( $attribute, $class, expApiOperationCall $call )
+    {
+        return !in_array( (string)$attribute->attribute( 'data_type_string' ), self::NEVER_DATATYPES, true ) && $call->showsField( $attribute, (string)$class );
+    }
+
     public static function profileGet( array $input, expApiOperationCall $call )
     {
         $object = self::ownObject( $call );
@@ -542,8 +559,7 @@ class expApiAccountOperations implements expApiOperationEventProvider
         foreach ( (array)$object->attribute( 'data_map' ) as $identifier => $attribute )
         {
             $datatype = (string)$attribute->attribute( 'data_type_string' );
-            // the field rules of the API (graphql.ini), and never the account or a password, whatever they say
-            if ( in_array( $datatype, self::NEVER_DATATYPES, true ) || !$call->showsField( $attribute, $class ) )
+            if ( !self::shownInProfile( $attribute, $class, $call ) )
                 continue;
             if ( $datatype === 'ezimage' )
             {

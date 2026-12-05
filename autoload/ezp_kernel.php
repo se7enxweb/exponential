@@ -1365,6 +1365,7 @@ return array(
       'expConfigPhpEditor'                                           => 'kernel/classes/expconfigphpeditor.php',
       'expConsentContext'                                            => 'kernel/classes/mailpreferences/expconsentcontext.php',
       'expConsentLog'                                                => 'kernel/classes/mailpreferences/expconsentlog.php',
+      'expContentObjectActions'                                      => 'kernel/classes/expcontentobjectactions.php',
       'expContentAccessReport'                                       => 'kernel/private/classes/expcontentaccessreport.php',
       'expContentApi'                                                => 'kernel/classes/contentapi/expcontentapi.php',
       'expContentApiContext'                                         => 'kernel/classes/contentapi/expcontentapicontext.php',
