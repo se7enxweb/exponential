@@ -1226,6 +1226,7 @@ return array(
       'expApiAccountOperations'                                      => 'kernel/classes/api/sets/expapiaccountoperations.php',
       'expApiAnalyticsOperations'                                    => 'kernel/classes/api/sets/expapianalyticsoperations.php',
       'expApiAuditOperations'                                        => 'kernel/classes/api/sets/expapiauditoperations.php',
+      'expApiBulkOperations'                                         => 'kernel/classes/api/sets/expapibulkoperations.php',
       'expApiCoreOperations'                                         => 'kernel/classes/api/expapicoreoperations.php',
       'expApiEzjscoreBridge'                                         => 'kernel/classes/api/ezjscore/expapiezjscorebridge.php',
       'expApiEzjscoreInventory'                                      => 'kernel/classes/api/ezjscore/expapiezjscoreinventory.php',
