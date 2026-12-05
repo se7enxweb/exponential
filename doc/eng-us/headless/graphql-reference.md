@@ -498,8 +498,11 @@ Short form; the complete shapes are on [Datatypes in GraphQL](datatypes.md).
   (`small`, `medium`, `large`).
 - An alias is made when it is first asked for. Its address may be a signed address of the form
   `/content/image/<payload>.<signature>/<file name>`: use it as it is; never build image addresses yourself.
-- `RichText` has `html` (rendered as the site renders it), `text` (plain), `xml` (stored) and
-  `excerpt(length: 200)` (plain text cut at a word).
+- `RichText` has `html` (rendered as the site renders it), `text` (plain), `xml` (stored),
+  `excerpt(length: 200)` (plain text cut at a word) and `links: [RichTextLink!]!` (every link of the XML with
+  `urlId`, `url`, `nodeId`, `objectId`, `nodeRemoteId`, `objectRemoteId`, `href` and `anchor`; `href` is the address
+  the site links to, resolved with the reader's rights, `null` for content the reader may not read). See
+  [Datatypes in GraphQL](datatypes.md#rich-text-ezxmltext--richtext).
 
 ## Tags, layouts, migrations and the website sidebar
 

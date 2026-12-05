@@ -320,7 +320,7 @@ Choose the style before clients depend on it: a client's queries name the types 
 | `ezdate` | `String`, `2026-10-29` |
 | `ezdatetime` | `String`, ISO 8601 |
 | `eztime` | `String`, `13:45:00` |
-| `ezxmltext` | `RichText`: `html`, `text`, `xml`, `excerpt(length: 200)` |
+| `ezxmltext` | `RichText`: `html`, `text`, `xml`, `excerpt(length: 200)`, `links` (`RichTextLink`: `urlId`, `url`, `nodeId`, `objectId`, `nodeRemoteId`, `objectRemoteId`, `href`, `anchor`) |
 | `ezimage` | `Image`: `url(alias:)`, `width`, `height`, `mimeType` (each with `alias`), `alt`, `variations(aliases:)` |
 | `ezbinaryfile`, `ezmedia` | `BinaryFile`: `fileName`, `mimeType`, `size`, `url` (the download address) |
 | `ezprice` | `Price`: `price`, `incVat`, `exVat`, `vatPercent` |
@@ -496,6 +496,19 @@ body { html }                  # rendered HTML, as the site shows it
 body { text }                  # plain text, one line per block
 body { xml }                   # the stored XML
 teaser_intro { excerpt(length: 80) }   # the start of the plain text, cut at a word, ending in …
+body { xml links { urlId url nodeId objectId href anchor } }   # the XML and the address of every link in it
+```
+
+The stored XML names an external address by an entry of the table `ezurl` (`<link url_id="12">`) and content by its
+node or object id. `links` gives each link the address the site itself links to (`href`), resolved with the rights
+of the reader: an external address only when it is `http`, `https`, `mailto`, `tel` or relative, the URL alias of
+the content in the siteaccess that answers, and `null` for content the reader may not read. `url` is the stored
+address as data (never `//host`); link with `href`. At most 500 links of a field are resolved, in a fixed number of
+queries.
+
+```json
+"links": [ { "urlId": 12, "url": "https://exponential.earth/", "nodeId": null, "objectId": null, "href": "https://exponential.earth/", "anchor": null },
+           { "urlId": null, "url": null, "nodeId": 58, "objectId": 57, "href": "https://example.com/about/company", "anchor": null } ]
 ```
 
 ```json

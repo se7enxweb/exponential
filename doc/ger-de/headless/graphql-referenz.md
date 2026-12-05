@@ -506,8 +506,11 @@ Die Kurzform; die vollständigen Gestalten stehen unter [Datentypen in GraphQL](
 - Ein Alias wird erzeugt, wenn er zum ersten Mal verlangt wird. Seine Adresse kann eine signierte Adresse der Form
   `/content/image/<payload>.<signature>/<file name>` sein: Verwenden Sie sie, wie sie ist; bauen Sie Bildadressen nie
   selbst.
-- `RichText` hat `html` (gerendert, wie die Website es rendert), `text` (reiner Text), `xml` (gespeichert) und
-  `excerpt(length: 200)` (reiner Text, an einer Wortgrenze gekürzt).
+- `RichText` hat `html` (gerendert, wie die Website es rendert), `text` (reiner Text), `xml` (gespeichert),
+  `excerpt(length: 200)` (reiner Text, an einer Wortgrenze gekürzt) und `links: [RichTextLink!]!` (jeder Link des XML
+  mit `urlId`, `url`, `nodeId`, `objectId`, `nodeRemoteId`, `objectRemoteId`, `href` und `anchor`; `href` ist die
+  Adresse, auf die die Website verlinkt, mit den Rechten des Lesers aufgelöst, `null` für Inhalte, die er nicht lesen
+  darf). Siehe [Datentypen in GraphQL](datentypen.md#rich-text-ezxmltext--richtext).
 
 ## Tags, Layouts, Migrationen und die Website-Seitenleiste
 
