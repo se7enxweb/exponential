@@ -73,7 +73,7 @@ Arbeit, die eine View, ein Befehl und ein Cronjob-Teil gemeinsam nutzen, liegt i
 
 | Service | Methoden |
 |---|---|
-| `Exponential\Service\Trash` | `canEmpty()`, `purgeObjects()`, `emptyArchived()`, `purgeInBatches()` |
+| `Exponential\Service\Trash` | `canEmpty()`, `purgeObjects()`, `trashedIDs()`, `emptyArchived()`, `purgeInBatches()` |
 | `SessionGarbageCollector` | `collect()` |
 | `DraftsCleanup` | `cleanup()` (verwendet von `old_drafts_cleanup` und `internal_drafts_cleanup`) |
 | `TrashRecord`, `TrashList` | Papierkorb-Einträge und -Listen |
