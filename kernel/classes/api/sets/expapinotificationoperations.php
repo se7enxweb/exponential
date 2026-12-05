@@ -10,10 +10,14 @@
  *   POST   /api/content/v1/notifications/read-all                   notificationsMarkAllRead  every unread one (type, source)
  *   DELETE /api/content/v1/notifications/notifications/{id}         notificationsDismiss      removes one
  *   GET    /api/content/v1/notifications/types                      notificationsTypes        the types and their channels here
+ *   GET    /api/content/v1/notifications/preferences                notificationsPreferences     the requester's channels per type
+ *   PUT    /api/content/v1/notifications/preferences                notificationsPreferencesSet  a channel of a type on or off
  *
  * A row is built by expUserNotificationFeed::row(), as the bell and the list page build it: the type's texts, no link
  * for content that is gone or that the requester may not read. Policy usernotification/use, signed-in users only;
- * another user's notification answers 404 like an unknown one.
+ * another user's notification answers 404 like an unknown one. The channel preferences are the requester's own
+ * (expUserNotificationPreferences): a channel the site sends a type to can be switched off, the system channel never,
+ * and no channel the site does not send the type to can be added.
  *
  * The live stream per recipient: the event notification.created is declared for one recipient (only the user the
  * notification is for hears it, never a webhook), noted when a notification is stored, so a client follows its own
@@ -115,6 +119,17 @@ class expApiNotificationOperations implements expApiOperationEventProvider
                                                                  'channels' => array( 'type' => 'array', 'items' => $string, 'description' => 'Where a notification of the type goes here (usernotification.ini [Subscriptions]).' ) ) ),
             'NotificationsTypes' => array( 'type' => 'object', 'required' => array( 'items' ),
                                            'properties' => array( 'items' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/NotificationsType' ) ) ) ),
+            'NotificationsChannelPreference' => array( 'type' => 'object', 'required' => array( 'channel', 'enabled', 'required', 'available' ),
+                'properties' => array( 'channel' => $string,
+                                       'enabled' => array( 'type' => 'boolean', 'description' => 'The requester gets notifications of the type on this channel.' ),
+                                       'required' => array( 'type' => 'boolean', 'description' => 'Cannot be switched off (the system channel: the list and the bell).' ),
+                                       'available' => array( 'type' => 'boolean', 'description' => 'The channel works on this installation now (an e-mail transport is set up ...).' ) ) ),
+            'NotificationsTypePreference' => array( 'type' => 'object', 'required' => array( 'type', 'label', 'channels' ),
+                'properties' => array( 'type' => $string, 'label' => $string,
+                                       'channels' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/NotificationsChannelPreference' ),
+                                                            'description' => 'The channels the site sends the type to; only these can be switched.' ) ) ),
+            'NotificationsPreferences' => array( 'type' => 'object', 'required' => array( 'items' ),
+                'properties' => array( 'items' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/NotificationsTypePreference' ) ) ) ),
         );
     }
 
@@ -156,6 +171,19 @@ class expApiNotificationOperations implements expApiOperationEventProvider
                    'handler' => array( __CLASS__, 'dismiss' ) ) + $common,
             array( 'id' => 'notifications.types', 'http' => array( 'GET', '/types' ), 'summary' => 'The notification types of the installation and the channels each goes to here.',
                    'output' => $ref( 'NotificationsTypes' ), 'handler' => array( __CLASS__, 'types' ) ) + $common,
+            array( 'id' => 'notifications.preferences', 'http' => array( 'GET', '/preferences' ),
+                   'summary' => 'The requester\'s own channels per notification type: which channels the site sends each type to and which are on.',
+                   'output' => $ref( 'NotificationsPreferences' ), 'problems' => array( 401 => array( 'unauthorized' ), 403 => array( 'forbidden' ) ),
+                   'handler' => array( __CLASS__, 'preferences' ) ) + $common,
+            array( 'id' => 'notifications.preferences.set', 'kind' => 'mutation', 'http' => array( 'PUT', '/preferences' ),
+                   'summary' => 'Switches a channel of a notification type on or off for the requester\'s own account; never the system channel, never a channel the site does not send the type to.',
+                   'input' => $object( array( 'type' => array( 'type' => 'string', 'maxLength' => 100, 'pattern' => self::TYPE_PATTERN ),
+                                              'channel' => array( 'type' => 'string', 'pattern' => '^[a-z][a-z0-9_]{0,49}$' ),
+                                              'enabled' => array( 'type' => 'boolean' ) ), array( 'type', 'channel', 'enabled' ) ),
+                   'output' => $ref( 'NotificationsTypePreference' ), 'scope' => 'read',
+                   'problems' => array( 401 => array( 'unauthorized' ), 403 => array( 'forbidden' ), 404 => array( 'unknown_type' ),
+                                        409 => array( 'required_channel' ), 422 => array( 'not_a_channel' ), 500 => array( 'not_stored' ) ),
+                   'handler' => array( __CLASS__, 'setPreference' ) ) + $common,
         );
     }
 
@@ -252,6 +280,27 @@ class expApiNotificationOperations implements expApiOperationEventProvider
         foreach ( expUserNotificationTypeRegistry::labels() as $type => $label )
             $items[] = array( 'type' => (string)$type, 'label' => (string)$label, 'channels' => expUserNotificationSubscriptions::names( $type ) );
         return array( 'items' => $items );
+    }
+
+    public static function preferences( array $input, expApiOperationCall $call )
+    {
+        return array( 'items' => expUserNotificationPreferences::overview( self::userId( $call ) ) );
+    }
+
+    public static function setPreference( array $input, expApiOperationCall $call )
+    {
+        // the requester's own account only: there is no user id in the input
+        $refusal = expUserNotificationPreferences::set( self::userId( $call ), (string)$input['type'], (string)$input['channel'], !empty( $input['enabled'] ) );
+        $problems = array( 'unknown_type' => array( 404, 'There is no notification type ' . $input['type'] . '.' ),
+                           'not_a_channel' => array( 422, 'Notifications of ' . $input['type'] . ' do not go to the channel ' . $input['channel'] . ' on this site.' ),
+                           'required_channel' => array( 409, 'The channel ' . $input['channel'] . ' cannot be switched off: the list of notifications is kept there.' ),
+                           'not_stored' => array( 500, 'The preference could not be stored.' ) );
+        if ( $refusal !== null )
+            throw new expApiProblem( $problems[$refusal][0], $problems[$refusal][1], $refusal );
+        foreach ( expUserNotificationPreferences::overview( self::userId( $call ) ) as $item )
+            if ( $item['type'] === (string)$input['type'] )
+                return $item;
+        throw new expApiProblem( 404, 'There is no notification type ' . $input['type'] . '.', 'unknown_type' );
     }
 }
 

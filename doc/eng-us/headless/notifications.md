@@ -13,6 +13,8 @@ notifications on Symfony Notifier).
 | `notifications.markAllRead` | `POST /api/content/v1/notifications/read-all` | `notificationsMarkAllRead` | every unread one, optionally of a `type` or `source`: `changed`, `unread` |
 | `notifications.dismiss` | `DELETE .../notifications/{id}` | `notificationsDismiss` | removes one |
 | `notifications.types` | `GET /api/content/v1/notifications/types` | `notificationsTypes` | the types of the installation and the channels each goes to here (usernotification.ini `[Subscriptions]`) |
+| `notifications.preferences` | `GET /api/content/v1/notifications/preferences` | `notificationsPreferences` | per type, the channels the site sends it to and whether each is on for the requester |
+| `notifications.preferences.set` | `PUT /api/content/v1/notifications/preferences` `{"type":"search.saved_matched","channel":"email","enabled":false}` | `notificationsPreferencesSet` | switches one channel of one type on or off for the requester's own account |
 
 ```bash
 curl -s -H "Authorization: Bearer $KEY" "https://www.example.com/api/content/v1/notifications/notifications?state=unread&limit=2"
@@ -35,6 +37,28 @@ they change only the requester's own inbox.
 [ApiOperationSettings]
 EnabledSetList[]=notifications
 ```
+
+## Channel preferences
+
+The site decides where each type goes (`usernotification.ini [Subscriptions] Channels[<type>]`, else `Channels[*]`). A
+user can switch off a channel of that list for their own account, never add one, and never switch off `system`: that
+channel keeps the list, the bell and `notifications.list`, which the other channels refer to. The choice is kept as the
+user preference `usernotification_channels_off` (`expUserNotificationPreferences`), one JSON map per user; the kernel
+applies it when it sends (`expUserNotificationService::notifyUsers()`: recipients with the same channels share one
+message). A site that sends to `system` only reads no preference at all.
+
+```bash
+curl -s -H "Authorization: Bearer $KEY" https://www.example.com/api/content/v1/notifications/preferences
+# {"items":[{"type":"search.saved_matched","label":"New hits for a saved search","channels":[
+#   {"channel":"system","enabled":true,"required":true,"available":true},
+#   {"channel":"email","enabled":true,"required":false,"available":true}]}]}
+curl -s -X PUT -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' \
+     -d '{"type":"search.saved_matched","channel":"email","enabled":false}' https://www.example.com/api/content/v1/notifications/preferences
+```
+
+There is no user id in the input: a request changes only the requester's own account. The key scope `read` is enough,
+as for marking read. Problems: 404 `unknown_type`; 422 `not_a_channel` (the site does not send the type there); 409
+`required_channel` (`system`); 500 `not_stored`.
 
 ## The live stream per recipient
 
