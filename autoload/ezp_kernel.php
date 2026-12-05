@@ -1278,6 +1278,7 @@ return array(
       'expApiSiteOperations'                                         => 'kernel/classes/api/sets/expapisiteoperations.php',
       'expApiTronOperations'                                         => 'kernel/classes/api/sets/expapitronoperations.php',
       'expApiWebhookOperations'                                      => 'kernel/classes/api/sets/expapiwebhookoperations.php',
+      'expApiWorkflowOperations'                                     => 'kernel/classes/api/sets/expapiworkflowoperations.php',
       'expAudit'                                                     => 'kernel/classes/audit/expaudit.php',
       'expAuditAlertEvaluator'                                       => 'kernel/classes/audit/alerts/expauditalertevaluator.php',
       'expAuditAlertRule'                                            => 'kernel/classes/audit/expauditalertrule.php',
