@@ -1254,6 +1254,7 @@ return array(
       'expApiKeySchema'                                              => 'kernel/classes/apikey/expapikeyschema.php',
       'expApiMailPreferenceOperations'                               => 'kernel/classes/api/sets/expapimailpreferenceoperations.php',
       'expApiMediaOperations'                                        => 'kernel/classes/api/sets/expapimediaoperations.php',
+      'expApiMediaUploads'                                           => 'kernel/classes/api/expapimediauploads.php',
       'expApiMigrationOperations'                                    => 'kernel/classes/api/sets/expapimigrationoperations.php',
       'expApiNavigationOperations'                                   => 'kernel/classes/api/sets/expapinavigationoperations.php',
       'expApiNotificationOperations'                                 => 'kernel/classes/api/sets/expapinotificationoperations.php',

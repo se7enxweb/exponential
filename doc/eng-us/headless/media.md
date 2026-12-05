@@ -9,6 +9,7 @@ variation, a ready `srcset`, the focal point and crop rectangle editors set, and
 | `media.aliases` | `GET /api/content/v1/media/aliases` | `mediaAliases` | the aliases (`image.ini [AliasSettings] AliasList[]`) with their largest box and filters, the generation mode, the formats negotiated |
 | `media.image` | `GET /api/content/v1/media/images/{contentId}/{attribute}[?aliases=small,large&language=]` | `mediaImage` | original, variations (url, width, height, type), `srcset`, `focalPoint`, `crop`, `alternativeText`, `formats` |
 | `media.metadata` | `GET /api/content/v1/media/files/{contentId}/{attribute}` | `mediaMetadata` | image, file or media field: file name, type, size, dimensions, PDF pages, EXIF without position |
+| `media.upload.sign`, `media.upload.status`, `media.upload.commit` | `POST /media/uploads`, `GET /media/uploads/{uploadId}`, `POST /media/uploads/{uploadId}/commit` | `mediaUploadSign`, `mediaUploadStatus`, `mediaUploadCommit` | a file into a field of your draft by a signed address (see [Uploading a file into a draft](#uploading-a-file-into-a-draft-signed-uploads)) |
 
 **Off by default.** Switch it on per siteaccess:
 
@@ -90,15 +91,61 @@ curl -s -X POST -H "Authorization: Bearer $KEY" -H 'Content-Type: application/js
 `content/edit`, and only the author of the draft; 409 `not_a_draft` for any other version, 409 `unsupported` for an
 SVG or an image without a stored original, 422 for values outside 0 to 1.
 
-## Next in this set
+## Uploading a file into a draft (signed uploads)
 
-Signed uploads follow in a later change (`media.upload.sign`, a quarantined upload checked by `UploadCheckList[]`,
-`media.upload.commit` into a draft field).
+A front end puts a file into an image, file or media field of a draft in three steps; the file itself never travels
+with the key:
+
+| Step | REST | GraphQL | What |
+|---|---|---|---|
+| 1 sign | `POST /api/content/v1/media/uploads` | `mediaUploadSign` | `contentId`, `version` (a draft of yours, e.g. from `editorialDraftsCreate`), `attribute`, `name`, `type`, `size`: answers the `url` to send the file to, `method` PUT, `headers`, `maxBytes` and the `upload` |
+| 2 send | `PUT <url>` (`/api/content/v1/media/uploads/{uploadId}/file?expires=&signature=`) | - | the file as the body, **no key**: the signature is the permission; one file, at most the signed size |
+| 3 commit | `POST /api/content/v1/media/uploads/{uploadId}/commit` | `mediaUploadCommit` | writes the checked file into the field of the draft (`text`: the alternative text of an image, the shown name of a file); the draft is not published |
+
+`media.upload.status` (`GET /api/content/v1/media/uploads/{uploadId}`, `mediaUploadStatus`) answers the upload: `state`
+(signed, received, refused, committed), `bytes`, `sha256`, `reason` when it was refused, `expires`.
+
+```bash
+curl -s -X POST -H 'Authorization: Bearer expk_...' -H 'Content-Type: application/json' \
+     -d '{"contentId":344,"version":2,"attribute":"image","name":"orange dot.png","type":"image/png","size":73}' \
+     https://www.example.com/api/content/v1/media/uploads
+# {"upload":{"uploadId":"8ba7...","state":"signed","name":"orange_dot.png","size":73,...},
+#  "url":"https://www.example.com/api/content/v1/media/uploads/8ba7.../file?expires=...&signature=...","method":"PUT",...}
+curl -s -X PUT -H 'Content-Type: image/png' --data-binary @dot.png '<url>'
+# {"uploadId":"8ba7...","state":"received","bytes":73,"sha256":"7749...",...}
+curl -s -X POST -H 'Authorization: Bearer expk_...' -H 'Content-Type: application/json' \
+     -d '{"text":"An orange dot"}' https://www.example.com/api/content/v1/media/uploads/8ba7.../commit
+# {"uploadId":"8ba7...","state":"committed","contentId":344,"version":2,"attribute":"image",...}
+```
+
+**The checks.** Between step 2 and 3 the file waits in a quarantine directory outside the storage
+(`var/<site>/api/uploads`, denied to the web server). It has passed graphql.ini `MaxUploadSize` and every check of
+`UploadCheckList[]` (the virus scanner and type filter the GraphQL uploads use); a refused file is removed at once and
+the PUT answers 422 `refused` with the reason. The commit checks the draft and the rights again and that the file is
+unchanged (sha256), and writes it as the GraphQL API writes an upload. Uploads expire after
+`rest.ini [MediaApiSettings] UploadLinkTTL` seconds (default 900) and are removed when the next one is signed.
+
+**Who.** `content/edit`, only the author of the draft, and only a field the contract shows (graphql.ini
+`HiddenFieldList[]`, `HiddenDatatypeList[]`): a hidden field answers 404 as a missing one. The upload belongs to the user
+who signed it; nobody else sees or commits it.
+
+| HTTP | `code` | When |
+|---|---|---|
+| 400 | `bad_request` | the field takes no file; an empty body |
+| 403 | `forbidden` | not the author of the draft; a wrong or expired signature on the PUT |
+| 404 | `not_found` | no such draft field, a hidden field, an upload that is not yours or expired |
+| 409 | `not_a_draft` / `conflict` / `not_received` | not a draft; a second file for one upload; commit before a checked file |
+| 410 | `expired` | the upload expired before its file came |
+| 413 | `too_large` | more bytes than the upload was signed for |
+| 422 | `too_large` / `refused` | a size above `MaxUploadSize` when signing; refused by `UploadCheckList[]` |
 
 ## Tests
 
 `tests/tests/kernel/classes/api/expApiMediaOperationsTest.php`: descriptors, the alias catalogue from the geometry
 filters, srcset, the EXIF subset without position, PDF pages, answers fitting their schemas.
+`tests/tests/kernel/classes/api/expApiMediaUploadsTest.php`: the signature bound to the upload and its expiry, the
+checks of the bytes, quarantine with `UploadCheckList[]` (a refused file is removed), the answer without a path, the
+sweep, the PUT route only beside the set.
 
 ## Related pages
 

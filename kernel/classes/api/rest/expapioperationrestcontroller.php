@@ -46,7 +46,49 @@ class expApiOperationRestController extends expContentApiRestController
         if ( $catalogue->operation( 'export.pdfDownload' ) !== null )
             $routes['expApiOperation_export_pdf_id_file'] = new ezpRestVersionedRoute(
                 new ezpMvcRailsRoute( '/export/pdf/:id/file', __CLASS__, array( 'http-get' => 'exportFile' ) ), expContentApi::VERSIONS );
+        // the file of a signed upload of the set media (media.upload.sign): PUT with the file as the body
+        if ( $catalogue->operation( 'media.upload.sign' ) !== null )
+            $routes['expApiOperation_media_uploads_id_file'] = new ezpRestVersionedRoute(
+                new ezpMvcRailsRoute( '/media/uploads/:uploadId/file', __CLASS__, array( 'http-put' => 'uploadFile' ) ), expContentApi::VERSIONS );
         return $routes;
+    }
+
+    /**
+     * The file of a signed upload (expApiMediaUploads), for a valid signed address: the signature is the permission, so
+     * the request needs no key. It takes one file, of at most the size the upload was signed for, into quarantine and
+     * runs graphql.ini MaxUploadSize and UploadCheckList[] on it; media.upload.commit writes it into the draft.
+     */
+    public function doUploadFile()
+    {
+        if ( ( $refusal = $this->begin() ) !== null )
+            return $refusal;
+        $id = isset( $this->request->variables['uploadId'] ) ? rawurldecode( (string)$this->request->variables['uploadId'] ) : '';
+        $expires = isset( $this->request->get['expires'] ) ? (string)$this->request->get['expires'] : '';
+        $signature = isset( $this->request->get['signature'] ) ? (string)$this->request->get['signature'] : '';
+        if ( !expApiMediaUploads::verify( $id, $expires, $signature ) )
+            return $this->problem( 403, 'forbidden', 'The upload address is not valid, or it has expired: sign a new upload (mediaUploadSign).' );
+        $record = expApiMediaUploads::fetch( $id );
+        if ( $record === null )
+            return $this->problem( 404, 'not_found', 'The upload is gone: sign a new one.' );
+        $body = (string)$this->request->body;
+        $problem = expApiMediaUploads::receiveProblem( $record, strlen( $body ), time() );
+        if ( $problem !== null )
+            return $this->problem( $problem[0], $problem[1], $problem[2] );
+        try
+        {
+            $record = expApiMediaUploads::receive( $record, $body );
+        }
+        catch ( expApiProblem $e )
+        {
+            return $this->problem( 500, 'internal', $e->getMessage() );
+        }
+        $answer = expApiMediaUploads::answer( $record );
+        if ( $record['state'] === expApiMediaUploads::REFUSED )
+            return $this->problem( 422, 'refused', 'The file was refused: ' . $answer['reason'] );
+        $response = new ezpRestMvcResult();
+        $response->status = new expContentApiRestResponse( 200, self::encode( $answer ), array( 'Content-Type' => 'application/json; charset=UTF-8',
+                                                                                              'Cache-Control' => 'private, no-store' ) + $this->rateHeaders );
+        return $response;
     }
 
     /**

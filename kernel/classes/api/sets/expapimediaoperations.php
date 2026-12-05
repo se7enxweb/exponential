@@ -6,6 +6,12 @@
  *   GET /api/content/v1/media/images/{contentId}/{attribute}   mediaImage      an image field: aliases, srcset, focal point
  *   GET /api/content/v1/media/files/{contentId}/{attribute}    mediaMetadata   an image or file field: size, type, EXIF
  *                                                                              without position, PDF pages
+ *   POST /api/content/v1/media/images/{contentId}/{attribute}/focal-point            mediaFocalPointSet  (a draft of the requester)
+ *   POST /api/content/v1/media/uploads                          mediaUploadSign    a signed upload address for a file field of
+ *                                                                              a draft of the requester
+ *   PUT  /api/content/v1/media/uploads/{uploadId}/file?expires=&signature=        the file itself (no key: the signature)
+ *   GET  /api/content/v1/media/uploads/{uploadId}               mediaUploadStatus  received, refused (with the reason) ...
+ *   POST /api/content/v1/media/uploads/{uploadId}/commit        mediaUploadCommit  the checked file into the draft's field
  *
  * Alias addresses are the ones the site itself links (signed on-demand addresses where image.ini [AliasSettings]
  * AliasGeneration=on-demand); WebP and AVIF are negotiated on the same address by the browser's Accept header where
@@ -37,7 +43,7 @@ class expApiMediaOperations implements expApiOperationProvider
 
     public function version()
     {
-        return '1';
+        return '2';
     }
 
     public function isAvailable()
@@ -100,6 +106,28 @@ class expApiMediaOperations implements expApiOperationProvider
                                           'exif' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/MediaExifEntry' ),
                                                            'description' => 'A fixed subset of EXIF (camera, exposure, date); never a position or serial number.' ),
                                       ) ),
+            'MediaUploadSigned' => array( 'type' => 'object', 'required' => array( 'upload', 'url', 'method', 'headers', 'maxBytes' ),
+                                          'properties' => array(
+                                              'upload' => array( '$ref' => '#/components/schemas/MediaUpload' ),
+                                              'url' => array( 'type' => 'string', 'description' => 'Send the file as the body of a PUT to this address, without a key, before upload.expires.' ),
+                                              'method' => array( 'type' => 'string', 'enum' => array( 'PUT' ) ),
+                                              'headers' => array( 'type' => 'object', 'additionalProperties' => array( 'type' => 'string' ),
+                                                                  'description' => 'The headers to send with the file.' ),
+                                              'maxBytes' => array( 'type' => 'integer', 'description' => 'The most bytes the address takes.' ) ) ),
+            'MediaUpload' => array( 'type' => 'object',
+                                    'required' => array( 'uploadId', 'state', 'contentId', 'version', 'attribute', 'language', 'name', 'type', 'size', 'bytes', 'sha256', 'reason', 'expires' ),
+                                    'properties' => array(
+                                        'uploadId' => $string,
+                                        'state' => array( 'type' => 'string', 'enum' => array( 'signed', 'received', 'refused', 'committed' ) ),
+                                        'contentId' => array( 'type' => 'integer' ), 'version' => array( 'type' => 'integer' ),
+                                        'attribute' => $string, 'language' => $string,
+                                        'name' => array( 'type' => 'string', 'description' => 'The file name, without a path.' ),
+                                        'type' => array( 'type' => 'string', 'description' => 'The MIME type the client named.' ),
+                                        'size' => array( 'type' => 'integer', 'description' => 'The most bytes the upload was signed for.' ),
+                                        'bytes' => $nullableInt + array( 'description' => 'The bytes received; null before.' ),
+                                        'sha256' => $nullableString,
+                                        'reason' => $nullableString + array( 'description' => 'Why the file was refused (UploadCheckList[], MaxUploadSize).' ),
+                                        'expires' => $string ) ),
         );
     }
 
@@ -137,6 +165,32 @@ class expApiMediaOperations implements expApiOperationProvider
                    ) ),
                    'output' => array( '$ref' => '#/components/schemas/MediaFocalPointResult' ), 'policy' => array( 'content', 'edit' ), 'internal' => true,
                    'handler' => array( __CLASS__, 'setFocalPoint' ) ),
+            array( 'id' => 'media.upload.sign', 'kind' => 'mutation', 'http' => array( 'POST', '/uploads' ),
+                   'summary' => 'A short-lived signed address to send one file to, for a file field of a draft of the requester.',
+                   'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'contentId', 'version', 'attribute', 'name', 'size' ), 'properties' => array(
+                       'contentId' => array( 'type' => 'integer', 'minimum' => 1 ),
+                       'version' => array( 'type' => 'integer', 'minimum' => 1, 'description' => 'A draft of the requester (editorialDraftsCreate).' ),
+                       'attribute' => array( 'type' => 'string', 'pattern' => '^[a-z0-9_]{1,50}$', 'description' => 'An image, file or media field.' ),
+                       'language' => array( 'type' => 'string', 'pattern' => '^[a-z]{3}-[A-Z]{2}$', 'description' => 'Default: the draft\'s initial language.' ),
+                       'name' => array( 'type' => 'string', 'minLength' => 1, 'maxLength' => 255, 'description' => 'The file name (no path is kept).' ),
+                       'type' => array( 'type' => 'string', 'maxLength' => 100, 'pattern' => '^[a-zA-Z0-9.+-]+/[a-zA-Z0-9.+-]+$' ),
+                       'size' => array( 'type' => 'integer', 'minimum' => 1, 'description' => 'The size of the file in bytes: the address takes no more.' ),
+                   ) ),
+                   'output' => array( '$ref' => '#/components/schemas/MediaUploadSigned' ), 'policy' => array( 'content', 'edit' ), 'internal' => true,
+                   'handler' => array( __CLASS__, 'signUpload' ) ),
+            array( 'id' => 'media.upload.status', 'http' => array( 'GET', '/uploads/{uploadId}' ), 'summary' => 'An upload of the requester: received, refused with the reason, committed.',
+                   'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'uploadId' ),
+                                     'properties' => array( 'uploadId' => array( 'type' => 'string', 'pattern' => '^[0-9a-f]{32}$' ) ) ),
+                   'output' => array( '$ref' => '#/components/schemas/MediaUpload' ), 'policy' => array( 'content', 'edit' ), 'internal' => true,
+                   'handler' => array( __CLASS__, 'uploadStatus' ) ),
+            array( 'id' => 'media.upload.commit', 'kind' => 'mutation', 'http' => array( 'POST', '/uploads/{uploadId}/commit' ),
+                   'summary' => 'Writes a received and checked upload into its field of the draft (the draft is not published).',
+                   'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'uploadId' ), 'properties' => array(
+                       'uploadId' => array( 'type' => 'string', 'pattern' => '^[0-9a-f]{32}$' ),
+                       'text' => array( 'type' => 'string', 'maxLength' => 255, 'description' => 'The alternative text (image) or the file name shown (file).' ),
+                   ) ),
+                   'output' => array( '$ref' => '#/components/schemas/MediaUpload' ), 'policy' => array( 'content', 'edit' ), 'internal' => true,
+                   'handler' => array( __CLASS__, 'commitUpload' ) ),
         );
     }
 
@@ -427,6 +481,123 @@ class expApiMediaOperations implements expApiOperationProvider
         return array( 'contentId' => (int)$object->attribute( 'id' ), 'attribute' => $identifier, 'version' => (int)$input['version'],
                       'focalPoint' => is_array( $focal ) ? array( 'x' => (float)$focal['x'], 'y' => (float)$focal['y'] ) : null,
                       'crop' => is_array( $crop ) ? array( 'x' => (float)$crop['x'], 'y' => (float)$crop['y'], 'width' => (float)$crop['width'], 'height' => (float)$crop['height'] ) : null );
+    }
+
+    // ------------------------------------------------------------------ signed uploads
+
+    /**
+     * A file field of a draft of the requester, which the contract shows (the field privacy rule).
+     *
+     * @return array( eZContentObject, eZContentObjectVersion, string language, eZContentObjectAttribute )
+     */
+    protected static function draftFileField( $contentId, $versionNumber, $identifier, $language, expApiOperationCall $call )
+    {
+        $object = eZContentObject::fetch( (int)$contentId );
+        if ( !$object instanceof eZContentObject || !$object->canRead() )
+            throw new expApiProblem( 404, 'There is no content ' . (int)$contentId . ' this request may read.' );
+        $version = $object->version( (int)$versionNumber );
+        if ( !$version instanceof eZContentObjectVersion || !$version->canVersionRead() )
+            throw new expApiProblem( 404, 'There is no version ' . (int)$versionNumber . ' you may read.' );
+        if ( !in_array( (int)$version->attribute( 'status' ), array( eZContentObjectVersion::STATUS_DRAFT, eZContentObjectVersion::STATUS_INTERNAL_DRAFT ), true ) )
+            throw new expApiProblem( 409, 'A file is uploaded into a draft; version ' . (int)$versionNumber . ' is no draft.', 'not_a_draft' );
+        $language = $language !== null && $language !== '' ? (string)$language : (string)$version->initialLanguageCode();
+        if ( (int)$version->attribute( 'creator_id' ) !== (int)$call->user->attribute( 'contentobject_id' ) || !$object->canEdit( false, false, false, $language ) )
+            throw new expApiProblem( 403, 'Only the author of the draft who may edit the content uploads into it.' );
+        $attribute = null;
+        foreach ( (array)$version->contentObjectAttributes( $language ) as $candidate )
+        {
+            if ( (string)$candidate->attribute( 'contentclass_attribute_identifier' ) === (string)$identifier )
+                $attribute = $candidate;
+        }
+        if ( !$attribute instanceof eZContentObjectAttribute || !$call->showsField( $attribute, (string)$object->attribute( 'class_identifier' ) ) )
+            throw new expApiProblem( 404, "The draft has no field $identifier in $language." );
+        if ( !in_array( (string)$attribute->attribute( 'data_type_string' ), expGraphQLFieldInput::fileDatatypes(), true ) )
+            throw new expApiProblem( 400, "The field $identifier takes no file.", 'bad_request' );
+        return array( $object, $version, $language, $attribute );
+    }
+
+    /** An upload of the requester, or 404. */
+    protected static function ownUpload( $id, expApiOperationCall $call )
+    {
+        $record = expApiMediaUploads::fetch( (string)$id );
+        if ( $record === null || (int)$record['userId'] !== (int)$call->user->attribute( 'contentobject_id' ) || (int)$record['expires'] < time() )
+            throw new expApiProblem( 404, 'There is no upload ' . (string)$id . ' of yours.' );
+        return $record;
+    }
+
+    public static function signUpload( array $input, expApiOperationCall $call )
+    {
+        list( $object, $version, $language, $attribute ) = self::draftFileField( $input['contentId'], $input['version'], $input['attribute'],
+                                                                                 $input['language'] ?? null, $call );
+        $max = expGraphQLUpload::maxBytes();
+        if ( (int)$input['size'] > $max )
+            throw new expApiProblem( 422, 'The file is larger than ' . $max . ' bytes (graphql.ini MaxUploadSize).', 'too_large' );
+        expApiMediaUploads::sweep();
+        $expires = time() + expApiMediaUploads::ttl();
+        $record = array( 'id' => expApiMediaUploads::newId(), 'userId' => (int)$call->user->attribute( 'contentobject_id' ),
+                         'objectId' => (int)$object->attribute( 'id' ), 'version' => (int)$version->attribute( 'version' ), 'language' => $language,
+                         'attribute' => (string)$input['attribute'], 'name' => expApiMediaUploads::safeName( $input['name'] ),
+                         'type' => isset( $input['type'] ) ? strtolower( (string)$input['type'] ) : 'application/octet-stream',
+                         'size' => (int)$input['size'], 'state' => expApiMediaUploads::SIGNED, 'expires' => $expires, 'created' => time() );
+        if ( !expApiMediaUploads::store( $record ) )
+            throw new expApiProblem( 500, 'The upload could not be prepared.' );
+        $prefix = rtrim( (string)eZINI::instance( 'rest.ini' )->variable( 'System', 'ApiPrefix' ), '/' );
+        return array( 'upload' => expApiMediaUploads::answer( $record ),
+                      'url' => $call->baseUrl . $prefix . expContentApi::PATH . '/media/uploads/' . $record['id'] . '/file?expires=' . $expires
+                               . '&signature=' . expApiMediaUploads::signature( $record['id'], $expires ),
+                      'method' => 'PUT', 'headers' => array( 'Content-Type' => $record['type'] ), 'maxBytes' => (int)$record['size'] );
+    }
+
+    public static function uploadStatus( array $input, expApiOperationCall $call )
+    {
+        return expApiMediaUploads::answer( self::ownUpload( $input['uploadId'], $call ) );
+    }
+
+    public static function commitUpload( array $input, expApiOperationCall $call )
+    {
+        $record = self::ownUpload( $input['uploadId'], $call );
+        if ( $record['state'] !== expApiMediaUploads::RECEIVED )
+            throw new expApiProblem( 409, 'The upload is ' . $record['state'] . ( $record['state'] === expApiMediaUploads::REFUSED ? ': ' . ( $record['reason'] ?? '' ) : '' )
+                                          . '; only a received and checked file is committed.', 'not_received' );
+        // the draft and the rights again: they may have changed since the upload was signed
+        list( $object, $version, $language, $attribute ) = self::draftFileField( $record['objectId'], $record['version'], $record['attribute'], $record['language'], $call );
+        $file = expApiMediaUploads::filePath( $record['id'] );
+        if ( !is_file( $file ) || (string)hash_file( 'sha256', $file ) !== (string)$record['sha256'] )
+            throw new expApiProblem( 409, 'The file of the upload is gone or changed; sign a new upload.', 'not_received' );
+        $dir = eZSys::cacheDirectory() . '/api/uploads/' . bin2hex( random_bytes( 8 ) );
+        if ( !is_dir( $dir ) && !@mkdir( $dir, 0770, true ) )
+            throw new expApiProblem( 500, 'The upload could not be written.' );
+        $path = $dir . '/' . $record['name'];
+        try
+        {
+            if ( !@copy( $file, $path ) )
+                throw new expApiProblem( 500, 'The upload could not be written.' );
+            $text = isset( $input['text'] ) ? str_replace( '|', ' ', (string)$input['text'] ) : '';
+            if ( $text === '' && (string)$attribute->attribute( 'data_type_string' ) === 'ezbinaryfile' )
+                $text = (string)$record['name'];
+            $db = eZDB::instance();
+            $db->begin();
+            if ( $attribute->fromString( $path . ( $text !== '' ? '|' . $text : '' ) ) === false )
+            {
+                $db->rollback();
+                throw new expApiProblem( 422, 'The file could not be stored in the field ' . $record['attribute'] . '.', 'invalid' );
+            }
+            $attribute->store();
+            $version->setAttribute( 'modified', time() );
+            $version->store();
+            $db->commit();
+        }
+        finally
+        {
+            @unlink( $path );
+            @rmdir( $dir );
+        }
+        @unlink( $file );
+        $record['state'] = expApiMediaUploads::COMMITTED;
+        $record['committed'] = time();
+        expApiMediaUploads::store( $record );
+        $call->addTags( array( 'o' . (int)$record['objectId'] ) );
+        return expApiMediaUploads::answer( $record );
     }
 
     protected static function field( array $input, expApiOperationCall $call, array $types )

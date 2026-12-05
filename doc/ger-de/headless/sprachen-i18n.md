@@ -56,10 +56,13 @@ curl -s https://www.example.com/api/content/v1/i18n/status/99
 | 401 / 403 | `unauthorized` / `forbidden` | `coverage` ohne `content/translations` |
 | 404 | `not_found` | kein solcher Inhalt oder Knoten für den Anfragenden, oder der Bereich ist aus |
 
-## Als Nächstes in diesem Bereich
+## Maschinelle Übersetzung in einen Entwurf
 
-`i18n.translate.request` (maschinelle Übersetzung in einen Entwurf über die Übersetzungsanbieter des
-Intelligence-Bereichs, mit Job-ID) kommt mit jenem Bereich.
+Eine maschinelle Übersetzung anzufordern ist der Bereich `translation` von Exponential Intelligence (expai 0.0.1.26 und
+später), nicht dieser, weil sie über den Übersetzungsabgleich von expai läuft: `translation.status` (die Übersetzungen
+einer Seite mit Zustand, Dienst und Job), `translation.request` (eine Sprache in einen Entwurf einreihen; antwortet mit
+der Job-ID, verfolgt mit `jobs.get`) und `translation.skip`, mit den Ereignissen `translation.requested` und
+`translation.ready`. Siehe `doc/translation-api.ger-DE.md` der Erweiterung.
 
 ## Tests
 

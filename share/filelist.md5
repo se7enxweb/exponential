@@ -32,7 +32,7 @@ da08b7036fa3ea877d5b1208eeb18149  CONTRIBUTING.md
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-64341939cb833fa79807eed974550b0b  autoload/ezp_kernel.php
+40d4d1699b9dd4bdddd28307182342e0  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -7466,7 +7466,7 @@ f09668b1488cc3ed0c3ae2609fa01911  doc/eng-us/guides/view-count-statistics.md
 ba6c6e3806e95b1fc79ffa6020f4bac3  doc/eng-us/guides/your-devices-and-sessions.md
 6764f45d48ef6d9c205c6e76aee4db3b  doc/eng-us/headless/feature-sets.md
 7547292d23359433013bdd264cd1e885  doc/eng-us/headless/health-and-status.md
-67493d9f25ffe4958a65cd2ab506aa94  doc/eng-us/headless/i18n.md
+b9c93cccd92d128397e271f2bbcf76bd  doc/eng-us/headless/i18n.md
 554378ae00738f75dbc7be5372e2d3b1  doc/eng-us/headless/services-bridge.md
 1c81757d060b7e379ad2e1008e1868d0  doc/eng-us/headless/tron-tools.md
 2165760a8a6bea511771f89960e46839  doc/eng-us/headless/webhooks-api.md
@@ -24889,13 +24889,13 @@ ca22b117445181dbbc99bab874c01079  kernel/classes/api/expapicoreoperations.php
 7e2aa7406e3b47e5550fae25ea00af9a  kernel/classes/api/ezjscore/expapiezjscoreinventory.php
 2ccb6de477fe027ea04ac3de2f6d4e55  kernel/classes/api/ezjscore/expapiezjscoreschemas.php
 4bfaea2e407e437ee6c7787c2ecc50dc  kernel/classes/api/ezjscore/expapifunction.php
-8029a813c5c3ee11db5a746513475942  kernel/classes/api/rest/expapioperationrestcontroller.php
+0afa96658c91fe25f6934d87a89fb958  kernel/classes/api/rest/expapioperationrestcontroller.php
 b4c654f152dc1e3c4ac0b4687109b239  kernel/classes/api/sets/expapiaccountoperations.php
 aff49465767d1493865576806c630b7b  kernel/classes/api/sets/expapianalyticsoperations.php
 c1b40345a7e4662d4b036fd3ed14daf9  kernel/classes/api/sets/expapiauditoperations.php
 83c8028740c48403e935fa87d00fa66e  kernel/classes/api/sets/expapihealthoperations.php
 99c2ee8694617e4bed2c43edb1b2ead7  kernel/classes/api/sets/expapii18noperations.php
-215b975e45416577610e2c74ea9f5c70  kernel/classes/api/sets/expapimediaoperations.php
+92b7486199b332713c8c36fb877c87e0  kernel/classes/api/sets/expapimediaoperations.php
 e16a24a72d7d7b4cb8d9c83c4a913004  kernel/classes/api/sets/expapisearchoperations.php
 b5dd8adc355bc0ac7916102da979e625  kernel/classes/api/sets/expapiseooperations.php
 6a91fd8666b706437e1224a123ab6ccf  kernel/classes/api/sets/expapisiteoperations.php
@@ -27733,7 +27733,7 @@ a15d5f32c852908c7d475f3bbfc5fa04  openspec/changes/add-api-health/specs/api/heal
 11b737c7cb540a292708f61d5fb9a8a2  openspec/changes/add-api-health/tasks.md
 3749ce0c856ed8998aa50406e07bce58  openspec/changes/add-api-i18n/proposal.md
 ab0c41a6ff6d770940fb51aff921037f  openspec/changes/add-api-i18n/specs/api/i18n/spec.md
-f2bb915e1b091cfedb2741891ad6a859  openspec/changes/add-api-i18n/tasks.md
+ab4c90d8f9f51c42291ee5e74346009b  openspec/changes/add-api-i18n/tasks.md
 b100875d02b5cf0554be1b9eb0123526  openspec/changes/add-api-media/proposal.md
 6ae8ce6937db951244b9e569046acaf1  openspec/changes/add-api-media/specs/api/media/spec.md
 bd03bcf329ec6a3ca749c4927dbf6fd0  openspec/changes/add-api-media/tasks.md
@@ -27948,7 +27948,7 @@ cd6e72f7a165cd2867446bc7bc7aad5a  settings/package.ini
 21696fbd63b02afd759ad1e39c5a8e8a  settings/rad.ini
 ed3939b3ee8263c326063584d635acc9  settings/requestclassifier.ini
 f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
-33a32c7ea283807d2c4e3c9cdb8a5ad9  settings/rest.ini
+316e60695e1510c3a50102371d5c066d  settings/rest.ini
 0e25e6140fca0aab71d94cdb05352146  settings/secrets.ini
 b75d6cc4813cbfb205d287d31c50890a  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
@@ -29685,7 +29685,7 @@ fdbab4541fae7d18d96987e6b1b23f69  tests/tests/kernel/classes/api/expApiAnalytics
 bb7882811664cdde8a2b4501bc1f21a2  tests/tests/kernel/classes/api/expApiEzjscoreBridgeTest.php
 726fc49dc9613f2b6adcee12bd1ab4d6  tests/tests/kernel/classes/api/expApiHealthOperationsTest.php
 615336ab79509367e7e7f8ef40a4fafd  tests/tests/kernel/classes/api/expApiI18nOperationsTest.php
-7b66e3b165170ca23236d88dd242d673  tests/tests/kernel/classes/api/expApiMediaOperationsTest.php
+b7791adac6ebe8e3797b5c6fb9ef16b2  tests/tests/kernel/classes/api/expApiMediaOperationsTest.php
 a65de98c3bd7197e2515c4ebb3bc6324  tests/tests/kernel/classes/api/expApiOperationTest.php
 e8a53d9066ede77253da37754428e19c  tests/tests/kernel/classes/api/expApiSearchOperationsTest.php
 7c3fb5beaa8ab1c106bb5067aec22769  tests/tests/kernel/classes/api/expApiSeoOperationsTest.php
@@ -32056,7 +32056,7 @@ ef0318b88e6088d9d7b7bb21ec527b6d  doc/eng-us/headless/events-and-webhooks.md
 c61bdb813348be7c37dcd4d4f1fcbcdd  doc/eng-us/headless/operations.md
 9c8f557204f9d08be8b5b3df452e16ab  doc/eng-us/headless/compatibility-and-upgrades.md
 4e64fa97ceb813995ed931adea51a4c7  doc/eng-us/headless/maintainer-guide.md
-11c56ac86ca6f24ba6f316759fa1fdcf  doc/eng-us/headless/media.md
+deafcb4c4af41c09cbfa421a758a928d  doc/eng-us/headless/media.md
 bff77fe9f7876b56209ddd4dc7e77073  doc/eng-us/headless/multi-site.md
 79d8163321dcaa22166bbb9343006eb5  doc/eng-us/headless/cookbook.md
 9b02c36685dad1b3b391e0c0790f5add  doc/ger-de/headless/authentifizierung.md
@@ -32069,13 +32069,13 @@ d1bdaf13fd8dc9f356c3390f493c8387  doc/ger-de/headless/graphql-referenz.md
 b533ae4a87ce392030cbb5766d568ade  doc/ger-de/headless/kompatibilitaet-und-upgrades.md
 5bc3b40ec03424eba6f10caf998a2101  doc/ger-de/headless/konten.md
 8ff1eaa1253e4cf31ca759932135e36c  doc/ger-de/headless/leitfaden-fuer-maintainer.md
-93111aa8335c23cfd84438ff4225be44  doc/ger-de/headless/medien.md
+0960b617f6c54cee97297eb531d44716  doc/ger-de/headless/medien.md
 66056dcee7f76eadd84caadd48c9b0b0  doc/ger-de/headless/mehrere-sites.md
 512ea751f6910db889cf2636d520656b  doc/ger-de/headless/README.md
 aa948bd9c810de631efa9e1e35c6a247  doc/ger-de/headless/analyse-und-audit.md
 ab06397d7dfccc2ce05f329caf7b9ab0  doc/ger-de/headless/rezepte.md
 0e69c9c16ebfc9df7ae68f9d58cceda3  doc/ger-de/headless/seo-und-routing.md
-b2ce112bc3973ff241673bd49d2f6abf  doc/ger-de/headless/sprachen-i18n.md
+7667c45dc184549427c2ac7d12cecd3d  doc/ger-de/headless/sprachen-i18n.md
 420b3fbe1c4b7103ca6024c4c24e1c50  doc/ger-de/headless/suche.md
 f81bb9f1cf07b0e236b204500bfb2e2e  doc/ger-de/headless/tron-werkzeuge.md
 72c951e104903ca45bc89e7a40e29e6b  doc/ger-de/headless/ueberblick.md

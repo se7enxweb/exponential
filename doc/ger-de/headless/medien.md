@@ -65,12 +65,55 @@ Varianten anderer Versionen bleiben unberührt, und das Veröffentlichen des Ent
 `null` entfernt ihn. `content/edit`, nur der Autor des Entwurfs; 409 `not_a_draft` für jede andere Version, 409
 `unsupported` für SVG oder ein Bild ohne gespeichertes Original, 422 für Werte außerhalb von 0 bis 1.
 
-## Als Nächstes in diesem Bereich
+## Eine Datei in einen Entwurf hochladen (signierte Uploads)
 
-Signierte Uploads folgen in einer späteren Änderung (`media.upload.sign`, ein Upload in Quarantäne, geprüft von
-`UploadCheckList[]`, `media.upload.commit` in ein Feld eines Entwurfs).
+Ein Frontend bringt eine Datei in drei Schritten in ein Bild-, Datei- oder Medienfeld eines Entwurfs; die Datei selbst
+reist nie mit dem Schlüssel:
+
+| Schritt | REST | GraphQL | Was |
+|---|---|---|---|
+| 1 signieren | `POST /api/content/v1/media/uploads` | `mediaUploadSign` | `contentId`, `version` (ein eigener Entwurf, z. B. aus `editorialDraftsCreate`), `attribute`, `name`, `type`, `size`: antwortet mit der `url` für die Datei, `method` PUT, `headers`, `maxBytes` und dem `upload` |
+| 2 senden | `PUT <url>` (`/api/content/v1/media/uploads/{uploadId}/file?expires=&signature=`) | - | die Datei als Body, **ohne Schlüssel**: die Signatur ist die Berechtigung; eine Datei, höchstens die signierte Größe |
+| 3 übernehmen | `POST /api/content/v1/media/uploads/{uploadId}/commit` | `mediaUploadCommit` | schreibt die geprüfte Datei in das Feld des Entwurfs (`text`: Alternativtext eines Bildes, angezeigter Name einer Datei); der Entwurf wird nicht veröffentlicht |
+
+`media.upload.status` (`GET /api/content/v1/media/uploads/{uploadId}`, `mediaUploadStatus`) liefert den Upload: `state`
+(signed, received, refused, committed), `bytes`, `sha256`, `reason` bei einer Ablehnung, `expires`.
+
+```bash
+curl -s -X POST -H 'Authorization: Bearer expk_...' -H 'Content-Type: application/json' \
+     -d '{"contentId":344,"version":2,"attribute":"image","name":"punkt.png","type":"image/png","size":73}' \
+     https://www.example.com/api/content/v1/media/uploads
+curl -s -X PUT -H 'Content-Type: image/png' --data-binary @punkt.png '<url>'
+curl -s -X POST -H 'Authorization: Bearer expk_...' -H 'Content-Type: application/json' \
+     -d '{"text":"Ein orangefarbener Punkt"}' https://www.example.com/api/content/v1/media/uploads/<uploadId>/commit
+```
+
+**Die Prüfungen.** Zwischen Schritt 2 und 3 liegt die Datei in einem Quarantäneverzeichnis außerhalb des Speichers
+(`var/<site>/api/uploads`, für den Webserver gesperrt). Sie hat graphql.ini `MaxUploadSize` und jede Prüfung aus
+`UploadCheckList[]` bestanden (Virenscanner und Typfilter der GraphQL-Uploads); eine abgelehnte Datei wird sofort
+gelöscht, und der PUT antwortet 422 `refused` mit dem Grund. Die Übernahme prüft Entwurf und Rechte erneut und dass die
+Datei unverändert ist (sha256), und schreibt sie, wie die GraphQL-API einen Upload schreibt. Uploads verfallen nach
+`rest.ini [MediaApiSettings] UploadLinkTTL` Sekunden (Vorgabe 900) und werden beim nächsten Signieren entfernt.
+
+**Wer.** `content/edit`, nur der Autor des Entwurfs und nur ein Feld, das der Vertrag zeigt (graphql.ini
+`HiddenFieldList[]`, `HiddenDatatypeList[]`): ein verborgenes Feld antwortet 404 wie ein fehlendes. Der Upload gehört dem
+Benutzer, der ihn signiert hat; niemand sonst sieht oder übernimmt ihn.
+
+| HTTP | `code` | Wann |
+|---|---|---|
+| 400 | `bad_request` | das Feld nimmt keine Datei; ein leerer Body |
+| 403 | `forbidden` | nicht der Autor des Entwurfs; eine falsche oder abgelaufene Signatur beim PUT |
+| 404 | `not_found` | kein solches Feld im Entwurf, ein verborgenes Feld, ein fremder oder abgelaufener Upload |
+| 409 | `not_a_draft` / `conflict` / `not_received` | kein Entwurf; eine zweite Datei für einen Upload; Übernahme vor einer geprüften Datei |
+| 410 | `expired` | der Upload ist abgelaufen, bevor die Datei kam |
+| 413 | `too_large` | mehr Bytes als signiert |
+| 422 | `too_large` / `refused` | beim Signieren größer als `MaxUploadSize`; von `UploadCheckList[]` abgelehnt |
 
 ## Tests
+
+`tests/tests/kernel/classes/api/expApiMediaUploadsTest.php`: die an Upload und Ablauf gebundene Signatur, die Prüfung
+der Bytes, die Quarantäne mit `UploadCheckList[]` (eine abgelehnte Datei wird gelöscht), die Antwort ohne Pfad, das
+Aufräumen, die PUT-Route nur neben dem Bereich.
 
 `tests/tests/kernel/classes/api/expApiMediaOperationsTest.php`: Deskriptoren, der Aliaskatalog aus den
 Geometrie-Filtern, srcset, die EXIF-Auswahl ohne Standort, PDF-Seiten, Antworten passend zu ihren Schemas.
