@@ -29,6 +29,7 @@ class expAuditIndexSettings
             'AuditIndexSettings/IndexReads' => 'disabled',
             'AuditIndexSettings/FullText' => 'enabled',
             'AuditIndexSettings/KeepDays' => '730',
+            'AuditIndexSettings/NodeName' => '',
             'AuditConsoleSettings/PageSize' => '50',
             'AuditConsoleSettings/ReauthForManage' => 'disabled',
             'AuditConsoleSettings/ReauthMinutes' => '10',
@@ -47,7 +48,7 @@ class expAuditIndexSettings
 
     /**
      * @return array index (bool), batchSize, indexReads (bool), fullText (bool), keepDays, pageSize, reauth (bool),
-     *               reauthMinutes, maxExport, maxBackgroundExport, pseudonymiseAfterDays
+     *               reauthMinutes, maxExport, maxBackgroundExport, pseudonymiseAfterDays, nodeName
      */
     public static function get()
     {
@@ -88,6 +89,7 @@ class expAuditIndexSettings
             'maxExport' => max( 1, (int)$v['AuditConsoleSettings/MaxExportRecords'] ),
             'maxBackgroundExport' => max( 1, (int)$v['AuditConsoleSettings/MaxBackgroundExportRecords'] ),
             'pseudonymiseAfterDays' => max( 1, (int)$v['AuditPrivacySettings/PseudonymiseAfterDays'] ),
+            'nodeName' => trim( (string)$v['AuditIndexSettings/NodeName'] ),
         );
     }
 }
