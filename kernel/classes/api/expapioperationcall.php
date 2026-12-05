@@ -74,7 +74,8 @@ class expApiOperationCall
 
     /**
      * The rules every operation that answers content fields applies, the same the GraphQL API applies (graphql.ini
-     * [GraphQLSettings]): HiddenFieldList[] (<class>/<attribute>, or a star for every class) and HiddenDatatypeList[] are never
+     * [GraphQLSettings]): HiddenFieldList[] (<class>/<attribute>, or a star for every class) and HiddenDatatypeList[] (ezuser,
+     * ezpassword and sevenxauthentication2fa by default) are never
      * answered, nor ever a datatype of NEVER_DATATYPES (the second factor); a field of a datatype of AnonymousHiddenDatatypeList[] (ezemail by default, also where the setting is
      * missing) is answered to signed-in requests only, unless AnonymousAllowedFieldList[] names it.
      *

@@ -4,8 +4,9 @@
 
 ### Requirement: Profile fields through the field rules
 `account.profile.get` SHALL answer only fields that `expApiOperationCall::fieldShown()` allows, and never a field of
-the datatypes `ezuser` or `ezpassword`. `account.profile.update` SHALL write only fields of `ProfileFieldList[]` of a
-text-like datatype that the API may answer.
+the datatypes `ezuser`, `ezpassword` or `sevenxauthentication2fa` (the second factor), whatever the field rules say.
+`account.profile.update` SHALL write only fields of `ProfileFieldList[]` of a text-like datatype that the API may
+answer, and never one of those datatypes.
 
 #### Scenario: A field outside the list
 - **WHEN** a user changes a field that is not in `ProfileFieldList[]`
