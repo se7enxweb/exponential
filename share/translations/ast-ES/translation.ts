@@ -87495,4 +87495,146 @@ Tendrás de camudar la clas del nodu cola función d'intercambiu.</translation>
         <translation>Fai tamién les variantes WebP y AVIF dempués de publicar.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Avisos</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Tolos avisos</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Nun hai avisos nuevos</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Descartar</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Triba</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Toles tribes</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Condición</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Too</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Ensin lleer</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Lleíos</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>De</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Hasta</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Aplicar el filtru</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count avisos</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Marcar too como lleío</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Estáu</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Títulu</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Testu</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Data</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Aiciones</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Nuevu</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Marcar como ensin lleer</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Marcar como lleíu</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Desaniciar</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>¿Desaniciar esti avisu?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Nun s&apos;alcontraron avisos</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Nada concasa col filtru, o entá nun se t&apos;unvió nada.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Avisos</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Avisos: %count nuevos</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>El conteníu yá nun esiste.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Yá nun tienes permisu pa lleer esti conteníu.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Avisu desconocíu</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Avisu d&apos;un tipu desconocíu</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+</context>
 </TS>

@@ -194,6 +194,7 @@
   --a4-z-sidebar-handle: 140;
   --a4-z-controlbar: 200;
   --a4-z-drag-target: 999;
+  --a4-z-header-notice: 1019;   /* one-time notices of a header item: under the header and its open panels */
   --a4-z-header: 1020;
   --a4-z-sidebar-toggle: 1030;
   --a4-z-menu: 1040;
@@ -2519,3 +2520,16 @@ a.a4-current-user-name { color: var(--a4-ink); font-weight: normal; text-decorat
    one level) point the other way when the page reads right to left. The layout itself follows the direction through
    logical properties (margin-inline-start ...) and the :where([dir="rtl"]) rules after the rules they mirror. */
 :where([dir="rtl"]) :is(.a4-bi-chevron-right, .a4-bi-chevron-left, .a4-bi-chevron-double-right, .a4-bi-chevron-double-left, .a4-bi-arrow-right, .a4-bi-arrow-left, .a4-bi-arrow-up-right, .a4-bi-arrow-down-right, .a4-bi-arrow-90deg-up, .a4-bi-box-arrow-right, .a4-bi-box-arrow-left, .a4-bi-box-arrow-up-right, .a4-bi-caret-right-fill, .a4-bi-caret-left-fill, .a4-bi-reply, .a4-bi-forward) { scale: -1 1; }
+
+/* ---- User notifications list (usernotification/list) ----------------------------------------------------------
+   An unread row has a bar on its start edge and a bold title besides the "New" badge, so the state is not colour
+   alone; colours come from the tokens, which switch with the colour mode. */
+.a4-notif-list .a4-table > tbody > tr.is-unread > td:first-child { box-shadow: inset 3px 0 0 var(--a4-accent); }
+.a4-notif-list .a4-table > tbody > tr.is-unread > td { background-color: var(--a4-accent-soft); }
+.a4-notif-list .a4-table > tbody > tr.is-unread .a4-notif-title { font-weight: var(--a4-weight-strong); color: var(--a4-ink); }
+.a4-notif-list .a4-table > tbody > tr:not(.is-unread) .a4-notif-title { color: var(--a4-muted); }
+.a4-notif-list .a4-notif-meta { display: block; color: var(--a4-muted); font-size: var(--a4-text-xs); }
+.a4-notif-list .a4-notif-state { white-space: nowrap; }
+.a4-notif-list .a4-notif-actions { display: flex; flex-wrap: wrap; gap: var(--a4-space-2); margin: 0; }
+.a4-notif-list .a4-notif-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--a4-space-3); margin: 0 0 var(--a4-space-3); }
+.a4-notif-list .a4-notif-bar form { margin: 0; }

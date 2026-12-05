@@ -87525,4 +87525,146 @@ Die klas van die nodus moet met die ruil-funksie verander word.</translation>
         <translation>Maak ook die WebP- en AVIF-variante ná publisering.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Kennisgewings</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Alle kennisgewings</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Geen nuwe kennisgewings</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Maak toe</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tipe</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Alle tipes</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Toestand</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Alles</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Ongelees</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Gelees</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Van</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Tot</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Pas filter toe</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count kennisgewings</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Merk alles as gelees</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Titel</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Teks</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Datum</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Aksies</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Nuut</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Merk as ongelees</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Merk as gelees</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Skrap</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Skrap hierdie kennisgewing?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Geen kennisgewings gevind nie</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Niks pas by die filter nie, of niks is nog aan jou gestuur nie.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Kennisgewings</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Kennisgewings: %count nuut</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Die inhoud bestaan nie meer nie.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Jy mag hierdie inhoud nie meer lees nie.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Onbekende kennisgewing</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Kennisgewing van &apos;n onbekende tipe</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Maak oop</translation>
+    </message>
+</context>
 </TS>

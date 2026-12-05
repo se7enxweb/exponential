@@ -87525,4 +87525,146 @@ Triedu uzla budete musieť zmeniť pomocou funkcie výmeny.</translation>
         <translation>Po publikovaní vytvoriť aj varianty WebP a AVIF.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Oznámenia</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Všetky oznámenia</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Žiadne nové oznámenia</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Zavrieť</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Typ</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Všetky typy</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stav</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Všetky</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Neprečítané</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Prečítané</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Od</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Do</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Použiť filter</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Oznámenia: %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Označiť všetky ako prečítané</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Stav</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Názov</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Text</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Dátum</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Akcie</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Nové</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Označiť ako neprečítané</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Označiť ako prečítané</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Odstrániť</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Odstrániť toto oznámenie?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Nenašli sa žiadne oznámenia</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Filtru nič nezodpovedá, alebo vám zatiaľ nič nebolo odoslané.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Oznámenia</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Oznámenia: %count nových</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Obsah už neexistuje.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Tento obsah už nemáte oprávnenie čítať.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Neznáme oznámenie</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Oznámenie neznámeho typu</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Otvoriť</translation>
+    </message>
+</context>
 </TS>

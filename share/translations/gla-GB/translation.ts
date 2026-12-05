@@ -87495,4 +87495,146 @@ Feumaidh sibh clas an nòd atharrachadh leis a' ghnìomh iomlaid.</translation>
         <translation>Dèan na caochladh WebP agus AVIF cuideachd às dèidh foillseachadh.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Brathan</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Na brathan uile</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Chan eil brath ùr ann</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Leig seachad</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Seòrsa</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Gach seòrsa</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Staid</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Na h-uile</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Gun leughadh</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Air a leughadh</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Bho</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Gu</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Cuir a’ chriathrag an sàs</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count brath</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Comharraich na h-uile mar air an leughadh</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Staid</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Tiotal</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Teacsa</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Ceann-latha</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Gnìomhan</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Ùr</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Comharraich mar gun leughadh</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Comharraich mar air a leughadh</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Sguab às</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>A bheil thu airson am brath seo a sguabadh às?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Cha deach brath a lorg</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Chan eil dad a’ freagairt ris a’ chriathrag no cha deach dad a chuir thugad fhathast.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Brathan</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Brathan: %count ùr</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Chan eil an t-susbaint ann tuilleadh.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Chan fhaod thu an t-susbaint seo a leughadh tuilleadh.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Brath neo-aithnichte</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Brath de sheòrsa neo-aithnichte</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Fosgail</translation>
+    </message>
+</context>
 </TS>

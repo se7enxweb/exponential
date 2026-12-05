@@ -1113,3 +1113,48 @@ CREATE TABLE IF NOT EXISTS exp_urlmap_batch_item (
   PRIMARY KEY ( id ),
   KEY exp_urlmap_batch_item_batch ( batch_id, seq )
 ) ENGINE=InnoDB;
+
+-- Stored user notifications and their queued deliveries.
+--
+-- New tables only; nothing existing changes. Written with IF NOT EXISTS where the dialect allows it, so running
+-- this statement again changes nothing.
+CREATE TABLE IF NOT EXISTS expusernotif (
+  browser_pending int(11) NOT NULL DEFAULT '0',
+  contentobject_id int(11) NOT NULL DEFAULT '0',
+  created int(11) NOT NULL DEFAULT '0',
+  data longtext,
+  event_key varchar(64) NOT NULL DEFAULT '',
+  id int(11) NOT NULL AUTO_INCREMENT,
+  is_pending int(11) NOT NULL DEFAULT '0',
+  listed int(11) NOT NULL DEFAULT '0',
+  owner_id int(11) NOT NULL DEFAULT '0',
+  read_at int(11) NOT NULL DEFAULT '0',
+  reference varchar(100) NOT NULL DEFAULT '',
+  source varchar(50) NOT NULL DEFAULT '',
+  type varchar(100) NOT NULL DEFAULT '',
+  PRIMARY KEY ( id ),
+  KEY expusernotif_owner ( owner_id, listed, is_pending, created ),
+  KEY expusernotif_event ( owner_id, type, event_key ),
+  KEY expusernotif_created ( created ),
+  KEY expusernotif_object ( contentobject_id ),
+  KEY expusernotif_ref ( source, reference )
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS expusernotif_delivery (
+  attempts int(11) NOT NULL DEFAULT '0',
+  channel varchar(20) NOT NULL DEFAULT '',
+  created int(11) NOT NULL DEFAULT '0',
+  id int(11) NOT NULL AUTO_INCREMENT,
+  modified int(11) NOT NULL DEFAULT '0',
+  notification_id int(11) NOT NULL DEFAULT '0',
+  payload longtext,
+  reason varchar(100) NOT NULL DEFAULT '',
+  reference varchar(100) NOT NULL DEFAULT '',
+  siteaccess varchar(100) NOT NULL DEFAULT '',
+  source varchar(50) NOT NULL DEFAULT '',
+  state varchar(20) NOT NULL DEFAULT '',
+  transport varchar(50) NOT NULL DEFAULT '',
+  type varchar(100) NOT NULL DEFAULT '',
+  PRIMARY KEY ( id ),
+  KEY expusernotif_dlv_state ( state, siteaccess, created ),
+  KEY expusernotif_dlv_notif ( notification_id )
+) ENGINE=InnoDB;

@@ -87525,4 +87525,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>公開後に WebP と AVIF のバリアントも作成します。</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>通知</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>すべての通知</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>新しい通知はありません</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>種類</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>すべての種類</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>状態</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>すべて</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>未読</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>既読</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>開始</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>終了</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>フィルターを適用</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>通知 %count 件</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>すべて既読にする</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>ステータス</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>タイトル</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>テキスト</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>日付</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>操作</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>新着</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>未読にする</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>既読にする</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>この通知を削除しますか?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>通知が見つかりません</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>フィルターに一致するものがないか、まだ何も送信されていません。</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>通知</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>通知: 新着 %count 件</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>コンテンツは既に存在しません。</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>このコンテンツを閲覧する権限がなくなりました。</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>不明な通知</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>不明な種類の通知</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>開く</translation>
+    </message>
+</context>
 </TS>

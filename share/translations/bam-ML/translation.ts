@@ -87495,4 +87495,146 @@ I ka kan ka nɔdi kilasi yɛlɛma ni falen baarakɛcogo ye.</translation>
         <translation>WebP ni AVIF suguyaw fana dilan jɛnsɛnni kɔ.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Kunnafoniw</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Kunnafoni bɛɛ</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Kunnafoni kura si t&apos;a la</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Datugu</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Suguya</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Suguya bɛɛ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Cogoya</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Bɛɛ</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>A ma kalan</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>A kalanna</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Ka bɔ</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Ka taa</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Filtɛri kɛ</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Kunnafoni %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Bɛɛ taamasyɛn a kalanna ye</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Cogoya dɔrɔn</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Tɔgɔ</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Sɛbɛn</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Don</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Kɛwaliw</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Kura</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Taamasyɛn a ma kalan ye</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Taamasyɛn a kalanna ye</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Ka bɔ a la</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>I b&apos;a fɛ ka nin kunnafoni bɔ wa?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Kunnafoni si ma sɔrɔ</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Foyi t&apos;a la min bɛ filtɛri bɛnkan, walima foyi ma ci i ma fɔlɔ.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Kunnafoniw</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Kunnafoniw: %count kura</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Nin kɔnɔna tɛ yen tun.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>I tɛ se ka nin kɔnɔna kalan tun.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Kunnafoni min tɛ dɔn</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Kunnafoni suguya min tɛ dɔn</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Da yɛlɛ</translation>
+    </message>
+</context>
 </TS>

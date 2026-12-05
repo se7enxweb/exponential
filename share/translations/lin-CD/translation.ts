@@ -87495,4 +87495,146 @@ Osengeli kobongola kalasi ya nœud na kosalela mosala ya swap.</translation>
         <translation>Salá mpe ba-variante WebP mpe AVIF nsima ya kopanza.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Bilobeli</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Bilobeli nyonso</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Bilobeli ya sika ezali te</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Kokanga</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Lolenge</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Bolingo nyonso</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Ndenge ezali</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Nyonso</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Elongo te</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Elongi</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Uta na</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Kino</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Salela filtre</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Bilobeli %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Tia elembo ete nyonso elongi</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Ndenge ezali</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Moto</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Mokanda</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Mokolo</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Misala</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Ya sika</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Tia elembo ete elongi te</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Tia elembo ete elongi</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Kolongola</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Kolongola elobeli oyo?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Bilobeli emonani te</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Eloko moko ekokani na filtre te, to eloko moko etindami na yo naino te.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Bilobeli</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Bilobeli: %count ya sika</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Makambo yango ezali lisusu te.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Okoki lisusu kotánga makambo oyo te.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Elobeli oyo eyebani te</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Elobeli ya lolenge oyo eyebani te</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Kofungola</translation>
+    </message>
+</context>
 </TS>

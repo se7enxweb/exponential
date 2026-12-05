@@ -17,6 +17,9 @@
  *   ezenum [EnumValue], ezsubtreesubscription Boolean, ezinisetting ezpackage ezproductcategory String
  *   a datatype of a schema extension (graphql.ini SchemaExtensionList[]): its own type (eztags [Tag])
  *
+ * A field of a datatype in graphql.ini AnonymousHiddenDatatypeList[] (ezemail by default) that AnonymousAllowedFieldList[]
+ * does not name reads as null for an anonymous request (expGraphQLClassCatalogue::isAnonymousReadable()).
+ *
  * Loaded only after webonyx/graphql-php.
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -136,6 +139,17 @@ class expGraphQLFieldMapper
             };
         };
         $config = $this->mapping( $attribute );
+        if ( !expGraphQLClassCatalogue::isAnonymousReadable( $attribute ) )
+        {
+            // graphql.ini AnonymousHiddenDatatypeList[] (an e-mail address by default): null for an anonymous request
+            $resolver = $config[1];
+            $config[1] = function ( eZContentObjectAttribute $f, expGraphQLContext $ctx, $args = array() ) use ( $resolver ) {
+                return $ctx->isSignedIn() ? $resolver( $f, $ctx, $args ) : null;
+            };
+            if ( $config[0] instanceof \GraphQL\Type\Definition\NonNull )
+                $config[0] = $config[0]->getWrappedType();
+            $description .= ' Read by signed-in requests only (null for an anonymous request).';
+        }
         $field = array( 'type' => $config[0], 'description' => $description, 'resolve' => $read( $config[1] ) );
         // graphql.ini DeprecatedFieldList[]: @deprecated here, deprecated: true in the OpenAPI document
         if ( isset( $attribute['deprecated'] ) && $attribute['deprecated'] !== '' )

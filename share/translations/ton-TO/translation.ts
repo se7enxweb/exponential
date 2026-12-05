@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Ngaohi foki ʻa e ngaahi fōmeti WebP mo e AVIF hili e pulusi.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Ngaahi fakaʻilo</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Ngaahi fakaʻilo kotoa</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>ʻOku ʻikai ha fakaʻilo foʻou</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Tāpuni</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Faʻahinga</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Faʻahinga kotoa</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tuʻunga</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Kotoa</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>ʻIkai ke lau</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Kuo lau</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Mei</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Ki</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Fakaʻaongaʻi e filitā</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count fakaʻilo</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Fakaʻilonga kotoa ko e kuo lau</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Tuʻunga</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Hingoa</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Tohi</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>ʻAho</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Ngaahi ngāue</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Foʻou</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Fakaʻilonga ko e ʻikai lau</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Fakaʻilonga ko e kuo lau</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Holoki</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Holoki ʻa e fakaʻilo ni?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>ʻIkai ha fakaʻilo ʻe maʻu</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>ʻOku ʻikai ha meʻa ʻoku tatau mo e filitā, pe ʻoku teʻeki ke fekau mai ha meʻa kiate koe.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Ngaahi fakaʻilo</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Ngaahi fakaʻilo: %count foʻou</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Kuo ʻikai toe ʻi ai e ngaahi meʻa ʻi loto.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Kuo ʻikai te ke toe lava ʻo lau ʻa e ngaahi meʻa ni.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Fakaʻilo ʻoku ʻikai ʻiloa</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Fakaʻilo ʻo ha faʻahinga ʻoku ʻikai ʻiloa</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Fakaava</translation>
+    </message>
+</context>
 </TS>

@@ -87525,4 +87525,146 @@ Beidh ort aicme an nóid a athrú le feidhm na babhtála.</translation>
         <translation>Déan na hathraitheanna WebP agus AVIF freisin tar éis foilsithe.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Fógraí</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Gach fógra</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Níl aon fhógra nua ann</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Dún</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Cineál</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Gach cineál</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stádas</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Uile</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Neamhléite</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Léite</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Ó</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Go</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Cuir an scagaire i bhfeidhm</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count fógra</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Marcáil gach ceann mar léite</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Stádas</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Teideal</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Téacs</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Dáta</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Gníomhartha</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Nua</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Marcáil mar neamhléite</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Marcáil mar léite</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Scrios</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>An scriosfar an fógra seo?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Níor aimsíodh aon fhógra</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Níl aon ní ag teacht leis an scagaire, nó níor seoladh aon ní chugat go fóill.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Fógraí</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Fógraí: %count nua</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Níl an t-ábhar ann a thuilleadh.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Ní cheadaítear duit an t-ábhar seo a léamh a thuilleadh.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Fógra anaithnid</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Fógra de chineál anaithnid</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Oscail</translation>
+    </message>
+</context>
 </TS>

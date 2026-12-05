@@ -1835,3 +1835,43 @@ CREATE TABLE expmail_suppression (
   reason varchar(30) NOT NULL DEFAULT ''
 );
 CREATE UNIQUE INDEX expmail_suppression_hash ON expmail_suppression ( email_hash );
+
+-- Stored user notifications (expusernotif) and their queued deliveries (expusernotif_delivery).
+CREATE TABLE expusernotif (
+  browser_pending integer NOT NULL DEFAULT 0,
+  contentobject_id integer NOT NULL DEFAULT 0,
+  created integer NOT NULL DEFAULT 0,
+  data text,
+  event_key varchar(64) NOT NULL DEFAULT '',
+  id integer NOT NULL PRIMARY KEY AUTOINCREMENT,
+  is_pending integer NOT NULL DEFAULT 0,
+  listed integer NOT NULL DEFAULT 0,
+  owner_id integer NOT NULL DEFAULT 0,
+  read_at integer NOT NULL DEFAULT 0,
+  reference varchar(100) NOT NULL DEFAULT '',
+  source varchar(50) NOT NULL DEFAULT '',
+  type varchar(100) NOT NULL DEFAULT ''
+);
+CREATE INDEX expusernotif_owner ON expusernotif ( owner_id, listed, is_pending, created );
+CREATE INDEX expusernotif_event ON expusernotif ( owner_id, type, event_key );
+CREATE INDEX expusernotif_created ON expusernotif ( created );
+CREATE INDEX expusernotif_object ON expusernotif ( contentobject_id );
+CREATE INDEX expusernotif_ref ON expusernotif ( source, reference );
+CREATE TABLE expusernotif_delivery (
+  attempts integer NOT NULL DEFAULT 0,
+  channel varchar(20) NOT NULL DEFAULT '',
+  created integer NOT NULL DEFAULT 0,
+  id integer NOT NULL PRIMARY KEY AUTOINCREMENT,
+  modified integer NOT NULL DEFAULT 0,
+  notification_id integer NOT NULL DEFAULT 0,
+  payload text,
+  reason varchar(100) NOT NULL DEFAULT '',
+  reference varchar(100) NOT NULL DEFAULT '',
+  siteaccess varchar(100) NOT NULL DEFAULT '',
+  source varchar(50) NOT NULL DEFAULT '',
+  state varchar(20) NOT NULL DEFAULT '',
+  transport varchar(50) NOT NULL DEFAULT '',
+  type varchar(100) NOT NULL DEFAULT ''
+);
+CREATE INDEX expusernotif_dlv_state ON expusernotif_delivery ( state, siteaccess, created );
+CREATE INDEX expusernotif_dlv_notif ON expusernotif_delivery ( notification_id );

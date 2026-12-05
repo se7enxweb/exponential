@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>প্ৰকাশৰ পিছত WebP আৰু AVIF ভেৰিয়েন্টো বনাওক।</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>জাননী</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>সকলো জাননী</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>কোনো নতুন জাননী নাই</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>বন্ধ কৰক</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>প্ৰকাৰ</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>সকলো প্ৰকাৰ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>অৱস্থা</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>সকলো</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>অপঠিত</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>পঠিত</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>ইয়াৰ পৰা</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>লৈ</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>ফিল্টাৰ প্ৰয়োগ কৰক</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count টা জাননী</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>সকলোবোৰ পঠিত হিচাপে চিহ্নিত কৰক</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>স্থিতি</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>শিৰোনাম</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>লিখনি</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>তাৰিখ</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>কাৰ্য</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>নতুন</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>অপঠিত হিচাপে চিহ্নিত কৰক</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>পঠিত হিচাপে চিহ্নিত কৰক</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>মচি পেলাওক</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>এই জাননীটো মচিব নেকি?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>কোনো জাননী পোৱা নগ&apos;ল</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>ফিল্টাৰৰ লগত একো মিল নাখায়, বা আপোনালৈ এতিয়ালৈকে একো পঠোৱা হোৱা নাই।</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>জাননী</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>জাননী: %count টা নতুন</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>বিষয়বস্তু আৰু নাই।</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>আপুনি আৰু এই বিষয়বস্তু পঢ়িব নোৱাৰে।</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>অজ্ঞাত জাননী</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>অজ্ঞাত প্ৰকাৰৰ জাননী</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>খোলক</translation>
+    </message>
+</context>
 </TS>

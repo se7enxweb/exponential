@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Жариялаудан кейін WebP және AVIF нұсқаларын да жасау.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Хабарландырулар</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Барлық хабарландырулар</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Жаңа хабарландырулар жоқ</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Жабу</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Түрі</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Барлық түрлер</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Күйі</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Барлығы</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Оқылмаған</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Оқылған</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Бастап</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Дейін</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Сүзгіні қолдану</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count хабарландыру</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Барлығын оқылған деп белгілеу</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Мәртебесі</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Тақырып</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Мәтін</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Күні</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Әрекеттер</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Жаңа</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Оқылмаған деп белгілеу</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Оқылған деп белгілеу</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Жою</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Бұл хабарландыруды жою керек пе?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Хабарландырулар табылмады</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Сүзгіге ештеңе сәйкес келмейді немесе сізге әлі ештеңе жіберілмеген.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Хабарландырулар</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Хабарландырулар: %count жаңа</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Мазмұн енді жоқ.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Сізге бұл мазмұнды оқуға енді рұқсат жоқ.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Белгісіз хабарландыру</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Белгісіз түрдегі хабарландыру</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Ашу</translation>
+    </message>
+</context>
 </TS>

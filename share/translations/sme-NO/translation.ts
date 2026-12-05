@@ -87495,4 +87495,146 @@ Don fertet rievdadit čuolmma luohká molsunfunkšuvnna bokte.</translation>
         <translation>Ráhkat maiddái WebP- ja AVIF-váriánttaid almmuheami maŋŋel.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Dieđáhusat</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Buot dieđáhusat</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Eai leat odđa dieđáhusat</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Gidde</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Šládja</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Buot šládjan</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Dilli</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Buot</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Lohkakeahtes</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Lohkan</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Mannet</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Rádjai</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Atte filtara</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Dieđáhusat: %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Merke buot lohkan</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Stáhtus</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Namma</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Teaksta</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Beaivi</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Doaimmat</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Odda</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Merke lohkakeahtesin</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Merke lohkan</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Sihkkut</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Sihkkut dán dieđáhusa?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Ii gávdnan dieđáhusat</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Mihkkige ii heive filtarii, dahje it leat vuos oažžun maidege.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Dieđáhusat</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Dieđáhusat: %count odđa</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Sisdoallu ii gávdno šat.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Don it oaččo šat lohkat dán sisdoalu.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Amas dieđáhus</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Amas šlájas dieđáhus</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Rahpa</translation>
+    </message>
+</context>
 </TS>

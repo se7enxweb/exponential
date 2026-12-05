@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Հրապարակումից հետո ստեղծել նաև WebP և AVIF տարբերակները։</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Ծանուցումներ</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Բոլոր ծանուցումները</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Նոր ծանուցումներ չկան</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Փակել</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Տեսակ</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Բոլոր տեսակները</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Կարգավիճակ</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Բոլորը</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Չկարդացված</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Կարդացված</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Սկսած</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Մինչև</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Կիրառել զտիչը</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count ծանուցում</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Նշել բոլորը որպես կարդացված</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Կարգավիճակ</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Վերնագիր</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Տեքստ</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Ամսաթիվ</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Գործողություններ</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Նոր</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Նշել որպես չկարդացված</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Նշել որպես կարդացված</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Ջնջել</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Ջնջե՞լ այս ծանուցումը։</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Ծանուցումներ չեն գտնվել</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Զտիչին ոչինչ չի համապատասխանում, կամ ձեզ դեռ ոչինչ չի ուղարկվել։</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Ծանուցումներ</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Ծանուցումներ՝ %count նոր</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Բովանդակությունն այլևս գոյություն չունի։</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Դուք այլևս իրավունք չունեք կարդալու այս բովանդակությունը։</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Անհայտ ծանուցում</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Անհայտ տեսակի ծանուցում</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Բացել</translation>
+    </message>
+</context>
 </TS>

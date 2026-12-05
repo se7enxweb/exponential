@@ -87525,4 +87525,146 @@ A csomópont osztályát a csere funkcióval kell módosítania.</translation>
         <translation>Közzététel után a WebP és AVIF változatokat is készítse el.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Értesítések</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Összes értesítés</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Nincs új értesítés</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Típus</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Minden típus</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Állapot</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Mind</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Olvasatlan</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Olvasott</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Tól</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Ig</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Szűrő alkalmazása</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count értesítés</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Összes megjelölése olvasottként</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Állapot</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Cím</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Szöveg</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Dátum</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Műveletek</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Új</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Megjelölés olvasatlanként</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Megjelölés olvasottként</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Törlés</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Törli ezt az értesítést?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Nem található értesítés</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Semmi sem felel meg a szűrőnek, vagy még nem küldtek Önnek semmit.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Értesítések</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Értesítések: %count új</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>A tartalom már nem létezik.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Ezt a tartalmat már nem olvashatja.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Ismeretlen értesítés</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Ismeretlen típusú értesítés</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Megnyitás</translation>
+    </message>
+</context>
 </TS>

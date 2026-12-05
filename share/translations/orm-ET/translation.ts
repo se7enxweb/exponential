@@ -87495,4 +87495,146 @@ Gita noodii hojii jijjiiruu fayyadamuun jijjiiruu qabdu.</translation>
         <translation>Maxxansaa booda gosoota WebP fi AVIF illee hojjedhu.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Beeksisoota</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Beeksisoota hunda</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Beeksisni haaraan hin jiru</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Cufi</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Gosa</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Gosoota hunda</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Haala</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Hunda</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Kan hin dubbifamne</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Kan dubbifame</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Irraa</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Hanga</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Calaltuu fayyadami</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Beeksisoota %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Hunda akka dubbifametti mallatteessi</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Haala</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Mataduree</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Barruu</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Guyyaa</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Gochaalee</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Haaraa</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Akka hin dubbifamnetti mallatteessi</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Akka dubbifametti mallatteessi</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Haqi</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Beeksisa kana haquu?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Beeksisni hin argamne</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Calaltuu waliin kan wal simu hin jiru, yookiin hanga ammaatti homaatu isiniif hin ergamne.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Beeksisoota</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Beeksisoota: %count haaraa</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Qabiyyeen kun hin jiru.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Qabiyyee kana deebi&apos;anii dubbisuuf hayyamni hin qabdan.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Beeksisa hin beekamne</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Beeksisa gosa hin beekamne</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Bani</translation>
+    </message>
+</context>
 </TS>

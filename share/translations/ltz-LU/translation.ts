@@ -87495,4 +87495,146 @@ Dir musst d'Klass vum Knuet mat der Tauschfunktioun änneren.</translation>
         <translation>Nom Verëffentlechen och d'WebP- an AVIF-Varianten erstellen.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notifikatiounen</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>All Notifikatiounen</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Keng nei Notifikatiounen</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Zoumaachen</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Typ</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>All Typen</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Alles</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Net gelies</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Gelies</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Vun</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Bis</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Filter uwenden</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count Notifikatiounen</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Alles als gelies markéieren</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Titel</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Text</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Datum</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Aktiounen</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Nei</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Als net gelies markéieren</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Als gelies markéieren</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Läschen</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Dës Notifikatioun läschen?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Keng Notifikatioune fonnt</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Näischt passt zum Filter, oder et gouf iech nach näischt geschéckt.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notifikatiounen</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Notifikatiounen: %count nei</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Den Inhalt existéiert net méi.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Dir däerft dësen Inhalt net méi liesen.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Onbekannte Notifikatioun</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Notifikatioun vun engem onbekannten Typ</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Opmaachen</translation>
+    </message>
+</context>
 </TS>

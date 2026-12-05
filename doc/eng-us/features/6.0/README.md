@@ -325,6 +325,8 @@ nginx with PHP-FPM keep working as before.
 - [Permission checks for users with many role assignments](permission-checks-for-many-assignments.md)
 - [Faster access arrays for users with many role assignments](access-array-prefetch.md)
 - [Notifications: the user's guide](notifications.md)
+- [User notifications: the user's guide](user-notifications.md)
+- [Notifications: the administrator's guide](user-notifications-administrator.md)
 - [E-mail preferences: the user's guide](mail-preferences.md)
 - [Reading mailboxes: the shared rules](mail-receive.md): automatic replies, delay notices, one failing account
   or message, deleting after storing, fake IMAP and POP3 servers for tests

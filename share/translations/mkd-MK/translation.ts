@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Создај ги по објавувањето и варијантите WebP и AVIF.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Известувања</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Сите известувања</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Нема нови известувања</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Затвори</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Тип</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Сите типови</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Статус</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Сите</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Непрочитани</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Прочитани</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Од</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>До</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Примени филтер</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count известувања</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Означи ги сите како прочитани</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Статус</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Наслов</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Текст</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Датум</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Дејства</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Ново</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Означи како непрочитано</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Означи како прочитано</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Избриши</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Да се избрише ова известување?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Не се пронајдени известувања</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Ништо не одговара на филтерот или сè уште ништо не ви е испратено.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Известувања</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Известувања: %count нови</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Содржината повеќе не постои.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Веќе не смеете да ја читате оваа содржина.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Непознато известување</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Известување од непознат тип</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Отвори</translation>
+    </message>
+</context>
 </TS>

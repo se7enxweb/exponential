@@ -87495,4 +87495,146 @@ Pono ʻoe e hoʻololi i ka papa o ka hīpuʻu ma o ka hana hoʻololi.</translati
         <translation>E hana pū i nā ʻano WebP a me AVIF ma hope o ka paʻi ʻana.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Nā hoʻolaha</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Nā hoʻolaha āpau</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>ʻAʻohe hoʻolaha hou</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Pani</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Ke ʻano</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Nā ʻano āpau</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Kūlana</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Nā mea āpau</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>ʻAʻole i heluhelu ʻia</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Heluhelu ʻia</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Mai</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>A hiki i</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Hoʻohana i ka sikola</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count hoʻolaha</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Hōʻailona i nā mea āpau ua heluhelu ʻia</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Kūlana</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Poʻomanaʻo</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Kikokikona</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Lā</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Nā hana</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Hou</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Hōʻailona ʻaʻole i heluhelu ʻia</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Hōʻailona ua heluhelu ʻia</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Holoi</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>E holoi i kēia hoʻolaha?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>ʻAʻohe hoʻolaha i loaʻa</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>ʻAʻohe mea e kūpono i ka sikola, a i ʻole ʻaʻohe mea i hoʻouna ʻia iā ʻoe.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Nā hoʻolaha</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Nā hoʻolaha: %count hou</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>ʻAʻole i loaʻa hou ka ʻike.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>ʻAʻole hiki hou iā ʻoe ke heluhelu i kēia ʻike.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Hoʻolaha ʻike ʻole ʻia</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Hoʻolaha o ke ʻano ʻike ʻole ʻia</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Wehe</translation>
+    </message>
+</context>
 </TS>

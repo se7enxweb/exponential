@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>გამოქვეყნების შემდეგ WebP და AVIF ვარიანტებიც შეიქმნას.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>შეტყობინებები</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>ყველა შეტყობინება</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>ახალი შეტყობინებები არ არის</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>დახურვა</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>ტიპი</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>ყველა ტიპი</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>სტატუსი</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ყველა</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>წაუკითხავი</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>წაკითხული</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>დან</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>მდე</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>ფილტრის გამოყენება</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count შეტყობინება</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>ყველას წაკითხულად მონიშვნა</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>სტატუსი</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>სათაური</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>ტექსტი</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>თარიღი</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>მოქმედებები</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>ახალი</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>წაუკითხავად მონიშვნა</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>წაკითხულად მონიშვნა</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>წაშლა</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>წაიშალოს ეს შეტყობინება?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>შეტყობინებები არ მოიძებნა</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>ფილტრს არაფერი შეესაბამება ან თქვენთვის ჯერ არაფერი გამოგზავნილა.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>შეტყობინებები</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>შეტყობინებები: %count ახალი</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>შინაარსი აღარ არსებობს.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>ამ შინაარსის წაკითხვის უფლება აღარ გაქვთ.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>უცნობი შეტყობინება</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>უცნობი ტიპის შეტყობინება</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>გახსნა</translation>
+    </message>
+</context>
 </TS>

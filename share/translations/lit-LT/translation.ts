@@ -87525,4 +87525,146 @@ Turesite pakeisti mazgo klasę naudodami sukeitimo funkciją.</translation>
         <translation>Po paskelbimo sukurti ir WebP bei AVIF variantus.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Pranešimai</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Visi pranešimai</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Naujų pranešimų nėra</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Uždaryti</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tipas</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Visi tipai</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Būsena</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Visi</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Neskaityti</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Skaityti</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Nuo</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Iki</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Taikyti filtrą</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Pranešimų: %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Pažymėti visus kaip skaitytus</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Būsena</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Pavadinimas</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Tekstas</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Data</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Veiksmai</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Naujas</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Pažymėti kaip neskaitytą</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Pažymėti kaip skaitytą</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Ištrinti</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Ištrinti šį pranešimą?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Pranešimų nerasta</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Filtrą atitinkančių pranešimų nėra arba jums dar niekas nebuvo išsiųsta.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Pranešimai</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Pranešimai: naujų %count</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Turinio nebėra.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Jums nebeleidžiama skaityti šio turinio.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Nežinomas pranešimas</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Nežinomo tipo pranešimas</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Atidaryti</translation>
+    </message>
+</context>
 </TS>

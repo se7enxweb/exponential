@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>מאַך אױך די WebP־ און AVIF־װאַריאַנטן נאָך פּובליקירן.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>מעלדונגען</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>אלע מעלדונגען</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>קיין נײַע מעלדונגען</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>פֿאַרמאַכן</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>סאָרט</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>אלע סאָרטן</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>מצב</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>אלע</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>אומגעלייענט</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>געלייענט</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>פֿון</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>ביז</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>באַנוץ דעם פֿילטער</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count מעלדונגען</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>צייכן אלע ווי געלייענט</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>סטאַטוס</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>קעפּל</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>טעקסט</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>דאַטע</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>אַקציעס</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>נײַ</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>צייכן ווי אומגעלייענט</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>צייכן ווי געלייענט</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>אויסמעקן</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>אויסמעקן די מעלדונג?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>קיין מעלדונגען נישט געפֿונען</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>גאָרנישט שטימט מיטן פֿילטער, אָדער מען האָט דיר נאָך גאָרנישט געשיקט.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>מעלדונגען</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>מעלדונגען: %count נײַע</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>דער אינהאַלט עקזיסטירט מער נישט.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>דו מעגסט מער נישט לייענען דעם אינהאַלט.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>אומבאַקאַנטע מעלדונג</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>מעלדונג פֿון אַן אומבאַקאַנטן סאָרט</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>עפֿענען</translation>
+    </message>
+</context>
 </TS>

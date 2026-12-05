@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>발행 후 WebP와 AVIF 변형도 만듭니다.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>통보</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>모든 통보</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>새 통보 없음</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>닫기</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>종류</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>모든 종류</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>상태</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>전체</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>읽지 않음</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>읽음</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>보낸 사람</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>까지</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>려과 적용</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>통보 %count건</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>모두 읽음으로 표시</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>상태</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>제목</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>본문</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>날짜</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>동작</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>새것</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>읽지 않음으로 표시</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>읽음으로 표시</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>지우기</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>이 통보를 지우겠습니까?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>통보가 없습니다</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>려과 조건에 맞는 것이 없거나 아직 받은 것이 없습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>통보</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>통보: 새것 %count건</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>해당 내용은 더 이상 존재하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>이 내용을 더 이상 읽을 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>알수 없는 통보</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>알수 없는 종류의 통보</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>열기</translation>
+    </message>
+</context>
 </TS>

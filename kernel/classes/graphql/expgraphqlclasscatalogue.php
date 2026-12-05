@@ -1,12 +1,14 @@
 <?php
 /**
  * The content classes the GraphQL schema is generated from: every defined class with its attributes, as plain
- * arrays, filtered by graphql.ini (ClassList[], ExcludedClassList[], HiddenFieldList[], HiddenDatatypeList[]).
+ * arrays, filtered by graphql.ini (ClassList[], ExcludedClassList[], HiddenFieldList[], HiddenDatatypeList[]), each
+ * attribute marked with whether anonymous requests read it (AnonymousHiddenDatatypeList[], AnonymousAllowedFieldList[]).
  *
  * A class:     array( 'id', 'identifier', 'name', 'description', 'container', 'attributes' => array( <attribute>, ... ) )
  * An attribute: array( 'id', 'identifier', 'datatype', 'name', 'description', 'required', 'translatable', 'searchable',
- *              'options', 'deprecated' ) (options: the choices of a selection, id => name; deprecated: the reason of
- *              graphql.ini DeprecatedFieldList[<class>/<attribute>], absent when the field is not deprecated)
+ *              'options', 'deprecated', 'anonymous' ) (options: the choices of a selection, id => name; deprecated: the
+ *              reason of graphql.ini DeprecatedFieldList[<class>/<attribute>], absent when the field is not deprecated;
+ *              anonymous: false when an anonymous request reads the field as null, an e-mail address by default)
  *
  * The same catalogue makes the GraphQL schema and the OpenAPI document of the content API (one contract, two formats).
  * readableBy() narrows it to what a user may read (the classes of the user's content/read policies; for a public
@@ -94,7 +96,7 @@ class expGraphQLClassCatalogue
     {
         $handler = eZExpiryHandler::instance();
         $classTime = $handler->hasTimestamp( 'class-identifier-cache' ) ? (int)$handler->timestamp( 'class-identifier-cache' ) : 0;
-        $key = substr( sha1( json_encode( array( 2, expGraphQL::currentSiteAccess(), self::settings(), $classTime,
+        $key = substr( sha1( json_encode( array( 4, expGraphQL::currentSiteAccess(), self::settings(), $classTime,
                                                  array_values( (array)eZContentLanguage::prioritizedLanguageCodes() ) ) ) ), 0, 20 );
         $dir = self::cacheDirectory();
         $file = $dir . '/catalogue-' . $key . '.php';
@@ -121,9 +123,11 @@ class expGraphQLClassCatalogue
     }
 
     /**
-     * The filter settings of graphql.ini.
+     * The filter settings of graphql.ini. AnonymousHiddenDatatypeList and AnonymousAllowedFieldList only when the
+     * settings have them (a graphql.ini without them keeps the default of filtered(): e-mail addresses hidden).
      *
-     * @return array ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList
+     * @return array ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList, AnonymousHiddenDatatypeList,
+     *               AnonymousAllowedFieldList
      */
     public static function settings()
     {
@@ -131,6 +135,11 @@ class expGraphQLClassCatalogue
         foreach ( array( 'ClassList', 'ExcludedClassList', 'HiddenFieldList', 'HiddenDatatypeList' ) as $name )
             $settings[$name] = expGraphQL::listSetting( $name );
         $settings['DeprecatedFieldList'] = self::deprecations();
+        foreach ( array( 'AnonymousHiddenDatatypeList', 'AnonymousAllowedFieldList' ) as $name )
+        {
+            if ( expGraphQL::ini()->hasVariable( 'GraphQLSettings', $name ) )
+                $settings[$name] = expGraphQL::listSetting( $name );
+        }
         return $settings;
     }
 
@@ -152,13 +161,14 @@ class expGraphQLClassCatalogue
 
     /**
      * @param array $classes a list of classes
-     * @param array $settings ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList (each a list)
+     * @param array $settings ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList, AnonymousHiddenDatatypeList
+     *                        (default: ezemail), AnonymousAllowedFieldList (each a list)
      * @return self the classes the schema shows, with the attributes it shows
      */
     public static function filtered( array $classes, array $settings )
     {
         $settings += array( 'ClassList' => array(), 'ExcludedClassList' => array(), 'HiddenFieldList' => array(), 'HiddenDatatypeList' => array(),
-                            'DeprecatedFieldList' => array() );
+                            'DeprecatedFieldList' => array(), 'AnonymousHiddenDatatypeList' => array( 'ezemail' ), 'AnonymousAllowedFieldList' => array() );
         $kept = array();
         foreach ( $classes as $class )
         {
@@ -180,6 +190,9 @@ class expGraphQLClassCatalogue
                         break;
                     }
                 }
+                $attribute['anonymous'] = !in_array( $attribute['datatype'], $settings['AnonymousHiddenDatatypeList'], true )
+                                          || in_array( $class['identifier'] . '/' . $attribute['identifier'], $settings['AnonymousAllowedFieldList'], true )
+                                          || in_array( '*/' . $attribute['identifier'], $settings['AnonymousAllowedFieldList'], true );
                 $attributes[] = $attribute;
             }
             $class['attributes'] = $attributes;
@@ -264,6 +277,18 @@ class expGraphQLClassCatalogue
     }
 
     /**
+     * @param array $attribute an attribute of the catalogue
+     * @return bool anonymous requests read the field (an attribute without the key, not filtered by filtered(): every
+     *              datatype but an e-mail address)
+     */
+    public static function isAnonymousReadable( array $attribute )
+    {
+        if ( !isset( $attribute['anonymous'] ) )
+            return !isset( $attribute['datatype'] ) || $attribute['datatype'] !== 'ezemail';
+        return (bool)$attribute['anonymous'];
+    }
+
+    /**
      * @return array class identifier => class
      */
     public function classes()
@@ -299,7 +324,8 @@ class expGraphQLClassCatalogue
             $attributes = array();
             foreach ( $class['attributes'] as $attribute )
                 $attributes[] = $attribute['identifier'] . ':' . $attribute['datatype'] . ( empty( $attribute['options'] ) ? '' : ':' . implode( ',', array_keys( $attribute['options'] ) ) )
-                                . ( isset( $attribute['deprecated'] ) ? ':deprecated' : '' );
+                                . ( isset( $attribute['deprecated'] ) ? ':deprecated' : '' )
+                                . ( self::isAnonymousReadable( $attribute ) ? '' : ':signed-in' );
             $parts[] = $identifier . '(' . implode( ' ', $attributes ) . ')';
         }
         sort( $parts );

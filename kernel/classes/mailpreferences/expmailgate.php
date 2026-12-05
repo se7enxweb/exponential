@@ -204,6 +204,15 @@ class expMailGate
         return self::$lastResult;
     }
 
+    /**
+     * Forgets the result of the last dispatch(). A caller that reads lastResult() resets it first, because
+     * eZMailTransport::send() returns without a dispatch() when no transport class resolves.
+     */
+    public static function resetLastResult()
+    {
+        self::$lastResult = null;
+    }
+
     /** @return bool [GateSettings] Gate=enabled */
     public static function enabled()
     {

@@ -87495,4 +87495,146 @@ Ret e vo deoc'h kemmañ klasad ar skoulm gant an arc'hwel eskemm.</translation>
         <translation>Ober ivez ar stummoù WebP hag AVIF goude an embann.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Kemennoù</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>An holl gemennoù</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Kemenn nevez ebet</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Serriñ</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Seurt</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>An holl seurtoù</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stad</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>An holl</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Nann-lennet</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Lennet</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Eus</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Betek</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Arloañ ar sil</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count kemenn</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Merkañ an holl evel lennet</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Statud</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Titl</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Testenn</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Deiziad</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Oberoù</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Nevez</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Merkañ evel nann-lennet</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Merkañ evel lennet</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Dilemel</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Dilemel ar c&apos;hemenn-mañ?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Kemenn ebet kavet</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Netra ne glot gant ar sil, pe n&apos;eus netra bet kaset deoc&apos;h c&apos;hoazh.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Kemennoù</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Kemennoù: %count nevez</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>N&apos;eus ket eus an danvez ken.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>N&apos;oc&apos;h ket aotreet da lenn an danvez-mañ ken.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Kemenn dianav</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Kemenn eus ur seurt dianav</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Digeriñ</translation>
+    </message>
+</context>
 </TS>

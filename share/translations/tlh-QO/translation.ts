@@ -87528,4 +87528,146 @@ Sor Daq buv DachoHnIS; tammeH vangghach yIlo&apos;.</translation>
         <translation>ghItlh pagh WebP 'ej AVIF Segh je chenmoH.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ghuH QInmey</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>QInmey Hoch</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>QInmey chu&apos; pagh</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>yISoQ</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Segh</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Segh Hoch</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Dotlh</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Hoch</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>laD&apos;be&apos;</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>laD</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>vo&apos;</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Daq</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>tlhoS yIlo&apos;</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count QInmey</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Hoch laDta&apos; yIghItlh</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Dotlh</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>pong</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>ghItlh</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>jaj</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Qu&apos;mey</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>chu&apos;</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>laD&apos;be&apos; yIghItlh</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>laDta&apos; yIghItlh</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>yIQaw&apos;</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>ghuH QIn yIQaw&apos; &apos;e&apos; DaneH&apos;a&apos;?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>QInmey tu&apos;lu&apos;be&apos;</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>pagh tlhoS &apos;oH &apos;e&apos; mIw&apos;a&apos;, pagh DaH SoHvaD ngeH.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ghuH QInmey</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>ghuH QInmey: %count chu&apos;</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>ghItlh DaH tu&apos;lu&apos;be&apos;.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>ghItlh laDlaHbe&apos; DaH.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>ghuH QIn Sovbe&apos;</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Segh Sovbe&apos; ghuH QIn</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>yIpoS</translation>
+    </message>
+</context>
 </TS>

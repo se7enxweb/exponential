@@ -87525,4 +87525,146 @@ Inissisimaffiup klassia taarseraanermik atortussaq atorlugu allanngortittariaqas
         <translation>Saqqummiunneqarnerup kingorna WebP aamma AVIF-imik assigiinngitsuutit aamma pilersikkit.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Nalunaarutit</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Nalunaarutit tamarmik</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Nalunaarut nutaaq ammanngilaq</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Matoruk</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Suussusaa</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Suussusaat tamarmik</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Pissusaa</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tamarmik</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Atuarneqarsimanngitsut</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Atuarneqarsimasut</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Aallarfik</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Massakkut</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Sungiusaq atoruk</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Nalunaarutit %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Tamarmik atuarneqarsimasutut ilisimaruk</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Pissusaa</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Taaguut</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Oqaasertaq</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Ulloq</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Ingerlatsinerit</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Nutaaq</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Atuarneqarsimanngitsutut ilisimaruk</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Atuarneqarsimasutut ilisimaruk</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Peeruk</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Nalunaarut una peerneqassava?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Nalunaarutit nassaarineqanngillat</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Sungiusamut pissutsit ajoqutaanngillat, imaluunniit suna tamaat nassiunneqarsimanngilaq.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Nalunaarutit</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Nalunaarutit: %count nutaat</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Imarisai suli takuneqarsinnaanngillat.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Imarisai una atuarsinnaajunnaarpat.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Nalunaarut ilisimaneqanngitsoq</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Nalunaarut suussusaa ilisimaneqanngitsoq</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Ammaruk</translation>
+    </message>
+</context>
 </TS>
