@@ -99,6 +99,9 @@ class expCollaborationActions
         $message = eZCollaborationSimpleMessage::create( $type . '_comment', (string)$text, (int)$userID );
         $message->store();
         eZCollaborationItemMessageLink::addMessage( $item, $message, self::messageType( $item ), (int)$userID );
+        // the participants but the author hear it (collaboration.message.added: one recipient each, never a webhook)
+        if ( class_exists( 'expApiCollaborationOperations' ) )
+            expApiCollaborationOperations::noteMessageAdded( $item, $message, (int)$userID );
         return $message;
     }
 

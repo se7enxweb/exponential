@@ -25243,7 +25243,7 @@ f1d83570c03ff8aaaae8f6cae6623267  kernel/classes/ezcache.php
 017145b77971e34e223ade72656eb6c5  kernel/classes/ezclusterfilehandler.php
 20527aa96147eab9ac89a36264c08464  kernel/classes/ezcodetemplate.php
 c90061d09d70e80e2a19823d8eb7b160  kernel/classes/ezcollaborationgroup.php
-4af025b499a5daa6f2fce4ca3cc3d59b  kernel/classes/ezcollaborationitem.php
+f46d5a26a8bd2a1a9e7367aab9981ad6  kernel/classes/ezcollaborationitem.php
 086af6bbf00fcc328238fb5e2019e3d9  kernel/classes/ezcollaborationitemgrouplink.php
 1a3de2b44cdb11d44907502d109a0a03  kernel/classes/ezcollaborationitemhandler.php
 2f612a508a58e67b8207b8cfefc62b19  kernel/classes/ezcollaborationitemmessagelink.php
