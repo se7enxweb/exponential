@@ -20,6 +20,134 @@ namespace Exponential\View\Kernel\Content
 
 class Collectinformation extends \Exponential\Runnable\ModuleView
 {
+    /**
+     * Sends the mail of a collection when collect.ini [EmailSettings] SendEmailList[] asks for it for the object's
+     * collector type: the template design:content/collectedinfomail/<type>.tpl gives subject, receivers, sender and
+     * reply-to, as the form view does. Also called by the API set forms (forms.submit).
+     *
+     * @param \eZContentObject $object
+     * @param \eZContentObjectTreeNode $node
+     * @param \eZInformationCollection $collection
+     * @param string $viewMode
+     * @param array $userParameters
+     * @return array|false false when the object sends no mail; else sent (the transport accepted it) and redirect (the
+     *                     template's redirect_to_node_id)
+     */
+    public static function sendCollectedMail( $object, $node, $collection, $viewMode = 'full', array $userParameters = array() )
+    {
+        if ( !\eZInformationCollection::sendOutEmail( $object ) || !$node instanceof \eZContentObjectTreeNode )
+            return false;
+        $tpl = \eZTemplate::factory();
+
+        $attributeHideList = \eZInformationCollection::attributeHideList();
+        $informationCollectionTemplate = \eZInformationCollection::templateForObject( $object );
+
+        $navigationPartIdentifier = 'ezcontentnavigationpart';
+        $section = \eZSection::fetch( $object->attribute( 'section_id' ) );
+        if ( $section )
+            $navigationPartIdentifier = $section->attribute( 'navigation_part_identifier' );
+
+        $res = \eZTemplateDesignResource::instance();
+        $res->setKeys( array( array( 'object', $object->attribute( 'id' ) ),
+                              array( 'node', $node->attribute( 'node_id' ) ),
+                              array( 'parent_node', $node->attribute( 'parent_node_id' ) ),
+                              array( 'class', $object->attribute( 'contentclass_id' ) ),
+                              array( 'class_identifier', $object->attribute( 'class_identifier' ) ),
+                              array( 'viewmode', $viewMode ),
+                              array( 'remote_id', $object->attribute( 'remote_id' ) ),
+                              array( 'node_remote_id', $node->attribute( 'remote_id' ) ),
+                              array( 'navigation_part_identifier', $navigationPartIdentifier ),
+                              array( 'depth', $node->attribute( 'depth' ) ),
+                              array( 'url_alias', $node->attribute( 'url_alias' ) ),
+                              array( 'class_group', $object->attribute( 'match_ingroup_id_list' ) ),
+                              array( 'state', $object->attribute( 'state_id_array' ) ),
+                              array( 'state_identifier', $object->attribute( 'state_identifier_array' ) )
+                              ) );
+
+        $tpl->setVariable( 'node_id', $node->attribute( 'node_id' ) );
+        $tpl->setVariable( 'collection_id', $collection->attribute( 'id' ) );
+        $tpl->setVariable( 'collection', $collection );
+        $tpl->setVariable( 'node', $node );
+        $tpl->setVariable( 'viewmode', $viewMode );
+        $tpl->setVariable( 'view_parameters', $userParameters );
+        $tpl->setVariable( 'object', $object );
+        $tpl->setVariable( 'attribute_hide_list', $attributeHideList );
+
+        $tpl->setVariable( 'collection', $collection );
+        $tpl->setVariable( 'object', $object );
+        $templateResult = $tpl->fetch( 'design:content/collectedinfomail/' . $informationCollectionTemplate . '.tpl' );
+
+        $subject = $tpl->variable( 'subject' );
+        $receiver = $tpl->variable( 'email_receiver' );
+        $ccReceivers = $tpl->variable( 'email_cc_receivers' );
+        $bccReceivers = $tpl->variable( 'email_bcc_receivers' );
+        $sender = $tpl->variable( 'email_sender' );
+        $replyTo = $tpl->variable( 'email_reply_to' );
+        $redirectToNodeID = $tpl->variable( 'redirect_to_node_id' );
+
+        $ini = \eZINI::instance();
+        $mail = new \eZMail();
+
+        if ( $tpl->hasVariable( 'content_type' ) )
+            $mail->setContentType( $tpl->variable( 'content_type' ) );
+
+        if ( !$mail->validate( $receiver ) )
+        {
+            $receiver = $ini->variable( "InformationCollectionSettings", "EmailReceiver" );
+            if ( !$receiver )
+                $receiver = $ini->variable( "MailSettings", "AdminEmail" );
+        }
+        $mail->setReceiver( $receiver );
+
+        if ( !$mail->validate( $sender ) )
+        {
+            $sender = $ini->variable( "MailSettings", "EmailSender" );
+        }
+        $mail->setSender( $sender );
+
+        if ( !$mail->validate( $replyTo ) )
+        {
+            // If replyTo address is not set in the template, take it from the settings
+            $replyTo = $ini->variable( "MailSettings", "EmailReplyTo" );
+            if ( !$mail->validate( $replyTo ) )
+            {
+                // If replyTo address is not set in the settings, use the sender address
+                $replyTo = $sender;
+            }
+        }
+        $mail->setReplyTo( $replyTo );
+
+        // Handle CC recipients
+        if ( $ccReceivers )
+        {
+            if ( !is_array( $ccReceivers ) )
+                $ccReceivers = array( $ccReceivers );
+            foreach ( $ccReceivers as $ccReceiver )
+            {
+                if ( $mail->validate( $ccReceiver ) )
+                    $mail->addCc( $ccReceiver );
+            }
+        }
+
+        // Handle BCC recipients
+        if ( $bccReceivers )
+        {
+            if ( !is_array( $bccReceivers ) )
+                $bccReceivers = array( $bccReceivers );
+
+            foreach ( $bccReceivers as $bccReceiver )
+            {
+                if ( $mail->validate( $bccReceiver ) )
+                    $mail->addBcc( $bccReceiver );
+            }
+        }
+
+        $mail->setSubject( $subject );
+        \expMailTemplateBody::apply( $mail, $tpl, $templateResult );
+        $mailResult = \eZMailTransport::send( $mail );
+        return array( 'sent' => (bool)$mailResult, 'redirect' => $redirectToNodeID );
+    }
+
     public function run( array $scope )
     {
         // the including function's variables ($Params, $Module, $cli, ...)
@@ -269,121 +397,8 @@ class Collectinformation extends \Exponential\Runnable\ModuleView
             {
                 $collection->sync();
 
-                $sendEmail = \eZInformationCollection::sendOutEmail( $object );
-                $redirectToNodeID = false;
-
-                if ( $sendEmail )
-                {
-                    $tpl = \eZTemplate::factory();
-
-                    $attributeHideList = \eZInformationCollection::attributeHideList();
-                    $informationCollectionTemplate = \eZInformationCollection::templateForObject( $object );
-
-                    $node = \eZContentObjectTreeNode::fetch( $NodeID );
-
-                    $section = \eZSection::fetch( $object->attribute( 'section_id' ) );
-                    if ( $section )
-                        $navigationPartIdentifier = $section->attribute( 'navigation_part_identifier' );
-
-                    $res = \eZTemplateDesignResource::instance();
-                    $res->setKeys( array( array( 'object', $object->attribute( 'id' ) ),
-                                          array( 'node', $node->attribute( 'node_id' ) ),
-                                          array( 'parent_node', $node->attribute( 'parent_node_id' ) ),
-                                          array( 'class', $object->attribute( 'contentclass_id' ) ),
-                                          array( 'class_identifier', $object->attribute( 'class_identifier' ) ),
-                                          array( 'viewmode', $ViewMode ),
-                                          array( 'remote_id', $object->attribute( 'remote_id' ) ),
-                                          array( 'node_remote_id', $node->attribute( 'remote_id' ) ),
-                                          array( 'navigation_part_identifier', $navigationPartIdentifier ),
-                                          array( 'depth', $node->attribute( 'depth' ) ),
-                                          array( 'url_alias', $node->attribute( 'url_alias' ) ),
-                                          array( 'class_group', $object->attribute( 'match_ingroup_id_list' ) ),
-                                          array( 'state', $object->attribute( 'state_id_array' ) ),
-                                          array( 'state_identifier', $object->attribute( 'state_identifier_array' ) )
-                                          ) );
-
-                    $tpl->setVariable( 'node_id', $node->attribute( 'node_id' ) );
-                    $tpl->setVariable( 'collection_id', $collection->attribute( 'id' ) );
-                    $tpl->setVariable( 'collection', $collection );
-                    $tpl->setVariable( 'node', $node );
-                    $tpl->setVariable( 'viewmode', $ViewMode );
-                    $tpl->setVariable( 'view_parameters', $userParameters );
-                    $tpl->setVariable( 'object', $object );
-                    $tpl->setVariable( 'attribute_hide_list', $attributeHideList );
-
-                    $tpl->setVariable( 'collection', $collection );
-                    $tpl->setVariable( 'object', $object );
-                    $templateResult = $tpl->fetch( 'design:content/collectedinfomail/' . $informationCollectionTemplate . '.tpl' );
-
-                    $subject = $tpl->variable( 'subject' );
-                    $receiver = $tpl->variable( 'email_receiver' );
-                    $ccReceivers = $tpl->variable( 'email_cc_receivers' );
-                    $bccReceivers = $tpl->variable( 'email_bcc_receivers' );
-                    $sender = $tpl->variable( 'email_sender' );
-                    $replyTo = $tpl->variable( 'email_reply_to' );
-                    $redirectToNodeID = $tpl->variable( 'redirect_to_node_id' );
-
-                    $ini = \eZINI::instance();
-                    $mail = new \eZMail();
-
-                    if ( $tpl->hasVariable( 'content_type' ) )
-                        $mail->setContentType( $tpl->variable( 'content_type' ) );
-
-                    if ( !$mail->validate( $receiver ) )
-                    {
-                        $receiver = $ini->variable( "InformationCollectionSettings", "EmailReceiver" );
-                        if ( !$receiver )
-                            $receiver = $ini->variable( "MailSettings", "AdminEmail" );
-                    }
-                    $mail->setReceiver( $receiver );
-
-                    if ( !$mail->validate( $sender ) )
-                    {
-                        $sender = $ini->variable( "MailSettings", "EmailSender" );
-                    }
-                    $mail->setSender( $sender );
-
-                    if ( !$mail->validate( $replyTo ) )
-                    {
-                        // If replyTo address is not set in the template, take it from the settings
-                        $replyTo = $ini->variable( "MailSettings", "EmailReplyTo" );
-                        if ( !$mail->validate( $replyTo ) )
-                        {
-                            // If replyTo address is not set in the settings, use the sender address
-                            $replyTo = $sender;
-                        }
-                    }
-                    $mail->setReplyTo( $replyTo );
-
-                    // Handle CC recipients
-                    if ( $ccReceivers )
-                    {
-                        if ( !is_array( $ccReceivers ) )
-                            $ccReceivers = array( $ccReceivers );
-                        foreach ( $ccReceivers as $ccReceiver )
-                        {
-                            if ( $mail->validate( $ccReceiver ) )
-                                $mail->addCc( $ccReceiver );
-                        }
-                    }
-
-                    // Handle BCC recipients
-                    if ( $bccReceivers )
-                    {
-                        if ( !is_array( $bccReceivers ) )
-                            $bccReceivers = array( $bccReceivers );
-
-                        foreach ( $bccReceivers as $bccReceiver )
-                        {
-                            if ( $mail->validate( $bccReceiver ) )
-                                $mail->addBcc( $bccReceiver );
-                        }
-                    }
-
-                    $mail->setSubject( $subject );
-                    \expMailTemplateBody::apply( $mail, $tpl, $templateResult );
-                    $mailResult = \eZMailTransport::send( $mail );
-                }
+                $mailed = self::sendCollectedMail( $object, \eZContentObjectTreeNode::fetch( $NodeID ), $collection, $ViewMode, $userParameters );
+                $redirectToNodeID = $mailed ? $mailed['redirect'] : false;
 
                 $icMap = array();
                 if ( $http->hasSessionVariable( 'InformationCollectionMap' ) )
