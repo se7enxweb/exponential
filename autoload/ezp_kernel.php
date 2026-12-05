@@ -1256,6 +1256,7 @@ return array(
       'expApiMediaOperations'                                        => 'kernel/classes/api/sets/expapimediaoperations.php',
       'expApiMigrationOperations'                                    => 'kernel/classes/api/sets/expapimigrationoperations.php',
       'expApiNavigationOperations'                                   => 'kernel/classes/api/sets/expapinavigationoperations.php',
+      'expApiNotificationOperations'                                 => 'kernel/classes/api/sets/expapinotificationoperations.php',
       'expApiObjectOperations'                                       => 'kernel/classes/api/sets/expapiobjectoperations.php',
       'expApiOperation'                                              => 'kernel/classes/api/expapioperation.php',
       'expApiOperationCall'                                          => 'kernel/classes/api/expapioperationcall.php',

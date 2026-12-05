@@ -60,6 +60,7 @@ HTTP 404 erhalten, schalten Sie die API zuerst ein: [Betrieb, „Die API einscha
 | 2z | [Feeds als JSON Feed](feeds.md) | der Bereich feeds: die RSS-Exporte als JSON Feed 1.1, dieselben Einträge wie ihre öffentliche Adresse |
 | 2z | [Inhalte als PDF](pdf-export.md) | der Bereich export: ein Knoten (und seine Kinder) als PDF über die PDF-Export-Templates, ein Hintergrund-Job mit signiertem Download |
 | 2z | [Versionen und redaktionelle Arbeit](versionen-und-redaktion.md) | der Bereich editorial: Versionen, Entwürfe, Unterschiede, Plan, Kollaborations-Eingang und Freigaben |
+| 2z | [Benachrichtigungen](benachrichtigungen.md) | der Bereich notifications: die eigenen Benutzer-Benachrichtigungen, ungelesen, gelesen, entfernen, Typen |
 | 2a | [Datentypen in GraphQL](datentypen.md) | die GraphQL-Form jedes Datentyps beim Lesen und das String-Format jedes Datentyps beim Schreiben |
 | 3 | [Authentifizierung](authentifizierung.md) | anonymer Zugriff, persönliche API-Schlüssel, öffentliche Leseschlüssel, auf Siteaccesses beschränkte Schlüssel, OAuth-Token, Sessions; Rotation; die benötigten Rollen und Richtlinien |
 | 4 | [Cache-Tags und Invalidierung](caching-und-invalidierung.md) | der Antwort-Cache, ETags, HTTP-Caching, das Leeren des CDN und der Cache des SDK |

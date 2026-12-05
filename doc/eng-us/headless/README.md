@@ -60,6 +60,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 2z | [Feeds as JSON Feed](feeds.md) | the set feeds: the RSS exports as JSON Feed 1.1, the same items as their public address |
 | 2z | [Content as PDF](pdf-export.md) | the set export: a node (and its children) as PDF through the PDF export templates, a background job with a signed download |
 | 2z | [Versions and editorial work](versions-and-editorial.md) | the set editorial: versions, drafts, differences, the schedule, the collaboration inbox and approvals |
+| 2z | [Notifications](notifications.md) | the set notifications: the requester's user notifications, unread count, read, dismiss, types |
 | 2a | [Datatypes in GraphQL](datatypes.md) | the GraphQL shape of every datatype when read, and the string format of every datatype when written |
 | 3 | [Authentication](authentication.md) | anonymous access, personal API keys, public read keys, keys limited to siteaccesses, OAuth tokens, sessions; rotation; the roles and policies needed |
 | 4 | [Cache tags and invalidation](caching.md) | the response cache, ETags, HTTP caching, CDN purging and the SDK's cache |
