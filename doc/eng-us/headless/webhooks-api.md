@@ -50,10 +50,41 @@ mutation { webhooksTest(name: "front") { sent status error } }
 
 ## Adding and changing end points
 
-The changes run the code of Setup > GraphQL (`expGraphQLWebhooks::save()`, `removeEndpoint()`, `rotate()`): an end
-point is written to `settings/override/graphql.ini.append.php` (`[GraphQLWebhooks] EndpointList[]` and its
-`[GraphQLWebhook_<name>]` block), its signing secret to the secret store (Setup > Secrets) as
-`graphql.webhook.<name>`. End points set in other settings files can be changed too: the override wins.
+The changes run the code of Setup > GraphQL (`expGraphQLWebhooks::save()`, `removeEndpoint()`, `rotate()`): a new end
+point is a row of the table `exp_webhook_endpoint` (next section), its signing secret goes to the secret store (Setup >
+Secrets) as `graphql.webhook.<name>`. End points of `graphql.ini` are read-only here: `webhooks.update` and
+`webhooks.delete` answer 409 `ini_endpoint`; `webhooks.test` and `webhooks.secret.rotate` work on both kinds, since the
+secret is in the secret store either way.
+
+## End points in the database
+
+End points live in two places, and `webhooks.list` shows both with `source` (`ini` or `table`) and `readOnly`:
+
+- **`graphql.ini`**: `[GraphQLWebhooks] EndpointList[]` and a `[GraphQLWebhook_<name>]` block each, as before. The
+  console's `--add` still writes them to `settings/override`. Read-only for the API.
+- **The table `exp_webhook_endpoint`**: one row per end point with the same fields: the address, the filters as JSON
+  (events, siteaccesses, classes, subtrees, payload, delivery), the *name* of the signing secret and whether it is on.
+  The secret itself is never in the row: it stays in the secret store, encrypted. `webhooks.create` and Setup >
+  GraphQL create end points here.
+
+When both have an end point of the same name, the `graphql.ini` one is used; the console lists the row as shadowed.
+Without the table (an installation before the upgrade step `6.0.15-webhook-endpoint-table`), `webhooks.create` and
+Setup > GraphQL write `settings/override` as before.
+
+Moving the end points of `settings/override` into the table (a dry run unless `--apply`):
+
+```bash
+./console exp:graphql:webhooks --import            # DRY RUN would move front into the table ...
+./console exp:graphql:webhooks --import --apply    # every end point of graphql.ini
+./console exp:graphql:webhooks --import=front --apply
+# PASS front is a row of exp_webhook_endpoint now; its signing secret, cursor and waiting deliveries stay
+```
+
+An imported end point keeps its name, its settings and the name of its signing secret, so the secret, a rotation in its
+grace period, the cursor and the waiting deliveries stay as they are; its block leaves `settings/override`. An end
+point set in another settings file (a siteaccess, an extension) is imported, and the console warns that the settings
+block still wins until it is taken out there. A name the table already has is skipped. Upgrade notes:
+[webhook end points in the database](../bc/6.0/webhook-endpoint-table.md).
 
 ```bash
 curl -s -X POST -H 'Authorization: Bearer expk_...' -H 'Content-Type: application/json' \
@@ -104,9 +135,10 @@ Scopes[webhooks]=webhook/manage,graphql/administrate`: its owner needs one of th
 | 401 / 403 | `unauthorized` / `forbidden` / `insufficient_scope` | without `graphql/administrate`; `test` with a read-only key |
 | 404 | `not_found` | no such end point; a delivery in neither the outbox, `failed/` nor the log (`webhooks.replay`); or the set is off |
 | 409 | `exists` | `webhooks.create` with the name of an end point that exists (change it with `webhooks.update`) |
+| 409 | `ini_endpoint` | `webhooks.update` or `webhooks.delete` of an end point of `graphql.ini` (change it in the settings, or `--import` it) |
 | 422 | `invalid` | an address, event, siteaccess or name that would not work; rotating a secret read from the environment; a replay naming both a delivery and a range, or a range over 7 days |
 | 422 | `recipient_only` | an event kind meant for one recipient |
-| 500 | `not_written` | the settings file could not be written (permissions of `settings/override`) |
+| 500 | `not_written` | the row of `exp_webhook_endpoint` could not be written, or (without the table) the settings file (permissions of `settings/override`) |
 | 500 | `secret_not_stored` | the secret store could not keep the secret (Setup > Secrets); the end point is saved, `webhooks.secret.rotate` makes one |
 
 ## Rotating with a grace period
@@ -175,15 +207,14 @@ not queued (its reason is printed), 2 for a delivery that is not there or a rang
 # PASS 1 deliveries queued again, 0 not; the cronjob part graphqlwebhooks (or --deliver --apply) sends them
 ```
 
-## Next in this set
-
-End points kept in a table beside the INI ones (the settings stay read-only through the API).
-
 ## Tests
 
 `tests/tests/kernel/classes/api/expApiWebhookOperationsTest.php`: descriptors, `graphql/administrate` only and never
 public, no secret, password or token in an end point, the log newest first and filtered, the event kinds, the changes
 with the scope `webhooks`, settings merged over the current ones, Setup > GraphQL calling the same functions.
+`tests/tests/kernel/classes/graphql/expGraphQLWebhookEndpointTableTest.php`: a row's settings round trip without a
+secret, `source`, 409 `ini_endpoint`, nothing read without the table, the table in every engine's schema and update
+file, the upgrade step.
 
 ## Related pages
 

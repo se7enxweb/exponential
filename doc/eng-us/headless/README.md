@@ -177,5 +177,6 @@ The general glossary of Exponential is [glossary.md](../glossary.md).
 | Personal API keys | [Personal API keys](../guides/api-keys.md) (guide), [api-keys.md](../bc/6.0/api-keys.md) (upgrade notes) |
 | CORS of the REST layer | [CORS for the REST API](../bc/6.0/rest-cors.md) |
 | Webhook policies | [webhook-policies.md](../bc/6.0/webhook-policies.md) (upgrade notes: `webhook/read`, `webhook/manage`) |
+| Webhook end points in the database | [webhook-endpoint-table.md](../bc/6.0/webhook-endpoint-table.md) (upgrade notes: table `exp_webhook_endpoint`, `--import`) |
 | The request shield | [The request shield](../features/6.0/request-shield.md), [Setting up the request shield](../guides/request-shield.md) |
 | The SDK | [exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client) and the framework packages listed in the [overview](overview.md#the-typescript-sdk) |

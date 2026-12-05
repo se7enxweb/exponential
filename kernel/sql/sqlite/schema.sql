@@ -818,6 +818,18 @@ CREATE TABLE `exp_secret` (
 ,  `name` varchar(128) NOT NULL DEFAULT ''
 ,  `scope` varchar(64) NOT NULL DEFAULT ''
 );
+CREATE TABLE `exp_webhook_endpoint` (
+  `created` integer NOT NULL DEFAULT '0'
+,  `creator_id` integer NOT NULL DEFAULT '0'
+,  `enabled` integer NOT NULL DEFAULT '1'
+,  `id` integer NOT NULL PRIMARY KEY AUTOINCREMENT
+,  `modified` integer NOT NULL DEFAULT '0'
+,  `modifier_id` integer NOT NULL DEFAULT '0'
+,  `name` varchar(40) NOT NULL DEFAULT ''
+,  `secret` varchar(128) NOT NULL DEFAULT ''
+,  `settings` longtext
+,  `url` varchar(1000) NOT NULL DEFAULT ''
+);
 CREATE TABLE `exp_data_sync` (
   `class_name` varchar(128) NOT NULL DEFAULT ''
 ,  `conflict_rule` varchar(16) NOT NULL DEFAULT ''
@@ -1615,6 +1627,7 @@ CREATE INDEX exp_transfer_run_user ON exp_transfer_run ( user_id );
 CREATE UNIQUE INDEX exp_data_connection_identifier ON exp_data_connection ( identifier );
 CREATE UNIQUE INDEX exp_secret_name ON exp_secret ( name );
 CREATE INDEX exp_secret_scope ON exp_secret ( scope );
+CREATE UNIQUE INDEX exp_webhook_endpoint_name ON exp_webhook_endpoint ( name );
 CREATE INDEX exp_data_sync_mode ON exp_data_sync ( run_mode, state );
 CREATE INDEX exp_data_sync_conflict_state ON exp_data_sync_conflict ( sync_id, state );
 CREATE UNIQUE INDEX exp_data_sync_link_key ON exp_data_sync_link ( sync_id, row_key );

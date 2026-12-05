@@ -1439,6 +1439,22 @@ CREATE TABLE IF NOT EXISTS exp_secret (
 CREATE INDEX exp_secret_scope ON exp_secret ( scope );
 
 
+CREATE SEQUENCE exp_webhook_endpoint_id_seq AS INTEGER START WITH 1;
+CREATE TABLE IF NOT EXISTS exp_webhook_endpoint (
+  created integer DEFAULT 0 NOT NULL,
+  creator_id integer DEFAULT 0 NOT NULL,
+  enabled integer DEFAULT 1 NOT NULL,
+  id integer DEFAULT NEXT VALUE FOR exp_webhook_endpoint_id_seq NOT NULL,
+  modified integer DEFAULT 0 NOT NULL,
+  modifier_id integer DEFAULT 0 NOT NULL,
+  name character varying(40) DEFAULT '' NOT NULL,
+  secret character varying(128) DEFAULT '' NOT NULL,
+  settings text,
+  url character varying(1000) DEFAULT '' NOT NULL,
+  PRIMARY KEY ( id ),
+  CONSTRAINT exp_webhook_endpoint_name UNIQUE ( name )
+);
+
 CREATE SEQUENCE exp_data_sync_id_seq AS INTEGER START WITH 1;
 CREATE TABLE IF NOT EXISTS exp_data_sync (
   class_name character varying(128) DEFAULT '' NOT NULL,

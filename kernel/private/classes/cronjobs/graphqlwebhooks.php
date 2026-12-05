@@ -19,7 +19,7 @@ class Graphqlwebhooks extends \Exponential\Runnable\CronjobPart
     {
         $cli = isset( $scope['cli'] ) ? $scope['cli'] : \eZCLI::instance();
         $quiet = !empty( $scope['isQuiet'] );
-        if ( !class_exists( '\expGraphQLWebhooks' ) || \expGraphQL::setting( 'Enabled', 'disabled' ) !== 'enabled' || !\expGraphQLWebhooks::configuredNames() )
+        if ( !class_exists( '\expGraphQLWebhooks' ) || \expGraphQL::setting( 'Enabled', 'disabled' ) !== 'enabled' || !\expGraphQLWebhooks::hasEndpoints() )
             return 0;
         $webhooks = \expGraphQLWebhooks::fromSettings();
         $dispatched = $webhooks->dispatch();

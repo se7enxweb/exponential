@@ -1733,6 +1733,27 @@ CREATE UNIQUE INDEX exp_secret_name ON exp_secret ( name );
 CREATE INDEX exp_secret_scope ON exp_secret ( scope );
 
 
+CREATE SEQUENCE IF NOT EXISTS exp_webhook_endpoint_id_seq
+  START 1
+  INCREMENT 1
+  MAXVALUE 9223372036854775807
+  MINVALUE 1;
+CREATE TABLE IF NOT EXISTS exp_webhook_endpoint (
+  created integer DEFAULT 0 NOT NULL,
+  creator_id integer DEFAULT 0 NOT NULL,
+  enabled integer DEFAULT 1 NOT NULL,
+  id integer DEFAULT nextval('exp_webhook_endpoint_id_seq'::text) NOT NULL,
+  modified integer DEFAULT 0 NOT NULL,
+  modifier_id integer DEFAULT 0 NOT NULL,
+  name character varying(40) DEFAULT ''::character varying NOT NULL,
+  secret character varying(128) DEFAULT ''::character varying NOT NULL,
+  settings text,
+  url character varying(1000) DEFAULT ''::character varying NOT NULL,
+  PRIMARY KEY ( id )
+);
+CREATE UNIQUE INDEX exp_webhook_endpoint_name ON exp_webhook_endpoint ( name );
+
+
 CREATE SEQUENCE IF NOT EXISTS exp_data_sync_id_seq
   START 1
   INCREMENT 1
