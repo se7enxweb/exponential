@@ -61,6 +61,7 @@ HTTP 404 erhalten, schalten Sie die API zuerst ein: [Betrieb, „Die API einscha
 | 2z | [Inhalte als PDF](pdf-export.md) | der Bereich export: ein Knoten (und seine Kinder) als PDF über die PDF-Export-Templates, ein Hintergrund-Job mit signiertem Download |
 | 2z | [Versionen und redaktionelle Arbeit](versionen-und-redaktion.md) | der Bereich editorial: Versionen, Entwürfe, Unterschiede, Plan, Kollaborations-Eingang und Freigaben |
 | 2z | [Links](links.md) | der Bereich links: die externen Links veröffentlichter Inhalte, defekt oder nie geprüft, wo jeder verwendet wird, einen gültig oder ungültig markieren (url/*) |
+| 2z | [Rollen](rollen.md) | der Bereich roles: Rollen mit ihren Richtlinien und Einschränkungen, und wem jede zugewiesen ist; nur lesend (role/*) |
 | 2z | [Benachrichtigungen](benachrichtigungen.md) | der Bereich notifications: die eigenen Benutzer-Benachrichtigungen, ungelesen, gelesen, entfernen, Typen |
 | 2a | [Datentypen in GraphQL](datentypen.md) | die GraphQL-Form jedes Datentyps beim Lesen und das String-Format jedes Datentyps beim Schreiben |
 | 3 | [Authentifizierung](authentifizierung.md) | anonymer Zugriff, persönliche API-Schlüssel, öffentliche Leseschlüssel, auf Siteaccesses beschränkte Schlüssel, OAuth-Token, Sessions; Rotation; die benötigten Rollen und Richtlinien |
