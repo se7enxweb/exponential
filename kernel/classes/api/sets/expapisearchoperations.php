@@ -6,6 +6,9 @@
  *   GET /api/content/v1/search/query     searchQuery     hits with highlights, sort, filters, facets (class, section)
  *   GET /api/content/v1/search/suggest   searchSuggest   type-ahead: titles of content and phrases others searched for
  *   GET /api/content/v1/search/top       searchTop       the phrases searched for most (search/stats, never public)
+ *   GET /api/content/v1/search/spell     searchSpell     a corrected text, where the engine has a spell checker (ezfind)
+ *   GET /api/content/v1/search/similar   searchSimilar   content like a location: its words, searched again
+ *   GET|PUT /api/content/v1/search/saved/{id}/alert      alerts for saved searches (cronjob searchalerts.php)
  *
  * Hits are what the engine finds with the requester's read rights, of the classes the contract shows to the requester
  * (so a public request never finds a user account). Facets come from the engine where it has them (ezfind); with the
@@ -17,8 +20,61 @@
  * @package kernel
  */
 
-class expApiSearchOperations implements expApiOperationProvider
+class expApiSearchOperations implements expApiOperationEventProvider
 {
+    /** The recipient event of an alert: new hits for a saved search (only its user hears it, never a webhook) */
+    const MATCHED = 'search.saved.matched';
+
+    /** Words never taken as terms of similar content (besides words under four letters and numbers) */
+    const STOP_WORDS = array( 'about', 'after', 'also', 'been', 'before', 'being', 'between', 'both', 'could', 'does', 'each',
+                              'from', 'have', 'here', 'into', 'just', 'like', 'more', 'most', 'much', 'must', 'only', 'other',
+                              'over', 'same', 'should', 'some', 'such', 'than', 'that', 'their', 'them', 'then', 'there', 'these',
+                              'they', 'this', 'those', 'through', 'very', 'want', 'were', 'what', 'when', 'where', 'which', 'while',
+                              'will', 'with', 'would', 'your', 'aber', 'alle', 'auch', 'auf', 'aus', 'bei', 'beim', 'dass', 'dem',
+                              'den', 'denn', 'der', 'des', 'die', 'dies', 'diese', 'doch', 'durch', 'eine', 'einem', 'einen',
+                              'einer', 'eines', 'für', 'haben', 'hat', 'hier', 'ich', 'ihr', 'ist', 'kann', 'mehr', 'mit', 'nach',
+                              'nicht', 'noch', 'nur', 'oder', 'sehr', 'sein', 'sich', 'sind', 'über', 'und', 'unter', 'vom', 'von',
+                              'vor', 'wenn', 'werden', 'wie', 'wird', 'wurde', 'zum', 'zur' );
+
+    /**
+     * @var callable|null tests: function( string $text ): array( 'supported' => bool, 'suggestion' => string|null,
+     *                    'engine' => kernel|solr ) instead of the engine's spell checker
+     */
+    public static $speller = null;
+
+    /** @var callable|null tests: function( string[] $words ): array word => in how many objects (the engine's word list) */
+    public static $wordFrequency = null;
+
+    public function eventKinds()
+    {
+        return array(
+            self::MATCHED => array( 'description' => 'A saved search with an alert found new hits (only its user hears it).',
+                                    'recipient' => true, 'object' => false, 'policy' => null,
+                                    'fields' => array( 'savedId' => 'int', 'count' => 'int' ) ),
+        );
+    }
+
+    /**
+     * Notes search.saved.matched for its user only (a recipient event: never a webhook). Never throws.
+     *
+     * @return bool it was noted
+     */
+    public static function noteMatched( $userId, $savedId, $count )
+    {
+        try
+        {
+            if ( (int)$userId <= 0 || !class_exists( 'expGraphQLEventListener' ) || !class_exists( 'expGraphQLEventKinds' ) || !expGraphQLEventListener::active() )
+                return false;
+            if ( expGraphQLEventKinds::forSiteAccess()->definition( self::MATCHED ) === null )
+                return false;
+            return expGraphQLEventListener::packageEvent( self::MATCHED, array( 'savedId' => (int)$savedId, 'count' => (int)$count ), 0, array(), (int)$userId );
+        }
+        catch ( Throwable $e )
+        {
+            return false;
+        }
+    }
+
     /** The sort orders of searchQuery: name => array( kernel SortArray, ezfind SortBy ) */
     const SORTS = array(
         'relevance' => array( null, null ),
@@ -49,7 +105,7 @@ class expApiSearchOperations implements expApiOperationProvider
 
     public function description()
     {
-        return 'Search for front ends: hits with highlights, sort, filters and facets, type-ahead suggestions, top phrases, saved searches.';
+        return 'Search for front ends: hits with highlights, sort, filters and facets, type-ahead suggestions, spelling, similar content, top phrases, saved searches with alerts.';
     }
 
     public function version()
@@ -82,6 +138,12 @@ class expApiSearchOperations implements expApiOperationProvider
             'SearchSavedList' => array( 'type' => 'object', 'required' => array( 'items' ),
                                         'properties' => array( 'items' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/SearchSaved' ) ) ) ),
             'SearchSavedRemoved' => array( 'type' => 'object', 'required' => array( 'removed' ), 'properties' => array( 'removed' => $int ) ),
+            'SearchSavedAlert' => array( 'type' => 'object', 'required' => array( 'id', 'enabled', 'since', 'lastChecked', 'lastNotified' ),
+                                         'properties' => array(
+                                             'id' => $int, 'enabled' => array( 'type' => 'boolean' ),
+                                             'since' => array( 'type' => array( 'string', 'null' ), 'description' => 'ISO 8601: hits published after this are new.' ),
+                                             'lastChecked' => array( 'type' => array( 'string', 'null' ), 'description' => 'ISO 8601: the last run.' ),
+                                             'lastNotified' => array( 'type' => array( 'string', 'null' ), 'description' => 'ISO 8601: the last notice.' ) ) ),
         );
     }
 
@@ -128,6 +190,15 @@ class expApiSearchOperations implements expApiOperationProvider
             'SearchTopPhrase' => array( 'type' => 'object', 'required' => array( 'phrase', 'count', 'averageHits' ),
                                         'properties' => array( 'phrase' => $string, 'count' => $int,
                                                                'averageHits' => array( 'type' => 'number', 'description' => 'Hits per search, on average.' ) ) ),
+            'SearchSpelling' => array( 'type' => 'object', 'required' => array( 'query', 'engine', 'supported', 'suggestion' ),
+                                       'properties' => array( 'query' => $string,
+                                                              'engine' => array( 'type' => 'string', 'description' => 'kernel (the built-in engine) or solr (ezfind).' ),
+                                                              'supported' => array( 'type' => 'boolean', 'description' => 'The engine has a spell checker; false: suggestion is always null.' ),
+                                                              'suggestion' => array( 'type' => array( 'string', 'null' ), 'description' => 'The corrected text; null when the text is fine or nothing better is known.' ) ) ),
+            'SearchSimilar' => array( 'type' => 'object', 'required' => array( 'nodeId', 'terms', 'hits' ),
+                                      'properties' => array( 'nodeId' => $int,
+                                                             'terms' => array( 'type' => 'array', 'items' => $string, 'description' => 'The words of the location that were searched for.' ),
+                                                             'hits' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/SearchHit' ) ) ) ),
             'SearchTopPhrases' => array( 'type' => 'object', 'required' => array( 'items' ),
                                          'properties' => array( 'items' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/SearchTopPhrase' ) ) ) ),
         );
@@ -153,7 +224,7 @@ class expApiSearchOperations implements expApiOperationProvider
                        'offset' => array( 'type' => 'integer', 'minimum' => 0, 'maximum' => 10000, 'default' => 0 ),
                    ) ),
                    'output' => array( '$ref' => '#/components/schemas/SearchResults' ), 'policy' => 'public',
-                   'handler' => array( __CLASS__, 'query' ) ),
+                   'problems' => array( 400 => array( 'bad_request' ) ), 'handler' => array( __CLASS__, 'query' ) ),
             array( 'id' => 'search.suggest', 'http' => array( 'GET', '/suggest' ),
                    'summary' => 'Type-ahead: titles of content and phrases others searched for that start like the text.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'q' ), 'properties' => array(
@@ -161,7 +232,24 @@ class expApiSearchOperations implements expApiOperationProvider
                        'limit' => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 20, 'default' => 6 ),
                    ) ),
                    'output' => array( '$ref' => '#/components/schemas/SearchSuggestions' ), 'policy' => 'public',
-                   'handler' => array( __CLASS__, 'suggest' ) ),
+                   'problems' => array( 400 => array( 'bad_request' ) ), 'handler' => array( __CLASS__, 'suggest' ) ),
+            array( 'id' => 'search.spell', 'http' => array( 'GET', '/spell' ),
+                   'summary' => 'Spelling: the text as the engine\'s spell checker corrects it (ezfind); the kernel\'s engine has none and answers supported false.',
+                   'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'q' ), 'properties' => array(
+                       'q' => array( 'type' => 'string', 'minLength' => 1, 'maxLength' => 200 ),
+                   ) ),
+                   'output' => array( '$ref' => '#/components/schemas/SearchSpelling' ), 'policy' => 'public',
+                   'problems' => array( 400 => array( 'bad_request' ) ), 'handler' => array( __CLASS__, 'spell' ) ),
+            array( 'id' => 'search.similar', 'http' => array( 'GET', '/similar' ),
+                   'summary' => 'Similar content: the telling words of a location the requester may read, searched again; hits by read rights, never the location itself.',
+                   'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'nodeId' ), 'properties' => array(
+                       'nodeId' => array( 'type' => 'integer', 'minimum' => 1 ),
+                       'classes' => array( 'type' => 'array', 'items' => array( 'type' => 'string', 'pattern' => '^[a-z0-9_]+$' ), 'description' => 'Class identifiers; default: every class the contract shows the requester.' ),
+                       'sameClass' => array( 'type' => 'boolean', 'description' => 'true: only content of the location\'s class.' ),
+                       'limit' => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 20, 'default' => 5 ),
+                   ) ),
+                   'output' => array( '$ref' => '#/components/schemas/SearchSimilar' ), 'policy' => 'public',
+                   'problems' => array( 400 => array( 'bad_request' ), 404 => array( 'not_found' ) ), 'handler' => array( __CLASS__, 'similar' ) ),
             array( 'id' => 'search.top', 'http' => array( 'GET', '/top' ),
                    'summary' => 'The phrases searched for most, with how many hits they got on average.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'properties' => array(
@@ -191,7 +279,7 @@ class expApiSearchOperations implements expApiOperationProvider
     {
         $id = array( 'type' => 'integer', 'minimum' => 1 );
         $common = array( 'policy' => 'user', 'internal' => true );
-        return array(
+        return array_merge( array(
             array( 'id' => 'search.saved.list', 'http' => array( 'GET', '/saved' ), 'summary' => 'The requester\'s saved searches.',
                    'output' => array( '$ref' => '#/components/schemas/SearchSavedList' ), 'handler' => array( __CLASS__, 'savedList' ) ) + $common,
             array( 'id' => 'search.saved.create', 'kind' => 'mutation', 'http' => array( 'POST', '/saved' ),
@@ -201,16 +289,41 @@ class expApiSearchOperations implements expApiOperationProvider
                        'name' => array( 'type' => 'string', 'maxLength' => 100, 'description' => 'Default: the text.' ),
                        'sectionId' => $id, 'subtreeId' => $id,
                        'folderId' => array( 'type' => 'integer', 'minimum' => 0, 'description' => 'A bookmark folder of the requester.' ) ) ),
-                   'output' => array( '$ref' => '#/components/schemas/SearchSaved' ), 'scope' => 'read', 'handler' => array( __CLASS__, 'savedCreate' ) ) + $common,
+                   'output' => array( '$ref' => '#/components/schemas/SearchSaved' ), 'scope' => 'read',
+                   'problems' => array( 422 => array( 'invalid', 'refused' ) ), 'handler' => array( __CLASS__, 'savedCreate' ) ) + $common,
             array( 'id' => 'search.saved.delete', 'kind' => 'mutation', 'http' => array( 'DELETE', '/saved/{id}' ), 'summary' => 'Removes a saved search of the requester.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'id' ), 'properties' => array( 'id' => $id ) ),
-                   'output' => array( '$ref' => '#/components/schemas/SearchSavedRemoved' ), 'scope' => 'read', 'handler' => array( __CLASS__, 'savedDelete' ) ) + $common,
+                   'output' => array( '$ref' => '#/components/schemas/SearchSavedRemoved' ), 'scope' => 'read',
+                   'problems' => array( 404 => array( 'not_found' ) ), 'handler' => array( __CLASS__, 'savedDelete' ) ) + $common,
             array( 'id' => 'search.saved.run', 'http' => array( 'GET', '/saved/{id}/run' ), 'summary' => 'Runs a saved search: the hits as search.query answers them.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'id' ), 'properties' => array(
                        'id' => $id,
                        'limit' => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 100, 'default' => 10 ),
                        'offset' => array( 'type' => 'integer', 'minimum' => 0, 'maximum' => 10000, 'default' => 0 ) ) ),
-                   'output' => array( '$ref' => '#/components/schemas/SearchResults' ), 'handler' => array( __CLASS__, 'savedRun' ) ) + $common,
+                   'output' => array( '$ref' => '#/components/schemas/SearchResults' ),
+                   'problems' => array( 400 => array( 'bad_request' ), 404 => array( 'not_found' ) ), 'handler' => array( __CLASS__, 'savedRun' ) ) + $common,
+        ), expSearchAlert::isEnabled() ? $this->alertOperations() : array() );
+    }
+
+    /**
+     * Alerts for saved searches (expSearchAlert), offered only with rest.ini [SearchApiSettings] SavedSearchAlerts=enabled.
+     */
+    protected function alertOperations()
+    {
+        $id = array( 'type' => 'integer', 'minimum' => 1 );
+        $common = array( 'policy' => 'user', 'internal' => true );
+        return array(
+            array( 'id' => 'search.saved.alert.get', 'http' => array( 'GET', '/saved/{id}/alert' ),
+                   'summary' => 'Whether a saved search of the requester has an alert, and when it last ran and told.',
+                   'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'id' ), 'properties' => array( 'id' => $id ) ),
+                   'output' => array( '$ref' => '#/components/schemas/SearchSavedAlert' ),
+                   'problems' => array( 404 => array( 'not_found' ) ), 'handler' => array( __CLASS__, 'alertGet' ) ) + $common,
+            array( 'id' => 'search.saved.alert.set', 'kind' => 'mutation', 'http' => array( 'PUT', '/saved/{id}/alert' ),
+                   'summary' => 'Switches the alert of a saved search on or off: a user notification when new hits are published (cronjob searchalerts.php, at most AlertNotificationsPerDay a day).',
+                   'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'id', 'enabled' ), 'properties' => array(
+                              'id' => $id, 'enabled' => array( 'type' => 'boolean' ) ) ),
+                   'output' => array( '$ref' => '#/components/schemas/SearchSavedAlert' ), 'scope' => 'read', 'events' => array(),
+                   'problems' => array( 404 => array( 'not_found' ), 409 => array( 'alert_limit' ) ), 'handler' => array( __CLASS__, 'alertSet' ) ) + $common,
         );
     }
 
@@ -298,6 +411,7 @@ class expApiSearchOperations implements expApiOperationProvider
         $db = eZDB::instance();
         $db->begin();
         $bookmark->remove();
+        expSearchAlert::forget( (int)$input['id'] );
         $db->commit();
         expBookmarkView::urisForUser( $userId, true );
         return array( 'removed' => (int)$input['id'] );
@@ -315,6 +429,48 @@ class expApiSearchOperations implements expApiOperationProvider
         if ( $search['subtreeId'] !== null )
             $query['subtree'] = array( $search['subtreeId'] );
         return self::query( $query, $call );
+    }
+
+    // ------------------------------------------------------------------ alerts
+
+    /**
+     * @return array a SearchSavedAlert (pure)
+     */
+    public static function alertShape( $id, $record )
+    {
+        $time = function ( $value ) { return $value > 0 ? gmdate( 'c', (int)$value ) : null; };
+        return array( 'id' => (int)$id, 'enabled' => $record !== null,
+                      'since' => $record !== null ? $time( $record['since'] ) : null,
+                      'lastChecked' => $record !== null ? $time( $record['checked'] ) : null,
+                      'lastNotified' => $record !== null ? $time( $record['notified'] ) : null );
+    }
+
+    /**
+     * @return array the saved search of the requester
+     * @throws expApiProblem 404
+     */
+    protected static function ownSaved( $id, expApiOperationCall $call )
+    {
+        $saved = self::savedOf( (int)$call->user->attribute( 'contentobject_id' ) );
+        if ( !isset( $saved[(int)$id] ) )
+            throw new expApiProblem( 404, 'There is no saved search ' . (int)$id . ' of yours.' );
+        return $saved[(int)$id];
+    }
+
+    public static function alertGet( array $input, expApiOperationCall $call )
+    {
+        self::ownSaved( $input['id'], $call );
+        $record = expSearchAlert::fetch( (int)$input['id'] );
+        if ( $record !== null && $record['user'] !== (int)$call->user->attribute( 'contentobject_id' ) )
+            $record = null;
+        return self::alertShape( $input['id'], $record );
+    }
+
+    public static function alertSet( array $input, expApiOperationCall $call )
+    {
+        self::ownSaved( $input['id'], $call );
+        $record = expSearchAlert::set( (int)$call->user->attribute( 'contentobject_id' ), (int)$input['id'], !empty( $input['enabled'] ) );
+        return self::alertShape( $input['id'], $record );
     }
 
     // ------------------------------------------------------------------ settings
@@ -339,7 +495,12 @@ class expApiSearchOperations implements expApiOperationProvider
 
     // ------------------------------------------------------------------ search.query
 
-    public static function query( array $input, expApiOperationCall $call )
+    /**
+     * @param array $input
+     * @param expApiOperationCall $call
+     * @param bool $log keep the phrase in the search statistics (false: a run of an alert)
+     */
+    public static function query( array $input, expApiOperationCall $call, $log = true )
     {
         $repository = new expGraphQLRepository( expGraphQLClassCatalogue::cached()->readableBy( $call->user, $call->public ) );
         $text = isset( $input['q'] ) ? trim( (string)$input['q'] ) : '';
@@ -367,7 +528,7 @@ class expApiSearchOperations implements expApiOperationProvider
             $answer['hits'][] = self::hit( $content, $terms, $call );
         $answer['total'] = isset( $result['SearchCount'] ) ? (int)$result['SearchCount'] : count( $answer['hits'] );
         // the search statistics, as the search page keeps them (site.ini [SearchSettings] LogSearchStats): first pages only
-        if ( $text !== '' && $offset === 0 && self::$engine === null && eZINI::instance()->variable( 'SearchSettings', 'LogSearchStats' ) === 'enabled' )
+        if ( $log && $text !== '' && $offset === 0 && self::$engine === null && eZINI::instance()->variable( 'SearchSettings', 'LogSearchStats' ) === 'enabled' )
             eZSearchLog::addPhrase( $text, $answer['total'] );
         if ( $facets )
         {
@@ -764,6 +925,196 @@ class expApiSearchOperations implements expApiOperationProvider
             if ( isset( $row['phrase'], $row['result_count'] ) && (int)$row['result_count'] > 0 )
                 $out[] = (string)$row['phrase'];
         }
+        return $out;
+    }
+
+    // ------------------------------------------------------------------ search.spell
+
+    /**
+     * The engine's own spell checker: ezfind's (the search parameter SpellCheck, its collation). The kernel's engine has
+     * none: the answer says supported false and never suggests (a documented no-op).
+     */
+    public static function spell( array $input, expApiOperationCall $call )
+    {
+        $text = trim( (string)$input['q'] );
+        $solr = self::$speller === null && self::isSolr();
+        $answer = array( 'query' => $text, 'engine' => $solr ? 'solr' : 'kernel', 'supported' => false, 'suggestion' => null );
+        if ( self::$speller !== null )
+        {
+            $checked = (array)call_user_func( self::$speller, $text );
+            $answer['engine'] = isset( $checked['engine'] ) ? (string)$checked['engine'] : 'kernel';
+        }
+        else if ( $solr && $text !== '' )
+        {
+            $result = self::runEngine( $text, array( 'SearchOffset' => 0, 'SearchLimit' => 1, 'SpellCheck' => array( true ) ) );
+            $extras = isset( $result['SearchExtras'] ) ? $result['SearchExtras'] : null;
+            $collation = is_object( $extras ) && method_exists( $extras, 'attribute' ) ? $extras->attribute( 'spellcheck_collation' ) : null;
+            $checked = array( 'supported' => true, 'suggestion' => is_string( $collation ) ? $collation : null );
+        }
+        else
+            $checked = array( 'supported' => false, 'suggestion' => null );
+        $answer['supported'] = !empty( $checked['supported'] );
+        $answer['suggestion'] = self::correction( $text, isset( $checked['suggestion'] ) ? $checked['suggestion'] : null );
+        $call->addTags( array( 'exp-search' ) );
+        return $answer;
+    }
+
+    /**
+     * @return string|null the suggestion when it is one (pure): not empty, not the text itself (case aside)
+     */
+    public static function correction( $text, $suggestion )
+    {
+        $suggestion = is_string( $suggestion ) ? trim( $suggestion ) : '';
+        if ( $suggestion === '' || mb_strtolower( $suggestion, 'UTF-8' ) === mb_strtolower( trim( (string)$text ), 'UTF-8' ) )
+            return null;
+        return mb_substr( $suggestion, 0, 200, 'UTF-8' );
+    }
+
+    // ------------------------------------------------------------------ search.similar
+
+    /**
+     * @return int how many words of a location search.similar searches for (rest.ini [SearchApiSettings] SimilarTerms, 1 to 10)
+     */
+    public static function similarTerms()
+    {
+        $ini = eZINI::instance( 'rest.ini' );
+        $terms = $ini->hasVariable( 'SearchApiSettings', 'SimilarTerms' ) ? (int)$ini->variable( 'SearchApiSettings', 'SimilarTerms' ) : 5;
+        return max( 1, min( 10, $terms ) );
+    }
+
+    /**
+     * Similar content through the existing search: the telling words of the location (its name and the text fields the
+     * request may be answered, expApiOperationCall::showsField()) are searched for one by one with the requester's read
+     * rights; a hit scores the weight of every word that found it. Never the location's own object.
+     */
+    public static function similar( array $input, expApiOperationCall $call )
+    {
+        $repository = new expGraphQLRepository( expGraphQLClassCatalogue::cached()->readableBy( $call->user, $call->public ) );
+        $node = eZContentObjectTreeNode::fetch( (int)$input['nodeId'] );
+        $object = $node instanceof eZContentObjectTreeNode ? $node->object() : null;
+        if ( !$object instanceof eZContentObject || !$node->canRead() || !$repository->isExposed( (string)$object->attribute( 'class_identifier' ) ) )
+            throw new expApiProblem( 404, 'There is no location ' . (int)$input['nodeId'] . ' this request may read.' );
+        $limit = isset( $input['limit'] ) ? (int)$input['limit'] : 5;
+        $source = new expGraphQLContent( $object, $node, false );
+        $classes = !empty( $input['sameClass'] ) ? array( (string)$object->attribute( 'class_identifier' ) )
+                 : ( isset( $input['classes'] ) ? (array)$input['classes'] : array() );
+        $answer = array( 'nodeId' => (int)$input['nodeId'], 'terms' => array(), 'hits' => array() );
+        $classIds = self::classIds( $repository, $classes );
+        $counts = self::wordCounts( array( (string)$source->name() ), self::texts( $source, $call ) );
+        $weights = self::termWeights( $counts, self::wordFrequencies( array_keys( $counts ) ), self::similarTerms() );
+        $answer['terms'] = array_keys( $weights );
+        if ( !$classIds || !$weights )
+            return $answer;
+        $found = array();
+        foreach ( $weights as $term => $weight )
+        {
+            $result = self::runEngine( $term, array( 'SearchContentClassID' => $classIds, 'SearchOffset' => 0, 'SearchLimit' => 50 ) );
+            foreach ( self::contents( $repository, $result, false ) as $content )
+            {
+                if ( (int)$content->id() === (int)$object->attribute( 'id' ) )
+                    continue;
+                $id = (int)$content->id();
+                if ( !isset( $found[$id] ) )
+                    $found[$id] = array( 'content' => $content, 'score' => 0.0, 'order' => count( $found ) );
+                $found[$id]['score'] += $weight;
+            }
+        }
+        uasort( $found, function ( $a, $b ) { return $b['score'] <=> $a['score'] ?: $a['order'] - $b['order']; } );
+        $terms = array_keys( $weights );
+        foreach ( array_slice( $found, 0, $limit, true ) as $entry )
+            $answer['hits'][] = self::hit( $entry['content'], $terms, $call );
+        $call->addTags( array( 'exp-search' ) );
+        return $answer;
+    }
+
+    /**
+     * @param string[] $names the name of the location (each word counts three times)
+     * @param string[] $texts its text fields the request may be answered
+     * @return array word => count (pure): lower case, at least four letters, no numbers, no stop words
+     */
+    public static function wordCounts( array $names, array $texts )
+    {
+        $counts = array();
+        $add = function ( $text, $weight ) use ( &$counts ) {
+            foreach ( preg_split( '/[^\p{L}\p{N}]+/u', mb_strtolower( (string)$text, 'UTF-8' ), -1, PREG_SPLIT_NO_EMPTY ) as $word )
+            {
+                if ( mb_strlen( $word, 'UTF-8' ) < 4 || preg_match( '/\p{N}/u', $word ) || in_array( $word, self::STOP_WORDS, true ) )
+                    continue;
+                $counts[$word] = ( isset( $counts[$word] ) ? $counts[$word] : 0 ) + $weight;
+            }
+        };
+        foreach ( $names as $name )
+            $add( $name, 3 );
+        foreach ( $texts as $text )
+            $add( $text, 1 );
+        return $counts;
+    }
+
+    /**
+     * The words to search for (pure): count times rarity (log of the objects of the site per object with the word, where
+     * the engine's word list knows it; a word the list knows in no object is dropped: it cannot find anything).
+     *
+     * @param array $counts word => count
+     * @param array|null $frequencies word => objects with it, plus '' => all objects; null: not known (count alone)
+     * @param int $limit
+     * @return array word => weight, heaviest first, at most $limit
+     */
+    public static function termWeights( array $counts, $frequencies, $limit )
+    {
+        $weights = array();
+        $total = is_array( $frequencies ) && isset( $frequencies[''] ) ? max( 1, (int)$frequencies[''] ) : 0;
+        foreach ( $counts as $word => $count )
+        {
+            $word = (string)$word;
+            if ( $total > 0 )
+            {
+                $objects = isset( $frequencies[$word] ) ? (int)$frequencies[$word] : 0;
+                if ( $objects <= 0 )
+                    continue;
+                $weights[$word] = round( $count * log( 1 + $total / $objects ), 4 );
+            }
+            else
+                $weights[$word] = (float)$count;
+        }
+        uksort( $weights, function ( $a, $b ) use ( $weights ) { return $weights[$b] <=> $weights[$a] ?: strcmp( $a, $b ); } );
+        return array_slice( $weights, 0, max( 1, (int)$limit ), true );
+    }
+
+    /**
+     * @param string[] $words
+     * @return array|null word => objects with it and '' => all objects, from the kernel engine's word list
+     *                    (ezsearch_word); null with another engine or without the table
+     */
+    protected static function wordFrequencies( array $words )
+    {
+        if ( self::$wordFrequency !== null )
+            return call_user_func( self::$wordFrequency, $words );
+        if ( !$words || self::isSolr() )
+            return null;
+        $db = eZDB::instance();
+        if ( $db->databaseName() === 'mongo' )
+            return null;
+        // the word list holds words as the engine normalises them (eZSearch::normalizeText())
+        $normal = array();
+        foreach ( array_slice( $words, 0, 200 ) as $word )
+        {
+            $normalised = trim( (string)eZSearch::normalizeText( $word ) );
+            if ( $normalised !== '' && strpos( $normalised, ' ' ) === false )
+                $normal[$word] = $normalised;
+        }
+        if ( !$normal )
+            return null;
+        $list = implode( ',', array_map( function ( $word ) use ( $db ) { return "'" . $db->escapeString( $word ) . "'"; }, array_unique( array_values( $normal ) ) ) );
+        $rows = $db->arrayQuery( "SELECT word, object_count FROM ezsearch_word WHERE word IN ( $list )" );
+        $total = $db->arrayQuery( 'SELECT COUNT(*) AS cnt FROM ezcontentobject WHERE status = 1' );
+        if ( !is_array( $rows ) || !is_array( $total ) )
+            return null;
+        $known = array();
+        foreach ( $rows as $row )
+            $known[(string)$row['word']] = (int)$row['object_count'];
+        $out = array( '' => isset( $total[0]['cnt'] ) ? (int)$total[0]['cnt'] : 0 );
+        foreach ( $normal as $word => $normalised )
+            $out[$word] = isset( $known[$normalised] ) ? $known[$normalised] : 0;
         return $out;
     }
 

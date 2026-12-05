@@ -3,13 +3,15 @@
 **What this is.** The feature set `search` ([Feature sets](feature-sets.md)) gives front ends what a search page and a
 search box need, through the API contract, with the search engine of the siteaccess (the kernel's own, or Solr
 through ezfind): hits with highlighted names and snippets, filters, sort orders, facets, type-ahead suggestions, and
-for editors the phrases people search for.
+for editors the phrases people search for; spelling corrections, similar content, and alerts for saved searches.
 
 | Operation | REST | GraphQL | Who | What |
 |---|---|---|---|---|
 | `search.query` | `GET /api/content/v1/search/query` | `searchQuery` | everybody (hits by read rights) | hits, total, facets (`class`, `section`) |
 | `search.suggest` | `GET /api/content/v1/search/suggest?q=` | `searchSuggest` | everybody | titles of content, then phrases others searched for |
 | `search.top` | `GET /api/content/v1/search/top` | `searchTop` | `search/stats`, never public | the phrases searched for most; `zeroHits=true`: those that found nothing |
+| `search.spell` | `GET /api/content/v1/search/spell?q=` | `searchSpell` | everybody | the text as the engine's spell checker corrects it (ezfind); a no-op with the kernel's engine |
+| `search.similar` | `GET /api/content/v1/search/similar?nodeId=` | `searchSimilar` | everybody (source and hits by read rights) | content like a location |
 
 The content API's own `GET /api/content/v1/search` (typed content items) stays as it is; `search.query` answers hits
 made for a result list.
@@ -94,6 +96,8 @@ write next. Needs the new policy function `search/stats` (an administrator has i
 |---|---|---|
 | `search.query`, `search.suggest` | public; every hit by `content/read` (the engine applies the user's rights), only classes the contract shows the requester | yes, never internal classes (user, user group ...) |
 | `search.top` | `search/stats` | never (internal) |
+| `search.spell`, `search.similar` | public; `search.similar` reads the location with `content/read`, takes words only from fields the request may be answered, and finds hits by `content/read` | yes |
+| `search.saved.*` incl. `alert.get`, `alert.set` | signed in, own saved searches only | never |
 
 ## Errors
 
@@ -102,6 +106,8 @@ write next. Needs the new policy function `search/stats` (an administrator has i
 | 400 | `bad_request` | a date that is not one; a parameter outside its schema (with `errors`) |
 | 401 / 403 | `unauthorized` / `forbidden` | `search.top` without `search/stats` |
 | 404 | `not_found` | the set is off |
+| 404 | `not_found` | `search.similar`: a location that does not exist or that the requester may not read; a saved search that is not the requester's |
+| 409 | `alert_limit` | `search.saved.alert.set` with `AlertsPerUser` alerts already on |
 
 ## Cache
 
@@ -124,15 +130,85 @@ saved in one is in the other. Offered where the table of system page bookmarks e
 Signed-in users only, their own searches only (another user's answers 404). Creating and removing need only the key
 scope `read`: they change only the requester's bookmarks.
 
+### Alerts
+
+With alerts switched on, a user asks to be told when a saved search finds something new. The cronjob
+`searchalerts.php` (part of the default cron run; on its own: `php runcronjobs.php searchalerts`) runs each due alert
+**as its user**, with that user's read rights and the classes the contract shows that user, and asks only for hits
+published after the last notice. New hits become a user notification of the type `search.saved_matched` (the bell,
+`notifications.list`, and the channels `usernotification.ini` gives the type) and the event `search.saved.matched`
+for that user only. The notice holds the saved search id, the count and up to ten node ids, never text; its title
+reads the saved search's name from the user's own bookmark when it is shown.
+
+| Operation | REST | What |
+|---|---|---|
+| `search.saved.alert.get` | `GET /api/content/v1/search/saved/{id}/alert` | `enabled`, `since` (hits published after it are new), `lastChecked`, `lastNotified` |
+| `search.saved.alert.set` | `PUT /api/content/v1/search/saved/{id}/alert` | `{"enabled": true}` switches it on (new hits from now on), `false` off; 409 `alert_limit` with `AlertsPerUser` alerts on |
+
+```ini
+# settings/override/rest.ini.append.php (or a siteaccess)
+[SearchApiSettings]
+SavedSearchAlerts=enabled
+# seconds between two runs of one alert (60 to 604800)
+AlertInterval=3600
+# the most alerts one user can have on (1 to 100)
+AlertsPerUser=10
+# the most notices one user gets in 24 hours (1 to 100); hits over the rate are told in a later run
+AlertNotificationsPerDay=5
+```
+
+Off by default: with `SavedSearchAlerts=disabled` the two operations are not offered and the cronjob does nothing.
+Removing a saved search removes its alert; the cronjob forgets the alerts of removed or disabled accounts. "New"
+means published after the last notice: content that is published with an earlier date (an import) is not told.
+`search.saved.matched` is a recipient event: the events feed and the live stream give it to its user, a webhook never.
+
+## search.spell
+
+The engine's own spell checker. With ezfind (Solr) the answer is its collation (`SpellCheck`, ezfind.ini
+`[SpellCheck]`); `suggestion` is `null` when the text is fine. The kernel's built-in engine has no spell checker:
+the operation is a documented no-op there and answers `"supported": false, "suggestion": null`, so a front end can
+call it on every site and show "Did you mean" only where there is one.
+
+```bash
+curl -s 'https://www.example.com/api/content/v1/search/spell?q=helthy'
+# {"query":"helthy","engine":"kernel","supported":false,"suggestion":null}
+```
+
+## search.similar
+
+More like this, through the search the site already has: the telling words of a location (its name counts three
+times, then the text fields the request may be answered, the same field rules as everywhere else in the API) are
+weighted by how rare they are in the kernel engine's word list, the heaviest `[SearchApiSettings] SimilarTerms`
+(default 5) are searched for one by one with the requester's read rights, and a hit scores the weight of every word
+that found it. The location itself is never a hit.
+
+| Parameter | What |
+|---|---|
+| `nodeId` | the location (required); 404 `not_found` when it does not exist or the requester may not read it |
+| `classes` | class identifiers; default every class the contract shows the requester |
+| `sameClass` | `true`: only content of the location's class |
+| `limit` | 1 to 20 (default 5) |
+
+```graphql
+{ searchSimilar(nodeId: 82, limit: 3) { terms hits { nodeId name urlAlias snippet } } }
+```
+
+```ts
+import { searchSimilar } from '@exponentialcms/api/search';
+const { terms, hits } = await searchSimilar(client, { nodeId: 82, limit: 3 });
+```
+
 ## Next in this set
 
-Spelling suggestions, similar content, alerts for saved searches, and semantic and hybrid search (with the
-embeddings of the Intelligence set) follow in later changes.
+Semantic and hybrid search (with the embeddings of the Intelligence set) follow in a later change.
 
 ## Tests
 
 `tests/tests/kernel/classes/api/expApiSearchOperationsTest.php`: descriptors, who sees which operation, the engine
 parameters (kernel and Solr sort), highlights that escape HTML, snippets, facet counts, suggestions.
+`expApiSearchMoreTest.php`: spelling (the engine's or a no-op), the words of similar content and their weights, the
+alert settings, records, interval and per-user rate, what a run tells, alerts only when switched on, the recipient
+event.
 
 ## Related pages
 
