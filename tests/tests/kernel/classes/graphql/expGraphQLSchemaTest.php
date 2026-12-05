@@ -649,4 +649,56 @@ class expGraphQLSchemaTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'word word…', $text->excerpt( 12 ) );
         $this->assertNull( $text->html(), 'no field, no HTML' );
     }
+
+    public function testAnonymousRequestsReadNoEmailAddress()
+    {
+        $attribute = function ( $identifier, $datatype ) {
+            return array( 'id' => crc32( $identifier ), 'identifier' => $identifier, 'datatype' => $datatype, 'name' => ucfirst( $identifier ),
+                          'description' => '', 'required' => false, 'options' => array() );
+        };
+        $classes = array(
+            array( 'id' => 1, 'identifier' => 'folder', 'name' => 'Folder', 'description' => '', 'attributes' => array( $attribute( 'name', 'ezstring' ) ) ),
+            array( 'id' => 6, 'identifier' => 'contact', 'name' => 'Contact', 'description' => '',
+                   'attributes' => array( $attribute( 'name', 'ezstring' ), $attribute( 'email', 'ezemail' ), $attribute( 'public_email', 'ezemail' ) ) ),
+            array( 'id' => 7, 'identifier' => 'feedback_form', 'name' => 'Feedback form', 'description' => '',
+                   'attributes' => array( $attribute( 'subject', 'ezstring' ), $attribute( 'recipient', 'ezemail' ) ) ),
+        );
+
+        // the kernel's graphql.ini: the recipient of a feedback form is not in the schema at all
+        $kernel = expGraphQLClassCatalogue::filtered( $classes, expGraphQLClassCatalogue::settings() );
+        $this->assertSame( array( 'subject' ), array_column( $kernel->classByIdentifier( 'feedback_form' )['attributes'], 'identifier' ),
+                           'HiddenFieldList[]=feedback_form/recipient is a default' );
+        $this->assertFalse( expGraphQLClassCatalogue::isAnonymousReadable( $kernel->classByIdentifier( 'contact' )['attributes'][1] ),
+                            'AnonymousHiddenDatatypeList[]=ezemail is a default' );
+        $this->assertFalse( expGraphQLClassCatalogue::isAnonymousReadable( array( 'identifier' => 'x', 'datatype' => 'ezemail' ) ),
+                            'an attribute filtered() never saw: an e-mail address is still not read anonymously' );
+
+        $settings = array( 'AnonymousAllowedFieldList' => array( 'contact/public_email' ) ) + self::settings();
+        $catalogue = expGraphQLClassCatalogue::filtered( $classes, $settings );
+        $this->assertNotSame( $catalogue->hash(), expGraphQLClassCatalogue::filtered( $classes, array( 'AnonymousHiddenDatatypeList' => array() ) + self::settings() )->hash(),
+                              'the rule is part of the schema hash' );
+        $builder = new expGraphQLSchemaBuilder( $catalogue, new expGraphQLNaming( 'identifier' ) );
+        $run = function ( $authMode ) use ( $builder, $settings ) {
+            $repository = new expGraphQLTestRepository( $builder->catalogue(), $settings );
+            $repository->byNode[40] = new expGraphQLTestContent( array( 'id' => 400, 'class' => 'contact', 'name' => 'Desk',
+                'location' => new expGraphQLTestLocation( array( 'id' => 40, 'parentId' => 2, 'contentId' => 400, 'depth' => 2, 'pathString' => '/1/2/40/', 'urlAlias' => 'desk' ) ),
+                'fields' => array( 'name' => self::field( 'ezstring', array( 'data_text' => 'Desk' ) ),
+                                   'email' => self::field( 'ezemail', array( 'data_text' => 'private@example.com' ) ),
+                                   'public_email' => self::field( 'ezemail', array( 'data_text' => 'desk@example.com' ) ) ) ) );
+            $userId = $authMode === expGraphQLContext::AUTH_ANONYMOUS ? (int)eZINI::instance()->variable( 'UserSettings', 'AnonymousUserID' ) : 14;
+            $user = new eZUser( array( 'contentobject_id' => $userId, 'login' => $userId === 14 ? 'admin' : 'anonymous', 'email' => '', 'password_hash' => '',
+                                       'password_hash_type' => 2 ) );
+            $context = new expGraphQLContext( $user, $authMode, $repository, 'https://example.com' );
+            return ( new expGraphQLServer( $builder ) )->execute( '{ node(id: 40) { ... on contact { name email public_email } } }', null, null, $context );
+        };
+
+        $anonymous = $run( expGraphQLContext::AUTH_ANONYMOUS );
+        $this->assertArrayNotHasKey( 'errors', $anonymous, json_encode( $anonymous ) );
+        $this->assertSame( array( 'name' => 'Desk', 'email' => null, 'public_email' => 'desk@example.com' ), $anonymous['data']['node'],
+                           'anonymous: an e-mail address reads as null unless AnonymousAllowedFieldList[] names it' );
+
+        $signedIn = $run( expGraphQLContext::AUTH_TOKEN );
+        $this->assertArrayNotHasKey( 'errors', $signedIn, json_encode( $signedIn ) );
+        $this->assertSame( array( 'name' => 'Desk', 'email' => 'private@example.com', 'public_email' => 'desk@example.com' ), $signedIn['data']['node'] );
+    }
 }
