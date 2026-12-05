@@ -58,6 +58,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 2x | [Bookmarks](bookmarks.md) | the set bookmarks: the signed-in user's bookmarks of content and their folders |
 | 2y | [Community: comments, reviews, polls](community.md) | the set community: comments (list, add, moderate), reviews with stars, poll results |
 | 2z | [Feeds as JSON Feed](feeds.md) | the set feeds: the RSS exports as JSON Feed 1.1, the same items as their public address |
+| 2z | [Content as PDF](pdf-export.md) | the set export: a node (and its children) as PDF through the PDF export templates, a background job with a signed download |
 | 2a | [Datatypes in GraphQL](datatypes.md) | the GraphQL shape of every datatype when read, and the string format of every datatype when written |
 | 3 | [Authentication](authentication.md) | anonymous access, personal API keys, public read keys, keys limited to siteaccesses, OAuth tokens, sessions; rotation; the roles and policies needed |
 | 4 | [Cache tags and invalidation](caching.md) | the response cache, ETags, HTTP caching, CDN purging and the SDK's cache |
