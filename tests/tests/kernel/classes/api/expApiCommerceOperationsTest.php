@@ -72,4 +72,43 @@ class expApiCommerceOperationsTest extends PHPUnit\Framework\TestCase
         unset( $order['items'] );
         $this->assertSame( $provider->schemas()['CommerceOrder']['required'], array_keys( expApiCommerceOperations::orderAnswer( $order ) ) );
     }
+
+    /**
+     * Every problem the set's code throws (status and code) is named by an operation of the contract, and the OpenAPI
+     * document answers it: generated clients and the SDK's conformance test know every code.
+     */
+    public function testTheContractNamesEveryProblemTheSetThrows()
+    {
+        $named = array();
+        $catalogue = new expApiOperationCatalogue( array( new expApiCommerceOperations() ), expApiOperationCatalogue::reservedPaths(), expApiOperationCatalogue::reservedSchemas() );
+        foreach ( $catalogue->operations() as $operation )
+        {
+            $this->assertArrayHasKey( 422, $operation['problems'], $operation['id'] . ': the input check answers 422 invalid' );
+            foreach ( $operation['problems'] as $status => $codes )
+                foreach ( $codes as $code )
+                    $named[$status . ' ' . $code] = true;
+        }
+        $thrown = array();
+        foreach ( array( 'kernel/classes/api/sets/expapicommerceoperations.php', 'kernel/classes/api/expapibasket.php' ) as $file )
+        {
+            if ( !is_file( $file ) )
+                continue;
+            preg_match_all( '/new expApiProblem\(\s*(\d{3}),(.*?)\);/s', file_get_contents( $file ), $matches, PREG_SET_ORDER );
+            foreach ( $matches as $m )
+            {
+                $code = preg_match( "/,\s*'([a-z_]+)'\s*(?:,\s*array\(.*)?$/s", $m[2], $c ) ? $c[1] : expApiProblem::STATUSES[(int)$m[1]][0];
+                $thrown[] = $m[1] . ' ' . $code;
+            }
+        }
+        $this->assertNotEmpty( $thrown );
+        foreach ( array_unique( $thrown ) as $problem )
+            $this->assertArrayHasKey( $problem, $named, "thrown but not named in the contract: $problem" );
+
+        $document = $catalogue->addToDocument( array( 'paths' => array(), 'tags' => array(), 'components' => array( 'schemas' => array(
+            'Problem' => array( 'type' => 'object', 'properties' => array( 'code' => array( 'type' => 'string', 'enum' => array( 'bad_request', 'not_found' ) ) ) ) ) ) ) );
+        $operation = $catalogue->operation( 'commerce.order' );
+        $responses = $document['paths'][$operation['path']]['get']['responses'];
+        $this->assertSame( array( 'not_found' ), $responses['404']['content']['application/problem+json']['schema']['allOf'][1]['properties']['code']['enum'] );
+        $this->assertArrayHasKey( '422', $responses );
+    }
 }

@@ -30,3 +30,12 @@ status.
 #### Scenario: An order with a status change by staff
 - **WHEN** a customer reads an order whose status an administrator changed
 - **THEN** the history names the status and the time, not the administrator
+
+### Requirement: Every problem is named in the contract
+Each operation of the set SHALL name the problems it answers (status and `Problem.code`) in its descriptor, so the
+OpenAPI document has a response per status and generated clients know every code; a code the set's code throws that
+no operation names SHALL fail the tests.
+
+#### Scenario: An order that is not the requester's
+- **WHEN** a client generated from the reference document reads `commerce.order` of another customer
+- **THEN** the answer is 404 with `code` `not_found`, a response the document declares for that operation
