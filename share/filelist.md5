@@ -32,7 +32,7 @@ da08b7036fa3ea877d5b1208eeb18149  CONTRIBUTING.md
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-5cae9925a594377fea4325fddeec4acb  autoload/ezp_kernel.php
+d51aa0076539b1f1df69592685345523  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -7464,7 +7464,7 @@ f09668b1488cc3ed0c3ae2609fa01911  doc/eng-us/guides/view-count-statistics.md
 952b7b28226e6eff085df210c88d6b08  doc/eng-us/guides/workflows.md
 7fba65b563b7ccee1cae999f9aeb75f6  doc/eng-us/guides/writing-content-from-php.md
 ba6c6e3806e95b1fc79ffa6020f4bac3  doc/eng-us/guides/your-devices-and-sessions.md
-f48b9ae3308e2702051d245d78328de7  doc/eng-us/headless/feature-sets.md
+301027452a22d2743095eb3252cf3a1b  doc/eng-us/headless/feature-sets.md
 7547292d23359433013bdd264cd1e885  doc/eng-us/headless/health-and-status.md
 67493d9f25ffe4958a65cd2ab506aa94  doc/eng-us/headless/i18n.md
 554378ae00738f75dbc7be5372e2d3b1  doc/eng-us/headless/services-bridge.md
@@ -17834,7 +17834,7 @@ b24fea4973006b0896c1709f46c42007  doc/ger-de/geschichte/velocity/2026-10.md
 e462cda8d5b6e1e0d0d0185eecad9e94  doc/ger-de/geschichte/velocity/installer-und-pakete.md
 0b12f8c9cec9891722e9218b7fa46d6c  doc/ger-de/glossar.md
 76b92d32d2a51e47b625dacab0866e1e  doc/ger-de/headless/dienste-bruecke.md
-7a23f953f5fa3404a2e14490d52e2f4a  doc/ger-de/headless/funktionsbereiche.md
+747ecfcf483baa158584e735603a9f60  doc/ger-de/headless/funktionsbereiche.md
 95829c09ce01bfbc7ca2aaab77469b7d  doc/ger-de/headless/zustand-und-status.md
 f1e77ad7bc51864e3061b699ca35812e  doc/ger-de/hilfe/README.md
 184a29662c44eee5ace950f8eff0cd18  doc/ger-de/hilfe/administratorpasswort-aendern.md
@@ -24879,11 +24879,11 @@ c5188de008a60ae4b354456a073df619  kernel/class/removegroup.php
 fb1e0597273b52296e7c6721b3e8e29b  kernel/class/translation.php
 a72711fe3c6fc7f46df5fc5c483a2e7b  kernel/class/view.php
 ca22b117445181dbbc99bab874c01079  kernel/classes/api/expapicoreoperations.php
-ff41cbb50c6ce8fd60c75b53b0a34afb  kernel/classes/api/expapioperation.php
+48a0d547cdc4616074c4fa94a93396c8  kernel/classes/api/expapioperation.php
 71db0972d3d9b90c696efe0e864e8e61  kernel/classes/api/expapioperationcall.php
-3475f305a425063ee0828a312a454c3a  kernel/classes/api/expapioperationcatalogue.php
-527bd064d0a9a9e9c509a1d71f292769  kernel/classes/api/expapioperationgraphqlextension.php
-16e025547741de205acb61022517c74d  kernel/classes/api/expapioperationprovider.php
+2e8a5a5253708f293b9663a97b62ab72  kernel/classes/api/expapioperationcatalogue.php
+92576e73e0b7ae2df0a2b282914b437c  kernel/classes/api/expapioperationgraphqlextension.php
+41700b8aa041a0fd691ee711ed82c2fd  kernel/classes/api/expapioperationprovider.php
 52165fc106eec98c0b0bd5aaa120e8b2  kernel/classes/api/expapiproblem.php
 1ff9bddc2c9d6162eb62528051a7e28f  kernel/classes/api/ezjscore/expapiezjscorebridge.php
 7e2aa7406e3b47e5550fae25ea00af9a  kernel/classes/api/ezjscore/expapiezjscoreinventory.php
@@ -25016,7 +25016,7 @@ efedd699610c993527c938294098ccae  kernel/classes/contentjob/expcontentjobsection
 1409c18983594ffcedceedf4cefabd61  kernel/classes/contentjob/expcontentjobstore.php
 a4eaa659eda324dae71e98320dd1b9d2  kernel/classes/contentjob/expcontentjobtransfer.php
 68744b2bfd9e3f3b1b062c0b13e8b5c8  kernel/classes/contentjob/expcontentjobtype.php
-360ff8975b148bb0361cb0b98d62b7c2  kernel/classes/contentjob/expcontentjobworker.php
+dd6a4bc0e7045930acc5fc8596428b4f  kernel/classes/contentjob/expcontentjobworker.php
 474ea1a861aee819acdab722cee2f5e0  kernel/classes/contentwriter/expcontentwriter.php
 53190e2e0d73d0c7b0aa4a2eecd4ada8  kernel/classes/datatable/expdataconnection.php
 4b7fd7255e97fdcc160fa2094696ab94  kernel/classes/datatable/expdataconnections.php
@@ -25591,7 +25591,7 @@ ffd69eefaac6ecbd2b254c6c152797ea  kernel/classes/migration/expmigrationdefinitio
 3a03a898c5615ccdbde71aeebf4af19f  kernel/classes/migration/expmigrationfiles.php
 63ff27926605b8383e711014915ce899  kernel/classes/migration/expmigrationgenerator.php
 2975c6e176d21ca391e0aba48d1da32f  kernel/classes/migration/expmigrationgraph.php
-ed575a07aa68f53929c2a49a1cbc2fe6  kernel/classes/migration/expmigrationgraphqlextension.php
+c5025eab9fe00f1ae4c9d210413006fa  kernel/classes/migration/expmigrationgraphqlextension.php
 8685699fe8521d82926d1528fa363d2d  kernel/classes/migration/expmigrationheal.php
 8f5f0a454c8be32795116f300b951eef  kernel/classes/migration/expmigrationidentifier.php
 d376bf6e157d6fcfed490d72b31fca67  kernel/classes/migration/expmigrationidmap.php
@@ -27948,7 +27948,7 @@ cd6e72f7a165cd2867446bc7bc7aad5a  settings/package.ini
 21696fbd63b02afd759ad1e39c5a8e8a  settings/rad.ini
 ed3939b3ee8263c326063584d635acc9  settings/requestclassifier.ini
 f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
-d29a5ecaee52b7eb34b77a6d3867add1  settings/rest.ini
+371cb820fa1cbef1219c028863d2b156  settings/rest.ini
 0e25e6140fca0aab71d94cdb05352146  settings/secrets.ini
 b75d6cc4813cbfb205d287d31c50890a  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
