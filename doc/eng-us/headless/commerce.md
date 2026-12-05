@@ -72,6 +72,33 @@ gateway's next step.
 per product), `commerce.wishlist.remove` (`DELETE /wishlist/items/{itemId}`): signed-in users only, the shop's wish
 list of the user, each item with the product's price now.
 
+## Problems
+
+Each operation names the problems it answers in its descriptor (`problem+json`, `Problem.code`), so the OpenAPI
+document has a response per status with its codes and generated clients know every one. The basket operations share
+the problems of the request's basket: 401 `basket_token_invalid` (a forged token), 401 `basket_token_required` (an
+anonymous basket call without one), 404 `basket_gone` (expired, checked out, or none yet), 503 `unavailable` (no secret
+store for the tokens). Every operation answers 422 `invalid` for an input that fails its schema, and 401 `unauthorized`
+when its policy needs a signed-in user.
+
+| Operation | Answers besides the shared ones |
+|---|---|
+| `commerce.products`, `commerce.product` | 404 `not_found` (no such node or product), 422 `invalid` |
+| `commerce.orders` | 401 `unauthorized`, 422 `invalid` |
+| `commerce.order` | 401 `unauthorized`, 404 `not_found` (not the requester's order, or still temporary), 422 `invalid` |
+| `commerce.basket.create` | 401 `basket_token_invalid` (signed in with a forged token), 422, 503 |
+| `commerce.basket.get` | 401 `basket_token_invalid`, 404 `basket_gone`, 422, 503 |
+| `commerce.basket.add` | basket problems, 404 `not_found` (no product at the node), 409 `checkout_running`, 422 `invalid` (options, not a product, wrong type or currency), 500 `internal` (the shop's operation did not run) |
+| `commerce.basket.update` | basket problems, 404 `not_found` (no such line), 409 `checkout_running` or `conflict` (the line's product is gone), 422, 500 |
+| `commerce.basket.remove` | basket problems, 404 `not_found` (no such line), 409 `checkout_running`, 422 |
+| `commerce.checkout.start` | basket problems, 401 `sign_in_required` (no guest checkout), 409 `basket_empty`, 422 |
+| `commerce.checkout.confirm` | basket problems, 409 `no_checkout`, 500 `internal` |
+| `commerce.checkout.cancel` | basket problems, 409 `no_checkout` |
+| `commerce.wishlist.get` | 401 `unauthorized`, 422 |
+| `commerce.wishlist.add`, `commerce.wishlist.remove` | 401 `unauthorized`, 404 `not_found` (no product, no such item), 422 `invalid` |
+
+A test scans the set's code for every problem it throws and fails when an operation does not name it.
+
 **Off by default.** Switch it on per siteaccess:
 
 ```ini
@@ -80,4 +107,5 @@ EnabledSetList[]=commerce
 ```
 
 Tests: `tests/tests/kernel/classes/api/expApiCommerceOperationsTest.php` (no database): the set, the policies, products
-and prices in the contract's names, an order without personal or staff data.
+and prices in the contract's names, an order without personal or staff data, every problem the code throws named in
+the contract.

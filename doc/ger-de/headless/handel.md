@@ -49,6 +49,33 @@ berühren Exponential nie.
 
 `commerce.wishlist.get`, `.add`, `.remove`: nur angemeldete Benutzer, mit dem aktuellen Preis jedes Produkts.
 
+## Probleme
+
+Jede Operation nennt in ihrem Deskriptor die Probleme, mit denen sie antwortet (`problem+json`, `Problem.code`); das
+OpenAPI-Dokument hat für jeden Status eine Antwort mit ihren Codes, und generierte Clients kennen jeden. Die
+Warenkorb-Operationen teilen die Probleme des Warenkorbs der Anfrage: 401 `basket_token_invalid` (ein gefälschtes Token),
+401 `basket_token_required` (ein anonymer Aufruf ohne Token), 404 `basket_gone` (abgelaufen, ausgecheckt oder noch
+keiner), 503 `unavailable` (kein Secret Store für die Tokens). Jede Operation antwortet mit 422 `invalid` auf eine
+Eingabe, die ihr Schema verletzt, und mit 401 `unauthorized`, wenn ihre Richtlinie einen angemeldeten Benutzer braucht.
+
+| Operation | Antworten neben den gemeinsamen |
+|---|---|
+| `commerce.products`, `commerce.product` | 404 `not_found` (kein solcher Knoten oder kein Produkt), 422 `invalid` |
+| `commerce.orders` | 401 `unauthorized`, 422 `invalid` |
+| `commerce.order` | 401 `unauthorized`, 404 `not_found` (keine Bestellung des Anfragenden oder noch vorläufig), 422 `invalid` |
+| `commerce.basket.create` | 401 `basket_token_invalid` (angemeldet mit gefälschtem Token), 422, 503 |
+| `commerce.basket.get` | 401 `basket_token_invalid`, 404 `basket_gone`, 422, 503 |
+| `commerce.basket.add` | Warenkorb-Probleme, 404 `not_found` (kein Produkt am Knoten), 409 `checkout_running`, 422 `invalid` (Optionen, kein Produkt, falscher Typ oder Währung), 500 `internal` (die Shop-Operation lief nicht) |
+| `commerce.basket.update` | Warenkorb-Probleme, 404 `not_found` (keine solche Position), 409 `checkout_running` oder `conflict` (das Produkt der Position ist weg), 422, 500 |
+| `commerce.basket.remove` | Warenkorb-Probleme, 404 `not_found` (keine solche Position), 409 `checkout_running`, 422 |
+| `commerce.checkout.start` | Warenkorb-Probleme, 401 `sign_in_required` (kein Gast-Checkout), 409 `basket_empty`, 422 |
+| `commerce.checkout.confirm` | Warenkorb-Probleme, 409 `no_checkout`, 500 `internal` |
+| `commerce.checkout.cancel` | Warenkorb-Probleme, 409 `no_checkout` |
+| `commerce.wishlist.get` | 401 `unauthorized`, 422 |
+| `commerce.wishlist.add`, `commerce.wishlist.remove` | 401 `unauthorized`, 404 `not_found` (kein Produkt, kein solcher Eintrag), 422 `invalid` |
+
+Ein Test durchsucht den Code des Bereichs nach jedem Problem, das er wirft, und schlägt fehl, wenn keine Operation es nennt.
+
 **Standardmäßig aus.** Pro Siteaccess einschalten:
 
 ```ini
