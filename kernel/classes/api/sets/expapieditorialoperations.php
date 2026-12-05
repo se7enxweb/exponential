@@ -10,6 +10,9 @@
  *   POST /api/content/v1/editorial/objects/{objectId}/drafts                       editorialDraftsCreate
  *   POST /api/content/v1/editorial/objects/{objectId}/versions/{version}/discard   editorialDraftsDiscard
  *   GET  /api/content/v1/editorial/objects/{objectId}/schedule                     editorialSchedule
+ *   POST /api/content/v1/editorial/objects/{objectId}/versions/{version}/schedule  editorialScheduleSet
+ *   POST /api/content/v1/editorial/objects/{objectId}/versions/{version}/publish   editorialDraftsPublish
+ *   GET  /api/content/v1/editorial/objects/{objectId}/editing                      editorialEditing
  *   GET  /api/content/v1/editorial/inbox                                           editorialInbox
  *   POST /api/content/v1/editorial/approvals/{itemId}/approve                      editorialApprovalApprove
  *   POST /api/content/v1/editorial/approvals/{itemId}/reject                       editorialApprovalReject
@@ -21,13 +24,19 @@
  * an unknown object, version or item and one the requester may not see answer 404 alike. A user or password field is
  * never answered in a difference.
  *
+ * Events (expApiEditorialEvents): version.created, version.scheduled, approval.requested, approval.decided, noted
+ * wherever it happens (the administration too) while the set is served.
+ *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
  * @package kernel
  */
 
-class expApiEditorialOperations implements expApiOperationProvider
+class expApiEditorialOperations implements expApiOperationEventProvider
 {
+    /** Minutes a draft counts as being edited after its last change (editorial.editing) */
+    const EDITING_MINUTES = 60;
+
     /** The version statuses by name */
     const STATUSES = array( 'draft' => 0, 'published' => 1, 'pending' => 2, 'archived' => 3, 'rejected' => 4, 'internal_draft' => 5 );
 
@@ -46,7 +55,12 @@ class expApiEditorialOperations implements expApiOperationProvider
 
     public function version()
     {
-        return '1';
+        return '2';
+    }
+
+    public function eventKinds()
+    {
+        return expApiEditorialEvents::kinds();
     }
 
     public function isAvailable()
@@ -89,6 +103,20 @@ class expApiEditorialOperations implements expApiOperationProvider
                                           'properties' => array( 'objectId' => $int,
                                                                  'publish' => $scheduleField + array( 'description' => 'Publish at: the date of the newest draft, which a wait-until-date event waits for.' ),
                                                                  'takeDown' => $scheduleField + array( 'description' => 'Take down at: the date of the published version, which the hide cronjob reads.' ) ) ),
+            'EditorialScheduleResult' => array( 'type' => 'object', 'required' => array( 'objectId', 'version', 'publishAt', 'takeDownAt', 'deferred', 'status' ),
+                                                'properties' => array( 'objectId' => $int, 'version' => $int,
+                                                                       'publishAt' => array( 'type' => array( 'string', 'null' ), 'description' => 'The publish date the draft carries now (ISO 8601).' ),
+                                                                       'takeDownAt' => array( 'type' => array( 'string', 'null' ), 'description' => 'The take-down date the draft carries now.' ),
+                                                                       'deferred' => array( 'type' => 'boolean', 'description' => 'Publishing waits for the publish date.' ),
+                                                                       'status' => array( 'type' => 'string', 'enum' => array( 'draft', 'published', 'pending', 'cancelled' ),
+                                                                                          'description' => 'draft: not published (publish false); pending: waiting for the date or an approval.' ) ) ),
+            'EditorialEditingItem' => array( 'type' => 'object', 'required' => array( 'version', 'language', 'creatorId', 'mine', 'modified' ),
+                                             'properties' => array( 'version' => $int, 'language' => $string, 'creatorId' => $int, 'mine' => $bool,
+                                                                    'modified' => array( 'type' => 'string', 'description' => 'ISO 8601: the last change of the draft.' ) ) ),
+            'EditorialEditing' => array( 'type' => 'object', 'required' => array( 'objectId', 'minutes', 'items' ),
+                                         'properties' => array( 'objectId' => $int,
+                                                                'minutes' => array( 'type' => 'integer', 'description' => 'A draft changed within these minutes counts.' ),
+                                                                'items' => array( 'type' => 'array', 'items' => $ref( 'EditorialEditingItem' ) ) ) ),
             'EditorialInboxItem' => array(
                 'type' => 'object',
                 'required' => array( 'id', 'type', 'typeName', 'state', 'title', 'objectId', 'version', 'authorId', 'isCreator', 'isApprover', 'unread', 'unreadMessages',
@@ -147,6 +175,26 @@ class expApiEditorialOperations implements expApiOperationProvider
                    'summary' => 'When an object is to be published and taken down, and whether its class can be scheduled.',
                    'input' => $object( array( 'objectId' => $objectId ), array( 'objectId' ) ),
                    'output' => $ref( 'EditorialSchedule' ), 'policy' => array( 'content', 'edit' ), 'handler' => array( __CLASS__, 'schedule' ) ) + $internal,
+            array( 'id' => 'editorial.schedule.set', 'kind' => 'mutation', 'http' => array( 'POST', '/objects/{objectId}/versions/{version}/schedule' ),
+                   'summary' => 'Writes the publish and take-down dates into a draft of the requester, and publishes it to wait for the date when asked.',
+                   'input' => $object( array( 'objectId' => $objectId, 'version' => $version,
+                                              'publishAt' => array( 'type' => array( 'string', 'null' ), 'format' => 'date-time',
+                                                                    'description' => 'ISO 8601; null or missing: now (a future date the draft carries is set to now).' ),
+                                              'takeDownAt' => array( 'type' => array( 'string', 'null' ), 'format' => 'date-time',
+                                                                     'description' => 'ISO 8601; missing: left as it is; null: cleared.' ),
+                                              'publish' => array( 'type' => 'boolean', 'default' => false,
+                                                                  'description' => 'Publish the draft through content/publish: it waits for a future publish date.' ) ),
+                                       array( 'objectId', 'version' ) ),
+                   'output' => $ref( 'EditorialScheduleResult' ), 'policy' => array( 'content', 'edit' ), 'events' => array( expApiEditorialEvents::VERSION_SCHEDULED ),
+                   'handler' => array( __CLASS__, 'setSchedule' ) ) + $internal,
+            array( 'id' => 'editorial.drafts.publish', 'kind' => 'mutation', 'http' => array( 'POST', '/objects/{objectId}/versions/{version}/publish' ),
+                   'summary' => 'Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply).',
+                   'input' => $object( array( 'objectId' => $objectId, 'version' => $version ), array( 'objectId', 'version' ) ),
+                   'output' => $ref( 'EditorialScheduleResult' ), 'policy' => array( 'content', 'edit' ), 'handler' => array( __CLASS__, 'publishDraft' ) ) + $internal,
+            array( 'id' => 'editorial.editing', 'http' => array( 'GET', '/objects/{objectId}/editing' ),
+                   'summary' => 'Who is editing an object: its drafts changed in the last hour, by version, language and author id.',
+                   'input' => $object( array( 'objectId' => $objectId ), array( 'objectId' ) ),
+                   'output' => $ref( 'EditorialEditing' ), 'policy' => array( 'content', 'versionread' ), 'handler' => array( __CLASS__, 'editing' ) ) + $internal,
             array( 'id' => 'editorial.inbox', 'http' => array( 'GET', '/inbox' ), 'summary' => 'The collaboration inbox of the requester: approvals and other items, newest first.',
                    'input' => $object( array( 'status' => array( 'type' => 'string', 'enum' => array( 'all', 'waiting', 'approved', 'denied', 'open', 'closed' ), 'default' => 'all' ),
                                               'role' => array( 'type' => 'string', 'enum' => array( 'all', 'approver', 'author' ), 'default' => 'all' ),
@@ -427,6 +475,10 @@ class expApiEditorialOperations implements expApiOperationProvider
         }
         $item->sync();
         $db->commit();
+        expApiEditorialEvents::approvalDecided( $item, $accept, (int)$call->user->attribute( 'contentobject_id' ) );
+        // an item of "Approve user accounts": the workflow continues now, as after the approval page
+        if ( class_exists( 'expUserApproval' ) )
+            expUserApproval::decided( $item, $accept );
         return self::inboxItem( self::row( $input['itemId'] ) );
     }
 
@@ -456,6 +508,164 @@ class expApiEditorialOperations implements expApiOperationProvider
         $item->sync();
         $db->commit();
         return self::inboxItem( self::row( $input['itemId'] ) );
+    }
+
+    // ------------------------------------------------------------------ schedule, publish, editing
+
+    /**
+     * An ISO 8601 date-time as a timestamp (pure).
+     *
+     * @param string $value
+     * @return int|null null when it cannot be read
+     */
+    public static function timestamp( $value )
+    {
+        if ( !is_string( $value ) || !preg_match( '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})$/', $value ) )
+            return null;
+        $time = strtotime( $value );
+        return $time === false ? null : (int)$time;
+    }
+
+    /**
+     * The drafts that count as being edited (pure): drafts changed within $minutes, newest first.
+     *
+     * @param array[] $drafts version, language, creatorId, modified (timestamp)
+     * @param int $userId the requester
+     * @param int $now
+     * @param int $minutes
+     * @return array[]
+     */
+    public static function editingItems( array $drafts, $userId, $now, $minutes )
+    {
+        $items = array();
+        foreach ( $drafts as $draft )
+        {
+            if ( (int)$draft['modified'] < (int)$now - 60 * (int)$minutes )
+                continue;
+            $items[] = array( 'version' => (int)$draft['version'], 'language' => (string)$draft['language'], 'creatorId' => (int)$draft['creatorId'],
+                              'mine' => (int)$draft['creatorId'] === (int)$userId, 'modified' => self::iso( (int)$draft['modified'] ) );
+        }
+        usort( $items, function ( $a, $b ) { return strcmp( $b['modified'], $a['modified'] ) ?: $b['version'] - $a['version']; } );
+        return $items;
+    }
+
+    /**
+     * A draft of the requester that they may edit in its language.
+     *
+     * @return array( eZContentObject, eZContentObjectVersion )
+     */
+    protected static function ownDraft( array $input, expApiOperationCall $call )
+    {
+        $object = self::object( $input['objectId'] );
+        $v = self::readableVersion( $object, $input['version'] );
+        if ( !in_array( (int)$v->attribute( 'status' ), array( self::STATUSES['draft'], self::STATUSES['internal_draft'] ), true ) )
+            throw new expApiProblem( 409, 'Version ' . (int)$input['version'] . ' is ' . self::versionShape( $v, $call->user )['status'] . ', not a draft.', 'not_a_draft' );
+        if ( (int)$v->attribute( 'creator_id' ) !== (int)$call->user->attribute( 'contentobject_id' )
+             || !$object->canEdit( false, false, false, (string)$v->initialLanguageCode() ) )
+            throw new expApiProblem( 403, 'Only the author of the draft who may edit the object schedules or publishes it.' );
+        return array( $object, $v );
+    }
+
+    /**
+     * Publishes a version through content/publish (its workflows apply).
+     *
+     * @return string published, pending or cancelled
+     */
+    protected static function publishVersion( eZContentObject $object, $versionNumber )
+    {
+        // the REST side has no module repositories yet: the operation (and its triggers) needs them
+        if ( !eZModule::globalPathList() )
+            eZModule::setGlobalPathList( eZModule::activeModuleRepositories() );
+        $result = eZOperationHandler::execute( 'content', 'publish', array( 'object_id' => (int)$object->attribute( 'id' ), 'version' => (int)$versionNumber ) );
+        eZContentObject::clearCache( array( (int)$object->attribute( 'id' ) ) );
+        if ( $result === null )
+            throw new expApiProblem( 500, 'The operation content/publish could not run.' );
+        if ( is_array( $result ) && isset( $result['status'] ) )
+        {
+            switch ( (int)$result['status'] )
+            {
+                case eZModuleOperationInfo::STATUS_CANCELLED:
+                    return 'cancelled';
+                case eZModuleOperationInfo::STATUS_HALTED:
+                case eZModuleOperationInfo::STATUS_REPEAT:
+                case eZModuleOperationInfo::STATUS_QUEUED:
+                    return 'pending';
+            }
+        }
+        return 'published';
+    }
+
+    /**
+     * @return array EditorialScheduleResult of a version after the dates were written
+     */
+    protected static function scheduleResult( eZContentObject $object, $versionNumber, array $plan, $deferred, $status )
+    {
+        $version = $object->version( (int)$versionNumber );
+        $at = function ( $which ) use ( $plan, $version ) {
+            if ( $plan[$which] === null || !$version instanceof eZContentObjectVersion )
+                return null;
+            $time = expContentSchedule::dateOf( $version, $plan[$which]['identifier'] );
+            return $time > 0 ? gmdate( 'Y-m-d\TH:i:s\Z', $time ) : null;
+        };
+        return array( 'objectId' => (int)$object->attribute( 'id' ), 'version' => (int)$versionNumber, 'publishAt' => $at( 'publish' ),
+                      'takeDownAt' => $at( 'takeDown' ), 'deferred' => (bool)$deferred, 'status' => (string)$status );
+    }
+
+    public static function setSchedule( array $input, expApiOperationCall $call )
+    {
+        list( $object, $v ) = self::ownDraft( $input, $call );
+        $at = null;
+        if ( isset( $input['publishAt'] ) )
+        {
+            $at = self::timestamp( $input['publishAt'] );
+            if ( $at === null )
+                throw new expApiProblem( 422, 'publishAt is no ISO 8601 date-time.', 'invalid' );
+        }
+        $until = null;
+        if ( array_key_exists( 'takeDownAt', $input ) )
+        {
+            $until = $input['takeDownAt'] === null ? 0 : self::timestamp( $input['takeDownAt'] );
+            if ( $until === null )
+                throw new expApiProblem( 422, 'takeDownAt is no ISO 8601 date-time.', 'invalid' );
+        }
+        $plan = expContentSchedule::forObject( $object );
+        $current = $plan['publish'] !== null ? expContentSchedule::dateOf( $v, $plan['publish']['identifier'] ) : 0;
+        $writes = expContentSchedule::plan( $plan['publish'], $plan['takeDown'], $at, $until, time(), $current );
+        if ( $writes['error'] !== null )
+        {
+            $why = $writes['error'] === 'no_publish_date' ? ( $plan['why']['publish'] ?? '' ) : ( $writes['error'] === 'no_take_down_date' ? ( $plan['why']['takeDown'] ?? '' ) : '' );
+            throw new expApiProblem( 409, 'The draft cannot be scheduled so: ' . $writes['error'] . ( $why !== '' ? ' (' . $why . ')' : '' ) . '.', $writes['error'] );
+        }
+        expContentSchedule::setDates( $v, $writes['writes'] );
+        $status = !empty( $input['publish'] ) ? self::publishVersion( $object, (int)$v->attribute( 'version' ) ) : 'draft';
+        $result = self::scheduleResult( $object, (int)$v->attribute( 'version' ), $plan, $writes['deferred'], $status );
+        expApiEditorialEvents::versionScheduled( (int)$object->attribute( 'id' ), (int)$v->attribute( 'version' ), (string)$result['publishAt'], (string)$result['takeDownAt'],
+                                                 $writes['deferred'], $status );
+        return $result;
+    }
+
+    public static function publishDraft( array $input, expApiOperationCall $call )
+    {
+        list( $object, $v ) = self::ownDraft( $input, $call );
+        $plan = expContentSchedule::forObject( $object );
+        $publishAt = $plan['publish'] !== null ? expContentSchedule::dateOf( $v, $plan['publish']['identifier'] ) : 0;
+        $status = self::publishVersion( $object, (int)$v->attribute( 'version' ) );
+        return self::scheduleResult( $object, (int)$v->attribute( 'version' ), $plan, $publishAt > time(), $status );
+    }
+
+    public static function editing( array $input, expApiOperationCall $call )
+    {
+        $object = self::object( $input['objectId'] );
+        $drafts = array();
+        foreach ( (array)$object->versions() as $v )
+        {
+            if ( !in_array( (int)$v->attribute( 'status' ), array( self::STATUSES['draft'], self::STATUSES['internal_draft'] ), true ) )
+                continue;
+            $drafts[] = array( 'version' => (int)$v->attribute( 'version' ), 'language' => (string)$v->initialLanguageCode(),
+                               'creatorId' => (int)$v->attribute( 'creator_id' ), 'modified' => (int)$v->attribute( 'modified' ) );
+        }
+        return array( 'objectId' => (int)$object->attribute( 'id' ), 'minutes' => self::EDITING_MINUTES,
+                      'items' => self::editingItems( $drafts, (int)$call->user->attribute( 'contentobject_id' ), time(), self::EDITING_MINUTES ) );
     }
 }
 

@@ -33,8 +33,45 @@ class expApiEditorialOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'content', 'edit' ), $policies['editorial.drafts.create'] );
         $this->assertSame( 'user', $policies['editorial.inbox'] );
         $this->assertSame( 'user', $policies['editorial.approval.approve'] );
-        $this->assertCount( 10, $policies );
+        $this->assertSame( array( 'content', 'edit' ), $policies['editorial.schedule.set'] );
+        $this->assertSame( array( 'content', 'edit' ), $policies['editorial.drafts.publish'] );
+        $this->assertSame( array( 'content', 'versionread' ), $policies['editorial.editing'] );
+        $this->assertCount( 13, $policies );
+        $this->assertSame( 'editorialScheduleSet', $catalogue->operation( 'editorial.schedule.set' )['name'] );
         $this->assertSame( 'editorialApprovalApprove', $catalogue->operation( 'editorial.approval.approve' )['name'] );
+    }
+
+    public function testTheEventKinds()
+    {
+        $provider = new expApiEditorialOperations();
+        $this->assertInstanceOf( 'expApiOperationEventProvider', $provider );
+        $kinds = $provider->eventKinds();
+        $this->assertSame( array( 'version.created', 'version.scheduled', 'approval.requested', 'approval.decided' ), array_keys( $kinds ) );
+        foreach ( $kinds as $kind => $definition )
+        {
+            $this->assertTrue( $definition['object'], "$kind is bound to the object" );
+            $this->assertSame( array( 'content', 'versionread' ), $definition['policy'], $kind );
+            foreach ( $definition['fields'] as $type )
+                $this->assertContains( $type, array( 'int', 'string', 'bool' ), $kind );
+        }
+        // noting where the set is not served is a no-op, never an error
+        $this->assertFalse( expApiEditorialEvents::note( 'version.created', array( 'version' => 2 ), 0 ) );
+    }
+
+    public function testTimestampsAndEditing()
+    {
+        $this->assertSame( 1796000000, expApiEditorialOperations::timestamp( gmdate( 'Y-m-d\TH:i:s\Z', 1796000000 ) ) );
+        $this->assertSame( 1796000000, expApiEditorialOperations::timestamp( gmdate( 'Y-m-d\TH:i:s', 1796000000 + 7200 ) . '+02:00' ) );
+        $this->assertNull( expApiEditorialOperations::timestamp( 'tomorrow' ) );
+        $this->assertNull( expApiEditorialOperations::timestamp( '2026-12-05' ), 'a date-time, not a date' );
+        $now = 1796000000;
+        $items = expApiEditorialOperations::editingItems( array(
+            array( 'version' => 3, 'language' => 'eng-US', 'creatorId' => 14, 'modified' => $now - 120 ),
+            array( 'version' => 4, 'language' => 'ger-DE', 'creatorId' => 10, 'modified' => $now - 60 ),
+            array( 'version' => 2, 'language' => 'eng-US', 'creatorId' => 10, 'modified' => $now - 7200 ),
+        ), 14, $now, 60 );
+        $this->assertSame( array( 4, 3 ), array_column( $items, 'version' ), 'newest first, an old draft left out' );
+        $this->assertSame( array( false, true ), array_column( $items, 'mine' ) );
     }
 
     public function testTheDifferenceHidesSecrets()
