@@ -41,6 +41,16 @@ class expApiFieldPrivacyTest extends PHPUnit\Framework\TestCase
         $console = new expApiOperationCall( array(), $user, null, true, expApiOperationCall::TRANSPORT_CONSOLE );
         $this->assertTrue( $console->signedIn() );
     }
+
+    public function testAFormDefinitionLeavesHiddenFieldsOut()
+    {
+        expApiOperationCall::fieldRules( array( 'HiddenFieldList' => array( 'ng_contact_form/recipient', 'ng_contact_form/sender_email' ) ) );
+        $this->assertFalse( expApiOperationCall::fieldShown( 'ng_contact_form', 'sender_email', 'ezemail', true ), 'the definition asks as signed in: only the hidden lists count' );
+        $this->assertTrue( expApiOperationCall::fieldShown( 'feedback_form', 'email', 'ezemail', true ), 'a visitor\'s own address field stays where it is not hidden' );
+        $source = file_get_contents( __DIR__ . '/../../../../../kernel/classes/api/sets/expapiformoperations.php' );
+        $this->assertStringContainsString( 'expApiOperationCall::fieldShown(', $source );
+    }
 }
+
 
 ?>
