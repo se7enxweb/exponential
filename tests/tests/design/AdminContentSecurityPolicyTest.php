@@ -919,7 +919,12 @@ class AdminContentSecurityPolicyTest extends PHPUnit\Framework\TestCase
         $this->assertGreaterThan( 0, $blocks, 'the JSON blocks were found' );
         $this->assertSame( array(), $wrong, 'a JSON block prints {$variable' . self::JSON_ESCAPE . '} (a set-block)' );
 
-        // the chain itself, interpreted and compiled
+        // the chain itself, interpreted and compiled. The json_encode operator calls ezjscAjaxContent::jsonEncode();
+        // ezjscore ships with the kernel, but its classes are in the extension autoload array only once
+        // ezpgenerateautoloads.php -e has run, which a fresh clone has not ("ezjscAjaxContent not found"), so the
+        // class is loaded from its file here, as the operator itself is registered by its file below
+        if ( !class_exists( 'ezjscAjaxContent' ) )
+            require_once self::root() . '/extension/ezjscore/classes/ezjscajaxcontent.php';
         $dir = self::root() . '/var/tmp/csp_json_' . uniqid( '', true );
         mkdir( $dir, 0700, true );
         $file = "$dir/block.tpl";
