@@ -39,5 +39,33 @@ Engine im Audit (`content.job.create`, `content.job.cancel`).
 EnabledSetList[]=bulk
 ```
 
-**Später in diesem Bereich:** Importe (CSV, JSON Lines, sqliimport-Quellen) und Exporte (JSON Lines, CSV, signierter
-Download) mit Probelauf, die Migrationen von `exp:migration:*` und Fortschritt als Ereignisse.
+## Exporte und Importe
+
+Zwei weitere Typen derselben Jobs bringen Inhalte hinaus und herein; die Datei eines Exports holt eine signierte Adresse.
+
+| Typ | Parameter | Was |
+|---|---|---|
+| `contentexport` | `node_id`, `class` (optional), `format` (`jsonl` oder `csv`), `fields` (optional), `language` (optional) | der Teilbaum, wie der Anfragende ihn lesen darf, nur Hauptorte, in Pfadfolge, höchstens `[BulkApiSettings] MaxExportItems` (20000) |
+| `contentimport` | `format` (`jsonl` oder `csv`), `data` (der Text, höchstens `MaxImportBytes`, 2 MB), `class`, `parent_node_id`, `update` (bool), `language` (optional) | Objekte einer Klasse unter dem Elternknoten anlegen oder, mit `update`, nach ihrer Remote-ID aktualisieren |
+
+**Datensätze.** Eine Exportzeile (JSON Lines) hat `nodeId`, `objectId`, `remoteId`, `parentNodeId`, `classIdentifier`,
+`name`, `language`, `urlAlias`, `published`, `modified` und `fields` (Attributbezeichner => Zeichenkettenformat des
+Datentyps, `toString()`). Eine CSV hat dieselben Grundspalten, dann je Feld eine Spalte (aus `fields` oder, mit
+`class`, die Attribute der Klasse); ein Wert, der mit `= + - @` beginnt, erhält ein führendes `'` gegen
+Tabellenformeln. Ein Import liest dasselbe: JSON-Zeile mit `remoteId` und `fields` (oder die Felder oben), CSV mit
+Kopfzeile aus `remoteId` und Attributbezeichnern; Grundspalten werden übergangen, der Formelschutz entfernt. So liest
+sich ein Export einer Klasse als Import zurück.
+
+**Der Probelauf eines Imports** liefert den Plan: `rows`, `creates`, `updates`, die gelesenen `columns`, die
+`ignored` Spalten, `errorCount` und die ersten 50 `errors` (Zeile und Grund). Anlegen braucht `content/create` der
+Klasse unter dem Elternknoten, Aktualisieren `content/edit` jedes Objekts, geprüft als anfragender Benutzer vor dem
+Job und erneut vom Worker. Eine Zeile, die im Lauf scheitert, wird übersprungen und im Ergebnis (`errors`) genannt.
+Eine Zeile ohne Remote-ID erhält `import:<Job>:<Zeile>`, damit ein nach einem Absturz wiederholter Durchgang sie
+nicht doppelt anlegt.
+
+**Der Download.** `bulk.contentJobs.download` (`GET .../content-jobs/{id}/download`) liefert dem Besitzer oder
+`content/jobs` eine signierte Adresse der Datei eines fertigen Exports. Sie funktioniert ohne Anmeldung
+`[BulkApiSettings] ExportLinkTTL` Sekunden (600): wie ein Passwort behandeln. Signiert mit dem Secret
+`api_bulk_export_signing` (beim ersten Gebrauch angelegt); eine veränderte oder abgelaufene Adresse ergibt 403.
+
+**Später in diesem Bereich:** die Migrationen von `exp:migration:*` im Vertrag und Fortschritt als Ereignisse.

@@ -1373,6 +1373,8 @@ return array(
       'expContentJobAddLocation'                                     => 'kernel/classes/contentjob/expcontentjobaddlocation.php',
       'expContentJobAuditExport'                                     => 'kernel/classes/contentjob/expcontentjobauditexport.php',
       'expContentJobBatchType'                                       => 'kernel/classes/contentjob/expcontentjobbatchtype.php',
+      'expContentJobContentExport'                                   => 'kernel/classes/contentjob/expcontentjobcontentexport.php',
+      'expContentJobContentImport'                                   => 'kernel/classes/contentjob/expcontentjobcontentimport.php',
       'expContentJobCopySubtree'                                     => 'kernel/classes/contentjob/expcontentjobcopysubtree.php',
       'expContentJobException'                                       => 'kernel/classes/contentjob/expcontentjobexception.php',
       'expContentJobHelpManuals'                                     => 'kernel/classes/contentjob/expcontentjobhelpmanuals.php',

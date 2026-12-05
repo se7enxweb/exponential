@@ -9,6 +9,12 @@
  *   POST /api/content/v1/bulk/content-jobs               bulkContentJobsStart  dryRun: the plan (nodes, locks, now or job), no write;
  *                                                                              else the job is created and its worker started
  *   POST /api/content/v1/bulk/content-jobs/{id}/cancel   bulkContentJobsCancel a running job stops after its current batch
+ *   GET  /api/content/v1/bulk/content-jobs/{id}/download bulkContentJobsDownload a signed address of an export's file
+ *   GET  /api/content/v1/bulk/content-jobs/{id}/file     (no operation) the file itself, for a valid signed address
+ *
+ * The types contentexport (a subtree as JSON lines or CSV) and contentimport (objects of a class from JSON lines or
+ * CSV, created or updated by remote id; the dry run answers the rows, creates, updates and the first errors) are the
+ * imports and exports of this set.
  *
  * For signed-in users, never a public request. Who may see a job is the rule of the job pages (content/job): its
  * owner, content/jobs (everybody's jobs), or unlimited content/remove (content/create for a copy). Starting checks the
@@ -37,7 +43,15 @@ class expApiBulkOperations implements expApiOperationProvider
         'state' => 'node_id, state_id',
         'addlocation' => 'node_ids (int[]), target_node_id',
         'removelocation' => 'node_ids (int[])',
+        'contentexport' => 'node_id, class (optional), format (jsonl or csv), fields (string[], optional), language (optional); the file: bulkContentJobsDownload',
+        'contentimport' => 'format (jsonl or csv), data (the text), class, parent_node_id, update (bool: by remote id), language (optional); dryRun answers the rows, creates, updates and errors',
     );
+
+    /** Parameters a job keeps that are not answered (the rows of an import: their number instead) */
+    const HIDDEN_PARAMS = array( 'rows', 'data' );
+
+    /** The secret that signs the download addresses of exports */
+    const SIGNING_SECRET = 'api_bulk_export_signing';
 
     /** @var callable|null function( expContentJob $job ): bool, starts the worker instead of the kernel (tests) */
     public static $spawner = null;
@@ -129,6 +143,14 @@ class expApiBulkOperations implements expApiOperationProvider
                     'params' => $free,
                 ),
             ),
+            'BulkContentJobDownload' => array(
+                'type' => 'object', 'required' => array( 'url', 'expires', 'name', 'format', 'bytes', 'sha256' ),
+                'properties' => array(
+                    'url' => array( 'type' => 'string', 'description' => 'The file, without signing in, until expires: a capability, do not share it.' ),
+                    'expires' => array( 'type' => 'string', 'description' => 'ISO 8601.' ),
+                    'name' => $string, 'format' => $string, 'bytes' => $int, 'sha256' => $string,
+                ),
+            ),
             'BulkContentJobStart' => array(
                 'type' => 'object', 'required' => array( 'dryRun', 'plan', 'job', 'spawned' ),
                 'properties' => array(
@@ -176,6 +198,11 @@ class expApiBulkOperations implements expApiOperationProvider
                    'summary' => 'Cancels a content job: a queued or failed one at once, a running one after its current batch.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'id' ), 'properties' => $id ),
                    'output' => $job, 'policy' => 'user', 'internal' => true, 'handler' => array( __CLASS__, 'cancel' ) ),
+            array( 'id' => 'bulk.contentJobs.download', 'http' => array( 'GET', '/content-jobs/{id}/download' ),
+                   'summary' => 'A short-lived signed address of the file of a finished export (contentexport), for its owner or content/jobs.',
+                   'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'id' ), 'properties' => $id ),
+                   'output' => array( '$ref' => '#/components/schemas/BulkContentJobDownload' ), 'policy' => 'user', 'internal' => true,
+                   'handler' => array( __CLASS__, 'download' ) ),
         );
     }
 
@@ -252,6 +279,79 @@ class expApiBulkOperations implements expApiOperationProvider
         return self::answer( $fresh ? $fresh : $job, $call->user );
     }
 
+    public static function download( array $input, expApiOperationCall $call )
+    {
+        $job = self::visibleJob( (string)$input['id'], $call->user );
+        if ( $job->type() !== 'contentexport' )
+            throw new expApiProblem( 404, 'The job ' . $job->id() . ' is not an export.' );
+        if ( $job->userID() !== (int)$call->user->attribute( 'contentobject_id' ) && !self::seesAll( $call->user ) )
+            throw new expApiProblem( 403, 'The file of an export is for the user who asked for it, or content/jobs.' );
+        $file = expContentJobContentExport::file( $job );
+        if ( $job->state() !== 'done' || !is_file( $file ) )
+            throw new expApiProblem( 409, 'The export is ' . $job->state() . '; its file is there once it is done.', 'not_ready' );
+        $expires = time() + self::linkTtl();
+        $prefix = rtrim( (string)eZINI::instance( 'rest.ini' )->variable( 'System', 'ApiPrefix' ), '/' );
+        $result = $job->result();
+        return array( 'url' => $call->baseUrl . $prefix . expContentApi::PATH . '/bulk/content-jobs/' . rawurlencode( $job->id() ) . '/file?expires=' . $expires
+                                 . '&signature=' . self::signature( $job->id(), $expires ),
+                      'expires' => gmdate( 'Y-m-d\TH:i:s\Z', $expires ), 'name' => (string)( $result['name'] ?? basename( $file ) ),
+                      'format' => (string)( $result['format'] ?? '' ), 'bytes' => (int)filesize( $file ), 'sha256' => (string)( $result['sha256'] ?? '' ) );
+    }
+
+    /** @return int seconds a download address works (rest.ini [BulkApiSettings] ExportLinkTTL) */
+    public static function linkTtl()
+    {
+        $ini = eZINI::instance( 'rest.ini' );
+        $ttl = $ini->hasVariable( 'BulkApiSettings', 'ExportLinkTTL' ) ? (int)$ini->variable( 'BulkApiSettings', 'ExportLinkTTL' ) : 600;
+        return min( 86400, max( 30, $ttl > 0 ? $ttl : 600 ) );
+    }
+
+    /** @var string|null tests: the signing key instead of the secret store */
+    public static $signingKey = null;
+
+    /**
+     * @param bool $create make the key when there is none
+     * @return string|null
+     */
+    protected static function signingKey( $create )
+    {
+        if ( self::$signingKey !== null )
+            return self::$signingKey;
+        $key = class_exists( 'expSecrets' ) ? expSecrets::get( self::SIGNING_SECRET ) : null;
+        if ( ( $key === null || $key === '' ) && $create && class_exists( 'expSecrets' ) )
+        {
+            $key = bin2hex( random_bytes( 32 ) );
+            expSecrets::set( self::SIGNING_SECRET, $key, 'api', 'Signs the download addresses of content exports (API set bulk)' );
+        }
+        return $key === null || $key === '' ? null : (string)$key;
+    }
+
+    /**
+     * @return string the signature of a download address (hex, 32 characters)
+     */
+    public static function signature( $jobId, $expires )
+    {
+        $key = self::signingKey( true );
+        if ( $key === null )
+            throw new expApiProblem( 503, 'There is no secret store to sign the download address.' );
+        return substr( hash_hmac( 'sha256', (string)$jobId . '|' . (int)$expires, $key ), 0, 32 );
+    }
+
+    /**
+     * Whether a download address is valid now (pure apart from the key).
+     *
+     * @return bool
+     */
+    public static function verify( $jobId, $expires, $signature, $now = null )
+    {
+        $now = $now === null ? time() : (int)$now;
+        if ( !is_string( $signature ) || !preg_match( '/^[0-9a-f]{32}$/', $signature ) || !ctype_digit( (string)$expires ) || (int)$expires < $now
+             || (int)$expires > $now + 86400 )
+            return false;
+        $key = self::signingKey( false );
+        return $key !== null && hash_equals( substr( hash_hmac( 'sha256', (string)$jobId . '|' . (int)$expires, $key ), 0, 32 ), $signature );
+    }
+
     // ------------------------------------------------------------------ helpers
 
     /**
@@ -273,7 +373,7 @@ class expApiBulkOperations implements expApiOperationProvider
         return array( 'type' => $type, 'description' => (string)$handler->describe( $normalized ), 'nodes' => $nodes,
                       'defaultMode' => $limit <= 0 || $nodes >= $limit ? 'job' : 'now',
                       'nowAllowed' => $ceiling <= 0 || $nodes <= $ceiling,
-                      'locks' => $locks, 'lockedBy' => $lockedBy, 'params' => self::object( $normalized ) );
+                      'locks' => $locks, 'lockedBy' => $lockedBy, 'params' => self::object( self::shown( $normalized ) ) );
     }
 
     /**
@@ -321,9 +421,23 @@ class expApiBulkOperations implements expApiOperationProvider
             'progress' => array( 'done' => (int)$progress['done'], 'total' => (int)$progress['total'], 'percent' => (int)$progress['percent'],
                                  'phase' => (string)$progress['phase'], 'message' => (string)$progress['message'] ),
             'error' => $job->error() !== '' ? $job->error() : null,
-            'params' => self::object( $job->params() ), 'result' => self::object( $job->result() ),
+            'params' => self::object( self::shown( $job->params() ) ), 'result' => self::object( $job->result() ),
             'cancelRequested' => $job->cancelRequested(), 'canCancel' => $job->canCancel(), 'canResume' => $job->canResume(),
         );
+    }
+
+    /**
+     * The parameters as answered (pure): the rows of an import (and an import's text) as their number.
+     *
+     * @param array $params
+     * @return array
+     */
+    public static function shown( array $params )
+    {
+        foreach ( self::HIDDEN_PARAMS as $key )
+            if ( array_key_exists( $key, $params ) )
+                $params[$key] = is_array( $params[$key] ) ? count( $params[$key] ) : strlen( (string)$params[$key] );
+        return $params;
     }
 
     /**
