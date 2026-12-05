@@ -32,7 +32,7 @@ da08b7036fa3ea877d5b1208eeb18149  CONTRIBUTING.md
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-2a645687ccf6ba28924bcd508aef90d6  autoload/ezp_kernel.php
+c975b55bd8c37126559a7a8882a2a3e1  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -7464,7 +7464,7 @@ f09668b1488cc3ed0c3ae2609fa01911  doc/eng-us/guides/view-count-statistics.md
 952b7b28226e6eff085df210c88d6b08  doc/eng-us/guides/workflows.md
 7fba65b563b7ccee1cae999f9aeb75f6  doc/eng-us/guides/writing-content-from-php.md
 ba6c6e3806e95b1fc79ffa6020f4bac3  doc/eng-us/guides/your-devices-and-sessions.md
-be87065ac13d8a403387b8aea8bc9f90  doc/eng-us/headless/feature-sets.md
+f48b9ae3308e2702051d245d78328de7  doc/eng-us/headless/feature-sets.md
 7547292d23359433013bdd264cd1e885  doc/eng-us/headless/health-and-status.md
 67493d9f25ffe4958a65cd2ab506aa94  doc/eng-us/headless/i18n.md
 554378ae00738f75dbc7be5372e2d3b1  doc/eng-us/headless/services-bridge.md
@@ -17834,7 +17834,7 @@ b24fea4973006b0896c1709f46c42007  doc/ger-de/geschichte/velocity/2026-10.md
 e462cda8d5b6e1e0d0d0185eecad9e94  doc/ger-de/geschichte/velocity/installer-und-pakete.md
 0b12f8c9cec9891722e9218b7fa46d6c  doc/ger-de/glossar.md
 76b92d32d2a51e47b625dacab0866e1e  doc/ger-de/headless/dienste-bruecke.md
-b82c170c7ec2b1b098aa2e8d9a7583ff  doc/ger-de/headless/funktionsbereiche.md
+7a23f953f5fa3404a2e14490d52e2f4a  doc/ger-de/headless/funktionsbereiche.md
 95829c09ce01bfbc7ca2aaab77469b7d  doc/ger-de/headless/zustand-und-status.md
 f1e77ad7bc51864e3061b699ca35812e  doc/ger-de/hilfe/README.md
 184a29662c44eee5ace950f8eff0cd18  doc/ger-de/hilfe/administratorpasswort-aendern.md
@@ -23951,7 +23951,7 @@ d9a9c900e3cf770f1266eb7a888f749d  extension/expservices/classes/commerce/expdisc
 84136bf76c007a34f83bbdd3ba2d880f  extension/expservices/classes/community/expcommunitybase.php
 3192ac6eeaef8b1979c3862c643a72c0  extension/expservices/classes/community/expfeedservices.php
 0f6b555b5818d89c14d1b7579b503ee7  extension/expservices/classes/community/expforumservices.php
-f1d726203f8563b2b6520e27272e09cc  extension/expservices/classes/community/expinfocollectionservices.php
+b88af1b58c9aefc0c7d42ce7f02f3238  extension/expservices/classes/community/expinfocollectionservices.php
 fdff93aa18580ebca0920fd5a4188f08  extension/expservices/classes/community/exppollservices.php
 54081d202f143b3b589395e2bf62c698  extension/expservices/classes/community/expreplyservices.php
 9bfa42803421ffe51c5a867129153270  extension/expservices/classes/community/exptopicservices.php
@@ -24879,9 +24879,9 @@ c5188de008a60ae4b354456a073df619  kernel/class/removegroup.php
 fb1e0597273b52296e7c6721b3e8e29b  kernel/class/translation.php
 a72711fe3c6fc7f46df5fc5c483a2e7b  kernel/class/view.php
 ca22b117445181dbbc99bab874c01079  kernel/classes/api/expapicoreoperations.php
-a65d2071e3c979cca1f025f76cf746ad  kernel/classes/api/expapioperation.php
+ff41cbb50c6ce8fd60c75b53b0a34afb  kernel/classes/api/expapioperation.php
 71db0972d3d9b90c696efe0e864e8e61  kernel/classes/api/expapioperationcall.php
-21bce455072f1075f9d0a05d05ea30f4  kernel/classes/api/expapioperationcatalogue.php
+3475f305a425063ee0828a312a454c3a  kernel/classes/api/expapioperationcatalogue.php
 527bd064d0a9a9e9c509a1d71f292769  kernel/classes/api/expapioperationgraphqlextension.php
 16e025547741de205acb61022517c74d  kernel/classes/api/expapioperationprovider.php
 52165fc106eec98c0b0bd5aaa120e8b2  kernel/classes/api/expapiproblem.php
@@ -26662,7 +26662,7 @@ d935c8a73cdd3b3ad4d7d31cc9f7699e  kernel/private/classes/views/content/action.ph
 f7a06cfa60f80ad82ca6de0a791de8fc  kernel/private/classes/views/content/bookmark.php
 4069e61ed5f52ae71ab5cca130883ce0  kernel/private/classes/views/content/browse.php
 839b3b51e4d2a6b53f1be5d446502b97  kernel/private/classes/views/content/collectedinfo.php
-5285f5df22a50308819b8be88cfa0de8  kernel/private/classes/views/content/collectinformation.php
+44c0cdacef6e40207d1546e8dcb2040b  kernel/private/classes/views/content/collectinformation.php
 7e6d8cd0a99fbaec0d50d38c20842f48  kernel/private/classes/views/content/copy.php
 95e7067d05e037f5d45dc680839e6230  kernel/private/classes/views/content/copysubtree.php
 fe0842e16ad6106b1e8e1516096611b4  kernel/private/classes/views/content/dashboard.php
@@ -27948,7 +27948,7 @@ cd6e72f7a165cd2867446bc7bc7aad5a  settings/package.ini
 21696fbd63b02afd759ad1e39c5a8e8a  settings/rad.ini
 ed3939b3ee8263c326063584d635acc9  settings/requestclassifier.ini
 f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
-88420927a1a59804a963ad4d81254194  settings/rest.ini
+3e6d401d0922220c5f94aff3c4fd3b59  settings/rest.ini
 0e25e6140fca0aab71d94cdb05352146  settings/secrets.ini
 b75d6cc4813cbfb205d287d31c50890a  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
@@ -32040,7 +32040,7 @@ da9dbd968566c4bcbb2c6b6b9ad2de39  openspec/specs/newsletter/graphql-api/spec.md
 7f74bf556949e404896bda63dfefd596  openspec/specs/newsletter/layout-editions/spec.md
 dd9f94fa956861a416027ecc3facbb60  openspec/specs/newsletter/queue-delivery/spec.md
 1e640deae4327abcc0f0ea8997d5d5bd  openspec/specs/newsletter/signup-consent/spec.md
-51bc61d11c308247346a1e363c4a7626  doc/eng-us/headless/README.md
+0e5e586c1e5f4897483310664170b4f4  doc/eng-us/headless/README.md
 0becbe3e3b416a6c5c642f59b3b8ce03  doc/eng-us/headless/accounts.md
 3afdbd91b4320ffc08e4feedded2305b  doc/eng-us/headless/analytics-and-audit.md
 7018768cc2d0879991e617c173509afd  doc/eng-us/headless/overview.md
@@ -32068,7 +32068,7 @@ f1d702c5811e6e8375d03dba93afeea4  doc/ger-de/headless/graphql-referenz.md
 e79cb68d4ee57c36f7262627dd7dbb13  doc/ger-de/headless/leitfaden-fuer-maintainer.md
 3bd4ce3bb9b6e11023a947064a6778f4  doc/ger-de/headless/medien.md
 66056dcee7f76eadd84caadd48c9b0b0  doc/ger-de/headless/mehrere-sites.md
-64787673fc4567bcd5e224e0192a7c05  doc/ger-de/headless/README.md
+3f713d680e4d6fff016c94c03de9faf4  doc/ger-de/headless/README.md
 aa948bd9c810de631efa9e1e35c6a247  doc/ger-de/headless/analyse-und-audit.md
 0f5da1250c859431153b14b3b1c8b560  doc/ger-de/headless/rezepte.md
 0e69c9c16ebfc9df7ae68f9d58cceda3  doc/ger-de/headless/seo-und-routing.md
