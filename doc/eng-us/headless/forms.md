@@ -40,6 +40,11 @@ a field the form does not have. Anonymous requests are limited by the API's rate
 **Submissions** are answered without the user identifier (a hash of the session or address); `creatorId` is the
 user who submitted (the anonymous user for an anonymous submission).
 
+**Hidden fields.** The fields graphql.ini `HiddenFieldList[]` and `HiddenDatatypeList[]` hide are not in the definition
+(by default the recipient and sender addresses of the standard form classes), the same rule the GraphQL API applies.
+A definition carries no stored value, so a visitor's own e-mail field that is not hidden stays. A required field that a
+site hides cannot be submitted through the API: name only fields the form does not require.
+
 **Off by default.** Switch it on per siteaccess:
 
 ```ini
