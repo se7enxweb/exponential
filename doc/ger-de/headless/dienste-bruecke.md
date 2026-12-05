@@ -233,7 +233,10 @@ der Operation, die stattdessen zu verwenden ist (`"deprecated": true` im OpenAPI
 Vertragsprüfung lässt ein späteres Release sie entfernen. Die ausgelieferte Liste markiert 25 Funktionen von
 `expclass` und `expclassgroup` zugunsten des Bereichs [`contentclasses`](inhaltsklassen.md) als veraltet;
 `expclass::drafts` und die Änderungen des Klasseneditors haben noch keinen Ersatz und stehen nicht darin, ebenso wenig
-`expattribute::dataTypes` (offen für alle Angemeldeten, ein anderes Publikum).
+`expattribute::dataTypes` (offen für alle Angemeldeten, ein anderes Publikum). Außerdem markiert sie
+`expusergroup::rolesOf` zugunsten des Bereichs [`users`](benutzer.md) (`users.groups`) als veraltet; die anderen
+`expuser`- und `expusergroup`-Lesefunktionen der Freigabeliste sind offen für alle Angemeldeten und bleiben, wie sie
+sind.
 
 ## Fehler
 
