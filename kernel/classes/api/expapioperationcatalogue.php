@@ -265,12 +265,15 @@ class expApiOperationCatalogue
         if ( $user === null )
             return true;
         $policy = $operation['policy'];
-        if ( $policy === 'public' )
-            return true;
-        if ( $policy === 'user' )
-            return $user->isRegistered();
-        $access = $user->hasAccessTo( $policy[0], $policy[1] );
-        return isset( $access['accessWord'] ) && $access['accessWord'] !== 'no';
+        if ( $policy === 'user' && !$user->isRegistered() )
+            return false;
+        if ( is_array( $policy ) )
+        {
+            $access = $user->hasAccessTo( $policy[0], $policy[1] );
+            if ( !isset( $access['accessWord'] ) || $access['accessWord'] === 'no' )
+                return false;
+        }
+        return !isset( $operation['access'] ) || $operation['access'] === null || (bool)call_user_func( $operation['access'], $user );
     }
 
     /**
@@ -528,7 +531,8 @@ class expApiOperationCatalogue
         }
         if ( in_array( 'enabled', self::listSetting( 'ValidateAnswers' ), true ) || self::stringSetting( 'ValidateAnswers' ) === 'enabled' )
         {
-            $wrong = expJsonSchemaValidator::validate( $answer, $this->resolvable( $operation['output'] ) );
+            // checked as a client reads it: the JSON of the answer (an empty object is {} there, not a PHP object)
+            $wrong = expJsonSchemaValidator::validate( json_decode( json_encode( $answer ), true ), $this->resolvable( $operation['output'] ) );
             if ( $wrong )
             {
                 eZDebug::writeError( $id . ' answered outside its output schema: ' . implode( '; ', array_slice( $wrong, 0, 5 ) ), __METHOD__ );

@@ -29,6 +29,9 @@ class expApiOperationCall
     /** @var string one of the TRANSPORT_* constants */
     public $transport;
 
+    /** @var bool signed in by a header (an API key or an OAuth token), not by a session cookie: no cross-site request */
+    public $bearer = false;
+
     /** @var string scheme and host of the request ('' when unknown) */
     public $baseUrl;
 

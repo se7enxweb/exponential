@@ -76,6 +76,8 @@ class expApiOperationRestController extends expContentApiRestController
         $user = eZUser::currentUser();
         $key = class_exists( 'expApiKeyRest' ) ? expApiKeyRest::current() : null;
         $call = new expApiOperationCall( $operation, $user, $key, $this->public, expApiOperationCall::TRANSPORT_REST, $this->context->baseUrl );
+        // the REST layer signs in by a header only (a key or an OAuth token), never by a session cookie
+        $call->bearer = $this->signedIn;
         try
         {
             $answer = $catalogue->run( $operation['id'], $input, $call );

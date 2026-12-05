@@ -35,6 +35,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 0 | [Headless with Astro and React in 10 minutes](astro-react-in-10-minutes.md) | the fastest start: switch headless on, generate types from the site, a typed React app and an Astro site |
 | 2b | [The content REST API and the contract](rest-and-openapi.md) | `/api/content/v1`, the OpenAPI 3.1 document and the GraphQL SDL generated from the classes, hashes, deprecation, the contract check, generated clients |
 | 2c | [Feature sets: operations on the contract](feature-sets.md) | the operations the kernel and extensions add beside the classes (search, media, editorial ...): switching a set on, what a request sees, calling, errors, writing a set, the OpenAPI and GraphQL mapping, deprecation |
+| 2d | [The services bridge](services-bridge.md) | the ezjscore server functions (1,160 expservices services and more) a site opts in to, as typed operations: the inventory (useful, ui-only, unsafe, dead), the allowlist, permissions, writes, typed answers, declaring other functions |
 | 2a | [Datatypes in GraphQL](datatypes.md) | the GraphQL shape of every datatype when read, and the string format of every datatype when written |
 | 3 | [Authentication](authentication.md) | anonymous access, personal API keys, public read keys, keys limited to siteaccesses, OAuth tokens, sessions; rotation; the roles and policies needed |
 | 4 | [Cache tags and invalidation](caching.md) | the response cache, ETags, HTTP caching, CDN purging and the SDK's cache |
