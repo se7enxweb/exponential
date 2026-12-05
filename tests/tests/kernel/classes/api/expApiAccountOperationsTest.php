@@ -75,8 +75,13 @@ class expApiAccountOperationsTest extends PHPUnit\Framework\TestCase
     {
         $catalogue = self::catalogue();
         $this->assertSame( array(), $catalogue->errors() );
-        $this->assertSame( array( 'account.apiKeysCreate', 'account.apiKeysList', 'account.apiKeysRevoke', 'account.me', 'account.password.change', 'account.preferencesGet', 'account.preferencesSet' ),
-                           self::ids( $catalogue ) );
+        $this->assertSame( array( 'account.apiKeysCreate', 'account.apiKeysList', 'account.apiKeysRevoke', 'account.avatar.delete', 'account.avatar.set',
+                                  'account.email.change', 'account.gdpr.export', 'account.me', 'account.password.change', 'account.preferencesGet',
+                                  'account.preferencesSet', 'account.profile.get', 'account.profile.update' ),
+                           self::ids( $catalogue ), 'no deletion request while SelfDeletion is disabled (the default)' );
+        $this->assertSame( 'disabled', expAccountDeletion::mode() );
+        $this->assertSame( array(), expApiAccountOperations::profileFieldList(), 'no profile field is open by default' );
+        $this->assertSame( 'image', expApiAccountOperations::avatarFieldName() );
         $this->assertContains( 'expApiAccountOperations', expApiOperationCatalogue::listSetting( 'ProviderList' ) );
         $this->assertNotContains( 'account', expApiOperationCatalogue::listSetting( 'EnabledSetList' ), 'off by default' );
         $this->assertSame( array(), expApiAccountOperations::preferenceList(), 'no preference is open by default' );
@@ -86,7 +91,8 @@ class expApiAccountOperationsTest extends PHPUnit\Framework\TestCase
     {
         $catalogue = self::catalogue();
         $this->assertSame( array(), self::ids( $catalogue->visibleTo( new expApiAccountTestUser( true ), false ) ), 'not for anonymous' );
-        $this->assertCount( 7, self::ids( $catalogue->visibleTo( new expApiAccountTestUser(), false ) ) );
+        $this->assertCount( 10, self::ids( $catalogue->visibleTo( new expApiAccountTestUser(), false ) ), 'without user/selfedit: no profile change, no picture' );
+        $this->assertNotContains( 'account.profile.update', self::ids( $catalogue->visibleTo( new expApiAccountTestUser(), false ) ) );
         $this->assertSame( array(), self::ids( $catalogue->visibleTo( new expApiAccountTestUser(), true ) ), 'never for a public request' );
     }
 
@@ -137,6 +143,90 @@ class expApiAccountOperationsTest extends PHPUnit\Framework\TestCase
                                                                        $catalogue->resolvable( $operation['output'] ) ) );
         $this->assertSame( array( array( 'read', 'edit' ), array( 'eng', 'ger' ) ),
                            expApiAccountOperations::splitScopes( array( 'read', 'siteaccess:eng', 'public', 'edit', 'siteaccess:ger' ) ) );
+    }
+
+    public function testReauthenticationNeverWithAKey()
+    {
+        $call = new expApiOperationCall( array(), new expApiAccountTestUser(), new expApiAccountTestKey(), false );
+        foreach ( array( 'emailChange' => array( 'currentPassword' => 'x', 'newEmail' => 'new@example.com' ),
+                         'passwordChange' => array( 'currentPassword' => 'x', 'newPassword' => 'y' ) ) as $handler => $input )
+        {
+            try
+            {
+                call_user_func( array( 'expApiAccountOperations', $handler ), $input, $call );
+                $this->fail( "$handler ran with an API key" );
+            }
+            catch ( expApiProblem $problem )
+            {
+                $this->assertSame( array( 403, 'forbidden' ), array( $problem->status, $problem->problemCode ), $handler );
+            }
+        }
+        try
+        {
+            expApiAccountOperations::deletionRequest( array( 'currentPassword' => 'x', 'confirmLogin' => 'editor' ), $call );
+            $this->fail( 'a deletion request while SelfDeletion is disabled' );
+        }
+        catch ( expApiProblem $problem )
+        {
+            $this->assertSame( 403, $problem->status );
+        }
+    }
+
+    public function testProfileFieldsAndValues()
+    {
+        $list = array( 'first_name', 'age', 'user_account', 'signature', 'secret' );
+        $this->assertTrue( expApiAccountOperations::fieldEditable( 'user', 'first_name', 'ezstring', $list ) );
+        $this->assertFalse( expApiAccountOperations::fieldEditable( 'user', 'last_name', 'ezstring', $list ), 'not in the list' );
+        $this->assertFalse( expApiAccountOperations::fieldEditable( 'user', 'user_account', 'ezuser', $list ), 'the account is never a profile field' );
+        $this->assertFalse( expApiAccountOperations::fieldEditable( 'user', 'signature', 'ezxmltext', $list ), 'not a text-like datatype' );
+        expApiOperationCall::fieldRules( array( 'HiddenFieldList' => array( 'user/secret' ) ) );
+        try
+        {
+            $this->assertFalse( expApiAccountOperations::fieldEditable( 'user', 'secret', 'ezstring', $list ), 'a field the API never answers is never written' );
+        }
+        finally
+        {
+            expApiOperationCall::fieldRules( null );
+        }
+        $this->assertSame( '', expApiAccountOperations::valueProblem( 'ezstring', 'Ada', 50 ) );
+        $this->assertSame( 'at most 3 characters', expApiAccountOperations::valueProblem( 'ezstring', 'Lovelace', 3 ) );
+        $this->assertSame( 'one line only', expApiAccountOperations::valueProblem( 'ezstring', "a\nb" ) );
+        $this->assertSame( 'a whole number', expApiAccountOperations::valueProblem( 'ezinteger', '4x' ) );
+        $this->assertSame( '0 or 1', expApiAccountOperations::valueProblem( 'ezboolean', 'yes' ) );
+        $this->assertSame( 'an http or https address', expApiAccountOperations::valueProblem( 'ezurl', 'javascript:alert(1)' ) );
+        $this->assertSame( 'control characters are not allowed', expApiAccountOperations::valueProblem( 'eztext', "a\x00b" ) );
+        $this->assertSame( '', expApiAccountOperations::valueProblem( 'eztext', "two\nlines" ) );
+    }
+
+    public function testDeletionRequestsAreRecordsWithACoolingOffPeriod()
+    {
+        $this->assertSame( 'disabled', expAccountDeletion::normaliseMode( 'delete' ) );
+        $this->assertSame( 'remove', expAccountDeletion::normaliseMode( 'remove' ) );
+        $this->assertSame( 14, expAccountDeletion::normaliseDays( 'soon' ) );
+        $this->assertSame( 365, expAccountDeletion::normaliseDays( '9999' ) );
+        $record = expAccountDeletion::newRecord( 1000, 2, 'api' );
+        $this->assertSame( 1000 + 2 * 86400, $record['due'] );
+        $this->assertSame( $record, expAccountDeletion::decodeRecord( json_encode( $record ) ) );
+        $this->assertNull( expAccountDeletion::decodeRecord( '{"requested":5,"due":1}' ), 'due before it was asked' );
+        $this->assertFalse( expAccountDeletion::isDue( $record, 1000 + 86400 ) );
+        $this->assertTrue( expAccountDeletion::isDue( $record, 1000 + 2 * 86400 ) );
+        $shape = expApiAccountOperations::deletionShape( $record, 'remove', 2 );
+        $this->assertSame( array( true, 'remove', gmdate( 'Y-m-d\TH:i:s\Z', 1000 + 2 * 86400 ) ), array( $shape['pending'], $shape['mode'], $shape['due'] ) );
+        $none = expApiAccountOperations::deletionShape( null, 'deactivate', 14 );
+        $this->assertSame( array( false, null ), array( $none['pending'], $none['due'] ) );
+        // the only ways a due request is carried out: the kernel's own paths
+        $source = file_get_contents( __DIR__ . '/../../../../../kernel/classes/user/expaccountdeletion.php' );
+        $this->assertStringContainsString( 'expUserManager::delete( $user, $actorID, true )', $source );
+        $this->assertStringContainsString( 'expUserDeactivation::deactivate( $id, $group )', $source );
+        $this->assertStringNotContainsString( 'removeSubtrees', $source );
+        $export = file_get_contents( __DIR__ . '/../../../../../kernel/classes/api/sets/expapiaccountoperations.php' );
+        $this->assertStringContainsString( 'expUserBulk::export( $stream, $filters, \'json\' )', $export, 'the export is the one of exp:user:export' );
+    }
+
+    public function testTheEventsOfTheSetAreForTheirUserOnly()
+    {
+        foreach ( ( new expApiAccountOperations() )->eventKinds() as $kind => $definition )
+            $this->assertTrue( $definition['recipient'], "$kind never goes to a webhook" );
     }
 
     public function testASessionIsAnsweredWithoutItsFullAddress()
