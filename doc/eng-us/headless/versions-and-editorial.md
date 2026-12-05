@@ -18,7 +18,7 @@ collaboration inbox and the decisions of approvals, through the kernel's own rul
 | `editorial.inbox` | `GET /api/content/v1/editorial/inbox?status=&role=&type=&limit=&offset=` | `editorialInbox` | the requester's collaboration items (approvals first of all), with `waiting`, `waitingForMe`, `unreadItems` |
 | `editorial.approval.approve` | `POST .../approvals/{itemId}/approve` | `editorialApprovalApprove` | approves a waiting approval (optional `comment`); the approval workflow then publishes the version |
 | `editorial.approval.reject` | `POST .../approvals/{itemId}/reject` | `editorialApprovalReject` | rejects it |
-| `editorial.approval.comment` | `POST .../approvals/{itemId}/comments` | `editorialApprovalComment` | adds a comment (`text`) to an item the requester takes part in |
+| `editorial.approval.comment` | `POST .../approvals/{itemId}/comments` | `editorialApprovalComment` | adds a comment (`text`) to an item the requester takes part in, while it is open or waiting, as the approval page does (409 `closed` after the decision); more of the collaboration module: [Collaboration](collaboration.md) |
 
 ```bash
 curl -s -H "Authorization: Bearer $KEY" "https://www.example.com/api/content/v1/editorial/objects/57/diff?from=1&to=2"
@@ -36,7 +36,7 @@ approver of a waiting approval (by role, or by group where the collaboration han
 Signed-in users only; an object, version or item the requester may not see answers 404 like an unknown one. A user or
 password field is never answered in a difference.
 
-**Errors.** 404 not found or not visible; 403 the right is missing; 409 `not_a_draft`, `not_an_approval`, `decided`;
+**Errors.** 404 not found or not visible; 403 the right is missing; 409 `not_a_draft`, `not_an_approval`, `decided`, `closed`;
 422 `invalid` (an unknown language, an empty comment).
 
 **Off by default.** Switch it on per siteaccess:

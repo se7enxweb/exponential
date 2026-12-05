@@ -60,6 +60,7 @@ HTTP 404 erhalten, schalten Sie die API zuerst ein: [Betrieb, „Die API einscha
 | 2z | [Feeds als JSON Feed](feeds.md) | der Bereich feeds: die RSS-Exporte als JSON Feed 1.1, dieselben Einträge wie ihre öffentliche Adresse |
 | 2z | [Inhalte als PDF](pdf-export.md) | der Bereich export: ein Knoten (und seine Kinder) als PDF über die PDF-Export-Templates, ein Hintergrund-Job mit signiertem Download |
 | 2z | [Versionen und redaktionelle Arbeit](versionen-und-redaktion.md) | der Bereich editorial: Versionen, Entwürfe, Unterschiede, Plan, Kollaborations-Eingang und Freigaben |
+| 2z | [Kollaboration](kollaboration.md) | der Bereich collaboration: die Kollaborationsgruppen des Anfragenden, Einträge nach Gruppe mit Zustand und Lesestatus, ein Eintrag mit Beteiligten und Nachrichten; Gruppen verwalten, Einträge ablegen, Nachrichten ergänzen, als gelesen markieren (collaboration/*) |
 | 2z | [Links](links.md) | der Bereich links: die externen Links veröffentlichter Inhalte, defekt oder nie geprüft, wo jeder verwendet wird, einen gültig oder ungültig markieren (url/*) |
 | 2z | [Rollen](rollen.md) | der Bereich roles: Rollen mit ihren Richtlinien und Einschränkungen, und wem jede zugewiesen ist; nur lesend (role/*) |
 | 2z | [Workflows](workflows.md) | der Bereich workflows: Workflows mit Ereignissen und Auslösern, die Workflow-Prozesse und worauf jeder wartet, einen wartenden abbrechen (workflow/*) |

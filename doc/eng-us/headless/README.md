@@ -60,6 +60,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 2z | [Feeds as JSON Feed](feeds.md) | the set feeds: the RSS exports as JSON Feed 1.1, the same items as their public address |
 | 2z | [Content as PDF](pdf-export.md) | the set export: a node (and its children) as PDF through the PDF export templates, a background job with a signed download |
 | 2z | [Versions and editorial work](versions-and-editorial.md) | the set editorial: versions, drafts, differences, the schedule, the collaboration inbox and approvals |
+| 2z | [Collaboration](collaboration.md) | the set collaboration: the requester's collaboration groups, items by group with state and read state, an item with participants and messages; groups managed, items filed, messages added, items marked read (collaboration/*) |
 | 2z | [Links](links.md) | the set links: the external links of published content, broken or never checked, where each is used, marking one valid or invalid (url/*) |
 | 2z | [Roles](roles.md) | the set roles: roles with their policies and limitations, and to whom each is assigned; read only (role/*) |
 | 2z | [Workflows](workflows.md) | the set workflows: workflows with events and triggers, the workflow processes and what each waits for, cancel a waiting one (workflow/*) |

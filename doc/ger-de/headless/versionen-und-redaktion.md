@@ -15,7 +15,7 @@ Veröffentlichungsplan, den Kollaborations-Eingang und die Entscheidungen von Fr
 | `editorial.inbox` | `GET /api/content/v1/editorial/inbox?status=&role=&type=&limit=&offset=` | `editorialInbox` | die Kollaborations-Einträge des Anfragenden, mit `waiting`, `waitingForMe`, `unreadItems` |
 | `editorial.approval.approve` | `POST .../approvals/{itemId}/approve` | `editorialApprovalApprove` | gibt eine wartende Freigabe frei (optional `comment`); der Freigabe-Workflow veröffentlicht dann |
 | `editorial.approval.reject` | `POST .../approvals/{itemId}/reject` | `editorialApprovalReject` | lehnt sie ab |
-| `editorial.approval.comment` | `POST .../approvals/{itemId}/comments` | `editorialApprovalComment` | ergänzt einen Kommentar (`text`) |
+| `editorial.approval.comment` | `POST .../approvals/{itemId}/comments` | `editorialApprovalComment` | ergänzt einen Kommentar (`text`), solange der Eintrag offen ist oder wartet, wie die Freigabeseite (409 `closed` nach der Entscheidung); mehr aus dem Kollaborationsmodul: [Kollaboration](kollaboration.md) |
 | `editorial.schedule.set` | `POST .../objects/{objectId}/versions/{version}/schedule` | `editorialScheduleSet` | schreibt `publishAt` (ISO 8601; fehlt oder null: jetzt) und `takeDownAt` (fehlt: bleibt; null: gelöscht) in einen eigenen Entwurf; mit `publish: true` wird er über content/publish veröffentlicht, wo ein „Warten bis Datum“-Ereignis ihn bis zum Datum hält (`status` pending, `deferred` true) |
 | `editorial.drafts.publish` | `POST .../objects/{objectId}/versions/{version}/publish` | `editorialDraftsPublish` | veröffentlicht einen eigenen Entwurf über content/publish: `status` published, pending (ein Workflow wartet: Freigabe, Datum) oder cancelled |
 | `editorial.editing` | `GET .../objects/{objectId}/editing` | `editorialEditing` | wer bearbeitet: die in den letzten 60 Minuten geänderten Entwürfe mit `version`, `language`, `creatorId`, `mine`, `modified` |
@@ -27,7 +27,7 @@ wartenden Freigabe (per Rolle oder Gruppe, `inboxIsApprover`). Was der Anfragend
 etwas Unbekanntes. Benutzer- und Passwortfelder erscheinen nie in einem Unterschied.
 
 **Fehler.** 404 nicht gefunden oder nicht sichtbar; 403 Recht fehlt; 409 `not_a_draft`, `not_an_approval`,
-`decided`, `no_publish_date`, `no_take_down_date`, `take_down_before_publish`; 422 `invalid`.
+`decided`, `closed`, `no_publish_date`, `no_take_down_date`, `take_down_before_publish`; 422 `invalid`.
 
 **Planen.** Die Daten landen dort, wo der Kernel sie liest (`expContentSchedule`): das Veröffentlichungsdatum im
 Datumsfeld der Klasse, das ein „Warten bis Datum“-Ereignis des Workflows an content/publish nennt, das Ablaufdatum im
