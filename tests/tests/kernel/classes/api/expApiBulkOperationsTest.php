@@ -139,7 +139,7 @@ class expApiBulkOperationsTest extends PHPUnit\Framework\TestCase
     {
         $this->assertNotContains( 'bulk', expApiOperationCatalogue::listSetting( 'EnabledSetList' ), 'off by default' );
         $this->assertContains( 'expApiBulkOperations', expApiOperationCatalogue::listSetting( 'ProviderList' ) );
-        $this->assertSame( array( 'remove', 'copy', 'move', 'hide', 'reveal', 'section', 'state', 'addlocation', 'removelocation' ), $this->types );
+        $this->assertSame( array( 'remove', 'copy', 'move', 'hide', 'reveal', 'section', 'state', 'addlocation', 'removelocation', 'contentexport', 'contentimport' ), $this->types );
         $this->assertSame( array( 'apitest' ), expApiBulkOperations::allowedTypes(), 'only registered types of the list' );
         $names = array();
         foreach ( $this->catalogue()->operations() as $operation )
@@ -148,7 +148,7 @@ class expApiBulkOperationsTest extends PHPUnit\Framework\TestCase
             $this->assertTrue( $operation['internal'], $operation['id'] . ': never public' );
             $this->assertSame( 'user', $operation['policy'] );
         }
-        $this->assertSame( array( 'bulkContentJobTypes', 'bulkContentJobsCancel', 'bulkContentJobsGet', 'bulkContentJobsList', 'bulkContentJobsStart' ), $names );
+        $this->assertSame( array( 'bulkContentJobTypes', 'bulkContentJobsCancel', 'bulkContentJobsDownload', 'bulkContentJobsGet', 'bulkContentJobsList', 'bulkContentJobsStart' ), $names );
         $this->assertSame( array( 'items' => array( array( 'type' => 'apitest', 'parameters' => '' ) ) ),
                            $this->call( 'bulk.contentJobTypes', array(), new expApiBulkTestUser( 14 ) ) );
         $this->refused( 'bulk.contentJobTypes', array(), new expApiBulkTestUser( 10, array(), true ), 401 );
