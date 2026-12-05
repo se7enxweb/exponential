@@ -10,6 +10,8 @@ Vorschläge beim Tippen und für Redakteure die Begriffe, nach denen gesucht wir
 | `search.query` | `GET /api/content/v1/search/query` | `searchQuery` | alle (Treffer nach Leserechten) | Treffer, Gesamtzahl, Facetten (`class`, `section`) |
 | `search.suggest` | `GET /api/content/v1/search/suggest?q=` | `searchSuggest` | alle | Titel von Inhalten, dann Begriffe, nach denen andere gesucht haben |
 | `search.top` | `GET /api/content/v1/search/top` | `searchTop` | `search/stats`, nie öffentlich | die häufigsten Suchbegriffe; `zeroHits=true`: die ohne Treffer |
+| `search.spell` | `GET /api/content/v1/search/spell?q=` | `searchSpell` | alle | der Text, wie die Rechtschreibprüfung der Suchmaschine ihn korrigiert (ezfind); mit der Suchmaschine des Kernels ohne Wirkung |
+| `search.similar` | `GET /api/content/v1/search/similar?nodeId=` | `searchSimilar` | alle (Quelle und Treffer nach Leserechten) | Inhalte ähnlich einem Knoten |
 
 Das eigene `GET /api/content/v1/search` der Content-API (typisierte Inhalte) bleibt, wie es ist; `search.query`
 liefert Treffer für eine Ergebnisliste.
@@ -73,6 +75,8 @@ den man als Nächstes schreiben sollte. Braucht die neue Richtlinien-Funktion `s
 |---|---|---|
 | `search.query`, `search.suggest` | öffentlich; jeder Treffer nach `content/read` (die Suchmaschine wendet die Rechte an), nur Klassen, die der Vertrag dem Anfragenden zeigt | ja, nie interne Klassen (Benutzer, Benutzergruppe ...) |
 | `search.top` | `search/stats` | nie (intern) |
+| `search.spell`, `search.similar` | öffentlich; `search.similar` liest den Knoten mit `content/read`, nimmt Wörter nur aus Feldern, die die Anfrage bekommen darf, und findet Treffer nach `content/read` | ja |
+| `search.saved.*` samt `alert.get`, `alert.set` | angemeldet, nur die eigenen gespeicherten Suchen | nie |
 
 ## Fehler
 
@@ -81,6 +85,8 @@ den man als Nächstes schreiben sollte. Braucht die neue Richtlinien-Funktion `s
 | 400 | `bad_request` | ein Datum, das keines ist; ein Parameter außerhalb seines Schemas (mit `errors`) |
 | 401 / 403 | `unauthorized` / `forbidden` | `search.top` ohne `search/stats` |
 | 404 | `not_found` | der Bereich ist aus |
+| 404 | `not_found` | `search.similar`: ein Knoten, den es nicht gibt oder den der Anfragende nicht lesen darf; eine gespeicherte Suche, die nicht die eigene ist |
+| 409 | `alert_limit` | `search.saved.alert.set`, wenn schon `AlertsPerUser` Benachrichtigungen eingeschaltet sind |
 
 ## Cache
 
@@ -102,16 +108,87 @@ steht im anderen.
 
 Nur angemeldete Benutzer, nur die eigenen Suchen (die eines anderen ergibt 404).
 
+### Benachrichtigungen
+
+Sind Benachrichtigungen eingeschaltet, lässt sich ein Benutzer melden, wenn eine gespeicherte Suche Neues findet. Der
+Cronjob `searchalerts.php` (Teil des normalen Cron-Laufs; einzeln: `php runcronjobs.php searchalerts`) führt jede
+fällige Suche **als ihr Benutzer** aus, mit dessen Leserechten und den Klassen, die der Vertrag ihm zeigt, und fragt
+nur nach Treffern, die nach der letzten Meldung veröffentlicht wurden. Neue Treffer werden eine Benutzer-Benachrichtigung
+vom Typ `search.saved_matched` (die Glocke, `notifications.list` und die Kanäle, die `usernotification.ini` dem Typ
+gibt) und das Ereignis `search.saved.matched` nur für diesen Benutzer. Die Meldung enthält die Kennung der Suche, die
+Anzahl und bis zu zehn Knoten-Kennungen, nie Text; ihr Titel liest den Namen der Suche beim Anzeigen aus dem eigenen
+Lesezeichen des Benutzers.
+
+| Operation | REST | Was |
+|---|---|---|
+| `search.saved.alert.get` | `GET /api/content/v1/search/saved/{id}/alert` | `enabled`, `since` (danach veröffentlichte Treffer sind neu), `lastChecked`, `lastNotified` |
+| `search.saved.alert.set` | `PUT /api/content/v1/search/saved/{id}/alert` | `{"enabled": true}` schaltet ein (neue Treffer ab jetzt), `false` aus; 409 `alert_limit` bei `AlertsPerUser` eingeschalteten |
+
+```ini
+# settings/override/rest.ini.append.php (oder eine Siteaccess)
+[SearchApiSettings]
+SavedSearchAlerts=enabled
+# Sekunden zwischen zwei Läufen einer Suche (60 bis 604800)
+AlertInterval=3600
+# höchstens so viele eingeschaltete Benachrichtigungen je Benutzer (1 bis 100)
+AlertsPerUser=10
+# höchstens so viele Meldungen je Benutzer in 24 Stunden (1 bis 100); Treffer darüber kommen in einem späteren Lauf
+AlertNotificationsPerDay=5
+```
+
+Standardmäßig aus: mit `SavedSearchAlerts=disabled` werden die beiden Operationen nicht angeboten und der Cronjob tut
+nichts. Wer eine gespeicherte Suche entfernt, entfernt ihre Benachrichtigung; der Cronjob vergisst die Benachrichtigungen
+entfernter oder deaktivierter Konten. „Neu“ heißt nach der letzten Meldung veröffentlicht: Inhalte, die mit einem
+früheren Datum veröffentlicht werden (ein Import), werden nicht gemeldet. `search.saved.matched` ist ein
+Empfänger-Ereignis: der Ereignis-Feed und der Live-Stream geben es seinem Benutzer, ein Webhook nie.
+
+## search.spell
+
+Die eigene Rechtschreibprüfung der Suchmaschine. Mit ezfind (Solr) ist die Antwort deren Korrektur (`SpellCheck`,
+ezfind.ini `[SpellCheck]`); `suggestion` ist `null`, wenn der Text stimmt. Die eingebaute Suchmaschine des Kernels hat
+keine Rechtschreibprüfung: dort ist die Operation dokumentiert ohne Wirkung und antwortet `"supported": false,
+"suggestion": null`, sodass ein Frontend sie überall aufrufen und „Meinten Sie“ nur dort zeigen kann, wo es eines gibt.
+
+```bash
+curl -s 'https://www.example.com/api/content/v1/search/spell?q=helthy'
+# {"query":"helthy","engine":"kernel","supported":false,"suggestion":null}
+```
+
+## search.similar
+
+Mehr davon, über die Suche, die die Site schon hat: die aussagekräftigen Wörter eines Knotens (der Name zählt dreifach,
+dann die Textfelder, die die Anfrage bekommen darf, dieselben Feldregeln wie überall in der API) werden danach gewichtet,
+wie selten sie in der Wortliste der Kernel-Suchmaschine sind; die schwersten `[SearchApiSettings] SimilarTerms`
+(Standard 5) werden einzeln mit den Leserechten des Anfragenden gesucht, und ein Treffer zählt das Gewicht jedes
+Wortes, das ihn fand. Der Knoten selbst ist nie ein Treffer.
+
+| Parameter | Was |
+|---|---|
+| `nodeId` | der Knoten (Pflicht); 404 `not_found`, wenn es ihn nicht gibt oder der Anfragende ihn nicht lesen darf |
+| `classes` | Klassen-Kennungen; Standard: alle Klassen, die der Vertrag dem Anfragenden zeigt |
+| `sameClass` | `true`: nur Inhalte der Klasse des Knotens |
+| `limit` | 1 bis 20 (Standard 5) |
+
+```graphql
+{ searchSimilar(nodeId: 82, limit: 3) { terms hits { nodeId name urlAlias snippet } } }
+```
+
+```ts
+import { searchSimilar } from '@exponentialcms/api/search';
+const { terms, hits } = await searchSimilar(client, { nodeId: 82, limit: 3 });
+```
+
 ## Als Nächstes in diesem Bereich
 
-Rechtschreibvorschläge, ähnliche Inhalte, Benachrichtigung zu gespeicherten Suchen sowie semantische und hybride Suche
-(mit den Embeddings des Intelligence-Bereichs) folgen in späteren Änderungen.
+Semantische und hybride Suche (mit den Embeddings des Intelligence-Bereichs) folgen in einer späteren Änderung.
 
 ## Tests
 
 `tests/tests/kernel/classes/api/expApiSearchOperationsTest.php`: Deskriptoren, wer welche Operation sieht, die
 Parameter der Suchmaschine (Sortierung für Kernel und Solr), Hervorhebungen, die HTML maskieren, Textausschnitte,
-Facetten-Zählung, Vorschläge.
+Facetten-Zählung, Vorschläge. `expApiSearchMoreTest.php`: Rechtschreibung (die der Suchmaschine oder ohne Wirkung),
+die Wörter ähnlicher Inhalte und ihre Gewichte, Einstellungen, Datensätze, Abstand und Tageslimit der
+Benachrichtigungen, was ein Lauf meldet, Benachrichtigungen nur eingeschaltet, das Empfänger-Ereignis.
 
 ## Verwandte Seiten
 
