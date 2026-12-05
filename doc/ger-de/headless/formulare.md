@@ -32,7 +32,8 @@ absendende Benutzer (der anonyme Benutzer bei einer anonymen Einsendung).
 **Verborgene Felder.** Felder, die graphql.ini `HiddenFieldList[]` und `HiddenDatatypeList[]` verbergen, stehen nicht in
 der Definition (standardmäßig die Empfänger- und Absenderadressen der Standard-Formularklassen), dieselbe Regel wie in
 der GraphQL-API. Eine Definition enthält keine gespeicherten Werte; ein nicht verborgenes E-Mail-Feld des Besuchers
-bleibt. Ein Pflichtfeld, das eine Site verbirgt, kann über die API nicht abgeschickt werden.
+bleibt. Ein Formular mit einem verborgenen Pflichtfeld kann über die API nicht abgeschickt werden: seine Definition sagt
+`apiSubmittable: false`, und `formsSubmit` antwortet 409 `not_api_submittable`.
 
 **Standardmäßig aus.** Pro Siteaccess einschalten:
 
