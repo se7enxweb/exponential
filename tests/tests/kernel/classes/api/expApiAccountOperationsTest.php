@@ -75,7 +75,7 @@ class expApiAccountOperationsTest extends PHPUnit\Framework\TestCase
     {
         $catalogue = self::catalogue();
         $this->assertSame( array(), $catalogue->errors() );
-        $this->assertSame( array( 'account.apiKeysCreate', 'account.apiKeysList', 'account.apiKeysRevoke', 'account.me', 'account.preferencesGet', 'account.preferencesSet' ),
+        $this->assertSame( array( 'account.apiKeysCreate', 'account.apiKeysList', 'account.apiKeysRevoke', 'account.me', 'account.password.change', 'account.preferencesGet', 'account.preferencesSet' ),
                            self::ids( $catalogue ) );
         $this->assertContains( 'expApiAccountOperations', expApiOperationCatalogue::listSetting( 'ProviderList' ) );
         $this->assertNotContains( 'account', expApiOperationCatalogue::listSetting( 'EnabledSetList' ), 'off by default' );
@@ -86,7 +86,7 @@ class expApiAccountOperationsTest extends PHPUnit\Framework\TestCase
     {
         $catalogue = self::catalogue();
         $this->assertSame( array(), self::ids( $catalogue->visibleTo( new expApiAccountTestUser( true ), false ) ), 'not for anonymous' );
-        $this->assertCount( 6, self::ids( $catalogue->visibleTo( new expApiAccountTestUser(), false ) ) );
+        $this->assertCount( 7, self::ids( $catalogue->visibleTo( new expApiAccountTestUser(), false ) ) );
         $this->assertSame( array(), self::ids( $catalogue->visibleTo( new expApiAccountTestUser(), true ) ), 'never for a public request' );
     }
 
@@ -138,6 +138,21 @@ class expApiAccountOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( array( 'read', 'edit' ), array( 'eng', 'ger' ) ),
                            expApiAccountOperations::splitScopes( array( 'read', 'siteaccess:eng', 'public', 'edit', 'siteaccess:ger' ) ) );
     }
+
+    public function testASessionIsAnsweredWithoutItsFullAddress()
+    {
+        $row = array( 'host' => 'h', 'country' => 'DE', 'location' => 'Berlin', 'auth_detail' => '', 'remember' => true, 'id' => 4, 'current' => true,
+                      'browser' => 'Firefox', 'browser_version' => '140', 'os' => 'Linux', 'os_version' => '', 'device' => 'desktop', 'label' => 'Firefox on Linux',
+                      'user_agent' => 'Mozilla/5.0 ...', 'created' => 1796400000, 'last_active' => 1796400600, 'ip' => '203.0.113.x', 'first_ip' => '203.0.113.x',
+                      'ip_full' => '203.0.113.77', 'method' => 'password', 'remember_until' => 0, 'siteaccess' => 'site', 'ended' => 0, 'end_reason' => '', 'ended_by' => 0 );
+        $shape = expApiAccountOperations::sessionShape( $row );
+        $this->assertSame( '203.0.113.x', $shape['ip'] );
+        $this->assertStringNotContainsString( '203.0.113.77', json_encode( $shape ) );
+        $this->assertArrayNotHasKey( 'user_agent', $shape );
+        $this->assertSame( gmdate( 'Y-m-d\TH:i:s\Z', 1796400600 ), $shape['lastActive'] );
+        $this->assertTrue( $shape['current'] );
+    }
 }
+
 
 ?>

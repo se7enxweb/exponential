@@ -7464,7 +7464,7 @@ f09668b1488cc3ed0c3ae2609fa01911  doc/eng-us/guides/view-count-statistics.md
 952b7b28226e6eff085df210c88d6b08  doc/eng-us/guides/workflows.md
 7fba65b563b7ccee1cae999f9aeb75f6  doc/eng-us/guides/writing-content-from-php.md
 ba6c6e3806e95b1fc79ffa6020f4bac3  doc/eng-us/guides/your-devices-and-sessions.md
-301027452a22d2743095eb3252cf3a1b  doc/eng-us/headless/feature-sets.md
+6764f45d48ef6d9c205c6e76aee4db3b  doc/eng-us/headless/feature-sets.md
 7547292d23359433013bdd264cd1e885  doc/eng-us/headless/health-and-status.md
 67493d9f25ffe4958a65cd2ab506aa94  doc/eng-us/headless/i18n.md
 554378ae00738f75dbc7be5372e2d3b1  doc/eng-us/headless/services-bridge.md
@@ -17834,7 +17834,7 @@ b24fea4973006b0896c1709f46c42007  doc/ger-de/geschichte/velocity/2026-10.md
 e462cda8d5b6e1e0d0d0185eecad9e94  doc/ger-de/geschichte/velocity/installer-und-pakete.md
 0b12f8c9cec9891722e9218b7fa46d6c  doc/ger-de/glossar.md
 76b92d32d2a51e47b625dacab0866e1e  doc/ger-de/headless/dienste-bruecke.md
-747ecfcf483baa158584e735603a9f60  doc/ger-de/headless/funktionsbereiche.md
+1a45f96859ff1af15d860ffffe0e907e  doc/ger-de/headless/funktionsbereiche.md
 95829c09ce01bfbc7ca2aaab77469b7d  doc/ger-de/headless/zustand-und-status.md
 f1e77ad7bc51864e3061b699ca35812e  doc/ger-de/hilfe/README.md
 184a29662c44eee5ace950f8eff0cd18  doc/ger-de/hilfe/administratorpasswort-aendern.md
@@ -24890,7 +24890,7 @@ ca22b117445181dbbc99bab874c01079  kernel/classes/api/expapicoreoperations.php
 2ccb6de477fe027ea04ac3de2f6d4e55  kernel/classes/api/ezjscore/expapiezjscoreschemas.php
 4bfaea2e407e437ee6c7787c2ecc50dc  kernel/classes/api/ezjscore/expapifunction.php
 8029a813c5c3ee11db5a746513475942  kernel/classes/api/rest/expapioperationrestcontroller.php
-61759aee4af6c5b5a7225c3e5c0daa12  kernel/classes/api/sets/expapiaccountoperations.php
+b4c654f152dc1e3c4ac0b4687109b239  kernel/classes/api/sets/expapiaccountoperations.php
 aff49465767d1493865576806c630b7b  kernel/classes/api/sets/expapianalyticsoperations.php
 c1b40345a7e4662d4b036fd3ed14daf9  kernel/classes/api/sets/expapiauditoperations.php
 83c8028740c48403e935fa87d00fa66e  kernel/classes/api/sets/expapihealthoperations.php
@@ -29680,7 +29680,7 @@ ce237e45c84bc6e21c392934fe4a2192  tests/tests/extension/sevenx_dse/SevenxDseData
 9b9e2624830e302e3d2d4a9c14996ffd  tests/tests/extension/syndication/ezSyndicationTest.php
 ed1dddf79a6686df4ef67e935cbc7bbe  tests/tests/kernel/classes/SettingsToolbarViewTest.php
 1f4224c76e2da45206bd04191d247d87  tests/tests/kernel/classes/SiteAccessDesignAndAdminViewWarningsTest.php
-bf56578b142362c83092d921158e2d7a  tests/tests/kernel/classes/api/expApiAccountOperationsTest.php
+49b4ac01fc4ed902b301141499d0d38f  tests/tests/kernel/classes/api/expApiAccountOperationsTest.php
 fdbab4541fae7d18d96987e6b1b23f69  tests/tests/kernel/classes/api/expApiAnalyticsAuditOperationsTest.php
 bb7882811664cdde8a2b4501bc1f21a2  tests/tests/kernel/classes/api/expApiEzjscoreBridgeTest.php
 726fc49dc9613f2b6adcee12bd1ab4d6  tests/tests/kernel/classes/api/expApiHealthOperationsTest.php
@@ -32043,7 +32043,7 @@ da9dbd968566c4bcbb2c6b6b9ad2de39  openspec/specs/newsletter/graphql-api/spec.md
 dd9f94fa956861a416027ecc3facbb60  openspec/specs/newsletter/queue-delivery/spec.md
 1e640deae4327abcc0f0ea8997d5d5bd  openspec/specs/newsletter/signup-consent/spec.md
 7f9e6e6a26a03da2a08515e86aeced73  doc/eng-us/headless/README.md
-0becbe3e3b416a6c5c642f59b3b8ce03  doc/eng-us/headless/accounts.md
+ca31c5b79aa25a6dc27c850b82fb6202  doc/eng-us/headless/accounts.md
 3afdbd91b4320ffc08e4feedded2305b  doc/eng-us/headless/analytics-and-audit.md
 047288cde36a9e4a6354c50c39be85b2  doc/eng-us/headless/overview.md
 b41e1d6b451e01975edbff7adaec3b2d  doc/eng-us/headless/graphql-reference.md
@@ -32066,7 +32066,7 @@ dac9358989cbc6c830549788f3e9d32b  doc/ger-de/headless/betrieb.md
 2cea86fd2c395b01f2f54991d2b553ed  doc/ger-de/headless/ereignisse-und-webhooks.md
 d1bdaf13fd8dc9f356c3390f493c8387  doc/ger-de/headless/graphql-referenz.md
 b533ae4a87ce392030cbb5766d568ade  doc/ger-de/headless/kompatibilitaet-und-upgrades.md
-03913a6c55b1d99e5307d7d4e0dad043  doc/ger-de/headless/konten.md
+5bc3b40ec03424eba6f10caf998a2101  doc/ger-de/headless/konten.md
 8ff1eaa1253e4cf31ca759932135e36c  doc/ger-de/headless/leitfaden-fuer-maintainer.md
 93111aa8335c23cfd84438ff4225be44  doc/ger-de/headless/medien.md
 66056dcee7f76eadd84caadd48c9b0b0  doc/ger-de/headless/mehrere-sites.md

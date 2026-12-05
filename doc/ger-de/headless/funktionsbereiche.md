@@ -234,6 +234,18 @@ Ein Anbieter mit einem Fehler (ein Schema ohne Bereichspräfix, ein Verweis auf 
 anderen Bereichs, ein Pfad, den die Content-API schon hat, ein `GET`-Argument, das ein Objekt ist ...) wird als Ganzes
 weggelassen, mit dem Grund im Fehlerprotokoll. So wird ein fehlerhafter Bereich nie zu einem halben Vertrag.
 
+### Inhaltsfelder und Datenschutz
+
+Eine Operation, die Werte von Inhaltsfeldern liefert, wendet die Regel der GraphQL-API (graphql.ini
+`[GraphQLSettings]`) über einen Helfer an: `expApiOperationCall::fieldShown( Klasse, Attribut, Datentyp, angemeldet )`
+oder `$call->showsField( $attribute )` für die Anfrage. `HiddenFieldList[]` und `HiddenDatatypeList[]` werden nie
+geliefert (standardmäßig Benutzerkonten, Passwörter und die Empfänger- und Absenderadressen der Standardformulare); ein
+Feld aus `AnonymousHiddenDatatypeList[]` (standardmäßig `ezemail`) nur angemeldeten Anfragen, außer
+`AnonymousAllowedFieldList[]` nennt es. Ein öffentlicher Leseschlüssel zählt als anonym. Die Content-REST-API liefert ein
+solches Feld einer anonymen Anfrage als `null`, und das OpenAPI-Dokument markiert es wie die SDL als nullable.
+`expApiFieldPrivacyTest` geht alle Bereiche aus `ProviderList[]` durch und schlägt fehl, wenn einer Inhaltsfelder ohne
+den Helfer liest.
+
 ## Wie aus der Beschreibung OpenAPI und GraphQL werden
 
 | Beschreibung | OpenAPI 3.1 | GraphQL |

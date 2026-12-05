@@ -63,10 +63,26 @@ mutation { accountApiKeysCreate(name: "Shop front end", scopes: ["graphql:read"]
 | 409 | `conflict` | already `MaxKeysPerUser` active keys |
 | 422 | `invalid` | a scope the user may not give, a lifetime not offered, an empty name, an unknown siteaccess |
 
+## Password and sessions
+
+| Operation | REST | What |
+|---|---|---|
+| `account.password.change` | `POST /api/content/v1/account/password` | `currentPassword`, `newPassword`; the password rules of the console (`expUserManager::passwordProblems()`) apply |
+| `account.sessions.list` | `GET /api/content/v1/account/sessions` | the user's running sessions, the current one first: `id`, `current`, `label`, `browser`, `os`, `device`, `method`, `siteaccess`, `ip` (as shortened as the site keeps it), `country`, `created`, `lastActive`, `remember` |
+| `account.sessions.revoke` | `DELETE /api/content/v1/account/sessions/{id}` | ends one session |
+| `account.sessions.revokeOthers` | `POST /api/content/v1/account/sessions/revoke-others` | ends every session but this one |
+
+A password is never changed with an API key (403 `forbidden`: a key that leaked must not lock its user out), nor for
+an account with two-step sign-in (403 `web_form_required`: the API never touches the second factor), nor in demo mode
+for a protected account. A wrong current password answers 403 `wrong_password` and is audited
+(`access.user.password.change.failed`), as on the web form; a weak one 422 with the rules it breaks. The sessions are
+those of the session tracking of the kernel (Account > Sessions), offered where its table exists; the full address and
+the user agent are never answered.
+
 ## Next in this set
 
-Profile update, avatar (with the media set's signed uploads), e-mail change with confirmation, password change
-(refused with `web_form_required` for 2FA accounts), sessions, and GDPR export and deletion requests (with the jobs set).
+Profile update, avatar (with the media set's signed uploads), e-mail change with confirmation, and GDPR export and
+deletion requests (with the jobs set).
 
 ## Tests
 
