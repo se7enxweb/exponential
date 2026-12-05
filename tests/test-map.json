@@ -4116,7 +4116,8 @@
       "tests/tests/kernel/classes/runnable/ServicesTest.php"
     ],
     "kernel/private/classes/services/trash.php": [
-      "tests/tests/kernel/classes/runnable/ServicesTest.php"
+      "tests/tests/kernel/classes/runnable/ServicesTest.php",
+      "tests/tests/kernel/classes/trash/TrashPurgeOnlyTrashedTest.php"
     ],
     "kernel/private/classes/services/trashlist.php": [
       "tests/tests/kernel/classes/trash/TrashedByColumnsTest.php"
@@ -4133,6 +4134,9 @@
     ],
     "kernel/private/classes/views/content/search.php": [
       "tests/tests/kernel/private/classes/ContentSearchPathPrefixSubTreeTest.php"
+    ],
+    "kernel/private/classes/views/content/trash.php": [
+      "tests/tests/kernel/classes/trash/TrashPurgeOnlyTrashedTest.php"
     ],
     "kernel/private/classes/views/content/versionview.php": [
       "tests/tests/kernel/private/expAdminViewsDebugCleanTest.php"
