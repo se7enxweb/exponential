@@ -49,7 +49,7 @@ class expApiSearchOperations implements expApiOperationProvider
 
     public function description()
     {
-        return 'Search for front ends: hits with highlights, sort, filters and facets, type-ahead suggestions, top phrases.';
+        return 'Search for front ends: hits with highlights, sort, filters and facets, type-ahead suggestions, top phrases, saved searches.';
     }
 
     public function version()
@@ -63,6 +63,29 @@ class expApiSearchOperations implements expApiOperationProvider
     }
 
     public function schemas()
+    {
+        return $this->baseSchemas() + $this->savedSchemas();
+    }
+
+    /**
+     * The schemas of saved searches (bookmarks of content/search, expBookmarkTypeSearch).
+     */
+    protected function savedSchemas()
+    {
+        $int = array( 'type' => 'integer' );
+        $nullableInt = array( 'type' => array( 'integer', 'null' ) );
+        return array(
+            'SearchSaved' => array( 'type' => 'object', 'required' => array( 'id', 'name', 'q', 'sectionId', 'subtreeId', 'folderId' ),
+                                    'properties' => array( 'id' => $int, 'name' => array( 'type' => 'string' ), 'q' => array( 'type' => 'string' ),
+                                                           'sectionId' => $nullableInt, 'subtreeId' => $nullableInt,
+                                                           'folderId' => array( 'type' => 'integer', 'description' => 'The bookmark folder (0: the top level).' ) ) ),
+            'SearchSavedList' => array( 'type' => 'object', 'required' => array( 'items' ),
+                                        'properties' => array( 'items' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/SearchSaved' ) ) ) ),
+            'SearchSavedRemoved' => array( 'type' => 'object', 'required' => array( 'removed' ), 'properties' => array( 'removed' => $int ) ),
+        );
+    }
+
+    protected function baseSchemas()
     {
         $string = array( 'type' => 'string' );
         $nullableString = array( 'type' => array( 'string', 'null' ) );
@@ -113,7 +136,7 @@ class expApiSearchOperations implements expApiOperationProvider
     public function operations()
     {
         $ints = array( 'type' => 'array', 'items' => array( 'type' => 'integer', 'minimum' => 1 ) );
-        return array(
+        return array_merge( array(
             array( 'id' => 'search.query', 'http' => array( 'GET', '/query' ),
                    'summary' => 'Search: hits with highlights, filters, sort and facets.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'properties' => array(
@@ -148,7 +171,150 @@ class expApiSearchOperations implements expApiOperationProvider
                    ) ),
                    'output' => array( '$ref' => '#/components/schemas/SearchTopPhrases' ), 'policy' => array( 'search', 'stats' ),
                    'internal' => true, 'handler' => array( __CLASS__, 'top' ) ),
+        ), self::savedAvailable() ? $this->savedOperations() : array() );
+    }
+
+    /**
+     * @return bool saved searches can be kept here: the table of system page bookmarks exists and the kind search is on
+     */
+    public static function savedAvailable()
+    {
+        return class_exists( 'expBookmarkView' ) && expBookmarkView::isAvailable()
+               && expBookmarkView::typeFor( 'content', 'search' ) instanceof expBookmarkTypeSearch;
+    }
+
+    /**
+     * Saved searches: bookmarks of content/search (expBookmarkTypeSearch), the same the administration keeps, so a
+     * search saved in one is in the other.
+     */
+    protected function savedOperations()
+    {
+        $id = array( 'type' => 'integer', 'minimum' => 1 );
+        $common = array( 'policy' => 'user', 'internal' => true );
+        return array(
+            array( 'id' => 'search.saved.list', 'http' => array( 'GET', '/saved' ), 'summary' => 'The requester\'s saved searches.',
+                   'output' => array( '$ref' => '#/components/schemas/SearchSavedList' ), 'handler' => array( __CLASS__, 'savedList' ) ) + $common,
+            array( 'id' => 'search.saved.create', 'kind' => 'mutation', 'http' => array( 'POST', '/saved' ),
+                   'summary' => 'Saves a search (text, section, subtree) under a name; the same search again keeps one entry and takes the new name.',
+                   'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'q' ), 'properties' => array(
+                       'q' => array( 'type' => 'string', 'minLength' => 1, 'maxLength' => 255 ),
+                       'name' => array( 'type' => 'string', 'maxLength' => 100, 'description' => 'Default: the text.' ),
+                       'sectionId' => $id, 'subtreeId' => $id,
+                       'folderId' => array( 'type' => 'integer', 'minimum' => 0, 'description' => 'A bookmark folder of the requester.' ) ) ),
+                   'output' => array( '$ref' => '#/components/schemas/SearchSaved' ), 'scope' => 'read', 'handler' => array( __CLASS__, 'savedCreate' ) ) + $common,
+            array( 'id' => 'search.saved.delete', 'kind' => 'mutation', 'http' => array( 'DELETE', '/saved/{id}' ), 'summary' => 'Removes a saved search of the requester.',
+                   'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'id' ), 'properties' => array( 'id' => $id ) ),
+                   'output' => array( '$ref' => '#/components/schemas/SearchSavedRemoved' ), 'scope' => 'read', 'handler' => array( __CLASS__, 'savedDelete' ) ) + $common,
+            array( 'id' => 'search.saved.run', 'http' => array( 'GET', '/saved/{id}/run' ), 'summary' => 'Runs a saved search: the hits as search.query answers them.',
+                   'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'id' ), 'properties' => array(
+                       'id' => $id,
+                       'limit' => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 100, 'default' => 10 ),
+                       'offset' => array( 'type' => 'integer', 'minimum' => 0, 'maximum' => 10000, 'default' => 0 ) ) ),
+                   'output' => array( '$ref' => '#/components/schemas/SearchResults' ), 'handler' => array( __CLASS__, 'savedRun' ) ) + $common,
         );
+    }
+
+    // ------------------------------------------------------------------ saved searches
+
+    /**
+     * The address of a saved search (pure): content/search with the query keys of bookmark.ini.
+     */
+    public static function savedUri( $q, $sectionId = null, $subtreeId = null )
+    {
+        $query = array( 'SearchText' => (string)$q );
+        if ( $sectionId )
+            $query['SectionID'] = (string)(int)$sectionId;
+        if ( $subtreeId )
+            $query['SubTreeArray'] = (string)(int)$subtreeId;
+        ksort( $query, SORT_STRING );
+        return 'content/search?' . http_build_query( $query, '', '&', PHP_QUERY_RFC3986 );
+    }
+
+    /**
+     * A saved search from its address (pure): null when it is not a search.
+     */
+    public static function savedShape( $id, $name, $uri, $folderId )
+    {
+        $parts = explode( '?', (string)$uri, 2 );
+        if ( trim( $parts[0], '/' ) !== 'content/search' )
+            return null;
+        $query = array();
+        parse_str( isset( $parts[1] ) ? $parts[1] : '', $query );
+        $int = function ( $key ) use ( $query ) { return isset( $query[$key] ) && ctype_digit( (string)$query[$key] ) && (int)$query[$key] > 0 ? (int)$query[$key] : null; };
+        return array( 'id' => (int)$id, 'name' => (string)$name, 'q' => isset( $query['SearchText'] ) ? (string)$query['SearchText'] : '',
+                      'sectionId' => $int( 'SectionID' ), 'subtreeId' => $int( 'SubTreeArray' ), 'folderId' => (int)$folderId );
+    }
+
+    /**
+     * @return array id => saved search of a user
+     */
+    protected static function savedOf( $userId )
+    {
+        $saved = array();
+        foreach ( expBookmarkView::urisForUser( $userId, true ) as $bookmarkId => $uri )
+        {
+            $bookmark = eZContentBrowseBookmark::fetch( $bookmarkId );
+            if ( !$bookmark || (int)$bookmark->attribute( 'user_id' ) !== (int)$userId )
+                continue;
+            $shape = self::savedShape( $bookmarkId, $bookmark->attribute( 'name' ), $uri, $bookmark->hasAttribute( 'folder_id' ) ? $bookmark->attribute( 'folder_id' ) : 0 );
+            if ( $shape !== null )
+                $saved[(int)$bookmarkId] = $shape;
+        }
+        ksort( $saved );
+        return $saved;
+    }
+
+    public static function savedList( array $input, expApiOperationCall $call )
+    {
+        return array( 'items' => array_values( self::savedOf( (int)$call->user->attribute( 'contentobject_id' ) ) ) );
+    }
+
+    public static function savedCreate( array $input, expApiOperationCall $call )
+    {
+        $userId = (int)$call->user->attribute( 'contentobject_id' );
+        $q = trim( (string)$input['q'] );
+        if ( $q === '' )
+            throw new expApiProblem( 422, 'The text is empty.', 'invalid' );
+        $name = isset( $input['name'] ) && trim( (string)$input['name'] ) !== '' ? (string)$input['name'] : $q;
+        $bookmark = expBookmarkView::createNew( $userId, self::savedUri( $q, isset( $input['sectionId'] ) ? $input['sectionId'] : null,
+                                                                       isset( $input['subtreeId'] ) ? $input['subtreeId'] : null ),
+                                                $name, isset( $input['folderId'] ) ? (int)$input['folderId'] : false );
+        if ( !$bookmark )
+            throw new expApiProblem( 422, 'The search could not be saved.', 'refused' );
+        $saved = self::savedOf( $userId );
+        $id = (int)$bookmark->attribute( 'id' );
+        if ( !isset( $saved[$id] ) )
+            throw new expApiProblem( 500, 'The saved search could not be read back.' );
+        return $saved[$id];
+    }
+
+    public static function savedDelete( array $input, expApiOperationCall $call )
+    {
+        $userId = (int)$call->user->attribute( 'contentobject_id' );
+        $saved = self::savedOf( $userId );
+        if ( !isset( $saved[(int)$input['id']] ) )
+            throw new expApiProblem( 404, 'There is no saved search ' . (int)$input['id'] . ' of yours.' );
+        $bookmark = eZContentBrowseBookmark::fetch( (int)$input['id'] );
+        $db = eZDB::instance();
+        $db->begin();
+        $bookmark->remove();
+        $db->commit();
+        expBookmarkView::urisForUser( $userId, true );
+        return array( 'removed' => (int)$input['id'] );
+    }
+
+    public static function savedRun( array $input, expApiOperationCall $call )
+    {
+        $saved = self::savedOf( (int)$call->user->attribute( 'contentobject_id' ) );
+        if ( !isset( $saved[(int)$input['id']] ) )
+            throw new expApiProblem( 404, 'There is no saved search ' . (int)$input['id'] . ' of yours.' );
+        $search = $saved[(int)$input['id']];
+        $query = array( 'q' => $search['q'], 'limit' => isset( $input['limit'] ) ? (int)$input['limit'] : 10, 'offset' => isset( $input['offset'] ) ? (int)$input['offset'] : 0 );
+        if ( $search['sectionId'] !== null )
+            $query['sections'] = array( $search['sectionId'] );
+        if ( $search['subtreeId'] !== null )
+            $query['subtree'] = array( $search['subtreeId'] );
+        return self::query( $query, $call );
     }
 
     // ------------------------------------------------------------------ settings

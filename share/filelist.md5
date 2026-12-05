@@ -24896,7 +24896,7 @@ c1b40345a7e4662d4b036fd3ed14daf9  kernel/classes/api/sets/expapiauditoperations.
 83c8028740c48403e935fa87d00fa66e  kernel/classes/api/sets/expapihealthoperations.php
 99c2ee8694617e4bed2c43edb1b2ead7  kernel/classes/api/sets/expapii18noperations.php
 4c4a395871534f3ca2f1a1d8e293cf9b  kernel/classes/api/sets/expapimediaoperations.php
-a638f0e43bf443482ce1bdaa28f3fb8a  kernel/classes/api/sets/expapisearchoperations.php
+e16a24a72d7d7b4cb8d9c83c4a913004  kernel/classes/api/sets/expapisearchoperations.php
 b5dd8adc355bc0ac7916102da979e625  kernel/classes/api/sets/expapiseooperations.php
 6a91fd8666b706437e1224a123ab6ccf  kernel/classes/api/sets/expapisiteoperations.php
 010b205a0e88dbce9e0a67b7738242a2  kernel/classes/api/sets/expapitronoperations.php
@@ -32075,7 +32075,7 @@ aa948bd9c810de631efa9e1e35c6a247  doc/ger-de/headless/analyse-und-audit.md
 ab06397d7dfccc2ce05f329caf7b9ab0  doc/ger-de/headless/rezepte.md
 0e69c9c16ebfc9df7ae68f9d58cceda3  doc/ger-de/headless/seo-und-routing.md
 b2ce112bc3973ff241673bd49d2f6abf  doc/ger-de/headless/sprachen-i18n.md
-cfa7490af4d93515d3b84fff22455be7  doc/ger-de/headless/suche.md
+420b3fbe1c4b7103ca6024c4c24e1c50  doc/ger-de/headless/suche.md
 f81bb9f1cf07b0e236b204500bfb2e2e  doc/ger-de/headless/tron-werkzeuge.md
 72c951e104903ca45bc89e7a40e29e6b  doc/ger-de/headless/ueberblick.md
 21a3ff816c1fd334dd1ec48ef43b3eed  doc/ger-de/headless/webhooks-api.md
@@ -32086,7 +32086,7 @@ f81bb9f1cf07b0e236b204500bfb2e2e  doc/ger-de/headless/tron-werkzeuge.md
 212d15d29613d1bfaa8afac7e26370fd  bin/php/expgraphqlschemaexport.php
 f651620b1710457770abf166111e670b  doc/eng-us/headless/astro-react-in-10-minutes.md
 e28adb37bd583738a26268c19100ff4a  doc/eng-us/headless/rest-and-openapi.md
-e34fe002b52f70b5346173ad63be87e5  doc/eng-us/headless/search.md
+d29333c064015d68ac504f41a5ba6292  doc/eng-us/headless/search.md
 a2af0495b54c0b6e41ce02e6c58e8d6f  doc/eng-us/headless/seo-and-routing.md
 d86413f05fc62b7410eb2398bd539ada  doc/ger-de/headless/astro-react-in-10-minuten.md
 ee62d87e1fef55df6da57f45db1bf125  doc/ger-de/headless/rest-und-openapi.md
