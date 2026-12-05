@@ -1035,6 +1035,8 @@ als Liste von `ContentEventDatum` (`name`, `value` für einen Einzelwert als Tex
 ./console exp:graphql:webhooks --test=shop --apply       # ein Testereignis (ping), sofort
 ./console exp:graphql:webhooks                           # die Liste, ihr Zustand, wartende und aufgegebene
 ./console exp:graphql:webhooks --log --limit=50          # das Zustellprotokoll
+./console exp:graphql:webhooks --rotate=shop --grace=86400 --apply   # ein neues Signiergeheimnis; das alte signiert einen Tag mit
+./console exp:graphql:webhooks --replay=<Zustell-ID> --apply         # eine Zustellung erneut senden (oder --replay=shop --from= --to=)
 ./console exp:graphql:webhooks --remove=shop --apply
 ```
 

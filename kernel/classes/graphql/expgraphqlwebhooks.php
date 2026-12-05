@@ -92,6 +92,9 @@ class expGraphQLWebhooks
     /** The most deliveries one replay of a time range queues */
     const REPLAY_MAX = 100;
 
+    /** @var int the longest time range a replay takes (seconds: 7 days) */
+    const REPLAY_RANGE_MAX = 604800;
+
     /** @var callable|null function( string $siteAccess ): array( rootNodeIds, languages ) (null: the siteaccess's settings) */
     public $siteAccessScope = null;
 
@@ -1304,11 +1307,12 @@ class expGraphQLWebhooks
      * The end point must still be configured and want the event; an event for one recipient never goes.
      *
      * @param string $deliveryId
+     * @param bool $dryRun true: every check, nothing written (queued stays false, reason null when it would go)
      * @return array delivery, endpoint, queued (bool), reason: null when queued, else pending (still waiting in the
      *               outbox), not_found (no such delivery), endpoint_gone, event_gone (no longer in the journal, or a
      *               test ping), recipient_only, not_wanted (the end point no longer asks for it), not_written
      */
-    public function replay( $deliveryId )
+    public function replay( $deliveryId, $dryRun = false )
     {
         $answer = array( 'delivery' => (string)$deliveryId, 'endpoint' => null, 'queued' => false, 'reason' => null );
         if ( !self::isDeliveryId( $deliveryId ) )
@@ -1326,6 +1330,8 @@ class expGraphQLWebhooks
             $refusal = $this->replayRefusal( $entry['endpoint'], (array)$entry['event'] );
             if ( $refusal !== null )
                 return array_replace( $answer, array( 'reason' => $refusal ) );
+            if ( $dryRun )
+                return $answer;
             if ( $this->queue( $entry['endpoint'], (array)$entry['event'], $deliveryId, true ) === null )
                 return array_replace( $answer, array( 'reason' => 'not_written' ) );
             @unlink( $failed[0] );
@@ -1349,6 +1355,8 @@ class expGraphQLWebhooks
         $refusal = $this->replayRefusal( $line['endpoint'], $events[$line['eventId']] );
         if ( $refusal !== null )
             return array_replace( $answer, array( 'reason' => $refusal ) );
+        if ( $dryRun )
+            return $answer;
         if ( $this->queue( $line['endpoint'], $events[$line['eventId']], $deliveryId, true ) === null )
             return array_replace( $answer, array( 'reason' => 'not_written' ) );
         return array_replace( $answer, array( 'queued' => true ) );
@@ -1362,9 +1370,10 @@ class expGraphQLWebhooks
      * @param int $from epoch seconds
      * @param int $to epoch seconds
      * @param string $result gave-up (default: the deliveries given up), sent, or any
+     * @param bool $dryRun true: every check, nothing written (replay())
      * @return array[] the answers of replay(), oldest first; more (bool) when there were more than REPLAY_MAX
      */
-    public function replayRange( $endpoint, $from, $to, $result = 'gave-up' )
+    public function replayRange( $endpoint, $from, $to, $result = 'gave-up', $dryRun = false )
     {
         $last = array();
         foreach ( $this->recent( 100000 ) as $line )
@@ -1381,8 +1390,43 @@ class expGraphQLWebhooks
                 $ids[] = (string)$id;
         $items = array();
         foreach ( array_slice( $ids, 0, self::REPLAY_MAX ) as $id )
-            $items[] = $this->replay( $id );
+            $items[] = $this->replay( $id, $dryRun );
         return array( 'items' => $items, 'more' => count( $ids ) > self::REPLAY_MAX );
+    }
+
+    /**
+     * What is wrong with the time range of a replay (webhooks.replay, exp:graphql:webhooks --replay), shared by both.
+     *
+     * @param int|false $from epoch seconds (false: not a date)
+     * @param int|false $to epoch seconds (false: not a date)
+     * @return string|null null when the range can be replayed
+     */
+    public static function replayRangeProblem( $from, $to )
+    {
+        if ( $from === false || $to === false || $from === null || $to === null )
+            return 'from and to must be dates (ISO 8601).';
+        if ( (int)$to < (int)$from )
+            return 'to must not be before from.';
+        if ( (int)$to - (int)$from > self::REPLAY_RANGE_MAX )
+            return 'from and to must be at most 7 days apart.';
+        return null;
+    }
+
+    /**
+     * Why an end point's signing secret cannot be rotated (webhooks.secret.rotate, exp:graphql:webhooks --rotate).
+     *
+     * @param string $name
+     * @return array|null null when it can; else array( status, message ): 404 no such end point, 422 read from the
+     *                    environment
+     */
+    public function rotateRefusal( $name )
+    {
+        if ( !isset( $this->endpoints[$name] ) )
+            return array( 404, 'There is no webhook ' . $name . '.' );
+        if ( strpos( (string)$this->endpoints[$name]['secret'], 'env:' ) === 0 )
+            return array( 422, 'The signing secret of ' . $name . ' is read from the environment variable '
+                               . substr( $this->endpoints[$name]['secret'], 4 ) . ': change it there.' );
+        return null;
     }
 
     /**

@@ -102,6 +102,15 @@ zweite Rotation, mit oder ohne Übergangszeit, beendet eine laufende; das Lösch
 Geheimnisse. Beide Werte folgen dem Signaturschema, das die Installation immer schon verwendet (`sha256=`); ein zweites
 Schema gibt es nicht.
 
+Die Konsole tut dasselbe mit demselben Code (`expGraphQLWebhooks::rotate()`, abgelehnt aus denselben Gründen durch
+`rotateRefusal()`); ohne `--apply` sagt sie nur, was sie tun würde:
+
+```bash
+./console exp:graphql:webhooks --rotate=front --grace=86400 --apply
+# PASS the new signing secret of front, shown this once: ...
+# PASS until 2026-12-06T12:00:00Z every delivery carries both signatures ...
+```
+
 ## Zustellungen erneut senden
 
 `webhooks.replay` stellt eine Zustellung **mit ihrer eigenen ID** erneut zu; ein Empfänger, der nach
@@ -119,6 +128,16 @@ Zustell-ID und würde den schon gelaufenen nennen) und werden beim nächsten Lau
 Zustellung wird mit `queued` beantwortet oder mit einem `reason`: `pending` (wartet noch), `endpoint_gone`,
 `event_gone` (auch ein Test-Ping), `not_wanted` (der Endpunkt will das Ereignis nicht mehr), `recipient_only` (ein
 Ereignis für eine Empfängerin: nie an einen Webhook), `not_written`.
+
+Auf der Konsole nimmt `--replay` eine Zustell-ID oder einen Endpunkt mit `--from`, `--to` und `--result`; es ruft
+`replay()` und `replayRange()` auf und prüft den Zeitraum mit `replayRangeProblem()`, wie die Operation. Ohne `--apply`
+ist es ein Probelauf, der alles prüft und nichts schreibt; mit `--apply` ist der Exit-Code 1, wenn eine Zustellung nicht
+eingereiht wurde (ihr Grund wird ausgegeben), 2 bei einer Zustellung, die es nicht gibt, oder einem Zeitraum über 7 Tage.
+
+```bash
+./console exp:graphql:webhooks --replay=1796474501633366-f2f3bf8a --apply
+./console exp:graphql:webhooks --replay=front --from=2026-12-05T08:00:00Z --to=2026-12-05T10:00:00Z --apply
+```
 
 ## Als Nächstes in diesem Bereich
 

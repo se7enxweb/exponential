@@ -376,11 +376,9 @@ class expApiWebhookOperations implements expApiOperationProvider
     public static function rotate( array $input, expApiOperationCall $call )
     {
         $name = (string)$input['name'];
-        $all = self::webhooks()->all();
-        if ( !isset( $all[$name] ) )
-            throw new expApiProblem( 404, 'There is no webhook ' . $name . '.' );
-        if ( strpos( (string)$all[$name]['secret'], 'env:' ) === 0 )
-            throw new expApiProblem( 422, 'The signing secret of ' . $name . ' is read from the environment variable ' . substr( $all[$name]['secret'], 4 ) . ': change it there.' );
+        $refusal = self::webhooks()->rotateRefusal( $name );
+        if ( $refusal !== null )
+            throw new expApiProblem( $refusal[0], $refusal[1] );
         $rotated = self::webhooks()->rotate( $name, isset( $input['graceSeconds'] ) ? (int)$input['graceSeconds'] : 0 );
         if ( $rotated === null )
             throw new expApiProblem( 500, 'The new signing secret could not be stored (Setup > Secrets).', 'secret_not_stored' );
@@ -404,8 +402,9 @@ class expApiWebhookOperations implements expApiOperationProvider
             throw new expApiProblem( 422, 'Name one delivery, or an end point with from and to.', 'invalid' );
         $from = strtotime( (string)$input['from'] );
         $to = strtotime( (string)$input['to'] );
-        if ( $from === false || $to === false || $to < $from || $to - $from > 7 * 86400 )
-            throw new expApiProblem( 422, 'from and to must be dates with to after from and at most 7 days apart.', 'invalid' );
+        $rangeProblem = expGraphQLWebhooks::replayRangeProblem( $from, $to );
+        if ( $rangeProblem !== null )
+            throw new expApiProblem( 422, $rangeProblem, 'invalid' );
         if ( !isset( $webhooks->all()[(string)$input['endpoint']] ) )
             throw new expApiProblem( 404, 'There is no webhook ' . $input['endpoint'] . '.' );
         return $webhooks->replayRange( (string)$input['endpoint'], $from, $to, isset( $input['result'] ) ? (string)$input['result'] : 'gave-up' );

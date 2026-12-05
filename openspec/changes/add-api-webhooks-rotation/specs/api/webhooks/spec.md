@@ -25,3 +25,16 @@ recipient.
 #### Scenario: A delivery still waiting
 - **WHEN** the delivery is still in the outbox
 - **THEN** it is answered with reason `pending` and not queued twice
+
+### Requirement: The console rotates and replays with the same code
+`exp:graphql:webhooks --rotate=<name> --grace=<seconds>` and `--replay=<delivery>` (or `--replay=<name> --from --to
+--result`) SHALL call the functions the operations call (`rotate()`, `rotateRefusal()`, `replay()`, `replayRange()`,
+`replayRangeProblem()`), and SHALL change nothing without `--apply`.
+
+#### Scenario: A dry run of a replay
+- **WHEN** an administrator runs `--replay=<delivery>` without `--apply`
+- **THEN** every check of a replay is made, the answer says whether it would be queued, and the outbox is unchanged
+
+#### Scenario: A secret read from the environment
+- **WHEN** `--rotate` names an end point whose secret is `env:VARIABLE`
+- **THEN** the command exits 2 with the same reason the operation answers with 422

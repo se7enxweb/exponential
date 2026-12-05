@@ -1010,6 +1010,8 @@ the field `event` of a webhook carry the dotted kind.
 ./console exp:graphql:webhooks --test=shop --apply       # a test event (ping), now
 ./console exp:graphql:webhooks                           # the list, its state, waiting and given up
 ./console exp:graphql:webhooks --log --limit=50          # the delivery log
+./console exp:graphql:webhooks --rotate=shop --grace=86400 --apply   # a new signing secret; the old one signs too for a day
+./console exp:graphql:webhooks --replay=<delivery id> --apply        # send a delivery again (or --replay=shop --from= --to=)
 ./console exp:graphql:webhooks --remove=shop --apply
 ```
 

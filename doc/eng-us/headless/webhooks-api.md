@@ -127,6 +127,15 @@ curl -s -X POST -H 'Authorization: Bearer expk_...' -H 'Content-Type: applicatio
 # {"name":"front","secret":"4b1e...64 hexadecimal digits","graceUntil":"2026-12-06T12:00:00Z"}
 ```
 
+The console does the same through the same code (`expGraphQLWebhooks::rotate()`, refused for the same reasons by
+`rotateRefusal()`); without `--apply` it only says what it would do:
+
+```bash
+./console exp:graphql:webhooks --rotate=front --grace=86400 --apply
+# PASS the new signing secret of front, shown this once: ...
+# PASS until 2026-12-06T12:00:00Z every delivery carries both signatures ...
+```
+
 ## Sending deliveries again
 
 `webhooks.replay` sends a delivery again **with its own delivery id**, so a receiver that de-duplicates by
@@ -149,6 +158,18 @@ curl -s -X POST -H 'Authorization: Bearer expk_...' -H 'Content-Type: applicatio
   -d '{"endpoint":"front","from":"2026-12-05T08:00:00Z","to":"2026-12-05T10:00:00Z"}' \
   https://www.example.com/api/content/v1/webhooks/deliveries/replay
 # {"items":[{"delivery":"1796474501633366-f2f3bf8a","endpoint":"front","queued":true,"reason":null}],"more":false}
+```
+
+On the console, `--replay` takes a delivery id, or an end point with `--from`, `--to` and `--result`; it calls
+`replay()` and `replayRange()` and checks the range with `replayRangeProblem()`, as the operation does. Without
+`--apply` it is a dry run that makes every check and writes nothing; with it, the exit code is 1 when a delivery was
+not queued (its reason is printed), 2 for a delivery that is not there or a range over 7 days.
+
+```bash
+./console exp:graphql:webhooks --replay=1796474501633366-f2f3bf8a --apply
+./console exp:graphql:webhooks --replay=front --from=2026-12-05T08:00:00Z --to=2026-12-05T10:00:00Z --apply
+# 1796474501633366-f2f3bf8a  front            queued in the outbox
+# PASS 1 deliveries queued again, 0 not; the cronjob part graphqlwebhooks (or --deliver --apply) sends them
 ```
 
 ## Next in this set

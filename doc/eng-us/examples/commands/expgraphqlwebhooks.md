@@ -2,14 +2,14 @@
 title: exp:expgraphqlwebhooks
 audience: developer, admin
 category: examples
-summary: "The webhooks of the GraphQL API: list them, add or change one (with a new signing secret), remove one, send a test, deliver now, read the delivery log; a dry run unless --apply."
+summary: "The webhooks of the GraphQL API: list them, add or change one (with a new signing secret), remove one, give one a new signing secret (with a grace period), send a test, send deliveries again, deliver now, read the delivery log; a dry run unless --apply."
 keywords: exp:expgraphqlwebhooks, expgraphqlwebhooks, console, command, CLI, expgraphqlwebhooks.php, exp:graphql:webhooks
 type: generated
 generated: exp:help:examples
 ---
 # exp:expgraphqlwebhooks
 
-The webhooks of the GraphQL API: list them, add or change one (with a new signing secret), remove one, send a test, deliver now, read the delivery log; a dry run unless --apply.
+The webhooks of the GraphQL API: list them, add or change one (with a new signing secret), remove one, give one a new signing secret (with a grace period), send a test, send deliveries again, deliver now, read the delivery log; a dry run unless --apply.
 
 Script `bin/php/expgraphqlwebhooks.php`, code in `kernel/private/classes/commands/expgraphqlwebhooks.php`. Run it from the installation root, as the user the web server runs as:
 
@@ -38,10 +38,18 @@ and shown once, when --add makes it. Nothing is written or sent without --apply.
 ./console exp:graphql:webhooks --test=shop --apply                 send a test event now
 ./console exp:graphql:webhooks --deliver --apply                   what the cronjob part does, now
 ./console exp:graphql:webhooks --log --limit=50
+./console exp:graphql:webhooks --rotate=shop --grace=86400 --apply  a new signing secret; the old one
+      signs beside it for the grace period (seconds, at most 604800 = 7 days; 0 or none: gone at once)
+./console exp:graphql:webhooks --replay=1764936000123456-1a2b3c4d --apply   send one delivery again
+./console exp:graphql:webhooks --replay=shop --from=2026-12-01T00:00:00Z --to=2026-12-02T00:00:00Z \
+      --result=gave-up --apply                                   the deliveries of a time range (at most 7 days, 100)
+A replay keeps the delivery id (receivers de-duplicate by it), goes through the outbox and never sends an
+event meant for one recipient; the same rules as webhooks.replay of the API.
 ./console exp:graphql:webhooks --remove=shop --apply
 
 Exit code: 0 done (or shown); 1 a file could not be written, a secret not stored, or the test was
-not answered with 2xx; 2 wrong options (an unknown webhook, a URL or an event that is not one).
+not answered with 2xx, or a delivery could not be sent again; 2 wrong options (an unknown webhook, a URL or an
+event that is not one, a delivery that is not there, a time range over 7 days).
 ```
 
 ## Options
@@ -52,6 +60,12 @@ not answered with 2xx; 2 wrong options (an unknown webhook, a URL or an event th
 | `--add` | required | add the webhook of this name, or change it (lower case letters, digits and _) |
 | `--remove` | required | remove the webhook of this name (and its signing secret) |
 | `--test` | required | send a test event (ping) to the webhook of this name |
+| `--rotate` | required | give the webhook of this name a new signing secret, shown this once |
+| `--grace` | required | seconds the old signing secret keeps signing beside the new one (--rotate; 0 to 604800; default 0) |
+| `--replay` | required | a delivery id: send it again; a webhook name with --from and --to: its deliveries of that time |
+| `--from` | required | the start of the time range (--replay=<name>), ISO 8601, inclusive |
+| `--to` | required | the end of the time range (--replay=<name>), ISO 8601, inclusive; at most 7 days after --from |
+| `--result` | required | which deliveries of the range by their last attempt (--replay=<name>): gave-up (the default), sent or any |
 | `--deliver` |  | read the journal and send the deliveries that are due, as the cronjob part does |
 | `--log` |  | the last lines of the delivery log |
 | `--url` | required | the end point (--add): http:// or https:// |

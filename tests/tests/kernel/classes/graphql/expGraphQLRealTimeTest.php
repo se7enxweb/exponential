@@ -710,6 +710,20 @@ class expGraphQLRealTimeTest extends PHPUnit\Framework\TestCase
         // a secret from the environment is not rotated here
         $env = $this->webhooks( array( 'env' => array( 'URL' => 'https://env.example.com/hook', 'Secret' => 'env:HOOK_SECRET' ) ) );
         $this->assertNull( $env->rotate( 'env', 60 ) );
+        $this->assertSame( 422, $env->rotateRefusal( 'env' )[0], 'the API and the console refuse it alike' );
+        $this->assertSame( 404, $env->rotateRefusal( 'none' )[0] );
+        $this->assertNull( $webhooks->rotateRefusal( 'shop' ) );
+    }
+
+    /**
+     * The time range of a replay is checked once, for webhooks.replay and exp:graphql:webhooks --replay alike.
+     */
+    public function testTheTimeRangeOfAReplay()
+    {
+        $this->assertNull( expGraphQLWebhooks::replayRangeProblem( 1767225600, 1767225600 + 7 * 86400 ) );
+        $this->assertNotNull( expGraphQLWebhooks::replayRangeProblem( 1767225600, 1767225600 + 7 * 86400 + 1 ), 'over 7 days' );
+        $this->assertNotNull( expGraphQLWebhooks::replayRangeProblem( 1767225600, 1767225599 ), 'to before from' );
+        $this->assertNotNull( expGraphQLWebhooks::replayRangeProblem( false, 1767225600 ), 'not a date' );
     }
 
     public function testADeliveryIsSentAgainWithItsOwnId()
@@ -733,6 +747,13 @@ class expGraphQLRealTimeTest extends PHPUnit\Framework\TestCase
         $delivered = $log[0]['delivery'];
         $failed = $log[1]['delivery'];
         $this->assertTrue( expGraphQLWebhooks::isDeliveryId( $delivered ) );
+
+        // a dry run (the console without --apply) checks the same and writes nothing
+        $outbox = count( $webhooks->outbox() );
+        $this->assertSame( array( 'delivery' => $failed, 'endpoint' => 'shop', 'queued' => false, 'reason' => null ), $webhooks->replay( $failed, true ) );
+        $this->assertSame( array( 'delivery' => $delivered, 'endpoint' => 'shop', 'queued' => false, 'reason' => null ), $webhooks->replay( $delivered, true ) );
+        $this->assertSame( array( null ), array_column( $webhooks->replayRange( 'shop', 1767225600, 1767225600 + 60, 'gave-up', true )['items'], 'reason' ) );
+        $this->assertSame( $outbox, count( $webhooks->outbox() ), 'nothing queued by a dry run' );
 
         // a failed one goes back to the outbox, a delivered one is rebuilt from the journal; both keep their ids
         $this->assertSame( array( 'delivery' => $failed, 'endpoint' => 'shop', 'queued' => true, 'reason' => null ), $webhooks->replay( $failed ) );

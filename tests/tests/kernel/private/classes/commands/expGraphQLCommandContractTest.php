@@ -47,7 +47,7 @@ class expGraphQLCommandContractTest extends PHPUnit\Framework\TestCase
         'expgraphqlpublickey' => array( 'siteaccess', 'name', 'days', 'new', 'list', 'revoke', 'apply' ),
         'expgraphqlstarter' => array( 'kit', 'to', 'endpoint', 'list', 'apply' ),
         'expgraphqlbench' => array( 'url', 'id', 'variables', 'query-file', 'requests', 'runs', 'rows', 'siteaccess-header', 'insecure', 'format' ),
-        'expgraphqlwebhooks' => array( 'list', 'add', 'remove', 'test', 'deliver', 'log', 'url', 'events', 'siteaccess', 'classes', 'subtree', 'payload',
+        'expgraphqlwebhooks' => array( 'list', 'add', 'remove', 'test', 'rotate', 'grace', 'replay', 'from', 'to', 'result', 'deliver', 'log', 'url', 'events', 'siteaccess', 'classes', 'subtree', 'payload',
                                        'query', 'as', 'secret-name', 'delivery', 'limit', 'format', 'apply' ),
         'expgraphqlschemaexport' => array( 'output' ),
     );
