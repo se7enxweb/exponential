@@ -206,6 +206,9 @@ and [Language switcher](cookbook.md#13-a-language-switcher).
 
 ## The TypeScript SDK
 
+A first app in five minutes, the starters and the order to add packages in: [The TypeScript SDK: getting
+started](typescript-sdk.md).
+
 The SDK is a set of npm packages under `@exponentialcms/`, one repository each at
 `https://github.com/se7enxweb/exponentialcms-<name>`. All of them build on the client. Version 1.0.0 is prepared;
 until the packages are on npm, install from GitHub (`npm install github:se7enxweb/exponentialcms-client`).
