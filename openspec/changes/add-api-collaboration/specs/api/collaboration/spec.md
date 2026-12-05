@@ -40,3 +40,17 @@ The collaboration item page and the approval page's actions SHALL behave as befo
 #### Scenario: Opening an item on the page
 - **WHEN** a participant opens an unread item on collaboration/item
 - **THEN** the item is read afterwards, as before
+
+### Requirement: A new message is an event for its participants only
+Adding a message to a collaboration item SHALL note the event `collaboration.message.added` (item id, item type,
+message id; never the text) once for each participant but the author, a user group participant standing for its
+enabled members, at most 200 users; the event SHALL never be delivered to a webhook.
+
+#### Scenario: An approval with an approver group
+- **WHEN** the author comments on an approval whose participants are the author, an approver and an approver group
+- **THEN** the approver and each enabled member of the group hear `collaboration.message.added`, the author does not,
+  and no webhook delivery is made for it
+
+#### Scenario: A member of a participant group opens the item
+- **WHEN** a user who takes part directly opens an item that also has a user group among its participants
+- **THEN** the participant check answers true without an error

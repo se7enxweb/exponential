@@ -22,13 +22,25 @@
  * message authors are named by user (or user group) id and name only; never an e-mail address or another field of
  * their account. The set editorial keeps its inbox and approval decisions; this set is the rest of the module.
  *
+ * The event collaboration.message.added is for one recipient: when a message is added to an item (here, through
+ * editorial.approval.comment or on the approval page: all through expCollaborationActions::addMessage()), each
+ * participant but the author hears it (a group participant: its enabled members, at most RECIPIENT_MAX), over the
+ * GraphQL subscription stream or events.feed, never a webhook. It carries the item id, its type and the message id;
+ * the text comes from collaborationItem, which checks that the user may still open the item.
+ *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
  * @package kernel
  */
 
-class expApiCollaborationOperations implements expApiOperationProvider
+class expApiCollaborationOperations implements expApiOperationEventProvider
 {
+    /** A message was added to an item: for each participant but the author, never a webhook */
+    const MESSAGE_ADDED = 'collaboration.message.added';
+
+    /** The most recipients of one message (participants and the members of participant groups) */
+    const RECIPIENT_MAX = 200;
+
     /** eZCollaborationItemParticipantLink::TYPE_* => the contract's name */
     const PARTICIPANT_TYPES = array( 1 => 'user', 2 => 'group' );
 
@@ -51,6 +63,95 @@ class expApiCollaborationOperations implements expApiOperationProvider
     public function version()
     {
         return '1';
+    }
+
+    public function eventKinds()
+    {
+        return array( self::MESSAGE_ADDED => array( 'description' => 'A message was added to a collaboration item the recipient takes part in (only that user hears it; never the author).',
+                                                    'recipient' => true, 'policy' => array( 'collaboration', '*' ),
+                                                    'fields' => array( 'itemId' => 'int', 'itemType' => 'string', 'messageId' => 'int' ) ) );
+    }
+
+    /**
+     * The users who hear a new message (pure): the user participants and the members of the group participants, each
+     * once, never the author, at most RECIPIENT_MAX.
+     *
+     * @param array[] $participants array( type => 1 user | 2 group, id => user or group object id )
+     * @param int $authorId
+     * @param callable $groupMembers function( int $groupId, int $max ): int[] the enabled users of a group
+     * @return int[]
+     */
+    public static function messageRecipients( array $participants, $authorId, $groupMembers )
+    {
+        $users = array();
+        foreach ( $participants as $p )
+        {
+            if ( count( $users ) >= self::RECIPIENT_MAX )
+                break;
+            if ( (int)$p['type'] === 1 )
+                $users[(int)$p['id']] = true;
+            else if ( (int)$p['type'] === 2 )
+                foreach ( (array)call_user_func( $groupMembers, (int)$p['id'], self::RECIPIENT_MAX ) as $member )
+                    $users[(int)$member] = true;
+        }
+        unset( $users[(int)$authorId], $users[0] );
+        return array_slice( array_keys( $users ), 0, self::RECIPIENT_MAX );
+    }
+
+    /**
+     * expCollaborationActions::addMessage() stored a message: the event collaboration.message.added for each
+     * participant but the author, where the set is served and somebody listens. Never throws.
+     *
+     * @param eZCollaborationItem $item
+     * @param eZCollaborationSimpleMessage $message
+     * @param int $authorId
+     * @return int how many recipients it was noted for
+     */
+    public static function noteMessageAdded( $item, $message, $authorId )
+    {
+        try
+        {
+            if ( !class_exists( 'expGraphQLEventListener' ) || !class_exists( 'expGraphQLEventKinds' ) || !expGraphQLEventListener::active() )
+                return 0;
+            if ( expGraphQLEventKinds::forSiteAccess()->definition( self::MESSAGE_ADDED ) === null )
+                return 0;
+            $participants = array();
+            // as objects: a list fetched as arrays leaves arrays in the per-participant cache that later code reads as objects
+            foreach ( (array)eZCollaborationItemParticipantLink::fetchParticipantList( array( 'item_id' => (int)$item->attribute( 'id' ) ) ) as $link )
+                $participants[] = array( 'type' => (int)$link->attribute( 'participant_type' ), 'id' => (int)$link->attribute( 'participant_id' ) );
+            $fields = array( 'itemId' => (int)$item->attribute( 'id' ), 'itemType' => (string)$item->attribute( 'type_identifier' ),
+                             'messageId' => (int)$message->attribute( 'id' ) );
+            $noted = 0;
+            foreach ( self::messageRecipients( $participants, $authorId, array( __CLASS__, 'groupMembers' ) ) as $userId )
+                if ( expGraphQLEventListener::packageEvent( self::MESSAGE_ADDED, $fields, 0, array(), $userId ) )
+                    $noted++;
+            return $noted;
+        }
+        catch ( Throwable $e )
+        {
+            return 0;
+        }
+    }
+
+    /**
+     * The enabled users at or below a user group (nested groups included), at most $max.
+     *
+     * @param int $groupId the group's object id
+     * @param int $max
+     * @return int[]
+     */
+    public static function groupMembers( $groupId, $max )
+    {
+        $group = eZContentObject::fetch( (int)$groupId );
+        $node = $group instanceof eZContentObject ? $group->attribute( 'main_node' ) : null;
+        if ( !$node instanceof eZContentObjectTreeNode )
+            return array();
+        $db = eZDB::instance();
+        $rows = $db->arrayQuery( "SELECT DISTINCT t.contentobject_id FROM ezcontentobject_tree t, ezuser u, ezuser_setting s
+                                  WHERE t.contentobject_id = u.contentobject_id AND s.user_id = u.contentobject_id AND s.is_enabled = 1
+                                  AND t.path_string LIKE '" . $db->escapeString( (string)$node->attribute( 'path_string' ) ) . "%'",
+                                 array( 'limit' => max( 1, (int)$max ) ) );
+        return array_map( 'intval', array_column( (array)$rows, 'contentobject_id' ) );
     }
 
     public function isAvailable()

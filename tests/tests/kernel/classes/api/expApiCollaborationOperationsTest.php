@@ -173,6 +173,76 @@ class expApiCollaborationOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'closed', expCollaborationActions::messageRefusal( $decided, '' ) );
         $this->assertSame( eZApproveCollaborationHandler::MESSAGE_TYPE_APPROVE, expCollaborationActions::messageType( $item ) );
     }
+
+    /**
+     * collaboration.message.added is for one recipient: each participant but the author (group members too), never a
+     * webhook, and the event carries ids only.
+     */
+    public function testANewMessageIsAnEventForTheParticipantsButTheAuthor()
+    {
+        $provider = new expApiCollaborationOperations();
+        $this->assertInstanceOf( 'expApiOperationEventProvider', $provider );
+        $definition = $provider->eventKinds()[expApiCollaborationOperations::MESSAGE_ADDED];
+        $this->assertTrue( $definition['recipient'] );
+        $this->assertSame( '', expGraphQLEventKinds::problem( expApiCollaborationOperations::MESSAGE_ADDED, $definition ) );
+        $this->assertSame( array( 'itemId', 'itemType', 'messageId' ), array_keys( $definition['fields'] ), 'ids only, never the text' );
+
+        $members = function ( $groupId, $max ) { return $groupId === 12 ? array( 14, 41, 42 ) : array(); };
+        $participants = array( array( 'type' => 1, 'id' => 14 ), array( 'type' => 1, 'id' => 40 ), array( 'type' => 2, 'id' => 12 ), array( 'type' => 1, 'id' => 40 ) );
+        $this->assertSame( array( 40, 41, 42 ), expApiCollaborationOperations::messageRecipients( $participants, 14, $members ),
+                           'users and group members once each, not the author' );
+        $this->assertSame( array( 14, 41, 42 ), expApiCollaborationOperations::messageRecipients( array( array( 'type' => 2, 'id' => 12 ) ), 40, $members ) );
+        $this->assertSame( array(), expApiCollaborationOperations::messageRecipients( array( array( 'type' => 1, 'id' => 14 ) ), 14, $members ), 'the author alone hears nothing' );
+        $many = array();
+        for ( $i = 100; $i < 400; $i++ )
+            $many[] = array( 'type' => 1, 'id' => $i );
+        $this->assertCount( expApiCollaborationOperations::RECIPIENT_MAX, expApiCollaborationOperations::messageRecipients( $many, 14, $members ) );
+
+        // never to a webhook: an event of the kind with its recipient is one an end point is never sent
+        $event = array( 'event' => expApiCollaborationOperations::MESSAGE_ADDED, 'recipientId' => 40, 'data' => array( 'itemId' => 7, 'itemType' => 'ezapprove', 'messageId' => 9 ) );
+        $this->assertTrue( expGraphQLWebhooks::forOneRecipient( $event ) );
+        $this->assertArrayNotHasKey( 'recipientId', expGraphQLEvents::publicFields( $event ) );
+        $registered = array( 'recipient' => true, 'object' => false, 'policy' => array( 'collaboration', '*' ) );
+        $yes = function () { return array( 'accessWord' => 'yes' ); };
+        $readable = function () { return true; };
+        $this->assertTrue( expGraphQLSubscriptions::packageEventReadable( $registered, $event, $yes, $readable, 40 ), 'the participant hears it' );
+        $this->assertFalse( expGraphQLSubscriptions::packageEventReadable( $registered, $event, $yes, $readable, 14 ), 'the author does not' );
+        // every path of a message goes through addMessage(), which notes it
+        $actions = file_get_contents( __DIR__ . '/../../../../../kernel/classes/expcollaborationactions.php' );
+        $this->assertStringContainsString( 'expApiCollaborationOperations::noteMessageAdded(', $actions );
+    }
+
+    /**
+     * A group participant before the user: eZUser::groups() answers ids, and an item an approver group takes part in
+     * opened for the user only by their own participation (it threw "attribute() on int" before).
+     */
+    public function testAGroupParticipantDoesNotBreakTheParticipantCheck()
+    {
+        $link = function ( $participant ) {
+            return new class( $participant ) extends eZCollaborationItemParticipantLink {
+                private $p;
+                public function __construct( $p ) { $this->p = $p; }
+                public function participant() { return $this->p; }
+            };
+        };
+        $group = new eZContentObject( array( 'id' => 12 ) );
+        $user = new class( array( 'contentobject_id' => 40 ) ) extends eZUser {
+            public $groupIds = array( 11 );
+            public function groups( $asObject = false ) { return $this->groupIds; }
+        };
+        $participantUser = new eZUser( array( 'contentobject_id' => 40 ) );
+        $item = new class( array( 'id' => 7 ) ) extends eZCollaborationItem {
+            public $links = array();
+            public function participantList( $offset = false, $limit = 10 ) { return $this->links; }
+        };
+        $item->links = array( $link( $group ), $link( $participantUser ) );
+        $this->assertTrue( $item->userIsParticipant( $user ), 'the user is a participant after a group they are not in' );
+        $user->groupIds = array( 12 );
+        $item->links = array( $link( $group ) );
+        $this->assertTrue( $item->userIsParticipant( $user ), 'a member of the participant group' );
+        $user->groupIds = array( 11 );
+        $this->assertFalse( $item->userIsParticipant( $user ) );
+    }
 }
 
 ?>
