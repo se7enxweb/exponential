@@ -173,7 +173,8 @@ public function eventKinds()
 
 und vermerkt jedes Ereignis mit `expGraphQLEventListener::packageEvent( $kind, array( 'listId' => 18830, 'status' =>
 'confirmed' ), $objectId )`. Regeln, die der Kernel durchsetzt: mindestens zwei durch Punkte getrennte Segmente aus
-Kleinbuchstaben und Ziffern, höchstens 64 Zeichen, `object` und/oder `policy`, höchstens 20 Felder; nur deklarierte
+Kleinbuchstaben und Ziffern, höchstens 64 Zeichen, `object` und/oder `policy` (oder `recipient` => true: das Ereignis ist
+für einen Benutzer, das fünfte Argument von `packageEvent()`, nur dieser erhält es, nie ein Webhook), höchstens 20 Felder; nur deklarierte
 Felder des deklarierten Typs werden behalten; höchstens 8 KB `data`. Im GraphQL-Enum `ContentEventKind` wird eine
 Paketart mit Unterstrichen geschrieben (`newsletter_subscription_confirmed`). `./console exp:graphql:status` listet die
 registrierten Arten und abgelehnte Deklarationen auf. Die Felder sind der Prüfpunkt, der personenbezogene Daten aus dem

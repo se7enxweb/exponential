@@ -199,7 +199,7 @@ class expGraphQLEvents
      */
     public static function record( array $data )
     {
-        $ints = array( 'objectId', 'version', 'classId', 'sectionId', 'ownerId', 'mainNodeId', 'userId', 'oldParentNodeId', 'newParentNodeId' );
+        $ints = array( 'objectId', 'version', 'classId', 'sectionId', 'ownerId', 'mainNodeId', 'userId', 'oldParentNodeId', 'newParentNodeId', 'recipientId' );
         $intLists = array( 'nodeIds', 'parentNodeIds', 'stateIds', 'objectIds' );
         $strings = array( 'remoteId', 'classIdentifier', 'name', 'language', 'siteaccess', 'mutation', 'migration' );
         $stringLists = array( 'languages', 'pathStrings' );

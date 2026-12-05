@@ -453,7 +453,33 @@ class expGraphQLWebhooks
      * @return array events (read), queued (deliveries put in the outbox), lost (events removed from the journal before
      *               they were read), position
      */
-    public function dispatch( $limit = 1000 )
+    /**
+     * Whether an event is for one recipient only (a kind declared with recipient): such an event never goes to an end
+     * point.
+     *
+     * @param array $event a journal record
+     * @return bool
+     */
+    public static function forOneRecipient( array $event )
+    {
+        if ( !empty( $event['recipientId'] ) )
+            return true;
+        $kind = isset( $event['event'] ) ? (string)$event['event'] : '';
+        if ( !expGraphQLEvents::isPackageKind( $kind ) )
+            return false;
+        try
+        {
+            $definition = expGraphQLEventKinds::forSiteAccess()->definition( $kind );
+        }
+        catch ( Throwable $e )
+        {
+            // the kinds cannot be read: a package event is not sent rather than sent to the wrong reader
+            return true;
+        }
+        return is_array( $definition ) && !empty( $definition['recipient'] );
+    }
+
+        public function dispatch( $limit = 1000 )
     {
         $cursor = $this->cursor();
         if ( $cursor === null )
@@ -466,6 +492,10 @@ class expGraphQLWebhooks
         foreach ( $read['events'] as $event )
         {
             unset( $event['_position'] );
+            // an event for one recipient (a notification) is that user's alone: never sent to an end point, also when its
+            // record lacks the recipient (written by an older kernel) but its kind is declared for one
+            if ( self::forOneRecipient( $event ) )
+                continue;
             foreach ( $this->endpoints as $endpoint )
             {
                 if ( $this->wants( $endpoint, $event ) && $this->queue( $endpoint['name'], $event ) )

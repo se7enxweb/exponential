@@ -249,9 +249,10 @@ class expGraphQLEventListener
      * @param array $fields name => value, as the kind declares them
      * @param int $objectId the content object the event concerns (0: none)
      * @param int[] $nodeIds the locations it concerns (default: every location of the object)
+     * @param int $recipientId the user a kind declared with recipient is for: only that user hears it (never a webhook)
      * @return bool it was noted
      */
-    public static function packageEvent( $kind, array $fields = array(), $objectId = 0, array $nodeIds = array() )
+    public static function packageEvent( $kind, array $fields = array(), $objectId = 0, array $nodeIds = array(), $recipientId = 0 )
     {
         try
         {
@@ -265,6 +266,11 @@ class expGraphQLEventListener
             if ( $definition['object'] && (int)$objectId <= 0 )
             {
                 eZDebug::writeError( "GraphQL event $kind: the kind is bound to a content object, and none was given", __METHOD__ );
+                return false;
+            }
+            if ( !empty( $definition['recipient'] ) && (int)$recipientId <= 0 )
+            {
+                eZDebug::writeError( "GraphQL event $kind: the kind is for one recipient, and none was given", __METHOD__ );
                 return false;
             }
             if ( !self::active() )
@@ -281,6 +287,9 @@ class expGraphQLEventListener
                 $data['objectId'] = (int)$objectId;
             if ( $nodeIds )
                 $data['nodeIds'] = array_values( array_map( 'intval', $nodeIds ) );
+            // never a public field: it only decides who hears the event
+            if ( !empty( $definition['recipient'] ) )
+                $data['recipientId'] = (int)$recipientId;
             return self::note( $data );
         }
         catch ( Throwable $e )
