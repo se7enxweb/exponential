@@ -72,7 +72,7 @@ Work shared by a view, a command and a cronjob part lives in services in `kernel
 
 | Service | Methods |
 |---|---|
-| `Exponential\Service\Trash` | `canEmpty()`, `purgeObjects()`, `emptyArchived()`, `purgeInBatches()` |
+| `Exponential\Service\Trash` | `canEmpty()`, `purgeObjects()`, `trashedIDs()`, `emptyArchived()`, `purgeInBatches()` |
 | `SessionGarbageCollector` | `collect()` |
 | `DraftsCleanup` | `cleanup()` (used by `old_drafts_cleanup` and `internal_drafts_cleanup`) |
 | `TrashRecord`, `TrashList` | trash records and lists |
