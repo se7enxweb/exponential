@@ -336,6 +336,58 @@ class expGraphQLRealTimeTest extends PHPUnit\Framework\TestCase
         return $webhooks;
     }
 
+    public function testAnEventForOneRecipientNeverLeavesThroughAWebhook()
+    {
+        // the fixture's kinds and notification.created of the set notifications (declared for one recipient)
+        require_once __DIR__ . '/fixtures/expGraphQLEventKindsFixtureExtension.php';
+        $kinds = expGraphQLEventKindsFixtureExtension::defaultKinds() + ( new expApiNotificationOperations() )->eventKinds();
+        expGraphQLEventKinds::setCurrent( expGraphQLEventKinds::fromExtensions( array( new expGraphQLEventKindsFixtureExtension( $kinds ) ) ) );
+        $this->assertTrue( expGraphQLEventKinds::forSiteAccess()->definition( 'notification.created' )['recipient'] );
+
+        // end points for every kind there is: every core event, the package kinds by name and by namespace
+        $webhooks = $this->webhooks( array( 'all' => array( 'URL' => 'https://all.example.com/hook',
+                                                            'Events' => array( 'publish', 'notification.created', 'test.thing.happened' ) ),
+                                            'namespace' => array( 'URL' => 'https://ns.example.com/hook', 'Events' => array( 'notification.*' ) ) ) );
+        $journal = $this->journal();
+        $webhooks->dispatch();
+
+        // the event as the set notes it, through the listener and the journal
+        expGraphQLEventListener::$journal = $journal;
+        expGraphQLEventListener::$forceActive = true;
+        $this->assertFalse( expGraphQLEventListener::packageEvent( 'notification.created', expApiNotificationOperations::createdFields( 6, 't', 's', 'r' ) ),
+                            'a recipient kind without its recipient is not noted' );
+        $this->assertTrue( expGraphQLEventListener::packageEvent( 'notification.created', expApiNotificationOperations::createdFields( 6, 't', 's', 'r' ), 0, array(), 14 ) );
+        $this->assertTrue( expGraphQLEventListener::packageEvent( 'test.thing.happened', array( 'listId' => 3 ), 5 ) );
+        $this->assertSame( 2, expGraphQLEventListener::flush() );
+        $written = $journal->read( '1.0' )['events'];
+        $this->assertSame( 14, $written[0]['recipientId'], 'the journal keeps whom it is for' );
+
+        $result = $webhooks->dispatch();
+        $this->assertSame( 2, $result['events'] );
+        $this->assertSame( 1, $result['queued'], 'only the event bound to content went out' );
+        $outbox = $webhooks->outbox();
+        $this->assertCount( 1, $outbox );
+        $sent = json_encode( $outbox );
+        $this->assertStringNotContainsString( 'notification.created', $sent );
+        $this->assertStringNotContainsString( 'recipientId', $sent );
+
+        // a record of the kind without its recipient (written by an older kernel) does not leave either
+        $journal->append( array( array( 'event' => 'notification.created', 'data' => expApiNotificationOperations::createdFields( 7, 't', 's', 'r' ) ) ) );
+        $this->assertTrue( expGraphQLWebhooks::forOneRecipient( array( 'event' => 'notification.created' ) ) );
+        $this->assertFalse( expGraphQLWebhooks::forOneRecipient( array( 'event' => 'test.thing.happened', 'objectId' => 5 ) ) );
+        $this->assertSame( 0, $webhooks->dispatch()['queued'] );
+        $this->assertCount( 1, $webhooks->outbox() );
+
+        // the recipient is in no payload a client or an end point gets
+        foreach ( $written as $event )
+        {
+            $public = expGraphQLEvents::publicFields( $event );
+            $this->assertArrayNotHasKey( 'recipientId', $public );
+            $this->assertStringNotContainsString( 'recipientId', json_encode( $public ) );
+            $this->assertArrayNotHasKey( 'recipientId', isset( $public['data'] ) ? (array)$public['data'] : array() );
+        }
+    }
+
     public function testAnEndPointIsCheckedWhenItIsRead()
     {
         $ok = expGraphQLWebhooks::endpoint( 'shop', array( 'URL' => 'https://shop.example.com/hook', 'Events' => array( 'publish', '', 'publish' ) ) );
