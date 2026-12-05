@@ -270,6 +270,30 @@ class eZContentBrowseBookmark extends eZPersistentObject
 
     /*!
      \static
+     Removes every bookmark of the user \a $userID with its folders and the addresses of its system page bookmarks.
+     eZUser::removeUser() calls it, so a removed account leaves none of them behind.
+     \note Transaction unsafe. If you call several transaction unsafe methods you must enclose
+     the calls within a db transaction; thus within db->begin and db->commit.
+    */
+    static function removeByUserID( $userID )
+    {
+        $userID = (int)$userID;
+        if ( $userID <= 0 )
+            return;
+        $viewIDs = array();
+        foreach ( self::fetchTreeListForUser( $userID ) as $bookmark )
+        {
+            if ( (int)$bookmark->attribute( 'node_id' ) === 0 )
+                $viewIDs[] = (int)$bookmark->attribute( 'id' );
+        }
+        eZPersistentObject::removeObject( self::definition(), array( 'user_id' => $userID ) );
+        if ( $viewIDs && class_exists( 'expBookmarkView' ) )
+            expBookmarkView::removeForBookmarks( $viewIDs );
+        eZPersistentObject::removeObject( eZContentBrowseBookmarkFolder::definition(), array( 'user_id' => $userID ) );
+    }
+
+    /*!
+     \static
      Removes all bookmark entries for node.
      \note Transaction unsafe. If you call several transaction unsafe methods you must enclose
      the calls within a db transaction; thus within db->begin and db->commit.
