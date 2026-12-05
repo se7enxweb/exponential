@@ -262,7 +262,7 @@ class expAuditIndexTest extends PHPUnit\Framework\TestCase
         $this->write( 6, 1790942400 + 500 );
         // change the prev of the first new content record (after the cursor)
         $file = expAuditWriter::channelFiles( $this->dir . 'log', 't4content' )[0];
-        $cursor = $this->indexer()->cursors()["t4content\n" . $file];
+        $cursor = $this->indexer()->cursors()["t4content\n" . $this->indexer()->nodeName() . '/' . $file];
         $path = $this->dir . 'log/' . $file;
         $text = file_get_contents( $path );
         $tail = substr( $text, (int)$cursor['byte_offset'] );
