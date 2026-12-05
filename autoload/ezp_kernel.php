@@ -1256,6 +1256,7 @@ return array(
       'expApiKeyFunctionCollection'                                  => 'kernel/classes/apikey/expapikeyfunctioncollection.php',
       'expApiKeyRest'                                                => 'kernel/private/rest/classes/auth/apikey_rest.php',
       'expApiKeySchema'                                              => 'kernel/classes/apikey/expapikeyschema.php',
+      'expApiLinkOperations'                                         => 'kernel/classes/api/sets/expapilinkoperations.php',
       'expApiMailPreferenceOperations'                               => 'kernel/classes/api/sets/expapimailpreferenceoperations.php',
       'expApiMediaOperations'                                        => 'kernel/classes/api/sets/expapimediaoperations.php',
       'expApiMediaUploads'                                           => 'kernel/classes/api/expapimediauploads.php',
