@@ -12,6 +12,9 @@
  * identifiers, optional: all), language (a locale, optional: each object's main language). validate() adds path,
  * total (what the user may read) and limit (at most rest.ini [BulkApiSettings] MaxExportItems).
  *
+ * The fields graphql.ini HiddenFieldList[] and HiddenDatatypeList[] hide (user accounts, passwords, the form recipients)
+ * are never exported (expApiOperationCall::fieldShown()).
+ *
  * A record (JSON lines): nodeId, objectId, remoteId, parentNodeId, classIdentifier, name, language, urlAlias,
  * published, modified, fields (attribute identifier => the datatype's string format, toString(): what an import with
  * fromString() reads back). CSV: the same base columns, then one column per field of fields, or of the class's
@@ -130,7 +133,9 @@ class expContentJobContentExport implements expContentJobType
         $fields = $params['fields'];
         if ( !$fields && $params['class'] !== '' && ( $class = eZContentClass::fetchByIdentifier( $params['class'] ) ) )
             foreach ( $class->fetchAttributes() as $attribute )
-                $fields[] = (string)$attribute->attribute( 'identifier' );
+                if ( !class_exists( 'expApiOperationCall' )
+                     || expApiOperationCall::fieldShown( $params['class'], (string)$attribute->attribute( 'identifier' ), (string)$attribute->attribute( 'data_type_string' ), true ) )
+                    $fields[] = (string)$attribute->attribute( 'identifier' );
         return array_merge( self::BASE, $fields );
     }
 
@@ -171,8 +176,12 @@ class expContentJobContentExport implements expContentJobType
             $map = $object->fetchDataMap( false, $language );
         }
         $fields = array();
+        $class = (string)$object->attribute( 'class_identifier' );
         foreach ( (array)$map as $identifier => $attribute )
-            if ( !$params['fields'] || in_array( $identifier, $params['fields'], true ) )
+            // graphql.ini HiddenFieldList[] and HiddenDatatypeList[] (user accounts, passwords, form recipients) are never
+            // exported; the export runs for a signed-in user, who reads e-mail addresses as the rights allow
+            if ( ( !$params['fields'] || in_array( $identifier, $params['fields'], true ) )
+                 && ( !class_exists( 'expApiOperationCall' ) || expApiOperationCall::fieldShown( $class, (string)$identifier, (string)$attribute->attribute( 'data_type_string' ), true ) ) )
                 $fields[(string)$identifier] = (string)$attribute->toString();
         $time = function ( $t ) { return (int)$t > 0 ? gmdate( 'c', (int)$t ) : null; };
         return array( 'nodeId' => (int)$node->attribute( 'node_id' ), 'objectId' => (int)$object->attribute( 'id' ), 'remoteId' => (string)$object->attribute( 'remote_id' ),
