@@ -22,6 +22,10 @@ use GraphQL\Type\Definition\Type;
  * Each answers only for a user with the policy migration/read (null or an empty list otherwise). No mutation: a
  * migration runs from the console or Setup > Migrations, where the administration asks "Verify it's you".
  *
+ * Where the feature set migration of the API contract is switched on (rest.ini [ApiOperationSettings]
+ * EnabledSetList[]=migration), expApiMigrationOperations serves these fields under the same names, arguments and types
+ * (and REST beside them), and this extension steps aside (isAvailable() is false), so nothing is defined twice.
+ *
  * @since 6.0.15
  * @package kernel
  */
@@ -41,9 +45,27 @@ class expMigrationGraphQLExtension implements expGraphQLSchemaExtension
         $this->service = $service instanceof expMigrationService ? $service : new expMigrationService();
     }
 
+    /** @var bool|null tests: whether the fields are the hand-written ones (null: unless the set migration is served) */
+    public static $handWritten = null;
+
     public function isAvailable()
     {
-        return class_exists( 'expMigrationService' );
+        if ( !class_exists( 'expMigrationService' ) )
+            return false;
+        if ( self::$handWritten !== null )
+            return (bool)self::$handWritten;
+        return !self::servedByTheContract();
+    }
+
+    /**
+     * @return bool the feature set migration serves these fields in this siteaccess
+     */
+    public static function servedByTheContract()
+    {
+        if ( !class_exists( 'expApiOperationCatalogue' ) )
+            return false;
+        $sets = expApiOperationCatalogue::fromSettings()->sets();
+        return isset( $sets['migration'] );
     }
 
     public function name()

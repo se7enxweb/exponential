@@ -252,6 +252,7 @@ class expContentJobWorker
             $this->switchUser( $job );
             $this->auditStart( $job, $state, $batchAtStart );
             $handler = expContentJob::handler( $job->type() );
+            expContentJobEvents::note( $job, expContentJobEvents::STARTED );
         }
         catch ( Throwable $e )
         {
@@ -360,6 +361,7 @@ class expContentJobWorker
                              memory_get_usage() / 1048576, $p['phase'] !== '' ? ', ' . $p['phase'] : '' );
             $job->appendLog( $line );
             $this->say( $line );
+            expContentJobEvents::note( $job, expContentJobEvents::PROGRESS );
             $this->clearCaches();
             if ( !empty( $r['finished'] ) )
                 break;
@@ -384,6 +386,7 @@ class expContentJobWorker
         $this->auditEnd( $job, 'content.job.finish', 'success', array( 'nodes_done' => (int) $job->progress()['done'],
                                                                          'result' => $job->result() ) );
         $job->appendLog( 'done' . ( $job->progress()['message'] !== '' ? ': ' . $job->progress()['message'] : '' ) );
+        expContentJobEvents::note( $job, expContentJobEvents::FINISHED );
         $this->say( "job $id done" );
         return 0;
     }
@@ -411,6 +414,7 @@ class expContentJobWorker
         $this->say( 'job ' . $job->id() . ' failed: ' . $error );
         $this->auditEnd( $job, 'content.job.fail', 'failed', array( 'error' => (string) $error, 'node_id' => (int) $nodeID,
                                                                       'temporary' => (bool) $temporary ) );
+        expContentJobEvents::note( $job, expContentJobEvents::FAILED );
         return 1;
     }
 
@@ -522,6 +526,7 @@ class expContentJobWorker
         $this->say( 'job ' . $job->id() . ' cancelled' );
         $this->auditEnd( $job, 'content.job.cancel', 'success', array( 'state' => expContentJob::STATE_CANCELLED,
                                                                          'after_batch' => (int) $job->progress()['batch'] ) );
+        expContentJobEvents::note( $job, expContentJobEvents::FINISHED );
         return 0;
     }
 

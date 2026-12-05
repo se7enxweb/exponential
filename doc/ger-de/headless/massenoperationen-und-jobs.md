@@ -68,4 +68,38 @@ nicht doppelt anlegt.
 `[BulkApiSettings] ExportLinkTTL` Sekunden (600): wie ein Passwort behandeln. Signiert mit dem Secret
 `api_bulk_export_signing` (beim ersten Gebrauch angelegt); eine veränderte oder abgelaufene Adresse ergibt 403.
 
-**Später in diesem Bereich:** die Migrationen von `exp:migration:*` im Vertrag und Fortschritt als Ereignisse.
+## Job-Ereignisse
+
+Solange der Bereich `bulk` eingeschaltet ist, schreibt der Worker jedes Content-Jobs (gestartet über die API, die
+Administration oder die Konsole) seinen Fortschritt ins Ereignisjournal:
+
+| Art | Wann |
+|---|---|
+| `job.started` | der Worker startet den Job oder setzt ihn fort |
+| `job.progress` | nach einem Durchgang, höchstens alle 5 Prozent (nie 100) |
+| `job.finished` | der Job ist fertig oder abgebrochen (`state`) |
+| `job.failed` | der Job ist gescheitert; er kann fortgesetzt werden |
+
+Jedes trägt `data`: `jobId`, `type`, `state`, `done`, `total`, `percent` und `source` (`content`): IDs, Zustände und
+Zahlen, nie Parameter oder Ergebnisse. Sie werden sofort geschrieben, nicht erst am Ende des Workers, so dass ein
+Client, der `eventsFeed` (Bereich `events`), einer Subscription oder einem Webhook folgt, den Job laufen sieht. Wer sie
+hört: die Policy `content/jobs`. Wo niemand zuhört oder der Bereich aus ist, wird nichts vermerkt.
+
+## Migrationen
+
+Der Bereich `migration` (`EnabledSetList[]=migration`, Policy `migration/read`, nie für eine öffentliche Anfrage)
+bringt den Stand der Migrationen in den Vertrag. Er übernimmt die GraphQL-Felder, die der Kernel von Hand definiert
+hatte, unter denselben Namen, Argumenten, Vorgaben und Typen, so dass GraphQL-Clients weiterarbeiten, und ergänzt REST:
+
+| Operation | REST | GraphQL | Was |
+|---|---|---|---|
+| `migration.status` | `GET /api/content/v1/migration/status` | `migrationStatus` | Zahlen, Umgebung, Engine, Sperre, Warnungen, Fehler |
+| `migration.list` | `GET /api/content/v1/migration?state=&source=` | `migrations(state, source)` | jede gefundene Migration mit ihrem Zustand |
+| `migration.runs` | `GET /api/content/v1/migration/runs?limit=&offset=` | `migrationRuns(limit = 20, offset = 0)` | die letzten Läufe, neueste zuerst |
+| `migration.run` | `GET /api/content/v1/migration/runs/{id}` | `migrationRun(id)` | ein Lauf und die Migrationen, die er schrieb |
+
+Solange der Bereich an ist, tritt die handgeschriebene Schema-Erweiterung (`expMigrationGraphQLExtension`) zurück,
+damit nichts doppelt definiert ist; ist er aus, liefert sie die Felder wie bisher. Ein Unterschied: Wer
+`migration/read` nicht hat, sieht die Felder gar nicht mehr (vorher lieferten sie `null` oder eine leere Liste). REST
+beantwortet einen fehlenden Lauf mit 404, GraphQL wie bisher mit `null`. Keine Migration läuft über die API: das
+bleibt bei der Konsole und Setup > Migrationen, wo die Administration „Bestätigen Sie, dass Sie es sind“ fragt.

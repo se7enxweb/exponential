@@ -2,7 +2,8 @@
 /**
  * Checks and completes the operation descriptors of an expApiOperationProvider, and names them the same way for both
  * formats of the contract: the OpenAPI operationId and the GraphQL root field are both <set><Name> (search.suggest:
- * searchSuggest), the REST path is /<set><path>.
+ * searchSuggest), the REST path is /<set><path>. A set that took over GraphQL fields defined before the catalogue
+ * keeps a field name that does not follow the rule with 'name' (migration.list: migrations); it starts with the set.
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -19,7 +20,7 @@ class expApiOperation
 
     /** The keys a descriptor may have. */
     const KEYS = array( 'id', 'kind', 'http', 'summary', 'description', 'input', 'output', 'policy', 'scope', 'handler', 'deprecated',
-                        'internal', 'events', 'access' );
+                        'internal', 'events', 'access', 'name' );
 
     /**
      * @param string $set
@@ -85,6 +86,16 @@ class expApiOperation
             $errors[] = "$label: handler is not callable";
         if ( isset( $descriptor['access'] ) && !is_callable( $descriptor['access'] ) )
             $errors[] = "$label: access is not callable";
+        // the name a set keeps from GraphQL fields defined before the catalogue (migrations): it starts with the set
+        $fieldName = self::fieldName( $id );
+        if ( isset( $descriptor['name'] ) )
+        {
+            $setName = lcfirst( self::pascalSet( $set ) );
+            if ( !is_string( $descriptor['name'] ) || !preg_match( '/^[a-z][A-Za-z0-9]*$/', $descriptor['name'] ) || strpos( $descriptor['name'], $setName ) !== 0 )
+                $errors[] = "$label: name must be lower camel case and start with $setName";
+            else
+                $fieldName = $descriptor['name'];
+        }
 
         $input = isset( $descriptor['input'] ) ? $descriptor['input'] : array( 'type' => 'object', 'properties' => array() );
         if ( !is_array( $input ) || !isset( $input['type'] ) || $input['type'] !== 'object' )
@@ -136,7 +147,7 @@ class expApiOperation
         return array( array(
             'id' => $id,
             'set' => $set,
-            'name' => self::fieldName( $id ),
+            'name' => $fieldName,
             'kind' => $kind,
             'method' => $method,
             'path' => '/' . $set . $path,

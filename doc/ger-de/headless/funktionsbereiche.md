@@ -218,6 +218,7 @@ Die Website schaltet den Bereich mit `EnabledSetList[]=myshop` ein. Die Operatio
 | `deprecated` | nein | der Grund; markiert die Operation in beiden Formaten als veraltet |
 | `internal` | nein | `true`: nie für eine öffentliche Anfrage sichtbar |
 | `events` | nein | die Ereignisarten, die die Operation auslösen kann (in `/operations` aufgeführt) |
+| `name` | nein | das GraphQL-Feld und die `operationId`, wenn sie nicht die ID in Camel Case sein können: ein Bereich, der Felder übernommen hat, behält ihre Namen (`migration.list`: `migrations`). Beginnt mit dem Bereich und wird wie eine ID geprüft (Lower Camel Case, nicht vergeben). |
 
 Der Handler bekommt die Eingabe bereits gegen das Eingabe-Schema geprüft (mit dem `expJsonSchemaValidator` des
 Kernels: Typen, `enum`, `required`, `additionalProperties`, Längen, `pattern`, `minimum`/`maximum`, `items`, `oneOf`
@@ -262,10 +263,23 @@ einen Vertrag, und bestehende Clients arbeiten weiter:
 - eine Antwort, die `null` sein durfte, ist `'output' => array( 'oneOf' => array( array( '$ref' => ... ), array( 'type' => 'null' ) ) )`;
 - Ablehnungen behalten ihre GraphQL-Codes (fünftes Argument von `expApiProblem`), und `$call->context` liefert die
   GraphQL-Anfrage, wo die alten Regeln sie brauchen;
+- ein Feld, dessen Name nicht `<bereich><Name>` ist, behält ihn mit dem Schlüssel `name` (`migrations` von
+  `migration.list`);
 - die handgeschriebenen Felder treten auf einem Kernel mit dem Katalog zurück (ihre Schema-Erweiterung meldet
-  `isAvailable()` falsch), so dass kein Feld doppelt definiert ist.
+  `isAvailable()` falsch), so dass kein Feld doppelt definiert ist. Ein Bereich des Kernels lässt sie nur zurücktreten,
+  solange er eingeschaltet ist (`migration`: `expMigrationGraphQLExtension::servedByTheContract()`); eine Site mit
+  ausgeschaltetem Bereich behält die Felder.
 
-Ein Paritätstest der Erweiterung vergleicht die SDL beider. `cjw_newsletter` 5.2.1 ist der erste solche Bereich.
+Ein Paritätstest der Erweiterung vergleicht die SDL beider. `cjw_newsletter` 5.2.1 ist der erste solche Bereich, die
+Migrationen des Kernels (`expApiMigrationOperationsTest`) der zweite.
+
+### Ereignisse eines Bereichs
+
+Ein Anbieter, dessen Bereich Ereignisse eigener Arten auslöst, implementiert `expApiOperationEventProvider` (eine
+Methode mehr, `eventKinds()`, mit den Deklarationen von `expGraphQLEventExtension`: Beschreibung, Objekt, Policy,
+Felder). Die Arten sind registriert, solange der Bereich eingeschaltet ist; Webhooks, Subscriptions und der Feed des
+Bereichs `events` bieten sie an. Der Bereich vermerkt ein Ereignis mit `expGraphQLEventListener::packageEvent()`. Der
+Bereich `bulk` deklariert so die Job-Ereignisse.
 
 Erweiterungen neben dem Standard: Jede OpenAPI-Operation eines Bereichs hat `x-exponential-operation` (die ID),
 `x-graphql-field` (`Query.<name>` oder `Mutation.<name>`) und `x-exponential-scope`; das Dokument hat

@@ -214,6 +214,7 @@ The site switches the set on with `EnabledSetList[]=myshop`. The operation is th
 | `deprecated` | no | the reason; marks the operation deprecated in both formats |
 | `internal` | no | `true`: never shown to a public request |
 | `events` | no | the event kinds the operation can emit (listed in `/operations`) |
+| `name` | no | the GraphQL field and `operationId` when they cannot be the id in camel case: a set that took over fields keeps their names (`migration.list`: `migrations`). It starts with the set and is checked like an id (lower camel case, not taken). |
 
 The handler gets the input already checked against the input schema (the kernel's `expJsonSchemaValidator`: types,
 `enum`, `required`, `additionalProperties`, lengths, `pattern`, `minimum`/`maximum`, `items`, `oneOf` ...). It reads
@@ -256,10 +257,20 @@ contract and existing clients keep working:
 - an answer that was nullable is `'output' => array( 'oneOf' => array( array( '$ref' => ... ), array( 'type' => 'null' ) ) )`;
 - refusals keep their GraphQL codes (the fifth argument of `expApiProblem`), and `$call->context` gives the GraphQL
   request where the old rules need it;
+- a field whose name is not `<set><Name>` keeps it with the descriptor key `name` (`migrations` of `migration.list`);
 - the hand-written fields step aside on a kernel with the catalogue (their schema extension answers `isAvailable()`
-  false), so no field is defined twice.
+  false), so no field is defined twice. A kernel set steps them aside only while it is switched on
+  (`migration`: `expMigrationGraphQLExtension::servedByTheContract()`), so a site with the set off keeps the fields.
 
-A parity test of the extension compares the SDL of both. `cjw_newsletter` 5.2.1 is the first such set.
+A parity test of the extension compares the SDL of both. `cjw_newsletter` 5.2.1 is the first such set, the kernel's
+migrations (`expApiMigrationOperationsTest`) the second.
+
+### Events of a set
+
+A provider whose set emits events of its own kinds implements `expApiOperationEventProvider` (one more method,
+`eventKinds()`, with the declarations of `expGraphQLEventExtension`: description, object, policy, fields). The kinds
+are registered while the set is switched on, so webhooks, subscriptions and the feed of the set `events` offer them;
+the set notes an event with `expGraphQLEventListener::packageEvent()`. The set `bulk` declares the job events this way.
 
 Extensions beside the standard: every OpenAPI operation of a set has `x-exponential-operation` (the id),
 `x-graphql-field` (`Query.<name>` or `Mutation.<name>`) and `x-exponential-scope`; the document has

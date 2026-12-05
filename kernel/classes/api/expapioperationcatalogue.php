@@ -42,6 +42,9 @@ class expApiOperationCatalogue
     /** @var array the x-graphql-name of the components => the component */
     protected $graphqlNames = array();
 
+    /** @var array the event kinds of the sets served (expApiOperationEventProvider): kind => definition */
+    protected $eventKinds = array();
+
     /**
      * @param expApiOperationProvider[] $providers
      * @param string[] $reservedPaths paths the operations may not take (the content API's own)
@@ -101,6 +104,8 @@ class expApiOperationCatalogue
                 $route = $operation['method'] . ' ' . preg_replace( '/\{[^}]+\}/', '{}', $operation['path'] );
                 if ( isset( $operations[$operation['id']] ) || isset( $this->operations[$operation['id']] ) )
                     $problems[] = $operation['id'] . ': the id is taken';
+                else if ( in_array( $operation['name'], array_merge( array_column( $operations, 'name' ), array_column( $this->operations, 'name' ) ), true ) )
+                    $problems[] = $operation['id'] . ': the name ' . $operation['name'] . ' is taken';
                 else if ( isset( $taken[$route] ) )
                     $problems[] = $operation['id'] . ': ' . $route . ' is taken by ' . $taken[$route];
                 else
@@ -129,6 +134,8 @@ class expApiOperationCatalogue
             $this->schemas += $schemas;
             $this->operations += $operations;
             $this->graphqlNames += $graphqlNames;
+            if ( $provider instanceof expApiOperationEventProvider )
+                $this->eventKinds += (array)$provider->eventKinds();
         }
         ksort( $this->operations );
         ksort( $this->schemas );
@@ -266,6 +273,15 @@ class expApiOperationCatalogue
         foreach ( $this->operations as $operation )
             $sets[$operation['set']] = $this->sets[$operation['set']];
         return $sets;
+    }
+
+    /**
+     * @return array the event kinds the sets served here emit: kind => definition (expGraphQLEventExtension), checked
+     *         by expGraphQLEventKinds as a package's kinds are
+     */
+    public function eventKinds()
+    {
+        return $this->eventKinds;
     }
 
     /**
