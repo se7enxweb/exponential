@@ -71,21 +71,10 @@ class Assign extends \Exponential\Runnable\ModuleView
                                 $nodeList = array( $nodeList );
                             }
 
-                            $allowedNodeIDList = array();
-                            $deniedNodeIDList = array();
-                            foreach ( $nodeList as $node )
-                            {
-                                $nodeID = $node->attribute( 'node_id' );
-                                $object = $node->attribute( 'object' );
-                                if ( $currentUser->canAssignSectionToObject( $SectionID, $object ) )
-                                {
-                                    $allowedNodeIDList[] = $nodeID;
-                                }
-                                else
-                                {
-                                    $deniedNodeIDList[] = $nodeID;
-                                }
-                            }
+                            // shared with the set objects of the API (expContentObjectActions, doc/eng-us/headless/objects.md)
+                            if ( !class_exists( '\expContentObjectActions' ) )
+                                require_once 'kernel/classes/expcontentobjectactions.php';
+                            list( $allowedNodeIDList, $deniedNodeIDList ) = \expContentObjectActions::partitionSectionNodes( $currentUser, $SectionID, $nodeList );
 
                             // Content jobs (doc/eng-us/bc/6.0/content-jobs.md): one large subtree (or the user's last
                             // choice) gets a confirmation with the now-or-background choice; small ones as before
@@ -114,30 +103,8 @@ class Assign extends \Exponential\Runnable\ModuleView
                                 }
                             }
 
-                            if ( count( $allowedNodeIDList ) > 0 )
-                            {
-                                $db = \eZDB::instance();
-                                $db->begin();
-                                try
-                                {
-                                    foreach ( $allowedNodeIDList as $nodeID )
-                                    {
-                                        // as the content job: objects below the item the user may not assign the section to keep theirs
-                                        \eZContentObjectTreeNode::assignSectionToSubTree( $nodeID, $SectionID, false, true, $sectionScope, true );
-                                    }
-                                }
-                                catch ( \Throwable $e )
-                                {
-                                    // nothing of a transaction that failed half way is committed by a later commit()
-                                    if ( $db->transactionCounter() > 0 )
-                                        $db->rollback();
-                                    throw $e;
-                                }
-                                $db->commit();
-
-                                // clear content caches
-                                \eZContentCacheManager::clearAllContentCache();
-                            }
+                            // as the content job: objects below an item the user may not assign the section to keep theirs
+                            \expContentObjectActions::assignSectionToSubtrees( $allowedNodeIDList, $SectionID, $sectionScope );
                             if ( count( $deniedNodeIDList ) > 0 )
                             {
                                 $tpl = \eZTemplate::factory();
