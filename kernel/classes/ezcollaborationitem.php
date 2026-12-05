@@ -612,12 +612,10 @@ class eZCollaborationItem extends eZPersistentObject
             // user group
             else if ( $participant instanceof eZContentObject )
             {
-                foreach ( $user->groups() as $userGroup )
+                // groups() answers the ids of the user's groups (objects only with groups( true ))
+                if ( in_array( (int)$participant->attribute( 'id' ), array_map( 'intval', (array)$user->groups() ), true ) )
                 {
-                    if ( $participant->attribute( 'id' ) == $userGroup->attribute( 'id' ) )
-                    {
-                        return true;
-                    }
+                    return true;
                 }
             }
         }

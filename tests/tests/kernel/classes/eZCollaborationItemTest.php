@@ -72,11 +72,8 @@ class eZCollaborationItemTest extends ezpDatabaseTestCase
             ->setConstructorArgs( array( array( 'contentobject_id' => $userId ) ) )
             ->getMock();
 
-        $groups = array();
-        foreach ( $groupIdArray as $groupId )
-        {
-            $groups[] = new eZContentObject( array( 'id' => $groupId ) );
-        }
+        // eZUser::groups() answers the ids of the user's groups (objects only with groups( true ))
+        $groups = $groupIdArray;
 
         $mock->expects( $this->any() )
             ->method( 'groups' )
