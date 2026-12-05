@@ -21,8 +21,10 @@ Speichern geht die Mail des Formulars hinaus, wenn `collect.ini [EmailSettings] 
 mit derselben Vorlage `design:content/collectedinfomail/<typ>.tpl`. `mailSent` sagt, ob der Mailtransport sie annahm;
 gespeichert wird die Einsendung in jedem Fall.
 
-**Fehler.** 404 `not_found`, 401 (anonyme Einsendung, wo sie nicht erlaubt ist), 409 `already_submitted`, 422
-`invalid` mit `errors[]` (`field`, `message`: die Meldung des Datentyps), 422 für ein Feld, das das Formular nicht hat.
+**Fehler.** 404 `not_found`, 401 (anonyme Einsendung, wo sie nicht erlaubt ist), 409 `already_submitted` oder
+`not_api_submittable`, 422 `invalid` mit `errors[]` (`field`, `message`: die Meldung des Datentyps), 422 `unknown_field`
+mit `errors[]` für den Wert eines Felds, das die Definition nicht anbietet. Das OpenAPI-Dokument führt diese Antworten
+für `formsSubmit`, und `Problem.code` enthält jeden Code, den eine Operation nennt.
 Anonyme Anfragen unterliegen den Ratenlimits der API; ein öffentlicher Leseschlüssel kann nicht absenden (Mutationen
 brauchen den Scope `edit`), eine anonyme Anfrage ohne Schlüssel schon.
 
@@ -33,7 +35,10 @@ absendende Benutzer (der anonyme Benutzer bei einer anonymen Einsendung).
 der Definition (standardmäßig die Empfänger- und Absenderadressen der Standard-Formularklassen), dieselbe Regel wie in
 der GraphQL-API. Eine Definition enthält keine gespeicherten Werte; ein nicht verborgenes E-Mail-Feld des Besuchers
 bleibt. Ein Formular mit einem verborgenen Pflichtfeld kann über die API nicht abgeschickt werden: seine Definition sagt
-`apiSubmittable: false`, und `formsSubmit` antwortet 409 `not_api_submittable`.
+`apiSubmittable: false`, und `formsSubmit` antwortet 409 `not_api_submittable`. **Eine Einsendung nimmt nur die
+Felder der Definition**: ein Wert für ein verborgenes Feld, ein Feld, das nichts sammelt (der eingestellte Empfänger
+des Formulars), oder ein anderes Attribut wird mit 422 `unknown_field` abgelehnt, bevor etwas gespeichert oder
+verschickt wird; die API kann die Adresse, an die ein Formular schreibt, also nie setzen.
 
 **Standardmäßig aus.** Pro Siteaccess einschalten:
 
