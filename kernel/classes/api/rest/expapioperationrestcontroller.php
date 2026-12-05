@@ -27,6 +27,8 @@ class expApiOperationRestController extends expContentApiRestController
         $paths = array();
         foreach ( $catalogue->operations() as $operation )
             $paths[$operation['path']][$operation['method']] = $operation['id'];
+        // the first route that matches wins: /contentclasses/groups before /contentclasses/{id}
+        uksort( $paths, array( __CLASS__, 'routeOrder' ) );
         $routes = array();
         foreach ( $paths as $path => $methods )
         {
@@ -51,6 +53,30 @@ class expApiOperationRestController extends expContentApiRestController
             $routes['expApiOperation_media_uploads_id_file'] = new ezpRestVersionedRoute(
                 new ezpMvcRailsRoute( '/media/uploads/:uploadId/file', __CLASS__, array( 'http-put' => 'uploadFile' ) ), expContentApi::VERSIONS );
         return $routes;
+    }
+
+    /**
+     * The order of the routes: segment by segment, a literal before a parameter, so a fixed path is never taken by a
+     * parameter of the same set (/groups is not the id "groups"); otherwise by path.
+     *
+     * @param string $a a path of the catalogue
+     * @param string $b
+     * @return int
+     */
+    public static function routeOrder( $a, $b )
+    {
+        $left = explode( '/', trim( (string)$a, '/' ) );
+        $right = explode( '/', trim( (string)$b, '/' ) );
+        for ( $i = 0, $n = min( count( $left ), count( $right ) ); $i < $n; $i++ )
+        {
+            $leftParameter = $left[$i] !== '' && $left[$i][0] === '{';
+            $rightParameter = $right[$i] !== '' && $right[$i][0] === '{';
+            if ( $leftParameter !== $rightParameter )
+                return $leftParameter ? 1 : -1;
+            if ( !$leftParameter && $left[$i] !== $right[$i] )
+                return strcmp( (string)$a, (string)$b );
+        }
+        return strcmp( (string)$a, (string)$b );
     }
 
     /**
