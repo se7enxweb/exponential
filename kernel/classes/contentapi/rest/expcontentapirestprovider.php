@@ -40,6 +40,9 @@ class expContentApiRestProvider implements ezpRestProviderInterface
         $answer = array();
         foreach ( $routes as $name => $route )
             $answer[$name] = new ezpRestVersionedRoute( new ezpMvcRailsRoute( $route[0], 'expContentApiRestController', $get( $route[1] ) ), expContentApi::VERSIONS );
+        // the operations of the feature sets switched on (rest.ini [ApiOperationSettings])
+        if ( class_exists( 'expApiOperationRestController' ) )
+            $answer += expApiOperationRestController::routes();
         return $answer;
     }
 
