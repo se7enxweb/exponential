@@ -186,7 +186,7 @@ type ImageVariation { alias: String!  url: String  width: Int  height: Int  mime
 
 Mit dem SDK erzeugt `imageAttributes(image, 'medium', { srcSetAliases: ['medium', 'large'], sizes: '50vw' })` die
 Attribute eines `<img>` mit einem `srcset` aus `variations`; siehe das Rezept
-[Responsive Bilder](rezepte.md#5-responsive-images-with-image-aliases).
+[Responsive Bilder](rezepte.md#5-responsive-bilder-mit-bildaliasen).
 
 ### Dateien: `ezbinaryfile`, `ezmedia` → `BinaryFile`
 
@@ -264,7 +264,7 @@ type Metadata { title: String  description: String  keywords: [String!]!  priori
 ```
 
 `Rating.average` ist auf zwei Nachkommastellen gerundet und ohne Stimmen `null`. `Metadata` (xrowmetadata) ist das,
-was Suchmaschinen und Sitemaps lesen; siehe das Rezept [Eine XML-Sitemap](rezepte.md#16-an-xml-sitemap).
+was Suchmaschinen und Sitemaps lesen; siehe das Rezept [Eine XML-Sitemap](rezepte.md#16-eine-xml-sitemap).
 
 ### Shop-Optionen: `ezoption`, `ezmultioption`, `ezrangeoption`
 
@@ -338,7 +338,7 @@ datatype required } }` listet sie auf.
 Ein Datentyp, den weder der Kernel noch eine Schema-Erweiterung abbildet, ist ein `String` mit der Textform des Felds
 (`toString()`) und wird mit derselben Textform geschrieben (`fromString()`). Das funktioniert, ist aber untypisiert:
 Bilden Sie ihn in einer Schema-Erweiterung ab, wenn Clients seine Struktur brauchen (siehe den
-[Leitfaden für Maintainer, „Einen Datentyp hinzufügen“](leitfaden-fuer-maintainer.md#adding-a-datatype)).
+[Leitfaden für Maintainer, „Einen Datentyp hinzufügen“](leitfaden-fuer-maintainer.md#einen-datentyp-hinzufügen)).
 
 ## Datentypen von Schema-Erweiterungen
 
