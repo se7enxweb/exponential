@@ -25,6 +25,16 @@ curl -s -H "Authorization: Bearer $KEY" https://www.example.com/api/content/v1/c
 another customer's order, answers 404. An order is answered without the e-mail address, the account name and the
 staff who changed its status (the status history has the status and the time).
 
+**Problems.** Each operation names the problems it answers (`problem+json`, `Problem.code`), and the OpenAPI document
+has a response for each status:
+
+| Operation | Answers |
+|---|---|
+| `commerce.products` | 404 `not_found` (no such parent node), 422 `invalid` (the input) |
+| `commerce.product` | 404 `not_found` (no product at the node, or not readable), 422 `invalid` |
+| `commerce.orders` | 401 `unauthorized` (not signed in), 422 `invalid` |
+| `commerce.order` | 401 `unauthorized`, 404 `not_found` (not an order of the requester, or still temporary), 422 `invalid` |
+
 **Later in this set.** The basket, the checkout through a payment gateway (a payment intent of the gateway extension;
 card data never touches Exponential) and the wish list. Exponential keeps the basket in the session, and the API
 signs in without one, so these need a basket of their own first. Until then the ezjscore functions `expbasket::*`
@@ -38,4 +48,5 @@ EnabledSetList[]=commerce
 ```
 
 Tests: `tests/tests/kernel/classes/api/expApiCommerceOperationsTest.php` (no database): the set, the policies, products
-and prices in the contract's names, an order without personal or staff data.
+and prices in the contract's names, an order without personal or staff data, every problem the code throws named in
+the contract.

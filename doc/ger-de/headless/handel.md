@@ -19,6 +19,16 @@ Kurs). Ein Produkt ohne Preiswert hat `price: null`.
 oder die Bestellung eines anderen Kunden ergibt 404. Ohne E-Mail-Adresse, Kontoname und die Mitarbeiter, die den Status
 änderten.
 
+**Probleme.** Jede Operation nennt die Probleme, mit denen sie antwortet (`problem+json`, `Problem.code`), und das
+OpenAPI-Dokument hat für jeden Status eine Antwort:
+
+| Operation | Antworten |
+|---|---|
+| `commerce.products` | 404 `not_found` (kein solcher Elternknoten), 422 `invalid` (die Eingabe) |
+| `commerce.product` | 404 `not_found` (kein Produkt am Knoten oder nicht lesbar), 422 `invalid` |
+| `commerce.orders` | 401 `unauthorized` (nicht angemeldet), 422 `invalid` |
+| `commerce.order` | 401 `unauthorized`, 404 `not_found` (keine Bestellung des Anfragenden oder noch vorläufig), 422 `invalid` |
+
 **Später in diesem Bereich.** Warenkorb, Checkout über ein Zahlungs-Gateway (Kartendaten berühren Exponential nie) und
 Wunschliste. Exponential führt den Warenkorb in der Sitzung, die API meldet sich ohne an; dafür braucht es zuerst einen
 eigenen Warenkorb. Bis dahin bedienen die ezjscore-Funktionen `expbasket::*` sitzungsbasierte Frontends.

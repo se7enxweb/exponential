@@ -125,18 +125,22 @@ class expApiCommerceOperations implements expApiOperationProvider
                        'q' => array( 'type' => 'string', 'minLength' => 1, 'maxLength' => 200 ),
                        'sort' => array( 'type' => 'string', 'enum' => array( 'name', 'published' ), 'default' => 'name' ),
                        'currency' => $currency ) + $paging ),
-                   'output' => array( '$ref' => '#/components/schemas/CommerceProducts' ), 'policy' => 'public', 'handler' => array( __CLASS__, 'products' ) ),
+                   'output' => array( '$ref' => '#/components/schemas/CommerceProducts' ), 'policy' => 'public',
+                   'problems' => array( 404 => array( 'not_found' ), 422 => array( 'invalid' ) ), 'handler' => array( __CLASS__, 'products' ) ),
             array( 'id' => 'commerce.product', 'http' => array( 'GET', '/products/{nodeId}' ), 'summary' => 'One product with its price, fields and the options a buyer chooses.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'nodeId' ), 'properties' => array(
                        'nodeId' => array( 'type' => 'integer', 'minimum' => 1 ), 'currency' => $currency ) ),
-                   'output' => array( '$ref' => '#/components/schemas/CommerceProductDetail' ), 'policy' => 'public', 'handler' => array( __CLASS__, 'product' ) ),
+                   'output' => array( '$ref' => '#/components/schemas/CommerceProductDetail' ), 'policy' => 'public',
+                   'problems' => array( 404 => array( 'not_found' ), 422 => array( 'invalid' ) ), 'handler' => array( __CLASS__, 'product' ) ),
             array( 'id' => 'commerce.orders', 'http' => array( 'GET', '/orders' ), 'summary' => 'The requester\'s orders, newest first (archived ones too).',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'properties' => $paging ),
-                   'output' => array( '$ref' => '#/components/schemas/CommerceOrders' ), 'policy' => 'user', 'internal' => true, 'handler' => array( __CLASS__, 'orders' ) ),
+                   'output' => array( '$ref' => '#/components/schemas/CommerceOrders' ), 'policy' => 'user', 'internal' => true,
+                   'problems' => array( 401 => array( 'unauthorized' ), 422 => array( 'invalid' ) ), 'handler' => array( __CLASS__, 'orders' ) ),
             array( 'id' => 'commerce.order', 'http' => array( 'GET', '/orders/{orderId}' ), 'summary' => 'One of the requester\'s orders with its lines, extra items and status history.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'orderId' ),
                                      'properties' => array( 'orderId' => array( 'type' => 'integer', 'minimum' => 1 ) ) ),
-                   'output' => array( '$ref' => '#/components/schemas/CommerceOrderDetail' ), 'policy' => 'user', 'internal' => true, 'handler' => array( __CLASS__, 'order' ) ),
+                   'output' => array( '$ref' => '#/components/schemas/CommerceOrderDetail' ), 'policy' => 'user', 'internal' => true,
+                   'problems' => array( 401 => array( 'unauthorized' ), 404 => array( 'not_found' ), 422 => array( 'invalid' ) ), 'handler' => array( __CLASS__, 'order' ) ),
         );
     }
 
