@@ -35,8 +35,9 @@ PreferenceList[]=theme
   (409 `conflict`). Making and revoking are written to the audit (`access.apikey.create`, `.revoke`, `via: api`).
 - A key answer never holds the secret, its hash or its salt; the token of a new key is answered once.
 - A key of another user answers 404, like an unknown one.
-- **The second factor is never touched through the API** (owner rule: 2FA on the web form only). Password and e-mail
-  changes are not in this set yet; when they come, an account with 2FA answers `web_form_required`.
+- **The second factor is never touched through the API** (owner rule: 2FA on the web form only). The password, the
+  e-mail address and a deletion request need the current password, are refused with an API key (403 `forbidden`) and
+  for an account with two-step sign-in (403 `web_form_required`).
 - Preferences are only those of `PreferenceList[]` (none by default); any other name answers 400.
 
 ## Examples
@@ -79,15 +80,92 @@ for a protected account. A wrong current password answers 403 `wrong_password` a
 those of the session tracking of the kernel (Account > Sessions), offered where its table exists; the full address and
 the user agent are never answered.
 
-## Next in this set
+## Profile and picture
 
-Profile update, avatar (with the media set's signed uploads), e-mail change with confirmation, and GDPR export and
-deletion requests (with the jobs set).
+| Operation | REST | GraphQL | What |
+|---|---|---|---|
+| `account.profile.get` | `GET /api/content/v1/account/profile` | `accountProfileGet` | the fields of the user's own object (`identifier`, `name`, `datatype`, `value`, `editable`), the picture field and picture |
+| `account.profile.update` | `PATCH /api/content/v1/account/profile` `{fields: [{identifier, value}]}` | `accountProfileUpdate` | change fields of `ProfileFieldList[]`, published as a new version; answers the profile |
+| `account.avatar.set` | `PUT /api/content/v1/account/avatar` `{name, data, alternativeText?}` | `accountAvatarSet` | a new picture (JPEG, PNG, GIF or WebP, `data` base64) in the image field `AvatarField` |
+| `account.avatar.delete` | `DELETE /api/content/v1/account/avatar` | `accountAvatarDelete` | remove the picture |
+
+- Fields are answered only where the field rules of the API allow them (`expApiOperationCall::fieldShown()`,
+  graphql.ini `HiddenFieldList[]`, `HiddenDatatypeList[]` ...); the account itself (`ezuser`) and passwords never,
+  whatever those rules say. An image field is answered as the address of its original.
+- Only the fields of `[AccountApiSettings] ProfileFieldList[]` (none by default) are changed, and only text-like
+  datatypes: `ezstring`, `eztext`, `ezinteger`, `ezfloat`, `ezboolean` (`0`/`1`), `ezurl` (http or https), `ezemail`.
+  A value is checked before anything is written (one line for `ezstring` and its length, numbers, no control
+  characters, a required field not empty): 422 `invalid` with `errors`, nothing changed.
+- Changing the profile and the picture needs the policy `user/selfedit` (as the page *Edit my account*); without it
+  the operations are not listed.
+- A picture is at most `AvatarMaxBytes` (2 MiB by default), the class attribute's own limit and graphql.ini
+  `MaxUploadSize`; it passes the upload checks of the API (`UploadCheckList[]`) and the image checks of the kernel.
+  No picture field: 409 `not_configured`.
+- The login and the e-mail address are not profile fields: the address changes through `account.email.change`.
+
+## E-mail address
+
+`account.email.change` (`POST /api/content/v1/account/email` `{currentPassword, newEmail}`) asks for a new address as
+every other way does (`expMailAddressChange`): with `mailpreferences.ini [EmailChangeSettings] Confirm=enabled` (the
+default) a confirmation link goes to the new address, the old one is told, and the account keeps its address until the
+link is followed (`status: pending_confirmation`); with `Confirm=disabled` it changes at once (`changed`). The answer
+shows the new address masked. The address rules of the console apply (valid; with `RequireUniqueEmail` no other
+account's): 422 `invalid`. A wrong current password answers 403 `wrong_password` and is audited as a failed
+re-authentication (`access.session.reauth.failed`).
+
+## Data export and deletion (GDPR)
+
+| Operation | REST | What |
+|---|---|---|
+| `account.gdpr.export` | `GET /api/content/v1/account/gdpr/export` | the account as `exp:user:export` writes it: `id`, `login`, `email`, `first_name`, `last_name`, `name`, `enabled`, `states`, `groups`, `main_group`, `last_visit`, `login_count`; never a password or its hash |
+| `account.gdpr.deletion.status` | `GET /api/content/v1/account/gdpr/deletion` | whether a request is pending, when it was asked and when it is due |
+| `account.gdpr.deletion.request` | `POST /api/content/v1/account/gdpr/deletion` `{currentPassword, confirmLogin}` | ask to delete the account; the login typed again |
+| `account.gdpr.deletion.cancel` | `DELETE /api/content/v1/account/gdpr/deletion` | cancel it before it is due |
+
+The export is the row of `exp:user:export` (`expUserBulk::export()`), not a second export; reading it is audited as
+`access.view.sensitive`. Deletion has no code of its own either: a request is remembered (one `ezsite_data` row,
+`expAccountDeletion`), the account keeps working, and after the cooling-off period the cronjob `accountdeletions.php`
+(group `infrequent`, or `php runcronjobs.php accountdeletions`) carries it out as the user of
+`[UserSettings] UserCreatorID`, through the paths of the administration:
+
+```ini
+[AccountApiSettings]
+# disabled (default: the deletion operations are not offered), deactivate or remove
+SelfDeletion=deactivate
+DeletionCoolingOffDays=14
+```
+
+- `deactivate`: "Deactivate and move" (`expUserDeactivation`, needs `site.ini [UserSettings] DeactivateAndMove=enabled`
+  and the group for deactivated accounts): disabled and moved, an administrator can undo it.
+- `remove`: the removal of the administration (`expUserManager::delete()`, audited as `access.user.remove`), for good.
+
+A protected account (anonymous, the creator, the administrator account) and the last administrator answer 409
+`protected` and are never removed; a request or cancellation is audited (`access.user.deletion.request`,
+`access.user.deletion.cancel`). Asking again keeps the first date.
+
+## Events
+
+`account.updated` (`fields`: the changed field names, `email` for an address that changed) and
+`account.gdpr.requested` (`action`: requested or cancelled, `due`) are declared for one recipient: only the user the
+account is heard them, over the GraphQL subscription stream or `events.feed`; they **never go to a webhook**.
+
+## Errors of the later operations
+
+| HTTP | `code` | When |
+|---|---|---|
+| 403 | `forbidden` | an API key for e-mail change or deletion; deletion not enabled |
+| 403 | `web_form_required` | an account with two-step sign-in |
+| 403 | `wrong_password` | the current password is wrong |
+| 409 | `not_configured` | no picture field; `deactivate` without DeactivateAndMove |
+| 409 | `protected` | deletion of a protected account or the last administrator |
+| 422 | `invalid` / `too_large` / `refused` | a field or value not allowed, a picture too large or not an image, a workflow stopped the publish |
 
 ## Tests
 
 `tests/tests/kernel/classes/api/expApiAccountOperationsTest.php`: descriptors, signed-in only and never public, an API
-key never makes a key, preferences by the list only, no secret in a key answer.
+key never makes a key, preferences by the list only, no secret in a key answer, no re-authentication with a key,
+profile fields by the list and the field rules, values checked, deletion records and their cooling-off period, the
+kernel paths of export and deletion, recipient-only events.
 
 ## Related pages
 

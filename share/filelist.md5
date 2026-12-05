@@ -32,7 +32,7 @@ da08b7036fa3ea877d5b1208eeb18149  CONTRIBUTING.md
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-2c5f00730cef13c3dd9d066c64dc8641  autoload/ezp_kernel.php
+cbe2ae5ba7343d5bb45c08389ae2cbf1  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -13700,7 +13700,7 @@ f9c1b32a75bd2edbc8184732bf534afa  doc/eng-us/standards/patterns/module-view.md
 aa57a726dc0740993dd6d133be08b6f5  doc/eng-us/standards/patterns/value-object.md
 96f72b089201975aefdf81972c112f5a  doc/eng-us/standards/patterns/workflow-event.md
 9c4512b5494338d752c1d6de747a2878  doc/eng-us/standards/php-and-composer.md
-cdd4e4534e4ad65cbb5a8b7e698dbbf5  doc/eng-us/standards/planned-changes-with-openspec.md
+ec0c5eaf013df675eb1f2d71c177fa3b  doc/eng-us/standards/planned-changes-with-openspec.md
 31a8b4b37b1e81858be9ab41d77db05a  doc/eng-us/standards/privacy.md
 fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
@@ -23486,7 +23486,7 @@ abde9c42a1d4341895fe65062fdf54ff  doc/ger-de/spezifikationen/trunk/webdav/design
 895087530b3b9a0d16ffd2c63a217928  doc/ger-de/standards/datenbanken-und-sql.md
 182aa838e35c4d7562910e0049130398  doc/ger-de/standards/datenschutz.md
 169104cdf8d670bcd81533d69c602ca6  doc/ger-de/standards/dokumentation-und-veroeffentlichung.md
-efacc7b633f2c483b07f81f11da0706a  doc/ger-de/standards/geplante-aenderungen-mit-openspec.md
+bb2bdc4d83235f38ecebeceb02cccab3  doc/ger-de/standards/geplante-aenderungen-mit-openspec.md
 fa3f046274916cda2ef3f9d4f2556b93  doc/ger-de/standards/internationalisierung.md
 ea1da7df313d79fe60797487451d4584  doc/ger-de/standards/kopfzeile.txt
 cb1b1be62c82c33a8d2e77dc6ef248f4  doc/ger-de/standards/muster/README.md
@@ -24890,7 +24890,7 @@ ca22b117445181dbbc99bab874c01079  kernel/classes/api/expapicoreoperations.php
 2ccb6de477fe027ea04ac3de2f6d4e55  kernel/classes/api/ezjscore/expapiezjscoreschemas.php
 4bfaea2e407e437ee6c7787c2ecc50dc  kernel/classes/api/ezjscore/expapifunction.php
 0afa96658c91fe25f6934d87a89fb958  kernel/classes/api/rest/expapioperationrestcontroller.php
-b4c654f152dc1e3c4ac0b4687109b239  kernel/classes/api/sets/expapiaccountoperations.php
+932c338a070081d12499cb59f2b69379  kernel/classes/api/sets/expapiaccountoperations.php
 aff49465767d1493865576806c630b7b  kernel/classes/api/sets/expapianalyticsoperations.php
 c1b40345a7e4662d4b036fd3ed14daf9  kernel/classes/api/sets/expapiauditoperations.php
 83c8028740c48403e935fa87d00fa66e  kernel/classes/api/sets/expapihealthoperations.php
@@ -24934,7 +24934,7 @@ d5588ca6c9f2eb2af368e32801209183  kernel/classes/audit/expauditkeys.php
 8679c1da8423ba3bf13a1cc99e65423d  kernel/classes/audit/expauditprivacy.php
 e69b078a363fea5651eb629a430b0d32  kernel/classes/audit/expauditreader.php
 0220eaf6f3c862507e7b5e0652d70f6e  kernel/classes/audit/expauditsink.php
-ddb690a989c2021496f7f42974be4876  kernel/classes/audit/expaudittaxonomy.php
+5c05aa2e1e67dde8ae35b8108609df1a  kernel/classes/audit/expaudittaxonomy.php
 cbf91daaaacfb20cf011ddd67ffc1481  kernel/classes/audit/expaudittaxonomybranch.php
 0b4abf4eafe7a7dbf7aeef782fa9d5dd  kernel/classes/audit/expauditverifier.php
 6fd70b4407561cfdbbd4e7223d11247e  kernel/classes/audit/expauditwriter.php
@@ -27905,7 +27905,7 @@ de45042ac0530e8a52e3a2ac0e519d8a  settings/collaboration.ini
 1dbcfc8da1b2cb204ea10c28c2caec6b  settings/contentstructuremenu.ini
 93a7d156b36f22f7daa9640f36e8f569  settings/country.ini
 ee38fe027250131e8952f8dacf0f18c9  settings/countrygroups.ini
-2c25c2d418450ca4580b16c96d5413ff  settings/cronjob.ini
+8818d6c0b7c3763e727749f3f90d8169  settings/cronjob.ini
 bd5b3823ca4e81603f9fc446e6ab4e66  settings/dashboard.ini
 5b91729f873c70f57d680a1d9afc4225  settings/datatable.ini
 d5020c505e699f2d0f7606e505c9a8d2  settings/datatype.ini
@@ -27948,7 +27948,7 @@ cd6e72f7a165cd2867446bc7bc7aad5a  settings/package.ini
 21696fbd63b02afd759ad1e39c5a8e8a  settings/rad.ini
 ed3939b3ee8263c326063584d635acc9  settings/requestclassifier.ini
 f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
-316e60695e1510c3a50102371d5c066d  settings/rest.ini
+4a2109b549b9aae762ee7a6f0666a78b  settings/rest.ini
 0e25e6140fca0aab71d94cdb05352146  settings/secrets.ini
 b75d6cc4813cbfb205d287d31c50890a  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
@@ -29680,7 +29680,7 @@ ce237e45c84bc6e21c392934fe4a2192  tests/tests/extension/sevenx_dse/SevenxDseData
 9b9e2624830e302e3d2d4a9c14996ffd  tests/tests/extension/syndication/ezSyndicationTest.php
 ed1dddf79a6686df4ef67e935cbc7bbe  tests/tests/kernel/classes/SettingsToolbarViewTest.php
 1f4224c76e2da45206bd04191d247d87  tests/tests/kernel/classes/SiteAccessDesignAndAdminViewWarningsTest.php
-49b4ac01fc4ed902b301141499d0d38f  tests/tests/kernel/classes/api/expApiAccountOperationsTest.php
+482266b7c811bd89afa8bce7093b4fee  tests/tests/kernel/classes/api/expApiAccountOperationsTest.php
 fdbab4541fae7d18d96987e6b1b23f69  tests/tests/kernel/classes/api/expApiAnalyticsAuditOperationsTest.php
 bb7882811664cdde8a2b4501bc1f21a2  tests/tests/kernel/classes/api/expApiEzjscoreBridgeTest.php
 726fc49dc9613f2b6adcee12bd1ab4d6  tests/tests/kernel/classes/api/expApiHealthOperationsTest.php
@@ -29714,7 +29714,7 @@ d155f5e9bb46f442bce3af6f028b8036  tests/tests/kernel/classes/audit/expAuditForkT
 9eb8c1b8430ad44d3ce88f6b2840fba1  tests/tests/kernel/classes/audit/expAuditPrivacyTest.php
 44d1a5f7340006bdf825bce4fbf8e7ad  tests/tests/kernel/classes/audit/expAuditReaderChunkTest.php
 aed54c0db147e61a278afc8f07858a3e  tests/tests/kernel/classes/audit/expAuditRecentChannelsTest.php
-6abc50a5cfd2d998e391effb1f4902e9  tests/tests/kernel/classes/audit/expAuditRecordTest.php
+44cde383d7caec9d3b45170b4f5aa08d  tests/tests/kernel/classes/audit/expAuditRecordTest.php
 066d90afd5f0fbc31d8fca0947971c68  tests/tests/kernel/classes/audit/expAuditSinksTest.php
 17cdc5194888c668bc4c0c2ac710e1e7  tests/tests/kernel/classes/audit/expAuditSourceTest.php
 58a0666dad96d826217fb8bc4a41d339  tests/tests/kernel/classes/audit/fixtures/expaudittestfixtures.php
@@ -32044,7 +32044,7 @@ da9dbd968566c4bcbb2c6b6b9ad2de39  openspec/specs/newsletter/graphql-api/spec.md
 dd9f94fa956861a416027ecc3facbb60  openspec/specs/newsletter/queue-delivery/spec.md
 1e640deae4327abcc0f0ea8997d5d5bd  openspec/specs/newsletter/signup-consent/spec.md
 7f9e6e6a26a03da2a08515e86aeced73  doc/eng-us/headless/README.md
-ca31c5b79aa25a6dc27c850b82fb6202  doc/eng-us/headless/accounts.md
+e6e9d1bb17fc7403b18b8e647b48cfb6  doc/eng-us/headless/accounts.md
 3afdbd91b4320ffc08e4feedded2305b  doc/eng-us/headless/analytics-and-audit.md
 047288cde36a9e4a6354c50c39be85b2  doc/eng-us/headless/overview.md
 b41e1d6b451e01975edbff7adaec3b2d  doc/eng-us/headless/graphql-reference.md
@@ -32067,7 +32067,7 @@ dac9358989cbc6c830549788f3e9d32b  doc/ger-de/headless/betrieb.md
 c53f79b8549cf123c1a3b5d1db34c324  doc/ger-de/headless/ereignisse-und-webhooks.md
 d1bdaf13fd8dc9f356c3390f493c8387  doc/ger-de/headless/graphql-referenz.md
 b533ae4a87ce392030cbb5766d568ade  doc/ger-de/headless/kompatibilitaet-und-upgrades.md
-5bc3b40ec03424eba6f10caf998a2101  doc/ger-de/headless/konten.md
+dcd69f0e1d2e1fd1e123b1d4335dbd39  doc/ger-de/headless/konten.md
 8ff1eaa1253e4cf31ca759932135e36c  doc/ger-de/headless/leitfaden-fuer-maintainer.md
 0960b617f6c54cee97297eb531d44716  doc/ger-de/headless/medien.md
 66056dcee7f76eadd84caadd48c9b0b0  doc/ger-de/headless/mehrere-sites.md
