@@ -222,6 +222,16 @@ first-class operations (`content`, `editorial`, `forms`, `commerce`, `account` .
 these. **A site that adds a function to `ExposedFunctionList[]` takes responsibility for what it answers**: check
 that it answers no field value, address or data of another person to a request that must not see it.
 
+### A function a feature set replaces
+
+When a feature set does the job of bridged functions with its own typed operation, the bridged function is deprecated,
+never removed at once. `[EzjscoreBridgeSettings] SupersededFunctionList[<section>::<method>]=<operation id>` keeps its
+operation and marks it deprecated with the operation to use instead (`"deprecated": true` in the OpenAPI document,
+`@deprecated(reason: "Use the operation contentclasses.get instead.")` in the SDL), so no client breaks and the
+contract check lets a later release drop it. The shipped list deprecates 25 functions of `expclass` and `expclassgroup`
+for the set [`contentclasses`](content-classes.md); `expclass::drafts` and the class editor's writes have no
+replacement yet and are not on it, nor `expattribute::dataTypes` (open to every signed-in user, a different audience).
+
 ## Errors
 
 The errors of [Feature sets](feature-sets.md#errors), plus:
@@ -242,6 +252,7 @@ EnabledSetList[]=services          # off by default
 
 [EzjscoreBridgeSettings]
 ExposedFunctionList[]=<section>::<method>
+SupersededFunctionList[<section>::<method>]=<operation id>   # deprecated in favour of a feature set's operation
 ```
 
 ## Tests and proof
