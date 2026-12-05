@@ -12987,7 +12987,7 @@ ed6f6ea7e9de3f93d3b11edd6ea60076  doc/eng-us/help/web-framework-developers/expon
 26bc446bff9962c8e5706351211e351c  doc/eng-us/help/web-framework-developers/fetch-functions-and-template-data.md
 8c1fa4b485197c614357a794079ea0df  doc/eng-us/help/web-framework-developers/forms-and-csrf-protection.md
 d3dcfce11efd36d95adea796b5fbb1de  doc/eng-us/help/web-framework-developers/glossary-for-framework-developers.md
-ccaa85d205accb4552a90fb5fcf5f465  doc/eng-us/help/web-framework-developers/headless-and-decoupled-front-ends.md
+8a3ddcc7fb7b7376a78868f0569388ea  doc/eng-us/help/web-framework-developers/headless-and-decoupled-front-ends.md
 c7ab9edee8551886d61a029fe1c090db  doc/eng-us/help/web-framework-developers/http-caching-and-reverse-proxies.md
 8c9ffd6e2f1f580afd0386bee03d782b  doc/eng-us/help/web-framework-developers/i18n-l10n-and-rtl.md
 2c0c76db189784f51a58d2ade3dda785  doc/eng-us/help/web-framework-developers/middleware-and-request-rules.md
@@ -31955,8 +31955,8 @@ da9dbd968566c4bcbb2c6b6b9ad2de39  openspec/specs/newsletter/graphql-api/spec.md
 7f74bf556949e404896bda63dfefd596  openspec/specs/newsletter/layout-editions/spec.md
 dd9f94fa956861a416027ecc3facbb60  openspec/specs/newsletter/queue-delivery/spec.md
 1e640deae4327abcc0f0ea8997d5d5bd  openspec/specs/newsletter/signup-consent/spec.md
-e9d338ab92335faa3e68834e1a6b350d  doc/eng-us/headless/README.md
-7018768cc2d0879991e617c173509afd  doc/eng-us/headless/overview.md
+df73d53ed51e87bd4ddb025e632069ac  doc/eng-us/headless/README.md
+047288cde36a9e4a6354c50c39be85b2  doc/eng-us/headless/overview.md
 b41e1d6b451e01975edbff7adaec3b2d  doc/eng-us/headless/graphql-reference.md
 d1b8cf5d68ef01ae409a363e84abb84d  doc/eng-us/headless/datatypes.md
 4447701f90a78f49e40f67cf477f5e9c  doc/eng-us/headless/authentication.md
@@ -31976,9 +31976,9 @@ d537bdc9c76260e2f191168985a1679c  doc/ger-de/headless/ereignisse-und-webhooks.md
 f1d702c5811e6e8375d03dba93afeea4  doc/ger-de/headless/graphql-referenz.md
 3d9e566d08caeaddf4bb441d85bff659  doc/ger-de/headless/kompatibilitaet-und-upgrades.md
 e79cb68d4ee57c36f7262627dd7dbb13  doc/ger-de/headless/leitfaden-fuer-maintainer.md
-bc7ae1b1582f63442b16e78cdd78386d  doc/ger-de/headless/README.md
+df0d9190647348f7904d6a57471b2dc5  doc/ger-de/headless/README.md
 0f5da1250c859431153b14b3b1c8b560  doc/ger-de/headless/rezepte.md
-29b69d819c5a8661dc140869444c69f5  doc/ger-de/headless/ueberblick.md
+0d6937e896df10b1100b0dc846eb8749  doc/ger-de/headless/ueberblick.md
 dd2736a20114bc30dccc46342628ccdd  tests/tests/kernel/classes/audit/expAuditIndexFileKeyTest.php
 746b42ee0abf75c01947eea08464dd07  tests/tests/kernel/classes/eZScriptOwnSiteAccessOptionTest.php
 fde64237f771a0dbc6e260607146bf9f  design/admin4/templates/usernotification/header_bell.tpl
@@ -32040,3 +32040,5 @@ dd9cff852f7973c6484796c01db20395  tests/tests/kernel/classes/usernotification/ex
 6f27ca114ce103096833a7b87d152dfe  tests/tests/kernel/private/classes/commands/expUserNotificationSubscriptionsCommandTest.php
 bc281c736a46abce3e41ee5ff7f729dc  tests/tests/lib/usernotification/expUserNotificationSettingsGuardTest.php
 4c28ecf9c14659ae800aed6f29c04354  .github/scripts/msaccess-phpunit.ps1
+473b1a37518c1a869376f575f4e46191  doc/eng-us/headless/typescript-sdk.md
+5a2429d5f833258709a20b510014195c  doc/ger-de/headless/typescript-sdk.md
