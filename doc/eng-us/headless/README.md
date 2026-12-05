@@ -70,6 +70,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 8 | [Compatibility and upgrades](compatibility-and-upgrades.md) | what stays stable, how things are deprecated, which PHP and Exponential versions are supported, how to upgrade safely |
 | 9 | [Maintainer guide](maintainer-guide.md) | where the code lives; how to add a field, a datatype, a mutation or an event kind; the tests; the release checklist |
 | 10 | [Cookbook](cookbook.md) | 30 complete recipes: listings, menus, search, images, forms, previews, multisite, languages, sitemaps, static rebuilds and more |
+| 11 | [The TypeScript SDK: getting started](typescript-sdk.md) | a first app in five minutes, the full-stack starters, which packages to use, codegen, keys, webhooks, tests with the mock, the packages that wait for kernel features |
 
 Every page stands on its own: the facts a page needs are repeated there, and each page links to the page that goes
 deeper. The feature page [The GraphQL API](../features/6.0/graphql.md) is the original description of the feature

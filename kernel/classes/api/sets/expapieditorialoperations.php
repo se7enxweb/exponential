@@ -194,7 +194,8 @@ class expApiEditorialOperations implements expApiOperationProvider
         foreach ( array_unique( array_merge( array_keys( $from ), array_keys( $to ) ) ) as $identifier )
         {
             $datatype = isset( $to[$identifier] ) ? $to[$identifier][0] : $from[$identifier][0];
-            $secret = in_array( $datatype, self::SECRET_DATATYPES, true );
+            // a user account, a password, or a field graphql.ini hides (the third element: not shown, plainMap())
+            $secret = in_array( $datatype, self::SECRET_DATATYPES, true ) || !empty( $to[$identifier][2] ) || !empty( $from[$identifier][2] );
             $a = !$secret && isset( $from[$identifier] ) ? $from[$identifier][1] : null;
             $b = !$secret && isset( $to[$identifier] ) ? $to[$identifier][1] : null;
             $differs = !$secret && $a !== $b;
@@ -265,8 +266,14 @@ class expApiEditorialOperations implements expApiOperationProvider
     protected static function plainMap( eZContentObject $object, $version, $language )
     {
         $map = array();
+        $class = (string)$object->attribute( 'class_identifier' );
         foreach ( (array)$object->fetchDataMap( (int)$version, $language ) as $identifier => $attribute )
-            $map[(string)$identifier] = array( (string)$attribute->attribute( 'data_type_string' ), (string)$attribute->toString() );
+        {
+            $datatype = (string)$attribute->attribute( 'data_type_string' );
+            // graphql.ini HiddenFieldList[] and HiddenDatatypeList[] (expApiOperationCall::fieldShown(); a signed-in request)
+            $hidden = !expApiOperationCall::fieldShown( $class, (string)$identifier, $datatype, true );
+            $map[(string)$identifier] = array( $datatype, $hidden ? null : (string)$attribute->toString(), $hidden );
+        }
         return $map;
     }
 
