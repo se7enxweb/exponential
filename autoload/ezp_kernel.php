@@ -1229,6 +1229,7 @@ return array(
       'expApiEzjscoreSchemas'                                        => 'kernel/classes/api/ezjscore/expapiezjscoreschemas.php',
       'expApiFunction'                                               => 'kernel/classes/api/ezjscore/expapifunction.php',
       'expApiHealthOperations'                                       => 'kernel/classes/api/sets/expapihealthoperations.php',
+      'expApiI18nOperations'                                         => 'kernel/classes/api/sets/expapii18noperations.php',
       'expApiKey'                                                    => 'kernel/classes/apikey/expapikey.php',
       'expApiKeyAuthFilter'                                          => 'kernel/private/rest/classes/auth/apikey_auth_filter.php',
       'expApiKeyFunctionCollection'                                  => 'kernel/classes/apikey/expapikeyfunctioncollection.php',
