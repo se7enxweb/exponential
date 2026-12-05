@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>པར་སྤེལ་རྗེས་ WebP དང་ AVIF རྣམ་པ་ཡང་བཟོ།</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>བརྡ་ཐོ།</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>བརྡ་ཐོ་ཐམས་ཅད།</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>བརྡ་ཐོ་གསར་པ་མེད།</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>སྒོ་རྒྱག</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>རིགས།</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>རིགས་ཐམས་ཅད།</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>གནས་སྟངས།</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ཐམས་ཅད།</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>ཀློག་མེད།</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>ཀློགས་ཟིན།</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>ནས།</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>བར།</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>འཚག་ཆས་བཀོལ།</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>བརྡ་ཐོ། %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>ཐམས་ཅད་ཀློགས་ཟིན་ཞེས་རྟགས་རྒྱག</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>གནས་ཚུལ།</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>ཁ་བྱང་།</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>ཡིག་རྐྱང་།</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>ཚེས་གྲངས།</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>བྱ་སྤྱོད།</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>གསར་པ།</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>ཀློག་མེད་ཅེས་རྟགས་རྒྱག</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>ཀློགས་ཟིན་ཞེས་རྟགས་རྒྱག</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>སུབ།</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>བརྡ་ཐོ་འདི་བསུབ་དགོས་སམ།</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>བརྡ་ཐོ་མ་རྙེད།</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>འཚག་ཆས་དང་མཐུན་པ་གང་ཡང་མེད། ཡང་ན་ད་དུ་ཁྱེད་ལ་གང་ཡང་བཏང་མེད།</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>བརྡ་ཐོ།</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>བརྡ་ཐོ། གསར་པ་ %count</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>ནང་དོན་དེ་ད་མེད།</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>ཁྱེད་ཀྱིས་ནང་དོན་འདི་ད་ཆ་ཀློག་མི་ཆོག</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>བརྡ་ཐོ་མི་ཤེས་པ།</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>རིགས་མི་ཤེས་པའི་བརྡ་ཐོ།</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>ཁ་ཕྱེ།</translation>
+    </message>
+</context>
 </TS>

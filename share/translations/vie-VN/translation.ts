@@ -87495,4 +87495,146 @@ Bạn sẽ cần thay đổi lớp của nút bằng chức năng hoán đổi.<
         <translation>Tạo cả các biến thể WebP và AVIF sau khi xuất bản.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Thông báo</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Tất cả thông báo</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Không có thông báo mới</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Đóng</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Loại</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Tất cả loại</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Trạng thái</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tất cả</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Chưa đọc</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Đã đọc</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Từ</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Đến</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Áp dụng bộ lọc</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count thông báo</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Đánh dấu tất cả là đã đọc</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Trạng thái</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Tiêu đề</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Văn bản</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Ngày</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Hành động</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Mới</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Đánh dấu là chưa đọc</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Đánh dấu là đã đọc</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Xóa</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Xóa thông báo này?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Không tìm thấy thông báo nào</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Không có gì khớp với bộ lọc, hoặc chưa có gì được gửi cho bạn.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Thông báo</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Thông báo: %count mới</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Nội dung không còn tồn tại.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Bạn không còn được phép đọc nội dung này.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Thông báo không xác định</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Thông báo thuộc loại không xác định</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Mở</translation>
+    </message>
+</context>
 </TS>

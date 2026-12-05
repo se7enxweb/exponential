@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>ສ້າງຮູບແບບ WebP ແລະ AVIF ນຳຫຼັງເຜີຍແຜ່.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ການແຈ້ງເຕືອນ</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>ການແຈ້ງເຕືອນທັງໝົດ</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>ບໍ່ມີການແຈ້ງເຕືອນໃໝ່</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>ປິດ</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>ປະເພດ</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>ທຸກປະເພດ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ສະຖານະ</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ທັງໝົດ</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>ຍັງບໍ່ໄດ້ອ່ານ</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>ອ່ານແລ້ວ</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>ຈາກ</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>ເຖິງ</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>ໃຊ້ຕົວກອງ</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count ການແຈ້ງເຕືອນ</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>ໝາຍວ່າອ່ານແລ້ວທັງໝົດ</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>ສະຖານະ</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>ຫົວຂໍ້</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>ຂໍ້ຄວາມ</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>ວັນທີ</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>ການດຳເນີນການ</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>ໃໝ່</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>ໝາຍວ່າຍັງບໍ່ໄດ້ອ່ານ</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>ໝາຍວ່າອ່ານແລ້ວ</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>ລຶບ</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>ລຶບການແຈ້ງເຕືອນນີ້ບໍ?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>ບໍ່ພົບການແຈ້ງເຕືອນ</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>ບໍ່ມີຫຍັງກົງກັບຕົວກອງ, ຫຼື ຍັງບໍ່ມີຫຍັງຖືກສົ່ງຫາທ່ານເທື່ອ.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ການແຈ້ງເຕືອນ</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>ການແຈ້ງເຕືອນ: ໃໝ່ %count</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>ເນື້ອຫານີ້ບໍ່ມີອີກແລ້ວ.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>ທ່ານບໍ່ສາມາດອ່ານເນື້ອຫານີ້ໄດ້ອີກແລ້ວ.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>ການແຈ້ງເຕືອນທີ່ບໍ່ຮູ້ຈັກ</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>ການແຈ້ງເຕືອນປະເພດທີ່ບໍ່ຮູ້ຈັກ</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>ເປີດ</translation>
+    </message>
+</context>
 </TS>

@@ -126,4 +126,73 @@ class expMigrationProcess
         $all = preg_split( '/\r\n|\r|\n/', trim( (string)$output ) );
         return implode( ' | ', array_slice( $all, -max( 1, (int)$lines ) ) );
     }
+
+    /**
+     * The error PHP stopped a script with, from what it printed: the first "Fatal error", "Parse error" or uncaught
+     * exception line, with the PHP extension it points at when the error names a function or class of a known one
+     * ("... (the PHP extension sqlite3 is missing)"). '' when there is none. Pure.
+     *
+     * The line is easily lost: a script ended by a fatal error is followed by the kernel's own "did not finish its
+     * request" notice, so the last lines of the output do not hold it (exit 255 and nothing else to go on).
+     *
+     * @param string $output
+     * @return string
+     */
+    public static function phpError( $output )
+    {
+        $text = preg_replace( '/\x1b\[[0-9;]*m/', '', (string)$output );
+        preg_match_all( '/^\s*(?:PHP )?(?:Fatal error|Parse error|Uncaught )[^\n]*/m', $text, $m );
+        $line = '';
+        foreach ( $m[0] as $candidate )
+        {
+            // "Fatal error: Exponential did not finish its request" is the kernel's notice after the error
+            if ( stripos( $candidate, 'did not finish its request' ) === false )
+            {
+                $line = trim( preg_replace( '/^\s*PHP /', '', $candidate ) );
+                break;
+            }
+        }
+        if ( $line === '' )
+            return '';
+        $extension = self::missingExtension( $line );
+        return $extension !== '' ? "$line (the PHP extension $extension is missing)" : $line;
+    }
+
+    /**
+     * The PHP extension an "undefined function" or "class not found" error points at, '' when it is not one of the
+     * extensions the kernel uses. Pure.
+     *
+     * @param string $error
+     * @return string
+     */
+    public static function missingExtension( $error )
+    {
+        if ( preg_match( '/Call to undefined function ([A-Za-z0-9_\\\\]+)\(/', (string)$error, $m ) )
+        {
+            $name = strtolower( ltrim( $m[1], '\\' ) );
+            $prefixes = array( 'mb_' => 'mbstring', 'iconv' => 'iconv', 'sodium_' => 'sodium', 'posix_' => 'posix',
+                               'pcntl_' => 'pcntl', 'imagecreate' => 'gd', 'gd_' => 'gd', 'image' => 'gd', 'intl' => 'intl',
+                               'grapheme_' => 'intl', 'idn_' => 'intl', 'normalizer_' => 'intl', 'simplexml_' => 'simplexml',
+                               'xml_' => 'xml', 'curl_' => 'curl', 'gz' => 'zlib', 'zlib_' => 'zlib', 'bz' => 'bz2',
+                               'ctype_' => 'ctype', 'json_' => 'json', 'openssl_' => 'openssl', 'exif_' => 'exif',
+                               'finfo_' => 'fileinfo', 'mime_content_type' => 'fileinfo', 'token_' => 'tokenizer',
+                               'session_' => 'session', 'mysqli_' => 'mysqli', 'pg_' => 'pgsql' );
+            foreach ( $prefixes as $prefix => $extension )
+                if ( strpos( $name, $prefix ) === 0 )
+                    return $extension;
+            return '';
+        }
+        if ( preg_match( '/Class "?\\\\?([A-Za-z0-9_\\\\]+)"? not found/', (string)$error, $m ) )
+        {
+            $classes = array( 'sqlite3' => 'sqlite3', 'pdo' => 'pdo', 'collator' => 'intl', 'normalizer' => 'intl',
+                              'numberformatter' => 'intl', 'intldateformatter' => 'intl', 'transliterator' => 'intl',
+                              'domdocument' => 'dom', 'domxpath' => 'dom', 'simplexmlelement' => 'simplexml',
+                              'xsltprocessor' => 'xsl', 'ziparchive' => 'zip', 'xmlreader' => 'xmlreader',
+                              'xmlwriter' => 'xmlwriter', 'mysqli' => 'mysqli', 'imagick' => 'imagick', 'finfo' => 'fileinfo',
+                              'phar' => 'phar', 'redis' => 'redis' );
+            $name = strtolower( ltrim( $m[1], '\\' ) );
+            return isset( $classes[$name] ) ? $classes[$name] : '';
+        }
+        return '';
+    }
 }

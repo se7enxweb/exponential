@@ -87495,4 +87495,146 @@ Kailangan mong palitan ang class ng node gamit ang swap functionality.</translat
         <translation>Gawin din ang mga variant na WebP at AVIF pagkatapos mag-publish.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Mga notification</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Lahat ng notification</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Walang bagong notification</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Isara</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Uri</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Lahat ng uri</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Katayuan</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Lahat</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Hindi pa nababasa</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Nabasa na</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Mula</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Hanggang</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Ilapat ang filter</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count notification</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Markahan lahat bilang nabasa</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Katayuan</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Pamagat</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Teksto</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Petsa</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Mga aksyon</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Bago</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Markahan bilang hindi pa nababasa</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Markahan bilang nabasa</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Burahin</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Burahin ang notification na ito?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Walang nahanap na notification</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Walang tumutugma sa filter, o wala pang naipapadala sa iyo.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Mga notification</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Mga notification: %count bago</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Wala na ang nilalaman.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Hindi mo na maaaring basahin ang nilalamang ito.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Hindi kilalang notification</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Notification na may hindi kilalang uri</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Buksan</translation>
+    </message>
+</context>
 </TS>

@@ -87527,4 +87527,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>ליצור גם את וריאנטי WebP ו-AVIF לאחר פרסום.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>התראות</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>כל ההתראות</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>אין התראות חדשות</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>סגירה</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>סוג</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>כל הסוגים</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>מצב</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>הכול</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>לא נקראו</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>נקראו</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>מאת</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>עד</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>החלת מסנן</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count התראות</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>סימון הכול כנקרא</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>מצב</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>כותרת</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>טקסט</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>תאריך</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>פעולות</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>חדש</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>סימון כלא נקרא</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>סימון כנקרא</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>מחיקה</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>למחוק את ההתראה הזו?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>לא נמצאו התראות</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>דבר אינו תואם את המסנן, או שעדיין לא נשלח אליך דבר.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>התראות</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>התראות: %count חדשות</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>התוכן כבר אינו קיים.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>אין לך עוד הרשאה לקרוא תוכן זה.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>התראה לא ידועה</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>התראה מסוג לא ידוע</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>פתיחה</translation>
+    </message>
+</context>
 </TS>

@@ -87495,4 +87495,146 @@ Düyünün sinfini dəyişdirmə funksiyasından istifadə edərək dəyişməli
         <translation>Dərcdən sonra WebP və AVIF variantlarını da yarat.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Bildirişlər</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Bütün bildirişlər</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Yeni bildiriş yoxdur</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Bağla</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Növ</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Bütün növlər</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Vəziyyət</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Hamısı</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Oxunmamış</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Oxunmuş</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Başlanğıc</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Bitiş</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Filtri tətbiq et</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count bildiriş</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Hamısını oxunmuş kimi işarələ</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Başlıq</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Mətn</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Tarix</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Əməliyyatlar</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Yeni</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Oxunmamış kimi işarələ</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Oxunmuş kimi işarələ</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Sil</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Bu bildiriş silinsin?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Bildiriş tapılmadı</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Filtrə uyğun heç nə yoxdur və ya hələ heç nə göndərilməyib.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Bildirişlər</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Bildirişlər: %count yeni</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Məzmun artıq mövcud deyil.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Bu məzmunu artıq oxuya bilməzsiniz.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Naməlum bildiriş</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Naməlum növlü bildiriş</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Aç</translation>
+    </message>
+</context>
 </TS>

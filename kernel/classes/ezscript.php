@@ -52,6 +52,8 @@ class eZScript
     public $CurrentOptionConfig;
     public $CurrentStandardOptions;
     public $CurrentExcludeOptions;
+    /** @var bool the script's own options have a --siteaccess: the siteaccess to run in is then given with -s only */
+    public $OwnSiteAccessOption = false;
     public $CurrentOptionHelp;
     public $IterationTrueString;
     public $IterationFalseString;
@@ -830,7 +832,7 @@ class eZScript
             $generalOptionList[] = array( '-h,--help', 'display this help and exit');
             $generalOptionList[] = array( '-q,--quiet', 'do not give any output except when errors occur' );
             if ( $useStandardOptions['siteaccess'] )
-                $generalOptionList[] = array( '-s,--siteaccess', "selected siteaccess for operations,\nif not specified default siteaccess is used" );
+                $generalOptionList[] = array( $this->OwnSiteAccessOption ? '-s' : '-s,--siteaccess', "selected siteaccess for operations,\nif not specified default siteaccess is used" );
             if ( $useStandardOptions['debug'] )
                 $generalOptionList[] = array( '-d,--debug...', ( "display debug output at end of execution,\n" .
                                                                  "the following debug items can be controlled: \n" .
@@ -1015,7 +1017,16 @@ class eZScript
                 $excludeOptions[] = 'logfiles';
                 $excludeOptions[] = 'no-logfiles';
             }
-            if ( $useStandardOptions['siteaccess'] )
+            // A script with a --siteaccess option of its own (exp:graphql:enable --siteaccess=site,blog: the
+            // siteaccesses it acts on) keeps it: the siteaccess the script runs in is then given with -s only.
+            // Both under one name, --siteaccess=a,b became the siteaccess to run in, which does not exist.
+            $this->OwnSiteAccessOption = is_array( $optionConfig ) && isset( $optionConfig['long']['siteaccess'] );
+            if ( $useStandardOptions['siteaccess'] && $this->OwnSiteAccessOption )
+            {
+                $optionString .= "[s:]";
+                $excludeOptions[] = 's';
+            }
+            else if ( $useStandardOptions['siteaccess'] )
             {
                 $optionString .= "[s:|siteaccess:]";
                 $excludeOptions[] = 's';
@@ -1167,8 +1178,9 @@ class eZScript
                 $this->setShowVerboseOutput( count( $options['verbose'] ) );
             }
 
-            if ( isset( $options['siteaccess'] ) and $options['siteaccess'] )
-                $this->setUseSiteAccess( $options['siteaccess'] );
+            $runIn = $this->OwnSiteAccessOption ? 's' : 'siteaccess';
+            if ( isset( $options[$runIn] ) and $options[$runIn] )
+                $this->setUseSiteAccess( $options[$runIn] );
 
             if ( $options['help'] )
             {

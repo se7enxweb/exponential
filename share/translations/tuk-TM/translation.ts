@@ -87495,4 +87495,146 @@ Düwüniň klasyny çalyşmak funksiýasy bilen üýtgetmeli bolarsyňyz.</trans
         <translation>Çap edilenden soň WebP we AVIF wariantlaryny hem ýasa.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Bildirişler</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Ähli bildirişler</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Täze bildiriş ýok</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Ýap</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Görnüş</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Ähli görnüşler</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Ýagdaý</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Ählisi</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Okalmadyk</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Okalan</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Başlap</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Çenli</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Süzgüji ulan</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Bildirişler: %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Ählisini okaldy diýip belle</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Ýagdaý</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Sözbaşy</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Tekst</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Sene</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Hereketler</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Täze</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Okalmadyk diýip belle</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Okaldy diýip belle</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Poz</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Bu bildirişi pozmalymy?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Bildiriş tapylmady</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Süzgüje hiç zat gabat gelenok, ýa-da entek size hiç zat iberilmedi.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Bildirişler</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Bildirişler: %count täze</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Mazmun indi ýok.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Bu mazmuny indi okamaga hakyňyz ýok.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Näbelli bildiriş</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Näbelli görnüşli bildiriş</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Aç</translation>
+    </message>
+</context>
 </TS>

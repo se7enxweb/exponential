@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>ප්‍රකාශනයෙන් පසු WebP සහ AVIF ප්‍රභේදද සාදන්න.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>දැනුම්දීම්</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>සියලුම දැනුම්දීම්</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>නව දැනුම්දීම් නැත</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>ඉවත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>වර්ගය</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>සියලුම වර්ග</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>තත්වය</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>සියල්ල</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>නොකියවූ</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>කියවූ</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>සිට</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>දක්වා</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>පෙරහන යොදන්න</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>දැනුම්දීම් %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>සියල්ල කියවූ ලෙස සලකුණු කරන්න</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>තත්වය</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>මාතෘකාව</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>පාඨය</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>දිනය</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>ක්‍රියා</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>නව</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>නොකියවූ ලෙස සලකුණු කරන්න</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>කියවූ ලෙස සලකුණු කරන්න</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>මකන්න</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>මෙම දැනුම්දීම මකන්නද?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>දැනුම්දීම් කිසිවක් හමු නොවීය</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>පෙරහනට ගැළපෙන කිසිවක් නැත, නැතහොත් ඔබට තවම කිසිවක් එවා නැත.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>දැනුම්දීම්</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>දැනුම්දීම්: නව %count</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>අන්තර්ගතය තවදුරටත් නොපවතී.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>ඔබට තවදුරටත් මෙම අන්තර්ගතය කියවීමට අවසර නැත.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>නොදන්නා දැනුම්දීම</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>නොදන්නා වර්ගයක දැනුම්දීමක්</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>විවෘත කරන්න</translation>
+    </message>
+</context>
 </TS>

@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>បង្កើតទ្រង់ទ្រាយ WebP និង AVIF ផងដែរ បន្ទាប់ពីការផ្សព្វផ្សាយ។</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ការជូនដំណឹង</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>ការជូនដំណឹងទាំងអស់</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>គ្មានការជូនដំណឹងថ្មីទេ</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>បិទ</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>ប្រភេទ</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>គ្រប់ប្រភេទ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ស្ថានភាព</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ទាំងអស់</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>មិនទាន់អាន</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>បានអាន</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>ពី</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>ដល់</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>អនុវត្តតម្រង</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>ការជូនដំណឹង %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>សម្គាល់ទាំងអស់ថាបានអាន</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>ស្ថានភាព</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>ចំណងជើង</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>អត្ថបទ</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>កាលបរិច្ឆេទ</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>សកម្មភាព</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>ថ្មី</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>សម្គាល់ថាមិនទាន់អាន</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>សម្គាល់ថាបានអាន</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>លុប</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>លុបការជូនដំណឹងនេះ?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>រកមិនឃើញការជូនដំណឹងទេ</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>គ្មានអ្វីត្រូវនឹងតម្រងទេ ឬមិនទាន់មានអ្វីផ្ញើមកអ្នកនៅឡើយ។</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ការជូនដំណឹង</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>ការជូនដំណឹង៖ ថ្មី %count</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>មាតិកាលែងមានទៀតហើយ។</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>អ្នកលែងមានសិទ្ធិអានមាតិកានេះទៀតហើយ។</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>ការជូនដំណឹងមិនស្គាល់</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>ការជូនដំណឹងប្រភេទមិនស្គាល់</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>បើក</translation>
+    </message>
+</context>
 </TS>
