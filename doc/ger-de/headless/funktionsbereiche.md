@@ -219,6 +219,7 @@ Die Website schaltet den Bereich mit `EnabledSetList[]=myshop` ein. Die Operatio
 | `internal` | nein | `true`: nie für eine öffentliche Anfrage sichtbar |
 | `events` | nein | die Ereignisarten, die die Operation auslösen kann (in `/operations` aufgeführt) |
 | `name` | nein | das GraphQL-Feld und die `operationId`, wenn sie nicht die ID in Camel Case sein können: ein Bereich, der Felder übernommen hat, behält ihre Namen (`migration.list`: `migrations`). Beginnt mit dem Bereich und wird wie eine ID geprüft (Lower Camel Case, nicht vergeben). |
+| `problems` | nein | Status => Problem-Codes, mit denen die Operation neben den gemeinsamen antwortet (`409 => array( 'already_submitted' )`): jeder Status wird eine Antwort der OpenAPI-Operation, und `Problem.code` führt jeden genannten Code |
 
 Der Handler bekommt die Eingabe bereits gegen das Eingabe-Schema geprüft (mit dem `expJsonSchemaValidator` des
 Kernels: Typen, `enum`, `required`, `additionalProperties`, Längen, `pattern`, `minimum`/`maximum`, `items`, `oneOf`
