@@ -21,14 +21,15 @@
  * type's own rules as the requesting user, as the admin does (the job type's validate(): content/remove, move, create,
  * section/assign ...), and the locks; only the types of rest.ini [BulkApiSettings] ContentJobTypeList[] are offered.
  * Creating and cancelling are audited by the engine (content.job.create, content.job.cancel). A job's worker
- * information, batches and log stay on the job pages.
+ * information, batches and log stay on the job pages. The worker notes the progress of every content job as events
+ * (job.started, job.progress, job.finished, job.failed; expContentJobEvents), registered while this set is on.
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
  * @package kernel
  */
 
-class expApiBulkOperations implements expApiOperationProvider
+class expApiBulkOperations implements expApiOperationEventProvider
 {
     const STATES = array( 'queued', 'running', 'done', 'failed', 'cancelled' );
 
@@ -74,6 +75,15 @@ class expApiBulkOperations implements expApiOperationProvider
     public function isAvailable()
     {
         return class_exists( 'expContentJob' ) && count( self::allowedTypes() ) > 0;
+    }
+
+    /**
+     * The progress of the content jobs as events (expContentJobEvents): job.started, job.progress, job.finished,
+     * job.failed, registered while this set is switched on.
+     */
+    public function eventKinds()
+    {
+        return expContentJobEvents::kinds();
     }
 
     /**

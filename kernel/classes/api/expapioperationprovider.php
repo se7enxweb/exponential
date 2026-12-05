@@ -27,6 +27,10 @@
  *   'events'     the event kinds it can emit (documentation and the event registry)
  *   'access'     optional: function( eZUser $user ): bool, a check beside the policy (a limitation the policy alone
  *                cannot express, such as ezjscore/call with a FunctionList); false hides and refuses the operation
+ *   'name'       optional: the GraphQL field and operationId when it is not <set><Name> (a set that took over fields
+ *                defined before the catalogue: migration.list keeps migrations); it starts with the set
+ *
+ * A provider whose set emits events of its own kinds implements expApiOperationEventProvider.
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
