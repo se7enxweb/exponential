@@ -993,9 +993,14 @@ jobs:
         run: |
           for i in $(seq 1 120); do docker logs db2 2>&1 | grep -q "Setup has completed" && break; sleep 10; done
           docker logs db2 2>&1 | grep -q "Setup has completed" || { docker logs --tail 60 db2; echo "::error::Db2 did not start"; exit 1; }
+          # The log as db2-database-driver.md asks for (64 MB files, 5 primary, up to 40 secondary): with Db2's default
+          # log the site install stopped now and then with SQL0964C "The transaction log for the database is full" at
+          # about 90 of 291 content objects, its active log held by the buffer pool's dirty pages (ADM1822W), not by
+          # one long transaction. The settings take effect on the database's first activation.
           for db in EXPSITE EXPLIVE; do
-            docker exec db2 su - db2inst1 -c "db2 create database $db using codeset UTF-8 territory US pagesize 32768 && db2 terminate"
+            docker exec db2 su - db2inst1 -c "db2 create database $db using codeset UTF-8 territory US pagesize 32768 && db2 update db cfg for $db using LOGFILSIZ 16384 LOGPRIMARY 5 LOGSECOND 40 && db2 terminate"
           done
+          docker exec db2 su - db2inst1 -c "db2 get db cfg for EXPSITE" | grep -E '\((LOGFILSIZ|LOGPRIMARY|LOGSECOND)\)'
           # Informix's entrypoint initialises the server on every start and stops it again ("Informix is offline -
           # Exit") when the sysadmin database takes more than 60 s, which happens on a busy runner: wait for the end of
           # its start-up ("Type exit to quit"), and restart the container when it gave up
