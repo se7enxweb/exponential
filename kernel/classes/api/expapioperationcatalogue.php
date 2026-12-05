@@ -21,6 +21,9 @@ class expApiOperationCatalogue
     /** The version of the catalogue format: a new one changes every hash. */
     const VERSION = 1;
 
+    /** The problem codes the catalogue answers itself for any operation (scope, input check, the answer check, statuses) */
+    const OWN_PROBLEM_CODES = array( 'bad_request', 'conflict', 'contract_violation', 'insufficient_scope', 'invalid', 'unavailable' );
+
     /** The prefix of a component schema reference. */
     const REF = '#/components/schemas/';
 
@@ -388,9 +391,28 @@ class expApiOperationCatalogue
         foreach ( $this->schemas as $name => $schema )
             $document['components']['schemas'][$name] = $schema;
         ksort( $document['components']['schemas'] );
+        $codes = array();
         foreach ( $this->operations as $operation )
+        {
             $document['paths'][$operation['path']][strtolower( $operation['method'] )] = $this->openApiOperation( $operation );
+            foreach ( isset( $operation['problems'] ) ? $operation['problems'] : array() as $named )
+                $codes = array_merge( $codes, $named );
+        }
         ksort( $document['paths'] );
+        // the codes of Problem: those of the core and every code an operation names, plus the catalogue's own
+        if ( isset( $document['components']['schemas']['Problem']['properties']['code']['enum'] ) )
+        {
+            $enum = array_values( array_unique( array_merge( $document['components']['schemas']['Problem']['properties']['code']['enum'],
+                                                             self::OWN_PROBLEM_CODES, $codes ) ) );
+            sort( $enum );
+            $document['components']['schemas']['Problem']['properties']['code']['enum'] = $enum;
+            // invalid answers the failed checks: the input check as sentences, a form or a profile as field and message
+            $document['components']['schemas']['Problem']['properties']['errors'] = array(
+                'type' => 'array', 'description' => 'With code invalid (and some others): what failed, as sentences or as field and message.',
+                'items' => array( 'oneOf' => array( array( 'type' => 'string' ),
+                                                    array( 'type' => 'object', 'required' => array( 'field', 'message' ),
+                                                           'properties' => array( 'field' => array( 'type' => 'string' ), 'message' => array( 'type' => 'string' ) ) ) ) ) );
+        }
         foreach ( $this->sets() as $set => $info )
             $document['tags'][] = array( 'name' => $set, 'description' => $info['description'] );
         $document['x-exponential-operations-hash'] = $this->hash();
@@ -451,6 +473,13 @@ class expApiOperationCatalogue
         $responses['403'] = array( '$ref' => '#/components/responses/Forbidden' );
         $responses['404'] = array( '$ref' => '#/components/responses/NotFound' );
         $responses['429'] = array( '$ref' => '#/components/responses/TooManyRequests' );
+        // the problems the operation names: each status with its codes (code is one of them)
+        foreach ( isset( $operation['problems'] ) ? $operation['problems'] : array() as $status => $codes )
+            $responses[(string)$status] = array( 'description' => 'A problem: ' . implode( ', ', $codes ) . '.',
+                                                 'content' => array( 'application/problem+json' => array( 'schema' => array(
+                                                     'allOf' => array( array( '$ref' => '#/components/schemas/Problem' ),
+                                                                       array( 'type' => 'object', 'properties' => array( 'code' => array( 'type' => 'string', 'enum' => $codes ) ) ) ) ) ) ) );
+        ksort( $responses, SORT_STRING );
         $object['responses'] = $responses;
         if ( $operation['deprecated'] !== null )
         {

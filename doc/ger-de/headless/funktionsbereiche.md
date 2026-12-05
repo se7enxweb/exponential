@@ -218,6 +218,7 @@ Die Website schaltet den Bereich mit `EnabledSetList[]=myshop` ein. Die Operatio
 | `deprecated` | nein | der Grund; markiert die Operation in beiden Formaten als veraltet |
 | `internal` | nein | `true`: nie für eine öffentliche Anfrage sichtbar |
 | `events` | nein | die Ereignisarten, die die Operation auslösen kann (in `/operations` aufgeführt) |
+| `problems` | nein | Status => Problem-Codes, mit denen die Operation neben den gemeinsamen antwortet (`409 => array( 'already_submitted' )`): jeder Status wird eine Antwort der OpenAPI-Operation, und `Problem.code` führt jeden genannten Code |
 
 Der Handler bekommt die Eingabe bereits gegen das Eingabe-Schema geprüft (mit dem `expJsonSchemaValidator` des
 Kernels: Typen, `enum`, `required`, `additionalProperties`, Längen, `pattern`, `minimum`/`maximum`, `items`, `oneOf`
