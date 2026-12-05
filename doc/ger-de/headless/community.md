@@ -17,6 +17,10 @@ Inhaltsobjekte unter ihrem Knoten (Klassen aus `expservices.ini [Community]`).
 anonyme Rolle es hat); Moderieren `content/hide`. Abstimmen ist eine Einsendung des Umfrageformulars über den Bereich
 `forms`.
 
+**Adressen.** Die Felder eines Eintrags folgen der Regel der GraphQL-API (graphql.ini): `HiddenFieldList[]` und
+`HiddenDatatypeList[]` werden nie geliefert, ein E-Mail-Feld (`AnonymousHiddenDatatypeList[]`) nur angemeldeten
+Anfragen, außer `AnonymousAllowedFieldList[]` nennt es. Ein anonymer Leser bekommt nie die Adresse eines Kommentators.
+
 **Standardmäßig aus.** Pro Siteaccess einschalten:
 
 ```ini
