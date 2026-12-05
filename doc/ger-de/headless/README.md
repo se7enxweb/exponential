@@ -52,6 +52,7 @@ HTTP 404 erhalten, schalten Sie die API zuerst ein: [Betrieb, „Die API einscha
 | 2r | [Handel](handel.md) | der Bereich commerce: Produkte mit Preisen (MwSt., Rabatte, andere Währung) und Optionen, die eigenen Bestellungen, Warenkorb (Token oder Benutzer), Checkout über die Operationen und Gateways des Shops, Wunschliste |
 | 2s | [Zugriff: was darf ich?](zugriff.md) | der Bereich access: je Knoten, was der Anfragende darf (bearbeiten, entfernen, verschieben, welche Klassen anlegen, welche Sprachen übersetzen), und Modulfunktionen als yes, limited oder no |
 | 2t | [Navigation](navigation.md) | der Bereich navigation: Menüs (Klassen aus menu.ini, Tiefe) und Brotkrumen ab der Wurzel der Site, wie der Anfragende sie lesen darf |
+| 2u | [Beziehungen, Zustände, Sektionen und Papierkorb](objekte.md) | der Bereich objects: Beziehungen in beide Richtungen mit ihrer Art, Zustände eines Objekts, Sektionen, Papierkorb |
 | 2a | [Datentypen in GraphQL](datentypen.md) | die GraphQL-Form jedes Datentyps beim Lesen und das String-Format jedes Datentyps beim Schreiben |
 | 3 | [Authentifizierung](authentifizierung.md) | anonymer Zugriff, persönliche API-Schlüssel, öffentliche Leseschlüssel, auf Siteaccesses beschränkte Schlüssel, OAuth-Token, Sessions; Rotation; die benötigten Rollen und Richtlinien |
 | 4 | [Cache-Tags und Invalidierung](caching-und-invalidierung.md) | der Antwort-Cache, ETags, HTTP-Caching, das Leeren des CDN und der Cache des SDK |
