@@ -68,6 +68,7 @@ HTTP 404 erhalten, schalten Sie die API zuerst ein: [Betrieb, „Die API einscha
 | 8 | [Kompatibilität und Upgrades](kompatibilitaet-und-upgrades.md) | was stabil bleibt, wie etwas als veraltet markiert wird, welche PHP- und Exponential-Versionen unterstützt werden, wie Sie sicher aktualisieren |
 | 9 | [Leitfaden für Maintainer](leitfaden-fuer-maintainer.md) | wo der Code liegt; wie Sie ein Feld, einen Datentyp, eine Mutation oder eine Ereignisart hinzufügen; die Tests; die Release-Checkliste |
 | 10 | [Rezepte](rezepte.md) | 30 vollständige Rezepte: Listen, Menüs, Suche, Bilder, Formulare, Vorschauen, Multisite, Sprachen, Sitemaps, statische Neuaufbauten und mehr |
+| 11 | [Das TypeScript SDK: erste Schritte](typescript-sdk.md) | eine erste App in fünf Minuten, die Full-Stack-Starter, welche Pakete passen, Codegen, Schlüssel, Webhooks, Tests mit dem Mock, die Pakete, die auf Kernel-Funktionen warten |
 
 Jede Seite steht für sich: Die Fakten, die eine Seite braucht, werden dort wiederholt, und jede Seite verweist auf die
 Seite, die tiefer geht. Die Funktionsseite [Die GraphQL-API](../funktionen/6.0/graphql.md) ist die ursprüngliche

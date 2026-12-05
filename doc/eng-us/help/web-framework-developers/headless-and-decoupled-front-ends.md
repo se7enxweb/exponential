@@ -17,11 +17,12 @@ replace ([Headless Exponential](../creators/app-creators/headless-exponential.md
 ## Contents
 
 1. [What you keep and what you replace](#what-you-keep-and-what-you-replace)
-2. [Reading content](#reading-content)
-3. [Rich text, images and links](#rich-text-images-and-links)
-4. [Preview](#preview)
-5. [Caching and purging](#caching-and-purging)
-6. [Hybrid first](#hybrid-first)
+2. [A JavaScript or TypeScript front end](#a-javascript-or-typescript-front-end)
+3. [Reading content](#reading-content)
+4. [Rich text, images and links](#rich-text-images-and-links)
+5. [Preview](#preview)
+6. [Caching and purging](#caching-and-purging)
+7. [Hybrid first](#hybrid-first)
 
 ## What you keep and what you replace
 
@@ -31,6 +32,21 @@ replace ([Headless Exponential](../creators/app-creators/headless-exponential.md
 | roles and policies, checked on every API call | routing, URL handling |
 | the administration and the layouts editor for editors | rendering of layouts |
 | search, media storage, image aliases | client-side state and caching |
+
+## A JavaScript or TypeScript front end
+
+For Next.js, Nuxt, SvelteKit, Astro, React, Vue and most other JavaScript frameworks, read through the GraphQL API
+(`/api/graphql`) with the `@exponentialcms` TypeScript SDK: typed queries generated from your site's classes, cache
+tags on every answer, a webhook route that purges exactly what changed, and draft previews. One command writes a
+working starter project:
+
+```sh
+npx github:se7enxweb/create-exponentialcms my-site --sdk-source github --framework next --url https://www.example.com --siteaccess site
+```
+
+Start with [The TypeScript SDK: getting started](../../headless/typescript-sdk.md); the
+[headless documentation](../../headless/README.md) is the reference behind it. The REST API below stays available
+for other languages and older integrations.
 
 ## Reading content
 

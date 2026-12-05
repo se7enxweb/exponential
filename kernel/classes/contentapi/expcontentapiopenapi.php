@@ -185,6 +185,15 @@ class expContentApiOpenApi
                     $property['deprecated'] = true;
                     $property['description'] .= ' Deprecated: ' . $attribute['deprecated'];
                 }
+                // graphql.ini AnonymousHiddenDatatypeList[] (an e-mail address): null for an anonymous request, as in GraphQL
+                if ( !expGraphQLClassCatalogue::isAnonymousReadable( $attribute ) )
+                {
+                    $description = isset( $property['description'] ) ? (string)$property['description'] : '';
+                    unset( $property['description'] );
+                    if ( !( isset( $property['type'] ) && is_array( $property['type'] ) && in_array( 'null', $property['type'], true ) ) )
+                        $property = expContentApiFieldMapper::nullable( $property );
+                    $property = array( 'description' => trim( $description . ' Read by signed-in requests only (null for an anonymous request).' ) ) + $property;
+                }
                 $properties[(string)$attribute['identifier']] = $property;
             }
             $schemas[$name . 'Fields'] = array( 'type' => 'object',

@@ -1297,7 +1297,16 @@ und muss sie `SubscriptionMaxDuration` lang offen lassen.
   Klassen; `HiddenFieldList[]` blendet Attribute aus (`ng_article/internal_note`, oder `*/internal_note` in jeder
   Klasse); `HiddenDatatypeList[]` blendet Datentypen aus (standardmäßig `ezuser` und `ezpassword`: Logins,
   E-Mail-Adressen und Passwort-Hashes stehen nie im Schema). Inhalt einer Klasse, die nicht im Schema steht, ist `null`,
-  auch wo der Benutzer ihn lesen darf.
+  auch wo der Benutzer ihn lesen darf. `HiddenFieldList[]` blendet standardmäßig die Adressen der Standard-Formularklassen
+  aus: den Empfänger (`recipient`), an den ein Formular seine Mail schickt, und die Adresse des Absenders, die es
+  sammelt (`feedback_form/recipient`, `feedback_form/email`, `ng_contact_form/recipient`, `ng_contact_form/sender_email`
+  und die übrigen Empfänger der `ng_*_form`-Klassen und von `cjw_feedback_form`).
+- **E-Mail-Adressen werden nicht anonym gelesen.** Ein Feld eines Datentyps aus `AnonymousHiddenDatatypeList[]`
+  (standardmäßig `ezemail`) bleibt im Schema, ist für eine anonyme Anfrage aber `null`, was immer die Rolle Anonymous
+  lesen darf; eine mit Token, persönlichem API-Schlüssel oder Sitzung angemeldete Anfrage liest es, wie die Rechte des
+  Benutzers es erlauben. `AnonymousAllowedFieldList[]` nennt die Adressen, die öffentlich sein sollen
+  (`contact/public_email`, oder `*/public_email` in jeder Klasse); `AnonymousHiddenDatatypeList[]` allein, eine leere
+  Liste, schaltet die Regel ab.
 - **Introspection** (das Schema lesen, wie es ein GraphQL-Client oder der Playground tut) ist standardmäßig nur für
   angemeldete Anfragen erlaubt (`Introspection=signed-in`): Anonyme Besucher können Abfragen ausführen, aber das Schema
   nicht auflisten. `enabled` erlaubt sie allen, `disabled` niemandem (die Konsolenbefehle geben es trotzdem aus).
@@ -1827,7 +1836,7 @@ lesen.
 
 `settings/graphql.ini`, jede Einstellung mit ihrem Standard: [[GraphQLSettings]](../../beispiele/ini-einstellungen/graphql/GraphQLSettings.md)
 (`Enabled`, `SiteAccessList[]`, `LibraryPath`, `NamingStyle`, `ClassList[]`, `ExcludedClassList[]`,
-`HiddenFieldList[]`, `HiddenDatatypeList[]`, `Introspection`, `MaxDepth`, `MaxComplexity`, `MaxListLimit`,
+`HiddenFieldList[]`, `HiddenDatatypeList[]`, `AnonymousHiddenDatatypeList[]`, `AnonymousAllowedFieldList[]`, `Introspection`, `MaxDepth`, `MaxComplexity`, `MaxListLimit`,
 `DefaultListLimit`, `PersistedQueries`, `AutomaticPersistedQueries`, `MaxPersistedQueries`, `PersistedQueriesOnly`,
 `PersistedQueryDirectoryList[]`, `MaxQueryLength`, `ResponseCache`, `ResponseCacheTtl`, `CredentialCacheTtl`, `CacheTags`, `RateLimit`,
 `RateLimitAnonymous`, `RateLimitWindow`, `RateLimitPublicKey`, `SchemaExtensionList[]`, `ImageAliasList[]`, `MutationsEnabled`,
