@@ -88,8 +88,30 @@ keeps out gets 403. The pages call the same functions, so a fix in one is a fix 
 
 ## Events
 
-None of its own. The editorial events (`approval.requested`, `approval.decided`) stay in the set editorial; a
-notification about a new message is a matter of the user's notification settings, not of this set.
+`collaboration.message.added` (fields `itemId`, `itemType`, `messageId`) is an event **for one recipient**: when a
+message is added to an item, each participant but its author hears it, and nobody else. A group participant stands for
+its enabled members (nested groups included); one message reaches at most 200 users. Every path of a message notes it,
+because all of them go through `expCollaborationActions::addMessage()`: `collaboration.messages.add`,
+`editorial.approval.comment` and the comment of the approval page.
+
+- It is heard over the GraphQL subscription stream (`contentEvents(events: [collaboration_message_added])` at
+  `/api/graphql/subscribe`, SSE or WebSocket) and `events.feed`, by a user with `collaboration/*`.
+- **It never goes to a webhook**: an end point cannot ask for it (422 `recipient_only`), and a replay never sends it.
+- It carries ids only, never the text: the message itself comes from `collaborationItem`, which checks that the user
+  may still open the item.
+
+```bash
+curl -N -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+     -d '{"query":"subscription { contentEvents(events: [collaboration_message_added]) { id event time data { name value } } }"}' \
+     https://www.example.com/api/graphql/subscribe
+```
+
+The editorial events (`approval.requested`, `approval.decided`) stay in the set editorial; a notification about a new
+message (the bell, e-mail) is a matter of the user's notification settings.
+
+**Fixed with it.** An item with a user group among its participants (an approval with approver groups) failed for a
+member before the group's own check (`eZCollaborationItem::userIsParticipant()` read the ids of `eZUser::groups()` as
+objects); it answers again, on the pages and through the API.
 
 ## Settings
 
@@ -100,7 +122,8 @@ None of its own; the collaboration types are `collaboration.ini [HandlerSettings
 `tests/tests/kernel/classes/api/expApiCollaborationOperationsTest.php`: valid descriptors that name their problems,
 registered and off, only `collaboration/*` and never public, the shapes of an item, a participant (no address) and a
 message, the group manager's refusals as problems, a message refused as the page refuses it, the pages calling the
-shared functions.
+shared functions, the recipients of `collaboration.message.added` (never the author, group members, at most 200, never
+a webhook), a group participant in the participant check.
 
 ## Related pages
 
