@@ -6,4 +6,6 @@
 - [x] 4 editorial.approval.comment on the shared rule (409 closed)
 - [x] 5 policy collaboration/*, never public; problems named; off by default
 - [x] 6 docs EN and DE, index rows; test without a database; sandbox proof (API and pages)
-- [ ] 7 a recipient-only event for a new message (never a webhook), when the notifications set takes it
+- [x] 7 a recipient-only event for a new message (never a webhook): collaboration.message.added from
+      expCollaborationActions::addMessage(), each participant but the author, group members (at most 200); with it
+      eZCollaborationItem::userIsParticipant() fixed for group participants

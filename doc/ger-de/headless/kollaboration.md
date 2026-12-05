@@ -91,9 +91,26 @@ beiden ist.
 
 ## Ereignisse
 
-Keine eigenen. Die redaktionellen Ereignisse (`approval.requested`, `approval.decided`) bleiben im Bereich editorial;
-eine Benachrichtigung über eine neue Nachricht ist Sache der Benachrichtigungseinstellungen des Benutzers, nicht
-dieses Bereichs.
+`collaboration.message.added` (Felder `itemId`, `itemType`, `messageId`) ist ein Ereignis **für eine Empfängerin oder
+einen Empfänger**: wird einem Eintrag eine Nachricht hinzugefügt, hört es jeder Beteiligte außer der Autorin oder dem
+Autor, sonst niemand. Eine beteiligte Benutzergruppe steht für ihre aktiven Mitglieder (verschachtelte Gruppen
+eingeschlossen); eine Nachricht erreicht höchstens 200 Benutzer. Jeder Weg einer Nachricht meldet es, denn alle gehen
+über `expCollaborationActions::addMessage()`: `collaboration.messages.add`, `editorial.approval.comment` und der
+Kommentar der Freigabeseite.
+
+- Es ist über den GraphQL-Subscription-Strom (`contentEvents(events: [collaboration_message_added])` unter
+  `/api/graphql/subscribe`, SSE oder WebSocket) und `events.feed` zu hören, für Benutzer mit `collaboration/*`.
+- **Es geht nie an einen Webhook**: ein Endpunkt kann es nicht verlangen (422 `recipient_only`), und ein erneutes
+  Senden schickt es nie.
+- Es trägt nur IDs, nie den Text: die Nachricht selbst liefert `collaborationItem`, das prüft, ob der Benutzer den
+  Eintrag noch öffnen darf.
+
+Die redaktionellen Ereignisse (`approval.requested`, `approval.decided`) bleiben im Bereich editorial; eine
+Benachrichtigung über eine neue Nachricht (Glocke, E-Mail) ist Sache der Benachrichtigungseinstellungen des Benutzers.
+
+**Damit behoben.** Ein Eintrag mit einer Benutzergruppe unter den Beteiligten (eine Freigabe mit Freigabegruppen)
+scheiterte für ein Mitglied vor der Prüfung der Gruppe (`eZCollaborationItem::userIsParticipant()` las die IDs von
+`eZUser::groups()` als Objekte); er antwortet wieder, auf den Seiten und über die API.
 
 ## Einstellungen
 
@@ -104,7 +121,8 @@ Keine eigenen; die Kollaborationstypen stehen wie bisher in `collaboration.ini [
 `tests/tests/kernel/classes/api/expApiCollaborationOperationsTest.php`: gültige Deskriptoren, die ihre Probleme
 nennen, registriert und aus, nur `collaboration/*` und nie öffentlich, die Form eines Eintrags, eines Beteiligten
 (ohne Adresse) und einer Nachricht, die Ablehnungen der Gruppenverwaltung als Probleme, eine Nachricht abgelehnt wie
-auf der Seite, die Seiten rufen die gemeinsamen Funktionen.
+auf der Seite, die Seiten rufen die gemeinsamen Funktionen, die Empfänger von `collaboration.message.added` (nie die
+Autorin, Gruppenmitglieder, höchstens 200, nie ein Webhook), eine beteiligte Gruppe in der Beteiligtenprüfung.
 
 ## Verwandte Seiten
 
