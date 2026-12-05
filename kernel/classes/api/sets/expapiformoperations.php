@@ -25,6 +25,15 @@ class expApiFormOperations implements expApiOperationProvider
     /** @var callable|null tests: function( eZContentObject, eZContentObjectTreeNode, eZInformationCollection ): bool instead of the collector mail */
     public static $mailer = null;
 
+    /** @var callable|null tests: function( int $nodeId ): array( node, object ), instead of form()'s fetch */
+    public static $formLoader = null;
+
+    /** @var callable|null tests: function( eZContentObject $object ): array[], instead of expInfoCollectionForm::formFields() */
+    public static $fieldLister = null;
+
+    /** @var callable|null tests: function( eZContentObject $object, array $values ), instead of expInfoCollectionForm::collect() */
+    public static $collector = null;
+
     public function set()
     {
         return 'forms';
@@ -97,6 +106,8 @@ class expApiFormOperations implements expApiOperationProvider
                        'nodeId' => $nodeId,
                        'values' => array( 'type' => 'object', 'description' => 'Field identifier => value (text, number, boolean, choice id), as the schema of forms.definition says.' ) ) ),
                    'output' => array( '$ref' => '#/components/schemas/FormsSubmitted' ), 'policy' => 'public', 'events' => array(),
+                   'problems' => array( 401 => array( 'unauthorized' ), 403 => array( 'forbidden' ), 404 => array( 'not_found' ),
+                                        409 => array( 'not_api_submittable', 'already_submitted' ), 422 => array( 'invalid', 'unknown_field' ) ),
                    'handler' => array( __CLASS__, 'submit' ) ),
             array( 'id' => 'forms.submissions', 'http' => array( 'GET', '/forms/{nodeId}/submissions' ), 'summary' => 'The submissions of a form, newest first.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'nodeId' ), 'properties' => array(
@@ -178,6 +189,8 @@ class expApiFormOperations implements expApiOperationProvider
      */
     protected static function form( $nodeId )
     {
+        if ( self::$formLoader !== null )
+            return call_user_func( self::$formLoader, (int)$nodeId );
         $node = eZContentObjectTreeNode::fetch( (int)$nodeId );
         $object = $node instanceof eZContentObjectTreeNode ? $node->attribute( 'object' ) : null;
         if ( !$object instanceof eZContentObject || !$node->canRead() || (int)$object->attribute( 'status' ) !== eZContentObject::STATUS_PUBLISHED
@@ -218,7 +231,7 @@ class expApiFormOperations implements expApiOperationProvider
         $class = (string)$object->attribute( 'class_identifier' );
         $fields = array();
         $submittable = true;
-        foreach ( expInfoCollectionForm::formFields( $object ) as $f )
+        foreach ( self::$fieldLister !== null ? call_user_func( self::$fieldLister, $object ) : expInfoCollectionForm::formFields( $object ) as $f )
         {
             if ( expApiOperationCall::fieldShown( $class, (string)$f['identifier'], (string)$f['type'], true ) )
                 $fields[] = $f;
@@ -228,6 +241,20 @@ class expApiFormOperations implements expApiOperationProvider
         return array( $fields, $submittable );
     }
 
+    /**
+     * @param array $values field identifier => value of a submission
+     * @param eZContentObject|array[] $form the form, or its shown fields (shownFields(), tests)
+     * @return string[] the identifiers of the submission that are not fields the definition offers
+     */
+    public static function unknownFields( array $values, $form )
+    {
+        $fields = $form instanceof eZContentObject ? self::shownFields( $form )[0] : (array)$form;
+        $offered = array();
+        foreach ( $fields as $f )
+            $offered[(string)$f['identifier']] = true;
+        return array_values( array_map( 'strval', array_diff_key( $values, $offered ) ? array_keys( array_diff_key( $values, $offered ) ) : array() ) );
+    }
+
     public static function submit( array $input, expApiOperationCall $call )
     {
         list( $node, $object ) = self::form( $input['nodeId'] );
@@ -235,9 +262,16 @@ class expApiFormOperations implements expApiOperationProvider
         if ( !$submittable )
             throw new expApiProblem( 409, 'A required field of this form is hidden from the API (graphql.ini HiddenFieldList[]): submit it on the site.', 'not_api_submittable' );
         $values = is_array( $input['values'] ) ? $input['values'] : array();
+        // only the fields the definition offers: a hidden collector (graphql.ini HiddenFieldList[], HiddenDatatypeList[],
+        // a recipient or sender address of the site) or any other attribute is never taken from a submission, so the
+        // API cannot set what the site configures (the form as a mail relay)
+        $unknown = self::unknownFields( $values, $object );
+        if ( $unknown )
+            throw new expApiProblem( 422, 'Not fields of this form the API may submit: ' . implode( ', ', $unknown ) . '.', 'unknown_field',
+                                     array( 'errors' => array_map( function ( $f ) { return array( 'field' => (string)$f, 'message' => 'not a field of this form' ); }, $unknown ) ) );
         try
         {
-            $collection = expInfoCollectionForm::collect( $object, $values );
+            $collection = self::$collector !== null ? call_user_func( self::$collector, $object, $values ) : expInfoCollectionForm::collect( $object, $values );
         }
         catch ( expServiceException $e )
         {
