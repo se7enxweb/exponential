@@ -129,6 +129,9 @@ class AdminTokenContrastTest extends PHPUnit\Framework\TestCase
             $pairs[] = array( '--a4-muted', "--a4-$state-bg", 4.5 );
         }
         $pairs[] = array( '--a4-on-accent', '--a4-accent-strong', 4.5 );
+        // the text of a plain badge on its soft fill (components.css .a4-badge); the stacked soft surfaces are
+        // checked in testThePlainBadgeKeepsItsContrastOnStackedSoftSurfaces()
+        $pairs[] = array( '--a4-badge-ink', '--a4-soft', 4.5 );
         // the main language's badge: the card colour on an ink fill (components.css .a4-lang.is-main)
         $pairs[] = array( '--a4-card', '--a4-ink', 4.5 );
         // the bar that marks a current or just-moved row on the accent tint
@@ -179,6 +182,34 @@ class AdminTokenContrastTest extends PHPUnit\Framework\TestCase
                 if ( $ratio < $needed )
                 {
                     $failures[] = sprintf( '%s: %s on %s is %.2F:1, needs %.1F:1', $mode, $front, $pair[1], $ratio, $needed );
+                }
+            }
+        }
+        $this->assertSame( array(), $failures );
+    }
+
+    /**
+     * A plain badge draws --a4-badge-ink on --a4-soft, and in dark mode soft is translucent: a badge in a soft card
+     * head, in a soft card inside another, lightens with every layer (--a4-muted, slate-400, measured 4.04:1 there).
+     * The badge text keeps 4.5:1 on one to four soft layers over the card, and on soft over slate-700.
+     */
+    public function testThePlainBadgeKeepsItsContrastOnStackedSoftSurfaces()
+    {
+        $failures = array();
+        foreach ( self::$modes as $mode => $tokens )
+        {
+            $unders = array( 'the card' => $tokens['--a4-card'], 'slate-700' => '#334155' );
+            foreach ( $unders as $name => $under )
+            {
+                $back = $under;
+                for ( $layers = 1; $layers <= 4; $layers++ )
+                {
+                    $back = self::opaque( $tokens['--a4-soft'], $back );
+                    $ratio = self::ratio( $tokens['--a4-badge-ink'], $back );
+                    if ( $ratio < 4.5 )
+                        $failures[] = sprintf( '%s: --a4-badge-ink on %d soft layer(s) over %s is %.2F:1', $mode, $layers, $name, $ratio );
+                    if ( $name === 'slate-700' )
+                        break;
                 }
             }
         }
