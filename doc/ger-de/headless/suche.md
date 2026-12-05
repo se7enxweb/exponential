@@ -87,9 +87,24 @@ den man als Nächstes schreiben sollte. Braucht die neue Richtlinien-Funktion `s
 Antworten von `search.query` tragen den Cache-Tag `exp-search`; anonyme Antworten sind für
 `[ContentApiSettings] AnonymousMaxAge` Sekunden cachebar.
 
+## Gespeicherte Suchen
+
+Angemeldete Benutzer speichern Suchen (Text, Sektion, Teilbaum) unter einem Namen. Es sind die Lesezeichen von
+`content/search`, die auch die Administration führt (Lesezeichen-Art `search`); eine in einem gespeicherte Suche
+steht im anderen.
+
+| Operation | REST | Was |
+|---|---|---|
+| `search.saved.list` | `GET /api/content/v1/search/saved` | die eigenen gespeicherten Suchen: `id`, `name`, `q`, `sectionId`, `subtreeId`, `folderId` |
+| `search.saved.create` | `POST /api/content/v1/search/saved` | `q` (Pflicht), `name`, `sectionId`, `subtreeId`, `folderId`; dieselbe Suche erneut behält einen Eintrag mit dem neuen Namen |
+| `search.saved.delete` | `DELETE /api/content/v1/search/saved/{id}` | entfernt eine |
+| `search.saved.run` | `GET /api/content/v1/search/saved/{id}/run?limit=&offset=` | die Treffer, wie `search.query` sie liefert |
+
+Nur angemeldete Benutzer, nur die eigenen Suchen (die eines anderen ergibt 404).
+
 ## Als Nächstes in diesem Bereich
 
-Rechtschreibvorschläge, ähnliche Inhalte, gespeicherte Suchen mit Benachrichtigung sowie semantische und hybride Suche
+Rechtschreibvorschläge, ähnliche Inhalte, Benachrichtigung zu gespeicherten Suchen sowie semantische und hybride Suche
 (mit den Embeddings des Intelligence-Bereichs) folgen in späteren Änderungen.
 
 ## Tests

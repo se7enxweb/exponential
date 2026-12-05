@@ -108,9 +108,25 @@ write next. Needs the new policy function `search/stats` (an administrator has i
 Answers of `search.query` carry the cache tag `exp-search`; anonymous answers are cacheable for
 `[ContentApiSettings] AnonymousMaxAge` seconds.
 
+## Saved searches
+
+A signed-in user keeps searches (text, section, subtree) under a name. They are the bookmarks of `content/search` the
+administration keeps (the bookmark kind `search`, bookmark.ini `[BookmarkTypeSettings] TypeList[]=search`), so a search
+saved in one is in the other. Offered where the table of system page bookmarks exists.
+
+| Operation | REST | What |
+|---|---|---|
+| `search.saved.list` | `GET /api/content/v1/search/saved` | the requester's saved searches: `id`, `name`, `q`, `sectionId`, `subtreeId`, `folderId` |
+| `search.saved.create` | `POST /api/content/v1/search/saved` | `q` (required), `name`, `sectionId`, `subtreeId`, `folderId`; the same search again keeps one entry and takes the new name |
+| `search.saved.delete` | `DELETE /api/content/v1/search/saved/{id}` | removes one |
+| `search.saved.run` | `GET /api/content/v1/search/saved/{id}/run?limit=&offset=` | the hits, as `search.query` answers them |
+
+Signed-in users only, their own searches only (another user's answers 404). Creating and removing need only the key
+scope `read`: they change only the requester's bookmarks.
+
 ## Next in this set
 
-Spelling suggestions, similar content, saved searches with alerts, and semantic and hybrid search (with the
+Spelling suggestions, similar content, alerts for saved searches, and semantic and hybrid search (with the
 embeddings of the Intelligence set) follow in later changes.
 
 ## Tests
