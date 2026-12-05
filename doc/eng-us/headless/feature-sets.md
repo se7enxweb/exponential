@@ -228,6 +228,17 @@ A provider with one fault (a schema without the set prefix, a reference to a mis
 path the content API already has, a `GET` argument that is an object ...) is left out whole, with the reason in the
 error log, so a broken set never becomes half a contract.
 
+### Content fields and privacy
+
+An operation that answers values of content fields applies the rule of the GraphQL API (graphql.ini
+`[GraphQLSettings]`) through one helper: `expApiOperationCall::fieldShown( class, attribute, datatype, signedIn )`, or
+`$call->showsField( $attribute )` for the request. `HiddenFieldList[]` and `HiddenDatatypeList[]` are never answered (by
+default user accounts, passwords and the recipient and sender addresses of the standard forms); a field of
+`AnonymousHiddenDatatypeList[]` (`ezemail` by default) only to signed-in requests, unless `AnonymousAllowedFieldList[]`
+names it. A public read key counts as anonymous. The content REST API answers such a field as `null` for an anonymous
+request, and the OpenAPI document marks it nullable, as the SDL does. `expApiFieldPrivacyTest` walks every set of
+`ProviderList[]` and fails for one that reads content fields without the helper.
+
 ## How the descriptor becomes OpenAPI and GraphQL
 
 | Descriptor | OpenAPI 3.1 | GraphQL |
