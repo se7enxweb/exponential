@@ -198,7 +198,7 @@ class expApiSearchOperations implements expApiOperationProvider
         $result = self::runEngine( $text, $params );
         $terms = self::terms( $text );
         foreach ( self::contents( $repository, $result, isset( $input['language'] ) ? $input['language'] : false ) as $content )
-            $answer['hits'][] = self::hit( $content, $terms );
+            $answer['hits'][] = self::hit( $content, $terms, $call );
         $answer['total'] = isset( $result['SearchCount'] ) ? (int)$result['SearchCount'] : count( $answer['hits'] );
         // the search statistics, as the search page keeps them (site.ini [SearchSettings] LogSearchStats): first pages only
         if ( $text !== '' && $offset === 0 && self::$engine === null && eZINI::instance()->variable( 'SearchSettings', 'LogSearchStats' ) === 'enabled' )
@@ -329,7 +329,7 @@ class expApiSearchOperations implements expApiOperationProvider
      * @param string[] $terms
      * @return array a SearchHit
      */
-    public static function hit( expGraphQLContent $content, array $terms )
+    public static function hit( expGraphQLContent $content, array $terms, $call = null )
     {
         $location = $content->location();
         $name = $content->name();
@@ -344,20 +344,27 @@ class expApiSearchOperations implements expApiOperationProvider
             'published' => gmdate( 'c', $content->published() ),
             'modified' => gmdate( 'c', $content->modified() ),
             'highlight' => self::highlight( $name, $terms ),
-            'snippet' => self::snippet( self::texts( $content ), $terms ),
+            'snippet' => self::snippet( self::texts( $content, $call ), $terms ),
         );
     }
 
     /**
      * @param expGraphQLContent $content
+     * @param expApiOperationCall|null $call the request: the fields it may not be answered (expApiOperationCall::showsField())
+     *                                    never give a snippet; null: as an anonymous request
      * @return string[] the plain texts of its text fields (string, text, rich text), in class order
      */
-    protected static function texts( expGraphQLContent $content )
+    protected static function texts( expGraphQLContent $content, $call = null )
     {
         $texts = array();
         foreach ( (array)$content->dataMap() as $attribute )
         {
             if ( !$attribute instanceof eZContentObjectAttribute )
+                continue;
+            $shown = $call instanceof expApiOperationCall ? $call->showsField( $attribute, (string)$content->classIdentifier() )
+                   : expApiOperationCall::fieldShown( (string)$content->classIdentifier(), (string)$attribute->attribute( 'contentclass_attribute_identifier' ),
+                                                      (string)$attribute->attribute( 'data_type_string' ), false );
+            if ( !$shown )
                 continue;
             $type = (string)$attribute->attribute( 'data_type_string' );
             if ( in_array( $type, array( 'ezstring', 'eztext' ), true ) )
