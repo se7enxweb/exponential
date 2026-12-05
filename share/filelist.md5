@@ -24895,7 +24895,7 @@ aff49465767d1493865576806c630b7b  kernel/classes/api/sets/expapianalyticsoperati
 c1b40345a7e4662d4b036fd3ed14daf9  kernel/classes/api/sets/expapiauditoperations.php
 83c8028740c48403e935fa87d00fa66e  kernel/classes/api/sets/expapihealthoperations.php
 99c2ee8694617e4bed2c43edb1b2ead7  kernel/classes/api/sets/expapii18noperations.php
-4c4a395871534f3ca2f1a1d8e293cf9b  kernel/classes/api/sets/expapimediaoperations.php
+215b975e45416577610e2c74ea9f5c70  kernel/classes/api/sets/expapimediaoperations.php
 e16a24a72d7d7b4cb8d9c83c4a913004  kernel/classes/api/sets/expapisearchoperations.php
 b5dd8adc355bc0ac7916102da979e625  kernel/classes/api/sets/expapiseooperations.php
 6a91fd8666b706437e1224a123ab6ccf  kernel/classes/api/sets/expapisiteoperations.php
@@ -29685,7 +29685,7 @@ fdbab4541fae7d18d96987e6b1b23f69  tests/tests/kernel/classes/api/expApiAnalytics
 bb7882811664cdde8a2b4501bc1f21a2  tests/tests/kernel/classes/api/expApiEzjscoreBridgeTest.php
 726fc49dc9613f2b6adcee12bd1ab4d6  tests/tests/kernel/classes/api/expApiHealthOperationsTest.php
 615336ab79509367e7e7f8ef40a4fafd  tests/tests/kernel/classes/api/expApiI18nOperationsTest.php
-e71a1552564241e1bca53545879f7fa2  tests/tests/kernel/classes/api/expApiMediaOperationsTest.php
+7b66e3b165170ca23236d88dd242d673  tests/tests/kernel/classes/api/expApiMediaOperationsTest.php
 a65de98c3bd7197e2515c4ebb3bc6324  tests/tests/kernel/classes/api/expApiOperationTest.php
 e8a53d9066ede77253da37754428e19c  tests/tests/kernel/classes/api/expApiSearchOperationsTest.php
 7c3fb5beaa8ab1c106bb5067aec22769  tests/tests/kernel/classes/api/expApiSeoOperationsTest.php
@@ -32056,7 +32056,7 @@ ef0318b88e6088d9d7b7bb21ec527b6d  doc/eng-us/headless/events-and-webhooks.md
 c61bdb813348be7c37dcd4d4f1fcbcdd  doc/eng-us/headless/operations.md
 9c8f557204f9d08be8b5b3df452e16ab  doc/eng-us/headless/compatibility-and-upgrades.md
 4e64fa97ceb813995ed931adea51a4c7  doc/eng-us/headless/maintainer-guide.md
-fa45793296d22ad065782c51c350f3d1  doc/eng-us/headless/media.md
+11c56ac86ca6f24ba6f316759fa1fdcf  doc/eng-us/headless/media.md
 bff77fe9f7876b56209ddd4dc7e77073  doc/eng-us/headless/multi-site.md
 79d8163321dcaa22166bbb9343006eb5  doc/eng-us/headless/cookbook.md
 9b02c36685dad1b3b391e0c0790f5add  doc/ger-de/headless/authentifizierung.md
@@ -32069,7 +32069,7 @@ d1bdaf13fd8dc9f356c3390f493c8387  doc/ger-de/headless/graphql-referenz.md
 b533ae4a87ce392030cbb5766d568ade  doc/ger-de/headless/kompatibilitaet-und-upgrades.md
 03913a6c55b1d99e5307d7d4e0dad043  doc/ger-de/headless/konten.md
 8ff1eaa1253e4cf31ca759932135e36c  doc/ger-de/headless/leitfaden-fuer-maintainer.md
-3bd4ce3bb9b6e11023a947064a6778f4  doc/ger-de/headless/medien.md
+93111aa8335c23cfd84438ff4225be44  doc/ger-de/headless/medien.md
 66056dcee7f76eadd84caadd48c9b0b0  doc/ger-de/headless/mehrere-sites.md
 512ea751f6910db889cf2636d520656b  doc/ger-de/headless/README.md
 aa948bd9c810de631efa9e1e35c6a247  doc/ger-de/headless/analyse-und-audit.md
