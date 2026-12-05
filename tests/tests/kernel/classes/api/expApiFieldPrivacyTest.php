@@ -49,6 +49,8 @@ class expApiFieldPrivacyTest extends PHPUnit\Framework\TestCase
         $this->assertTrue( expApiOperationCall::fieldShown( 'feedback_form', 'email', 'ezemail', true ), 'a visitor\'s own address field stays where it is not hidden' );
         $source = file_get_contents( __DIR__ . '/../../../../../kernel/classes/api/sets/expapiformoperations.php' );
         $this->assertStringContainsString( 'expApiOperationCall::fieldShown(', $source );
+        $this->assertStringContainsString( "'apiSubmittable' => \$submittable", $source, 'a hidden required field is said up front' );
+        $this->assertStringContainsString( 'not_api_submittable', $source );
     }
 
     /** Sets that read content fields but answer none of their values, with the reason */

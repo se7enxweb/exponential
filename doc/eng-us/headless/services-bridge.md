@@ -198,13 +198,29 @@ mutation. Its answer is passed on as it is (no envelope).
 
 ## The starting allowlist
 
-`rest.ini` ships with 699 functions: the headless-useful **reads** of the expservices domains, made with
+`rest.ini` ships with 627 functions: the headless-useful **reads** of the expservices domains, made with
 `exp:api:ezjscore:inventory --allowlist --reads` on the full installation, without the administration internals
 (`expsessionadmin`, `expsession`, `expcache`, `expcronjob`, `expextension`, `exppackage`, `expsystem`, `expaudit`,
 `expworkflow`, the catalogue `expservices`). By domain: expnode 33, expuser 32, expobject 25, expclass 25, exptags 21,
 explayout 21, exporder 20, expurlalias 18, expproduct 18, expversion 17, expimage 17, expstats 16, expattribute 16,
 expsearch 15, expfile 15, and the rest of the content, user, commerce, community and media domains. Writes are
 opt-in per site. The set itself stays off until a site switches it on.
+
+### What the default list leaves out
+
+The operations of the feature sets answer content fields under graphql.ini's privacy rule (hidden fields, e-mail
+addresses for signed-in requests only, see [Feature sets](feature-sets.md#content-fields-and-privacy)); a bridged
+function answers whatever its service returns. So 72 reads are not in the shipped list: every function that answers
+values of content fields (`expattribute::get|value|string|history|languages|byDataType`, `expnode::dataMap|attribute`,
+`expobject::dataMap|attribute|owner`, `expversion::dataMap|compare|creator|allDrafts`, `exptranslation::content`,
+`expproduct::view|viewByObject`, `expsearch::byAttribute`, `expinfocollection::view|summary`), and every one that
+answers data of other users (`expuser` lookups, searches, lists, profiles, login state, roles and policies, existence
+of a login; `expusergroup` members; `exporder` accounts, searches and customers; `expnotification` subscribers;
+`expnewsletter::users`; other users' preferences, baskets and wish lists; `expcollaboration::participants`;
+`expcomment`, `expreply` and `exptopic` by user; `expstats::topowners`; discount members; role holders). The
+first-class operations (`content`, `editorial`, `forms`, `commerce`, `account` ...) cover what front ends need of
+these. **A site that adds a function to `ExposedFunctionList[]` takes responsibility for what it answers**: check
+that it answers no field value, address or data of another person to a request that must not see it.
 
 ## Errors
 
@@ -235,7 +251,7 @@ ExposedFunctionList[]=<section>::<method>
   useful functions with a known input exposed (and the reason for each left out), descriptors typed from
   declarations, a call keeping the service's checks (POST, bearer, refusals mapped), the typed components.
 - Sandbox (the official container image on SQLite, all shipped extensions): the inventory counts above; with the set
-  on, the OpenAPI document has 699 `services` paths and is valid OpenAPI 3.1; the SDL has 699 fields; reads answered
+  on, the OpenAPI document had 699 `services` paths (627 since the default list leaves out field values and other users' data) and is valid OpenAPI 3.1; the SDL had 699 fields; reads answered
   over REST and GraphQL; the ten typed functions validated against real answers with `ValidateAnswers=enabled`; a
   write refused anonymously (401) and done with an admin key over REST and GraphQL; `expini::get` and `exp::core`
   allowlisted and still not exposed.
