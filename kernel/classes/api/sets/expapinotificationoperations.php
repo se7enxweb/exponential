@@ -30,6 +30,9 @@ class expApiNotificationOperations implements expApiOperationEventProvider
 {
     const CREATED = 'notification.created';
 
+    /** A notification type in an input: the registry's IDENTIFIER_PATTERN, as JSON Schema */
+    const TYPE_PATTERN = '^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$';
+
     public function set()
     {
         return 'notifications';
@@ -122,7 +125,9 @@ class expApiNotificationOperations implements expApiOperationEventProvider
         $object = function ( array $properties, array $required = array() ) {
             return array( 'type' => 'object', 'additionalProperties' => false, 'required' => $required, 'properties' => $properties );
         };
-        $filters = array( 'type' => array( 'type' => 'string', 'pattern' => '^[a-z][a-z0-9_]{0,49}$' ),
+        // a type as the registry names it (expUserNotificationTypeRegistry::IDENTIFIER_PATTERN): <source>.<event>
+        $filters = array( 'type' => array( 'type' => 'string', 'maxLength' => 100, 'pattern' => self::TYPE_PATTERN,
+                                           'description' => 'A notification type, <source>.<event> (search.saved_matched ...).' ),
                           'source' => array( 'type' => 'string', 'pattern' => '^[A-Za-z0-9_.\-]{1,50}$' ) );
         $common = array( 'policy' => array( 'usernotification', 'use' ), 'internal' => true );
         return array(
