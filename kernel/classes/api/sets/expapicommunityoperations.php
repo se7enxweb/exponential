@@ -194,10 +194,15 @@ class expApiCommunityOperations implements expApiOperationProvider
     {
         $item = expCommerceExport::contentItem( $node );
         $fields = array();
+        $map = (array)$node->attribute( 'data_map' );
+        // graphql.ini HiddenFieldList[], HiddenDatatypeList[] and the e-mail rule: an anonymous reader never gets the
+        // address of a commenter (expApiOperationCall::showsField())
+        $shown = function ( $id ) use ( $map, $call ) { return !isset( $map[$id] ) || $call->showsField( $map[$id] ); };
         foreach ( (array)$item['fields'] as $id => $value )
-            $fields[(string)$id] = (string)$value;
-        foreach ( (array)$node->attribute( 'data_map' ) as $id => $attribute )
-            if ( $attribute->attribute( 'data_type_string' ) === 'ezxmltext' && $attribute->hasContent() )
+            if ( $shown( $id ) )
+                $fields[(string)$id] = (string)$value;
+        foreach ( $map as $id => $attribute )
+            if ( $attribute->attribute( 'data_type_string' ) === 'ezxmltext' && $attribute->hasContent() && $shown( $id ) )
                 $fields[(string)$id] = trim( strip_tags( str_replace( '</paragraph>', "\n\n", (string)$attribute->attribute( 'data_text' ) ) ) );
         $userId = (int)$call->user->attribute( 'contentobject_id' );
         return array( 'nodeId' => (int)$item['node_id'], 'objectId' => (int)$item['object_id'], 'name' => (string)$item['name'], 'author' => (string)$item['owner_name'],
