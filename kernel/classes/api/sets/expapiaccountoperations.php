@@ -389,7 +389,7 @@ class expApiAccountOperations implements expApiOperationEventProvider
     const PROFILE_DATATYPES = array( 'ezstring', 'eztext', 'ezinteger', 'ezfloat', 'ezboolean', 'ezurl', 'ezemail' );
 
     /** Datatypes never answered or written by the profile, whatever graphql.ini says */
-    const NEVER_DATATYPES = array( 'ezuser', 'ezpassword' );
+    const NEVER_DATATYPES = array( 'ezuser', 'ezpassword', 'sevenxauthentication2fa' );
 
     /** The picture types taken */
     const AVATAR_TYPES = array( 'image/jpeg', 'image/png', 'image/gif', 'image/webp' );

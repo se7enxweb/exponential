@@ -241,7 +241,9 @@ Eine Operation, die Werte von Inhaltsfeldern liefert, wendet die Regel der Graph
 oder `$call->showsField( $attribute )` für die Anfrage. `HiddenFieldList[]` und `HiddenDatatypeList[]` werden nie
 geliefert (standardmäßig Benutzerkonten, Passwörter und die Empfänger- und Absenderadressen der Standardformulare); ein
 Feld aus `AnonymousHiddenDatatypeList[]` (standardmäßig `ezemail`) nur angemeldeten Anfragen, außer
-`AnonymousAllowedFieldList[]` nennt es. Ein öffentlicher Leseschlüssel zählt als anonym. Die Content-REST-API liefert ein
+`AnonymousAllowedFieldList[]` nennt es. Der zweite Faktor einer Anmeldung (`sevenxauthentication2fa`) wird nie
+geliefert, gleich was `HiddenDatatypeList[]` einer Site sagt (`expApiOperationCall::NEVER_DATATYPES`): er gehört nur
+ins Webformular. Ein öffentlicher Leseschlüssel zählt als anonym. Die Content-REST-API liefert ein
 solches Feld einer anonymen Anfrage als `null`, und das OpenAPI-Dokument markiert es wie die SDL als nullable.
 `expApiFieldPrivacyTest` geht alle Bereiche aus `ProviderList[]` durch und schlägt fehl, wenn einer Inhaltsfelder ohne
 den Helfer liest.

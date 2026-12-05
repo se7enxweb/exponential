@@ -236,7 +236,9 @@ An operation that answers values of content fields applies the rule of the Graph
 `$call->showsField( $attribute )` for the request. `HiddenFieldList[]` and `HiddenDatatypeList[]` are never answered (by
 default user accounts, passwords and the recipient and sender addresses of the standard forms); a field of
 `AnonymousHiddenDatatypeList[]` (`ezemail` by default) only to signed-in requests, unless `AnonymousAllowedFieldList[]`
-names it. A public read key counts as anonymous. The content REST API answers such a field as `null` for an anonymous
+names it. The second factor of a sign-in (`sevenxauthentication2fa`) is never answered, whatever a site's
+`HiddenDatatypeList[]` says (`expApiOperationCall::NEVER_DATATYPES`): it belongs to the web form only. A public read
+key counts as anonymous. The content REST API answers such a field as `null` for an anonymous
 request, and the OpenAPI document marks it nullable, as the SDL does. `expApiFieldPrivacyTest` walks every set of
 `ProviderList[]` and fails for one that reads content fields without the helper.
 

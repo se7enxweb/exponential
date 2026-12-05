@@ -78,8 +78,8 @@ geliefert.
 | `account.avatar.delete` | `DELETE /api/content/v1/account/avatar` | `accountAvatarDelete` | das Bild entfernen |
 
 - Felder werden nur geliefert, wo die Feldregeln der API sie erlauben (`expApiOperationCall::fieldShown()`,
-  graphql.ini `HiddenFieldList[]`, `HiddenDatatypeList[]` ...); das Konto selbst (`ezuser`) und Passwörter nie, was
-  immer diese Regeln sagen. Ein Bildfeld wird als Adresse seines Originals geliefert.
+  graphql.ini `HiddenFieldList[]`, `HiddenDatatypeList[]` ...); das Konto selbst (`ezuser`), Passwörter und die
+  Zwei-Faktor-Einrichtung (`sevenxauthentication2fa`) nie, was immer diese Regeln sagen. Ein Bildfeld wird als Adresse seines Originals geliefert.
 - Geändert werden nur Felder aus `[AccountApiSettings] ProfileFieldList[]` (standardmäßig keine), und nur
   textartige Datentypen: `ezstring`, `eztext`, `ezinteger`, `ezfloat`, `ezboolean` (`0`/`1`), `ezurl` (http oder
   https), `ezemail`. Ein Wert wird geprüft, bevor etwas geschrieben wird (eine Zeile und Länge bei `ezstring`, Zahlen,
