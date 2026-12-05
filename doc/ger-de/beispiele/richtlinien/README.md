@@ -56,6 +56,7 @@ Die Richtlinienfunktionen jedes Moduls und die Einschränkungen, die jede tragen
 | [url](url.md) | (keine: `url/*`) |
 | [user](user.md) | `activation`, `audit`, `deactivate`, `hygiene`, `login`, `passkeys_manage`, `password`, `preferences`, `register`, `selfedit`, `sessions`, `sessions_manage` |
 | [visual](visual.md) | (keine: `visual/*`) |
+| [webhook](webhook.md) | `manage`, `read` |
 | [workflow](workflow.md) | (keine: `workflow/*`) |
 
 - [Alle Beispiele](../README.md)

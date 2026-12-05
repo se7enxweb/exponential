@@ -1,7 +1,7 @@
 <?php
 /**
- * The set webhooks (doc/eng-us/headless/webhooks-api.md): valid descriptors, only graphql/administrate and never
- * public, no secret or token in an answer, the delivery log filtered newest first, the event kinds; the changes with
+ * The set webhooks (doc/eng-us/headless/webhooks-api.md): valid descriptors, webhook/read and webhook/manage (with
+ * graphql/administrate as the upgrade path) and never public, no secret or token in an answer, the delivery log filtered newest first, the event kinds; the changes with
  * the key scope webhooks, their settings merged over the current ones, and Setup > GraphQL running the same code.
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -64,8 +64,8 @@ class expApiWebhookOperationsTest extends PHPUnit\Framework\TestCase
         $catalogue = self::catalogue();
         $this->assertSame( array(), $catalogue->errors() );
         $this->assertSame( array( 'webhooks.create', 'webhooks.delete', 'webhooks.deliveries', 'webhooks.eventKinds', 'webhooks.get', 'webhooks.list',
-                                  'webhooks.secret.rotate', 'webhooks.test', 'webhooks.update' ), self::ids( $catalogue ) );
-        foreach ( array( 'webhooks.create', 'webhooks.update', 'webhooks.delete', 'webhooks.secret.rotate' ) as $id )
+                                  'webhooks.replay', 'webhooks.secret.rotate', 'webhooks.test', 'webhooks.update' ), self::ids( $catalogue ) );
+        foreach ( array( 'webhooks.create', 'webhooks.update', 'webhooks.delete', 'webhooks.secret.rotate', 'webhooks.replay' ) as $id )
         {
             $operation = $catalogue->operation( $id );
             $this->assertSame( 'mutation', $operation['kind'], $id );
@@ -83,9 +83,37 @@ class expApiWebhookOperationsTest extends PHPUnit\Framework\TestCase
     {
         $catalogue = self::catalogue();
         $admin = new expApiWebhookTestUser( array( 'graphql/administrate' => 'yes' ) );
-        $this->assertCount( 9, self::ids( $catalogue->visibleTo( $admin, false ) ) );
+        $this->assertCount( 10, self::ids( $catalogue->visibleTo( $admin, false ) ) );
         $this->assertSame( array(), self::ids( $catalogue->visibleTo( $admin, true ) ) );
         $this->assertSame( array(), self::ids( $catalogue->visibleTo( new expApiWebhookTestUser( array( 'graphql/read' => 'yes' ) ), false ) ) );
+    }
+
+    /**
+     * webhook/read sees, webhook/manage changes too; graphql/administrate keeps both (the upgrade path); the page and
+     * the API decide with the same functions.
+     */
+    public function testWebhookReadAndManageWithTheUpgradePath()
+    {
+        $catalogue = self::catalogue();
+        $reads = array( 'webhooks.deliveries', 'webhooks.eventKinds', 'webhooks.get', 'webhooks.list' );
+        $reader = new expApiWebhookTestUser( array( 'webhook/read' => 'yes' ) );
+        $this->assertSame( $reads, self::ids( $catalogue->visibleTo( $reader, false ) ), 'webhook/read: the reads only' );
+        $this->assertTrue( expGraphQLWebhooks::mayRead( $reader ) );
+        $this->assertFalse( expGraphQLWebhooks::mayManage( $reader ) );
+        $manager = new expApiWebhookTestUser( array( 'webhook/manage' => 'yes' ) );
+        $this->assertCount( 10, self::ids( $catalogue->visibleTo( $manager, false ) ), 'webhook/manage includes webhook/read' );
+        $this->assertTrue( expGraphQLWebhooks::mayRead( $manager ) );
+        $legacy = new expApiWebhookTestUser( array( 'graphql/administrate' => 'yes' ) );
+        $this->assertTrue( expGraphQLWebhooks::mayManage( $legacy ), 'graphql/administrate keeps the webhooks' );
+        $this->assertFalse( expGraphQLWebhooks::mayRead( new expApiWebhookTestUser( array( 'graphql/playground' => 'yes' ) ) ), 'the playground alone does not show them' );
+        foreach ( $catalogue->operations() as $id => $operation )
+            if ( strpos( $id, 'webhooks.' ) === 0 )
+                $this->assertSame( in_array( $id, $reads, true ) ? array( 'expGraphQLWebhooks', 'mayRead' ) : array( 'expGraphQLWebhooks', 'mayManage' ), $operation['access'], $id );
+        // the module defines both functions, and the kernel lists it
+        $FunctionList = array();
+        include 'kernel/webhook/module.php';
+        $this->assertSame( array( 'read', 'manage' ), array_keys( $FunctionList ) );
+        $this->assertContains( 'webhook', eZINI::instance( 'module.ini' )->variable( 'ModuleSettings', 'ModuleList' ) );
     }
 
     public function testAnEndPointNeverShowsASecretOrAToken()
@@ -143,9 +171,12 @@ class expApiWebhookOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( 'expGraphQLWebhooks::removeEndpoint(', $page );
         $this->assertStringNotContainsString( 'expGraphQLWebhooks::newSecret(', $page );
         $api = file_get_contents( $root . 'kernel/classes/api/sets/expapiwebhookoperations.php' );
-        foreach ( array( 'expGraphQLWebhooks::save(', 'expGraphQLWebhooks::removeEndpoint(', 'expGraphQLWebhooks::rotateSecret(' ) as $call )
+        foreach ( array( 'expGraphQLWebhooks::save(', 'expGraphQLWebhooks::removeEndpoint(', '->rotate(', '->forgetRotation(', '->replay(', '->replayRange(' ) as $call )
             $this->assertStringContainsString( $call, $api );
-        $this->assertStringContainsString( 'Scopes[webhooks]=graphql/administrate', file_get_contents( $root . 'settings/rest.ini' ) );
+        $this->assertStringContainsString( 'Scopes[webhooks]=webhook/manage,graphql/administrate', file_get_contents( $root . 'settings/rest.ini' ) );
+        // the page decides with the functions the operations use
+        $this->assertStringContainsString( 'expGraphQLWebhooks::mayRead( $user )', $page );
+        $this->assertStringContainsString( 'expGraphQLWebhooks::mayManage( $user )', $page );
     }
 
     public function testEventKinds()

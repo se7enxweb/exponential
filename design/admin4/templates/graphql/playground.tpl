@@ -3,7 +3,7 @@
    API keys with a GraphQL scope, and a playground that posts the query to the session end point graphql/query
    (graphql_playground.js). The buttons need the policy graphql/administrate.
    Variables: enabled, library, library_version, endpoint, session_endpoint, schema (hash, classes), example,
-   can_administrate, messages (kind, text), siteaccesses (name, enabled, mutations), siteaccess (the one showing this
+   can_administrate, can_read_webhooks and can_manage_webhooks (webhook/read, webhook/manage), messages (kind, text), siteaccesses (name, enabled, mutations), siteaccess (the one showing this
    page), answers_elsewhere (the API answers in some siteaccess), mutations, limits (label, value),
    cache (entries, bytes, expiredAt, enabled, ttl), persisted (hash, names, bytes, shipped), keys (id, prefix, name,
    owner, scopes, status, created, expires, lastUsed), webhooks (name, url, events, siteaccesses, classes, enabled,
@@ -157,6 +157,7 @@
 </section>
 </form>
 
+{if $can_read_webhooks}
 <form method="post" action={'graphql/playground'|ezurl}>
 <section class="a4-card is-flush a4-section" aria-labelledby="graphql-webhooks">
     <div class="a4-card-head"><h2 class="a4-h3 a4-card-title" id="graphql-webhooks">{'Webhooks'|i18n( 'design/admin/graphql' )}</h2>
@@ -172,7 +173,7 @@
             <th scope="col">{'State'|i18n( 'design/admin/graphql' )}</th>
             <th scope="col">{'Waiting'|i18n( 'design/admin/graphql' )}</th>
             <th scope="col">{'Last delivery'|i18n( 'design/admin/graphql' )}</th>
-            {if $can_administrate}<th scope="col"><span class="a4-sr-only">{'Change'|i18n( 'design/admin/graphql' )}</span></th>{/if}
+            {if $can_manage_webhooks}<th scope="col"><span class="a4-sr-only">{'Change'|i18n( 'design/admin/graphql' )}</span></th>{/if}
         </tr></thead>
         <tbody>
         {foreach $webhooks as $w}
@@ -187,7 +188,7 @@
                 {else}<span class="a4-badge">{'off'|i18n( 'design/admin/graphql' )}</span>{/if}{if eq( $w.delivery, 'queue' )} <span class="a4-tag">{'Job queue'|i18n( 'design/admin/setup/aliases' )}</span>{/if}</td>
             <td>{$w.waiting|wash}{if $w.failed} <span class="a4-badge is-bad">{'%count given up'|i18n( 'design/admin/graphql',, hash( '%count', $w.failed ) )|wash}</span>{/if}</td>
             <td>{if $w.last}{$w.last.time|l10n( 'shortdatetime' )} <span class="a4-badge{if eq( $w.last.result, 'sent' )} is-ok{elseif eq( $w.last.result, 'retry' )} is-warn{else} is-bad{/if}">{$w.last.result|wash}</span>{else}<span class="a4-muted">{'never'|i18n( 'design/admin/graphql' )}</span>{/if}</td>
-            {if $can_administrate}
+            {if $can_manage_webhooks}
             <td class="a4-actions">
                 <button type="submit" class="a4-btn a4-btn-small" name="TestWebhookButton[{$w.name|wash}]" value="1">{'Send a test'|i18n( 'design/admin/graphql' )}<span class="a4-sr-only"> {$w.name|wash}</span></button>
                 <details class="a4-confirm">
@@ -207,7 +208,7 @@
     {else}
     <div class="a4-card-body"><p class="a4-empty">{'No webhook yet.'|i18n( 'design/admin/graphql' )}</p></div>
     {/if}
-    {if $can_administrate}
+    {if $can_manage_webhooks}
     <div class="a4-card-body">
         <h3 class="a4-h3">{'Add a webhook'|i18n( 'design/admin/graphql' )}</h3>
         <div class="a4-formrow"><label class="a4-label" for="graphql-webhook-name">{'Name'|i18n( 'design/admin/graphql' )}</label>
@@ -261,6 +262,7 @@
     {/if}
 </section>
 </form>
+{/if}
 
 <section class="a4-card a4-section" aria-labelledby="graphql-subscriptions">
     <div class="a4-card-head"><h2 class="a4-h3 a4-card-title" id="graphql-subscriptions">{'Subscriptions'|i18n( 'design/admin/graphql' )}</h2>

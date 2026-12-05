@@ -661,6 +661,130 @@ class expGraphQLRealTimeTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( 'not set', $missing[0]['error'] );
     }
 
+    public function testARotationWithAGracePeriodSignsWithBothSecrets()
+    {
+        $webhooks = $this->webhooks( array( 'shop' => array( 'URL' => 'https://shop.example.com/hook' ) ) );
+        $store = array( 'graphql.webhook.shop' => 'old' );
+        $webhooks->secretReader = function ( $name ) use ( &$store ) { return isset( $store[$name] ) ? $store[$name] : null; };
+        $webhooks->secretWriter = function ( $name, $value ) use ( &$store ) {
+            if ( $value === null ) unset( $store[$name] ); else $store[$name] = $value;
+            return true;
+        };
+        $sent = array();
+        $webhooks->transport = function ( $url, $body, array $headers, $timeout ) use ( &$sent ) { $sent[] = array( $body, $headers ); return array( 200, null ); };
+
+        $rotated = $webhooks->rotate( 'shop', 3600 );
+        $this->assertSame( 64, strlen( $rotated['secret'] ) );
+        $this->assertSame( 1767225600 + 3600, $rotated['graceUntil'] );
+        $this->assertSame( $rotated['secret'], $store['graphql.webhook.shop'] );
+        $this->assertSame( 'old', $store['graphql.webhook.shop.previous'] );
+        $this->assertSame( 1767225600 + 3600, $webhooks->graceUntil( 'shop' ) );
+
+        $webhooks->sendTest( 'shop' );
+        list( $body, $headers ) = $sent[0];
+        $signature = substr( current( preg_grep( '/^X-Exponential-Signature: /', $headers ) ), strlen( 'X-Exponential-Signature: ' ) );
+        $this->assertSame( 2, substr_count( $signature, 'sha256=' ), 'two signatures during the grace period' );
+        $this->assertSame( '', expGraphQLWebhooks::verify( $rotated['secret'], '1767225600', $body, $signature, 300, 1767225600 ), 'a receiver with the new secret' );
+        $this->assertSame( '', expGraphQLWebhooks::verify( 'old', '1767225600', $body, $signature, 300, 1767225600 ), 'a receiver still with the old one' );
+        $this->assertSame( 'bad_signature', expGraphQLWebhooks::verify( 'other', '1767225600', $body, $signature, 300, 1767225600 ) );
+        $this->assertSame( strpos( $signature, expGraphQLWebhooks::signature( $rotated['secret'], 1767225600, $body ) ), 0, 'the new secret first' );
+        $this->assertContains( 'X-Exponential-Signature: sha256=…, sha256=…', expGraphQLWebhooks::maskSignature( $headers ) );
+
+        // after the period: one signature, the old secret removed from the store
+        $webhooks->now += 3601;
+        $webhooks->sendTest( 'shop' );
+        $this->assertSame( 1, substr_count( current( preg_grep( '/^X-Exponential-Signature: /', $sent[1][1] ) ), 'sha256=' ) );
+        $this->assertArrayNotHasKey( 'graphql.webhook.shop.previous', $store );
+        $this->assertNull( $webhooks->graceUntil( 'shop' ) );
+
+        // without a period the old secret is gone at once, and a period still running ends
+        $webhooks->rotate( 'shop', 600 );
+        $plain = $webhooks->rotate( 'shop', 0 );
+        $this->assertNull( $plain['graceUntil'] );
+        $this->assertArrayNotHasKey( 'graphql.webhook.shop.previous', $store );
+        $this->assertSame( 7 * 86400, expGraphQLWebhooks::GRACE_MAX );
+        $this->assertSame( 1767225600 + 3601 + expGraphQLWebhooks::GRACE_MAX, $webhooks->rotate( 'shop', 999999999 )['graceUntil'], 'at most 7 days' );
+        $webhooks->forgetRotation( 'shop' );
+        $this->assertArrayNotHasKey( 'graphql.webhook.shop.previous', $store );
+
+        // a secret from the environment is not rotated here
+        $env = $this->webhooks( array( 'env' => array( 'URL' => 'https://env.example.com/hook', 'Secret' => 'env:HOOK_SECRET' ) ) );
+        $this->assertNull( $env->rotate( 'env', 60 ) );
+        $this->assertSame( 422, $env->rotateRefusal( 'env' )[0], 'the API and the console refuse it alike' );
+        $this->assertSame( 404, $env->rotateRefusal( 'none' )[0] );
+        $this->assertNull( $webhooks->rotateRefusal( 'shop' ) );
+    }
+
+    /**
+     * The time range of a replay is checked once, for webhooks.replay and exp:graphql:webhooks --replay alike.
+     */
+    public function testTheTimeRangeOfAReplay()
+    {
+        $this->assertNull( expGraphQLWebhooks::replayRangeProblem( 1767225600, 1767225600 + 7 * 86400 ) );
+        $this->assertNotNull( expGraphQLWebhooks::replayRangeProblem( 1767225600, 1767225600 + 7 * 86400 + 1 ), 'over 7 days' );
+        $this->assertNotNull( expGraphQLWebhooks::replayRangeProblem( 1767225600, 1767225599 ), 'to before from' );
+        $this->assertNotNull( expGraphQLWebhooks::replayRangeProblem( false, 1767225600 ), 'not a date' );
+    }
+
+    public function testADeliveryIsSentAgainWithItsOwnId()
+    {
+        $webhooks = $this->webhooks( array( 'shop' => array( 'URL' => 'https://shop.example.com/hook', 'Events' => array( 'publish' ) ) ), array( 'MaxAttempts' => 1 ) );
+        $journal = $this->journal();
+        $webhooks->dispatch();
+        $journal->append( array( self::event( 'publish', 1 ), self::event( 'publish', 2 ) ) );
+        $webhooks->dispatch();
+        $answer = array( 200, null );
+        $sent = array();
+        $webhooks->transport = function ( $url, $body, array $headers, $timeout ) use ( &$sent, &$answer ) {
+            $sent[] = current( preg_grep( '/^X-Exponential-Delivery: /', $headers ) );
+            $first = count( $sent ) === 1;
+            return $first ? array( 200, null ) : $answer;
+        };
+        $answer = array( 503, null );
+        $report = $webhooks->deliver();
+        $this->assertSame( array( 1, 1 ), array( $report['sent'], $report['gaveUp'] ) );
+        $log = $webhooks->recent( 10 );
+        $delivered = $log[0]['delivery'];
+        $failed = $log[1]['delivery'];
+        $this->assertTrue( expGraphQLWebhooks::isDeliveryId( $delivered ) );
+
+        // a dry run (the console without --apply) checks the same and writes nothing
+        $outbox = count( $webhooks->outbox() );
+        $this->assertSame( array( 'delivery' => $failed, 'endpoint' => 'shop', 'queued' => false, 'reason' => null ), $webhooks->replay( $failed, true ) );
+        $this->assertSame( array( 'delivery' => $delivered, 'endpoint' => 'shop', 'queued' => false, 'reason' => null ), $webhooks->replay( $delivered, true ) );
+        $this->assertSame( array( null ), array_column( $webhooks->replayRange( 'shop', 1767225600, 1767225600 + 60, 'gave-up', true )['items'], 'reason' ) );
+        $this->assertSame( $outbox, count( $webhooks->outbox() ), 'nothing queued by a dry run' );
+
+        // a failed one goes back to the outbox, a delivered one is rebuilt from the journal; both keep their ids
+        $this->assertSame( array( 'delivery' => $failed, 'endpoint' => 'shop', 'queued' => true, 'reason' => null ), $webhooks->replay( $failed ) );
+        $this->assertSame( array( 'delivery' => $failed, 'endpoint' => 'shop', 'queued' => false, 'reason' => 'pending' ), $webhooks->replay( $failed ), 'waiting already' );
+        $this->assertSame( array( 'delivery' => $delivered, 'endpoint' => 'shop', 'queued' => true, 'reason' => null ), $webhooks->replay( $delivered ) );
+        $this->assertSame( 'not_found', $webhooks->replay( '1767225600000000-deadbeef' )['reason'] );
+        $this->assertSame( 'not_found', $webhooks->replay( '../../etc' )['reason'] );
+        $sent = array();
+        $answer = array( 200, null );
+        $this->assertSame( 2, $webhooks->deliver()['sent'] );
+        sort( $sent );
+        $expected = array( 'X-Exponential-Delivery: ' . $delivered, 'X-Exponential-Delivery: ' . $failed );
+        sort( $expected );
+        $this->assertSame( $expected, $sent, 'the same delivery ids: a receiver de-duplicates by them' );
+
+        // a time range: the deliveries given up (none now), or every one by its last attempt
+        $range = $webhooks->replayRange( 'shop', 1767225600, 1767225600 + 60, 'gave-up' );
+        $this->assertSame( array( 'items' => array(), 'more' => false ), $range );
+        $range = $webhooks->replayRange( 'shop', 1767225600, 1767225600 + 60, 'any' );
+        $this->assertCount( 2, $range['items'] );
+        $this->assertSame( array( true, true ), array_column( $range['items'], 'queued' ) );
+
+        // an end point that no longer asks for the event, and an event for one recipient, are never sent again
+        $other = $this->webhooks( array( 'shop' => array( 'URL' => 'https://shop.example.com/hook', 'Events' => array( 'trash' ) ) ) );
+        foreach ( $other->outbox() as $path ) unlink( $path );
+        $this->assertSame( 'not_wanted', $other->replay( $delivered )['reason'] );
+        $recipient = new ReflectionMethod( $other, 'replayRefusal' );
+        $this->assertSame( 'recipient_only', $recipient->invoke( $other, 'shop', array( 'event' => 'publish', 'recipientId' => 14 ) ) );
+        $this->assertSame( 'endpoint_gone', $recipient->invoke( $other, 'gone', array( 'event' => 'publish' ) ) );
+    }
+
     /**
      * The user accounts (and the other classes of [GraphQLSettings] ExcludedClassList[]) reach only an end point that
      * names them in ClassList[]: their events carry a person's name.

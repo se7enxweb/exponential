@@ -178,5 +178,6 @@ Das allgemeine Glossar von Exponential ist [glossar.md](../glossar.md).
 | Die Funktionsseite | [Die GraphQL-API](../funktionen/6.0/graphql.md) |
 | Persönliche API-Schlüssel | [Persönliche API-Schlüssel](../anleitungen/api-schluessel.md) (Anleitung), [api-schluessel.md](../bc/6.0/api-schluessel.md) (Upgrade-Hinweise) |
 | CORS der REST-Schicht | [CORS für die REST-API](../bc/6.0/cors-fuer-die-rest-api.md) |
+| Webhook-Richtlinien | [webhook-richtlinien.md](../bc/6.0/webhook-richtlinien.md) (Upgrade-Hinweise: `webhook/read`, `webhook/manage`) |
 | Der Request Shield | [Der Request Shield](../funktionen/6.0/request-shield.md), [Den Request Shield einrichten](../anleitungen/request-shield.md) |
 | Das SDK | [exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client) und die Framework-Pakete, die im [Überblick](ueberblick.md#das-typescript-sdk) aufgeführt sind |

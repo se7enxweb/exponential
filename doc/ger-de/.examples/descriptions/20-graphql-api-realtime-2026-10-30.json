@@ -1,7 +1,7 @@
 {
     "command:expgraphqlwebhooks": {
-        "en": "The webhooks of the GraphQL API: list them, add or change one (with a new signing secret), remove one, send a test, deliver now, read the delivery log; a dry run unless --apply",
-        "de": "Die Webhooks der GraphQL-API: auflisten, einen hinzufügen oder ändern (mit einem neuen Signiergeheimnis), einen entfernen, einen Test senden, sofort zustellen, das Zustellprotokoll lesen; ein Probelauf ohne --apply"
+        "en": "The webhooks of the GraphQL API: list them, add or change one (with a new signing secret), remove one, give one a new signing secret (with a grace period), send a test, send deliveries again, deliver now, read the delivery log; a dry run unless --apply",
+        "de": "Die Webhooks der GraphQL-API: auflisten, einen hinzufügen oder ändern (mit einem neuen Signiergeheimnis), einen entfernen, einem ein neues Signiergeheimnis geben (mit einer Übergangszeit), einen Test senden, Zustellungen erneut senden, sofort zustellen, das Zustellprotokoll lesen; ein Probelauf ohne --apply"
     },
     "command:expgraphqlwebhooks --add": {
         "en": "add the webhook of this name, or change it (lower case letters, digits and _)",

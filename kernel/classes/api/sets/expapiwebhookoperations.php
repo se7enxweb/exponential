@@ -11,14 +11,19 @@
  *   POST   /api/content/v1/webhooks/endpoints                    webhooksCreate        a new end point; its signing secret shown this once
  *   PATCH  /api/content/v1/webhooks/endpoints/{name}             webhooksUpdate        change an end point (address, events, filters, delivery, on/off)
  *   DELETE /api/content/v1/webhooks/endpoints/{name}             webhooksDelete        remove an end point and its own signing secret
- *   POST   /api/content/v1/webhooks/endpoints/{name}/secret      webhooksSecretRotate  a new signing secret, shown this once
+ *   POST   /api/content/v1/webhooks/endpoints/{name}/secret      webhooksSecretRotate  a new signing secret, shown this once; with
+ *                                                                                       graceSeconds the old one signs too until then
+ *   POST   /api/content/v1/webhooks/deliveries/replay            webhooksReplay        send a delivery again, or those of a time range
  *
- * All for graphql/administrate, never for a public request; the changes with a key of the scope webhooks. They run the
- * code of Setup > GraphQL (expGraphQLWebhooks::save(), removeEndpoint(), rotateSecret()). An answer never holds a
+ * The reads for webhook/read, the test and the changes for webhook/manage (graphql/administrate keeps both: the upgrade
+ * path of expGraphQLWebhooks::mayRead(), mayManage()), never for a public request; the changes with a key of the scope
+ * webhooks. They run the
+ * code of Setup > GraphQL (expGraphQLWebhooks::save(), removeEndpoint(); a rotation through rotate(), which stores the
+ * new secret as rotateSecret() does and keeps the old one for a grace period). An answer never holds a
  * stored secret: the end point's address is given without its query and user part (a token there stays on the
  * server), the signing secret only as whether it is set; a new secret is answered once, by the call that made it.
  * Events meant for one recipient (kinds declared with recipient) are refused as an end point's events: they never go
- * to a webhook.
+ * to a webhook, and a replay never sends one either.
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -102,8 +107,15 @@ class expApiWebhookOperations implements expApiOperationProvider
                                                              'secret' => $nullableString + array( 'description' => 'A new signing secret, shown this once and never again; null when the stored secret stays.' ) ) ),
             'WebhooksDeleted' => array( 'type' => 'object', 'required' => array( 'name', 'deleted' ),
                                         'properties' => array( 'name' => $string, 'deleted' => array( 'type' => 'boolean' ) ) ),
-            'WebhooksSecret' => array( 'type' => 'object', 'required' => array( 'name', 'secret' ),
-                                       'properties' => array( 'name' => $string, 'secret' => array( 'type' => 'string', 'description' => 'The new signing secret, shown this once and never again.' ) ) ),
+            'WebhooksSecret' => array( 'type' => 'object', 'required' => array( 'name', 'secret', 'graceUntil' ),
+                                       'properties' => array( 'name' => $string, 'secret' => array( 'type' => 'string', 'description' => 'The new signing secret, shown this once and never again.' ),
+                                                              'graceUntil' => $nullableString + array( 'description' => 'ISO 8601: until then every delivery is signed with the old secret too (two sha256= values); null: the old secret is gone now.' ) ) ),
+            'WebhooksReplayed' => array( 'type' => 'object', 'required' => array( 'delivery', 'endpoint', 'queued', 'reason' ),
+                                         'properties' => array( 'delivery' => $string, 'endpoint' => $nullableString, 'queued' => array( 'type' => 'boolean' ),
+                                                                'reason' => $nullableString + array( 'description' => 'Why it was not queued, null when it was: pending (still waiting in the outbox), not_found, endpoint_gone, event_gone (no longer in the event journal, or a test ping), recipient_only, not_wanted (the end point no longer asks for it), not_written.' ) ) ),
+            'WebhooksReplay' => array( 'type' => 'object', 'required' => array( 'items', 'more' ),
+                                       'properties' => array( 'items' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/WebhooksReplayed' ) ),
+                                                              'more' => array( 'type' => 'boolean', 'description' => 'The time range held more than 100 deliveries: replay the rest with a later from.' ) ) ),
             'WebhooksEventKinds' => array( 'type' => 'object', 'required' => array( 'items' ),
                                            'properties' => array( 'items' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/WebhooksEventKind' ) ) ) ),
         );
@@ -111,7 +123,11 @@ class expApiWebhookOperations implements expApiOperationProvider
 
     public function operations()
     {
-        $policy = array( 'graphql', 'administrate' );
+        // webhook/read for the reads, webhook/manage for the rest; graphql/administrate keeps both (the upgrade path):
+        // expGraphQLWebhooks::mayRead(), mayManage(), also used by Setup > GraphQL
+        $policy = 'user';
+        $mayRead = array( 'expGraphQLWebhooks', 'mayRead' );
+        $mayManage = array( 'expGraphQLWebhooks', 'mayManage' );
         $name = array( 'name' => array( 'type' => 'string', 'pattern' => '^[a-z][a-z0-9_]{0,39}$' ) );
         $strings = function ( $pattern, $description ) {
             return array( 'type' => 'array', 'maxItems' => 50, 'uniqueItems' => true, 'items' => array( 'type' => 'string', 'pattern' => $pattern ), 'description' => $description );
@@ -134,44 +150,58 @@ class expApiWebhookOperations implements expApiOperationProvider
         return array(
             array( 'id' => 'webhooks.list', 'http' => array( 'GET', '/endpoints' ), 'summary' => 'The webhook end points with their state, waiting and failed deliveries.',
                    'input' => array( 'type' => 'object', 'properties' => array() ),
-                   'output' => array( '$ref' => '#/components/schemas/WebhooksEndpoints' ), 'policy' => $policy, 'internal' => true, 'handler' => array( __CLASS__, 'listEndpoints' ) ),
+                   'output' => array( '$ref' => '#/components/schemas/WebhooksEndpoints' ), 'policy' => $policy, 'access' => $mayRead, 'internal' => true, 'handler' => array( __CLASS__, 'listEndpoints' ) ),
             array( 'id' => 'webhooks.get', 'http' => array( 'GET', '/endpoints/{name}' ), 'summary' => 'One webhook end point.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'name' ), 'properties' => $name ),
-                   'output' => array( '$ref' => '#/components/schemas/WebhooksEndpoint' ), 'policy' => $policy, 'internal' => true, 'handler' => array( __CLASS__, 'get' ) ),
+                   'output' => array( '$ref' => '#/components/schemas/WebhooksEndpoint' ), 'policy' => $policy, 'access' => $mayRead, 'internal' => true, 'handler' => array( __CLASS__, 'get' ) ),
             array( 'id' => 'webhooks.deliveries', 'http' => array( 'GET', '/deliveries' ), 'summary' => 'The delivery log, newest first, by end point and result.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'properties' => array(
                        'endpoint' => $name['name'],
                        'result' => array( 'type' => 'string', 'enum' => array( 'sent', 'retry', 'gave-up' ) ),
                        'limit' => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 500, 'default' => 50 ),
                    ) ),
-                   'output' => array( '$ref' => '#/components/schemas/WebhooksDeliveries' ), 'policy' => $policy, 'internal' => true, 'handler' => array( __CLASS__, 'deliveries' ) ),
+                   'output' => array( '$ref' => '#/components/schemas/WebhooksDeliveries' ), 'policy' => $policy, 'access' => $mayRead, 'internal' => true, 'handler' => array( __CLASS__, 'deliveries' ) ),
             array( 'id' => 'webhooks.test', 'kind' => 'mutation', 'http' => array( 'POST', '/endpoints/{name}/test' ),
                    'summary' => 'Send a signed ping to an end point now and answer what the receiver said.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'name' ), 'properties' => $name ),
-                   'output' => array( '$ref' => '#/components/schemas/WebhooksTestResult' ), 'policy' => $policy, 'internal' => true, 'handler' => array( __CLASS__, 'test' ) ),
+                   'output' => array( '$ref' => '#/components/schemas/WebhooksTestResult' ), 'policy' => $policy, 'access' => $mayManage, 'internal' => true, 'handler' => array( __CLASS__, 'test' ) ),
             array( 'id' => 'webhooks.eventKinds', 'http' => array( 'GET', '/event-kinds' ), 'summary' => 'Every event kind an end point can ask for: content, explicit, test and package kinds.',
                    'input' => array( 'type' => 'object', 'properties' => array() ),
-                   'output' => array( '$ref' => '#/components/schemas/WebhooksEventKinds' ), 'policy' => $policy, 'internal' => true, 'handler' => array( __CLASS__, 'eventKinds' ) ),
+                   'output' => array( '$ref' => '#/components/schemas/WebhooksEventKinds' ), 'policy' => $policy, 'access' => $mayRead, 'internal' => true, 'handler' => array( __CLASS__, 'eventKinds' ) ),
             array( 'id' => 'webhooks.create', 'kind' => 'mutation', 'http' => array( 'POST', '/endpoints' ),
                    'summary' => 'Adds an end point as Setup > GraphQL does; its signing secret is made and answered this once, never again.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'name', 'url' ), 'properties' => $name + $fields ),
-                   'output' => array( '$ref' => '#/components/schemas/WebhooksSaved' ), 'policy' => $policy, 'internal' => true, 'scope' => 'webhooks',
+                   'output' => array( '$ref' => '#/components/schemas/WebhooksSaved' ), 'policy' => $policy, 'access' => $mayManage, 'internal' => true, 'scope' => 'webhooks',
                    'problems' => $only( array( 403, 409, 422, 500 ) ), 'handler' => array( __CLASS__, 'create' ) ),
             array( 'id' => 'webhooks.update', 'kind' => 'mutation', 'http' => array( 'PATCH', '/endpoints/{name}' ),
                    'summary' => 'Changes an end point: what is named is replaced, the rest stays; the signing secret stays (webhooks.secret.rotate replaces it).',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'name' ), 'properties' => $name + $fields ),
-                   'output' => array( '$ref' => '#/components/schemas/WebhooksSaved' ), 'policy' => $policy, 'internal' => true, 'scope' => 'webhooks',
+                   'output' => array( '$ref' => '#/components/schemas/WebhooksSaved' ), 'policy' => $policy, 'access' => $mayManage, 'internal' => true, 'scope' => 'webhooks',
                    'problems' => $only( array( 403, 404, 422, 500 ) ), 'handler' => array( __CLASS__, 'update' ) ),
             array( 'id' => 'webhooks.delete', 'kind' => 'mutation', 'http' => array( 'DELETE', '/endpoints/{name}' ),
                    'summary' => 'Removes an end point and its own signing secret; deliveries still waiting for it are given up at the next run.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'name' ), 'properties' => $name ),
-                   'output' => array( '$ref' => '#/components/schemas/WebhooksDeleted' ), 'policy' => $policy, 'internal' => true, 'scope' => 'webhooks',
+                   'output' => array( '$ref' => '#/components/schemas/WebhooksDeleted' ), 'policy' => $policy, 'access' => $mayManage, 'internal' => true, 'scope' => 'webhooks',
                    'problems' => $only( array( 403, 404, 500 ) ), 'handler' => array( __CLASS__, 'delete' ) ),
             array( 'id' => 'webhooks.secret.rotate', 'kind' => 'mutation', 'http' => array( 'POST', '/endpoints/{name}/secret' ),
                    'summary' => 'Replaces the signing secret of an end point with a new one, answered this once; every delivery from now on is signed with it.',
-                   'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'name' ), 'properties' => $name ),
-                   'output' => array( '$ref' => '#/components/schemas/WebhooksSecret' ), 'policy' => $policy, 'internal' => true, 'scope' => 'webhooks',
+                   'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'name' ), 'properties' => $name + array(
+                       'graceSeconds' => array( 'type' => 'integer', 'minimum' => 0, 'maximum' => expGraphQLWebhooks::GRACE_MAX, 'default' => 0,
+                                                'description' => 'Seconds the old secret keeps signing beside the new one (at most 7 days); 0: it is gone at once.' ) ) ),
+                   'output' => array( '$ref' => '#/components/schemas/WebhooksSecret' ), 'policy' => $policy, 'access' => $mayManage, 'internal' => true, 'scope' => 'webhooks',
                    'problems' => $only( array( 403, 404, 422, 500 ) ), 'handler' => array( __CLASS__, 'rotate' ) ),
+            array( 'id' => 'webhooks.replay', 'kind' => 'mutation', 'http' => array( 'POST', '/deliveries/replay' ),
+                   'summary' => 'Sends a delivery again with its own delivery id (receivers de-duplicate by it), or the deliveries of an end point in a time range; never an event for one recipient.',
+                   'input' => array( 'type' => 'object', 'additionalProperties' => false, 'properties' => array(
+                       'delivery' => array( 'type' => 'string', 'pattern' => '^\\d{10,20}-[0-9a-f]{8}$', 'description' => 'One delivery (X-Exponential-Delivery).' ),
+                       'endpoint' => $name['name'] + array( 'description' => 'With from and to: the deliveries of this end point.' ),
+                       'from' => array( 'type' => 'string', 'format' => 'date-time', 'description' => 'ISO 8601, inclusive.' ),
+                       'to' => array( 'type' => 'string', 'format' => 'date-time', 'description' => 'ISO 8601, inclusive; at most 7 days after from.' ),
+                       'result' => array( 'type' => 'string', 'enum' => array( 'gave-up', 'sent', 'any' ), 'default' => 'gave-up',
+                                          'description' => 'Which deliveries of the range, by their last attempt.' ) ) ),
+                   'output' => array( '$ref' => '#/components/schemas/WebhooksReplay' ), 'policy' => $policy, 'access' => $mayManage, 'internal' => true, 'scope' => 'webhooks',
+                   'problems' => array( 403 => array( 'forbidden' ), 404 => array( 'not_found' ), 422 => array( 'invalid' ) ),
+                   'handler' => array( __CLASS__, 'replay' ) ),
         );
     }
 
@@ -339,24 +369,51 @@ class expApiWebhookOperations implements expApiOperationProvider
         $all = self::webhooks()->all();
         if ( !isset( $all[$name] ) )
             throw new expApiProblem( 404, 'There is no webhook ' . $name . '.' );
+        $webhooks = self::webhooks();
+        $all = $webhooks->all();
         $error = expGraphQLWebhooks::removeEndpoint( $all[$name] );
         if ( $error !== null )
             throw new expApiProblem( 500, 'The settings could not be written: ' . $error, 'not_written' );
+        // the previous secret of a rotation still in its grace period goes with it
+        $webhooks->forgetRotation( $name );
         return array( 'name' => $name, 'deleted' => true );
     }
 
     public static function rotate( array $input, expApiOperationCall $call )
     {
         $name = (string)$input['name'];
-        $all = self::webhooks()->all();
-        if ( !isset( $all[$name] ) )
-            throw new expApiProblem( 404, 'There is no webhook ' . $name . '.' );
-        if ( strpos( (string)$all[$name]['secret'], 'env:' ) === 0 )
-            throw new expApiProblem( 422, 'The signing secret of ' . $name . ' is read from the environment variable ' . substr( $all[$name]['secret'], 4 ) . ': change it there.' );
-        $secret = expGraphQLWebhooks::rotateSecret( $all[$name] );
-        if ( $secret === null )
+        $refusal = self::webhooks()->rotateRefusal( $name );
+        if ( $refusal !== null )
+            throw new expApiProblem( $refusal[0], $refusal[1] );
+        $rotated = self::webhooks()->rotate( $name, isset( $input['graceSeconds'] ) ? (int)$input['graceSeconds'] : 0 );
+        if ( $rotated === null )
             throw new expApiProblem( 500, 'The new signing secret could not be stored (Setup > Secrets).', 'secret_not_stored' );
-        return array( 'name' => $name, 'secret' => $secret );
+        return array( 'name' => $name, 'secret' => $rotated['secret'],
+                      'graceUntil' => $rotated['graceUntil'] !== null ? gmdate( 'Y-m-d\TH:i:s\Z', (int)$rotated['graceUntil'] ) : null );
+    }
+
+    public static function replay( array $input, expApiOperationCall $call )
+    {
+        $webhooks = self::webhooks();
+        if ( isset( $input['delivery'] ) )
+        {
+            if ( isset( $input['endpoint'] ) || isset( $input['from'] ) || isset( $input['to'] ) )
+                throw new expApiProblem( 422, 'Name one delivery, or an end point with from and to; not both.', 'invalid' );
+            $one = $webhooks->replay( (string)$input['delivery'] );
+            if ( $one['reason'] === 'not_found' )
+                throw new expApiProblem( 404, 'There is no delivery ' . $input['delivery'] . ' in the outbox, the failed deliveries or the log.' );
+            return array( 'items' => array( $one ), 'more' => false );
+        }
+        if ( !isset( $input['endpoint'], $input['from'], $input['to'] ) )
+            throw new expApiProblem( 422, 'Name one delivery, or an end point with from and to.', 'invalid' );
+        $from = strtotime( (string)$input['from'] );
+        $to = strtotime( (string)$input['to'] );
+        $rangeProblem = expGraphQLWebhooks::replayRangeProblem( $from, $to );
+        if ( $rangeProblem !== null )
+            throw new expApiProblem( 422, $rangeProblem, 'invalid' );
+        if ( !isset( $webhooks->all()[(string)$input['endpoint']] ) )
+            throw new expApiProblem( 404, 'There is no webhook ' . $input['endpoint'] . '.' );
+        return $webhooks->replayRange( (string)$input['endpoint'], $from, $to, isset( $input['result'] ) ? (string)$input['result'] : 'gave-up' );
     }
 
     // ------------------------------------------------------------------ pure
