@@ -413,6 +413,23 @@ class expApiEzjscoreBridgeTest extends PHPUnit\Framework\TestCase
         foreach ( self::bridge( array( 'exptest::get', 'exptest::list' ) )->operations() as $operation )
             $this->assertArrayNotHasKey( 'function', $operation['input']['properties'] );
     }
+
+    /** Functions that answer content field values or other users' data: never in the shipped list */
+    const NEVER_SHIPPED = array( 'expattribute::get', 'expattribute::value', 'expattribute::string', 'expattribute::history', 'expattribute::languages',
+                                 'expnode::dataMap', 'expobject::dataMap', 'expversion::dataMap', 'expversion::compare', 'exptranslation::content',
+                                 'expproduct::view', 'expinfocollection::view', 'expsearch::byAttribute', 'expuser::fetch', 'expuser::byEmail',
+                                 'expuser::search', 'expuser::listAll', 'expuser::profile', 'expuser::exists', 'expusergroup::members',
+                                 'exporder::account', 'exporder::customers', 'expnotification::subscribers', 'expnewsletter::users',
+                                 'exppreferences::getOf', 'expbasket::adminView', 'expwishlist::adminView' );
+
+    public function testTheShippedAllowlistAnswersNoFieldValuesAndNoOtherUsersData()
+    {
+        $list = (array)eZINI::instance( 'rest.ini' )->variable( 'EzjscoreBridgeSettings', 'ExposedFunctionList' );
+        foreach ( self::NEVER_SHIPPED as $entry )
+            $this->assertNotContains( $entry, $list, "$entry answers field values or other users' data" );
+        foreach ( $list as $entry )
+            $this->assertDoesNotMatchRegularExpression( '/^(?!expclass::).*::(dataMap|attribute|profile|byEmail|byLogin|subscribers|members|customers)$/', $entry, $entry );
+    }
 }
 
 /** A user whose policies a test sets (like expApiOperationTestUser, without depending on that test file). */
