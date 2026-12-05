@@ -857,7 +857,8 @@ WHERE user_id = '" . $userID . "' AND
 
     /*!
      Removes the user from the ezuser table.
-     \note Will also remove any notifications and session related to the user.
+     \note Will also remove any notifications and session related to the user, and its preferences, browse history,
+     bookmarks and API keys.
     */
     static function removeUser( $userID )
     {
@@ -916,6 +917,13 @@ WHERE user_id = '" . $userID . "' AND
         eZForgotPassword::removeByUserID( $userID );
         eZWishList::removeByUserID( $userID );
         eZGeneralDigestUserSettings::removeByUserId( $userID );
+        // the account's own rows of personal data: preferences, browse history, bookmarks with their folders, API
+        // keys; none of them means anything once the account is gone (GDPR: not kept)
+        eZPreferences::removeByUserID( $userID );
+        eZContentBrowseRecent::removeByUserID( $userID );
+        eZContentBrowseBookmark::removeByUserID( $userID );
+        if ( class_exists( 'expApiKey' ) )
+            expApiKey::removeForUser( $userID );
 
         eZPersistentObject::removeObject( eZUser::definition(),
                                           array( 'contentobject_id' => $userID ) );
