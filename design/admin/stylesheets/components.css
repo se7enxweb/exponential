@@ -45,6 +45,10 @@
   /* text and surfaces */
   --a4-ink: #1e293b;
   --a4-muted: #475569;   /* 6.2:1 also on the table header (--a4-head-bg) */
+  /* the text of a plain .a4-badge, which sits on --a4-soft: muted in light mode (6.9:1 on soft); in dark mode soft is
+     translucent and lightens where soft surfaces stack, where muted (slate-400) fell to 4.0:1, so it is slate-300
+     there (8.9:1 on soft over the card, 7.0:1 even on soft laid over slate-700) */
+  --a4-badge-ink: #475569;
   /* lines and soft surface clearly darker than the white card: the sections, tables and toolbars of a page stand
      apart from it */
   --a4-line: #cbd5e1;
@@ -260,6 +264,7 @@ html[data-a4-theme="dark"]:not(:where([data-a4-modes="light"])) {
 
   --a4-ink: #e2e8f0;
   --a4-muted: #94a3b8;
+  --a4-badge-ink: #cbd5e1;
   /* the surfaces a step apart: page slate-950, columns and cards slate-900, the table header slate-800; soft and
      zebra are slate laid over the card, so they stay between the steps of the palette */
   --a4-line: #334155;
@@ -791,7 +796,7 @@ html.a4-js .a4-page .a4-filter-count.exp-js-only:empty { min-height: 1lh; }
   padding: 2px var(--a4-space-2);
   border-radius: var(--a4-radius-s);
   background-color: var(--a4-soft);
-  color: var(--a4-muted);
+  color: var(--a4-badge-ink);
   font-size: var(--a4-text-xs);
   font-weight: var(--a4-weight-heading);
   line-height: var(--a4-leading);
