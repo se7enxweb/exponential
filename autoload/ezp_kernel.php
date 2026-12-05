@@ -1229,6 +1229,7 @@ return array(
       'expApiAuditOperations'                                        => 'kernel/classes/api/sets/expapiauditoperations.php',
       'expApiBasket'                                                 => 'kernel/classes/api/expapibasket.php',
       'expApiBulkOperations'                                         => 'kernel/classes/api/sets/expapibulkoperations.php',
+      'expApiCacheOperations'                                        => 'kernel/classes/api/sets/expapicacheoperations.php',
       'expApiCommerceOperations'                                     => 'kernel/classes/api/sets/expapicommerceoperations.php',
       'expApiCoreOperations'                                         => 'kernel/classes/api/expapicoreoperations.php',
       'expApiEventOperations'                                        => 'kernel/classes/api/sets/expapieventoperations.php',
