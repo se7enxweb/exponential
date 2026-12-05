@@ -214,6 +214,7 @@ The site switches the set on with `EnabledSetList[]=myshop`. The operation is th
 | `deprecated` | no | the reason; marks the operation deprecated in both formats |
 | `internal` | no | `true`: never shown to a public request |
 | `events` | no | the event kinds the operation can emit (listed in `/operations`) |
+| `problems` | no | status => problem codes the operation answers with beside the shared ones (`409 => array( 'already_submitted' )`): each status becomes a response of the OpenAPI operation, and `Problem.code` lists every code named |
 
 The handler gets the input already checked against the input schema (the kernel's `expJsonSchemaValidator`: types,
 `enum`, `required`, `additionalProperties`, lengths, `pattern`, `minimum`/`maximum`, `items`, `oneOf` ...). It reads
