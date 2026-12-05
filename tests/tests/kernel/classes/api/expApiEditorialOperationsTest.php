@@ -62,6 +62,14 @@ class expApiEditorialOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( gmdate( 'Y-m-d\TH:i:s\Z', 1796400000 ), $item['created'] );
         $this->assertTrue( $item['isApprover'] );
     }
+
+    public function testAFieldGraphqlIniHidesIsNoDifference()
+    {
+        $d = expApiEditorialOperations::difference( array( 'recipient' => array( 'ezemail', null, true ) ), array( 'recipient' => array( 'ezemail', null, true ) ) );
+        $this->assertSame( 0, $d['changed'] );
+        $this->assertNull( $d['fields'][0]['from'] );
+    }
 }
+
 
 ?>

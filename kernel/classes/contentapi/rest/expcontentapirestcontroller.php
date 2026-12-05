@@ -82,6 +82,7 @@ class expContentApiRestController extends ezpRestMvcController
         $repository = new expGraphQLRepository( expGraphQLClassCatalogue::cached()->readableBy( $user, $this->public ) );
         $this->context = new expContentApiContext( $repository, expGraphQLContext::requestBaseUrl(), $aliases,
                                                    (string)eZINI::instance( 'rest.ini' )->variable( 'System', 'ApiPrefix' ) );
+        $this->context->signedIn = !$this->public && !$user->isAnonymous();
         return null;
     }
 
