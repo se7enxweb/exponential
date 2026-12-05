@@ -49,6 +49,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 2o | [Bulk operations and content jobs](bulk-and-jobs.md) | the set bulk: plan (dry run), start, follow and cancel the kernel's content jobs (subtree remove, copy, move, hide, section, state, locations) |
 | 2p | [The event feed](events-feed.md) | the set events: the event journal as a paged feed after a cursor, as the requester may read it (the polling counterpart of subscriptions and webhooks) |
 | 2q | [Forms](forms.md) | the set forms: the fields and JSON Schema of an information collection form, submitting it as the form view does (rules, validation, mail), its submissions for editors |
+| 2r | [Commerce](commerce.md) | the set commerce, first part: products with prices (VAT, discounts, another currency) and options, the customer's own orders; basket and checkout follow |
 | 2a | [Datatypes in GraphQL](datatypes.md) | the GraphQL shape of every datatype when read, and the string format of every datatype when written |
 | 3 | [Authentication](authentication.md) | anonymous access, personal API keys, public read keys, keys limited to siteaccesses, OAuth tokens, sessions; rotation; the roles and policies needed |
 | 4 | [Cache tags and invalidation](caching.md) | the response cache, ETags, HTTP caching, CDN purging and the SDK's cache |
