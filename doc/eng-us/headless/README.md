@@ -63,6 +63,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 2z | [Links](links.md) | the set links: the external links of published content, broken or never checked, where each is used, marking one valid or invalid (url/*) |
 | 2z | [Roles](roles.md) | the set roles: roles with their policies and limitations, and to whom each is assigned; read only (role/*) |
 | 2z | [Workflows](workflows.md) | the set workflows: workflows with events and triggers, the workflow processes and what each waits for, cancel a waiting one (workflow/*) |
+| 2z | [URL aliases and wildcards](url-aliases.md) | the set urlaliases: the generated and custom aliases of a node, URL wildcards; add and remove as the URL alias pages do (content/urltranslator) |
 | 2z | [Notifications](notifications.md) | the set notifications: the requester's user notifications, unread count, read, dismiss, types |
 | 2a | [Datatypes in GraphQL](datatypes.md) | the GraphQL shape of every datatype when read, and the string format of every datatype when written |
 | 3 | [Authentication](authentication.md) | anonymous access, personal API keys, public read keys, keys limited to siteaccesses, OAuth tokens, sessions; rotation; the roles and policies needed |

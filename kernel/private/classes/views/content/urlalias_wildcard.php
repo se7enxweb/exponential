@@ -57,96 +57,29 @@ class UrlaliasWildcard extends \Exponential\Runnable\ModuleView
 
         if ( $Module->isCurrentAction( 'RemoveAllWildcards' ) )
         {
-            \eZURLWildcard::removeAll();
-
-            \eZURLWildcard::expireCache();
-
-            $infoCode = "feedback-wildcard-removed-all";
+            $infoCode = self::removeWildcards( null );
         }
         else if ( $Module->isCurrentAction( 'RemoveWildcard' ) )
         {
             if ( $http->hasPostVariable( 'WildcardIDList' ) )
-            {
-                $wildcardIDs = $http->postVariable( 'WildcardIDList' );
-
-                \eZURLWildcard::removeByIDs( $wildcardIDs );
-
-                \eZURLWildcard::expireCache();
-
-                $infoCode = "feedback-wildcard-removed";
-            }
+                $infoCode = self::removeWildcards( $http->postVariable( 'WildcardIDList' ) );
         }
         else if ( $Module->isCurrentAction( 'NewWildcard' ) )
         {
-            $wildcardSrcText = trim( $Module->actionParameter( 'WildcardSourceText' ) );
-            $wildcardSrcText = ltrim( $wildcardSrcText, '/' );
+            $wildcardSrcText = ltrim( trim( $Module->actionParameter( 'WildcardSourceText' ) ), '/' );
             $wildcardDstText = trim( $Module->actionParameter( 'WildcardDestinationText' ) );
             $wildcardType = $http->hasPostVariable( 'WildcardType' ) && strlen( trim( $http->postVariable( 'WildcardType' ) ) ) > 0;
-
-            if ( strlen( $wildcardSrcText ) == 0 )
+            list( $infoCode, $infoData ) = self::createWildcard( $wildcardSrcText, $wildcardDstText, $wildcardType );
+            // the form keeps the texts unless the wildcard was made
+            if ( $infoCode === 'feedback-wildcard-created' )
             {
-                $infoCode = "error-no-wildcard-text";
-            }
-            else if ( strlen( $wildcardDstText ) == 0 )
-            {
-                $infoCode = "error-no-wildcard-destination-text";
-            }
-            else if ( $unknown = self::unknownPlaceholders( $wildcardSrcText, $wildcardDstText ) )
-            {
-                // {3} with two * in the pattern is replaced by nothing: the wildcard would send visitors to a
-                // destination with a part missing
-                $infoCode = "error-wildcard-placeholder";
-                $infoData['placeholders'] = '{' . implode( '}, {', $unknown ) . '}';
-                $infoData['stars'] = substr_count( $wildcardSrcText, '*' );
-            }
-            else
-            {
-                $wildcard = \eZURLWildcard::fetchBySourceURL( $wildcardSrcText, false );
-                if ( $wildcard )
-                {
-                    $infoCode = "feedback-wildcard-exists";
-
-                    $infoData['wildcard_src_url'] = $wildcardSrcText;
-                    $infoData['wildcard_dst_url'] = $wildcard['destination_url'];
-                }
-                else
-                {
-                    $row = array(
-                        'source_url' => $wildcardSrcText,
-                        'destination_url' => $wildcardDstText,
-                        'type' => $wildcardType ? \eZURLWildcard::TYPE_FORWARD : \eZURLWildcard::TYPE_DIRECT );
-
-                    $wildcard = new \eZURLWildcard( $row );
-                    $wildcard->store();
-
-                    \eZURLWildcard::expireCache();
-
-                    $infoData['wildcard_src_url'] = $wildcardSrcText;
-                    $infoData['wildcard_dst_url'] = $wildcardDstText;
-
-                    $wildcardSrcText = false;
-                    $wildcardDstText = false;
-                    $wildcardType = false;
-
-                    $infoCode = "feedback-wildcard-created";
-                }
+                $wildcardSrcText = false;
+                $wildcardDstText = false;
+                $wildcardType = false;
             }
         }
 
-        // Audit (doc/eng-us/bc/6.0/audit.md, content.urlalias.change): an alias or wildcard added or removed
-        if ( class_exists( 'expAuditHook' ) && in_array( $infoCode, array( 'feedback-removed-all', 'feedback-removed', 'feedback-alias-created',
-                                                                           'feedback-alias-cleanup', 'feedback-wildcard-removed-all',
-                                                                           'feedback-wildcard-removed', 'feedback-wildcard-created' ), true ) )
-            \expAuditHook::emit( 'content.urlalias.change', function () use ( $infoCode, $infoData, $Module ) {
-                $removed = strpos( $infoCode, 'removed' ) !== false;
-                $alias = isset( $infoData['wildcard_src_url'] ) ? (string)$infoData['wildcard_src_url'] : null;
-                return array( 'object' => array( 'type' => 'wildcard', 'id' => $alias !== null ? $alias : $infoCode ),
-                              'target' => null,
-                              'verb' => $removed ? 'remove' : 'add',
-                              'before' => $removed ? array( 'removed' => $infoCode === 'feedback-removed-all' || $infoCode === 'feedback-wildcard-removed-all' ? 'all' : 'selected' ) : null,
-                              'after' => $removed ? null : array( 'alias' => $alias,
-                                                                  'cleaned_from' => isset( $infoData['orig_alias'] ) ? (string)$infoData['orig_alias'] : null ) );
-            } );
+        self::audit( $infoCode, $infoData );
 
         // User preferences
         $limitList = array( array( 'id'    => 1,
@@ -349,6 +282,98 @@ class UrlaliasWildcard extends \Exponential\Runnable\ModuleView
         if ( $kind === 'direct' )
             return \eZURLWildcard::TYPE_DIRECT;
         return null;
+    }
+    /**
+     * Removes wildcards, as "Remove selected" and "Remove all" of the page do (also the API's
+     * urlaliases.wildcards.remove), and expires the wildcard cache.
+     *
+     * @param array|null $ids wildcard ids; null: every wildcard
+     * @return string feedback-wildcard-removed-all or feedback-wildcard-removed
+     */
+    public static function removeWildcards( $ids )
+    {
+        if ( $ids === null )
+        {
+            \eZURLWildcard::removeAll();
+            \eZURLWildcard::expireCache();
+            return "feedback-wildcard-removed-all";
+        }
+        \eZURLWildcard::removeByIDs( $ids );
+        \eZURLWildcard::expireCache();
+        return "feedback-wildcard-removed";
+    }
+
+    /**
+     * Creates a wildcard, as "Create" of the page does (also the API's urlaliases.wildcards.add), and expires the
+     * wildcard cache.
+     *
+     * @param string $source the pattern, without a leading /
+     * @param string $destination
+     * @param bool $redirect forward (the visitor is redirected) instead of direct
+     * @return array( info code, info data ): feedback-wildcard-created, feedback-wildcard-exists (wildcard_src_url,
+     *               wildcard_dst_url), error-no-wildcard-text, error-no-wildcard-destination-text,
+     *               error-wildcard-placeholder (placeholders, stars)
+     */
+    public static function createWildcard( $source, $destination, $redirect )
+    {
+        $infoData = array();
+        $source = ltrim( trim( (string)$source ), '/' );
+        $destination = trim( (string)$destination );
+        if ( strlen( $source ) == 0 )
+            return array( "error-no-wildcard-text", $infoData );
+        if ( strlen( $destination ) == 0 )
+            return array( "error-no-wildcard-destination-text", $infoData );
+        if ( $unknown = self::unknownPlaceholders( $source, $destination ) )
+        {
+            // {3} with two * in the pattern is replaced by nothing: the wildcard would send visitors to a
+            // destination with a part missing
+            $infoData['placeholders'] = '{' . implode( '}, {', $unknown ) . '}';
+            $infoData['stars'] = substr_count( $source, '*' );
+            return array( "error-wildcard-placeholder", $infoData );
+        }
+        $wildcard = \eZURLWildcard::fetchBySourceURL( $source, false );
+        if ( $wildcard )
+        {
+            $infoData['wildcard_src_url'] = $source;
+            $infoData['wildcard_dst_url'] = $wildcard['destination_url'];
+            return array( "feedback-wildcard-exists", $infoData );
+        }
+        $row = array(
+            'source_url' => $source,
+            'destination_url' => $destination,
+            'type' => $redirect ? \eZURLWildcard::TYPE_FORWARD : \eZURLWildcard::TYPE_DIRECT );
+
+        $wildcard = new \eZURLWildcard( $row );
+        $wildcard->store();
+
+        \eZURLWildcard::expireCache();
+
+        $infoData['wildcard_src_url'] = $source;
+        $infoData['wildcard_dst_url'] = $destination;
+        return array( "feedback-wildcard-created", $infoData );
+    }
+
+    /**
+     * Audit (doc/eng-us/bc/6.0/audit.md, content.urlalias.change): a wildcard added or removed.
+     *
+     * @param string $infoCode
+     * @param array $infoData
+     */
+    public static function audit( $infoCode, array $infoData )
+    {
+        if ( class_exists( 'expAuditHook' ) && in_array( $infoCode, array( 'feedback-removed-all', 'feedback-removed', 'feedback-alias-created',
+                                                                           'feedback-alias-cleanup', 'feedback-wildcard-removed-all',
+                                                                           'feedback-wildcard-removed', 'feedback-wildcard-created' ), true ) )
+            \expAuditHook::emit( 'content.urlalias.change', function () use ( $infoCode, $infoData ) {
+                $removed = strpos( $infoCode, 'removed' ) !== false;
+                $alias = isset( $infoData['wildcard_src_url'] ) ? (string)$infoData['wildcard_src_url'] : null;
+                return array( 'object' => array( 'type' => 'wildcard', 'id' => $alias !== null ? $alias : $infoCode ),
+                              'target' => null,
+                              'verb' => $removed ? 'remove' : 'add',
+                              'before' => $removed ? array( 'removed' => $infoCode === 'feedback-removed-all' || $infoCode === 'feedback-wildcard-removed-all' ? 'all' : 'selected' ) : null,
+                              'after' => $removed ? null : array( 'alias' => $alias,
+                                                                  'cleaned_from' => isset( $infoData['orig_alias'] ) ? (string)$infoData['orig_alias'] : null ) );
+            } );
     }
 }
 
