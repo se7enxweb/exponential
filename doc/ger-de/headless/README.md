@@ -56,6 +56,7 @@ HTTP 404 erhalten, schalten Sie die API zuerst ein: [Betrieb, „Die API einscha
 | 2v | [Cache: Zustand und Leeren](cache.md) | der Bereich cache: Zustand der HTTP-Caches, Leeren nach Cache-Tag (setup/managecache, Scope cache) |
 | 2w | [E-Mail-Einstellungen und Einwilligung](mail-einstellungen.md) | der Bereich mailpreferences: Kategorien, Häufigkeit, Abmelden und "Link zusenden", angemeldet oder per Link einer Mail, als Einwilligung protokolliert |
 | 2x | [Lesezeichen](lesezeichen.md) | der Bereich bookmarks: die Lesezeichen des angemeldeten Benutzers und ihre Ordner |
+| 2y | [Community: Kommentare, Bewertungen, Umfragen](community.md) | der Bereich community: Kommentare (lesen, schreiben, moderieren), Bewertungen mit Sternen, Umfrageergebnisse |
 | 2a | [Datentypen in GraphQL](datentypen.md) | die GraphQL-Form jedes Datentyps beim Lesen und das String-Format jedes Datentyps beim Schreiben |
 | 3 | [Authentifizierung](authentifizierung.md) | anonymer Zugriff, persönliche API-Schlüssel, öffentliche Leseschlüssel, auf Siteaccesses beschränkte Schlüssel, OAuth-Token, Sessions; Rotation; die benötigten Rollen und Richtlinien |
 | 4 | [Cache-Tags und Invalidierung](caching-und-invalidierung.md) | der Antwort-Cache, ETags, HTTP-Caching, das Leeren des CDN und der Cache des SDK |
