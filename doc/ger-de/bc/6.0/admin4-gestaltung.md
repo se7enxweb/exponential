@@ -88,7 +88,7 @@ Alle als `var(--a4-...)`, definiert in `components.css`.
 | Gruppe | Tokens |
 |---|---|
 | Akzent | `--a4-accent` (`#f15a28`, das Orange des Logos), `--a4-accent-hover`, `--a4-accent-strong` (gefüllte Bedienelemente mit weißem Text, 5,2:1), `--a4-accent-press` (deren Füllung beim Überfahren), `--a4-accent-text` (der Akzent als Text oder Link), `--a4-accent-soft` (Tönung), `--a4-on-accent`, `--a4-on-accent-hover` (Text auf der Füllung `-press`), `--a4-ring` (Fokusring, deckend: 3:1 auf jeder Fläche) |
-| Neutral | `--a4-ink`, `--a4-muted`, `--a4-line`, `--a4-line-strong`, `--a4-soft`, `--a4-card`, `--a4-surface`, `--a4-zebra` (die geraden Zeilen von Datentabellen), `--a4-field`, `--a4-field-line`, `--a4-disabled`, `--a4-overlay`, `--a4-code-bg`, `--a4-code-ink` |
+| Neutral | `--a4-ink`, `--a4-muted`, `--a4-badge-ink` (der Text eines einfachen Badges), `--a4-line`, `--a4-line-strong`, `--a4-soft`, `--a4-card`, `--a4-surface`, `--a4-zebra` (die geraden Zeilen von Datentabellen), `--a4-field`, `--a4-field-line`, `--a4-disabled`, `--a4-overlay`, `--a4-code-bg`, `--a4-code-ink` |
 | Zustände | `--a4-ok`, `--a4-ok-bg`, `--a4-ok-line`; `--a4-warn`, `--a4-warn-bg`, `--a4-warn-line`; `--a4-bad`, `--a4-bad-bg`, `--a4-bad-line`, `--a4-bad-hover`; `--a4-info`, `--a4-info-bg`, `--a4-info-line` |
 | Diagramme | `--a4-chart-1` bis `--a4-chart-8`, eine kategoriale Palette in dieser Reihenfolge |
 | Tiefe | `--a4-shadow-s`, `--a4-shadow-m`, `--a4-shadow-up` |
@@ -485,6 +485,7 @@ admin4, ein Wert gilt also überall:
 |---|---|---|---|
 | `--a4-ink` | `#1e293b` (slate-800) | `#e2e8f0` (slate-200) | 4,5:1 auf jeder Fläche |
 | `--a4-muted` | `#475569` (slate-600) | `#94a3b8` (slate-400) | 4,5:1 auf Karte, Soft, Zebra, Tabellenkopf und jeder Zustandstönung |
+| `--a4-badge-ink` | `#475569` (slate-600) | `#cbd5e1` (slate-300) | der Text eines einfachen `.a4-badge`: 4,5:1 auf Soft, auch wo sich im dunklen Modus durchscheinende Soft-Flächen stapeln |
 | `--a4-line` | `#cbd5e1` (slate-300) | `#334155` (slate-700) | Trennlinie, ohne Kontrastanforderung |
 | `--a4-line-strong` | `#94a3b8` (slate-400) | `#475569` (slate-600) | Spaltentrenner |
 | `--a4-soft` | `#f1f5f9` (slate-100) | slate-700 zu 60 % über der Karte | weiche Flächen |
