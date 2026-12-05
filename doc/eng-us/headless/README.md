@@ -56,6 +56,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 2v | [Cache: state and purge](cache.md) | the set cache: the state of the HTTP caches, purging them by cache tag (setup/managecache, key scope cache) |
 | 2w | [E-mail preferences and consent](mail-preferences.md) | the set mailpreferences: categories, frequencies, unsubscribe and "send me a link", signed in or by a mail's link, logged as consent |
 | 2x | [Bookmarks](bookmarks.md) | the set bookmarks: the signed-in user's bookmarks of content and their folders |
+| 2y | [Community: comments, reviews, polls](community.md) | the set community: comments (list, add, moderate), reviews with stars, poll results |
 | 2a | [Datatypes in GraphQL](datatypes.md) | the GraphQL shape of every datatype when read, and the string format of every datatype when written |
 | 3 | [Authentication](authentication.md) | anonymous access, personal API keys, public read keys, keys limited to siteaccesses, OAuth tokens, sessions; rotation; the roles and policies needed |
 | 4 | [Cache tags and invalidation](caching.md) | the response cache, ETags, HTTP caching, CDN purging and the SDK's cache |
