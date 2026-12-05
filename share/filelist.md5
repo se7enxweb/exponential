@@ -25380,9 +25380,9 @@ d67f217d290f7bf82732cb19d84ea86c  kernel/classes/ezworkflowgrouptype.php
 46dbcc3cbc6861fd28264a803bff4ef4  kernel/classes/graphql/expgraphqldraftcontent.php
 a12cd3c3a5346a7be5a6b90696637aad  kernel/classes/graphql/expgraphqlerror.php
 ad4312efff4c474edcc9274348376317  kernel/classes/graphql/expgraphqleventextension.php
-41531dd90a34f66d496020f454042957  kernel/classes/graphql/expgraphqleventkinds.php
-f1d1d49f798ba1a538ef5575ae8664c3  kernel/classes/graphql/expgraphqleventlistener.php
-6e78f5a1eb3b73b89cae385caa162ada  kernel/classes/graphql/expgraphqlevents.php
+9b9410660214c53869ff1be0033c1833  kernel/classes/graphql/expgraphqleventkinds.php
+1a0a27b92863dc1cf4147fde9fd9974a  kernel/classes/graphql/expgraphqleventlistener.php
+8b83c5c85eb3829944bf73ee9dd7e60a  kernel/classes/graphql/expgraphqlevents.php
 9aabbcc2f68917fd956c6147767aeca5  kernel/classes/graphql/expgraphqlfieldinput.php
 9932447a4324067e448f2d4169db9169  kernel/classes/graphql/expgraphqlfieldmapper.php
 3bf0ff8a0fee238c1870982d75d27473  kernel/classes/graphql/expgraphqlimage.php
@@ -25405,11 +25405,11 @@ fb7ab462eee187b720174d0e7e71c7ca  kernel/classes/graphql/expgraphqlschemaextensi
 138517757c173e18faa304d4637c440e  kernel/classes/graphql/expgraphqlserver.php
 61aa032afb5969766209d627e9dc121f  kernel/classes/graphql/expgraphqlsetup.php
 788aaf9a86b5351bc5340a1e7ba20a30  kernel/classes/graphql/expgraphqlstarter.php
-1bedec4faf8a09b55404965dd4fd6414  kernel/classes/graphql/expgraphqlsubscriptions.php
+b67fc8e6a30a8e1a8c08a38e0be4769c  kernel/classes/graphql/expgraphqlsubscriptions.php
 23ee9774341b41b04c8235b93536b94d  kernel/classes/graphql/expgraphqltypes.php
 1e7dd40ab8fb7c80e3268cdbe2ef37ba  kernel/classes/graphql/expgraphqlupload.php
 7344db13a79f3d0c52c88f20c3039895  kernel/classes/graphql/expgraphqluploadcheck.php
-17abc1c21b1c9957c837aac8de7c40f2  kernel/classes/graphql/expgraphqlwebhooks.php
+1b4bd6afebbe2dd6f9947298dc305f80  kernel/classes/graphql/expgraphqlwebhooks.php
 2d09ca387c14d6798319c1c478f5f265  kernel/classes/graphql/expgraphqlwriter.php
 065006ad71aa23b929318305122d7ddf  kernel/classes/graphql/extensions/expgraphqllayoutsextension.php
 629559723fe360acc7d00a92d5824a07  kernel/classes/graphql/extensions/expgraphqllayoutssource.php
@@ -30117,7 +30117,7 @@ f1a07634f6c4a53a484b6228653af6d5  tests/tests/kernel/classes/graphql/expGraphQLM
 44d18301569e9899f9513679c4ca7550  tests/tests/kernel/classes/graphql/expGraphQLPublicKeySqliteTest.php
 9b4c90466475e768854c7830697cd072  tests/tests/kernel/classes/graphql/expGraphQLQueryBudgetTest.php
 a449c93f8113c0766b621e201007b5d8  tests/tests/kernel/classes/graphql/expGraphQLRateLimiterTest.php
-754203f942eec71b6888f2b4866460d4  tests/tests/kernel/classes/graphql/expGraphQLRealTimeTest.php
+2c0a58eea65e71d3c1a21b6b7c1fa21b  tests/tests/kernel/classes/graphql/expGraphQLRealTimeTest.php
 c5a79d1dbc7bbcab3f15578e41931b50  tests/tests/kernel/classes/graphql/expGraphQLResponseCacheTest.php
 5b9810ab39de4662ce863c4f45a2ee3f  tests/tests/kernel/classes/graphql/expGraphQLRestTest.php
 47fe13af5dc9258b24741c8e007d2c0b  tests/tests/kernel/classes/graphql/expGraphQLSchemaTest.php
@@ -32050,7 +32050,7 @@ b41e1d6b451e01975edbff7adaec3b2d  doc/eng-us/headless/graphql-reference.md
 d1b8cf5d68ef01ae409a363e84abb84d  doc/eng-us/headless/datatypes.md
 4447701f90a78f49e40f67cf477f5e9c  doc/eng-us/headless/authentication.md
 af3d37b3b9f695414287a7f681740ee5  doc/eng-us/headless/caching.md
-ef0318b88e6088d9d7b7bb21ec527b6d  doc/eng-us/headless/events-and-webhooks.md
+bb18f0d3cdaab4e69e8ca04d18186c56  doc/eng-us/headless/events-and-webhooks.md
 21ee5f33b190861e68583f3385a9910e  doc/eng-us/headless/cors-rate-limits-and-shield.md
 c61bdb813348be7c37dcd4d4f1fcbcdd  doc/eng-us/headless/operations.md
 9c8f557204f9d08be8b5b3df452e16ab  doc/eng-us/headless/compatibility-and-upgrades.md
@@ -32063,7 +32063,7 @@ dac9358989cbc6c830549788f3e9d32b  doc/ger-de/headless/betrieb.md
 51089a4be303ccffc8971301ff1e2b46  doc/ger-de/headless/caching-und-invalidierung.md
 79f1a8c6747daf692f8f81eb04cbbe49  doc/ger-de/headless/cors-ratenlimits-und-request-shield.md
 2325af66c59cd0cf66f7d0f1963ac5fa  doc/ger-de/headless/datentypen.md
-2cea86fd2c395b01f2f54991d2b553ed  doc/ger-de/headless/ereignisse-und-webhooks.md
+c53f79b8549cf123c1a3b5d1db34c324  doc/ger-de/headless/ereignisse-und-webhooks.md
 d1bdaf13fd8dc9f356c3390f493c8387  doc/ger-de/headless/graphql-referenz.md
 b533ae4a87ce392030cbb5766d568ade  doc/ger-de/headless/kompatibilitaet-und-upgrades.md
 03913a6c55b1d99e5307d7d4e0dad043  doc/ger-de/headless/konten.md
@@ -32129,7 +32129,7 @@ f8f456321d1f101a14f55de8ec2caf66  kernel/classes/usernotification/expusernotific
 2c9d34b912cabbed053e1af1fa05b344  kernel/classes/usernotification/expusernotificationoutwardchannel.php
 7fe06b3b08f78a10c076838e42ab8ea7  kernel/classes/usernotification/expusernotificationresult.php
 199c7ec13e2996f4ce2466257f97af22  kernel/classes/usernotification/expusernotificationserverfunctions.php
-1146c89cb8be05e6a18471fa6f989e8f  kernel/classes/usernotification/expusernotificationservice.php
+343b85b629f434bdedde6a0a3d5d4ba8  kernel/classes/usernotification/expusernotificationservice.php
 e976181ae9fee27285ddad7764735c3b  kernel/classes/usernotification/expusernotificationsubscriptions.php
 5cdfedd23c6d0c93056e1997b9d98288  kernel/classes/usernotification/expusernotificationsystemchannel.php
 ed950ab2dd6edbd0fab0c1cfaee72b2e  kernel/classes/usernotification/expusernotificationtype.php
