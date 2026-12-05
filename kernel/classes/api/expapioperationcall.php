@@ -56,6 +56,95 @@ class expApiOperationCall
         $this->baseUrl = (string)$baseUrl;
     }
 
+    /** @var array|null the field rules of graphql.ini (fieldRules()), per request */
+    protected static $fieldRules = null;
+
+    /**
+     * The rules every operation that answers content fields applies, the same the GraphQL API applies (graphql.ini
+     * [GraphQLSettings]): HiddenFieldList[] (<class>/<attribute>, or a star for every class) and HiddenDatatypeList[] are never
+     * answered; a field of a datatype of AnonymousHiddenDatatypeList[] (ezemail by default, also where the setting is
+     * missing) is answered to signed-in requests only, unless AnonymousAllowedFieldList[] names it.
+     *
+     * @param array|null $rules tests: the rules instead of graphql.ini (null: forget the ones read)
+     * @return array HiddenFieldList, HiddenDatatypeList, AnonymousHiddenDatatypeList, AnonymousAllowedFieldList
+     */
+    public static function fieldRules( $rules = false )
+    {
+        if ( $rules !== false )
+            return self::$fieldRules = $rules === null ? null : $rules + self::defaultFieldRules();
+        if ( self::$fieldRules === null )
+        {
+            $rules = self::defaultFieldRules();
+            if ( class_exists( 'eZINI' ) && eZINI::exists( 'graphql.ini' ) )
+            {
+                $ini = eZINI::instance( 'graphql.ini' );
+                foreach ( array_keys( $rules ) as $name )
+                {
+                    if ( $ini->hasVariable( 'GraphQLSettings', $name ) )
+                        $rules[$name] = array_values( array_filter( array_map( 'strval', (array)$ini->variable( 'GraphQLSettings', $name ) ), 'strlen' ) );
+                }
+            }
+            self::$fieldRules = $rules;
+        }
+        return self::$fieldRules;
+    }
+
+    /** @return array the rules where graphql.ini says nothing */
+    protected static function defaultFieldRules()
+    {
+        return array( 'HiddenFieldList' => array(), 'HiddenDatatypeList' => array( 'ezuser', 'ezpassword' ),
+                      'AnonymousHiddenDatatypeList' => array( 'ezemail' ), 'AnonymousAllowedFieldList' => array() );
+    }
+
+    /**
+     * Whether a content field may be answered (pure apart from fieldRules()).
+     *
+     * @param string $class the class identifier
+     * @param string $attribute the attribute identifier
+     * @param string $datatype
+     * @param bool $signedIn the request is signed in (not anonymous, not a public read key)
+     * @param array|null $rules null: fieldRules()
+     * @return bool
+     */
+    public static function fieldShown( $class, $attribute, $datatype, $signedIn, $rules = null )
+    {
+        $rules = $rules === null ? self::fieldRules() : $rules + self::defaultFieldRules();
+        $named = function ( array $list ) use ( $class, $attribute ) {
+            return in_array( $class . '/' . $attribute, $list, true ) || in_array( '*/' . $attribute, $list, true );
+        };
+        if ( in_array( (string)$datatype, $rules['HiddenDatatypeList'], true ) || $named( $rules['HiddenFieldList'] ) )
+            return false;
+        if ( !$signedIn && in_array( (string)$datatype, $rules['AnonymousHiddenDatatypeList'], true ) && !$named( $rules['AnonymousAllowedFieldList'] ) )
+            return false;
+        return true;
+    }
+
+    /**
+     * @return bool this request is signed in: not anonymous and not a public read key (the console is)
+     */
+    public function signedIn()
+    {
+        return $this->transport === self::TRANSPORT_CONSOLE || ( !$this->public && !$this->user->isAnonymous() );
+    }
+
+    /**
+     * Whether this request may be answered a field of an object (fieldShown() with the request's sign-in).
+     *
+     * @param eZContentObjectAttribute $attribute
+     * @param string|null $class the class identifier (null: the attribute's object's)
+     * @return bool
+     */
+    public function showsField( $attribute, $class = null )
+    {
+        if ( $class === null )
+        {
+            $object = $attribute->attribute( 'object' );
+            $class = $object instanceof eZContentObject ? (string)$object->attribute( 'class_identifier' ) : '';
+        }
+        return self::fieldShown( $class, (string)$attribute->attribute( 'contentclass_attribute_identifier' ),
+                                 (string)$attribute->attribute( 'data_type_string' ), $this->signedIn() );
+    }
+
     /**
      * @param string[] $tags cache tags of the answer (X-Exponential-Cache-Tags)
      */
