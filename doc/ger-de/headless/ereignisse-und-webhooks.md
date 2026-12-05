@@ -107,7 +107,7 @@ haben nie danach gefragt.
 bevor sie entfernt wird, sodass ein `trash`- oder `delete`-Ereignis die `nodeIds`, `parentNodeIds` und `mainNodeId`
 trägt, die das Objekt hatte; ein Objekt, das später aus dem Papierkorb gelöscht wird, wird über seinen
 Papierkorbknoten beschrieben. Jedes Ereignis trägt außerdem `purgeTags`, die zu leerenden Cache-Tags
-([Cache-Tags und Invalidierung](caching-und-invalidierung.md#from-an-event-to-the-tags-to-purge)).
+([Cache-Tags und Invalidierung](caching-und-invalidierung.md#vom-ereignis-zu-den-zu-leerenden-tags)).
 
 ## Der Ereignisdatensatz
 
@@ -573,7 +573,7 @@ not set (Setup > Secrets)`). Niemals ein Body oder ein Geheimnis.
 
 **Überwachen Sie**: die Anzahl der Dateien in `outbox/` (eine wachsende Outbox bedeutet, dass der Cron-Teil nicht läuft
 oder ein Empfänger ausgefallen ist), neue Dateien in `failed/` und `gave-up`-Zeilen im Log. Siehe
-[Betrieb, „Überwachung“](betrieb.md#monitoring).
+[Betrieb, „Überwachung“](betrieb.md#überwachung).
 
 ## Subscriptions
 
@@ -747,4 +747,4 @@ seine eigenen Clients.
 
 - [Hier beginnen und Glossar](README.md) · [Cache-Tags und Invalidierung](caching-und-invalidierung.md) ·
   [Betrieb](betrieb.md) · [Rezepte](rezepte.md)
-- Die Funktionsseite: [Die GraphQL-API, „Echtzeit“](../funktionen/6.0/graphql.md#real-time-webhooks-and-subscriptions)
+- Die Funktionsseite: [Die GraphQL-API, „Echtzeit“](../funktionen/6.0/graphql.md#echtzeit-webhooks-und-subscriptions)

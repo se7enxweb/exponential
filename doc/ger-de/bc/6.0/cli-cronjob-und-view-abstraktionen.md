@@ -228,7 +228,9 @@ auf.
 ```php
 // the trash
 if ( \Exponential\Service\Trash::canEmpty( \eZUser::currentUser() ) )   // content/cleantrash
-    \Exponential\Service\Trash::purgeObjects( $objectIDs );                // the selected objects
+    \Exponential\Service\Trash::purgeObjects( $objectIDs );                // the selected objects that are in the trash;
+                                                                          // any other id is skipped, never purged
+\Exponential\Service\Trash::trashedIDs( $objectIDs );                    // which of these ids are in the trash (archived)
 \Exponential\Service\Trash::emptyTrash();                                 // the Empty button: all of it, in batches
 \Exponential\Service\Trash::purgeInBatches( 100, 1, $trashedBefore );     // 100 at a time, a transaction each, 1 s between
 \Exponential\Service\Trash::purge( $cli, false, false, $script, 100, 1, 30 );  // the command: the same batches with progress,
