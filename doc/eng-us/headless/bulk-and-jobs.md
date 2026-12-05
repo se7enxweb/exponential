@@ -92,4 +92,51 @@ ExportLinkTTL` seconds (600; 30 to 86400): treat it as a password. It is signed 
 with the job when finished jobs are purged (`[ContentJobSettings] KeepDays`). The answers of the jobs carry the number
 of an import's rows, never the rows.
 
-**Later in this set:** the migrations of `exp:migration:*` on the contract, and progress as events.
+## Job events
+
+While the set `bulk` is switched on, the worker of every content job (started by the API, the admin or the console)
+writes its progress into the event journal:
+
+| Kind | When |
+|---|---|
+| `job.started` | the worker starts the job, or resumes it |
+| `job.progress` | after a batch, at most every 5 percent (never 100) |
+| `job.finished` | the job is done or cancelled (`state`) |
+| `job.failed` | the job failed; it may be resumed |
+
+Each carries `data`: `jobId`, `type`, `state`, `done`, `total`, `percent` and `source` (`content`): ids, states and
+counts, never parameters or results. They are written at once, not when the worker ends, so a client that follows
+`eventsFeed` (set `events`), a subscription or a webhook sees the job move. Who hears them: the policy `content/jobs`
+(the declaration's policy). Nothing is noted where nobody listens or the set is off.
+
+```bash
+# the position of the end first (no after), then what came after it; package kinds are asked for by name
+curl -s -H "Authorization: Bearer $KEY" "https://www.example.com/api/content/v1/events/feed?after=$POSITION&events=job.started,job.progress,job.finished,job.failed"
+# {"events":[{"event":"job.started","data":{"jobId":"...","type":"contentexport","state":"running","done":0,"total":180,"percent":0,"source":"content"}, ...},
+#            {"event":"job.progress","data":{...,"done":20,"percent":11}, ...}, ...
+#            {"event":"job.finished","data":{...,"state":"done","done":180,"percent":100}, ...}],"position":"1.24267","lost":false,"more":false}
+```
+
+## Migrations
+
+The set `migration` (`EnabledSetList[]=migration`, policy `migration/read`, never for a public request) puts the state
+of the migrations on the contract. It takes over the GraphQL fields the kernel had defined by hand, under the same
+names, arguments, defaults and types, so GraphQL clients keep working, and adds REST:
+
+| Operation | REST | GraphQL | What |
+|---|---|---|---|
+| `migration.status` | `GET /api/content/v1/migration/status` | `migrationStatus` | counts, environment, engine, lock, warnings, errors |
+| `migration.list` | `GET /api/content/v1/migration?state=&source=` | `migrations(state, source)` | every migration found, with its state |
+| `migration.runs` | `GET /api/content/v1/migration/runs?limit=&offset=` | `migrationRuns(limit = 20, offset = 0)` | the latest runs, newest first |
+| `migration.run` | `GET /api/content/v1/migration/runs/{id}` | `migrationRun(id)` | one run and the migrations it wrote |
+
+```bash
+curl -s -H "Authorization: Bearer $KEY" https://www.example.com/api/content/v1/migration/status
+# {"pending":0,"failed":0,"orphans":0,"total":42,"ready":true,"environment":"production","engine":"mysql","lock":"","warnings":[],"errors":[]}
+```
+
+While the set is on, the hand-written schema extension (`expMigrationGraphQLExtension`) steps aside, so nothing is
+defined twice; with the set off it serves the fields as before. One difference: a requester without
+`migration/read` no longer sees the fields at all (before, they answered `null` or an empty list). REST answers a
+missing run with 404, GraphQL with `null` as before. No migration runs through the API: that stays with the console
+and Setup > Migrations, where the administration asks "Verify it's you".

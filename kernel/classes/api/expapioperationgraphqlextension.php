@@ -28,7 +28,7 @@ use GraphQL\Type\Definition\InputObjectType;
 use GraphQL\Type\Definition\ObjectType;
 use GraphQL\Type\Definition\Type;
 
-class expApiOperationGraphQLExtension implements expGraphQLSchemaExtension, expGraphQLMutationExtension
+class expApiOperationGraphQLExtension implements expGraphQLSchemaExtension, expGraphQLMutationExtension, expGraphQLEventExtension
 {
     /** @var expApiOperationCatalogue|null the full catalogue (null: the settings') */
     protected $catalogue;
@@ -114,6 +114,17 @@ class expApiOperationGraphQLExtension implements expGraphQLSchemaExtension, expG
     public function locationFields( expGraphQLTypes $types )
     {
         return array();
+    }
+
+    /**
+     * The event kinds of the sets served (expApiOperationEventProvider), registered for the event journal while their
+     * set is switched on.
+     *
+     * @return array
+     */
+    public function eventKinds()
+    {
+        return $this->full()->eventKinds();
     }
 
     public function datatypes()
