@@ -29,7 +29,14 @@ class expApiMediaOperationsTest extends PHPUnit\Framework\TestCase
         $catalogue = self::catalogue();
         $this->assertSame( array(), $catalogue->errors() );
         $ids = array_values( array_filter( array_keys( $catalogue->operations() ), function ( $id ) { return strpos( $id, 'media.' ) === 0; } ) );
-        $this->assertSame( array( 'media.aliases', 'media.focalPoint.set', 'media.image', 'media.metadata' ), $ids );
+        $this->assertSame( array( 'media.aliases', 'media.focalPoint.set', 'media.image', 'media.metadata', 'media.upload.commit', 'media.upload.sign',
+                                  'media.upload.status' ), $ids );
+        foreach ( array( 'media.upload.sign', 'media.upload.status', 'media.upload.commit' ) as $id )
+        {
+            $upload = $catalogue->operation( $id );
+            $this->assertSame( array( 'content', 'edit' ), $upload['policy'], $id );
+            $this->assertTrue( $upload['internal'], $id );
+        }
         $set = $catalogue->operation( 'media.focalPoint.set' );
         $this->assertSame( array( 'content', 'edit' ), $set['policy'] );
         $this->assertTrue( $set['internal'] );
