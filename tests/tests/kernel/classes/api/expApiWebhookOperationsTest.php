@@ -1,7 +1,8 @@
 <?php
 /**
  * The set webhooks (doc/eng-us/headless/webhooks-api.md): valid descriptors, only graphql/administrate and never
- * public, no secret or token in an answer, the delivery log filtered newest first, the event kinds.
+ * public, no secret or token in an answer, the delivery log filtered newest first, the event kinds; the changes with
+ * the key scope webhooks, their settings merged over the current ones, and Setup > GraphQL running the same code.
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -62,7 +63,17 @@ class expApiWebhookOperationsTest extends PHPUnit\Framework\TestCase
     {
         $catalogue = self::catalogue();
         $this->assertSame( array(), $catalogue->errors() );
-        $this->assertSame( array( 'webhooks.deliveries', 'webhooks.eventKinds', 'webhooks.get', 'webhooks.list', 'webhooks.test' ), self::ids( $catalogue ) );
+        $this->assertSame( array( 'webhooks.create', 'webhooks.delete', 'webhooks.deliveries', 'webhooks.eventKinds', 'webhooks.get', 'webhooks.list',
+                                  'webhooks.secret.rotate', 'webhooks.test', 'webhooks.update' ), self::ids( $catalogue ) );
+        foreach ( array( 'webhooks.create', 'webhooks.update', 'webhooks.delete', 'webhooks.secret.rotate' ) as $id )
+        {
+            $operation = $catalogue->operation( $id );
+            $this->assertSame( 'mutation', $operation['kind'], $id );
+            $this->assertSame( 'webhooks', $operation['scope'], "$id needs a key of the scope webhooks" );
+            $this->assertNotEmpty( $operation['problems'], "$id names its problems" );
+        }
+        $this->assertArrayNotHasKey( 'secret', $catalogue->operation( 'webhooks.create' )['input']['properties'], 'the API never names a secret' );
+        $this->assertArrayNotHasKey( 'queryUser', $catalogue->operation( 'webhooks.update' )['input']['properties'], 'nor a user a query runs as' );
         $this->assertSame( 'mutation', $catalogue->operation( 'webhooks.test' )['kind'] );
         $this->assertContains( 'expApiWebhookOperations', expApiOperationCatalogue::listSetting( 'ProviderList' ) );
         $this->assertNotContains( 'webhooks', expApiOperationCatalogue::listSetting( 'EnabledSetList' ), 'off by default' );
@@ -72,7 +83,7 @@ class expApiWebhookOperationsTest extends PHPUnit\Framework\TestCase
     {
         $catalogue = self::catalogue();
         $admin = new expApiWebhookTestUser( array( 'graphql/administrate' => 'yes' ) );
-        $this->assertCount( 5, self::ids( $catalogue->visibleTo( $admin, false ) ) );
+        $this->assertCount( 9, self::ids( $catalogue->visibleTo( $admin, false ) ) );
         $this->assertSame( array(), self::ids( $catalogue->visibleTo( $admin, true ) ) );
         $this->assertSame( array(), self::ids( $catalogue->visibleTo( new expApiWebhookTestUser( array( 'graphql/read' => 'yes' ) ), false ) ) );
     }
@@ -105,6 +116,36 @@ class expApiWebhookOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'd1' ), array_column( expApiWebhookOperations::filterDeliveries( $lines, 'front', 'retry', 10 ), 'delivery' ) );
         $this->assertCount( 1, expApiWebhookOperations::filterDeliveries( $lines, null, null, 1 ) );
         $this->assertSame( array(), self::check( 'webhooks.deliveries', array( 'items' => $all ) ) );
+    }
+
+    public function testSettingsAreMergedOverTheCurrentOnes()
+    {
+        $current = expGraphQLWebhooks::endpoint( 'shop', array( 'URL' => 'https://shop.example.com/in', 'Events' => array( 'publish' ), 'Secret' => 'shop_signing',
+                                                                'Payload' => 'query', 'Query' => 'abc', 'QueryUser' => 'reader', 'Enabled' => 'disabled' ) );
+        $settings = expApiWebhookOperations::settingsOf( array( 'events' => array( 'trash' ), 'classes' => array( 'article' ) ), $current );
+        $this->assertSame( array( 'trash' ), $settings['Events'] );
+        $this->assertSame( array( 'article' ), $settings['ClassList'] );
+        $this->assertSame( array( 'https://shop.example.com/in', 'shop_signing', 'query', 'abc', 'reader', 'disabled' ),
+                           array( $settings['URL'], $settings['Secret'], $settings['Payload'], $settings['Query'], $settings['QueryUser'], $settings['Enabled'] ),
+                           'what is not named stays, the secret name and the query included' );
+        $this->assertSame( 'enabled', expApiWebhookOperations::settingsOf( array( 'enabled' => true ), $current )['Enabled'] );
+        $new = expApiWebhookOperations::settingsOf( array( 'url' => 'https://a.example.com/', 'delivery' => 'queue' ) );
+        $this->assertSame( array( 'Payload' => 'event', 'URL' => 'https://a.example.com/', 'Delivery' => 'queue' ), $new );
+        $changes = expGraphQLWebhooks::addChanges( 'shop', $settings + array( 'Enabled' => 'disabled' ) );
+        $this->assertContains( 'disabled', array_column( array_filter( $changes, function ( $c ) { return $c['variable'] === 'Enabled'; } ), 'value' ) );
+    }
+
+    public function testThePageAndTheApiRunTheSameCode()
+    {
+        $root = __DIR__ . '/../../../../../';
+        $page = file_get_contents( $root . 'kernel/private/classes/views/graphql/playground.php' );
+        $this->assertStringContainsString( 'expGraphQLWebhooks::save(', $page );
+        $this->assertStringContainsString( 'expGraphQLWebhooks::removeEndpoint(', $page );
+        $this->assertStringNotContainsString( 'expGraphQLWebhooks::newSecret(', $page );
+        $api = file_get_contents( $root . 'kernel/classes/api/sets/expapiwebhookoperations.php' );
+        foreach ( array( 'expGraphQLWebhooks::save(', 'expGraphQLWebhooks::removeEndpoint(', 'expGraphQLWebhooks::rotateSecret(' ) as $call )
+            $this->assertStringContainsString( $call, $api );
+        $this->assertStringContainsString( 'Scopes[webhooks]=graphql/administrate', file_get_contents( $root . 'settings/rest.ini' ) );
     }
 
     public function testEventKinds()

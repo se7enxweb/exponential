@@ -33,6 +33,17 @@ class expApiFieldPrivacyTest extends PHPUnit\Framework\TestCase
         $this->assertFalse( expApiOperationCall::fieldShown( 'comment', 'email', 'ezemail', false, array() ), 'ezemail by default, without settings' );
     }
 
+    public function testTheSecondFactorIsNeverAnswered()
+    {
+        $open = array( 'HiddenFieldList' => array(), 'HiddenDatatypeList' => array(), 'AnonymousHiddenDatatypeList' => array(), 'AnonymousAllowedFieldList' => array( 'user/two_factor' ) );
+        $this->assertFalse( expApiOperationCall::fieldShown( 'user', 'two_factor', 'sevenxauthentication2fa', true, $open ), 'not even where a site\'s own list leaves it out' );
+        $this->assertFalse( expApiOperationCall::fieldShown( 'user', 'two_factor', 'sevenxauthentication2fa', true, array() ), 'nor without settings' );
+        expApiOperationCall::fieldRules( $open );
+        $this->assertFalse( expApiOperationCall::fieldShown( 'user', 'two_factor', 'sevenxauthentication2fa', true ) );
+        foreach ( array( 'expapiaccountoperations.php', 'expapiuseroperations.php' ) as $file )
+            $this->assertStringContainsString( "'sevenxauthentication2fa'", file_get_contents( __DIR__ . '/../../../../../kernel/classes/api/sets/' . $file ), $file );
+    }
+
     public function testThePublicReadKeyIsNotSignedIn()
     {
         $user = new eZUser( array( 'contentobject_id' => 14 ) );

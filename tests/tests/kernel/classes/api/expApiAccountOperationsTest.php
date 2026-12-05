@@ -189,6 +189,44 @@ class expApiAccountOperationsTest extends PHPUnit\Framework\TestCase
             expApiOperationCall::fieldRules( null );
         }
         $this->assertSame( '', expApiAccountOperations::valueProblem( 'ezstring', 'Ada', 50 ) );
+    }
+
+    public function testTheSecondFactorIsNeverReadOrWritten()
+    {
+        $this->assertContains( 'sevenxauthentication2fa', expApiAccountOperations::NEVER_DATATYPES );
+        $this->assertFalse( expApiAccountOperations::fieldEditable( 'user', 'two_factor', 'sevenxauthentication2fa', array( 'two_factor' ) ),
+                            'not even when ProfileFieldList[] names it' );
+        // rules that leave it out of HiddenDatatypeList[]: the profile still never answers it
+        expApiOperationCall::fieldRules( array( 'HiddenFieldList' => array(), 'HiddenDatatypeList' => array(), 'AnonymousHiddenDatatypeList' => array() ) );
+        try
+        {
+            $call = new expApiOperationCall( array(), new eZUser( array( 'contentobject_id' => 14 ) ), null, false );
+            $field = function ( $identifier, $datatype ) {
+                // a field as the profile reads it, without a database
+                return new class( $identifier, $datatype ) {
+                    private $values;
+                    public function __construct( $identifier, $datatype )
+                    {
+                        $this->values = array( 'contentclass_attribute_identifier' => $identifier, 'data_type_string' => $datatype );
+                    }
+                    public function attribute( $name )
+                    {
+                        return isset( $this->values[$name] ) ? $this->values[$name] : null;
+                    }
+                };
+            };
+            $this->assertFalse( expApiAccountOperations::shownInProfile( $field( 'two_factor', 'sevenxauthentication2fa' ), 'user', $call ) );
+            $this->assertFalse( expApiAccountOperations::shownInProfile( $field( 'user_account', 'ezuser' ), 'user', $call ) );
+            $this->assertTrue( expApiAccountOperations::shownInProfile( $field( 'first_name', 'ezstring' ), 'user', $call ) );
+        }
+        finally
+        {
+            expApiOperationCall::fieldRules( null );
+        }
+    }
+
+    public function testProfileValues()
+    {
         $this->assertSame( 'at most 3 characters', expApiAccountOperations::valueProblem( 'ezstring', 'Lovelace', 3 ) );
         $this->assertSame( 'one line only', expApiAccountOperations::valueProblem( 'ezstring', "a\nb" ) );
         $this->assertSame( 'a whole number', expApiAccountOperations::valueProblem( 'ezinteger', '4x' ) );
