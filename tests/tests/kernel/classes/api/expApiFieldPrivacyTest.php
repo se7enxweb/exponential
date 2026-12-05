@@ -52,7 +52,52 @@ class expApiFieldPrivacyTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( "'apiSubmittable' => \$submittable", $source, 'a hidden required field is said up front' );
         $this->assertStringContainsString( 'not_api_submittable', $source );
     }
+
+    /** Sets that read content fields but answer none of their values, with the reason */
+    const NO_FIELD_VALUES = array(
+        'expApiMediaOperations' => 'reads image and file fields only, found through the class catalogue, which applies HiddenFieldList[] and HiddenDatatypeList[]',
+    );
+
+    /**
+     * Every set of rest.ini [ApiOperationSettings] ProviderList[] (and the export job of the set bulk) that reads content
+     * fields applies the rule: its source calls expApiOperationCall::fieldShown() or $call->showsField().
+     */
+    public function testEverySetThatReadsFieldsAppliesTheRule()
+    {
+        $classes = array_merge( expApiOperationCatalogue::listSetting( 'ProviderList' ), array( 'expContentJobContentExport' ) );
+        $checked = array();
+        foreach ( array_unique( $classes ) as $class )
+        {
+            if ( !class_exists( $class ) )
+                continue;
+            $file = ( new ReflectionClass( $class ) )->getFileName();
+            $source = (string)file_get_contents( $file );
+            if ( !preg_match( '/fetchDataMap|data_map|dataMap\(\)|->toString\(\)|contentObjectAttributes\(/', $source ) )
+                continue;
+            $checked[] = $class;
+            if ( isset( self::NO_FIELD_VALUES[$class] ) )
+                continue;
+            $this->assertMatchesRegularExpression( '/fieldShown\(|showsField\(/', $source, "$class reads content fields: it must apply expApiOperationCall::fieldShown() or \$call->showsField()" );
+        }
+        foreach ( array( 'expApiSearchOperations', 'expApiCommunityOperations', 'expApiCommerceOperations', 'expApiEditorialOperations', 'expContentJobContentExport' ) as $class )
+            $this->assertContains( $class, $checked, "$class is walked" );
+    }
+
+    public function testTheRestContentApiReadsAnAddressAsNullForAnAnonymousRequest()
+    {
+        $attribute = array( 'identifier' => 'email', 'datatype' => 'ezemail', 'anonymous' => false );
+        $this->assertFalse( expGraphQLClassCatalogue::isAnonymousReadable( $attribute ) );
+        $source = file_get_contents( __DIR__ . '/../../../../../kernel/classes/contentapi/expcontentapiserializer.php' );
+        $this->assertStringContainsString( '!$this->context->signedIn && !expGraphQLClassCatalogue::isAnonymousReadable( $attribute )', $source );
+        $catalogue = expGraphQLClassCatalogue::filtered( array( array( 'id' => 1, 'identifier' => 'comment', 'name' => 'Comment', 'description' => '', 'container' => false,
+            'attributes' => array( array( 'id' => 2, 'identifier' => 'email', 'datatype' => 'ezemail', 'name' => 'E-mail', 'description' => '', 'required' => true,
+                                          'translatable' => true, 'searchable' => true, 'options' => array() ) ) ) ), array() );
+        $document = ( new expContentApiOpenApi( $catalogue, new expGraphQLNaming() ) )->document();
+        $schema = $document['components']['schemas']['CommentFields']['properties']['email'];
+        $this->assertStringContainsString( 'null', json_encode( $schema ), 'nullable in the OpenAPI document, as in the SDL' );
+    }
 }
+
 
 
 ?>
