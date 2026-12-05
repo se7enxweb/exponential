@@ -78,6 +78,21 @@ class expApiAccountOperations implements expApiOperationProvider
             'AccountNewApiKey' => array( 'type' => 'object', 'required' => array( 'key', 'token' ),
                                          'properties' => array( 'key' => array( '$ref' => '#/components/schemas/AccountApiKey' ),
                                                                 'token' => array( 'type' => 'string', 'description' => 'The only copy of the token: store it now.' ) ) ),
+            'AccountSession' => array( 'type' => 'object',
+                                       'required' => array( 'id', 'current', 'label', 'browser', 'os', 'device', 'method', 'siteaccess', 'ip', 'country', 'created', 'lastActive', 'remember' ),
+                                       'properties' => array( 'id' => array( 'type' => 'integer' ), 'current' => array( 'type' => 'boolean', 'description' => 'The session this request belongs to.' ),
+                                                              'label' => array( 'type' => 'string' ), 'browser' => array( 'type' => 'string' ), 'os' => array( 'type' => 'string' ),
+                                                              'device' => array( 'type' => 'string' ), 'method' => array( 'type' => 'string', 'description' => 'How it signed in.' ),
+                                                              'siteaccess' => array( 'type' => 'string' ),
+                                                              'ip' => array( 'type' => 'string', 'description' => 'The address as far as the site keeps it (shortened by default).' ),
+                                                              'country' => array( 'type' => 'string' ),
+                                                              'created' => array( 'type' => 'string', 'description' => 'ISO 8601.' ), 'lastActive' => array( 'type' => 'string', 'description' => 'ISO 8601.' ),
+                                                              'remember' => array( 'type' => 'boolean', 'description' => 'Kept by Remember me.' ) ) ),
+            'AccountSessions' => array( 'type' => 'object', 'required' => array( 'items' ),
+                                        'properties' => array( 'items' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/AccountSession' ) ) ) ),
+            'AccountRevokedSessions' => array( 'type' => 'object', 'required' => array( 'revoked' ),
+                                               'properties' => array( 'revoked' => array( 'type' => 'integer', 'description' => 'How many sessions were ended.' ) ) ),
+            'AccountPasswordChanged' => array( 'type' => 'object', 'required' => array( 'changed' ), 'properties' => array( 'changed' => array( 'type' => 'boolean' ) ) ),
             'AccountRevokedApiKey' => array( 'type' => 'object', 'required' => array( 'revoked', 'key' ),
                                              'properties' => array( 'revoked' => array( 'type' => 'boolean', 'description' => 'false when it was revoked before.' ),
                                                                     'key' => array( '$ref' => '#/components/schemas/AccountApiKey' ) ) ),
@@ -87,7 +102,7 @@ class expApiAccountOperations implements expApiOperationProvider
     public function operations()
     {
         $empty = array( 'type' => 'object', 'properties' => array() );
-        return array(
+        return array_merge( array(
             array( 'id' => 'account.me', 'http' => array( 'GET', '/me' ), 'summary' => 'The user the request acts as: login, e-mail, name, groups, how it signed in.',
                    'input' => $empty, 'output' => array( '$ref' => '#/components/schemas/AccountMe' ), 'policy' => 'user', 'internal' => true,
                    'handler' => array( __CLASS__, 'me' ) ),
@@ -119,7 +134,95 @@ class expApiAccountOperations implements expApiOperationProvider
                                      'properties' => array( 'id' => array( 'type' => 'integer', 'minimum' => 1 ) ) ),
                    'output' => array( '$ref' => '#/components/schemas/AccountRevokedApiKey' ), 'policy' => 'user', 'internal' => true,
                    'handler' => array( __CLASS__, 'apiKeysRevoke' ) ),
-        );
+            array( 'id' => 'account.password.change', 'kind' => 'mutation', 'http' => array( 'POST', '/password' ),
+                   'summary' => 'Change the password with the current one. Not for an account with two-step sign-in (web form only), not with an API key.',
+                   'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'currentPassword', 'newPassword' ), 'properties' => array(
+                       'currentPassword' => array( 'type' => 'string', 'minLength' => 1, 'maxLength' => 4096 ),
+                       'newPassword' => array( 'type' => 'string', 'minLength' => 1, 'maxLength' => 4096 ) ) ),
+                   'output' => array( '$ref' => '#/components/schemas/AccountPasswordChanged' ), 'policy' => 'user', 'internal' => true,
+                   'handler' => array( __CLASS__, 'passwordChange' ) ),
+        ), self::sessionsAvailable() ? array(
+            array( 'id' => 'account.sessions.list', 'http' => array( 'GET', '/sessions' ), 'summary' => 'The user\'s signed-in sessions now, the current one first.',
+                   'input' => $empty, 'output' => array( '$ref' => '#/components/schemas/AccountSessions' ), 'policy' => 'user', 'internal' => true,
+                   'handler' => array( __CLASS__, 'sessionsList' ) ),
+            array( 'id' => 'account.sessions.revoke', 'kind' => 'mutation', 'http' => array( 'DELETE', '/sessions/{id}' ), 'summary' => 'Ends one of the user\'s sessions.',
+                   'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'id' ),
+                                     'properties' => array( 'id' => array( 'type' => 'integer', 'minimum' => 1 ) ) ),
+                   'output' => array( '$ref' => '#/components/schemas/AccountRevokedSessions' ), 'policy' => 'user', 'internal' => true,
+                   'handler' => array( __CLASS__, 'sessionsRevoke' ) ),
+            array( 'id' => 'account.sessions.revokeOthers', 'kind' => 'mutation', 'http' => array( 'POST', '/sessions/revoke-others' ),
+                   'summary' => 'Ends every session of the user but the one of this request.',
+                   'input' => $empty, 'output' => array( '$ref' => '#/components/schemas/AccountRevokedSessions' ), 'policy' => 'user', 'internal' => true,
+                   'handler' => array( __CLASS__, 'sessionsRevokeOthers' ) ),
+        ) : array() );
+    }
+
+    // ------------------------------------------------------------------ sessions and password
+
+    /** @return bool the sessions of users are tracked here (expUserSessionTracker) */
+    public static function sessionsAvailable()
+    {
+        return class_exists( 'expUserSessionTracker' ) && expUserSessionTracker::available();
+    }
+
+    /**
+     * A session row of expUserSessionTracker::describe() as the contract shows it (pure): the shortened address only,
+     * never the full one or the user agent.
+     */
+    public static function sessionShape( array $row )
+    {
+        $iso = function ( $t ) { return gmdate( 'Y-m-d\TH:i:s\Z', (int)$t ); };
+        return array( 'id' => (int)$row['id'], 'current' => (bool)$row['current'], 'label' => (string)$row['label'], 'browser' => (string)$row['browser'],
+                      'os' => (string)$row['os'], 'device' => (string)$row['device'], 'method' => (string)$row['method'], 'siteaccess' => (string)$row['siteaccess'],
+                      'ip' => (string)$row['ip'], 'country' => (string)$row['country'], 'created' => $iso( $row['created'] ), 'lastActive' => $iso( $row['last_active'] ),
+                      'remember' => (bool)$row['remember'] );
+    }
+
+    public static function sessionsList( array $input, expApiOperationCall $call )
+    {
+        $list = expUserSessionTracker::listForUser( (int)$call->user->attribute( 'contentobject_id' ), false );
+        return array( 'items' => array_map( array( __CLASS__, 'sessionShape' ), $list['active'] ) );
+    }
+
+    public static function sessionsRevoke( array $input, expApiOperationCall $call )
+    {
+        $userId = (int)$call->user->attribute( 'contentobject_id' );
+        if ( !expUserSessionTracker::revoke( $userId, (int)$input['id'], $userId ) )
+            throw new expApiProblem( 404, 'There is no running session ' . (int)$input['id'] . ' of yours.' );
+        return array( 'revoked' => 1 );
+    }
+
+    public static function sessionsRevokeOthers( array $input, expApiOperationCall $call )
+    {
+        $userId = (int)$call->user->attribute( 'contentobject_id' );
+        return array( 'revoked' => (int)expUserSessionTracker::revokeOthers( $userId, $userId ) );
+    }
+
+    public static function passwordChange( array $input, expApiOperationCall $call )
+    {
+        $user = $call->user;
+        if ( $call->key !== null )
+            throw new expApiProblem( 403, 'An API key cannot change the password. Sign in with a session or an OAuth token.', 'forbidden' );
+        $twoFactor = expUserManager::twoFactor( $user );
+        if ( $twoFactor['active'] )
+            throw new expApiProblem( 403, 'This account signs in in two steps: change the password on the web form.', 'web_form_required' );
+        if ( class_exists( 'expDemoMode' ) && expDemoMode::protectsPassword( $user ) )
+            throw new expApiProblem( 403, expDemoMode::refusalText(), 'forbidden' );
+        $id = (int)$user->attribute( 'contentobject_id' );
+        if ( !eZUser::authenticateHash( $user->attribute( 'login' ), (string)$input['currentPassword'], $user->site(),
+                                        $user->attribute( 'password_hash_type' ), $user->attribute( 'password_hash' ) ) )
+        {
+            if ( class_exists( 'expAuditHook' ) )
+                expAuditHook::emit( 'access.user.password.change.failed', array( 'object' => expAuditHook::user( $id ), 'result' => 'refused', 'reason' => 'old_password' ) );
+            throw new expApiProblem( 403, 'The current password is wrong.', 'wrong_password' );
+        }
+        $problems = expUserManager::passwordProblems( (string)$input['newPassword'], $user );
+        if ( $problems )
+            throw new expApiProblem( 422, 'The password is not acceptable: ' . implode( ' ', $problems ), 'invalid', array( 'errors' => array_values( $problems ) ) );
+        $r = eZUserOperationCollection::password( $id, (string)$input['newPassword'] );
+        if ( empty( $r['status'] ) )
+            throw new expApiProblem( 422, 'The password could not be changed.', 'refused' );
+        return array( 'changed' => true );
     }
 
     // ------------------------------------------------------------------ me

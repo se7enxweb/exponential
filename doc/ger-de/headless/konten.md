@@ -53,11 +53,25 @@ PreferenceList[]=theme
 | 409 | `conflict` | schon `MaxKeysPerUser` aktive Schlüssel |
 | 422 | `invalid` | ein Scope, den der Benutzer nicht vergeben darf, eine nicht angebotene Laufzeit, ein leerer Name, ein unbekannter Siteaccess |
 
+## Passwort und Sitzungen
+
+| Operation | REST | Was |
+|---|---|---|
+| `account.password.change` | `POST /api/content/v1/account/password` | `currentPassword`, `newPassword`; es gelten die Passwortregeln der Konsole |
+| `account.sessions.list` | `GET /api/content/v1/account/sessions` | die laufenden Sitzungen, die aktuelle zuerst: `id`, `current`, `label`, `browser`, `os`, `device`, `method`, `siteaccess`, `ip` (so gekürzt, wie die Site sie speichert), `country`, `created`, `lastActive`, `remember` |
+| `account.sessions.revoke` | `DELETE /api/content/v1/account/sessions/{id}` | beendet eine Sitzung |
+| `account.sessions.revokeOthers` | `POST /api/content/v1/account/sessions/revoke-others` | beendet alle außer dieser |
+
+Ein Passwort wird nie mit einem API-Schlüssel geändert (403 `forbidden`), nie für ein Konto mit Zwei-Schritt-Anmeldung
+(403 `web_form_required`: die API berührt den zweiten Faktor nie) und nicht im Demo-Modus für ein geschütztes Konto. Ein
+falsches aktuelles Passwort ergibt 403 `wrong_password` und wird protokolliert, ein schwaches 422 mit den verletzten
+Regeln. Die Sitzungen sind die der Sitzungsverfolgung des Kernels; die volle Adresse und der User-Agent werden nie
+geliefert.
+
 ## Als Nächstes in diesem Bereich
 
-Profil ändern, Avatar (mit den signierten Uploads des Medien-Bereichs), E-Mail-Änderung mit Bestätigung,
-Passwortänderung (für 2FA-Konten mit `web_form_required` abgelehnt), Sitzungen, DSGVO-Export und Löschanfragen (mit dem
-Jobs-Bereich).
+Profil ändern, Avatar (mit den signierten Uploads des Medien-Bereichs), E-Mail-Änderung mit Bestätigung, DSGVO-Export
+und Löschanfragen (mit dem Jobs-Bereich).
 
 ## Tests
 
