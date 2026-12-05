@@ -42,8 +42,9 @@ user who submitted (the anonymous user for an anonymous submission).
 
 **Hidden fields.** The fields graphql.ini `HiddenFieldList[]` and `HiddenDatatypeList[]` hide are not in the definition
 (by default the recipient and sender addresses of the standard form classes), the same rule the GraphQL API applies.
-A definition carries no stored value, so a visitor's own e-mail field that is not hidden stays. A required field that a
-site hides cannot be submitted through the API: name only fields the form does not require.
+A definition carries no stored value, so a visitor's own e-mail field that is not hidden stays. A form with a required
+field that a site hides cannot be submitted through the API: its definition says `apiSubmittable: false`, and
+`formsSubmit` answers 409 `not_api_submittable`.
 
 **Off by default.** Switch it on per siteaccess:
 
