@@ -238,7 +238,7 @@ class expApiCommerceOperations implements expApiOperationProvider
                 $hay = (string)$n->attribute( 'name' );
                 $map = $n->attribute( 'data_map' );
                 foreach ( array( 'product_number', 'short_description', 'description', 'caption' ) as $f )
-                    if ( isset( $map[$f] ) )
+                    if ( isset( $map[$f] ) && $call->showsField( $map[$f] ) )
                         $hay .= ' ' . strip_tags( (string)$map[$f]->toString() );
                 if ( mb_strpos( mb_strtolower( $hay ), $needle ) !== false )
                     $hits[] = $n;
@@ -273,8 +273,14 @@ class expApiCommerceOperations implements expApiOperationProvider
             $options[] = array( 'attributeId' => (int)$o['attribute_id'], 'identifier' => (string)$o['identifier'], 'type' => (string)$o['type'], 'groups' => $groups );
         }
         $fields = array();
+        $map = $node->attribute( 'data_map' );
         foreach ( (array)$p['fields'] as $identifier => $value )
+        {
+            // graphql.ini HiddenFieldList[], HiddenDatatypeList[] and the anonymous rule (expApiOperationCall::showsField())
+            if ( isset( $map[$identifier] ) && !$call->showsField( $map[$identifier] ) )
+                continue;
             $fields[(string)$identifier] = (string)$value;
+        }
         return self::productAnswer( $p ) + array( 'number' => isset( $p['number'] ) && $p['number'] !== null ? (string)$p['number'] : null,
                                                   'fields' => $fields ? $fields : new stdClass(), 'options' => $options );
     }
