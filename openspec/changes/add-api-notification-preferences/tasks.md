@@ -4,4 +4,5 @@
 - [x] 2 notifyUsers() groups recipients by their channels; nothing read when a type goes to system only
 - [x] 3 notifications.preferences and notifications.preferences.set (own account, problems named)
 - [x] 4 docs EN and DE; tests; sandbox proof
-- [ ] 5 the same switches on the administration's notification page (admin4), when the bell's settings page is designed
+- [x] 5 the same switches in the administration: usernotification/preferences (admin4 and design/admin), My account menu,
+  link from the notification list; design test AdminUserNotificationPreferencesTest; checked in light and dark

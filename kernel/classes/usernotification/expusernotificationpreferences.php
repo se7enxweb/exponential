@@ -146,6 +146,37 @@ class expUserNotificationPreferences
     }
 
     /**
+     * The switches a posted form changes (pure): for every channel of $overview a user may switch, on when $posted has
+     * it, off when not. Types and channels that are not in $overview are ignored, so a form can only switch what the
+     * page showed; required channels are never in the answer. With $shown, only the switches the form carried count
+     * (a channel the site added after the page was drawn keeps its state).
+     *
+     * @param array[] $overview overview() of the user
+     * @param array $posted type => array( channel => anything ) of the checked boxes
+     * @param array|null $shown type => array( channel => anything ) of the switches on the form, null for all
+     * @return array[] type, channel, enabled: only where the posted state differs from the stored one
+     */
+    public static function changes( array $overview, array $posted, $shown = null )
+    {
+        $changes = array();
+        foreach ( $overview as $item )
+        {
+            $on = isset( $posted[$item['type']] ) && is_array( $posted[$item['type']] ) ? $posted[$item['type']] : array();
+            foreach ( $item['channels'] as $channel )
+            {
+                if ( $channel['required'] )
+                    continue;
+                if ( is_array( $shown ) && !( isset( $shown[$item['type']] ) && is_array( $shown[$item['type']] ) && isset( $shown[$item['type']][$channel['channel']] ) ) )
+                    continue;
+                $wanted = isset( $on[$channel['channel']] );
+                if ( $wanted !== (bool)$channel['enabled'] )
+                    $changes[] = array( 'type' => $item['type'], 'channel' => $channel['channel'], 'enabled' => $wanted );
+            }
+        }
+        return $changes;
+    }
+
+    /**
      * Every type with the channels the site sends it to and whether each is on for the user.
      *
      * @param int $userId

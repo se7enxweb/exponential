@@ -17693,6 +17693,14 @@ Hinweis: Die Pakete werden nicht deinstalliert.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Die neuesten Inhalte, was zur Prüfung zurückgehalten ist, und Aktionen für eine Auswahl.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Meine Benachrichtigungskanäle</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Wohin Sie jede Art von Benachrichtigung bekommen: E-Mail und mehr.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -94899,6 +94907,86 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Nichts passt zum Filter, oder es wurde Ihnen noch nichts gesendet.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Benachrichtigungskanäle</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Die Website legt fest, wohin jede Art von Benachrichtigung geschickt wird. Hier können Sie die Kanäle abschalten, die Sie für Ihr Konto nicht wünschen. Die Liste der Benachrichtigungen in der Administration bleibt immer eingeschaltet.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Liste in der Administration</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-Mail</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Browser-Hinweis</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Protokoll</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Ihre Auswahl wurde gespeichert.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Ein Teil Ihrer Auswahl konnte nicht gespeichert werden. Die Seite zeigt, was jetzt gespeichert ist.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Keine Arten von Benachrichtigungen</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Diese Website verschickt derzeit keine Benachrichtigungen.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Derzeit gibt es nichts umzuschalten: Diese Website schickt jede Art von Benachrichtigung nur in die Liste.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Art der Benachrichtigung</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanäle</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanäle für %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Immer eingeschaltet</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Auf dieser Website nicht eingerichtet</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Meine Auswahl speichern</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -94929,6 +95017,10 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
     <message>
         <source>Open</source>
         <translation>Öffnen</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanäle</translation>
     </message>
 </context>
 </TS>

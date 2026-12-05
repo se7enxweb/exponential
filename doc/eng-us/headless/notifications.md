@@ -56,6 +56,12 @@ curl -s -X PUT -H "Authorization: Bearer $KEY" -H 'Content-Type: application/jso
      -d '{"type":"search.saved_matched","channel":"email","enabled":false}' https://www.example.com/api/content/v1/notifications/preferences
 ```
 
+The same switches are a page of the administration: My account > My notification channels
+(`usernotification/preferences`, in admin4 and the old admin design, also linked from the notification list and the
+Users tab's mega menu). It shows each kind with its channels; the list channel is drawn as always on, a channel the
+site has not set up is marked as such. Saving stores what changed through `expUserNotificationPreferences::set()`, the
+same code as the API, needs `usernotification/use` and the form token, and an anonymous visitor gets no page.
+
 There is no user id in the input: a request changes only the requester's own account. The key scope `read` is enough,
 as for marking read. Problems: 404 `unknown_type`; 422 `not_a_channel` (the site does not send the type there); 409
 `required_channel` (`system`); 500 `not_stored`.
@@ -81,7 +87,5 @@ A client without a stream polls `events.feed` (`GET /api/content/v1/events/feed?
 with the same rule. Both need `usernotification/use`, the set notifications switched on and the event journal
 (subscriptions, webhooks or the set events). Behind PHP-FPM, the web server must pass the stream through unbuffered
 (Apache `flushpackets=on` for the FastCGI proxy, nginx `X-Accel-Buffering: no`); Velocity streams without settings.
-
-Per-user channel preferences follow; today the channels are chosen per siteaccess in usernotification.ini.
 
 Tests: `tests/tests/kernel/classes/api/expApiNotificationOperationsTest.php` (no database).

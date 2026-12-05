@@ -241,7 +241,7 @@ class AdminLeftMenuGroupsTest extends PHPUnit\Framework\TestCase
     public function testDashboardMenuOrderInEveryDesign()
     {
         $wanted = array( 'content/dashboard', 'moderation/recent', 'collaboration/view/summary', 'content/pendinglist', 'content/draft', 'content/bookmark',
-                         'mailpreferences/settings', 'notification/settings', 'exphelp/dashboard', 'expai/summary', 'expai/vector', 'audit/console',
+                         'mailpreferences/settings', 'notification/settings', 'usernotification/preferences', 'exphelp/dashboard', 'expai/summary', 'expai/vector', 'audit/console',
                          'user/password', 'user/edit/(action)/edit' );
         $my = self::iniSection( 'Leftmenu_my' );
         $this->assertSame( array( 'audit', 'change_password', 'edit_profile' ), $my['TrailLinks'] ?? null );
