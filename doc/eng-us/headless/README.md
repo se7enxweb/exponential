@@ -37,6 +37,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 2c | [Feature sets: operations on the contract](feature-sets.md) | the operations the kernel and extensions add beside the classes (search, media, editorial ...): switching a set on, what a request sees, calling, errors, writing a set, the OpenAPI and GraphQL mapping, deprecation |
 | 2d | [The services bridge](services-bridge.md) | the ezjscore server functions (1,160 expservices services and more) a site opts in to, as typed operations: the inventory (useful, ui-only, unsafe, dead), the allowlist, permissions, writes, typed answers, declaring other functions |
 | 2e | [Health and status](health-and-status.md) | the set health: live and ready probes for monitors, the status of versions, contract hashes, extensions, queue and webhooks for dashboards |
+| 2f | [The tron tool catalogue](tron-tools.md) | the set tron: the MCP tools of tron a requester may run, with input and output JSON Schemas, a hash per tool and for the catalogue, the export the AI tools SDK is generated from |
 | 2a | [Datatypes in GraphQL](datatypes.md) | the GraphQL shape of every datatype when read, and the string format of every datatype when written |
 | 3 | [Authentication](authentication.md) | anonymous access, personal API keys, public read keys, keys limited to siteaccesses, OAuth tokens, sessions; rotation; the roles and policies needed |
 | 4 | [Cache tags and invalidation](caching.md) | the response cache, ETags, HTTP caching, CDN purging and the SDK's cache |
