@@ -59,12 +59,13 @@ class expApiFormOperations implements expApiOperationProvider
                                                           'supported' => array( 'type' => 'boolean', 'description' => 'The API can submit a value for it.' ),
                                                           'choices' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/FormsChoice' ) ) ) ),
             'FormsDefinition' => array( 'type' => 'object',
-                                        'required' => array( 'nodeId', 'objectId', 'name', 'classIdentifier', 'collectorType', 'anonymous', 'handling', 'fields', 'schema' ),
+                                        'required' => array( 'nodeId', 'objectId', 'name', 'classIdentifier', 'collectorType', 'anonymous', 'handling', 'apiSubmittable', 'fields', 'schema' ),
                                         'properties' => array( 'nodeId' => $int, 'objectId' => $int, 'name' => $string, 'classIdentifier' => $string,
                                                                'collectorType' => array( 'type' => 'string', 'description' => 'collect.ini: feedback, poll, form ...' ),
                                                                'anonymous' => array( 'type' => 'boolean', 'description' => 'Anonymous users may submit it.' ),
                                                                'handling' => array( 'type' => 'string', 'enum' => array( 'multiple', 'unique', 'overwrite' ),
                                                                                     'description' => 'unique: one submission per user; overwrite: a new one replaces it.' ),
+                                                               'apiSubmittable' => array( 'type' => 'boolean', 'description' => 'false: a required field of the form is hidden by graphql.ini (HiddenFieldList[], HiddenDatatypeList[]), so the API cannot submit it; formsSubmit answers 409 not_api_submittable.' ),
                                                                'fields' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/FormsField' ) ),
                                                                'schema' => array( 'type' => 'object', 'description' => 'The JSON Schema (draft 2020-12) of the values of a submission.' ) ) ),
             'FormsSubmitted' => array( 'type' => 'object', 'required' => array( 'collectionId', 'handling', 'mailSent' ),
@@ -192,10 +193,7 @@ class expApiFormOperations implements expApiOperationProvider
         // graphql.ini HiddenFieldList[] and HiddenDatatypeList[] (the recipient and sender addresses of the standard forms)
         // are never offered (expApiOperationCall::fieldShown()); a definition carries no stored value, so the anonymous
         // rule of e-mail addresses does not take a visitor's own address field away
-        $class = (string)$object->attribute( 'class_identifier' );
-        $fields = array_values( array_filter( expInfoCollectionForm::formFields( $object ), function ( $f ) use ( $class ) {
-            return expApiOperationCall::fieldShown( $class, (string)$f['identifier'], (string)$f['type'], true );
-        } ) );
+        list( $fields, $submittable ) = self::shownFields( $object );
         $answerFields = array();
         foreach ( $fields as $f )
             $answerFields[] = array( 'identifier' => (string)$f['identifier'], 'name' => (string)$f['name'], 'type' => (string)$f['type'], 'required' => (bool)$f['required'],
@@ -204,12 +202,38 @@ class expApiFormOperations implements expApiOperationProvider
         return array( 'nodeId' => (int)$node->attribute( 'node_id' ), 'objectId' => (int)$object->attribute( 'id' ), 'name' => (string)$object->attribute( 'name' ),
                       'classIdentifier' => (string)$object->attribute( 'class_identifier' ), 'collectorType' => (string)eZInformationCollection::typeForObject( $object ),
                       'anonymous' => (bool)eZInformationCollection::allowAnonymous( $object ), 'handling' => (string)eZInformationCollection::userDataHandling( $object ),
+                      'apiSubmittable' => $submittable,
                       'fields' => $answerFields, 'schema' => self::submissionSchema( $fields ) );
+    }
+
+    /**
+     * The fields of a form the API offers, and whether the API can submit it (pure apart from the form's fields and
+     * fieldRules()): graphql.ini HiddenFieldList[] and HiddenDatatypeList[] are never offered; a required field among
+     * them makes the form not submittable through the API.
+     *
+     * @return array( array[] fields, bool submittable )
+     */
+    public static function shownFields( eZContentObject $object )
+    {
+        $class = (string)$object->attribute( 'class_identifier' );
+        $fields = array();
+        $submittable = true;
+        foreach ( expInfoCollectionForm::formFields( $object ) as $f )
+        {
+            if ( expApiOperationCall::fieldShown( $class, (string)$f['identifier'], (string)$f['type'], true ) )
+                $fields[] = $f;
+            else if ( !empty( $f['required'] ) )
+                $submittable = false;
+        }
+        return array( $fields, $submittable );
     }
 
     public static function submit( array $input, expApiOperationCall $call )
     {
         list( $node, $object ) = self::form( $input['nodeId'] );
+        list( , $submittable ) = self::shownFields( $object );
+        if ( !$submittable )
+            throw new expApiProblem( 409, 'A required field of this form is hidden from the API (graphql.ini HiddenFieldList[]): submit it on the site.', 'not_api_submittable' );
         $values = is_array( $input['values'] ) ? $input['values'] : array();
         try
         {
