@@ -32,6 +32,7 @@ class expGraphQLCommandContractTest extends PHPUnit\Framework\TestCase
         'expgraphqlstarter' => array( 'exp:graphql:starter' ),
         'expgraphqlbench' => array( 'exp:graphql:bench' ),
         'expgraphqlwebhooks' => array( 'exp:graphql:webhooks' ),
+        'expgraphqlschemaexport' => array( 'exp:graphql:schema:export' ),
     );
 
     /** command => its option names */
@@ -48,6 +49,7 @@ class expGraphQLCommandContractTest extends PHPUnit\Framework\TestCase
         'expgraphqlbench' => array( 'url', 'id', 'variables', 'query-file', 'requests', 'runs', 'rows', 'siteaccess-header', 'insecure', 'format' ),
         'expgraphqlwebhooks' => array( 'list', 'add', 'remove', 'test', 'deliver', 'log', 'url', 'events', 'siteaccess', 'classes', 'subtree', 'payload',
                                        'query', 'as', 'secret-name', 'delivery', 'limit', 'format', 'apply' ),
+        'expgraphqlschemaexport' => array( 'output' ),
     );
 
     /** command class => exit code constants */
@@ -63,6 +65,7 @@ class expGraphQLCommandContractTest extends PHPUnit\Framework\TestCase
         'Expgraphqlstarter' => array( 'EXIT_OK' => 0, 'EXIT_ERRORS' => 1, 'EXIT_USAGE' => 2, 'EXIT_UNAVAILABLE' => 3 ),
         'Expgraphqlbench' => array( 'EXIT_OK' => 0, 'EXIT_LIMIT' => 1, 'EXIT_USAGE' => 2, 'EXIT_UNAVAILABLE' => 3 ),
         'Expgraphqlwebhooks' => array( 'EXIT_OK' => 0, 'EXIT_ERRORS' => 1, 'EXIT_USAGE' => 2 ),
+        'Expgraphqlschemaexport' => array( 'EXIT_OK' => 0, 'EXIT_ERRORS' => 1, 'EXIT_USAGE' => 2, 'EXIT_UNAVAILABLE' => 3 ),
     );
 
     const ERROR_CODES = array( 'FORBIDDEN', 'NOT_FOUND', 'VALIDATION', 'PARSE', 'BAD_USER_INPUT', 'DEPTH_LIMIT', 'COMPLEXITY_LIMIT',
