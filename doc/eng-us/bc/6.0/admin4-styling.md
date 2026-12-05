@@ -93,7 +93,7 @@ All `var(--a4-...)`, defined in `components.css`.
 | Group | Tokens |
 |---|---|
 | Accent | `--a4-accent` (`#f15a28`, the logo's orange), `--a4-accent-hover`, `--a4-accent-strong` (filled controls with white text, 5.2:1), `--a4-accent-press` (their hovered fill), `--a4-accent-text` (the accent as text or link), `--a4-accent-soft` (tint), `--a4-on-accent`, `--a4-on-accent-hover` (text on the `-press` fill), `--a4-ring` (focus ring, opaque: 3:1 on every surface) |
-| Neutral | `--a4-ink`, `--a4-muted`, `--a4-line`, `--a4-line-strong`, `--a4-soft`, `--a4-card`, `--a4-surface`, `--a4-zebra` (the even rows of data tables), `--a4-head-bg` (the header row of data tables), `--a4-field`, `--a4-field-line`, `--a4-disabled`, `--a4-overlay`, `--a4-code-bg`, `--a4-code-ink` |
+| Neutral | `--a4-ink`, `--a4-muted`, `--a4-badge-ink` (the text of a plain badge), `--a4-line`, `--a4-line-strong`, `--a4-soft`, `--a4-card`, `--a4-surface`, `--a4-zebra` (the even rows of data tables), `--a4-head-bg` (the header row of data tables), `--a4-field`, `--a4-field-line`, `--a4-disabled`, `--a4-overlay`, `--a4-code-bg`, `--a4-code-ink` |
 | States | `--a4-ok`, `--a4-ok-bg`, `--a4-ok-line`; `--a4-warn`, `--a4-warn-bg`, `--a4-warn-line`; `--a4-bad`, `--a4-bad-bg`, `--a4-bad-line`, `--a4-bad-hover`; `--a4-info`, `--a4-info-bg`, `--a4-info-line` |
 | Charts | `--a4-chart-1` to `--a4-chart-8`, a categorical palette in this order |
 | Depth | `--a4-shadow-s`, `--a4-shadow-m`, `--a4-shadow-up` |
@@ -467,6 +467,7 @@ so a value there is a value everywhere:
 |---|---|---|---|
 | `--a4-ink` | `#1e293b` (slate-800) | `#e2e8f0` (slate-200) | 4.5:1 on every surface |
 | `--a4-muted` | `#475569` (slate-600) | `#94a3b8` (slate-400) | 4.5:1 on card, soft, zebra, head and every state tint |
+| `--a4-badge-ink` | `#475569` (slate-600) | `#cbd5e1` (slate-300) | the text of a plain `.a4-badge`: 4.5:1 on soft, also where translucent soft surfaces stack in dark mode |
 | `--a4-line` | `#cbd5e1` (slate-300) | `#334155` (slate-700) | a divider, no contrast requirement |
 | `--a4-line-strong` | `#94a3b8` (slate-400) | `#475569` (slate-600) | column separators |
 | `--a4-soft` | `#f1f5f9` (slate-100) | slate-700 at 60 % over the card | soft surfaces |
