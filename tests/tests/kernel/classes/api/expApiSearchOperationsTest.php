@@ -63,7 +63,7 @@ class expApiSearchOperationsTest extends PHPUnit\Framework\TestCase
     {
         $catalogue = self::catalogue();
         $this->assertSame( array(), $catalogue->errors() );
-        $this->assertSame( array( 'search.query', 'search.suggest', 'search.top' ), self::ids( $catalogue ) );
+        $this->assertSame( array( 'search.query', 'search.similar', 'search.spell', 'search.suggest', 'search.top' ), self::ids( $catalogue ) );
         $this->assertContains( 'expApiSearchOperations', expApiOperationCatalogue::listSetting( 'ProviderList' ) );
         $this->assertNotContains( 'search', expApiOperationCatalogue::listSetting( 'EnabledSetList' ), 'off by default' );
         $document = expContentApiOpenApi::core()->withOperations( $catalogue )->document();
@@ -76,8 +76,8 @@ class expApiSearchOperationsTest extends PHPUnit\Framework\TestCase
         $catalogue = self::catalogue();
         $anonymous = new expApiSearchTestUser( array(), true );
         $editor = new expApiSearchTestUser( array( 'search/stats' => 'yes' ) );
-        $this->assertSame( array( 'search.query', 'search.suggest' ), self::ids( $catalogue->visibleTo( $anonymous, true ) ) );
-        $this->assertSame( array( 'search.query', 'search.suggest', 'search.top' ), self::ids( $catalogue->visibleTo( $editor, false ) ) );
+        $this->assertSame( array( 'search.query', 'search.similar', 'search.spell', 'search.suggest' ), self::ids( $catalogue->visibleTo( $anonymous, true ) ) );
+        $this->assertSame( array( 'search.query', 'search.similar', 'search.spell', 'search.suggest', 'search.top' ), self::ids( $catalogue->visibleTo( $editor, false ) ) );
         $this->assertNotContains( 'search.top', self::ids( $catalogue->visibleTo( $editor, true ) ) );
         $FunctionList = null;
         include 'kernel/search/module.php';
