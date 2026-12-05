@@ -1246,6 +1246,7 @@ return array(
       'expApiKeySchema'                                              => 'kernel/classes/apikey/expapikeyschema.php',
       'expApiMediaOperations'                                        => 'kernel/classes/api/sets/expapimediaoperations.php',
       'expApiNavigationOperations'                                   => 'kernel/classes/api/sets/expapinavigationoperations.php',
+      'expApiObjectOperations'                                       => 'kernel/classes/api/sets/expapiobjectoperations.php',
       'expApiOperation'                                              => 'kernel/classes/api/expapioperation.php',
       'expApiOperationCall'                                          => 'kernel/classes/api/expapioperationcall.php',
       'expApiOperationCatalogue'                                     => 'kernel/classes/api/expapioperationcatalogue.php',

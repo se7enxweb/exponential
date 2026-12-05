@@ -52,6 +52,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 2r | [Commerce](commerce.md) | the set commerce: products with prices (VAT, discounts, another currency) and options, the customer's own orders, basket (token or user), checkout through the shop's operations and gateways, wish list |
 | 2s | [Access: what may I do?](access.md) | the set access: per node what the requester may do (edit, remove, move, create which classes, translate which languages), and module functions as yes, limited or no |
 | 2t | [Navigation](navigation.md) | the set navigation: menus (menu.ini classes, depth) and the breadcrumb from the site's root, as the requester may read them |
+| 2u | [Relations, states, sections and the trash](objects.md) | the set objects: relations both ways with their kind, an object's states, the sections, the trash |
 | 2a | [Datatypes in GraphQL](datatypes.md) | the GraphQL shape of every datatype when read, and the string format of every datatype when written |
 | 3 | [Authentication](authentication.md) | anonymous access, personal API keys, public read keys, keys limited to siteaccesses, OAuth tokens, sessions; rotation; the roles and policies needed |
 | 4 | [Cache tags and invalidation](caching.md) | the response cache, ETags, HTTP caching, CDN purging and the SDK's cache |
