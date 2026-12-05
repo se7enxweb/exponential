@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>छापने दे बाद WebP ते AVIF रूप बी बनाओ।</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>सूचनां</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>सारियां सूचनां</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>कोई नमीं सूचना नेईं</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>खारज करो</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>किस्म</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>सारियां किस्मां</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>हालत</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>सारे</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>अनपढ़े</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>पढ़े दे</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>थमां</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>तगर</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>फिल्टर लाओ</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count सूचनां</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>सारे पढ़े दे चिन्नत करो</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>दर्जा</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>शीर्षक</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>पाठ</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>तरीक</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>कार्रवाइयां</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>नमां</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>अनपढ़ा चिन्नत करो</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>पढ़ेआ चिन्नत करो</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>मटाओ</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>एह् सूचना मटाइयै?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>कोई सूचना नेईं लब्भी</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>फिल्टर कन्नै कोई मेल नेईं खांदा, जां हाल तगर तुसेंगी कुसै नै किश नेईं भेजेआ।</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>सूचनां</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>सूचनां: %count नमीं</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>सामग्री हून नेईं ऐ।</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>तुस हून एह् सामग्री नेईं पढ़ी सकदे।</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>अनजान सूचना</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>अनजान किस्म दी सूचना</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>खोल्लो</translation>
+    </message>
+</context>
 </TS>

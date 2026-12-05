@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>شایع کَرنہٕ پتہٕ بناو WebP تہٕ AVIF قسم تہِ۔</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>اِطلاع</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>سٲرۍ اِطلاع</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>کانہہ نَو اِطلاع چھُنہٕ</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>بند کٔرو</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>قسم</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>سٲرۍ قسم</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>حالَت</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>سٲرۍ</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>نہ پرمُت</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>پرمُت</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>منز</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>تہ</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>فِلٹَر لاگو کٔرو</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count اِطلاع</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>سٲری پرمُت نِشان کٔرو</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>حالَت</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>سرنٲمہ</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>مَتٕن</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>تاریخ</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>عمل</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>نَو</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>نہ پرمُت نِشان کٔرو</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>پرمُت نِشان کٔرو</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>مٹٲوِو</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>یہ اِطلاع مٹٲوِو؟</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>کانہہ اِطلاع ہیٚکھنہٕ مِلنہٕ</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>فِلٹَرس سٟتۍ کینہہ نہ میلان چھُ، یا توہہِ چھُنہٕ ہُن تام کینہہ سُوزمُت۔</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>اِطلاع</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>اِطلاع: %count نَو</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>مواد چھُنہٕ ہُن موجود۔</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>توہہِ چھُنہٕ ہُن اجازت یہ مواد پرُن۔</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>نامعلوم اِطلاع</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>نامعلوم قسمٕچ اِطلاع</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>کھولو</translation>
+    </message>
+</context>
 </TS>

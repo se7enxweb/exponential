@@ -87495,4 +87495,146 @@ Anda perlu menukar kelas nod tersebut dengan menggunakan fungsi tukar ganti.</tr
         <translation>Buat juga varian WebP dan AVIF selepas penerbitan.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Pemberitahuan</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Semua pemberitahuan</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Tiada pemberitahuan baharu</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Tutup</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Jenis</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Semua jenis</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Semua</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Belum dibaca</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Sudah dibaca</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Daripada</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Hingga</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Guna penapis</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count pemberitahuan</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Tandakan semua sebagai sudah dibaca</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Tajuk</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Teks</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Tarikh</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Tindakan</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Baharu</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Tandakan sebagai belum dibaca</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Tandakan sebagai sudah dibaca</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Padam</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Padam pemberitahuan ini?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Tiada pemberitahuan ditemui</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Tiada yang sepadan dengan penapis, atau belum ada apa-apa dihantar kepada anda.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Pemberitahuan</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Pemberitahuan: %count baharu</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Kandungan tidak lagi wujud.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Anda tidak lagi dibenarkan membaca kandungan ini.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Pemberitahuan tidak diketahui</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Pemberitahuan berjenis tidak diketahui</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Buka</translation>
+    </message>
+</context>
 </TS>

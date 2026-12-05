@@ -87495,4 +87495,146 @@ A haani waylude sifaa nokkuure ndee bee golle lomtugol.</translation>
         <translation>Waɗ kadi variant WebP e AVIF baawo winndere.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Tintinooje</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Tintinooje fof</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Tintinooje kesum walaa</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Uddu</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Fannu</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Fannuuji fof</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Cimol</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Fof</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Tinndinaaka</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Tinndinaama</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Immorde</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Haa</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Huutoro tamtirgol</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Tintinooje %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Maɓɓu fof ko tinndinaama</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Cimol</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Hoodere</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Binndol</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Ñalnde</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Kuutinɗe</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Kesum</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Maɓɓu ko tinndinaaka</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Maɓɓu ko tinndinaama</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Momtu</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Momtu tintinoore ɗoo?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Tintinooje ngalaa</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Walaa ko jaɓi tamtirgol, malla walaa ko neldaa ma.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Tintinooje</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Tintinooje: %count kesum</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Ko woni nder ɗum ngalaa ngam.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>A hoolaaka ƴeewugo ko woni nder ɗum ngam.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Tintinoore anndaaka</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Tintinoore fannu anndaaka</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Udditaago</translation>
+    </message>
+</context>
 </TS>

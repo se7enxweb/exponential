@@ -132,7 +132,7 @@ class expMonetDBLiveTest extends PHPUnit\Framework\TestCase
         $this->assertSame( '', (string)$db->errorMessage(), 'the clean data loads' );
         $this->assertTrue( $db->correctSequenceValues() );
         fwrite( STDERR, sprintf( "\n[monetdb] kernel schema and clean data: %.1f s\n", microtime( true ) - $started ) );
-        $this->assertSame( 153, count( array_diff( $db->relationList(), array( expMonetDBDB::LOCK_TABLE ) ) ) );
+        $this->assertSame( 155, count( array_diff( $db->relationList(), array( expMonetDBDB::LOCK_TABLE ) ) ) );
         $this->assertGreaterThan( 0, (int)$db->arrayQuery( 'SELECT COUNT(*) AS c FROM ezcontentobject' )[0]['c'] );
 
         $max = (int)$db->arrayQuery( 'SELECT MAX(id) AS m FROM ezsection' )[0]['m'];

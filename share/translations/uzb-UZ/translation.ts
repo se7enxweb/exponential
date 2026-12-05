@@ -87495,4 +87495,146 @@ Tugunning sinfini almashtirish funksiyasi yordamida oʻzgartirishingiz kerak bo�
         <translation>Nashrdan keyin WebP va AVIF variantlarini ham yaratish.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Bildirishnomalar</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Barcha bildirishnomalar</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Yangi bildirishnomalar yoʻq</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Yopish</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Turi</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Barcha turlar</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Holat</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Hammasi</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Oʻqilmagan</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Oʻqilgan</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Dan</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Gacha</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Filtrni qoʻllash</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count ta bildirishnoma</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Hammasini oʻqilgan deb belgilash</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Maqom</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Sarlavha</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Matn</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Sana</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Amallar</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Yangi</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Oʻqilmagan deb belgilash</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Oʻqilgan deb belgilash</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Oʻchirish</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Bu bildirishnoma oʻchirilsinmi?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Bildirishnomalar topilmadi</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Filtrga hech narsa mos kelmaydi yoki sizga hali hech narsa yuborilmagan.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Bildirishnomalar</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Bildirishnomalar: %count ta yangi</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Kontent endi mavjud emas.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Siz endi bu kontentni oʻqiy olmaysiz.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Nomaʼlum bildirishnoma</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Nomaʼlum turdagi bildirishnoma</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Ochish</translation>
+    </message>
+</context>
 </TS>

@@ -87495,4 +87495,146 @@ Olina okukyusa kiraasi ya nodi ng'okozesa fankisoni y'okuwanyisiganya.</translat
         <translation>Kola n'ebika bya WebP ne AVIF oluvannyuma lw'okufulumya.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Obubaka</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Obubaka bwonna</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Tewali bubaka bupya</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Ggalawo</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Ekika</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Ebika byonna</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Embeera</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Byonna</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Tebisomeddwa</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Bisomeddwa</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Okuva</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Okutuuka</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Kozesa akayungo</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Obubaka %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Laga byonna nga bisomeddwa</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Embeera</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Omutwe</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Ebiwandiiko</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Ennaku z&apos;omwezi</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Ebikolwa</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Kipya</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Laga nga tekisomeddwa</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Laga nga kisomeddwa</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Sangula</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Sangula obubaka buno?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Tewali bubaka bulabise</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Tewali kikwatagana na kayungo, oba tewali kikuweereddwa okutuusa kati.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Obubaka</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Obubaka: %count obupya</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Ebirimu tebikyaliwo.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Tokyayinza kusoma ebirimu bino.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Obubaka obutamanyiddwa</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Obubaka obw&apos;ekika ekitamanyiddwa</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Ggulawo</translation>
+    </message>
+</context>
 </TS>

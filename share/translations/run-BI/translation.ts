@@ -87495,4 +87495,146 @@ Mukeneye guhindura ubwoko bw'ihuriro mukoresheje igikorwa co guhinduranya.</tran
         <translation>Kora kandi n'ifishi WebP na AVIF nyuma yo gutangaza.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Amatangazo</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Amatangazo yose</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Nta matangazo mashasha</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Funga</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Ubwoko</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Ubwoko bwose</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Uko bimeze</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Yose</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Atarasomwa</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Yasomwe</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Kuva</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Kugeza</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Koresha akayunguruzo</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Amatangazo %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Shira yose ko yasomwe</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Uko bimeze</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Umutwe</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Inyandiko</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Itariki</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Ibikorwa</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Gashasha</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Shira ko itasomwe</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Shira ko yasomwe</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Siba</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Siba iri tangazo?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Nta tangazo ryabonetse</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Nta kintu gihuye n&apos;akayunguruzo, canke nta kintu uraterwa.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Amatangazo</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Amatangazo: %count mashasha</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Ibiri aho ntibikiriho.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Ntiwemerewe gusoma ibi biri aho kandi.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Itangazo ritazwi</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Itangazo ry&apos;ubwoko butazwi</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Fungura</translation>
+    </message>
+</context>
 </TS>

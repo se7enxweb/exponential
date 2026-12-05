@@ -87495,4 +87495,146 @@ Vos caldrà cambiar la classa del nos amb la foncion d'escambi.</translation>
         <translation>Fabricar tanben las variantas WebP e AVIF aprèp la publicacion.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificacions</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Totas las notificacions</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Cap de notificacion nòva</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Barrar</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tipe</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Totes los tipes</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Estat</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tot</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Pas legidas</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Legidas</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>De</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Fins a</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Aplicar lo filtre</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count notificacions</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Marcar tot coma legit</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Estat</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Títol</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Tèxte</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Data</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Accions</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Nòu</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Marcar coma pas legida</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Marcar coma legida</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Suprimir</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Suprimir aquesta notificacion ?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Cap de notificacion pas trobada</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Res correspond pas al filtre, o res es pas encara estat mandat.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificacions</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Notificacions : %count novèlas</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Lo contengut existís pas mai.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Podètz pas mai legir aqueste contengut.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Notificacion desconeguda</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Notificacion d&apos;un tipe desconegut</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Dobrir</translation>
+    </message>
+</context>
 </TS>

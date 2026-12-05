@@ -87495,4 +87495,146 @@ Tú mást broyta flokkin hjá knútanum við býtisfunktiónini.</translation>
         <translation>Ger eisini WebP- og AVIF-variantirnar eftir útgávu.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Fráboðanir</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Allar fráboðanir</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Ongar nýggjar fráboðanir</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Lat aftur</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Slag</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Allar slagir</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Støða</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Allar</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Ólisnar</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Lisnar</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Frá</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Til</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Nýt sía</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count fráboðanir</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Merk allar sum lisnar</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Støða</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Heiti</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Tekstur</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Dagfesting</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Atgerðir</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Nýtt</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Merk sum ólisið</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Merk sum lisið</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Strika</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Strika hesa fráboðan?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Ongar fráboðanir funnar</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Einki samsvarar síuni, ella einki er enn sent tær.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Fráboðanir</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Fráboðanir: %count nýggjar</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Innihaldið finst ikki longur.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Tú hevur ikki longur loyvi at lesa hetta innihald.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Ókend fráboðan</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Fráboðan av ókendum slagi</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Opna</translation>
+    </message>
+</context>
 </TS>

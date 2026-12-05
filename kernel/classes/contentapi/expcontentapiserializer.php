@@ -39,7 +39,9 @@ class expContentApiSerializer
         $class = $this->context->repository->catalogue()->classByIdentifier( (string)$content->classIdentifier() );
         $fields = array();
         foreach ( $class !== null ? $class['attributes'] : array() as $attribute )
-            $fields[(string)$attribute['identifier']] = $this->mapper->value( $attribute, $content->attribute( $attribute['identifier'] ) );
+            // graphql.ini AnonymousHiddenDatatypeList[] (an e-mail address by default): null for an anonymous request
+            $fields[(string)$attribute['identifier']] = !$this->context->signedIn && !expGraphQLClassCatalogue::isAnonymousReadable( $attribute )
+                ? null : $this->mapper->value( $attribute, $content->attribute( $attribute['identifier'] ) );
         $owner = $content->ownerId();
         $section = $content->sectionId();
         return array( 'id' => (int)$content->id(),

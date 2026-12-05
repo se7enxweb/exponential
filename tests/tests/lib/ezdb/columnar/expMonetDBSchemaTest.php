@@ -66,7 +66,7 @@ class expMonetDBSchemaTest extends PHPUnit\Framework\TestCase
         $generated = $handler->generateSchemaFile( $handler->schema( array( 'format' => 'local' ) ) );
         $this->assertSame( file_get_contents( self::root() . '/kernel/sql/monetdb/kernel_schema.sql' ), $generated,
                            'kernel/sql/monetdb/kernel_schema.sql is what the handler writes from share/db_schema.dba' );
-        $this->assertSame( 153, substr_count( $generated, 'CREATE TABLE' ) );
+        $this->assertSame( 155, substr_count( $generated, 'CREATE TABLE' ) );
         $this->assertStringNotContainsString( '::', $generated, 'no PostgreSQL casts' );
         $this->assertStringNotContainsString( 'CREATE UNIQUE INDEX', $generated, 'unique keys are constraints, which MonetDB enforces' );
     }

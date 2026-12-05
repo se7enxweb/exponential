@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Зорбатоьхначул тӀаьхьа WebP а, AVIF а варианташ а йе.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Хаамаш</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Массо а хаамаш</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Керла хаамаш яц</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Дlакъовла</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Тайп</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Массо а тайпаш</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Хьал</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Массо а</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Ешна доцу</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Ешна</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Дуьйна</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Кхаччалца</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Фильтр дlахlотто</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Хаамаш: %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Массо а ешна санна билгалдаха</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Статус</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Корта</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Йоза</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Терахь</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Гlуллакхаш</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Керла</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Ешна доцуш санна билгалдаха</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Ешна санна билгалдаха</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>ДIадаккха</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Хаам дlадаккха?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Хаамаш ца карийна</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Фильтрна хуьлуш цхьа а хlума яц, я хьуна лахара хlумма а ца дахийтина.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Хаамаш</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Хаамаш: %count керла</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Чулацам кхин яц.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Хьуна кхин а ишта чулацам еша бакъо яц.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Ца девза хаам</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Тайп ца девза хаам</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Схьаоьллий</translation>
+    </message>
+</context>
 </TS>

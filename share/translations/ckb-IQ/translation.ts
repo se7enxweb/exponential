@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>دوای بڵاوکردنەوە جۆرەکانی WebP و AVIF یش دروست بکە.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ئاگادارکردنەوەکان</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>هەموو ئاگادارکردنەوەکان</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>هیچ ئاگادارکردنەوەیەکی نوێ نییە</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>داخستن</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>جۆر</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>هەموو جۆرەکان</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>دۆخ</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>هەموو</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>نەخوێندراو</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>خوێندراو</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>لە</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>بۆ</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>جێبەجێکردنی فلتەر</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count ئاگادارکردنەوە</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>هەموو وەک خوێندراو نیشان بکە</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>ستاتوس</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>ناونیشان</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>دەق</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>بەروار</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>کردارەکان</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>نوێ</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>وەک نەخوێندراو نیشان بکە</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>وەک خوێندراو نیشان بکە</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>سڕینەوە</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>ئەم ئاگادارکردنەوەیە بسڕدرێتەوە؟</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>هیچ ئاگادارکردنەوەیەک نەدۆزرایەوە</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>هیچ شتێک لەگەڵ فلتەرەکە ناگونجێت، یان هێشتا هیچت بۆ نەنێردراوە.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ئاگادارکردنەوەکان</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>ئاگادارکردنەوەکان: %count نوێ</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>ناوەڕۆکەکە چیتر بوونی نییە.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>چیتر ڕێگەت پێنەدراوە ئەم ناوەڕۆکە بخوێنیتەوە.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>ئاگادارکردنەوەی نەناسراو</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>ئاگادارکردنەوەی جۆرێکی نەناسراو</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>کردنەوە</translation>
+    </message>
+</context>
 </TS>

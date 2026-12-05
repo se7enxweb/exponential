@@ -87525,4 +87525,146 @@ Ikollok tibdel il-klassi tan-nodu bil-funzjonalità tal-iskambju.</translation>
         <translation>Oħloq ukoll il-varjanti WebP u AVIF wara l-pubblikazzjoni.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notifiki</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>In-notifiki kollha</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Ebda notifiki ġodda</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Agħlaq</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tip</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>It-tipi kollha</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Kollha</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Mhux moqrija</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Moqrija</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Minn</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Sa</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Applika l-filtru</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count notifiki</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Immarka kollha bħala moqrija</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Titlu</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Test</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Data</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Azzjonijiet</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Ġdid</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Immarka bħala mhux moqrija</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Immarka bħala moqrija</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Ħassar</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Tħassar din in-notifika?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Ma nstabu l-ebda notifiki</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Xejn ma jaqbel mal-filtru, jew għadu ma ntbagħat xejn lilek.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notifiki</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Notifiki: %count ġodda</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Il-kontenut ma jeżistix aktar.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Ma tistax taqra dan il-kontenut aktar.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Notifika mhux magħrufa</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Notifika ta&apos; tip mhux magħruf</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Iftaħ</translation>
+    </message>
+</context>
 </TS>

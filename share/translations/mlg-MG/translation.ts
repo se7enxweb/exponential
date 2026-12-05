@@ -87495,4 +87495,146 @@ Tsy maintsy ovainao ny kilasin'ny fihaonana amin'ny alalan'ny asa fifanakalozana
         <translation>Amboary koa ny karazana WebP sy AVIF aorian'ny famoahana.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Fampandrenesana</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Ny fampandrenesana rehetra</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Tsy misy fampandrenesana vaovao</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Akatony</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Karazana</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Ny karazana rehetra</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Toetra</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Rehetra</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Tsy mbola vakiana</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Voavaky</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Avy amin&apos;ny</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Hatramin&apos;ny</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Ampiharo ny sivana</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Fampandrenesana %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Marihana ho voavaky daholo</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Toetra</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Lohateny</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Lahatsoratra</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Daty</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Hetsika</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Vaovao</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Marihana ho tsy mbola vakiana</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Marihana ho voavaky</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Fafao</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Fafana ve ity fampandrenesana ity?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Tsy misy fampandrenesana hita</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Tsy misy mifanaraka amin&apos;ny sivana, na mbola tsy misy nalefa taminao.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Fampandrenesana</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Fampandrenesana: %count vaovao</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Tsy misy intsony ny votoaty.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Tsy afaka mamaky io votoaty io intsony ianao.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Fampandrenesana tsy fantatra</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Fampandrenesana karazana tsy fantatra</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Sokafy</translation>
+    </message>
+</context>
 </TS>

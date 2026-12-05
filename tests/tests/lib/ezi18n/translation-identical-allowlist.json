@@ -1839,7 +1839,8 @@
         "Test": "Common loan word, spelled the same as in the language",
         "render": "Setup > Image aliases: code, setting value, unit or product name kept",
         "secret %name": "Setup > Image aliases: code, setting value, unit or product name kept",
-        "Formats": "Setup > Image aliases: code, setting value, unit or product name kept"
+        "Formats": "Setup > Image aliases: code, setting value, unit or product name kept",
+        "%count notifications": "notifications is the French plural, spelled the same"
     },
     "ger-DE": {
         "Session": "German IT usage writes Session (the guide and the tab say Session)",
@@ -5150,7 +5151,8 @@
         "render": "Setup > Image aliases: code word, unit or product name, same in this language",
         "Job %job: %action": "Setup > Image aliases: code word, unit or product name, same in this language",
         "Job": "Setup > Image aliases: code word, unit or product name, same in this language",
-        "Original: %width x %height, %type": "Setup > Image aliases: code word, unit or product name, same in this language"
+        "Original: %width x %height, %type": "Setup > Image aliases: code word, unit or product name, same in this language",
+        "Status": "Status is the Romanian word for status, spelled the same"
     },
     "sqi-AL": {
         "#level1 - #level2": "format placeholders only",

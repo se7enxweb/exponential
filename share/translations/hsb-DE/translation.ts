@@ -87495,4 +87495,146 @@ Musyće klasu suka z funkciju wuměny změnić.</translation>
         <translation>Po wozjewjenju tež warianty WebP a AVIF wutworić.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Zdźělenki</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Wšě zdźělenki</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Žane nowe zdźělenki</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Začinić</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Typ</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Wšě typy</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Wšě</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Njepospěwane</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Přečitane</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Wot</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Do</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Filter nałožić</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count zdźělenkow</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Wšě jako přečitane markěrować</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Titul</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Tekst</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Datum</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Akcije</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Nowe</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Jako njepřečitane markěrować</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Jako přečitane markěrować</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Zhašeć</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Tutu zdźělenku zhašeć?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Žane zdźělenki namakane</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Ničo njewotpowěduje filtrej abo so wam hišće ničo pósłało njeje.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Zdźělenki</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Zdźělenki: %count nowe</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Wobsah hižo njeje.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Wy njesměće tutón wobsah wjace čitać.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Njeznata zdźělenka</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Zdźělenka njeznateho typa</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Wočinić</translation>
+    </message>
+</context>
 </TS>

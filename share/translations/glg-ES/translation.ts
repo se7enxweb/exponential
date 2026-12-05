@@ -87495,4 +87495,146 @@ Terá que cambiar a clase do nodo coa función de intercambio.</translation>
         <translation>Facer tamén as variantes WebP e AVIF tras publicar.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificacións</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Todas as notificacións</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Non hai notificacións novas</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Pechar</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Todos os tipos</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Estado</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Todas</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Sen ler</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Lidas</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>De</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Ata</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Aplicar o filtro</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count notificacións</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Marcar todas como lidas</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Estado</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Título</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Texto</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Data</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Accións</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Nova</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Marcar como non lida</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Marcar como lida</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Eliminar</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Eliminar esta notificación?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Non se atopou ningunha notificación</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Nada coincide co filtro, ou aínda non se che enviou nada.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificacións</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Notificacións: %count novas</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>O contido xa non existe.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Xa non tes permiso para ler este contido.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Notificación descoñecida</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Notificación dun tipo descoñecido</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+</context>
 </TS>

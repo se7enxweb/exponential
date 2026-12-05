@@ -87525,4 +87525,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>أنشئ متغيّرات WebP وAVIF أيضًا بعد النشر.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>الإشعارات</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>كل الإشعارات</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>لا توجد إشعارات جديدة</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>تجاهل</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>النوع</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>كل الأنواع</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>الوضع</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>الكل</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>غير مقروءة</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>مقروءة</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>من</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>إلى</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>تطبيق التصفية</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count إشعارات</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>تعليم الكل كمقروء</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>الحالة</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>العنوان</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>النص</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>التاريخ</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>الإجراءات</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>جديد</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>تعليم كغير مقروء</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>تعليم كمقروء</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>حذف هذا الإشعار؟</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>لم يتم العثور على إشعارات</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>لا شيء يطابق التصفية، أو لم يُرسَل إليك شيء بعد.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>الإشعارات</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>الإشعارات: %count جديد</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>المحتوى لم يعد موجودًا.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>لم يعد مسموحًا لك بقراءة هذا المحتوى.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>إشعار غير معروف</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>إشعار من نوع غير معروف</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>فتح</translation>
+    </message>
+</context>
 </TS>

@@ -10,6 +10,8 @@
      $item_feed   optional: the address of a JSON feed { "count": 3, "label": "Notifications: 3 new",
                   "items": [ { "text": "...", "url": "...", "meta": "..." } ] } (or the same in "content", as an
                   ezjscore call answers); admin4.js loads it when the page is drawn and each time the panel opens
+     $item_dismiss optional: the name of the close button of a one-time notice of the feed ("Dismiss"); the feed may
+                  also answer "notices": [ { "text": "...", "url": "..." } ], shown once in a live region after the header
      $item_empty  the text of an empty panel ("Nothing new")
      $item_count  optional: the count when the page was drawn (only for an item outside a cache block)
 
@@ -18,13 +20,14 @@
    only drawn: a screen reader hears "Notifications: 3 new". Entries are made with textContent, never as HTML. *}
 {def $a4_hi_id = concat( 'a4-hi-', $item_id|wash )
      $a4_hi_count = first_set( $item_count, 0 )|int
-     $a4_hi_feed = first_set( $item_feed, '' )}
+     $a4_hi_feed = first_set( $item_feed, '' )
+     $a4_hi_dismiss = first_set( $item_dismiss, '' )}
 <div class="header-item a4-header-item" id="{$a4_hi_id}">
     <a class="a4-header-btn a4-header-item-link" href={$item_url|ezurl} title="{$item_label|wash}" aria-label="{$item_label|wash}">
         <span class="a4-icon a4-bi-{$item_icon|wash}" aria-hidden="true"></span>
     </a>
     <div class="a4-site-menu-wrap a4-header-item-wrap" hidden>
-        <button type="button" class="a4-header-btn a4-header-item-toggle" aria-expanded="false" aria-controls="{$a4_hi_id}-panel" title="{$item_label|wash}" aria-label="{$item_label|wash}" data-a4-header-label="{$item_label|wash}"{if ne( $a4_hi_feed, '' )} data-a4-header-feed="{$a4_hi_feed|wash}"{/if}>
+        <button type="button" class="a4-header-btn a4-header-item-toggle" aria-expanded="false" aria-controls="{$a4_hi_id}-panel" title="{$item_label|wash}" aria-label="{$item_label|wash}" data-a4-header-label="{$item_label|wash}"{if ne( $a4_hi_feed, '' )} data-a4-header-feed="{$a4_hi_feed|wash}"{/if}{if ne( $a4_hi_dismiss, '' )} data-a4-header-dismiss="{$a4_hi_dismiss|wash}"{/if}>
             <span class="a4-icon a4-bi-{$item_icon|wash}" aria-hidden="true"></span>
             <span class="a4-header-count" aria-hidden="true"{if eq( $a4_hi_count, 0 )} hidden{/if}>{if gt( $a4_hi_count, 99 )}99+{else}{$a4_hi_count}{/if}</span>
         </button>
@@ -36,4 +39,4 @@
         </div>
     </div>
 </div>
-{undef $a4_hi_id $a4_hi_count $a4_hi_feed}
+{undef $a4_hi_id $a4_hi_count $a4_hi_feed $a4_hi_dismiss}

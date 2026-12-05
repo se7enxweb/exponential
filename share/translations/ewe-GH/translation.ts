@@ -87495,4 +87495,146 @@ Ele be nàtrɔ kadodoƒe la ƒe hatsotso to trɔtrɔ dɔwɔnu zãzã me.</transl
         <translation>Wɔ WebP kple AVIF fɔmat bubuwo hã le ɖeɖefia megbe.</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Gbeƒãɖeɖewo</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Gbeƒãɖeɖe katã</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Gbeƒãɖeɖe yeye aɖeke meli o</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Tu</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Ƒoƒoe</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Ƒoƒoe katã</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Nɔnɔme</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Katã</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Menya xexlẽ o</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Xexlẽ</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Tso</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Va ɖo</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Zã nutsɔxɔ</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Gbeƒãɖeɖe %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Dze dzesi katã be woxlẽ</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Nɔnɔme</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Ŋkɔdodo</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Nyagbe</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Ŋkeke</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Nuwɔwɔwo</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Yeye</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Dze dzesi be menya xexlẽ o</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Dze dzesi be woxlẽ</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Tutu ɖa</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Atutu gbeƒãɖeɖe sia ɖa?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Megakpɔ gbeƒãɖeɖe aɖeke o</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Naneke mesɔ kple nutsɔxɔ la o, alo womedɔ naneke ɖe ŋuwò haɖe o.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Gbeƒãɖeɖewo</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Gbeƒãɖeɖewo: %count yeye</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Nu la meli azɔ o.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Mele ɖaseɖiɖi na wò be nàxlẽ nu sia azɔ o.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Gbeƒãɖeɖe si womenya o</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Gbeƒãɖeɖe ƒoƒo si womenya o</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Ʋu</translation>
+    </message>
+</context>
 </TS>

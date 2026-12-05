@@ -28,6 +28,11 @@ class Node {
         if (child.parentNode) child.parentNode.removeChild(child);
         child.parentNode = this; this.childNodes.push(child); return child;
     }
+    insertBefore(child, ref) {
+        if (!ref) return this.appendChild(child);
+        if (child.parentNode) child.parentNode.removeChild(child);
+        child.parentNode = this; this.childNodes.splice(this.childNodes.indexOf(ref), 0, child); return child;
+    }
     removeChild(child) {
         const i = this.childNodes.indexOf(child);
         if (i >= 0) this.childNodes.splice(i, 1);

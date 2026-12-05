@@ -87495,4 +87495,146 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>পাবলিশ তৌরোইবগী মতোক্তা WebP অমসুং AVIF মরুপশিংসু শেম্মু।</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>জানাকম্বা</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>জানাকম্বা অমসুং</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>জানাকম্বা অনৌবা নত্তে</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>ফোংদোক্লু</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>চেত্পা</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>চেত্পা অমসুং</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>মফম</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>অমসুং</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>ফংদ্রবা</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>ফংখ্রবা</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>অদুগী</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>তরাম</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>ফিল্টর পাঙথোকউ</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>জানাকম্বা %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>অমসুং ফংখ্রবা ওইনা চিন্নবা</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>মফম</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>মমিং</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>ইয়েক</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>অহৎ</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>কৈবা</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>অনৌবা</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>ফংদ্রবা ওইনা চিন্নবা</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>ফংখ্রবা ওইনা চিন্নবা</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>ফাহনবা</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>জানাকম্বা অসি ফাহনগনি নত্ত্রগা?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>জানাকম্বা ফংদে</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>ফিল্টরদা মতম নুংদ্রে, নত্ত্রগা অহাক্তা নহাক্লা খল্লি তৌদ্রে।</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>জানাকম্বা</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>জানাকম্বা: অনৌবা %count</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>মসিনা মতিক থাজরে ঙসি ঙাকহল্লে।</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>নহাক্না মসি পম্বা ঙাক্লে।</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>ঙসি তৌদ্রবা জানাকম্বা</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>ঙসি তৌদ্রবা চেত্পদগী জানাকম্বা</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>ফংগনি</translation>
+    </message>
+</context>
 </TS>

@@ -155,7 +155,12 @@ class expMigrationInstall
     public static function message( $exit, $report, $output = '' )
     {
         if ( !is_array( $report ) )
-            return 'the migration run printed no report (exit ' . (int)$exit . '): ' . expMigrationProcess::tail( $output, 3 );
+        {
+            // the error PHP stopped with (a fatal error is exit 255), else the last lines it printed
+            $error = expMigrationProcess::phpError( $output );
+            return 'the migration run printed no report (exit ' . (int)$exit . '): '
+                   . ( $error !== '' ? $error : expMigrationProcess::tail( $output, 3 ) );
+        }
         $summary = isset( $report['summary'] ) && is_array( $report['summary'] ) ? $report['summary'] : array();
         $applied = isset( $summary['applied'] ) ? (int)$summary['applied'] : 0;
         $failed = isset( $summary['failed'] ) ? (int)$summary['failed'] : 0;

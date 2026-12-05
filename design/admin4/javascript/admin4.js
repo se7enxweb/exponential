@@ -304,7 +304,59 @@
     // the header items of the extensions (parts/a4_header_item.tpl): the button takes the place of the link, which
     // stays for a browser without the script. An item with a feed (data-a4-header-feed, JSON: count, label, items)
     // loads it now and each time its panel opens, since the header is drawn from a cache block: the count on the
-    // corner, the button's name ("Notifications: 3 new") and the entries, made with textContent.
+    // corner, the button's name ("Notifications: 3 new") and the entries, made with textContent. A non-empty notices
+    // array of a feed ([ { text, url } ], shown once by the server) goes to one polite live region after the header.
+    var dismissedNotices = {};
+    // Identical text and url are one notice in a page: shown once, and not shown again after it was closed.
+    // An href is set only for a relative address or an absolute http(s) one; anything else (javascript:, data:, //host, \\host) stays plain text.
+    function headerNotices(notices, dismiss, toggle) {
+        if (!Array.isArray(notices) || notices.length === 0) return;
+        var region = document.getElementById('a4-header-notices');
+        if (!region) {
+            region = document.createElement('div');
+            region.id = 'a4-header-notices';
+            region.className = 'a4-header-notices';
+            region.setAttribute('aria-live', 'polite');
+            var header = document.getElementById('header');
+            if (header && header.parentNode) header.parentNode.insertBefore(region, header.nextSibling);
+            else document.body.insertBefore(region, document.body.firstChild);
+        }
+        notices.forEach(function (notice) {
+            if (!notice || typeof notice.text !== 'string' || notice.text === '') return;
+            var url = notice.url ? String(notice.url) : '';
+            var key = notice.text + '\n' + url;
+            if (dismissedNotices[key]) return;
+            var shown = Array.prototype.some.call(region.querySelectorAll('.a4-header-notice'), function (n) {
+                return n.getAttribute('data-a4-notice-text') === notice.text && n.getAttribute('data-a4-notice-url') === url;
+            });
+            if (shown) return;
+            var box = document.createElement('div');
+            box.className = 'a4-header-notice';
+            box.setAttribute('data-a4-notice-text', notice.text);
+            box.setAttribute('data-a4-notice-url', url);
+            var safe = url !== '' && /^(\/(?![\/\\])|https?:\/\/|[^:\/?#\\]+([\/?#]|$))/i.test(url);
+            var text = document.createElement(safe ? 'a' : 'span');
+            text.className = 'a4-header-notice-text';
+            if (safe) text.setAttribute('href', url);
+            text.textContent = notice.text;
+            var close = document.createElement('button');
+            close.setAttribute('type', 'button');
+            close.className = 'a4-header-notice-close';
+            close.setAttribute('aria-label', dismiss || 'Dismiss');
+            close.setAttribute('title', dismiss || 'Dismiss');
+            close.textContent = '\u00d7';
+            close.addEventListener('click', function () {
+                dismissedNotices[key] = true;
+                if (box.parentNode) box.parentNode.removeChild(box);
+                var next = region.querySelector('.a4-header-notice-close');
+                if (next) next.focus();
+                else if (toggle) toggle.focus();
+            });
+            box.appendChild(text);
+            box.appendChild(close);
+            region.appendChild(box);
+        });
+    }
     function headerItems() {
         Array.prototype.forEach.call(document.querySelectorAll('.a4-header-item'), function (item) {
             var wrap = item.querySelector('.a4-header-item-wrap');
@@ -332,6 +384,7 @@
                     count.textContent = n > 99 ? '99+' : String(n);
                     count.hidden = n === 0;
                 }
+                headerNotices(data.notices, button.getAttribute('data-a4-header-dismiss'), button);
                 if (!list || !Array.isArray(data.items)) return;
                 while (list.firstChild) list.removeChild(list.firstChild);
                 data.items.forEach(function (entry) {
