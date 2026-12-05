@@ -221,6 +221,9 @@ Einstellungen. Ein mehrsprachiges oder Multisite-Frontend ruft entweder einen Si
 
 ## Das TypeScript SDK
 
+Eine erste App in fünf Minuten, die Starter und die Reihenfolge, in der Sie Pakete ergänzen: [Das TypeScript SDK:
+erste Schritte](typescript-sdk.md).
+
 Das SDK ist eine Reihe von npm-Paketen unter `@exponentialcms/`, jedes in einem eigenen Repository unter
 `https://github.com/se7enxweb/exponentialcms-<name>`. Alle bauen auf dem Client auf. Version 1.0.0 ist vorbereitet;
 solange die Pakete nicht auf npm sind, installieren Sie von GitHub

@@ -22,6 +22,9 @@ class expContentApiContext
     /** @var string[] the image aliases an image field lists */
     public $imageAliases;
 
+    /** @var bool the request is signed in (not anonymous, not a public read key): it reads e-mail addresses */
+    public $signedIn = true;
+
     /** @var array tag => true: the cache tags of what the answer showed */
     protected $tags = array();
 

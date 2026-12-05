@@ -27,6 +27,10 @@ name. Moderating needs `content/hide`.
 **Voting** on a poll is a submission of the poll's form: the set `forms` (`forms.submit` with the choice id), so
 anonymous and unique voting follow `collect.ini` as on the site.
 
+**Addresses.** The fields of an entry follow the rule of the GraphQL API (graphql.ini): `HiddenFieldList[]` and
+`HiddenDatatypeList[]` are never answered, and an e-mail field (`AnonymousHiddenDatatypeList[]`) only to signed-in
+requests, unless `AnonymousAllowedFieldList[]` names it. An anonymous reader never gets a commenter's address.
+
 **Off by default.** Switch it on per siteaccess:
 
 ```ini
