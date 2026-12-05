@@ -32,8 +32,9 @@ Values are field identifier => value: text as a string, numbers as numbers, a ch
 its id.
 
 **Errors.** 404 `not_found` (no readable form at the node), 401 (anonymous submission of a form that does not allow
-it), 409 `already_submitted`, 422 `invalid` with `errors[]` (`field`, `message`: the datatype's own message), 422 for
-a field the form does not have. Anonymous requests are limited by the API's rate limits
+it), 409 `already_submitted` or `not_api_submittable`, 422 `invalid` with `errors[]` (`field`, `message`: the datatype's
+own message), 422 `unknown_field` with `errors[]` for a value of a field the definition does not offer. The OpenAPI
+document lists these answers for `formsSubmit`, and `Problem.code` has every code an operation names. Anonymous requests are limited by the API's rate limits
 ([CORS, rate limits and the request shield](cors-rate-limits-and-shield.md)); a public read key cannot submit
 (mutations need the scope `edit`), an anonymous request without a key can.
 
@@ -44,7 +45,9 @@ user who submitted (the anonymous user for an anonymous submission).
 (by default the recipient and sender addresses of the standard form classes), the same rule the GraphQL API applies.
 A definition carries no stored value, so a visitor's own e-mail field that is not hidden stays. A form with a required
 field that a site hides cannot be submitted through the API: its definition says `apiSubmittable: false`, and
-`formsSubmit` answers 409 `not_api_submittable`.
+`formsSubmit` answers 409 `not_api_submittable`. **A submission takes only the fields of the definition**: a value
+for a hidden field, a field that does not collect (the form's configured recipient) or any other attribute is refused
+with 422 `unknown_field` before anything is stored or mailed, so the API can never set the address a form mails to.
 
 **Off by default.** Switch it on per siteaccess:
 
