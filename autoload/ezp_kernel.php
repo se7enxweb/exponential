@@ -1246,6 +1246,7 @@ return array(
       'expApiProblem'                                                => 'kernel/classes/api/expapiproblem.php',
       'expApiSearchOperations'                                       => 'kernel/classes/api/sets/expapisearchoperations.php',
       'expApiSeoOperations'                                          => 'kernel/classes/api/sets/expapiseooperations.php',
+      'expApiSiteOperations'                                         => 'kernel/classes/api/sets/expapisiteoperations.php',
       'expApiTronOperations'                                         => 'kernel/classes/api/sets/expapitronoperations.php',
       'expApiWebhookOperations'                                      => 'kernel/classes/api/sets/expapiwebhookoperations.php',
       'expAudit'                                                     => 'kernel/classes/audit/expaudit.php',
