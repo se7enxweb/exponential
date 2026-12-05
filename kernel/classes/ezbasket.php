@@ -356,6 +356,35 @@ class eZBasket extends eZPersistentObject
      \note Transaction unsafe. If you call several transaction unsafe methods you must enclose
      the calls within a db transaction; thus within db->begin and db->commit.
     */
+    /** @var array|null key, request: the session key of setSessionKeyOverride() and the request it was set in */
+    protected static $sessionKeyOverride = null;
+
+    /**
+     * Makes the basket of another session key the current basket for the rest of this request: the API set commerce
+     * sets the key of the request's API basket (expApiBasket), so the shop's operations and workflows, which ask for
+     * the current basket, work on it. It holds for the request that set it only (a persistent worker serves many).
+     *
+     * @param string|null $sessionKey null: the HTTP session's again
+     */
+    public static function setSessionKeyOverride( $sessionKey )
+    {
+        self::$sessionKeyOverride = $sessionKey === null ? null : array( 'key' => (string)$sessionKey, 'request' => self::requestMarker() );
+    }
+
+    /** @return string|null the session key set for this request */
+    public static function sessionKeyOverride()
+    {
+        if ( self::$sessionKeyOverride === null || self::$sessionKeyOverride['request'] !== self::requestMarker() )
+            return null;
+        return self::$sessionKeyOverride['key'];
+    }
+
+    /** @return string the process and the start of its current request */
+    protected static function requestMarker()
+    {
+        return getmypid() . ':' . ( isset( $_SERVER['REQUEST_TIME_FLOAT'] ) ? (string)$_SERVER['REQUEST_TIME_FLOAT'] : '' );
+    }
+
     static function currentBasket( $asObject=true, $byOrderID=-1 )
     {
         $basketList = array();
@@ -370,7 +399,8 @@ class eZBasket extends eZPersistentObject
         else
         {
             $http = eZHTTPTool::instance();
-            $sessionID = $http->sessionID();
+            $override = self::sessionKeyOverride();
+            $sessionID = $override !== null ? $override : $http->sessionID();
 
             // The session's basket is the one it is shopping with: not yet
             // attached to an order, or attached to the temporary order of a
