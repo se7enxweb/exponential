@@ -215,6 +215,7 @@ The site switches the set on with `EnabledSetList[]=myshop`. The operation is th
 | `internal` | no | `true`: never shown to a public request |
 | `events` | no | the event kinds the operation can emit (listed in `/operations`) |
 | `name` | no | the GraphQL field and `operationId` when they cannot be the id in camel case: a set that took over fields keeps their names (`migration.list`: `migrations`). It starts with the set and is checked like an id (lower camel case, not taken). |
+| `problems` | no | status => problem codes the operation answers with beside the shared ones (`409 => array( 'already_submitted' )`): each status becomes a response of the OpenAPI operation, and `Problem.code` lists every code named |
 
 The handler gets the input already checked against the input schema (the kernel's `expJsonSchemaValidator`: types,
 `enum`, `required`, `additionalProperties`, lengths, `pattern`, `minimum`/`maximum`, `items`, `oneOf` ...). It reads
