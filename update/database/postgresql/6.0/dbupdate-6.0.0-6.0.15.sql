@@ -725,6 +725,39 @@ BEGIN
 END
 $$;
 
+--
+-- Webhook end points kept in the database (doc/eng-us/headless/webhooks-api.md, "End points in the database").
+--
+-- One row per end point, beside the end points of graphql.ini: its name, its address, its filters as JSON
+-- (settings), the NAME of its signing secret in the secret store (never the secret) and whether it is on. The set
+-- webhooks of the API and Setup > GraphQL create end points here; ./console exp:graphql:webhooks --import moves
+-- the ones of settings/override here.
+-- Created only when the table is missing (a DO block, PostgreSQL 9.0 or newer), so running this block again
+-- changes nothing.
+DO $$
+BEGIN
+    IF NOT EXISTS ( SELECT 1 FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'exp_webhook_endpoint' ) THEN
+        IF NOT EXISTS ( SELECT 1 FROM information_schema.sequences WHERE sequence_schema = current_schema() AND sequence_name = 'exp_webhook_endpoint_id_seq' ) THEN
+            CREATE SEQUENCE exp_webhook_endpoint_id_seq START 1 INCREMENT 1 MAXVALUE 9223372036854775807 MINVALUE 1 CACHE 1;
+        END IF;
+        CREATE TABLE exp_webhook_endpoint (
+          created integer DEFAULT 0 NOT NULL,
+          creator_id integer DEFAULT 0 NOT NULL,
+          enabled integer DEFAULT 1 NOT NULL,
+          id integer DEFAULT nextval('exp_webhook_endpoint_id_seq'::text) NOT NULL,
+          modified integer DEFAULT 0 NOT NULL,
+          modifier_id integer DEFAULT 0 NOT NULL,
+          name character varying(40) DEFAULT ''::character varying NOT NULL,
+          secret character varying(128) DEFAULT ''::character varying NOT NULL,
+          settings text,
+          url character varying(1000) DEFAULT ''::character varying NOT NULL
+        );
+        ALTER TABLE ONLY exp_webhook_endpoint ADD CONSTRAINT exp_webhook_endpoint_pkey PRIMARY KEY ( id );
+        CREATE UNIQUE INDEX exp_webhook_endpoint_name ON exp_webhook_endpoint USING btree ( name );
+    END IF;
+END
+$$;
+
 -- The synchronisation between content and data tables (doc/eng-us/features/6.0/data-tables.md, "Synchronisation").
 --
 -- exp_data_sync holds the definitions (class, content class, node, map, key, direction, mode, conflict rule),

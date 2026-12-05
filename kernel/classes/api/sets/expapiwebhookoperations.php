@@ -1,7 +1,10 @@
 <?php
 /**
  * The set webhooks (doc/eng-us/headless/webhooks-api.md): the webhooks of the installation (graphql.ini
- * [GraphQLWebhooks] end points, expGraphQLWebhooks) managed through the contract instead of the console only.
+ * [GraphQLWebhooks] end points and the rows of exp_webhook_endpoint, expGraphQLWebhooks) managed through the contract
+ * instead of the console only. webhooks.create makes a row (graphql.ini only while the table does not exist yet); an
+ * end point of graphql.ini is read-only here (webhooks.update and webhooks.delete answer 409 ini_endpoint), test and
+ * rotate work on both, as the signing secret is in the secret store either way.
  *
  *   GET  /api/content/v1/webhooks/endpoints                 webhooksList         the end points with their state
  *   GET  /api/content/v1/webhooks/endpoints/{name}          webhooksGet          one end point
@@ -65,7 +68,7 @@ class expApiWebhookOperations implements expApiOperationProvider
         return array(
             'WebhooksEndpoint' => array( 'type' => 'object',
                                          'required' => array( 'name', 'url', 'events', 'siteAccesses', 'classes', 'subtrees', 'payload', 'delivery', 'enabled',
-                                                              'secretSet', 'problem', 'warnings', 'waiting', 'failed', 'lastResult', 'lastTime' ),
+                                                              'secretSet', 'problem', 'warnings', 'waiting', 'failed', 'lastResult', 'lastTime', 'source', 'readOnly' ),
                                          'properties' => array(
                                              'name' => $string,
                                              'url' => array( 'type' => 'string', 'description' => 'Scheme, host and path; the query and user part are not shown.' ),
@@ -79,6 +82,10 @@ class expApiWebhookOperations implements expApiOperationProvider
                                              'warnings' => $strings,
                                              'waiting' => $int, 'failed' => $int,
                                              'lastResult' => $nullableString, 'lastTime' => $nullableString,
+                                             'source' => array( 'type' => 'string', 'enum' => array( 'ini', 'table' ),
+                                                                'description' => 'ini: set in graphql.ini; table: kept in the database (exp_webhook_endpoint).' ),
+                                             'readOnly' => array( 'type' => 'boolean',
+                                                                  'description' => 'An end point of graphql.ini: webhooks.update and webhooks.delete refuse it (ini_endpoint); exp:graphql:webhooks --import moves it into the table.' ),
                                          ) ),
             'WebhooksEndpoints' => array( 'type' => 'object', 'required' => array( 'items' ),
                                           'properties' => array( 'items' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/WebhooksEndpoint' ) ) ) ),
@@ -142,7 +149,7 @@ class expApiWebhookOperations implements expApiOperationProvider
             'delivery' => array( 'type' => 'string', 'enum' => array( 'outbox', 'queue' ) ),
             'enabled' => array( 'type' => 'boolean' ),
         );
-        $problems = array( 403 => array( 'forbidden' ), 404 => array( 'not_found' ), 409 => array( 'exists' ),
+        $problems = array( 403 => array( 'forbidden' ), 404 => array( 'not_found' ), 409 => array( 'exists', 'ini_endpoint' ),
                            422 => array( 'invalid', 'recipient_only' ), 500 => array( 'not_written', 'secret_not_stored' ) );
         $only = function ( array $codes ) use ( $problems ) {
             return array_intersect_key( $problems, array_flip( $codes ) );
@@ -169,7 +176,7 @@ class expApiWebhookOperations implements expApiOperationProvider
                    'input' => array( 'type' => 'object', 'properties' => array() ),
                    'output' => array( '$ref' => '#/components/schemas/WebhooksEventKinds' ), 'policy' => $policy, 'access' => $mayRead, 'internal' => true, 'handler' => array( __CLASS__, 'eventKinds' ) ),
             array( 'id' => 'webhooks.create', 'kind' => 'mutation', 'http' => array( 'POST', '/endpoints' ),
-                   'summary' => 'Adds an end point as Setup > GraphQL does; its signing secret is made and answered this once, never again.',
+                   'summary' => 'Adds an end point, kept in the database, as Setup > GraphQL does; its signing secret is made, kept in the secret store and answered this once, never again.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'name', 'url' ), 'properties' => $name + $fields ),
                    'output' => array( '$ref' => '#/components/schemas/WebhooksSaved' ), 'policy' => $policy, 'access' => $mayManage, 'internal' => true, 'scope' => 'webhooks',
                    'problems' => $only( array( 403, 409, 422, 500 ) ), 'handler' => array( __CLASS__, 'create' ) ),
@@ -177,12 +184,12 @@ class expApiWebhookOperations implements expApiOperationProvider
                    'summary' => 'Changes an end point: what is named is replaced, the rest stays; the signing secret stays (webhooks.secret.rotate replaces it).',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'name' ), 'properties' => $name + $fields ),
                    'output' => array( '$ref' => '#/components/schemas/WebhooksSaved' ), 'policy' => $policy, 'access' => $mayManage, 'internal' => true, 'scope' => 'webhooks',
-                   'problems' => $only( array( 403, 404, 422, 500 ) ), 'handler' => array( __CLASS__, 'update' ) ),
+                   'problems' => $only( array( 403, 404, 409, 422, 500 ) ), 'handler' => array( __CLASS__, 'update' ) ),
             array( 'id' => 'webhooks.delete', 'kind' => 'mutation', 'http' => array( 'DELETE', '/endpoints/{name}' ),
                    'summary' => 'Removes an end point and its own signing secret; deliveries still waiting for it are given up at the next run.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'name' ), 'properties' => $name ),
                    'output' => array( '$ref' => '#/components/schemas/WebhooksDeleted' ), 'policy' => $policy, 'access' => $mayManage, 'internal' => true, 'scope' => 'webhooks',
-                   'problems' => $only( array( 403, 404, 500 ) ), 'handler' => array( __CLASS__, 'delete' ) ),
+                   'problems' => $only( array( 403, 404, 409, 500 ) ), 'handler' => array( __CLASS__, 'delete' ) ),
             array( 'id' => 'webhooks.secret.rotate', 'kind' => 'mutation', 'http' => array( 'POST', '/endpoints/{name}/secret' ),
                    'summary' => 'Replaces the signing secret of an end point with a new one, answered this once; every delivery from now on is signed with it.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'name' ), 'properties' => $name + array(
@@ -354,12 +361,26 @@ class expApiWebhookOperations implements expApiOperationProvider
         return self::saveEndpoint( $name, self::settingsOf( $input ) );
     }
 
+    /**
+     * Refuses a change of an end point of graphql.ini: it is read-only for the API.
+     *
+     * @param array $endpoint
+     * @throws expApiProblem 409 ini_endpoint
+     */
+    protected static function refuseIni( array $endpoint )
+    {
+        if ( ( isset( $endpoint['source'] ) ? $endpoint['source'] : 'ini' ) !== 'table' )
+            throw new expApiProblem( 409, 'The webhook ' . $endpoint['name'] . ' is set in graphql.ini and read-only here: change it in the settings, or move it into the '
+                                          . 'database with ./console exp:graphql:webhooks --import=' . $endpoint['name'] . ' --apply.', 'ini_endpoint' );
+    }
+
     public static function update( array $input, expApiOperationCall $call )
     {
         $name = (string)$input['name'];
         $all = self::webhooks()->all();
         if ( !isset( $all[$name] ) )
             throw new expApiProblem( 404, 'There is no webhook ' . $name . '.' );
+        self::refuseIni( $all[$name] );
         return self::saveEndpoint( $name, self::settingsOf( $input, $all[$name] ) );
     }
 
@@ -369,6 +390,7 @@ class expApiWebhookOperations implements expApiOperationProvider
         $all = self::webhooks()->all();
         if ( !isset( $all[$name] ) )
             throw new expApiProblem( 404, 'There is no webhook ' . $name . '.' );
+        self::refuseIni( $all[$name] );
         $webhooks = self::webhooks();
         $all = $webhooks->all();
         $error = expGraphQLWebhooks::removeEndpoint( $all[$name] );
@@ -469,6 +491,8 @@ class expApiWebhookOperations implements expApiOperationProvider
             'waiting' => isset( $stats['waiting'] ) ? (int)$stats['waiting'] : 0, 'failed' => isset( $stats['failed'] ) ? (int)$stats['failed'] : 0,
             'lastResult' => $last !== null && isset( $last['result'] ) ? (string)$last['result'] : null,
             'lastTime' => $last !== null && isset( $last['time'] ) ? gmdate( 'c', (int)$last['time'] ) : null,
+            'source' => ( isset( $endpoint['source'] ) ? $endpoint['source'] : 'ini' ) === 'table' ? 'table' : 'ini',
+            'readOnly' => ( isset( $endpoint['source'] ) ? $endpoint['source'] : 'ini' ) !== 'table',
         );
     }
 

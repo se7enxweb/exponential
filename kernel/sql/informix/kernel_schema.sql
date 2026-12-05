@@ -1246,6 +1246,21 @@ ALTER TABLE exp_secret ADD CONSTRAINT PRIMARY KEY (id) CONSTRAINT pk_exp_secret;
 CREATE UNIQUE INDEX exp_secret_name ON exp_secret (name);
 CREATE INDEX exp_secret_scope ON exp_secret (scope);
 
+CREATE TABLE exp_webhook_endpoint (
+  created INTEGER DEFAULT 0 NOT NULL,
+  creator_id INTEGER DEFAULT 0 NOT NULL,
+  enabled INTEGER DEFAULT 1 NOT NULL,
+  id SERIAL NOT NULL,
+  modified INTEGER DEFAULT 0 NOT NULL,
+  modifier_id INTEGER DEFAULT 0 NOT NULL,
+  name VARCHAR(160) DEFAULT '' NOT NULL,
+  secret LVARCHAR(512) DEFAULT '' NOT NULL,
+  settings LVARCHAR(27244),
+  url LVARCHAR(4000) DEFAULT '' NOT NULL
+);
+ALTER TABLE exp_webhook_endpoint ADD CONSTRAINT PRIMARY KEY (id) CONSTRAINT pk_exp_webhook_endpoint;
+CREATE UNIQUE INDEX exp_webhook_endpoint_name ON exp_webhook_endpoint (name);
+
 CREATE TABLE exp_data_sync (
   class_name LVARCHAR(512) DEFAULT '' NOT NULL,
   conflict_rule VARCHAR(64) DEFAULT '' NOT NULL,

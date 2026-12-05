@@ -1,6 +1,6 @@
 <?php
 /**
- * @description The webhooks of the GraphQL API: list them, add or change one (with a new signing secret), remove one, give one a new signing secret (with a grace period), send a test, send deliveries again, deliver now, read the delivery log; a dry run unless --apply
+ * @description The webhooks of the GraphQL API: list them, add or change one (with a new signing secret), remove one, move those of settings/override into the database, give one a new signing secret (with a grace period), send a test, send deliveries again, deliver now, read the delivery log; a dry run unless --apply
  * @alias exp:graphql:webhooks
  *
  * File containing the exp:graphql:webhooks command (bin/php/expgraphqlwebhooks.php); guide: doc/eng-us/features/6.0/graphql.md
@@ -26,8 +26,9 @@ class Expgraphqlwebhooks extends \Exponential\Runnable\Command
                                                "hide, reveal, mutation) is POSTed to it as JSON, signed with HMAC-SHA-256 (X-Exponential-Signature,\n" .
                                                "X-Exponential-Timestamp), by the cronjob part graphqlwebhooks, with retries. The end points are\n" .
                                                "settings (graphql.ini [GraphQLWebhooks] EndpointList[] and a block [GraphQLWebhook_<name>] each,\n" .
-                                               "written to settings/override); the signing secret is kept in the secret store (Setup > Secrets)\n" .
-                                               "and shown once, when --add makes it. Nothing is written or sent without --apply.\n" .
+                                               "written to settings/override) or rows of the table exp_webhook_endpoint (made by the API and\n" .
+                                               "Setup > GraphQL; --import moves the settings ones there); the signing secret is kept in the secret\n" .
+                                               "store (Setup > Secrets) and shown once, when --add makes it. Nothing is written or sent without --apply.\n" .
                                                "\n" .
                                                "./console exp:graphql:webhooks                                    the list\n" .
                                                "./console exp:graphql:webhooks --add=shop --url=https://shop.example.com/hooks/exponential \\\n" .
@@ -45,6 +46,9 @@ class Expgraphqlwebhooks extends \Exponential\Runnable\Command
                                                "A replay keeps the delivery id (receivers de-duplicate by it), goes through the outbox and never sends an\n" .
                                                "event meant for one recipient; the same rules as webhooks.replay of the API.\n" .
                                                "./console exp:graphql:webhooks --remove=shop --apply\n" .
+                                               "./console exp:graphql:webhooks --import                         which end points of graphql.ini would move\n" .
+                                               "./console exp:graphql:webhooks --import=shop --apply             move one into the table (all: --import --apply);\n" .
+                                               "      same settings and secret name, the secret stays in the store; its block leaves settings/override\n" .
                                                "\n" .
                                                "Exit code: 0 done (or shown); 1 a file could not be written, a secret not stored, or the test was\n" .
                                                "not answered with 2xx, or a delivery could not be sent again; 2 wrong options (an unknown webhook, a URL or an\n" .
@@ -52,10 +56,11 @@ class Expgraphqlwebhooks extends \Exponential\Runnable\Command
                               'use-session' => false,
                               'use-modules' => true,
                               'use-extensions' => true ) );
-        $options = $this->startup( '[list][add:][remove:][test:][rotate:][grace:][replay:][from:][to:][result:][deliver][log][url:][events:][siteaccess:][classes:][subtree:][payload:][delivery:][query:][as:][secret-name:][limit:][format:][apply]', '',
+        $options = $this->startup( '[list][add:][remove:][import;][test:][rotate:][grace:][replay:][from:][to:][result:][deliver][log][url:][events:][siteaccess:][classes:][subtree:][payload:][delivery:][query:][as:][secret-name:][limit:][format:][apply]', '',
                                    array( 'list' => 'list the webhooks (the default)',
                                           'add' => 'add the webhook of this name, or change it (lower case letters, digits and _)',
                                           'remove' => 'remove the webhook of this name (and its signing secret)',
+                                          'import' => 'move the end points of graphql.ini (settings/override) into the table exp_webhook_endpoint; a name: only that one',
                                           'test' => 'send a test event (ping) to the webhook of this name',
                                           'rotate' => 'give the webhook of this name a new signing secret, shown this once',
                                           'grace' => 'seconds the old signing secret keeps signing beside the new one (--rotate; 0 to 604800; default 0)',
@@ -91,6 +96,8 @@ class Expgraphqlwebhooks extends \Exponential\Runnable\Command
             $this->add( (string)$options['add'], $options, $apply );
         if ( isset( $options['remove'] ) && $options['remove'] !== false && $options['remove'] !== '' )
             $this->remove( $webhooks, (string)$options['remove'], $apply );
+        if ( array_key_exists( 'import', $options ) && $options['import'] !== false && $options['import'] !== null )
+            $this->import( $options['import'] === true || $options['import'] === '' ? null : (string)$options['import'], $apply, $format );
         if ( isset( $options['test'] ) && $options['test'] !== false && $options['test'] !== '' )
             $this->test( $webhooks, (string)$options['test'], $apply );
         if ( isset( $options['rotate'] ) && $options['rotate'] !== false && $options['rotate'] !== '' )
@@ -124,7 +131,7 @@ class Expgraphqlwebhooks extends \Exponential\Runnable\Command
             $list[] = array( 'name' => $name, 'url' => $endpoint['url'], 'events' => $endpoint['events'], 'siteAccesses' => $endpoint['siteAccesses'],
                              'classes' => $endpoint['classes'], 'subtrees' => $endpoint['subtrees'], 'payload' => $endpoint['payload'], 'delivery' => $endpoint['delivery'],
                              'query' => $endpoint['query'], 'secret' => $secret, 'secretSet' => class_exists( '\expSecrets' ) && \expSecrets::has( $secret ),
-                             'enabled' => $endpoint['enabled'], 'problem' => $endpoint['problem'], 'warnings' => $endpoint['warnings'],
+                             'enabled' => $endpoint['enabled'], 'problem' => $endpoint['problem'], 'warnings' => $endpoint['warnings'], 'source' => $endpoint['source'],
                              'waiting' => isset( $stats[$name] ) ? $stats[$name]['waiting'] : 0, 'failed' => isset( $stats[$name] ) ? $stats[$name]['failed'] : 0,
                              'last' => isset( $stats[$name] ) ? $stats[$name]['last'] : null );
         }
@@ -134,7 +141,7 @@ class Expgraphqlwebhooks extends \Exponential\Runnable\Command
         {
             foreach ( $list as $w )
             {
-                $out->output( sprintf( '%-16s %-8s %s', $w['name'], $w['problem'] !== '' ? 'BROKEN' : ( $w['enabled'] ? 'on' : 'off' ), $w['url'] ) );
+                $out->output( sprintf( '%-16s %-8s %-5s %s', $w['name'], $w['problem'] !== '' ? 'BROKEN' : ( $w['enabled'] ? 'on' : 'off' ), $w['source'], $w['url'] ) );
                 $out->output( '                 events ' . ( $w['events'] ? implode( ',', $w['events'] ) : 'all' )
                               . ( $w['siteAccesses'] ? '; siteaccesses ' . implode( ',', $w['siteAccesses'] ) : '' )
                               . ( $w['classes'] ? '; classes ' . implode( ',', $w['classes'] ) : '' )
@@ -148,6 +155,8 @@ class Expgraphqlwebhooks extends \Exponential\Runnable\Command
                 foreach ( $w['warnings'] as $warning )
                     $out->output( '                 warning: ' . $warning );
             }
+            foreach ( \expGraphQLWebhooks::shadowed() as $name )
+                $out->warning( "WARN the table has a webhook $name too; graphql.ini has one of that name, which is used" );
             $out->output( 'PASS ' . count( $list ) . ' webhooks' );
         }
         $this->shutdown( self::EXIT_OK );
@@ -236,8 +245,22 @@ class Expgraphqlwebhooks extends \Exponential\Runnable\Command
         $all = $webhooks->all();
         if ( !isset( $all[$name] ) )
             $this->usage( "--remove: no webhook $name" );
-        $result = \expGraphQLSetup::apply( \expGraphQLWebhooks::removeChanges( $name ), !$apply );
-        $failed = Expgraphqlenable::report( $out, $result, $apply );
+        if ( $all[$name]['source'] === 'table' )
+        {
+            $failed = false;
+            if ( !$apply )
+                $out->output( "DRY RUN would remove the row of $name from the table exp_webhook_endpoint" );
+            else if ( ( $error = \expGraphQLWebhooks::removeEndpoint( array( 'secret' => '' ) + $all[$name] ) ) !== null )
+            {
+                $out->error( 'FAIL ' . $error );
+                $failed = true;
+            }
+        }
+        else
+        {
+            $result = \expGraphQLSetup::apply( \expGraphQLWebhooks::removeChanges( $name ), !$apply );
+            $failed = Expgraphqlenable::report( $out, $result, $apply );
+        }
         $secret = $all[$name]['secret'];
         $ownSecret = $secret === \expGraphQLWebhooks::defaultSecretName( $name ) && \expSecrets::has( $secret );
         if ( !$apply )
@@ -257,6 +280,55 @@ class Expgraphqlwebhooks extends \Exponential\Runnable\Command
         $webhooks->forgetRotation( $name );
         $out->output( "PASS the webhook $name is removed; deliveries still waiting for it are given up at the next run" );
         $this->shutdown( self::EXIT_OK );
+    }
+
+    /**
+     * --import: the end points of graphql.ini as rows of exp_webhook_endpoint (expGraphQLWebhooks::importIni()).
+     *
+     * @param string|null $name only this one
+     */
+    protected function import( $name, $apply, $format )
+    {
+        $out = $this->cli();
+        if ( $name !== null && !preg_match( \expGraphQLWebhooks::NAME_PATTERN, $name ) )
+            $this->usage( "--import: not a webhook name: $name" );
+        $report = \expGraphQLWebhooks::importIni( $name === null ? null : array( $name ), !$apply );
+        if ( $name !== null && isset( $report[$name] ) && $report[$name]['state'] === 'not_found' )
+            $this->usage( "--import: graphql.ini has no webhook $name" );
+        $failed = false;
+        if ( $format === 'json' )
+            $out->output( json_encode( array( 'schema' => \expGraphQLWebhooks::SCHEMA, 'import' => $report, 'applied' => $apply ), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) );
+        foreach ( $report as $endpoint => $item )
+        {
+            $failed = $failed || in_array( $item['state'], array( 'not_written', 'broken' ), true );
+            if ( $format === 'json' )
+                continue;
+            switch ( $item['state'] )
+            {
+                case 'would_import':
+                    $out->output( "DRY RUN would move $endpoint into the table and take its block out of settings/override" );
+                    break;
+                case 'imported':
+                    $out->output( "PASS $endpoint is a row of exp_webhook_endpoint now; its signing secret, cursor and waiting deliveries stay" );
+                    break;
+                case 'exists':
+                    $out->output( "SKIP $endpoint: the table has a row of that name already; nothing changed" );
+                    break;
+                case 'kept_in_settings':
+                    $out->warning( "WARN $endpoint is in the table, but " . $item['error'] );
+                    break;
+                default:
+                    $out->error( "FAIL $endpoint: " . $item['state'] . ( $item['error'] ? ' (' . $item['error'] . ')' : '' ) );
+            }
+        }
+        if ( $format !== 'json' )
+        {
+            if ( !$report )
+                $out->output( 'PASS graphql.ini has no webhook to move' );
+            else if ( !$apply )
+                $out->output( 'DRY RUN nothing written; run again with --apply' );
+        }
+        $this->shutdown( $failed ? self::EXIT_ERRORS : self::EXIT_OK );
     }
 
     /**

@@ -29,9 +29,40 @@ EnabledSetList[]=webhooks
 ## Endpunkte anlegen und ändern
 
 Die Änderungen laufen über den Code von Setup > GraphQL (`expGraphQLWebhooks::save()`, `removeEndpoint()`,
-`rotate()`): ein Endpunkt wird in `settings/override/graphql.ini.append.php` geschrieben (`[GraphQLWebhooks]
-EndpointList[]` und sein Block `[GraphQLWebhook_<name>]`), sein Signaturgeheimnis in den Secret Store (Setup > Secrets)
-als `graphql.webhook.<name>`. Endpunkte aus anderen Einstellungsdateien lassen sich ebenso ändern: der Override gewinnt.
+`rotate()`): ein neuer Endpunkt ist eine Zeile der Tabelle `exp_webhook_endpoint` (nächster Abschnitt), sein
+Signaturgeheimnis kommt in den Secret Store (Setup > Secrets) als `graphql.webhook.<name>`. Endpunkte der `graphql.ini`
+sind hier nur lesbar: `webhooks.update` und `webhooks.delete` antworten 409 `ini_endpoint`; `webhooks.test` und
+`webhooks.secret.rotate` gehen bei beiden Arten, denn das Geheimnis liegt so oder so im Secret Store.
+
+## Endpunkte in der Datenbank
+
+Endpunkte liegen an zwei Stellen, und `webhooks.list` zeigt beide mit `source` (`ini` oder `table`) und `readOnly`:
+
+- **`graphql.ini`**: `[GraphQLWebhooks] EndpointList[]` und je ein Block `[GraphQLWebhook_<name>]`, wie bisher. `--add`
+  der Konsole schreibt sie weiter nach `settings/override`. Für die API nur lesbar.
+- **Die Tabelle `exp_webhook_endpoint`**: eine Zeile je Endpunkt mit denselben Feldern: Adresse, die Filter als JSON
+  (Ereignisse, Siteaccesses, Klassen, Teilbäume, Payload, Zustellung), der *Name* des Signaturgeheimnisses und ob er an
+  ist. Das Geheimnis selbst steht nie in der Zeile: es bleibt verschlüsselt im Secret Store. `webhooks.create` und
+  Setup > GraphQL legen neue Endpunkte hier an.
+
+Haben beide einen Endpunkt gleichen Namens, gilt der der `graphql.ini`; die Konsole führt die Zeile als verdeckt. Ohne
+die Tabelle (eine Installation vor dem Upgrade-Schritt `6.0.15-webhook-endpoint-table`) schreiben `webhooks.create` und
+Setup > GraphQL wie bisher `settings/override`.
+
+Die Endpunkte aus `settings/override` in die Tabelle verschieben (ein Probelauf ohne `--apply`):
+
+```bash
+./console exp:graphql:webhooks --import            # DRY RUN would move front into the table ...
+./console exp:graphql:webhooks --import --apply    # jeder Endpunkt der graphql.ini
+./console exp:graphql:webhooks --import=front --apply
+# PASS front is a row of exp_webhook_endpoint now; its signing secret, cursor and waiting deliveries stay
+```
+
+Ein übernommener Endpunkt behält Namen, Einstellungen und den Namen seines Signaturgeheimnisses; Geheimnis, eine
+Rotation in ihrer Übergangszeit, der Cursor und die wartenden Zustellungen bleiben, sein Block verlässt
+`settings/override`. Ein Endpunkt aus einer anderen Einstellungsdatei (Siteaccess, Erweiterung) wird übernommen, und
+die Konsole warnt, dass der Block dort weiter gilt, bis er dort entfernt ist. Ein Name, den die Tabelle schon hat, wird
+übersprungen. Upgrade-Hinweise: [Webhook-Endpunkte in der Datenbank](../bc/6.0/webhook-endpunkt-tabelle.md).
 
 ```bash
 curl -s -X POST -H 'Authorization: Bearer expk_...' -H 'Content-Type: application/json' \
@@ -83,9 +114,10 @@ Anfrage gezeigt. `webhooks.test` ist eine Mutation: ein API-Schlüssel braucht d
 | 401 / 403 | `unauthorized` / `forbidden` / `insufficient_scope` | ohne `graphql/administrate`; `test` mit einem Nur-Lese-Schlüssel |
 | 404 | `not_found` | kein solcher Endpunkt; eine Zustellung weder in der Outbox, in `failed/` noch im Protokoll (`webhooks.replay`); oder der Bereich ist aus |
 | 409 | `exists` | `webhooks.create` mit dem Namen eines bestehenden Endpunkts (ändern mit `webhooks.update`) |
+| 409 | `ini_endpoint` | `webhooks.update` oder `webhooks.delete` eines Endpunkts der `graphql.ini` (in den Einstellungen ändern oder mit `--import` übernehmen) |
 | 422 | `invalid` | eine Adresse, Ereignisart, ein Siteaccess oder Name, der nicht funktionieren würde; Rotation eines Geheimnisses aus der Umgebung; ein Replay mit Zustellung und Zeitraum zugleich, oder ein Zeitraum über 7 Tage |
 | 422 | `recipient_only` | eine Ereignisart für eine einzige Empfängerin |
-| 500 | `not_written` | die Einstellungsdatei konnte nicht geschrieben werden (Rechte von `settings/override`) |
+| 500 | `not_written` | die Zeile von `exp_webhook_endpoint` konnte nicht geschrieben werden, oder (ohne die Tabelle) die Einstellungsdatei (Rechte von `settings/override`) |
 | 500 | `secret_not_stored` | der Secret Store konnte das Geheimnis nicht ablegen (Setup > Secrets); der Endpunkt ist gespeichert, `webhooks.secret.rotate` erzeugt eines |
 
 ## Rotation mit Übergangszeit
@@ -142,13 +174,11 @@ eingereiht wurde (ihr Grund wird ausgegeben), 2 bei einer Zustellung, die es nic
 ./console exp:graphql:webhooks --replay=front --from=2026-12-05T08:00:00Z --to=2026-12-05T10:00:00Z --apply
 ```
 
-## Als Nächstes in diesem Bereich
-
-Endpunkte in einer Tabelle neben denen der INI (die Einstellungen bleiben über die API nur lesbar).
-
 ## Tests
 
-`tests/tests/kernel/classes/api/expApiWebhookOperationsTest.php`.
+`tests/tests/kernel/classes/api/expApiWebhookOperationsTest.php`;
+`tests/tests/kernel/classes/graphql/expGraphQLWebhookEndpointTableTest.php` (die Zeile ohne Geheimnis, `source`, 409
+`ini_endpoint`, nichts gelesen ohne Tabelle, die Tabelle in jedem Schema und jeder Update-Datei, der Upgrade-Schritt).
 
 ## Verwandte Seiten
 

@@ -28,6 +28,8 @@ The help system: the index of the documentation, its search and its link check
 ./console exp:help index --rebuild           build it again, whatever is cached
 ./console exp:help index --list              one line per page: id, type, category, audiences, title
 ./console exp:help index --no-images         without fetching the pages' external images
+./console exp:help index --verify            exit 1 when a page shows a date or text its file no
+                                             longer has (index always warns about them)
 ./console exp:help search "clear cache"      search the pages (--audience, --category, --type, --limit)
 ./console exp:help show guides/caches.md     the metadata and headings of one page
 ./console exp:help check                     check the links and images of every page (--below=guides/)
@@ -56,6 +58,7 @@ Exit code: 0 fine, 1 check found errors (with --strict also warnings) or nothing
 | `--list` |  | index: list every page |
 | `--no-images` |  | index: do not fetch the external images of the pages (they stay links) |
 | `--keep-search` |  | index: keep a current search index instead of building it again (the background build a help page starts) |
+| `--verify` |  | index: exit 1 when a page shows a date or text its file no longer has (a stale index) |
 | `--json` |  | Print one JSON document instead of the text |
 | `--audience` | required | search, index --list: only pages for this audience (editor, admin, developer, user) |
 | `--category` | required | search, index --list: only pages of this category |

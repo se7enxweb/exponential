@@ -139,7 +139,8 @@ later), and tell the client teams. Check every stored query before you publish a
 
 1. Read the changelogs between your version and the target (`doc/changelogs/6.0/`), and the upgrade notes of the
    headless features (`doc/eng-us/bc/6.0/`: [api-keys](../bc/6.0/api-keys.md), [rest-cors](../bc/6.0/rest-cors.md),
-   [request-shield](../bc/6.0/request-shield.md), [webhook-policies](../bc/6.0/webhook-policies.md)).
+   [request-shield](../bc/6.0/request-shield.md), [webhook-policies](../bc/6.0/webhook-policies.md),
+   [webhook-endpoint-table](../bc/6.0/webhook-endpoint-table.md)).
 2. Save the current state: `exp:graphql:status --format=json`, the schema of each siteaccess (`exp:graphql:schema
    --output=...`), `exp:graphql:persist --list --format=json`, `exp:graphql:keys --list --format=json`,
    `exp:graphql:webhooks --format=json`.

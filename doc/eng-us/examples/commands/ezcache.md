@@ -31,8 +31,8 @@ Allows for easy clearing of Cache files
 
 | Option | Value | Help |
 |---|---|---|
-| `--clear-tag` | required | Clears all caches related to a given tag, separate multiple tags with a comma |
-| `--clear-id` | required | Clears all caches related to a given id, separate multiple ids with a comma |
+| `--clear-tag` | required | Clears all caches related to a given tag, separate multiple tags with a comma. The packed scripts and style sheets (ezjscore-packer) are never cleared by a tag |
+| `--clear-id` | required | Clears all caches related to a given id, separate multiple ids with a comma. --clear-id=ezjscore-packer also clears content, exphttpcache and template-block right after it |
 | `--clear-all` |  | Clears all caches |
 | `--iteration-sleep` | required | Amount of seconds to sleep between each iteration when performing a purge operation, can be a float. |
 | `--iteration-max` | required | Amount of items to remove in each iteration when performing a purge operation. |

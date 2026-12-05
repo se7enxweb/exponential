@@ -2,14 +2,14 @@
 title: exp:expgraphqlwebhooks
 audience: developer, admin
 category: examples
-summary: "Die Webhooks der GraphQL-API: auflisten, einen hinzufügen oder ändern (mit einem neuen Signiergeheimnis), einen entfernen, einem ein neues Signiergeheimnis geben (mit einer Übergangszeit), einen Test senden, Zustellungen erneut senden, sofort zustellen, das Zustellprotokoll ..."
+summary: "The webhooks of the GraphQL API: list them, add or change one (with a new signing secret), remove one, move those of settings/override into the database, give one a new signing secret (with a grace period), send a test, send deliveries again, deliver now, read the delivery log ..."
 keywords: Konsole, Befehl, exp:expgraphqlwebhooks, expgraphqlwebhooks, console, command, CLI, expgraphqlwebhooks.php, exp:graphql:webhooks
 type: generated
 generated: exp:help:examples
 ---
 # exp:expgraphqlwebhooks
 
-Die Webhooks der GraphQL-API: auflisten, einen hinzufügen oder ändern (mit einem neuen Signiergeheimnis), einen entfernen, einem ein neues Signiergeheimnis geben (mit einer Übergangszeit), einen Test senden, Zustellungen erneut senden, sofort zustellen, das Zustellprotokoll lesen; ein Probelauf ohne --apply.
+The webhooks of the GraphQL API: list them, add or change one (with a new signing secret), remove one, move those of settings/override into the database, give one a new signing secret (with a grace period), send a test, send deliveries again, deliver now, read the delivery log; a dry run unless --apply.
 
 Skript `bin/php/expgraphqlwebhooks.php`, Code in `kernel/private/classes/commands/expgraphqlwebhooks.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 
@@ -29,8 +29,9 @@ Every event of the GraphQL event journal an end point asks for (publish, update,
 hide, reveal, mutation) is POSTed to it as JSON, signed with HMAC-SHA-256 (X-Exponential-Signature,
 X-Exponential-Timestamp), by the cronjob part graphqlwebhooks, with retries. The end points are
 settings (graphql.ini [GraphQLWebhooks] EndpointList[] and a block [GraphQLWebhook_<name>] each,
-written to settings/override); the signing secret is kept in the secret store (Setup > Secrets)
-and shown once, when --add makes it. Nothing is written or sent without --apply.
+written to settings/override) or rows of the table exp_webhook_endpoint (made by the API and
+Setup > GraphQL; --import moves the settings ones there); the signing secret is kept in the secret
+store (Setup > Secrets) and shown once, when --add makes it. Nothing is written or sent without --apply.
 
 ./console exp:graphql:webhooks                                    the list
 ./console exp:graphql:webhooks --add=shop --url=https://shop.example.com/hooks/exponential \
@@ -48,6 +49,9 @@ and shown once, when --add makes it. Nothing is written or sent without --apply.
 A replay keeps the delivery id (receivers de-duplicate by it), goes through the outbox and never sends an
 event meant for one recipient; the same rules as webhooks.replay of the API.
 ./console exp:graphql:webhooks --remove=shop --apply
+./console exp:graphql:webhooks --import                         which end points of graphql.ini would move
+./console exp:graphql:webhooks --import=shop --apply             move one into the table (all: --import --apply);
+      same settings and secret name, the secret stays in the store; its block leaves settings/override
 
 Exit code: 0 done (or shown); 1 a file could not be written, a secret not stored, or the test was
 not answered with 2xx, or a delivery could not be sent again; 2 wrong options (an unknown webhook, a URL or an
@@ -61,6 +65,7 @@ event that is not one, a delivery that is not there, a time range over 7 days).
 | `--list` |  | die Webhooks auflisten (der Standard) |
 | `--add` | erforderlich | den Webhook dieses Namens hinzufügen oder ändern (Kleinbuchstaben, Ziffern und _) |
 | `--remove` | erforderlich | den Webhook dieses Namens entfernen (und sein Signiergeheimnis) |
+| `--import` | optional | move the end points of graphql.ini (settings/override) into the table exp_webhook_endpoint; a name: only that one |
 | `--test` | erforderlich | ein Testereignis (ping) an den Webhook dieses Namens senden |
 | `--rotate` | erforderlich | dem Webhook dieses Namens ein neues Signiergeheimnis geben, das nur dieses eine Mal gezeigt wird |
 | `--grace` | erforderlich | Sekunden, die das alte Signiergeheimnis neben dem neuen weiter signiert (--rotate; 0 bis 604800; Standard 0) |

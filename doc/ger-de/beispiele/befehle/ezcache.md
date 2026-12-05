@@ -33,8 +33,8 @@ Allows for easy clearing of Cache files
 
 | Option | Wert | Hilfe |
 |---|---|---|
-| `--clear-tag` | erforderlich | Leert alle Caches zu einem Tag; mehrere Tags durch Kommas trennen |
-| `--clear-id` | erforderlich | Leert alle Caches zu einer ID; mehrere IDs durch Kommas trennen |
+| `--clear-tag` | erforderlich | Clears all caches related to a given tag, separate multiple tags with a comma. The packed scripts and style sheets (ezjscore-packer) are never cleared by a tag |
+| `--clear-id` | erforderlich | Clears all caches related to a given id, separate multiple ids with a comma. --clear-id=ezjscore-packer also clears content, exphttpcache and template-block right after it |
 | `--clear-all` |  | Leert alle Caches |
 | `--iteration-sleep` | erforderlich | Sekunden Pause zwischen den Iterationen beim Löschen, auch als Dezimalzahl. |
 | `--iteration-max` | erforderlich | Anzahl der Einträge, die beim Löschen in jeder Iteration entfernt werden. |

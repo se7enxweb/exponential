@@ -23,6 +23,12 @@
  * The signing secret is never in a settings file: it is kept in the kernel's secret store (expSecrets, Setup > Secrets),
  * encrypted, under the name Secret names; exp:graphql:webhooks --add makes one and shows it once.
  *
+ * End points can also be rows of the table exp_webhook_endpoint (expGraphQLWebhookEndpoint), with the same fields: the
+ * set webhooks of the API and Setup > GraphQL create new end points there (save()), the settings ones stay read-only
+ * for the API, and exp:graphql:webhooks --import moves the ones of settings/override into the table. When both have an
+ * end point of a name, the settings one is used and the row is listed as shadowed (shadowed()). Without the table (an
+ * installation before the upgrade step 6.0.15-webhook-endpoint-table) save() writes settings/override as before.
+ *
  * A request: POST, Content-Type application/json, the body
  *
  *   {"data":{"contentEvent":{"id":"…","event":"publish","time":"2026-10-30T09:15:02.120Z","objectId":57,…}},
@@ -148,7 +154,64 @@ class expGraphQLWebhooks
             $settings['LogMaxBytes'] = expGraphQLEvents::bytes( $ini->variable( 'GraphQLWebhooks', 'LogMaxBytes' ) );
         if ( $ini->hasVariable( 'GraphQLSettings', 'ExcludedClassList' ) )
             $settings['ExcludedClasses'] = array_values( array_filter( array_map( 'trim', (array)$ini->variable( 'GraphQLSettings', 'ExcludedClassList' ) ), 'strlen' ) );
-        return new self( eZSys::varDirectory() . '/graphql/webhooks', expGraphQLEvents::fromSettings(), self::endpoints( $ini ), $settings );
+        return new self( eZSys::varDirectory() . '/graphql/webhooks', expGraphQLEvents::fromSettings(), self::endpoints( $ini ) + self::tableEndpoints( $ini ), $settings );
+    }
+
+    /**
+     * The end points of the table exp_webhook_endpoint that no end point of graphql.ini of the same name shadows.
+     *
+     * @param eZINI|null $ini null: graphql.ini of the current siteaccess
+     * @return array[] name => endpoint() with source 'table'
+     */
+    public static function tableEndpoints( $ini = null )
+    {
+        $names = self::configuredNames( $ini );
+        $list = array();
+        foreach ( expGraphQLWebhookEndpoint::fetchList() as $row )
+        {
+            $name = (string)$row->attribute( 'name' );
+            if ( preg_match( self::NAME_PATTERN, $name ) && !in_array( $name, $names, true ) )
+                $list[$name] = self::endpoint( $name, $row->toSettings() );
+        }
+        return $list;
+    }
+
+    /**
+     * The rows of the table whose name graphql.ini has too: they are not used while the settings one is there.
+     *
+     * @param eZINI|null $ini
+     * @return string[] names
+     */
+    public static function shadowed( $ini = null )
+    {
+        $names = self::configuredNames( $ini );
+        $shadowed = array();
+        foreach ( expGraphQLWebhookEndpoint::fetchList() as $row )
+            if ( in_array( (string)$row->attribute( 'name' ), $names, true ) )
+                $shadowed[] = (string)$row->attribute( 'name' );
+        return $shadowed;
+    }
+
+    /**
+     * Whether the installation has any end point, in graphql.ini or in the table (the cronjob part and the event
+     * listener do nothing without one).
+     *
+     * @return bool
+     */
+    public static function hasEndpoints()
+    {
+        if ( self::configuredNames() )
+            return true;
+        if ( !expGraphQLWebhookEndpoint::tableExists() )
+            return false;
+        try
+        {
+            return (int)expGraphQLWebhookEndpoint::count( expGraphQLWebhookEndpoint::definition() ) > 0;
+        }
+        catch ( Throwable $e )
+        {
+            return false;
+        }
     }
 
     /**
@@ -222,6 +285,8 @@ class expGraphQLWebhooks
             'enabled' => ( isset( $settings['Enabled'] ) ? (string)$settings['Enabled'] : 'enabled' ) !== 'disabled',
             // queue: each delivery is a job of the job queue (expqueue) while it is active, else the outbox
             'delivery' => ( isset( $settings['Delivery'] ) ? trim( (string)$settings['Delivery'] ) : '' ) === 'queue' ? 'queue' : 'outbox',
+            // ini: a block of graphql.ini (read-only for the API); table: a row of exp_webhook_endpoint
+            'source' => ( isset( $settings['Source'] ) ? (string)$settings['Source'] : '' ) === 'table' ? 'table' : 'ini',
         );
         if ( $endpoint['secret'] === '' )
             $endpoint['secret'] = self::defaultSecretName( $name );
@@ -1116,25 +1181,38 @@ class expGraphQLWebhooks
     }
 
     /**
-     * Adds or changes an end point in settings/override and, when its signing secret is not stored yet, makes one, as
-     * Setup > GraphQL does (graphql/playground) and the set webhooks of the API (webhooks.create, webhooks.update).
+     * Adds or changes an end point and, when its signing secret is not stored yet, makes one, as Setup > GraphQL does
+     * (graphql/playground) and the set webhooks of the API (webhooks.create, webhooks.update). An end point of
+     * graphql.ini is changed in settings/override; any other is a row of the table exp_webhook_endpoint, or, while the
+     * table does not exist yet, a block in settings/override as before.
      *
      * @param string $name
      * @param array $settings as addChanges()
      * @return array( 'state' => 'new' (a new secret, in 'secret', to be shown this once) | 'kept' (the stored secret
-     *                stays) | 'not_written' (the settings, 'error' says why) | 'secret_not_stored', 'secret' => string|null,
-     *                'error' => string|null, 'endpoint' => array|null )
+     *                stays) | 'not_written' (the settings or the row, 'error' says why) | 'secret_not_stored',
+     *                'secret' => string|null, 'error' => string|null, 'endpoint' => array|null )
      * @throws expGraphQLError BAD_USER_INPUT when the name or the end point would not work
      */
     public static function save( $name, array $settings )
     {
         if ( !preg_match( self::NAME_PATTERN, (string)$name ) )
             throw new expGraphQLError( 'the name must be lower case letters, digits and _, starting with a letter', expGraphQLError::BAD_USER_INPUT );
-        $changes = self::addChanges( $name, $settings );
-        $result = expGraphQLSetup::apply( $changes, false );
-        if ( !$result['ok'] )
-            return array( 'state' => 'not_written', 'secret' => null, 'endpoint' => null,
-                          'error' => implode( '; ', array_filter( array_column( $result['files'], 'error' ) ) ) );
+        if ( !in_array( $name, self::configuredNames(), true ) && expGraphQLWebhookEndpoint::tableExists() )
+        {
+            $settings['Source'] = 'table';
+            $error = self::storeRow( $name, $settings );
+            if ( $error !== null )
+                return array( 'state' => 'not_written', 'secret' => null, 'endpoint' => null, 'error' => $error );
+        }
+        else
+        {
+            unset( $settings['Source'] );
+            $changes = self::addChanges( $name, $settings );
+            $result = expGraphQLSetup::apply( $changes, false );
+            if ( !$result['ok'] )
+                return array( 'state' => 'not_written', 'secret' => null, 'endpoint' => null,
+                              'error' => implode( '; ', array_filter( array_column( $result['files'], 'error' ) ) ) );
+        }
         self::fromSettings()->startCursor();
         $endpoint = self::endpoint( $name, $settings );
         if ( expSecrets::has( $endpoint['secret'] ) )
@@ -1146,17 +1224,140 @@ class expGraphQLWebhooks
     }
 
     /**
-     * Removes an end point from settings/override, and its signing secret when it is the end point's own (the default
-     * name), as Setup > GraphQL does and webhooks.delete.
+     * Writes an end point as a row of exp_webhook_endpoint (a new one, or the row of that name changed).
+     *
+     * @param string $name
+     * @param array $settings as addChanges()
+     * @return string|null why it was not written; null when it is
+     * @throws expGraphQLError BAD_USER_INPUT when the end point would not work
+     */
+    protected static function storeRow( $name, array $settings )
+    {
+        $endpoint = self::endpoint( $name, $settings );
+        if ( $endpoint['problem'] !== '' )
+            throw new expGraphQLError( $endpoint['problem'], expGraphQLError::BAD_USER_INPUT );
+        $now = time();
+        $userId = class_exists( 'eZUser' ) ? (int)eZUser::currentUserID() : 0;
+        $row = expGraphQLWebhookEndpoint::fetchByName( $name );
+        if ( !$row instanceof expGraphQLWebhookEndpoint )
+            $row = new expGraphQLWebhookEndpoint( array( 'created' => $now, 'creator_id' => $userId ) );
+        $row->fromEndpoint( $settings, $endpoint );
+        $row->setAttribute( 'modified', $now );
+        $row->setAttribute( 'modifier_id', $userId );
+        try
+        {
+            $row->store();
+        }
+        catch ( Throwable $e )
+        {
+            return 'the row of exp_webhook_endpoint could not be written: ' . $e->getMessage();
+        }
+        return null;
+    }
+
+    /**
+     * Moves end points of graphql.ini into the table (exp:graphql:webhooks --import): each becomes a row with the same
+     * settings and the same signing secret name (the secret stays in the secret store as it is, as do the cursor, the
+     * outbox and a rotation in its grace period), then its block is taken out of settings/override. An end point that
+     * is set in another settings file (a siteaccess, an extension) keeps that block: graphql.ini still wins over the
+     * row until the block is taken out there.
+     *
+     * @param string[]|null $names only these; null: every end point of graphql.ini
+     * @param bool $dryRun only tell what would be done
+     * @return array[] name => array( 'state' => 'imported' | 'would_import' | 'exists' (a row of the name is there:
+     *                 nothing changed) | 'not_found' | 'broken' (the end point has a problem; 'error') | 'not_written'
+     *                 ('error') | 'kept_in_settings' (imported, but graphql.ini outside settings/override still has it),
+     *                 'error' => string|null )
+     */
+    public static function importIni( $names = null, $dryRun = true )
+    {
+        $ini = eZINI::instance( 'graphql.ini' );
+        $endpoints = self::endpoints( $ini );
+        $report = array();
+        if ( !expGraphQLWebhookEndpoint::tableExists() )
+        {
+            foreach ( $names === null ? array_keys( $endpoints ) : $names as $name )
+                $report[$name] = array( 'state' => 'not_written', 'error' => 'the table exp_webhook_endpoint does not exist yet: run ./console exp:upgrade first' );
+            return $report;
+        }
+        foreach ( $names === null ? array_keys( $endpoints ) : $names as $name )
+        {
+            if ( !isset( $endpoints[$name] ) )
+            {
+                $report[$name] = array( 'state' => 'not_found', 'error' => null );
+                continue;
+            }
+            $endpoint = $endpoints[$name];
+            if ( $endpoint['problem'] !== '' )
+            {
+                $report[$name] = array( 'state' => 'broken', 'error' => $endpoint['problem'] );
+                continue;
+            }
+            if ( expGraphQLWebhookEndpoint::fetchByName( $name ) instanceof expGraphQLWebhookEndpoint )
+            {
+                $report[$name] = array( 'state' => 'exists', 'error' => null );
+                continue;
+            }
+            if ( $dryRun )
+            {
+                $report[$name] = array( 'state' => 'would_import', 'error' => null );
+                continue;
+            }
+            $settings = array( 'URL' => $endpoint['url'], 'Events' => $endpoint['events'], 'SiteAccessList' => $endpoint['siteAccesses'],
+                               'ClassList' => $endpoint['classes'], 'SubtreeList' => $endpoint['subtrees'], 'Secret' => $endpoint['secret'],
+                               'Payload' => $endpoint['payload'], 'Query' => $endpoint['query'], 'QueryUser' => $endpoint['user'],
+                               'Delivery' => $endpoint['delivery'], 'Enabled' => $endpoint['enabled'] ? 'enabled' : 'disabled', 'Source' => 'table' );
+            $error = self::storeRow( $name, $settings );
+            if ( $error === null )
+            {
+                $result = expGraphQLSetup::apply( self::removeChanges( $name ), false );
+                if ( !$result['ok'] )
+                    $error = 'the row is written, but settings/override could not be changed: ' . implode( '; ', array_filter( array_column( $result['files'], 'error' ) ) );
+            }
+            $report[$name] = array( 'state' => $error === null ? 'imported' : 'not_written', 'error' => $error );
+        }
+        if ( !$dryRun )
+        {
+            eZINI::resetInstance( 'graphql.ini' );
+            $left = self::configuredNames( eZINI::instance( 'graphql.ini' ) );
+            foreach ( $report as $name => $item )
+                if ( $item['state'] === 'imported' && in_array( $name, $left, true ) )
+                    $report[$name] = array( 'state' => 'kept_in_settings',
+                                            'error' => 'graphql.ini outside settings/override still has the end point; it wins over the row until its block is taken out there' );
+        }
+        return $report;
+    }
+
+    /**
+     * Removes an end point (its block in settings/override, or its row of exp_webhook_endpoint), and its signing secret
+     * when it is the end point's own (the default name), as Setup > GraphQL does and webhooks.delete.
      *
      * @param array $endpoint endpoint()
      * @return string|null why the settings could not be written; null when it is removed
      */
     public static function removeEndpoint( array $endpoint )
     {
-        $result = expGraphQLSetup::apply( self::removeChanges( $endpoint['name'] ), false );
-        if ( !$result['ok'] )
-            return implode( '; ', array_filter( array_column( $result['files'], 'error' ) ) );
+        if ( isset( $endpoint['source'] ) && $endpoint['source'] === 'table' )
+        {
+            $row = expGraphQLWebhookEndpoint::fetchByName( $endpoint['name'] );
+            if ( $row instanceof expGraphQLWebhookEndpoint )
+            {
+                try
+                {
+                    $row->remove();
+                }
+                catch ( Throwable $e )
+                {
+                    return 'the row of exp_webhook_endpoint could not be removed: ' . $e->getMessage();
+                }
+            }
+        }
+        else
+        {
+            $result = expGraphQLSetup::apply( self::removeChanges( $endpoint['name'] ), false );
+            if ( !$result['ok'] )
+                return implode( '; ', array_filter( array_column( $result['files'], 'error' ) ) );
+        }
         if ( $endpoint['secret'] === self::defaultSecretName( $endpoint['name'] ) )
             expSecrets::remove( $endpoint['secret'] );
         return null;

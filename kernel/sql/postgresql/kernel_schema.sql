@@ -827,6 +827,14 @@ CREATE SEQUENCE exp_secret_id_seq
 
 
 
+CREATE SEQUENCE exp_webhook_endpoint_id_seq
+    START 1
+    INCREMENT 1
+    MAXVALUE 9223372036854775807
+    MINVALUE 1
+    CACHE 1;
+
+
 CREATE SEQUENCE exp_data_sync_id_seq
     START 1
     INCREMENT 1
@@ -2624,6 +2632,21 @@ CREATE TABLE exp_secret (
     modifier_id integer DEFAULT 0 NOT NULL,
     name character varying(128) DEFAULT ''::character varying NOT NULL,
     scope character varying(64) DEFAULT ''::character varying NOT NULL
+);
+
+
+
+CREATE TABLE exp_webhook_endpoint (
+    created integer DEFAULT 0 NOT NULL,
+    creator_id integer DEFAULT 0 NOT NULL,
+    enabled integer DEFAULT 1 NOT NULL,
+    id integer DEFAULT nextval('exp_webhook_endpoint_id_seq'::text) NOT NULL,
+    modified integer DEFAULT 0 NOT NULL,
+    modifier_id integer DEFAULT 0 NOT NULL,
+    name character varying(40) DEFAULT ''::character varying NOT NULL,
+    secret character varying(128) DEFAULT ''::character varying NOT NULL,
+    settings text,
+    url character varying(1000) DEFAULT ''::character varying NOT NULL
 );
 
 
@@ -4430,6 +4453,10 @@ CREATE INDEX exp_secret_scope ON exp_secret USING btree (scope);
 
 
 
+CREATE UNIQUE INDEX exp_webhook_endpoint_name ON exp_webhook_endpoint USING btree (name);
+
+
+
 CREATE INDEX exp_data_sync_mode ON exp_data_sync USING btree (run_mode, state);
 
 
@@ -5609,6 +5636,11 @@ ALTER TABLE ONLY exp_data_connection
 
 ALTER TABLE ONLY exp_secret
     ADD CONSTRAINT exp_secret_pkey PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY exp_webhook_endpoint
+    ADD CONSTRAINT exp_webhook_endpoint_pkey PRIMARY KEY (id);
 
 
 
