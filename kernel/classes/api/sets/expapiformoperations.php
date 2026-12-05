@@ -189,7 +189,13 @@ class expApiFormOperations implements expApiOperationProvider
     {
         list( $node, $object ) = self::form( $input['nodeId'] );
         $call->addTags( array( 'c' . (int)$object->attribute( 'id' ), 'l' . (int)$node->attribute( 'node_id' ) ) );
-        $fields = array_values( expInfoCollectionForm::formFields( $object ) );
+        // graphql.ini HiddenFieldList[] and HiddenDatatypeList[] (the recipient and sender addresses of the standard forms)
+        // are never offered (expApiOperationCall::fieldShown()); a definition carries no stored value, so the anonymous
+        // rule of e-mail addresses does not take a visitor's own address field away
+        $class = (string)$object->attribute( 'class_identifier' );
+        $fields = array_values( array_filter( expInfoCollectionForm::formFields( $object ), function ( $f ) use ( $class ) {
+            return expApiOperationCall::fieldShown( $class, (string)$f['identifier'], (string)$f['type'], true );
+        } ) );
         $answerFields = array();
         foreach ( $fields as $f )
             $answerFields[] = array( 'identifier' => (string)$f['identifier'], 'name' => (string)$f['name'], 'type' => (string)$f['type'], 'required' => (bool)$f['required'],
