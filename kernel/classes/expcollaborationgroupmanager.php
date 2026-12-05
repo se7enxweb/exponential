@@ -16,9 +16,9 @@ class expCollaborationGroupManager
     const MAX_GROUPS = 100;
     const MAX_DEPTH = 5;
 
-    private static function result( $ok, $text )
+    private static function result( $ok, $text, $code = null )
     {
-        return array( 'ok' => (bool)$ok, 'text' => $text );
+        return array( 'ok' => (bool)$ok, 'text' => $text, 'code' => $ok ? null : (string)$code );
     }
 
     private static function cleanTitle( $title )
@@ -42,23 +42,24 @@ class expCollaborationGroupManager
     {
         $title = self::cleanTitle( $title );
         if ( $title === '' )
-            return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'Enter a name for the group.' ) );
+            return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'Enter a name for the group.' ), 'empty_title' );
         $groups = self::groups( $userID );
         if ( count( $groups ) >= self::MAX_GROUPS )
-            return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'There are too many groups already.' ) );
+            return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'There are too many groups already.' ), 'too_many_groups' );
         $parentID = (int)$parentID;
         if ( $parentID > 0 )
         {
             if ( !isset( $groups[$parentID] ) )
-                return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'The parent group was not found.' ) );
+                return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'The parent group was not found.' ), 'parent_not_found' );
             if ( $groups[$parentID]['depth'] + 1 >= self::MAX_DEPTH )
-                return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'Groups cannot be nested that deep.' ) );
+                return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'Groups cannot be nested that deep.' ), 'too_deep' );
         }
         foreach ( $groups as $g )
             if ( $g['parent_group_id'] === $parentID && mb_strtolower( $g['title'] ) === mb_strtolower( $title ) )
-                return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'A group with this name exists already.' ) );
-        eZCollaborationGroup::instantiate( (int)$userID, $title, $parentID );
-        return self::result( true, ezpI18n::tr( 'kernel/collaboration', 'The group "%1" was created.', null, array( $title ) ) );
+                return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'A group with this name exists already.' ), 'duplicate_title' );
+        $group = eZCollaborationGroup::instantiate( (int)$userID, $title, $parentID );
+        return self::result( true, ezpI18n::tr( 'kernel/collaboration', 'The group "%1" was created.', null, array( $title ) ) )
+               + array( 'group_id' => $group instanceof eZCollaborationGroup ? (int)$group->attribute( 'id' ) : 0 );
     }
 
     public static function rename( $userID, $groupID, $title )
@@ -66,11 +67,11 @@ class expCollaborationGroupManager
         $title = self::cleanTitle( $title );
         $group = eZCollaborationGroup::fetch( (int)$groupID, (int)$userID );
         if ( !$group )
-            return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'The group was not found.' ) );
+            return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'The group was not found.' ), 'group_not_found' );
         if ( (int)$group->attribute( 'id' ) === self::mainGroupID( $userID ) )
-            return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'The main group cannot be renamed.' ) );
+            return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'The main group cannot be renamed.' ), 'main_group' );
         if ( $title === '' )
-            return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'Enter a name for the group.' ) );
+            return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'Enter a name for the group.' ), 'empty_title' );
         $group->setAttribute( 'title', $title );
         $group->setAttribute( 'modified', time() );
         $group->store();
@@ -83,17 +84,17 @@ class expCollaborationGroupManager
         $groupID = (int)$groupID;
         $groups = self::groups( $userID );
         if ( !isset( $groups[$groupID] ) )
-            return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'The group was not found.' ) );
+            return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'The group was not found.' ), 'group_not_found' );
         $main = self::mainGroupID( $userID );
         if ( $groupID === $main )
-            return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'The main group cannot be deleted.' ) );
+            return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'The main group cannot be deleted.' ), 'main_group' );
         $doomed = array( $groupID );
         for ( $i = 0; $i < count( $doomed ); ++$i )
             foreach ( $groups as $g )
                 if ( $g['parent_group_id'] === $doomed[$i] && !in_array( $g['id'], $doomed, true ) )
                     $doomed[] = $g['id'];
         if ( in_array( $main, $doomed, true ) )
-            return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'The main group cannot be deleted.' ) );
+            return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'The main group cannot be deleted.' ), 'main_group' );
         $in = implode( ',', $doomed );
         $db = eZDB::instance();
         $db->begin();
@@ -121,11 +122,11 @@ class expCollaborationGroupManager
         $groupID = (int)$groupID;
         $group = eZCollaborationGroup::fetch( $groupID, $userID );
         if ( !$group )
-            return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'The group was not found.' ) );
+            return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'The group was not found.' ), 'group_not_found' );
         $db = eZDB::instance();
         $rows = $db->arrayQuery( "SELECT collaboration_id FROM ezcollab_item_group_link WHERE user_id=$userID AND collaboration_id=$itemID" );
         if ( !$rows )
-            return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'The item was not found.' ) );
+            return self::result( false, ezpI18n::tr( 'kernel/collaboration', 'The item was not found.' ), 'item_not_found' );
         $db->query( "UPDATE ezcollab_item_group_link SET group_id=$groupID WHERE user_id=$userID AND collaboration_id=$itemID" );
         return self::result( true, ezpI18n::tr( 'kernel/collaboration', 'The item was moved to "%1".', null, array( $group->attribute( 'title' ) ) ) );
     }

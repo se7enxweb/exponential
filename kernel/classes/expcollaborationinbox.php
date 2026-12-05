@@ -114,15 +114,18 @@ class expCollaborationInbox
      * The inbox of the current user.
      *
      * Parameters (all optional): status (all|waiting|approved|denied|open|closed), role (all|approver|author),
-     * type (a type identifier or 'all'), group_id (0 = every group), offset, limit (default 10).
+     * type (a type identifier or 'all'), group_id (0 = every group), read (all|unread|read: the row's is_unread),
+     * offset, limit (default 10).
      *
      * @param array $parameters
-     * @return array items (the page), total, counts, types, status, role, type, group_id, offset, limit, user_id
+     * @return array items (the page), total, counts, types, group_counts (group id => items, unread: every item of
+     *         the user, unfiltered), status, role, type, group_id, read, offset, limit, user_id, main_group_id
      */
     public static function fetch( $parameters = array() )
     {
-        $parameters = array_merge( array( 'status' => 'all', 'role' => 'all', 'type' => 'all', 'group_id' => 0,
+        $parameters = array_merge( array( 'status' => 'all', 'role' => 'all', 'type' => 'all', 'group_id' => 0, 'read' => 'all',
                                           'offset' => 0, 'limit' => 10 ), $parameters );
+        $read = in_array( $parameters['read'], array( 'unread', 'read' ), true ) ? $parameters['read'] : 'all';
         $status = in_array( $parameters['status'], self::$states, true ) ? $parameters['status'] : 'all';
         $role = in_array( $parameters['role'], self::$roles, true ) ? $parameters['role'] : 'all';
         $type = is_string( $parameters['type'] ) && preg_match( '/^[a-z0-9_]{1,40}$/', $parameters['type'] ) ? $parameters['type'] : 'all';
@@ -145,6 +148,7 @@ class expCollaborationInbox
         $counts = array( 'all' => 0, 'waiting' => 0, 'approved' => 0, 'denied' => 0, 'open' => 0, 'closed' => 0,
                          'waiting_for_me' => 0, 'waiting_for_others' => 0, 'unread_items' => 0, 'unread_messages' => 0 );
         $types = array();
+        $groupCounts = array();
         $matching = array();
         foreach ( $all as $item )
         {
@@ -162,6 +166,11 @@ class expCollaborationInbox
             ++$counts[$state];
             if ( $state === self::STATE_WAITING )
                 ++$counts[self::waitingCountKey( $item, $userID )];
+            if ( !isset( $groupCounts[$itemGroup] ) )
+                $groupCounts[$itemGroup] = array( 'items' => 0, 'unread' => 0 );
+            ++$groupCounts[$itemGroup]['items'];
+            if ( $itemUnread > 0 || !self::isRead( $item ) )
+                ++$groupCounts[$itemGroup]['unread'];
             if ( $itemUnread > 0 )
             {
                 ++$counts['unread_items'];
@@ -178,6 +187,8 @@ class expCollaborationInbox
                 continue;
             if ( $groupID > 0 && $itemGroup !== $groupID )
                 continue;
+            if ( $read !== 'all' && ( $itemUnread > 0 || !self::isRead( $item ) ) !== ( $read === 'unread' ) )
+                continue;
             $matching[] = array( $item, $state, $isCreator, $itemGroup, $itemUnread, $isApprover );
         }
 
@@ -185,8 +196,8 @@ class expCollaborationInbox
         foreach ( array_slice( $matching, $offset, $limit ) as $m )
             $page[] = self::row( $m[0], $m[1], $m[2], $m[3], $m[4], $userID, $m[5] );
 
-        return array( 'items' => $page, 'total' => count( $matching ), 'counts' => $counts, 'types' => $types,
-                      'status' => $status, 'role' => $role, 'type' => $type, 'group_id' => $groupID,
+        return array( 'items' => $page, 'total' => count( $matching ), 'counts' => $counts, 'types' => $types, 'group_counts' => $groupCounts,
+                      'status' => $status, 'role' => $role, 'type' => $type, 'group_id' => $groupID, 'read' => $read,
                       'offset' => $offset, 'limit' => $limit, 'user_id' => $userID,
                       'main_group_id' => (int)eZCollaborationProfile::instance( $userID )->attribute( 'main_group' ) );
     }
@@ -195,15 +206,17 @@ class expCollaborationInbox
      * One item as an inbox row, or false when the user is not a participant of it.
      *
      * @param int $itemID
+     * @param bool $opened true: the caller let the user open the item (expCollaborationActions::canOpen(), which a
+     *        filter can open to others than the participants), so the participant check is not made again
      * @return array|false
      */
-    public static function fetchRow( $itemID )
+    public static function fetchRow( $itemID, $opened = false )
     {
         $item = eZCollaborationItem::fetch( (int)$itemID );
         if ( !$item )
             return false;
         $user = eZUser::currentUser();
-        if ( !$item->userIsParticipant( $user ) )
+        if ( !$opened && !$item->userIsParticipant( $user ) )
             return false;
         $userID = (int)$user->attribute( 'contentobject_id' );
         $groups = self::groupMap( $userID );
