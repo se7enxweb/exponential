@@ -69,6 +69,25 @@ class expUserNotificationChannelsTest extends ezpDatabaseTestCase
         $this->assertStringContainsString( '3 recipients', $this->lines[0] );
     }
 
+    public function testAUserWhoSwitchedOffAChannelGetsTheOthers()
+    {
+        expUserNotificationSubscriptions::setSettingsForTest( array( '*' => 'system;log' ) );
+        expUserNotificationPreferences::$reader = function ( $userId ) {
+            return $userId === 802 ? array( 'test.chan' => array( 'log', 'system' ) ) : array();
+        };
+        try
+        {
+            $result = $this->notify( array( 801, 802 ) );
+        }
+        finally
+        {
+            expUserNotificationPreferences::$reader = null;
+        }
+        $this->assertCount( 2, $result->storedIds(), 'the system channel cannot be switched off' );
+        $this->assertCount( 1, $this->lines );
+        $this->assertStringContainsString( '1 recipient', $this->lines[0], 'only 801 is written to the log channel' );
+    }
+
     public function testUnknownChannelDoesNotStopTheOthers()
     {
         expUserNotificationSubscriptions::setSettingsForTest( array( '*' => 'nowhere;system;log' ) );

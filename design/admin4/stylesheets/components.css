@@ -1216,6 +1216,7 @@ fieldset.a4-field > legend + * { clear: both; }
   font-weight: var(--a4-weight-heading);
 }
 .a4-chip input:focus-visible + span { outline: 3px solid var(--a4-ring); outline-offset: 2px; }
+.a4-chip input:disabled + span { cursor: default; }
 
 /* ---- Tables ------------------------------------------------------------------------------------------------ */
 

@@ -67,7 +67,7 @@ HTTP 404 erhalten, schalten Sie die API zuerst ein: [Betrieb, „Die API einscha
 | 2z | [Benutzerverzeichnis](benutzer.md) | der Bereich users: die Benutzerkonten für Administratoren wie die Seite Benutzerkonten prüfen sie listet (Zustand, letzte Anmeldung, Gruppen, Rollen, Rollenzuweisungen, Profilfelder nach der Feldregel), die Benutzergruppen; nur lesend (user/hygiene) |
 | 2z | [Inhaltsklassen](inhaltsklassen.md) | der Bereich contentclasses: die Klassendefinitionen wie die Klassenseiten sie zeigen (Gruppen, Muster, Standardsortierung, Übersetzungen, Objektzahlen, jedes Attribut, Datentypen); nur lesend (class/*) |
 | 2z | [URL-Aliase und Platzhalter](url-aliase.md) | der Bereich urlaliases: die erzeugten und eigenen Aliase eines Knotens, URL-Platzhalter; hinzufügen und entfernen wie die URL-Alias-Seiten (content/urltranslator) |
-| 2z | [Benachrichtigungen](benachrichtigungen.md) | der Bereich notifications: die eigenen Benutzer-Benachrichtigungen, ungelesen, gelesen, entfernen, Typen |
+| 2z | [Benachrichtigungen](benachrichtigungen.md) | der Bereich notifications: die eigenen Benutzer-Benachrichtigungen, ungelesen, gelesen, entfernen, Typen, eigene Kanal-Einstellungen je Typ |
 | 2a | [Datentypen in GraphQL](datentypen.md) | die GraphQL-Form jedes Datentyps beim Lesen und das String-Format jedes Datentyps beim Schreiben |
 | 3 | [Authentifizierung](authentifizierung.md) | anonymer Zugriff, persönliche API-Schlüssel, öffentliche Leseschlüssel, auf Siteaccesses beschränkte Schlüssel, OAuth-Token, Sessions; Rotation; die benötigten Rollen und Richtlinien |
 | 4 | [Cache-Tags und Invalidierung](caching-und-invalidierung.md) | der Antwort-Cache, ETags, HTTP-Caching, das Leeren des CDN und der Cache des SDK |

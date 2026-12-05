@@ -1140,10 +1140,11 @@ class AdminMegaMenuTest extends PHPUnit\Framework\TestCase
             }
             $chosen[$key] = array( $group, $found, $link );
         }
-        // every function of the tab's menu but the shop's
+        // every function of the tab's menu but the shop's; the notification channels are reached from the notification
+        // list, the left menu and the Users tab's mega menu (the choice of the Dashboard is full at 19)
         foreach ( array_keys( $ini['Leftmenu_my']['Links'] ) as $link )
         {
-            if ( in_array( $link, array( 'preferred_currency', 'audit' ), true ) )
+            if ( in_array( $link, array( 'preferred_currency', 'audit', 'my_notification_channels' ), true ) )
                 continue;
             $this->assertNotEmpty( array_filter( $chosen, function ( $c ) use ( $link ) { return $c[1] === 'Leftmenu_my' && $c[2] === $link; } ),
                                    "[Leftmenu_my] $link is in the Dashboard's mega menu" );
