@@ -49,7 +49,7 @@ HTTP 404 erhalten, schalten Sie die API zuerst ein: [Betrieb, „Die API einscha
 | 2o | [Massenoperationen und Content-Jobs](massenoperationen-und-jobs.md) | der Bereich bulk: Content-Jobs des Kernels planen (Probelauf), starten, verfolgen und abbrechen (Teilbaum löschen, kopieren, verschieben, verbergen, Sektion, Zustand, Orte) |
 | 2p | [Der Ereignis-Feed](ereignis-feed.md) | der Bereich events: das Ereignisjournal als seitenweiser Feed nach einem Cursor, wie der Anfragende es lesen darf (das Abfrage-Gegenstück zu Subscriptions und Webhooks) |
 | 2q | [Formulare](formulare.md) | der Bereich forms: Felder und JSON-Schema eines Formulars der Informationssammlung, Absenden wie die Formularansicht (Regeln, Prüfung, Mail), die Einsendungen für Redakteure |
-| 2r | [Handel](handel.md) | der Bereich commerce, erster Teil: Produkte mit Preisen (MwSt., Rabatte, andere Währung) und Optionen, die eigenen Bestellungen; Warenkorb und Checkout folgen |
+| 2r | [Handel](handel.md) | der Bereich commerce: Produkte mit Preisen (MwSt., Rabatte, andere Währung) und Optionen, die eigenen Bestellungen, Warenkorb (Token oder Benutzer), Checkout über die Operationen und Gateways des Shops, Wunschliste |
 | 2a | [Datentypen in GraphQL](datentypen.md) | die GraphQL-Form jedes Datentyps beim Lesen und das String-Format jedes Datentyps beim Schreiben |
 | 3 | [Authentifizierung](authentifizierung.md) | anonymer Zugriff, persönliche API-Schlüssel, öffentliche Leseschlüssel, auf Siteaccesses beschränkte Schlüssel, OAuth-Token, Sessions; Rotation; die benötigten Rollen und Richtlinien |
 | 4 | [Cache-Tags und Invalidierung](caching-und-invalidierung.md) | der Antwort-Cache, ETags, HTTP-Caching, das Leeren des CDN und der Cache des SDK |

@@ -50,6 +50,9 @@ class BasketCleanup extends \Exponential\Runnable\CronjobPart
 
         $cli->output( "Cleaning up expired baskets" );
         \eZDBGarbageCollector::collectBaskets( $maxTime, $idleTime, $fetchLimit );
+        // the baskets of the API set commerce, by the expiry of their own session rows
+        if ( class_exists( 'expApiBasket' ) )
+            $cli->output( 'Expired API baskets removed: ' . \expApiBasket::cleanupExpired( time() ) );
     }
 }
 
