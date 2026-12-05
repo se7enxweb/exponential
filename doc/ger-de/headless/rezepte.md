@@ -867,7 +867,7 @@ for (const line of (await readFile('products.csv', 'utf8')).trim().split('\n').s
 
 Hinweise: Die aus der Quelle abgeleitete Remote-ID macht den Import idempotent: Ein erneuter Lauf aktualisiert, statt
 zu duplizieren, und ein nach einem Timeout wiederholtes Anlegen wird abgelehnt („The remote id ... is taken.“), statt zu
-duplizieren. Das Preisformat ist `<price>|<VAT type>|<1 included>` ([Datentypen](datentypen.md#writing-fields)). Für
+duplizieren. Das Preisformat ist `<price>|<VAT type>|<1 included>` ([Datentypen](datentypen.md#felder-schreiben)). Für
 Tausende von Objekten ziehen Sie eine Migration (`exp:migration:*`) mit `events: summary` vor; Mutationen
 veröffentlichen eins nach dem anderen, mit Workflows.
 
@@ -1120,12 +1120,12 @@ export async function safeRequest<T>(query: string, variables?: Record<string, u
 | eine Mutation | nein, es sei denn, sie ist idempotent (eine Aktualisierung auf feste Werte, ein Anlegen mit einer Remote-ID) |
 
 Hinweise: Die Antwort des Servers trägt bei jedem Fehler `extensions.requestId`; protokollieren Sie sie mit dem Fehler,
-dann können die Betreiber die Anfrage finden ([Betrieb](betrieb.md#finding-a-request-by-its-id)).
+dann können die Betreiber die Anfrage finden ([Betrieb](betrieb.md#eine-anfrage-anhand-ihrer-id-finden)).
 
 ## Verwandte Seiten
 
 - [Hier beginnen und Glossar](README.md) · [GraphQL-API-Referenz](graphql-referenz.md) · [Datentypen](datentypen.md) ·
   [Cache-Tags und Invalidierung](caching-und-invalidierung.md) · [Ereignisse, Webhooks und Subscriptions](ereignisse-und-webhooks.md)
 - Das SDK: [exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client) und die Framework-Pakete im
-  [Überblick](ueberblick.md#the-typescript-sdk)
+  [Überblick](ueberblick.md#das-typescript-sdk)
 - Die Starter-Projekte: `./console exp:graphql:starter --list`
