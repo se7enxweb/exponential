@@ -55,11 +55,20 @@ verborgen ist (`graphql.ini HiddenFieldList[]`, `HiddenDatatypeList[]`); sonst 4
 | 400 | `bad_request` | ein unbekannter Alias; ein Feld eines anderen Datentyps |
 | 404 | `not_found` | kein solcher Inhalt für den Anfragenden, kein solches Feld, oder der Bereich ist aus |
 
+## Den Fokuspunkt setzen
+
+`media.focalPoint.set` (`POST /api/content/v1/media/images/{contentId}/{attribute}/focal-point`, GraphQL
+`mediaFocalPointSet`) setzt den Fokuspunkt (`focalPoint: {x, y}`, Anteile des Originals von links oben) und den
+Zuschnitt (`crop: {x, y, width, height}`) eines Bildfelds in einem Entwurf (`version`), wie der Bildeditor der
+Administration (`eZImageAliasHandler::setFocalPoint()`): Das Original wird für den Entwurf neu gespeichert, die
+Varianten anderer Versionen bleiben unberührt, und das Veröffentlichen des Entwurfs veröffentlicht den Fokuspunkt.
+`null` entfernt ihn. `content/edit`, nur der Autor des Entwurfs; 409 `not_a_draft` für jede andere Version, 409
+`unsupported` für SVG oder ein Bild ohne gespeichertes Original, 422 für Werte außerhalb von 0 bis 1.
+
 ## Als Nächstes in diesem Bereich
 
-Schreibende Operationen folgen in einer späteren Änderung: Fokuspunkt und Zuschnitt setzen (`content/edit`, auf einem
-Entwurf) und signierte Uploads (`media.upload.sign`, ein Upload in Quarantäne, geprüft von `UploadCheckList[]`,
-`media.upload.commit` in ein Feld eines Entwurfs).
+Signierte Uploads folgen in einer späteren Änderung (`media.upload.sign`, ein Upload in Quarantäne, geprüft von
+`UploadCheckList[]`, `media.upload.commit` in ein Feld eines Entwurfs).
 
 ## Tests
 

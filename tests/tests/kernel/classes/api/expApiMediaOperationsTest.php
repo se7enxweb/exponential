@@ -29,7 +29,11 @@ class expApiMediaOperationsTest extends PHPUnit\Framework\TestCase
         $catalogue = self::catalogue();
         $this->assertSame( array(), $catalogue->errors() );
         $ids = array_values( array_filter( array_keys( $catalogue->operations() ), function ( $id ) { return strpos( $id, 'media.' ) === 0; } ) );
-        $this->assertSame( array( 'media.aliases', 'media.image', 'media.metadata' ), $ids );
+        $this->assertSame( array( 'media.aliases', 'media.focalPoint.set', 'media.image', 'media.metadata' ), $ids );
+        $set = $catalogue->operation( 'media.focalPoint.set' );
+        $this->assertSame( array( 'content', 'edit' ), $set['policy'] );
+        $this->assertTrue( $set['internal'] );
+        $this->assertSame( 'mediaFocalPointSet', $set['name'] );
         $this->assertContains( 'expApiMediaOperations', expApiOperationCatalogue::listSetting( 'ProviderList' ) );
         $this->assertNotContains( 'media', expApiOperationCatalogue::listSetting( 'EnabledSetList' ), 'off by default' );
         $document = expContentApiOpenApi::core()->withOperations( $catalogue )->document();

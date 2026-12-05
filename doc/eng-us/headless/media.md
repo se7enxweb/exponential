@@ -71,10 +71,29 @@ All three are public operations, but a field is answered only when the requester
 | 400 | `bad_request` | an unknown alias; a field of another datatype |
 | 404 | `not_found` | no such content for the requester, no such field, or the set is off |
 
+## Setting the focal point
+
+`media.focalPoint.set` (`POST /api/content/v1/media/images/{contentId}/{attribute}/focal-point`, GraphQL
+`mediaFocalPointSet`) sets the focal point (`focalPoint: {x, y}`, fractions of the original from the top left) and the
+crop rectangle (`crop: {x, y, width, height}`) of an image field in a draft (`version`, e.g. one of
+`editorialDraftsCreate`), as the image editor of the administration does (`eZImageAliasHandler::setFocalPoint()`): the
+original is stored again for the draft, the aliases of other versions are never touched, and publishing the draft
+publishes the focal point. `null` removes one.
+
+```bash
+curl -s -X POST -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' \
+     -d '{"version":2,"focalPoint":{"x":0.25,"y":0.4},"crop":{"x":0.1,"y":0,"width":0.8,"height":1}}' \
+     https://www.example.com/api/content/v1/media/images/116/image/focal-point
+# {"contentId":116,"attribute":"image","version":2,"focalPoint":{"x":0.25,"y":0.4},"crop":{"x":0.1,"y":0,"width":0.8,"height":1}}
+```
+
+`content/edit`, and only the author of the draft; 409 `not_a_draft` for any other version, 409 `unsupported` for an
+SVG or an image without a stored original, 422 for values outside 0 to 1.
+
 ## Next in this set
 
-Writes follow in a later change: setting the focal point and crop (`content/edit`, on a draft), and signed uploads
-(`media.upload.sign`, a quarantined upload checked by `UploadCheckList[]`, `media.upload.commit` into a draft field).
+Signed uploads follow in a later change (`media.upload.sign`, a quarantined upload checked by `UploadCheckList[]`,
+`media.upload.commit` into a draft field).
 
 ## Tests
 

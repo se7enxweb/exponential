@@ -72,6 +72,10 @@ class expApiMediaOperations implements expApiOperationProvider
                                         'properties' => array( 'x' => $point, 'y' => $point ) ),
             'MediaCrop' => array( 'type' => 'object', 'required' => array( 'x', 'y', 'width', 'height' ),
                                   'properties' => array( 'x' => $point, 'y' => $point, 'width' => $point, 'height' => $point ) ),
+            'MediaFocalPointResult' => array( 'type' => 'object', 'required' => array( 'contentId', 'attribute', 'version', 'focalPoint', 'crop' ),
+                                              'properties' => array( 'contentId' => array( 'type' => 'integer' ), 'attribute' => $string, 'version' => array( 'type' => 'integer' ),
+                                                                     'focalPoint' => array( 'oneOf' => array( array( '$ref' => '#/components/schemas/MediaFocalPoint' ), array( 'type' => 'null' ) ) ),
+                                                                     'crop' => array( 'oneOf' => array( array( '$ref' => '#/components/schemas/MediaCrop' ), array( 'type' => 'null' ) ) ) ) ),
             'MediaImage' => array( 'type' => 'object',
                                    'required' => array( 'contentId', 'attribute', 'alternativeText', 'original', 'variations', 'srcset', 'focalPoint', 'crop', 'formats' ),
                                    'properties' => array(
@@ -121,6 +125,18 @@ class expApiMediaOperations implements expApiOperationProvider
                    'summary' => 'An image or file field: name, type, size, dimensions, PDF pages and EXIF without position.',
                    'input' => $field, 'output' => array( '$ref' => '#/components/schemas/MediaMetadata' ), 'policy' => 'public',
                    'handler' => array( __CLASS__, 'metadata' ) ),
+            array( 'id' => 'media.focalPoint.set', 'kind' => 'mutation', 'http' => array( 'POST', '/images/{contentId}/{attribute}/focal-point' ),
+                   'summary' => 'Sets (or removes, with null) the focal point and the crop rectangle of an image field in a draft of the requester.',
+                   'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'contentId', 'attribute', 'version', 'focalPoint' ), 'properties' => array(
+                       'contentId' => array( 'type' => 'integer', 'minimum' => 1 ),
+                       'attribute' => array( 'type' => 'string', 'pattern' => '^[a-z0-9_]{1,50}$' ),
+                       'version' => array( 'type' => 'integer', 'minimum' => 1, 'description' => 'A draft (editorialDraftsCreate); publishing it publishes the focal point.' ),
+                       'language' => array( 'type' => 'string', 'pattern' => '^[a-z]{3}-[A-Z]{2}$', 'description' => 'Default: the draft\'s initial language.' ),
+                       'focalPoint' => array( 'oneOf' => array( array( '$ref' => '#/components/schemas/MediaFocalPoint' ), array( 'type' => 'null' ) ) ),
+                       'crop' => array( 'oneOf' => array( array( '$ref' => '#/components/schemas/MediaCrop' ), array( 'type' => 'null' ) ) ),
+                   ) ),
+                   'output' => array( '$ref' => '#/components/schemas/MediaFocalPointResult' ), 'policy' => array( 'content', 'edit' ), 'internal' => true,
+                   'handler' => array( __CLASS__, 'setFocalPoint' ) ),
         );
     }
 
@@ -367,6 +383,52 @@ class expApiMediaOperations implements expApiOperationProvider
      * @throws expApiProblem 404 when the content, its class or the field is not there for the requester; 400 for a field
      *                       of another datatype
      */
+    /**
+     * Sets the focal point and crop of an image field in a draft (eZImageAliasHandler::setFocalPoint(): the original is
+     * stored again for the draft, the aliases of other versions are never touched).
+     */
+    public static function setFocalPoint( array $input, expApiOperationCall $call )
+    {
+        $object = eZContentObject::fetch( (int)$input['contentId'] );
+        if ( !$object instanceof eZContentObject || !$object->canRead() )
+            throw new expApiProblem( 404, 'There is no content ' . (int)$input['contentId'] . ' this request may read.' );
+        $version = $object->version( (int)$input['version'] );
+        if ( !$version instanceof eZContentObjectVersion || !$version->canVersionRead() )
+            throw new expApiProblem( 404, 'There is no version ' . (int)$input['version'] . ' you may read.' );
+        if ( (int)$version->attribute( 'status' ) !== eZContentObjectVersion::STATUS_DRAFT )
+            throw new expApiProblem( 409, 'The focal point is set in a draft; version ' . (int)$input['version'] . ' is no draft.', 'not_a_draft' );
+        if ( !$object->canEdit() || (int)$version->attribute( 'creator_id' ) !== (int)$call->user->attribute( 'contentobject_id' ) )
+            throw new expApiProblem( 403, 'Only the author of the draft who may edit the content sets its focal point.' );
+        $language = isset( $input['language'] ) ? (string)$input['language'] : (string)$version->initialLanguageCode();
+        $dataMap = $object->fetchDataMap( (int)$input['version'], $language );
+        $identifier = (string)$input['attribute'];
+        if ( !is_array( $dataMap ) || !isset( $dataMap[$identifier] ) || $dataMap[$identifier]->attribute( 'data_type_string' ) !== 'ezimage' )
+            throw new expApiProblem( 404, "The draft has no image field $identifier." );
+        $attribute = $dataMap[$identifier];
+        $handler = $attribute->content();
+        if ( !is_object( $handler ) || !method_exists( $handler, 'setFocalPoint' ) || !$handler->supportsFocalPoint() )
+            throw new expApiProblem( 409, 'This image has no stored original, or is an SVG: it takes no focal point.', 'unsupported' );
+        $focal = isset( $input['focalPoint'] ) ? $input['focalPoint'] : null;
+        $crop = isset( $input['crop'] ) ? $input['crop'] : null;
+        $db = eZDB::instance();
+        $db->begin();
+        if ( !$handler->setFocalPoint( $focal, $crop ) )
+        {
+            $db->rollback();
+            throw new expApiProblem( 422, 'The focal point or the crop rectangle is not valid.', 'invalid' );
+        }
+        $handler->store( $attribute );
+        $attribute->store();
+        $db->commit();
+        $fresh = $object->fetchDataMap( (int)$input['version'], $language );
+        $handler = $fresh[$identifier]->content();
+        $focal = $handler->focalPoint();
+        $crop = $handler->cropRectangle();
+        return array( 'contentId' => (int)$object->attribute( 'id' ), 'attribute' => $identifier, 'version' => (int)$input['version'],
+                      'focalPoint' => is_array( $focal ) ? array( 'x' => (float)$focal['x'], 'y' => (float)$focal['y'] ) : null,
+                      'crop' => is_array( $crop ) ? array( 'x' => (float)$crop['x'], 'y' => (float)$crop['y'], 'width' => (float)$crop['width'], 'height' => (float)$crop['height'] ) : null );
+    }
+
     protected static function field( array $input, expApiOperationCall $call, array $types )
     {
         $object = eZContentObject::fetch( (int)$input['contentId'] );
