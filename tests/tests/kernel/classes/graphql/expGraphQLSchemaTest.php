@@ -330,6 +330,26 @@ class expGraphQLSchemaTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'identifier', ( new expGraphQLNaming( 'nonsense' ) )->style() );
     }
 
+    public function testTheShippedSettingsHideTheSecondSignInStep()
+    {
+        // settings/graphql.ini as shipped: the account, the password and the 2FA field of sevenx_authentication_2fa are
+        // never in the schema, even where a site puts the user class back into it (ClassList[])
+        preg_match_all( '/^HiddenDatatypeList\[\]=(\S+)\s*$/m', file_get_contents( dirname( __DIR__, 5 ) . '/settings/graphql.ini' ), $m );
+        $hidden = $m[1];
+        foreach ( array( 'ezuser', 'ezpassword', 'sevenxauthentication2fa' ) as $datatype )
+            $this->assertContains( $datatype, $hidden, "graphql.ini HiddenDatatypeList[]=$datatype" );
+
+        $field = function ( $identifier, $datatype ) {
+            return array( 'id' => crc32( $identifier ), 'identifier' => $identifier, 'datatype' => $datatype, 'name' => ucfirst( $identifier ),
+                          'description' => '', 'required' => false, 'options' => array() );
+        };
+        $classes = array( array( 'id' => 4, 'identifier' => 'user', 'name' => 'User', 'description' => '',
+                                 'attributes' => array( $field( 'first_name', 'ezstring' ), $field( 'user_account', 'ezuser' ),
+                                                        $field( 'two_factor', 'sevenxauthentication2fa' ) ) ) );
+        $catalogue = expGraphQLClassCatalogue::filtered( $classes, array( 'ClassList' => array( 'user' ), 'HiddenDatatypeList' => $hidden ) );
+        $this->assertSame( array( 'first_name' ), array_column( $catalogue->classByIdentifier( 'user' )['attributes'], 'identifier' ) );
+    }
+
     public function testTheCatalogueLeavesOutExcludedClassesAndHiddenFields()
     {
         $catalogue = expGraphQLClassCatalogue::filtered( self::classes(), self::settings() );

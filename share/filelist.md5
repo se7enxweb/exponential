@@ -27847,7 +27847,7 @@ ab00f79238eebe7e595134867213df63  settings/error.ini
 e87b6557bf97b4e7a43f052afcca7015  settings/ezxml.ini
 fb2495206b5c7b42cdef926446b6f7c0  settings/fetchalias.ini
 5d07de6f4954ad62af07d0cbeb5b9660  settings/file.ini
-27e35799dca2340d6eaf41781c9fe25f  settings/graphql.ini
+d3a111818a9196bb5af089d872c64d8d  settings/graphql.ini
 dbf595563aaff6035bb474fb7b00247d  settings/httpcache.ini
 7950720aa3badcf77219100657347b45  settings/i18n.ini
 23933bf2a339997bfa0b5571b5bcc123  settings/icon.ini
@@ -30033,7 +30033,7 @@ a449c93f8113c0766b621e201007b5d8  tests/tests/kernel/classes/graphql/expGraphQLR
 754203f942eec71b6888f2b4866460d4  tests/tests/kernel/classes/graphql/expGraphQLRealTimeTest.php
 c5a79d1dbc7bbcab3f15578e41931b50  tests/tests/kernel/classes/graphql/expGraphQLResponseCacheTest.php
 fccd56c3cdab6ec017a1967e85b4f034  tests/tests/kernel/classes/graphql/expGraphQLRestTest.php
-83890c835ecb45b1cbaa5087cdc267f5  tests/tests/kernel/classes/graphql/expGraphQLSchemaTest.php
+d4f5747138d27f622debc02882caf1ae  tests/tests/kernel/classes/graphql/expGraphQLSchemaTest.php
 9577b4ba82f5096dfd7588c0983283a7  tests/tests/kernel/classes/graphql/expGraphQLSearchTest.php
 3c856a99f6c097b2f28160311306a694  tests/tests/kernel/classes/graphql/expGraphQLSetupTest.php
 7df218d6b071b73587cd597d88ce1a2d  tests/tests/kernel/classes/graphql/expGraphQLStarterTest.php
