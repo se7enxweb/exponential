@@ -2032,15 +2032,22 @@ jobs:
           COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req='ext-*'
           php bin/php/ezpgenerateautoloads.php -s -e
 
+      # The tests that load the engine run under cdb through msaccess-phpunit.ps1: the engine's own Office network
+      # thread crashes php.exe now and then on windows-2025 (a Microsoft bug, tracked in that script with the stack
+      # and what was tried), and only that crash is run again; any other crash or failure fails the step
       - name: Run the MS Access tests
-        shell: bash
+        shell: pwsh
         env:
           EXP_TEST_ACCESS_FIXTURES: ${{ runner.temp }}/mdbtestdata/data
         run: |
           php vendor/bin/phpunit --colors=always --testsuite odbc
-          php vendor/bin/phpunit --colors=always --display-skipped tests/tests/lib/ezdb/odbc/live/expMSAccessLiveTest.php
-          php vendor/bin/phpunit --colors=always --display-skipped tests/tests/kernel/classes/msaccess/live/expAccessImportLiveTest.php
-          php vendor/bin/phpunit --colors=always --display-skipped tests/tests/lib/ezdb/odbc/live/expMSAccessKernelSchemaTest.php
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($test in 'tests/tests/lib/ezdb/odbc/live/expMSAccessLiveTest.php',
+                            'tests/tests/kernel/classes/msaccess/live/expAccessImportLiveTest.php',
+                            'tests/tests/lib/ezdb/odbc/live/expMSAccessKernelSchemaTest.php') {
+            pwsh -NoProfile -File .github/scripts/msaccess-phpunit.ps1 --colors=always --display-skipped $test
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
 
       - name: Keep the probe report
         if: always()
