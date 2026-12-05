@@ -177,18 +177,22 @@ class expApiCommerceOperations implements expApiOperationProvider
                        'q' => array( 'type' => 'string', 'minLength' => 1, 'maxLength' => 200 ),
                        'sort' => array( 'type' => 'string', 'enum' => array( 'name', 'published' ), 'default' => 'name' ),
                        'currency' => $currency ) + $paging ),
-                   'output' => array( '$ref' => '#/components/schemas/CommerceProducts' ), 'policy' => 'public', 'handler' => array( __CLASS__, 'products' ) ),
+                   'output' => array( '$ref' => '#/components/schemas/CommerceProducts' ), 'policy' => 'public',
+                   'problems' => array( 404 => array( 'not_found' ), 422 => array( 'invalid' ) ), 'handler' => array( __CLASS__, 'products' ) ),
             array( 'id' => 'commerce.product', 'http' => array( 'GET', '/products/{nodeId}' ), 'summary' => 'One product with its price, fields and the options a buyer chooses.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'nodeId' ), 'properties' => array(
                        'nodeId' => array( 'type' => 'integer', 'minimum' => 1 ), 'currency' => $currency ) ),
-                   'output' => array( '$ref' => '#/components/schemas/CommerceProductDetail' ), 'policy' => 'public', 'handler' => array( __CLASS__, 'product' ) ),
+                   'output' => array( '$ref' => '#/components/schemas/CommerceProductDetail' ), 'policy' => 'public',
+                   'problems' => array( 404 => array( 'not_found' ), 422 => array( 'invalid' ) ), 'handler' => array( __CLASS__, 'product' ) ),
             array( 'id' => 'commerce.orders', 'http' => array( 'GET', '/orders' ), 'summary' => 'The requester\'s orders, newest first (archived ones too).',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'properties' => $paging ),
-                   'output' => array( '$ref' => '#/components/schemas/CommerceOrders' ), 'policy' => 'user', 'internal' => true, 'handler' => array( __CLASS__, 'orders' ) ),
+                   'output' => array( '$ref' => '#/components/schemas/CommerceOrders' ), 'policy' => 'user', 'internal' => true,
+                   'problems' => array( 401 => array( 'unauthorized' ), 422 => array( 'invalid' ) ), 'handler' => array( __CLASS__, 'orders' ) ),
             array( 'id' => 'commerce.order', 'http' => array( 'GET', '/orders/{orderId}' ), 'summary' => 'One of the requester\'s orders with its lines, extra items and status history.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'orderId' ),
                                      'properties' => array( 'orderId' => array( 'type' => 'integer', 'minimum' => 1 ) ) ),
-                   'output' => array( '$ref' => '#/components/schemas/CommerceOrderDetail' ), 'policy' => 'user', 'internal' => true, 'handler' => array( __CLASS__, 'order' ) ),
+                   'output' => array( '$ref' => '#/components/schemas/CommerceOrderDetail' ), 'policy' => 'user', 'internal' => true,
+                   'problems' => array( 401 => array( 'unauthorized' ), 404 => array( 'not_found' ), 422 => array( 'invalid' ) ), 'handler' => array( __CLASS__, 'order' ) ),
         ), self::basketOperations() );
     }
 
@@ -203,50 +207,61 @@ class expApiCommerceOperations implements expApiOperationProvider
         $options = array( 'type' => 'object', 'description' => 'Option attribute id => choice id (ezoption, ezmultioption: choice ids by group).' );
         $item = array( 'type' => 'integer', 'minimum' => 1 );
         $text = function ( $max ) { return array( 'type' => 'string', 'maxLength' => $max ); };
+        // the problems of the basket (expApiBasket::forCall(), requestBasket()): every operation that reads the basket
+        // of the request answers them; 503 unavailable when there is no secret store for the basket tokens
+        $token = array( 401 => array( 'unauthorized', 'basket_token_invalid', 'basket_token_required' ), 404 => array( 'not_found', 'basket_gone' ),
+                        422 => array( 'invalid' ), 503 => array( 'unavailable' ) );
+        $problems = function ( array $more ) use ( $token ) {
+            foreach ( $more as $status => $codes )
+                $token[$status] = array_values( array_unique( array_merge( isset( $token[$status] ) ? $token[$status] : array(), $codes ) ) );
+            ksort( $token );
+            return $token;
+        };
+        $wishlist = array( 401 => array( 'unauthorized' ), 422 => array( 'invalid' ) );
         return array(
             array( 'id' => 'commerce.basket.create', 'kind' => 'mutation', 'http' => array( 'POST', '/basket' ),
                    'summary' => 'A basket: for an anonymous client a new one with its token (send it back in X-Exponential-Basket); for a signed-in user theirs.',
-                   'input' => $none, 'output' => $basket, 'policy' => $buy, 'handler' => array( __CLASS__, 'basketCreate' ) ),
+                   'input' => $none, 'output' => $basket, 'policy' => $buy, 'problems' => array( 401 => array( 'unauthorized', 'basket_token_invalid' ), 422 => array( 'invalid' ), 503 => array( 'unavailable' ) ), 'handler' => array( __CLASS__, 'basketCreate' ) ),
             array( 'id' => 'commerce.basket.get', 'http' => array( 'GET', '/basket' ), 'summary' => 'The basket with its lines, VAT per rate, shipping and totals.',
-                   'input' => $none, 'output' => $basket, 'policy' => $buy, 'handler' => array( __CLASS__, 'basketGet' ) ),
+                   'input' => $none, 'output' => $basket, 'policy' => $buy, 'problems' => array( 401 => array( 'unauthorized', 'basket_token_invalid' ), 404 => array( 'not_found', 'basket_gone' ), 422 => array( 'invalid' ), 503 => array( 'unavailable' ) ), 'handler' => array( __CLASS__, 'basketGet' ) ),
             array( 'id' => 'commerce.basket.add', 'kind' => 'mutation', 'http' => array( 'POST', '/basket/lines' ),
                    'summary' => 'Puts a product into the basket, with its options, as the shop\'s add-to-basket does (workflows included).',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'nodeId' ), 'properties' => array(
                        'nodeId' => array( 'type' => 'integer', 'minimum' => 1, 'description' => 'The product\'s node.' ),
                        'quantity' => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 10000, 'default' => 1 ), 'options' => $options ) ),
-                   'output' => $basket, 'policy' => $buy, 'handler' => array( __CLASS__, 'basketAdd' ) ),
+                   'output' => $basket, 'policy' => $buy, 'problems' => $problems( array( 409 => array( 'checkout_running' ), 500 => array( 'internal' ) ) ), 'handler' => array( __CLASS__, 'basketAdd' ) ),
             array( 'id' => 'commerce.basket.update', 'kind' => 'mutation', 'http' => array( 'PATCH', '/basket/lines/{lineId}' ),
                    'summary' => 'Sets the quantity of a line (0 removes it), or its options (the line is put in again with them).',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'lineId' ), 'properties' => array(
                        'lineId' => $item, 'quantity' => array( 'type' => 'integer', 'minimum' => 0, 'maximum' => 10000 ), 'options' => $options ) ),
-                   'output' => $basket, 'policy' => $buy, 'handler' => array( __CLASS__, 'basketUpdate' ) ),
+                   'output' => $basket, 'policy' => $buy, 'problems' => $problems( array( 409 => array( 'checkout_running', 'conflict' ), 500 => array( 'internal' ) ) ), 'handler' => array( __CLASS__, 'basketUpdate' ) ),
             array( 'id' => 'commerce.basket.remove', 'kind' => 'mutation', 'http' => array( 'DELETE', '/basket/lines/{lineId}' ), 'summary' => 'Removes a line.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'lineId' ), 'properties' => array( 'lineId' => $item ) ),
-                   'output' => $basket, 'policy' => $buy, 'handler' => array( __CLASS__, 'basketRemove' ) ),
+                   'output' => $basket, 'policy' => $buy, 'problems' => $problems( array( 409 => array( 'checkout_running' ) ) ), 'handler' => array( __CLASS__, 'basketRemove' ) ),
             array( 'id' => 'commerce.checkout.start', 'kind' => 'mutation', 'http' => array( 'POST', '/checkout' ),
                    'summary' => 'Makes the temporary order of the basket with the buyer\'s account and address, and the shop\'s confirm step (shipping, discounts): nothing is charged.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'firstName', 'lastName', 'email' ), 'properties' => array(
                        'firstName' => $text( 100 ), 'lastName' => $text( 100 ), 'email' => array( 'type' => 'string', 'format' => 'email', 'maxLength' => 150 ),
                        'street1' => $text( 200 ), 'street2' => $text( 200 ), 'zip' => $text( 20 ), 'city' => $text( 100 ), 'state' => $text( 100 ),
                        'country' => $text( 100 ), 'phone' => $text( 50 ), 'comment' => $text( 2000 ) ) ),
-                   'output' => array( '$ref' => '#/components/schemas/CommerceCheckout' ), 'policy' => $buy, 'handler' => array( __CLASS__, 'checkoutStart' ) ),
+                   'output' => array( '$ref' => '#/components/schemas/CommerceCheckout' ), 'policy' => $buy, 'problems' => $problems( array( 401 => array( 'sign_in_required' ), 409 => array( 'basket_empty' ) ) ), 'handler' => array( __CLASS__, 'checkoutStart' ) ),
             array( 'id' => 'commerce.checkout.confirm', 'kind' => 'mutation', 'http' => array( 'POST', '/checkout/confirm' ),
                    'summary' => 'Runs the shop\'s checkout of the temporary order: the order completes, or the payment gateway takes over and completes it on its callback.',
                    'input' => $none, 'output' => array( '$ref' => '#/components/schemas/CommerceCheckout' ), 'policy' => $buy, 'events' => array(),
-                   'handler' => array( __CLASS__, 'checkoutConfirm' ) ),
+                   'problems' => $problems( array( 409 => array( 'no_checkout' ), 500 => array( 'internal' ) ) ), 'handler' => array( __CLASS__, 'checkoutConfirm' ) ),
             array( 'id' => 'commerce.checkout.cancel', 'kind' => 'mutation', 'http' => array( 'POST', '/checkout/cancel' ),
                    'summary' => 'Drops the temporary order: the basket is the buyer\'s again.',
-                   'input' => $none, 'output' => $basket, 'policy' => $buy, 'handler' => array( __CLASS__, 'checkoutCancel' ) ),
+                   'input' => $none, 'output' => $basket, 'policy' => $buy, 'problems' => $problems( array( 409 => array( 'no_checkout' ) ) ), 'handler' => array( __CLASS__, 'checkoutCancel' ) ),
             array( 'id' => 'commerce.wishlist.get', 'http' => array( 'GET', '/wishlist' ), 'summary' => 'The requester\'s wish list with the products\' prices now.',
                    'input' => $none, 'output' => array( '$ref' => '#/components/schemas/CommerceWishlist' ), 'policy' => 'user', 'internal' => true,
-                   'handler' => array( __CLASS__, 'wishlistGet' ) ),
+                   'problems' => $wishlist, 'handler' => array( __CLASS__, 'wishlistGet' ) ),
             array( 'id' => 'commerce.wishlist.add', 'kind' => 'mutation', 'http' => array( 'POST', '/wishlist/items' ), 'summary' => 'Puts a product on the wish list (once).',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'nodeId' ), 'properties' => array(
                        'nodeId' => array( 'type' => 'integer', 'minimum' => 1 ), 'options' => $options ) ),
-                   'output' => array( '$ref' => '#/components/schemas/CommerceWishlist' ), 'policy' => 'user', 'internal' => true, 'handler' => array( __CLASS__, 'wishlistAdd' ) ),
+                   'output' => array( '$ref' => '#/components/schemas/CommerceWishlist' ), 'policy' => 'user', 'internal' => true, 'problems' => $wishlist + array( 404 => array( 'not_found' ) ), 'handler' => array( __CLASS__, 'wishlistAdd' ) ),
             array( 'id' => 'commerce.wishlist.remove', 'kind' => 'mutation', 'http' => array( 'DELETE', '/wishlist/items/{itemId}' ), 'summary' => 'Takes an item off the wish list.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'itemId' ), 'properties' => array( 'itemId' => $item ) ),
-                   'output' => array( '$ref' => '#/components/schemas/CommerceWishlist' ), 'policy' => 'user', 'internal' => true, 'handler' => array( __CLASS__, 'wishlistRemove' ) ),
+                   'output' => array( '$ref' => '#/components/schemas/CommerceWishlist' ), 'policy' => 'user', 'internal' => true, 'problems' => $wishlist + array( 404 => array( 'not_found' ) ), 'handler' => array( __CLASS__, 'wishlistRemove' ) ),
         );
     }
 
