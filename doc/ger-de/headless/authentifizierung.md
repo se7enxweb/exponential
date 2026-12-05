@@ -381,5 +381,5 @@ Recht, das sein Besitzer nicht besitzt.
 ## Verwandte Seiten
 
 - [Beginnen Sie hier und Glossar](README.md) · [CORS, Ratenlimits und der Request Shield](cors-ratenlimits-und-request-shield.md) ·
-  [Betrieb](betrieb.md) · [GraphQL-API-Referenz, „Mutationen“](graphql-referenz.md#mutations)
+  [Betrieb](betrieb.md) · [GraphQL-API-Referenz, „Mutationen“](graphql-referenz.md#mutationen)
 - [Persönliche API-Schlüssel](../anleitungen/api-schluessel.md) · [Upgrade-Hinweise zu API-Schlüsseln](../bc/6.0/api-schluessel.md)
