@@ -15,13 +15,21 @@
  * for content that is gone or that the requester may not read. Policy usernotification/use, signed-in users only;
  * another user's notification answers 404 like an unknown one.
  *
+ * The live stream per recipient: the event notification.created is declared for one recipient (only the user the
+ * notification is for hears it, never a webhook), noted when a notification is stored, so a client follows its own
+ * bell live over the GraphQL subscription stream (contentEvents(events: [notification_created]) at /api/graphql/subscribe,
+ * SSE or WebSocket) or polls events.feed. The event carries the id, type, source and reference; the row itself comes
+ * from notificationsGet with the type's texts.
+ *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
  * @package kernel
  */
 
-class expApiNotificationOperations implements expApiOperationProvider
+class expApiNotificationOperations implements expApiOperationEventProvider
 {
+    const CREATED = 'notification.created';
+
     /** A notification type in an input: the registry's IDENTIFIER_PATTERN, as JSON Schema */
     const TYPE_PATTERN = '^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$';
 
@@ -37,7 +45,46 @@ class expApiNotificationOperations implements expApiOperationProvider
 
     public function version()
     {
-        return '1';
+        return '2';
+    }
+
+    public function eventKinds()
+    {
+        return array( self::CREATED => array( 'description' => 'A notification was stored for its recipient (only that user hears it).', 'recipient' => true,
+                                              'policy' => array( 'usernotification', 'use' ),
+                                              'fields' => array( 'id' => 'int', 'type' => 'string', 'source' => 'string', 'reference' => 'string' ) ) );
+    }
+
+    /**
+     * The fields of notification.created (pure): never the texts or the data of the notification.
+     *
+     * @return array
+     */
+    public static function createdFields( $id, $type, $source, $reference )
+    {
+        return array( 'id' => (int)$id, 'type' => (string)$type, 'source' => (string)$source, 'reference' => (string)$reference );
+    }
+
+    /**
+     * expUserNotificationService stored a notification: the event notification.created for its owner, where the set is
+     * served and somebody listens. Never throws.
+     *
+     * @return bool it was noted
+     */
+    public static function noteCreated( $id, $userId, $type, $source, $reference, $objectId = 0 )
+    {
+        try
+        {
+            if ( (int)$userId <= 0 || !class_exists( 'expGraphQLEventListener' ) || !class_exists( 'expGraphQLEventKinds' ) || !expGraphQLEventListener::active() )
+                return false;
+            if ( expGraphQLEventKinds::forSiteAccess()->definition( self::CREATED ) === null )
+                return false;
+            return expGraphQLEventListener::packageEvent( self::CREATED, self::createdFields( $id, $type, $source, $reference ), 0, array(), (int)$userId );
+        }
+        catch ( Throwable $e )
+        {
+            return false;
+        }
     }
 
     public function isAvailable()

@@ -247,7 +247,13 @@ class expUserNotificationService
                                                        'data' => $message->json() ) );
                 $row->store();
                 if ( (int)$row->attribute( 'id' ) > 0 )
+                {
                     $result->addStored( $row->attribute( 'id' ), $userId );
+                    // the live stream of the recipient (API set notifications), where that set is served
+                    if ( class_exists( 'expApiNotificationOperations' ) )
+                        expApiNotificationOperations::noteCreated( (int)$row->attribute( 'id' ), (int)$userId, $message->type(), $message->source(),
+                                                                   $message->reference() );
+                }
                 else
                     $result->addSkipped( $userId, 'store_failed' );
             }

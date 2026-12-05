@@ -152,6 +152,7 @@ class expGraphQLEventKinds
         $this->kinds[$kind] = array( 'kind' => $kind,
                                      'description' => isset( $definition['description'] ) ? (string)$definition['description'] : '',
                                      'object' => !empty( $definition['object'] ),
+                                     'recipient' => !empty( $definition['recipient'] ),
                                      'policy' => isset( $definition['policy'] ) ? array_values( array_map( 'strval', (array)$definition['policy'] ) ) : null,
                                      'fields' => isset( $definition['fields'] ) ? (array)$definition['fields'] : array(),
                                      'extension' => $extension );
@@ -173,8 +174,8 @@ class expGraphQLEventKinds
         if ( $policy !== null && !( is_array( $policy ) && count( $policy ) === 2 && is_string( reset( $policy ) ) && reset( $policy ) !== ''
                                     && is_string( end( $policy ) ) && end( $policy ) !== '' ) )
             return 'the policy must be array( module, function )';
-        if ( empty( $definition['object'] ) && $policy === null )
-            return 'it needs a content object or a policy (who may hear it)';
+        if ( empty( $definition['object'] ) && $policy === null && empty( $definition['recipient'] ) )
+            return 'it needs a content object or a policy (who may hear it), or a recipient';
         $fields = isset( $definition['fields'] ) ? $definition['fields'] : array();
         if ( !is_array( $fields ) )
             return 'the fields must be an array of name => type';
@@ -380,6 +381,8 @@ class expGraphQLEventKinds
             $who = array();
             if ( $definition['object'] )
                 $who[] = 'object';
+            if ( !empty( $definition['recipient'] ) )
+                $who[] = 'recipient';
             if ( $definition['policy'] !== null )
                 $who[] = 'policy ' . implode( '/', $definition['policy'] );
             $fields = array();

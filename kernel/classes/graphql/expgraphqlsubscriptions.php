@@ -301,10 +301,16 @@ class expGraphQLSubscriptions
      * @param array $event
      * @param callable $hasAccessTo function( string $module, string $function ): array, the answer of eZUser::hasAccessTo()
      * @param callable $contentReadable function( int $objectId ): bool
+     * @param int|null $userId the subscriber: a kind declared with recipient is heard only by the user it is for
      * @return bool
      */
-    public static function packageEventReadable( array $definition, array $event, callable $hasAccessTo, callable $contentReadable )
+    public static function packageEventReadable( array $definition, array $event, callable $hasAccessTo, callable $contentReadable, $userId = null )
     {
+        if ( !empty( $definition['recipient'] ) )
+        {
+            if ( $userId === null || (int)$userId <= 0 || empty( $event['recipientId'] ) || (int)$event['recipientId'] !== (int)$userId )
+                return false;
+        }
         if ( !empty( $definition['object'] ) )
         {
             if ( empty( $event['objectId'] ) || !$contentReadable( (int)$event['objectId'] ) )
@@ -317,7 +323,7 @@ class expGraphQLSubscriptions
             if ( !isset( $access['accessWord'] ) || $access['accessWord'] !== 'yes' )
                 return false;
         }
-        return !empty( $definition['object'] ) || !empty( $definition['policy'] );
+        return !empty( $definition['object'] ) || !empty( $definition['policy'] ) || !empty( $definition['recipient'] );
     }
 
     // ---- a subscription request ---------------------------------------------------------------------------------
@@ -797,7 +803,7 @@ class expGraphQLSubscriptions
             $definition = expGraphQLEventKinds::forSiteAccess()->definition( $kind );
             $readable = function ( $objectId ) use ( $context ) { return $context->repository->contentById( (int)$objectId ) !== null; };
             $access = function ( $module, $function ) use ( $user ) { return $user->hasAccessTo( $module, $function ); };
-            if ( $definition === null || !self::packageEventReadable( $definition, $event, $access, $readable ) )
+            if ( $definition === null || !self::packageEventReadable( $definition, $event, $access, $readable, (int)$userId ) )
                 return null;
         }
         else if ( $kind === expGraphQLEvents::CLEAR )
