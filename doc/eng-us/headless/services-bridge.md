@@ -231,6 +231,8 @@ operation and marks it deprecated with the operation to use instead (`"deprecate
 contract check lets a later release drop it. The shipped list deprecates 25 functions of `expclass` and `expclassgroup`
 for the set [`contentclasses`](content-classes.md); `expclass::drafts` and the class editor's writes have no
 replacement yet and are not on it, nor `expattribute::dataTypes` (open to every signed-in user, a different audience).
+It also deprecates `expusergroup::rolesOf` for the set [`users`](users.md) (`users.groups`); the other `expuser` and
+`expusergroup` reads on the allowlist are open to every signed-in user and stay as they are.
 
 ## Errors
 

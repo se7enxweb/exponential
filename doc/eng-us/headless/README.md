@@ -63,6 +63,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 2z | [Links](links.md) | the set links: the external links of published content, broken or never checked, where each is used, marking one valid or invalid (url/*) |
 | 2z | [Roles](roles.md) | the set roles: roles with their policies and limitations, and to whom each is assigned; read only (role/*) |
 | 2z | [Workflows](workflows.md) | the set workflows: workflows with events and triggers, the workflow processes and what each waits for, cancel a waiting one (workflow/*) |
+| 2z | [Users directory](users.md) | the set users: the user accounts for administrators as the page Check user accounts lists them (state, last sign-in, groups, roles, role assignments, profile fields by the field rule), the user groups; read only (user/hygiene) |
 | 2z | [Content classes](content-classes.md) | the set contentclasses: the class definitions as the class pages show them (groups, patterns, default sort, translations, object counts, every attribute, datatypes); read only (class/*) |
 | 2z | [URL aliases and wildcards](url-aliases.md) | the set urlaliases: the generated and custom aliases of a node, URL wildcards; add and remove as the URL alias pages do (content/urltranslator) |
 | 2z | [Notifications](notifications.md) | the set notifications: the requester's user notifications, unread count, read, dismiss, types |
