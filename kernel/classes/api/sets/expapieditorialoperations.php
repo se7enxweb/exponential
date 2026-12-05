@@ -211,9 +211,11 @@ class expApiEditorialOperations implements expApiOperationEventProvider
                    'input' => $object( array( 'itemId' => $itemId, 'comment' => $comment ), array( 'itemId' ) ),
                    'output' => $ref( 'EditorialInboxItem' ), 'policy' => 'user', 'handler' => array( __CLASS__, 'reject' ) ) + $internal,
             array( 'id' => 'editorial.approval.comment', 'kind' => 'mutation', 'http' => array( 'POST', '/approvals/{itemId}/comments' ),
-                   'summary' => 'Adds a comment to a collaboration item the requester takes part in.',
+                   'summary' => 'Adds a comment to a collaboration item the requester takes part in, while it is open or waiting (as the approval page).',
                    'input' => $object( array( 'itemId' => $itemId, 'text' => array( 'type' => 'string', 'minLength' => 1, 'maxLength' => 2000 ) ), array( 'itemId', 'text' ) ),
-                   'output' => $ref( 'EditorialInboxItem' ), 'policy' => 'user', 'handler' => array( __CLASS__, 'comment' ) ) + $internal,
+                   'output' => $ref( 'EditorialInboxItem' ), 'policy' => 'user',
+                   'problems' => array( 404 => array( 'not_found' ), 409 => array( 'closed', 'no_messages' ), 422 => array( 'invalid', 'too_long' ) ),
+                   'handler' => array( __CLASS__, 'comment' ) ) + $internal,
         );
     }
 
@@ -497,15 +499,17 @@ class expApiEditorialOperations implements expApiOperationEventProvider
         $row = self::row( $input['itemId'] );
         $item = eZCollaborationItem::fetch( (int)$input['itemId'] );
         $text = trim( (string)$input['text'] );
-        if ( $text === '' )
+        // the rules of the approval page's comment (expCollaborationActions, shared with the set collaboration)
+        $refusal = expCollaborationActions::messageRefusal( $item, $text, true );
+        if ( $refusal === 'empty' )
             throw new expApiProblem( 422, 'The comment is empty.', 'invalid' );
+        if ( $refusal === 'closed' )
+            throw new expApiProblem( 409, 'This item is closed: comments can no longer be added.', 'closed' );
+        if ( $refusal !== null )
+            throw new expApiProblem( $refusal === 'too_long' ? 422 : 409, 'This comment cannot be added (' . $refusal . ').', $refusal );
         $db = eZDB::instance();
         $db->begin();
-        $message = eZCollaborationSimpleMessage::create( $item->attribute( 'type_identifier' ) . '_comment', $text );
-        $message->store();
-        eZCollaborationItemMessageLink::addMessage( $item, $message, $item->attribute( 'type_identifier' ) === 'ezapprove' ? eZApproveCollaborationHandler::MESSAGE_TYPE_APPROVE : 1 );
-        $item->setAttribute( 'modified', time() );
-        $item->sync();
+        expCollaborationActions::addMessage( $item, $text, (int)$call->user->attribute( 'contentobject_id' ) );
         $db->commit();
         return self::inboxItem( self::row( $input['itemId'] ) );
     }
