@@ -692,9 +692,12 @@ jobs:
               echo "EXP_TEST_TIDB_PORT=4000" >> "$GITHUB_ENV"
               echo "CI_DB_PORT=4000" >> "$GITHUB_ENV" ;;
             vitess)
-              docker run -d --name ci-mysqlwire -p 33577:33577 vitess/vttestserver:mysql80 /vt/bin/vttestserver \
-                --alsologtostderr --port=33574 --mysql_bind_host=0.0.0.0 --keyspaces=exptest_mysqlwire --num_shards=1 \
-                --foreign_key_mode=disallow --queryserver-config-transaction-timeout=600s
+              # A released version, never the floating mysql80 tag: that tag follows Vitess main, and its 25.0.0
+              # snapshot of 2026-12-04 dropped --alsologtostderr and the underscore flag names, so vttestserver
+              # exited at once. The dashed flag names are the ones 24 documents and 25 requires.
+              docker run -d --name ci-mysqlwire -p 33577:33577 vitess/vttestserver:v24.0.6-mysql80 /vt/bin/vttestserver \
+                --port=33574 --mysql-bind-host=0.0.0.0 --keyspaces=exptest_mysqlwire --num-shards=1 \
+                --foreign-key-mode=disallow --queryserver-config-transaction-timeout=600s
               echo "EXP_TEST_VITESS_HOST=127.0.0.1" >> "$GITHUB_ENV"
               echo "EXP_TEST_VITESS_PORT=33577" >> "$GITHUB_ENV"
               echo "CI_DB_PORT=33577" >> "$GITHUB_ENV" ;;
@@ -990,9 +993,14 @@ jobs:
         run: |
           for i in $(seq 1 120); do docker logs db2 2>&1 | grep -q "Setup has completed" && break; sleep 10; done
           docker logs db2 2>&1 | grep -q "Setup has completed" || { docker logs --tail 60 db2; echo "::error::Db2 did not start"; exit 1; }
+          # The log as db2-database-driver.md asks for (64 MB files, 5 primary, up to 40 secondary): with Db2's default
+          # log the site install stopped now and then with SQL0964C "The transaction log for the database is full" at
+          # about 90 of 291 content objects, its active log held by the buffer pool's dirty pages (ADM1822W), not by
+          # one long transaction. The settings take effect on the database's first activation.
           for db in EXPSITE EXPLIVE; do
-            docker exec db2 su - db2inst1 -c "db2 create database $db using codeset UTF-8 territory US pagesize 32768 && db2 terminate"
+            docker exec db2 su - db2inst1 -c "db2 create database $db using codeset UTF-8 territory US pagesize 32768 && db2 update db cfg for $db using LOGFILSIZ 16384 LOGPRIMARY 5 LOGSECOND 40 && db2 terminate"
           done
+          docker exec db2 su - db2inst1 -c "db2 get db cfg for EXPSITE" | grep -E '\((LOGFILSIZ|LOGPRIMARY|LOGSECOND)\)'
           # Informix's entrypoint initialises the server on every start and stops it again ("Informix is offline -
           # Exit") when the sysadmin database takes more than 60 s, which happens on a busy runner: wait for the end of
           # its start-up ("Type exit to quit"), and restart the container when it gave up
@@ -2024,15 +2032,22 @@ jobs:
           COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req='ext-*'
           php bin/php/ezpgenerateautoloads.php -s -e
 
+      # The tests that load the engine run under cdb through msaccess-phpunit.ps1: the engine's own Office network
+      # thread crashes php.exe now and then on windows-2025 (a Microsoft bug, tracked in that script with the stack
+      # and what was tried), and only that crash is run again; any other crash or failure fails the step
       - name: Run the MS Access tests
-        shell: bash
+        shell: pwsh
         env:
           EXP_TEST_ACCESS_FIXTURES: ${{ runner.temp }}/mdbtestdata/data
         run: |
           php vendor/bin/phpunit --colors=always --testsuite odbc
-          php vendor/bin/phpunit --colors=always --display-skipped tests/tests/lib/ezdb/odbc/live/expMSAccessLiveTest.php
-          php vendor/bin/phpunit --colors=always --display-skipped tests/tests/kernel/classes/msaccess/live/expAccessImportLiveTest.php
-          php vendor/bin/phpunit --colors=always --display-skipped tests/tests/lib/ezdb/odbc/live/expMSAccessKernelSchemaTest.php
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($test in 'tests/tests/lib/ezdb/odbc/live/expMSAccessLiveTest.php',
+                            'tests/tests/kernel/classes/msaccess/live/expAccessImportLiveTest.php',
+                            'tests/tests/lib/ezdb/odbc/live/expMSAccessKernelSchemaTest.php') {
+            pwsh -NoProfile -File .github/scripts/msaccess-phpunit.ps1 --colors=always --display-skipped $test
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
 
       - name: Keep the probe report
         if: always()
