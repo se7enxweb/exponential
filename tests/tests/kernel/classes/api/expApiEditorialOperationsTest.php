@@ -1,0 +1,67 @@
+<?php
+/**
+ * The set editorial (expApiEditorialOperations, doc/eng-us/headless/versions-and-editorial.md) without a database: the
+ * set is valid, internal and off by default, with the policy of each operation; the difference of two versions hides
+ * user and password fields; an inbox row is answered without the item object.
+ *
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ * @package tests
+ */
+
+class expApiEditorialOperationsTest extends PHPUnit\Framework\TestCase
+{
+    protected function tearDown(): void
+    {
+        expApiOperationCatalogue::reset();
+    }
+
+    public function testTheSetIsValidInternalAndOff()
+    {
+        $this->assertNotContains( 'editorial', expApiOperationCatalogue::listSetting( 'EnabledSetList' ), 'off by default' );
+        $this->assertContains( 'expApiEditorialOperations', expApiOperationCatalogue::listSetting( 'ProviderList' ) );
+        $catalogue = new expApiOperationCatalogue( array( new expApiEditorialOperations() ), expApiOperationCatalogue::reservedPaths(), expApiOperationCatalogue::reservedSchemas() );
+        $this->assertSame( array(), $catalogue->errors() );
+        $policies = array();
+        foreach ( $catalogue->operations() as $id => $operation )
+        {
+            $this->assertTrue( $operation['internal'], $id );
+            $policies[$id] = $operation['policy'];
+        }
+        $this->assertSame( array( 'content', 'versionread' ), $policies['editorial.versions'] );
+        $this->assertSame( array( 'content', 'diff' ), $policies['editorial.diff'] );
+        $this->assertSame( array( 'content', 'edit' ), $policies['editorial.drafts.create'] );
+        $this->assertSame( 'user', $policies['editorial.inbox'] );
+        $this->assertSame( 'user', $policies['editorial.approval.approve'] );
+        $this->assertCount( 10, $policies );
+        $this->assertSame( 'editorialApprovalApprove', $catalogue->operation( 'editorial.approval.approve' )['name'] );
+    }
+
+    public function testTheDifferenceHidesSecrets()
+    {
+        $d = expApiEditorialOperations::difference(
+            array( 'title' => array( 'ezstring', 'Old' ), 'login' => array( 'ezuser', 'admin|a@b|hash' ), 'gone' => array( 'eztext', 'x' ) ),
+            array( 'title' => array( 'ezstring', 'New' ), 'login' => array( 'ezuser', 'admin|c@d|hash' ), 'intro' => array( 'eztext', 'y' ) ) );
+        $this->assertSame( 3, $d['changed'] );
+        $byId = array_column( $d['fields'], null, 'identifier' );
+        $this->assertSame( array( 'identifier' => 'title', 'datatype' => 'ezstring', 'from' => 'Old', 'to' => 'New', 'changed' => true ), $byId['title'] );
+        $this->assertSame( array( 'identifier' => 'login', 'datatype' => 'ezuser', 'from' => null, 'to' => null, 'changed' => false ), $byId['login'] );
+        $this->assertNull( $byId['gone']['to'] );
+        $this->assertNull( $byId['intro']['from'] );
+    }
+
+    public function testAnInboxRow()
+    {
+        $row = array( 'id' => 7, 'item' => new stdClass(), 'type' => 'ezapprove', 'type_name' => 'Approval', 'state' => 'waiting', 'is_creator' => false,
+                      'is_approver' => true, 'created' => 1796400000, 'modified' => 1796400060, 'unread_messages' => 1, 'is_unread' => true, 'group_id' => 3,
+                      'group_title' => 'Inbox', 'title' => 'Article "News"', 'object_id' => 57, 'version' => 4, 'author_id' => 14, 'author_name' => 'A',
+                      'message_count' => 2, 'last_message' => false, 'url' => 'collaboration/item/full/7' );
+        $item = expApiEditorialOperations::inboxItem( $row );
+        $this->assertSame( array( 'id', 'type', 'typeName', 'state', 'title', 'objectId', 'version', 'authorId', 'isCreator', 'isApprover', 'unread',
+                                  'unreadMessages', 'messageCount', 'groupId', 'created', 'modified' ), array_keys( $item ) );
+        $this->assertSame( gmdate( 'Y-m-d\TH:i:s\Z', 1796400000 ), $item['created'] );
+        $this->assertTrue( $item['isApprover'] );
+    }
+}
+
+?>
