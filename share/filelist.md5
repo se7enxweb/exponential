@@ -7467,7 +7467,7 @@ ba6c6e3806e95b1fc79ffa6020f4bac3  doc/eng-us/guides/your-devices-and-sessions.md
 b3574232eba67e5957ec6fa97f3a912f  doc/eng-us/headless/feature-sets.md
 7547292d23359433013bdd264cd1e885  doc/eng-us/headless/health-and-status.md
 67493d9f25ffe4958a65cd2ab506aa94  doc/eng-us/headless/i18n.md
-67825c0ed2419cb9420e6423d6c4d5e7  doc/eng-us/headless/services-bridge.md
+554378ae00738f75dbc7be5372e2d3b1  doc/eng-us/headless/services-bridge.md
 1c81757d060b7e379ad2e1008e1868d0  doc/eng-us/headless/tron-tools.md
 2165760a8a6bea511771f89960e46839  doc/eng-us/headless/webhooks-api.md
 a0d62b5b3e7a416de558b43dd76beda9  doc/eng-us/help/README.md
@@ -17833,7 +17833,7 @@ b24fea4973006b0896c1709f46c42007  doc/ger-de/geschichte/velocity/2026-10.md
 1549837b01e8d4331951a6ab40a67e4c  doc/ger-de/geschichte/velocity/README.md
 e462cda8d5b6e1e0d0d0185eecad9e94  doc/ger-de/geschichte/velocity/installer-und-pakete.md
 0b12f8c9cec9891722e9218b7fa46d6c  doc/ger-de/glossar.md
-f3a31efb87a6b05aa2e4b778e258a747  doc/ger-de/headless/dienste-bruecke.md
+76b92d32d2a51e47b625dacab0866e1e  doc/ger-de/headless/dienste-bruecke.md
 7fbb19d6076585292ec871d6b65694de  doc/ger-de/headless/funktionsbereiche.md
 95829c09ce01bfbc7ca2aaab77469b7d  doc/ger-de/headless/zustand-und-status.md
 f1e77ad7bc51864e3061b699ca35812e  doc/ger-de/hilfe/README.md
@@ -24879,7 +24879,7 @@ fb1e0597273b52296e7c6721b3e8e29b  kernel/class/translation.php
 a72711fe3c6fc7f46df5fc5c483a2e7b  kernel/class/view.php
 ca22b117445181dbbc99bab874c01079  kernel/classes/api/expapicoreoperations.php
 a65d2071e3c979cca1f025f76cf746ad  kernel/classes/api/expapioperation.php
-f14a6127f47372a9640aeaba01f39639  kernel/classes/api/expapioperationcall.php
+089b1d0ff4aa4627b7f56ef8cfa39148  kernel/classes/api/expapioperationcall.php
 e0077a223f2e708fb5d5ab51639d98f4  kernel/classes/api/expapioperationcatalogue.php
 2a3bf9ad58f29149ec3822e8a070a4ec  kernel/classes/api/expapioperationgraphqlextension.php
 16e025547741de205acb61022517c74d  kernel/classes/api/expapioperationprovider.php
@@ -24893,7 +24893,7 @@ b904993619d3f5d2fb671d176a4f8deb  kernel/classes/api/rest/expapioperationrestcon
 83c8028740c48403e935fa87d00fa66e  kernel/classes/api/sets/expapihealthoperations.php
 99c2ee8694617e4bed2c43edb1b2ead7  kernel/classes/api/sets/expapii18noperations.php
 4c4a395871534f3ca2f1a1d8e293cf9b  kernel/classes/api/sets/expapimediaoperations.php
-9440e9f6fd4b33e1455ab77e2b2accbb  kernel/classes/api/sets/expapisearchoperations.php
+a638f0e43bf443482ce1bdaa28f3fb8a  kernel/classes/api/sets/expapisearchoperations.php
 b5dd8adc355bc0ac7916102da979e625  kernel/classes/api/sets/expapiseooperations.php
 010b205a0e88dbce9e0a67b7738242a2  kernel/classes/api/sets/expapitronoperations.php
 28b0a65f7c29c058fd7edd5e9165c981  kernel/classes/api/sets/expapiwebhookoperations.php
@@ -27938,7 +27938,7 @@ cd6e72f7a165cd2867446bc7bc7aad5a  settings/package.ini
 21696fbd63b02afd759ad1e39c5a8e8a  settings/rad.ini
 ed3939b3ee8263c326063584d635acc9  settings/requestclassifier.ini
 f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
-946e7e619ff15755766d8dfe71d28165  settings/rest.ini
+9f1f52085705c5a91b73ab49e0d4fdfe  settings/rest.ini
 0e25e6140fca0aab71d94cdb05352146  settings/secrets.ini
 b75d6cc4813cbfb205d287d31c50890a  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
@@ -29671,7 +29671,7 @@ ce237e45c84bc6e21c392934fe4a2192  tests/tests/extension/sevenx_dse/SevenxDseData
 ed1dddf79a6686df4ef67e935cbc7bbe  tests/tests/kernel/classes/SettingsToolbarViewTest.php
 1f4224c76e2da45206bd04191d247d87  tests/tests/kernel/classes/SiteAccessDesignAndAdminViewWarningsTest.php
 bf56578b142362c83092d921158e2d7a  tests/tests/kernel/classes/api/expApiAccountOperationsTest.php
-67b91e3ab560fe3ef5f58e8b606b2b80  tests/tests/kernel/classes/api/expApiEzjscoreBridgeTest.php
+bb7882811664cdde8a2b4501bc1f21a2  tests/tests/kernel/classes/api/expApiEzjscoreBridgeTest.php
 726fc49dc9613f2b6adcee12bd1ab4d6  tests/tests/kernel/classes/api/expApiHealthOperationsTest.php
 615336ab79509367e7e7f8ef40a4fafd  tests/tests/kernel/classes/api/expApiI18nOperationsTest.php
 e71a1552564241e1bca53545879f7fa2  tests/tests/kernel/classes/api/expApiMediaOperationsTest.php
