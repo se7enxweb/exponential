@@ -494,7 +494,7 @@ b85be7774f406553186dbc720d2914a9  design/admin/override/templates/embed_image.tp
 e0c996a801b1373df9824852298b20d9  design/admin/override/templates/tiny_image.tpl
 a2c561e93ef63c93201e81acd4f32741  design/admin/override/templates/window_controls_user.tpl
 f2ca9f0ba6ba3907c6329fdf324f3b91  design/admin/override/templates/windows_user.tpl
-b6d1f92bd7397a82491aaf68fc0b8925  design/admin/stylesheets/components.css
+d0e46b1623ef7abbebfa5a2170aa4bed  design/admin/stylesheets/components.css
 74c4546c22cf2c24230dfa64314f4740  design/admin/stylesheets/content.css
 57a6c6137002ae3eeaf1e05958ecb19a  design/admin/stylesheets/core.css
 e4286f3980c415c880cdb413793a0eea  design/admin/stylesheets/ezinfo.css
@@ -1329,7 +1329,7 @@ b85be7774f406553186dbc720d2914a9  design/admin4/override/templates/embed_image.t
 e0c996a801b1373df9824852298b20d9  design/admin4/override/templates/tiny_image.tpl
 e6db45b2d42b76333168a706d01dffdb  design/admin4/stylesheets/admin4.css
 a4ecb2603609410551c57783ef6f3c47  design/admin4/stylesheets/base.css
-b6d1f92bd7397a82491aaf68fc0b8925  design/admin4/stylesheets/components.css
+d0e46b1623ef7abbebfa5a2170aa4bed  design/admin4/stylesheets/components.css
 005d3f98e2671b2f9ea348032aaae860  design/admin4/stylesheets/core.css
 79bfd7f0041431e3d99f1f446678dbc0  design/admin4/stylesheets/editor_content.css
 e26094514c3dac416b5fb6be0a9d9e21  design/admin4/stylesheets/ezinfo.css
@@ -3747,7 +3747,7 @@ cdbe0fdc9c9011438bf808f4842b0982  doc/eng-us/bc/5.90/relation_indexing.md
 2caa3bcb7212945a93a3859ef2ca51b9  doc/eng-us/bc/6.0/LAYOUTS.md
 25cddcdc2e48cc6bf8bb275938a23cde  doc/eng-us/bc/6.0/MONGODB_KERNEL_SUPPORT_EXPANSION.md
 d95203ddf57747c5dcb15b6923bd0356  doc/eng-us/bc/6.0/SUBITEMS_MENU_MORE_ACTIONS_MENU_EXPANSION_HIDE_UNHIDE.md
-73f22c3e45e8dc92bb12439165e54e4d  doc/eng-us/bc/6.0/admin4-styling.md
+78bcd0b2447364385ab2d8649880a732  doc/eng-us/bc/6.0/admin4-styling.md
 a98f04025a77698f04dcc7f7114859a2  doc/eng-us/bc/6.0/admin4l.md
 2fdc25f2d9a0e0d333eec6045a319e6a  doc/eng-us/bc/6.0/anonymous-public-policies.md
 f0b57cd68a5b41cc14ca22727186740c  doc/eng-us/bc/6.0/api-keys.md
@@ -13969,7 +13969,7 @@ b11036b869ecce50514c58fd208067d5  doc/ger-de/bc/5.2/aenderungen-5.2.txt
 9a2363742ead21d40c5d8a8741b42385  doc/ger-de/bc/5.90/indizierung-von-beziehungen.md
 dcf1b0b94d93bc43a5091638826844ee  doc/ger-de/bc/5.90/passwortlaenge.md
 039ce123c1a0a75a7c9e730e577e0136  doc/ger-de/bc/5.90/php7.md
-1b2ca8f95b6bc95026e966c0086fc646  doc/ger-de/bc/6.0/admin4-gestaltung.md
+3fe95e7a3a9d1860c58b062eb1c82cb8  doc/ger-de/bc/6.0/admin4-gestaltung.md
 5a4621981bfe41d7b35285f2ddc481b7  doc/ger-de/bc/6.0/admin4l.md
 6baf470262178ee00f324eb48d320e5d  doc/ger-de/bc/6.0/anmeldehandler-kontozustand.md
 4e78fa65819106fb7b5ad9c32bbd555c  doc/ger-de/bc/6.0/anonymous-rolle-richtlinien.md
@@ -29350,7 +29350,7 @@ f4545008b9aea4b5abb1785b02d866ff  tests/tests/design/AdminSubitemsWithoutExpUITe
 cbf1e4b07a497a4a88a2f0d6ee3018dd  tests/tests/design/AdminTemplateFramesTest.php
 8eaebd0c02685af0704e0170cd809b04  tests/tests/design/AdminThemeSwitchTest.php
 969285d620cba58274e8c363f52e66b3  tests/tests/design/AdminTimelineTest.php
-2b8ec407553e0377316fdf01c8bb42d7  tests/tests/design/AdminTokenContrastTest.php
+090e3fba06f7a646eff05a9a6171a491  tests/tests/design/AdminTokenContrastTest.php
 6162f5e79868039e820553c68369f32a  tests/tests/design/AdminTokenPaletteTest.php
 c0c0f5eb8bbcd4ba17e6dac25d579b6b  tests/tests/design/AdminTokenUsageTest.php
 7925d22abc13e66647bf63350dc22c1d  tests/tests/design/AdminTopNodeNameTest.php
