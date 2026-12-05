@@ -306,6 +306,25 @@ class eZPreferences
         else
             $db->query( "DELETE FROM ezpreferences" );
     }
+
+    /*!
+     \static
+     Removes every preference of the user \a $userID. eZUser::removeUser() calls it, so a removed account keeps
+     none of its preferences in the database (GDPR: no personal data kept after the account is gone).
+     \note Transaction unsafe. If you call several transaction unsafe methods you must enclose
+     the calls within a db transaction; thus within db->begin and db->commit.
+    */
+    static function removeByUserID( $userID )
+    {
+        $userID = (int)$userID;
+        if ( $userID <= 0 )
+            return;
+        $db = eZDB::instance();
+        if ( $db->databaseName() === 'mongo' )
+            $db->deleteWhere( 'ezpreferences', [ 'user_id' => $userID ] );
+        else
+            $db->query( "DELETE FROM ezpreferences WHERE user_id = $userID" );
+    }
 }
 
 
