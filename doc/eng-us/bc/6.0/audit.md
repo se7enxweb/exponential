@@ -1169,6 +1169,15 @@ and records `system.audit.chain.broken` once. Full-text search is FTS5 with the 
 everywhere else (and for terms under three characters). Imported records (`<LogDir>/imported/`) are indexed
 without a chain check. Reads are indexed only with `IndexReads=enabled`.
 
+Several nodes, one database: every node of a cluster writes its own live files, with the same names
+(`access-<date>.jsonl`) and its own chain and line numbers. The index therefore keeps a live file's rows
+(`file_name`), cursor and state under `<node>/<file>`, so two nodes never claim the same `(channel, file_name,
+seq)` (the unique index `expaudit_event_file_seq`). The node is `[AuditIndexSettings] NodeName`, by default the
+short host name; set it where the host name changes with every start (a container) while the files stay. A cursor
+of an earlier release (the file name alone) is taken over when the record that ends at its offset in this node's
+file carries its last hash; otherwise the file is read from its start and the records already in the index are
+skipped by their `id`. Files of the 4.x import keep their `imported/<file>` key.
+
 #### Repeated records
 
 The index holds one row per record id (`id` is its primary key), so a line that repeats an id already indexed is read
@@ -2366,6 +2375,7 @@ The acceptance tests of the design (Z9), run at the end of the work on 2026-10-0
 | `expAuditHookTest` | 5 | every catalogue name has a hook point; off names build nothing; verbs; the bridge (live database) |
 | `eZAuditLocationTest` | 5 | a location added, chosen as main, removed (main and secondary) records add, main, remove and the promoted main node; off by default; the LoveStack location names; labels (live database, rolled back) |
 | `expAuditIndexTest` | 10 | schema, incremental index, crash between batch and cursor, rebuild = incremental, search, pseudonymisation, fetch functions (live database, test channels) |
+| `expAuditIndexFileKeyTest` | 5 | node file keys: two nodes' files of the same name never claim the same file line, an earlier release's cursor taken over only by the node whose file it follows, imported files keep their names, node names (no database; FK-01–FK-05) |
 | `expAuditSinksTest` | 5 | RFC 5424 and journald, a webhook receiver verifying every signature, outage and retry, mail throttling (E1) |
 | `expAuditAlertsTest` | 9 | every built-in rule reached, not reached, repeated; INI rules; replay (E2) |
 | `expAuditArchiveTest` | 6 | each format handler, restore, retention, T9–T12, key rotation, the daily run (E3) |
