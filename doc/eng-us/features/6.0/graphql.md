@@ -1015,7 +1015,8 @@ the field `event` of a webhook carry the dotted kind.
 ./console exp:graphql:webhooks --remove=shop --apply
 ```
 
-The same can be done in Setup > GraphQL, section *Webhooks* (with the policy `graphql/administrate`), which also
+The same can be done in Setup > GraphQL, section *Webhooks* (shown with `webhook/read`, changed with `webhook/manage`
+or `graphql/administrate`), which also
 shows the last deliveries. Either way the end point becomes settings:
 
 ```ini
@@ -1567,7 +1568,9 @@ A page of the site may use it too, for the signed-in user of the browser.
 |---|---|
 | `graphql/playground` | opening Setup > GraphQL |
 | `graphql/query` | running queries through the session end point (the playground needs it as well) |
-| `graphql/administrate` | the buttons of Setup > GraphQL: switching the API and its mutations on and off, clearing the response cache, removing persisted queries; seeing every user's GraphQL keys |
+| `graphql/administrate` | the buttons of Setup > GraphQL: switching the API and its mutations on and off, clearing the response cache, removing persisted queries; seeing every user's GraphQL keys; the webhooks too (as before `webhook/*`) |
+| `webhook/read` | the webhooks section of Setup > GraphQL and the reads of the API set webhooks |
+| `webhook/manage` | adding, changing, testing and removing webhooks there and through the API (includes `webhook/read`) |
 
 Neither policy has limitations; what a query reads is decided by the content policies, as always. `/api/graphql`
 needs no policy of its own: a token or key runs with its user's rights, and a key needs the scope `graphql:read`.

@@ -1040,7 +1040,8 @@ als Liste von `ContentEventDatum` (`name`, `value` für einen Einzelwert als Tex
 ./console exp:graphql:webhooks --remove=shop --apply
 ```
 
-Dasselbe geht in Setup > GraphQL, Abschnitt *Webhooks* (mit der Richtlinie `graphql/administrate`), der auch die
+Dasselbe geht in Setup > GraphQL, Abschnitt *Webhooks* (gezeigt mit `webhook/read`, geändert mit `webhook/manage` oder
+`graphql/administrate`), der auch die
 letzten Zustellungen zeigt. In beiden Fällen wird der Endpunkt zu Einstellungen:
 
 ```ini
@@ -1625,7 +1626,9 @@ des Browsers.
 |---|---|
 | `graphql/playground` | Setup > GraphQL öffnen |
 | `graphql/query` | Abfragen über den Sitzungs-Endpunkt ausführen (der Playground braucht sie ebenfalls) |
-| `graphql/administrate` | die Schaltflächen von Setup > GraphQL: die API und ihre Mutationen ein- und ausschalten, den Antwort-Cache leeren, gespeicherte Abfragen entfernen; die GraphQL-Schlüssel aller Benutzer sehen |
+| `graphql/administrate` | die Schaltflächen von Setup > GraphQL: die API und ihre Mutationen ein- und ausschalten, den Antwort-Cache leeren, gespeicherte Abfragen entfernen; die GraphQL-Schlüssel aller Benutzer sehen; auch die Webhooks (wie vor `webhook/*`) |
+| `webhook/read` | der Abschnitt Webhooks von Setup > GraphQL und die Lesezugriffe des API-Bereichs webhooks |
+| `webhook/manage` | Webhooks dort und über die API hinzufügen, ändern, testen und entfernen (schließt `webhook/read` ein) |
 
 Keine der beiden Richtlinien hat Einschränkungen; was eine Abfrage liest, entscheiden wie immer die Richtlinien für
 Inhalte. `/api/graphql` braucht keine eigene Richtlinie: Ein Token oder Schlüssel läuft mit den Rechten seines

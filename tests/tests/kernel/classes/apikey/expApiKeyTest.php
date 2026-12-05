@@ -237,8 +237,24 @@ class expApiKeyTest extends ezpTestCase
         $this->assertSame( 'content/create', $catalogue['publish']['policy'] );
         $this->assertNotSame( '', $catalogue['read']['name'] );
         foreach ( $catalogue as $id => $scope )
-            $this->assertMatchesRegularExpression( '#^[a-z0-9_]+/[a-z0-9_*]+$#i', $scope['policy'], $id );
+            $this->assertMatchesRegularExpression( '#^[a-z0-9_]+/[a-z0-9_*]+(?:,[a-z0-9_]+/[a-z0-9_*]+)*$#i', $scope['policy'], $id );
         $this->assertSame( 'read', $ini->variable( 'ApiKeySettings', 'DefaultReadScope' ) );
+        $this->assertSame( 'webhook/manage,graphql/administrate', $catalogue['webhooks']['policy'], 'graphql/administrate keeps the scope (the upgrade path)' );
+    }
+
+    /**
+     * A scope's policy may name alternatives: one of them is enough, when the key is made and on every request.
+     */
+    public function testAScopeWithAlternativePolicies()
+    {
+        $catalogue = array( 'webhooks' => array( 'id' => 'webhooks', 'policy' => 'webhook/manage,graphql/administrate', 'name' => 'Manage the webhooks' ) );
+        $legacy = function ( $module, $function ) { return $module === 'graphql' && $function === 'administrate'; };
+        $manager = function ( $module, $function ) { return $module === 'webhook' && $function === 'manage'; };
+        $reader = function ( $module, $function ) { return $module === 'webhook' && $function === 'read'; };
+        $this->assertSame( array( 'webhooks' ), expApiKey::allowedScopes( $catalogue, $legacy ) );
+        $this->assertSame( array( 'webhooks' ), expApiKey::allowedScopes( $catalogue, $manager ) );
+        $this->assertSame( array(), expApiKey::allowedScopes( $catalogue, $reader ) );
+        $this->assertFalse( expApiKey::policyHeld( 'webhook/manage,', $reader ) );
     }
 
     /** AK-12 */

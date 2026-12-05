@@ -89,10 +89,13 @@ mutation { webhooksSecretRotate(name: "front") { secret } }
 
 ## Permissions
 
-All need `graphql/administrate` (as `exp:graphql:webhooks` does) and are never shown to a public request.
+The reads (`webhooks.list`, `get`, `deliveries`, `eventKinds`) need `webhook/read`; the test and the changes need
+`webhook/manage`, which includes `webhook/read`. **`graphql/administrate` keeps both** (the upgrade path: it was the
+policy before these functions; [upgrade notes](../bc/6.0/webhook-policies.md)). Setup > GraphQL decides the same way
+(`expGraphQLWebhooks::mayRead()`, `mayManage()`). None is ever shown to a public request.
 `webhooks.test` is a mutation: an API key needs the scope `edit` (or `graphql:write`). `webhooks.create`, `update`,
-`delete` and `secret.rotate` need a key of the scope `webhooks` (`rest.ini [ApiKeySettings] Scopes[webhooks]`, owner
-with `graphql/administrate`).
+`delete`, `secret.rotate` and `replay` need a key of the scope `webhooks` (`rest.ini [ApiKeySettings]
+Scopes[webhooks]=webhook/manage,graphql/administrate`: its owner needs one of them).
 
 ## Errors
 
@@ -174,7 +177,7 @@ not queued (its reason is printed), 2 for a delivery that is not there or a rang
 
 ## Next in this set
 
-The policy functions `webhook/read` and `webhook/manage`.
+End points kept in a table beside the INI ones (the settings stay read-only through the API).
 
 ## Tests
 

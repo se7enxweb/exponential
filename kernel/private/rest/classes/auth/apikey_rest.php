@@ -157,9 +157,11 @@ class expApiKeyRest
             $reason = 'scope';
         else
         {
-            list( $module, $function ) = explode( '/', $catalogue[$scope]['policy'], 2 );
-            $access = $owner->hasAccessTo( $module, $function );
-            if ( $access['accessWord'] === 'no' )
+            $held = expApiKey::policyHeld( $catalogue[$scope]['policy'], function ( $module, $function ) use ( $owner ) {
+                $access = $owner->hasAccessTo( $module, $function );
+                return $access['accessWord'] !== 'no';
+            } );
+            if ( !$held )
                 $reason = 'policy';
             else
             {

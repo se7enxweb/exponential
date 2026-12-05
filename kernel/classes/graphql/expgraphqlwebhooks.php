@@ -1172,6 +1172,40 @@ class expGraphQLWebhooks
     }
 
     /**
+     * Whether a user may see the webhooks (Setup > GraphQL, the reads of the feature set webhooks): webhook/read,
+     * webhook/manage, or, as before these functions, graphql/administrate (the upgrade path: nobody loses access).
+     *
+     * @param eZUser|null $user null: the current user
+     * @return bool
+     */
+    public static function mayRead( $user = null )
+    {
+        return self::mayManage( $user ) || self::has( $user, 'webhook', 'read' );
+    }
+
+    /**
+     * Whether a user may change the webhooks (add, change, remove, rotate, test, replay): webhook/manage, or
+     * graphql/administrate (the upgrade path).
+     *
+     * @param eZUser|null $user null: the current user
+     * @return bool
+     */
+    public static function mayManage( $user = null )
+    {
+        return self::has( $user, 'webhook', 'manage' ) || self::has( $user, 'graphql', 'administrate' );
+    }
+
+    /**
+     * @return bool the user has the function without limitation (these functions take none)
+     */
+    protected static function has( $user, $module, $function )
+    {
+        $user = $user instanceof eZUser ? $user : eZUser::currentUser();
+        $access = $user->hasAccessTo( $module, $function );
+        return isset( $access['accessWord'] ) && $access['accessWord'] !== 'no';
+    }
+
+    /**
      * @param string $secretName the name of an end point's signing secret
      * @return string the name its previous secret is kept under during a grace period
      */

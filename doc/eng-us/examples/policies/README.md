@@ -56,6 +56,7 @@ Every module's policy functions and the limitations each can carry, from `$Funct
 | [url](url.md) | (none: `url/*`) |
 | [user](user.md) | `activation`, `audit`, `deactivate`, `hygiene`, `login`, `passkeys_manage`, `password`, `preferences`, `register`, `selfedit`, `sessions`, `sessions_manage` |
 | [visual](visual.md) | (none: `visual/*`) |
+| [webhook](webhook.md) | `manage`, `read` |
 | [workflow](workflow.md) | (none: `workflow/*`) |
 
 - [All examples](../README.md)

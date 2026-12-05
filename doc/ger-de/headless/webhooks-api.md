@@ -68,10 +68,13 @@ mutation { webhooksSecretRotate(name: "front") { secret } }
 
 ## Berechtigungen
 
-Alle brauchen `graphql/administrate` (wie `exp:graphql:webhooks`) und werden einer öffentlichen Anfrage nie gezeigt.
-`webhooks.test` ist eine Mutation: ein API-Schlüssel braucht den Scope `edit` (oder `graphql:write`).
-`webhooks.create`, `update`, `delete` und `secret.rotate` brauchen einen Schlüssel mit dem Scope `webhooks`
-(`rest.ini [ApiKeySettings] Scopes[webhooks]`, Besitzer mit `graphql/administrate`).
+Die Lesezugriffe (`webhooks.list`, `get`, `deliveries`, `eventKinds`) brauchen `webhook/read`; der Test und die
+Änderungen brauchen `webhook/manage`, das `webhook/read` einschließt. **`graphql/administrate` behält beides** (der
+Upgrade-Pfad: es war die Richtlinie vor diesen Funktionen; [Upgrade-Hinweise](../bc/6.0/webhook-richtlinien.md)).
+Setup > GraphQL entscheidet ebenso (`expGraphQLWebhooks::mayRead()`, `mayManage()`). Keine wird einer öffentlichen
+Anfrage gezeigt. `webhooks.test` ist eine Mutation: ein API-Schlüssel braucht den Scope `edit` (oder `graphql:write`).
+`webhooks.create`, `update`, `delete`, `secret.rotate` und `replay` brauchen einen Schlüssel mit dem Scope `webhooks`
+(`rest.ini [ApiKeySettings] Scopes[webhooks]=webhook/manage,graphql/administrate`: der Besitzer braucht eine davon).
 
 ## Fehler
 
@@ -141,7 +144,7 @@ eingereiht wurde (ihr Grund wird ausgegeben), 2 bei einer Zustellung, die es nic
 
 ## Als Nächstes in diesem Bereich
 
-Die Richtlinien-Funktionen `webhook/read` und `webhook/manage`.
+Endpunkte in einer Tabelle neben denen der INI (die Einstellungen bleiben über die API nur lesbar).
 
 ## Tests
 
