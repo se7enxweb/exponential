@@ -91,7 +91,7 @@ ignoriert), wenn:
 Ein Eintrag endet außerdem nach `ResponseCacheTtl` Sekunden (86400), wenn nichts davon eintritt; `0` behält ihn bis zum
 Ablauf. Der Cache gilt je Server: Auf mehreren Webservern hat jeder seinen eigenen, und jeder läuft durch seine eigenen
 Veröffentlichungen nur dann ab, wenn `var/cache` gemeinsam genutzt wird oder jeder Server ihn leert (siehe
-[Betrieb, „Mehrere Server“](betrieb.md#several-servers)).
+[Betrieb, „Mehrere Server“](betrieb.md#mehrere-server)).
 
 **Aus:** `ResponseCache=disabled` oder `Debug=enabled`.
 
@@ -177,7 +177,7 @@ Regeln:
   derselbe Wert auch dorthin, für einen leerenden Proxy vor der API.
 - Um den Header in einem Browser auf einem anderen Origin zu lesen, tragen Sie ihn in
   `rest.ini [CorsSettings] ExposedHeaders[]` ein
-  ([CORS](cors-ratenlimits-und-request-shield.md#exposing-the-headers-a-client-needs)).
+  ([CORS](cors-ratenlimits-und-request-shield.md#die-header-freigeben-die-ein-client-braucht)).
 
 Mit dem SDK: `result.cacheTags` (geparst), `parseCacheTags(header)` und `CACHE_TAG_HEADER`.
 

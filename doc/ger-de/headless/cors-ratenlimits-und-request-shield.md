@@ -279,7 +279,7 @@ shield auf Ablehnungen unter `/api/`.
 - **Streams.** Subscriptions brauchen ungepufferte Proxys mit langen Lese-Timeouts (siehe
   [Ereignisse, Webhooks und Subscriptions, „Subscriptions“](ereignisse-und-webhooks.md#subscriptions)).
 - **Caching** von API-Antworten an einem CDN: siehe
-  [Cache-Tags und Invalidierung, „Ein CDN leeren“](caching-und-invalidierung.md#cdn-purging).
+  [Cache-Tags und Invalidierung, „Ein CDN leeren“](caching-und-invalidierung.md#ein-cdn-leeren).
 
 ## Fehlersuche
 

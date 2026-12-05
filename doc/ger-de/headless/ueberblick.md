@@ -206,8 +206,8 @@ einen PHP-Prozess (oder einen Velocity-Worker).
 **Ein Siteaccess oder mehrere?** Ein Siteaccess hat eigene Sprachen, einen eigenen Wurzelknoten und eigene
 Einstellungen. Ein mehrsprachiges oder Multisite-Frontend ruft entweder einen Siteaccess je Sprache oder Website auf
 (`X-Siteaccess`) oder einen Siteaccess und übergibt `language:` je Query. Siehe die Rezepte
-[Multisite](rezepte.md#14-multisite-one-front-end-several-siteaccesses) und
-[Sprachumschalter](rezepte.md#13-a-language-switcher).
+[Multisite](rezepte.md#14-multisite-ein-frontend-mehrere-siteaccesses) und
+[Sprachumschalter](rezepte.md#13-ein-sprachumschalter).
 
 ## Rendering-Strategien
 
@@ -216,7 +216,7 @@ Einstellungen. Ein mehrsprachiges oder Multisite-Frontend ruft entweder einen Si
 | Serverseitiges Rendering je Anfrage | eine oder wenige Queries je Seitenaufruf | keine nötig, oder eine kurze CDN-TTL | am einfachsten; der Response-Cache und Persisted Queries halten es schnell |
 | Inkrementelle statische Regenerierung / Daten-Cache | vom Framework zwischengespeicherte Queries, mit Tags versehen | Webhook → `revalidateTag()` für `tagsForEvent(event)` | für die meisten Websites am effizientesten |
 | Vollständiger statischer Build | Cursor-Durchlauf über den ganzen Baum zur Build-Zeit | Webhook → Build-Hook (entprellt) | einfachstes Hosting; die Build-Zeit wächst mit der Website |
-| HTML im CDN-Cache | Ihre Seiten tragen `Cache-Tag`/`Surrogate-Key` aus den Tags der Antworten | Webhook → die Purge-by-Tag-API des CDN | siehe [Cache-Tags und Invalidierung, „Leeren des CDN“](caching-und-invalidierung.md#cdn-purging) |
+| HTML im CDN-Cache | Ihre Seiten tragen `Cache-Tag`/`Surrogate-Key` aus den Tags der Antworten | Webhook → die Purge-by-Tag-API des CDN | siehe [Cache-Tags und Invalidierung, „Leeren des CDN“](caching-und-invalidierung.md#ein-cdn-leeren) |
 | Clientseitiges Rendering | Queries aus dem Browser | normales Neuladen oder Subscriptions | braucht CORS; liefern Sie niemals einen schreibenden Schlüssel aus |
 
 ## Das TypeScript SDK
@@ -282,7 +282,7 @@ Die Grenzen zu kennen spart Zeit:
   `X-Exponential-Delivery`.
 - **Keine Garantie der Reihenfolge über Wiederholungen hinweg.** Zustellungen werden die ältesten zuerst gesendet,
   aber eine wiederholte Zustellung kann nach einer späteren ankommen. Siehe
-  [Ereignisse, Webhooks und Subscriptions, „Reihenfolge“](ereignisse-und-webhooks.md#ordering).
+  [Ereignisse, Webhooks und Subscriptions, „Reihenfolge“](ereignisse-und-webhooks.md#reihenfolge).
 - **Such-Facetten brauchen Solr.** Mit der eigenen Suchmaschine des Kernels ist `SearchResult.facets` leer.
 - **Kein Zwischenspeichern von Ad-hoc-Queries auf dem Server.** Nur Persisted Queries werden im Response-Cache
   aufbewahrt.
@@ -318,7 +318,7 @@ Ein Headless-Projekt lebt viele Jahre und überdauert mehrere Frontend-Framework
 - **Behandeln Sie die Zustellung von Webhooks als mindestens einmal und ungeordnet.** Machen Sie jeden Empfänger
   idempotent.
 - **Geben Sie jedem Client einen eigenen Schlüssel** mit dem kleinsten Scope und einem Ablaufdatum, und rotieren Sie
-  die Schlüssel nach Plan. Siehe [Authentifizierung, „Schlüssel rotieren“](authentifizierung.md#rotating-keys).
+  die Schlüssel nach Plan. Siehe [Authentifizierung, „Schlüssel rotieren“](authentifizierung.md#schlüssel-rotieren).
 - **Lesen Sie die [Kompatibilitätsrichtlinie](kompatibilitaet-und-upgrades.md)** vor jedem Upgrade.
 
 ## Verwandte Seiten

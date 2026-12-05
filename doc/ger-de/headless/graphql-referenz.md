@@ -605,7 +605,7 @@ input FieldInput {
 
 Der `value` ist das Zeichenkettenformat des Datentyps, das Format des CSV-Imports des Kernels (eine Ganzzahl `"42"`, ein
 Boolescher Wert `"1"`, ein Datum als Unix-Zeitstempel, eine Relationsliste als `"57-58-59"` ...). Das Format jedes
-Datentyps steht unter [Datentypen in GraphQL, "Schreiben"](datentypen.md#writing-fields). Rich Text nimmt das
+Datentyps steht unter [Datentypen in GraphQL, "Schreiben"](datentypen.md#felder-schreiben). Rich Text nimmt das
 gespeicherte XML (`RAW`), reinen Text (`TEXT`: ein Absatz je Block, getrennt durch eine Leerzeile) oder einfaches HTML
 (`HTML`: `p`, `h1`-`h6`, `strong`, `em`, `a`, `ul`, `ol`, `li`, `table` ...). Dateifelder (`ezimage`,
 `ezbinaryfile`, `ezmedia` und `FileDatatypeList[]`) nehmen `upload`, nie einen `value`.
@@ -748,7 +748,7 @@ Benutzer, der es erzeugt hat, und den Ablauf, und es ist mit dem geheimen Schlü
 (`EXP_SECRET_KEY` oder `var/secrets/exp_secret.key`). Ein Wechsel dieses Schlüssels beendet jedes Token. Ein
 ungültiges oder abgelaufenes Token antwortet mit `FORBIDDEN` ("The preview token is not valid or has expired."). Der
 `createPreviewHandler` des SDK hält das Token in einem HttpOnly-Cookie; siehe das Rezept
-[Entwurfsvorschau](rezepte.md#9-draft-preview-in-the-front-end).
+[Entwurfsvorschau](rezepte.md#9-entwurfsvorschau-im-frontend).
 
 ## Subscriptions
 

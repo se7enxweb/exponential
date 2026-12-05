@@ -351,7 +351,7 @@ Für ein Release, das die Headless-Funktionen ändert:
 7. **Performance.** `exp:graphql:bench` auf einer Referenzinstallation: gecachte Zeilen innerhalb von 33 ms.
 8. **Dokumentation.** Diese Seiten und die Funktionsseite auf Englisch und Deutsch aktualisiert, der Changelog
    (`doc/changelogs/6.0/<version>.md`) führt jede Änderung mit `Added:`/`Updated:`/`Removed:`/`Renamed:` auf, die
-   [Tabelle zur Geschichte](kompatibilitaet-und-upgrades.md#the-history-of-the-headless-features) erweitert.
+   [Tabelle zur Geschichte](kompatibilitaet-und-upgrades.md#die-geschichte-der-headless-funktionen) erweitert.
 9. **Manifest.** `share/filelist.md5` für jede geänderte Datei aktuell.
 10. **SDK.** Die Vertragstests des Clients bestehen gegen den Release-Kandidaten; SDK-Pakete, die die neue Funktion
     brauchen, geben die Kernel-Version an.
@@ -376,4 +376,4 @@ Für ein Release, das die Headless-Funktionen ändert:
 
 - [Hier beginnen und Glossar](README.md) · [Kompatibilität und Upgrades](kompatibilitaet-und-upgrades.md) ·
   [GraphQL-API-Referenz](graphql-referenz.md) · [Ereignisse, Webhooks und Subscriptions](ereignisse-und-webhooks.md)
-- Die Funktionsseite: [Die GraphQL-API, „Schema-Erweiterungen“](../funktionen/6.0/graphql.md#schema-extensions)
+- Die Funktionsseite: [Die GraphQL-API, „Schema-Erweiterungen“](../funktionen/6.0/graphql.md#schema-erweiterungen)

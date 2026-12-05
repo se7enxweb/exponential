@@ -123,7 +123,7 @@ Programme (Ihr Build, Ihr SSR-Server mit einem Schlüssel) können weiterhin all
 6. `Introspection=signed-in`, `Debug=disabled`.
 7. CORS listet genau die Origins des Frontends auf, und `ExposedHeaders[]` das, was der Client liest.
 8. Der Request Shield nimmt `/api/**` von der Browserprüfung aus und gibt der API ein Budget
-   ([CORS, Ratenlimits und der Request Shield](cors-ratenlimits-und-request-shield.md#rules-for-api-clients)).
+   ([CORS, Ratenlimits und der Request Shield](cors-ratenlimits-und-request-shield.md#regeln-für-api-clients)).
 9. Vertrauenswürdige Proxys sind konfiguriert, sodass Ratenlimits Besucher zählen, nicht den Proxy.
 10. Gespeicherte Abfragen werden vom Deployment gespeichert (`exp:graphql:persist queries/ --apply`), und der
     Antwort-Cache beantwortet sie (`X-GraphQL-Cache: HIT` bei der zweiten Anfrage).
@@ -237,7 +237,7 @@ genaue Anfrage, ihre Zeit, ihren Client und ihren Status.
 | `FORBIDDEN` "Sign in to change content." | Mutation ohne Zugangsdaten | ein Schlüssel mit `graphql:write` |
 | `FORBIDDEN` "You may not do this to this content." | die Richtlinien des Besitzers | der Rolle die Richtlinie für diese Klasse/Sektion/diesen Teilbaum geben |
 | `PENDING` nach einer Mutation | ein Workflow (Freigabe) hält sie fest | in der Administration freigeben |
-| `BAD_USER_INPUT` "The value of the field ... could not be stored." | der Datentyp hat den String abgelehnt | siehe [Datentypen in GraphQL](datentypen.md#writing-fields) |
+| `BAD_USER_INPUT` "The value of the field ... could not be stored." | der Datentyp hat den String abgelehnt | siehe [Datentypen in GraphQL](datentypen.md#felder-schreiben) |
 | Upload abgelehnt | `MaxUploadSize`, `upload_max_filesize`/`post_max_size` von PHP, eine Upload-Prüfung | die Limits einheitlich erhöhen |
 | Webhooks werden nicht gesendet | der Cron-Teil läuft nicht | `runcronjobs.php -q frequent` im Cron |
 | Subscription-Stream schließt sofort | Puffern im Proxy, `max_execution_time`, `StreamTimeout` von Velocity | `X-Accel-Buffering: no` wird durchgereicht; Timeouts über `SubscriptionMaxDuration` |
