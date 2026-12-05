@@ -204,7 +204,7 @@ Die Eigenschaften der Eingabe sind die Positionsargumente der Funktion, in ihrer
 
 ## Die Start-Freigabeliste
 
-`rest.ini` wird mit 699 Funktionen ausgeliefert: die als headless-useful eingestuften **Lesefunktionen** der
+`rest.ini` wird mit 627 Funktionen ausgeliefert: die als headless-useful eingestuften **Lesefunktionen** der
 expservices-Bereiche, erzeugt mit `exp:api:ezjscore:inventory --allowlist --reads` auf der vollständigen Installation,
 ohne die Verwaltungsinterna (`expsessionadmin`, `expsession`, `expcache`, `expcronjob`, `expextension`, `exppackage`,
 `expsystem`, `expaudit`, `expworkflow`, der Katalog `expservices`). Nach Bereich: expnode 33, expuser 32, expobject 25,
@@ -212,6 +212,16 @@ expclass 25, exptags 21, explayout 21, exporder 20, expurlalias 18, expproduct 1
 expstats 16, expattribute 16, expsearch 15, expfile 15 und die übrigen Inhalts-, Benutzer-, Commerce-, Community-
 und Medienbereiche. Änderungen gibt jede Website selbst frei. Der Bereich selbst bleibt aus, bis eine Website ihn
 einschaltet.
+
+### Was die Standardliste weglässt
+
+Die Operationen der Funktionsbereiche liefern Inhaltsfelder nach der Datenschutzregel von graphql.ini (verborgene
+Felder, E-Mail-Adressen nur für angemeldete Anfragen); eine überbrückte Funktion liefert, was ihr Dienst zurückgibt.
+Deshalb fehlen 72 Lesefunktionen in der ausgelieferten Liste: jede, die Werte von Inhaltsfeldern liefert (Attributwerte,
+Data Maps, Versionsvergleiche, Übersetzungen, Produktfelder, Informationssammlungen), und jede, die Daten anderer
+Benutzer liefert (Benutzer-Suchen, -Listen, -Profile, Anmeldestatus, Rollen, Gruppenmitglieder, Abonnenten, Kunden,
+fremde Einstellungen, Warenkörbe und Merklisten). **Eine Site, die eine Funktion zu `ExposedFunctionList[]` hinzufügt,
+übernimmt die Verantwortung dafür, was sie liefert.**
 
 ## Fehler
 
@@ -243,7 +253,7 @@ ExposedFunctionList[]=<section>::<method>
   weggelassene), aus Deklarationen typisierte Beschreibungen, ein Aufruf mit den Prüfungen des Dienstes (POST,
   Header-Anmeldung, abgebildete Ablehnungen), die typisierten Komponenten.
 - Sandbox (das offizielle Container-Image auf SQLite, alle mitgelieferten Erweiterungen): die Anzahlen oben; mit
-  eingeschaltetem Bereich hat das OpenAPI-Dokument 699 `services`-Pfade und ist gültiges OpenAPI 3.1; die SDL hat 699
+  eingeschaltetem Bereich hatte das OpenAPI-Dokument 699 `services`-Pfade (627, seit die Standardliste Feldwerte und Daten anderer Benutzer weglässt) und ist gültiges OpenAPI 3.1; die SDL hat 699
   Felder; Lesezugriffe über REST und GraphQL beantwortet; die zehn typisierten Funktionen mit `ValidateAnswers=enabled`
   gegen echte Antworten geprüft; eine Änderung anonym abgelehnt (401) und mit einem Admin-Schlüssel über REST und
   GraphQL ausgeführt; `expini::get` und `exp::core` freigegeben und trotzdem nicht ausgeliefert.
