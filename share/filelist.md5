@@ -32,7 +32,7 @@ da08b7036fa3ea877d5b1208eeb18149  CONTRIBUTING.md
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-38118959421051bd979b2dd5ff122ecc  autoload/ezp_kernel.php
+4cbb3ac054311459e46304e428e7344d  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -25235,7 +25235,7 @@ cbb0a35ff5887c0770e127911ae33746  kernel/classes/expviewparameters.php
 f1cd806228091f59c3842f2eaf2e2f00  kernel/classes/expweakpasswordlist.php
 c24e7dcf70f056f427e453824859635e  kernel/classes/expwebsitesidebarmigration.php
 fabe7a6c384dfcfd7bc59e51dc61f884  kernel/classes/ezaudit.php
-cdf6dd20d2a9d623e0db83520c8ee6e2  kernel/classes/ezbasket.php
+0f5479bc4e86bf9998fad3453ac9b882  kernel/classes/ezbasket.php
 218b81340734aebd0f08013c977c1940  kernel/classes/ezbinaryfilehandler.php
 f1d83570c03ff8aaaae8f6cae6623267  kernel/classes/ezcache.php
 8c86ab23422c2f303ea626277b024c8b  kernel/classes/ezcachetrash.php
@@ -26515,7 +26515,7 @@ aac65e7fd766d8fa5b4e1f8fd0133409  kernel/private/classes/commands/velocity.php
 53b1ff93104b579524e588101c979484  kernel/private/classes/commands/warm.php
 9bba090c1bd7169977da1371e6055c3f  kernel/private/classes/commands/webserver.php
 68cd54528cd51af1f8c781c539b56955  kernel/private/classes/cronjobs/audit.php
-17a656eb235ee84f5ce22000cf75a941  kernel/private/classes/cronjobs/basket_cleanup.php
+0bed773da826e876841cf9f8738b4553  kernel/private/classes/cronjobs/basket_cleanup.php
 ceb11775852e71f1401ad5ad90e43886  kernel/private/classes/cronjobs/cachecleanup.php
 09f7fb1bc1c8a41bb835aaf85c30ad77  kernel/private/classes/cronjobs/cleanuprss.php
 c6a94a7c74f94d0c6423097034b349e4  kernel/private/classes/cronjobs/clusterpurge.php
@@ -32040,7 +32040,7 @@ da9dbd968566c4bcbb2c6b6b9ad2de39  openspec/specs/newsletter/graphql-api/spec.md
 7f74bf556949e404896bda63dfefd596  openspec/specs/newsletter/layout-editions/spec.md
 dd9f94fa956861a416027ecc3facbb60  openspec/specs/newsletter/queue-delivery/spec.md
 1e640deae4327abcc0f0ea8997d5d5bd  openspec/specs/newsletter/signup-consent/spec.md
-9f95035e5fd7bb172b68ccde40e5a9c4  doc/eng-us/headless/README.md
+76cd1f30448cea3d0d99ab2c72d18515  doc/eng-us/headless/README.md
 0becbe3e3b416a6c5c642f59b3b8ce03  doc/eng-us/headless/accounts.md
 3afdbd91b4320ffc08e4feedded2305b  doc/eng-us/headless/analytics-and-audit.md
 7018768cc2d0879991e617c173509afd  doc/eng-us/headless/overview.md
@@ -32068,7 +32068,7 @@ f1d702c5811e6e8375d03dba93afeea4  doc/ger-de/headless/graphql-referenz.md
 e79cb68d4ee57c36f7262627dd7dbb13  doc/ger-de/headless/leitfaden-fuer-maintainer.md
 3bd4ce3bb9b6e11023a947064a6778f4  doc/ger-de/headless/medien.md
 66056dcee7f76eadd84caadd48c9b0b0  doc/ger-de/headless/mehrere-sites.md
-0578a3349ac85013628912d05c53b15d  doc/ger-de/headless/README.md
+30faf263d3c1f0066f20261d629cb20b  doc/ger-de/headless/README.md
 aa948bd9c810de631efa9e1e35c6a247  doc/ger-de/headless/analyse-und-audit.md
 0f5da1250c859431153b14b3b1c8b560  doc/ger-de/headless/rezepte.md
 0e69c9c16ebfc9df7ae68f9d58cceda3  doc/ger-de/headless/seo-und-routing.md
