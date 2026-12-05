@@ -51,6 +51,9 @@ class expApiBulkOperations implements expApiOperationEventProvider
     /** Parameters a job keeps that are not answered (the rows of an import: their number instead) */
     const HIDDEN_PARAMS = array( 'rows', 'data' );
 
+    /** The job types whose finished job has a file to download: type => its class (static file(), FORMATS) */
+    const FILE_TYPES = array( 'contentexport' => 'expContentJobContentExport', 'pdfexport' => 'expContentJobPdfExport' );
+
     /** The secret that signs the download addresses of exports */
     const SIGNING_SECRET = 'api_bulk_export_signing';
 
@@ -270,13 +273,23 @@ class expApiBulkOperations implements expApiOperationEventProvider
                 throw new expApiProblem( 409, $e->getMessage(), 'locked' );
             throw new expApiProblem( 422, $e->getMessage(), 'refused' );
         }
-        $class = 'Exponential\\View\\Kernel\\Content\\Job';
-        if ( self::$spawner !== null )
-            $spawned = (bool)call_user_func( self::$spawner, $job );
-        else
-            $spawned = class_exists( $class ) ? (bool)$class::spawnWithoutSession( $job ) : (bool)$job->spawn();
+        $spawned = self::spawn( $job );
         $fresh = expContentJob::fetch( $job->id() );
         return array( 'dryRun' => false, 'plan' => $plan, 'job' => self::answer( $fresh ? $fresh : $job, $call->user ), 'spawned' => $spawned );
+    }
+
+    /**
+     * Starts the worker of a new job as the job pages do (without the request's session).
+     *
+     * @param expContentJob $job
+     * @return bool it was started; otherwise the cronjob part starts it
+     */
+    public static function spawn( expContentJob $job )
+    {
+        $class = 'Exponential\\View\\Kernel\\Content\\Job';
+        if ( self::$spawner !== null )
+            return (bool)call_user_func( self::$spawner, $job );
+        return class_exists( $class ) ? (bool)$class::spawnWithoutSession( $job ) : (bool)$job->spawn();
     }
 
     public static function cancel( array $input, expApiOperationCall $call )
@@ -291,18 +304,32 @@ class expApiBulkOperations implements expApiOperationEventProvider
 
     public static function download( array $input, expApiOperationCall $call )
     {
-        $job = self::visibleJob( (string)$input['id'], $call->user );
-        if ( $job->type() !== 'contentexport' )
+        return self::signedDownload( self::visibleJob( (string)$input['id'], $call->user ), $call, '/bulk/content-jobs/' );
+    }
+
+    /**
+     * A short-lived signed address of the file of a finished job with a file (FILE_TYPES), for its owner or
+     * content/jobs.
+     *
+     * @param expContentJob $job a job the user may see
+     * @param expApiOperationCall $call
+     * @param string $route the path below the API version where the file is served, before the job id
+     * @return array url, expires, name, format, bytes, sha256
+     */
+    public static function signedDownload( expContentJob $job, expApiOperationCall $call, $route )
+    {
+        if ( !isset( self::FILE_TYPES[$job->type()] ) )
             throw new expApiProblem( 404, 'The job ' . $job->id() . ' is not an export.' );
         if ( $job->userID() !== (int)$call->user->attribute( 'contentobject_id' ) && !self::seesAll( $call->user ) )
             throw new expApiProblem( 403, 'The file of an export is for the user who asked for it, or content/jobs.' );
-        $file = expContentJobContentExport::file( $job );
+        $class = self::FILE_TYPES[$job->type()];
+        $file = $class::file( $job );
         if ( $job->state() !== 'done' || !is_file( $file ) )
             throw new expApiProblem( 409, 'The export is ' . $job->state() . '; its file is there once it is done.', 'not_ready' );
         $expires = time() + self::linkTtl();
         $prefix = rtrim( (string)eZINI::instance( 'rest.ini' )->variable( 'System', 'ApiPrefix' ), '/' );
         $result = $job->result();
-        return array( 'url' => $call->baseUrl . $prefix . expContentApi::PATH . '/bulk/content-jobs/' . rawurlencode( $job->id() ) . '/file?expires=' . $expires
+        return array( 'url' => $call->baseUrl . $prefix . expContentApi::PATH . $route . rawurlencode( $job->id() ) . '/file?expires=' . $expires
                                  . '&signature=' . self::signature( $job->id(), $expires ),
                       'expires' => gmdate( 'Y-m-d\TH:i:s\Z', $expires ), 'name' => (string)( $result['name'] ?? basename( $file ) ),
                       'format' => (string)( $result['format'] ?? '' ), 'bytes' => (int)filesize( $file ), 'sha256' => (string)( $result['sha256'] ?? '' ) );
@@ -389,7 +416,7 @@ class expApiBulkOperations implements expApiOperationEventProvider
     /**
      * @return expContentJob a job the user may see; 404 for one they may not, as for an unknown one
      */
-    protected static function visibleJob( $id, eZUser $user )
+    public static function visibleJob( $id, eZUser $user )
     {
         $job = expContentJobStore::validID( $id ) ? expContentJob::fetch( $id ) : null;
         if ( !$job || !self::canAccess( $job, $user ) )
@@ -454,7 +481,7 @@ class expApiBulkOperations implements expApiOperationEventProvider
      * @param array $value
      * @return array|stdClass a JSON object also when empty
      */
-    protected static function object( array $value )
+    public static function object( array $value )
     {
         return $value ? $value : new stdClass();
     }

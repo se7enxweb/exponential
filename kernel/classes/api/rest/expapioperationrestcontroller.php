@@ -42,6 +42,10 @@ class expApiOperationRestController extends expContentApiRestController
         if ( $catalogue->operation( 'bulk.contentJobs.download' ) !== null )
             $routes['expApiOperation_bulk_content_jobs_id_file'] = new ezpRestVersionedRoute(
                 new ezpMvcRailsRoute( '/bulk/content-jobs/:id/file', __CLASS__, array( 'http-get' => 'exportFile' ) ), expContentApi::VERSIONS );
+        // the PDF of the set export, for a signed address of export.pdfDownload
+        if ( $catalogue->operation( 'export.pdfDownload' ) !== null )
+            $routes['expApiOperation_export_pdf_id_file'] = new ezpRestVersionedRoute(
+                new ezpMvcRailsRoute( '/export/pdf/:id/file', __CLASS__, array( 'http-get' => 'exportFile' ) ), expContentApi::VERSIONS );
         return $routes;
     }
 
@@ -57,17 +61,19 @@ class expApiOperationRestController extends expContentApiRestController
         $expires = isset( $this->request->get['expires'] ) ? (string)$this->request->get['expires'] : '';
         $signature = isset( $this->request->get['signature'] ) ? (string)$this->request->get['signature'] : '';
         if ( !expContentJobStore::validID( $id ) || !expApiBulkOperations::verify( $id, $expires, $signature ) )
-            return $this->problem( 403, 'forbidden', 'The address is not valid, or it has expired: ask bulkContentJobsDownload for a new one.' );
+            return $this->problem( 403, 'forbidden', 'The address is not valid, or it has expired: ask for a new one (bulkContentJobsDownload, exportPdfDownload).' );
         $job = expContentJob::fetch( $id );
-        $file = expContentJobContentExport::file( $id );
-        if ( !$job || $job->type() !== 'contentexport' || $job->state() !== 'done' || !is_file( $file ) )
+        $class = $job && isset( expApiBulkOperations::FILE_TYPES[$job->type()] ) ? expApiBulkOperations::FILE_TYPES[$job->type()] : null;
+        $file = $class !== null ? $class::file( $id ) : '';
+        if ( $class === null || $job->state() !== 'done' || !is_file( $file ) )
             return $this->problem( 404, 'not_found', 'The file of this export is gone (finished jobs are purged after [ContentJobSettings] KeepDays).' );
         $result = $job->result();
-        $format = isset( $result['format'] ) && isset( expContentJobContentExport::FORMATS[$result['format']] ) ? $result['format'] : 'jsonl';
+        $formats = $class::FORMATS;
+        $format = isset( $result['format'] ) && isset( $formats[$result['format']] ) ? $result['format'] : (string)key( $formats );
         $name = preg_replace( '/[^A-Za-z0-9._-]/', '', (string)( $result['name'] ?? 'export.' . $format ) );
         $response = new ezpRestMvcResult();
         $response->status = new expContentApiRestResponse( 200, (string)file_get_contents( $file ), array(
-            'Content-Type' => expContentJobContentExport::FORMATS[$format] . '; charset=UTF-8',
+            'Content-Type' => $formats[$format] . ( strpos( $formats[$format], 'text/' ) === 0 || $format === 'jsonl' ? '; charset=UTF-8' : '' ),
             'Content-Disposition' => 'attachment; filename="' . $name . '"',
             'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff' ) + $this->rateHeaders );
         return $response;
