@@ -6,6 +6,7 @@
 
     <div class="a4-page-head">
         <h1>{'Notifications'|i18n( 'design/admin/usernotification' )}</h1>
+        <p><a href={'usernotification/preferences'|ezurl}>{'Notification channels'|i18n( 'design/admin/usernotification' )}</a></p>
     </div>
 
     <form class="a4-filterbar" method="post" action={'usernotification/action'|ezurl}>

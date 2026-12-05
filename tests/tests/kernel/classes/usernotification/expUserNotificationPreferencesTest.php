@@ -34,6 +34,33 @@ class expUserNotificationPreferencesTest extends PHPUnit\Framework\TestCase
         $this->assertTrue( expUserNotificationPreferences::anyOptional( array( 'system', 'email' ) ) );
     }
 
+    /** The administration's channel page: a posted form changes only the optional switches it carried */
+    public function testAPostedFormChangesOnlyTheOptionalSwitchesItShowed()
+    {
+        $overview = array(
+            array( 'type' => 'a.one', 'label' => 'One', 'channels' => array(
+                array( 'channel' => 'system', 'enabled' => true, 'required' => true, 'available' => true ),
+                array( 'channel' => 'email', 'enabled' => true, 'required' => false, 'available' => true ),
+                array( 'channel' => 'log', 'enabled' => false, 'required' => false, 'available' => true ) ) ),
+            array( 'type' => 'b.two', 'label' => 'Two', 'channels' => array(
+                array( 'channel' => 'system', 'enabled' => true, 'required' => true, 'available' => true ),
+                array( 'channel' => 'email', 'enabled' => true, 'required' => false, 'available' => false ) ) ),
+        );
+        // email of a.one unchecked, log of a.one checked, b.two untouched, the system box and an unknown type posted
+        $posted = array( 'a.one' => array( 'log' => '1', 'system' => '1' ), 'b.two' => array( 'email' => '1' ), 'x.y' => array( 'email' => '1' ) );
+        $this->assertSame( array( array( 'type' => 'a.one', 'channel' => 'email', 'enabled' => false ),
+                                  array( 'type' => 'a.one', 'channel' => 'log', 'enabled' => true ) ),
+                           expUserNotificationPreferences::changes( $overview, $posted ) );
+        // nothing checked: every optional channel goes off, the system channel never appears
+        $this->assertSame( array( array( 'type' => 'a.one', 'channel' => 'email', 'enabled' => false ),
+                                  array( 'type' => 'b.two', 'channel' => 'email', 'enabled' => false ) ),
+                           expUserNotificationPreferences::changes( $overview, array() ) );
+        // with Shown, a switch the form did not carry keeps its state
+        $this->assertSame( array( array( 'type' => 'a.one', 'channel' => 'email', 'enabled' => false ) ),
+                           expUserNotificationPreferences::changes( $overview, array(), array( 'a.one' => array( 'email' => '1' ) ) ) );
+        $this->assertSame( array(), expUserNotificationPreferences::changes( $overview, array(), array() ) );
+    }
+
     public function testWhatCannotBeSwitched()
     {
         $this->assertSame( 'unknown_type', expUserNotificationPreferences::refusal( 'x', 'email', false, array( 'email' ) ) );

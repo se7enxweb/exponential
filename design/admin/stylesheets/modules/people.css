@@ -597,3 +597,11 @@ html.a4-js .a4-section-head:has(> #role-list-title) > label.exp-js-only[hidden] 
   .a4-page a.a4-collaboration-chip.is-current,
   .a4-user-pw-toggle[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
 }
+
+/* ---- notification channels: the user's own channel switches per kind (usernotification/preferences) ---------- */
+
+/* The kind's name above its identifier; each switch beside its badge (always on, not set up) */
+.a4-notif-prefs .a4-notif-title { display: block; font-weight: var(--a4-weight-strong); color: var(--a4-ink); }
+.a4-notif-prefs .a4-notif-meta { display: block; color: var(--a4-muted); font-size: var(--a4-text-xs); font-weight: normal; }
+.a4-notif-prefs .a4-chips > li { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-1); }
+.a4-notif-prefs .a4-actions { margin-top: var(--a4-space-3); }
