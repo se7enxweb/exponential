@@ -177,7 +177,7 @@ class expApiNotificationOperations implements expApiOperationEventProvider
                    'handler' => array( __CLASS__, 'preferences' ) ) + $common,
             array( 'id' => 'notifications.preferences.set', 'kind' => 'mutation', 'http' => array( 'PUT', '/preferences' ),
                    'summary' => 'Switches a channel of a notification type on or off for the requester\'s own account; never the system channel, never a channel the site does not send the type to.',
-                   'input' => $object( array( 'type' => array( 'type' => 'string', 'pattern' => '^[a-z][a-z0-9_.]{0,99}$' ),
+                   'input' => $object( array( 'type' => array( 'type' => 'string', 'maxLength' => 100, 'pattern' => self::TYPE_PATTERN ),
                                               'channel' => array( 'type' => 'string', 'pattern' => '^[a-z][a-z0-9_]{0,49}$' ),
                                               'enabled' => array( 'type' => 'boolean' ) ), array( 'type', 'channel', 'enabled' ) ),
                    'output' => $ref( 'NotificationsTypePreference' ), 'scope' => 'read',
