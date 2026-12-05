@@ -91,7 +91,8 @@ not miss events.
 | `mutation` | a GraphQL mutation succeeded (also a package's mutation), or a migration's summary | `mutation` names it (`createContent`, `newsletterUnsubscribed`, `migration`) | the content now |
 | `clear` | the content caches were cleared as a whole | no object; `data.scope` is `content` or `graphql` | `null` |
 | `ping` | a webhook test (`--test`, the Test button); never in the journal | no object | |
-| `<package>.<name>` | an event a package registers (`newsletter.subscription.confirmed`) | the fields the kind declares in `data` | |
+| `<package>.<name>` | an event a package registers (`newsletter.subscription.confirmed`) | the fields the kind declares in `data`; `purgeTags` the tags the package names | |
+| `layout.publish` | a layout of Exponential Layouts was published (the editor, or `publishLayout`); declared by the kernel's layouts extension, heard with `explayouts_ui_api/read` | `data`: `layoutId`, `identifier`, `shared`; `purgeTags`: `lay<layoutId>` | |
 
 A mutation writes **two** events: the content event it caused (`publish`, `move` ...) and a `mutation` event naming
 the mutation. Receivers that purge caches can ignore `mutation`.

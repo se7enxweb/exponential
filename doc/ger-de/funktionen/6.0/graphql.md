@@ -207,6 +207,8 @@ type Query {
   tag(id: Int, remoteId: String, path: String, language: String): Tag          # solange eztags aktiv ist
   tags(parentId: Int = 0, keyword: String, limit: Int, offset: Int, language: String): [Tag!]!
   layout(id: Int, identifier: String, urlAlias: String): Layout                # solange explayouts aktiv ist
+  layoutDraft(id: Int, identifier: String): LayoutDraft                        # für Redakteure von Layouts
+  layoutPreview(token: String!, language: String): Layout                      # mit einem Layout-Vorschau-Token
   currentUser: User!
   siteaccess: SiteAccess!
   translations: [Language!]!
@@ -222,6 +224,7 @@ type Query {
 | `search` | den Inhalten, die die Suchmaschine findet, nach Text und Filtern (siehe [Suche](#suche)) |
 | `tag`, `tags` | Tags von eztags (siehe [Tags](#tags)) |
 | `layout` | einem Layout des Seitenbaukastens (siehe [Layouts](#layouts)) |
+| `layoutDraft`, `layoutPreview` | dem Entwurf eines Layouts, und einem Layout mit den Entwürfen, die ein Vorschau-Token nennt (siehe [Layouts ändern](#layouts-ändern-entwürfe-blöcke-veröffentlichen)) |
 | `currentUser` | `id`, `login`, `name`, `anonymous`, `signedInBy` des Benutzers, als der die Anfrage läuft |
 | `siteaccess` | `name`, `languages`, `rootNodeId`, `schemaHash` |
 | `translations` | den Inhaltssprachen der Installation: `code` und `name` |
@@ -274,6 +277,7 @@ Felder, die jeder Inhalt hat:
 | `name` | `String!` | der Name, in der gelesenen Übersetzung |
 | `classIdentifier`, `className` | `String!` | die Klasse |
 | `published`, `modified` | `String` | ISO 8601 (`2026-10-29T13:45:00+00:00`) |
+| `currentVersion` | `Int!` | die Nummer der jetzt veröffentlichten Version (bei einem gelesenen Entwurf: die veröffentlichte, nicht die des Entwurfs); `publishDraft(expectedVersion:)` prüft sie |
 | `language` | `String!` | die Übersetzung, in der die Felder gelesen werden |
 | `languages` | `[String!]!` | seine Übersetzungen |
 | `mainLanguage` | `String!` | die Sprache, in der es zuerst geschrieben wurde |
@@ -604,16 +608,86 @@ Seitenbaukastens, seine Zonen und deren Blöcke, damit ein Frontend eine Seite s
 
 - `Layout`: `id`, `identifier`, `name`, `type` (der Layouttyp aus `explayouts.ini`), `shared`, `modified`, `zones`,
   `zone(identifier)`.
-- `LayoutZone`: `identifier`, `linkedLayoutId`, `linkedZone`, `blocks`.
-- `LayoutBlock`: `id`, `definition` (die Blockdefinition: `list`, `title`, `html` ...), `viewType`, `itemViewType`,
-  `name`, `position`, `placeholder`, `parameters` (`name`, `value` wie gespeichert), `parameter(name)`,
+- `LayoutZone`: `identifier`, `linkedLayoutId`, `linkedZone` (die erste Verknüpfung, wie gespeichert),
+  `sourceLayoutId`, `sourceZone` (das Layout und die Zone, deren Blöcke sie zeigt: das Ende ihrer Verknüpfungskette,
+  wie der Kernel ihr mit einer Liste der besuchten Zonen folgt; eine Zone mit eigenen Blöcken nennt ihr eigenes Layout
+  und sich selbst), `blocks`.
+- `LayoutBlock`: `id`, `uuid`, `definition` (die Blockdefinition: `list`, `title`, `html` ...), `viewType`,
+  `itemViewType`, `name`, `position`, `placeholder`, `parameters` (`name`, `value` wie gespeichert), `parameter(name)`,
   `collectionType` (`manual`, `dynamic` oder null), `items` (die von Hand in seine Sammlung gelegten Inhalte, an ihren
   Orten, so wie der Benutzer sie lesen darf), `children` (die Blöcke eines Containers).
-- Nur veröffentlichte Layouts der Site werden beantwortet: nie ein Entwurf, nie ein Layout der Administration. Die
+- `id` ist die ID einer Zeile: Der Entwurf und jede Veröffentlichung kopieren die Blöcke in neue Zeilen. `uuid` ist
+  der Block selbst, im Entwurf und nach der Veröffentlichung derselbe (seit 6.0.15 mit explayouts 1.4.58 und
+  explayouts_core 1.0.16; ein vorher gespeicherter und noch nicht nachgetragener Block antwortet `block-<id>`, was sich
+  beim Veröffentlichen ändert).
+- `layout` nimmt genau eines von `id`, `identifier`, `urlAlias`; ein ausdrückliches `null` ist kein Argument, also
+  wird `layout(id: null)` mit `BAD_USER_INPUT` abgelehnt und nie mit dem Layout der Startseite beantwortet.
+- `layout` beantwortet nur veröffentlichte Layouts der Site: nie einen Entwurf, nie ein Layout der Administration. Die
   Abfrage einer dynamischen Sammlung läuft, wenn die Seite gerendert wird; ihr Block liefert seinen `collectionType`
   und seine Parameter, aber keine Einträge.
+- Eine Antwort mit einem veröffentlichten Layout nennt sein [Purge-Tag](#geschwindigkeit) `lay<id>`, und `lay<id>` der
+  Layouts, die seine verknüpften Zonen zeigen (die erste Verknüpfung und das Ende der Kette). Das Veröffentlichen eines
+  Layouts vermerkt das Ereignis `layout.publish` mit den `purgeTags` `lay<id>`: Ein Frontend leert jede Seite, die das
+  Layout zeigte, oder einen geteilten Kopf- oder Fußbereich darin.
 - Die Parameter und die Sammlungen der Blöcke einer Ebene kommen in je einem Stapel, die Einträge einer Sammlung mit
   einer Abfrage.
+
+### Layouts ändern: Entwürfe, Blöcke, Veröffentlichen
+
+Mit explayouts_core und `LayoutEditor=enabled` (graphql.ini `[GraphQLSettings]`; **standardmäßig ausgeschaltet**) bringt
+die Schema-Erweiterung von explayouts die Entwürfe des Layout-Editors in die API, für einen Live-Editor, der eine Seite
+dort ändert, wo sie gezeigt wird. Ausgeschaltet sind `layoutDraft`, `layoutPreview`, die Mutationen unten und die
+Ereignisart `layout.publish` nicht im Schema (eine Abfrage danach ist `VALIDATION`), und die Erweiterung meldet
+`explayouts/2` statt `explayouts/2+editor`; `uuid`, `sourceLayoutId`, `sourceZone` und die Tags `lay<id>` gibt es in
+beiden Fällen. Einschalten mit `./console exp:graphql:enable --layout-editor --apply` (mit `--siteaccess=` auch im
+Siteaccess der Administration: ein Veröffentlichen im Layout-Editor vermerkt `layout.publish` dort, wo es läuft). Jedes dieser Felder braucht die Richtlinie des
+Layout-Editors, `explayouts_ui_api/edit` (ohne sie `FORBIDDEN`), und die Mutationen folgen den
+[Regeln jeder Mutation](#mutationen): `POST`, angemeldet, `graphql:write` für einen API-Schlüssel, das Formular-Token
+für eine Sitzung, im Audit als `content.graphql.mutation` erfasst (das Objekt ist `layout`), der Antwort-Cache wird
+geleert.
+
+| Feld | Tut |
+|---|---|
+| `layoutDraft(id \| identifier)` | der Entwurf eines Layouts (`LayoutDraft`: die Felder von `Layout` und `publishedId`), oder null, wenn es keinen hat |
+| `createLayoutDraft(id \| identifier)` | der Entwurf: aus dem veröffentlichten Layout angelegt (Blöcke, Parameter, Sammlungen), oder der vorhandene; Status `DRAFT` |
+| `updateLayoutBlock(layoutId, blockId \| uuid, parameters, viewType, itemViewType, name)` | ändert einen Block des Entwurfs: Parameter (`LayoutBlockParameterInput`: `name`, `value`; ein Wert null entfernt einen), eine Ansicht und eine Eintragsansicht seiner Definition, seinen Namen; Status `DRAFT` |
+| `publishLayout(id)` | veröffentlicht den Entwurf (Status `PUBLISHED`); die Zeile des Entwurfs ist weg, `published` ist jetzt das Layout; vermerkt das Ereignis `layout.publish` |
+| `discardLayoutDraft(id)` | entfernt den Entwurf (Status `DELETED`); ein nie veröffentlichtes Layout behält seinen Entwurf |
+| `createLayoutPreviewToken(layoutId, contents, ttl)` | ein Token für `layoutPreview(token:)` (`LayoutPreviewToken`: `token`, `expires`, `layoutId`, `contents`) |
+| `layoutPreview(token, language)` | der Entwurf (sonst das veröffentlichte Layout), den das Token nennt, mit den Inhaltsversionen, die es nennt, statt der veröffentlichten; ohne Anmeldung |
+
+- `id`/`layoutId` ist die ID einer der beiden Zeilen des Layouts, der veröffentlichten oder des Entwurfs.
+  `publishLayout` und das Veröffentlichen im Editor sind derselbe Code (`expLayoutsCoreLayoutService::publish()`), der
+  nur einen Entwurf veröffentlicht.
+- Ein Block wird über `uuid` (im Entwurf und im veröffentlichten Layout dieselbe) oder über `blockId` benannt; eine ID
+  des veröffentlichten Layouts benennt den Block des Entwurfs mit derselben uuid. Ein Block, den eine verknüpfte Zone
+  zeigt, gehört zum geteilten Layout und wird abgelehnt (`FORBIDDEN`): Ändern Sie ihn im Entwurf jenes Layouts, wie der
+  Editor es tut.
+- Eine Ansicht oder Eintragsansicht, die die Definition des Blocks (`explayouts.ini [BlockDefinition_*]`) nicht nennt,
+  ist `BAD_USER_INPUT`, ebenso ein Parametername, der nicht aus Buchstaben, Ziffern, `_`, `.`, `-` besteht (am Anfang
+  ein Buchstabe), mehr als 100 Parameter und ein Wert über 64 KiB.
+- `layoutDraft(id: null)` wird abgelehnt wie `layout(id: null)`.
+- Ein Layout-Vorschau-Token nennt das Layout über seinen Bezeichner und bis zu 50 Inhaltsversionen
+  (`PreviewVersionInput`: `id`, `version`), jede eine Version, die der Benutzer lesen darf (ein eigener Entwurf, oder
+  mit `content/versionread`). Es ist signiert wie ein Vorschau-Token für Inhalte, unter dem eigenen Präfix `expl1`,
+  also wird keine Art für die andere gehalten; es gilt `PreviewTokenTtl` (höchstens `MaxPreviewTokenTtl`). Die Antwort
+  von `layoutPreview` nennt kein Purge-Tag des Layouts und ist nie für einen geteilten Cache.
+
+```graphql
+mutation { createLayoutDraft(identifier: "home") { status layout { id publishedId } } }
+mutation {
+  updateLayoutBlock(layoutId: 29, uuid: "9f0c2f4e-5b1a-4d43-8a43-1f0b8f1c1e2a",
+                    parameters: [{ name: "title", value: "Frühling" }], viewType: "title_large") {
+    status block { id uuid viewType parameters { name value } }
+  }
+}
+mutation { createLayoutPreviewToken(layoutId: 29, contents: [{ id: 59338, version: 4 }], ttl: 600) { token expires } }
+mutation { publishLayout(id: 29) { status published { id modified } } }
+```
+
+Eine Installation, die explayouts auf 1.4.58 aktualisiert, führt `update/database/<engine>/1.4/dbupdate-1.4.57-1.4.58.sql`
+von explayouts aus und dann `php bin/php/ezexec.php extension/explayouts/bin/php/backfill_block_uuids.php`, das den
+Blöcken eines Entwurfs die uuids der veröffentlichten Blöcke gibt, aus denen sie kopiert wurden.
 
 ### Migrationen
 
@@ -744,7 +818,9 @@ Solange sie eingeschaltet sind, gelten für jede Mutation dieselben Regeln wie i
 | `createContent(parentId, classIdentifier, fields, language, remoteId, publish)` | legt Inhalt unter einem Ort an und veröffentlicht ihn (`publish: false`: lässt einen Entwurf) |
 | `updateContent(id, fields, language, publish)` | schreibt die angegebenen Felder in eine neue Version (die anderen behalten ihren Wert) und veröffentlicht sie, oder lässt einen Entwurf |
 | `translateContent(id, language, fields, publish)` | fügt eine Übersetzung hinzu: eine neue Version in der Sprache, kopiert aus der Hauptsprache |
-| `publishDraft(id, version)` | veröffentlicht einen Entwurf (einen eigenen, oder einen, den der Benutzer lesen und bearbeiten darf) |
+| `publishDraft(id, version, expectedVersion)` | veröffentlicht einen Entwurf (einen eigenen, oder einen, den der Benutzer lesen und bearbeiten darf); mit `expectedVersion` mit `CONFLICT` abgelehnt, wenn jetzt eine andere als diese Version veröffentlicht ist |
+| `updateDraft(id, version, fields, language)` | (`DraftEditing=enabled`) schreibt die angegebenen Felder in einen eigenen Entwurf, dieselbe Version (keine neue); der Entwurf bleibt ein Entwurf |
+| `discardDraft(id, version)` | (`DraftEditing=enabled`) entfernt einen Entwurf (einen eigenen, oder einen, den der Benutzer bearbeiten darf; der Entwurf eines nie veröffentlichten Inhalts nimmt den Inhalt mit), Status `DELETED` |
 | `deleteContent(id \| nodeId, trash)` | entfernt einen Ort (`nodeId`) oder jeden Ort eines Objekts (`id`); in den Papierkorb, außer mit `trash: false` |
 | `moveContent(nodeId, newParentId)` | verschiebt einen Ort unter einen anderen |
 | `hideContent(nodeId)`, `revealContent(nodeId)` | verbirgt einen Ort samt dem Inhalt darunter oder macht ihn wieder sichtbar |
@@ -794,6 +870,19 @@ Erst ein Entwurf, ein Blick darauf, dann veröffentlichen:
 mutation { updateContent(id: 59338, fields: [{ identifier: "name", value: "Neuigkeiten und Geschichten" }], publish: false) { status version } }
 mutation { createPreviewToken(id: 59338, version: 2, ttl: 600) { token expires } }
 mutation { publishDraft(id: 59338, version: 2) { status content { name } } }
+```
+
+Mit `DraftEditing=enabled` (graphql.ini `[GraphQLSettings]`; **standardmäßig ausgeschaltet**, eingeschaltet mit
+`./console exp:graphql:enable --draft-editing --apply`) schreibt ein Editor, der oft speichert, in einen Entwurf: das erste Speichern mit `updateContent(publish: false)`, jedes
+weitere mit `updateDraft(id:, version:)`, das in dieselbe Version schreibt, statt jedes Mal eine neue aus der
+veröffentlichten anzulegen. `discardDraft` entfernt einen Entwurf, der nicht gebraucht wird (die Schaltfläche
+Verwerfen). Arbeiten mehrere Redakteure zugleich, lesen Sie beim Beginn des Entwurfs `currentVersion` mit dem Inhalt
+und geben Sie sie `publishDraft` als `expectedVersion` mit: Hat inzwischen jemand eine andere Version veröffentlicht,
+wird das Veröffentlichen mit `CONFLICT` abgelehnt, und nichts wird veröffentlicht.
+
+```graphql
+mutation { updateDraft(id: 59338, version: 2, fields: [{ identifier: "name", value: "Nachrichten und mehr" }]) { status version } }
+mutation { publishDraft(id: 59338, version: 2, expectedVersion: 1) { status } }   # CONFLICT, wenn Version 1 nicht mehr die veröffentlichte ist
 ```
 
 ### Dateien: Multipart-Anfragen
@@ -949,10 +1038,12 @@ TypeScript-SDK (`@exponentialcms/client`) gibt ihnen die Namen, die Frontends ve
 | `node.hidden`, `node.revealed` | `hide`, `reveal` | wie oben |
 | `node.deleted` | `trash`, `delete` | wie oben |
 | `cache.cleared` | `clear` | `ez-all` |
+| `layout.published` | `layout.publish` (explayouts) | `lay<layoutId>`: die `purgeTags` des Ereignisses |
 
-Ein Webhook für ein Frontend nennt die Arten, auf die es reagiert, `clear` darunter:
+Jedes Ereignis trägt seine `purgeTags`; ein Empfänger, der leert, was sie nennen, braucht keine eigene Tabelle. Ein
+Webhook für ein Frontend nennt die Arten, auf die es reagiert, `clear` darunter:
 `./console exp:graphql:webhooks --add=front --url=https://front.example.com/api/revalidate
---events=publish,update,move,hide,reveal,trash,delete,clear --apply`.
+--events=publish,update,move,hide,reveal,trash,delete,clear,layout.publish --apply`.
 
 ### Ereignisarten von Paketen
 
@@ -1014,6 +1105,15 @@ unbekannte Art oder eine an ein Objekt gebundene Art ohne ihr Objekt wird protok
 `packageEvent()` antwortet, ob es das Ereignis vermerkt hat; es wirft nie, die Anfrage, die es meldet, scheitert also
 nie daran. Während einer Migration folgt ein Paketereignis `events: none` und trägt sonst das Feld `migration`, wird
 aber nie in eine `summary` eingerechnet.
+
+**Purge-Tags.** Ein Ereignis einer Paketart leert nichts, außer das Paket nennt die Tags, die seine Antworten tragen:
+das fünfte Argument von `packageEvent()` (`array( 'lay29' )`), Tags so, wie die Antworten sie nennen (Kleinbuchstaben
+und Bindestriche, Ziffern am Ende, höchstens 100). Sie sind die `purgeTags` des Ereignisses, in der Nutzlast eines
+Webhooks und in einer Subscription.
+
+**Die Arten, die der Kernel mitbringt.** Die Schema-Erweiterung von explayouts meldet `layout.publish` an (Felder
+`layoutId`, `identifier`, `shared`; Richtlinie `explayouts_ui_api/read`; Purge-Tag `lay<layoutId>`), einmal vermerkt
+bei jedem Veröffentlichen eines Layouts, über `publishLayout` oder über den Layout-Editor (ab explayouts_core 1.0.16).
 
 **Wer es bekommt.** Ein Webhook bekommt ein Paketereignis nur, wenn seine `Events[]` die Art oder ihren Namensraum
 nennen (`Events[]=shop.*`); ein Endpunkt, der keine Ereignisse nennt, bekommt weiter nur die Arten des Kernels, wie
@@ -1550,6 +1650,7 @@ Ein Fehler folgt der GraphQL-Spezifikation, mit `extensions.code` und `extension
 | `DISABLED` | die API ist in diesem Siteaccess ausgeschaltet (HTTP 404), oder eine Mutation, wo Mutationen aus sind |
 | `FORBIDDEN` | eine Mutation, die die Anfrage nicht senden darf (anonym, ein Schlüssel ohne `graphql:write`, eine Sitzung ohne ihr Formular-Token), eine Änderung, die die Richtlinien des Benutzers nicht erlauben, oder ein ungültiges Vorschau-Token |
 | `NOT_FOUND` | eine Mutation an Inhalt, der nicht da ist oder den der Benutzer nicht lesen darf (eine Abfrage antwortet auf solchen Inhalt mit `null`) |
+| `CONFLICT` | was die Mutation ändert, hat sich bewegt, seit der Aufrufer es gelesen hat (`publishDraft` mit einer `expectedVersion`, die nicht mehr veröffentlicht ist); nichts wurde geändert |
 | `INTERNAL` | ein Fehler des Codes, oder die Bibliothek fehlt (HTTP 503) |
 | `PERSISTED_QUERY_NOT_FOUND` | keine gespeicherte Abfrage hat diese Id oder diesen Hash (die Meldung ist `PersistedQueryNotFound`, wie Apollo Client sie erwartet) |
 | `PERSISTED_QUERY_NOT_SUPPORTED` | gespeicherte Abfragen sind abgeschaltet (`PersistedQueries=disabled`; die Meldung ist `PersistedQueryNotSupported`) |
@@ -1831,7 +1932,7 @@ lesen.
 `DefaultListLimit`, `PersistedQueries`, `AutomaticPersistedQueries`, `MaxPersistedQueries`, `PersistedQueriesOnly`,
 `PersistedQueryDirectoryList[]`, `MaxQueryLength`, `ResponseCache`, `ResponseCacheTtl`, `CredentialCacheTtl`, `CacheTags`, `RateLimit`,
 `RateLimitAnonymous`, `RateLimitWindow`, `RateLimitPublicKey`, `SchemaExtensionList[]`, `ImageAliasList[]`, `MutationsEnabled`,
-`AnonymousMutations`, `MaxUploadSize`, `UploadCheckList[]`, `FileDatatypeList[]`, `UploadFromUrlHostList[]`,
+`AnonymousMutations`, `DraftEditing`, `LayoutEditor`, `MaxUploadSize`, `UploadCheckList[]`, `FileDatatypeList[]`, `UploadFromUrlHostList[]`,
 `PreviewTokenTtl`, `MaxPreviewTokenTtl`, `Subscriptions`, `AnonymousSubscriptions`, `MaxSubscriptions`,
 `MaxSubscriptionsPerUser`, `MaxSubscriptionsPerAddress`, `SubscriptionHeartbeat`, `SubscriptionMaxDuration`,
 `SubscriptionIdleTimeout`, `SubscriptionPollInterval`, `Debug`), [[GraphQLNaming]](../../beispiele/ini-einstellungen/graphql/GraphQLNaming.md)

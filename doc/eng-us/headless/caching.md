@@ -334,8 +334,11 @@ export function purge(tags: string[]) {
   old URL (`c<objectId>` covers answers that showed the object).
 - **Translations.** A new translation is an `update` (or `publish`) event with `language` and `languages`; the tags
   are the same.
-- **Layouts.** Changing a layout in the layout editor writes no content event. Answers of `layout` carry the tags of
-  their items, not of the layout: give pages with layouts a TTL, or purge `ez-all` from the editor's workflow.
+- **Layouts.** Answers of `layout` carry the tags of their items and, since 6.0.15, `lay<id>` of the layout and of the
+  layouts its linked zones show (a shared header or footer). Publishing a layout (the layout editor with
+  explayouts_core 1.0.16 or later, or `publishLayout`) notes the event `layout.publish`, whose `purgeTags` are
+  `lay<id>`: purge them. With an older explayouts_core a publish through the editor notes nothing; give pages with
+  layouts a TTL there.
 - **Image aliases.** An alias made on demand is a new file, not a content change; its URL is stable once made.
 - **Over 500 tags.** The answer names `ez-all` only; any event then purges it. Split very large queries.
 

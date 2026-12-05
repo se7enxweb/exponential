@@ -307,6 +307,8 @@ sie). Fügen Sie neue Texte zu den Katalogen hinzu (die Übersetzungstests führ
 | `expGraphQLRateLimiterTest` | Ratenlimits |
 | `expGraphQLRealTimeTest`, `expGraphQLEventKindsTest`, `expGraphQLWebhookQueueLiveTest` | das Journal, Webhooks, Subscriptions, Ereignisarten von Paketen, Zustellung über die Warteschlange |
 | `expGraphQLTagsExtensionTest`, `expGraphQLLayoutsExtensionTest`, `expMigrationGraphQLExtensionTest` | die mitgelieferten Erweiterungen |
+| `expGraphQLLayoutsEditorTest`, `expGraphQLLayoutsEditorSqliteTest` | der Layout-Editor: Entwürfe, Blöcke nach uuid, Veröffentlichen, Vorschauen, `lay<id>` (der SQLite-Test braucht explayouts 1.4.58 über `EXP_TEST_EXPLAYOUTS_PATH`) |
+| `expGraphQLWriterDraftsSqliteTest` | `updateDraft`, `discardDraft`, `publishDraft(expectedVersion:)` auf SQLite |
 | `expGraphQLMessageTest` | übersetzte Meldungen |
 | `expGraphQLSetupTest`, `expGraphQLStarterTest`, `expGraphQLBenchTest` | Administration, Starter, Bench |
 | `expGraphQLLibraryMissingTest` | die API ohne die Bibliothek |

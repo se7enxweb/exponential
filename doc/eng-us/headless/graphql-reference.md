@@ -250,7 +250,9 @@ names no operation of the document."). The complexity of a query is computed wit
 | `contentClasses` | `identifiers: [String!]` | `[ContentClass!]!` | the classes of the schema for code generators; allowed only where introspection is (`INTROSPECTION_DISABLED` otherwise) |
 | `tag` | exactly one of `id`, `remoteId`, `path` (keywords from the top, `food/pasta`); `language` | `Tag` | eztags, while the extension is active |
 | `tags` | `parentId = 0`, `keyword`, `limit`, `offset`, `language` | `[Tag!]!` | eztags: the tags below a tag, or every tag with a keyword |
-| `layout` | exactly one of `id`, `identifier`, `urlAlias` | `Layout` | Exponential Layouts (explayouts): a published layout, or the layout its rules give a page |
+| `layout` | exactly one of `id`, `identifier`, `urlAlias` (an explicit `null` is none: `BAD_USER_INPUT`) | `Layout` | Exponential Layouts (explayouts): a published layout, or the layout its rules give a page |
+| `layoutDraft` | exactly one of `id`, `identifier` | `LayoutDraft` | with `LayoutEditor=enabled` (off by default, as all of the layout editor): the draft of a layout (the fields of `Layout` and `publishedId`), for `explayouts_ui_api/edit` |
+| `layoutPreview` | `token: String!`, `language` | `Layout` | the draft (else the published layout) a layout preview token names, with the content versions it names; no sign-in |
 | `migrationStatus`, `migrations`, `migrationRuns`, `migrationRun` | see [below](#tags-layouts-migrations-and-the-website-sidebar) | | the migrations, for users with `migration/read` |
 | `expwtRead` | `action: String!`, `input: String` | `ExpwtAnswer!` | a reading action of the website sidebar (expwt) |
 
@@ -520,7 +522,11 @@ ignored). Fields of the datatype `eztags` are `[Tag!]!`.
 its `zones` (`identifier`, `linkedLayoutId`, `linkedZone`, `blocks`), `zone(identifier:)`, and each block's
 `definition`, `viewType`, `itemViewType`, `name`, `position`, `placeholder`, `parameters { name value }`,
 `parameter(name:)`, `collectionType` (`manual`, `dynamic` or `null`), `items` (the content placed by hand) and
-`children` (blocks in a container). A zone linked to a zone of a shared layout shows that zone's blocks.
+`children` (blocks in a container). A zone linked to a zone of a shared layout shows that zone's blocks; `sourceLayoutId`
+and `sourceZone` name the end of the link chain (a zone of its own: its own layout and itself). A block's `uuid` is the
+same in the draft and after the publish, while its `id` changes with every copy. An answer with a published layout
+names the purge tags `lay<id>` of it and of the shared layouts it shows. The draft of a layout, its blocks, publish and
+layout previews: see the mutations above and [the GraphQL page](../features/6.0/graphql.md#changing-layouts-drafts-blocks-publish).
 
 ```graphql
 { layout(urlAlias: "") { name zones { identifier blocks { definition viewType items { name url } } } } }
@@ -571,7 +577,9 @@ to this content.", content that is not there or not readable is `NOT_FOUND`.
 | `createContent` | `parentId: Int!`, `classIdentifier: String!`, `fields: [FieldInput!]!`, `language`, `remoteId`, `publish = true` | `content/create` of the class below the parent, in the language |
 | `updateContent` | `id: Int!`, `fields: [FieldInput!]!`, `language`, `publish = true` | `content/edit` |
 | `translateContent` | `id: Int!`, `language: String!`, `fields: [FieldInput!]`, `publish = true` | `content/edit` in the new language (a role limited to languages must include it) |
-| `publishDraft` | `id: Int!`, `version: Int!` | the user's own draft, or one the user may read and edit |
+| `publishDraft` | `id: Int!`, `version: Int!`, `expectedVersion: Int` | the user's own draft, or one the user may read and edit; `CONFLICT` when `expectedVersion` is given and another version is published now |
+| `updateDraft` | `id: Int!`, `version: Int!`, `fields: [FieldInput!]!`, `language` | with `DraftEditing=enabled` (off by default): the user's own draft (the same version is written, no new one), `content/edit` in the language |
+| `discardDraft` | `id: Int!`, `version: Int!` | with `DraftEditing=enabled` (off by default): the user's own draft, or one the user may edit; status `DELETED` |
 | `deleteContent` | exactly one of `id: Int` (every location) and `nodeId: Int` (one); `trash = true` | `content/remove` |
 | `moveContent` | `nodeId: Int!`, `newParentId: Int!` | `content/edit` and `content/remove` here, `content/create` there |
 | `hideContent` / `revealContent` | `nodeId: Int!` | `content/hide` |
@@ -582,6 +590,10 @@ to this content.", content that is not there or not readable is `NOT_FOUND`.
 | `uploadImage` | `file: Upload!`, `parentId: Int!`, `name`, `alt`, `classIdentifier = "image"`, `fieldIdentifier = "image"`, `nameIdentifier = "name"`, `language`, `publish = true` | as `createContent` |
 | `uploadFromUrl` | `url: String!` and the arguments of `uploadImage` without `file` | as `createContent`; only hosts of `UploadFromUrlHostList[]` |
 | `createPreviewToken` | `id: Int!`, `version`, `language`, `ttl` | reading that version |
+| `createLayoutDraft` | exactly one of `id`, `identifier` | `explayouts_ui_api/edit`; answers `LayoutDraftPayload` (`status`, `layoutId`, `publishedId`, `layout`, `published`) |
+| `updateLayoutBlock` | `layoutId: Int!`, exactly one of `blockId: Int`, `uuid: String`; `parameters: [LayoutBlockParameterInput!]`, `viewType`, `itemViewType`, `name` | `explayouts_ui_api/edit`; a block of the draft (a block a linked zone shows is `FORBIDDEN`); answers `LayoutBlockPayload` (`status`, `block`, `layout`) |
+| `publishLayout`, `discardLayoutDraft` | `id: Int!` | `explayouts_ui_api/edit`; `LayoutDraftPayload` |
+| `createLayoutPreviewToken` | `layoutId: Int!`, `contents: [PreviewVersionInput!]` (at most 50), `ttl` | `explayouts_ui_api/edit` and reading each version; answers `LayoutPreviewToken` (`token`, `expires`, `layoutId`, `contents`) |
 
 **Fields to write** are a list of `FieldInput`:
 
@@ -853,6 +865,7 @@ the message.
 | `DISABLED` | 404 (200 for mutations) | the API is off in this siteaccess, mutations or subscriptions are off | switch it on, or use the right siteaccess |
 | `FORBIDDEN` | 200 (403 at `/api/graphql/subscribe`) | a mutation the request may not send, a change the policies do not allow, an invalid preview token, a subscription without sign-in | sign in, give the key `graphql:write`, give the role the policy |
 | `NOT_FOUND` | 200 | a mutation on content that is not there or not readable (a query answers `null` instead) | check the id and the user's read rights |
+| `CONFLICT` | 200 | `publishDraft` with an `expectedVersion` that is no longer the published version: somebody published in between; nothing was published | read the content again, merge, publish with the new `currentVersion` |
 | `INTERNAL` | 200 (503 without the library) | an error in the code | quote the request id; the server log has the details |
 | `PERSISTED_QUERY_NOT_FOUND` | 200 | no persisted query has this id or hash | store it, or send the text |
 | `PERSISTED_QUERY_NOT_SUPPORTED` | 200 | persisted queries are off | send the text |
@@ -966,7 +979,7 @@ The types every installation has (class types and the types of schema extensions
 ```graphql
 interface Content {
   id: Int!  remoteId: String!  name: String!  classIdentifier: String!  className: String!
-  published: String  modified: String  language: String!  languages: [String!]!  mainLanguage: String!
+  published: String  modified: String  currentVersion: Int!  language: String!  languages: [String!]!  mainLanguage: String!
   ownerId: Int  ownerName: String  sectionId: Int  url: String  urlAlias: String
   location: Location  mainLocation: Location  locations: [Location!]!  parent: Content
   children(classes: [String!], sortField: ContentSortField, sortOrder: SortOrder, depth: Int = 1,

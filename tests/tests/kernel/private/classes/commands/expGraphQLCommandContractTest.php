@@ -40,7 +40,7 @@ class expGraphQLCommandContractTest extends PHPUnit\Framework\TestCase
         'expgraphqlschema' => array( 'format', 'output' ),
         'expgraphqlquery' => array( 'variables', 'operation', 'as', 'format', 'id' ),
         'expgraphqlpersist' => array( 'name', 'list', 'remove', 'apply', 'format' ),
-        'expgraphqlenable' => array( 'siteaccess', 'origin', 'mutations', 'key-for', 'key-name', 'key-limited', 'key-public', 'scope', 'days', 'apply' ),
+        'expgraphqlenable' => array( 'siteaccess', 'origin', 'mutations', 'draft-editing', 'layout-editor', 'key-for', 'key-name', 'key-limited', 'key-public', 'scope', 'days', 'apply' ),
         'expgraphqldisable' => array( 'siteaccess', 'mutations', 'apply' ),
         'expgraphqlkeys' => array( 'list', 'create', 'for', 'name', 'scope', 'key-siteaccess', 'public', 'days', 'revoke', 'format', 'apply' ),
         'expgraphqlpublickey' => array( 'siteaccess', 'name', 'days', 'new', 'list', 'revoke', 'apply' ),
@@ -67,11 +67,11 @@ class expGraphQLCommandContractTest extends PHPUnit\Framework\TestCase
 
     const ERROR_CODES = array( 'FORBIDDEN', 'NOT_FOUND', 'VALIDATION', 'PARSE', 'BAD_USER_INPUT', 'DEPTH_LIMIT', 'COMPLEXITY_LIMIT',
                                'INTROSPECTION_DISABLED', 'RATE_LIMITED', 'DISABLED', 'INTERNAL', 'PERSISTED_QUERY_NOT_FOUND',
-                               'PERSISTED_QUERY_NOT_SUPPORTED', 'PERSISTED_QUERY_REQUIRED', 'SUBSCRIPTION_LIMIT' );
+                               'PERSISTED_QUERY_NOT_SUPPORTED', 'PERSISTED_QUERY_REQUIRED', 'SUBSCRIPTION_LIMIT', 'CONFLICT' );
 
     const CONTENT_FIELDS = array( 'id', 'remoteId', 'name', 'classIdentifier', 'className', 'published', 'modified', 'language',
                                   'languages', 'mainLanguage', 'ownerId', 'ownerName', 'sectionId', 'url', 'urlAlias', 'location',
-                                  'mainLocation', 'locations', 'parent', 'children' );
+                                  'mainLocation', 'locations', 'parent', 'children', 'currentVersion' );
 
     const RESERVED_TYPES = array( 'Query', 'Mutation', 'Subscription', 'Content', 'Location', 'ContentConnection', 'ContentEdge',
                                   'PageInfo', 'ContentSortField', 'SortOrder', 'Image', 'ImageVariation', 'RichText', 'BinaryFile',
@@ -79,7 +79,8 @@ class expGraphQLCommandContractTest extends PHPUnit\Framework\TestCase
                                   'Int', 'Float', 'String', 'Boolean', 'ID',
                                   'GeoLocation', 'Rating', 'Metadata', 'EnhancedLink', 'Option', 'OptionList', 'OptionGroup', 'Range',
                                   'CurrencyPrice', 'EnumValue', 'SearchResult', 'SearchFacet', 'SearchFacetValue', 'Tag', 'Layout',
-                                  'LayoutZone', 'LayoutBlock', 'LayoutBlockParameter',
+                                  'LayoutZone', 'LayoutBlock', 'LayoutBlockParameter', 'LayoutDraft', 'LayoutDraftPayload', 'LayoutBlockPayload',
+                                  'LayoutBlockParameterInput', 'LayoutPreviewToken', 'PreviewVersion', 'PreviewVersionInput',
                                   'Upload', 'FieldInput', 'FieldFormat', 'MutationStatus', 'ContentPayload', 'PreviewToken',
                                   'ContentEvent', 'ContentEventKind', 'ContentEventDatum', 'ContentClass', 'ContentClassField', 'Migration', 'MigrationStatus', 'MigrationRun', 'MigrationRunEntry' );
 

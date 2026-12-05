@@ -201,6 +201,8 @@ type Query {
   tag(id: Int, remoteId: String, path: String, language: String): Tag          # while eztags is active
   tags(parentId: Int = 0, keyword: String, limit: Int, offset: Int, language: String): [Tag!]!
   layout(id: Int, identifier: String, urlAlias: String): Layout                # while explayouts is active
+  layoutDraft(id: Int, identifier: String): LayoutDraft                        # for editors of layouts
+  layoutPreview(token: String!, language: String): Layout                      # with a layout preview token
   currentUser: User!
   siteaccess: SiteAccess!
   translations: [Language!]!
@@ -216,6 +218,7 @@ type Query {
 | `search` | content the search engine finds, by text and filters (see [Search](#search)) |
 | `tag`, `tags` | tags of eztags (see [Tags](#tags)) |
 | `layout` | a layout of the page builder (see [Layouts](#layouts)) |
+| `layoutDraft`, `layoutPreview` | the draft of a layout, and a layout with the drafts a preview token names (see [Changing layouts](#changing-layouts-drafts-blocks-publish)) |
 | `currentUser` | `id`, `login`, `name`, `anonymous`, `signedInBy` of the user the request runs as |
 | `siteaccess` | `name`, `languages`, `rootNodeId`, `schemaHash` |
 | `translations` | the content languages of the installation: `code` and `name` |
@@ -268,6 +271,7 @@ fields every content has:
 | `name` | `String!` | the name, in the translation read |
 | `classIdentifier`, `className` | `String!` | the class |
 | `published`, `modified` | `String` | ISO 8601 (`2026-10-29T13:45:00+00:00`) |
+| `currentVersion` | `Int!` | the number of the version published now (of a draft read: the published one, not the draft's); `publishDraft(expectedVersion:)` checks it |
 | `language` | `String!` | the translation the fields are read in |
 | `languages` | `[String!]!` | its translations |
 | `mainLanguage` | `String!` | the language it was first written in |
@@ -594,16 +598,80 @@ blocks, so a front end can lay out a page as the site does.
 
 - `Layout`: `id`, `identifier`, `name`, `type` (the layout type of `explayouts.ini`), `shared`, `modified`, `zones`,
   `zone(identifier)`.
-- `LayoutZone`: `identifier`, `linkedLayoutId`, `linkedZone`, `blocks`.
-- `LayoutBlock`: `id`, `definition` (the block definition: `list`, `title`, `html` ...), `viewType`, `itemViewType`,
-  `name`, `position`, `placeholder`, `parameters` (`name`, `value` as stored), `parameter(name)`, `collectionType`
-  (`manual`, `dynamic` or null), `items` (the content placed by hand in its collection, at their locations, as the
-  user may read it), `children` (the blocks of a container).
-- Only published layouts of the site are answered: never a draft, never a layout of the administration. A dynamic
-  collection's query runs when the page renders; its block gives its `collectionType` and its parameters, and no
-  items.
+- `LayoutZone`: `identifier`, `linkedLayoutId`, `linkedZone` (the first link, as stored), `sourceLayoutId`,
+  `sourceZone` (the layout and the zone whose blocks it shows: the end of its link chain, as the kernel follows it with
+  a seen-list; a zone of its own names its own layout and itself), `blocks`.
+- `LayoutBlock`: `id`, `uuid`, `definition` (the block definition: `list`, `title`, `html` ...), `viewType`,
+  `itemViewType`, `name`, `position`, `placeholder`, `parameters` (`name`, `value` as stored), `parameter(name)`,
+  `collectionType` (`manual`, `dynamic` or null), `items` (the content placed by hand in its collection, at their
+  locations, as the user may read it), `children` (the blocks of a container).
+- `id` is the id of a row: the draft and every publish copy the blocks into new rows. `uuid` is the block itself, the
+  same in the draft and after the publish (since 6.0.15 with explayouts 1.4.58 and explayouts_core 1.0.16; a block
+  stored before and not yet backfilled answers `block-<id>`, which changes on publish).
+- `layout` takes exactly one of `id`, `identifier`, `urlAlias`; an explicit `null` is no argument, so `layout(id: null)`
+  is refused with `BAD_USER_INPUT`, never answered with the front page.
+- Only published layouts of the site are answered by `layout`: never a draft, never a layout of the administration. A
+  dynamic collection's query runs when the page renders; its block gives its `collectionType` and its parameters, and
+  no items.
+- An answer with a published layout names its [purge tag](#speed) `lay<id>`, and `lay<id>` of the layouts its linked
+  zones show (the first link and the end of the chain). Publishing a layout notes the event `layout.publish`, whose
+  `purgeTags` are `lay<id>`: a front end purges every page that showed the layout, or a shared header or footer in it.
 - The parameters and the collections of the blocks of a level come in one batch each, the items of a collection in
   one query.
+
+### Changing layouts: drafts, blocks, publish
+
+With explayouts_core and `LayoutEditor=enabled` (graphql.ini `[GraphQLSettings]`; **disabled by default**), the
+schema extension of explayouts adds the editor's drafts to the API, for a live editor that changes a page where it is
+shown. Switched off, `layoutDraft`, `layoutPreview`, the mutations below and the event kind `layout.publish` are not in
+the schema (a query of them is `VALIDATION`), and the extension reports `explayouts/2` instead of `explayouts/2+editor`;
+`uuid`, `sourceLayoutId`, `sourceZone` and the `lay<id>` tags are there either way. Switch it on with
+`./console exp:graphql:enable --layout-editor --apply` (with `--siteaccess=`, also in the administration's siteaccess:
+a publish in the layout editor notes `layout.publish` where it runs). Every one of these needs the policy of the layout editor, `explayouts_ui_api/edit`
+(`FORBIDDEN` without it), and the mutations are held to the [rules of every mutation](#mutations): `POST`, signed in,
+`graphql:write` for an API key, the form token for a session, recorded in the audit as `content.graphql.mutation`
+(the object is `layout`), the response cache expired.
+
+| Field | Does |
+|---|---|
+| `layoutDraft(id \| identifier)` | the draft of a layout (`LayoutDraft`: the fields of `Layout` and `publishedId`), or null when it has none |
+| `createLayoutDraft(id \| identifier)` | the draft: made from the published layout (blocks, parameters, collections), or the one there is; status `DRAFT` |
+| `updateLayoutBlock(layoutId, blockId \| uuid, parameters, viewType, itemViewType, name)` | changes a block of the draft: parameters (`LayoutBlockParameterInput`: `name`, `value`; a null value removes one), a view type and an item view type of its definition, its name; status `DRAFT` |
+| `publishLayout(id)` | publishes the draft (status `PUBLISHED`); the draft row is gone, `published` is the layout now; notes the event `layout.publish` |
+| `discardLayoutDraft(id)` | removes the draft (status `DELETED`); a layout never published keeps its draft |
+| `createLayoutPreviewToken(layoutId, contents, ttl)` | a token for `layoutPreview(token:)` (`LayoutPreviewToken`: `token`, `expires`, `layoutId`, `contents`) |
+| `layoutPreview(token, language)` | the draft (else the published layout) the token names, with the content versions it names in place of the published ones; no sign-in needed |
+
+- `id`/`layoutId` is the id of either row of the layout, the published one or the draft. `publishLayout` and the
+  SPA's publish are the same code (`expLayoutsCoreLayoutService::publish()`), which publishes only a draft.
+- A block is named by `uuid` (the same in the draft and the published layout) or by `blockId`; an id of the published
+  layout names the block of the draft with the same uuid. A block a linked zone shows belongs to the shared layout and
+  is refused (`FORBIDDEN`): change it in the draft of that layout, as the editor does.
+- A view type or item view type the block's definition (`explayouts.ini [BlockDefinition_*]`) does not list is
+  `BAD_USER_INPUT`, as are a parameter name that is not letters, digits, `_`, `.`, `-` (starting with a letter), more
+  than 100 parameters, and a value over 64 KiB.
+- `layoutDraft(id: null)` is refused like `layout(id: null)`.
+- A layout preview token names the layout by its identifier and up to 50 content versions (`PreviewVersionInput`:
+  `id`, `version`), each a version the user may read (a draft of the user's own, or `content/versionread`). It is
+  signed like a content preview token, under its own prefix `expl1`, so neither kind is taken for the other; its
+  lifetime is `PreviewTokenTtl` (at most `MaxPreviewTokenTtl`). The answer of `layoutPreview` names no purge tag of the
+  layout and is never for a shared cache.
+
+```graphql
+mutation { createLayoutDraft(identifier: "home") { status layout { id publishedId } } }
+mutation {
+  updateLayoutBlock(layoutId: 29, uuid: "9f0c2f4e-5b1a-4d43-8a43-1f0b8f1c1e2a",
+                    parameters: [{ name: "title", value: "Spring" }], viewType: "title_large") {
+    status block { id uuid viewType parameters { name value } }
+  }
+}
+mutation { createLayoutPreviewToken(layoutId: 29, contents: [{ id: 59338, version: 4 }], ttl: 600) { token expires } }
+mutation { publishLayout(id: 29) { status published { id modified } } }
+```
+
+An installation that updates explayouts to 1.4.58 runs `update/database/<engine>/1.4/dbupdate-1.4.57-1.4.58.sql` of
+explayouts and then `php bin/php/ezexec.php extension/explayouts/bin/php/backfill_block_uuids.php`, which gives the
+blocks of a draft the uuids of the published blocks they were copied from.
 
 ### Migrations
 
@@ -729,7 +797,9 @@ every mutation is held to the same rules as the administration:
 | `createContent(parentId, classIdentifier, fields, language, remoteId, publish)` | creates content below a location and publishes it (`publish: false`: leaves a draft) |
 | `updateContent(id, fields, language, publish)` | writes the fields given into a new version (the others keep their value) and publishes it, or leaves a draft |
 | `translateContent(id, language, fields, publish)` | adds a translation: a new version in the language, copied from the main language |
-| `publishDraft(id, version)` | publishes a draft (one of the user's, or one the user may read and edit) |
+| `publishDraft(id, version, expectedVersion)` | publishes a draft (one of the user's, or one the user may read and edit); with `expectedVersion`, refused with `CONFLICT` when another version than that one is published now |
+| `updateDraft(id, version, fields, language)` | (`DraftEditing=enabled`) writes the fields given into a draft of the user's own, the same version (no new one); the draft stays a draft |
+| `discardDraft(id, version)` | (`DraftEditing=enabled`) removes a draft (one of the user's, or one the user may edit; the draft of content never published takes the content with it), status `DELETED` |
 | `deleteContent(id \| nodeId, trash)` | removes one location (`nodeId`) or every location of an object (`id`); to the trash unless `trash: false` |
 | `moveContent(nodeId, newParentId)` | moves a location below another |
 | `hideContent(nodeId)`, `revealContent(nodeId)` | hides or reveals a location and the content below it |
@@ -778,6 +848,19 @@ A draft first, a look at it, then publish it:
 mutation { updateContent(id: 59338, fields: [{ identifier: "name", value: "News and stories" }], publish: false) { status version } }
 mutation { createPreviewToken(id: 59338, version: 2, ttl: 600) { token expires } }
 mutation { publishDraft(id: 59338, version: 2) { status content { name } } }
+```
+
+With `DraftEditing=enabled` (graphql.ini `[GraphQLSettings]`; **disabled by default**, switched on with
+`./console exp:graphql:enable --draft-editing --apply`) an editor that saves often writes into one draft: the first save with `updateContent(publish: false)`, every later
+one with `updateDraft(id:, version:)`, which writes into the same version instead of making a new one from the
+published version each time. `discardDraft` removes a draft that is not wanted (the Discard button). For editors
+working at once, read `currentVersion` with the content when the draft starts and give it to `publishDraft` as
+`expectedVersion`: when somebody published another version in between, the publish is refused with `CONFLICT` and
+nothing is published.
+
+```graphql
+mutation { updateDraft(id: 59338, version: 2, fields: [{ identifier: "name", value: "News and more stories" }]) { status version } }
+mutation { publishDraft(id: 59338, version: 2, expectedVersion: 1) { status } }   # CONFLICT if version 1 is no longer the published one
 ```
 
 ### Files: multipart requests
@@ -927,10 +1010,12 @@ A front end that caches the API (Next.js, a CDN worker, an app) revalidates on t
 | `node.hidden`, `node.revealed` | `hide`, `reveal` | as above |
 | `node.deleted` | `trash`, `delete` | as above |
 | `cache.cleared` | `clear` | `ez-all` |
+| `layout.published` | `layout.publish` (explayouts) | `lay<layoutId>`: the event's `purgeTags` |
 
-A webhook for a front end names the kinds it acts on, `clear` among them:
+Every event carries its `purgeTags`; a receiver that purges what they name needs no table of its own. A webhook for a
+front end names the kinds it acts on, `clear` among them:
 `./console exp:graphql:webhooks --add=front --url=https://front.example.com/api/revalidate
---events=publish,update,move,hide,reveal,trash,delete,clear --apply`.
+--events=publish,update,move,hide,reveal,trash,delete,clear,layout.publish --apply`.
 
 ### Event kinds of packages
 
@@ -989,6 +1074,14 @@ together are left out (the event is written without them, with an error in the l
 object-bound kind without its object, is logged and not noted. `packageEvent()` answers whether it noted the event; it
 never throws, so the request that notes it never fails because of it. During a migration a package event follows
 `events: none` and otherwise carries the field `migration`, but is never folded into a `summary`.
+
+**Purge tags.** An event of a package kind purges nothing unless the package names the tags its answers carry: the
+fifth argument of `packageEvent()` (`array( 'lay29' )`), tags as the answers name them (lower-case letters and dashes,
+digits at the end, at most 100). They are the event's `purgeTags`, in the webhook payload and in a subscription.
+
+**The kinds the kernel ships.** The schema extension of explayouts declares `layout.publish` (fields `layoutId`,
+`identifier`, `shared`; policy `explayouts_ui_api/read`; purge tag `lay<layoutId>`), noted once by every publish of a
+layout, through `publishLayout` or through the layout editor (explayouts_core 1.0.16 and later).
 
 **Who gets it.** A webhook gets a package event only when its `Events[]` names the kind or its namespace
 (`Events[]=shop.*`); an end point that names no events keeps getting the kernel's kinds only, as before. A
@@ -1496,6 +1589,7 @@ An error follows the GraphQL specification, with `extensions.code` and `extensio
 | `DISABLED` | the API is switched off in this siteaccess (HTTP 404), or a mutation where mutations are off |
 | `FORBIDDEN` | a mutation the request may not send (anonymous, a key without `graphql:write`, a session without its form token), a change the user's policies do not allow, or a preview token that is not valid |
 | `NOT_FOUND` | a mutation on content that is not there or that the user may not read (a query answers such content `null`) |
+| `CONFLICT` | what the mutation changes moved since the caller read it (`publishDraft` with an `expectedVersion` that is no longer published); nothing was changed |
 | `INTERNAL` | an error of the code, or the library is missing (HTTP 503) |
 | `PERSISTED_QUERY_NOT_FOUND` | no persisted query has this id or hash (the message is `PersistedQueryNotFound`, as Apollo Client expects) |
 | `PERSISTED_QUERY_NOT_SUPPORTED` | persisted queries are switched off (`PersistedQueries=disabled`; the message is `PersistedQueryNotSupported`) |
@@ -1764,7 +1858,7 @@ The API keeps no state between requests (only the fact that the library is loade
 `DefaultListLimit`, `PersistedQueries`, `AutomaticPersistedQueries`, `MaxPersistedQueries`, `PersistedQueriesOnly`,
 `PersistedQueryDirectoryList[]`, `MaxQueryLength`, `ResponseCache`, `ResponseCacheTtl`, `CredentialCacheTtl`, `CacheTags`, `RateLimit`,
 `RateLimitAnonymous`, `RateLimitWindow`, `RateLimitPublicKey`, `SchemaExtensionList[]`, `ImageAliasList[]`, `MutationsEnabled`,
-`AnonymousMutations`, `MaxUploadSize`, `UploadCheckList[]`, `FileDatatypeList[]`, `UploadFromUrlHostList[]`,
+`AnonymousMutations`, `DraftEditing`, `LayoutEditor`, `MaxUploadSize`, `UploadCheckList[]`, `FileDatatypeList[]`, `UploadFromUrlHostList[]`,
 `PreviewTokenTtl`, `MaxPreviewTokenTtl`, `Subscriptions`, `AnonymousSubscriptions`, `MaxSubscriptions`,
 `MaxSubscriptionsPerUser`, `MaxSubscriptionsPerAddress`, `SubscriptionHeartbeat`, `SubscriptionMaxDuration`,
 `SubscriptionIdleTimeout`, `SubscriptionPollInterval`, `Debug`), [[GraphQLNaming]](../../examples/ini-settings/graphql/GraphQLNaming.md)

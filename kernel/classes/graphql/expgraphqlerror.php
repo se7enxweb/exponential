@@ -28,6 +28,8 @@ class expGraphQLError extends Exception
     const PERSISTED_QUERY_REQUIRED = 'PERSISTED_QUERY_REQUIRED';
     /** A subscription over MaxSubscriptions, MaxSubscriptionsPerUser or MaxSubscriptionsPerAddress (HTTP 429). */
     const SUBSCRIPTION_LIMIT = 'SUBSCRIPTION_LIMIT';
+    /** What a mutation changes moved since the caller read it (publishDraft with expectedVersion): nothing was changed. */
+    const CONFLICT = 'CONFLICT';
 
     /** @var string */
     protected $errorCode;

@@ -7,7 +7,10 @@
  *   createContent     content/create below the parent, for the class and the language
  *   updateContent     content/edit of the object in the language (a new version, published or left a draft)
  *   translateContent  content/edit in the new language (a new version copied from the main language)
- *   publishDraft      a draft of the user (or one the user may edit)
+ *   publishDraft      a draft of the user (or one the user may edit); with expectedVersion CONFLICT when another
+ *                     version is published now
+ *   updateDraft       fields into a draft of the user's own, the same version
+ *   discardDraft      removes a draft (of the user's own, or one the user may edit)
  *   deleteContent     content/remove of every location removed (to the trash by default)
  *   moveContent       content/edit and content/remove of the location, content/create below the new parent
  *   hideContent       content/hide (and reveal)
@@ -166,23 +169,144 @@ class expGraphQLWriter
     /**
      * @param int $id
      * @param int $versionNumber
+     * @param int|null $expectedVersion the published version the caller saw (Content.currentVersion): when another is
+     *                                  published now, CONFLICT and nothing is published
      * @return array
      */
-    public function publishDraft( $id, $versionNumber )
+    public function publishDraft( $id, $versionNumber, $expectedVersion = null )
     {
-        $object = eZContentObject::fetch( (int)$id );
+        list( $object, $version, $own ) = $this->draftOf( $id, $versionNumber );
+        $language = (string)$version->initialLanguageCode();
+        if ( !$object->canEdit( false, false, false, $language ) )
+            throw self::forbidden();
+        if ( $expectedVersion !== null )
+        {
+            // read again, not from the object cache of the request: a publish in between is seen
+            $current = self::currentVersionOf( (int)$object->attribute( 'id' ) );
+            if ( $current !== (int)$expectedVersion )
+                throw new expGraphQLError( expGraphQLMessage::tr( 'Version %current is published now, not %expected: read the content again before you publish.',
+                                                                  array( '%current' => $current, '%expected' => (int)$expectedVersion ) ),
+                                           expGraphQLError::CONFLICT );
+        }
+        return $this->finish( $object, (int)$versionNumber, $language, true );
+    }
+
+    /**
+     * @param int $id
+     * @return int the version of an object that is published now (current_version), read from the database
+     */
+    protected static function currentVersionOf( $id )
+    {
+        eZContentObject::clearCache( array( (int)$id ) );
+        $fresh = eZContentObject::fetch( (int)$id );
+        return $fresh instanceof eZContentObject ? (int)$fresh->attribute( 'current_version' ) : 0;
+    }
+
+    /**
+     * Writes fields into a draft of the user's own, the same version (no new one): the saves of an editor go into one
+     * draft. The mutation updateDraft runs it; the method is not called updateDraft because a released extension's
+     * writer (expwt, expwtWriter) declares a method of that name with its own arguments.
+     *
+     * @param array $args id, version, fields, language (default: the language the draft was made in)
+     * @return array status DRAFT
+     */
+    public function saveDraft( array $args )
+    {
+        list( $object, $version, $own ) = $this->draftOf( $args['id'], $args['version'] );
+        if ( !$own )
+            throw new expGraphQLError( expGraphQLMessage::tr( 'Only a draft of your own is written into; make one with updateContent (publish: false).' ),
+                                       expGraphQLError::FORBIDDEN );
+        $class = $this->exposedClass( (string)$object->attribute( 'class_identifier' ) );
+        $language = isset( $args['language'] ) && (string)$args['language'] !== '' ? $this->languageOf( (string)$args['language'], $object )
+                                                                                  : (string)$version->initialLanguageCode();
+        if ( !in_array( $language, array_map( 'strval', (array)$version->translationList( false, false ) ), true ) )
+            throw new expGraphQLError( expGraphQLMessage::tr( 'The draft has no translation in %language.', array( '%language' => $language ) ), expGraphQLError::BAD_USER_INPUT );
+        $published = (int)$object->attribute( 'status' ) === eZContentObject::STATUS_PUBLISHED;
+        if ( !$object->canEdit( false, false, false, $language ) && ( $published || !$object->draftCreateAccess() ) )
+            throw self::forbidden();
+        $fields = expGraphQLFieldInput::prepare( $class, isset( $args['fields'] ) ? (array)$args['fields'] : array(), false );
+        if ( !$fields )
+            throw new expGraphQLError( expGraphQLMessage::tr( 'Give at least one field.' ), expGraphQLError::BAD_USER_INPUT );
+
+        $db = eZDB::instance();
+        $db->begin();
+        try
+        {
+            $this->writeFields( $version->contentObjectAttributes( $language ), $fields, (int)$object->attribute( 'id' ) );
+            $version->setAttribute( 'modified', time() );
+            $version->store();
+            $db->commit();
+        }
+        catch ( Exception $e )
+        {
+            $db->rollback();
+            throw $e;
+        }
+        return $this->finish( $object, (int)$version->attribute( 'version' ), $language, false );
+    }
+
+    /**
+     * Removes a draft: one of the user's own, or one the user may edit (as the Discard button of the edit view). The
+     * draft of content never published takes the content with it.
+     *
+     * @param int $id
+     * @param int $versionNumber
+     * @return array status DELETED
+     */
+    public function discardDraft( $id, $versionNumber )
+    {
+        list( $object, $version, $own ) = $this->draftOf( $id, $versionNumber );
+        if ( !$own && !$object->editAccess( $version ) )
+            throw self::forbidden();
+        $objectId = (int)$object->attribute( 'id' );
+        $audit = array( 'version' => (int)$version->attribute( 'version' ), 'status' => (int)$version->attribute( 'status' ),
+                        'language' => (string)$version->initialLanguageCode() );
+        $name = (string)$object->attribute( 'name' );
+        $db = eZDB::instance();
+        $db->begin();
+        try
+        {
+            if ( class_exists( 'expAuditHook' ) )
+                // the draft of new content takes the content with it: that is this discard, not a purge of its own
+                expAuditHook::muted( 'content.object.purge', function () use ( $version ) { $version->removeThis(); } );
+            else
+                $version->removeThis();
+            $db->commit();
+        }
+        catch ( Exception $e )
+        {
+            $db->rollback();
+            throw $e;
+        }
+        if ( class_exists( 'expAuditHook' ) )
+            expAuditHook::emit( 'content.version.remove', array(
+                'object' => array( 'type' => 'version', 'id' => (string)$audit['version'], 'object_id' => $objectId, 'name' => $name !== '' ? $name : null ),
+                'before' => array( 'versions' => array( $audit ), 'discard' => true ) ) );
+        eZContentObject::clearCache( array( $objectId ) );
+        return array( 'status' => self::DELETED, 'contentId' => $objectId, 'nodeId' => null, 'version' => (int)$versionNumber,
+                      'content' => $this->repository->contentById( $objectId ) );
+    }
+
+    /**
+     * A draft for a mutation: there, of a class the schema shows, readable by the user (a draft of the user's own, or
+     * content/versionread), and a draft.
+     *
+     * @param int $id
+     * @param int $versionNumber
+     * @return array( eZContentObject, eZContentObjectVersion, bool $own )
+     */
+    protected function draftOf( $id, $versionNumber )
+    {
+        $object = (int)$id > 0 ? eZContentObject::fetch( (int)$id ) : null;
         $version = $object instanceof eZContentObject ? $object->version( (int)$versionNumber ) : null;
         if ( !$version instanceof eZContentObjectVersion || !$this->catalogue->classByIdentifier( (string)$object->attribute( 'class_identifier' ) ) )
             throw self::notFound();
         $own = (int)$version->attribute( 'creator_id' ) === (int)$this->userId();
-        $language = (string)$version->initialLanguageCode();
         if ( !$own && !$version->canVersionRead() )
             throw self::notFound();
         if ( !in_array( (int)$version->attribute( 'status' ), array( eZContentObjectVersion::STATUS_DRAFT, eZContentObjectVersion::STATUS_INTERNAL_DRAFT ), true ) )
             throw new expGraphQLError( expGraphQLMessage::tr( 'Version %version is not a draft.', array( '%version' => (int)$versionNumber ) ), expGraphQLError::BAD_USER_INPUT );
-        if ( !$object->canEdit( false, false, false, $language ) )
-            throw self::forbidden();
-        return $this->finish( $object, (int)$versionNumber, $language, true );
+        return array( $object, $version, $own );
     }
 
     /**

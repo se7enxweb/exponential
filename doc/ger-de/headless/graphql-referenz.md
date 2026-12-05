@@ -251,7 +251,9 @@ berechnet: Ein `limit: $n` zählt als `$n`.
 | `contentClasses` | `identifiers: [String!]` | `[ContentClass!]!` | die Klassen des Schemas für Codegeneratoren; nur erlaubt, wo Introspektion erlaubt ist (sonst `INTROSPECTION_DISABLED`) |
 | `tag` | genau eines von `id`, `remoteId`, `path` (Schlüsselwörter von oben, `food/pasta`); `language` | `Tag` | eztags, solange die Erweiterung aktiv ist |
 | `tags` | `parentId = 0`, `keyword`, `limit`, `offset`, `language` | `[Tag!]!` | eztags: die Tags unter einem Tag, oder jedes Tag mit einem Schlüsselwort |
-| `layout` | genau eines von `id`, `identifier`, `urlAlias` | `Layout` | Exponential Layouts (explayouts): ein veröffentlichtes Layout, oder das Layout, das seine Regeln einer Seite geben |
+| `layout` | genau eines von `id`, `identifier`, `urlAlias` (ein ausdrückliches `null` ist keines: `BAD_USER_INPUT`) | `Layout` | Exponential Layouts (explayouts): ein veröffentlichtes Layout, oder das Layout, das seine Regeln einer Seite geben |
+| `layoutDraft` | genau eines von `id`, `identifier` | `LayoutDraft` | mit `LayoutEditor=enabled` (standardmäßig aus, wie der ganze Layout-Editor): der Entwurf eines Layouts (die Felder von `Layout` und `publishedId`), mit `explayouts_ui_api/edit` |
+| `layoutPreview` | `token: String!`, `language` | `Layout` | der Entwurf (sonst das veröffentlichte Layout), den ein Layout-Vorschau-Token nennt, mit den Inhaltsversionen, die es nennt; ohne Anmeldung |
 | `migrationStatus`, `migrations`, `migrationRuns`, `migrationRun` | siehe [unten](#tags-layouts-migrationen-und-die-website-seitenleiste) | | die Migrationen, für Benutzer mit `migration/read` |
 | `expwtRead` | `action: String!`, `input: String` | `ExpwtAnswer!` | eine lesende Aktion der Website-Seitenleiste (expwt) |
 
@@ -525,11 +527,16 @@ Connection; `depth` wird ignoriert). Felder des Datentyps `eztags` sind `[Tag!]!
 ```
 
 **Layouts (Exponential Layouts).** `layout(id | identifier | urlAlias)` und `Location.layout`: das veröffentlichte
-Layout, seine `zones` (`identifier`, `linkedLayoutId`, `linkedZone`, `blocks`), `zone(identifier:)` sowie von jedem
-Block `definition`, `viewType`, `itemViewType`, `name`, `position`, `placeholder`, `parameters { name value }`,
-`parameter(name:)`, `collectionType` (`manual`, `dynamic` oder `null`), `items` (die von Hand platzierten Inhalte) und
-`children` (Blöcke in einem Container). Eine Zone, die mit einer Zone eines geteilten Layouts verknüpft ist, zeigt die
-Blöcke dieser Zone.
+Layout, seine `zones` (`identifier`, `linkedLayoutId`, `linkedZone`, `sourceLayoutId`, `sourceZone`, `blocks`),
+`zone(identifier:)` sowie von jedem Block `uuid`, `definition`, `viewType`, `itemViewType`, `name`, `position`,
+`placeholder`, `parameters { name value }`, `parameter(name:)`, `collectionType` (`manual`, `dynamic` oder `null`),
+`items` (die von Hand platzierten Inhalte) und `children` (Blöcke in einem Container). Eine Zone, die mit einer Zone
+eines geteilten Layouts verknüpft ist, zeigt die Blöcke dieser Zone; `sourceLayoutId` und `sourceZone` nennen das Ende
+der Verknüpfungskette (eine Zone mit eigenen Blöcken: ihr eigenes Layout und sich selbst). Die `uuid` eines Blocks ist
+im Entwurf und nach dem Veröffentlichen dieselbe, seine `id` ändert sich mit jeder Kopie. Eine Antwort mit einem
+veröffentlichten Layout nennt die Purge-Tags `lay<id>` des Layouts und der geteilten Layouts, die es zeigt. Den Entwurf
+eines Layouts, seine Blöcke, das Veröffentlichen und Layout-Vorschauen beschreibt
+[die GraphQL-Seite](../funktionen/6.0/graphql.md#layouts-ändern-entwürfe-blöcke-veröffentlichen).
 
 ```graphql
 { layout(urlAlias: "") { name zones { identifier blocks { definition viewType items { name url } } } } }
@@ -580,7 +587,9 @@ Dann prüft jede Mutation die Richtlinien des Benutzers für den Inhalt, den sie
 | `createContent` | `parentId: Int!`, `classIdentifier: String!`, `fields: [FieldInput!]!`, `language`, `remoteId`, `publish = true` | `content/create` der Klasse unter dem Elternknoten, in der Sprache |
 | `updateContent` | `id: Int!`, `fields: [FieldInput!]!`, `language`, `publish = true` | `content/edit` |
 | `translateContent` | `id: Int!`, `language: String!`, `fields: [FieldInput!]`, `publish = true` | `content/edit` in der neuen Sprache (eine auf Sprachen beschränkte Rolle muss sie einschließen) |
-| `publishDraft` | `id: Int!`, `version: Int!` | der eigene Entwurf des Benutzers, oder einer, den der Benutzer lesen und bearbeiten darf |
+| `publishDraft` | `id: Int!`, `version: Int!`, `expectedVersion: Int` | der eigene Entwurf des Benutzers, oder einer, den der Benutzer lesen und bearbeiten darf; `CONFLICT`, wenn `expectedVersion` angegeben ist und jetzt eine andere Version veröffentlicht ist |
+| `updateDraft` | `id: Int!`, `version: Int!`, `fields: [FieldInput!]!`, `language` | mit `DraftEditing=enabled` (standardmäßig aus): der eigene Entwurf des Benutzers (dieselbe Version wird geschrieben, keine neue), `content/edit` in der Sprache |
+| `discardDraft` | `id: Int!`, `version: Int!` | mit `DraftEditing=enabled` (standardmäßig aus): der eigene Entwurf des Benutzers, oder einer, den der Benutzer bearbeiten darf; Status `DELETED` |
 | `deleteContent` | genau eines von `id: Int` (jeder Ort) und `nodeId: Int` (einer); `trash = true` | `content/remove` |
 | `moveContent` | `nodeId: Int!`, `newParentId: Int!` | `content/edit` und `content/remove` hier, `content/create` dort |
 | `hideContent` / `revealContent` | `nodeId: Int!` | `content/hide` |
@@ -591,6 +600,10 @@ Dann prüft jede Mutation die Richtlinien des Benutzers für den Inhalt, den sie
 | `uploadImage` | `file: Upload!`, `parentId: Int!`, `name`, `alt`, `classIdentifier = "image"`, `fieldIdentifier = "image"`, `nameIdentifier = "name"`, `language`, `publish = true` | wie `createContent` |
 | `uploadFromUrl` | `url: String!` und die Argumente von `uploadImage` ohne `file` | wie `createContent`; nur Hosts aus `UploadFromUrlHostList[]` |
 | `createPreviewToken` | `id: Int!`, `version`, `language`, `ttl` | Lesen dieser Version |
+| `createLayoutDraft` | genau eines von `id`, `identifier` | `explayouts_ui_api/edit`; antwortet mit `LayoutDraftPayload` (`status`, `layoutId`, `publishedId`, `layout`, `published`) |
+| `updateLayoutBlock` | `layoutId: Int!`, genau eines von `blockId: Int`, `uuid: String`; `parameters: [LayoutBlockParameterInput!]`, `viewType`, `itemViewType`, `name` | `explayouts_ui_api/edit`; ein Block des Entwurfs (ein Block, den eine verknüpfte Zone zeigt, ist `FORBIDDEN`); antwortet mit `LayoutBlockPayload` (`status`, `block`, `layout`) |
+| `publishLayout`, `discardLayoutDraft` | `id: Int!` | `explayouts_ui_api/edit`; `LayoutDraftPayload` |
+| `createLayoutPreviewToken` | `layoutId: Int!`, `contents: [PreviewVersionInput!]` (höchstens 50), `ttl` | `explayouts_ui_api/edit` und Lesen jeder Version; antwortet mit `LayoutPreviewToken` (`token`, `expires`, `layoutId`, `contents`) |
 
 **Zu schreibende Felder** sind eine Liste von `FieldInput`:
 
@@ -872,6 +885,7 @@ Entscheiden Sie nach dem Code; zeigen Sie die Meldung an.
 | `DISABLED` | 404 (200 für Mutationen) | die API ist in diesem Siteaccess aus, Mutationen oder Subscriptions sind aus | einschalten, oder den richtigen Siteaccess verwenden |
 | `FORBIDDEN` | 200 | eine Mutation, die die Anfrage nicht senden darf, eine Änderung, die die Richtlinien nicht erlauben, ein ungültiges Vorschau-Token, eine Subscription ohne Anmeldung | anmelden, dem Schlüssel `graphql:write` geben, der Rolle die Richtlinie geben |
 | `NOT_FOUND` | 200 | eine Mutation auf einen Inhalt, der nicht vorhanden oder nicht lesbar ist (eine Abfrage antwortet stattdessen mit `null`) | die Id und die Leserechte des Benutzers prüfen |
+| `CONFLICT` | 200 | `publishDraft` mit einer `expectedVersion`, die nicht mehr die veröffentlichte Version ist: Jemand hat dazwischen veröffentlicht; nichts wurde veröffentlicht | den Inhalt neu lesen, zusammenführen, mit der neuen `currentVersion` veröffentlichen |
 | `INTERNAL` | 200 (503 ohne die Bibliothek) | ein Fehler im Code | die Request-Id angeben; das Server-Log hat die Einzelheiten |
 | `PERSISTED_QUERY_NOT_FOUND` | 200 | keine gespeicherte Abfrage hat diese Id oder diesen Hash | sie speichern, oder den Text senden |
 | `PERSISTED_QUERY_NOT_SUPPORTED` | 200 | gespeicherte Abfragen sind aus | den Text senden |
@@ -986,7 +1000,7 @@ eigenes mit `./console exp:graphql:schema` aus.
 ```graphql
 interface Content {
   id: Int!  remoteId: String!  name: String!  classIdentifier: String!  className: String!
-  published: String  modified: String  language: String!  languages: [String!]!  mainLanguage: String!
+  published: String  modified: String  currentVersion: Int!  language: String!  languages: [String!]!  mainLanguage: String!
   ownerId: Int  ownerName: String  sectionId: Int  url: String  urlAlias: String
   location: Location  mainLocation: Location  locations: [Location!]!  parent: Content
   children(classes: [String!], sortField: ContentSortField, sortOrder: SortOrder, depth: Int = 1,
