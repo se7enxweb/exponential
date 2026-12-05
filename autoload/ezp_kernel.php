@@ -1272,6 +1272,7 @@ return array(
       'expApiOperationProvider'                                      => 'kernel/classes/api/expapioperationprovider.php',
       'expApiOperationRestController'                                => 'kernel/classes/api/rest/expapioperationrestcontroller.php',
       'expApiProblem'                                                => 'kernel/classes/api/expapiproblem.php',
+      'expApiRoleOperations'                                         => 'kernel/classes/api/sets/expapiroleoperations.php',
       'expApiSearchOperations'                                       => 'kernel/classes/api/sets/expapisearchoperations.php',
       'expApiSeoOperations'                                          => 'kernel/classes/api/sets/expapiseooperations.php',
       'expApiSiteOperations'                                         => 'kernel/classes/api/sets/expapisiteoperations.php',
