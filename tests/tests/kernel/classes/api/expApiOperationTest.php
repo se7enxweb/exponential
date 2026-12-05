@@ -548,6 +548,66 @@ class expApiOperationTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'FORBIDDEN', ( new expApiProblem( 403, 'x' ) )->graphqlCode() );
     }
 
+    public function testAComponentKeepsItsGraphQLNameAndAHandlerSeesTheGraphQLRequest()
+    {
+        // a set taking over fields an extension defined before: the input type keeps its name, the answer may be null
+        // (as a hand-written mutation was), the handler reads the GraphQL context and answers a code of its own
+        $seen = new ArrayObject();
+        $provider = new class extends expApiOperationTestProvider {
+            public function set() { return 'legacy'; }
+        };
+        $provider->schemas = array(
+            'LegacyChoice' => array( 'type' => 'object', 'x-graphql-name' => 'LegacyChoice', 'required' => array( 'listId' ),
+                                     'properties' => array( 'listId' => array( 'type' => 'integer' ),
+                                                            'formatIds' => array( 'type' => array( 'array', 'null' ), 'items' => array( 'type' => 'integer' ) ) ) ),
+            'LegacyStatus' => array( 'type' => 'string', 'enum' => array( 'ACCEPTED', 'SUBSCRIBED' ), 'x-graphql-name' => 'LegacyStatus' ),
+            'LegacyPayload' => array( 'type' => 'object', 'required' => array( 'status' ),
+                                      'properties' => array( 'status' => array( '$ref' => '#/components/schemas/LegacyStatus' ) ) ),
+        );
+        $provider->operations = array(
+            array( 'id' => 'legacy.join', 'kind' => 'mutation', 'http' => array( 'POST', '/join' ), 'summary' => 'Joins.', 'policy' => 'public',
+                   'input' => array( 'type' => 'object', 'required' => array( 'choices' ),
+                                     'properties' => array( 'choices' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/LegacyChoice' ) ),
+                                                            'note' => array( 'type' => array( 'string', 'null' ) ) ) ),
+                   'output' => array( 'oneOf' => array( array( '$ref' => '#/components/schemas/LegacyPayload' ), array( 'type' => 'null' ) ) ),
+                   'handler' => function ( array $input, expApiOperationCall $call ) use ( $seen ) {
+                       $seen['context'] = $call->context;
+                       if ( $input['choices'][0]['listId'] === 0 )
+                           throw new expApiProblem( 503, 'Switched off.', 'disabled', array(), 'DISABLED' );
+                       return array( 'status' => 'ACCEPTED' );
+                   } ),
+        );
+        $catalogue = self::catalogue( array( $provider ) );
+        $this->assertSame( array(), $catalogue->errors() );
+        $builder = $this->builder( $catalogue );
+        $schema = $builder->schema();
+        if ( $schema->getMutationType() === null )
+            $this->markTestSkipped( 'mutations are switched off in this siteaccess' );
+        $sdl = $builder->sdl();
+        $this->assertStringContainsString( 'legacyJoin(choices: [LegacyChoice!]!, note: String): LegacyPayload', $sdl );
+        $this->assertStringContainsString( 'input LegacyChoice {', $sdl );
+        $this->assertStringNotContainsString( 'LegacyChoiceInput', $sdl );
+        $this->assertStringContainsString( 'enum LegacyStatus {', $sdl );
+
+        $ctx = new expGraphQLContext( new expApiOperationTestUser( array(), true ), expGraphQLContext::AUTH_ANONYMOUS,
+                                      new expGraphQLRepository( new expGraphQLClassCatalogue( array() ) ) );
+        $result = GraphQL\GraphQL::executeQuery( $schema, 'mutation { legacyJoin(choices: [{ listId: 3 }], note: null) { status } }', null, $ctx )->toArray();
+        $this->assertSame( array( 'data' => array( 'legacyJoin' => array( 'status' => 'ACCEPTED' ) ) ), $result );
+        $this->assertSame( $ctx, $seen['context'], 'the handler sees the GraphQL request' );
+        $refused = GraphQL\GraphQL::executeQuery( $schema, 'mutation { legacyJoin(choices: [{ listId: 0 }]) { status } }', null, $ctx );
+        $this->assertSame( 'DISABLED', expGraphQLServer::codeOf( $refused->errors[0] ) );
+        $this->assertSame( array( 'legacyJoin' => null ), $refused->data, 'a nullable answer: the field is null, the request goes on' );
+        $this->assertSame( 'INTERNAL', ( new expApiProblem( 503, 'x', null, array(), 'not a code' ) )->graphqlCode() );
+        $this->assertNull( ( new expApiOperationCall( array(), new expApiOperationTestUser( array(), true ) ) )->context, 'REST and console calls have none' );
+
+        // the name is checked like a component name
+        $provider->schemas['LegacyChoice']['x-graphql-name'] = 'FixtureChoice';
+        $this->assertStringContainsString( 'x-graphql-name of the schema LegacyChoice must be PascalCase and start with Legacy',
+                                           implode( "\n", self::catalogue( array( $provider ) )->errors() ) );
+        $provider->schemas['LegacyChoice']['x-graphql-name'] = 'LegacyPayload';
+        $this->assertStringContainsString( 'the x-graphql-name LegacyPayload of the schema LegacyChoice is taken', implode( "\n", self::catalogue( array( $provider ) )->errors() ) );
+    }
+
     public function testTheDefaultInstallHasNoOperations()
     {
         $ini = eZINI::instance( 'rest.ini' );

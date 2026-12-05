@@ -35,6 +35,13 @@ class expApiOperationCall
     /** @var string scheme and host of the request ('' when unknown) */
     public $baseUrl;
 
+    /**
+     * @var expGraphQLContext|null the context of the GraphQL request a call over GraphQL belongs to (how it signed in,
+     *      its HTTP method, form token, request id and audit), for a set that applies the GraphQL API's own rules;
+     *      null over REST and in the console
+     */
+    public $context = null;
+
     /** @var string[] */
     protected $tags = array();
 

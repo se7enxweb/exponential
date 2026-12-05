@@ -51,7 +51,9 @@ php bin/php/ezcache.php --clear-tag=ini --allow-root-user
 php bin/php/ezcache.php --clear-id=graphql --allow-root-user
 ```
 
-Der Bereich `operations` kommt mit dem ersten eingeschalteten Bereich. Welche Bereiche es gibt, hängt von der
+Der Bereich `operations` kommt mit dem ersten eingeschalteten Bereich, der verfügbar ist: Ein Bereich, den eine
+Erweiterung für sich selbst einschaltet (`newsletter` von `cjw_newsletter`), fügt nichts hinzu, auch nicht
+`operations`, solange sein eigener Schalter noch aus ist. Welche Bereiche es gibt, hängt von der
 Kernel-Version und den aktiven Erweiterungen ab; `./console exp:api:openapi:export` zeigt ihre Pfade, und jeder
 Bereich hat in diesem Abschnitt eine eigene Seite.
 
@@ -137,7 +139,9 @@ REST antwortet mit `application/problem+json` (RFC 9457); GraphQL liefert den Fe
 | 429 | `rate_limited` | `RATE_LIMITED` | über dem Ratenlimit |
 | 500 | `internal`, `contract_violation` | `INTERNAL` | die Operation ist fehlgeschlagen (der Grund steht im Fehlerprotokoll der Website), oder sie hat bei `ValidateAnswers=enabled` außerhalb ihres Ausgabe-Schemas geantwortet |
 
-Ein Bereich kann eigene Codes hinzufügen; seine Seite nennt sie. Ein einmal veröffentlichter Code bleibt.
+Ein Bereich kann eigene Codes hinzufügen; seine Seite nennt sie. Ein einmal veröffentlichter Code bleibt. Ein
+Bereich, der GraphQL-Felder einer Erweiterung übernommen hat, behält deren `extensions.code` (etwa `DISABLED`) mit dem
+fünften Argument von `expApiProblem( status, detail, code, extra, graphqlCode )`.
 
 ## Einen Funktionsbereich schreiben (für Autoren von Erweiterungen)
 
@@ -219,7 +223,10 @@ Der Handler bekommt die Eingabe bereits gegen das Eingabe-Schema geprüft (mit d
 Kernels: Typen, `enum`, `required`, `additionalProperties`, Längen, `pattern`, `minimum`/`maximum`, `items`, `oneOf`
 ...). Er liest mit den Rechten von `$call->user`, wie jeder Lesezugriff des Kernels. `$call->public` ist für anonyme
 Anfragen und öffentliche Leseschlüssel wahr; dann nie interne Daten liefern. Zum Ablehnen `expApiProblem( status,
-detail, code )` werfen. Jede andere Ausnahme wird zu einer 500, deren Grund nur im Fehlerprotokoll steht.
+detail, code )` werfen. Jede andere Ausnahme wird zu einer 500, deren Grund nur im Fehlerprotokoll steht. Über
+GraphQL ist `$call->context` der `expGraphQLContext` der Anfrage (wie sie angemeldet ist, ihre HTTP-Methode, die
+Prüfung des Formular-Tokens, die Anfrage-ID, das Audit), für einen Bereich, der die Regeln der GraphQL-API selbst
+anwendet; über REST und in der Konsole ist er `null`.
 
 Ein Anbieter mit einem Fehler (ein Schema ohne Bereichspräfix, ein Verweis auf ein fehlendes Schema, eine ID eines
 anderen Bereichs, ein Pfad, den die Content-API schon hat, ein `GET`-Argument, das ein Objekt ist ...) wird als Ganzes
@@ -241,6 +248,24 @@ weggelassen, mit dem Grund im Fehlerprotokoll. So wird ein fehlerhafter Bereich 
 | Objekt freier Form, `oneOf`, `anyOf` | gleich | der Skalar `JSONValue` |
 | Komponente `<Name>` | `#/components/schemas/<Name>` | Typ `<Name>` |
 | `deprecated` | `deprecated: true` | `@deprecated(reason:)` |
+
+### Felder übernehmen, die eine Erweiterung vorher definiert hat
+
+Eine Erweiterung mit handgeschriebenen GraphQL-Feldern verlegt sie unter denselben Namen in den Katalog. So gibt es
+einen Vertrag, und bestehende Clients arbeiten weiter:
+
+- die IDs der Operationen ergeben die alten Namen (`newsletter.subscribe`: `newsletterSubscribe`);
+- die Komponenten-Schemas tragen die alten Typnamen; eine Komponente, die nur als Argument dient, behält mit
+  `'x-graphql-name' => '<Name>'` einen Namen ohne die Endung `Input` (geprüft wie ein Komponentenname: Präfix des
+  Bereichs, nicht vergeben);
+- ein optionales Argument, das Clients als `null` senden dürfen, hat den Typ `array( '<typ>', 'null' )`;
+- eine Antwort, die `null` sein durfte, ist `'output' => array( 'oneOf' => array( array( '$ref' => ... ), array( 'type' => 'null' ) ) )`;
+- Ablehnungen behalten ihre GraphQL-Codes (fünftes Argument von `expApiProblem`), und `$call->context` liefert die
+  GraphQL-Anfrage, wo die alten Regeln sie brauchen;
+- die handgeschriebenen Felder treten auf einem Kernel mit dem Katalog zurück (ihre Schema-Erweiterung meldet
+  `isAvailable()` falsch), so dass kein Feld doppelt definiert ist.
+
+Ein Paritätstest der Erweiterung vergleicht die SDL beider. `cjw_newsletter` 5.2.1 ist der erste solche Bereich.
 
 Erweiterungen neben dem Standard: Jede OpenAPI-Operation eines Bereichs hat `x-exponential-operation` (die ID),
 `x-graphql-field` (`Query.<name>` oder `Mutation.<name>`) und `x-exponential-scope`; das Dokument hat
