@@ -20,7 +20,7 @@ class expApiOperation
 
     /** The keys a descriptor may have. */
     const KEYS = array( 'id', 'kind', 'http', 'summary', 'description', 'input', 'output', 'policy', 'scope', 'handler', 'deprecated',
-                        'internal', 'events', 'access', 'name' );
+                        'internal', 'events', 'access', 'name', 'problems' );
 
     /**
      * @param string $set
@@ -139,6 +139,30 @@ class expApiOperation
         $scope = isset( $descriptor['scope'] ) ? (string)$descriptor['scope'] : ( $kind === 'query' ? 'read' : 'edit' );
         if ( !preg_match( '/^[a-z][a-z0-9_]*(?::[a-z][a-z0-9_]*)?$/', $scope ) )
             $errors[] = "$label: scope must be a scope id of rest.ini [ApiKeySettings] Scopes[]";
+        // the answers of an operation beside 200 and the shared ones: status => the problem codes it answers with
+        $problems = array();
+        foreach ( isset( $descriptor['problems'] ) ? (array)$descriptor['problems'] : array() as $status => $codes )
+        {
+            if ( !isset( expApiProblem::STATUSES[(int)$status] ) || (string)(int)$status !== (string)$status )
+            {
+                $errors[] = "$label: problems names the status $status, which is not one of expApiProblem::STATUSES";
+                continue;
+            }
+            foreach ( (array)$codes as $code )
+            {
+                if ( !preg_match( '/^[a-z][a-z0-9_]*$/', (string)$code ) )
+                    $errors[] = "$label: the problem code $code must be lower snake case";
+                else
+                    $problems[(int)$status][] = (string)$code;
+            }
+        }
+        ksort( $problems );
+        foreach ( $problems as $status => $codes )
+        {
+            $codes = array_values( array_unique( $codes ) );
+            sort( $codes );
+            $problems[$status] = $codes;
+        }
         $deprecated = isset( $descriptor['deprecated'] ) && $descriptor['deprecated'] !== null && $descriptor['deprecated'] !== false
                       ? trim( (string)$descriptor['deprecated'] ) : null;
 
@@ -163,6 +187,7 @@ class expApiOperation
             'internal' => !empty( $descriptor['internal'] ),
             'events' => isset( $descriptor['events'] ) ? array_values( array_map( 'strval', (array)$descriptor['events'] ) ) : array(),
             'access' => isset( $descriptor['access'] ) ? $descriptor['access'] : null,
+            'problems' => $problems,
         ), array() );
     }
 
