@@ -15,7 +15,8 @@ Endpunkt abonnieren kann, und das Anlegen, Ändern und Entfernen von Endpunkten 
 | `webhooks.create` | `POST /api/content/v1/webhooks/endpoints` | `webhooksCreate` (Mutation) | ein neuer Endpunkt (`name`, `url` und `events`, `siteAccesses`, `classes`, `subtrees`, `delivery`, `enabled`); liefert ihn mit seinem **Signaturgeheimnis, nur dieses eine Mal** |
 | `webhooks.update` | `PATCH /api/content/v1/webhooks/endpoints/{name}` | `webhooksUpdate` (Mutation) | ändert, was genannt ist, der Rest bleibt; das Signaturgeheimnis bleibt (`secret` ist null) |
 | `webhooks.delete` | `DELETE /api/content/v1/webhooks/endpoints/{name}` | `webhooksDelete` (Mutation) | entfernt den Endpunkt und sein eigenes Signaturgeheimnis; noch wartende Zustellungen werden beim nächsten Lauf aufgegeben |
-| `webhooks.secret.rotate` | `POST /api/content/v1/webhooks/endpoints/{name}/secret` | `webhooksSecretRotate` (Mutation) | ein neues Signaturgeheimnis, nur dieses eine Mal gezeigt; jede Zustellung ab jetzt, auch wartende, wird damit signiert |
+| `webhooks.secret.rotate` | `POST /api/content/v1/webhooks/endpoints/{name}/secret` `{"graceSeconds":86400}` | `webhooksSecretRotate` (Mutation) | ein neues Signaturgeheimnis, nur dieses eine Mal gezeigt; jede Zustellung ab jetzt, auch wartende, wird damit signiert, mit `graceSeconds` bis `graceUntil` auch mit dem alten |
+| `webhooks.replay` | `POST /api/content/v1/webhooks/deliveries/replay` `{"delivery":"..."}` oder `{"endpoint":"front","from":"...","to":"..."}` | `webhooksReplay` (Mutation) | stellt eine Zustellung mit ihrer eigenen ID erneut zu, oder die eines Endpunkts in einem Zeitraum; antwortet je Zustellung mit `queued` oder dem `reason`, warum nicht |
 
 **Standardmäßig aus.** Pro Siteaccess einschalten:
 
@@ -28,7 +29,7 @@ EnabledSetList[]=webhooks
 ## Endpunkte anlegen und ändern
 
 Die Änderungen laufen über den Code von Setup > GraphQL (`expGraphQLWebhooks::save()`, `removeEndpoint()`,
-`rotateSecret()`): ein Endpunkt wird in `settings/override/graphql.ini.append.php` geschrieben (`[GraphQLWebhooks]
+`rotate()`): ein Endpunkt wird in `settings/override/graphql.ini.append.php` geschrieben (`[GraphQLWebhooks]
 EndpointList[]` und sein Block `[GraphQLWebhook_<name>]`), sein Signaturgeheimnis in den Secret Store (Setup > Secrets)
 als `graphql.webhook.<name>`. Endpunkte aus anderen Einstellungsdateien lassen sich ebenso ändern: der Override gewinnt.
 
@@ -46,8 +47,8 @@ mutation { webhooksSecretRotate(name: "front") { secret } }
 
 - **Das Geheimnis wird einmal geliefert**, vom Aufruf, der es erzeugt hat (`webhooks.create`,
   `webhooks.secret.rotate`); keine Leseoperation liefert es erneut. Hinterlegen Sie es sofort beim Empfänger. Die
-  Rotation ersetzt es sofort: es gibt keine Zeit mit zwei Signaturen, also den Empfänger direkt nach dem Aufruf
-  umstellen (oder dort kurz beide Geheimnisse annehmen).
+  Rotation ohne `graceSeconds` ersetzt es sofort; mit `graceSeconds` signiert das alte so lange neben dem neuen weiter
+  (unten).
 - Was die API nie setzt: den Namen des Geheimnisses (Endpunkte mit `env:VARIABLE` lesen weiter die Umgebung, die
   Rotation antwortet für sie 422), `payload: query` mit der gespeicherten Abfrage und dem Benutzer, als der sie läuft.
   Diese bleiben, wo Konsole oder Einstellungen sie hingesetzt haben; `webhooks.update` behält sie.
@@ -77,17 +78,51 @@ Alle brauchen `graphql/administrate` (wie `exp:graphql:webhooks`) und werden ein
 | HTTP | `code` | Wann |
 |---|---|---|
 | 401 / 403 | `unauthorized` / `forbidden` / `insufficient_scope` | ohne `graphql/administrate`; `test` mit einem Nur-Lese-Schlüssel |
-| 404 | `not_found` | kein solcher Endpunkt; oder der Bereich ist aus |
+| 404 | `not_found` | kein solcher Endpunkt; eine Zustellung weder in der Outbox, in `failed/` noch im Protokoll (`webhooks.replay`); oder der Bereich ist aus |
 | 409 | `exists` | `webhooks.create` mit dem Namen eines bestehenden Endpunkts (ändern mit `webhooks.update`) |
-| 422 | `invalid` | eine Adresse, Ereignisart, ein Siteaccess oder Name, der nicht funktionieren würde; Rotation eines Geheimnisses aus der Umgebung |
+| 422 | `invalid` | eine Adresse, Ereignisart, ein Siteaccess oder Name, der nicht funktionieren würde; Rotation eines Geheimnisses aus der Umgebung; ein Replay mit Zustellung und Zeitraum zugleich, oder ein Zeitraum über 7 Tage |
 | 422 | `recipient_only` | eine Ereignisart für eine einzige Empfängerin |
 | 500 | `not_written` | die Einstellungsdatei konnte nicht geschrieben werden (Rechte von `settings/override`) |
 | 500 | `secret_not_stored` | der Secret Store konnte das Geheimnis nicht ablegen (Setup > Secrets); der Endpunkt ist gespeichert, `webhooks.secret.rotate` erzeugt eines |
 
+## Rotation mit Übergangszeit
+
+`webhooks.secret.rotate` mit `graceSeconds` (1 bis 604800, 7 Tage) behält das alte Geheimnis im Secret Store als
+`<Name des Geheimnisses>.previous` bis `graceUntil`. Bis dahin trägt jede Anfrage zwei Signaturen, die des neuen
+Geheimnisses zuerst:
+
+```text
+X-Exponential-Signature: sha256=<hex mit dem neuen Geheimnis>, sha256=<hex mit dem alten Geheimnis>
+```
+
+Ein Empfänger ist gültig, wenn eine davon zu seinem Geheimnis passt (die Beispiele unter
+[Die Signatur prüfen](ereignisse-und-webhooks.md#die-signatur-prüfen) und `verifyWebhook()` tun das); er kann also
+jederzeit in dieser Zeit wechseln. Am Ende wird das alte Geheimnis entfernt, und es geht wieder eine Signatur. Eine
+zweite Rotation, mit oder ohne Übergangszeit, beendet eine laufende; das Löschen des Endpunkts entfernt beide
+Geheimnisse. Beide Werte folgen dem Signaturschema, das die Installation immer schon verwendet (`sha256=`); ein zweites
+Schema gibt es nicht.
+
+## Zustellungen erneut senden
+
+`webhooks.replay` stellt eine Zustellung **mit ihrer eigenen ID** erneut zu; ein Empfänger, der nach
+`X-Exponential-Delivery` entdoppelt, sieht dieselbe Zustellung (die Versuche zählen wieder ab 1; Zeitstempel und
+Signatur sind neu):
+
+- eine aufgegebene Zustellung (in `failed/`) kommt zurück in die Outbox;
+- eine gesendete wird aus dem Ereignisjournal neu gebaut, solange das Journal ihr Ereignis noch hält; danach `event_gone`;
+- `{"endpoint", "from", "to", "result"}` stellt die Zustellungen eines Endpunkts aus diesem Zeitraum erneut zu (höchstens
+  7 Tage, höchstens 100 Zustellungen; `more` sagt, dass es mehr gab), nach dem Ergebnis ihres letzten Versuchs:
+  `gave-up` (Standard), `sent` oder `any`.
+
+Erneute Zustellungen gehen immer über die Outbox (auch bei `Delivery=queue`: die Job-Queue führt einen Job unter der
+Zustell-ID und würde den schon gelaufenen nennen) und werden beim nächsten Lauf des Cronjob-Teils gesendet. Jede
+Zustellung wird mit `queued` beantwortet oder mit einem `reason`: `pending` (wartet noch), `endpoint_gone`,
+`event_gone` (auch ein Test-Ping), `not_wanted` (der Endpunkt will das Ereignis nicht mehr), `recipient_only` (ein
+Ereignis für eine Empfängerin: nie an einen Webhook), `not_written`.
+
 ## Als Nächstes in diesem Bereich
 
-Rotation des Geheimnisses mit Übergangszeit (zwei `v1=`-Signaturen), erneutes Zustellen einer Zustellung oder eines Zeitraums, und die
-Richtlinien-Funktionen `webhook/read` und `webhook/manage`.
+Die Richtlinien-Funktionen `webhook/read` und `webhook/manage`.
 
 ## Tests
 

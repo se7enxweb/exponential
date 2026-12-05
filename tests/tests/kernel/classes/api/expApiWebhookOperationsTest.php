@@ -64,8 +64,8 @@ class expApiWebhookOperationsTest extends PHPUnit\Framework\TestCase
         $catalogue = self::catalogue();
         $this->assertSame( array(), $catalogue->errors() );
         $this->assertSame( array( 'webhooks.create', 'webhooks.delete', 'webhooks.deliveries', 'webhooks.eventKinds', 'webhooks.get', 'webhooks.list',
-                                  'webhooks.secret.rotate', 'webhooks.test', 'webhooks.update' ), self::ids( $catalogue ) );
-        foreach ( array( 'webhooks.create', 'webhooks.update', 'webhooks.delete', 'webhooks.secret.rotate' ) as $id )
+                                  'webhooks.replay', 'webhooks.secret.rotate', 'webhooks.test', 'webhooks.update' ), self::ids( $catalogue ) );
+        foreach ( array( 'webhooks.create', 'webhooks.update', 'webhooks.delete', 'webhooks.secret.rotate', 'webhooks.replay' ) as $id )
         {
             $operation = $catalogue->operation( $id );
             $this->assertSame( 'mutation', $operation['kind'], $id );
@@ -83,7 +83,7 @@ class expApiWebhookOperationsTest extends PHPUnit\Framework\TestCase
     {
         $catalogue = self::catalogue();
         $admin = new expApiWebhookTestUser( array( 'graphql/administrate' => 'yes' ) );
-        $this->assertCount( 9, self::ids( $catalogue->visibleTo( $admin, false ) ) );
+        $this->assertCount( 10, self::ids( $catalogue->visibleTo( $admin, false ) ) );
         $this->assertSame( array(), self::ids( $catalogue->visibleTo( $admin, true ) ) );
         $this->assertSame( array(), self::ids( $catalogue->visibleTo( new expApiWebhookTestUser( array( 'graphql/read' => 'yes' ) ), false ) ) );
     }
@@ -143,7 +143,7 @@ class expApiWebhookOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( 'expGraphQLWebhooks::removeEndpoint(', $page );
         $this->assertStringNotContainsString( 'expGraphQLWebhooks::newSecret(', $page );
         $api = file_get_contents( $root . 'kernel/classes/api/sets/expapiwebhookoperations.php' );
-        foreach ( array( 'expGraphQLWebhooks::save(', 'expGraphQLWebhooks::removeEndpoint(', 'expGraphQLWebhooks::rotateSecret(' ) as $call )
+        foreach ( array( 'expGraphQLWebhooks::save(', 'expGraphQLWebhooks::removeEndpoint(', '->rotate(', '->forgetRotation(', '->replay(', '->replayRange(' ) as $call )
             $this->assertStringContainsString( $call, $api );
         $this->assertStringContainsString( 'Scopes[webhooks]=graphql/administrate', file_get_contents( $root . 'settings/rest.ini' ) );
     }
