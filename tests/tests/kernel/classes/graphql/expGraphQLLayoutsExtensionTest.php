@@ -32,18 +32,18 @@ class expGraphQLTestLayoutsSource extends expGraphQLLayoutsSource
     public function layoutById( $id ) { return (int)$id === 9 ? array( 'id' => 9, 'identifier' => 'home', 'name' => 'Home', 'type' => 'layout_2', 'shared' => false, 'modified' => 1767225600 ) : null; }
     public function layoutByIdentifier( $identifier ) { return $identifier === 'home' ? $this->layoutById( 9 ) : null; }
     public function layoutForPath( $urlAlias ) { $this->paths[] = $urlAlias; return $this->layoutById( 9 ); }
-    public function zones( $layoutId )
+    public function zones( $layoutId, $status = self::PUBLISHED )
     {
         return array( array( 'id' => 1, 'identifier' => 'header', 'layoutId' => 9, 'linkedLayoutId' => 2, 'linkedZone' => 'header', 'sourceZoneId' => 50 ),
                       array( 'id' => 2, 'identifier' => 'main', 'layoutId' => 9, 'linkedLayoutId' => null, 'linkedZone' => null, 'sourceZoneId' => 2 ) );
     }
-    public function blocks( $zoneId )
+    public function blocks( $zoneId, $status = self::PUBLISHED )
     {
         if ( $zoneId === 50 )
             return array( self::fixtureBlock( 500, 50, 'menu' ) );
         return $zoneId === 2 ? array( self::fixtureBlock( 20, 2, 'list' ), self::fixtureBlock( 21, 2, 'title' ), self::fixtureBlock( 22, 2, 'column' ) ) : array();
     }
-    public function children( $blockId ) { return $blockId === 22 ? array( self::fixtureBlock( 23, 2, 'html', 22 ) ) : array(); }
+    public function children( $blockId, $status = self::PUBLISHED ) { return $blockId === 22 ? array( self::fixtureBlock( 23, 2, 'html', 22 ) ) : array(); }
     public function parametersOf( array $blockIds )
     {
         $this->batches[] = 'parameters:' . implode( ',', $blockIds );

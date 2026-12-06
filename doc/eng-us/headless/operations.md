@@ -26,7 +26,7 @@ cache          persisted queries, at most 86400 s
 introspection  signed-in
 naming         identifier
 schema         fd661f82e524, 92 classes, 894 fields
-extensions     eztags/1 explayouts/1 migration/1 expwt/1 cjw_newsletter/1 cjw_newsletter/events/1
+extensions     eztags/1 explayouts/2 migration/1 expwt/1 cjw_newsletter/1 cjw_newsletter/events/1
 string only    cjwnewsletteredition cjwnewsletterlist cjwnewsletterlistvirtual
 event kinds    newsletter.subscription.confirmed (cjw_newsletter/events/1) object; fields listId:int status:string
 PASS the GraphQL API can run

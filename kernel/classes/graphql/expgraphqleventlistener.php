@@ -249,9 +249,10 @@ class expGraphQLEventListener
      * @param array $fields name => value, as the kind declares them
      * @param int $objectId the content object the event concerns (0: none)
      * @param int[] $nodeIds the locations it concerns (default: every location of the object)
+     * @param string[] $purgeTags the purge tags of the answers the event makes stale (lay12 ...): the event's purgeTags
      * @return bool it was noted
      */
-    public static function packageEvent( $kind, array $fields = array(), $objectId = 0, array $nodeIds = array() )
+    public static function packageEvent( $kind, array $fields = array(), $objectId = 0, array $nodeIds = array(), array $purgeTags = array() )
     {
         try
         {
@@ -281,6 +282,8 @@ class expGraphQLEventListener
                 $data['objectId'] = (int)$objectId;
             if ( $nodeIds )
                 $data['nodeIds'] = array_values( array_map( 'intval', $nodeIds ) );
+            if ( $purgeTags )
+                $data['tags'] = array_values( $purgeTags );
             return self::note( $data );
         }
         catch ( Throwable $e )

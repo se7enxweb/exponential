@@ -39,6 +39,28 @@ class expGraphQLSetupTest extends PHPUnit\Framework\TestCase
         return is_file( $this->root . $relative ) ? (string)file_get_contents( $this->root . $relative ) : null;
     }
 
+    public function testTheOptionalPartsAreSwitchedOnLikeTheMutations()
+    {
+        $changes = expGraphQLSetup::enableChanges( array(), array(), false, array( 'DraftEditing', 'LayoutEditor' ) );
+        $this->assertSame( array( array( 'global', 'Enabled', 'enabled' ), array( 'global', 'DraftEditing', 'enabled' ), array( 'global', 'LayoutEditor', 'enabled' ) ),
+                           array_map( function ( $c ) { return array( $c['scope'], $c['variable'], $c['value'] ); }, $changes ) );
+        $this->assertSame( array( array( 'siteaccess:eng', 'LayoutEditor', 'enabled' ) ),
+                           array_map( function ( $c ) { return array( $c['scope'], $c['variable'], $c['value'] ); },
+                                      array_slice( expGraphQLSetup::enableChanges( array( 'eng' ), array(), false, array( 'LayoutEditor' ) ), 2 ) ),
+                           'only in the siteaccesses named' );
+        try
+        {
+            expGraphQLSetup::enableChanges( array(), array(), false, array( 'Everything' ) );
+            $this->fail( 'only DraftEditing and LayoutEditor' );
+        }
+        catch ( expGraphQLError $e )
+        {
+            $this->assertSame( expGraphQLError::BAD_USER_INPUT, $e->errorCode() );
+        }
+        $this->assertMatchesRegularExpression( '/^DraftEditing=disabled$/m', file_get_contents( dirname( __DIR__, 5 ) . '/settings/graphql.ini' ), 'off by default' );
+        $this->assertMatchesRegularExpression( '/^LayoutEditor=disabled$/m', file_get_contents( dirname( __DIR__, 5 ) . '/settings/graphql.ini' ), 'off by default' );
+    }
+
     public function testEnableForSiteAccessesWithMutationsAndAnOrigin()
     {
         $changes = expGraphQLSetup::enableChanges( array( 'eng' ), array( 'https://shop.example.com/' ), true );

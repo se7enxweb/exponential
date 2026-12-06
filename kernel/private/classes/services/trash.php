@@ -17,8 +17,14 @@ namespace Exponential\Service;
  *   Trash::emptyTrash()                                        the view's Empty button: purgeInBatches(), then emptyArchived()
  *   Trash::purgeInBatches()                                    the batches, each in a transaction, a pause between them
  *   Trash::emptyArchived()                                     every archived object, 100 at a time
- *   Trash::purgeObjects( $ids )                                the selected objects (the view's Remove button)
+ *   Trash::purgeObjects( $ids )                                the selected objects (the view's Remove button), only those in the trash
+ *   Trash::trashedIDs( $ids )                                  which of these ids are in the trash
  *   Trash::canEmpty( $user )                                   content/cleantrash
+ *
+ * Nothing here purges an object that is not in the trash. An object is in the trash when its status is archived
+ * (eZContentObject::STATUS_ARCHIVED), the rule of the trash view, the content finder, the migration step "trash" and
+ * the content API: an id posted to the Remove button whose object is published, a draft or gone is skipped, and a
+ * trash entry left behind for an object that is no longer archived is dropped without touching the object.
  */
 class Trash
 {
@@ -84,25 +90,81 @@ class Trash
     }
 
     /**
-     * Purges the objects with these ids.
+     * The ids of $objectIDs whose objects are in the trash (status archived), each once, in the order given. An id
+     * that is no positive whole number, or whose object is published, a draft or gone, is left out.
      *
-     * @param array $objectIDs content object ids
+     * @param mixed $objectIDs content object ids, as posted
+     * @return int[]
+     */
+    public static function trashedIDs( $objectIDs )
+    {
+        if ( !is_array( $objectIDs ) )
+            return array();
+        $ids = array();
+        foreach ( $objectIDs as $id )
+        {
+            if ( is_int( $id ) ? $id > 0 : ( is_string( $id ) && preg_match( '/^[1-9][0-9]{0,18}$/D', trim( $id ) ) ) )
+                $ids[(int)$id] = true;
+        }
+        if ( !$ids )
+            return array();
+        $archived = array();
+        foreach ( array_chunk( array_keys( $ids ), 500 ) as $chunk )
+        {
+            $rows = \eZPersistentObject::fetchObjectList( \eZContentObject::definition(),
+                                                          array( 'id' ),
+                                                          array( 'id' => array( $chunk ), 'status' => \eZContentObject::STATUS_ARCHIVED ),
+                                                          null,
+                                                          null,
+                                                          false );
+            foreach ( (array)$rows as $row )
+                $archived[(int)$row['id']] = true;
+        }
+        $trashed = array();
+        foreach ( array_keys( $ids ) as $id )
+        {
+            if ( isset( $archived[$id] ) )
+                $trashed[] = $id;
+        }
+        return $trashed;
+    }
+
+    /**
+     * Purges the objects with these ids that are in the trash (trashedIDs()); every other id is skipped, untouched,
+     * and noted in the debug output. Who may purge is the caller's check (canEmpty() for the trash view).
+     *
+     * @param mixed $objectIDs content object ids, as posted
      * @return int the number of objects purged
      */
     public static function purgeObjects( $objectIDs )
     {
         return self::audited( 'purge_objects', function () use ( $objectIDs )
         {
-            $purged = 0;
-            foreach ( $objectIDs as $deleteID )
+            $trashed = self::trashedIDs( $objectIDs );
+            $isTrashed = array_flip( array_map( 'strval', $trashed ) );
+            $skipped = array();
+            foreach ( is_array( $objectIDs ) ? $objectIDs : array( $objectIDs ) as $id )
             {
+                $key = is_scalar( $id ) ? substr( trim( (string)$id ), 0, 20 ) : gettype( $id );
+                if ( !isset( $isTrashed[$key] ) )
+                    $skipped[$key] = true;
+            }
+            if ( $skipped )
+                \eZDebug::writeDebug( 'Skipped, not in the trash: ' . implode( ', ', array_keys( $skipped ) ), __METHOD__ );
+
+            $purged = 0;
+            foreach ( $trashed as $deleteID )
+            {
+                // read again just before the purge: an object restored meanwhile is no longer archived
                 $objectList = \eZPersistentObject::fetchObjectList( \eZContentObject::definition(),
                                                                    null,
-                                                                   array( 'id' => $deleteID ),
+                                                                   array( 'id' => $deleteID, 'status' => \eZContentObject::STATUS_ARCHIVED ),
                                                                    null,
                                                                    null,
                                                                    true );
-                foreach ( $objectList as $object )
+                if ( !$objectList )
+                    \eZDebug::writeDebug( "Skipped object $deleteID: no longer in the trash", __METHOD__ );
+                foreach ( (array)$objectList as $object )
                 {
                     $object->purge();
                     $purged++;
@@ -175,6 +237,15 @@ class Trash
                 foreach ( $trashList as $trashNode )
                 {
                     $object = $trashNode->attribute( 'object' );
+                    if ( !$object instanceof \eZContentObject || (int)$object->attribute( 'status' ) !== \eZContentObject::STATUS_ARCHIVED )
+                    {
+                        // a trash entry left behind for an object that is not in the trash (restored, or published
+                        // again): the entry goes, the object stays
+                        $objectID = (int)$trashNode->attribute( 'contentobject_id' );
+                        \eZDebug::writeDebug( "Skipped object $objectID: not in the trash; its stale trash entry is removed", __METHOD__ );
+                        \eZContentObjectTrashNode::purgeForObject( $objectID );
+                        continue;
+                    }
                     $object->purge();
                     $purged++;
                     if ( $onPurged )

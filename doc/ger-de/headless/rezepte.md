@@ -455,8 +455,10 @@ const html = layout.zones.map((z: any) => z.blocks.map((b: any) => (components[b
 
 Hinweise: `items` sind die von Hand platzierten Elemente; die Abfrage einer **dynamischen** Sammlung
 (`collectionType: "dynamic"`) läuft nur, wenn die klassische Seite rendert: Bilden Sie sie mit `children` oder `search`
-aus den Parametern des Blocks nach. Änderungen an Layouts schreiben kein Inhaltsereignis: Geben Sie Layout-Seiten eine
-kurze Cache-TTL.
+aus den Parametern des Blocks nach. Versehen Sie die Seite mit den Tags der Antwort (`lay<id>` des Layouts und der
+geteilten Layouts, die es zeigt) und leeren Sie sie beim Ereignis `layout.publish`; der Entwurf eines Layouts, seine
+Blöcke und eine Layout-Vorschau stehen auf
+[der GraphQL-Seite](../funktionen/6.0/graphql.md#layouts-ändern-entwürfe-blöcke-veröffentlichen).
 
 ## 13. Ein Sprachumschalter
 
@@ -867,7 +869,7 @@ for (const line of (await readFile('products.csv', 'utf8')).trim().split('\n').s
 
 Hinweise: Die aus der Quelle abgeleitete Remote-ID macht den Import idempotent: Ein erneuter Lauf aktualisiert, statt
 zu duplizieren, und ein nach einem Timeout wiederholtes Anlegen wird abgelehnt („The remote id ... is taken.“), statt zu
-duplizieren. Das Preisformat ist `<price>|<VAT type>|<1 included>` ([Datentypen](datentypen.md#writing-fields)). Für
+duplizieren. Das Preisformat ist `<price>|<VAT type>|<1 included>` ([Datentypen](datentypen.md#felder-schreiben)). Für
 Tausende von Objekten ziehen Sie eine Migration (`exp:migration:*`) mit `events: summary` vor; Mutationen
 veröffentlichen eins nach dem anderen, mit Workflows.
 
@@ -1120,12 +1122,12 @@ export async function safeRequest<T>(query: string, variables?: Record<string, u
 | eine Mutation | nein, es sei denn, sie ist idempotent (eine Aktualisierung auf feste Werte, ein Anlegen mit einer Remote-ID) |
 
 Hinweise: Die Antwort des Servers trägt bei jedem Fehler `extensions.requestId`; protokollieren Sie sie mit dem Fehler,
-dann können die Betreiber die Anfrage finden ([Betrieb](betrieb.md#finding-a-request-by-its-id)).
+dann können die Betreiber die Anfrage finden ([Betrieb](betrieb.md#eine-anfrage-anhand-ihrer-id-finden)).
 
 ## Verwandte Seiten
 
 - [Hier beginnen und Glossar](README.md) · [GraphQL-API-Referenz](graphql-referenz.md) · [Datentypen](datentypen.md) ·
   [Cache-Tags und Invalidierung](caching-und-invalidierung.md) · [Ereignisse, Webhooks und Subscriptions](ereignisse-und-webhooks.md)
 - Das SDK: [exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client) und die Framework-Pakete im
-  [Überblick](ueberblick.md#the-typescript-sdk)
+  [Überblick](ueberblick.md#das-typescript-sdk)
 - Die Starter-Projekte: `./console exp:graphql:starter --list`

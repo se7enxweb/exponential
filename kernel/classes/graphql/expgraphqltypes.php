@@ -144,6 +144,8 @@ class expGraphQLTypes
                                   'resolve' => function ( expGraphQLContent $c ) { return expGraphQLTypes::isoDate( $c->published() ); } ),
             'modified' => array( 'type' => Type::string(), 'description' => 'When it was last modified, ISO 8601.',
                                  'resolve' => function ( expGraphQLContent $c ) { return expGraphQLTypes::isoDate( $c->modified() ); } ),
+            'currentVersion' => array( 'type' => Type::nonNull( Type::int() ), 'description' => 'The number of the version published now (of a draft read: the published one, not the draft\'s); publishDraft(expectedVersion:) checks it.',
+                                       'resolve' => function ( expGraphQLContent $c ) { return $c->currentVersion(); } ),
             'language' => array( 'type' => Type::nonNull( Type::string() ), 'description' => 'The translation the fields are read in (eng-GB).',
                                  'resolve' => function ( expGraphQLContent $c ) { return $c->language(); } ),
             'languages' => array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( Type::string() ) ) ), 'description' => 'Its translations.',
