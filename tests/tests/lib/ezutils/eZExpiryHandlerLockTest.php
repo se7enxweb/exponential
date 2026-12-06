@@ -112,6 +112,7 @@ elseif ( $action === "keys" )
         fclose( $pipes[2] );
         $status = proc_close( $process );
         $this->assertSame( 0, $status, 'child failed: ' . $output );
+        return $output;
     }
 
     private function runChildren( array $actions )
@@ -121,10 +122,12 @@ elseif ( $action === "keys" )
         {
             $children[] = $this->startChild( $action );
         }
-        foreach ( $children as $child )
+        $output = '';
+        foreach ( $children as $i => $child )
         {
-            $this->finishChild( $child );
+            $output .= "child $i: " . $this->finishChild( $child ) . "\n";
         }
+        return $output;
     }
 
     private function holdLock()
@@ -199,8 +202,8 @@ elseif ( $action === "keys" )
     public function testParallelIncrements()
     {
         $this->writeFile( array() );
-        $this->runChildren( array_fill( 0, 4, array( 'increment', 'c', '50' ) ) );
-        $this->assertSame( 200, eZExpiryHandler::currentValues( array( 'c' ) )['c'] );
+        $output = $this->runChildren( array_fill( 0, 4, array( 'increment', 'c', '50' ) ) );
+        $this->assertSame( 200, eZExpiryHandler::currentValues( array( 'c' ) )['c'], $output );
     }
 
     public function testParallelDistinctKeys()
@@ -211,7 +214,7 @@ elseif ( $action === "keys" )
         {
             $actions[] = array( 'keys', $prefix, '25' );
         }
-        $this->runChildren( $actions );
+        $output = $this->runChildren( $actions );
 
         $names = array();
         foreach ( array( 'p', 'q', 'r', 's' ) as $prefix )
@@ -221,7 +224,49 @@ elseif ( $action === "keys" )
         }
         $values = eZExpiryHandler::currentValues( $names );
         $this->assertCount( 100, $values );
-        $this->assertNotContains( null, $values );
+        $this->assertSame( array(), array_keys( $values, null, true ), "keys lost by a writer\n" . $output );
+    }
+
+    /**
+     * A read under the lock that fails (the file reads as damaged, or the handler answers as if it were missing while
+     * it is there) is read again: the write never builds on it and drops the keys of the other writers.
+     */
+    public function testAWriteReadsAgainWhenAReadFails()
+    {
+        foreach ( array( false, null ) as $failure )
+        {
+            // the instance reads the file before another writer stores 'other': only the read under the lock sees it
+            $this->writeFile( array() );
+            unset( $GLOBALS['eZExpiryHandlerInstance'] );
+            $handler = eZExpiryHandler::instance();
+            $this->writeFile( array( 'other' => 7 ) );
+            $handler->CacheFile = new class( $this->filePath(), $failure ) extends eZFSFileHandler
+            {
+                public $failures = 2;
+                private $failure;
+
+                public function __construct( $filePath, $failure )
+                {
+                    parent::__construct( $filePath );
+                    $this->failure = $failure;
+                }
+
+                public function processFile( $callback, $expiry = false, $extraData = null )
+                {
+                    if ( $this->failures > 0 )
+                    {
+                        --$this->failures;
+                        return $this->failure;
+                    }
+                    return parent::processFile( $callback, $expiry, $extraData );
+                }
+            };
+            $handler->setTimestamp( 'a', 3 );
+            $handler->store();
+            $this->assertSame( 0, $handler->CacheFile->failures, 'read again' );
+            $this->assertSame( array( 'other' => 7, 'a' => 3 ), eZExpiryHandler::fetchData( $this->filePath() ),
+                               var_export( $failure, true ) . ': the stored key is kept' );
+        }
     }
 
     public function testCurrentValuesBypassesTheInstance()

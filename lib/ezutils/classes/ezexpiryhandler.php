@@ -15,6 +15,13 @@
  */
 class eZExpiryHandler
 {
+    /**
+     * How often a write reads the file (and asks for the lock) before it gives up, and the pause between two tries
+     * in microseconds (it grows with each try: 10, 20, 30 ... ms).
+     */
+    const READ_TRIES = 5;
+    const READ_PAUSE = 10000;
+
     public function __construct()
     {
         $this->Timestamps = array();
@@ -178,14 +185,16 @@ class eZExpiryHandler
      * result. Must run under the write lock.
      *
      * @param array $pending Timestamps set in this process
-     * @param array $forced Timestamps that replace the stored ones whatever their value
+     * @param array|callable $forced Timestamps that replace the stored ones whatever their value, or a function
+     *        that gets the stored timestamps and returns them (increment())
      */
-    private function mergeAndWrite( array $pending, array $forced = array() )
+    private function mergeAndWrite( array $pending, $forced = array() )
     {
-        $this->restore();
-        if ( !is_array( $this->Timestamps ) )
+        $this->Timestamps = $this->readForWrite();
+        $this->IsModified = false;
+        if ( is_callable( $forced ) )
         {
-            $this->Timestamps = array();
+            $forced = call_user_func( $forced, $this->Timestamps );
         }
 
         foreach ( $pending as $name => $value )
@@ -211,6 +220,59 @@ class eZExpiryHandler
             }
             $this->IsModified = false;
         }
+    }
+
+    /**
+     * Reads the stored timestamps for a write under the lock.
+     *
+     * Everything the writer does not set itself comes from this read, so a read that fails must not count as "no
+     * keys": the file written from it would drop the keys of every other writer. A file that exists but reads as
+     * missing, empty or damaged is read again, with a short pause, up to READ_TRIES times (a busy file system can
+     * answer a read late or not at all; parallel writers on a CI runner lost each other's keys this way). Only then
+     * does it count as empty, as before: a file that stays damaged is written anew rather than blocking every writer.
+     *
+     * @return array
+     */
+    private function readForWrite()
+    {
+        $stored = null;
+        for ( $try = 1; $try <= self::READ_TRIES; ++$try )
+        {
+            clearstatcache();
+            $stored = $this->CacheFile->processFile( array( 'eZExpiryHandler', 'fetchDataForWrite' ) );
+            if ( is_array( $stored ) )
+            {
+                return $stored;
+            }
+            if ( $stored === null && !file_exists( $this->CacheFile->name() ) )
+            {
+                // no file yet (the first write) or a cluster handler that keeps no local copy: nothing to merge
+                return array();
+            }
+            usleep( self::READ_PAUSE * $try );
+        }
+        eZDebug::writeError( "The expiry file " . $this->CacheFile->name() . " could not be read after " . self::READ_TRIES .
+                             " tries; it is written anew from the stamps of this process", __METHOD__ );
+        return array();
+    }
+
+    /**
+     * fetchData() for a write: the same array, but false instead of an empty array when the file cannot be read or
+     * is empty or damaged, so that readForWrite() reads it again.
+     *
+     * @param string $path
+     * @return array|false
+     */
+    static function fetchDataForWrite( $path )
+    {
+        $content = @file_get_contents( $path );
+        if ( $content === false || trim( $content ) === '' )
+        {
+            return false;
+        }
+        $parsed = self::parseWrittenFormat( $content );
+        // a file in another format (written by hand or by an old version) is read as fetchData() reads it
+        return $parsed !== null ? $parsed : self::fetchData( $path );
     }
 
     /**
@@ -258,7 +320,11 @@ class eZExpiryHandler
         }
 
         $start = microtime( true );
-        $locked = flock( $handle, LOCK_EX );
+        // flock() answers false when a signal interrupts the wait (EINTR): that is no refusal, the wait goes on
+        for ( $try = 1; !( $locked = flock( $handle, LOCK_EX ) ) && $try < self::READ_TRIES; ++$try )
+        {
+            usleep( self::READ_PAUSE );
+        }
         $waited = microtime( true ) - $start;
         if ( !$locked )
         {
@@ -297,13 +363,12 @@ class eZExpiryHandler
         $pending = $handler->Timestamps;
         return self::withLock( function() use ( $handler, $pending, $name )
         {
-            $current = $handler->CacheFile->processFile( array( 'eZExpiryHandler', 'fetchData' ) );
-            $value = ( is_array( $current ) && isset( $current[$name] ) ? (int)$current[$name] : 0 ) + 1;
-            if ( is_array( $pending ) )
+            $value = 0;
+            $handler->mergeAndWrite( is_array( $pending ) ? $pending : array(), function( array $stored ) use ( $name, &$value )
             {
-                $handler->IsModified = true;
-            }
-            $handler->mergeAndWrite( is_array( $pending ) ? $pending : array(), array( $name => $value ) );
+                $value = ( isset( $stored[$name] ) ? (int)$stored[$name] : 0 ) + 1;
+                return array( $name => $value );
+            } );
             return $value;
         }, $handler->CacheFile->name() );
     }
