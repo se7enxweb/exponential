@@ -450,7 +450,16 @@ class expGraphQLEventListener
         $data += $who;
         if ( isset( $data['classIdentifier'] ) || empty( $data['objectId'] ) )
             return $data;
-        $object = eZContentObject::fetch( (int)$data['objectId'] );
+        try
+        {
+            $object = eZContentObject::fetch( (int)$data['objectId'] );
+        }
+        catch ( Throwable $e )
+        {
+            // the same for the object: the event goes out with what the caller gave
+            eZDebug::writeWarning( 'GraphQL event: object ' . (int)$data['objectId'] . ' could not be read: ' . $e->getMessage(), __METHOD__ );
+            return $data;
+        }
         if ( !$object instanceof eZContentObject )
             return $data;
         $described = self::describe( $object, isset( $data['version'] ) ? (int)$data['version'] : 0 );
