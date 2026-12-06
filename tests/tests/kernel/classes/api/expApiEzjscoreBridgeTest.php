@@ -172,8 +172,25 @@ class expApiEzjscoreBridgeTest extends PHPUnit\Framework\TestCase
 {
     public static function setUpBeforeClass(): void
     {
+        self::requireDatabase();
         // the services read the current user; make it once, before the tests (it may set up the session's handlers)
         eZUser::currentUser();
+    }
+
+    /** Skips without a database to read (the DB-less run of CI): the services read the current user from it. */
+    private static function requireDatabase()
+    {
+        try
+        {
+            if ( eZDB::instance()->isConnected() )
+                return;
+            $reason = 'needs a database';
+        }
+        catch ( Throwable $e )
+        {
+            $reason = 'needs a database: ' . $e->getMessage();
+        }
+        self::markTestSkipped( $reason );
     }
 
     protected function tearDown(): void

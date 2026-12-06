@@ -29730,8 +29730,8 @@ ed1dddf79a6686df4ef67e935cbc7bbe  tests/tests/kernel/classes/SettingsToolbarView
 1f4224c76e2da45206bd04191d247d87  tests/tests/kernel/classes/SiteAccessDesignAndAdminViewWarningsTest.php
 8c8d7e2d429fc202304479b948f45d4f  tests/tests/kernel/classes/api/expApiAccountOperationsTest.php
 fdbab4541fae7d18d96987e6b1b23f69  tests/tests/kernel/classes/api/expApiAnalyticsAuditOperationsTest.php
-144d8ed24b6a02e05a49d73282b8eea5  tests/tests/kernel/classes/api/expApiEzjscoreBridgeTest.php
-726fc49dc9613f2b6adcee12bd1ab4d6  tests/tests/kernel/classes/api/expApiHealthOperationsTest.php
+9c37f44798d96128441b85b5058d8e6c  tests/tests/kernel/classes/api/expApiEzjscoreBridgeTest.php
+6204e9afde0f88ef96bbe637fd19ee85  tests/tests/kernel/classes/api/expApiHealthOperationsTest.php
 615336ab79509367e7e7f8ef40a4fafd  tests/tests/kernel/classes/api/expApiI18nOperationsTest.php
 b7791adac6ebe8e3797b5c6fb9ef16b2  tests/tests/kernel/classes/api/expApiMediaOperationsTest.php
 a65de98c3bd7197e2515c4ebb3bc6324  tests/tests/kernel/classes/api/expApiOperationTest.php

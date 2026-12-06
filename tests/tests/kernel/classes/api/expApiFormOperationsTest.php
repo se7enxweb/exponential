@@ -15,6 +15,22 @@ class expApiFormOperationsTest extends PHPUnit\Framework\TestCase
     /** @var callable|null the exception handler before the test (the kernel's cleanup handler may add one) */
     protected $exceptionHandler = null;
 
+    /** Skips without a database to read (the DB-less run of CI): the submission reads the class of the form from it. */
+    private static function requireDatabase()
+    {
+        try
+        {
+            if ( eZDB::instance()->isConnected() )
+                return;
+            $reason = 'needs a database';
+        }
+        catch ( Throwable $e )
+        {
+            $reason = 'needs a database: ' . $e->getMessage();
+        }
+        self::markTestSkipped( $reason );
+    }
+
     protected function setUp(): void
     {
         $this->exceptionHandler = set_exception_handler( null );
@@ -46,6 +62,7 @@ class expApiFormOperationsTest extends PHPUnit\Framework\TestCase
      */
     public function testAHiddenFieldIsNeverTakenFromASubmission()
     {
+        self::requireDatabase();
         expApiOperationCall::fieldRules( array( 'HiddenFieldList' => array( 'contact_form/recipient' ) ) );
         $object = new eZContentObject( array( 'id' => 61, 'contentclass_id' => 0 ) );
         $object->ClassIdentifier = 'contact_form';

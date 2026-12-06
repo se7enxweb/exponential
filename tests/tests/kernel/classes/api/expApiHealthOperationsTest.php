@@ -86,8 +86,25 @@ class expApiHealthOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertNull( $catalogue->visibleTo( $admin, true )->operation( 'health.status' ), 'internal: not for a public read key' );
     }
 
+    /** Skips without a database to read (the DB-less run of CI): the status builds the OpenAPI document of the content classes it holds. */
+    private static function requireDatabase()
+    {
+        try
+        {
+            if ( eZDB::instance()->isConnected() )
+                return;
+            $reason = 'needs a database';
+        }
+        catch ( Throwable $e )
+        {
+            $reason = 'needs a database: ' . $e->getMessage();
+        }
+        self::markTestSkipped( $reason );
+    }
+
     public function testLiveAndStatusAnswerTheirSchemas()
     {
+        self::requireDatabase();
         $catalogue = self::catalogue();
         $admin = new expApiHealthTestUser( array( 'setup/system_info' => 'yes' ) );
         $call = new expApiOperationCall( array(), $admin, null, false );

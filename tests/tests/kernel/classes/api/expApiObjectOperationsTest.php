@@ -52,8 +52,25 @@ class expApiObjectOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'objectsRelationsRemove', $document['paths']['/objects/relations/{objectId}/drafts/{version}/remove']['post']['operationId'] );
     }
 
+    /** Skips without a database to read (the DB-less run of CI): the visibility is checked for the anonymous user it holds. */
+    private static function requireDatabase()
+    {
+        try
+        {
+            if ( eZDB::instance()->isConnected() )
+                return;
+            $reason = 'needs a database';
+        }
+        catch ( Throwable $e )
+        {
+            $reason = 'needs a database: ' . $e->getMessage();
+        }
+        self::markTestSkipped( $reason );
+    }
+
     public function testTheChangesAreNeverPublic()
     {
+        self::requireDatabase();
         $catalogue = new expApiOperationCatalogue( array( new expApiObjectOperations() ), expApiOperationCatalogue::reservedPaths(), expApiOperationCatalogue::reservedSchemas() );
         $anonymous = eZUser::fetch( 10 ) ?: new eZUser( array( 'contentobject_id' => 10 ) );
         foreach ( array( 'objects.states.set', 'objects.sections.assign', 'objects.trash.restore', 'objects.trash.purge', 'objects.relations.add',
