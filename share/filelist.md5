@@ -3620,7 +3620,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-176f14d2e207a2d50ac08f27fdbe5d26  doc/changelogs/6.0/6.0.15.md
+6657bb1ca5dabdd301c12feb25327d39  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -7176,7 +7176,7 @@ c1612437070da67fdd2723c6b1e1c2b2  doc/eng-us/features/6.0/extensions/xrowmetadat
 3f29ad01e9f5d278ca8af3fe2d21d253  doc/eng-us/features/6.0/form-expired-page.md
 c07093f263cd19afba94ebf074a3f885  doc/eng-us/features/6.0/front-design-switch.md
 116827cf0f48e6e069ac9c1f5619c8b0  doc/eng-us/features/6.0/graph-databases.md
-0019923d45075e66f927bd874504822f  doc/eng-us/features/6.0/graphql.md
+190782476f7594d51878ffc13b2f8d74  doc/eng-us/features/6.0/graphql.md
 d764ef1d7e05fc5071e8521fe1dbe843  doc/eng-us/features/6.0/help-content.md
 6f76040d22d45061631359cc18017aec  doc/eng-us/features/6.0/help-system.md
 1497f038f1fb68bf320b385032fe2e31  doc/eng-us/features/6.0/hidden-admin-tabs.md
@@ -17408,7 +17408,7 @@ b1f10199d3eaa2ca42f0dc2506b7daaa  doc/ger-de/funktionen/6.0/freigabe-von-redakte
 c86b628979e2e65666467fe3f589272a  doc/ger-de/funktionen/6.0/geheimnisspeicher.md
 eb3d2bb16f19518e5d5f40301852dfa7  doc/ger-de/funktionen/6.0/generator-fuer-den-statischen-cache.md
 9f144004af3e40c8a5a3be97243a21e8  doc/ger-de/funktionen/6.0/graph-datenbanken.md
-e8e5a0752f14f1de2bd6662a1ef9da85  doc/ger-de/funktionen/6.0/graphql.md
+f68dedb7d7fb4805651c38a0fdac5410  doc/ger-de/funktionen/6.0/graphql.md
 e667b2bcfdc637b0ebf0d7ce755249e5  doc/ger-de/funktionen/6.0/handler-fuer-inhaltseinschraenkungen.md
 68d47347beaa485aeeced24a6f68bde7  doc/ger-de/funktionen/6.0/hilfeinhalte.md
 f0d8239e2e06e1134f092d3ac98bb1a1  doc/ger-de/funktionen/6.0/hilfesystem.md
@@ -25458,7 +25458,7 @@ b67fc8e6a30a8e1a8c08a38e0be4769c  kernel/classes/graphql/expgraphqlsubscriptions
 158d768824dc3abaa42e6b651c71faa0  kernel/classes/graphql/expgraphqlwebhookendpoint.php
 f92f94a4d3441adb689f5f678f58f4a2  kernel/classes/graphql/expgraphqlwebhooks.php
 b1e66c757ee7f8543f8b4f34ac8a00a2  kernel/classes/graphql/expgraphqlwriter.php
-d17d7321de7619d12b6a07b71d25ff93  kernel/classes/graphql/extensions/expgraphqllayoutsextension.php
+83493c5188165165224bcb6432344e80  kernel/classes/graphql/extensions/expgraphqllayoutsextension.php
 2d011cbe50e87b0d83185baa0a9d7b2d  kernel/classes/graphql/extensions/expgraphqllayoutssource.php
 ee50a43f841150ad469290b14dab4d95  kernel/classes/graphql/extensions/expgraphqltagsextension.php
 7cc12b7c83a2c0492effe32563d66ad1  kernel/classes/graphql/extensions/expgraphqltagssource.php

@@ -1089,7 +1089,7 @@ never throws, so the request that notes it never fails because of it. During a m
 `events: none` and otherwise carries the field `migration`, but is never folded into a `summary`.
 
 **Purge tags.** An event of a package kind purges nothing unless the package names the tags its answers carry: the
-fifth argument of `packageEvent()` (`array( 'lay29' )`), tags as the answers name them (lower-case letters and dashes,
+sixth argument of `packageEvent()` (`array( 'lay29' )`), tags as the answers name them (lower-case letters and dashes,
 digits at the end, at most 100). They are the event's `purgeTags`, in the webhook payload and in a subscription.
 
 **The kinds the kernel ships.** The schema extension of explayouts declares `layout.publish` (fields `layoutId`,

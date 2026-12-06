@@ -131,7 +131,7 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
             expGraphQLEventListener::packageEvent( self::EVENT_PUBLISH, array( 'layoutId' => (int)$layout['id'],
                                                                               'identifier' => isset( $layout['identifier'] ) ? (string)$layout['identifier'] : '',
                                                                               'shared' => !empty( $layout['shared'] ) ),
-                                                   0, array(), array( 'lay' . (int)$layout['id'] ) );
+                                                   0, array(), 0, array( 'lay' . (int)$layout['id'] ) );
         if ( class_exists( 'expGraphQLResponseCache' ) )
             expGraphQLResponseCache::expireIfAvailable();
     }

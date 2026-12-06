@@ -1120,7 +1120,7 @@ nie daran. Während einer Migration folgt ein Paketereignis `events: none` und t
 aber nie in eine `summary` eingerechnet.
 
 **Purge-Tags.** Ein Ereignis einer Paketart leert nichts, außer das Paket nennt die Tags, die seine Antworten tragen:
-das fünfte Argument von `packageEvent()` (`array( 'lay29' )`), Tags so, wie die Antworten sie nennen (Kleinbuchstaben
+das sechste Argument von `packageEvent()` (`array( 'lay29' )`), Tags so, wie die Antworten sie nennen (Kleinbuchstaben
 und Bindestriche, Ziffern am Ende, höchstens 100). Sie sind die `purgeTags` des Ereignisses, in der Nutzlast eines
 Webhooks und in einer Subscription.
 
