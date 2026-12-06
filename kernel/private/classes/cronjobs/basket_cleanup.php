@@ -31,6 +31,8 @@ class BasketCleanup extends \Exponential\Runnable\CronjobPart
             if ( $__name !== 'this' && $__name !== 'scope' )
                 ${$__name} = &$scope[$__name];
         unset( $__name );
+        // the output of the cronjob runner; a cronjob part run on its own writes to the console
+        $cli = isset( $scope['cli'] ) ? $scope['cli'] : \eZCLI::instance();
 
         $ini = \eZINI::instance();
 
