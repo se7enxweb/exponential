@@ -33,10 +33,12 @@ class expGraphQLSetup
      * @param string[] $siteAccesses empty: every siteaccess
      * @param string[] $origins https://shop.example.com
      * @param bool $mutations write MutationsEnabled=enabled too
+     * @param string[] $switches optional parts to switch on in the same siteaccesses (SWITCHES: DraftEditing,
+     *                           LayoutEditor), each =enabled as the mutations are (switchChanges())
      * @return array[] the changes (scope, file, op, block, variable, value)
      * @throws expGraphQLError BAD_USER_INPUT for an origin that is not one
      */
-    public static function enableChanges( array $siteAccesses, array $origins, $mutations )
+    public static function enableChanges( array $siteAccesses, array $origins, $mutations, array $switches = array() )
     {
         $changes = array( self::change( 'global', 'graphql', 'set', 'GraphQLSettings', 'Enabled', 'enabled' ) );
         $wasOn = self::globalValue( 'graphql', 'GraphQLSettings', 'Enabled' ) === 'enabled';
@@ -54,6 +56,13 @@ class expGraphQLSetup
         }
         if ( $mutations )
             $changes = array_merge( $changes, self::mutationChanges( $siteAccesses, true ) );
+        foreach ( $switches as $setting )
+        {
+            if ( !in_array( $setting, self::SWITCHES, true ) )
+                throw new expGraphQLError( expGraphQLMessage::tr( 'No such part of the API to switch on: %setting', array( '%setting' => (string)$setting ) ),
+                                           expGraphQLError::BAD_USER_INPUT );
+            $changes = array_merge( $changes, self::switchChanges( $setting, $siteAccesses, true ) );
+        }
         if ( $origins )
         {
             $changes[] = self::change( 'global', 'rest', 'set', 'CorsSettings', 'Cors', 'enabled' );
@@ -111,24 +120,42 @@ class expGraphQLSetup
      */
     public static function mutationChanges( array $siteAccesses, $on, $known = null )
     {
+        return self::switchChanges( 'MutationsEnabled', $siteAccesses, $on, $known );
+    }
+
+    /** The optional parts of the API, off by default, that exp:graphql:enable switches on (--draft-editing, --layout-editor). */
+    const SWITCHES = array( 'DraftEditing', 'LayoutEditor' );
+
+    /**
+     * The changes that switch a part of the API on or off ([GraphQLSettings] <setting>=enabled|disabled), as
+     * mutationChanges() does for MutationsEnabled.
+     *
+     * @param string $setting MutationsEnabled, DraftEditing, LayoutEditor
+     * @param string[] $siteAccesses empty: every siteaccess
+     * @param bool $on
+     * @param string[]|null $known every siteaccess of the installation (null: expIniEditor::knownSiteAccesses())
+     * @return array[]
+     */
+    public static function switchChanges( $setting, array $siteAccesses, $on, $known = null )
+    {
         $value = $on ? 'enabled' : 'disabled';
         if ( !$siteAccesses )
-            return array( self::change( 'global', 'graphql', 'set', 'GraphQLSettings', 'MutationsEnabled', $value ) );
+            return array( self::change( 'global', 'graphql', 'set', 'GraphQLSettings', $setting, $value ) );
         $changes = array();
-        $global = self::globalValue( 'graphql', 'GraphQLSettings', 'MutationsEnabled' );
+        $global = self::globalValue( 'graphql', 'GraphQLSettings', $setting );
         if ( $global !== null )
         {
             if ( $global === $value )
                 return array(); // so in every siteaccess already
-            $changes[] = self::change( 'global', 'graphql', 'remove', 'GraphQLSettings', 'MutationsEnabled', '' );
+            $changes[] = self::change( 'global', 'graphql', 'remove', 'GraphQLSettings', $setting, '' );
             foreach ( $known !== null ? $known : expIniEditor::knownSiteAccesses() as $siteAccess )
             {
                 if ( !in_array( $siteAccess, $siteAccesses, true ) )
-                    $changes[] = self::change( "siteaccess:$siteAccess", 'graphql', 'set', 'GraphQLSettings', 'MutationsEnabled', (string)$global );
+                    $changes[] = self::change( "siteaccess:$siteAccess", 'graphql', 'set', 'GraphQLSettings', $setting, (string)$global );
             }
         }
         foreach ( $siteAccesses as $siteAccess )
-            $changes[] = self::change( "siteaccess:$siteAccess", 'graphql', 'set', 'GraphQLSettings', 'MutationsEnabled', $value );
+            $changes[] = self::change( "siteaccess:$siteAccess", 'graphql', 'set', 'GraphQLSettings', $setting, $value );
         return $changes;
     }
 

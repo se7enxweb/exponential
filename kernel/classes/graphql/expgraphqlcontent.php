@@ -132,6 +132,14 @@ class expGraphQLContent
     }
 
     /** @return int */
+    public function currentVersion()
+    {
+        return $this->object instanceof eZContentObject ? (int)$this->object->attribute( 'current_version' ) : 0;
+    }
+
+    /**
+     * @return int
+     */
     public function ownerId()
     {
         return (int)$this->object->attribute( 'owner_id' );

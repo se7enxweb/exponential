@@ -350,9 +350,11 @@ export function purge(tags: string[]) {
   und jede Seite, die auf die alte URL verlinkt hat (`c<objectId>` deckt Antworten ab, die das Objekt gezeigt haben).
 - **Übersetzungen.** Eine neue Übersetzung ist ein `update`- (oder `publish`-)Ereignis mit `language` und `languages`;
   die Tags sind dieselben.
-- **Layouts.** Das Ändern eines Layouts im Layout-Editor schreibt kein Inhaltsereignis. Antworten von `layout` tragen
-  die Tags ihrer Elemente, nicht die des Layouts: Geben Sie Seiten mit Layouts eine TTL, oder leeren Sie `ez-all` aus
-  dem Arbeitsablauf des Editors.
+- **Layouts.** Antworten von `layout` tragen die Tags ihrer Elemente und, seit 6.0.15, `lay<id>` des Layouts und der
+  Layouts, die seine verknüpften Zonen zeigen (ein geteilter Kopf- oder Fußbereich). Das Veröffentlichen eines Layouts
+  (der Layout-Editor ab explayouts_core 1.0.16, oder `publishLayout`) vermerkt das Ereignis `layout.publish` mit den
+  `purgeTags` `lay<id>`: Leeren Sie diese. Mit einem älteren explayouts_core vermerkt ein Veröffentlichen im Editor
+  nichts; geben Sie Seiten mit Layouts dort eine TTL.
 - **Bildaliase.** Ein bei Bedarf erzeugter Alias ist eine neue Datei, keine Inhaltsänderung; seine URL ist stabil,
   sobald er erzeugt ist.
 - **Über 500 Tags.** Die Antwort nennt nur `ez-all`; jedes Ereignis leert sie dann. Teilen Sie sehr große Abfragen auf.
