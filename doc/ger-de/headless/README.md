@@ -24,7 +24,7 @@ curl -s https://www.example.com/api/graphql \
 ```
 
 Wenn Sie `{"errors":[{"message":"The GraphQL API is switched off in this siteaccess." ... "code":"DISABLED"}]}` mit
-HTTP 404 erhalten, schalten Sie die API zuerst ein: [Betrieb, „Die API einschalten“](betrieb.md#switching-the-api-on).
+HTTP 404 erhalten, schalten Sie die API zuerst ein: [Betrieb, „Die API einschalten“](betrieb.md#die-api-einschalten).
 
 ## Die Seiten
 
@@ -52,40 +52,40 @@ Beschreibung der Funktion und bleibt gültig; diese Seiten ordnen sie nach Aufga
 ### Site Builder (Sie richten eine Installation für ein Frontend-Team ein)
 
 1. [Headless-Überblick](ueberblick.md): was die API ist und was sie nicht ist.
-2. [Betrieb, „Die API einschalten“](betrieb.md#switching-the-api-on): `exp:graphql:enable`, der Siteaccess, eine
+2. [Betrieb, „Die API einschalten“](betrieb.md#die-api-einschalten): `exp:graphql:enable`, der Siteaccess, eine
    nur lesende API.
 3. [Authentifizierung](authentifizierung.md): welchen Schlüssel oder welches Token jeder Client erhält und welche
    Rolle sein Benutzer braucht.
 4. [CORS, Ratenlimits und der Request Shield](cors-ratenlimits-und-request-shield.md): die Browser-Origins und der
    API-Pfad im Shield.
-5. [Ereignisse, Webhooks und Subscriptions, „Einen Webhook einrichten“](ereignisse-und-webhooks.md#setting-up-a-webhook):
+5. [Ereignisse, Webhooks und Subscriptions, „Einen Webhook einrichten“](ereignisse-und-webhooks.md#einen-webhook-einrichten):
    Teilen Sie dem Frontend mit, wann sich Inhalte ändern.
-6. [Betrieb, „Checkliste vor dem Livegang“](betrieb.md#checklist-before-go-live).
+6. [Betrieb, „Checkliste vor dem Livegang“](betrieb.md#checkliste-vor-dem-go-live).
 
 ### Frontend-Entwickler (Sie bauen auf der API auf)
 
-1. [Headless-Überblick, „Einen Ansatz wählen“](ueberblick.md#choosing-an-approach).
+1. [Headless-Überblick, „Einen Ansatz wählen“](ueberblick.md#einen-ansatz-wählen).
 2. [GraphQL-API-Referenz](graphql-referenz.md), ab „Ihre erste Query“ abwärts; halten Sie
    [Datentypen in GraphQL](datentypen.md) daneben geöffnet.
 3. [Cache-Tags und Invalidierung](caching-und-invalidierung.md): Versehen Sie Ihren Cache mit Tags und leeren Sie ihn
    anhand von Ereignissen.
 4. [Rezepte](rezepte.md): Kopieren Sie das Rezept, das Ihrer Seite am nächsten kommt.
-5. [Authentifizierung, „Welche Zugangsdaten für welchen Client“](authentifizierung.md#which-credential-for-which-client):
+5. [Authentifizierung, „Welche Zugangsdaten für welchen Client“](authentifizierung.md#welche-zugangsdaten-für-welchen-client):
    Liefern Sie niemals einen schreibenden Schlüssel an einen Browser aus.
 
 ### Betrieb (Sie betreiben die Server)
 
 1. [Betrieb](betrieb.md): Überwachung, die Dateien unter `var/`, Logs, die Fehlertabelle, Optimierung.
 2. [CORS, Ratenlimits und der Request Shield](cors-ratenlimits-und-request-shield.md).
-3. [Ereignisse, Webhooks und Subscriptions, „Webhooks betreiben“](ereignisse-und-webhooks.md#operating-webhooks).
-4. [Kompatibilität und Upgrades, „Sicher aktualisieren“](kompatibilitaet-und-upgrades.md#upgrading-safely).
+3. [Ereignisse, Webhooks und Subscriptions, „Webhooks betreiben“](ereignisse-und-webhooks.md#webhooks-betreiben).
+4. [Kompatibilität und Upgrades, „Sicher aktualisieren“](kompatibilitaet-und-upgrades.md#sicher-aktualisieren).
 
 ### Maintainer (Sie ändern den Kernel-Code)
 
 1. [Leitfaden für Maintainer](leitfaden-fuer-maintainer.md).
 2. [Kompatibilität und Upgrades](kompatibilitaet-und-upgrades.md): der Vertrag, den Sie nicht brechen dürfen.
-3. [GraphQL-API-Referenz, „Fehler“](graphql-referenz.md#errors): die stabilen Fehlercodes.
-4. [Ereignisse, Webhooks und Subscriptions, „Der Ereignisdatensatz“](ereignisse-und-webhooks.md#the-event-record): das
+3. [GraphQL-API-Referenz, „Fehler“](graphql-referenz.md#fehler): die stabilen Fehlercodes.
+4. [Ereignisse, Webhooks und Subscriptions, „Der Ereignisdatensatz“](ereignisse-und-webhooks.md#der-ereignisdatensatz): das
    Format des Journals, Version 1.
 
 ## Glossar
@@ -143,4 +143,4 @@ Das allgemeine Glossar von Exponential ist [glossar.md](../glossar.md).
 | Persönliche API-Schlüssel | [Persönliche API-Schlüssel](../anleitungen/api-schluessel.md) (Anleitung), [api-schluessel.md](../bc/6.0/api-schluessel.md) (Upgrade-Hinweise) |
 | CORS der REST-Schicht | [CORS für die REST-API](../bc/6.0/cors-fuer-die-rest-api.md) |
 | Der Request Shield | [Der Request Shield](../funktionen/6.0/request-shield.md), [Den Request Shield einrichten](../anleitungen/request-shield.md) |
-| Das SDK | [exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client) und die Framework-Pakete, die im [Überblick](ueberblick.md#the-typescript-sdk) aufgeführt sind |
+| Das SDK | [exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client) und die Framework-Pakete, die im [Überblick](ueberblick.md#das-typescript-sdk) aufgeführt sind |

@@ -494,7 +494,7 @@ b85be7774f406553186dbc720d2914a9  design/admin/override/templates/embed_image.tp
 e0c996a801b1373df9824852298b20d9  design/admin/override/templates/tiny_image.tpl
 a2c561e93ef63c93201e81acd4f32741  design/admin/override/templates/window_controls_user.tpl
 f2ca9f0ba6ba3907c6329fdf324f3b91  design/admin/override/templates/windows_user.tpl
-b6d1f92bd7397a82491aaf68fc0b8925  design/admin/stylesheets/components.css
+d0e46b1623ef7abbebfa5a2170aa4bed  design/admin/stylesheets/components.css
 74c4546c22cf2c24230dfa64314f4740  design/admin/stylesheets/content.css
 57a6c6137002ae3eeaf1e05958ecb19a  design/admin/stylesheets/core.css
 e4286f3980c415c880cdb413793a0eea  design/admin/stylesheets/ezinfo.css
@@ -1329,7 +1329,7 @@ b85be7774f406553186dbc720d2914a9  design/admin4/override/templates/embed_image.t
 e0c996a801b1373df9824852298b20d9  design/admin4/override/templates/tiny_image.tpl
 e6db45b2d42b76333168a706d01dffdb  design/admin4/stylesheets/admin4.css
 a4ecb2603609410551c57783ef6f3c47  design/admin4/stylesheets/base.css
-b6d1f92bd7397a82491aaf68fc0b8925  design/admin4/stylesheets/components.css
+d0e46b1623ef7abbebfa5a2170aa4bed  design/admin4/stylesheets/components.css
 005d3f98e2671b2f9ea348032aaae860  design/admin4/stylesheets/core.css
 79bfd7f0041431e3d99f1f446678dbc0  design/admin4/stylesheets/editor_content.css
 e26094514c3dac416b5fb6be0a9d9e21  design/admin4/stylesheets/ezinfo.css
@@ -3747,7 +3747,7 @@ cdbe0fdc9c9011438bf808f4842b0982  doc/eng-us/bc/5.90/relation_indexing.md
 2caa3bcb7212945a93a3859ef2ca51b9  doc/eng-us/bc/6.0/LAYOUTS.md
 25cddcdc2e48cc6bf8bb275938a23cde  doc/eng-us/bc/6.0/MONGODB_KERNEL_SUPPORT_EXPANSION.md
 d95203ddf57747c5dcb15b6923bd0356  doc/eng-us/bc/6.0/SUBITEMS_MENU_MORE_ACTIONS_MENU_EXPANSION_HIDE_UNHIDE.md
-73f22c3e45e8dc92bb12439165e54e4d  doc/eng-us/bc/6.0/admin4-styling.md
+78bcd0b2447364385ab2d8649880a732  doc/eng-us/bc/6.0/admin4-styling.md
 a98f04025a77698f04dcc7f7114859a2  doc/eng-us/bc/6.0/admin4l.md
 2fdc25f2d9a0e0d333eec6045a319e6a  doc/eng-us/bc/6.0/anonymous-public-policies.md
 f0b57cd68a5b41cc14ca22727186740c  doc/eng-us/bc/6.0/api-keys.md
@@ -3762,7 +3762,7 @@ a0f213352c91e9b2751f2b4838283006  doc/eng-us/bc/6.0/cache-console.md
 0dfd9682fb7f66d8feb273b10a21f8d6  doc/eng-us/bc/6.0/cache-until.md
 a4728bf2db13d48f57e43d6418d4a08f  doc/eng-us/bc/6.0/ci.md
 20ce9d5335e19c7a69aae9cdaf03daed  doc/eng-us/bc/6.0/cleanuprss.md
-f8dec2dfb81fbb16a107d0bde08c230b  doc/eng-us/bc/6.0/cli_cronjob_view_abstractions.md
+9cab6d1ed54c383dddbbd24c2dda0963  doc/eng-us/bc/6.0/cli_cronjob_view_abstractions.md
 6475bd3d95237716f15a180ba4ff56c4  doc/eng-us/bc/6.0/compiled-template-parity.md
 1edcedf4239312c7eed442ee0d3c59eb  doc/eng-us/bc/6.0/console-exp-ini.md
 0df0598e09eb5156d92d8d949f7d1755  doc/eng-us/bc/6.0/console.md
@@ -7149,7 +7149,7 @@ c1612437070da67fdd2723c6b1e1c2b2  doc/eng-us/features/6.0/extensions/xrowmetadat
 3f29ad01e9f5d278ca8af3fe2d21d253  doc/eng-us/features/6.0/form-expired-page.md
 c07093f263cd19afba94ebf074a3f885  doc/eng-us/features/6.0/front-design-switch.md
 116827cf0f48e6e069ac9c1f5619c8b0  doc/eng-us/features/6.0/graph-databases.md
-4621a8ab0ebce035cad3270ad4d3127b  doc/eng-us/features/6.0/graphql.md
+05e11e3f7f637e61fd86d76c6b7cb2a1  doc/eng-us/features/6.0/graphql.md
 d764ef1d7e05fc5071e8521fe1dbe843  doc/eng-us/features/6.0/help-content.md
 6f76040d22d45061631359cc18017aec  doc/eng-us/features/6.0/help-system.md
 1497f038f1fb68bf320b385032fe2e31  doc/eng-us/features/6.0/hidden-admin-tabs.md
@@ -13475,7 +13475,7 @@ e7befd5e293bc2d00f3136d0e99c245b  doc/eng-us/specifications/6.0/notifications-in
 f05e686d93651677d7909d9a043f684b  doc/eng-us/specifications/6.0/platform-console-commands.md
 54f698b6c5ae86ae2b593691beefebdf  doc/eng-us/specifications/6.0/platform-package-map.md
 9fe14a3b13d6da50b9dffc8c3858c342  doc/eng-us/specifications/6.0/platform-sqlite-installer.md
-cdeffc16b61847fc59636c088328c508  doc/eng-us/specifications/6.0/runnable-commands-cronjobs-views.md
+db2ee59fdbb63dc358b087795f410187  doc/eng-us/specifications/6.0/runnable-commands-cronjobs-views.md
 68c7ab1fd35cdcc4ced2bf0ce5acf477  doc/eng-us/specifications/6.0/security-defaults-2026-09.md
 7cfa35396e92191dbe2408004e86d416  doc/eng-us/specifications/6.0/security-hardening-2026-08.md
 8e5d88b3a7f5bd9ec543ac03aa7463ec  doc/eng-us/specifications/6.0/security-hardening-6.0.13.md
@@ -13969,7 +13969,7 @@ b11036b869ecce50514c58fd208067d5  doc/ger-de/bc/5.2/aenderungen-5.2.txt
 9a2363742ead21d40c5d8a8741b42385  doc/ger-de/bc/5.90/indizierung-von-beziehungen.md
 dcf1b0b94d93bc43a5091638826844ee  doc/ger-de/bc/5.90/passwortlaenge.md
 039ce123c1a0a75a7c9e730e577e0136  doc/ger-de/bc/5.90/php7.md
-1b2ca8f95b6bc95026e966c0086fc646  doc/ger-de/bc/6.0/admin4-gestaltung.md
+3fe95e7a3a9d1860c58b062eb1c82cb8  doc/ger-de/bc/6.0/admin4-gestaltung.md
 5a4621981bfe41d7b35285f2ddc481b7  doc/ger-de/bc/6.0/admin4l.md
 6baf470262178ee00f324eb48d320e5d  doc/ger-de/bc/6.0/anmeldehandler-kontozustand.md
 4e78fa65819106fb7b5ad9c32bbd555c  doc/ger-de/bc/6.0/anonymous-rolle-richtlinien.md
@@ -13986,7 +13986,7 @@ d23de832b7db3b26451dd01e137c7e0c  doc/ger-de/bc/6.0/cache-konsole.md
 b986ed645197bbfa044f33f49775c395  doc/ger-de/bc/6.0/cache-until.md
 9084b7b48207a2078a49ff00725cbaab  doc/ger-de/bc/6.0/ci.md
 849862b5a277d882cd0d73fb2f762cca  doc/ger-de/bc/6.0/cleanuprss.md
-7c8fc03f63aca0660cd5253f9b7e96e6  doc/ger-de/bc/6.0/cli-cronjob-und-view-abstraktionen.md
+4cefca5721192a800fac249acfc255d2  doc/ger-de/bc/6.0/cli-cronjob-und-view-abstraktionen.md
 3c1ca80413866240e71d7574b1183ab9  doc/ger-de/bc/6.0/console-exp-ini.md
 3359e5f2f7c679769b1229d71a8a6631  doc/ger-de/bc/6.0/cors-fuer-die-rest-api.md
 22387ed0bedfdd9b421e473547a4c3c1  doc/ger-de/bc/6.0/crontab-bei-der-installation.md
@@ -17353,7 +17353,7 @@ b1f10199d3eaa2ca42f0dc2506b7daaa  doc/ger-de/funktionen/6.0/freigabe-von-redakte
 c86b628979e2e65666467fe3f589272a  doc/ger-de/funktionen/6.0/geheimnisspeicher.md
 eb3d2bb16f19518e5d5f40301852dfa7  doc/ger-de/funktionen/6.0/generator-fuer-den-statischen-cache.md
 9f144004af3e40c8a5a3be97243a21e8  doc/ger-de/funktionen/6.0/graph-datenbanken.md
-5a3111776844c35727f3a7f57825e61f  doc/ger-de/funktionen/6.0/graphql.md
+11b1c29da24ef61079ffb92facab440f  doc/ger-de/funktionen/6.0/graphql.md
 e667b2bcfdc637b0ebf0d7ce755249e5  doc/ger-de/funktionen/6.0/handler-fuer-inhaltseinschraenkungen.md
 68d47347beaa485aeeced24a6f68bde7  doc/ger-de/funktionen/6.0/hilfeinhalte.md
 f0d8239e2e06e1134f092d3ac98bb1a1  doc/ger-de/funktionen/6.0/hilfesystem.md
@@ -23418,7 +23418,7 @@ c9a64deaeef52dc4541d2c9d6dd028db  doc/ger-de/spezifikationen/3.10/isbn/technical
 3b7395505efd193f9e2450a22a578fe7  doc/ger-de/spezifikationen/4.5/asynchronous_publishing.txt
 e65ad08e7ce17b1a3734c11fc17ce225  doc/ger-de/spezifikationen/6.0/README.md
 cb14f86e781d2b9b69cfc504606c22ea  doc/ger-de/spezifikationen/6.0/audit-ereignismodell.md
-d78b2bb94b0bd0afd3c3fe2bbe91269c  doc/ger-de/spezifikationen/6.0/ausfuehrbare-befehle-cronjobs-ansichten.md
+303d71d1614400ee29584bec91789390  doc/ger-de/spezifikationen/6.0/ausfuehrbare-befehle-cronjobs-ansichten.md
 c48e255150e2911443c00aa09df401b3  doc/ger-de/spezifikationen/6.0/bccie.md
 d0dcebf8e05d04da59db464613ff57b1  doc/ger-de/spezifikationen/6.0/benachrichtigungen-cli.md
 3edc3085fd423f27899ea1953ea7aea0  doc/ger-de/spezifikationen/6.0/benachrichtigungen-ini.md
@@ -24865,7 +24865,7 @@ ff7d72939f7b5e4e76c7ca762652e931  kernel/class/removeclass.php
 c5188de008a60ae4b354456a073df619  kernel/class/removegroup.php
 fb1e0597273b52296e7c6721b3e8e29b  kernel/class/translation.php
 a72711fe3c6fc7f46df5fc5c483a2e7b  kernel/class/view.php
-fe73ae53d07e1a5002fe13607495bce9  kernel/classes/apikey/expapikey.php
+c03a1dbeb3bb8c4f69d3da618325e84f  kernel/classes/apikey/expapikey.php
 b5290b3c5b37afb954a6248a7c0608e1  kernel/classes/apikey/expapikeyfunctioncollection.php
 2d1b3b926dec020cd6afc179dfe8a3c8  kernel/classes/apikey/expapikeyschema.php
 11165998bf7fb74e207a1e711b9b3a0f  kernel/classes/audit/alerts/expauditalertevaluator.php
@@ -25066,7 +25066,7 @@ cd5d8de9fbc655c5cc3c4953c9bd8ec8  kernel/classes/datatypes/ezurl/ezurltype.php
 d9ab87d474ed1fe5af5f03fc772fd772  kernel/classes/datatypes/ezuser/ezforgotpassword.php
 f1c694a4ad6f5a8bf44df845b34f00d0  kernel/classes/datatypes/ezuser/ezldapuser.php
 91ba17e440f5f30ce8504c17c0f8e019  kernel/classes/datatypes/ezuser/eztextfileuser.php
-516c45c4787bce2d53437c2e38a148ba  kernel/classes/datatypes/ezuser/ezuser.php
+34635772ca22248eaea7a192b5ec7a08  kernel/classes/datatypes/ezuser/ezuser.php
 35b90470a8d399197997c67a80804e93  kernel/classes/datatypes/ezuser/ezuseraccountkey.php
 7c3ef82fa174c9d8dc331efd95bbce96  kernel/classes/datatypes/ezuser/ezuserloginhandler.php
 2d6209a1e6e18e25ba12c90f82cb1fbd  kernel/classes/datatypes/ezuser/ezusersetting.php
@@ -25207,7 +25207,7 @@ f1d83570c03ff8aaaae8f6cae6623267  kernel/classes/ezcache.php
 017145b77971e34e223ade72656eb6c5  kernel/classes/ezclusterfilehandler.php
 20527aa96147eab9ac89a36264c08464  kernel/classes/ezcodetemplate.php
 c90061d09d70e80e2a19823d8eb7b160  kernel/classes/ezcollaborationgroup.php
-4af025b499a5daa6f2fce4ca3cc3d59b  kernel/classes/ezcollaborationitem.php
+f46d5a26a8bd2a1a9e7367aab9981ad6  kernel/classes/ezcollaborationitem.php
 086af6bbf00fcc328238fb5e2019e3d9  kernel/classes/ezcollaborationitemgrouplink.php
 1a3de2b44cdb11d44907502d109a0a03  kernel/classes/ezcollaborationitemhandler.php
 2f612a508a58e67b8207b8cfefc62b19  kernel/classes/ezcollaborationitemmessagelink.php
@@ -25218,9 +25218,9 @@ f1ced75aacaebf44cb5a9970606be93a  kernel/classes/ezcollaborationsimplemessage.ph
 d8324ca07765e849af8b7798efda2ae4  kernel/classes/ezcollaborationviewhandler.php
 b22e1e9f1ac79c653fdfcf5addde6d46  kernel/classes/ezconfirmorderhandler.php
 07aaea2579a41e217a4d86ebd38e7fce  kernel/classes/ezcontentbrowse.php
-1f7285e82a351f0707f1b9670c9575d6  kernel/classes/ezcontentbrowsebookmark.php
+7544c5cd6420c8f7692bb177db49fb01  kernel/classes/ezcontentbrowsebookmark.php
 c3ff052eca276df0e552ecf9a302e364  kernel/classes/ezcontentbrowsebookmarkfolder.php
-7bd50a3be9cbaecc62a22505ce119232  kernel/classes/ezcontentbrowserecent.php
+440bbf4f67b6e0f233e44a920f631ee4  kernel/classes/ezcontentbrowserecent.php
 072f124cc4dc728959f2aba52d2a4e6c  kernel/classes/ezcontentcache.php
 936dd39bf650f0faf573f0a1d24b4c2b  kernel/classes/ezcontentcachemanager.php
 01e91226a0fa8a0ab1c9d89a9a34a3a7  kernel/classes/ezcontentclass.php
@@ -25286,7 +25286,7 @@ b370f012b26ae8e608e05ae8e0f839a2  kernel/classes/ezpdfexport.php
 0e407a6467b0ec6babbdb0e03e0557b4  kernel/classes/ezpolicy.php
 a5b02290b53590871c796939418351c6  kernel/classes/ezpolicylimitation.php
 21846d376d4d9d74c8ce26999e03b67a  kernel/classes/ezpolicylimitationvalue.php
-5c38d8abe5b545ab47cc237dcb02910b  kernel/classes/ezpreferences.php
+f130958a260a6601b2c5b91ed4f82f3e  kernel/classes/ezpreferences.php
 374fdcfc2f1a352b1c6ca5c34e446746  kernel/classes/ezproductcategory.php
 cb7821687ee30005e7f68b07c7162a48  kernel/classes/ezproductcollection.php
 b6fe84dd4da9c5307bec78f47844b484  kernel/classes/ezproductcollectionitem.php
@@ -25337,7 +25337,7 @@ d67f217d290f7bf82732cb19d84ea86c  kernel/classes/ezworkflowgrouptype.php
 0b298c6a84e6f29b3726c92bc9ea36b7  kernel/classes/graphql/expgraphql.php
 02ee4f23a00b9529c2af87b259d30aa8  kernel/classes/graphql/expgraphqlbatchloader.php
 2cf736895871dbdb9ff57c8d710f4c35  kernel/classes/graphql/expgraphqlbench.php
-b2b0338003a7d87fe8661d1d9a9d6389  kernel/classes/graphql/expgraphqlclasscatalogue.php
+00cd25750c17843b67dbe5d8297888ce  kernel/classes/graphql/expgraphqlclasscatalogue.php
 42bb22b9be07621a791c2cbf92c5d6fb  kernel/classes/graphql/expgraphqlconnection.php
 97f450beca72790542919c2895b124eb  kernel/classes/graphql/expgraphqlcontent.php
 3d07beae29511162ba6bcb1ee409db28  kernel/classes/graphql/expgraphqlcontext.php
@@ -25348,7 +25348,7 @@ ad4312efff4c474edcc9274348376317  kernel/classes/graphql/expgraphqleventextensio
 5c2b659e51c9c3fc29eb934395d0843b  kernel/classes/graphql/expgraphqleventlistener.php
 41e52e7d680f21e5f6b8dfe251300f89  kernel/classes/graphql/expgraphqlevents.php
 9aabbcc2f68917fd956c6147767aeca5  kernel/classes/graphql/expgraphqlfieldinput.php
-6e63aff7bcd173b3f1062fcadd0cc25a  kernel/classes/graphql/expgraphqlfieldmapper.php
+a290ce73e76cb81ac291845952decb9b  kernel/classes/graphql/expgraphqlfieldmapper.php
 3bf0ff8a0fee238c1870982d75d27473  kernel/classes/graphql/expgraphqlimage.php
 469861dde4581be72657108a6271a866  kernel/classes/graphql/expgraphqllocation.php
 412a09814b5a8d8615e2c83ce1e169fe  kernel/classes/graphql/expgraphqlmessage.php
@@ -25689,7 +25689,7 @@ a6e39b4dfba3acb5a785158f637dae90  kernel/classes/packageinstallers/ezinstallscri
 cb58d29d3a1f8bc5953bafba592bd0b0  kernel/classes/passkey/exppasskey.php
 c6e81d7b207ab8dc726d42ea3ee8de81  kernel/classes/passkey/exppasskeyauthenticators.php
 23db1dafb49d6e3000cd96fdc80a243c  kernel/classes/passkey/exppasskeylogin.php
-fdb394f0cf44fb37f402710978e0e5a5  kernel/classes/passkey/exppasskeypolicy.php
+212d1d113d0158b52dbd8deacd987244  kernel/classes/passkey/exppasskeypolicy.php
 a9b697bd5aa257759d67b76e6d698e46  kernel/classes/passkey/exppasskeypolicyhandler.php
 508220ace55e5fe32ff43e600a84a076  kernel/classes/passkey/exppasskeyschema.php
 36dddc96b1b4f18ff99ad0104575785c  kernel/classes/passkey/exppasskeyservice.php
@@ -26590,7 +26590,7 @@ d652b0cd2f9a783c0da15c48b84addcb  kernel/private/classes/services/contentjobdeta
 13274267c533a082dee77aa110c5eb8e  kernel/private/classes/services/mailpreferencespage.php
 eff69fe4a1f636c4b31137038ad68f07  kernel/private/classes/services/reverserelationcheck.php
 49d106b7fa0105e966518da0f84a222b  kernel/private/classes/services/sessiongarbagecollector.php
-abb6452eb25f75ccac8d52b156bd997d  kernel/private/classes/services/trash.php
+90e0ff335096811b27683a452cc99770  kernel/private/classes/services/trash.php
 c30f5b891a81cdb2e63deec8eb387efa  kernel/private/classes/services/trashlist.php
 c0dac80a4eb46780e439c566c1428337  kernel/private/classes/services/trashrecord.php
 f6bb8ef233cda335ca365ca4c324abc0  kernel/private/classes/treemenu_functions.php
@@ -27847,7 +27847,7 @@ ab00f79238eebe7e595134867213df63  settings/error.ini
 e87b6557bf97b4e7a43f052afcca7015  settings/ezxml.ini
 fb2495206b5c7b42cdef926446b6f7c0  settings/fetchalias.ini
 5d07de6f4954ad62af07d0cbeb5b9660  settings/file.ini
-f38ea1b9ea75505e79c57a0514a8f608  settings/graphql.ini
+9c509edcbe13cf486894c171d789b39f  settings/graphql.ini
 dbf595563aaff6035bb474fb7b00247d  settings/httpcache.ini
 7950720aa3badcf77219100657347b45  settings/i18n.ini
 23933bf2a339997bfa0b5571b5bcc123  settings/icon.ini
@@ -29244,7 +29244,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-c4bf4d1c698c93b855cc913e7b5d4191  tests/test-map.json
+885bbf53e8fc5efd1a28f56b69dd382d  tests/test-map.json
 9917402d25f8419adb652d9a634bac4a  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -29262,7 +29262,7 @@ ebe5f3aee09a156ee8ceebe72819baa1  tests/tests/design/AdminClassEditMoveTest.php
 a7cdb01a404d991a4e4811c9d30dbd51  tests/tests/design/AdminContentEditAttributeKindsTest.php
 d54353089c071ddb2921d6e9362c40aa  tests/tests/design/AdminContentEditFormsTest.php
 5a28e58526c722bea04ca05abb3e6efe  tests/tests/design/AdminContentJobScriptsTest.php
-9f13fae26ba2e719ad5c8fa4f6793765  tests/tests/design/AdminContentSecurityPolicyTest.php
+887a88789d75867145991352dee40dd2  tests/tests/design/AdminContentSecurityPolicyTest.php
 2a77b36b436e338e1b28b803dc84ed4c  tests/tests/design/AdminContextMenuNestedSubmenuTest.php
 7cf53e46d101bff7e21f9fc1ec081728  tests/tests/design/AdminContextMenuTest.php
 e93ad105e66bcdee1cd8cac7c982b959  tests/tests/design/AdminCopyQueuedLockedTemplatesTest.php
@@ -29350,7 +29350,7 @@ f4545008b9aea4b5abb1785b02d866ff  tests/tests/design/AdminSubitemsWithoutExpUITe
 cbf1e4b07a497a4a88a2f0d6ee3018dd  tests/tests/design/AdminTemplateFramesTest.php
 8eaebd0c02685af0704e0170cd809b04  tests/tests/design/AdminThemeSwitchTest.php
 969285d620cba58274e8c363f52e66b3  tests/tests/design/AdminTimelineTest.php
-2b8ec407553e0377316fdf01c8bb42d7  tests/tests/design/AdminTokenContrastTest.php
+090e3fba06f7a646eff05a9a6171a491  tests/tests/design/AdminTokenContrastTest.php
 6162f5e79868039e820553c68369f32a  tests/tests/design/AdminTokenPaletteTest.php
 c0c0f5eb8bbcd4ba17e6dac25d579b6b  tests/tests/design/AdminTokenUsageTest.php
 7925d22abc13e66647bf63350dc22c1d  tests/tests/design/AdminTopNodeNameTest.php
@@ -29756,7 +29756,8 @@ ff99204c5e4cb985fd2a7c8864243cf6  tests/tests/kernel/classes/debugbar/expRenderS
 966ad5918f1cebf67a7ad1b2791cabc7  tests/tests/kernel/classes/eZCachePackerOutOfTagsTest.php
 a4b8509f277f1d9282fae157f520f495  tests/tests/kernel/classes/eZCacheClearReportingTest.php
 c422bd54833fafdf1fe14e11961efaeb  tests/tests/kernel/classes/eZCacheValkeyINIClearTest.php
-b7c94a10c78d740486528c0b3bc50c60  tests/tests/kernel/classes/eZCollaborationItemTest.php
+5f72a45b58c20cf3281cde8ceaaa7c28  tests/tests/kernel/classes/eZCollaborationItemGroupParticipantTest.php
+019dbb1c734b5f036e8acbac9bbc3746  tests/tests/kernel/classes/eZCollaborationItemTest.php
 118715711ab7c5dac5f8950688696439  tests/tests/kernel/classes/eZContentBrowseEditReturnTargetTest.php
 dc002642b45fc0912014492b4aced525  tests/tests/kernel/classes/eZContentCacheEventSendersTest.php
 8f018acc5bc52ac2fa7578f263cd729c  tests/tests/kernel/classes/eZContentCacheManagerClearCacheBlocksTest.php
@@ -30033,7 +30034,7 @@ a449c93f8113c0766b621e201007b5d8  tests/tests/kernel/classes/graphql/expGraphQLR
 754203f942eec71b6888f2b4866460d4  tests/tests/kernel/classes/graphql/expGraphQLRealTimeTest.php
 c5a79d1dbc7bbcab3f15578e41931b50  tests/tests/kernel/classes/graphql/expGraphQLResponseCacheTest.php
 fccd56c3cdab6ec017a1967e85b4f034  tests/tests/kernel/classes/graphql/expGraphQLRestTest.php
-c6e2c7f4b4e949a165154e4685a145f8  tests/tests/kernel/classes/graphql/expGraphQLSchemaTest.php
+d4f5747138d27f622debc02882caf1ae  tests/tests/kernel/classes/graphql/expGraphQLSchemaTest.php
 9577b4ba82f5096dfd7588c0983283a7  tests/tests/kernel/classes/graphql/expGraphQLSearchTest.php
 1332d7fbe07e380ecbdde0c6f344d03c  tests/tests/kernel/classes/graphql/expGraphQLSetupTest.php
 7df218d6b071b73587cd597d88ce1a2d  tests/tests/kernel/classes/graphql/expGraphQLStarterTest.php
@@ -30483,6 +30484,7 @@ d352af64fb24b6049bb19a334150d016  tests/tests/kernel/classes/templateside/eZTemp
 e83d498005ec0eefd35c04ba1c2e54c9  tests/tests/kernel/classes/trash/TrashListMongoTest.php
 e99f194ecb736414cff27d745054d1b3  tests/tests/kernel/classes/trash/TrashListPagedTest.php
 faf781ade25defe797e6e811eae0c336  tests/tests/kernel/classes/trash/TrashPurgeKeepDaysTest.php
+eb8323e54bc0a9d06f5c113e763637c3  tests/tests/kernel/classes/trash/TrashPurgeOnlyTrashedTest.php
 885f1ff80084959f1a6a994ac9b8bb2f  tests/tests/kernel/classes/trash/TrashedByColumnsTest.php
 ab3f5ee1ee9e5061c7767baeb2292027  tests/tests/kernel/classes/trash/eZContentObjectPurgeCompletenessTest.php
 21a9837a61043ce665563ccfa7c92e1f  tests/tests/kernel/classes/trash/eZContentObjectStoredAttributeWiringTest.php
@@ -30556,7 +30558,7 @@ c08180e92db7707f6f795fc5fe0ed2ce  tests/tests/kernel/classes/user/expUserDeactiv
 6b74a62f5a9a3ab04301647d9a6265f0  tests/tests/kernel/classes/user/expUserGroupsBulkEngineChecks.php
 c9346e88b72369783c4cd725a0bcc7a3  tests/tests/kernel/classes/user/expUserHygieneTest.php
 2b1b0f37de0764b0755fed4dfb69fef4  tests/tests/kernel/classes/user/expUserManagerDatabaseTest.php
-2ee0c3f5071c81ae89895d6c86614bfc  tests/tests/kernel/classes/user/expUserManagerEngineChecks.php
+c95a22565dd05ac88160895a4c228fe8  tests/tests/kernel/classes/user/expUserManagerEngineChecks.php
 196bf0d9a36ac695ef016b16e157f08f  tests/tests/kernel/classes/user/expUserManagerSqliteTest.php
 8465f6a7de9c0d2e7daec12c0cbedb87  tests/tests/kernel/classes/user/expUserOwnAccountAttributesTest.php
 2a53ebf4307f3d95e5e9f7a4421967c2  tests/tests/kernel/classes/user/expUserSecurityActivityTest.php
@@ -31967,18 +31969,18 @@ f27500a52d9cae483362cc10a6717312  doc/eng-us/headless/events-and-webhooks.md
 42fe51cd65fa4a86d23197d12ebc32c1  doc/eng-us/headless/compatibility-and-upgrades.md
 57549e678aea3f218b043e796b89f860  doc/eng-us/headless/maintainer-guide.md
 bdfa36ee03e6822d809431ee997a9682  doc/eng-us/headless/cookbook.md
-675393fd39b06b08e7edecf390cee197  doc/ger-de/headless/authentifizierung.md
-e67f1ac8d4eacbedd8d8789ca7effd60  doc/ger-de/headless/betrieb.md
-73f5fdf91fdcc050d5103a885da9e4b8  doc/ger-de/headless/caching-und-invalidierung.md
-cb79dc50b88fd488f904ddbfc289cb68  doc/ger-de/headless/cors-ratenlimits-und-request-shield.md
-4e34b546e2a57270705fcf68b3c03543  doc/ger-de/headless/datentypen.md
-511a3ff1ee7aad4b41181241ef2f52fc  doc/ger-de/headless/ereignisse-und-webhooks.md
-9ccfe0bb10ede7de26f1dfe371ecb0f8  doc/ger-de/headless/graphql-referenz.md
-8cfa1991c5bff43239aac2f2a1970c34  doc/ger-de/headless/kompatibilitaet-und-upgrades.md
-651fb706908f5b132f23f042aa75eabe  doc/ger-de/headless/leitfaden-fuer-maintainer.md
-df0d9190647348f7904d6a57471b2dc5  doc/ger-de/headless/README.md
-f591323a4707e3bc0ecb9f2802159fe7  doc/ger-de/headless/rezepte.md
-0d6937e896df10b1100b0dc846eb8749  doc/ger-de/headless/ueberblick.md
+9b02c36685dad1b3b391e0c0790f5add  doc/ger-de/headless/authentifizierung.md
+971909d409e177683c09e801ab674c25  doc/ger-de/headless/betrieb.md
+200b52368c4d551f385d49345f46d21a  doc/ger-de/headless/caching-und-invalidierung.md
+79f1a8c6747daf692f8f81eb04cbbe49  doc/ger-de/headless/cors-ratenlimits-und-request-shield.md
+2325af66c59cd0cf66f7d0f1963ac5fa  doc/ger-de/headless/datentypen.md
+5fb8433f864c8bed1726c80cf626d45c  doc/ger-de/headless/ereignisse-und-webhooks.md
+50bf9aaad70cc70b12c1f072a6c8b40d  doc/ger-de/headless/graphql-referenz.md
+799f44e523aa8c0ace5e09a5b418f929  doc/ger-de/headless/kompatibilitaet-und-upgrades.md
+53ade82198fb96f1cb89969aaaf5a840  doc/ger-de/headless/leitfaden-fuer-maintainer.md
+b70b0f08fb3c38ab304c19f77744bad5  doc/ger-de/headless/README.md
+79b7cc091896e1470a799338f2e0239c  doc/ger-de/headless/rezepte.md
+72c951e104903ca45bc89e7a40e29e6b  doc/ger-de/headless/ueberblick.md
 dd2736a20114bc30dccc46342628ccdd  tests/tests/kernel/classes/audit/expAuditIndexFileKeyTest.php
 746b42ee0abf75c01947eea08464dd07  tests/tests/kernel/classes/eZScriptOwnSiteAccessOptionTest.php
 fde64237f771a0dbc6e260607146bf9f  design/admin4/templates/usernotification/header_bell.tpl

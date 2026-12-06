@@ -88,7 +88,7 @@ neu erzeugen), überstehen jedes Release.
 
 ## Abkündigungen
 
-Dies ist die Regel für Maintainer des Kernels (siehe den [Leitfaden für Maintainer](leitfaden-fuer-maintainer.md#the-release-checklist));
+Dies ist die Regel für Maintainer des Kernels (siehe den [Leitfaden für Maintainer](leitfaden-fuer-maintainer.md#die-release-checkliste));
 Stand 6.0.15 ist kein Feld, kein Argument und keine Einstellung der Headless-Funktionen abgekündigt.
 
 - Ein Feld oder Argument, das entfernt werden soll, wird zuerst im Schema mit `@deprecated(reason: "...")` markiert
