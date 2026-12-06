@@ -30,19 +30,19 @@ eine Welle gemacht und geprüft wird. Die Sprachen, ihre Locales und ihre Übers
 
 ## Der Plan, gemessen
 
-<!-- generated: exp:i18n waves 2026-12-04 (start) -->
-**Gemessen am 4. Dezember 2026** mit `./console exp:i18n waves` aus den Dateien dieser Version (ohne Datenbank):
+<!-- generated: exp:i18n waves 2026-12-06 (start) -->
+**Gemessen am 6. Dezember 2026** mit `./console exp:i18n waves` aus den Dateien dieser Version (ohne Datenbank):
 
 | Was | Umfang |
 |---|---:|
-| Administration: Texte in `share/translations/untranslated/translation.ts`, in 11 Teilen | **21.388** (144.037 Wörter) |
+| Administration: Texte in `share/translations/untranslated/translation.ts`, in 11 Teilen | **21.411** (144.165 Wörter) |
 | Mitgelieferte Erweiterungen (`expimageeditor`, `ezjscore`, `ezoe`) | **567** Texte |
-| Hilfe: Seiten unter `doc/eng-us/` (ohne die erzeugten Beispielseiten) | **6.088** Seiten, 5.660.274 Wörter |
-| Hilfe: Tabellen der erzeugten Beispielseiten (`.examples/`) | **4.478** Einträge, 125.848 Wörter |
+| Hilfe: Seiten unter `doc/eng-us/` (ohne die erzeugten Beispielseiten) | **6.127** Seiten, 5.695.152 Wörter |
+| Hilfe: Tabellen der erzeugten Beispielseiten (`.examples/`) | **4.488** Einträge, 126.145 Wörter |
 | Übersetzungen der Administration, davon vollständig | **156**, 123 |
 | davon im täglichen Gebrauch (Administration, Erweiterungen und Hilfe des Alltags ≥ 97 %) | **2** |
 | Sprachen ohne Übersetzung der Administration ([Liste](#sprachen-ohne-übersetzung)), davon auf einem Branch in Arbeit | **41**, 0 |
-| Wellen bis 100 % in jeder Sprache | **35.394** |
+| Wellen bis 100 % in jeder Sprache | **35.583** |
 
 ### Wo jede Sprache steht
 
@@ -50,173 +50,173 @@ Prozent der Texte (Administration, Erweiterungen) und der Wörter (Hilfe), abger
 
 | Sprache | Code | Sprecher (Mio.) | Schwierigkeit | Administration | Erweiterungen | Hilfe des Alltags | Hilfe gesamt | Wellen offen | Nächste Welle |
 |---|---|---:|:-:|---:|---:|---:|---:|---:|---|
-| Afrikaans | `afr-ZA` | 17 | 2 | 100 | 100 | **0** | **0** | 228 | #696 `S` |
-| Akan | `aka-GH` | 11 | 3 | 100 | 100 | **0** | **0** | 228 | #721 `S` |
-| Albanisch | `sqi-AL` | 8 | 2 | 100 | 100 | **0** | **0** | 228 | #720 `S` |
-| Amharisch | `amh-ET` | 60 | 4 | 99 | 100 | **0** | **0** | 229 | #634 `A11` |
-| Arabisch | `ara-SA` | 400 | 4 | 100 | 100 | **0** | **0** | 228 | #7 `S` |
-| Aramäisch | `arc-IQ` | < 1 | 5 | 100 | 100 | **0** | **0** | 228 | #775 `S` |
-| Armenisch | `hye-AM` | 5 | 4 | 100 | 100 | **0** | **0** | 228 | #744 `S` |
-| Aserbaidschanisch | `aze-AZ` | 10 | 3 | 100 | 100 | **0** | **0** | 228 | #723 `S` |
-| Assamesisch | `asm-IN` | 15 | 5 | 100 | 100 | **0** | **0** | 228 | #725 `S` |
-| Asturisch | `ast-ES` | < 1 | 3 | 100 | 100 | **0** | **0** | 228 | #773 `S` |
-| Bambara | `bam-ML` | 14 | 3 | 100 | 100 | **0** | **0** | 228 | #712 `S` |
-| Baskisch | `eus-ES` | < 1 | 3 | 100 | 100 | **0** | **0** | 228 | #766 `S` |
-| Belarussisch | `bel-BY` | 5 | 4 | 100 | 100 | **0** | **0** | 228 | #745 `S` |
-| Bengalisch | `ben-BD` | 285 | 4 | 99 | 100 | **0** | **0** | 229 | #621 `A11` |
-| Bhojpuri | `bho-IN` | 52 | 5 | 100 | 100 | **0** | **0** | 228 | #687 `S` |
-| Birmanisch | `mya-MM` | 43 | 5 | 100 | 100 | **0** | **0** | 228 | #695 `S` |
-| Bodo | `brx-IN` | 2 | 5 | 100 | 100 | **0** | **0** | 228 | #764 `S` |
-| Bosnisch | `bos-BA` | 3 | 3 | 100 | 100 | **0** | **0** | 228 | #750 `S` |
-| Bretonisch | `bre-FR` | < 1 | 4 | 100 | 100 | **0** | **0** | 228 | #780 `S` |
-| Bulgarisch | `bul-BG` | 8 | 2 | 100 | 100 | **0** | **0** | 228 | #716 `S` |
-| Cebuano | `ceb-PH` | 28 | 3 | 100 | 100 | **0** | **0** | 228 | #691 `S` |
-| Chinesisch (traditionell) | `chi-TW` | 31 | 2 | 99 | 100 | **0** | **0** | 229 | #631 `A11` |
-| Chinesisch (vereinfacht) | `chi-CN` | 1.100 | 2 | 99 | 100 | **0** | **0** | 229 | #619 `A11` |
-| Dänisch | `dan-DK` | 6 | 1 | 99 | 100 | **0** | **0** | 229 | #643 `A11` |
-| Dari (Persisch in Afghanistan) | `fas-AF` | 35 | 4 | 100 | 100 | **0** | **0** | 228 | #693 `S` |
-| Deutsch | `ger-DE` | 135 | 2 | 100 | **76** | 99 | 99 | 4 | #1 `E` |
-| Dhivehi | `div-MV` | < 1 | 5 | 100 | 100 | **0** | **0** | 228 | #777 `S` |
-| Dogri | `doi-IN` | 3 | 5 | 100 | 100 | **0** | **0** | 228 | #758 `S` |
-| Dzongkha | `dzo-BT` | < 1 | 5 | 100 | 100 | **0** | **0** | 228 | #772 `S` |
+| Afrikaans | `afr-ZA` | 17 | 2 | 100 | 100 | **0** | **0** | 229 | #729 `S` |
+| Akan | `aka-GH` | 11 | 3 | 100 | 100 | **0** | **0** | 229 | #754 `S` |
+| Albanisch | `sqi-AL` | 8 | 2 | 100 | 100 | **0** | **0** | 229 | #753 `S` |
+| Amharisch | `amh-ET` | 60 | 4 | 99 | 100 | **0** | **0** | 231 | #653 `A02` |
+| Arabisch | `ara-SA` | 400 | 4 | 100 | 100 | **0** | **0** | 229 | #11 `S` |
+| Aramäisch | `arc-IQ` | < 1 | 5 | 100 | 100 | **0** | **0** | 229 | #808 `S` |
+| Armenisch | `hye-AM` | 5 | 4 | 100 | 100 | **0** | **0** | 229 | #777 `S` |
+| Aserbaidschanisch | `aze-AZ` | 10 | 3 | 100 | 100 | **0** | **0** | 229 | #756 `S` |
+| Assamesisch | `asm-IN` | 15 | 5 | 100 | 100 | **0** | **0** | 229 | #758 `S` |
+| Asturisch | `ast-ES` | < 1 | 3 | 100 | 100 | **0** | **0** | 229 | #806 `S` |
+| Bambara | `bam-ML` | 14 | 3 | 100 | 100 | **0** | **0** | 229 | #745 `S` |
+| Baskisch | `eus-ES` | < 1 | 3 | 100 | 100 | **0** | **0** | 229 | #799 `S` |
+| Belarussisch | `bel-BY` | 5 | 4 | 100 | 100 | **0** | **0** | 229 | #778 `S` |
+| Bengalisch | `ben-BD` | 285 | 4 | 99 | 100 | **0** | **0** | 231 | #627 `A02` |
+| Bhojpuri | `bho-IN` | 52 | 5 | 100 | 100 | **0** | **0** | 229 | #720 `S` |
+| Birmanisch | `mya-MM` | 43 | 5 | 100 | 100 | **0** | **0** | 229 | #728 `S` |
+| Bodo | `brx-IN` | 2 | 5 | 100 | 100 | **0** | **0** | 229 | #797 `S` |
+| Bosnisch | `bos-BA` | 3 | 3 | 100 | 100 | **0** | **0** | 229 | #783 `S` |
+| Bretonisch | `bre-FR` | < 1 | 4 | 100 | 100 | **0** | **0** | 229 | #813 `S` |
+| Bulgarisch | `bul-BG` | 8 | 2 | 100 | 100 | **0** | **0** | 229 | #749 `S` |
+| Cebuano | `ceb-PH` | 28 | 3 | 100 | 100 | **0** | **0** | 229 | #724 `S` |
+| Chinesisch (traditionell) | `chi-TW` | 31 | 2 | 99 | 100 | **0** | **0** | 231 | #647 `A02` |
+| Chinesisch (vereinfacht) | `chi-CN` | 1.100 | 2 | 99 | 100 | **0** | **0** | 231 | #623 `A02` |
+| Dänisch | `dan-DK` | 6 | 1 | 99 | 100 | **0** | **0** | 231 | #671 `A02` |
+| Dari (Persisch in Afghanistan) | `fas-AF` | 35 | 4 | 100 | 100 | **0** | **0** | 229 | #726 `S` |
+| Deutsch | `ger-DE` | 135 | 2 | 100 | **76** | 99 | 99 | 7 | #1 `E` |
+| Dhivehi | `div-MV` | < 1 | 5 | 100 | 100 | **0** | **0** | 229 | #810 `S` |
+| Dogri | `doi-IN` | 3 | 5 | 100 | 100 | **0** | **0** | 229 | #791 `S` |
+| Dzongkha | `dzo-BT` | < 1 | 5 | 100 | 100 | **0** | **0** | 229 | #805 `S` |
 | Englisch (Australien) | `eng-AU` | 1.500 | 1 | 100 | 100 | 100 | 100 | 0 | Quelltexte |
 | Englisch (USA) | `eng-US` | 1.500 | 1 | 100 | 100 | 100 | 100 | 0 | Quelltexte |
-| Esperanto | `epo-EO` | < 1 | 2 | 100 | 100 | **0** | **0** | 228 | #781 `S` |
-| Estnisch | `est-EE` | 1 | 3 | 100 | 100 | **0** | **0** | 228 | #761 `S` |
-| Ewe | `ewe-GH` | 5 | 3 | 100 | 100 | **0** | **0** | 228 | #739 `S` |
-| Färöisch | `fao-FO` | < 1 | 4 | 100 | 100 | **0** | **0** | 228 | #784 `S` |
-| Filipino | `fil-PH` | 83 | 2 | 100 | 100 | **0** | **0** | 228 | #662 `S` |
-| Finnisch | `fin-FI` | 6 | 2 | 100 | 100 | **0** | **0** | 228 | #727 `S` |
-| Französisch | `fre-FR` | 310 | 1 | 100 | 100 | **0** | **0** | 228 | #651 `S` |
-| Fulfulde | `ful-SN` | 37 | 4 | 100 | 100 | **0** | **0** | 228 | #692 `S` |
-| Galicisch | `glg-ES` | 2 | 2 | 100 | 100 | **0** | **0** | 228 | #748 `S` |
-| Georgisch | `kat-GE` | 4 | 4 | 100 | 100 | **0** | **0** | 228 | #754 `S` |
-| Griechisch | `ell-GR` | 13 | 3 | 100 | 100 | **0** | **0** | 228 | #715 `S` |
-| Grönländisch | `kal-GL` | < 1 | 4 | 100 | 100 | **0** | **0** | 228 | #785 `S` |
-| Guaraní | `grn-PY` | 7 | 4 | 100 | **80** | **0** | **0** | 229 | #648 `E` |
-| Gujarati | `guj-IN` | 62 | 4 | 99 | 100 | **0** | **0** | 229 | #632 `A11` |
-| Hausa | `hau-NG` | 94 | 3 | 99 | 100 | **0** | **0** | 229 | #624 `A11` |
-| Hawaiisch | `haw-US` | < 1 | 3 | 100 | 100 | **0** | **0** | 228 | #787 `S` |
-| Hebräisch | `heb-IL` | 9 | 4 | 100 | 100 | **0** | **0** | 228 | #732 `S` |
-| Hindi | `hin-IN` | 610 | 4 | 100 | 100 | **0** | **0** | 228 | #654 `S` |
-| Hulaulá (jüdisches Neuaramäisch) | `huy-IL` | < 1 | 5 | 100 | 100 | **0** | **0** | 228 | #791 `S` |
-| Igbo | `ibo-NG` | 31 | 3 | 99 | 100 | **0** | **0** | 229 | #638 `A11` |
-| Indonesisch | `ind-ID` | 252 | 1 | 100 | 100 | **0** | **0** | 228 | #652 `S` |
-| Irisch | `gle-IE` | 2 | 4 | 100 | 100 | **0** | **0** | 228 | #759 `S` |
-| isiXhosa | `xho-ZA` | 19 | 4 | 99 | 100 | **0** | **0** | 229 | #646 `A11` |
-| isiZulu | `zul-ZA` | 28 | 4 | 99 | 100 | **0** | **0** | 229 | #642 `A11` |
-| Isländisch | `isl-IS` | < 1 | 3 | 100 | 100 | **0** | **0** | 228 | #774 `S` |
-| Italienisch | `ita-IT` | 68 | 1 | 99 | 100 | **0** | **0** | 229 | #622 `A11` |
-| Japanisch | `jpn-JP` | 123 | 3 | 100 | 100 | **0** | **0** | 228 | #663 `S` |
-| Javanisch | `jav-ID` | 68 | 3 | 100 | 100 | **0** | **0** | 228 | #671 `S` |
-| Jiddisch | `yid-US` | 1 | 5 | 100 | 100 | **0** | **0** | 228 | #768 `S` |
-| Kabylisch | `kab-DZ` | 5 | 4 | 100 | 100 | **0** | **0** | 228 | #746 `S` |
-| Kannada | `kan-IN` | 59 | 5 | 99 | 100 | **0** | **0** | 229 | #637 `A11` |
-| Kasachisch | `kaz-KZ` | 16 | 4 | 100 | 100 | **0** | **0** | 228 | #717 `S` |
-| Kaschmiri | `kas-IN` | 7 | 5 | 100 | 100 | **0** | **0** | 228 | #743 `S` |
-| Katalanisch | `cat-ES` | 10 | 1 | 100 | 100 | **0** | **0** | 228 | #689 `S` |
-| Khmer | `khm-KH` | 18 | 4 | 100 | 100 | **0** | **0** | 228 | #713 `S` |
-| Kikuyu | `kik-KE` | 8 | 4 | 100 | 100 | **0** | **0** | 228 | #735 `S` |
-| Kinyarwanda | `kin-RW` | 15 | 4 | 100 | 100 | **0** | **0** | 228 | #718 `S` |
-| Kirgisisch | `kir-KG` | 5 | 5 | 100 | 100 | **0** | **0** | 228 | #751 `S` |
-| Kirundi | `run-BI` | 12 | 4 | 100 | 100 | **0** | **0** | 228 | #726 `S` |
-| Klingonisch | `tlh-QO` | < 1 | 4 | 100 | 100 | **0** | **0** | 228 | #794 `S` |
-| Konkani | `kok-IN` | 2 | 5 | 100 | 100 | **0** | **0** | 228 | #760 `S` |
-| Koreanisch | `kor-KR` | 82 | 3 | 100 | 100 | **0** | **0** | 228 | #666 `S` |
-| Koreanisch (Nordkorea, Munhwaŏ) | `kor-KP` | 26 | 3 | 100 | 100 | **0** | **0** | 228 | #694 `S` |
-| Kroatisch | `cro-HR` | 5 | 2 | 99 | 100 | **0** | **0** | 229 | #647 `A11` |
-| Kurdisch (Kurmandschi) | `kur-TR` | 16 | 3 | 99 | 100 | **0** | **0** | 229 | #5 `A11` |
-| Laotisch | `lao-LA` | 30 | 5 | 100 | 100 | **0** | **0** | 228 | #708 `S` |
-| Latein | `lat-VA` | < 1 | 4 | 100 | 100 | **0** | **0** | 228 | #792 `S` |
-| Lettisch | `lav-LV` | 2 | 3 | 100 | 100 | **0** | **0** | 228 | #757 `S` |
-| Lingala | `lin-CD` | 40 | 4 | 100 | 100 | **0** | **0** | 228 | #690 `S` |
-| Litauisch | `lit-LT` | 3 | 3 | 100 | 100 | **0** | **0** | 228 | #752 `S` |
-| Luganda | `lug-UG` | 11 | 4 | 100 | 100 | **0** | **0** | 228 | #729 `S` |
-| Luxemburgisch | `ltz-LU` | < 1 | 2 | 100 | 100 | **0** | **0** | 228 | #767 `S` |
-| Maithili | `mai-IN` | 34 | 5 | 100 | 100 | **0** | **0** | 228 | #704 `S` |
-| Malagasy | `mlg-MG` | 25 | 3 | 100 | 100 | **0** | **0** | 228 | #697 `S` |
-| Malaiisch | `msa-MY` | 60 | 1 | 100 | 100 | **0** | **0** | 228 | #659 `S` |
-| Malayalam | `mal-IN` | 37 | 5 | 99 | 100 | **0** | **0** | 229 | #641 `A11` |
-| Maltesisch | `mlt-MT` | < 1 | 3 | 100 | 100 | **0** | **0** | 228 | #769 `S` |
-| Maori | `mri-NZ` | < 1 | 3 | 100 | 100 | **0** | **0** | 228 | #778 `S` |
-| Marathi | `mar-IN` | 99 | 4 | 99 | 100 | **0** | **0** | 229 | #627 `A11` |
-| Marokkanisches Standard-Tamazight | `zgh-MA` | 14 | 5 | 100 | 100 | **0** | **0** | 228 | #728 `S` |
-| Mazedonisch | `mkd-MK` | 2 | 3 | 100 | 100 | **0** | **0** | 228 | #756 `S` |
-| Meitei | `mni-IN` | 2 | 5 | 100 | 100 | **0** | **0** | 228 | #763 `S` |
-| Mongolisch | `mon-MN` | 6 | 5 | 100 | 100 | **0** | **0** | 228 | #749 `S` |
-| Nepali | `nep-NP` | 32 | 4 | 100 | 100 | **0** | **0** | 228 | #698 `S` |
-| Niederländisch | `dut-NL` | 25 | 1 | 99 | 100 | **0** | **0** | 229 | #626 `A11` |
-| Niedersorbisch | `dsb-DE` | < 1 | 4 | 100 | 100 | **0** | **0** | 228 | #790 `S` |
-| Nigerianisches Pidgin | `pcm-NG` | 120 | 3 | 100 | 100 | **0** | **0** | 228 | #664 `S` |
-| Nordsamisch | `sme-NO` | < 1 | 4 | 100 | 100 | **0** | **0** | 228 | #786 `S` |
-| Norwegisch | `nor-NO` | 5 | 1 | 99 | 100 | **0** | **0** | 229 | #645 `A11` |
-| N’Ko | `nqo-GN` | – | 5 | 100 | 100 | **0** | **0** | 228 | #793 `S` |
-| Obersorbisch | `hsb-DE` | < 1 | 4 | 100 | 100 | **0** | **0** | 228 | #789 `S` |
-| Okzitanisch | `oci-FR` | < 1 | 3 | 100 | 100 | **0** | **0** | 228 | #771 `S` |
-| Oriya | `ori-IN` | 40 | 5 | 99 | 100 | **0** | **0** | 229 | #639 `A11` |
-| Oromo | `orm-ET` | 45 | 4 | 100 | 100 | **0** | **0** | 228 | #685 `S` |
-| Panjabi | `pan-IN` | 48 | 4 | 99 | 100 | **0** | **0** | 229 | #636 `A11` |
-| Paschtu | `pus-AF` | 60 | 5 | 99 | 100 | **0** | **0** | 229 | #4 `A11` |
-| Persisch | `fas-IR` | 83 | 4 | 99 | 100 | **0** | **0** | 229 | #3 `A11` |
-| Polnisch | `pol-PL` | 40 | 2 | 99 | 100 | **0** | **0** | 229 | #628 `A11` |
-| Portugiesisch (Brasilien) | `por-BR` | 215 | 1 | 99 | 100 | **0** | **0** | 229 | #620 `A11` |
-| Portugiesisch (Portugal) | `por-PT` | 50 | 1 | 100 | 100 | **0** | **0** | 228 | #661 `S` |
-| Quechua | `que-PE` | 8 | 4 | 100 | 100 | **0** | **0** | 228 | #736 `S` |
-| Rätoromanisch | `roh-CH` | < 1 | 3 | 100 | 100 | **0** | **0** | 228 | #783 `S` |
-| Rumänisch | `ron-RO` | 25 | 1 | 100 | 100 | **0** | **0** | 228 | #669 `S` |
-| Russisch | `rus-RU` | 255 | 3 | 100 | 100 | **0** | **0** | 228 | #10 `S` |
-| Sanskrit | `san-IN` | < 1 | 5 | 100 | 100 | **0** | **0** | 228 | #788 `S` |
-| Santali | `sat-IN` | 8 | 5 | 100 | 100 | **0** | **0** | 228 | #741 `S` |
-| Schottisch-Gälisch | `gla-GB` | < 1 | 4 | 100 | 100 | **0** | **0** | 228 | #782 `S` |
-| Schwedisch | `swe-SE` | 13 | 1 | 99 | 100 | **0** | **0** | 229 | #635 `A11` |
-| Serbisch (kyrillisch) | `srp-RS` | 10 | 4 | 100 | 100 | **0** | **0** | 228 | #731 `S` |
-| Serbisch (lateinisch) | `ser-SR` | 10 | 3 | 100 | 100 | **0** | **0** | 228 | #724 `S` |
-| Shona | `sna-ZW` | 15 | 4 | 100 | 100 | **0** | **0** | 228 | #719 `S` |
-| Sindhi | `snd-PK` | 34 | 5 | 100 | 100 | **0** | **0** | 228 | #705 `S` |
-| Singhalesisch | `sin-LK` | 18 | 4 | 100 | 100 | **0** | **0** | 228 | #714 `S` |
-| Slowakisch | `slk-SK` | 7 | 2 | 100 | 100 | **0** | **0** | 228 | #722 `S` |
-| Slowenisch | `slv-SI` | 3 | 3 | 100 | 100 | **0** | **0** | 228 | #755 `S` |
-| Somali | `som-SO` | 24 | 3 | 99 | 100 | **0** | **0** | 229 | #640 `A11` |
-| Spanisch (Mexiko) | `esl-MX` | 130 | 1 | 100 | 100 | **0** | **0** | 228 | #655 `S` |
-| Spanisch (Spanien) | `esl-ES` | 430 | 1 | 100 | 100 | **0** | **0** | 228 | #650 `S` |
-| Sundanesisch | `sun-ID` | 32 | 3 | 100 | 100 | **0** | **0** | 228 | #686 `S` |
-| Swahili | `swa-KE` | 80 | 3 | 99 | 100 | **0** | **0** | 229 | #625 `A11` |
-| Syrisch (Aramäisch) | `syr-IQ` | < 1 | 5 | 100 | 100 | **0** | **0** | 228 | #776 `S` |
-| Tadschikisch | `tgk-TJ` | 9 | 4 | 100 | 100 | **0** | **0** | 228 | #733 `S` |
-| Tamil | `tam-IN` | 87 | 5 | 99 | 100 | **0** | **0** | 229 | #630 `A11` |
-| Tatarisch | `tat-RU` | 5 | 5 | 100 | 100 | **0** | **0** | 228 | #753 `S` |
-| Telugu | `tel-IN` | 96 | 5 | 99 | 100 | **0** | **0** | 229 | #629 `A11` |
-| Thai | `tha-TH` | 61 | 4 | 100 | 100 | **0** | **0** | 228 | #679 `S` |
-| Tibetisch | `bod-CN` | 6 | 5 | 100 | 100 | **0** | **0** | 228 | #747 `S` |
-| Tigrinya | `tir-ET` | 10 | 5 | 100 | 100 | **0** | **0** | 228 | #737 `S` |
-| Tongaisch | `ton-TO` | < 1 | 3 | 100 | 100 | **0** | **0** | 228 | #779 `S` |
-| Tschechisch | `cze-CZ` | 11 | 2 | 99 | 100 | **0** | **0** | 229 | #644 `A11` |
-| Tschetschenisch | `che-RU` | 2 | 5 | 100 | 100 | **0** | **0** | 228 | #762 `S` |
-| Türkisch | `tur-TR` | 90 | 2 | 99 | 100 | **0** | **0** | 229 | #2 `A11` |
-| Turkmenisch | `tuk-TM` | 7 | 4 | 100 | 100 | **0** | **0** | 228 | #738 `S` |
-| Uigurisch | `uig-CN` | 11 | 5 | 100 | 100 | **0** | **0** | 228 | #734 `S` |
-| Ukrainisch | `ukr-UA` | 39 | 3 | 100 | 100 | **0** | **0** | 228 | #9 `S` |
-| Ungarisch | `hun-HU` | 13 | 2 | 100 | 100 | **0** | **0** | 228 | #706 `S` |
-| Urdu | `urd-PK` | 232 | 4 | 99 | 100 | **0** | **0** | 229 | #623 `A11` |
-| Usbekisch | `uzb-UZ` | 35 | 3 | 100 | 100 | **0** | **0** | 228 | #684 `S` |
-| Vietnamesisch | `vie-VN` | 86 | 1 | 100 | 100 | **0** | **0** | 228 | #656 `S` |
-| Walisisch | `cym-GB` | < 1 | 3 | 100 | 100 | **0** | **0** | 228 | #765 `S` |
-| Westfriesisch | `fry-NL` | < 1 | 3 | 100 | 100 | **0** | **0** | 228 | #770 `S` |
-| Westpanjabi | `pnb-PK` | 90 | 5 | 100 | 100 | **0** | **0** | 228 | #674 `S` |
-| Wolof | `wol-SN` | 22 | 3 | 100 | 100 | **0** | **0** | 228 | #702 `S` |
-| Yoruba | `yor-NG` | 46 | 3 | 99 | 100 | **0** | **0** | 229 | #633 `A11` |
-| Zentralkurdisch (Sorani) | `ckb-IQ` | 7 | 5 | 100 | 100 | **0** | **0** | 228 | #742 `S` |
+| Esperanto | `epo-EO` | < 1 | 2 | 100 | 100 | **0** | **0** | 229 | #814 `S` |
+| Estnisch | `est-EE` | 1 | 3 | 100 | 100 | **0** | **0** | 229 | #794 `S` |
+| Ewe | `ewe-GH` | 5 | 3 | 100 | 100 | **0** | **0** | 229 | #772 `S` |
+| Färöisch | `fao-FO` | < 1 | 4 | 100 | 100 | **0** | **0** | 229 | #817 `S` |
+| Filipino | `fil-PH` | 83 | 2 | 100 | 100 | **0** | **0** | 229 | #695 `S` |
+| Finnisch | `fin-FI` | 6 | 2 | 100 | 100 | **0** | **0** | 229 | #760 `S` |
+| Französisch | `fre-FR` | 310 | 1 | 100 | 100 | **0** | **0** | 229 | #684 `S` |
+| Fulfulde | `ful-SN` | 37 | 4 | 100 | 100 | **0** | **0** | 229 | #725 `S` |
+| Galicisch | `glg-ES` | 2 | 2 | 100 | 100 | **0** | **0** | 229 | #781 `S` |
+| Georgisch | `kat-GE` | 4 | 4 | 100 | 100 | **0** | **0** | 229 | #787 `S` |
+| Griechisch | `ell-GR` | 13 | 3 | 100 | 100 | **0** | **0** | 229 | #748 `S` |
+| Grönländisch | `kal-GL` | < 1 | 4 | 100 | 100 | **0** | **0** | 229 | #818 `S` |
+| Guaraní | `grn-PY` | 7 | 4 | 100 | **80** | **0** | **0** | 230 | #681 `E` |
+| Gujarati | `guj-IN` | 62 | 4 | 99 | 100 | **0** | **0** | 231 | #649 `A02` |
+| Hausa | `hau-NG` | 94 | 3 | 99 | 100 | **0** | **0** | 231 | #633 `A02` |
+| Hawaiisch | `haw-US` | < 1 | 3 | 100 | 100 | **0** | **0** | 229 | #820 `S` |
+| Hebräisch | `heb-IL` | 9 | 4 | 100 | 100 | **0** | **0** | 229 | #765 `S` |
+| Hindi | `hin-IN` | 610 | 4 | 100 | 100 | **0** | **0** | 229 | #687 `S` |
+| Hulaulá (jüdisches Neuaramäisch) | `huy-IL` | < 1 | 5 | 100 | 100 | **0** | **0** | 229 | #824 `S` |
+| Igbo | `ibo-NG` | 31 | 3 | 99 | 100 | **0** | **0** | 231 | #661 `A02` |
+| Indonesisch | `ind-ID` | 252 | 1 | 100 | 100 | **0** | **0** | 229 | #685 `S` |
+| Irisch | `gle-IE` | 2 | 4 | 100 | 100 | **0** | **0** | 229 | #792 `S` |
+| isiXhosa | `xho-ZA` | 19 | 4 | 99 | 100 | **0** | **0** | 231 | #677 `A02` |
+| isiZulu | `zul-ZA` | 28 | 4 | 99 | 100 | **0** | **0** | 231 | #669 `A02` |
+| Isländisch | `isl-IS` | < 1 | 3 | 100 | 100 | **0** | **0** | 229 | #807 `S` |
+| Italienisch | `ita-IT` | 68 | 1 | 99 | 100 | **0** | **0** | 231 | #629 `A02` |
+| Japanisch | `jpn-JP` | 123 | 3 | 100 | 100 | **0** | **0** | 229 | #696 `S` |
+| Javanisch | `jav-ID` | 68 | 3 | 100 | 100 | **0** | **0** | 229 | #704 `S` |
+| Jiddisch | `yid-US` | 1 | 5 | 100 | 100 | **0** | **0** | 229 | #801 `S` |
+| Kabylisch | `kab-DZ` | 5 | 4 | 100 | 100 | **0** | **0** | 229 | #779 `S` |
+| Kannada | `kan-IN` | 59 | 5 | 99 | 100 | **0** | **0** | 231 | #659 `A02` |
+| Kasachisch | `kaz-KZ` | 16 | 4 | 100 | 100 | **0** | **0** | 229 | #750 `S` |
+| Kaschmiri | `kas-IN` | 7 | 5 | 100 | 100 | **0** | **0** | 229 | #776 `S` |
+| Katalanisch | `cat-ES` | 10 | 1 | 100 | 100 | **0** | **0** | 229 | #722 `S` |
+| Khmer | `khm-KH` | 18 | 4 | 100 | 100 | **0** | **0** | 229 | #746 `S` |
+| Kikuyu | `kik-KE` | 8 | 4 | 100 | 100 | **0** | **0** | 229 | #768 `S` |
+| Kinyarwanda | `kin-RW` | 15 | 4 | 100 | 100 | **0** | **0** | 229 | #751 `S` |
+| Kirgisisch | `kir-KG` | 5 | 5 | 100 | 100 | **0** | **0** | 229 | #784 `S` |
+| Kirundi | `run-BI` | 12 | 4 | 100 | 100 | **0** | **0** | 229 | #759 `S` |
+| Klingonisch | `tlh-QO` | < 1 | 4 | 100 | 100 | **0** | **0** | 229 | #827 `S` |
+| Konkani | `kok-IN` | 2 | 5 | 100 | 100 | **0** | **0** | 229 | #793 `S` |
+| Koreanisch | `kor-KR` | 82 | 3 | 100 | 100 | **0** | **0** | 229 | #699 `S` |
+| Koreanisch (Nordkorea, Munhwaŏ) | `kor-KP` | 26 | 3 | 100 | 100 | **0** | **0** | 229 | #727 `S` |
+| Kroatisch | `cro-HR` | 5 | 2 | 99 | 100 | **0** | **0** | 231 | #679 `A02` |
+| Kurdisch (Kurmandschi) | `kur-TR` | 16 | 3 | 99 | 100 | **0** | **0** | 231 | #8 `A02` |
+| Laotisch | `lao-LA` | 30 | 5 | 100 | 100 | **0** | **0** | 229 | #741 `S` |
+| Latein | `lat-VA` | < 1 | 4 | 100 | 100 | **0** | **0** | 229 | #825 `S` |
+| Lettisch | `lav-LV` | 2 | 3 | 100 | 100 | **0** | **0** | 229 | #790 `S` |
+| Lingala | `lin-CD` | 40 | 4 | 100 | 100 | **0** | **0** | 229 | #723 `S` |
+| Litauisch | `lit-LT` | 3 | 3 | 100 | 100 | **0** | **0** | 229 | #785 `S` |
+| Luganda | `lug-UG` | 11 | 4 | 100 | 100 | **0** | **0** | 229 | #762 `S` |
+| Luxemburgisch | `ltz-LU` | < 1 | 2 | 100 | 100 | **0** | **0** | 229 | #800 `S` |
+| Maithili | `mai-IN` | 34 | 5 | 100 | 100 | **0** | **0** | 229 | #737 `S` |
+| Malagasy | `mlg-MG` | 25 | 3 | 100 | 100 | **0** | **0** | 229 | #730 `S` |
+| Malaiisch | `msa-MY` | 60 | 1 | 100 | 100 | **0** | **0** | 229 | #692 `S` |
+| Malayalam | `mal-IN` | 37 | 5 | 99 | 100 | **0** | **0** | 231 | #667 `A02` |
+| Maltesisch | `mlt-MT` | < 1 | 3 | 100 | 100 | **0** | **0** | 229 | #802 `S` |
+| Maori | `mri-NZ` | < 1 | 3 | 100 | 100 | **0** | **0** | 229 | #811 `S` |
+| Marathi | `mar-IN` | 99 | 4 | 99 | 100 | **0** | **0** | 231 | #639 `A02` |
+| Marokkanisches Standard-Tamazight | `zgh-MA` | 14 | 5 | 100 | 100 | **0** | **0** | 229 | #761 `S` |
+| Mazedonisch | `mkd-MK` | 2 | 3 | 100 | 100 | **0** | **0** | 229 | #789 `S` |
+| Meitei | `mni-IN` | 2 | 5 | 100 | 100 | **0** | **0** | 229 | #796 `S` |
+| Mongolisch | `mon-MN` | 6 | 5 | 100 | 100 | **0** | **0** | 229 | #782 `S` |
+| Nepali | `nep-NP` | 32 | 4 | 100 | 100 | **0** | **0** | 229 | #731 `S` |
+| Niederländisch | `dut-NL` | 25 | 1 | 99 | 100 | **0** | **0** | 231 | #637 `A02` |
+| Niedersorbisch | `dsb-DE` | < 1 | 4 | 100 | 100 | **0** | **0** | 229 | #823 `S` |
+| Nigerianisches Pidgin | `pcm-NG` | 120 | 3 | 100 | 100 | **0** | **0** | 229 | #697 `S` |
+| Nordsamisch | `sme-NO` | < 1 | 4 | 100 | 100 | **0** | **0** | 229 | #819 `S` |
+| Norwegisch | `nor-NO` | 5 | 1 | 99 | 100 | **0** | **0** | 231 | #675 `A02` |
+| N’Ko | `nqo-GN` | – | 5 | 100 | 100 | **0** | **0** | 229 | #826 `S` |
+| Obersorbisch | `hsb-DE` | < 1 | 4 | 100 | 100 | **0** | **0** | 229 | #822 `S` |
+| Okzitanisch | `oci-FR` | < 1 | 3 | 100 | 100 | **0** | **0** | 229 | #804 `S` |
+| Oriya | `ori-IN` | 40 | 5 | 99 | 100 | **0** | **0** | 231 | #663 `A02` |
+| Oromo | `orm-ET` | 45 | 4 | 100 | 100 | **0** | **0** | 229 | #718 `S` |
+| Panjabi | `pan-IN` | 48 | 4 | 99 | 100 | **0** | **0** | 231 | #657 `A02` |
+| Paschtu | `pus-AF` | 60 | 5 | 99 | 100 | **0** | **0** | 231 | #6 `A02` |
+| Persisch | `fas-IR` | 83 | 4 | 99 | 100 | **0** | **0** | 231 | #4 `A02` |
+| Polnisch | `pol-PL` | 40 | 2 | 99 | 100 | **0** | **0** | 231 | #641 `A02` |
+| Portugiesisch (Brasilien) | `por-BR` | 215 | 1 | 99 | 100 | **0** | **0** | 231 | #625 `A02` |
+| Portugiesisch (Portugal) | `por-PT` | 50 | 1 | 100 | 100 | **0** | **0** | 229 | #694 `S` |
+| Quechua | `que-PE` | 8 | 4 | 100 | 100 | **0** | **0** | 229 | #769 `S` |
+| Rätoromanisch | `roh-CH` | < 1 | 3 | 100 | 100 | **0** | **0** | 229 | #816 `S` |
+| Rumänisch | `ron-RO` | 25 | 1 | 100 | 100 | **0** | **0** | 229 | #702 `S` |
+| Russisch | `rus-RU` | 255 | 3 | 100 | 100 | **0** | **0** | 229 | #14 `S` |
+| Sanskrit | `san-IN` | < 1 | 5 | 100 | 100 | **0** | **0** | 229 | #821 `S` |
+| Santali | `sat-IN` | 8 | 5 | 100 | 100 | **0** | **0** | 229 | #774 `S` |
+| Schottisch-Gälisch | `gla-GB` | < 1 | 4 | 100 | 100 | **0** | **0** | 229 | #815 `S` |
+| Schwedisch | `swe-SE` | 13 | 1 | 99 | 100 | **0** | **0** | 231 | #655 `A02` |
+| Serbisch (kyrillisch) | `srp-RS` | 10 | 4 | 100 | 100 | **0** | **0** | 229 | #764 `S` |
+| Serbisch (lateinisch) | `ser-SR` | 10 | 3 | 100 | 100 | **0** | **0** | 229 | #757 `S` |
+| Shona | `sna-ZW` | 15 | 4 | 100 | 100 | **0** | **0** | 229 | #752 `S` |
+| Sindhi | `snd-PK` | 34 | 5 | 100 | 100 | **0** | **0** | 229 | #738 `S` |
+| Singhalesisch | `sin-LK` | 18 | 4 | 100 | 100 | **0** | **0** | 229 | #747 `S` |
+| Slowakisch | `slk-SK` | 7 | 2 | 100 | 100 | **0** | **0** | 229 | #755 `S` |
+| Slowenisch | `slv-SI` | 3 | 3 | 100 | 100 | **0** | **0** | 229 | #788 `S` |
+| Somali | `som-SO` | 24 | 3 | 99 | 100 | **0** | **0** | 231 | #665 `A02` |
+| Spanisch (Mexiko) | `esl-MX` | 130 | 1 | 100 | 100 | **0** | **0** | 229 | #688 `S` |
+| Spanisch (Spanien) | `esl-ES` | 430 | 1 | 100 | 100 | **0** | **0** | 229 | #683 `S` |
+| Sundanesisch | `sun-ID` | 32 | 3 | 100 | 100 | **0** | **0** | 229 | #719 `S` |
+| Swahili | `swa-KE` | 80 | 3 | 99 | 100 | **0** | **0** | 231 | #635 `A02` |
+| Syrisch (Aramäisch) | `syr-IQ` | < 1 | 5 | 100 | 100 | **0** | **0** | 229 | #809 `S` |
+| Tadschikisch | `tgk-TJ` | 9 | 4 | 100 | 100 | **0** | **0** | 229 | #766 `S` |
+| Tamil | `tam-IN` | 87 | 5 | 99 | 100 | **0** | **0** | 231 | #645 `A02` |
+| Tatarisch | `tat-RU` | 5 | 5 | 100 | 100 | **0** | **0** | 229 | #786 `S` |
+| Telugu | `tel-IN` | 96 | 5 | 99 | 100 | **0** | **0** | 231 | #643 `A02` |
+| Thai | `tha-TH` | 61 | 4 | 100 | 100 | **0** | **0** | 229 | #712 `S` |
+| Tibetisch | `bod-CN` | 6 | 5 | 100 | 100 | **0** | **0** | 229 | #780 `S` |
+| Tigrinya | `tir-ET` | 10 | 5 | 100 | 100 | **0** | **0** | 229 | #770 `S` |
+| Tongaisch | `ton-TO` | < 1 | 3 | 100 | 100 | **0** | **0** | 229 | #812 `S` |
+| Tschechisch | `cze-CZ` | 11 | 2 | 99 | 100 | **0** | **0** | 231 | #673 `A02` |
+| Tschetschenisch | `che-RU` | 2 | 5 | 100 | 100 | **0** | **0** | 229 | #795 `S` |
+| Türkisch | `tur-TR` | 90 | 2 | 99 | 100 | **0** | **0** | 231 | #2 `A02` |
+| Turkmenisch | `tuk-TM` | 7 | 4 | 100 | 100 | **0** | **0** | 229 | #771 `S` |
+| Uigurisch | `uig-CN` | 11 | 5 | 100 | 100 | **0** | **0** | 229 | #767 `S` |
+| Ukrainisch | `ukr-UA` | 39 | 3 | 100 | 100 | **0** | **0** | 229 | #13 `S` |
+| Ungarisch | `hun-HU` | 13 | 2 | 100 | 100 | **0** | **0** | 229 | #739 `S` |
+| Urdu | `urd-PK` | 232 | 4 | 99 | 100 | **0** | **0** | 231 | #631 `A02` |
+| Usbekisch | `uzb-UZ` | 35 | 3 | 100 | 100 | **0** | **0** | 229 | #717 `S` |
+| Vietnamesisch | `vie-VN` | 86 | 1 | 100 | 100 | **0** | **0** | 229 | #689 `S` |
+| Walisisch | `cym-GB` | < 1 | 3 | 100 | 100 | **0** | **0** | 229 | #798 `S` |
+| Westfriesisch | `fry-NL` | < 1 | 3 | 100 | 100 | **0** | **0** | 229 | #803 `S` |
+| Westpanjabi | `pnb-PK` | 90 | 5 | 100 | 100 | **0** | **0** | 229 | #707 `S` |
+| Wolof | `wol-SN` | 22 | 3 | 100 | 100 | **0** | **0** | 229 | #735 `S` |
+| Yoruba | `yor-NG` | 46 | 3 | 99 | 100 | **0** | **0** | 231 | #651 `A02` |
+| Zentralkurdisch (Sorani) | `ckb-IQ` | 7 | 5 | 100 | 100 | **0** | **0** | 229 | #775 `S` |
 
 ### Die Hilfe in Stufen
 
 | Stufe | Abschnitte | Seiten | Wörter | Teile |
 |---|---|---:|---:|---:|
 | Alltag: Redakteure, Benutzer, Anleitungen für Administratoren | `help`, `help/manual`, `help/non-technical-people`, `guides`, `help/book-learning`, `help/book-building-a-site` | 359 | 494.907 | 19 |
-| Produkt- und Zielgruppen-Leitfäden | `install`, `features`, `competition`, `headless`, `help/adopters`, `help/advocates`, `help/business`, `help/businesses` und 29 weitere | 3.894 | 3.265.015 | 130 |
-| Entwicklerreferenz | `help/extension-development`, `help/template-language`, `help/template-operators`, `help/build-two-ways`, `help/php-developers`, `help/cms-developers`, `help/dxp-developers`, `help/software-engineers` und 12 weitere | 1.835 | 1.900.352 | 73 |
-| Tabellen der erzeugten Beispiele | `examples` | 4.478 Einträge | 125.848 | 5 |
+| Produkt- und Zielgruppen-Leitfäden | `install`, `features`, `competition`, `headless`, `help/adopters`, `help/advocates`, `help/business`, `help/businesses` und 29 weitere | 3.931 | 3.298.584 | 131 |
+| Entwicklerreferenz | `help/extension-development`, `help/template-language`, `help/template-operators`, `help/build-two-ways`, `help/php-developers`, `help/cms-developers`, `help/dxp-developers`, `help/software-engineers` und 12 weitere | 1.837 | 1.901.661 | 73 |
+| Tabellen der erzeugten Beispiele | `examples` | 4.488 Einträge | 126.145 | 5 |
 
-<details><summary>Die 227 Teile der Hilfe</summary>
+<details><summary>Die 228 Teile der Hilfe</summary>
 
 | Teil | Stufe | Seiten | Wörter | Erste … letzte Seite |
 |---|---|---:|---:|---|
@@ -251,7 +251,7 @@ Prozent der Texte (Administration, Erweiterungen) und der Wörter (Hilfe), abger
 | `H-features-04` | guides | 19 | 19.596 | `features/6.0/expcomponents.md` … `features/6.0/extensions/expimageeditor.md` |
 | `H-features-05` | guides | 19 | 14.476 | `features/6.0/extensions/explayouts_ui.md` … `features/6.0/extensions/ezstarrating.md` |
 | `H-features-06` | guides | 19 | 16.887 | `features/6.0/extensions/eztags.md` … `features/6.0/extensions/sevenx_valkey_cache.md` |
-| `H-features-07` | guides | 20 | 60.209 | `features/6.0/extensions/swark.md` … `features/6.0/install-in-one-command.md` |
+| `H-features-07` | guides | 20 | 61.707 | `features/6.0/extensions/swark.md` … `features/6.0/install-in-one-command.md` |
 | `H-features-08` | guides | 19 | 29.783 | `features/6.0/installation-name-in-pages.md` … `features/6.0/mongodb-database-support.md` |
 | `H-features-09` | guides | 19 | 26.261 | `features/6.0/mongodb-dfs-cluster.md` … `features/6.0/package-installer-batching.md` |
 | `H-features-10` | guides | 19 | 29.844 | `features/6.0/package-licenses-and-versions.md` … `features/6.0/preview-in-owning-siteaccess.md` |
@@ -260,8 +260,9 @@ Prozent der Texte (Administration, Erweiterungen) und der Wörter (Hilfe), abger
 | `H-features-13` | guides | 19 | 26.151 | `features/6.0/subitems-copy-selected.md` … `features/6.0/user-notifications-administrator.md` |
 | `H-features-14` | guides | 20 | 25.368 | `features/6.0/user-notifications.md` … `features/6.0/website-sidebar.md` |
 | `H-competition` | guides | 4 | 13.376 | `competition/README.md` … `competition/proprietary-dxp-and-saas.md` |
-| `H-headless-01` | guides | 6 | 13.625 | `headless/README.md` … `headless/cors-rate-limits-and-shield.md` |
-| `H-headless-02` | guides | 6 | 20.103 | `headless/datatypes.md` … `headless/overview.md` |
+| `H-headless-01` | guides | 16 | 20.576 | `headless/README.md` … `headless/cookbook.md` |
+| `H-headless-02` | guides | 16 | 24.281 | `headless/cors-rate-limits-and-shield.md` … `headless/navigation.md` |
+| `H-headless-03` | guides | 17 | 20.942 | `headless/notifications.md` … `headless/workflows.md` |
 | `H-help-adopters` | guides | 47 | 17.007 | `help/adopters/adopters-checklists.md` … `help/adopters/what-adoption-means.md` |
 | `H-help-advocates-01` | guides | 48 | 29.506 | `help/advocates/7x-and-the-foundation-for-advocates.md` … `help/advocates/proposing-a-contribution-sprint.md` |
 | `H-help-advocates-02` | guides | 48 | 29.674 | `help/advocates/proposing-a-meetup.md` … `help/advocates/your-first-week-as-an-advocate.md` |
@@ -388,7 +389,7 @@ Prozent der Texte (Administration, Erweiterungen) und der Wörter (Hilfe), abger
 | `H-help-dxp-developers` | reference | 52 | 27.695 | `help/dxp-developers/application-cache-and-redis.md` … `help/dxp-developers/what-the-dxp-ships-and-what-it-does-not.md` |
 | `H-help-software-engineers-01` | reference | 26 | 19.423 | `help/software-engineers/api-design-rest-ezjscore-headless.md` … `help/software-engineers/http-security-csp-and-proxies.md` |
 | `H-help-software-engineers-02` | reference | 26 | 21.772 | `help/software-engineers/i18n-and-right-to-left.md` … `help/software-engineers/writing-portable-sql.md` |
-| `H-help-web-framework-developers-01` | reference | 27 | 18.478 | `help/web-framework-developers/authentication-and-sessions.md` … `help/web-framework-developers/migrations-and-dba-schema-files.md` |
+| `H-help-web-framework-developers-01` | reference | 27 | 18.580 | `help/web-framework-developers/authentication-and-sessions.md` … `help/web-framework-developers/migrations-and-dba-schema-files.md` |
 | `H-help-web-framework-developers-02` | reference | 28 | 19.443 | `help/web-framework-developers/mixing-exponential-and-a-framework.md` … `help/web-framework-developers/your-first-module-step-by-step.md` |
 | `H-help-mobile-app-developers-01` | reference | 27 | 15.978 | `help/mobile-app-developers/auth/README.md` … `help/mobile-app-developers/media-and-images/images-in-rest-answers.md` |
 | `H-help-mobile-app-developers-02` | reference | 28 | 17.913 | `help/mobile-app-developers/mobile-app-developers-faq.md` … `help/mobile-app-developers/which-api-for-your-app.md` |
@@ -403,7 +404,7 @@ Prozent der Texte (Administration, Erweiterungen) und der Wörter (Hilfe), abger
 | `H-help-sqli-import` | reference | 6 | 6.974 | `help/sqli-import/README.md` … `help/sqli-import/upgrading-from-1x.md` |
 | `H-specifications-01` | reference | 14 | 19.328 | `specifications/6.0/README.md` … `specifications/6.0/help-content-package.md` |
 | `H-specifications-02` | reference | 15 | 26.116 | `specifications/6.0/help-standards.md` … `specifications/6.0/platform-package-map.md` |
-| `H-specifications-03` | reference | 15 | 25.269 | `specifications/6.0/platform-sqlite-installer.md` … `specifications/6.0/xrowextract.md` |
+| `H-specifications-03` | reference | 15 | 25.270 | `specifications/6.0/platform-sqlite-installer.md` … `specifications/6.0/xrowextract.md` |
 | `H-standards-01` | reference | 18 | 34.845 | `standards/README.md` … `standards/patterns/area-extension-bcgooglesitemaps.md` |
 | `H-standards-02` | reference | 18 | 21.769 | `standards/patterns/area-extension-bcwebsitestatistics.md` … `standards/patterns/area-extension-explayouts-content-browser.md` |
 | `H-standards-03` | reference | 19 | 15.548 | `standards/patterns/area-extension-explayouts-core.md` … `standards/patterns/area-extension-ezautosave.md` |
@@ -414,19 +415,19 @@ Prozent der Texte (Administration, Erweiterungen) und der Wörter (Hilfe), abger
 | `H-standards-08` | reference | 18 | 23.028 | `standards/patterns/area-kernel-classes-shopaccounthandlers.md` … `standards/patterns/area-kernel-private-classes-httpcache.md` |
 | `H-standards-09` | reference | 19 | 21.656 | `standards/patterns/area-kernel-private-classes-requestrules.md` … `standards/patterns/area-lib-eztemplate.md` |
 | `H-standards-10` | reference | 18 | 90.563 | `standards/patterns/area-lib-ezutils.md` … `standards/patterns/module-view.md` |
-| `H-standards-11` | reference | 19 | 58.136 | `standards/patterns/observer.md` … `standards/web-platform.md` |
-| `H-bc-01` | reference | 11 | 43.456 | `bc/5.90/README.md` … `bc/6.0/admin4-styling.md` |
+| `H-standards-11` | reference | 19 | 58.223 | `standards/patterns/observer.md` … `standards/web-platform.md` |
+| `H-bc-01` | reference | 11 | 43.488 | `bc/5.90/README.md` … `bc/6.0/admin4-styling.md` |
 | `H-bc-02` | reference | 12 | 68.060 | `bc/6.0/admin4l.md` … `bc/6.0/cache-until.md` |
 | `H-bc-03` | reference | 12 | 30.571 | `bc/6.0/ci.md` … `bc/6.0/debug-bar.md` |
 | `H-bc-04` | reference | 12 | 18.636 | `bc/6.0/demo-mode.md` … `bc/6.0/ezpsessionhandlerdb-php8-bugfix-and-tests.md` |
-| `H-bc-05` | reference | 11 | 28.785 | `bc/6.0/file-modes.md` … `bc/6.0/ini-save-file-permissions.md` |
-| `H-bc-06` | reference | 12 | 15.602 | `bc/6.0/installer-crontab.md` … `bc/6.0/love/L01-callers.md` |
-| `H-bc-07` | reference | 12 | 21.671 | `bc/6.0/love/MIGRATION.md` … `bc/6.0/multi-node-edit.md` |
-| `H-bc-08` | reference | 12 | 12.455 | `bc/6.0/node-list-distinct.md` … `bc/6.0/pdf-export.md` |
-| `H-bc-09` | reference | 11 | 38.312 | `bc/6.0/phar.md` … `bc/6.0/rad-extension-surface.md` |
-| `H-bc-10` | reference | 12 | 12.468 | `bc/6.0/rad-security.md` … `bc/6.0/siteaccess-switch-and-matching.md` |
-| `H-bc-11` | reference | 12 | 33.458 | `bc/6.0/soap-entry-script-index-soap.md` … `bc/6.0/ui-switch.md` |
-| `H-bc-12` | reference | 12 | 28.820 | `bc/6.0/url-map-import.md` … `bc/6.0/yui-removal.md` |
+| `H-bc-05` | reference | 12 | 30.013 | `bc/6.0/file-modes.md` … `bc/6.0/installer-crontab.md` |
+| `H-bc-06` | reference | 12 | 15.874 | `bc/6.0/kernel-services.md` … `bc/6.0/love/MIGRATION.md` |
+| `H-bc-07` | reference | 12 | 20.731 | `bc/6.0/love/PHP8-REVIEW.md` … `bc/6.0/node-list-distinct.md` |
+| `H-bc-08` | reference | 12 | 14.444 | `bc/6.0/notification-ui-and-commands.md` … `bc/6.0/phar.md` |
+| `H-bc-09` | reference | 12 | 37.384 | `bc/6.0/php-8.0-support.md` … `bc/6.0/redirect-query-and-image-alias-guards.md` |
+| `H-bc-10` | reference | 12 | 21.507 | `bc/6.0/repair.md` … `bc/6.0/sql-query-cache.md` |
+| `H-bc-11` | reference | 12 | 27.295 | `bc/6.0/sqlite-transactions.md` … `bc/6.0/user-account-approval.md` |
+| `H-bc-12` | reference | 12 | 25.410 | `bc/6.0/user-password-change.md` … `bc/6.0/yui-removal.md` |
 | `H-history-01` | reference | 23 | 9.704 | `history/2023/2023-12.md` … `history/2025/2025-09.md` |
 | `H-history-02` | reference | 24 | 42.499 | `history/2025/2025-10.md` … `history/ecosystem/adminneo.md` |
 | `H-history-03` | reference | 24 | 20.859 | `history/ecosystem/cjw-exponential-platform-nexus.md` … `history/ecosystem/ezplatform-query-fieldtype.md` |
@@ -445,8 +446,8 @@ Prozent der Texte (Administration, Erweiterungen) und der Wörter (Hilfe), abger
 | `X01` | tables | 1.140 Einträge | 26.150 | `descriptions/01-command-accesscheck.json` … `descriptions/05-ini-settings-content-ini.json` |
 | `X02` | tables | 598 Einträge | 26.290 | `descriptions/06-ini-settings-debugbar-ini.json` … `descriptions/08-ini-settings-package-ini.json` |
 | `X03` | tables | 694 Einträge | 29.911 | `descriptions/09-ini-settings-site-ini.json` … `descriptions/12-shell-checkcalltimeref.json` |
-| `X04` | tables | 1.378 Einträge | 29.050 | `descriptions/13-command-exptemplateconvert.json` … `descriptions/37-help-left-menu-2026-11-04.json` |
-| `X05` | tables | 668 Einträge | 14.447 | `descriptions/38-help-examples-catch-up-2026-11-05.json` … `strings.json` |
+| `X04` | tables | 1.378 Einträge | 29.063 | `descriptions/13-command-exptemplateconvert.json` … `descriptions/37-help-left-menu-2026-11-04.json` |
+| `X05` | tables | 678 Einträge | 14.731 | `descriptions/38-help-examples-catch-up-2026-11-05.json` … `strings.json` |
 
 </details>
 
@@ -455,7 +456,7 @@ Prozent der Texte (Administration, Erweiterungen) und der Wörter (Hilfe), abger
 | Teil | Texte | Wörter | Kontexte (erster … letzter) |
 |---|---:|---:|---|
 | `A01` | 1.969 | 12.355 | `contentstructuremenu/show_content_structure` … `design/admin/error/shop` |
-| `A02` | 1.922 | 11.372 | `design/admin/ezinfo/about` … `design/admin/pdf/edit` |
+| `A02` | 1.924 | 11.385 | `design/admin/ezinfo/about` … `design/admin/pdf/edit` |
 | `A03` | 1.946 | 12.883 | `design/admin/pdf/list` … `design/admin/setup/extensions` |
 | `A04` | 1.972 | 20.876 | `design/admin/setup/info` … `design/admin/setup/rad/override` |
 | `A05` | 1.998 | 14.899 | `design/admin/setup/rad/settings` … `design/admin/visual/templateview` |
@@ -464,7 +465,7 @@ Prozent der Texte (Administration, Erweiterungen) und der Wörter (Hilfe), abger
 | `A08` | 1.839 | 13.074 | `kernel/content` … `kernel/contentfinder` |
 | `A09` | 1.953 | 10.385 | `design/admin/audit` … `design/admin/mailpreferences` |
 | `A10` | 1.928 | 13.144 | `design/standard/mailpreferences` … `kernel/user/security/mail` |
-| `A11` | 1.934 | 12.287 | `design/admin/graphql` … `kernel/usernotification` |
+| `A11` | 1.955 | 12.402 | `design/admin/graphql` … `kernel/usernotification` |
 
 </details>
 
@@ -474,128 +475,128 @@ Die Sprachen der mitgelieferten Locales, die die Administration auf Englisch zei
 
 | Sprache | Code | Sprecher (Mio.) | Schrift | Richtung | Schwierigkeit | Stand |
 |---|---|---:|---|---|:-:|---|
-| Haitianisch | `hat-HT` | 13 | Latn | LTR | 2 | neue Locale, Welle #147 |
-| Saraiki | `skr-PK` | 26 | Arab | RTL | 5 | neue Locale, Welle #159 |
-| Setswana | `tsn-ZA` | 14 | Latn | LTR | 3 | neue Locale, Welle #171 |
-| Dioula | `dyu-CI` | 12 | Latn | LTR | 3 | neue Locale, Welle #183 |
-| Chichewa | `nya-MW` | 15 | Latn | LTR | 4 | neue Locale, Welle #195 |
-| Nord-Sotho | `nso-ZA` | 14 | Latn | LTR | 4 | neue Locale, Welle #207 |
-| Sesotho | `sot-ZA` | 14 | Latn | LTR | 4 | neue Locale, Welle #219 |
-| Mòoré | `mos-BF` | 10 | Latn | LTR | 3 | neue Locale, Welle #231 |
-| Südaserbaidschanisch | `azb-IR` | 15 | Arab | RTL | 5 | neue Locale, Welle #243 |
-| Kanuri | `kau-NG` | 10 | Latn | LTR | 4 | neue Locale, Welle #255 |
-| Makua | `vmw-MZ` | 9 | Latn | LTR | 4 | neue Locale, Welle #267 |
-| Kikongo | `kon-CD` | 7 | Latn | LTR | 4 | neue Locale, Welle #279 |
-| Luhya | `luy-KE` | 7 | Latn | LTR | 4 | neue Locale, Welle #291 |
-| Xitsonga | `tso-ZA` | 7 | Latn | LTR | 4 | neue Locale, Welle #303 |
-| Umbundu | `umb-AO` | 7 | Latn | LTR | 4 | neue Locale, Welle #315 |
-| Luo | `luo-KE` | 5 | Latn | LTR | 3 | neue Locale, Welle #327 |
-| Sango | `sag-CF` | 5 | Latn | LTR | 3 | neue Locale, Welle #339 |
-| Belutschisch | `bal-PK` | 8 | Arab | RTL | 5 | neue Locale, Welle #351 |
-| Kalenjin | `kln-KE` | 6 | Latn | LTR | 4 | neue Locale, Welle #363 |
-| Tshiluba | `lua-CD` | 6 | Latn | LTR | 4 | neue Locale, Welle #375 |
-| Sukuma | `suk-TZ` | 5 | Latn | LTR | 4 | neue Locale, Welle #387 |
-| ale-US | `ale-US` | – | Latn | LTR | 3 | Welle #399 |
-| arn-CL | `arn-CL` | – | Latn | LTR | 3 | Welle #410 |
-| aym-BO | `aym-BO` | – | Latn | LTR | 3 | Welle #421 |
-| chr-US | `chr-US` | – | Latn | LTR | 3 | Welle #432 |
-| cre-CA | `cre-CA` | – | Latn | LTR | 3 | Welle #443 |
-| ems-US | `ems-US` | – | Latn | LTR | 3 | Welle #454 |
-| esu-US | `esu-US` | – | Latn | LTR | 3 | Welle #465 |
-| gwi-US | `gwi-US` | – | Latn | LTR | 3 | Welle #476 |
-| hai-US | `hai-US` | – | Latn | LTR | 3 | Welle #487 |
-| iku-CA | `iku-CA` | – | Latn | LTR | 3 | Welle #498 |
-| ipk-US | `ipk-US` | – | Latn | LTR | 3 | Welle #509 |
-| lkt-US | `lkt-US` | – | Latn | LTR | 3 | Welle #520 |
-| moh-CA | `moh-CA` | – | Latn | LTR | 3 | Welle #531 |
-| nah-MX | `nah-MX` | – | Latn | LTR | 3 | Welle #542 |
-| nav-US | `nav-US` | – | Latn | LTR | 3 | Welle #553 |
-| oji-CA | `oji-CA` | – | Latn | LTR | 3 | Welle #564 |
-| quc-GT | `quc-GT` | – | Latn | LTR | 3 | Welle #575 |
-| tli-US | `tli-US` | – | Latn | LTR | 3 | Welle #586 |
-| tsi-US | `tsi-US` | – | Latn | LTR | 3 | Welle #597 |
-| yua-MX | `yua-MX` | – | Latn | LTR | 3 | Welle #608 |
+| Haitianisch | `hat-HT` | 13 | Latn | LTR | 2 | neue Locale, Welle #151 |
+| Saraiki | `skr-PK` | 26 | Arab | RTL | 5 | neue Locale, Welle #163 |
+| Setswana | `tsn-ZA` | 14 | Latn | LTR | 3 | neue Locale, Welle #175 |
+| Dioula | `dyu-CI` | 12 | Latn | LTR | 3 | neue Locale, Welle #187 |
+| Chichewa | `nya-MW` | 15 | Latn | LTR | 4 | neue Locale, Welle #199 |
+| Nord-Sotho | `nso-ZA` | 14 | Latn | LTR | 4 | neue Locale, Welle #211 |
+| Sesotho | `sot-ZA` | 14 | Latn | LTR | 4 | neue Locale, Welle #223 |
+| Mòoré | `mos-BF` | 10 | Latn | LTR | 3 | neue Locale, Welle #235 |
+| Südaserbaidschanisch | `azb-IR` | 15 | Arab | RTL | 5 | neue Locale, Welle #247 |
+| Kanuri | `kau-NG` | 10 | Latn | LTR | 4 | neue Locale, Welle #259 |
+| Makua | `vmw-MZ` | 9 | Latn | LTR | 4 | neue Locale, Welle #271 |
+| Kikongo | `kon-CD` | 7 | Latn | LTR | 4 | neue Locale, Welle #283 |
+| Luhya | `luy-KE` | 7 | Latn | LTR | 4 | neue Locale, Welle #295 |
+| Xitsonga | `tso-ZA` | 7 | Latn | LTR | 4 | neue Locale, Welle #307 |
+| Umbundu | `umb-AO` | 7 | Latn | LTR | 4 | neue Locale, Welle #319 |
+| Luo | `luo-KE` | 5 | Latn | LTR | 3 | neue Locale, Welle #331 |
+| Sango | `sag-CF` | 5 | Latn | LTR | 3 | neue Locale, Welle #343 |
+| Belutschisch | `bal-PK` | 8 | Arab | RTL | 5 | neue Locale, Welle #355 |
+| Kalenjin | `kln-KE` | 6 | Latn | LTR | 4 | neue Locale, Welle #367 |
+| Tshiluba | `lua-CD` | 6 | Latn | LTR | 4 | neue Locale, Welle #379 |
+| Sukuma | `suk-TZ` | 5 | Latn | LTR | 4 | neue Locale, Welle #391 |
+| ale-US | `ale-US` | – | Latn | LTR | 3 | Welle #403 |
+| arn-CL | `arn-CL` | – | Latn | LTR | 3 | Welle #414 |
+| aym-BO | `aym-BO` | – | Latn | LTR | 3 | Welle #425 |
+| chr-US | `chr-US` | – | Latn | LTR | 3 | Welle #436 |
+| cre-CA | `cre-CA` | – | Latn | LTR | 3 | Welle #447 |
+| ems-US | `ems-US` | – | Latn | LTR | 3 | Welle #458 |
+| esu-US | `esu-US` | – | Latn | LTR | 3 | Welle #469 |
+| gwi-US | `gwi-US` | – | Latn | LTR | 3 | Welle #480 |
+| hai-US | `hai-US` | – | Latn | LTR | 3 | Welle #491 |
+| iku-CA | `iku-CA` | – | Latn | LTR | 3 | Welle #502 |
+| ipk-US | `ipk-US` | – | Latn | LTR | 3 | Welle #513 |
+| lkt-US | `lkt-US` | – | Latn | LTR | 3 | Welle #524 |
+| moh-CA | `moh-CA` | – | Latn | LTR | 3 | Welle #535 |
+| nah-MX | `nah-MX` | – | Latn | LTR | 3 | Welle #546 |
+| nav-US | `nav-US` | – | Latn | LTR | 3 | Welle #557 |
+| oji-CA | `oji-CA` | – | Latn | LTR | 3 | Welle #568 |
+| quc-GT | `quc-GT` | – | Latn | LTR | 3 | Welle #579 |
+| tli-US | `tli-US` | – | Latn | LTR | 3 | Welle #590 |
+| tsi-US | `tsi-US` | – | Latn | LTR | 3 | Welle #601 |
+| yua-MX | `yua-MX` | – | Latn | LTR | 3 | Welle #612 |
 
 ### Die Warteschlange: die ersten 60 Wellen
 
 | Phase | Wellen |
 |---|---:|
-| 1. Kataloge der Prioritätsgruppe | 5 |
+| 1. Kataloge der Prioritätsgruppe | 9 |
 | 2. Deutsch: Hilfe des Alltags | 1 |
 | 3. Hilfe des Alltags der Prioritätsgruppe | 140 |
 | 4. Neue Übersetzungen | 472 |
-| 5. Erweiterungen der übrigen Sprachen | 30 |
+| 5. Erweiterungen der übrigen Sprachen | 59 |
 | 6. Hilfe des Alltags der übrigen Sprachen | 2.920 |
-| 7. Übrige Hilfe der Prioritätsgruppe | 1.458 |
-| 8. Übrige Hilfe der übrigen Sprachen | 30.368 |
+| 7. Übrige Hilfe der Prioritätsgruppe | 1.468 |
+| 8. Übrige Hilfe der übrigen Sprachen | 30.514 |
 
 | # | Welle | Sprache | Arbeitspaket | Umfang (offen) | Schwierigkeit | Voraussetzungen |
 |---:|---|---|---|---|:-:|---|
 | 1 | `ger-DE/E` | Deutsch | Mitgelieferte Erweiterungen | 137 von 567 Texten | 2 | `GUIDE.md` |
-| 2 | `tur-TR/A11` | Türkisch | Administration, Teil A11 | 39 von 1.934 Texten | 2 | `GUIDE.md` |
-| 3 | `fas-IR/A11` | Persisch | Administration, Teil A11 | 39 von 1.934 Texten | 4 | `GUIDE.md`, RTL |
-| 4 | `pus-AF/A11` | Paschtu | Administration, Teil A11 | 39 von 1.934 Texten | 5 | `GUIDE.md`, RTL |
-| 5 | `kur-TR/A11` | Kurdisch (Kurmandschi) | Administration, Teil A11 | 39 von 1.934 Texten | 3 | `GUIDE.md` |
-| 6 | `ger-DE/H-guides-10` | Deutsch | Hilfe `H-guides-10` | 14 Seiten, 1.959 Wörter | 2 | `GUIDE.md`, Wellen `S` und Administration |
-| 7 | `ara-SA/S` | Arabisch | Hilfe einrichten | klein | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab |
-| 8 | `tur-TR/S` | Türkisch | Hilfe einrichten | klein | 2 | `GUIDE.md` |
-| 9 | `ukr-UA/S` | Ukrainisch | Hilfe einrichten | klein | 3 | `GUIDE.md` |
-| 10 | `rus-RU/S` | Russisch | Hilfe einrichten | klein | 3 | `GUIDE.md` |
-| 11 | `fas-IR/S` | Persisch | Hilfe einrichten | klein | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab |
-| 12 | `pus-AF/S` | Paschtu | Hilfe einrichten | klein | 5 | `GUIDE.md`, RTL, PDF-Schrift Arab |
-| 13 | `kur-TR/S` | Kurdisch (Kurmandschi) | Hilfe einrichten | klein | 3 | `GUIDE.md` |
-| 14 | `ara-SA/H-help-01` | Arabisch | Hilfe `H-help-01` | 12 Seiten, 45.224 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
-| 15 | `tur-TR/H-help-01` | Türkisch | Hilfe `H-help-01` | 12 Seiten, 45.224 Wörter | 2 | `GUIDE.md`, Wellen `S` und Administration |
-| 16 | `ukr-UA/H-help-01` | Ukrainisch | Hilfe `H-help-01` | 12 Seiten, 45.224 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
-| 17 | `rus-RU/H-help-01` | Russisch | Hilfe `H-help-01` | 12 Seiten, 45.224 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
-| 18 | `fas-IR/H-help-01` | Persisch | Hilfe `H-help-01` | 12 Seiten, 45.224 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
-| 19 | `pus-AF/H-help-01` | Paschtu | Hilfe `H-help-01` | 12 Seiten, 45.224 Wörter | 5 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
-| 20 | `kur-TR/H-help-01` | Kurdisch (Kurmandschi) | Hilfe `H-help-01` | 12 Seiten, 45.224 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
-| 21 | `ara-SA/H-help-02` | Arabisch | Hilfe `H-help-02` | 12 Seiten, 16.467 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
-| 22 | `tur-TR/H-help-02` | Türkisch | Hilfe `H-help-02` | 12 Seiten, 16.467 Wörter | 2 | `GUIDE.md`, Wellen `S` und Administration |
-| 23 | `ukr-UA/H-help-02` | Ukrainisch | Hilfe `H-help-02` | 12 Seiten, 16.467 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
-| 24 | `rus-RU/H-help-02` | Russisch | Hilfe `H-help-02` | 12 Seiten, 16.467 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
-| 25 | `fas-IR/H-help-02` | Persisch | Hilfe `H-help-02` | 12 Seiten, 16.467 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
-| 26 | `pus-AF/H-help-02` | Paschtu | Hilfe `H-help-02` | 12 Seiten, 16.467 Wörter | 5 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
-| 27 | `kur-TR/H-help-02` | Kurdisch (Kurmandschi) | Hilfe `H-help-02` | 12 Seiten, 16.467 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
-| 28 | `ara-SA/H-help-03` | Arabisch | Hilfe `H-help-03` | 12 Seiten, 20.798 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
-| 29 | `tur-TR/H-help-03` | Türkisch | Hilfe `H-help-03` | 12 Seiten, 20.798 Wörter | 2 | `GUIDE.md`, Wellen `S` und Administration |
-| 30 | `ukr-UA/H-help-03` | Ukrainisch | Hilfe `H-help-03` | 12 Seiten, 20.798 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
-| 31 | `rus-RU/H-help-03` | Russisch | Hilfe `H-help-03` | 12 Seiten, 20.798 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
-| 32 | `fas-IR/H-help-03` | Persisch | Hilfe `H-help-03` | 12 Seiten, 20.798 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
-| 33 | `pus-AF/H-help-03` | Paschtu | Hilfe `H-help-03` | 12 Seiten, 20.798 Wörter | 5 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
-| 34 | `kur-TR/H-help-03` | Kurdisch (Kurmandschi) | Hilfe `H-help-03` | 12 Seiten, 20.798 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
-| 35 | `ara-SA/H-help-04` | Arabisch | Hilfe `H-help-04` | 12 Seiten, 29.096 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
-| 36 | `tur-TR/H-help-04` | Türkisch | Hilfe `H-help-04` | 12 Seiten, 29.096 Wörter | 2 | `GUIDE.md`, Wellen `S` und Administration |
-| 37 | `ukr-UA/H-help-04` | Ukrainisch | Hilfe `H-help-04` | 12 Seiten, 29.096 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
-| 38 | `rus-RU/H-help-04` | Russisch | Hilfe `H-help-04` | 12 Seiten, 29.096 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
-| 39 | `fas-IR/H-help-04` | Persisch | Hilfe `H-help-04` | 12 Seiten, 29.096 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
-| 40 | `pus-AF/H-help-04` | Paschtu | Hilfe `H-help-04` | 12 Seiten, 29.096 Wörter | 5 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
-| 41 | `kur-TR/H-help-04` | Kurdisch (Kurmandschi) | Hilfe `H-help-04` | 12 Seiten, 29.096 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
-| 42 | `ara-SA/H-help-manual-01` | Arabisch | Hilfe `H-help-manual-01` | 44 Seiten, 17.659 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
-| 43 | `tur-TR/H-help-manual-01` | Türkisch | Hilfe `H-help-manual-01` | 44 Seiten, 17.659 Wörter | 2 | `GUIDE.md`, Wellen `S` und Administration |
-| 44 | `ukr-UA/H-help-manual-01` | Ukrainisch | Hilfe `H-help-manual-01` | 44 Seiten, 17.659 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
-| 45 | `rus-RU/H-help-manual-01` | Russisch | Hilfe `H-help-manual-01` | 44 Seiten, 17.659 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
-| 46 | `fas-IR/H-help-manual-01` | Persisch | Hilfe `H-help-manual-01` | 44 Seiten, 17.659 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
-| 47 | `pus-AF/H-help-manual-01` | Paschtu | Hilfe `H-help-manual-01` | 44 Seiten, 17.659 Wörter | 5 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
-| 48 | `kur-TR/H-help-manual-01` | Kurdisch (Kurmandschi) | Hilfe `H-help-manual-01` | 44 Seiten, 17.659 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
-| 49 | `ara-SA/H-help-manual-02` | Arabisch | Hilfe `H-help-manual-02` | 44 Seiten, 18.763 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
-| 50 | `tur-TR/H-help-manual-02` | Türkisch | Hilfe `H-help-manual-02` | 44 Seiten, 18.763 Wörter | 2 | `GUIDE.md`, Wellen `S` und Administration |
-| 51 | `ukr-UA/H-help-manual-02` | Ukrainisch | Hilfe `H-help-manual-02` | 44 Seiten, 18.763 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
-| 52 | `rus-RU/H-help-manual-02` | Russisch | Hilfe `H-help-manual-02` | 44 Seiten, 18.763 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
-| 53 | `fas-IR/H-help-manual-02` | Persisch | Hilfe `H-help-manual-02` | 44 Seiten, 18.763 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
-| 54 | `pus-AF/H-help-manual-02` | Paschtu | Hilfe `H-help-manual-02` | 44 Seiten, 18.763 Wörter | 5 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
-| 55 | `kur-TR/H-help-manual-02` | Kurdisch (Kurmandschi) | Hilfe `H-help-manual-02` | 44 Seiten, 18.763 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
-| 56 | `ara-SA/H-help-non-technical-people` | Arabisch | Hilfe `H-help-non-technical-people` | 48 Seiten, 28.376 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
-| 57 | `tur-TR/H-help-non-technical-people` | Türkisch | Hilfe `H-help-non-technical-people` | 48 Seiten, 28.376 Wörter | 2 | `GUIDE.md`, Wellen `S` und Administration |
-| 58 | `ukr-UA/H-help-non-technical-people` | Ukrainisch | Hilfe `H-help-non-technical-people` | 48 Seiten, 28.376 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
-| 59 | `rus-RU/H-help-non-technical-people` | Russisch | Hilfe `H-help-non-technical-people` | 48 Seiten, 28.376 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
-| 60 | `fas-IR/H-help-non-technical-people` | Persisch | Hilfe `H-help-non-technical-people` | 48 Seiten, 28.376 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
+| 2 | `tur-TR/A02` | Türkisch | Administration, Teil A02 | 20 von 1.924 Texten | 2 | `GUIDE.md` |
+| 3 | `tur-TR/A11` | Türkisch | Administration, Teil A11 | 59 von 1.955 Texten | 2 | `GUIDE.md` |
+| 4 | `fas-IR/A02` | Persisch | Administration, Teil A02 | 20 von 1.924 Texten | 4 | `GUIDE.md`, RTL |
+| 5 | `fas-IR/A11` | Persisch | Administration, Teil A11 | 59 von 1.955 Texten | 4 | `GUIDE.md`, RTL |
+| 6 | `pus-AF/A02` | Paschtu | Administration, Teil A02 | 20 von 1.924 Texten | 5 | `GUIDE.md`, RTL |
+| 7 | `pus-AF/A11` | Paschtu | Administration, Teil A11 | 59 von 1.955 Texten | 5 | `GUIDE.md`, RTL |
+| 8 | `kur-TR/A02` | Kurdisch (Kurmandschi) | Administration, Teil A02 | 20 von 1.924 Texten | 3 | `GUIDE.md` |
+| 9 | `kur-TR/A11` | Kurdisch (Kurmandschi) | Administration, Teil A11 | 59 von 1.955 Texten | 3 | `GUIDE.md` |
+| 10 | `ger-DE/H-guides-10` | Deutsch | Hilfe `H-guides-10` | 14 Seiten, 1.959 Wörter | 2 | `GUIDE.md`, Wellen `S` und Administration |
+| 11 | `ara-SA/S` | Arabisch | Hilfe einrichten | klein | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab |
+| 12 | `tur-TR/S` | Türkisch | Hilfe einrichten | klein | 2 | `GUIDE.md` |
+| 13 | `ukr-UA/S` | Ukrainisch | Hilfe einrichten | klein | 3 | `GUIDE.md` |
+| 14 | `rus-RU/S` | Russisch | Hilfe einrichten | klein | 3 | `GUIDE.md` |
+| 15 | `fas-IR/S` | Persisch | Hilfe einrichten | klein | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab |
+| 16 | `pus-AF/S` | Paschtu | Hilfe einrichten | klein | 5 | `GUIDE.md`, RTL, PDF-Schrift Arab |
+| 17 | `kur-TR/S` | Kurdisch (Kurmandschi) | Hilfe einrichten | klein | 3 | `GUIDE.md` |
+| 18 | `ara-SA/H-help-01` | Arabisch | Hilfe `H-help-01` | 12 Seiten, 45.224 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
+| 19 | `tur-TR/H-help-01` | Türkisch | Hilfe `H-help-01` | 12 Seiten, 45.224 Wörter | 2 | `GUIDE.md`, Wellen `S` und Administration |
+| 20 | `ukr-UA/H-help-01` | Ukrainisch | Hilfe `H-help-01` | 12 Seiten, 45.224 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
+| 21 | `rus-RU/H-help-01` | Russisch | Hilfe `H-help-01` | 12 Seiten, 45.224 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
+| 22 | `fas-IR/H-help-01` | Persisch | Hilfe `H-help-01` | 12 Seiten, 45.224 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
+| 23 | `pus-AF/H-help-01` | Paschtu | Hilfe `H-help-01` | 12 Seiten, 45.224 Wörter | 5 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
+| 24 | `kur-TR/H-help-01` | Kurdisch (Kurmandschi) | Hilfe `H-help-01` | 12 Seiten, 45.224 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
+| 25 | `ara-SA/H-help-02` | Arabisch | Hilfe `H-help-02` | 12 Seiten, 16.467 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
+| 26 | `tur-TR/H-help-02` | Türkisch | Hilfe `H-help-02` | 12 Seiten, 16.467 Wörter | 2 | `GUIDE.md`, Wellen `S` und Administration |
+| 27 | `ukr-UA/H-help-02` | Ukrainisch | Hilfe `H-help-02` | 12 Seiten, 16.467 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
+| 28 | `rus-RU/H-help-02` | Russisch | Hilfe `H-help-02` | 12 Seiten, 16.467 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
+| 29 | `fas-IR/H-help-02` | Persisch | Hilfe `H-help-02` | 12 Seiten, 16.467 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
+| 30 | `pus-AF/H-help-02` | Paschtu | Hilfe `H-help-02` | 12 Seiten, 16.467 Wörter | 5 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
+| 31 | `kur-TR/H-help-02` | Kurdisch (Kurmandschi) | Hilfe `H-help-02` | 12 Seiten, 16.467 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
+| 32 | `ara-SA/H-help-03` | Arabisch | Hilfe `H-help-03` | 12 Seiten, 20.798 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
+| 33 | `tur-TR/H-help-03` | Türkisch | Hilfe `H-help-03` | 12 Seiten, 20.798 Wörter | 2 | `GUIDE.md`, Wellen `S` und Administration |
+| 34 | `ukr-UA/H-help-03` | Ukrainisch | Hilfe `H-help-03` | 12 Seiten, 20.798 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
+| 35 | `rus-RU/H-help-03` | Russisch | Hilfe `H-help-03` | 12 Seiten, 20.798 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
+| 36 | `fas-IR/H-help-03` | Persisch | Hilfe `H-help-03` | 12 Seiten, 20.798 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
+| 37 | `pus-AF/H-help-03` | Paschtu | Hilfe `H-help-03` | 12 Seiten, 20.798 Wörter | 5 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
+| 38 | `kur-TR/H-help-03` | Kurdisch (Kurmandschi) | Hilfe `H-help-03` | 12 Seiten, 20.798 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
+| 39 | `ara-SA/H-help-04` | Arabisch | Hilfe `H-help-04` | 12 Seiten, 29.096 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
+| 40 | `tur-TR/H-help-04` | Türkisch | Hilfe `H-help-04` | 12 Seiten, 29.096 Wörter | 2 | `GUIDE.md`, Wellen `S` und Administration |
+| 41 | `ukr-UA/H-help-04` | Ukrainisch | Hilfe `H-help-04` | 12 Seiten, 29.096 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
+| 42 | `rus-RU/H-help-04` | Russisch | Hilfe `H-help-04` | 12 Seiten, 29.096 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
+| 43 | `fas-IR/H-help-04` | Persisch | Hilfe `H-help-04` | 12 Seiten, 29.096 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
+| 44 | `pus-AF/H-help-04` | Paschtu | Hilfe `H-help-04` | 12 Seiten, 29.096 Wörter | 5 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
+| 45 | `kur-TR/H-help-04` | Kurdisch (Kurmandschi) | Hilfe `H-help-04` | 12 Seiten, 29.096 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
+| 46 | `ara-SA/H-help-manual-01` | Arabisch | Hilfe `H-help-manual-01` | 44 Seiten, 17.659 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
+| 47 | `tur-TR/H-help-manual-01` | Türkisch | Hilfe `H-help-manual-01` | 44 Seiten, 17.659 Wörter | 2 | `GUIDE.md`, Wellen `S` und Administration |
+| 48 | `ukr-UA/H-help-manual-01` | Ukrainisch | Hilfe `H-help-manual-01` | 44 Seiten, 17.659 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
+| 49 | `rus-RU/H-help-manual-01` | Russisch | Hilfe `H-help-manual-01` | 44 Seiten, 17.659 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
+| 50 | `fas-IR/H-help-manual-01` | Persisch | Hilfe `H-help-manual-01` | 44 Seiten, 17.659 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
+| 51 | `pus-AF/H-help-manual-01` | Paschtu | Hilfe `H-help-manual-01` | 44 Seiten, 17.659 Wörter | 5 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
+| 52 | `kur-TR/H-help-manual-01` | Kurdisch (Kurmandschi) | Hilfe `H-help-manual-01` | 44 Seiten, 17.659 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
+| 53 | `ara-SA/H-help-manual-02` | Arabisch | Hilfe `H-help-manual-02` | 44 Seiten, 18.763 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
+| 54 | `tur-TR/H-help-manual-02` | Türkisch | Hilfe `H-help-manual-02` | 44 Seiten, 18.763 Wörter | 2 | `GUIDE.md`, Wellen `S` und Administration |
+| 55 | `ukr-UA/H-help-manual-02` | Ukrainisch | Hilfe `H-help-manual-02` | 44 Seiten, 18.763 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
+| 56 | `rus-RU/H-help-manual-02` | Russisch | Hilfe `H-help-manual-02` | 44 Seiten, 18.763 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
+| 57 | `fas-IR/H-help-manual-02` | Persisch | Hilfe `H-help-manual-02` | 44 Seiten, 18.763 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
+| 58 | `pus-AF/H-help-manual-02` | Paschtu | Hilfe `H-help-manual-02` | 44 Seiten, 18.763 Wörter | 5 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
+| 59 | `kur-TR/H-help-manual-02` | Kurdisch (Kurmandschi) | Hilfe `H-help-manual-02` | 44 Seiten, 18.763 Wörter | 3 | `GUIDE.md`, Wellen `S` und Administration |
+| 60 | `ara-SA/H-help-non-technical-people` | Arabisch | Hilfe `H-help-non-technical-people` | 48 Seiten, 28.376 Wörter | 4 | `GUIDE.md`, RTL, PDF-Schrift Arab, Wellen `S` und Administration |
 
 Die ganze Warteschlange und die Seiten einer Welle: `./console exp:i18n waves --list`, `./console exp:i18n waves --wave=<Welle>`.
 
 Erzeugt mit `./console exp:i18n waves`; `./console exp:i18n waves --check` und der Test `expI18nTranslationWavesTest` schlagen fehl, sobald ein Prozentwert nicht mehr stimmt oder ein Umfang um mehr als 3 % abweicht.
-<!-- exp:i18n waves data {"status":{"afr-ZA":[100,100,0,0],"aka-GH":[100,100,0,0],"amh-ET":[99,100,0,0],"ara-SA":[100,100,0,0],"arc-IQ":[100,100,0,0],"asm-IN":[100,100,0,0],"ast-ES":[100,100,0,0],"aze-AZ":[100,100,0,0],"bam-ML":[100,100,0,0],"bel-BY":[100,100,0,0],"ben-BD":[99,100,0,0],"bho-IN":[100,100,0,0],"bod-CN":[100,100,0,0],"bos-BA":[100,100,0,0],"bre-FR":[100,100,0,0],"brx-IN":[100,100,0,0],"bul-BG":[100,100,0,0],"cat-ES":[100,100,0,0],"ceb-PH":[100,100,0,0],"che-RU":[100,100,0,0],"chi-CN":[99,100,0,0],"chi-TW":[99,100,0,0],"ckb-IQ":[100,100,0,0],"cro-HR":[99,100,0,0],"cym-GB":[100,100,0,0],"cze-CZ":[99,100,0,0],"dan-DK":[99,100,0,0],"div-MV":[100,100,0,0],"doi-IN":[100,100,0,0],"dsb-DE":[100,100,0,0],"dut-NL":[99,100,0,0],"dzo-BT":[100,100,0,0],"ell-GR":[100,100,0,0],"eng-AU":[100,100,100,100],"eng-US":[100,100,100,100],"epo-EO":[100,100,0,0],"esl-ES":[100,100,0,0],"esl-MX":[100,100,0,0],"est-EE":[100,100,0,0],"eus-ES":[100,100,0,0],"ewe-GH":[100,100,0,0],"fao-FO":[100,100,0,0],"fas-AF":[100,100,0,0],"fas-IR":[99,100,0,0],"fil-PH":[100,100,0,0],"fin-FI":[100,100,0,0],"fre-FR":[100,100,0,0],"fry-NL":[100,100,0,0],"ful-SN":[100,100,0,0],"ger-DE":[100,76,99,99],"gla-GB":[100,100,0,0],"gle-IE":[100,100,0,0],"glg-ES":[100,100,0,0],"grn-PY":[100,80,0,0],"guj-IN":[99,100,0,0],"hau-NG":[99,100,0,0],"haw-US":[100,100,0,0],"heb-IL":[100,100,0,0],"hin-IN":[100,100,0,0],"hsb-DE":[100,100,0,0],"hun-HU":[100,100,0,0],"huy-IL":[100,100,0,0],"hye-AM":[100,100,0,0],"ibo-NG":[99,100,0,0],"ind-ID":[100,100,0,0],"isl-IS":[100,100,0,0],"ita-IT":[99,100,0,0],"jav-ID":[100,100,0,0],"jpn-JP":[100,100,0,0],"kab-DZ":[100,100,0,0],"kal-GL":[100,100,0,0],"kan-IN":[99,100,0,0],"kas-IN":[100,100,0,0],"kat-GE":[100,100,0,0],"kaz-KZ":[100,100,0,0],"khm-KH":[100,100,0,0],"kik-KE":[100,100,0,0],"kin-RW":[100,100,0,0],"kir-KG":[100,100,0,0],"kok-IN":[100,100,0,0],"kor-KP":[100,100,0,0],"kor-KR":[100,100,0,0],"kur-TR":[99,100,0,0],"lao-LA":[100,100,0,0],"lat-VA":[100,100,0,0],"lav-LV":[100,100,0,0],"lin-CD":[100,100,0,0],"lit-LT":[100,100,0,0],"ltz-LU":[100,100,0,0],"lug-UG":[100,100,0,0],"mai-IN":[100,100,0,0],"mal-IN":[99,100,0,0],"mar-IN":[99,100,0,0],"mkd-MK":[100,100,0,0],"mlg-MG":[100,100,0,0],"mlt-MT":[100,100,0,0],"mni-IN":[100,100,0,0],"mon-MN":[100,100,0,0],"mri-NZ":[100,100,0,0],"msa-MY":[100,100,0,0],"mya-MM":[100,100,0,0],"nep-NP":[100,100,0,0],"nor-NO":[99,100,0,0],"nqo-GN":[100,100,0,0],"oci-FR":[100,100,0,0],"ori-IN":[99,100,0,0],"orm-ET":[100,100,0,0],"pan-IN":[99,100,0,0],"pcm-NG":[100,100,0,0],"pnb-PK":[100,100,0,0],"pol-PL":[99,100,0,0],"por-BR":[99,100,0,0],"por-PT":[100,100,0,0],"pus-AF":[99,100,0,0],"que-PE":[100,100,0,0],"roh-CH":[100,100,0,0],"ron-RO":[100,100,0,0],"run-BI":[100,100,0,0],"rus-RU":[100,100,0,0],"san-IN":[100,100,0,0],"sat-IN":[100,100,0,0],"ser-SR":[100,100,0,0],"sin-LK":[100,100,0,0],"slk-SK":[100,100,0,0],"slv-SI":[100,100,0,0],"sme-NO":[100,100,0,0],"sna-ZW":[100,100,0,0],"snd-PK":[100,100,0,0],"som-SO":[99,100,0,0],"sqi-AL":[100,100,0,0],"srp-RS":[100,100,0,0],"sun-ID":[100,100,0,0],"swa-KE":[99,100,0,0],"swe-SE":[99,100,0,0],"syr-IQ":[100,100,0,0],"tam-IN":[99,100,0,0],"tat-RU":[100,100,0,0],"tel-IN":[99,100,0,0],"tgk-TJ":[100,100,0,0],"tha-TH":[100,100,0,0],"tir-ET":[100,100,0,0],"tlh-QO":[100,100,0,0],"ton-TO":[100,100,0,0],"tuk-TM":[100,100,0,0],"tur-TR":[99,100,0,0],"uig-CN":[100,100,0,0],"ukr-UA":[100,100,0,0],"urd-PK":[99,100,0,0],"uzb-UZ":[100,100,0,0],"vie-VN":[100,100,0,0],"wol-SN":[100,100,0,0],"xho-ZA":[99,100,0,0],"yid-US":[100,100,0,0],"yor-NG":[99,100,0,0],"zgh-MA":[100,100,0,0],"zul-ZA":[99,100,0,0]},"sizes":{"messages":21388,"extensions":567,"parts":227,"daily_pages":359,"daily_words":494907,"guides_pages":3894,"guides_words":3265015,"reference_pages":1835,"reference_words":1900352,"tables_pages":0,"tables_words":125848},"waves":35394,"untranslated":["hat-HT","skr-PK","tsn-ZA","dyu-CI","nya-MW","nso-ZA","sot-ZA","mos-BF","azb-IR","kau-NG","vmw-MZ","kon-CD","luy-KE","tso-ZA","umb-AO","luo-KE","sag-CF","bal-PK","kln-KE","lua-CD","suk-TZ","ale-US","arn-CL","aym-BO","chr-US","cre-CA","ems-US","esu-US","gwi-US","hai-US","iku-CA","ipk-US","lkt-US","moh-CA","nah-MX","nav-US","oji-CA","quc-GT","tli-US","tsi-US","yua-MX"]} -->
+<!-- exp:i18n waves data {"status":{"afr-ZA":[100,100,0,0],"aka-GH":[100,100,0,0],"amh-ET":[99,100,0,0],"ara-SA":[100,100,0,0],"arc-IQ":[100,100,0,0],"asm-IN":[100,100,0,0],"ast-ES":[100,100,0,0],"aze-AZ":[100,100,0,0],"bam-ML":[100,100,0,0],"bel-BY":[100,100,0,0],"ben-BD":[99,100,0,0],"bho-IN":[100,100,0,0],"bod-CN":[100,100,0,0],"bos-BA":[100,100,0,0],"bre-FR":[100,100,0,0],"brx-IN":[100,100,0,0],"bul-BG":[100,100,0,0],"cat-ES":[100,100,0,0],"ceb-PH":[100,100,0,0],"che-RU":[100,100,0,0],"chi-CN":[99,100,0,0],"chi-TW":[99,100,0,0],"ckb-IQ":[100,100,0,0],"cro-HR":[99,100,0,0],"cym-GB":[100,100,0,0],"cze-CZ":[99,100,0,0],"dan-DK":[99,100,0,0],"div-MV":[100,100,0,0],"doi-IN":[100,100,0,0],"dsb-DE":[100,100,0,0],"dut-NL":[99,100,0,0],"dzo-BT":[100,100,0,0],"ell-GR":[100,100,0,0],"eng-AU":[100,100,100,100],"eng-US":[100,100,100,100],"epo-EO":[100,100,0,0],"esl-ES":[100,100,0,0],"esl-MX":[100,100,0,0],"est-EE":[100,100,0,0],"eus-ES":[100,100,0,0],"ewe-GH":[100,100,0,0],"fao-FO":[100,100,0,0],"fas-AF":[100,100,0,0],"fas-IR":[99,100,0,0],"fil-PH":[100,100,0,0],"fin-FI":[100,100,0,0],"fre-FR":[100,100,0,0],"fry-NL":[100,100,0,0],"ful-SN":[100,100,0,0],"ger-DE":[100,76,99,99],"gla-GB":[100,100,0,0],"gle-IE":[100,100,0,0],"glg-ES":[100,100,0,0],"grn-PY":[100,80,0,0],"guj-IN":[99,100,0,0],"hau-NG":[99,100,0,0],"haw-US":[100,100,0,0],"heb-IL":[100,100,0,0],"hin-IN":[100,100,0,0],"hsb-DE":[100,100,0,0],"hun-HU":[100,100,0,0],"huy-IL":[100,100,0,0],"hye-AM":[100,100,0,0],"ibo-NG":[99,100,0,0],"ind-ID":[100,100,0,0],"isl-IS":[100,100,0,0],"ita-IT":[99,100,0,0],"jav-ID":[100,100,0,0],"jpn-JP":[100,100,0,0],"kab-DZ":[100,100,0,0],"kal-GL":[100,100,0,0],"kan-IN":[99,100,0,0],"kas-IN":[100,100,0,0],"kat-GE":[100,100,0,0],"kaz-KZ":[100,100,0,0],"khm-KH":[100,100,0,0],"kik-KE":[100,100,0,0],"kin-RW":[100,100,0,0],"kir-KG":[100,100,0,0],"kok-IN":[100,100,0,0],"kor-KP":[100,100,0,0],"kor-KR":[100,100,0,0],"kur-TR":[99,100,0,0],"lao-LA":[100,100,0,0],"lat-VA":[100,100,0,0],"lav-LV":[100,100,0,0],"lin-CD":[100,100,0,0],"lit-LT":[100,100,0,0],"ltz-LU":[100,100,0,0],"lug-UG":[100,100,0,0],"mai-IN":[100,100,0,0],"mal-IN":[99,100,0,0],"mar-IN":[99,100,0,0],"mkd-MK":[100,100,0,0],"mlg-MG":[100,100,0,0],"mlt-MT":[100,100,0,0],"mni-IN":[100,100,0,0],"mon-MN":[100,100,0,0],"mri-NZ":[100,100,0,0],"msa-MY":[100,100,0,0],"mya-MM":[100,100,0,0],"nep-NP":[100,100,0,0],"nor-NO":[99,100,0,0],"nqo-GN":[100,100,0,0],"oci-FR":[100,100,0,0],"ori-IN":[99,100,0,0],"orm-ET":[100,100,0,0],"pan-IN":[99,100,0,0],"pcm-NG":[100,100,0,0],"pnb-PK":[100,100,0,0],"pol-PL":[99,100,0,0],"por-BR":[99,100,0,0],"por-PT":[100,100,0,0],"pus-AF":[99,100,0,0],"que-PE":[100,100,0,0],"roh-CH":[100,100,0,0],"ron-RO":[100,100,0,0],"run-BI":[100,100,0,0],"rus-RU":[100,100,0,0],"san-IN":[100,100,0,0],"sat-IN":[100,100,0,0],"ser-SR":[100,100,0,0],"sin-LK":[100,100,0,0],"slk-SK":[100,100,0,0],"slv-SI":[100,100,0,0],"sme-NO":[100,100,0,0],"sna-ZW":[100,100,0,0],"snd-PK":[100,100,0,0],"som-SO":[99,100,0,0],"sqi-AL":[100,100,0,0],"srp-RS":[100,100,0,0],"sun-ID":[100,100,0,0],"swa-KE":[99,100,0,0],"swe-SE":[99,100,0,0],"syr-IQ":[100,100,0,0],"tam-IN":[99,100,0,0],"tat-RU":[100,100,0,0],"tel-IN":[99,100,0,0],"tgk-TJ":[100,100,0,0],"tha-TH":[100,100,0,0],"tir-ET":[100,100,0,0],"tlh-QO":[100,100,0,0],"ton-TO":[100,100,0,0],"tuk-TM":[100,100,0,0],"tur-TR":[99,100,0,0],"uig-CN":[100,100,0,0],"ukr-UA":[100,100,0,0],"urd-PK":[99,100,0,0],"uzb-UZ":[100,100,0,0],"vie-VN":[100,100,0,0],"wol-SN":[100,100,0,0],"xho-ZA":[99,100,0,0],"yid-US":[100,100,0,0],"yor-NG":[99,100,0,0],"zgh-MA":[100,100,0,0],"zul-ZA":[99,100,0,0]},"sizes":{"messages":21411,"extensions":567,"parts":228,"daily_pages":359,"daily_words":494907,"guides_pages":3931,"guides_words":3298584,"reference_pages":1837,"reference_words":1901661,"tables_pages":0,"tables_words":126145},"waves":35583,"untranslated":["hat-HT","skr-PK","tsn-ZA","dyu-CI","nya-MW","nso-ZA","sot-ZA","mos-BF","azb-IR","kau-NG","vmw-MZ","kon-CD","luy-KE","tso-ZA","umb-AO","luo-KE","sag-CF","bal-PK","kln-KE","lua-CD","suk-TZ","ale-US","arn-CL","aym-BO","chr-US","cre-CA","ems-US","esu-US","gwi-US","hai-US","iku-CA","ipk-US","lkt-US","moh-CA","nah-MX","nav-US","oji-CA","quc-GT","tli-US","tsi-US","yua-MX"]} -->
 <!-- generated: exp:i18n waves (end) -->
 
 ## Was die Wellen sind
