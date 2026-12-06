@@ -121,9 +121,8 @@ class expApiBridgeTestCallServices extends expApiBridgeTestServices
 /** Other ezjscore functions of the fixture. */
 class expApiBridgeTestFunctions extends ezjscServerFunctions
 {
-    #[expApiFunction( summary: 'The rating of a node.',
-                      input: array( 'type' => 'object', 'required' => array( 'nodeId' ), 'properties' => array( 'nodeId' => array( 'type' => 'integer' ) ) ),
-                      output: array( 'type' => 'object', 'required' => array( 'average' ), 'properties' => array( 'average' => array( 'type' => 'number' ) ) ) )]
+    // on one line: PHP 7.4 reads #[ as a comment up to the end of the line, so a longer attribute would not parse there
+    #[expApiFunction( summary: 'The rating of a node.', input: array( 'type' => 'object', 'required' => array( 'nodeId' ), 'properties' => array( 'nodeId' => array( 'type' => 'integer' ) ) ), output: array( 'type' => 'object', 'required' => array( 'average' ), 'properties' => array( 'average' => array( 'type' => 'number' ) ) ) )]
     public static function rating( $args )
     {
         return array( 'average' => 4.5 + (int)$args[0] / 1000 );
