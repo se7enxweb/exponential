@@ -327,7 +327,8 @@ class expPasskeyPolicy
             $http->setSessionVariable( self::SESSION_SUGGESTED, 1 );
         if ( strtoupper( $method ) === 'GET' && class_exists( 'expReauth' ) )
             $http->setSessionVariable( self::SESSION_CONTINUE, expReauth::currentURI() );
-        self::audit( 'access.passkey.' . ( $action === 'require' ? 'required' : 'suggested' ), $user,
+        // the names written out, so each has its hook point (the audit catalogue is checked against them)
+        self::audit( $action === 'require' ? 'access.passkey.required' : 'access.passkey.suggested', $user,
                      array( 'view' => $moduleName . '/' . $view, 'policy' => $policy['policy'] ) );
         $xhr = isset( $_SERVER['HTTP_X_REQUESTED_WITH'] ) && strcasecmp( $_SERVER['HTTP_X_REQUESTED_WITH'], 'XMLHttpRequest' ) === 0;
         if ( $xhr )
