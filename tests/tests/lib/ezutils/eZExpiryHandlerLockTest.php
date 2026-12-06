@@ -9,6 +9,13 @@
  * Every test works in its own VarDir under the system temp directory and runs in its own process, because it
  * changes the global site.ini and the shared instance.
  *
+ * A process may have made the shared instance before the test sets its VarDir: loading the settings asks
+ * eZExtension::activeExtensions() for the active extensions, and that reads an expiry stamp, so the instance is made
+ * for the expiry.php of the default VarDir (when the settings cache is cold, as in a fresh CI checkout). Every
+ * process therefore resets the instance after it sets the VarDir, as eZSiteAccess::change() does, and a child checks
+ * which file it writes; a child that wrote to the default VarDir made whole writers' keys disappear from the test's
+ * file (testParallelDistinctKeys lost all keys of two of its four children on a CI runner).
+ *
  * @copyright Copyright CJW Network - Coolscreen.de, JAC Systeme GmbH, Webmanufaktur and Exponential Foundation. All rights reserved.
  * @license For full copyright and license information view LICENSE file distributed with this source code.
  * @package tests
@@ -42,6 +49,7 @@ class eZExpiryHandlerLockTest extends PHPUnit\Framework\TestCase
     {
         eZINI::instance()->setVariable( 'FileSettings', 'VarDir', $this->varDir );
         eZINI::instance()->setVariable( 'FileSettings', 'CacheDir', 'cache' );
+        eZExpiryHandler::resetForCurrentCacheDirectory();
     }
 
     private function filePath()
@@ -74,6 +82,13 @@ require "autoload.php";
 $varDir = $argv[1];
 eZINI::instance()->setVariable( "FileSettings", "VarDir", $varDir );
 eZINI::instance()->setVariable( "FileSettings", "CacheDir", "cache" );
+// an instance made while the settings loaded reads the expiry.php of the default VarDir: make it again for this one
+eZExpiryHandler::resetForCurrentCacheDirectory();
+if ( eZExpiryHandler::instance()->CacheFile->name() !== $varDir . "/cache/expiry.php" )
+{
+    fwrite( STDERR, "writes to " . eZExpiryHandler::instance()->CacheFile->name() . " instead of $varDir/cache/expiry.php\n" );
+    exit( 3 );
+}
 $action = $argv[2];
 if ( $action === "set" )
 {
@@ -112,6 +127,7 @@ elseif ( $action === "keys" )
         fclose( $pipes[2] );
         $status = proc_close( $process );
         $this->assertSame( 0, $status, 'child failed: ' . $output );
+        return $output;
     }
 
     private function runChildren( array $actions )
@@ -121,10 +137,12 @@ elseif ( $action === "keys" )
         {
             $children[] = $this->startChild( $action );
         }
-        foreach ( $children as $child )
+        $output = '';
+        foreach ( $children as $i => $child )
         {
-            $this->finishChild( $child );
+            $output .= "child $i: " . $this->finishChild( $child ) . "\n";
         }
+        return $output;
     }
 
     private function holdLock()
@@ -199,8 +217,8 @@ elseif ( $action === "keys" )
     public function testParallelIncrements()
     {
         $this->writeFile( array() );
-        $this->runChildren( array_fill( 0, 4, array( 'increment', 'c', '50' ) ) );
-        $this->assertSame( 200, eZExpiryHandler::currentValues( array( 'c' ) )['c'] );
+        $output = $this->runChildren( array_fill( 0, 4, array( 'increment', 'c', '50' ) ) );
+        $this->assertSame( 200, eZExpiryHandler::currentValues( array( 'c' ) )['c'], $output );
     }
 
     public function testParallelDistinctKeys()
@@ -211,7 +229,7 @@ elseif ( $action === "keys" )
         {
             $actions[] = array( 'keys', $prefix, '25' );
         }
-        $this->runChildren( $actions );
+        $output = $this->runChildren( $actions );
 
         $names = array();
         foreach ( array( 'p', 'q', 'r', 's' ) as $prefix )
@@ -221,7 +239,7 @@ elseif ( $action === "keys" )
         }
         $values = eZExpiryHandler::currentValues( $names );
         $this->assertCount( 100, $values );
-        $this->assertNotContains( null, $values );
+        $this->assertSame( array(), array_keys( $values, null, true ), "keys lost by a writer\n" . $output );
     }
 
     public function testCurrentValuesBypassesTheInstance()
