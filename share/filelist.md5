@@ -31296,7 +31296,7 @@ bb57993b1d110100fe1526d2b9a985de  tests/tests/lib/ezi18n/expChineseHongKongFallb
 497722a5fd5f8624049db3bea0d408b7  tests/tests/lib/ezi18n/expSpanishTuFormTest.php
 14eed42a0ea619cad59fa62d1fba8146  tests/tests/lib/ezi18n/expTranslationMeaningTest.php
 7141a8a790cca80a49d609168a123b40  tests/tests/lib/ezi18n/expTranslationQualityTest.php
-fbcf9a931ea725bf76e2627739719f6c  tests/tests/lib/ezi18n/translation-identical-allowlist.json
+ed6c1d7c4c815f84f0278209b3baf712  tests/tests/lib/ezi18n/translation-identical-allowlist.json
 99d562ea5691945a73f1649c6b7cc76b  tests/tests/lib/ezimage/data/andernach.jpg
 e20e34d1b6a2efc798e50ebbabee680d  tests/tests/lib/ezimage/data/svg/badge.svg
 b8c98ff2af8dc8e9def7bfe094faeb8b  tests/tests/lib/ezimage/data/svg/chart.svg
