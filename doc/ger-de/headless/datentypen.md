@@ -168,6 +168,8 @@ type RichTextLink { urlId: Int  url: String  nodeId: Int  objectId: Int  nodeRem
   Geben Sie die Liste an `@exponentialcms/richtext` (`toHtml(doc, { links })`), `@exponentialcms/react`
   (`<RichText links>`) oder `@exponentialcms/vue` (`<ExpRichText :links>`) weiter; sie nehmen die Adresse eines Links
   daraus.
+  Die REST-Inhalts-API gibt einem Rich-Text-Feld dieselben `links` (Schema `RichTextLink` des OpenAPI-Dokuments),
+  ebenso mit den Rechten des Aufrufers aufgelöst; dort trägt die Antwort die Purge-Tags der verlinkten Orte nicht.
 
 ```graphql
 { node(urlAlias: "about") { ... on ng_landing_page { full_intro { html text excerpt(length: 160) links { url nodeId href } } } } }

@@ -3620,7 +3620,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-6657bb1ca5dabdd301c12feb25327d39  doc/changelogs/6.0/6.0.15.md
+1f1d627b06667fd1a6f43928bda340a7  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -32097,7 +32097,7 @@ dd9f94fa956861a416027ecc3facbb60  openspec/specs/newsletter/queue-delivery/spec.
 3afdbd91b4320ffc08e4feedded2305b  doc/eng-us/headless/analytics-and-audit.md
 047288cde36a9e4a6354c50c39be85b2  doc/eng-us/headless/overview.md
 7f308492864ee64ee8b4fc3a15dacb7b  doc/eng-us/headless/graphql-reference.md
-e81c15b18d96f5caed44b643c785fcc2  doc/eng-us/headless/datatypes.md
+137d9b150606df67ee513464c5b6f55a  doc/eng-us/headless/datatypes.md
 4447701f90a78f49e40f67cf477f5e9c  doc/eng-us/headless/authentication.md
 bf554361ae5b6bc6a7502e5d374004c7  doc/eng-us/headless/caching.md
 e6ed44f035c7953c386a92edcb0f384c  doc/eng-us/headless/events-and-webhooks.md
@@ -32112,7 +32112,7 @@ bdfa36ee03e6822d809431ee997a9682  doc/eng-us/headless/cookbook.md
 971909d409e177683c09e801ab674c25  doc/ger-de/headless/betrieb.md
 200b52368c4d551f385d49345f46d21a  doc/ger-de/headless/caching-und-invalidierung.md
 79f1a8c6747daf692f8f81eb04cbbe49  doc/ger-de/headless/cors-ratenlimits-und-request-shield.md
-97dfaf60dda9486952af3c152584b39a  doc/ger-de/headless/datentypen.md
+55334189390076f8e794aca9862a9549  doc/ger-de/headless/datentypen.md
 6ab6ba72d9cba9758d8efd55560d8cbd  doc/ger-de/headless/ereignisse-und-webhooks.md
 66fb5f03fabf4b8e75bdc83cb8d9e3bc  doc/ger-de/headless/graphql-referenz.md
 36aa4e5bc35a5e7e7387e23c4d1290eb  doc/ger-de/headless/kompatibilitaet-und-upgrades.md
@@ -32142,7 +32142,7 @@ d86413f05fc62b7410eb2398bd539ada  doc/ger-de/headless/astro-react-in-10-minuten.
 ee62d87e1fef55df6da57f45db1bf125  doc/ger-de/headless/rest-und-openapi.md
 f64b47c031b27dc712f83642e097215b  kernel/classes/contentapi/expcontentapi.php
 12716f5e8e20ea4f84e1b8a8ed3da97a  kernel/classes/contentapi/expcontentapicontext.php
-41d94237cb829ec61006ae77b5a2eaa1  kernel/classes/contentapi/expcontentapifieldmapper.php
+e25709027c66fc62a3d103d21fd1681c  kernel/classes/contentapi/expcontentapifieldmapper.php
 559d66e3bb4c69cb4be68093b70a9f97  kernel/classes/contentapi/expcontentapiopenapi.php
 f0666b482b95662f2e16905e37c3a451  kernel/classes/contentapi/expcontentapiserializer.php
 01daab0c1ad6a0c4c817f71d2d4100a5  kernel/classes/contentapi/rest/expcontentapirestcontroller.php
@@ -32153,9 +32153,9 @@ b6901fbd41496a62165d1faaede6cf93  kernel/classes/contentapi/rest/expcontentapire
 83610368797ebf715141ab20c9b467b1  kernel/private/classes/commands/expapicontractcheck.php
 d6421417ceee93609aa1d4cc3eb7b029  kernel/private/classes/commands/expapiopenapiexport.php
 c79c212a6d185e21626ea794a963b3e2  kernel/private/classes/commands/expgraphqlschemaexport.php
-eb9e2752aec820c81523231736a64934  share/api/exponential-core.openapi.json
+b104fa814f234af846b44e1f093ad918  share/api/exponential-core.openapi.json
 f1a0f6ffdc1df38b00a031378d18951c  tests/tests/kernel/NoNodeInDefaultInstallTest.php
-bf359938bcdd04a670891635d5de30fb  tests/tests/kernel/classes/contentapi/expContentApiOpenApiTest.php
+1248d3115bde18150f9c57a415eafa3e  tests/tests/kernel/classes/contentapi/expContentApiOpenApiTest.php
 dd2736a20114bc30dccc46342628ccdd  tests/tests/kernel/classes/audit/expAuditIndexFileKeyTest.php
 746b42ee0abf75c01947eea08464dd07  tests/tests/kernel/classes/eZScriptOwnSiteAccessOptionTest.php
 fde64237f771a0dbc6e260607146bf9f  design/admin4/templates/usernotification/header_bell.tpl

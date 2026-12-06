@@ -84,7 +84,18 @@ class expContentApiFieldMapper
             'RichText' => $object( 'A rich text field (ezxmltext).', array(
                 'html' => $nString + array( 'description' => 'Rendered HTML, as the site shows it.' ),
                 'text' => $nString + array( 'description' => 'Plain text.' ),
-                'xml' => $nString + array( 'description' => 'The stored XML.' ) ) ),
+                'xml' => $nString + array( 'description' => 'The stored XML.' ),
+                'links' => self::listOf( self::ref( 'RichTextLink' ) ) + array(
+                    'description' => 'Every link of the stored XML, in the order of the document, with the address the site links to (resolved with the reader\'s rights; at most 500 links are resolved, the others have href null). The same as RichText.links in GraphQL.' ) ) ),
+            'RichTextLink' => $object( 'A link of a rich text field (a <link> of the stored XML) and the address the site itself links to.', array(
+                'urlId' => $nInt + array( 'description' => 'The url_id of the link: an entry of the table of external addresses.' ),
+                'url' => $nString + array( 'description' => 'The external address as stored, as data: http, https, mailto, tel or relative; null for any other scheme and for //host. Link with href.' ),
+                'nodeId' => $nInt + array( 'description' => 'The node the link names (node_id), or the node of the content the reader may read.' ),
+                'objectId' => $nInt + array( 'description' => 'The content object the link names (object_id), or the one of the node the reader may read.' ),
+                'nodeRemoteId' => $nString + array( 'description' => 'The remote id of the node (as stored, or of the node the reader may read).' ),
+                'objectRemoteId' => $nString + array( 'description' => 'The remote id of the content object (as stored, or of the content the reader may read).' ),
+                'href' => $nString + array( 'description' => 'The address the site links to; null when the reader may not read the content, it does not exist, or the address is unsafe.' ),
+                'anchor' => $nString + array( 'description' => 'The anchor of the link (anchor_name), already added to href after a #.' ) ) ),
             'BinaryFile' => $object( 'A file field.', array( 'fileName' => $nString, 'mimeType' => $nString, 'size' => $nInt, 'url' => $nString ) ),
             'Price' => $object( 'A price field.', array( 'price' => $nNumber, 'incVat' => $nNumber, 'exVat' => $nNumber, 'vatPercent' => $nNumber ) ),
             'Link' => $object( 'A URL field.', array( 'url' => $nString, 'text' => $nString ) ),
@@ -199,7 +210,7 @@ class expContentApiFieldMapper
                     if ( !$f->hasContent() )
                         return null;
                     $rich = new expGraphQLRichText( (string)$f->attribute( 'data_text' ), $f );
-                    return array( 'html' => $rich->html(), 'text' => $rich->text(), 'xml' => $rich->xml() );
+                    return array( 'html' => $rich->html(), 'text' => $rich->text(), 'xml' => $rich->xml(), 'links' => $rich->links() );
                 }, null ) : self::nullable( self::ref( 'RichText' ) );
             case 'ezimage':
                 return $withValue ? array( function ( eZContentObjectAttribute $f ) use ( $ctx ) { return $f->hasContent() ? $ctx->image( $f ) : null; }, null )

@@ -209,7 +209,8 @@ class expContentApiOpenApiTest extends PHPUnit\Framework\TestCase
                           'Matrix' => $types->matrix(), 'GeoLocation' => $types->geoLocation(), 'Rating' => $types->rating(),
                           'Metadata' => $types->metadata(), 'EnhancedLink' => $types->enhancedLink(), 'Option' => $types->option(),
                           'OptionList' => $types->optionList(), 'OptionGroup' => $types->optionGroup(), 'Range' => $types->range(),
-                          'CurrencyPrice' => $types->currencyPrice(), 'EnumValue' => $types->enumValue() );
+                          'CurrencyPrice' => $types->currencyPrice(), 'EnumValue' => $types->enumValue(),
+                          'RichTextLink' => $types->richTextLink() );
         $rest = expContentApiFieldMapper::valueSchemas();
         foreach ( $graphql as $name => $type )
         {

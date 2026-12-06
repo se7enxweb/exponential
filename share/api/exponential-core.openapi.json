@@ -3,12 +3,12 @@
     "info": {
         "title": "Exponential content API",
         "description": "The content REST API of an Exponential site, generated from its content classes. Version 1 of the API; the build metadata of info.version is the schema hash.",
-        "version": "1.0.0+616b61329b92",
+        "version": "1.0.0+8e988784b946",
         "license": {
             "name": "GPL-2.0-or-later",
             "identifier": "GPL-2.0-or-later"
         },
-        "x-exponential-schema-hash": "616b61329b92"
+        "x-exponential-schema-hash": "8e988784b946"
     },
     "security": [
         {},
@@ -1687,7 +1687,8 @@
                 "required": [
                     "html",
                     "text",
-                    "xml"
+                    "xml",
+                    "links"
                 ],
                 "properties": {
                     "html": {
@@ -1710,6 +1711,85 @@
                             "null"
                         ],
                         "description": "The stored XML."
+                    },
+                    "links": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/RichTextLink"
+                        },
+                        "description": "Every link of the stored XML, in the order of the document, with the address the site links to (resolved with the reader's rights; at most 500 links are resolved, the others have href null). The same as RichText.links in GraphQL."
+                    }
+                }
+            },
+            "RichTextLink": {
+                "type": "object",
+                "description": "A link of a rich text field (a <link> of the stored XML) and the address the site itself links to.",
+                "required": [
+                    "urlId",
+                    "url",
+                    "nodeId",
+                    "objectId",
+                    "nodeRemoteId",
+                    "objectRemoteId",
+                    "href",
+                    "anchor"
+                ],
+                "properties": {
+                    "urlId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "The url_id of the link: an entry of the table of external addresses."
+                    },
+                    "url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The external address as stored, as data: http, https, mailto, tel or relative; null for any other scheme and for //host. Link with href."
+                    },
+                    "nodeId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "The node the link names (node_id), or the node of the content the reader may read."
+                    },
+                    "objectId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "The content object the link names (object_id), or the one of the node the reader may read."
+                    },
+                    "nodeRemoteId": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The remote id of the node (as stored, or of the node the reader may read)."
+                    },
+                    "objectRemoteId": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The remote id of the content object (as stored, or of the content the reader may read)."
+                    },
+                    "href": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The address the site links to; null when the reader may not read the content, it does not exist, or the address is unsafe."
+                    },
+                    "anchor": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The anchor of the link (anchor_name), already added to href after a #."
                     }
                 }
             },
