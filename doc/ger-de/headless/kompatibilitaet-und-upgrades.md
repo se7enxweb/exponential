@@ -81,7 +81,7 @@ neu erzeugen), überstehen jedes Release.
 - **Übertragungsformate** tragen eigene Versionen: der Webhook-Body `exp-graphql-webhook/1`, die Journalzeile
   `"v": 1`, Vorschau-Token `exp1.`, der Webhook-`User-Agent` `Exponential-GraphQL-Webhooks/1`. Eine Version wird nur
   bei einer inkompatiblen Änderung erhöht, und die alte bleibt mindestens eine Release-Linie lang lesbar.
-- **Schema-Erweiterungen** melden eine Version in `exp:graphql:status` (`eztags/1`, `explayouts/1`); eine Erhöhung
+- **Schema-Erweiterungen** melden eine Version in `exp:graphql:status` (`eztags/1`, `explayouts/2`); eine Erhöhung
   bedeutet, dass sich ihr Teil des Schemas geändert hat.
 - **Das SDK** (`@exponentialcms/*`) folgt der semantischen Versionierung: eine Hauptversion für inkompatible Änderungen
   seiner API; jedes Paket gibt die Kernel-Funktionen an, die es braucht.

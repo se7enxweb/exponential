@@ -1,0 +1,18 @@
+{
+    "command:expgraphqlenable --draft-editing": {
+        "en": "switch on updateDraft and discardDraft (DraftEditing=enabled; off by default)",
+        "de": "updateDraft und discardDraft einschalten (DraftEditing=enabled; standardmäßig aus)"
+    },
+    "command:expgraphqlenable --layout-editor": {
+        "en": "switch on the layout editor: layoutDraft, layoutPreview, its mutations and the event layout.publish (LayoutEditor=enabled; off by default)",
+        "de": "den Layout-Editor einschalten: layoutDraft, layoutPreview, seine Mutationen und das Ereignis layout.publish (LayoutEditor=enabled; standardmäßig aus)"
+    },
+    "ini:settings/graphql.ini [GraphQLSettings] DraftEditing": {
+        "en": "The drafts of one editor (6.0.15): enabled adds the mutations updateDraft (fields written into a draft of the user's\nown, the same version) and discardDraft (a draft removed) to the schema; disabled (the default) leaves them out.\nContent.currentVersion and publishDraft(expectedVersion:), which answers CONFLICT when another version was published\nin between, are there either way. Needs MutationsEnabled=enabled. Switch on with\n./console exp:graphql:enable --draft-editing [--siteaccess=<name>] --apply.",
+        "de": "Die Entwürfe eines Redakteurs (6.0.15): enabled nimmt die Mutationen updateDraft (Felder in einen eigenen Entwurf\ngeschrieben, dieselbe Version) und discardDraft (ein Entwurf entfernt) ins Schema auf; disabled (der Standard) lässt sie\nweg. Content.currentVersion und publishDraft(expectedVersion:), das mit CONFLICT antwortet, wenn inzwischen eine andere\nVersion veröffentlicht wurde, gibt es in beiden Fällen. Braucht MutationsEnabled=enabled. Einschalten mit\n./console exp:graphql:enable --draft-editing [--siteaccess=<name>] --apply."
+    },
+    "ini:settings/graphql.ini [GraphQLSettings] LayoutEditor": {
+        "en": "The layout editor of Exponential Layouts in the API (6.0.15; explayouts and explayouts_core active): enabled adds\nthe queries layoutDraft and layoutPreview, the mutations createLayoutDraft, updateLayoutBlock, publishLayout,\ndiscardLayoutDraft and createLayoutPreviewToken (each needs the policy explayouts_ui_api/edit), and the event kind\nlayout.publish; disabled (the default) leaves them all out. A publish notes layout.publish in the siteaccess it runs\nin: switch it on there too (the administration's, for the layout editor), or for every siteaccess. Switch on with\n./console exp:graphql:enable --layout-editor [--siteaccess=<name>] --apply.",
+        "de": "Der Layout-Editor von Exponential Layouts in der API (6.0.15; explayouts und explayouts_core aktiv): enabled nimmt\ndie Abfragen layoutDraft und layoutPreview, die Mutationen createLayoutDraft, updateLayoutBlock, publishLayout,\ndiscardLayoutDraft und createLayoutPreviewToken (jede braucht die Richtlinie explayouts_ui_api/edit) und die\nEreignisart layout.publish auf; disabled (der Standard) lässt sie alle weg. Ein Veröffentlichen vermerkt layout.publish\nim Siteaccess, in dem es läuft: Schalten Sie es auch dort ein (in dem der Administration, für den Layout-Editor), oder für\njeden Siteaccess. Einschalten mit ./console exp:graphql:enable --layout-editor [--siteaccess=<name>] --apply."
+    }
+}

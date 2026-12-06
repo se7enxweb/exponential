@@ -444,8 +444,10 @@ const html = layout.zones.map((z: any) => z.blocks.map((b: any) => (components[b
 ```
 
 Notes: `items` are the items placed by hand; a **dynamic** collection's query (`collectionType: "dynamic"`) runs only
-when the classic page renders: reproduce it with `children` or `search` from the block's parameters. Layout edits
-write no content event: give layout pages a short cache TTL.
+when the classic page renders: reproduce it with `children` or `search` from the block's parameters. Tag the page
+with the answer's tags (`lay<id>` of the layout and of the shared layouts it shows) and purge them on the event
+`layout.publish`; the draft of a layout, its blocks and a layout preview are on
+[the GraphQL page](../features/6.0/graphql.md#changing-layouts-drafts-blocks-publish).
 
 ## 13. A language switcher
 

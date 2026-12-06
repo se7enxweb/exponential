@@ -9,7 +9,7 @@ generated: exp:help:examples
 ---
 # graphql.ini [GraphQLSettings]
 
-Der Block `[GraphQLSettings]` von `settings/graphql.ini`, mit 47 Einstellung(en).
+Der Block `[GraphQLSettings]` von `settings/graphql.ini`, mit 49 Einstellung(en).
 
 Bearbeiten Sie `settings/graphql.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -534,6 +534,43 @@ Standard: `disabled`.
 # settings/override/graphql.ini.append.php
 [GraphQLSettings]
 AnonymousMutations=disabled
+*/ ?>
+```
+
+## DraftEditing
+
+> Die Entwürfe eines Redakteurs (6.0.15): enabled nimmt die Mutationen updateDraft (Felder in einen eigenen Entwurf  
+> geschrieben, dieselbe Version) und discardDraft (ein Entwurf entfernt) ins Schema auf; disabled (der Standard) lässt sie  
+> weg. Content.currentVersion und publishDraft(expectedVersion:), das mit CONFLICT antwortet, wenn inzwischen eine andere  
+> Version veröffentlicht wurde, gibt es in beiden Fällen. Braucht MutationsEnabled=enabled. Einschalten mit  
+> ./console exp:graphql:enable --draft-editing \[--siteaccess=<name>\] --apply.  
+
+Standard: `disabled`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/graphql.ini.append.php
+[GraphQLSettings]
+DraftEditing=disabled
+*/ ?>
+```
+
+## LayoutEditor
+
+> Der Layout-Editor von Exponential Layouts in der API (6.0.15; explayouts und explayouts\_core aktiv): enabled nimmt  
+> die Abfragen layoutDraft und layoutPreview, die Mutationen createLayoutDraft, updateLayoutBlock, publishLayout,  
+> discardLayoutDraft und createLayoutPreviewToken (jede braucht die Richtlinie explayouts\_ui\_api/edit) und die  
+> Ereignisart layout.publish auf; disabled (der Standard) lässt sie alle weg. Ein Veröffentlichen vermerkt layout.publish  
+> im Siteaccess, in dem es läuft: Schalten Sie es auch dort ein (in dem der Administration, für den Layout-Editor), oder für  
+> jeden Siteaccess. Einschalten mit ./console exp:graphql:enable --layout-editor \[--siteaccess=<name>\] --apply.  
+
+Standard: `disabled`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/graphql.ini.append.php
+[GraphQLSettings]
+LayoutEditor=disabled
 */ ?>
 ```
 
