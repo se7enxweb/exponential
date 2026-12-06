@@ -84,7 +84,8 @@ eZINI::instance()->setVariable( "FileSettings", "VarDir", $varDir );
 eZINI::instance()->setVariable( "FileSettings", "CacheDir", "cache" );
 // an instance made while the settings loaded reads the expiry.php of the default VarDir: make it again for this one
 eZExpiryHandler::resetForCurrentCacheDirectory();
-if ( eZExpiryHandler::instance()->CacheFile->name() !== $varDir . "/cache/expiry.php" )
+// the kernel writes paths with /, the temp directory of Windows comes with \
+if ( str_replace( "\\\\", "/", eZExpiryHandler::instance()->CacheFile->name() ) !== str_replace( "\\\\", "/", $varDir . "/cache/expiry.php" ) )
 {
     fwrite( STDERR, "writes to " . eZExpiryHandler::instance()->CacheFile->name() . " instead of $varDir/cache/expiry.php\n" );
     exit( 3 );
