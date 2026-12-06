@@ -7,7 +7,7 @@
  *   ezstring eztext ezemail ezisbn ezidentifier   String
  *   ezinteger Int, ezfloat Float, ezboolean Boolean
  *   ezdate (2026-10-29), ezdatetime (ISO 8601), eztime (13:45:00)   String
- *   ezxmltext RichText (html, text, xml, excerpt), ezimage Image (url(alias:), variations)
+ *   ezxmltext RichText (html, text, xml, excerpt, links), ezimage Image (url(alias:), variations)
  *   ezbinaryfile ezmedia BinaryFile, ezprice Price, ezurl Link, ezselection [SelectionOption], ezcountry [Country],
  *   ezkeyword [String], ezauthor [Author], ezmatrix Matrix
  *   ezobjectrelation Content, ezobjectrelationlist [Content] (only what the user may read)

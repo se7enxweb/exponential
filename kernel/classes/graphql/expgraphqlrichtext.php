@@ -1,7 +1,7 @@
 <?php
 /**
- * The value of a rich text field (an XML block, the type RichText): the rendered HTML, plain text, the stored XML
- * and an excerpt.
+ * The value of a rich text field (an XML block, the type RichText): the rendered HTML, plain text, the stored XML,
+ * an excerpt and its links with the addresses the site links to.
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -45,6 +45,31 @@ class expGraphQLRichText
             return null;
         $output = $content->attribute( 'output' );
         return is_object( $output ) ? trim( (string)$output->attribute( 'output_text' ) ) : null;
+    }
+
+    /** @var array[]|null the resolved links (links()) */
+    protected $links = null;
+
+    /**
+     * Every link of the XML with the address the site itself links to, resolved with the rights of the current user
+     * (expGraphQLRichTextLinks). The purge tags of the linked locations go into the answer's tags.
+     *
+     * @param expGraphQLContext|null $context the request (the siteaccess of the addresses; null: addresses from the root)
+     * @return array[] each array( urlId, url, nodeId, objectId, nodeRemoteId, objectRemoteId, href, anchor )
+     */
+    public function links( $context = null )
+    {
+        if ( $this->links === null )
+        {
+            $siteUrl = $context instanceof expGraphQLContext
+                ? function ( $url ) use ( $context ) { return $context->siteUrl( $url ); }
+                : function ( $url ) { $url = '/' . ltrim( (string)$url, '/' ); eZURI::transformURI( $url, false, 'relative' ); return $url; };
+            $resolver = new expGraphQLRichTextLinks( $siteUrl );
+            $this->links = $resolver->linksOf( $this->xml );
+            if ( $context instanceof expGraphQLContext )
+                $context->noteCacheTags( $resolver->cacheTags() );
+        }
+        return $this->links;
     }
 
     /** @return string the text without markup: blocks on lines of their own, spaces collapsed */

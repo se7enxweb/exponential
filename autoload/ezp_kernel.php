@@ -1452,6 +1452,7 @@ return array(
       'expGraphQLRestStreamResponse'                                 => 'kernel/classes/graphql/rest/expgraphqlreststreamresponse.php',
       'expGraphQLRestViewController'                                 => 'kernel/classes/graphql/rest/expgraphqlrestviewcontroller.php',
       'expGraphQLRichText'                                           => 'kernel/classes/graphql/expgraphqlrichtext.php',
+      'expGraphQLRichTextLinks'                                      => 'kernel/classes/graphql/expgraphqlrichtextlinks.php',
       'expGraphQLSchemaBuilder'                                      => 'kernel/classes/graphql/expgraphqlschemabuilder.php',
       'expGraphQLSchemaExtension'                                    => 'kernel/classes/graphql/expgraphqlschemaextension.php',
       'expGraphQLSchemaExtensions'                                   => 'kernel/classes/graphql/expgraphqlschemaextensions.php',
