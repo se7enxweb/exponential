@@ -14964,6 +14964,14 @@ Nòta: los paquets seràn pas desinstallats.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Lo contengut mai novèl, çò qu'es retengut per verificacion e d'accions sus una seleccion.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Mos canals de notificacion</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Ont recebètz cada tipe de notificacion : corrièl e mai.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Vos caldrà cambiar la classa del nos amb la foncion d'escambi.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Res correspond pas al filtre, o res es pas encara estat mandat.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Canals de notificacion</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Aqueste site decidís ont es mandat cada tipe de notificacion. Aicí podètz desactivar los canals que volètz pas per vòstre compte. La lista de las notificacions dins l&apos;administracion demòra totjorn activada.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Lista dins l&apos;administracion</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Corrièl</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Avís del navigador</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Jornal</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Messatjariá instantanèa</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Notificacions push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Vòstras causidas son estadas enregistradas.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Unas de vòstras causidas an pas pogut èsser enregistradas. La pagina mòstra çò qu&apos;es enregistrat ara.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Cap de tipe de notificacion</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Aqueste site manda pas cap de notificacion pel moment.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Pas res de cambiar pel moment : aqueste site manda cada tipe de notificacion solament a la lista.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Tipe de notificacion</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Canals</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Canals per %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Totjorn activat</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Pas configurat sus aqueste site</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Enregistrar mas causidas</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Vos caldrà cambiar la classa del nos amb la foncion d'escambi.</translation>
     <message>
         <source>Open</source>
         <translation>Dobrir</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Canals</translation>
     </message>
 </context>
 </TS>

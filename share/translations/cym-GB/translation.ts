@@ -14964,6 +14964,14 @@ Sylwer: ni fydd y pecynnau'n cael eu dadosod.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Y cynnwys mwyaf newydd, yr hyn sy'n cael ei ddal i'w adolygu, a gweithredoedd ar ddetholiad.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Fy sianeli hysbysu</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Ble rydych yn cael pob math o hysbysiad: e-bost a mwy.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Bydd angen i chi newid dosbarth y nod gan ddefnyddio'r swyddogaeth cyfnewid.</tr
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Dim byd yn cyfateb i&apos;r hidl, neu does dim wedi&apos;i anfon atoch eto.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Sianeli hysbysu</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Mae&apos;r wefan hon yn penderfynu ble mae pob math o hysbysiad yn cael ei anfon. Yma gallwch ddiffodd y sianeli nad ydych eu heisiau ar gyfer eich cyfrif. Mae&apos;r rhestr o hysbysiadau yn y gweinyddu bob amser yn aros ymlaen.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Rhestr yn y gweinyddu</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-bost</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Hysbysiad porwr</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Cofnod</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Sgwrs</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>Neges destun</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Hysbysiad gwthio</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Mae eich dewisiadau wedi&apos;u cadw.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Nid oedd modd cadw rhai o&apos;ch dewisiadau. Mae&apos;r dudalen yn dangos beth sydd wedi&apos;i storio nawr.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Dim mathau o hysbysiad</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Nid yw&apos;r wefan hon yn anfon unrhyw hysbysiadau ar hyn o bryd.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Dim byd i&apos;w newid ar hyn o bryd: mae&apos;r wefan hon yn anfon pob math o hysbysiad i&apos;r rhestr yn unig.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Math o hysbysiad</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Sianeli</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Sianeli ar gyfer %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Ymlaen bob amser</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Heb ei osod ar y wefan hon</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Cadw fy newisiadau</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Bydd angen i chi newid dosbarth y nod gan ddefnyddio'r swyddogaeth cyfnewid.</tr
     <message>
         <source>Open</source>
         <translation>Agor</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Sianeli</translation>
     </message>
 </context>
 </TS>

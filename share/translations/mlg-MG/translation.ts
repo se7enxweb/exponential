@@ -14964,6 +14964,14 @@ Fanamarihana: Tsy hesorina ny fametrahan'ny fonosana.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Ny votoaty vaovao indrindra, izay tazonina hodinihina, ary asa amin'ny voafidy.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Ireo fantsona fampandrenesana ahy</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Izay ahazoanao ny karazana fampandrenesana tsirairay: mailaka sy ny hafa.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Tsy maintsy ovainao ny kilasin'ny fihaonana amin'ny alalan'ny asa fifanakalozana
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Tsy misy mifanaraka amin&apos;ny sivana, na mbola tsy misy nalefa taminao.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Fantsona fampandrenesana</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Ity tranonkala ity no manapaka izay handefasana ny karazana fampandrenesana tsirairay. Eto ianao dia afaka manajanona ireo fantsona tsy tianao ho an&apos;ny kaontinao. Ny lisitry ny fampandrenesana ao amin&apos;ny fitantanana dia mijanona ho mandeha foana.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Lisitra ao amin&apos;ny fitantanana</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Mailaka</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Fampahafantarana avy amin&apos;ny mpitety</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Diary</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Resaka</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Fampandrenesana push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Voatahiry ireo safidinao.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Tsy voatahiry ny sasany amin&apos;ireo safidinao. Asehon&apos;ny pejy izay voatahiry ankehitriny.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Tsy misy karazana fampandrenesana</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Tsy mandefa fampandrenesana ity tranonkala ity amin&apos;izao fotoana izao.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Tsy misy azo ovaina amin&apos;izao fotoana izao: ity tranonkala ity dia mandefa ny karazana fampandrenesana rehetra any amin&apos;ny lisitra ihany.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Karazana fampandrenesana</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Fantsona</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Fantsona ho an&apos;ny %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Mandeha foana</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Tsy voaomana amin&apos;ity tranonkala ity</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Tehirizo ny safidiko</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Tsy maintsy ovainao ny kilasin'ny fihaonana amin'ny alalan'ny asa fifanakalozana
     <message>
         <source>Open</source>
         <translation>Sokafy</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Fantsona</translation>
     </message>
 </context>
 </TS>

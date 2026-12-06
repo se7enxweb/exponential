@@ -14964,6 +14964,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Уггар керла чулацам, талламна сацийнарг, харжинчуьнца гӀуллакхаш.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Сан хаамийн каналаш</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Хаамийн хӀора тайп хьайна мича кхочу: электронан пошт а, кхин а.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Фильтрна хуьлуш цхьа а хlума яц, я хьуна лахара хlумма а ца дахийтина.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Хаамийн каналаш</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>ХӀокху сайто къастадо хаамийн хӀора тайп мича дохуьйту. Кхузахь хьайн аккаунтана ца оьшу каналаш дӀайайа йиш ю хьан. Урхаллехь хаамийн могӀам гуттар а латийна лаьтта.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Урхаллехь могӀам</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Электронан пошт</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Браузеран хаам</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Журнал</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Чат</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push-хаамаш</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Хьан харжамаш Ӏалашбина.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Хьан цхьадолу харжамаш Ӏалашбан ца белира. АгӀо тӀехь гойту хӀинца Ӏалашдинарг.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Хаамийн тайпанаш дац</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>ХӀокху сайто хӀинца хаамаш ца дохуьйту.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>ХӀинца хийца хӀумма а дац: хӀокху сайто хаамийн хӀора тайп могӀаме бен ца дохуьйту.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Хаамийн тайп</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Каналаш</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Каналаш: %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Гуттар а латийна</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>ХӀокху сайтехь нисбина дац</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Сан харжамаш Ӏалашдан</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>Схьаоьллий</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Каналаш</translation>
     </message>
 </context>
 </TS>

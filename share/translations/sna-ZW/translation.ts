@@ -14964,6 +14964,14 @@ Chenjerai: Mapakeji acho haazobviswi pakuiswa.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Zvirimo zvitsva-tsva, zvakabatwa kuti zviongororwe, uye zviito pane zvakasarudzwa.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Zviteshi zvangu zvezviziviso</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Paunowana rudzi rumwe nerumwe rwechiziviso: imeri nezvimwe.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Munofanira kuchinja kirasi yenodhi muchishandisa kushandurana.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Hapana chinoenderana nefirita, kana kuti hapana chakatumirwa kwauri parizvino.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Zviteshi zvezviziviso</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Saiti iyi ndiyo inosarudza kuti rudzi rumwe nerumwe rwechiziviso runotumirwa kupi. Pano unogona kudzima zviteshi zvausingade paakaundi yako. Rondedzero yezviziviso munzvimbo yekutungamira inogara yakabatidzwa.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Rondedzero munzvimbo yekutungamira</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Imeri</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Chiziviso chebhurawuza</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Rekodhi</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Hurukuro</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>Meseji pfupi</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Chiziviso chinosundwa</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Zvawasarudza zvachengetedzwa.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Zvimwe zvawasarudza hazvina kugona kuchengetedzwa. Peji rinoratidza zvakachengetedzwa izvozvi.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Hapana marudzi ezviziviso</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Saiti iyi haisi kutumira zviziviso parizvino.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Hapana chekuchinja parizvino: saiti iyi inotumira rudzi rwese rwechiziviso kurondedzero chete.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Rudzi rwechiziviso</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Zviteshi</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Zviteshi: %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Zvinogara zvakabatidzwa</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Hazvina kugadzirwa pasaiti iyi</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Chengetedza zvandasarudza</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Munofanira kuchinja kirasi yenodhi muchishandisa kushandurana.</translation>
     <message>
         <source>Open</source>
         <translation>Vhura</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Zviteshi</translation>
     </message>
 </context>
 </TS>

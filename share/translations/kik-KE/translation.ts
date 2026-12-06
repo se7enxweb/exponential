@@ -14964,6 +14964,14 @@ Rũmbũiya: Ikĩohe ndigaruta mũingĩrĩrie.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Ũhoro mwerũ mũno, ũrĩa ũnyiitĩtwo nĩ ũndũ wa gũthimwo, na mawĩra harĩ iria ithuurĩtwo.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Njĩra ciakwa cia mĩmenyithio</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Harĩa wamũkagĩra mũthemba o wothe wa mũmenyithia: imeili na ingĩ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Nĩũgũkĩrĩrwo nĩ gũcenjia kĩrathi kĩa nodi ũhũthĩrĩte wĩra wa gũti
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Gũtirĩ kĩndũ gĩgwatanĩte na kĩnyitĩrĩri, kana gũtirĩ kĩndũ kĩratũmĩrwo harĩ wee naruo.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Njĩra cia mĩmenyithio</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Mũtandao ũyũ nĩguo ũtuaga harĩa mũthemba o wothe wa mũmenyithia ũtũmagwo. Haha no ũhinge njĩra iria ũtakwenda nĩ ũndũ wa akaunti yaku. Mũhari wa mĩmenyithio thĩinĩ wa ũrũgamĩrĩri ũikaraga ũhingũrĩtwo hĩndĩ ciothe.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Mũhari thĩinĩ wa ũrũgamĩrĩri</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Imeili</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Ũmenyithia wa burausa</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Rekodi</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Mĩario</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Mĩmenyithio ya push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Mathuura maku nĩmaigĩtwo.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Mathuura mamwe maku matiahotire kũigwo. Ithangũ rĩonanagia kĩrĩa kĩigĩtwo rĩu.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Gũtirĩ mĩthemba ya mĩmenyithio</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Mũtandao ũyũ ndũratũma mĩmenyithio rĩu.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Gũtirĩ kĩa kũgarũra rĩu: mũtandao ũyũ ũtũmaga mũthemba o wothe wa mũmenyithia o mũhari-inĩ.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Mũthemba wa mũmenyithia</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Njĩra</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Njĩra cia %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Ĩhingũrĩtwo hĩndĩ ciothe</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Ndĩrĩ thondekeirwo mũtandao-inĩ ũyũ</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Iga mathuura makwa</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Nĩũgũkĩrĩrwo nĩ gũcenjia kĩrathi kĩa nodi ũhũthĩrĩte wĩra wa gũti
     <message>
         <source>Open</source>
         <translation>Hingũra</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Njĩra</translation>
     </message>
 </context>
 </TS>

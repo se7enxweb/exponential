@@ -14964,6 +14964,14 @@ Hoʻomaopopo: ʻAʻole wehe ʻia ka hoʻokomo ʻana o nā pūʻolo.</translation
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Ka ʻike hou loa, ka mea i kāohi ʻia no ka loiloi, a me nā hana ma kekahi koho ʻana.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Koʻu mau kahawai hoʻolaha</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Kahi e loaʻa ai iā ʻoe kēlā me kēia ʻano hoʻolaha: leka uila a me nā mea hou aku.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Pono ʻoe e hoʻololi i ka papa o ka hīpuʻu ma o ka hana hoʻololi.</translati
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>ʻAʻohe mea e kūpono i ka sikola, a i ʻole ʻaʻohe mea i hoʻouna ʻia iā ʻoe.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Nā kahawai hoʻolaha</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Na kēia pūnaewele e hoʻoholo i kahi e hoʻouna ʻia ai kēlā me kēia ʻano hoʻolaha. Ma ʻaneʻi hiki iā ʻoe ke hoʻopio i nā kahawai āu i makemake ʻole ai no kāu moʻokāki. Hoʻā mau ʻia ka papa inoa o nā hoʻolaha ma ka hoʻomalu.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Papa inoa ma ka hoʻomalu</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Leka uila</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Hoʻolaha polokalamu kele pūnaewele</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Moʻolelo</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Kamaʻilio</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>Leka pōkole</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Hoʻolaha pahu</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Ua mālama ʻia kāu mau koho.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>ʻAʻole i hiki ke mālama ʻia kekahi o kāu mau koho. Hōʻike ka ʻaoʻao i ka mea i mālama ʻia i kēia manawa.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>ʻAʻohe ʻano hoʻolaha</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>ʻAʻole hoʻouna kēia pūnaewele i nā hoʻolaha i kēia manawa.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>ʻAʻohe mea e hoʻololi ai i kēia manawa: hoʻouna kēia pūnaewele i kēlā me kēia ʻano hoʻolaha i ka papa inoa wale nō.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>ʻAno hoʻolaha</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Nā kahawai</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Nā kahawai no %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Hoʻā mau</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>ʻAʻole i hoʻonohonoho ʻia ma kēia pūnaewele</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Mālama i kaʻu mau koho</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Pono ʻoe e hoʻololi i ka papa o ka hīpuʻu ma o ka hana hoʻololi.</translati
     <message>
         <source>Open</source>
         <translation>Wehe</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Nā kahawai</translation>
     </message>
 </context>
 </TS>

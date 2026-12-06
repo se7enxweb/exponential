@@ -14903,6 +14903,14 @@ Let wel: Die pakkette sal nie gedeïnstalleer word nie.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Die nuutste inhoud, wat vir hersiening teruggehou word, en aksies op &apos;n keuse.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>My kennisgewingkanale</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Waar jy elke soort kennisgewing ontvang: e-pos en meer.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87635,6 +87643,86 @@ Die klas van die nodus moet met die ruil-funksie verander word.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Niks pas by die filter nie, of niks is nog aan jou gestuur nie.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Kennisgewingkanale</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Hierdie werf besluit waarheen elke soort kennisgewing gestuur word. Hier kan jy die kanale afskakel wat jy nie vir jou rekening wil hê nie. Die lys van kennisgewings in die administrasie bly altyd aan.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Lys in die administrasie</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-pos</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Blaaierkennisgewing</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Logboek</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Klets</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Stootkennisgewing</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Jou keuses is gestoor.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Sommige van jou keuses kon nie gestoor word nie. Die bladsy wys wat nou gestoor is.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Geen soorte kennisgewings nie</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Hierdie werf stuur tans geen kennisgewings nie.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Tans niks om te skakel nie: hierdie werf stuur elke soort kennisgewing slegs na die lys.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Soort kennisgewing</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanale</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanale vir %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Altyd aan</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Nie op hierdie werf opgestel nie</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Stoor my keuses</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87665,6 +87753,10 @@ Die klas van die nodus moet met die ruil-funksie verander word.</translation>
     <message>
         <source>Open</source>
         <translation>Maak oop</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanale</translation>
     </message>
 </context>
 </TS>

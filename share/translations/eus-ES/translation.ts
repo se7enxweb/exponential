@@ -14964,6 +14964,14 @@ Oharra: paketeak ez dira desinstalatuko.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Eduki berrienak, berrikusteko atxikita dagoena eta hautapen baten gaineko ekintzak.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Nire jakinarazpen-kanalak</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Jakinarazpen mota bakoitza non jasotzen duzun: posta elektronikoa eta gehiago.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Nodoaren klasea aldatu beharko duzu trukatze-funtzioa erabiliz.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Ezerk ez du iragazkiarekin bat egiten, edo oraindik ez zaizu ezer bidali.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Jakinarazpen-kanalak</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Gune honek erabakitzen du jakinarazpen mota bakoitza nora bidaltzen den. Hemen zure konturako nahi ez dituzun kanalak desaktiba ditzakezu. Administrazioko jakinarazpenen zerrenda beti aktibatuta geratzen da.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Zerrenda administrazioan</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Posta elektronikoa</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Nabigatzailearen oharra</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Erregistroa</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Txata</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS mezuak</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push jakinarazpenak</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Zure aukerak gorde dira.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Zure aukeretako batzuk ezin izan dira gorde. Orriak orain gordeta dagoena erakusten du.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Ez dago jakinarazpen motarik</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Gune honek ez du jakinarazpenik bidaltzen une honetan.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Ez dago ezer aldatzeko une honetan: gune honek jakinarazpen mota guztiak zerrendara soilik bidaltzen ditu.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Jakinarazpen mota</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanalak</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanalak: %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Beti aktibatuta</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Ez dago konfiguratuta gune honetan</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Gorde nire aukerak</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Nodoaren klasea aldatu beharko duzu trukatze-funtzioa erabiliz.</translation>
     <message>
         <source>Open</source>
         <translation>Ireki</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanalak</translation>
     </message>
 </context>
 </TS>

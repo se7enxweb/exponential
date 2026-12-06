@@ -14964,6 +14964,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>गोदान बिषयबस्तु, आनजाद खालामनो मा थिसना दोनबाय, आरो सायख्रानायआव खामानिफोर.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>आंनि नोटिफिकेसन चैनेलफोर</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>नों नोटिफिकेसननि फारि फारिखौ बबेहाय मोनो: इ-मेइल आरो गोबां।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>फिल्टारआव गाहाय गैया, बेखौबा नाङा आबुं थाखाय सोंखार्नाय गैयै।</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>नोटिफिकेसन चैनेलफोर</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>बे साइटआ फारि फारि नोटिफिकेसनखौ बबेहाय दैथाय होनाय जागोन बेखौ थिना दिनो। बेयाव नों नोंथांनि एकाउन्टनि थाखाय नाजायै चैनेलफोरखौ बन्द खालामनो हागोन। प्रशासनआव थानाय नोटिफिकेसननि बिलाइआ सोरबां समाव जोंनानै थागोन।</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>प्रशासनआव बिलाइ</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>इ-मेइल</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>ब्राउजार नोटिफिकेसन</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>लग</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>चेट</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>एसएमएस</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>पुस नोटिफिकेसन</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>नोंथांनि सायखनायफोरखौ रैखा खालामनाय जादों।</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>नोंथांनि माखासे सायखनायफोरखौ रैखा खालामनो हायाखै। बे बिलाइआ दानो मा रैखा जादों बेखौ दिन्थियो।</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>नोटिफिकेसननि जेबो धरन गैया</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>बे साइटआ दानो जेबो नोटिफिकेसन दैथाया।</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>दानो सोलायनो जेबो गैया: बे साइटआ गासै धरननि नोटिफिकेसनखौ बिलाइआवल&apos; दैथायो।</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>नोटिफिकेसननि धरन</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>चैनेलफोर</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind नि थाखाय चैनेलफोर</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>सोरबां समाव जोंनाय</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>बे साइटआव सेट आप खालामाखै</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>आंनि सायखनायफोरखौ रैखा</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>खेव</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>चैनेलफोर</translation>
     </message>
 </context>
 </TS>

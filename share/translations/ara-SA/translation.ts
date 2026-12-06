@@ -14903,6 +14903,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>أحدث المحتوى، وما هو محتجز للمراجعة، وإجراءات على تحديد.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>قنوات الإشعارات الخاصة بي</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>أين تتلقى كل نوع من الإشعارات: البريد الإلكتروني وغيره.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87635,6 +87643,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>لا شيء يطابق التصفية، أو لم يُرسَل إليك شيء بعد.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>قنوات الإشعارات</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>يحدد هذا الموقع أين يُرسَل كل نوع من الإشعارات. يمكنك هنا إيقاف القنوات التي لا تريدها لحسابك. تبقى قائمة الإشعارات في الإدارة مفعّلة دائمًا.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>القائمة في الإدارة</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>البريد الإلكتروني</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>تنبيه المتصفح</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>السجل</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>الدردشة</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>الرسائل القصيرة</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>الإشعارات الفورية</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>تم حفظ اختياراتك.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>تعذّر حفظ بعض اختياراتك. تعرض الصفحة ما هو محفوظ الآن.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>لا توجد أنواع من الإشعارات</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>لا يرسل هذا الموقع أي إشعارات في الوقت الحالي.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>لا شيء للتبديل حاليًا: يرسل هذا الموقع كل نوع من الإشعارات إلى القائمة فقط.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>نوع الإشعار</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>القنوات</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>القنوات لـ %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>مفعّلة دائمًا</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>غير مُعدّة على هذا الموقع</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>حفظ اختياراتي</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87665,6 +87753,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>فتح</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>القنوات</translation>
     </message>
 </context>
 </TS>

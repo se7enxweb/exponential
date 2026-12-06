@@ -14964,6 +14964,14 @@ Eslatma: paketlar oʻchirib tashlanmaydi.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Eng yangi kontent, tekshiruv uchun ushlab turilganlar va tanlov ustida amallar.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Mening bildirishnoma kanallarim</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Har bir turdagi bildirishnomani qayerda olasiz: elektron pochta va boshqalar.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Tugunning sinfini almashtirish funksiyasi yordamida oʻzgartirishingiz kerak bo�
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Filtrga hech narsa mos kelmaydi yoki sizga hali hech narsa yuborilmagan.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Bildirishnoma kanallari</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Bu sayt har bir turdagi bildirishnoma qayerga yuborilishini belgilaydi. Bu yerda hisobingiz uchun kerak boʻlmagan kanallarni oʻchirib qoʻyishingiz mumkin. Boshqaruvdagi bildirishnomalar roʻyxati doimo yoniq qoladi.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Boshqaruvdagi roʻyxat</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Elektron pochta</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Brauzer xabarnomasi</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Jurnal</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Suhbat</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push-bildirishnoma</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Tanlovlaringiz saqlandi.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Baʼzi tanlovlaringizni saqlab boʻlmadi. Sahifa hozir nima saqlanganini koʻrsatadi.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Bildirishnoma turlari yoʻq</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Bu sayt hozircha hech qanday bildirishnoma yubormaydi.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Hozircha almashtiradigan narsa yoʻq: bu sayt har bir turdagi bildirishnomani faqat roʻyxatga yuboradi.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Bildirishnoma turi</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanallar</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind uchun kanallar</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Doimo yoniq</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Bu saytda sozlanmagan</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Tanlovlarimni saqlash</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Tugunning sinfini almashtirish funksiyasi yordamida oʻzgartirishingiz kerak bo�
     <message>
         <source>Open</source>
         <translation>Ochish</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanallar</translation>
     </message>
 </context>
 </TS>

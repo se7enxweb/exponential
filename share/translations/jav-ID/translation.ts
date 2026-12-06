@@ -14964,6 +14964,14 @@ Cathetan: Paket ora bakal dicopot pasangane.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Konten paling anyar, sing ditahan kanggo dipriksa, lan tumindak ing pilihan.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Kanal kabarku</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Ing ngendi Sampeyan nampa saben jinis kabar: email lan liyane.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87613,6 +87621,86 @@ Panjenengan kudu ngowahi kelas simpul kasebut nganggo fungsi tukar.</translation
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Ora ana sing cocog karo saringan, utawa durung ana sing dikirim marang sampeyan.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Kanal kabar</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Situs iki sing nemtokake menyang ngendi saben jinis kabar dikirim. Ing kene Sampeyan bisa mateni kanal sing ora dikarepake kanggo akun Sampeyan. Dhaptar kabar ing administrasi tansah urip.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Dhaptar ing administrasi</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Email</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Kabar browser</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Log</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Obrolan</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Kabar push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Pilihan Sampeyan wis disimpen.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Sawetara pilihan Sampeyan ora bisa disimpen. Kaca iki nuduhake apa sing kesimpen saiki.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Ora ana jinis kabar</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Situs iki saiki ora ngirim kabar.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Saiki ora ana sing kudu diganti: situs iki ngirim saben jinis kabar mung menyang dhaptar.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Jinis kabar</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanal</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanal kanggo %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Tansah urip</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Durung disetel ing situs iki</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Simpen pilihanku</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87643,6 +87731,10 @@ Panjenengan kudu ngowahi kelas simpul kasebut nganggo fungsi tukar.</translation
     <message>
         <source>Open</source>
         <translation>Bukak</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanal</translation>
     </message>
 </context>
 </TS>

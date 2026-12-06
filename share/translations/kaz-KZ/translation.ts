@@ -14964,6 +14964,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Ең жаңа мазмұн, тексеруге ұсталғандар және таңдалғандарға әрекеттер.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Менің хабарландыру арналарым</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Әр хабарландыру түрін қайда алатыныңыз: электрондық пошта және басқалар.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Сүзгіге ештеңе сәйкес келмейді немесе сізге әлі ештеңе жіберілмеген.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Хабарландыру арналары</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Бұл сайт әр хабарландыру түрі қайда жіберілетінін шешеді. Мұнда тіркелгіңіз үшін қажет емес арналарды өшіре аласыз. Әкімшіліктегі хабарландырулар тізімі әрқашан қосулы болады.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Әкімшіліктегі тізім</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Электрондық пошта</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Браузер хабарламасы</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Журнал</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Чат</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push хабарландыруы</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Таңдауларыңыз сақталды.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Таңдауларыңыздың кейбірін сақтау мүмкін болмады. Бетте қазір не сақталғаны көрсетілген.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Хабарландыру түрлері жоқ</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Бұл сайт қазір хабарландыру жібермейді.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Қазір ауыстыратын ештеңе жоқ: бұл сайт әр хабарландыру түрін тек тізімге жібереді.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Хабарландыру түрі</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Арналар</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind үшін арналар</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Әрқашан қосулы</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Бұл сайтта бапталмаған</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Таңдауларымды сақтау</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>Ашу</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Арналар</translation>
     </message>
 </context>
 </TS>

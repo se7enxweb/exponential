@@ -14964,6 +14964,14 @@ Paalala: Hindi ia-uninstall ang mga package.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Ang pinakabagong nilalaman, ang pinipigil para sa pagsusuri, at mga aksyon sa isang pinili.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Ang aking mga notification channel</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Kung saan mo natatanggap ang bawat uri ng notification: email at iba pa.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Kailangan mong palitan ang class ng node gamit ang swap functionality.</translat
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Walang tumutugma sa filter, o wala pang naipapadala sa iyo.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Mga notification channel</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Ang site na ito ang nagpapasya kung saan ipinapadala ang bawat uri ng notification. Dito mo maaaring i-off ang mga channel na ayaw mo para sa iyong account. Laging naka-on ang listahan ng mga notification sa administrasyon.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Listahan sa administrasyon</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Email</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Abiso sa browser</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Log</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push notification</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Na-save na ang iyong mga pinili.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Hindi na-save ang ilan sa iyong mga pinili. Ipinapakita ng pahina kung ano ang naka-save ngayon.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Walang uri ng notification</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Walang ipinapadalang notification ang site na ito sa ngayon.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Walang mapapalitan sa ngayon: ipinapadala ng site na ito ang bawat uri ng notification sa listahan lamang.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Uri ng notification</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Mga channel</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Mga channel para sa %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Laging naka-on</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Hindi naka-set up sa site na ito</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>I-save ang aking mga pinili</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Kailangan mong palitan ang class ng node gamit ang swap functionality.</translat
     <message>
         <source>Open</source>
         <translation>Buksan</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Mga channel</translation>
     </message>
 </context>
 </TS>

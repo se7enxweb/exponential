@@ -14964,6 +14964,14 @@ An aire: Cha tèid na pacaidean a dhì-stàladh.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>An t-susbaint as ùire, na tha ga chumail airson lèirmheas, agus gnìomhan air taghadh.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Na sianalan brath agam</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Càite am faigh thu gach seòrsa brath: post-d is barrachd.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Feumaidh sibh clas an nòd atharrachadh leis a' ghnìomh iomlaid.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Chan eil dad a’ freagairt ris a’ chriathrag no cha deach dad a chuir thugad fhathast.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Sianalan brath</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Tha an làrach seo a&apos; co-dhùnadh càite an tèid gach seòrsa brath a chur. An-seo, &apos;s urrainn dhut na sianalan nach eil thu ag iarraidh airson a&apos; chunntais agad a chur dheth. Bidh liosta nam brathan san rianachd air an-còmhnaidh.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Liosta san rianachd</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Post-d</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Brath brabhsair</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Loga</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Cabadaich</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>Teacsa</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Brathan putaidh</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Chaidh na roghainnean agad a shàbhaladh.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Cha b&apos; urrainn dhuinn cuid de na roghainnean agad a shàbhaladh. Seallaidh an duilleag na tha air a stòradh an-dràsta.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Chan eil seòrsa brath ann</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Chan eil an làrach seo a&apos; cur brath sam bith an-dràsta.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Chan eil dad ri atharrachadh an-dràsta: cuiridh an làrach seo gach seòrsa brath dhan liosta a-mhàin.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Seòrsa brath</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Sianalan</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Sianalan airson %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Air an-còmhnaidh</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Cha deach a shuidheachadh air an làrach seo</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Sàbhail na roghainnean agam</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Feumaidh sibh clas an nòd atharrachadh leis a' ghnìomh iomlaid.</translation>
     <message>
         <source>Open</source>
         <translation>Fosgail</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Sianalan</translation>
     </message>
 </context>
 </TS>

@@ -14964,6 +14964,14 @@ Fakatokanga: ʻE ʻikai toʻo ʻa e fokotuʻu ʻo e ngaahi pēkeisi.</translatio
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Ko e ngaahi meʻa foʻou taha, ko e meʻa kuo taʻofi ke vakaiʻi, mo e ngaahi ngāue ki ha fili.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Ko hoku ngaahi ala fakaʻilo</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Ko e feituʻu ʻoku ke maʻu ai ʻa e faʻahinga fakaʻilo kotoa pē: ʻīmeili mo e ngaahi meʻa kehe.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>ʻOku ʻikai ha meʻa ʻoku tatau mo e filitā, pe ʻoku teʻeki ke fekau mai ha meʻa kiate koe.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Ngaahi ala fakaʻilo</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>ʻOku fili ʻe he uepisaiti ni ʻa e feituʻu ʻoku ʻave ki ai ʻa e faʻahinga fakaʻilo takitaha. ʻI heni ʻe lava ke ke tamateʻi ʻa e ngaahi ala ʻoku ʻikai te ke loto ki ai ki hoʻo ʻakauni. ʻOku ngāue maʻu pē ʻa e lisi ʻo e ngaahi fakaʻilo ʻi he pule.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Lisi ʻi he pule</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>ʻĪmeili</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Fakaʻilo ʻa e palausa</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Lēkooti</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Talanoa</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>Pōpoaki nounou</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Fakaʻilo tulaki</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Kuo tauhi hoʻo ngaahi fili.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Naʻe ʻikai lava ke tauhi ʻa e niʻihi ʻo hoʻo ngaahi fili. ʻOku fakahaaʻi ʻe he peesi ʻa e meʻa ʻoku tauhi he taimi ni.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>ʻIkai ha faʻahinga fakaʻilo</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>ʻOku ʻikai ʻave ʻe he uepisaiti ni ha fakaʻilo he taimi ni.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>ʻIkai ha meʻa ke liliu he taimi ni: ʻoku ʻave ʻe he uepisaiti ni ʻa e faʻahinga fakaʻilo kotoa pē ki he lisi pē.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Faʻahinga fakaʻilo</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Ngaahi ala</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Ngaahi ala ki he %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Ngāue maʻu pē</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>ʻIkai fokotuʻutuʻu ʻi he uepisaiti ni</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Tauhi ʻeku ngaahi fili</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>Fakaava</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Ngaahi ala</translation>
     </message>
 </context>
 </TS>

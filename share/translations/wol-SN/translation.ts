@@ -14964,6 +14964,14 @@ Xamal ne: paket yi dootuñu ñu dindi samp.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Ëmbit yi gëna bees, li ñu téye ngir saytu, ak jëf yi ci yi ñu tànn.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Sama yoonu yégle yi</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Fu ngay jote bépp xeetu yégle: imeel ak yeneen.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ War nga soppi klaasu noo bi ak fonksiyoŋu wuutu bi.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Amul dara ju méngoo ak filtar bi, walla kenn yónnee la dara ba léegi.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Yoonu yégle yi</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Dalu bii moo dogal fu ñuy yónne bépp xeetu yégle. Fii mën ngaa fey yoon yi nga bëggul ci sa kont. Limu yégle yi ci wàllu saytu bi dina des di dox saa su nekk.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Lim ci wàllu saytu bi</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Imeel</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Yéglew navigatëer</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Téereb xew-xew</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Waxtaan</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>Bataaxal bu gàtt</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Yégle push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Sa tànneef yi denc nañu leen.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Ñenn ci sa tànneef yi mënuñu leen a denc. Xët wi dafay wone li ñu denc léegi.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Amul benn xeetu yégle</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Dalu bii yónnewul benn yégle fi mu nekk.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Amul dara lu ñuy soppi léegi: dalu bii dafay yónne bépp xeetu yégle ci lim bi rekk.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Xeetu yégle</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Yoon yi</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Yoon yi ngir %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Dox saa su nekk</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Defarungul ci dalu bii</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Denc sama tànneef yi</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ War nga soppi klaasu noo bi ak fonksiyoŋu wuutu bi.</translation>
     <message>
         <source>Open</source>
         <translation>Ubbil</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Yoon yi</translation>
     </message>
 </context>
 </TS>

@@ -14964,6 +14964,14 @@ Nota: los paquetes nun se desinstalarán.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>El conteníu más nuevu, lo que ta retenío pa revisión y aiciones sobre una esbilla.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Los mios canales d&apos;avisos</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Ónde recibes cada triba d&apos;avisu: corréu electrónicu y más.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Tendrás de camudar la clas del nodu cola función d'intercambiu.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Nada concasa col filtru, o entá nun se t&apos;unvió nada.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Canales d&apos;avisos</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Esti sitiu decide ónde s&apos;unvia cada triba d&apos;avisu. Equí pues desactivar los canales que nun quieras pa la to cuenta. La llista d&apos;avisos na alministración queda siempre activada.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Llista na alministración</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Corréu electrónicu</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Avisu del restolador</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Rexistru</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Charra</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Avisos push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Guardáronse les tos escoyetes.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Nun se pudieron guardar delles escoyetes. La páxina amuesa lo que ta guardao agora.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Nun hai tribes d&apos;avisu</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Esti sitiu nun unvia avisos nesti momentu.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Nada que camudar nesti momentu: esti sitiu unvia cada triba d&apos;avisu namái a la llista.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Triba d&apos;avisu</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Canales</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Canales pa %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Siempre activáu</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Nun ta configuráu nesti sitiu</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Guardar les mios escoyetes</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Tendrás de camudar la clas del nodu cola función d'intercambiu.</translation>
     <message>
         <source>Open</source>
         <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Canales</translation>
     </message>
 </context>
 </TS>

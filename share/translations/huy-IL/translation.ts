@@ -14965,6 +14965,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>מליותא חדתתא, מדם דכליא לבוחנא, וסוערנא על גביתא.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>קניי מודענותא דידי</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>היכא דמטיא לך כל סוגא דמודענותא: ברידא אלקטרוניא ועוד.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87614,6 +87622,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>ליתלה מידי דמתאם לפלטרא, או עד השתא ליתלה מידי דשדיר לך.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>קניי מודענותא</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>אתרא הדין פסיק להיכא משתדרא כל סוגא דמודענותא. הכא מצית לבטולי קניי דלא בעית לחושבנא דילך. רשימתא דמודענותא בדוברא תמיד פתיחא קיימא.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>רשימתא בדוברא</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>ברידא אלקטרוניא</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>מודענותא דדפדפנא</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>רושמא</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>משתעיתא</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>מסרונא</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>מודענותא דחיפא</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>בחירות דילך אתנטרו.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>מקצת מבחירות דילך לא אתנטרו. דפא מחוי מה דנטיר השתא.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>לית סוגי מודענותא</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>אתרא הדין לא משדר מודענותא השתא.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>לית מידי לשנויי השתא: אתרא הדין משדר כל סוגא דמודענותא לרשימתא בלחוד.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>סוגא דמודענותא</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>קניי</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>קניי ל־%kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>תמיד פתיחא</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>לא מתקן באתרא הדין</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>נטור בחירות דילי</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87644,6 +87732,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>פתחי</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>קניי</translation>
     </message>
 </context>
 </TS>

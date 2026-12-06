@@ -14964,6 +14964,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>नवीनतमा विषयवस्तु, समीक्षार्थं किं निरुद्धम्, चयने क्रियाः च।</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>मम सूचनावाहिन्यः</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>भवान् प्रत्येकं सूचनाप्रकारं कुत्र प्राप्नोति: विद्युत्पत्रम् अन्यत् च।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>छन्नकेन किमपि न मिलति, अथवा भवते अद्यापि किमपि न प्रेषितम्।</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>सूचनावाहिन्यः</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>इदं जालस्थानं निश्चिनोति यत् प्रत्येकः सूचनाप्रकारः कुत्र प्रेष्यते। अत्र भवान् स्वखातस्य कृते अनपेक्षिताः वाहिनीः निष्क्रियाः कर्तुं शक्नोति। प्रशासने सूचनानां सूची सर्वदा सक्रिया तिष्ठति।</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>प्रशासने सूची</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>विद्युत्पत्रम्</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>विचरकसूचना</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>अभिलेखः</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>संवादः</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>लघुसन्देशः</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>प्रेरितसूचना</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>भवतः विकल्पाः संरक्षिताः।</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>भवतः केचन विकल्पाः संरक्षितुं न शक्ताः। पृष्ठम् इदानीं यत् संरक्षितं तत् दर्शयति।</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>सूचनाप्रकाराः न सन्ति</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>इदं जालस्थानं सम्प्रति काः अपि सूचनाः न प्रेषयति।</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>सम्प्रति परिवर्तनीयं किमपि नास्ति: इदं जालस्थानं प्रत्येकं सूचनाप्रकारं केवलं सूच्यां प्रेषयति।</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>सूचनाप्रकारः</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>वाहिन्यः</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind इत्यस्य वाहिन्यः</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>सर्वदा सक्रियम्</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>अस्मिन् जालस्थाने न विन्यस्तम्</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>मम विकल्पान् संरक्षतु</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>उद्घाटय</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>वाहिन्यः</translation>
     </message>
 </context>
 </TS>

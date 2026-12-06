@@ -14964,6 +14964,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>ནང་དོན་གསར་ཤོས། ཞིབ་བཤེར་ཆེད་འཇོག་ཉར་བྱས་པ། འདེམས་ཟིན་པའི་བྱ་སྤྱོད།</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>ངའི་བརྡ་ཐོའི་རྒྱུ་ལམ།</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>བརྡ་ཐོའི་རིགས་རེ་རེ་གང་དུ་འབྱོར་བ། གློག་འཕྲིན་དང་གཞན་དག།</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>འཚག་ཆས་དང་མཐུན་པ་གང་ཡང་མེད། ཡང་ན་ད་དུ་ཁྱེད་ལ་གང་ཡང་བཏང་མེད།</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>བརྡ་ཐོའི་རྒྱུ་ལམ།</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>དྲ་ཚིགས་འདིས་བརྡ་ཐོའི་རིགས་རེ་རེ་གང་དུ་གཏོང་བ་ཐག་གཅོད་བྱེད། འདིར་ཁྱེད་ཀྱིས་ཁྱེད་ཀྱི་ཐོ་ཁོངས་ལ་མི་དགོས་པའི་རྒྱུ་ལམ་རྣམས་སྒོ་རྒྱག་ཆོག དོ་དམ་ནང་གི་བརྡ་ཐོའི་ཐོ་གཞུང་རྟག་ཏུ་ཁ་ཕྱེ་ནས་གནས།</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>དོ་དམ་ནང་གི་ཐོ་གཞུང་།</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>གློག་འཕྲིན།</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>བཤར་ཆས་ཀྱི་བརྡ་ཐོ།</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>ཟིན་ཐོ།</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>ཁ་བརྡ།</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>ཐུང་འཕྲིན།</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>སྐྱེལ་གཏོང་བརྡ་ཐོ།</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>ཁྱེད་ཀྱི་གདམ་ག་ཉར་ཚགས་བྱས་ཟིན།</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>ཁྱེད་ཀྱི་གདམ་ག་ཁ་ཤས་ཉར་ཚགས་བྱེད་མ་ཐུབ། ཤོག་ངོས་འདིར་ད་ལྟ་ཉར་ཡོད་པ་སྟོན།</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>བརྡ་ཐོའི་རིགས་གང་ཡང་མེད།</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>དྲ་ཚིགས་འདིས་ད་ལྟ་བརྡ་ཐོ་གང་ཡང་མི་གཏོང་།</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>ད་ལྟ་བསྒྱུར་རྒྱུ་གང་ཡང་མེད། དྲ་ཚིགས་འདིས་བརྡ་ཐོའི་རིགས་ཚང་མ་ཐོ་གཞུང་ཁོ་ནར་གཏོང་།</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>བརྡ་ཐོའི་རིགས།</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>རྒྱུ་ལམ།</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind ཡི་རྒྱུ་ལམ།</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>རྟག་ཏུ་ཁ་ཕྱེ།</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>དྲ་ཚིགས་འདིར་སྒྲིག་འགོད་བྱས་མེད།</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>ངའི་གདམ་ག་ཉར་ཚགས།</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>ཁ་ཕྱེ།</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>རྒྱུ་ལམ།</translation>
     </message>
 </context>
 </TS>

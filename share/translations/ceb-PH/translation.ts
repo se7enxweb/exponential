@@ -14964,6 +14964,14 @@ Hinumdomi: Dili i-uninstall ang mga pakete.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Ang pinakabag-ong sulod, ang gipugngan alang sa pagrepaso, ug mga aksyon sa usa ka pinili.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Akong mga kanal sa pahibalo</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Asa nimo madawat ang matag matang sa pahibalo: e-mail ug uban pa.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Kinahanglan nimong usbon ang klase sa node gamit ang swap functionality.</transl
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Walay motakdo sa filter, o wala pay gipadala kanimo.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Mga kanal sa pahibalo</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Kini nga site ang modesisyon kon asa ipadala ang matag matang sa pahibalo. Dinhi mahimo nimong i-off ang mga kanal nga dili nimo gusto para sa imong account. Ang listahan sa mga pahibalo sa administrasyon kanunay nga naka-on.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Listahan sa administrasyon</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Pahibalo sa browser</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Talaan</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Pag-chat</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push nga pahibalo</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Natipigan na ang imong mga pili.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Ang uban sa imong mga pili wala matipigi. Gipakita sa panid kon unsa ang natipigan karon.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Walay matang sa pahibalo</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Kini nga site walay gipadala nga pahibalo karon.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Walay ilisan karon: kini nga site nagpadala sa matag matang sa pahibalo ngadto lamang sa listahan.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Matang sa pahibalo</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Mga kanal</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Mga kanal para sa %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Kanunay naka-on</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Wala ma-set up niini nga site</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Tipigi ang akong mga pili</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Kinahanglan nimong usbon ang klase sa node gamit ang swap functionality.</transl
     <message>
         <source>Open</source>
         <translation>Ablihi</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Mga kanal</translation>
     </message>
 </context>
 </TS>

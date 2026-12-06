@@ -14903,6 +14903,14 @@ Nota: il-pakketti mhux se jiġu ddiżinstallati.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>L-aktar kontenut ġdid, dak li qed jinżamm għar-reviżjoni, u azzjonijiet fuq għażla.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Il-kanali tan-notifiki tiegħi</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Fejn tirċievi kull tip ta&apos; notifika: email u aktar.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87635,6 +87643,86 @@ Ikollok tibdel il-klassi tan-nodu bil-funzjonalità tal-iskambju.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Xejn ma jaqbel mal-filtru, jew għadu ma ntbagħat xejn lilek.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Kanali tan-notifiki</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Dan is-sit jiddeċiedi fejn tintbagħat kull tip ta&apos; notifika. Hawn tista&apos; titfi l-kanali li ma tridx għall-kont tiegħek. Il-lista tan-notifiki fl-amministrazzjoni tibqa&apos; dejjem mixgħula.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Lista fl-amministrazzjoni</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Email</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Avviż tal-browser</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Reġistru</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Notifika push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>L-għażliet tiegħek ġew salvati.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Xi wħud mill-għażliet tiegħek ma setgħux jiġu salvati. Il-paġna turi x&apos;inhu maħżun issa.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>L-ebda tip ta&apos; notifika</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Dan is-sit ma jibgħat l-ebda notifika bħalissa.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Xejn x&apos;tibdel bħalissa: dan is-sit jibgħat kull tip ta&apos; notifika lil-lista biss.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Tip ta&apos; notifika</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanali</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanali għal %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Dejjem mixgħul</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Mhux issettjat f&apos;dan is-sit</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Issalva l-għażliet tiegħi</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87665,6 +87753,10 @@ Ikollok tibdel il-klassi tan-nodu bil-funzjonalità tal-iskambju.</translation>
     <message>
         <source>Open</source>
         <translation>Iftaħ</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanali</translation>
     </message>
 </context>
 </TS>

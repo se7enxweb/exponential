@@ -14964,6 +14964,14 @@ Pokazka: pakety so njewotinstaluja.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Najnowši wobsah, štož je za přepruwowanje zadźeržane, a akcije za wuběr.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Moje kanale zdźělenkow</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Hdźe kóždy druh zdźělenki dóstanjeće: e-mejl a wjace.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Musyće klasu suka z funkciju wuměny změnić.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Ničo njewotpowěduje filtrej abo so wam hišće ničo pósłało njeje.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Kanale zdźělenkow</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Tute sydło rozsudźa, hdźe so kóždy druh zdźělenki sćele. Tu móžeće kanale wotšaltować, kotrež za swoje konto nochceće. Lisćina zdźělenkow w administraciji wostanje přeco zašaltowana.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Lisćina w administraciji</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-mejl</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Zdźělenka wobhladowaka</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Protokol</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Rozmołwa</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push-zdźělenka</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Waše wuběry su so składowali.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Někotre z wašich wuběrow njedachu so składować. Strona pokazuje, štož je nětko składowane.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Žane družiny zdźělenkow</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Tute sydło tuchwilu žane zdźělenki njesćele.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Tuchwilu ničo k přešaltowanju: tute sydło sćele kóždy druh zdźělenki jenož do lisćiny.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Druh zdźělenki</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanale</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanale za %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Přeco zašaltowany</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Na tutym sydle njezarjadowany</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Moje wuběry składować</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Musyće klasu suka z funkciju wuměny změnić.</translation>
     <message>
         <source>Open</source>
         <translation>Wočinić</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanale</translation>
     </message>
 </context>
 </TS>

@@ -14964,6 +14964,14 @@ Yuyay: q'ipikunaqa manam churasqata hurqusqa kanqachu.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Aswan musuq willakuykuna, qhawarinapaq hark'asqa, akllasqapaq ruwaykunapas.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Willakuy ñanniykuna</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Maypi sapa rikch&apos;aq willakuyta chaskinki: antañiqi hinallataq aswan.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Khipup t'aqanta t'ikrachiy rurayta llamk'achispa hukchanayki.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Mana imapas sullq&apos;anawan rikch&apos;akunchu, icha manaraq imapas qanman kachasqachu.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Willakuy ñankuna</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Kay llika tiyanan sapa rikch&apos;aq willakuy maymanchus kachasqa kananta akllan. Kaypi kuwintaykipaq mana munasqayki ñankunata wañuchiyta atinki. Kamachiypi willakuykunap sutisqan sapa kuti hap&apos;ichisqa qhepan.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Kamachiypi sutisqa</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Antañiqi</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Maskaqpa willakuynin</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Pasakuy qillqa</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Rimanakuy</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>Pisi qillqa willakuy</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Tanqasqa willakuy</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Akllasqaykikuna waqaychasqañam.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Wakin akllasqaykikunaqa mana waqaychasqachu karqan. Kay p&apos;anqa kunan waqaychasqata rikuchin.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Mana ima rikch&apos;aq willakuypas kanchu</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Kay llika tiyanan kunanqa mana ima willakuytapas kachanchu.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Kunanqa mana imatapas tikranapaqchu: kay llika tiyanan sapa rikch&apos;aq willakuyta sutisqallaman kachan.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Willakuy rikch&apos;aq</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Ñankuna</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind ñankuna</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Sapa kuti hap&apos;ichisqa</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Kay llika tiyananpi mana churasqachu</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Akllasqayta waqaychay</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Khipup t'aqanta t'ikrachiy rurayta llamk'achispa hukchanayki.</translation>
     <message>
         <source>Open</source>
         <translation>Kichay</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Ñankuna</translation>
     </message>
 </context>
 </TS>

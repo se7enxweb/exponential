@@ -14903,6 +14903,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Το νεότερο περιεχόμενο, ό,τι κρατείται για έλεγχο, και ενέργειες σε μια επιλογή.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Τα κανάλια ειδοποιήσεών μου</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Πού λαμβάνετε κάθε είδος ειδοποίησης: e-mail και άλλα.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87635,6 +87643,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Τίποτα δεν ταιριάζει με το φίλτρο ή δεν σας έχει σταλεί ακόμη τίποτα.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Κανάλια ειδοποιήσεων</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Αυτός ο ιστότοπος αποφασίζει πού αποστέλλεται κάθε είδος ειδοποίησης. Εδώ μπορείτε να απενεργοποιήσετε τα κανάλια που δεν θέλετε για τον λογαριασμό σας. Η λίστα ειδοποιήσεων στη διαχείριση παραμένει πάντα ενεργή.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Λίστα στη διαχείριση</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Ειδοποίηση προγράμματος περιήγησης</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Αρχείο καταγραφής</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Συνομιλία</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Ειδοποίηση push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Οι επιλογές σας αποθηκεύτηκαν.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Ορισμένες από τις επιλογές σας δεν ήταν δυνατό να αποθηκευτούν. Η σελίδα δείχνει τι είναι αποθηκευμένο τώρα.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Κανένα είδος ειδοποίησης</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Αυτός ο ιστότοπος δεν στέλνει ειδοποιήσεις αυτή τη στιγμή.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Τίποτα για αλλαγή αυτή τη στιγμή: αυτός ο ιστότοπος στέλνει κάθε είδος ειδοποίησης μόνο στη λίστα.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Είδος ειδοποίησης</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Κανάλια</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Κανάλια για %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Πάντα ενεργό</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Δεν έχει ρυθμιστεί σε αυτόν τον ιστότοπο</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Αποθήκευση των επιλογών μου</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87665,6 +87753,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>Άνοιγμα</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Κανάλια</translation>
     </message>
 </context>
 </TS>

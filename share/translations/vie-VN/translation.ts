@@ -14964,6 +14964,14 @@ Lưu ý: Các gói sẽ không bị gỡ cài đặt.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Nội dung mới nhất, những gì đang bị giữ lại để duyệt, và các hành động trên các mục được chọn.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Kênh thông báo của tôi</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Nơi bạn nhận từng loại thông báo: email và hơn thế nữa.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Bạn sẽ cần thay đổi lớp của nút bằng chức năng hoán đổi.<
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Không có gì khớp với bộ lọc, hoặc chưa có gì được gửi cho bạn.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Kênh thông báo</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Trang web này quyết định nơi gửi từng loại thông báo. Tại đây bạn có thể tắt các kênh mà bạn không muốn dùng cho tài khoản của mình. Danh sách thông báo trong phần quản trị luôn được bật.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Danh sách trong phần quản trị</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Email</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Thông báo trình duyệt</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Nhật ký</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Trò chuyện</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Thông báo đẩy</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Lựa chọn của bạn đã được lưu.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Không thể lưu một số lựa chọn của bạn. Trang hiển thị những gì đang được lưu hiện tại.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Không có loại thông báo nào</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Trang web này hiện không gửi thông báo nào.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Hiện không có gì để chuyển đổi: trang web này chỉ gửi mọi loại thông báo đến danh sách.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Loại thông báo</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kênh</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kênh cho %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Luôn bật</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Chưa được thiết lập trên trang web này</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Lưu lựa chọn của tôi</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Bạn sẽ cần thay đổi lớp của nút bằng chức năng hoán đổi.<
     <message>
         <source>Open</source>
         <translation>Mở</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kênh</translation>
     </message>
 </context>
 </TS>

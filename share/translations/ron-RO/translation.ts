@@ -14903,6 +14903,14 @@ Notă: pachetele nu vor fi dezinstalate.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Cel mai nou conținut, ce este reținut pentru verificare și acțiuni asupra unei selecții.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Canalele mele de notificare</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Unde primești fiecare tip de notificare: e-mail și altele.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87635,6 +87643,86 @@ Va trebui să schimbați clasa nodului folosind funcția de interschimbare.</tra
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Nimic nu corespunde filtrului sau încă nu ți s-a trimis nimic.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Canale de notificare</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Acest site decide unde este trimis fiecare tip de notificare. Aici poți dezactiva canalele pe care nu le vrei pentru contul tău. Lista de notificări din administrare rămâne mereu activă.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Listă în administrare</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Notificare în browser</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Jurnal</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Notificare push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Opțiunile tale au fost salvate.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Unele dintre opțiunile tale nu au putut fi salvate. Pagina arată ce este stocat acum.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Niciun tip de notificare</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Acest site nu trimite notificări în acest moment.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Nimic de comutat în acest moment: acest site trimite fiecare tip de notificare doar în listă.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Tip de notificare</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Canale</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Canale pentru %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Mereu activ</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Neconfigurat pe acest site</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Salvează opțiunile mele</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87665,6 +87753,10 @@ Va trebui să schimbați clasa nodului folosind funcția de interschimbare.</tra
     <message>
         <source>Open</source>
         <translation>Deschide</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Canale</translation>
     </message>
 </context>
 </TS>

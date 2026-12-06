@@ -14903,6 +14903,14 @@ Shënim: paketat nuk do të çinstalohen.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Përmbajtja më e re, çfarë mbahet për shqyrtim dhe veprime mbi një përzgjedhje.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Kanalet e mia të njoftimeve</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Ku i merr çdo lloj njoftimi: email dhe më shumë.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87635,6 +87643,86 @@ Duhet ta ndryshoni klasën e nyjes duke përdorur funksionin e shkëmbimit.</tra
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Asgjë nuk përputhet me filtrin, ose ende nuk të është dërguar asgjë.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Kanalet e njoftimeve</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Ky sajt vendos se ku dërgohet çdo lloj njoftimi. Këtu mund të çaktivizosh kanalet që nuk i do për llogarinë tënde. Lista e njoftimeve në administrim mbetet gjithmonë aktive.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Lista në administrim</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Email</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Njoftim i shfletuesit</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Regjistri</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Bisedë</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Njoftim push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Zgjedhjet e tua u ruajtën.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Disa nga zgjedhjet e tua nuk mund të ruheshin. Faqja tregon çfarë është ruajtur tani.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Asnjë lloj njoftimi</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Ky sajt nuk dërgon njoftime për momentin.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Asgjë për të ndryshuar për momentin: ky sajt e dërgon çdo lloj njoftimi vetëm te lista.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Lloji i njoftimit</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanalet</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanalet për %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Gjithmonë aktiv</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Nuk është konfiguruar në këtë sajt</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Ruaj zgjedhjet e mia</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87665,6 +87753,10 @@ Duhet ta ndryshoni klasën e nyjes duke përdorur funksionin e shkëmbimit.</tra
     <message>
         <source>Open</source>
         <translation>Hap</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanalet</translation>
     </message>
 </context>
 </TS>

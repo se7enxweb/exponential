@@ -14964,6 +14964,14 @@ Nkomba: Ba-paquet ekolongolama na système te.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Makambo ya sika koleka, oyo esimbami mpo na botaleli, mpe misala na oyo eponami.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Ba canal na ngai ya bilobeli</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Esika ozwaka lolenge moko na moko ya sango: e-mail mpe mosusu.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Osengeli kobongola kalasi ya nœud na kosalela mosala ya swap.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Eloko moko ekokani na filtre te, to eloko moko etindami na yo naino te.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Ba canal ya bilobeli</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Site oyo ezali kokata esika nini lolenge moko na moko ya sango etindamaka. Awa okoki kokanga ba canal oyo olingi te mpo na compte na yo. Liste ya bilobeli na bokambi etikalaka ntango nyonso ya kofungwama.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Liste na bokambi</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Sango ya navigateur</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Journal</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Lisolo</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Bilobeli ya push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Maponi na yo ebombami.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Maponi na yo mosusu ekokaki kobombama te. Lokasa elakisi oyo ebombami sikoyo.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Lolenge ya sango ezali te</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Site oyo etindaka bilobeli te sikoyo.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Eloko ya kobongola ezali te sikoyo: site oyo etindaka lolenge nyonso ya sango kaka na liste.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Lolenge ya sango</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Ba canal</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Ba canal mpo na %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Ntango nyonso efungwami</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Ebongisami te na site oyo</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Bomba maponi na ngai</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Osengeli kobongola kalasi ya nœud na kosalela mosala ya swap.</translation>
     <message>
         <source>Open</source>
         <translation>Kofungola</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Ba canal</translation>
     </message>
 </context>
 </TS>

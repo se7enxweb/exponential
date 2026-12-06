@@ -14964,6 +14964,14 @@ Ko: pakew tɛna sigili bɔ.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Kɔnɔko kuraw, fɛn minnu minɛna ka lajɛ, ani kɛwalew sugandili kan.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>N ka kunnafoni kanaliw</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>I bɛ kunnafoni suguya kelen-kelen bɛɛ sɔrɔ yɔrɔ min: imɛli ani fɛn wɛrɛw.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ I ka kan ka nɔdi kilasi yɛlɛma ni falen baarakɛcogo ye.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Foyi t&apos;a la min bɛ filtɛri bɛnkan, walima foyi ma ci i ma fɔlɔ.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Kunnafoni kanaliw</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Nin siti de bɛ a latigɛ kunnafoni suguya kelen-kelen bɛɛ bɛ ci yɔrɔ min. Yan, i bɛ se ka kanali minnu tɛ i diya i ka konti kama, olu datugu. Kunnafoni lisi min bɛ marali la, o bɛ to a la tuma bɛɛ.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Lisi marali la</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Imɛli</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Navigatɛri kunnafoni</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Kɛwale sɛbɛn</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Baro</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push kunnafoni</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>I ka sugandiliw maralen don.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>I ka sugandili dɔw ma se ka mara. Ɲɛ in bɛ min maralen don sisan o jira.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Kunnafoni suguya si t&apos;a la</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Nin siti tɛ kunnafoni si ci sisan.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Foyi tɛ yen ka yɛlɛma sisan: nin siti bɛ kunnafoni suguya bɛɛ ci lisi dɔrɔn de ma.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Kunnafoni suguya</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanaliw</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind kanaliw</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>A bɛ baara la tuma bɛɛ</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>A ma labɛn nin siti kan</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>N ka sugandiliw mara</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ I ka kan ka nɔdi kilasi yɛlɛma ni falen baarakɛcogo ye.</translation>
     <message>
         <source>Open</source>
         <translation>Da yɛlɛ</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanaliw</translation>
     </message>
 </context>
 </TS>

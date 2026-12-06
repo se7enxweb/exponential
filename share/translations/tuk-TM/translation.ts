@@ -14964,6 +14964,14 @@ bellik: Paketler gurnamadan aýrylmaz.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Iň täze mazmun, barlag üçin saklanýanlar we saýlanan elementler boýunça hereketler.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Meniň bildiriş kanallarym</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Her görnüşli bildirişi nirede alýarsyňyz: e-poçta we başgalar.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Düwüniň klasyny çalyşmak funksiýasy bilen üýtgetmeli bolarsyňyz.</trans
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Süzgüje hiç zat gabat gelenok, ýa-da entek size hiç zat iberilmedi.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Bildiriş kanallary</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Bu saýt her görnüşli bildirişiň nirä iberilýändigini kesgitleýär. Bu ýerde hasabyňyz üçin islemeýän kanallaryňyzy öçürip bilersiňiz. Dolandyryşdaky bildirişler sanawy elmydama açyk galýar.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Dolandyryşdaky sanaw</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-poçta</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Brauzer habarnamasy</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Žurnal</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Çat</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push bildiriş</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Saýlawlaryňyz ýatda saklandy.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Käbir saýlawlaryňyzy ýatda saklap bolmady. Sahypa häzir näme saklanandygyny görkezýär.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Bildiriş görnüşleri ýok</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Bu saýt häzirki wagtda hiç hili bildiriş ibermeýär.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Häzir üýtgetjek zat ýok: bu saýt her görnüşli bildirişi diňe sanawa iberýär.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Bildiriş görnüşi</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanallar</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind üçin kanallar</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Elmydama açyk</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Bu saýtda sazlanmadyk</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Saýlawlarymy ýatda sakla</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Düwüniň klasyny çalyşmak funksiýasy bilen üýtgetmeli bolarsyňyz.</trans
     <message>
         <source>Open</source>
         <translation>Aç</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanallar</translation>
     </message>
 </context>
 </TS>

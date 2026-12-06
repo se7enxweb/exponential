@@ -14964,6 +14964,14 @@ Notenn: ne vo ket distaliet ar pakadoù.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>An endalc'had nevesañ, ar pezh a zo dalc'het evit bezañ gwiriet, hag oberoù war un diuzad.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Ma c&apos;hanolioù kemennoù</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>E-lec&apos;h ma resevit pep seurt kemenn: postel ha muioc&apos;h.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Ret e vo deoc'h kemmañ klasad ar skoulm gant an arc'hwel eskemm.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Netra ne glot gant ar sil, pe n&apos;eus netra bet kaset deoc&apos;h c&apos;hoazh.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Kanolioù kemennoù</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Al lec&apos;hienn-mañ a zibab da belec&apos;h e vez kaset pep seurt kemenn. Amañ e c&apos;hallit lazhañ ar c&apos;hanolioù n&apos;o fell ket deoc&apos;h evit ho kont. Roll ar c&apos;hemennoù er merañ a chom enaouet atav.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Roll er merañ</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Postel</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Kemenn ar merdeer</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Marilh</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Flap</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Kemenn bountañ</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Enrollet eo bet ho tibaboù.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>N&apos;eus ket bet gallet enrollañ lod eus ho tibaboù. Diskouez a ra ar bajenn ar pezh a zo enrollet bremañ.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Seurt kemenn ebet</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Ne gas kemenn ebet al lec&apos;hienn-mañ evit ar mare.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Netra da cheñch evit ar mare: al lec&apos;hienn-mañ a gas pep seurt kemenn d&apos;ar roll hepken.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Seurt kemenn</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanolioù</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanolioù evit %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Enaouet atav</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>N&apos;eo ket kefluniet el lec&apos;hienn-mañ</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Enrollañ ma dibaboù</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Ret e vo deoc'h kemmañ klasad ar skoulm gant an arc'hwel eskemm.</translation>
     <message>
         <source>Open</source>
         <translation>Digeriñ</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanolioù</translation>
     </message>
 </context>
 </TS>

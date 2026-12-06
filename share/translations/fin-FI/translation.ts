@@ -14903,6 +14903,14 @@ Huomautus: pakettien asennusta ei poisteta.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Uusin sisältö, tarkistettavaksi pidätetty sisältö ja toiminnot valinnalle.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Omat ilmoituskanavat</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Mihin saat kunkin ilmoitustyypin: sähköposti ja muut.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87635,6 +87643,86 @@ Solmun luokka on vaihdettava vaihtotoiminnolla.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Mikään ei vastaa suodatinta, tai sinulle ei ole vielä lähetetty mitään.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Ilmoituskanavat</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Tämä sivusto päättää, minne kukin ilmoitustyyppi lähetetään. Täällä voit poistaa käytöstä kanavat, joita et halua tilillesi. Hallinnan ilmoitusluettelo on aina käytössä.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Luettelo hallinnassa</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Sähköposti</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Selainilmoitus</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Loki</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Keskustelu</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>Tekstiviesti</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push-ilmoitus</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Valintasi on tallennettu.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Joitakin valintojasi ei voitu tallentaa. Sivulla näkyy, mitä nyt on tallennettu.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Ei ilmoitustyyppejä</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Tämä sivusto ei lähetä tällä hetkellä ilmoituksia.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Tällä hetkellä ei ole mitään muutettavaa: tämä sivusto lähettää kaikki ilmoitustyypit vain luetteloon.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Ilmoitustyyppi</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanavat</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanavat: %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Aina käytössä</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Ei määritetty tällä sivustolla</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Tallenna valintani</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87665,6 +87753,10 @@ Solmun luokka on vaihdettava vaihtotoiminnolla.</translation>
     <message>
         <source>Open</source>
         <translation>Avaa</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanavat</translation>
     </message>
 </context>
 </TS>

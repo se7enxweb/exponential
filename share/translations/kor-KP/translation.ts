@@ -14964,6 +14964,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>최신 내용, 검토를 위해 보류된것, 선택 항목에 대한 조작.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>나의 통보 채널</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>매 종류의 통보를 받는 곳: 전자우편 등.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>려과 조건에 맞는 것이 없거나 아직 받은 것이 없습니다.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>통보 채널</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>이 싸이트는 매 종류의 통보를 어디로 보낼지 결정합니다. 여기에서 자기 계정에 필요없는 채널을 끌수 있습니다. 관리의 통보 목록은 항상 켜져 있습니다.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>관리의 목록</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>전자우편</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>열람기 통보</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>로그</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>대화</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>문자통보</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>푸시 통보</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>선택한 내용이 저장되였습니다.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>일부 선택을 저장할수 없었습니다. 페지에 지금 저장된 내용이 표시됩니다.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>통보 종류가 없습니다</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>이 싸이트는 현재 통보를 보내지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>현재 바꿀것이 없습니다: 이 싸이트는 모든 종류의 통보를 목록에만 보냅니다.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>통보 종류</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>채널</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind의 채널</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>항상 켜짐</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>이 싸이트에서 설정되지 않음</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>내 선택 저장</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>열기</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>채널</translation>
     </message>
 </context>
 </TS>

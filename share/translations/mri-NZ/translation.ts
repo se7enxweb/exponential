@@ -14964,6 +14964,14 @@ Kia mōhio: kāore e tangohia te tāutanga o ngā mōkihi.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Te ihirangi hou rawa, ngā mea kua puritia mō te arotake, me ngā mahi ki tētahi tīpakonga.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Ōku hongere whakamōhiotanga</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Te wāhi e whiwhi ai koe i ia momo whakamōhiotanga: īmēra me ētahi atu.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Me whakarerekē koe i te karaehe o te pona mā te whakamahi i te āhei whakawhit
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Kāore he mea e rite ana ki te tātari, kāore rānei he mea kia tukua ki a koe.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Ngā hongere whakamōhiotanga</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Mā tēnei pae e whakatau te wāhi ka tukuna ia momo whakamōhiotanga. I konei ka taea e koe te whakaweto ngā hongere kāore koe e hiahia ana mō tō pūkete. Ka noho hohe tonu te rārangi whakamōhiotanga i te whakahaere.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Rārangi i te whakahaere</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Īmēra</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Pānui pūtirotiro</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Rangitaki</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Kōrerorero</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>Pātuhi</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Whakamōhiotanga pana</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Kua tiakina ō kōwhiringa.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Kāore i taea te tiaki ētahi o ō kōwhiringa. Ka whakaatu te whārangi i ngā mea kua tiakina ināianei.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Kāore he momo whakamōhiotanga</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Kāore tēnei pae e tuku whakamōhiotanga i tēnei wā.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Kāore he mea hei huri i tēnei wā: ka tukuna e tēnei pae ia momo whakamōhiotanga ki te rārangi anake.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Momo whakamōhiotanga</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Ngā hongere</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Ngā hongere mō %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Hohe tonu</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Kāore anō kia whakaritea ki tēnei pae</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Tiakina ōku kōwhiringa</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Me whakarerekē koe i te karaehe o te pona mā te whakamahi i te āhei whakawhit
     <message>
         <source>Open</source>
         <translation>Whakatuwheratia</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Ngā hongere</translation>
     </message>
 </context>
 </TS>

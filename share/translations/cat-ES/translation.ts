@@ -14903,6 +14903,14 @@ Nota: els paquets no es desinstal·laran.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>El contingut més nou, el que està retingut per a revisió i accions sobre una selecció.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Els meus canals de notificació</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>On reps cada tipus de notificació: correu electrònic i més.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87635,6 +87643,86 @@ Hauràs de canviar la classe del node amb la funció d&apos;intercanvi.</transla
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Res no coincideix amb el filtre, o encara no se t&apos;ha enviat res.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Canals de notificació</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Aquest lloc decideix on s&apos;envia cada tipus de notificació. Aquí pots desactivar els canals que no vulguis per al teu compte. La llista de notificacions de l&apos;administració sempre resta activa.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Llista a l&apos;administració</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Correu electrònic</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Avís del navegador</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Registre</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Xat</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Notificació push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>S&apos;han desat les teves opcions.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>No s&apos;han pogut desar algunes de les teves opcions. La pàgina mostra el que hi ha desat ara.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Cap tipus de notificació</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Aquest lloc no envia cap notificació en aquest moment.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Res a canviar de moment: aquest lloc envia tots els tipus de notificació només a la llista.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Tipus de notificació</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Canals</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Canals per a %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Sempre activat</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>No configurat en aquest lloc</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Desa les meves opcions</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87665,6 +87753,10 @@ Hauràs de canviar la classe del node amb la funció d&apos;intercanvi.</transla
     <message>
         <source>Open</source>
         <translation>Obre</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Canals</translation>
     </message>
 </context>
 </TS>

@@ -14964,6 +14964,14 @@ Azen: ikemmusen ur ttwakksen ara asebded-nsen.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Agbur amaynut, ayen yettwaṭṭfen i weselken, d tigawin ɣef tefrant.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Ibuda-iw n yilɣuyen</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Anida i d-tremseḍ yal anaw n walɣu: imayl d wayen-nniḍen.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Yessefk ad tbeddleḍ asmil n tkerrist s useqdec n tawuri n ubeddel.</translatio
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Ulac ayen yemṣadan d umsizdeg, neɣ ur yettwazen yiwen ɣer-k akka tura.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Ibuda n yilɣuyen</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>D asmel-a i iferrnen anida ara yettwazen yal anaw n walɣu. Da, tzemreḍ ad tsenseḍ ibuda ur tebɣiḍ ara i umiḍan-ik. Tabdart n yilɣuyen deg tedbelt tettili yal tikkelt d turmidt.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Tabdart deg tedbelt</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Imayl</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Alɣu n yiminig</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Aɣmis</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Adiwenni</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Ilɣuyen push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Tifranin-ik ttwaskelsent.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Kra seg tfranin-ik ur ttwaskelsent ara. Asebter yesskanay ayen yettwaskelsen tura.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Ulac anawen n walɣu</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Asmel-a ur yettazen ara ilɣuyen akka tura.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Ulac acu ara tbeddleḍ akka tura: asmel-a yettazen yal anaw n walɣu ɣer tebdart kan.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Anaw n walɣu</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Ibuda</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Ibuda i %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Yal tikkelt yermed</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Ur yettwasbadu ara deg usmel-a</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Sekles tifranin-iw</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Yessefk ad tbeddleḍ asmil n tkerrist s useqdec n tawuri n ubeddel.</translatio
     <message>
         <source>Open</source>
         <translation>Ldi</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Ibuda</translation>
     </message>
 </context>
 </TS>

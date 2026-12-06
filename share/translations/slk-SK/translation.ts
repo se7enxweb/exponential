@@ -14903,6 +14903,14 @@ Poznámka: Balíky sa neodinštalujú.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Najnovší obsah, čo je zadržané na kontrolu, a akcie s výberom.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Moje kanály oznámení</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Kam dostávate jednotlivé druhy oznámení: e-mail a ďalšie.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87635,6 +87643,86 @@ Triedu uzla budete musieť zmeniť pomocou funkcie výmeny.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Filtru nič nezodpovedá, alebo vám zatiaľ nič nebolo odoslané.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Kanály oznámení</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Táto stránka rozhoduje, kam sa posiela každý druh oznámenia. Tu môžete vypnúť kanály, ktoré pre svoje konto nechcete. Zoznam oznámení v správe zostáva vždy zapnutý.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Zoznam v správe</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Oznámenie v prehliadači</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Denník</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Čet</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Oznámenie push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Vaše voľby boli uložené.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Niektoré z vašich volieb sa nepodarilo uložiť. Stránka zobrazuje, čo je teraz uložené.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Žiadne druhy oznámení</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Táto stránka momentálne neposiela žiadne oznámenia.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Momentálne nie je čo prepínať: táto stránka posiela každý druh oznámenia iba do zoznamu.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Druh oznámenia</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanály</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanály pre %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Vždy zapnuté</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Na tejto stránke nie je nastavené</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Uložiť moje voľby</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87665,6 +87753,10 @@ Triedu uzla budete musieť zmeniť pomocou funkcie výmeny.</translation>
     <message>
         <source>Open</source>
         <translation>Otvoriť</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanály</translation>
     </message>
 </context>
 </TS>

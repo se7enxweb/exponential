@@ -14906,6 +14906,14 @@ Nota: institutio sarcinarum non revocabitur.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Contentum novissimum, quae ad recognitionem retinentur, et actiones in selectionem.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Mei canales notificationum</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Ubi quodque genus notificationis accipis: epistula electronica et alia.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87638,6 +87646,86 @@ Classem nodi functione permutandi mutare debebis.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Nihil cum filtro congruit, aut nihil adhuc tibi missum est.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Canales notificationum</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Hic situs decernit quo quodque genus notificationis mittatur. Hic canales quos rationi tuae non vis exstinguere potes. Index notificationum in administratione semper activus manet.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Index in administratione</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Epistula electronica</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Monitio navigatri</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Acta</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Colloquium</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>Nuntius brevis</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Notificatio impulsa</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Electiones tuae servatae sunt.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Quaedam electiones tuae servari non potuerunt. Pagina ostendit quae nunc servata sunt.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Nulla genera notificationum</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Hic situs nullas notificationes nunc mittit.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Nihil nunc mutandum: hic situs omne genus notificationis tantum ad indicem mittit.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Genus notificationis</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Canales</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Canales pro %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Semper activus</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>In hoc situ non constitutus</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Electiones meas servare</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87668,6 +87756,10 @@ Classem nodi functione permutandi mutare debebis.</translation>
     <message>
         <source>Open</source>
         <translation>Aperi</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Canales</translation>
     </message>
 </context>
 </TS>

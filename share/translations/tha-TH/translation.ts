@@ -14964,6 +14964,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>เนื้อหาใหม่ล่าสุด สิ่งที่ถูกระงับไว้เพื่อตรวจทาน และการดำเนินการกับรายการที่เลือก</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>ช่องทางการแจ้งเตือนของฉัน</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>ช่องทางที่คุณได้รับการแจ้งเตือนแต่ละประเภท: อีเมลและอื่นๆ</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>ไม่มีรายการที่ตรงกับตัวกรอง หรือยังไม่มีการส่งอะไรถึงคุณ</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>ช่องทางการแจ้งเตือน</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>เว็บไซต์นี้เป็นผู้กำหนดว่าการแจ้งเตือนแต่ละประเภทจะถูกส่งไปที่ใด ที่นี่คุณสามารถปิดช่องทางที่คุณไม่ต้องการสำหรับบัญชีของคุณ รายการการแจ้งเตือนในส่วนผู้ดูแลระบบจะเปิดอยู่เสมอ</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>รายการในส่วนผู้ดูแลระบบ</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>อีเมล</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>การแจ้งเตือนในเบราว์เซอร์</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>ล็อก</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>แชท</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>การแจ้งเตือนแบบพุช</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>บันทึกตัวเลือกของคุณแล้ว</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>ไม่สามารถบันทึกตัวเลือกบางรายการของคุณได้ หน้านี้แสดงสิ่งที่จัดเก็บไว้ในขณะนี้</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>ไม่มีประเภทการแจ้งเตือน</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>ขณะนี้เว็บไซต์นี้ไม่ได้ส่งการแจ้งเตือนใดๆ</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>ขณะนี้ไม่มีอะไรให้สลับ: เว็บไซต์นี้ส่งการแจ้งเตือนทุกประเภทไปยังรายการเท่านั้น</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>ประเภทการแจ้งเตือน</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>ช่องทาง</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>ช่องทางสำหรับ %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>เปิดอยู่เสมอ</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>ยังไม่ได้ตั้งค่าในเว็บไซต์นี้</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>บันทึกตัวเลือกของฉัน</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>เปิด</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>ช่องทาง</translation>
     </message>
 </context>
 </TS>

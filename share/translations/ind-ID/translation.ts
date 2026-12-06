@@ -14964,6 +14964,14 @@ Catatan: Paket tidak akan dicopot.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Konten terbaru, yang ditahan untuk ditinjau, dan tindakan pada pilihan.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Kanal notifikasi saya</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Tempat Anda menerima setiap jenis notifikasi: email dan lainnya.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Anda perlu mengubah kelas simpul tersebut menggunakan fungsi tukar.</translation
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Tidak ada yang cocok dengan filter, atau belum ada yang dikirim kepada Anda.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Kanal notifikasi</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Situs ini menentukan ke mana setiap jenis notifikasi dikirim. Di sini Anda dapat menonaktifkan kanal yang tidak Anda inginkan untuk akun Anda. Daftar notifikasi di administrasi selalu tetap aktif.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Daftar di administrasi</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Email</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Pemberitahuan browser</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Log</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Obrolan</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Notifikasi push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Pilihan Anda telah disimpan.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Sebagian pilihan Anda tidak dapat disimpan. Halaman ini menampilkan apa yang tersimpan sekarang.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Tidak ada jenis notifikasi</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Situs ini tidak mengirim notifikasi saat ini.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Tidak ada yang perlu diubah saat ini: situs ini mengirim setiap jenis notifikasi hanya ke daftar.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Jenis notifikasi</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanal</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanal untuk %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Selalu aktif</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Belum disiapkan di situs ini</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Simpan pilihan saya</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Anda perlu mengubah kelas simpul tersebut menggunakan fungsi tukar.</translation
     <message>
         <source>Open</source>
         <translation>Buka</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanal</translation>
     </message>
 </context>
 </TS>

@@ -14964,6 +14964,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>নতুন সমল, পৰ্যালোচনাৰ বাবে যি ধৰি ৰখা হৈছে, আৰু বাছনিৰ ওপৰত কাৰ্য।</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>মোৰ জাননী চেনেল</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>প্ৰতিটো প্ৰকাৰৰ জাননী আপুনি ক&apos;ত পায়: ই-মেইল আৰু অধিক।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>ফিল্টাৰৰ লগত একো মিল নাখায়, বা আপোনালৈ এতিয়ালৈকে একো পঠোৱা হোৱা নাই।</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>জাননী চেনেল</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>এই চাইটে প্ৰতিটো প্ৰকাৰৰ জাননী ক&apos;লৈ পঠোৱা হ&apos;ব সেয়া নিৰ্ধাৰণ কৰে। ইয়াত আপুনি আপোনাৰ একাউণ্টৰ বাবে নিবিচৰা চেনেলসমূহ বন্ধ কৰিব পাৰে। প্ৰশাসনত থকা জাননীৰ তালিকা সদায় অন হৈ থাকে।</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>প্ৰশাসনত তালিকা</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>ই-মেইল</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>ব্ৰাউজাৰ জাননী</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>লগ</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>চেট</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>এছএমএছ</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>পুশ জাননী</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>আপোনাৰ পছন্দসমূহ সঞ্চয় কৰা হ&apos;ল।</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>আপোনাৰ কিছুমান পছন্দ সঞ্চয় কৰিব পৰা নগ&apos;ল। পৃষ্ঠাখনে এতিয়া কি সঞ্চিত আছে দেখুৱাইছে।</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>জাননীৰ কোনো প্ৰকাৰ নাই</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>এই চাইটে এই মুহূৰ্তত কোনো জাননী নপঠায়।</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>এই মুহূৰ্তত সলনি কৰিবলৈ একো নাই: এই চাইটে সকলো প্ৰকাৰৰ জাননী কেৱল তালিকালৈহে পঠায়।</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>জাননীৰ প্ৰকাৰ</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>চেনেল</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind ৰ বাবে চেনেল</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>সদায় অন</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>এই চাইটত ছেট আপ কৰা হোৱা নাই</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>মোৰ পছন্দসমূহ সঞ্চয় কৰক</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>খোলক</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>চেনেল</translation>
     </message>
 </context>
 </TS>
