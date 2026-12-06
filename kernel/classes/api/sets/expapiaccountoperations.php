@@ -641,7 +641,7 @@ class expApiAccountOperations implements expApiOperationEventProvider
         if ( !in_array( $type, self::AVATAR_TYPES, true ) )
             throw new expApiProblem( 422, 'The picture must be JPEG, PNG, GIF or WebP.', 'invalid' );
         $dir = eZSys::cacheDirectory() . '/api/avatars/' . bin2hex( random_bytes( 8 ) );
-        if ( !is_dir( $dir ) && !@mkdir( $dir, 0770, true ) )
+        if ( !is_dir( $dir ) && !@mkdir( $dir, eZDir::dirMode( 0770 ), true ) )
             throw new expApiProblem( 500, 'The picture could not be written.' );
         $path = $dir . '/' . basename( (string)$input['name'] );
         try

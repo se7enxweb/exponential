@@ -565,7 +565,7 @@ class expApiMediaOperations implements expApiOperationProvider
         if ( !is_file( $file ) || (string)hash_file( 'sha256', $file ) !== (string)$record['sha256'] )
             throw new expApiProblem( 409, 'The file of the upload is gone or changed; sign a new upload.', 'not_received' );
         $dir = eZSys::cacheDirectory() . '/api/uploads/' . bin2hex( random_bytes( 8 ) );
-        if ( !is_dir( $dir ) && !@mkdir( $dir, 0770, true ) )
+        if ( !is_dir( $dir ) && !@mkdir( $dir, eZDir::dirMode( 0770 ), true ) )
             throw new expApiProblem( 500, 'The upload could not be written.' );
         $path = $dir . '/' . $record['name'];
         try

@@ -169,7 +169,7 @@ class expApiMediaUploads
     public static function store( array $record )
     {
         $dir = self::directory();
-        if ( !is_dir( $dir ) && !@mkdir( $dir, 0770, true ) && !is_dir( $dir ) )
+        if ( !is_dir( $dir ) && !@mkdir( $dir, eZDir::dirMode( 0770 ), true ) && !is_dir( $dir ) )
             return false;
         if ( !is_file( $dir . '/.htaccess' ) )
             @file_put_contents( $dir . '/.htaccess', "Require all denied\n" );
@@ -225,7 +225,7 @@ class expApiMediaUploads
         $path = self::filePath( $record['id'] );
         if ( @file_put_contents( $path, (string)$body ) === false )
             throw new expApiProblem( 500, 'The upload could not be kept.' );
-        @chmod( $path, 0660 );
+        @chmod( $path, eZFile::fileMode( 0660 ) );
         $upload = new expGraphQLUpload( $record['name'], $record['type'], $path, (int)filesize( $path ) );
         $upload->fetched = true;
         $problem = $upload->problem( false );
