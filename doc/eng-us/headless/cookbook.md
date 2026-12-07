@@ -20,7 +20,7 @@ curl -s https://www.example.com/api/graphql -H 'Content-Type: application/json' 
   `ng_frontpage`): list yours with `./console exp:graphql:schema --format=summary`.
 - `EXP` is the site's address (`EXP=https://www.example.com`); the JavaScript uses `const EXP =
   'https://www.example.com'` or `process.env.EXP`.
-- `@exponentialcms/client` is the SDK client ([exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client));
+- `@exponentialcms/client` is the SDK client ([exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client#readme));
   every recipe also works with plain `fetch`, as recipe 1 shows.
 - Server-side code uses a read key in `EXPONENTIAL_API_KEY` (scope `graphql:read`) and, for writes, a key in
   `EXPONENTIAL_WRITE_KEY` (`graphql:read,graphql:write`); see [Authentication](authentication.md).
@@ -257,7 +257,7 @@ query Body($alias: String!) { node(urlAlias: $alias) { ... on ng_article { body 
 | Need | Use |
 |---|---|
 | the site's own markup is fine | `html` (rendered by the siteaccess's templates) |
-| full control (a design system, a native app) | `xml` with [@exponentialcms/richtext](https://github.com/se7enxweb/exponentialcms-richtext) (parse to a tree, render HTML, text or Markdown with your own link and embed handlers) |
+| full control (a design system, a native app) | `xml` with [@exponentialcms/richtext](https://github.com/se7enxweb/exponentialcms-richtext#readme) (parse to a tree, render HTML, text or Markdown with your own link and embed handlers) |
 | meta description, search snippet, voice | `text` or `excerpt(length:)` |
 
 ```tsx
@@ -648,7 +648,7 @@ const receive = createWebhookReceiver({
 export async function POST(request: Request) { return webhookResponse(await receive(request)); }
 ```
 
-Notes: [@exponentialcms/next](https://github.com/se7enxweb/exponentialcms-next) packages this pattern (tags for cached
+Notes: [@exponentialcms/next](https://github.com/se7enxweb/exponentialcms-next#readme) packages this pattern (tags for cached
 functions, the webhook route, previews). The tags of an event include `p<ancestor>` of the content's paths and `dq`,
 so subtree listings and search pages are revalidated too.
 
@@ -949,7 +949,7 @@ if (schemaHash !== expected) {
 }
 ```
 
-Notes: generate the types with [@exponentialcms/codegen](https://github.com/se7enxweb/exponentialcms-codegen) (it reads
+Notes: generate the types with [@exponentialcms/codegen](https://github.com/se7enxweb/exponentialcms-codegen#readme) (it reads
 `contentClasses`, which needs a signed-in request) or with graphql-codegen from `schema.graphql`; write the hash next to
 them. Run `exp:graphql:persist queries/` (check only) on staging as a second gate.
 
@@ -1101,6 +1101,6 @@ can find the request ([Operations](operations.md#finding-a-request-by-its-id)).
 
 - [Start here and glossary](README.md) · [GraphQL API reference](graphql-reference.md) · [Datatypes](datatypes.md) ·
   [Cache tags and invalidation](caching.md) · [Events, webhooks and subscriptions](events-and-webhooks.md)
-- The SDK: [exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client) and the framework packages in
+- The SDK: [exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client#readme) and the framework packages in
   the [overview](overview.md#the-typescript-sdk)
 - The starter projects: `./console exp:graphql:starter --list`

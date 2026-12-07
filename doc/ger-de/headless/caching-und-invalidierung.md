@@ -290,12 +290,12 @@ Die Framework-Pakete verbinden die Tags mit dem Cache des Frameworks:
 
 | Paket | Cache | Leeren |
 |---|---|---|
-| [@exponentialcms/next](https://github.com/se7enxweb/exponentialcms-next) | der Daten-Cache von Next.js (`fetch`-Tags, `unstable_cache`) | eine Webhook-Route, die `revalidateTag()` aufruft |
-| [@exponentialcms/nuxt](https://github.com/se7enxweb/exponentialcms-nuxt) | der Nitro-Cache mit einem Tag-Index | der Webhook-Handler |
-| [@exponentialcms/sveltekit](https://github.com/se7enxweb/exponentialcms-sveltekit) | die Purge-Tags der Seite in Load-Funktionen | die Webhook-Route |
-| [@exponentialcms/astro](https://github.com/se7enxweb/exponentialcms-astro) | gecachte Seiten | der Webhook-Endpunkt |
-| [@exponentialcms/edge](https://github.com/se7enxweb/exponentialcms-edge) | Antworten im Edge-Cache | der Webhook-Fetch-Handler |
-| [@exponentialcms/node](https://github.com/se7enxweb/exponentialcms-node) | CDN-Tag-Header für Express, Fastify, Hono | die Webhook-Route |
+| [@exponentialcms/next](https://github.com/se7enxweb/exponentialcms-next#readme) | der Daten-Cache von Next.js (`fetch`-Tags, `unstable_cache`) | eine Webhook-Route, die `revalidateTag()` aufruft |
+| [@exponentialcms/nuxt](https://github.com/se7enxweb/exponentialcms-nuxt#readme) | der Nitro-Cache mit einem Tag-Index | der Webhook-Handler |
+| [@exponentialcms/sveltekit](https://github.com/se7enxweb/exponentialcms-sveltekit#readme) | die Purge-Tags der Seite in Load-Funktionen | die Webhook-Route |
+| [@exponentialcms/astro](https://github.com/se7enxweb/exponentialcms-astro#readme) | gecachte Seiten | der Webhook-Endpunkt |
+| [@exponentialcms/edge](https://github.com/se7enxweb/exponentialcms-edge#readme) | Antworten im Edge-Cache | der Webhook-Fetch-Handler |
+| [@exponentialcms/node](https://github.com/se7enxweb/exponentialcms-node#readme) | CDN-Tag-Header für Express, Fastify, Hono | die Webhook-Route |
 
 Ein minimaler eigener Cache mit Tag-Index (für jede Laufzeitumgebung):
 

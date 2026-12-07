@@ -276,12 +276,12 @@ The framework packages tie the tags to the framework's cache:
 
 | Package | Cache | Purge |
 |---|---|---|
-| [@exponentialcms/next](https://github.com/se7enxweb/exponentialcms-next) | the Next.js data cache (`fetch` tags, `unstable_cache`) | a webhook route that calls `revalidateTag()` |
-| [@exponentialcms/nuxt](https://github.com/se7enxweb/exponentialcms-nuxt) | the Nitro cache with a tag index | the webhook handler |
-| [@exponentialcms/sveltekit](https://github.com/se7enxweb/exponentialcms-sveltekit) | the page's purge tags in load functions | the webhook route |
-| [@exponentialcms/astro](https://github.com/se7enxweb/exponentialcms-astro) | cached pages | the webhook end point |
-| [@exponentialcms/edge](https://github.com/se7enxweb/exponentialcms-edge) | answers in the edge cache | the webhook fetch handler |
-| [@exponentialcms/node](https://github.com/se7enxweb/exponentialcms-node) | CDN tag headers for Express, Fastify, Hono | the webhook route |
+| [@exponentialcms/next](https://github.com/se7enxweb/exponentialcms-next#readme) | the Next.js data cache (`fetch` tags, `unstable_cache`) | a webhook route that calls `revalidateTag()` |
+| [@exponentialcms/nuxt](https://github.com/se7enxweb/exponentialcms-nuxt#readme) | the Nitro cache with a tag index | the webhook handler |
+| [@exponentialcms/sveltekit](https://github.com/se7enxweb/exponentialcms-sveltekit#readme) | the page's purge tags in load functions | the webhook route |
+| [@exponentialcms/astro](https://github.com/se7enxweb/exponentialcms-astro#readme) | cached pages | the webhook end point |
+| [@exponentialcms/edge](https://github.com/se7enxweb/exponentialcms-edge#readme) | answers in the edge cache | the webhook fetch handler |
+| [@exponentialcms/node](https://github.com/se7enxweb/exponentialcms-node#readme) | CDN tag headers for Express, Fastify, Hono | the webhook route |
 
 A minimal tag-indexed cache of your own (any runtime):
 

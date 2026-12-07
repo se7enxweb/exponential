@@ -185,4 +185,4 @@ Das allgemeine Glossar von Exponential ist [glossar.md](../glossar.md).
 | Webhook-Richtlinien | [webhook-richtlinien.md](../bc/6.0/webhook-richtlinien.md) (Upgrade-Hinweise: `webhook/read`, `webhook/manage`) |
 | Webhook-Endpunkte in der Datenbank | [webhook-endpunkt-tabelle.md](../bc/6.0/webhook-endpunkt-tabelle.md) (Upgrade-Hinweise: Tabelle `exp_webhook_endpoint`, `--import`) |
 | Der Request Shield | [Der Request Shield](../funktionen/6.0/request-shield.md), [Den Request Shield einrichten](../anleitungen/request-shield.md) |
-| Das SDK | [exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client) und die Framework-Pakete, die im [Überblick](ueberblick.md#das-typescript-sdk) aufgeführt sind |
+| Das SDK | [exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client#readme) und die Framework-Pakete, die im [Überblick](ueberblick.md#das-typescript-sdk) aufgeführt sind |

@@ -386,5 +386,5 @@ Write `""` to empty most fields (an integer, a float, a date, a relation).
 ## Related pages
 
 - [GraphQL API reference](graphql-reference.md) · [Cookbook](cookbook.md) · [Maintainer guide](maintainer-guide.md)
-- The SDK types of field values: [exponentialcms-datatypes](https://github.com/se7enxweb/exponentialcms-datatypes);
-  rich text: [exponentialcms-richtext](https://github.com/se7enxweb/exponentialcms-richtext)
+- The SDK types of field values: [exponentialcms-datatypes](https://github.com/se7enxweb/exponentialcms-datatypes#readme);
+  rich text: [exponentialcms-richtext](https://github.com/se7enxweb/exponentialcms-richtext#readme)

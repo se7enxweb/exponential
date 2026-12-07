@@ -212,7 +212,7 @@ file, add it to `expGraphQLFieldInput::FILE_DATATYPES` so it is written by uploa
 
 **Writing.** `FieldInput.value` goes through the datatype's `fromString()`; make sure it reads what `toString()`
 writes. Document the format in [Datatypes in GraphQL](datatypes.md) and in
-[exponentialcms-datatypes](https://github.com/se7enxweb/exponentialcms-datatypes).
+[exponentialcms-datatypes](https://github.com/se7enxweb/exponentialcms-datatypes#readme).
 
 ## Adding a mutation
 
@@ -247,7 +247,7 @@ since `refusal()` would refuse the anonymous user.
 **Checklist:** policies; the operation and its workflows; idempotency notes (can a retry duplicate?); audit; cache;
 event; `ContentPayload` status; `expGraphQLMutationsTest` (allowed, refused per rule, the audit lines, the event);
 documentation (reference EN/DE, the SDK package
-[exponentialcms-write](https://github.com/se7enxweb/exponentialcms-write)).
+[exponentialcms-write](https://github.com/se7enxweb/exponentialcms-write#readme)).
 
 ## Adding an event kind
 
@@ -315,7 +315,7 @@ php vendor/bin/phpunit --no-coverage tests/tests/kernel/classes/graphql/expGraph
 ```
 
 Contract tests of the SDK run against a test installation: `EXPONENTIAL_CONTRACT_URL=https://test.example.com npm run
-test:contract` in [exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client). Never point them at
+test:contract` in [exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client#readme). Never point them at
 production.
 
 ## Running the gates
