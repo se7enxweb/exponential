@@ -54,6 +54,7 @@ class expUserCommandContractTest extends PHPUnit\Framework\TestCase
         'exp:user:hygiene' => '[days:][format:]',
         'exp:user:whoami' => '[as:][format:]',
         'exp:user:check-login' => '[password-stdin][format:]',
+        'exp:user:purge-leftovers' => '[apply][dry-run][as:][format:]',
     );
 
     /** The arguments. Add, never change or remove. */
@@ -104,13 +105,14 @@ class expUserCommandContractTest extends PHPUnit\Framework\TestCase
         'exp:user:hygiene' => 'expuserhygiene',
         'exp:user:whoami' => 'expuserwhoami',
         'exp:user:check-login' => 'expuserchecklogin',
+        'exp:user:purge-leftovers' => 'expuserpurgeleftovers',
     );
 
     /** The commands that change something (a dry run unless --apply). Add only. */
     const CHANGING = array( 'exp:user:create', 'exp:user:edit', 'exp:user:delete', 'exp:user:disable', 'exp:user:enable', 'exp:user:reset-password',
                             'exp:user:approve', 'exp:user:groups', 'exp:user:roles', 'exp:user:sessions', 'exp:user:unlock',
                             'exp:user:2fa', 'exp:user:require-password-change', 'exp:user:resend-activation', 'exp:user:import',
-                            'exp:user:bulk' );
+                            'exp:user:bulk', 'exp:user:purge-leftovers' );
 
     public static function setUpBeforeClass(): void
     {

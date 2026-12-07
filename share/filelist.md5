@@ -32,7 +32,7 @@ da08b7036fa3ea877d5b1208eeb18149  CONTRIBUTING.md
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-76da777cb324d2c4a2ccc07c1df5e6d8  autoload/ezp_kernel.php
+63239b8eca6d86a4a1ac6a131635b2ba  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -3889,7 +3889,7 @@ f80660723359bd447cf490c056530f56  doc/eng-us/competition/php-cms-and-frameworks.
 9aad8564171ca8a3ebbdf24d0ac878f1  doc/eng-us/doxygen/Doxyfile
 96a0cec80eb773687ca28840ecc67ca1  doc/eng-us/doxygen/empty.html
 2e99638c66e7ff7cbd1323639855656c  doc/eng-us/examples/README.md
-c50cae7a4617c18090bb5ef448165252  doc/eng-us/examples/commands/README.md
+1664170d12fed6082c5acd63589e5d2c  doc/eng-us/examples/commands/README.md
 0416e2e6ffd13c1ea43a337855961707  doc/eng-us/examples/commands/accesscheck.md
 47d52e658c8d83c44d5cb6fae172824e  doc/eng-us/examples/commands/addanonymouspublicpolicies.md
 6d35731551f1ea3e02af6513220b0122  doc/eng-us/examples/commands/adddefaultstates.md
@@ -7481,7 +7481,7 @@ db015de4e1d40dd0fd62cc27fed55722  doc/eng-us/guides/upgrading-with-xne.md
 03fcda8a0af29207801ae429755b279e  doc/eng-us/guides/upgrading.md
 8c83c286abed55c79cca43869a20860d  doc/eng-us/guides/url-maps.md
 c6826cf2b7f23a160762b979b996d435  doc/eng-us/guides/urls-and-aliases.md
-c0ef983a2b3afe72eea1bf3e56b186a3  doc/eng-us/guides/user-management-from-the-console.md
+9bdd077a1724ec66d8fc94cd0fcfd773  doc/eng-us/guides/user-management-from-the-console.md
 1f700f137c0530c000780ce7289cc55e  doc/eng-us/guides/verify-its-you.md
 3f917466951599cd2f461cd24260d93f  doc/eng-us/guides/view-count-in-a-cluster.md
 f09668b1488cc3ed0c3ae2609fa01911  doc/eng-us/guides/view-count-statistics.md
@@ -13801,7 +13801,7 @@ c5116995edb98ed58f67c2614bdb25a3  doc/ger-de/.examples/descriptions/48-notificat
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-f3db5c90358150f20ac4c151ea21815e  doc/ger-de/.paths.json
+fe20b73782642637e11f4cb76b950fb2  doc/ger-de/.paths.json
 e29cbba05edde96733382d2bbaf0af9b  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 25d910b62226fc69ff96814718b5979d  doc/ger-de/DISTRIBUTIONS.md
@@ -13822,7 +13822,7 @@ ffe048ae8f2c0c4fa60ea259b14457bf  doc/ger-de/anleitungen/api-schluessel.md
 da7ab11cef5bd19657b9d33e0fdd53e8  doc/ger-de/anleitungen/benachrichtigungen-administrator.md
 0e14fb80e8b544030c16681a1eb70987  doc/ger-de/anleitungen/benachrichtigungen-entwickler.md
 7c7eaa2f3bb513231a024b8807697bda  doc/ger-de/anleitungen/benchmarking.md
-0fbc53cfd0c88fdbfbf264f17c427bb6  doc/ger-de/anleitungen/benutzerverwaltung-von-der-konsole.md
+8ef3b0b465313498e971eba2cf4cd5da  doc/ger-de/anleitungen/benutzerverwaltung-von-der-konsole.md
 a24feb6dfff2e80565a8dd4d00e2eb42  doc/ger-de/anleitungen/bereitstellung.md
 8b5ceaaa66921189db5baa3913933e17  doc/ger-de/anleitungen/betrieb-einer-website.md
 fbcbc9cf7bbfb1f95906327d9513b2c6  doc/ger-de/anleitungen/bilder/account-approval/approval-item.png
@@ -14138,7 +14138,7 @@ d9d4672399b25e7c574b73e1efb90582  doc/ger-de/bc/6.0/wunschliste-entfernt-nur-eig
 1f6ee4c60a711526c9cd31416441a991  doc/ger-de/bc/6.0/zugriff-auf-entwuerfe.md
 87bcef5fa01d68c26dfd2cb9e2021c07  doc/ger-de/bc/6.0/zusaetzliche-erweiterungsverzeichnisse.md
 62dead33b2a91097778c60aa4f36a9c9  doc/ger-de/beispiele/README.md
-cfd1c5d8a115eb6c0d788f3201b313b5  doc/ger-de/beispiele/befehle/README.md
+cfd2129659d51e213a379eb8b08f7e8a  doc/ger-de/beispiele/befehle/README.md
 fb78cc24f28e4e7e208a831fc04c7de3  doc/ger-de/beispiele/befehle/accesscheck.md
 e5b188fae769a1201a72f50d98683190  doc/ger-de/beispiele/befehle/addanonymouspublicpolicies.md
 1b32eaf6f85858eaa99ca055cddccb7a  doc/ger-de/beispiele/befehle/adddefaultstates.md
@@ -25148,7 +25148,7 @@ cd5d8de9fbc655c5cc3c4953c9bd8ec8  kernel/classes/datatypes/ezurl/ezurltype.php
 d9ab87d474ed1fe5af5f03fc772fd772  kernel/classes/datatypes/ezuser/ezforgotpassword.php
 f1c694a4ad6f5a8bf44df845b34f00d0  kernel/classes/datatypes/ezuser/ezldapuser.php
 91ba17e440f5f30ce8504c17c0f8e019  kernel/classes/datatypes/ezuser/eztextfileuser.php
-34635772ca22248eaea7a192b5ec7a08  kernel/classes/datatypes/ezuser/ezuser.php
+d3eaeb278d7c7cabe502e5cea01390f4  kernel/classes/datatypes/ezuser/ezuser.php
 35b90470a8d399197997c67a80804e93  kernel/classes/datatypes/ezuser/ezuseraccountkey.php
 7c3ef82fa174c9d8dc331efd95bbce96  kernel/classes/datatypes/ezuser/ezuserloginhandler.php
 2d6209a1e6e18e25ba12c90f82cb1fbd  kernel/classes/datatypes/ezuser/ezusersetting.php
@@ -26449,7 +26449,7 @@ ae3e4b5cc301d73069d9f022e87db686  kernel/private/classes/commands/expurlimport.p
 192876dcbbdad37c1e7cee847f201d88  kernel/private/classes/commands/expuser2fa.php
 a37f02ef97762a6f834c1e555028ed81  kernel/private/classes/commands/expuserapprove.php
 933df0e35dc9c30d72ca3226b51cf68f  kernel/private/classes/commands/expuseraudit.php
-fe5330a97e8882d317acdc198549e9ab  kernel/private/classes/commands/expuserbase.php
+153cfea5439d9b0fb728b96ee06f2164  kernel/private/classes/commands/expuserbase.php
 6249c98a9d51f57d656393fec92baf95  kernel/private/classes/commands/expuserbulk.php
 7d3c9ed947cb9db93e53a4985ed04221  kernel/private/classes/commands/expuserchecklogin.php
 a417b87468a5553d57d8bb45d3a28611  kernel/private/classes/commands/expusercreate.php
@@ -30687,7 +30687,7 @@ e05f46546ad9e7f74174e4fc0153dbdf  tests/tests/kernel/classes/user/expUserAccount
 e26d7733cd21ba42af0cdc9766b92b32  tests/tests/kernel/classes/user/expUserAccountStatusTest.php
 ac7f4291c6cbea820b6970d48d27a018  tests/tests/kernel/classes/user/expUserAgentLabelTranslationTest.php
 cf285e38a7458a684d8b67ebf4cab1a5  tests/tests/kernel/classes/user/expUserAuditTest.php
-9c6108ed5de988b002bb54115611ddee  tests/tests/kernel/classes/user/expUserCommandContractTest.php
+f5172c3722b412b59883b058a4e8f9c0  tests/tests/kernel/classes/user/expUserCommandContractTest.php
 c08180e92db7707f6f795fc5fe0ed2ce  tests/tests/kernel/classes/user/expUserDeactivationLiveTest.php
 67564b297fd04849434d6d94dbf5a5d7  tests/tests/kernel/classes/user/expUserDeactivationTest.php
 6b74a62f5a9a3ab04301647d9a6265f0  tests/tests/kernel/classes/user/expUserGroupsBulkEngineChecks.php
@@ -32230,3 +32230,10 @@ ffeaaeac254b37c752ca4f4bad18cc5a  doc/ger-de/.examples/descriptions/56-graphql-d
 449462b599cadffb1034baa5f9b0bada  tests/tests/kernel/classes/graphql/expGraphQLLayoutsEditorSqliteTest.php
 8c24231e2b25dfb5475a17832bcf4fa9  tests/tests/kernel/classes/graphql/expGraphQLLayoutsEditorTest.php
 5eeeef252a12bbac7f22a1ffb1c89e06  tests/tests/kernel/classes/graphql/expGraphQLWriterDraftsSqliteTest.php
+716eee7afcb1fda3ed05c452233e11d1  bin/php/expuserpurgeleftovers.php
+adafd66cc36a4cf8cf268b4ccbc33550  doc/eng-us/examples/commands/expuserpurgeleftovers.md
+812e34eb6904c26244ad53d08f2fd275  doc/ger-de/.examples/descriptions/57-user-removal-leftovers-2026-12-06.json
+bbae2f6f8566dea92a39cf84f6e15598  doc/ger-de/beispiele/befehle/expuserpurgeleftovers.md
+fecd0f59e23ae5b8afdbf38f947d6f19  kernel/classes/user/expuserremovalcleanup.php
+c2eaa1b0c1ca81115ce2fff363c0ef5d  kernel/private/classes/commands/expuserpurgeleftovers.php
+b0d543fc4d74c4bf41c057de7b3c3c2f  tests/tests/kernel/classes/user/expUserRemovalCleanupTest.php
