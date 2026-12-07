@@ -44823,6 +44823,25 @@ Upami anjeun hoyong ngirim koméntar ka nu masihan persetujuan atanapi ningali s
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name parantos ngédit ieu ti saprak %since. Koncina réngsé dina %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Rusak koncina teras édit</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Hiji administrator ngarusak konci éditan anjeun. Pariksa obyék saméméh medalkeun.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name nyekel konci éditan dugi ka %expires. Parobihan anjeun tetep aya dina draf anjeun.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

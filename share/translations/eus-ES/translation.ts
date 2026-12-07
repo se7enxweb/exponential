@@ -44823,6 +44823,25 @@ Zure zirriborroetako bati editatzen jarrai diezaiokezu edo zirriborro berri bat 
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name hau editatzen ari da %since-(e)tik. Blokeoa %expires-(e)an amaituko da.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Hautsi blokeoa eta editatu</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Administratzaile batek zure edizio-blokeoa hautsi du. Egiaztatu objektua argitaratu aurretik.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name-(e)k edizio-blokeoa du %expires arte. Zure aldaketak zure zirriborroan geratzen dira.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

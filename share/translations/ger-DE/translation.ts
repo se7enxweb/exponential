@@ -50164,44 +50164,20 @@ Sie sollten entweder den Benutzer kontaktieren oder einen neuen Entwurf erstelle
 <context>
     <name>design/standard/content/edit_locked</name>
     <message>
-        <source>Edit %1</source>
-        <translation>Bearbeiten: %1</translation>
-    </message>
-    <message>
-        <source>%name is editing this since %since.</source>
-        <translation>%name bearbeitet dies seit %since.</translation>
-    </message>
-    <message>
-        <source>The lock ends at %expires unless they store their draft again. You may view the object meanwhile.</source>
-        <translation>Die Sperre endet um %expires, wenn der Entwurf nicht erneut gespeichert wird. Sie können das Objekt inzwischen ansehen.</translation>
-    </message>
-    <message>
-        <source>Breaking the lock lets you edit now; %name is told at their next store.</source>
-        <translation>Wenn Sie die Sperre brechen, können Sie sofort bearbeiten; %name erfährt es beim nächsten Speichern.</translation>
-    </message>
-    <message>
-        <source>View</source>
-        <translation>Ansehen</translation>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name bearbeitet dies seit %since. Die Sperre endet um %expires.</translation>
     </message>
     <message>
         <source>Break the lock and edit</source>
         <translation>Sperre brechen und bearbeiten</translation>
     </message>
     <message>
-        <source>Your edit lock was broken by an administrator.</source>
-        <translation>Ihre Bearbeitungssperre wurde von einem Administrator gebrochen.</translation>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Ihre Bearbeitungssperre wurde von einem Administrator gebrochen. Prüfen Sie das Objekt vor dem Veröffentlichen.</translation>
     </message>
     <message>
-        <source>Somebody may have edited the object meanwhile; check before publishing. You hold the lock again.</source>
-        <translation>Jemand könnte das Objekt inzwischen bearbeitet haben; prüfen Sie es vor dem Veröffentlichen. Sie halten die Sperre wieder.</translation>
-    </message>
-    <message>
-        <source>%name is editing this now.</source>
-        <translation>%name bearbeitet dies jetzt.</translation>
-    </message>
-    <message>
-        <source>%name holds the edit lock until %expires. Your changes stay in your draft; publishing is not blocked.</source>
-        <translation>%name hält die Bearbeitungssperre bis %expires. Ihre Änderungen bleiben in Ihrem Entwurf; das Veröffentlichen ist nicht gesperrt.</translation>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name hält die Bearbeitungssperre bis %expires. Ihre Änderungen bleiben in Ihrem Entwurf.</translation>
     </message>
 </context>
 <context>

@@ -44823,6 +44823,25 @@ Jika Anda ingin mengirim komentar kepada pemberi persetujuan atau melihat status
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name telah menyunting ini sejak %since. Kunci berakhir pada %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Buka paksa kunci dan sunting</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Seorang administrator membuka paksa kunci suntingan Anda. Periksa objek sebelum menerbitkan.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name memegang kunci suntingan hingga %expires. Perubahan Anda tetap ada di draf Anda.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

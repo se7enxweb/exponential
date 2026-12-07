@@ -44823,6 +44823,25 @@ Wann Dir dem Approbateur e Kommentar schécke wëllt oder de Status gesinn wëll
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name ännert dat zënter %since. D’Spär hält op um %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Spär briechen an änneren</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>En Administrateur huet Är Ännerungsspär gebrach. Kontrolléiert den Objet virum Verëffentlechen.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name hält d’Ännerungsspär bis %expires. Är Ännerungen bleiwen an Ärem Entworf.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

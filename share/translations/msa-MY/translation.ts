@@ -44823,6 +44823,25 @@ Jika anda mahu menghantar komen kepada pelulus atau melihat status, gunakan URL 
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name telah menyunting ini sejak %since. Kunci tamat pada %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Pecahkan kunci dan sunting</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Seorang pentadbir telah memecahkan kunci suntingan anda. Semak objek sebelum menerbitkan.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name memegang kunci suntingan sehingga %expires. Perubahan anda kekal dalam draf anda.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

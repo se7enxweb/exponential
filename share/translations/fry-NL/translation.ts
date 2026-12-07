@@ -44823,6 +44823,25 @@ As jo opmerkings nei de goedkarder stjoere wolle of de status besjen wolle, brû
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name bewurket dit sûnt %since. It slot einiget om %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>It slot brekke en bewurkje</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>In behearder hat jo bewurkingsslot brutsen. Kontrolearje it objekt foar it publisearjen.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name hâldt it bewurkingsslot oant %expires. Jo wizigingen bliuwe yn jo konsept.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

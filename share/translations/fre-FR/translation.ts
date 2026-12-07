@@ -37762,6 +37762,25 @@ Si vous voulez laisser un commentaire au responsable de l&apos;approbation ou en
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name modifie ceci depuis %since. Le verrou prend fin à %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Lever le verrou et modifier</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Un administrateur a levé votre verrou de modification. Vérifiez l'objet avant de le publier.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name détient le verrou de modification jusqu'à %expires. Vos modifications restent dans votre brouillon.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

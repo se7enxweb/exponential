@@ -44804,23 +44804,7 @@ If you want to send comments to the approver or view the status use the URL belo
 <context>
     <name>design/standard/content/edit_locked</name>
     <message>
-        <source>Edit %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>%name is editing this since %since.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The lock ends at %expires unless they store their draft again. You may view the object meanwhile.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Breaking the lock lets you edit now; %name is told at their next store.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>View</source>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -44828,19 +44812,11 @@ If you want to send comments to the approver or view the status use the URL belo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Your edit lock was broken by an administrator.</source>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Somebody may have edited the object meanwhile; check before publishing. You hold the lock again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>%name is editing this now.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>%name holds the edit lock until %expires. Your changes stay in your draft; publishing is not blocked.</source>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

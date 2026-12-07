@@ -44823,6 +44823,25 @@ If you want to send comments to the approver or view the status use the URL belo
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name သည် %since ကတည်းက ဤအရာကို တည်းဖြတ်နေသည်။ လော့ခ်သည် %expires တွင် ကုန်ဆုံးမည်။</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>လော့ခ်ကို ဖျက်ပြီး တည်းဖြတ်ရန်</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>စီမံခန့်ခွဲသူတစ်ဦးက သင်၏ တည်းဖြတ်လော့ခ်ကို ဖျက်လိုက်သည်။ မထုတ်ဝေမီ အရာဝတ္ထုကို စစ်ဆေးပါ။</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name သည် တည်းဖြတ်လော့ခ်ကို %expires အထိ ကိုင်ထားသည်။ သင်၏ ပြောင်းလဲမှုများ သင်၏ မူကြမ်းတွင် ရှိနေသည်။</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

@@ -44762,6 +44762,25 @@ Gebruik die URL hieronder as u opmerkings aan die goedkeurder wil stuur of die s
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name wysig dit sedert %since. Die slot verval om %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Breek die slot en wysig</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Jou wysigingslot is deur 'n administrateur gebreek. Kontroleer die objek voor publikasie.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name hou die wysigingslot tot %expires. Jou veranderinge bly in jou konsep.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

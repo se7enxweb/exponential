@@ -44823,6 +44823,25 @@ Tassyklaýja teswir ibermek ýa-da statusy görmek isleseňiz, aşakdaky URL-ni 
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name muny %since bäri redaktirleýär. Gulp %expires-da gutarýar.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Gulpy döwüp redaktirle</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Administrator siziň redaktirleme gulpuňyzy döwdi. Neşir etmezden öň obýekti barlaň.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name redaktirleme gulpuny %expires çenli saklaýar. Üýtgeşmeleriňiz garalamaňyzda galýar.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

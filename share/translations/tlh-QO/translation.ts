@@ -44765,6 +44765,25 @@ chaw&apos;wI&apos;vaD ja&apos;ghachmey DangeH DaneHchugh pagh Dotlh DaleghmeH, b
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%since vo' Dochvam choHtaH %name. %expires ngaQ rIn.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>ngaQ ghor 'ej choH</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>ngaQ choHmeH Dun ghor loHwI'. DochHom yIwIv 'ej yISaqmoH.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%expires ngaQ choHmeH ngaQ 'uchtaH %name. choHmeyllI' DaghItlhmeylDaq ratlh.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

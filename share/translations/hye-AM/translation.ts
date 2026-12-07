@@ -44823,6 +44823,25 @@ If you want to send comments to the approver or view the status use the URL belo
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name-ը խմբագրում է սա %since-ից։ Կողպումն ավարտվում է %expires-ին։</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Կոտրել կողպումը և խմբագրել</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Ադմինիստրատորը կոտրել է ձեր խմբագրման կողպումը։ Ստուգեք օբյեկտը հրապարակելուց առաջ։</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name-ը պահում է խմբագրման կողպումը մինչև %expires։ Ձեր փոփոխությունները մնում են ձեր սևագրում։</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

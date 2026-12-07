@@ -44824,6 +44824,25 @@ If you want to send comments to the approver or view the status use the URL belo
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name מתקן להדא מן %since. כילא שלם ב%expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>תבר לכילא ותקן</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>מדברנא תבר לכילא דתקונך. בצי לצבותא קדם פרסומא.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name אחיד לכילא דתקונא עדמא ל%expires. שוחלפיך פישין בטיוטתך.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

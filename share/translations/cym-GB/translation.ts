@@ -44823,6 +44823,25 @@ Os ydych am anfon sylwadau at y cymeradwywr neu weld y statws defnyddiwch yr URL
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>Mae %name wedi bod yn golygu hwn ers %since. Daw'r clo i ben am %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Torri'r clo a golygu</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Torrodd gweinyddwr eich clo golygu. Gwiriwch y gwrthrych cyn cyhoeddi.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>Mae %name yn dal y clo golygu tan %expires. Mae eich newidiadau'n aros yn eich drafft.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

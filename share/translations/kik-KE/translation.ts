@@ -44823,6 +44823,25 @@ Nĩ ũngĩenda gũtũma ũhoro kũrĩ mũtĩkĩria kana kũrora ũrĩa kĩrĩ, h
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name nĩarĩ gũcenjia ũndũ ũyũ kuuma %since. Kĩhingo gĩgaathira %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Una kĩhingo na ũcenjie</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Mũrũgamĩrĩri nĩonire kĩhingo gĩaku kĩa gũcenjia. Thuthuria kĩndũ mbere ya kũgĩkunjũra.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name nĩanyiitĩte kĩhingo kĩa gũcenjia nginya %expires. Mũcenjio waku ũrĩ thĩinĩ wa rũandĩko rwaku.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>
