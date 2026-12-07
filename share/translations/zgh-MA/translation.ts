@@ -14964,6 +14964,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>ⴰⴳⴱⵓⵔ ⴰⵎⴰⵢⵏⵓⵜ, ⴰⵢⵏ ⵉⵜⵜⵓⵟⵟⴼⵏ ⵉ ⵡⵙⵍⴽⵏ, ⴷ ⵜⵉⴳⴰⵡⵉⵏ ⵖⴼ ⵜⴼⵔⴰⵏⵜ.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>ⵉⴱⵓⴷⴰ ⵉⵏⵓ ⵏ ⵉⵏⵖⵎⵉⵙⵏ</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>ⴰⵏⵙⴰ ⴳ ⵜⵜⴰⵎⵥⴷ ⴽⵓ ⴰⵏⴰⵡ ⵏ ⵓⵏⵖⵎⵉⵙ: ⵉⵎⴰⵢⵍ ⴷ ⵡⴰⵢⵢⴰⴹ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>ⵓⵔ ⵉⵍⵍⵉ ⵓⵍⴰ ⵎⴰⵢ ⵉⵎⵎⵓⵏⵏ ⴷ ⴰⵙⵏⴼⵍⵓⵍ, ⵏⵖ ⵓⵔ ⴷ ⵜⵜⵓⵣⵏⵏ ⵓⵍⴰ ⵎⴰⵢ ⵖⵔⴽ.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>ⵉⴱⵓⴷⴰ ⵏ ⵉⵏⵖⵎⵉⵙⵏ</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>ⴰⵙⵎⵔ ⴰⴷ ⴰⵢⴷ ⵉⵜⵜⴼⵔⵏ ⴰⵏⵙⴰ ⵙ ⵉⵜⵜⵓⵣⵏ ⴽⵓ ⴰⵏⴰⵡ ⵏ ⵓⵏⵖⵎⵉⵙ. ⵖⵉⴷ ⵜⵣⵎⵔⴷ ⴰⴷ ⵜⵙⵅⵙⵉⴷ ⵉⴱⵓⴷⴰ ⵓⵔ ⵜⵔⵉⴷ ⵉ ⵓⵎⵉⴹⴰⵏ ⵏⵏⴽ. ⵜⴰⵍⴳⴰⵎⵜ ⵏ ⵉⵏⵖⵎⵉⵙⵏ ⴳ ⵜⴰⵏⴱⴰⴹⵜ ⴷⴰ ⵜⵇⵇⵉⵎ ⵜⵔⵎⴷ ⴱⴷⴷ.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>ⵜⴰⵍⴳⴰⵎⵜ ⴳ ⵜⴰⵏⴱⴰⴹⵜ</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>ⵉⵎⴰⵢⵍ</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>ⴰⵏⵖⵎⵉⵙ ⵏ ⵓⵎⵉⵏⵉⴳ</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>ⴰⵖⵎⵉⵙ</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>ⴰⵎⵙⴰⵡⴰⵍ</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>ⵉⵏⵖⵎⵉⵙⵏ ⵏ ⵓⴷⵎⵎⵔ</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>ⵜⵜⵓⵃⴹⴰⵏⵜ ⵜⴼⵔⴰⵏ ⵏⵏⴽ.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>ⴽⵔⴰ ⵙⴳ ⵜⴼⵔⴰⵏ ⵏⵏⴽ ⵓⵔ ⵜⵜⵓⵃⴹⴰⵏⵜ. ⵜⴰⵙⵏⴰ ⴰⴷ ⵜⵙⵎⴰⵍ ⵎⴰⵢⴷ ⵉⵜⵜⵓⵃⴹⴰⵏ ⴷⵖⵉ.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>ⵓⵔ ⵍⵍⵉⵏ ⵉⵏⴰⵡⵏ ⵏ ⵉⵏⵖⵎⵉⵙⵏ</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>ⴰⵙⵎⵔ ⴰⴷ ⵓⵔ ⵉⵜⵜⴰⵣⵏ ⵉⵏⵖⵎⵉⵙⵏ ⴷⵖⵉ.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>ⵓⵔ ⵉⵍⵍⵉ ⵎⴰ ⵜⵙⵏⴼⵍⴷ ⴷⵖⵉ: ⴰⵙⵎⵔ ⴰⴷ ⵉⵜⵜⴰⵣⵏ ⴽⵓ ⴰⵏⴰⵡ ⵏ ⵓⵏⵖⵎⵉⵙ ⵖⵔ ⵜⵍⴳⴰⵎⵜ ⴽⴰⵏ.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>ⴰⵏⴰⵡ ⵏ ⵓⵏⵖⵎⵉⵙ</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>ⵉⴱⵓⴷⴰ</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>ⵉⴱⵓⴷⴰ ⵏ %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>ⵉⵔⵎⴷ ⴱⴷⴷ</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>ⵓⵔ ⵉⵜⵜⵓⵙⵡⵓⴷⴷⵓ ⴳ ⵓⵙⵎⵔ ⴰⴷ</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>ⵃⴹⵓ ⵜⵉⴼⵔⴰⵏ ⵉⵏⵓ</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>ⵔⵥⵎ</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>ⵉⴱⵓⴷⴰ</translation>
     </message>
 </context>
 </TS>

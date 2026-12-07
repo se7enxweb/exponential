@@ -80,7 +80,7 @@ class Item extends \Exponential\Runnable\ModuleView
         $Result = array();
         $Result['content'] = $tpl->fetch( $template );
 
-        $collabHandler->readItem( $collabItem );
+        \expCollaborationActions::markRead( $collabItem );
 
         $Result['path'] = array( array( 'url' => 'collaboration/view/summary',
                                         'text' => \ezpI18n::tr( 'kernel/collaboration', 'Collaboration' ) ),
@@ -102,15 +102,8 @@ class Item extends \Exponential\Runnable\ModuleView
      */
     public static function access( $collabItem, $user, &$isParticipant = false )
     {
-        $isParticipant = (bool)$collabItem->userIsParticipant( $user );
-        $allowed = \ezpEvent::getInstance()->filter( 'collaboration/item/access', $isParticipant, $collabItem, $user ) === true;
-        if ( $allowed !== $isParticipant )
-        {
-            \eZDebug::writeNotice( 'A listener of collaboration/item/access ' . ( $allowed ? 'let' : 'kept' ) . ' user ' .
-                                   (int)$user->attribute( 'contentobject_id' ) . ( $allowed ? ' into' : ' out of' ) . ' collaboration item ' .
-                                   (int)$collabItem->attribute( 'id' ), __METHOD__ );
-        }
-        return $allowed;
+        // shared with the API's set collaboration
+        return \expCollaborationActions::canOpen( $collabItem, $user, $isParticipant );
     }
 }
 

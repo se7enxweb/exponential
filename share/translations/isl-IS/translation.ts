@@ -14903,6 +14903,14 @@ Athugaðu: uppsetning pakkanna verður ekki fjarlægð.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Nýjasta efnið, það sem er haldið til yfirferðar og aðgerðir á vali.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Tilkynningarásirnar mínar</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Hvar þú færð hverja tegund tilkynninga: tölvupóstur og fleira.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87635,6 +87643,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Ekkert passar við síuna, eða ekkert hefur enn verið sent til þín.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Tilkynningarásir</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Þessi vefur ákveður hvert hver tegund tilkynninga er send. Hér getur þú slökkt á þeim rásum sem þú vilt ekki fyrir reikninginn þinn. Listi tilkynninga í stjórnun er alltaf virkur.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Listi í stjórnun</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Tölvupóstur</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Vafratilkynning</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Annáll</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Spjall</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Ýtitilkynningar</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Val þitt hefur verið vistað.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Ekki tókst að vista hluta af vali þínu. Síðan sýnir það sem er vistað núna.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Engar tegundir tilkynninga</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Þessi vefur sendir engar tilkynningar eins og er.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Ekkert til að breyta eins og er: þessi vefur sendir hverja tegund tilkynninga aðeins á listann.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Tegund tilkynningar</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Rásir</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Rásir fyrir %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Alltaf virkt</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Ekki uppsett á þessum vef</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Vista val mitt</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87665,6 +87753,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>Opna</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Rásir</translation>
     </message>
 </context>
 </TS>

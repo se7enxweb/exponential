@@ -14964,6 +14964,14 @@ Note: Dem no go uninstall di packages.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Di newest content, wetin dem hold make dem review am, and actions for di ones wey you choose.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>My notifikeshon channel dem</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Where you dey get each kain notifikeshon: email and oda ones.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87613,6 +87621,86 @@ You go need change di class of di node wit di swap functionality.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Nothing match di filter, or dem never send you anything.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Notifikeshon channel dem</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Dis site na im dey decide where each kain notifikeshon go go. For here you fit off di channel dem wey you no want for your account. Di list of notifikeshon for di admin side go always dey on.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>List for di admin side</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Email</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Browser notis</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Log</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push notifikeshon</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>We don save wetin you choose.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>We no fit save some of wetin you choose. Di page dey show wetin dey stored now.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>No kain notifikeshon dey</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Dis site no dey send any notifikeshon now.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Nothing to switch now: dis site dey send every kain notifikeshon only go di list.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Kain notifikeshon</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Channel dem</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Channel dem for %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>E dey on every time</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Dem never set am up for dis site</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Save wetin I choose</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87643,6 +87731,10 @@ You go need change di class of di node wit di swap functionality.</translation>
     <message>
         <source>Open</source>
         <translation>Open</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Channel dem</translation>
     </message>
 </context>
 </TS>

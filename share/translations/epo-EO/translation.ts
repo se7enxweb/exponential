@@ -14964,6 +14964,14 @@ Noto: La pakoj ne estos malinstalitaj.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>La plej nova enhavo, kio estas retenita por revizio, kaj agoj pri elekto.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Miaj sciigaj kanaloj</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Kie vi ricevas ĉiun specon de sciigo: retpoŝto kaj pli.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Vi devos ŝanĝi la klason de la nodo per la interŝanĝa funkcio.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Nenio kongruas kun la filtrilo, aŭ ankoraŭ nenio estis sendita al vi.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Sciigaj kanaloj</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Ĉi tiu retejo decidas, kien ĉiu speco de sciigo estas sendata. Ĉi tie vi povas malŝalti la kanalojn, kiujn vi ne volas por via konto. La listo de sciigoj en la administrado ĉiam restas ŝaltita.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Listo en la administrado</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Retpoŝto</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Retumila avizo</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Protokolo</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Babilo</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>Tekstmesaĝo</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Puŝsciigo</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Viaj elektoj estas konservitaj.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Kelkaj el viaj elektoj ne povis esti konservitaj. La paĝo montras, kio estas nun konservita.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Neniuj specoj de sciigo</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Ĉi tiu retejo nuntempe sendas neniujn sciigojn.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Nenio ŝaltebla nuntempe: ĉi tiu retejo sendas ĉiun specon de sciigo nur al la listo.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Speco de sciigo</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanaloj</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanaloj por %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Ĉiam ŝaltita</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Ne agordita en ĉi tiu retejo</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Konservi miajn elektojn</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Vi devos ŝanĝi la klason de la nodo per la interŝanĝa funkcio.</translation>
     <message>
         <source>Open</source>
         <translation>Malfermi</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanaloj</translation>
     </message>
 </context>
 </TS>

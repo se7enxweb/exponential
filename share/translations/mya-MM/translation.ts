@@ -14964,6 +14964,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>အသစ်ဆုံး အကြောင်းအရာ၊ ပြန်လည်သုံးသပ်ရန် ထိန်းထားသည်များနှင့် ရွေးချယ်မှုအပေါ် လုပ်ဆောင်ချက်များ။</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>ကျွန်ုပ်၏ အသိပေးချက် ချန်နယ်များ</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>အသိပေးချက် အမျိုးအစားတိုင်းကို သင် ရရှိသည့်နေရာ- အီးမေးလ်နှင့် အခြား။</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>စစ်ထုတ်မှုနှင့် ကိုက်ညီသည့်အရာ မရှိပါ၊ သို့မဟုတ် သင့်ထံ မည်သည့်အရာမျှ မပို့ရသေးပါ။</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>အသိပေးချက် ချန်နယ်များ</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>အသိပေးချက် အမျိုးအစားတိုင်းကို မည်သည့်နေရာသို့ ပို့မည်ကို ဤဆိုက်က ဆုံးဖြတ်သည်။ ဤနေရာတွင် သင့်အကောင့်အတွက် မလိုချင်သော ချန်နယ်များကို ပိတ်နိုင်သည်။ စီမံခန့်ခွဲမှုရှိ အသိပေးချက်စာရင်းသည် အမြဲဖွင့်ထားဆဲ ဖြစ်သည်။</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>စီမံခန့်ခွဲမှုရှိ စာရင်း</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>အီးမေးလ်</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>ဘရောက်ဇာ အသိပေးချက်</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>မှတ်တမ်း</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>ချတ်</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push အသိပေးချက်များ</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>သင့်ရွေးချယ်မှုများကို သိမ်းဆည်းပြီးပါပြီ။</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>သင့်ရွေးချယ်မှုအချို့ကို သိမ်းဆည်း၍ မရပါ။ ယခု သိမ်းဆည်းထားသည်များကို စာမျက်နှာတွင် ပြသထားသည်။</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>အသိပေးချက် အမျိုးအစား မရှိပါ</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>ဤဆိုက်သည် ယခုအချိန်တွင် အသိပေးချက် မပို့ပါ။</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>ယခုအချိန်တွင် ပြောင်းစရာ မရှိပါ- ဤဆိုက်သည် အသိပေးချက် အမျိုးအစားတိုင်းကို စာရင်းသို့သာ ပို့သည်။</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>အသိပေးချက် အမျိုးအစား</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>ချန်နယ်များ</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind အတွက် ချန်နယ်များ</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>အမြဲဖွင့်ထားသည်</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>ဤဆိုက်တွင် စနစ်ထည့်သွင်းမထားပါ</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>ကျွန်ုပ်၏ ရွေးချယ်မှုများကို သိမ်းရန်</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>ဖွင့်ရန်</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>ချန်နယ်များ</translation>
     </message>
 </context>
 </TS>

@@ -3,6 +3,8 @@
  * The REST routes of the GraphQL API (doc/eng-us/features/6.0/graphql.md):
  *
  *   POST|GET /api/graphql              a query (JSON body, application/graphql, a form, or the query string)
+ *   GET      /api/graphql/schema.graphql  the schema language (SDL) with its hash (ETag, X-GraphQL-Schema), answered by
+ *                                      the content API's controller (expContentApiRestController::doSdl())
  *   GET      /api/graphql/playground   the playground of the administration (a redirect to graphql/playground)
  *   POST|GET /api/graphql/subscribe    a subscription: an event stream (text/event-stream, graphql-sse), and the
  *                                      stream Velocity's WebSocket bridge (graphql-transport-ws) opens per subscription
@@ -25,6 +27,7 @@ class expGraphQLRestProvider implements ezpRestProviderInterface
         return array(
             'expGraphQLQuery' => new ezpMvcRailsRoute( '', 'expGraphQLRestController', $query ),
             'expGraphQLQuerySlash' => new ezpMvcRailsRoute( '/', 'expGraphQLRestController', $query ),
+            'expGraphQLSchemaSdl' => new ezpMvcRailsRoute( '/schema.graphql', 'expContentApiRestController', array( 'http-get' => 'sdl' ) ),
             'expGraphQLPlayground' => new ezpMvcRailsRoute( '/playground', 'expGraphQLRestController', array( 'http-get' => 'playground' ) ),
             'expGraphQLSubscribe' => new ezpMvcRailsRoute( '/subscribe', 'expGraphQLRestController', array( 'http-get' => 'subscribe', 'http-post' => 'subscribe' ) ),
         );

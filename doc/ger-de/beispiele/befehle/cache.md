@@ -38,7 +38,7 @@ php bin/php/cache.php --help
 | `--url` | erforderlich | httpcache purge: URLs, durch Kommas getrennt |
 | `--max-pages` | erforderlich | static regenerate: nach so vielen Seiten pro Website aufhören (Standard 2500) |
 | `--max-depth` | erforderlich | static regenerate: Links so viele Schritte weit folgen (Standard 12) |
-| `--keep` |  | static regenerate: zum Gespeicherten hinzufügen, statt es zu ersetzen |
+| `--keep` |  | static regenerate: add to what is stored instead of replacing it; httpcache renew-contract: keep the stored pages |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 

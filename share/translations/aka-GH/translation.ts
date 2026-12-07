@@ -14964,6 +14964,14 @@ Makyerɛ: Wɔrenyi boa no afi mu a wɔde ahyɛ mu.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Nsɛm foforɔ, deɛ wɔakura ama nhwehwɛmu, ne adeyɛ wɔ nneɛma a wɔapaw so.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Me nkaebɔ akwan</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Faako a wonya nkaebɔ ahorow biara: Email ne nea ɛkeka ho.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Esɛ sɛ wosesa nkɔmmɔbea no kuo de swap dwumadie no di dwuma.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Hwee nne nhwehwɛmu no, anaasɛ wɔmfaa hwee amma wo bi.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Nkaebɔ akwan</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Saet yi na ɛsi gyinae faako a wɔde nkaebɔ ahorow biara kɔ. Ha na wobɛtumi adum akwan a wompɛ ma wo akawnt no. Nkaebɔ nhyehyɛe a ɛwɔ ahwɛsoɔ mu no kɔ so yɛ adwuma bere nyinaa.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Nhyehyɛe wɔ ahwɛsoɔ mu</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Email</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Browser nkaebɔ</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Kyerɛwtohɔ</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Nkɔmmɔbɔ</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push nkaebɔ</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Wɔasie w&apos;apɛdeɛ no.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Wɔantumi ansie w&apos;apɛdeɛ no bi. Krataafa no kyerɛ nea wɔasie seesei.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Nkaebɔ ahorow biara nni hɔ</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Saet yi mfa nkaebɔ biara nkɔ seesei.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Biribiara nni hɔ a wobɛsesa seesei: saet yi de nkaebɔ ahorow nyinaa kɔ nhyehyɛe no nkutoo mu.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Nkaebɔ ahorow</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Akwan</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Akwan ma %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Ɛyɛ adwuma daa</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Wɔnhyehyɛɛ wɔ saet yi so</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Sie m&apos;apɛdeɛ</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Esɛ sɛ wosesa nkɔmmɔbea no kuo de swap dwumadie no di dwuma.</translation>
     <message>
         <source>Open</source>
         <translation>Bue</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Akwan</translation>
     </message>
 </context>
 </TS>

@@ -14964,6 +14964,14 @@ Jjukira: Pakeeji tezijja kusimbulwa.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Ebirimu ebisinga obupya, ebikwatiddwa okwekenneenyezebwa, n'ebikolwa ku birondeddwa.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Enkuŋŋaanya zange ez&apos;obubaka</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Gy&apos;ofunira buli kika ky&apos;obubaka: imeeyilo n&apos;ebirala.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Olina okukyusa kiraasi ya nodi ng'okozesa fankisoni y'okuwanyisiganya.</translat
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Tewali kikwatagana na kayungo, oba tewali kikuweereddwa okutuusa kati.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Enkuŋŋaanya z&apos;obubaka</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Omukutu guno gwe gusalawo buli kika ky&apos;obubaka gye kisindikibwa. Wano osobola okuggyako enkuŋŋaanya z&apos;otoyagala ku akawunti yo. Olukalala lw&apos;obubaka mu kuddukanya lusigala lukola bulijjo.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Olukalala mu kuddukanya</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Imeeyilo</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Obubaka bwa bulawuza</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Logi</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Emboozi</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Obubaka bwa push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Ebyo by&apos;olonze biterekeddwa.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Ebimu ku by&apos;olonze tebisobodde kuterekebwa. Omuko gulaga ebiterekeddwa kati.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Tewali bika bya bubaka</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Omukutu guno tegusindika bubaka kati.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Tewali kya kukyusa kati: omukutu guno gusindika buli kika ky&apos;obubaka ku lukalala lwokka.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Ekika ky&apos;obubaka</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Enkuŋŋaanya</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Enkuŋŋaanya za %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Bulijjo kikola</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Tekitegekeddwa ku mukutu guno</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Tereka by&apos;olonze</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Olina okukyusa kiraasi ya nodi ng'okozesa fankisoni y'okuwanyisiganya.</translat
     <message>
         <source>Open</source>
         <translation>Ggulawo</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Enkuŋŋaanya</translation>
     </message>
 </context>
 </TS>

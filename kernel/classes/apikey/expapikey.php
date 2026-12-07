@@ -266,6 +266,8 @@ class expApiKey extends eZPersistentObject
 
     /**
      * The scope catalogue from rest.ini [ApiKeySettings]: id => array( policy => module/function, name => label ).
+     * A policy may name alternatives, comma separated (webhook/manage,graphql/administrate): one of them is enough
+     * (policyHeld()).
      *
      * @param eZINI|null $ini
      * @return array
@@ -279,7 +281,7 @@ class expApiKey extends eZPersistentObject
         $catalogue = array();
         foreach ( $scopes as $id => $policy )
         {
-            if ( !is_string( $id ) || !preg_match( '/^[a-z][a-z0-9_]*(?::[a-z][a-z0-9_]*)?$/', $id ) || !preg_match( '#^[a-z0-9_]+/[a-z0-9_*]+$#i', (string)$policy ) )
+            if ( !is_string( $id ) || !preg_match( '/^[a-z][a-z0-9_]*(?::[a-z][a-z0-9_]*)?$/', $id ) || !preg_match( '#^[a-z0-9_]+/[a-z0-9_*]+(?:,[a-z0-9_]+/[a-z0-9_*]+)*$#i', (string)$policy ) )
                 continue;
             $catalogue[$id] = array( 'id' => $id,
                                      'policy' => (string)$policy,
@@ -339,11 +341,28 @@ class expApiKey extends eZPersistentObject
         {
             if ( is_array( $limitation ) && !in_array( $id, $limitation, true ) )
                 continue;
-            list( $module, $function ) = explode( '/', $scope['policy'], 2 );
-            if ( call_user_func( $hasPolicy, $module, $function ) )
+            if ( self::policyHeld( $scope['policy'], $hasPolicy ) )
                 $allowed[] = $id;
         }
         return $allowed;
+    }
+
+    /**
+     * Whether the policy of a scope is held: module/function, or alternatives comma separated, one of them enough.
+     *
+     * @param string $policy the policy of a scope (scopeCatalogue())
+     * @param callable $hasPolicy function( $module, $function ) returning bool
+     * @return bool
+     */
+    public static function policyHeld( $policy, $hasPolicy )
+    {
+        foreach ( explode( ',', (string)$policy ) as $one )
+        {
+            $parts = explode( '/', trim( $one ), 2 );
+            if ( count( $parts ) === 2 && call_user_func( $hasPolicy, $parts[0], $parts[1] ) )
+                return true;
+        }
+        return false;
     }
 
     /**

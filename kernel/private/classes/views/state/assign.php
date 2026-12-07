@@ -61,16 +61,10 @@ class Assign extends \Exponential\Runnable\ModuleView
         // Change object's state
         if ( $objectID and $selectedStateIDList )
         {
-            if ( \eZOperationHandler::operationIsAvailable( 'content_updateobjectstate' ) )
-            {
-                $operationResult = \eZOperationHandler::execute( 'content', 'updateobjectstate',
-                                                                array( 'object_id'     => $objectID,
-                                                                       'state_id_list' => $selectedStateIDList ) );
-            }
-            else
-            {
-                \eZContentOperationCollection::updateObjectState( $objectID, $selectedStateIDList );
-            }
+            // shared with the set objects of the API (expContentObjectActions, doc/eng-us/headless/objects.md)
+            if ( !class_exists( '\expContentObjectActions' ) )
+                require_once 'kernel/classes/expcontentobjectactions.php';
+            \expContentObjectActions::updateStates( $objectID, $selectedStateIDList );
 
             // Redirect to the provided URI, or to the root if not provided.
             // @TODO : in case this view is called through Ajax, make sure the module ends another way.
@@ -211,15 +205,13 @@ class Assign extends \Exponential\Runnable\ModuleView
         $db = \eZDB::instance();
         $rows = $db->arrayQuery( "SELECT DISTINCT contentobject_id FROM ezcontentobject_tree WHERE path_string LIKE '"
                                  . $db->escapeString( $node->attribute( 'path_string' ) ) . "%' ORDER BY contentobject_id" );
-        $useOperation = \eZOperationHandler::operationIsAvailable( 'content_updateobjectstate' );
+        if ( !class_exists( '\expContentObjectActions' ) )
+            require_once 'kernel/classes/expcontentobjectactions.php';
         $count = 0;
         foreach ( $rows as $row )
         {
             $id = (int) $row['contentobject_id'];
-            if ( $useOperation )
-                \eZOperationHandler::execute( 'content', 'updateobjectstate', array( 'object_id' => $id, 'state_id_list' => $stateIDs ) );
-            else
-                \eZContentOperationCollection::updateObjectState( $id, $stateIDs );
+            \expContentObjectActions::updateStates( $id, $stateIDs );
             \eZContentObject::clearCache( array( $id ) );
             $count++;
         }

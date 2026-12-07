@@ -150,7 +150,11 @@ class expGraphQLFieldMapper
                 $config[0] = $config[0]->getWrappedType();
             $description .= ' Read by signed-in requests only (null for an anonymous request).';
         }
-        return array( 'type' => $config[0], 'description' => $description, 'resolve' => $read( $config[1] ) );
+        $field = array( 'type' => $config[0], 'description' => $description, 'resolve' => $read( $config[1] ) );
+        // graphql.ini DeprecatedFieldList[]: @deprecated here, deprecated: true in the OpenAPI document
+        if ( isset( $attribute['deprecated'] ) && $attribute['deprecated'] !== '' )
+            $field['deprecationReason'] = (string)$attribute['deprecated'];
+        return $field;
     }
 
     /**

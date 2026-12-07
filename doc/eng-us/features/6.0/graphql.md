@@ -1089,7 +1089,7 @@ never throws, so the request that notes it never fails because of it. During a m
 `events: none` and otherwise carries the field `migration`, but is never folded into a `summary`.
 
 **Purge tags.** An event of a package kind purges nothing unless the package names the tags its answers carry: the
-fifth argument of `packageEvent()` (`array( 'lay29' )`), tags as the answers name them (lower-case letters and dashes,
+sixth argument of `packageEvent()` (`array( 'lay29' )`), tags as the answers name them (lower-case letters and dashes,
 digits at the end, at most 100). They are the event's `purgeTags`, in the webhook payload and in a subscription.
 
 **The kinds the kernel ships.** The schema extension of explayouts declares `layout.publish` (fields `layoutId`,
@@ -1116,10 +1116,13 @@ the field `event` of a webhook carry the dotted kind.
 ./console exp:graphql:webhooks --test=shop --apply       # a test event (ping), now
 ./console exp:graphql:webhooks                           # the list, its state, waiting and given up
 ./console exp:graphql:webhooks --log --limit=50          # the delivery log
+./console exp:graphql:webhooks --rotate=shop --grace=86400 --apply   # a new signing secret; the old one signs too for a day
+./console exp:graphql:webhooks --replay=<delivery id> --apply        # send a delivery again (or --replay=shop --from= --to=)
 ./console exp:graphql:webhooks --remove=shop --apply
 ```
 
-The same can be done in Setup > GraphQL, section *Webhooks* (with the policy `graphql/administrate`), which also
+The same can be done in Setup > GraphQL, section *Webhooks* (shown with `webhook/read`, changed with `webhook/manage`
+or `graphql/administrate`), which also
 shows the last deliveries. Either way the end point becomes settings:
 
 ```ini
@@ -1672,7 +1675,9 @@ A page of the site may use it too, for the signed-in user of the browser.
 |---|---|
 | `graphql/playground` | opening Setup > GraphQL |
 | `graphql/query` | running queries through the session end point (the playground needs it as well) |
-| `graphql/administrate` | the buttons of Setup > GraphQL: switching the API and its mutations on and off, clearing the response cache, removing persisted queries; seeing every user's GraphQL keys |
+| `graphql/administrate` | the buttons of Setup > GraphQL: switching the API and its mutations on and off, clearing the response cache, removing persisted queries; seeing every user's GraphQL keys; the webhooks too (as before `webhook/*`) |
+| `webhook/read` | the webhooks section of Setup > GraphQL and the reads of the API set webhooks |
+| `webhook/manage` | adding, changing, testing and removing webhooks there and through the API (includes `webhook/read`) |
 
 Neither policy has limitations; what a query reads is decided by the content policies, as always. `/api/graphql`
 needs no policy of its own: a token or key runs with its user's rights, and a key needs the scope `graphql:read`.

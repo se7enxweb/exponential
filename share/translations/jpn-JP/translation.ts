@@ -14903,6 +14903,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>最新のコンテンツ、レビューのため保留中のもの、選択した項目への操作。</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>自分の通知チャネル</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>通知の種類ごとの受け取り先: メールなど。</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87635,6 +87643,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>フィルターに一致するものがないか、まだ何も送信されていません。</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>通知チャネル</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>このサイトでは、通知の種類ごとに送信先が決められています。ここでは、ご自分のアカウントで不要なチャネルをオフにできます。管理画面の通知一覧は常にオンのままです。</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>管理画面の一覧</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>メール</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>ブラウザー通知</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>ログ</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>チャット</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>プッシュ通知</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>選択内容を保存しました。</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>一部の選択内容を保存できませんでした。このページには現在保存されている内容が表示されています。</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>通知の種類がありません</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>このサイトは現在通知を送信していません。</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>現在切り替えられる項目はありません: このサイトはすべての種類の通知を一覧にのみ送信します。</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>通知の種類</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>チャネル</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind のチャネル</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>常にオン</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>このサイトでは未設定</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>選択内容を保存</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87665,6 +87753,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>開く</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>チャネル</translation>
     </message>
 </context>
 </TS>

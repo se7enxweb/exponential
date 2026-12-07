@@ -92,3 +92,4 @@ SELECT setval('expmail_preference_id_seq', max(id)) , 'expmail_preference' as ta
 SELECT setval('expmail_suppression_id_seq', max(id)) , 'expmail_suppression' as tablename FROM expmail_suppression;
 SELECT setval('expusernotif_id_seq', max(id)) , 'expusernotif' as tablename FROM expusernotif;
 SELECT setval('expusernotif_delivery_id_seq', max(id)) , 'expusernotif_delivery' as tablename FROM expusernotif_delivery;
+SELECT setval('exp_webhook_endpoint_id_seq', max(id)) , 'exp_webhook_endpoint' as tablename FROM exp_webhook_endpoint;

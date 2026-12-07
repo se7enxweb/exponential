@@ -31,10 +31,13 @@ class Playground extends \Exponential\Runnable\ModuleView
         $user = \eZUser::currentUser();
         $access = $user->hasAccessTo( 'graphql', 'administrate' );
         $canAdministrate = isset( $access['accessWord'] ) && $access['accessWord'] === 'yes';
+        // the webhooks section: webhook/read shows it, webhook/manage changes it (graphql/administrate keeps both)
+        $canReadWebhooks = \expGraphQLWebhooks::mayRead( $user );
+        $canManageWebhooks = \expGraphQLWebhooks::mayManage( $user );
         $messages = array();
         $isPost = strtoupper( (string)\eZSys::serverVariable( 'REQUEST_METHOD', true ) ) === 'POST';
-        if ( $isPost && $canAdministrate )
-            $messages = self::act( $http );
+        if ( $isPost && ( $canAdministrate || $canManageWebhooks ) )
+            $messages = self::act( $http, $canAdministrate, $canManageWebhooks );
 
         $enabled = \expGraphQL::isEnabled();
         $library = \expGraphQL::loadLibrary();
@@ -69,6 +72,8 @@ class Playground extends \Exponential\Runnable\ModuleView
         $tpl->setVariable( 'schema', $schema );
         $tpl->setVariable( 'example', self::EXAMPLE );
         $tpl->setVariable( 'can_administrate', $canAdministrate );
+        $tpl->setVariable( 'can_read_webhooks', $canReadWebhooks );
+        $tpl->setVariable( 'can_manage_webhooks', $canManageWebhooks );
         $tpl->setVariable( 'messages', $messages );
         // this page shows the settings of its own siteaccess (admin); the table shows every siteaccess, so the notice
         // that the API is off here says so, and names the siteaccess, when it answers elsewhere
@@ -83,8 +88,8 @@ class Playground extends \Exponential\Runnable\ModuleView
         $tpl->setVariable( 'persisted', $persisted );
         $tpl->setVariable( 'keys', $keys );
         $webhooks = \expGraphQLWebhooks::fromSettings();
-        $tpl->setVariable( 'webhooks', self::webhooks( $webhooks ) );
-        $tpl->setVariable( 'deliveries', array_reverse( $webhooks->recent( 10 ) ) );
+        $tpl->setVariable( 'webhooks', $canReadWebhooks ? self::webhooks( $webhooks ) : array() );
+        $tpl->setVariable( 'deliveries', $canReadWebhooks ? array_reverse( $webhooks->recent( 10 ) ) : array() );
         $choices = \expGraphQLSetup::webhookEventChoices( \expGraphQLEventKinds::forSiteAccess() );
         $tpl->setVariable( 'webhook_events', $choices['core'] );
         $tpl->setVariable( 'webhook_package_events', $choices['kinds'] );
@@ -162,7 +167,7 @@ class Playground extends \Exponential\Runnable\ModuleView
     }
 
     /**
-     * The actions of the webhooks section (graphql/administrate): add one (the signing secret made and shown once),
+     * The actions of the webhooks section (webhook/manage, or graphql/administrate): add one (the signing secret made and shown once),
      * send one a test event now, remove one.
      *
      * @param \eZHTTPTool $http
@@ -183,25 +188,19 @@ class Playground extends \Exponential\Runnable\ModuleView
                                'SiteAccessList' => $siteAccess !== '' && in_array( $siteAccess, \expIniEditor::knownSiteAccesses(), true ) ? array( $siteAccess ) : array() );
             try
             {
-                if ( !preg_match( \expGraphQLWebhooks::NAME_PATTERN, $name ) )
-                    throw new \expGraphQLError( 'the name must be lower case letters, digits and _, starting with a letter', \expGraphQLError::BAD_USER_INPUT );
-                $changes = \expGraphQLWebhooks::addChanges( $name, $settings );
+                $saved = \expGraphQLWebhooks::save( $name, $settings );
             }
             catch ( \expGraphQLError $e )
             {
                 return array( array( 'kind' => 'bad', 'text' => $t( 'The webhook could not be added: %error', array( '%error' => $e->getMessage() ) ) ) );
             }
-            $result = \expGraphQLSetup::apply( $changes, false );
-            if ( !$result['ok'] )
-                return array( array( 'kind' => 'bad', 'text' => $t( 'The webhook could not be added: %error', array( '%error' => implode( '; ', array_filter( array_column( $result['files'], 'error' ) ) ) ) ) ) );
-            \expGraphQLWebhooks::fromSettings()->startCursor();
-            $endpoint = \expGraphQLWebhooks::endpoint( $name, $settings );
-            if ( \expSecrets::has( $endpoint['secret'] ) )
+            if ( $saved['state'] === 'not_written' )
+                return array( array( 'kind' => 'bad', 'text' => $t( 'The webhook could not be added: %error', array( '%error' => $saved['error'] ) ) ) );
+            if ( $saved['state'] === 'kept' )
                 return array( array( 'kind' => 'ok', 'text' => $t( 'The webhook %name was changed; its signing secret stays.', array( '%name' => $name ) ) ) );
-            $secret = \expGraphQLWebhooks::newSecret();
-            if ( !\expGraphQLWebhooks::storeSecret( $endpoint, $secret ) )
+            if ( $saved['state'] === 'secret_not_stored' )
                 return array( array( 'kind' => 'bad', 'text' => $t( 'The signing secret could not be stored (Setup > Secrets).' ) ) );
-            return array( array( 'kind' => 'ok', 'text' => $t( 'The webhook %name was added. Its signing secret, shown this once: %secret', array( '%name' => $name, '%secret' => $secret ) ) ) );
+            return array( array( 'kind' => 'ok', 'text' => $t( 'The webhook %name was added. Its signing secret, shown this once: %secret', array( '%name' => $name, '%secret' => $saved['secret'] ) ) ) );
         }
         if ( $http->hasPostVariable( 'TestWebhookButton' ) )
         {
@@ -221,23 +220,24 @@ class Playground extends \Exponential\Runnable\ModuleView
                 return array( array( 'kind' => 'bad', 'text' => $t( 'There is no webhook %name.', array( '%name' => $name ) ) ) );
             if ( !isset( $confirmed[$name] ) )
                 return array( array( 'kind' => 'warn', 'text' => $t( 'Tick the box beside the webhook to remove it.' ) ) );
-            $result = \expGraphQLSetup::apply( \expGraphQLWebhooks::removeChanges( $name ), false );
-            if ( !$result['ok'] )
-                return array( array( 'kind' => 'bad', 'text' => $t( 'The settings could not be written: %error', array( '%error' => implode( '; ', array_filter( array_column( $result['files'], 'error' ) ) ) ) ) ) );
-            if ( $all[$name]['secret'] === \expGraphQLWebhooks::defaultSecretName( $name ) )
-                \expSecrets::remove( $all[$name]['secret'] );
+            $error = \expGraphQLWebhooks::removeEndpoint( $all[$name] );
+            if ( $error !== null )
+                return array( array( 'kind' => 'bad', 'text' => $t( 'The settings could not be written: %error', array( '%error' => $error ) ) ) );
             return array( array( 'kind' => 'ok', 'text' => $t( 'The webhook %name was removed.', array( '%name' => $name ) ) ) );
         }
         return null;
     }
 
     /**
-     * The actions of the page (graphql/administrate).
+     * The actions of the page: the webhooks section's with webhook/manage (or graphql/administrate), the rest with
+     * graphql/administrate.
      *
      * @param \eZHTTPTool $http
+     * @param bool $canAdministrate graphql/administrate
+     * @param bool $canManageWebhooks expGraphQLWebhooks::mayManage()
      * @return array[] the messages: kind (ok, warn, bad), text
      */
-    protected static function act( \eZHTTPTool $http )
+    protected static function act( \eZHTTPTool $http, $canAdministrate = true, $canManageWebhooks = true )
     {
         $t = function ( $text, array $params = array() ) { return \ezpI18n::tr( 'design/admin/graphql', $text, null, $params ); };
         $known = \expIniEditor::knownSiteAccesses();
@@ -245,9 +245,11 @@ class Playground extends \Exponential\Runnable\ModuleView
             $keys = array_keys( (array)$http->postVariable( $name ) );
             return isset( $keys[0] ) ? (string)$keys[0] : '';
         };
-        $webhookMessages = self::webhookAction( $http, $t, $first );
+        $webhookMessages = $canManageWebhooks ? self::webhookAction( $http, $t, $first ) : null;
         if ( $webhookMessages !== null )
             return $webhookMessages;
+        if ( !$canAdministrate )
+            return array();
         $changes = null;
         $done = '';
         foreach ( array( 'EnableButton' => array( false, true ), 'DisableButton' => array( false, false ),

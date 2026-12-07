@@ -14964,6 +14964,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>דער נייַסטער אינהאַלט, וואָס ווערט אָפּגעהאַלטן צו דורכקוקן, און אַקציעס אויף אַן אויסקלייַב.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>מײַנע מעלדונג־קאַנאַלן</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>וווּ דו באַקומסט יעדן סאָרט מעלדונג: בליצפּאָסט און מער.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>גאָרנישט שטימט מיטן פֿילטער, אָדער מען האָט דיר נאָך גאָרנישט געשיקט.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>מעלדונג־קאַנאַלן</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>דער דאָזיקער וועבזײַט באַשליסט וווּהין יעדער סאָרט מעלדונג ווערט געשיקט. דאָ קענסטו אויסלעשן די קאַנאַלן וואָס דו ווילסט נישט פֿאַר דײַן קאָנטע. די רשימה פֿון מעלדונגען אין דער אַדמיניסטראַציע בלײַבט שטענדיק אָנגעצונדן.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>רשימה אין דער אַדמיניסטראַציע</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>בליצפּאָסט</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>בלעטערער־מעלדונג</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>זשורנאַל</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>שמועס</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>עס־עם־עס</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>פּוש־מעלדונג</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>דײַנע ברירות זענען אויפֿגעהיט געוואָרן.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>עטלעכע פֿון דײַנע ברירות האָבן נישט געקענט אויפֿגעהיט ווערן. דער בלאַט ווײַזט וואָס איז איצט אויפֿגעהיט.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>קיין סאָרטן מעלדונגען</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>דער דאָזיקער וועבזײַט שיקט איצט נישט קיין מעלדונגען.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>גאָרנישט צו איבערשטעלן איצט: דער דאָזיקער וועבזײַט שיקט יעדן סאָרט מעלדונג נאָר צו דער רשימה.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>סאָרט מעלדונג</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>קאַנאַלן</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>קאַנאַלן פֿאַר %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>שטענדיק אָנגעצונדן</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>נישט אײַנגעשטעלט אויף דעם וועבזײַט</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>אויפֿהיטן מײַנע ברירות</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>עפֿענען</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>קאַנאַלן</translation>
     </message>
 </context>
 </TS>

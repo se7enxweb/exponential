@@ -2017,6 +2017,9 @@ class eZContentObject extends eZPersistentObject
             throw $e;
         }
         $db->commit();
+        // the event version.created of the API set editorial, where that set is served (never fails)
+        if ( $copiedVersion instanceof eZContentObjectVersion && class_exists( 'expApiEditorialEvents' ) )
+            expApiEditorialEvents::versionCreated( $this, $copiedVersion, $copyFromVersion ? (int)$copyFromVersion : (int)$this->attribute( 'current_version' ) );
         return $copiedVersion;
     }
 

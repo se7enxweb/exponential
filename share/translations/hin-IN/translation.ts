@@ -14903,6 +14903,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>नवीनतम सामग्री, समीक्षा के लिए क्या रोका गया है, और चयन पर क्रियाएँ।</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>मेरे सूचना चैनल</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>आपको हर प्रकार की सूचना कहाँ मिलती है: ईमेल और अन्य।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87635,6 +87643,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>फ़िल्टर से कुछ मेल नहीं खाता, या आपको अभी तक कुछ भेजा नहीं गया है।</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>सूचना चैनल</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>यह साइट तय करती है कि हर प्रकार की सूचना कहाँ भेजी जाए। यहाँ आप अपने खाते के लिए वे चैनल बंद कर सकते हैं जो आप नहीं चाहते। व्यवस्थापन में सूचनाओं की सूची हमेशा चालू रहती है।</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>व्यवस्थापन में सूची</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>ईमेल</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>ब्राउज़र सूचना</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>लॉग</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>चैट</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>एसएमएस</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>पुश सूचनाएँ</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>आपके विकल्प सहेज लिए गए हैं।</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>आपके कुछ विकल्प सहेजे नहीं जा सके। पृष्ठ दिखाता है कि अभी क्या सहेजा हुआ है।</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>सूचना का कोई प्रकार नहीं</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>यह साइट इस समय कोई सूचना नहीं भेजती।</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>इस समय बदलने के लिए कुछ नहीं: यह साइट हर प्रकार की सूचना केवल सूची में भेजती है।</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>सूचना का प्रकार</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>चैनल</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind के लिए चैनल</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>हमेशा चालू</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>इस साइट पर सेट अप नहीं है</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>मेरे विकल्प सहेजें</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87665,6 +87753,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>खोलें</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>चैनल</translation>
     </message>
 </context>
 </TS>

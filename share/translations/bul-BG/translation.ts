@@ -14903,6 +14903,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Най-новото съдържание, задържаното за преглед и действия върху избрани елементи.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Моите канали за известия</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Къде получавате всеки вид известие: имейл и други.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87635,6 +87643,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Нищо не отговаря на филтъра или още нищо не е изпратено до вас.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Канали за известия</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Този сайт решава къде се изпраща всеки вид известие. Тук можете да изключите каналите, които не желаете за своя акаунт. Списъкът с известия в администрацията винаги остава включен.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Списък в администрацията</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Имейл</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Известие в браузъра</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Дневник</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Чат</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push известия</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Вашият избор е записан.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Част от избора ви не можа да бъде записан. Страницата показва какво е записано в момента.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Няма видове известия</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>В момента този сайт не изпраща известия.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>В момента няма какво да се превключва: този сайт изпраща всеки вид известие само към списъка.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Вид известие</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Канали</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Канали за %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Винаги включено</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Не е настроено на този сайт</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Запиши избора ми</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87665,6 +87753,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>Отваряне</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Канали</translation>
     </message>
 </context>
 </TS>

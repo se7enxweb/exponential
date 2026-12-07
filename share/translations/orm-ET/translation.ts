@@ -14964,6 +14964,14 @@ Yaadannoo: Paakeejiiwwan diriirsi isaanii hin haqamu.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Qabiyyee haaraa, wanta sakatta'iinsaaf qabame, fi tarkaanfiiwwan filannoo irratti.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Kallattiiwwan beeksisa koo</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Iddoo gosa beeksisaa hunda itti argattan: imeelii fi kan biroo.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Gita noodii hojii jijjiiruu fayyadamuun jijjiiruu qabdu.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Calaltuu waliin kan wal simu hin jiru, yookiin hanga ammaatti homaatu isiniif hin ergamne.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Kallattiiwwan beeksisaa</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Weebsaayitiin kun gosni beeksisaa hundi eessatti akka ergamu murteessa. Asitti kallattiiwwan herrega keessaniif hin barbaadne cufuu dandeessu. Tarreen beeksisootaa bulchiinsa keessaa yeroo hunda banaa ta&apos;ee hafa.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Tarree bulchiinsa keessaa</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Imeelii</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Beeksisa birowuzarii</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Galmee</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Haasaa</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>Ergaa gabaabaa</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Beeksisa dhiibbaa</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Filannoon keessan olkaa&apos;ameera.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Filannoowwan keessan tokko tokko olkaa&apos;amuu hin dandeenye. Fuulli kun waan amma olkaa&apos;ame agarsiisa.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Gosni beeksisaa hin jiru</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Weebsaayitiin kun yeroo ammaa beeksisa tokkollee hin ergu.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Yeroo ammaa wanti jijjiiramu hin jiru: weebsaayitiin kun gosa beeksisaa hunda tarree qofatti erga.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Gosa beeksisaa</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kallattiiwwan</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kallattiiwwan %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Yeroo hunda banaa</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Weebsaayita kana irratti hin qindaa&apos;in</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Filannoowwan koo olkaa&apos;i</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Gita noodii hojii jijjiiruu fayyadamuun jijjiiruu qabdu.</translation>
     <message>
         <source>Open</source>
         <translation>Bani</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kallattiiwwan</translation>
     </message>
 </context>
 </TS>

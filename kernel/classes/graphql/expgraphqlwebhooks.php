@@ -23,6 +23,12 @@
  * The signing secret is never in a settings file: it is kept in the kernel's secret store (expSecrets, Setup > Secrets),
  * encrypted, under the name Secret names; exp:graphql:webhooks --add makes one and shows it once.
  *
+ * End points can also be rows of the table exp_webhook_endpoint (expGraphQLWebhookEndpoint), with the same fields: the
+ * set webhooks of the API and Setup > GraphQL create new end points there (save()), the settings ones stay read-only
+ * for the API, and exp:graphql:webhooks --import moves the ones of settings/override into the table. When both have an
+ * end point of a name, the settings one is used and the row is listed as shadowed (shadowed()). Without the table (an
+ * installation before the upgrade step 6.0.15-webhook-endpoint-table) save() writes settings/override as before.
+ *
  * A request: POST, Content-Type application/json, the body
  *
  *   {"data":{"contentEvent":{"id":"…","event":"publish","time":"2026-10-30T09:15:02.120Z","objectId":57,…}},
@@ -31,6 +37,11 @@
  * and the headers X-Exponential-Webhook, X-Exponential-Event, X-Exponential-Event-Id, X-Exponential-Delivery,
  * X-Exponential-Timestamp (epoch seconds) and X-Exponential-Signature: sha256=<hex HMAC-SHA-256(secret,
  * timestamp + "." + body)>. A receiver checks the signature and refuses a timestamp more than 300 seconds away (verify()).
+ * After a rotation with a grace period (rotate()) and until it ends, the header carries two signatures, the new secret's
+ * first: "sha256=<new>, sha256=<previous>"; a receiver accepts the request when one of them matches its secret, so it
+ * can switch to the new secret at any time within the period. A delivery can be sent again (replay()): a failed one
+ * from failed/, a delivered one rebuilt from the journal while the journal keeps its event, always with its own
+ * delivery id, so a receiver that de-duplicates by it sees the same delivery.
  * A 2xx answer delivers it; anything else is tried again after RetryBackoff seconds, doubled each time up to MaxBackoff,
  * at most MaxAttempts times; then the delivery is kept in failed/. Every attempt is a line of the delivery log. A
  * delivery keeps its id over its retries: receivers de-duplicate by it (delivery is at least once).
@@ -77,6 +88,18 @@ class expGraphQLWebhooks
 
     /** @var callable|null function( string $secretName ): ?string (null: the secret store) */
     public $secretReader = null;
+
+    /** @var callable|null function( string $secretName, ?string $value ): bool, stands in for expSecrets::set() and remove() (tests) */
+    public $secretWriter = null;
+
+    /** The longest grace period of a rotation: 7 days */
+    const GRACE_MAX = 604800;
+
+    /** The most deliveries one replay of a time range queues */
+    const REPLAY_MAX = 100;
+
+    /** @var int the longest time range a replay takes (seconds: 7 days) */
+    const REPLAY_RANGE_MAX = 604800;
 
     /** @var callable|null function( string $siteAccess ): array( rootNodeIds, languages ) (null: the siteaccess's settings) */
     public $siteAccessScope = null;
@@ -131,7 +154,64 @@ class expGraphQLWebhooks
             $settings['LogMaxBytes'] = expGraphQLEvents::bytes( $ini->variable( 'GraphQLWebhooks', 'LogMaxBytes' ) );
         if ( $ini->hasVariable( 'GraphQLSettings', 'ExcludedClassList' ) )
             $settings['ExcludedClasses'] = array_values( array_filter( array_map( 'trim', (array)$ini->variable( 'GraphQLSettings', 'ExcludedClassList' ) ), 'strlen' ) );
-        return new self( eZSys::varDirectory() . '/graphql/webhooks', expGraphQLEvents::fromSettings(), self::endpoints( $ini ), $settings );
+        return new self( eZSys::varDirectory() . '/graphql/webhooks', expGraphQLEvents::fromSettings(), self::endpoints( $ini ) + self::tableEndpoints( $ini ), $settings );
+    }
+
+    /**
+     * The end points of the table exp_webhook_endpoint that no end point of graphql.ini of the same name shadows.
+     *
+     * @param eZINI|null $ini null: graphql.ini of the current siteaccess
+     * @return array[] name => endpoint() with source 'table'
+     */
+    public static function tableEndpoints( $ini = null )
+    {
+        $names = self::configuredNames( $ini );
+        $list = array();
+        foreach ( expGraphQLWebhookEndpoint::fetchList() as $row )
+        {
+            $name = (string)$row->attribute( 'name' );
+            if ( preg_match( self::NAME_PATTERN, $name ) && !in_array( $name, $names, true ) )
+                $list[$name] = self::endpoint( $name, $row->toSettings() );
+        }
+        return $list;
+    }
+
+    /**
+     * The rows of the table whose name graphql.ini has too: they are not used while the settings one is there.
+     *
+     * @param eZINI|null $ini
+     * @return string[] names
+     */
+    public static function shadowed( $ini = null )
+    {
+        $names = self::configuredNames( $ini );
+        $shadowed = array();
+        foreach ( expGraphQLWebhookEndpoint::fetchList() as $row )
+            if ( in_array( (string)$row->attribute( 'name' ), $names, true ) )
+                $shadowed[] = (string)$row->attribute( 'name' );
+        return $shadowed;
+    }
+
+    /**
+     * Whether the installation has any end point, in graphql.ini or in the table (the cronjob part and the event
+     * listener do nothing without one).
+     *
+     * @return bool
+     */
+    public static function hasEndpoints()
+    {
+        if ( self::configuredNames() )
+            return true;
+        if ( !expGraphQLWebhookEndpoint::tableExists() )
+            return false;
+        try
+        {
+            return (int)expGraphQLWebhookEndpoint::count( expGraphQLWebhookEndpoint::definition() ) > 0;
+        }
+        catch ( Throwable $e )
+        {
+            return false;
+        }
     }
 
     /**
@@ -205,6 +285,8 @@ class expGraphQLWebhooks
             'enabled' => ( isset( $settings['Enabled'] ) ? (string)$settings['Enabled'] : 'enabled' ) !== 'disabled',
             // queue: each delivery is a job of the job queue (expqueue) while it is active, else the outbox
             'delivery' => ( isset( $settings['Delivery'] ) ? trim( (string)$settings['Delivery'] ) : '' ) === 'queue' ? 'queue' : 'outbox',
+            // ini: a block of graphql.ini (read-only for the API); table: a row of exp_webhook_endpoint
+            'source' => ( isset( $settings['Source'] ) ? (string)$settings['Source'] : '' ) === 'table' ? 'table' : 'ini',
         );
         if ( $endpoint['secret'] === '' )
             $endpoint['secret'] = self::defaultSecretName( $name );
@@ -352,7 +434,7 @@ class expGraphQLWebhooks
      * @param string $secret
      * @param string $timestamp X-Exponential-Timestamp
      * @param string $body
-     * @param string $signature X-Exponential-Signature
+     * @param string $signature X-Exponential-Signature (one signature, or two separated by a comma)
      * @param int $tolerance
      * @param int|null $now
      * @return string '' when valid, else why not (stale_timestamp, bad_signature)
@@ -362,7 +444,14 @@ class expGraphQLWebhooks
         $now = $now === null ? time() : (int)$now;
         if ( !ctype_digit( (string)$timestamp ) || abs( $now - (int)$timestamp ) > $tolerance )
             return 'stale_timestamp';
-        return hash_equals( self::signature( $secret, (int)$timestamp, $body ), (string)$signature ) ? '' : 'bad_signature';
+        // during the grace period of a rotation the header carries two signatures (comma separated): one must match
+        $expected = self::signature( $secret, (int)$timestamp, $body );
+        foreach ( explode( ',', (string)$signature ) as $one )
+        {
+            if ( hash_equals( $expected, trim( $one ) ) )
+                return '';
+        }
+        return 'bad_signature';
     }
 
     /**
@@ -453,7 +542,33 @@ class expGraphQLWebhooks
      * @return array events (read), queued (deliveries put in the outbox), lost (events removed from the journal before
      *               they were read), position
      */
-    public function dispatch( $limit = 1000 )
+    /**
+     * Whether an event is for one recipient only (a kind declared with recipient): such an event never goes to an end
+     * point.
+     *
+     * @param array $event a journal record
+     * @return bool
+     */
+    public static function forOneRecipient( array $event )
+    {
+        if ( !empty( $event['recipientId'] ) )
+            return true;
+        $kind = isset( $event['event'] ) ? (string)$event['event'] : '';
+        if ( !expGraphQLEvents::isPackageKind( $kind ) )
+            return false;
+        try
+        {
+            $definition = expGraphQLEventKinds::forSiteAccess()->definition( $kind );
+        }
+        catch ( Throwable $e )
+        {
+            // the kinds cannot be read: a package event is not sent rather than sent to the wrong reader
+            return true;
+        }
+        return is_array( $definition ) && !empty( $definition['recipient'] );
+    }
+
+        public function dispatch( $limit = 1000 )
     {
         $cursor = $this->cursor();
         if ( $cursor === null )
@@ -466,6 +581,10 @@ class expGraphQLWebhooks
         foreach ( $read['events'] as $event )
         {
             unset( $event['_position'] );
+            // an event for one recipient (a notification) is that user's alone: never sent to an end point, also when its
+            // record lacks the recipient (written by an older kernel) but its kind is declared for one
+            if ( self::forOneRecipient( $event ) )
+                continue;
             foreach ( $this->endpoints as $endpoint )
             {
                 if ( $this->wants( $endpoint, $event ) && $this->queue( $endpoint['name'], $event ) )
@@ -481,16 +600,19 @@ class expGraphQLWebhooks
      *
      * @param string $endpoint
      * @param array $event a record of the journal
+     * @param string|null $id the delivery id (a replay keeps the delivery's own); null: a new one
+     * @param bool $outbox true: the outbox also for Delivery=queue (a replay: the job queue would answer the job it
+     *        ran already for the same delivery id)
      * @return string|null the delivery id
      */
-    public function queue( $endpoint, array $event )
+    public function queue( $endpoint, array $event, $id = null, $outbox = false )
     {
-        $id = expGraphQLEvents::newId();
+        $id = $id !== null && self::isDeliveryId( $id ) ? (string)$id : expGraphQLEvents::newId();
         $entry = array( 'id' => $id, 'endpoint' => (string)$endpoint, 'event' => $event, 'attempts' => 0, 'next' => $this->now(),
                         'created' => $this->now(), 'lastStatus' => null, 'lastError' => null );
         // Delivery=queue: a job of the job queue, run by its workers with their leases, retries and dead letter; the
         // outbox when the queue is not there or refuses the job
-        if ( isset( $this->endpoints[$endpoint]['delivery'] ) && $this->endpoints[$endpoint]['delivery'] === 'queue' && $this->queueAvailable() )
+        if ( !$outbox && isset( $this->endpoints[$endpoint]['delivery'] ) && $this->endpoints[$endpoint]['delivery'] === 'queue' && $this->queueAvailable() )
         {
             try
             {
@@ -680,7 +802,7 @@ class expGraphQLWebhooks
                 $error = 'the signing secret ' . $endpoint['secret'] . ' is not set (Setup > Secrets)';
             else
             {
-                list( $body, $headers ) = $this->request( $endpoint, $entry['event'], $entry['id'], $entry['attempts'], $secret );
+                list( $body, $headers ) = $this->request( $endpoint, $entry['event'], $entry['id'], $entry['attempts'], $secret, null, $this->previousSecret( $endpoint ) );
                 list( $status, $error ) = $this->send( $endpoint['url'], $body, $headers );
             }
         }
@@ -723,9 +845,10 @@ class expGraphQLWebhooks
      * @param int $attempt
      * @param string $secret
      * @param int|null $timestamp
+     * @param string|null $previousSecret the secret a rotation replaced, while its grace period lasts: signed with too
      * @return array( body, headers[] )
      */
-    public function request( array $endpoint, array $event, $deliveryId, $attempt, $secret, $timestamp = null )
+    public function request( array $endpoint, array $event, $deliveryId, $attempt, $secret, $timestamp = null, $previousSecret = null )
     {
         $public = expGraphQLEvents::publicFields( $event );
         $extensions = array( 'schema' => self::SCHEMA, 'webhook' => $endpoint['name'], 'delivery' => (string)$deliveryId, 'attempt' => (int)$attempt );
@@ -750,7 +873,8 @@ class expGraphQLWebhooks
                           'X-Exponential-Event-Id: ' . $public['id'],
                           'X-Exponential-Delivery: ' . $deliveryId,
                           'X-Exponential-Timestamp: ' . $timestamp,
-                          'X-Exponential-Signature: ' . self::signature( $secret, $timestamp, (string)$body ) );
+                          'X-Exponential-Signature: ' . self::signature( $secret, $timestamp, (string)$body )
+                          . ( $previousSecret !== null && $previousSecret !== '' ? ', ' . self::signature( $previousSecret, $timestamp, (string)$body ) : '' ) );
         return array( (string)$body, $headers );
     }
 
@@ -817,7 +941,7 @@ class expGraphQLWebhooks
         if ( $secret === null || $secret === '' )
             return array( 'status' => 0, 'error' => 'the signing secret ' . $endpoint['secret'] . ' is not set (Setup > Secrets)', 'ms' => 0, 'body' => '', 'headers' => array() );
         $id = expGraphQLEvents::newId();
-        list( $body, $headers ) = $this->request( $endpoint, self::pingEvent(), $id, 1, $secret );
+        list( $body, $headers ) = $this->request( $endpoint, self::pingEvent(), $id, 1, $secret, null, $this->previousSecret( $endpoint ) );
         $started = microtime( true );
         list( $status, $error ) = $this->send( $endpoint['url'], $body, $headers );
         $ms = (int)round( ( microtime( true ) - $started ) * 1000 );
@@ -834,7 +958,9 @@ class expGraphQLWebhooks
     public static function maskSignature( array $headers )
     {
         return array_map( function ( $header ) {
-            return stripos( $header, 'X-Exponential-Signature:' ) === 0 ? 'X-Exponential-Signature: sha256=…' : $header;
+            if ( stripos( $header, 'X-Exponential-Signature:' ) !== 0 )
+                return $header;
+            return 'X-Exponential-Signature: ' . implode( ', ', array_fill( 0, substr_count( $header, 'sha256=' ) ?: 1, 'sha256=…' ) );
         }, $headers );
     }
 
@@ -1026,6 +1152,9 @@ class expGraphQLWebhooks
                 $changes[] = $change( 'add', $block, $variable, $value );
         }
         $changes[] = $change( 'set', $block, 'Secret', $endpoint['secret'] );
+        // switched off and on again: written only when the settings name it (webhooks.update)
+        if ( isset( $settings['Enabled'] ) )
+            $changes[] = $change( 'set', $block, 'Enabled', $endpoint['enabled'] ? 'enabled' : 'disabled' );
         $changes[] = $change( 'set', $block, 'Payload', $endpoint['payload'] );
         // the delivery mode: written for queue, and for outbox when the settings name it (a change back from queue)
         if ( $endpoint['delivery'] === 'queue' || isset( $settings['Delivery'] ) )
@@ -1049,6 +1178,551 @@ class expGraphQLWebhooks
     {
         return array( array( 'scope' => 'global', 'file' => 'graphql', 'op' => 'remove', 'block' => 'GraphQLWebhooks', 'variable' => 'EndpointList', 'value' => (string)$name ),
                       array( 'scope' => 'global', 'file' => 'graphql', 'op' => 'removeBlock', 'block' => 'GraphQLWebhook_' . $name, 'variable' => '', 'value' => '' ) );
+    }
+
+    /**
+     * Adds or changes an end point and, when its signing secret is not stored yet, makes one, as Setup > GraphQL does
+     * (graphql/playground) and the set webhooks of the API (webhooks.create, webhooks.update). An end point of
+     * graphql.ini is changed in settings/override; any other is a row of the table exp_webhook_endpoint, or, while the
+     * table does not exist yet, a block in settings/override as before.
+     *
+     * @param string $name
+     * @param array $settings as addChanges()
+     * @return array( 'state' => 'new' (a new secret, in 'secret', to be shown this once) | 'kept' (the stored secret
+     *                stays) | 'not_written' (the settings or the row, 'error' says why) | 'secret_not_stored',
+     *                'secret' => string|null, 'error' => string|null, 'endpoint' => array|null )
+     * @throws expGraphQLError BAD_USER_INPUT when the name or the end point would not work
+     */
+    public static function save( $name, array $settings )
+    {
+        if ( !preg_match( self::NAME_PATTERN, (string)$name ) )
+            throw new expGraphQLError( 'the name must be lower case letters, digits and _, starting with a letter', expGraphQLError::BAD_USER_INPUT );
+        if ( !in_array( $name, self::configuredNames(), true ) && expGraphQLWebhookEndpoint::tableExists() )
+        {
+            $settings['Source'] = 'table';
+            $error = self::storeRow( $name, $settings );
+            if ( $error !== null )
+                return array( 'state' => 'not_written', 'secret' => null, 'endpoint' => null, 'error' => $error );
+        }
+        else
+        {
+            unset( $settings['Source'] );
+            $changes = self::addChanges( $name, $settings );
+            $result = expGraphQLSetup::apply( $changes, false );
+            if ( !$result['ok'] )
+                return array( 'state' => 'not_written', 'secret' => null, 'endpoint' => null,
+                              'error' => implode( '; ', array_filter( array_column( $result['files'], 'error' ) ) ) );
+        }
+        self::fromSettings()->startCursor();
+        $endpoint = self::endpoint( $name, $settings );
+        if ( expSecrets::has( $endpoint['secret'] ) )
+            return array( 'state' => 'kept', 'secret' => null, 'endpoint' => $endpoint, 'error' => null );
+        $secret = self::newSecret();
+        if ( !self::storeSecret( $endpoint, $secret ) )
+            return array( 'state' => 'secret_not_stored', 'secret' => null, 'endpoint' => $endpoint, 'error' => null );
+        return array( 'state' => 'new', 'secret' => $secret, 'endpoint' => $endpoint, 'error' => null );
+    }
+
+    /**
+     * Writes an end point as a row of exp_webhook_endpoint (a new one, or the row of that name changed).
+     *
+     * @param string $name
+     * @param array $settings as addChanges()
+     * @return string|null why it was not written; null when it is
+     * @throws expGraphQLError BAD_USER_INPUT when the end point would not work
+     */
+    protected static function storeRow( $name, array $settings )
+    {
+        $endpoint = self::endpoint( $name, $settings );
+        if ( $endpoint['problem'] !== '' )
+            throw new expGraphQLError( $endpoint['problem'], expGraphQLError::BAD_USER_INPUT );
+        $now = time();
+        $userId = class_exists( 'eZUser' ) ? (int)eZUser::currentUserID() : 0;
+        $row = expGraphQLWebhookEndpoint::fetchByName( $name );
+        if ( !$row instanceof expGraphQLWebhookEndpoint )
+            $row = new expGraphQLWebhookEndpoint( array( 'created' => $now, 'creator_id' => $userId ) );
+        $row->fromEndpoint( $settings, $endpoint );
+        $row->setAttribute( 'modified', $now );
+        $row->setAttribute( 'modifier_id', $userId );
+        try
+        {
+            $row->store();
+        }
+        catch ( Throwable $e )
+        {
+            return 'the row of exp_webhook_endpoint could not be written: ' . $e->getMessage();
+        }
+        return null;
+    }
+
+    /**
+     * Moves end points of graphql.ini into the table (exp:graphql:webhooks --import): each becomes a row with the same
+     * settings and the same signing secret name (the secret stays in the secret store as it is, as do the cursor, the
+     * outbox and a rotation in its grace period), then its block is taken out of settings/override. An end point that
+     * is set in another settings file (a siteaccess, an extension) keeps that block: graphql.ini still wins over the
+     * row until the block is taken out there.
+     *
+     * @param string[]|null $names only these; null: every end point of graphql.ini
+     * @param bool $dryRun only tell what would be done
+     * @return array[] name => array( 'state' => 'imported' | 'would_import' | 'exists' (a row of the name is there:
+     *                 nothing changed) | 'not_found' | 'broken' (the end point has a problem; 'error') | 'not_written'
+     *                 ('error') | 'kept_in_settings' (imported, but graphql.ini outside settings/override still has it),
+     *                 'error' => string|null )
+     */
+    public static function importIni( $names = null, $dryRun = true )
+    {
+        $ini = eZINI::instance( 'graphql.ini' );
+        $endpoints = self::endpoints( $ini );
+        $report = array();
+        if ( !expGraphQLWebhookEndpoint::tableExists() )
+        {
+            foreach ( $names === null ? array_keys( $endpoints ) : $names as $name )
+                $report[$name] = array( 'state' => 'not_written', 'error' => 'the table exp_webhook_endpoint does not exist yet: run ./console exp:upgrade first' );
+            return $report;
+        }
+        foreach ( $names === null ? array_keys( $endpoints ) : $names as $name )
+        {
+            if ( !isset( $endpoints[$name] ) )
+            {
+                $report[$name] = array( 'state' => 'not_found', 'error' => null );
+                continue;
+            }
+            $endpoint = $endpoints[$name];
+            if ( $endpoint['problem'] !== '' )
+            {
+                $report[$name] = array( 'state' => 'broken', 'error' => $endpoint['problem'] );
+                continue;
+            }
+            if ( expGraphQLWebhookEndpoint::fetchByName( $name ) instanceof expGraphQLWebhookEndpoint )
+            {
+                $report[$name] = array( 'state' => 'exists', 'error' => null );
+                continue;
+            }
+            if ( $dryRun )
+            {
+                $report[$name] = array( 'state' => 'would_import', 'error' => null );
+                continue;
+            }
+            $settings = array( 'URL' => $endpoint['url'], 'Events' => $endpoint['events'], 'SiteAccessList' => $endpoint['siteAccesses'],
+                               'ClassList' => $endpoint['classes'], 'SubtreeList' => $endpoint['subtrees'], 'Secret' => $endpoint['secret'],
+                               'Payload' => $endpoint['payload'], 'Query' => $endpoint['query'], 'QueryUser' => $endpoint['user'],
+                               'Delivery' => $endpoint['delivery'], 'Enabled' => $endpoint['enabled'] ? 'enabled' : 'disabled', 'Source' => 'table' );
+            $error = self::storeRow( $name, $settings );
+            if ( $error === null )
+            {
+                $result = expGraphQLSetup::apply( self::removeChanges( $name ), false );
+                if ( !$result['ok'] )
+                    $error = 'the row is written, but settings/override could not be changed: ' . implode( '; ', array_filter( array_column( $result['files'], 'error' ) ) );
+            }
+            $report[$name] = array( 'state' => $error === null ? 'imported' : 'not_written', 'error' => $error );
+        }
+        if ( !$dryRun )
+        {
+            eZINI::resetInstance( 'graphql.ini' );
+            $left = self::configuredNames( eZINI::instance( 'graphql.ini' ) );
+            foreach ( $report as $name => $item )
+                if ( $item['state'] === 'imported' && in_array( $name, $left, true ) )
+                    $report[$name] = array( 'state' => 'kept_in_settings',
+                                            'error' => 'graphql.ini outside settings/override still has the end point; it wins over the row until its block is taken out there' );
+        }
+        return $report;
+    }
+
+    /**
+     * Removes an end point (its block in settings/override, or its row of exp_webhook_endpoint), and its signing secret
+     * when it is the end point's own (the default name), as Setup > GraphQL does and webhooks.delete.
+     *
+     * @param array $endpoint endpoint()
+     * @return string|null why the settings could not be written; null when it is removed
+     */
+    public static function removeEndpoint( array $endpoint )
+    {
+        if ( isset( $endpoint['source'] ) && $endpoint['source'] === 'table' )
+        {
+            $row = expGraphQLWebhookEndpoint::fetchByName( $endpoint['name'] );
+            if ( $row instanceof expGraphQLWebhookEndpoint )
+            {
+                try
+                {
+                    $row->remove();
+                }
+                catch ( Throwable $e )
+                {
+                    return 'the row of exp_webhook_endpoint could not be removed: ' . $e->getMessage();
+                }
+            }
+        }
+        else
+        {
+            $result = expGraphQLSetup::apply( self::removeChanges( $endpoint['name'] ), false );
+            if ( !$result['ok'] )
+                return implode( '; ', array_filter( array_column( $result['files'], 'error' ) ) );
+        }
+        if ( $endpoint['secret'] === self::defaultSecretName( $endpoint['name'] ) )
+            expSecrets::remove( $endpoint['secret'] );
+        return null;
+    }
+
+    /**
+     * @param string $id
+     * @return bool it has the form of a delivery id (expGraphQLEvents::newId())
+     */
+    public static function isDeliveryId( $id )
+    {
+        return is_string( $id ) && preg_match( '/^\d{10,20}-[0-9a-f]{8}$/', $id ) === 1;
+    }
+
+    /**
+     * Whether a user may see the webhooks (Setup > GraphQL, the reads of the feature set webhooks): webhook/read,
+     * webhook/manage, or, as before these functions, graphql/administrate (the upgrade path: nobody loses access).
+     *
+     * @param eZUser|null $user null: the current user
+     * @return bool
+     */
+    public static function mayRead( $user = null )
+    {
+        return self::mayManage( $user ) || self::has( $user, 'webhook', 'read' );
+    }
+
+    /**
+     * Whether a user may change the webhooks (add, change, remove, rotate, test, replay): webhook/manage, or
+     * graphql/administrate (the upgrade path).
+     *
+     * @param eZUser|null $user null: the current user
+     * @return bool
+     */
+    public static function mayManage( $user = null )
+    {
+        return self::has( $user, 'webhook', 'manage' ) || self::has( $user, 'graphql', 'administrate' );
+    }
+
+    /**
+     * @return bool the user has the function without limitation (these functions take none)
+     */
+    protected static function has( $user, $module, $function )
+    {
+        $user = $user instanceof eZUser ? $user : eZUser::currentUser();
+        $access = $user->hasAccessTo( $module, $function );
+        return isset( $access['accessWord'] ) && $access['accessWord'] !== 'no';
+    }
+
+    /**
+     * @param string $secretName the name of an end point's signing secret
+     * @return string the name its previous secret is kept under during a grace period
+     */
+    public static function previousSecretName( $secretName )
+    {
+        return (string)$secretName . '.previous';
+    }
+
+    /**
+     * Replaces the signing secret of an end point with a new one, keeping the old one for $graceSeconds: until then
+     * every delivery carries the signatures of both (request()). Without a grace period the old secret is gone at
+     * once, as rotateSecret() does.
+     *
+     * @param string $name an end point
+     * @param int $graceSeconds 0 to GRACE_MAX
+     * @return array|null secret (the new one, to be shown this once), graceUntil (epoch seconds, null without a period);
+     *                    null when the end point is unknown, its secret is read from the environment, or a secret
+     *                    could not be stored
+     */
+    public function rotate( $name, $graceSeconds = 0 )
+    {
+        if ( !isset( $this->endpoints[$name] ) || strpos( $this->endpoints[$name]['secret'], 'env:' ) === 0 )
+            return null;
+        $endpoint = $this->endpoints[$name];
+        $grace = max( 0, min( self::GRACE_MAX, (int)$graceSeconds ) );
+        $old = $this->secret( $endpoint );
+        $previousName = self::previousSecretName( $endpoint['secret'] );
+        $rotations = $this->rotations();
+        $until = null;
+        if ( $grace > 0 && $old !== null && $old !== '' )
+        {
+            $until = $this->now() + $grace;
+            if ( !$this->writeSecret( $previousName, $old, 'Previous signing secret of the GraphQL webhook ' . $name . ', accepted until ' . gmdate( 'c', $until ) ) )
+                return null;
+            $rotations[$name] = array( 'previous' => $previousName, 'until' => $until );
+        }
+        else
+        {
+            if ( isset( $rotations[$name] ) )
+                $this->writeSecret( $previousName, null );
+            unset( $rotations[$name] );
+        }
+        $secret = self::newSecret();
+        $stored = $this->secretWriter !== null ? $this->writeSecret( $endpoint['secret'], $secret ) : self::storeSecret( $endpoint, $secret );
+        if ( !$stored )
+            return null;
+        $this->writeRotations( $rotations );
+        return array( 'secret' => $secret, 'graceUntil' => $until );
+    }
+
+    /**
+     * @param string $name an end point
+     * @return int|null the end of the grace period of its last rotation (epoch seconds), null when none lasts
+     */
+    public function graceUntil( $name )
+    {
+        $rotations = $this->rotations();
+        return isset( $rotations[$name] ) && (int)$rotations[$name]['until'] > $this->now() ? (int)$rotations[$name]['until'] : null;
+    }
+
+    /**
+     * Forgets the grace period of an end point and its previous secret (the end point is removed).
+     *
+     * @param string $name
+     */
+    public function forgetRotation( $name )
+    {
+        $rotations = $this->rotations();
+        if ( !isset( $rotations[$name] ) )
+            return;
+        $this->writeSecret( (string)$rotations[$name]['previous'], null );
+        unset( $rotations[$name] );
+        $this->writeRotations( $rotations );
+    }
+
+    /**
+     * The previous secret of an end point while the grace period of its rotation lasts; once it is over the previous
+     * secret is removed from the store and null answered.
+     *
+     * @param array $endpoint
+     * @return string|null
+     */
+    protected function previousSecret( array $endpoint )
+    {
+        $rotations = $this->rotations();
+        if ( !isset( $rotations[$endpoint['name']] ) )
+            return null;
+        if ( (int)$rotations[$endpoint['name']]['until'] <= $this->now() )
+        {
+            $this->forgetRotation( $endpoint['name'] );
+            return null;
+        }
+        $value = $this->secretReader !== null ? call_user_func( $this->secretReader, (string)$rotations[$endpoint['name']]['previous'] )
+                                              : ( class_exists( 'expSecrets' ) ? expSecrets::get( (string)$rotations[$endpoint['name']]['previous'] ) : null );
+        return $value === null || $value === '' ? null : (string)$value;
+    }
+
+    /** @param array $rotations name => array( previous, until ) */
+    protected function writeRotations( array $rotations )
+    {
+        if ( expGraphQLEvents::ensureDirectory( $this->dir ) )
+            self::writeJson( $this->dir . '/rotations.json', $rotations );
+    }
+
+    /** @return array name => array( previous, until ) */
+    protected function rotations()
+    {
+        $data = self::readJson( $this->dir . '/rotations.json' );
+        return is_array( $data ) ? $data : array();
+    }
+
+    /**
+     * @param string $name a secret's name
+     * @param string|null $value null: remove it
+     * @param string $description
+     * @return bool
+     */
+    protected function writeSecret( $name, $value, $description = '' )
+    {
+        if ( $this->secretWriter !== null )
+            return (bool)call_user_func( $this->secretWriter, $name, $value );
+        if ( !class_exists( 'expSecrets' ) )
+            return false;
+        if ( $value === null )
+            return (bool)expSecrets::remove( $name ) || !expSecrets::has( $name );
+        return (bool)expSecrets::set( $name, (string)$value, self::SECRET_SCOPE, $description );
+    }
+
+    /**
+     * Sends a delivery again, with its own delivery id (receivers de-duplicate by it) through the outbox:
+     * - a failed one (failed/) goes back to the outbox with its attempts counted from 0;
+     * - a delivered one (the log) is rebuilt from the journal, while the journal still keeps its event.
+     * The end point must still be configured and want the event; an event for one recipient never goes.
+     *
+     * @param string $deliveryId
+     * @param bool $dryRun true: every check, nothing written (queued stays false, reason null when it would go)
+     * @return array delivery, endpoint, queued (bool), reason: null when queued, else pending (still waiting in the
+     *               outbox), not_found (no such delivery), endpoint_gone, event_gone (no longer in the journal, or a
+     *               test ping), recipient_only, not_wanted (the end point no longer asks for it), not_written
+     */
+    public function replay( $deliveryId, $dryRun = false )
+    {
+        $answer = array( 'delivery' => (string)$deliveryId, 'endpoint' => null, 'queued' => false, 'reason' => null );
+        if ( !self::isDeliveryId( $deliveryId ) )
+            return array_replace( $answer, array( 'reason' => 'not_found' ) );
+        $waiting = glob( $this->dir . '/outbox/' . $deliveryId . '-*.json' );
+        if ( $waiting )
+            return array_replace( $answer, array( 'endpoint' => substr( basename( $waiting[0], '.json' ), strlen( $deliveryId ) + 1 ), 'reason' => 'pending' ) );
+        $failed = glob( $this->dir . '/failed/' . $deliveryId . '-*.json' );
+        if ( $failed )
+        {
+            $entry = self::readJson( $failed[0] );
+            if ( !is_array( $entry ) || !isset( $entry['endpoint'], $entry['event'] ) )
+                return array_replace( $answer, array( 'reason' => 'not_found' ) );
+            $answer['endpoint'] = (string)$entry['endpoint'];
+            $refusal = $this->replayRefusal( $entry['endpoint'], (array)$entry['event'] );
+            if ( $refusal !== null )
+                return array_replace( $answer, array( 'reason' => $refusal ) );
+            if ( $dryRun )
+                return $answer;
+            if ( $this->queue( $entry['endpoint'], (array)$entry['event'], $deliveryId, true ) === null )
+                return array_replace( $answer, array( 'reason' => 'not_written' ) );
+            @unlink( $failed[0] );
+            return array_replace( $answer, array( 'queued' => true ) );
+        }
+        $line = null;
+        foreach ( array_reverse( $this->recent( 100000 ) ) as $candidate )
+        {
+            if ( isset( $candidate['delivery'] ) && $candidate['delivery'] === $deliveryId )
+            {
+                $line = $candidate;
+                break;
+            }
+        }
+        if ( $line === null )
+            return array_replace( $answer, array( 'reason' => 'not_found' ) );
+        $answer['endpoint'] = (string)$line['endpoint'];
+        $events = isset( $line['eventId'] ) && $line['eventId'] !== '' ? $this->journalEvents( array( (string)$line['eventId'] ) ) : array();
+        if ( !isset( $events[$line['eventId']] ) )
+            return array_replace( $answer, array( 'reason' => 'event_gone' ) );
+        $refusal = $this->replayRefusal( $line['endpoint'], $events[$line['eventId']] );
+        if ( $refusal !== null )
+            return array_replace( $answer, array( 'reason' => $refusal ) );
+        if ( $dryRun )
+            return $answer;
+        if ( $this->queue( $line['endpoint'], $events[$line['eventId']], $deliveryId, true ) === null )
+            return array_replace( $answer, array( 'reason' => 'not_written' ) );
+        return array_replace( $answer, array( 'queued' => true ) );
+    }
+
+    /**
+     * Sends again the deliveries of an end point logged between two times (replay() each, newest attempt of each
+     * delivery counted), at most REPLAY_MAX.
+     *
+     * @param string $endpoint
+     * @param int $from epoch seconds
+     * @param int $to epoch seconds
+     * @param string $result gave-up (default: the deliveries given up), sent, or any
+     * @param bool $dryRun true: every check, nothing written (replay())
+     * @return array[] the answers of replay(), oldest first; more (bool) when there were more than REPLAY_MAX
+     */
+    public function replayRange( $endpoint, $from, $to, $result = 'gave-up', $dryRun = false )
+    {
+        $last = array();
+        foreach ( $this->recent( 100000 ) as $line )
+        {
+            if ( !isset( $line['delivery'], $line['endpoint'], $line['time'] ) || $line['endpoint'] !== $endpoint
+                 || (int)$line['time'] < (int)$from || (int)$line['time'] > (int)$to || !self::isDeliveryId( (string)$line['delivery'] ) )
+                continue;
+            unset( $last[$line['delivery']] );
+            $last[$line['delivery']] = isset( $line['result'] ) ? (string)$line['result'] : '';
+        }
+        $ids = array();
+        foreach ( $last as $id => $lastResult )
+            if ( $result === 'any' || $lastResult === $result )
+                $ids[] = (string)$id;
+        $items = array();
+        foreach ( array_slice( $ids, 0, self::REPLAY_MAX ) as $id )
+            $items[] = $this->replay( $id, $dryRun );
+        return array( 'items' => $items, 'more' => count( $ids ) > self::REPLAY_MAX );
+    }
+
+    /**
+     * What is wrong with the time range of a replay (webhooks.replay, exp:graphql:webhooks --replay), shared by both.
+     *
+     * @param int|false $from epoch seconds (false: not a date)
+     * @param int|false $to epoch seconds (false: not a date)
+     * @return string|null null when the range can be replayed
+     */
+    public static function replayRangeProblem( $from, $to )
+    {
+        if ( $from === false || $to === false || $from === null || $to === null )
+            return 'from and to must be dates (ISO 8601).';
+        if ( (int)$to < (int)$from )
+            return 'to must not be before from.';
+        if ( (int)$to - (int)$from > self::REPLAY_RANGE_MAX )
+            return 'from and to must be at most 7 days apart.';
+        return null;
+    }
+
+    /**
+     * Why an end point's signing secret cannot be rotated (webhooks.secret.rotate, exp:graphql:webhooks --rotate).
+     *
+     * @param string $name
+     * @return array|null null when it can; else array( status, message ): 404 no such end point, 422 read from the
+     *                    environment
+     */
+    public function rotateRefusal( $name )
+    {
+        if ( !isset( $this->endpoints[$name] ) )
+            return array( 404, 'There is no webhook ' . $name . '.' );
+        if ( strpos( (string)$this->endpoints[$name]['secret'], 'env:' ) === 0 )
+            return array( 422, 'The signing secret of ' . $name . ' is read from the environment variable '
+                               . substr( $this->endpoints[$name]['secret'], 4 ) . ': change it there.' );
+        return null;
+    }
+
+    /**
+     * @return string|null why an event cannot go to an end point again (endpoint_gone, recipient_only, not_wanted)
+     */
+    protected function replayRefusal( $endpoint, array $event )
+    {
+        if ( !isset( $this->endpoints[$endpoint] ) )
+            return 'endpoint_gone';
+        if ( self::forOneRecipient( $event ) )
+            return 'recipient_only';
+        if ( isset( $event['event'] ) && $event['event'] === expGraphQLEvents::PING )
+            return null;
+        return $this->wants( $this->endpoints[$endpoint], $event ) ? null : 'not_wanted';
+    }
+
+    /**
+     * The events of the journal with the given ids, read from the oldest file kept.
+     *
+     * @param string[] $ids
+     * @return array id => record
+     */
+    protected function journalEvents( array $ids )
+    {
+        $want = array_flip( $ids );
+        $found = array();
+        $generations = $this->journal->generations();
+        if ( !$generations )
+            return $found;
+        $position = $generations[0] . '.0';
+        $end = $this->journal->end();
+        for ( $guard = 0; $guard < 10000 && count( $found ) < count( $want ); $guard++ )
+        {
+            $read = $this->journal->read( $position, 500 );
+            foreach ( $read['events'] as $event )
+            {
+                if ( isset( $event['id'], $want[$event['id']] ) )
+                {
+                    unset( $event['_position'] );
+                    $found[(string)$event['id']] = $event;
+                }
+            }
+            if ( !$read['events'] || $read['position'] === $position || $read['position'] === $end )
+                break;
+            $position = $read['position'];
+        }
+        return $found;
+    }
+
+    /**
+     * Replaces the signing secret of an end point with a new one (webhooks.secret.rotate). Deliveries are signed when
+     * they are sent, so every delivery from now on, waiting ones included, carries the new signature.
+     *
+     * @param array $endpoint endpoint()
+     * @return string|null the new secret, to be shown this once; null when the secret is read from the environment
+     *                     (env:VARIABLE) or could not be stored
+     */
+    public static function rotateSecret( array $endpoint )
+    {
+        $secret = self::newSecret();
+        return self::storeSecret( $endpoint, $secret ) ? $secret : null;
     }
 
     /**

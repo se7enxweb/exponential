@@ -14964,6 +14964,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>سارِوٕے کھوتہٕ نَوِ مَواد، یُس جایزٕ خٲطرٕ رُکاونہٕ آمُت چھُ، تہٕ کُنہِ ژارِ پیٹھ عَمَل.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>میٲنؠ اِطلاع چینَل</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>یِتھ جاے توہہِ پرٛتھ قسمُک اِطلاع واتان چھُ: ای میل تہٕ بیٚیہِ۔</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>فِلٹَرس سٟتۍ کینہہ نہ میلان چھُ، یا توہہِ چھُنہٕ ہُن تام کینہہ سُوزمُت۔</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>اِطلاع چینَل</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>یہ سایٹ چھےٚ فیصلہٕ کران زِ پرٛتھ قسمُک اِطلاع کوت سوزنہٕ یِیہِ۔ یتہِ ہیٚکِو توہہِ تِم چینَل بند کٔرِتھ یِم توہہِ پننِس اَکاوُنٹس خٲطرٕ چھِنہٕ یژھان۔ اَنتِظامس منٛز اِطلاعن ہٕنز فہرست چھےٚ ہمیشہ چالوٗ روزان۔</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>اَنتِظامس منٛز فہرست</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>ای میل</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>براوزَر اِطلاع</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>لاگ</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>چیٹ</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>ایس ایم ایس</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>پُش اِطلاع</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>توہہِ ہٕنز پسند آیہِ محفوظ کرنہٕ۔</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>توہہِ ہٕنز کینژھا پسند ہیچِ نہٕ محفوظ کرنہٕ یِتھ۔ صفحہ چھُ ہاوان زِ وۄنۍ کیاہ محفوظ چھُ۔</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>اِطلاعن ہٕنز کانٛہہ قسم چھےٚ نہٕ</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>یہ سایٹ چھےٚ نہٕ وۄنۍ کانٛہہ اِطلاع سوزان۔</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>وۄنۍ چھُنہٕ کینہہ بدلاوُن: یہ سایٹ چھےٚ پرٛتھ قسمُک اِطلاع صرف فہرستس منٛز سوزان۔</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>اِطلاعُک قسم</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>چینَل</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind خٲطرٕ چینَل</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>ہمیشہ چالوٗ</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>یتھ سایٹس پیٹھ چھُنہٕ سیٹ اَپ کرنہٕ آمُت</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>میٲنؠ پسند محفوظ کٔرِو</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>کھولو</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>چینَل</translation>
     </message>
 </context>
 </TS>

@@ -14964,6 +14964,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>უახლესი შიგთავსი, რაც შემოწმებისთვის არის შეჩერებული, და მოქმედებები მონიშნულზე.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>ჩემი შეტყობინებების არხები</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>სად იღებთ თითოეული სახის შეტყობინებას: ელფოსტა და სხვა.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>ფილტრს არაფერი შეესაბამება ან თქვენთვის ჯერ არაფერი გამოგზავნილა.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>შეტყობინებების არხები</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>ეს საიტი წყვეტს, სად გაიგზავნება თითოეული სახის შეტყობინება. აქ შეგიძლიათ გამორთოთ არხები, რომლებიც თქვენი ანგარიშისთვის არ გსურთ. შეტყობინებების სია ადმინისტრირებაში ყოველთვის ჩართული რჩება.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>სია ადმინისტრირებაში</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>ელფოსტა</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>ბრაუზერის შეტყობინება</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>ჟურნალი</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>ჩატი</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push-შეტყობინებები</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>თქვენი არჩევანი შენახულია.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>თქვენი არჩევანის ნაწილის შენახვა ვერ მოხერხდა. გვერდზე ნაჩვენებია ის, რაც ახლა შენახულია.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>შეტყობინებების სახეები არ არის</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>ეს საიტი ამჟამად შეტყობინებებს არ აგზავნის.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>ამჟამად გადასართავი არაფერია: ეს საიტი ყველა სახის შეტყობინებას მხოლოდ სიაში აგზავნის.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>შეტყობინების სახე</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>არხები</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>არხები: %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>ყოველთვის ჩართულია</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>ამ საიტზე არ არის დაყენებული</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>ჩემი არჩევანის შენახვა</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>გახსნა</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>არხები</translation>
     </message>
 </context>
 </TS>

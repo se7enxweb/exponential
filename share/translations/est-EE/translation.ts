@@ -14903,6 +14903,14 @@ Märkus: pakette ei desinstallita.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Uusim sisu, ülevaatuseks kinni peetud sisu ja toimingud valikuga.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Minu teavituskanalid</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Kuhu saad iga liiki teavitused: e-post ja muu.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87635,6 +87643,86 @@ Peate sõlme klassi vahetamisfunktsiooniga muutma.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Ükski ei vasta filtrile või sulle pole veel midagi saadetud.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Teavituskanalid</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>See sait otsustab, kuhu iga liiki teavitus saadetakse. Siin saad välja lülitada kanalid, mida sa oma konto jaoks ei soovi. Halduses olev teavituste loend jääb alati sisse.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Loend halduses</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-post</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Brauseri teade</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Logi</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Vestlus</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>Tekstisõnum</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Tõuketeavitus</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Sinu valikud on salvestatud.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Mõnda sinu valikut ei õnnestunud salvestada. Lehel on näha, mis on praegu salvestatud.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Teavituste liike pole</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>See sait ei saada praegu ühtegi teavitust.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Praegu pole midagi ümber lülitada: see sait saadab iga liiki teavitused ainult loendisse.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Teavituse liik</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanalid</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanalid: %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Alati sees</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Sellel saidil seadistamata</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Salvesta minu valikud</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87665,6 +87753,10 @@ Peate sõlme klassi vahetamisfunktsiooniga muutma.</translation>
     <message>
         <source>Open</source>
         <translation>Ava</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanalid</translation>
     </message>
 </context>
 </TS>

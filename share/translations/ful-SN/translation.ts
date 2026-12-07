@@ -14964,6 +14964,14 @@ Maandu: Paketji ɗin ittaaka aafugo maɓɓe.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Loowdi kesi ndi, ko daraa ngam ƴeewndaagol, e golle e ko suɓaa.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Kanaaluuji tintinooje am</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Ɗoo keɓataa fannu tintinol kala: iimeel e goɗɗe.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ A haani waylude sifaa nokkuure ndee bee golle lomtugol.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Walaa ko jaɓi tamtirgol, malla walaa ko neldaa ma.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Kanaaluuji tintinooje</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Ndee lowre ina suɓa ɗoo fannu tintinol kala neldetee. Ɗoo aɗa waawi ñifde kanaaluuji ɗi aɗa yiɗaa e konte maa. Doggol tintinooje ngol woni e toppitagol ngol ina udditii sahaa kala.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Doggol e toppitagol</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Iimeel</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Tintinol e wanngorde</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Deftere golle</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Haaltugol</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Tintinol push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Suɓaaɗe maa mooftaama.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Won e suɓaaɗe maa mooftaaki. Hello ngoo ina hollira ko mooftaa jooni.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Alaa fannu tintinol</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Ndee lowre neldataa tintinol jooni.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Alaa ko waylotee jooni: ndee lowre ina nelda fannu tintinol kala e doggol ngol tan.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Fannu tintinol</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanaaluuji</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanaaluuji %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Udditii sahaa kala</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Teelaaka e ndee lowre</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Mooftu suɓaaɗe am</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ A haani waylude sifaa nokkuure ndee bee golle lomtugol.</translation>
     <message>
         <source>Open</source>
         <translation>Udditaago</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanaaluuji</translation>
     </message>
 </context>
 </TS>

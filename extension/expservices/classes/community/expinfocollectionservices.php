@@ -36,9 +36,6 @@ class expInfoCollectionServices extends expServiceBase
             'args' => array( 'node_id' => 'int' ), 'returns' => 'anonymous, handling, type' ),
     );
 
-    /** Datatype => the POST variable the datatype reads while collecting. */
-    protected static $postNames = array( 'ezstring' => '_ezstring_data_text_', 'eztext' => '_data_text_', 'ezemail' => '_data_text_', 'ezinteger' => '_data_integer_',
-        'ezfloat' => '_data_float_', 'ezboolean' => '_data_boolean_', 'ezoption' => '_data_option_value_' );
 
     protected static function formObject( $id )
     {
@@ -46,16 +43,6 @@ class expInfoCollectionServices extends expServiceBase
         if ( !$o instanceof eZContentObject )
             throw new expServiceException( "No object $id", 404 );
         return $o;
-    }
-
-    /** The attributes of the current version that collect information. */
-    protected static function collectors( eZContentObject $o )
-    {
-        $list = array();
-        foreach ( $o->currentVersion()->contentObjectAttributes() as $a )
-            if ( $a->contentClassAttributeIsInformationCollector() )
-                $list[$a->contentClassAttribute()->attribute( 'identifier' )] = $a;
-        return $list;
     }
 
     protected static function fetchCollection( $id )
@@ -114,17 +101,11 @@ class expInfoCollectionServices extends expServiceBase
         self::guard( 'fields' );
         $node = self::node( self::arg( $args, 0, 'int' ), 'read' );
         $out = array();
-        foreach ( self::collectors( $node->attribute( 'object' ) ) as $id => $a )
+        foreach ( expInfoCollectionForm::formFields( $node->attribute( 'object' ) ) as $f )
         {
-            $ca = $a->contentClassAttribute();
-            $f = array( 'identifier' => $id, 'name' => $ca->attribute( 'name' ), 'type' => $ca->attribute( 'data_type_string' ), 'required' => (bool)$ca->attribute( 'is_required' ),
-                'supported' => isset( self::$postNames[$ca->attribute( 'data_type_string' )] ) );
-            if ( $ca->attribute( 'data_type_string' ) === 'ezoption' )
-            {
-                $f['choices'] = array();
-                foreach ( (array)$a->content()->attribute( 'option_list' ) as $c )
-                    $f['choices'][] = array( 'id' => (int)$c['id'], 'value' => $c['value'] );
-            }
+            // the answer of this service as before: choices only for ezoption
+            if ( $f['type'] !== 'ezoption' )
+                unset( $f['choices'] );
             $out[] = $f;
         }
         return self::ok( $out );
@@ -135,7 +116,7 @@ class expInfoCollectionServices extends expServiceBase
         self::guard( 'summary' );
         $o = self::formObject( self::arg( $args, 0, 'int' ) );
         $out = array();
-        foreach ( self::collectors( $o ) as $id => $a )
+        foreach ( expInfoCollectionForm::collectors( $o ) as $id => $a )
         {
             $counts = eZInformationCollection::fetchCountList( $a->attribute( 'id' ) );
             $dist = array();
@@ -177,7 +158,7 @@ class expInfoCollectionServices extends expServiceBase
         $o = self::formObject( self::arg( $args, 0, 'int' ) );
         $id = (int)$o->attribute( 'id' );
         $fields = array();
-        foreach ( self::collectors( $o ) as $ident => $a )
+        foreach ( expInfoCollectionForm::collectors( $o ) as $ident => $a )
             $fields[$ident] = $a->contentClassAttribute()->attribute( 'name' );
         $lines = array( self::csvLine( array_merge( array( 'collection', 'created', 'user' ), array_values( $fields ) ) ) );
         foreach ( (array)eZInformationCollection::fetchCollectionsList( $id, false, false, false, array( 'created', true ) ) as $c )
@@ -201,7 +182,7 @@ class expInfoCollectionServices extends expServiceBase
         $node = self::node( self::arg( $args, 0, 'int' ), 'read' );
         $o = $node->attribute( 'object' );
         return self::ok( array( 'anonymous' => (bool)eZInformationCollection::allowAnonymous( $o ), 'handling' => eZInformationCollection::userDataHandling( $o ),
-            'type' => eZInformationCollection::typeForObject( $o ), 'collects' => count( self::collectors( $o ) ) > 0 ) );
+            'type' => eZInformationCollection::typeForObject( $o ), 'collects' => count( expInfoCollectionForm::collectors( $o ) ) > 0 ) );
     }
 
     public static function submit( array $args )
@@ -211,92 +192,9 @@ class expInfoCollectionServices extends expServiceBase
         $values = self::post( 'fields', 'json' );
         if ( !is_array( $values ) )
             throw new expServiceException( 'fields is a JSON object: attribute identifier => value', 400 );
-        if ( !$o->canRead() )
-            throw new expServiceException( 'No read access to the form', 403 );
-        $collectors = self::collectors( $o );
-        if ( !$collectors )
-            throw new expServiceException( 'The object does not collect information', 404 );
-        $user = eZUser::currentUser();
-        $logged = $user->attribute( 'is_logged_in' );
-        if ( !$logged && !eZInformationCollection::allowAnonymous( $o ) )
-            throw new expServiceException( 'Anonymous users cannot submit this form: log in', 401 );
-        foreach ( $values as $k => $v )
-            if ( !isset( $collectors[$k] ) )
-                throw new expServiceException( "'$k' is not a field of this form", 422 );
-
-        $handling = eZInformationCollection::userDataHandling( $o );
-        $collection = false;
-        if ( $handling === 'unique' || $handling === 'overwrite' )
-            $collection = eZInformationCollection::fetchByUserIdentifier( eZInformationCollection::currentUserIdentifier(), $o->attribute( 'id' ) );
-        if ( $handling === 'unique' && $collection )
-            throw new expServiceException( 'You have already submitted this form', 409 );
-
-        // the datatypes read their input from the HTTP variables: set them, for the time of the submit
-        $http = eZHTTPTool::instance();
-        $base = 'ContentObjectAttribute';
-        $set = array();
-        $errors = array();
-        foreach ( $collectors as $ident => $a )
-        {
-            $type = $a->attribute( 'data_type_string' );
-            if ( !isset( self::$postNames[$type] ) )
-            {
-                if ( isset( $values[$ident] ) )
-                    throw new expServiceException( "The field '$ident' has a type ($type) that the service cannot submit", 422 );
-                continue;
-            }
-            if ( array_key_exists( $ident, $values ) )
-            {
-                if ( !is_scalar( $values[$ident] ) )
-                    throw new expServiceException( "The value of '$ident' must be a single value", 422 );
-                $name = $base . self::$postNames[$type] . $a->attribute( 'id' );
-                $http->setPostVariable( $name, $type === 'ezboolean' ? ( $values[$ident] ? 1 : 0 ) : (string)$values[$ident] );
-                $set[] = $name;
-            }
-        }
-        try
-        {
-            $canCollect = true;
-            foreach ( $collectors as $ident => $a )
-            {
-                $input = null;
-                $status = $a->validateInformation( $http, $base, $input );
-                if ( $status === eZInputValidator::STATE_INVALID )
-                {
-                    $canCollect = false;
-                    $errors[$ident] = (string)( $a->attribute( 'validation_error' ) ?: 'invalid' );
-                }
-            }
-            if ( !$canCollect )
-                throw new expServiceException( 'The form has errors: ' . json_encode( $errors ), 422 );
-
-            $db = eZDB::instance();
-            $db->begin();
-            $new = false;
-            if ( !$collection )
-            {
-                $collection = eZInformationCollection::create( $o->attribute( 'id' ), eZInformationCollection::currentUserIdentifier() );
-                $collection->store();
-                $new = true;
-            }
-            else
-                $collection->setAttribute( 'modified', time() );
-            foreach ( $collectors as $a )
-            {
-                $ca = $new ? eZInformationCollectionAttribute::create( $collection->attribute( 'id' ) )
-                           : eZInformationCollectionAttribute::fetchByObjectAttributeID( $collection->attribute( 'id' ), $a->attribute( 'id' ) );
-                if ( $ca && $a->collectInformation( $collection, $ca, $http, $base ) )
-                    $ca->store();
-            }
-            $db->commit();
-            $collection->sync();
-        }
-        finally
-        {
-            foreach ( $set as $name )
-                unset( $_POST[$name] );
-        }
-        return self::ok( array( 'collection_id' => (int)$collection->attribute( 'id' ), 'object_id' => (int)$o->attribute( 'id' ), 'handling' => $handling ) );
+        $collection = expInfoCollectionForm::collect( $o, $values );
+        return self::ok( array( 'collection_id' => (int)$collection->attribute( 'id' ), 'object_id' => (int)$o->attribute( 'id' ),
+                                'handling' => eZInformationCollection::userDataHandling( $o ) ) );
     }
 
     public static function remove( array $args )

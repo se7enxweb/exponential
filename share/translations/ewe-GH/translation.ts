@@ -14964,6 +14964,14 @@ Nyabiala: Womaɖe agbawo ɖa le ɖoɖoɖi me o.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Nyatakaka yeyetɔwo, nu siwo wolé ɖi hena dzodzro, kple dɔwɔwɔwo le esiwo wotia ŋu.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Nye gbeƒãɖeɖe mɔwo</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Afi si nèxɔa gbeƒãɖeɖe ƒomevi ɖe sia ɖe le: e-meil kple bubuwo.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Ele be nàtrɔ kadodoƒe la ƒe hatsotso to trɔtrɔ dɔwɔnu zãzã me.</transl
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Naneke mesɔ kple nutsɔxɔ la o, alo womedɔ naneke ɖe ŋuwò haɖe o.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Gbeƒãɖeɖe mɔwo</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Nyatakakadzraɖoƒe sia tia afi si woaɖo gbeƒãɖeɖe ƒomevi ɖe sia ɖe ɖo. Afi sia àte ŋu atsi mɔ siwo mèdi na wò akɔnta o. Gbeƒãɖeɖewo ƒe ŋkɔŋlɔ le dziɖuɖu me nɔa dɔ wɔm ɣesiaɣi.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Ŋkɔŋlɔ le dziɖuɖu me</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-meil</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Mɔfiala ƒe gbeƒãɖeɖe</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Ŋutinya</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Dzeɖoɖo</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push gbeƒãɖeɖe</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Wodzra wò tiatiawo ɖo.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Womete ŋu dzra wò tiatia aɖewo ɖo o. Axa la ɖe nu si wodzra ɖo fifia la fia.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Gbeƒãɖeɖe ƒomevi aɖeke meli o</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Nyatakakadzraɖoƒe sia meɖoa gbeƒãɖeɖe aɖeke fifia o.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Naneke meli be nàtrɔ fifia o: nyatakakadzraɖoƒe sia ɖoa gbeƒãɖeɖe ƒomevi ɖe sia ɖe ɖe ŋkɔŋlɔ la ko me.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Gbeƒãɖeɖe ƒomevi</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Mɔwo</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Mɔwo na %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Enɔa dɔ wɔm ɣesiaɣi</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Womeɖoe ɖo le nyatakakadzraɖoƒe sia o</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Dzra nye tiatiawo ɖo</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Ele be nàtrɔ kadodoƒe la ƒe hatsotso to trɔtrɔ dɔwɔnu zãzã me.</transl
     <message>
         <source>Open</source>
         <translation>Ʋu</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Mɔwo</translation>
     </message>
 </context>
 </TS>

@@ -14903,6 +14903,14 @@ Nóta: Ní dhíshuiteálfar na pacáistí.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>An t-ábhar is nuaí, an méid atá coinnithe le haghaidh athbhreithnithe, agus gníomhartha ar rogha.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Mo chainéil fógraí</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Cá bhfaigheann tú gach cineál fógra: ríomhphost agus níos mó.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87635,6 +87643,86 @@ Beidh ort aicme an nóid a athrú le feidhm na babhtála.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Níl aon ní ag teacht leis an scagaire, nó níor seoladh aon ní chugat go fóill.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Cainéil fógraí</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Socraíonn an suíomh seo cá seoltar gach cineál fógra. Anseo is féidir leat na cainéil nach dteastaíonn uait do do chuntas a mhúchadh. Fanann liosta na bhfógraí sa riarachán ar siúl i gcónaí.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Liosta sa riarachán</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Ríomhphost</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Fógra brabhsálaí</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Loga</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Comhrá</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>Téacs</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Brúfhógra</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Sábháladh do roghanna.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Níorbh fhéidir cuid de do roghanna a shábháil. Taispeánann an leathanach a bhfuil stóráilte anois.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Gan aon chineálacha fógraí</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Ní sheolann an suíomh seo aon fhógraí faoi láthair.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Níl aon rud le hathrú faoi láthair: seolann an suíomh seo gach cineál fógra chuig an liosta amháin.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Cineál fógra</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Cainéil</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Cainéil do %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Ar siúl i gcónaí</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Níl sé socraithe ar an suíomh seo</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Sábháil mo roghanna</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87665,6 +87753,10 @@ Beidh ort aicme an nóid a athrú le feidhm na babhtála.</translation>
     <message>
         <source>Open</source>
         <translation>Oscail</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Cainéil</translation>
     </message>
 </context>
 </TS>

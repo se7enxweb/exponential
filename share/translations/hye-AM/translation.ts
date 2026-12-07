@@ -14964,6 +14964,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Նորագույն բովանդակությունը, այն, ինչ պահվում է ստուգման համար, և գործողություններ ընտրվածի հետ։</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Իմ ծանուցման ալիքները</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Որտեղ եք ստանում յուրաքանչյուր տեսակի ծանուցում՝ էլփոստ և ավելին։</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Զտիչին ոչինչ չի համապատասխանում, կամ ձեզ դեռ ոչինչ չի ուղարկվել։</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Ծանուցման ալիքներ</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Այս կայքը որոշում է, թե ուր է ուղարկվում յուրաքանչյուր տեսակի ծանուցում։ Այստեղ կարող եք անջատել այն ալիքները, որոնք չեք ցանկանում ձեր հաշվի համար։ Կառավարման ծանուցումների ցանկը միշտ միացված է մնում։</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Ցանկ կառավարումում</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Էլփոստ</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Զննարկչի ծանուցում</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Մատյան</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Զրույց</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push ծանուցում</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Ձեր ընտրությունները պահպանվեցին։</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Ձեր ընտրություններից որոշները չհաջողվեց պահպանել։ Էջը ցույց է տալիս, թե ինչ է պահպանված հիմա։</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Ծանուցումների տեսակներ չկան</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Այս կայքը այս պահին ծանուցումներ չի ուղարկում։</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Այս պահին փոխելու բան չկա՝ այս կայքը յուրաքանչյուր տեսակի ծանուցում ուղարկում է միայն ցանկին։</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Ծանուցման տեսակ</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Ալիքներ</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Ալիքներ %kind-ի համար</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Միշտ միացված</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Կարգավորված չէ այս կայքում</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Պահպանել իմ ընտրությունները</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>Բացել</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Ալիքներ</translation>
     </message>
 </context>
 </TS>

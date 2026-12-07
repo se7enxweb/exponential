@@ -15406,6 +15406,14 @@ Remarque : les paquetages ne seront pas désinstallés.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Les contenus les plus récents, ce qui est retenu pour vérification, et des actions sur une sélection.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Mes canaux de notification</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Où vous recevez chaque type de notification : courriel et plus.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -89045,6 +89053,86 @@ Vous devrez changer la classe du nœud à l&apos;aide de la fonction d&apos;éch
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Rien ne correspond au filtre, ou rien ne vous a encore été envoyé.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Canaux de notification</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Ce site décide où chaque type de notification est envoyé. Ici, vous pouvez désactiver les canaux dont vous ne voulez pas pour votre compte. La liste des notifications dans l’administration reste toujours activée.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Liste dans l’administration</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Courriel</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Notification du navigateur</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Journal</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Messagerie instantanée</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Notifications push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Vos choix ont été enregistrés.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Certains de vos choix n’ont pas pu être enregistrés. La page affiche ce qui est enregistré actuellement.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Aucun type de notification</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Ce site n’envoie aucune notification pour le moment.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Rien à modifier pour le moment : ce site envoie chaque type de notification uniquement à la liste.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Type de notification</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Canaux</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Canaux pour %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Toujours activé</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Non configuré sur ce site</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Enregistrer mes choix</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -89075,6 +89163,10 @@ Vous devrez changer la classe du nœud à l&apos;aide de la fonction d&apos;éch
     <message>
         <source>Open</source>
         <translation>Ouvrir</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Canaux</translation>
     </message>
 </context>
 </TS>

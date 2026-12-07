@@ -14964,6 +14964,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>ເນື້ອຫາໃໝ່ສຸດ, ສິ່ງທີ່ຖືກກັກໄວ້ເພື່ອກວດສອບ, ແລະ ການກະທຳກັບລາຍການທີ່ເລືອກ.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>ຊ່ອງການແຈ້ງເຕືອນຂອງຂ້ອຍ</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>ບ່ອນທີ່ທ່ານໄດ້ຮັບການແຈ້ງເຕືອນແຕ່ລະປະເພດ: ອີເມວ ແລະ ອື່ນໆ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>ບໍ່ມີຫຍັງກົງກັບຕົວກອງ, ຫຼື ຍັງບໍ່ມີຫຍັງຖືກສົ່ງຫາທ່ານເທື່ອ.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>ຊ່ອງການແຈ້ງເຕືອນ</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>ເວັບໄຊນີ້ກຳນົດວ່າການແຈ້ງເຕືອນແຕ່ລະປະເພດຈະຖືກສົ່ງໄປບ່ອນໃດ. ຢູ່ທີ່ນີ້ທ່ານສາມາດປິດຊ່ອງທີ່ທ່ານບໍ່ຕ້ອງການສຳລັບບັນຊີຂອງທ່ານ. ລາຍການການແຈ້ງເຕືອນໃນສ່ວນຜູ້ເບິ່ງແຍງລະບົບຈະເປີດຢູ່ສະເໝີ.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>ລາຍການໃນສ່ວນຜູ້ເບິ່ງແຍງລະບົບ</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>ອີເມວ</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>ການແຈ້ງເຕືອນຂອງບຣາວເຊີ</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>ບັນທຶກເຫດການ</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>ແຊັດ</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>ການແຈ້ງເຕືອນແບບພຸຊ</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>ບັນທຶກການເລືອກຂອງທ່ານແລ້ວ.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>ບໍ່ສາມາດບັນທຶກການເລືອກບາງຢ່າງຂອງທ່ານໄດ້. ໜ້ານີ້ສະແດງສິ່ງທີ່ບັນທຶກໄວ້ໃນຕອນນີ້.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>ບໍ່ມີປະເພດການແຈ້ງເຕືອນ</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>ເວັບໄຊນີ້ບໍ່ສົ່ງການແຈ້ງເຕືອນໃດໆໃນຕອນນີ້.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>ບໍ່ມີຫຍັງໃຫ້ປ່ຽນໃນຕອນນີ້: ເວັບໄຊນີ້ສົ່ງການແຈ້ງເຕືອນທຸກປະເພດໄປທີ່ລາຍການເທົ່ານັ້ນ.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>ປະເພດການແຈ້ງເຕືອນ</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>ຊ່ອງ</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>ຊ່ອງສຳລັບ %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>ເປີດຢູ່ສະເໝີ</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>ບໍ່ໄດ້ຕັ້ງຄ່າໃນເວັບໄຊນີ້</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>ບັນທຶກການເລືອກຂອງຂ້ອຍ</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>ເປີດ</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>ຊ່ອງ</translation>
     </message>
 </context>
 </TS>

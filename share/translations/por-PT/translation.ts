@@ -14903,6 +14903,14 @@ Nota: os pacotes não serão desinstalados.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>O conteúdo mais novo, o que está retido para revisão e ações sobre uma seleção.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Os meus canais de notificação</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Onde recebe cada tipo de notificação: e-mail e mais.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87635,6 +87643,86 @@ Será necessário alterar a classe do nó utilizando a funcionalidade de troca.<
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Nada corresponde ao filtro, ou ainda não lhe foi enviado nada.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Canais de notificação</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Este site decide para onde é enviado cada tipo de notificação. Aqui pode desativar os canais que não pretende para a sua conta. A lista de notificações na administração fica sempre ativa.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Lista na administração</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Aviso do navegador</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Registo</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Notificação push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>As suas escolhas foram guardadas.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Não foi possível guardar algumas das suas escolhas. A página mostra o que está guardado agora.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Nenhum tipo de notificação</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Este site não envia notificações de momento.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Nada a alterar de momento: este site envia todos os tipos de notificação apenas para a lista.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Tipo de notificação</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Canais</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Canais para %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Sempre ativo</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Não configurado neste site</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Guardar as minhas escolhas</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87665,6 +87753,10 @@ Será necessário alterar a classe do nó utilizando a funcionalidade de troca.<
     <message>
         <source>Open</source>
         <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Canais</translation>
     </message>
 </context>
 </TS>

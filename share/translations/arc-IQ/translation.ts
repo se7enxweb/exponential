@@ -14965,6 +14965,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>מליותא חדתתא, מדם דכליא לבוחנא, וסוערנא על גביתא.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>ܩܢܝܐ ܕܡܘܕܥܢܐ ܕܝܠܝ</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>ܐܝܟܐ ܕܡܩܒܠ ܐܢܬ ܟܠ ܓܘܢܣܐ ܕܡܘܕܥܢܐ: ܒܪܝܕܐ ܐܠܩܛܪܘܢܝܐ ܘܝܬܝܪ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87614,6 +87622,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>ܡܕܡ ܠܐ ܡܬܚܡ ܥܡ ܡܨܦܝܬܐ، ܐܘ ܠܐ ܐܫܬܕܪ ܠܟ ܡܕܡ ܥܕܡܐ ܗܫܐ.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>ܩܢܝܐ ܕܡܘܕܥܢܐ</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>ܗܢܐ ܐܬܪܐ ܦܣܩ ܠܐܝܟܐ ܡܫܬܕܪ ܟܠ ܓܘܢܣܐ ܕܡܘܕܥܢܐ. ܗܪܟܐ ܡܨܐ ܐܢܬ ܠܡܛܦܐ ܩܢܝܐ ܕܠܐ ܨܒܐ ܐܢܬ ܠܚܘܫܒܢܐ ܕܝܠܟ. ܪܫܝܡܬܐ ܕܡܘܕܥܢܐ ܒܕܘܒܪܐ ܐܡܝܢܐܝܬ ܦܥܝܠܬܐ ܩܝܡܐ.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>ܪܫܝܡܬܐ ܒܕܘܒܪܐ</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>ܒܪܝܕܐ ܐܠܩܛܪܘܢܝܐ</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>ܡܘܕܥܢܐ ܕܡܕܦܕܦܢܐ</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>ܪܘܫܡܐ</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>ܡܡܠܠܐ</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>ܐܓܪܬܐ ܟܪܝܬܐ</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>ܡܘܕܥܢܐ ܕܕܚܝܐ</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>ܓܘܒܝܐ ܕܝܠܟ ܐܬܢܛܪܘ.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>ܡܢ ܓܘܒܝܐ ܕܝܠܟ ܠܐ ܐܫܟܚܘ ܠܡܬܢܛܪܘ. ܦܐܬܐ ܡܚܘܝܐ ܡܐ ܕܢܛܝܪ ܗܫܐ.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>ܠܝܬ ܓܘܢܣܐ ܕܡܘܕܥܢܐ</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>ܗܢܐ ܐܬܪܐ ܠܐ ܫܕܪ ܡܘܕܥܢܐ ܗܫܐ.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>ܠܝܬ ܡܕܡ ܠܫܘܚܠܦܐ ܗܫܐ: ܗܢܐ ܐܬܪܐ ܫܕܪ ܟܠ ܓܘܢܣܐ ܕܡܘܕܥܢܐ ܠܪܫܝܡܬܐ ܒܠܚܘܕ.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>ܓܘܢܣܐ ܕܡܘܕܥܢܐ</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>ܩܢܝܐ</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>ܩܢܝܐ: %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>ܐܡܝܢܐܝܬ ܦܥܝܠܐ</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>ܠܐ ܡܛܝܒ ܒܗܢܐ ܐܬܪܐ</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>ܢܛܘܪ ܓܘܒܝܐ ܕܝܠܝ</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87644,6 +87732,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>ܦܬܚ</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>ܩܢܝܐ</translation>
     </message>
 </context>
 </TS>

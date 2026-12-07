@@ -16,34 +16,8 @@ function checkRelationAssignments( $module, $class, $object, $version, $contentO
     if ( $module->isCurrentAction( 'AddRelatedObject' ) )
     {
         $selectedObjectIDArray = eZContentBrowse::result( 'AddRelatedObject' );
-        $relatedObjects = $object->relatedContentObjectArray( $editVersion, false, 0, array( 'AllRelations' => eZContentObject::RELATION_COMMON ) );
-        $relatedObjectIDArray = array();
-        $objectID = $object->attribute( 'id' );
-
-        foreach (  $relatedObjects as  $relatedObject )
-            $relatedObjectIDArray[] = $relatedObject->attribute( 'id' );
-
         if ( is_array( $selectedObjectIDArray ) )
-        {
-            $db = eZDB::instance();
-            $db->begin();
-            try
-            {
-                foreach ( $selectedObjectIDArray as $selectedObjectID )
-                {
-                    if ( $selectedObjectID != $objectID && !in_array( $selectedObjectID, $relatedObjectIDArray ) )
-                        $object->addContentObjectRelation( $selectedObjectID, $editVersion );
-                }
-            }
-            catch ( Throwable $e )
-            {
-                // nothing of a transaction that failed half way is committed by a later commit()
-                if ( $db->transactionCounter() > 0 )
-                    $db->rollback();
-                throw $e;
-            }
-            $db->commit();
-        }
+            expContentObjectActions::addRelations( $object, $editVersion, $selectedObjectIDArray );
 
         $module->redirectToView( 'edit', array( $object->attribute( 'id' ), $editVersion, $editLanguage, $fromLanguage ),
                                  null, false, 'content-relation-items' );
@@ -53,22 +27,7 @@ function checkRelationAssignments( $module, $class, $object, $version, $contentO
     {
         $relatedObjectID = eZContentUpload::result( 'RelatedObjectUpload' );
         if ( $relatedObjectID )
-        {
-            $db = eZDB::instance();
-            $db->begin();
-            try
-            {
-                $object->addContentObjectRelation( $relatedObjectID, $editVersion );
-            }
-            catch ( Throwable $e )
-            {
-                // nothing of a transaction that failed half way is committed by a later commit()
-                if ( $db->transactionCounter() > 0 )
-                    $db->rollback();
-                throw $e;
-            }
-            $db->commit();
-        }
+            expContentObjectActions::addRelation( $object, $editVersion, $relatedObjectID );
         // We redirect to the edit page to get the correct url,
         // also we use the anchor 'content-relation-items' to make sure the
         // browser scrolls down the relation list (if the anchor exists).
@@ -138,22 +97,7 @@ function checkRelationActions( $module, $class, $object, $version, $contentObjec
             {
                 $relatedObjectID = $result['contentobject_id'];
                 if ( $relatedObjectID )
-                {
-                    $db = eZDB::instance();
-                    $db->begin();
-                    try
-                    {
-                        $object->addContentObjectRelation( $relatedObjectID, $editVersion );
-                    }
-                    catch ( Throwable $e )
-                    {
-                        // nothing of a transaction that failed half way is committed by a later commit()
-                        if ( $db->transactionCounter() > 0 )
-                            $db->rollback();
-                        throw $e;
-                    }
-                    $db->commit();
-                }
+                    expContentObjectActions::addRelation( $object, $editVersion, $relatedObjectID );
             }
         }
         else
@@ -188,23 +132,7 @@ function checkRelationActions( $module, $class, $object, $version, $contentObjec
             $relationObjectIDs = array();
         }
 
-        $db = eZDB::instance();
-        $db->begin();
-        try
-        {
-            foreach ( $relationObjectIDs as $relationObjectID )
-            {
-                $object->removeContentObjectRelation( $relationObjectID, $editVersion );
-            }
-        }
-        catch ( Throwable $e )
-        {
-            // nothing of a transaction that failed half way is committed by a later commit()
-            if ( $db->transactionCounter() > 0 )
-                $db->rollback();
-            throw $e;
-        }
-        $db->commit();
+        expContentObjectActions::removeRelations( $object, $editVersion, $relationObjectIDs );
 
     }
     if ( $module->isCurrentAction( 'NewObject' ) )

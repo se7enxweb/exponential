@@ -14964,6 +14964,14 @@ Nota: Pakej tersebut tidak akan dinyahpasang.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Kandungan terbaharu, yang ditahan untuk semakan, dan tindakan pada pilihan.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Saluran pemberitahuan saya</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Tempat anda menerima setiap jenis pemberitahuan: e-mel dan banyak lagi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Anda perlu menukar kelas nod tersebut dengan menggunakan fungsi tukar ganti.</tr
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Tiada yang sepadan dengan penapis, atau belum ada apa-apa dihantar kepada anda.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Saluran pemberitahuan</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Laman ini menentukan ke mana setiap jenis pemberitahuan dihantar. Di sini anda boleh mematikan saluran yang tidak anda mahu untuk akaun anda. Senarai pemberitahuan dalam pentadbiran sentiasa kekal hidup.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Senarai dalam pentadbiran</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-mel</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Notis pelayar</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Log</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Sembang</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Pemberitahuan tolak</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Pilihan anda telah disimpan.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Sebahagian pilihan anda tidak dapat disimpan. Halaman ini menunjukkan apa yang tersimpan sekarang.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Tiada jenis pemberitahuan</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Laman ini tidak menghantar sebarang pemberitahuan pada masa ini.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Tiada apa-apa untuk ditukar pada masa ini: laman ini menghantar setiap jenis pemberitahuan ke senarai sahaja.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Jenis pemberitahuan</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Saluran</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Saluran untuk %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Sentiasa hidup</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Tidak disediakan di laman ini</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Simpan pilihan saya</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Anda perlu menukar kelas nod tersebut dengan menggunakan fungsi tukar ganti.</tr
     <message>
         <source>Open</source>
         <translation>Buka</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Saluran</translation>
     </message>
 </context>
 </TS>

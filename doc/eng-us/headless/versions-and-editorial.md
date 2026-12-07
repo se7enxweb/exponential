@@ -1,0 +1,76 @@
+# Versions and editorial work
+
+**What this is.** The feature set `editorial` ([Feature sets](feature-sets.md)) gives editorial front ends and agents
+the versions of an object, drafts, the field-wise difference of two versions, the publishing schedule, the
+collaboration inbox and the decisions of approvals, through the kernel's own rules.
+
+| Operation | REST | GraphQL | What |
+|---|---|---|---|
+| `editorial.versions` | `GET /api/content/v1/editorial/objects/{objectId}/versions?status=&limit=&offset=` | `editorialVersions` | the versions the requester may read, newest first: `version`, `status` (draft, published, pending, archived, rejected, internal_draft), `creatorId`, `mine`, `created`, `modified`, `initialLanguage`, `languages` |
+| `editorial.version` | `GET .../objects/{objectId}/versions/{version}` | `editorialVersion` | one version |
+| `editorial.diff` | `GET .../objects/{objectId}/diff?from=&to=&language=` | `editorialDiff` | per field: `identifier`, `datatype`, `from`, `to` (the datatype's string form), `changed`; `to` defaults to the current version |
+| `editorial.drafts.create` | `POST .../objects/{objectId}/drafts` | `editorialDraftsCreate` | a new draft from the current version or `fromVersion`, in `language` |
+| `editorial.drafts.discard` | `POST .../objects/{objectId}/versions/{version}/discard` | `editorialDraftsDiscard` | removes a draft (409 `not_a_draft` for any other version) |
+| `editorial.schedule` | `GET .../objects/{objectId}/schedule` | `editorialSchedule` | publish at (the newest draft's date for the wait-until-date event) and take down at (the published version's date for the hide cronjob): `available`, `field`, `precision`, `why` (no_wait_event, no_hide_setting), `at` |
+| `editorial.schedule.set` | `POST .../objects/{objectId}/versions/{version}/schedule` | `editorialScheduleSet` | writes `publishAt` (ISO 8601; missing or null: now) and `takeDownAt` (missing: left; null: cleared) into a draft of the requester; with `publish: true` publishes it through content/publish, where a wait-until-date event holds it until the date (`status` pending, `deferred` true) |
+| `editorial.drafts.publish` | `POST .../objects/{objectId}/versions/{version}/publish` | `editorialDraftsPublish` | publishes a draft of the requester through content/publish: `status` published, pending (a workflow waits: an approval, a date) or cancelled |
+| `editorial.editing` | `GET .../objects/{objectId}/editing` | `editorialEditing` | who is editing: the drafts changed in the last 60 minutes, by `version`, `language`, `creatorId`, `mine`, `modified` |
+| `editorial.inbox` | `GET /api/content/v1/editorial/inbox?status=&role=&type=&limit=&offset=` | `editorialInbox` | the requester's collaboration items (approvals first of all), with `waiting`, `waitingForMe`, `unreadItems` |
+| `editorial.approval.approve` | `POST .../approvals/{itemId}/approve` | `editorialApprovalApprove` | approves a waiting approval (optional `comment`); the approval workflow then publishes the version |
+| `editorial.approval.reject` | `POST .../approvals/{itemId}/reject` | `editorialApprovalReject` | rejects it |
+| `editorial.approval.comment` | `POST .../approvals/{itemId}/comments` | `editorialApprovalComment` | adds a comment (`text`) to an item the requester takes part in, while it is open or waiting, as the approval page does (409 `closed` after the decision); more of the collaboration module: [Collaboration](collaboration.md) |
+
+```bash
+curl -s -H "Authorization: Bearer $KEY" "https://www.example.com/api/content/v1/editorial/objects/57/diff?from=1&to=2"
+# {"objectId":57,"from":1,"to":2,"language":"eng-US","changed":1,
+#  "fields":[{"identifier":"title","datatype":"ezstring","from":"Components","to":"Components (edited)","changed":true}, ...]}
+curl -s -X POST -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' -d '{"comment":"Approved."}' \
+     https://www.example.com/api/content/v1/editorial/approvals/1/approve
+# {"id":1,"type":"ezapprove","state":"approved","objectId":57,"version":2,"isApprover":true,"messageCount":2,...}
+```
+
+**Permissions.** Versions: `content/versionread` and each version's own check (`canVersionRead()`). Difference:
+`content/diff` for the object. Drafts: `content/edit` (`canEdit()`); discarding a draft needs `canVersionRemove()`.
+Schedule: `content/edit`. Inbox, approvals and comments: a signed-in user, for their own items; a decision only by an
+approver of a waiting approval (by role, or by group where the collaboration handler says so: `inboxIsApprover`).
+Signed-in users only; an object, version or item the requester may not see answers 404 like an unknown one. A user or
+password field is never answered in a difference.
+
+**Errors.** 404 not found or not visible; 403 the right is missing; 409 `not_a_draft`, `not_an_approval`, `decided`, `closed`;
+422 `invalid` (an unknown language, an empty comment).
+
+**Off by default.** Switch it on per siteaccess:
+
+```ini
+[ApiOperationSettings]
+EnabledSetList[]=editorial
+```
+
+**Scheduling.** The dates go where the kernel reads them (`expContentSchedule`): the publish date into the class's date
+field that a "Wait until date" event of the workflow on content/publish lists, the take-down date into the field
+`content.ini [HideSettings] HideDateAttributeList[<class>]` names. A class without one answers 409 `no_publish_date` or
+`no_take_down_date` (`editorial.schedule` says why: `no_wait_event`, `no_hide_setting`); a take-down before the publish
+date answers 409 `take_down_before_publish`. Only the author of the draft who may edit the object schedules or publishes
+it (403 otherwise, 409 `not_a_draft` for any other version).
+
+```bash
+curl -s -X POST -H 'Authorization: Bearer expk_...' -H 'Content-Type: application/json' \
+     -d '{"publishAt":"2026-12-07T06:35:40Z","publish":true}' \
+     https://www.example.com/api/content/v1/editorial/objects/138/versions/3/schedule
+# {"objectId":138,"version":3,"publishAt":"2026-12-07T06:35:40Z","takeDownAt":null,"deferred":true,"status":"pending"}
+```
+
+**Events.** The set adds four kinds to the event journal, noted wherever it happens (the administration, the API, a
+workflow) while the set is served, each bound to the object and to `content/versionread`:
+
+| Kind | Fields |
+|---|---|
+| `version.created` | `version`, `language`, `creatorId`, `fromVersion` |
+| `version.scheduled` | `version`, `publishAt`, `takeDownAt`, `deferred`, `status` |
+| `approval.requested` | `itemId`, `version`, `authorId` |
+| `approval.decided` | `itemId`, `version`, `decision` (approved, denied), `deciderId` |
+
+Webhooks, GraphQL subscriptions and `events.feed` offer them. Deciding an approval of "Approve user accounts" through
+the API continues its workflow at once, as the approval page does.
+
+Tests: `tests/tests/kernel/classes/api/expApiEditorialOperationsTest.php` (no database).

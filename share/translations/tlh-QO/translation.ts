@@ -14906,6 +14906,14 @@ yIqaw: &apos;aplo&apos;mey jomHa&apos;lu&apos;be&apos;.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>chu&apos;qu&apos; De&apos;, nuDmeH &apos;ollu&apos;ta&apos;bogh, wIvlu&apos;ta&apos;bogh vangmey je.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>ghuH QIn Hemeywij</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Daq ghuH QIn Segh Hoch DaHevbogh: De&apos;wI&apos; QIn latlh je.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87638,6 +87646,86 @@ Sor Daq buv DachoHnIS; tammeH vangghach yIlo&apos;.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>pagh tlhoS &apos;oH &apos;e&apos; mIw&apos;a&apos;, pagh DaH SoHvaD ngeH.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>ghuH QIn Hemey</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>ghuH QIn Segh Hoch ngeHlu&apos;meH Daq wIv Daqvam. naDev Hemey DaneHbe&apos;bogh Dachu&apos;Ha&apos;laH lo&apos;wI&apos; De&apos;lIjvaD. loHghach ghuH QInmey tetlh chu&apos;taH reH.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>loHghach tetlh</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>De&apos;wI&apos; QIn</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>De&apos;wI&apos; legh ghuH</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>wanI&apos; tetlh</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>ja&apos;chuq</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>QIn mach</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>ghuH QIn baH</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>wIvmeylIj polta&apos;.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>wIvmeylIj &apos;op pollu&apos;laHbe&apos;. DaH polta&apos;bogh &apos;agh nav.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>ghuH QIn Segh tu&apos;lu&apos;be&apos;</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>DaH ghuH QIn ngeHbe&apos; Daqvam.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>DaH choHmeH pagh: ghuH QIn Segh Hoch tetlh neH ngeH Daqvam.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>ghuH QIn Segh</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Hemey</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind Hemey</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>reH chu&apos;taH</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Daqvam Hu&apos;moHbe&apos;lu&apos;</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>wIvmeywIj yIpol</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87668,6 +87756,10 @@ Sor Daq buv DachoHnIS; tammeH vangghach yIlo&apos;.</translation>
     <message>
         <source>Open</source>
         <translation>yIpoS</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Hemey</translation>
     </message>
 </context>
 </TS>

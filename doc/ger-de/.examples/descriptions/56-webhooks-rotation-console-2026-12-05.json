@@ -1,0 +1,26 @@
+{
+    "command:expgraphqlwebhooks --rotate": {
+        "en": "give the webhook of this name a new signing secret, shown this once",
+        "de": "dem Webhook dieses Namens ein neues Signiergeheimnis geben, das nur dieses eine Mal gezeigt wird"
+    },
+    "command:expgraphqlwebhooks --grace": {
+        "en": "seconds the old signing secret keeps signing beside the new one (--rotate; 0 to 604800; default 0)",
+        "de": "Sekunden, die das alte Signiergeheimnis neben dem neuen weiter signiert (--rotate; 0 bis 604800; Standard 0)"
+    },
+    "command:expgraphqlwebhooks --replay": {
+        "en": "a delivery id: send it again; a webhook name with --from and --to: its deliveries of that time",
+        "de": "eine Zustellungs-ID: sie erneut senden; ein Webhook-Name mit --from und --to: seine Zustellungen dieser Zeit"
+    },
+    "command:expgraphqlwebhooks --from": {
+        "en": "the start of the time range (--replay=<name>), ISO 8601, inclusive",
+        "de": "der Beginn des Zeitraums (--replay=<name>), ISO 8601, einschließlich"
+    },
+    "command:expgraphqlwebhooks --to": {
+        "en": "the end of the time range (--replay=<name>), ISO 8601, inclusive; at most 7 days after --from",
+        "de": "das Ende des Zeitraums (--replay=<name>), ISO 8601, einschließlich; höchstens 7 Tage nach --from"
+    },
+    "command:expgraphqlwebhooks --result": {
+        "en": "which deliveries of the range by their last attempt (--replay=<name>): gave-up (the default), sent or any",
+        "de": "welche Zustellungen des Zeitraums nach ihrem letzten Versuch (--replay=<name>): gave-up (der Standard), sent oder any"
+    }
+}

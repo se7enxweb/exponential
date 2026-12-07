@@ -14964,6 +14964,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Мундариҷаи навтарин, он чи барои баррасӣ нигоҳ дошта шудааст ва амалҳо бо интихоб.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Каналҳои огоҳиномаи ман</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Ҳар навъи огоҳиномаро дар куҷо мегиред: почтаи электронӣ ва ғайра.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Ҳеҷ чиз ба филтр мувофиқ нест, ё ҳанӯз ба шумо чизе фиристода нашудааст.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Каналҳои огоҳинома</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Ин сомона муайян мекунад, ки ҳар навъи огоҳинома ба куҷо фиристода мешавад. Дар ин ҷо Шумо метавонед каналҳоеро, ки барои ҳисоби худ намехоҳед, хомӯш кунед. Рӯйхати огоҳиномаҳо дар идоракунӣ ҳамеша фаъол мемонад.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Рӯйхат дар идоракунӣ</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Почтаи электронӣ</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Огоҳиномаи браузер</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Сабт</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Чат</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Огоҳиномаҳои пуш</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Интихоби Шумо захира шуд.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Қисме аз интихоби Шумо захира нашуд. Саҳифа он чиро, ки ҳоло захира шудааст, нишон медиҳад.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Навъҳои огоҳинома нест</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Ин сомона ҳоло ягон огоҳинома намефиристад.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Ҳоло чизе барои иваз кардан нест: ин сомона ҳар навъи огоҳиномаро танҳо ба рӯйхат мефиристад.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Навъи огоҳинома</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Каналҳо</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Каналҳо барои %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Ҳамеша фаъол</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Дар ин сомона танзим нашудааст</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Захира кардани интихоби ман</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>Кушодан</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Каналҳо</translation>
     </message>
 </context>
 </TS>

@@ -14960,6 +14960,14 @@ Pakete okañýta opa árape g̃uarã.
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Tetepy ipyahuvéva, mba'épa oñeha'arõ jehecha jeýpe, ha tembiapo jeporavopyre rehe.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Che canal ñemomarandu rehegua</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Moõpa rehupyty peteĩteĩ ñemomarandu mba’e: ñanduti veve ha hetave.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87577,6 +87585,86 @@ Remoambuevaerã nódo klase swap tembiapo rupive.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Mba’eve ndojoguái pyvu ndive, térã ndojepoi gueteri ndéve mba’eve.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Canal ñemomarandu rehegua</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Ko tenda omoĩ moõpa oñemondo peteĩteĩ ñemomarandu mba’e. Ko’ápe ikatu remboguepa umi canal ndereipotáiva nde mba&apos;ete peguarã. Ñemomarandu rysýi ñangarekópe opyta akóinte hendypáva.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Rysýi ñangarekópe</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Ñanduti veve</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Kundahára marandu</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Rysýi</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Ñomongeta</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Ñemomarandu push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Ne poravopyre oñeñongatúma.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Ndaikatúi oñeñongatu umi ne poravopyre apytégui. Kuatiarogue ohechauka mba’épa oñeñongatu ko’ág̃a.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Ndaipóri ñemomarandu mba’e</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Ko tenda nomondói ñemomarandu ko’ág̃aite.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Ndaipóri mba’eve remoambue hag̃ua ko’ág̃aite: ko tenda omondo opaite ñemomarandu rysýipe añoite.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Ñemomarandu mba’e</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Canal-kuéra</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Canal-kuéra %kind peguarã</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Hendypa akóinte</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Noñembosako’íri ko tendápe</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Eñongatu che poravopyre</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87607,6 +87695,10 @@ Remoambuevaerã nódo klase swap tembiapo rupive.</translation>
     <message>
         <source>Open</source>
         <translation>Embojuruja</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Canal-kuéra</translation>
     </message>
 </context>
 </TS>

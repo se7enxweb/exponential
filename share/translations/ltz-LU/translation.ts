@@ -14964,6 +14964,14 @@ Hiweis: D'Packagen ginn net desinstalléiert.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Déi neist Inhalter, wat fir d'Iwwerpréiwung zréckgehal gëtt, an Aktiounen op eng Auswiel.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Meng Notifikatiounskanäl</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Wou Dir all Zort vu Notifikatioun kritt: E-Mail a méi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Dir musst d'Klass vum Knuet mat der Tauschfunktioun änneren.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Näischt passt zum Filter, oder et gouf iech nach näischt geschéckt.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Notifikatiounskanäl</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Dëse Site decidéiert, wouhinner all Zort vu Notifikatioun geschéckt gëtt. Hei kënnt Dir d&apos;Kanäl ausschalten, déi Dir fir Äre Kont net wëllt. D&apos;Lëscht vun den Notifikatiounen an der Administratioun bleift ëmmer ageschalt.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Lëscht an der Administratioun</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-Mail</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Browsernotifikatioun</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Protokoll</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push-Notifikatioun</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Är Choixe goufe gespäichert.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>E puer vun Äre Choixe konnten net gespäichert ginn. D&apos;Säit weist, wat elo gespäichert ass.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Keng Zorte vu Notifikatiounen</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Dëse Site schéckt de Moment keng Notifikatiounen.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>De Moment ass näischt ze schalten: dëse Site schéckt all Zort vu Notifikatioun nëmmen op d&apos;Lëscht.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Zort vu Notifikatioun</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanäl</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanäl fir %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Ëmmer ageschalt</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Op dësem Site net ageriicht</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Meng Choixe späicheren</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Dir musst d'Klass vum Knuet mat der Tauschfunktioun änneren.</translation>
     <message>
         <source>Open</source>
         <translation>Opmaachen</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanäl</translation>
     </message>
 </context>
 </TS>

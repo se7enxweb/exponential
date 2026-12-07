@@ -1366,6 +1366,24 @@ CREATE TABLE exp_secret (
 
 
 
+CREATE TABLE exp_webhook_endpoint (
+  created int(11) NOT NULL default '0',
+  creator_id int(11) NOT NULL default '0',
+  enabled int(11) NOT NULL default '1',
+  id int(11) NOT NULL auto_increment,
+  modified int(11) NOT NULL default '0',
+  modifier_id int(11) NOT NULL default '0',
+  name varchar(40) NOT NULL default '',
+  secret varchar(128) NOT NULL default '',
+  settings longtext,
+  url varchar(1000) NOT NULL default '',
+  PRIMARY KEY  (id),
+  UNIQUE KEY exp_webhook_endpoint_name (name)
+) ENGINE=InnoDB;
+
+
+
+
 
 CREATE TABLE exp_data_sync (
   class_name varchar(128) NOT NULL default '',

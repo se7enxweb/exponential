@@ -14903,6 +14903,14 @@ Opomba: namestitev paketov ne bo odstranjena.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Najnovejša vsebina, kar je zadržano v pregled, in dejanja na izboru.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Moji kanali obvestil</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Kje prejemate posamezno vrsto obvestil: e-pošta in drugo.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87635,6 +87643,86 @@ Razred vozlišča boste morali spremeniti s funkcijo zamenjave.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Nič ne ustreza filtru ali pa vam še ni bilo poslano nič.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Kanali obvestil</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>To spletno mesto določa, kam se pošilja posamezna vrsta obvestil. Tu lahko izklopite kanale, ki jih za svoj račun ne želite. Seznam obvestil v skrbništvu ostane vedno vklopljen.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Seznam v skrbništvu</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-pošta</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Obvestilo brskalnika</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Dnevnik</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Klepet</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Potisna obvestila</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Vaše izbire so shranjene.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Nekaterih vaših izbir ni bilo mogoče shraniti. Stran prikazuje, kaj je zdaj shranjeno.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Ni vrst obvestil</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>To spletno mesto trenutno ne pošilja obvestil.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Trenutno ni ničesar za preklop: to spletno mesto pošilja vse vrste obvestil samo na seznam.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Vrsta obvestila</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanali</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanali za %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Vedno vklopljeno</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Ni nastavljeno na tem spletnem mestu</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Shrani moje izbire</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87665,6 +87753,10 @@ Razred vozlišča boste morali spremeniti s funkcijo zamenjave.</translation>
     <message>
         <source>Open</source>
         <translation>Odpri</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanali</translation>
     </message>
 </context>
 </TS>

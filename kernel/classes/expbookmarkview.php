@@ -152,7 +152,18 @@ class expBookmarkView extends eZPersistentObject
      */
     public static function exists( $db = null, $fresh = false )
     {
-        $db = $db ?: eZDB::instance();
+        if ( !$db )
+        {
+            try
+            {
+                $db = eZDB::instance();
+            }
+            catch ( eZDBNoConnectionException $e )
+            {
+                // no database to ask (the operation list of a run without one): it cannot be told, and nothing is kept
+                return null;
+            }
+        }
         $key = spl_object_id( $db );
         if ( !$fresh && array_key_exists( $key, self::$known ) )
             return self::$known[$key];

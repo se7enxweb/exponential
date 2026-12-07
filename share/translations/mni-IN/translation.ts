@@ -14964,6 +14964,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>অনৌবা কন্টেন্ট, য়েংশিনবগীদমক থিংলিবা, অমসুং সিলেক্সন অমদা কামশিং.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>ঐগী জানাকম্বা চেনেলশিং</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>জানাকম্বা মখল অমমমগী নহাক্না কদাইদা ফংবগে: ই-মেইল অমসুং অতোপ্পা।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>ফিল্টরদা মতম নুংদ্রে, নত্ত্রগা অহাক্তা নহাক্লা খল্লি তৌদ্রে।</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>জানাকম্বা চেনেলশিং</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>সাইট অসিনা জানাকম্বা মখল অমমম কদাইদা থাগনি হায়বা লেপ্পি। মফম অসিদা নহাক্না নহাক্কী একাউন্টকীদমক পাম্দবা চেনেলশিং অদু থিংজিনবা য়াই। এদমিনিষ্ট্রেসনদা লৈবা জানাকম্বাগী লিষ্ট অদু মতম পুম্বদা হাংদোকপা ওইনা লৈ।</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>এদমিনিষ্ট্রেসনদা লিষ্ট</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>ই-মেইল</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>ব্রাউজর জানাকম্বা</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>লগ</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>চেট</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>এসএমএস</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>পুস জানাকম্বা</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>নহাক্কী খনবশিং থম্লে।</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>নহাক্কী খনবা খরা থম্বা ঙমদ্রে। লামায় অসিনা হৌজিক থম্লিবা অদু উৎলি।</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>জানাকম্বাগী মখল অমত্তা লৈতে</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>সাইট অসিনা হৌজিক জানাকম্বা অমত্তা থাদে।</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>হৌজিক হোংদোকপা য়াবা অমত্তা লৈতে: সাইট অসিনা জানাকম্বা মখল খুদিংমক লিষ্টতা খক্তা থাই।</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>জানাকম্বাগী মখল</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>চেনেলশিং</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind গী চেনেলশিং</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>মতম পুম্বদা হাংদোকপা</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>সাইট অসিদা সেট অপ তৌদ্রি</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>ঐগী খনবশিং থম্বা</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Open</source>
         <translation>ফংগনি</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>চেনেলশিং</translation>
     </message>
 </context>
 </TS>

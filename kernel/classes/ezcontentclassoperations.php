@@ -51,6 +51,13 @@ class eZContentClassOperations
         if ( $tempDeleteClass != null )
             $tempDeleteClass->remove( true, 1 );
 
+        // the class lists and what is made from them (the GraphQL schema, the OpenAPI document) are stale now
+        $handler = eZExpiryHandler::instance();
+        $handler->setTimestamp( 'class-identifier-cache', time() + 1 );
+        $handler->store();
+        if ( class_exists( 'expContentApi' ) )
+            expContentApi::classChanged( array( (int)$classID ) );
+
         return true;
     }
 }

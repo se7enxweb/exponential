@@ -503,6 +503,28 @@ CREATE TABLE IF NOT EXISTS exp_secret (
 CREATE UNIQUE INDEX IF NOT EXISTS exp_secret_name ON exp_secret ( name );
 CREATE INDEX IF NOT EXISTS exp_secret_scope ON exp_secret ( scope );
 
+--
+-- Webhook end points kept in the database (doc/eng-us/headless/webhooks-api.md, "End points in the database").
+--
+-- One row per end point, beside the end points of graphql.ini: its name, its address, its filters as JSON
+-- (settings), the NAME of its signing secret in the secret store (never the secret) and whether it is on. The set
+-- webhooks of the API and Setup > GraphQL create end points here; ./console exp:graphql:webhooks --import moves
+-- the ones of settings/override here.
+-- Written with IF NOT EXISTS, so running these statements again changes nothing.
+CREATE TABLE IF NOT EXISTS exp_webhook_endpoint (
+  created integer NOT NULL DEFAULT 0,
+  creator_id integer NOT NULL DEFAULT 0,
+  enabled integer NOT NULL DEFAULT 1,
+  id integer NOT NULL PRIMARY KEY AUTOINCREMENT,
+  modified integer NOT NULL DEFAULT 0,
+  modifier_id integer NOT NULL DEFAULT 0,
+  name varchar(40) NOT NULL DEFAULT '',
+  secret varchar(128) NOT NULL DEFAULT '',
+  settings longtext,
+  url varchar(1000) NOT NULL DEFAULT ''
+);
+CREATE UNIQUE INDEX IF NOT EXISTS exp_webhook_endpoint_name ON exp_webhook_endpoint ( name );
+
 -- The synchronisation between content and data tables (doc/eng-us/features/6.0/data-tables.md, "Synchronisation").
 --
 -- exp_data_sync holds the definitions (class, content class, node, map, key, direction, mode, conflict rule),

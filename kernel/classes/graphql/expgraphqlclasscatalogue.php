@@ -6,8 +6,13 @@
  *
  * A class:     array( 'id', 'identifier', 'name', 'description', 'container', 'attributes' => array( <attribute>, ... ) )
  * An attribute: array( 'id', 'identifier', 'datatype', 'name', 'description', 'required', 'translatable', 'searchable',
- *              'options', 'anonymous' ) (options: the choices of a selection, id => name; anonymous: false when an
- *              anonymous request reads the field as null, an e-mail address by default)
+ *              'options', 'deprecated', 'anonymous' ) (options: the choices of a selection, id => name; deprecated: the
+ *              reason of graphql.ini DeprecatedFieldList[<class>/<attribute>], absent when the field is not deprecated;
+ *              anonymous: false when an anonymous request reads the field as null, an e-mail address by default)
+ *
+ * The same catalogue makes the GraphQL schema and the OpenAPI document of the content API (one contract, two formats).
+ * readableBy() narrows it to what a user may read (the classes of the user's content/read policies; for a public
+ * request never the internal classes), by one rule for both.
  *
  * container, translatable and searchable came later: a catalogue without them (a fixture, a cache file of an older
  * version) reads as false, true and true.
@@ -91,7 +96,7 @@ class expGraphQLClassCatalogue
     {
         $handler = eZExpiryHandler::instance();
         $classTime = $handler->hasTimestamp( 'class-identifier-cache' ) ? (int)$handler->timestamp( 'class-identifier-cache' ) : 0;
-        $key = substr( sha1( json_encode( array( 3, expGraphQL::currentSiteAccess(), self::settings(), $classTime,
+        $key = substr( sha1( json_encode( array( 4, expGraphQL::currentSiteAccess(), self::settings(), $classTime,
                                                  array_values( (array)eZContentLanguage::prioritizedLanguageCodes() ) ) ) ), 0, 20 );
         $dir = self::cacheDirectory();
         $file = $dir . '/catalogue-' . $key . '.php';
@@ -129,12 +134,29 @@ class expGraphQLClassCatalogue
         $settings = array();
         foreach ( array( 'ClassList', 'ExcludedClassList', 'HiddenFieldList', 'HiddenDatatypeList' ) as $name )
             $settings[$name] = expGraphQL::listSetting( $name );
+        $settings['DeprecatedFieldList'] = self::deprecations();
         foreach ( array( 'AnonymousHiddenDatatypeList', 'AnonymousAllowedFieldList' ) as $name )
         {
             if ( expGraphQL::ini()->hasVariable( 'GraphQLSettings', $name ) )
                 $settings[$name] = expGraphQL::listSetting( $name );
         }
         return $settings;
+    }
+
+    /**
+     * @return array <class>/<attribute> (or * /<attribute>) => reason: graphql.ini DeprecatedFieldList[]
+     */
+    public static function deprecations()
+    {
+        $list = expGraphQL::setting( 'DeprecatedFieldList', array() );
+        $deprecated = array();
+        foreach ( is_array( $list ) ? $list : array() as $field => $reason )
+        {
+            if ( is_string( $field ) && strpos( $field, '/' ) !== false && trim( (string)$reason ) !== '' )
+                $deprecated[trim( $field )] = trim( (string)$reason );
+        }
+        ksort( $deprecated );
+        return $deprecated;
     }
 
     /**
@@ -146,7 +168,7 @@ class expGraphQLClassCatalogue
     public static function filtered( array $classes, array $settings )
     {
         $settings += array( 'ClassList' => array(), 'ExcludedClassList' => array(), 'HiddenFieldList' => array(), 'HiddenDatatypeList' => array(),
-                            'AnonymousHiddenDatatypeList' => array( 'ezemail' ), 'AnonymousAllowedFieldList' => array() );
+                            'DeprecatedFieldList' => array(), 'AnonymousHiddenDatatypeList' => array( 'ezemail' ), 'AnonymousAllowedFieldList' => array() );
         $kept = array();
         foreach ( $classes as $class )
         {
@@ -159,6 +181,15 @@ class expGraphQLClassCatalogue
                      || in_array( $class['identifier'] . '/' . $attribute['identifier'], $settings['HiddenFieldList'], true )
                      || in_array( '*/' . $attribute['identifier'], $settings['HiddenFieldList'], true ) )
                     continue;
+                // a field on its way out: still there, marked deprecated in both formats until it is removed
+                foreach ( array( $class['identifier'] . '/' . $attribute['identifier'], '*/' . $attribute['identifier'] ) as $key )
+                {
+                    if ( isset( $settings['DeprecatedFieldList'][$key] ) )
+                    {
+                        $attribute['deprecated'] = (string)$settings['DeprecatedFieldList'][$key];
+                        break;
+                    }
+                }
                 $attribute['anonymous'] = !in_array( $attribute['datatype'], $settings['AnonymousHiddenDatatypeList'], true )
                                           || in_array( $class['identifier'] . '/' . $attribute['identifier'], $settings['AnonymousAllowedFieldList'], true )
                                           || in_array( '*/' . $attribute['identifier'], $settings['AnonymousAllowedFieldList'], true );
@@ -180,6 +211,69 @@ class expGraphQLClassCatalogue
         if ( !empty( $settings['ClassList'] ) )
             return in_array( $identifier, $settings['ClassList'], true );
         return empty( $settings['ExcludedClassList'] ) || !in_array( $identifier, $settings['ExcludedClassList'], true );
+    }
+
+    /** The classes a public request (anonymous, or a public read key) never sees, whatever ClassList[] says. */
+    const INTERNAL_CLASSES = array( 'user', 'user_group', 'common_ini_settings', 'template_look' );
+
+    /** The datatypes whose classes a public request never sees (accounts, passwords). */
+    const INTERNAL_DATATYPES = array( 'ezuser', 'ezpassword' );
+
+    /**
+     * The classes a user may read, by one rule for the GraphQL API (contentClasses, the SDL) and the content REST API
+     * (the OpenAPI document, /classes): the classes of the user's content/read policies (a policy without a Class
+     * limitation allows every class). A public request (anonymous, or a public read key) never sees the internal
+     * classes (INTERNAL_CLASSES, graphql.ini ExcludedClassList[] even when ClassList[] names them, and any class with an
+     * account or password attribute).
+     *
+     * @param eZUser|null $user null: every class (the console)
+     * @param bool $public a public request
+     * @return self
+     */
+    public function readableBy( $user, $public )
+    {
+        $allowed = $user instanceof eZUser ? self::readableClassIds( $user ) : true;
+        $excluded = $public ? array_merge( self::INTERNAL_CLASSES, expGraphQL::listSetting( 'ExcludedClassList' ) ) : array();
+        $kept = array();
+        foreach ( $this->classes as $identifier => $class )
+        {
+            if ( $allowed !== true && !in_array( isset( $class['id'] ) ? (int)$class['id'] : 0, $allowed, true ) )
+                continue;
+            if ( $public )
+            {
+                if ( in_array( (string)$identifier, $excluded, true ) )
+                    continue;
+                foreach ( $class['attributes'] as $attribute )
+                {
+                    if ( in_array( $attribute['datatype'], self::INTERNAL_DATATYPES, true ) )
+                        continue 2;
+                }
+            }
+            $kept[] = $class;
+        }
+        return new self( $kept );
+    }
+
+    /**
+     * @param eZUser $user
+     * @return int[]|true the class ids of the user's content/read policies, true for every class
+     */
+    public static function readableClassIds( eZUser $user )
+    {
+        $access = $user->hasAccessTo( 'content', 'read' );
+        if ( $access['accessWord'] === 'yes' )
+            return true;
+        if ( $access['accessWord'] !== 'limited' || empty( $access['policies'] ) )
+            return array();
+        $ids = array();
+        foreach ( (array)$access['policies'] as $limitations )
+        {
+            if ( !is_array( $limitations ) || !isset( $limitations['Class'] ) )
+                return true;
+            foreach ( (array)$limitations['Class'] as $id )
+                $ids[(int)$id] = true;
+        }
+        return array_keys( $ids );
     }
 
     /**
@@ -230,7 +324,8 @@ class expGraphQLClassCatalogue
             $attributes = array();
             foreach ( $class['attributes'] as $attribute )
                 $attributes[] = $attribute['identifier'] . ':' . $attribute['datatype'] . ( empty( $attribute['options'] ) ? '' : ':' . implode( ',', array_keys( $attribute['options'] ) ) )
-                              . ( self::isAnonymousReadable( $attribute ) ? '' : ':signed-in' );
+                                . ( isset( $attribute['deprecated'] ) ? ':deprecated' : '' )
+                                . ( self::isAnonymousReadable( $attribute ) ? '' : ':signed-in' );
             $parts[] = $identifier . '(' . implode( ' ', $attributes ) . ')';
         }
         sort( $parts );

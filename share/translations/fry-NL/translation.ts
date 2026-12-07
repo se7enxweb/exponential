@@ -14964,6 +14964,14 @@ Let op: de pakketten wurde net de-ynstallearre.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>De nijste ynhâld, wat foar kontrôle tsjinhâlden wurdt, en aksjes op in seleksje.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Myn notifikaasjekanalen</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Wêr&apos;t jo elk soarte notifikaasje krije: e-mail en mear.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Jo moatte de klasse fan it knooppunt wizigje mei de wikselfunksje.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Neat docht oan it filter, of der is jo noch neat tastjoerd.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Notifikaasjekanalen</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Dizze side beslút wêr&apos;t elk soarte notifikaasje hinne stjoerd wurdt. Hjir kinne jo de kanalen útsette dy&apos;t jo foar jo account net wolle. De list mei notifikaasjes yn it behear bliuwt altyd oan.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>List yn it behear</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Blêdzjermelding</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Lochboek</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Petear</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Pushmelding</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Jo karren binne bewarre.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Guon fan jo karren koene net bewarre wurde. De side lit sjen wat no bewarre is.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Gjin soarten notifikaasjes</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Dizze side stjoert op it stuit gjin notifikaasjes.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Neat om te wikseljen op it stuit: dizze side stjoert elk soarte notifikaasje allinnich nei de list.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Soarte notifikaasje</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanalen</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanalen foar %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Altyd oan</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Net ynsteld op dizze side</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Myn karren bewarje</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Jo moatte de klasse fan it knooppunt wizigje mei de wikselfunksje.</translation>
     <message>
         <source>Open</source>
         <translation>Iepenje</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanalen</translation>
     </message>
 </context>
 </TS>

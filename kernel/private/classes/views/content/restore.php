@@ -113,117 +113,28 @@ class Restore extends \Exponential\Runnable\ModuleView
                 }
             }
 
-            $db = \eZDB::instance();
-            $db->begin();
-            try
+            // the restore itself is shared with the set objects of the API (expContentObjectActions::restoreFromTrash(),
+            // doc/eng-us/headless/objects.md): content/create below every parent first, then the locations, the publish,
+            // out of the trash, the audit and the caches
+            if ( !class_exists( '\expContentObjectActions' ) )
+                require_once 'kernel/classes/expcontentobjectactions.php';
+            $restored = \expContentObjectActions::restoreFromTrash( $object, $selectedNodeIDArray );
+            if ( $restored['status'] === 'denied' )
             {
-                $locationAdded = false;
-
-                $newLocationList    = array();
-                $failedLocationList = array();
-                foreach ( $selectedNodeIDArray as $selectedNodeID )
-                {
-                    $parentNode = \eZContentObjectTreeNode::fetch( $selectedNodeID );
-                    $parentNodeObject = $parentNode->attribute( 'object' );
-
-                    $canCreate = $parentNode->checkAccess( 'create', $class->attribute( 'id' ), $parentNodeObject->attribute( 'contentclass_id' ) ) == 1;
-
-                    if ( $canCreate )
-                    {
-                        $newLocationList[] = array(
-                            'parent_node_id' => $selectedNodeID,
-                            'is_main' => !$locationAdded
-                        );
-                        $locationAdded = true;
-                    }
-                    else
-                    {
-                        $failedLocationList[] = array( 'parent_node_id' => $selectedNodeID );
-                    }
-                }
-
-                // Check if we have failures
-                if ( count( $failedLocationList ) > 0 )
-                {
-                    return $this->viewResult( isset( $Result ) ? $Result : null,  $module->handleError( \eZError::KERNEL_ACCESS_DENIED, 'kernel' ) );
-                }
-
-                // Remove all existing assignments, only our new ones should be present.
-                foreach ( $version->attribute( 'node_assignments' ) as $assignment )
-                {
-                    $assignment->purge();
-                }
-
-                // Add all new locations
-                foreach ( $newLocationList as $newLocation )
-                {
-                    $version->assignToNode( $newLocation['parent_node_id'], $newLocation['is_main'] );
-                }
-
-                $object->setAttribute( 'status', \eZContentObject::STATUS_DRAFT );
-                $object->store();
-                $version->setAttribute( 'status', \eZContentObjectVersion::STATUS_DRAFT );
-                $version->store();
-
-                $object->restoreObjectAttributes();
-
-                $user = \eZUser::currentUser();
-                // the publish of a restore is the restore (audit: content.object.restore below), not a create or publish
-                $publish = function () use ( $objectID, $version ) {
-                    return \eZOperationHandler::execute( 'content', 'publish', array( 'object_id' => $objectID,
-                                                                                      'version' => $version->attribute( 'version' ) ) );
-                };
-                $operationResult = class_exists( 'expAuditHook' )
-                    ? \expAuditHook::muted( array( 'content.object.create', 'content.object.publish', 'content.object.translate' ), $publish )
-                    : $publish();
-                if ( ( array_key_exists( 'status', $operationResult ) && $operationResult['status'] != \eZModuleOperationInfo::STATUS_CONTINUE ) )
-                {
-                    switch( $operationResult['status'] )
-                    {
-                        case \eZModuleOperationInfo::STATUS_HALTED:
-                        case \eZModuleOperationInfo::STATUS_CANCELLED:
-                        {
-                            $module->redirectToView( 'trash' );
-                        }
-                    }
-                }
-                $objectID = $object->attribute( 'id' );
-                $object = \eZContentObject::fetch( $objectID );
-                $mainNodeID = $object->attribute( 'main_node_id' );
-
-                \eZContentObjectTrashNode::purgeForObject( $objectID  );
-
-                if ( $locationAdded )
-                {
-                    if ( $object->attribute( 'contentclass_id' ) == $userClassID )
-                    {
-                        \eZUser::purgeUserCacheByUserId( $object->attribute( 'id' ) );
-                    }
-                }
-
-                \eZContentObject::fixReverseRelations( $objectID, 'restore', false );
-
+                return $this->viewResult( isset( $Result ) ? $Result : null,  $module->handleError( \eZError::KERNEL_ACCESS_DENIED, 'kernel' ) );
             }
-            catch ( \Throwable $e )
+            if ( $restored['status'] !== null && $restored['status'] != \eZModuleOperationInfo::STATUS_CONTINUE )
             {
-                // nothing of a transaction that failed half way is committed by a later commit()
-                if ( $db->transactionCounter() > 0 )
-                    $db->rollback();
-                throw $e;
+                switch( $restored['status'] )
+                {
+                    case \eZModuleOperationInfo::STATUS_HALTED:
+                    case \eZModuleOperationInfo::STATUS_CANCELLED:
+                    {
+                        $module->redirectToView( 'trash' );
+                    }
+                }
             }
-            $db->commit();
-
-            // Audit (doc/eng-us/bc/6.0/audit.md, content.object.restore)
-            if ( class_exists( 'expAuditHook' ) )
-                \expAuditHook::emit( 'content.object.restore', function () use ( $object, $mainNodeID ) {
-                    $main = \eZContentObjectTreeNode::fetch( $mainNodeID );
-                    return array( 'object' => \expAuditHook::object( $object ),
-                                  'target' => $main ? array( 'type' => 'node', 'id' => (int)$main->attribute( 'parent_node_id' ) ) : null,
-                                  'after' => array( 'node' => (int)$mainNodeID, 'parent' => $main ? (int)$main->attribute( 'parent_node_id' ) : null ) );
-                } );
-
-            // we need to clear cache again after db transcation is commited
-            \eZContentCacheManager::clearContentCacheIfNeeded( $objectID,  $version->attribute( 'version' ) );
+            $mainNodeID = $restored['main_node_id'];
 
             $module->redirectToView( 'view', array( 'full', $mainNodeID ) );
             return $this->viewResult( isset( $Result ) ? $Result : null, null );

@@ -13,6 +13,7 @@ SELECT setval('exppasskey_id_seq',max(id)+1) FROM exppasskey;
 SELECT setval('exp_transfer_run_id_seq',max(id)+1) FROM exp_transfer_run;
 SELECT setval('exp_data_connection_id_seq',max(id)+1) FROM exp_data_connection;
 SELECT setval('exp_secret_id_seq',max(id)+1) FROM exp_secret;
+SELECT setval('exp_webhook_endpoint_id_seq',max(id)+1) FROM exp_webhook_endpoint;
 SELECT setval('exp_data_sync_id_seq',max(id)+1) FROM exp_data_sync;
 SELECT setval('exp_data_sync_conflict_id_seq',max(id)+1) FROM exp_data_sync_conflict;
 SELECT setval('exp_data_sync_link_id_seq',max(id)+1) FROM exp_data_sync_link;

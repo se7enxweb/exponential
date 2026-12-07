@@ -113,6 +113,28 @@ class expApiKeyRest
     }
 
     /**
+     * The scope a route needs, of a RouteScopes value that names several separated by | (read|graphql:read): the
+     * first of them the key has and the catalogue knows, else the first of them (refused as scope).
+     *
+     * @param string|null $scope
+     * @param string[] $keyScopes
+     * @param array $catalogue
+     * @return string|null
+     */
+    public static function chooseScope( $scope, array $keyScopes, array $catalogue )
+    {
+        if ( $scope === null || strpos( $scope, '|' ) === false )
+            return $scope;
+        $choices = array_values( array_filter( array_map( 'trim', explode( '|', $scope ) ), 'strlen' ) );
+        foreach ( $choices as $choice )
+        {
+            if ( in_array( $choice, $keyScopes, true ) && isset( $catalogue[$choice] ) )
+                return $choice;
+        }
+        return $choices ? $choices[0] : null;
+    }
+
+    /**
      * Whether the key of the request may run this route. Records a refusal.
      *
      * @param expApiKey $key
@@ -127,16 +149,19 @@ class expApiKeyRest
         $routeScopes = $ini->hasVariable( 'ApiKeySettings', 'RouteScopes' ) ? (array)$ini->variable( 'ApiKeySettings', 'RouteScopes' ) : array();
         $default = $ini->hasVariable( 'ApiKeySettings', 'DefaultReadScope' ) ? (string)$ini->variable( 'ApiKeySettings', 'DefaultReadScope' ) : 'read';
         $scope = expApiKey::routeScope( (string)$info->controllerClass, (string)$info->action, (string)$request->protocol, $routeScopes, $default );
+        $catalogue = expApiKey::scopeCatalogue( $ini );
+        $scope = self::chooseScope( $scope, $key->scopeList(), $catalogue );
 
         $reason = null;
-        $catalogue = expApiKey::scopeCatalogue( $ini );
         if ( $scope === null || !in_array( $scope, $key->scopeList(), true ) || !isset( $catalogue[$scope] ) )
             $reason = 'scope';
         else
         {
-            list( $module, $function ) = explode( '/', $catalogue[$scope]['policy'], 2 );
-            $access = $owner->hasAccessTo( $module, $function );
-            if ( $access['accessWord'] === 'no' )
+            $held = expApiKey::policyHeld( $catalogue[$scope]['policy'], function ( $module, $function ) use ( $owner ) {
+                $access = $owner->hasAccessTo( $module, $function );
+                return $access['accessWord'] !== 'no';
+            } );
+            if ( !$held )
                 $reason = 'policy';
             else
             {

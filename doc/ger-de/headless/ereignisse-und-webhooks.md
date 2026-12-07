@@ -174,7 +174,8 @@ public function eventKinds()
 
 und vermerkt jedes Ereignis mit `expGraphQLEventListener::packageEvent( $kind, array( 'listId' => 18830, 'status' =>
 'confirmed' ), $objectId )`. Regeln, die der Kernel durchsetzt: mindestens zwei durch Punkte getrennte Segmente aus
-Kleinbuchstaben und Ziffern, höchstens 64 Zeichen, `object` und/oder `policy`, höchstens 20 Felder; nur deklarierte
+Kleinbuchstaben und Ziffern, höchstens 64 Zeichen, `object` und/oder `policy` (oder `recipient` => true: das Ereignis ist
+für einen Benutzer, das fünfte Argument von `packageEvent()`, nur dieser erhält es, nie ein Webhook), höchstens 20 Felder; nur deklarierte
 Felder des deklarierten Typs werden behalten; höchstens 8 KB `data`. Im GraphQL-Enum `ContentEventKind` wird eine
 Paketart mit Unterstrichen geschrieben (`newsletter_subscription_confirmed`). `./console exp:graphql:status` listet die
 registrierten Arten und abgelehnte Deklarationen auf. Die Felder sind der Prüfpunkt, der personenbezogene Daten aus dem
@@ -316,7 +317,7 @@ zu ändern, setzen Sie in Setup > Secrets und auf dem Empfänger einen neuen Wer
 | `X-Exponential-Event-Id` | die ID des Ereignisses (dieselbe für jeden Endpunkt) |
 | `X-Exponential-Delivery` | die ID der Zustellung (eine je Endpunkt und Ereignis, dieselbe über ihre Wiederholungen hinweg) |
 | `X-Exponential-Timestamp` | Unix-Sekunden, zu denen dieser Versuch signiert wurde |
-| `X-Exponential-Signature` | `sha256=<hex of HMAC-SHA-256(secret, timestamp + "." + body)>` |
+| `X-Exponential-Signature` | `sha256=<hex of HMAC-SHA-256(secret, timestamp + "." + body)>`; in der Übergangszeit einer Rotation zwei Werte, der des neuen Geheimnisses zuerst: `sha256=<neu>, sha256=<alt>` |
 
 `extensions.attempt` zählt die Versuche (1 für den ersten). Ein `ping` hat `event: "ping"`, und jedes Inhaltsfeld ist
 `null` oder leer.
@@ -370,7 +371,8 @@ app.post('/api/revalidate', express.raw({ type: 'application/json', limit: '1mb'
   const given = req.get('X-Exponential-Signature') ?? '';
   const expected = 'sha256=' + crypto.createHmac('sha256', secret).update(`${ts}.`).update(req.body).digest('hex');
   const fresh = /^\d+$/.test(ts) && Math.abs(Date.now() / 1000 - Number(ts)) <= 300;
-  const same = given.length === expected.length && crypto.timingSafeEqual(Buffer.from(given), Buffer.from(expected));
+  const same = given.split(',').map((one) => one.trim()).some((one) =>       // two values during a rotation grace period
+    one.length === expected.length && crypto.timingSafeEqual(Buffer.from(one), Buffer.from(expected)));
   if (!fresh || !same) return res.sendStatus(401);
   const { data } = JSON.parse(req.body.toString('utf8'));
   res.sendStatus(204);                                   // zuerst antworten ...
@@ -388,7 +390,10 @@ $body = file_get_contents( 'php://input' );
 $ts = $_SERVER['HTTP_X_EXPONENTIAL_TIMESTAMP'] ?? '';
 $given = $_SERVER['HTTP_X_EXPONENTIAL_SIGNATURE'] ?? '';
 $expected = 'sha256=' . hash_hmac( 'sha256', $ts . '.' . $body, $secret );
-if ( !ctype_digit( $ts ) || abs( time() - (int)$ts ) > 300 || !hash_equals( $expected, $given ) )
+$same = false;
+foreach ( explode( ',', $given ) as $one )                  // two values during a rotation grace period
+    $same = hash_equals( $expected, trim( $one ) ) || $same;
+if ( !ctype_digit( $ts ) || abs( time() - (int)$ts ) > 300 || !$same )
 {
     http_response_code( 401 );
     exit;
@@ -416,7 +421,8 @@ def revalidate():
     ts = request.headers.get('X-Exponential-Timestamp', '')
     given = request.headers.get('X-Exponential-Signature', '')
     expected = 'sha256=' + hmac.new(os.environ['EXPONENTIAL_WEBHOOK_SECRET'].encode(), ts.encode() + b'.' + body, hashlib.sha256).hexdigest()
-    if not ts.isdigit() or abs(time.time() - int(ts)) > 300 or not hmac.compare_digest(expected, given):
+    same = any(hmac.compare_digest(expected, one.strip()) for one in given.split(','))   # two during a rotation
+    if not ts.isdigit() or abs(time.time() - int(ts)) > 300 or not same:
         abort(401)
     event = request.get_json()['data']['contentEvent']
     return '', 204
@@ -428,7 +434,14 @@ Stunde in der Outbox gewartet hat, trotzdem die Prüfung besteht.
 
 ### Ein Signaturgeheimnis rotieren
 
-Die Installation signiert mit einem Geheimnis je Endpunkt; auf der sendenden Seite gibt es keine Überlappungszeit. Um
+**Mit Übergangszeit (empfohlen).** `webhooks.secret.rotate` mit `graceSeconds`
+([Die Webhooks-API](webhooks-api.md#rotation-mit-übergangszeit)) behält das alte Geheimnis neben dem neuen: bis zum
+Ende der Zeit trägt jede Zustellung, auch wartende und Wiederholungen, beide Signaturen (`sha256=<neu>, sha256=<alt>`).
+Der Empfänger kann in dieser Zeit jederzeit auf das neue Geheimnis wechseln; das alte wird am Ende aus dem Secret Store
+entfernt. Die Beispiele oben, `verifyWebhook()` aus `@exponentialcms/client` und `expGraphQLWebhooks::verify()` nehmen
+jeden der beiden Werte an.
+
+**Ohne** (Konsole, Setup > Secrets oder `Secret=env:...`) signiert die Installation sofort mit dem einen Geheimnis. Um
 zu rotieren, ohne Zustellungen zu verlieren:
 
 1. Lassen Sie den Empfänger **zwei** Geheimnisse akzeptieren (das aktuelle und das nächste): gültig, wenn eines davon

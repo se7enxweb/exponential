@@ -14964,6 +14964,14 @@ Qeyd: Paketlərin quraşdırılması silinməyəcək.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Ən yeni məzmun, yoxlama üçün saxlanılanlar və seçim üzərində əməliyyatlar.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Bildiriş kanallarım</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Hər növ bildirişi harada aldığınız: e-poçt və daha çoxu.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Düyünün sinfini dəyişdirmə funksiyasından istifadə edərək dəyişməli
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Filtrə uyğun heç nə yoxdur və ya hələ heç nə göndərilməyib.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Bildiriş kanalları</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Bu sayt hər növ bildirişin hara göndəriləcəyinə qərar verir. Burada hesabınız üçün istəmədiyiniz kanalları söndürə bilərsiniz. İdarəetmədəki bildiriş siyahısı həmişə aktiv qalır.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>İdarəetmədəki siyahı</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-poçt</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Brauzer bildirişi</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Jurnal</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Çat</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push bildirişi</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Seçimləriniz yadda saxlanıldı.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Seçimlərinizin bəziləri yadda saxlanıla bilmədi. Səhifə hazırda saxlanılanı göstərir.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Bildiriş növü yoxdur</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Bu sayt hazırda bildiriş göndərmir.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Hazırda dəyişdiriləcək heç nə yoxdur: bu sayt hər növ bildirişi yalnız siyahıya göndərir.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Bildiriş növü</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanallar</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind üçün kanallar</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Həmişə aktiv</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Bu saytda qurulmayıb</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Seçimlərimi yadda saxla</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Düyünün sinfini dəyişdirmə funksiyasından istifadə edərək dəyişməli
     <message>
         <source>Open</source>
         <translation>Aç</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanallar</translation>
     </message>
 </context>
 </TS>

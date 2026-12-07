@@ -14903,6 +14903,14 @@ Pastaba: paketai nebus pašalinti iš įdiegtų (neįdiegiami).</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Naujausias turinys, peržiūrai sulaikytas turinys ir veiksmai su pažymėtais.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Mano pranešimų kanalai</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Kur gaunate kiekvienos rūšies pranešimus: el. paštu ir kitur.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87635,6 +87643,86 @@ Turesite pakeisti mazgo klasę naudodami sukeitimo funkciją.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Filtrą atitinkančių pranešimų nėra arba jums dar niekas nebuvo išsiųsta.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Pranešimų kanalai</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Ši svetainė nusprendžia, kur siunčiami kiekvienos rūšies pranešimai. Čia galite išjungti kanalus, kurių nenorite savo paskyrai. Pranešimų sąrašas administravime visada lieka įjungtas.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Sąrašas administravime</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>El. paštas</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Naršyklės pranešimas</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Žurnalas</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Pokalbiai</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push pranešimas</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Jūsų pasirinkimai įrašyti.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Kai kurių jūsų pasirinkimų nepavyko įrašyti. Puslapyje rodoma, kas įrašyta dabar.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Pranešimų rūšių nėra</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Ši svetainė šiuo metu nesiunčia pranešimų.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Šiuo metu nėra ką perjungti: ši svetainė kiekvienos rūšies pranešimus siunčia tik į sąrašą.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Pranešimo rūšis</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanalai</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanalai: %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Visada įjungta</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Šioje svetainėje nenustatyta</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Įrašyti mano pasirinkimus</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87665,6 +87753,10 @@ Turesite pakeisti mazgo klasę naudodami sukeitimo funkciją.</translation>
     <message>
         <source>Open</source>
         <translation>Atidaryti</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanalai</translation>
     </message>
 </context>
 </TS>

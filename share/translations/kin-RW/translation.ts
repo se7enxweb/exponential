@@ -14964,6 +14964,14 @@ Icyitonderwa: Amapaki ntazakurwa muri sisitemu.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Ibirimo bishya cyane, ibifashwe ngo bisuzumwe, n'ibikorwa ku byatoranyijwe.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Imiyoboro y&apos;ibimenyeshwa byanjye</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Aho wakirira buri bwoko bw&apos;ibimenyeshwa: imeyili n&apos;ibindi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Muzakenera guhindura ubwoko bw'ingingo mukoresheje imikorere yo guhinduranya.</t
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Nta kintu gihuye n&apos;akayunguruzo, cyangwa nta kintu ugeraho kiraboherezwa.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Imiyoboro y&apos;ibimenyeshwa</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Uru rubuga ni rwo rufata icyemezo cy&apos;aho buri bwoko bw&apos;ibimenyeshwa byoherezwa. Hano ushobora kuzimya imiyoboro udashaka kuri konti yawe. Urutonde rw&apos;ibimenyeshwa mu buyobozi ruhora rwaka.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Urutonde mu buyobozi</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Imeyili</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Imenyesha rya mushakisha</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Igitabo cy&apos;ibyakozwe</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Ikiganiro</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>Ubutumwa bugufi</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Imenyesha rya push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Amahitamo yawe yabitswe.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Amwe mu mahitamo yawe ntiyashoboye kubikwa. Iyi paji yerekana ibyabitswe ubu.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Nta bwoko bw&apos;ibimenyeshwa</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Uru rubuga ntirwohereza ibimenyeshwa muri iki gihe.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Nta cyo guhindura muri iki gihe: uru rubuga rwohereza buri bwoko bw&apos;ibimenyeshwa ku rutonde gusa.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Ubwoko bw&apos;imenyesha</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Imiyoboro</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Imiyoboro ya %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Bihora byaka</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Ntibyashyizweho kuri uru rubuga</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Bika amahitamo yanjye</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Muzakenera guhindura ubwoko bw'ingingo mukoresheje imikorere yo guhinduranya.</t
     <message>
         <source>Open</source>
         <translation>Fungura</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Imiyoboro</translation>
     </message>
 </context>
 </TS>

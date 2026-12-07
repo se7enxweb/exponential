@@ -14964,6 +14964,14 @@ Avertiment: Ils pachets na vegnan betg deinstallads.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Il cuntegn il pli nov, quai che vegn retegnì per la verificaziun, ed acziuns per ina selecziun.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Mes chanals d&apos;annunzias</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Nua che Vus retschavais mintga tip d&apos;annunzia: e-mail e dapli.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -87605,6 +87613,86 @@ Vus stuais midar la classa dal nod cun la funcziun da barat.</translation>
         <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
         <translation>Nagut na correspunda al filter, u i n&apos;è anc nagut vegnì tramess a Vus.</translation>
     </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Chanals d&apos;annunzias</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Questa pagina d&apos;internet decida, nua che mintga tip d&apos;annunzia vegn tramess. Qua pudais Vus deactivar ils chanals che Vus na vulais betg per Voss conto. La glista da las annunzias en l&apos;administraziun resta adina activada.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Glista en l&apos;administraziun</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Avis dal navigatur</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Protocol</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Conversaziun</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Annunzias push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Vossas tschernas èn vegnidas memorisadas.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Insaquantas da Vossas tschernas n&apos;han betg pudì vegnir memorisadas. La pagina mussa quai ch&apos;è memorisà ussa.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Nagins tips d&apos;annunzias</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Questa pagina d&apos;internet na trametta per il mument naginas annunzias.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Per il mument n&apos;èsi da midar nagut: questa pagina d&apos;internet trametta mintga tip d&apos;annunzia mo a la glista.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Tip d&apos;annunzia</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Chanals</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Chanals per %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Adina activà</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Betg configurà sin questa pagina d&apos;internet</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Memorisar mias tschernas</translation>
+    </message>
 </context>
 <context>
     <name>kernel/usernotification</name>
@@ -87635,6 +87723,10 @@ Vus stuais midar la classa dal nod cun la funcziun da barat.</translation>
     <message>
         <source>Open</source>
         <translation>Avrir</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Chanals</translation>
     </message>
 </context>
 </TS>

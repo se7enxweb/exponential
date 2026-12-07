@@ -31,6 +31,8 @@ class BasketCleanup extends \Exponential\Runnable\CronjobPart
             if ( $__name !== 'this' && $__name !== 'scope' )
                 ${$__name} = &$scope[$__name];
         unset( $__name );
+        // the output of the cronjob runner; a cronjob part run on its own writes to the console
+        $cli = isset( $scope['cli'] ) ? $scope['cli'] : \eZCLI::instance();
 
         $ini = \eZINI::instance();
 
@@ -50,6 +52,9 @@ class BasketCleanup extends \Exponential\Runnable\CronjobPart
 
         $cli->output( "Cleaning up expired baskets" );
         \eZDBGarbageCollector::collectBaskets( $maxTime, $idleTime, $fetchLimit );
+        // the baskets of the API set commerce, by the expiry of their own session rows
+        if ( class_exists( 'expApiBasket' ) )
+            $cli->output( 'Expired API baskets removed: ' . \expApiBasket::cleanupExpired( time() ) );
     }
 }
 

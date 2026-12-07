@@ -142,7 +142,8 @@ Prüfen Sie jede gespeicherte Abfrage, bevor Sie eine Klassenänderung veröffen
 
 1. Lesen Sie die Changelogs zwischen Ihrer Version und der Zielversion (`doc/changelogs/6.0/`) und die Upgrade-Hinweise
    der Headless-Funktionen (`doc/eng-us/bc/6.0/`: [api-keys](../bc/6.0/api-schluessel.md), [rest-cors](../bc/6.0/cors-fuer-die-rest-api.md),
-   [request-shield](../bc/6.0/request-shield.md)).
+   [request-shield](../bc/6.0/request-shield.md), [webhook-policies](../bc/6.0/webhook-richtlinien.md),
+   [webhook-endpoint-table](../bc/6.0/webhook-endpunkt-tabelle.md)).
 2. Sichern Sie den aktuellen Zustand: `exp:graphql:status --format=json`, das Schema jedes Siteaccess (`exp:graphql:schema
    --output=...`), `exp:graphql:persist --list --format=json`, `exp:graphql:keys --list --format=json`,
    `exp:graphql:webhooks --format=json`.

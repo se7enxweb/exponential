@@ -191,6 +191,9 @@ class eZApproveCollaborationHandler extends eZCollaborationItemHandler
 
         // Create the notification
         $collaborationItem->createNotificationEvent();
+        // the event approval.requested of the API set editorial, where that set is served (never fails)
+        if ( class_exists( 'expApiEditorialEvents' ) )
+            expApiEditorialEvents::approvalRequested( $collaborationItem );
         return $collaborationItem;
     }
 
@@ -209,12 +212,14 @@ class eZApproveCollaborationHandler extends eZCollaborationItemHandler
         if ( $this->isCustomAction( 'Comment' ) )
         {
             $addComment = true;
-            if ( (int)$collaborationItem->attribute( 'data_int3' ) !== self::STATUS_WAITING )
+            // the rules of a comment, shared with the API (expCollaborationActions)
+            $refusal = expCollaborationActions::messageRefusal( $collaborationItem, $this->customInput( 'ApproveComment' ) );
+            if ( $refusal === 'closed' )
             {
                 expCollaborationGroupManager::setNotice( 'warning', ezpI18n::tr( 'kernel/collaboration', 'This approval is closed: comments can no longer be added.' ) );
                 return $module->redirectToView( $redirectView, $redirectParameters );
             }
-            if ( trim( $this->customInput( 'ApproveComment' ) ) == '' )
+            if ( $refusal === 'empty' )
             {
                 expCollaborationGroupManager::setNotice( 'warning', ezpI18n::tr( 'kernel/collaboration', 'Write a comment first.' ) );
                 return $module->redirectToView( $redirectView, $redirectParameters );
@@ -276,15 +281,13 @@ class eZApproveCollaborationHandler extends eZCollaborationItemHandler
         }
         if ( $addComment )
         {
-            $messageText = $this->customInput( 'ApproveComment' );
-            if ( trim( $messageText ) != '' )
-            {
-                $message = eZCollaborationSimpleMessage::create( 'ezapprove_comment', $messageText );
-                $message->store();
-                eZCollaborationItemMessageLink::addMessage( $collaborationItem, $message, self::MESSAGE_TYPE_APPROVE );
-            }
+            // an empty text adds nothing
+            expCollaborationActions::addMessage( $collaborationItem, $this->customInput( 'ApproveComment' ) );
         }
         $collaborationItem->sync();
+        // the event approval.decided of the API set editorial, where that set is served (never fails)
+        if ( isset( $status ) && class_exists( 'expApiEditorialEvents' ) )
+            expApiEditorialEvents::approvalDecided( $collaborationItem, $status == self::STATUS_ACCEPTED, (int)eZUser::currentUserID() );
         // An item of the event "Approve user accounts": recorded, and the workflow continues now instead of at the
         // next run of the workflow cronjob (doc/eng-us/bc/6.0/user-account-approval.md)
         if ( isset( $status ) && class_exists( 'expUserApproval' ) )
