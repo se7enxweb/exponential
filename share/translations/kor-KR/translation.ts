@@ -44762,6 +44762,25 @@ If you want to send comments to the approver or view the status use the URL belo
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name 님이 %since부터 편집 중입니다. 잠금은 %expires에 종료됩니다.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>잠금 해제 후 편집</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>관리자가 편집 잠금을 해제했습니다. 게시하기 전에 객체를 확인하세요.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name 님이 %expires까지 편집 잠금을 보유하고 있습니다. 변경 내용은 초안에 남아 있습니다.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

@@ -44823,6 +44823,25 @@ If you want to send comments to the approver or view the status use the URL belo
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name %since کان هن کي ايڊٽ ڪري رهيو آهي. تالو %expires تي ختم ٿيندو.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>تالو ٽوڙي ايڊٽ ڪريو</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>هڪ منتظم توهان جو ايڊٽ تالو ٽوڙي ڇڏيو. شايع ڪرڻ کان اڳ شيءِ چيڪ ڪريو.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name وٽ %expires تائين ايڊٽ تالو آهي. توهان جون تبديليون توهان جي مسودي ۾ رهن ٿيون.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

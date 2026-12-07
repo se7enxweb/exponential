@@ -44823,6 +44823,25 @@ Chaskiqman rimariykunata kachayta icha kaynin qhawayta munaspaqa uraypi URL-ta a
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name kayta %since-manta allichachkan. Wichqayqa %expires-pi tukukunqa.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Wichqayta pakiy hinaspa allichay</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Huk kamachiq allichanaykipaq wichqayniykita pakirqan. Manaraq rikuchispa imatapas qhaway.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name allichana wichqayta %expires-kama hapin. Tikraykunaykiqa qillqaykipi qhepan.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

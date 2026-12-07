@@ -44823,6 +44823,25 @@ If you want to send comments to the approver or view the status use the URL belo
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name %since සිට මෙය සංස්කරණය කරයි. අගුල %expires ට අවසන් වේ.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>අගුල බිඳ සංස්කරණය කරන්න</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>පරිපාලකයෙකු ඔබේ සංස්කරණ අගුල බිඳ දැමීය. ප්‍රකාශ කිරීමට පෙර වස්තුව පරීක්ෂා කරන්න.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name %expires දක්වා සංස්කරණ අගුල තබා ගනී. ඔබේ වෙනස්කම් ඔබේ කෙටුම්පතේ රැඳේ.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

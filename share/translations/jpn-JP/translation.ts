@@ -44762,6 +44762,25 @@ If you want to send comments to the approver or view the status use the URL belo
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name が %since から編集しています。ロックは %expires に終了します。</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>ロックを解除して編集</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>管理者があなたの編集ロックを解除しました。公開する前にオブジェクトを確認してください。</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name が %expires まで編集ロックを保持しています。変更は下書きに残ります。</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

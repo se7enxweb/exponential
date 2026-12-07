@@ -7748,6 +7748,83 @@ $schema = array (
       ),
     ),
   ),
+  'ezcontentobject_lock' =>
+  array (
+    'name' => 'ezcontentobject_lock',
+    'fields' =>
+    array (
+      'acquired' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'broken_by' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'contentobject_id' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'expires' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'language_code' =>
+      array (
+        'length' => 20,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+      'user_id' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+    ),
+    'indexes' =>
+    array (
+      'PRIMARY' =>
+      array (
+        'type' => 'primary',
+        'fields' =>
+        array (
+          0 => 'contentobject_id',
+          1 => 'language_code',
+        ),
+      ),
+      'ezcontentobject_lock_expires' =>
+      array (
+        'type' => 'non-unique',
+        'fields' =>
+        array (
+          0 => 'expires',
+        ),
+      ),
+      'ezcontentobject_lock_user' =>
+      array (
+        'type' => 'non-unique',
+        'fields' =>
+        array (
+          0 => 'user_id',
+        ),
+      ),
+    ),
+  ),
   'exp_data_sync' =>
   array (
     'name' => 'exp_data_sync',

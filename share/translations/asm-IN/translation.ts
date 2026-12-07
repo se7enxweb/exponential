@@ -44823,6 +44823,25 @@ If you want to send comments to the approver or view the status use the URL belo
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name এ %since ৰ পৰা ইয়াক সম্পাদনা কৰি আছে। লকটো %expires ত শেষ হ’ব।</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>লক ভাঙি সম্পাদনা কৰক</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>এজন প্ৰশাসকে আপোনাৰ সম্পাদনা লক ভাঙিছে। প্ৰকাশ কৰাৰ আগতে বস্তুটো পৰীক্ষা কৰক।</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name এ %expires লৈকে সম্পাদনা লকটো ধৰি আছে। আপোনাৰ সলনিবোৰ আপোনাৰ খচৰাত থাকিব।</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

@@ -81,6 +81,7 @@ class expAuditTaxonomy
         'content.object.hold.auto' => array( 'severity' => 'info', 'default' => 'on', 'channel' => 'content', 'label' => 'New content held for review automatically' ),
         'content.object.hold.place' => array( 'severity' => 'notice', 'default' => 'on', 'channel' => 'content', 'label' => 'Review hold placed' ),
         'content.object.hold.release' => array( 'severity' => 'notice', 'default' => 'on', 'channel' => 'content', 'label' => 'Review hold released' ),
+        'content.object.lock.break' => array( 'severity' => 'notice', 'default' => 'on', 'channel' => 'content', 'label' => 'Edit lock of another user broken' ),
         'content.moderation.action' => array( 'severity' => 'notice', 'default' => 'on', 'channel' => 'content', 'label' => 'Moderation action on a selection' ),
         'content.node.main' => array( 'severity' => 'info', 'default' => 'off', 'channel' => 'content', 'label' => 'Main location change' ),
         'content.node.sort' => array( 'severity' => 'info', 'default' => 'off', 'channel' => 'content' ),

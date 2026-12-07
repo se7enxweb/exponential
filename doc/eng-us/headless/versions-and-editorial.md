@@ -15,6 +15,10 @@ collaboration inbox and the decisions of approvals, through the kernel's own rul
 | `editorial.schedule.set` | `POST .../objects/{objectId}/versions/{version}/schedule` | `editorialScheduleSet` | writes `publishAt` (ISO 8601; missing or null: now) and `takeDownAt` (missing: left; null: cleared) into a draft of the requester; with `publish: true` publishes it through content/publish, where a wait-until-date event holds it until the date (`status` pending, `deferred` true) |
 | `editorial.drafts.publish` | `POST .../objects/{objectId}/versions/{version}/publish` | `editorialDraftsPublish` | publishes a draft of the requester through content/publish: `status` published, pending (a workflow waits: an approval, a date) or cancelled |
 | `editorial.editing` | `GET .../objects/{objectId}/editing` | `editorialEditing` | who is editing: the drafts changed in the last 60 minutes, by `version`, `language`, `creatorId`, `mine`, `modified` |
+| `editorial.lock.get` | `GET .../objects/{objectId}/lock?language=` | `editorialLockGet` | the edit lock of the object in `language` (default: its main language): `held`, the holder by `userId` and `userName`, `acquired`, `expires`, `mine`; listed only with [content edit locks](../features/6.0/content-edit-locks.md) on |
+| `editorial.lock.acquire` | `POST .../objects/{objectId}/lock` | `editorialLockAcquire` | takes the lock, or extends one's own; 409 `locked` (with the holder in `lock`) while another user holds it, 403 without `content/edit` in the language |
+| `editorial.lock.release` | `POST .../objects/{objectId}/lock/release` | `editorialLockRelease` | gives back one's own lock |
+| `editorial.lock.forceRelease` | `POST .../objects/{objectId}/lock/force-release` | `editorialLockForceRelease` | breaks the lock of another user: needs `content/unlock` (403 otherwise), is audited (`content.object.lock.break`), and its holder is told at the next store |
 | `editorial.inbox` | `GET /api/content/v1/editorial/inbox?status=&role=&type=&limit=&offset=` | `editorialInbox` | the requester's collaboration items (approvals first of all), with `waiting`, `waitingForMe`, `unreadItems` |
 | `editorial.approval.approve` | `POST .../approvals/{itemId}/approve` | `editorialApprovalApprove` | approves a waiting approval (optional `comment`); the approval workflow then publishes the version |
 | `editorial.approval.reject` | `POST .../approvals/{itemId}/reject` | `editorialApprovalReject` | rejects it |
@@ -60,7 +64,7 @@ curl -s -X POST -H 'Authorization: Bearer expk_...' -H 'Content-Type: applicatio
 # {"objectId":138,"version":3,"publishAt":"2026-12-07T06:35:40Z","takeDownAt":null,"deferred":true,"status":"pending"}
 ```
 
-**Events.** The set adds four kinds to the event journal, noted wherever it happens (the administration, the API, a
+**Events.** The set adds six kinds to the event journal, noted wherever it happens (the administration, the API, a
 workflow) while the set is served, each bound to the object and to `content/versionread`:
 
 | Kind | Fields |
@@ -69,6 +73,8 @@ workflow) while the set is served, each bound to the object and to `content/vers
 | `version.scheduled` | `version`, `publishAt`, `takeDownAt`, `deferred`, `status` |
 | `approval.requested` | `itemId`, `version`, `authorId` |
 | `approval.decided` | `itemId`, `version`, `decision` (approved, denied), `deciderId` |
+| `content.lock.acquired` | `language`, `userId` (the holder), `expires` |
+| `content.lock.released` | `language`, `userId` (the holder), `forced` (an administrator broke it) |
 
 Webhooks, GraphQL subscriptions and `events.feed` offer them. Deciding an approval of "Approve user accounts" through
 the API continues its workflow at once, as the approval page does.

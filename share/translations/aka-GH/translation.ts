@@ -44823,6 +44823,25 @@ Sɛ wopɛ sɛ wosoma adwenkyerɛ kɔma ɔpaafoɔ no anaa wohwɛ gyinabea no a, f
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name resiesie yei fi %since. Kɔkɔ no bɛba awieeɛ wɔ %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Bubu kɔkɔ no na siesie</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Ɔhwɛfoɔ abubu wo siesie kɔkɔ no. Hwɛ adeɛ no ansa na woatintim.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name kura siesie kɔkɔ no kɔsi %expires. Wo nsakraeɛ da wo draft no mu.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

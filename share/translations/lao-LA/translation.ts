@@ -44823,6 +44823,25 @@ If you want to send comments to the approver or view the status use the URL belo
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name ກຳລັງແກ້ໄຂສິ່ງນີ້ຕັ້ງແຕ່ %since. ການລັອກຈະສິ້ນສຸດເວລາ %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>ທຳລາຍການລັອກ ແລະ ແກ້ໄຂ</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>ຜູ້ດູແລລະບົບໄດ້ທຳລາຍການລັອກແກ້ໄຂຂອງທ່ານ. ກວດສອບວັດຖຸກ່ອນເຜີຍແຜ່.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name ຖືການລັອກແກ້ໄຂຈົນຮອດ %expires. ການປ່ຽນແປງຂອງທ່ານຍັງຢູ່ໃນຮ່າງຂອງທ່ານ.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

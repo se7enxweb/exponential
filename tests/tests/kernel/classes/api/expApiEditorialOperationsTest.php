@@ -46,7 +46,8 @@ class expApiEditorialOperationsTest extends PHPUnit\Framework\TestCase
         $provider = new expApiEditorialOperations();
         $this->assertInstanceOf( 'expApiOperationEventProvider', $provider );
         $kinds = $provider->eventKinds();
-        $this->assertSame( array( 'version.created', 'version.scheduled', 'approval.requested', 'approval.decided' ), array_keys( $kinds ) );
+        $this->assertSame( array( 'version.created', 'version.scheduled', 'approval.requested', 'approval.decided', 'content.lock.acquired', 'content.lock.released' ),
+                           array_keys( $kinds ) );
         foreach ( $kinds as $kind => $definition )
         {
             $this->assertTrue( $definition['object'], "$kind is bound to the object" );

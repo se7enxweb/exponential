@@ -44762,6 +44762,25 @@ Kui soovite kinnitajale kommentaare saata või olekut vaadata, kasutage allpool 
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name muudab seda alates %since. Lukk lõpeb %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Murra lukk ja muuda</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Administraator murdis teie muutmislukustuse. Kontrollige objekti enne avaldamist.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name hoiab muutmislukku kuni %expires. Teie muudatused jäävad teie mustandisse.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

@@ -44823,6 +44823,25 @@ If you want to send comments to the approver or view the status use the URL belo
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name ამას არედაქტირებს %since-დან. დაბლოკვა მთავრდება %expires-ზე.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>დაბლოკვის მოხსნა და რედაქტირება</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>ადმინისტრატორმა მოხსნა თქვენი რედაქტირების დაბლოკვა. გამოქვეყნებამდე შეამოწმეთ ობიექტი.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name ფლობს რედაქტირების დაბლოკვას %expires-მდე. თქვენი ცვლილებები რჩება თქვენს მონახაზში.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

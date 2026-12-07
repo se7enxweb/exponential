@@ -44823,6 +44823,25 @@ Yen panjenengan arep ngirim komentar marang panyetuju utawa ndeleng statuse, gun
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name nyunting iki wiwit %since. Kunci rampung ing %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Bukak paksa kunci lan sunting</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Administrator mbukak paksa kunci suntinganmu. Priksa obyek sadurunge diterbitake.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name nyekel kunci suntingan nganti %expires. Owah-owahanmu tetep ana ing draftmu.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

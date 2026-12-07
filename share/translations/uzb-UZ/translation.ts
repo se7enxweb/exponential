@@ -44823,6 +44823,25 @@ Agar tasdiqlovchiga izoh yubormoqchi yoki maqomni koʻrmoqchi boʻlsangiz, quyid
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name buni %since dan beri tahrirlamoqda. Qulf %expires da tugaydi.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Qulfni buzib tahrirlash</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Administrator tahrirlash qulfingizni buzdi. Nashr qilishdan oldin obyektni tekshiring.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name tahrirlash qulfini %expires gacha ushlab turibdi. Oʻzgarishlaringiz qoralamangizda qoladi.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>
