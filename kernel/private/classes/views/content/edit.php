@@ -650,7 +650,6 @@ class Edit extends \Exponential\Runnable\ModuleView
                                              array( 'AccessList' => $obj->accessList( 'edit' ) ) ) );
             }
         }
-        // content edit locks (content.ini [EditLockSettings], doc/eng-us/features/6.0/content-edit-locks.md)
         if ( ( $__return = $this->editLock( $http, $obj, $version, $EditVersion, $EditLanguage, $FromLanguage, $Result, $Module ) ) !== $this )
             return $__return;
 
@@ -665,11 +664,6 @@ class Edit extends \Exponential\Runnable\ModuleView
     }
 
     /**
-     * Part of run(), moved here unchanged (#207 stage 6); run()'s variables are passed by reference.
-     *
-     * @return mixed what run() returns, or $this when run() goes on
-     */
-    /**
      * Content edit locks (content.ini [EditLockSettings] Enabled=true): every request of the draft page takes or
      * extends the editor's lock of the object in the language. While another user holds it, opening the page shows
      * who and until when instead of the form, with a link to the object and, for a user with content/unlock, a button
@@ -679,7 +673,7 @@ class Edit extends \Exponential\Runnable\ModuleView
      *
      * @return mixed what run() returns, or $this when run() goes on
      */
-    protected function editLock( $http, $obj, $version, $EditVersion, $EditLanguage, $FromLanguage, &$Result, $Module )
+    protected function editLock( &$http, &$obj, &$version, &$EditVersion, &$EditLanguage, &$FromLanguage, &$Result, &$Module )
     {
         if ( !class_exists( '\expContentLock' ) || !\expContentLock::isEnabled() || !$version instanceof \eZContentObjectVersion )
             return $this;
@@ -713,6 +707,11 @@ class Edit extends \Exponential\Runnable\ModuleView
         return $this;
     }
 
+    /**
+     * Part of run(), moved here unchanged (#207 stage 6); run()'s variables are passed by reference.
+     *
+     * @return mixed what run() returns, or $this when run() goes on
+     */
     /**
      * "Set section" from the edit form (ChangeSectionOnly): assigns the chosen section in the chosen scope and returns
      * where to go next: the content job's progress page when a subtree above content.ini NowLimit nodes became a

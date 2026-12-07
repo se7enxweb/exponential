@@ -104,7 +104,7 @@ class Unlock extends \Exponential\Runnable\CronjobPart
         if ( class_exists( '\\expContentLock' ) && \expContentLock::isEnabled() )
         {
             $removed = \expContentLock::removeExpired();
-            $cli->output( $removed === null ? 'Edit locks: the table ezcontentobject_lock is not there (upgrade step 6.0.15-content-lock-table).'
+            \eZCLI::instance()->output( $removed === null ? 'Edit locks: the table ezcontentobject_lock is not there (upgrade step 6.0.15-content-lock-table).'
                                             : 'Edit locks: ' . (int)$removed . ' ended lock(s) removed.' );
         }
 

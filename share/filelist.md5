@@ -26591,7 +26591,7 @@ f8fd474cf20990d61e13eb7d9cc4c9f9  kernel/private/classes/cronjobs/staticcache_cl
 8dc21d86ba762b4a2cebd0c5c222d83f  kernel/private/classes/cronjobs/staticpublish.php
 b7072d256426f7de34a469a1d022dbff  kernel/private/classes/cronjobs/subtreeexpirycleanup.php
 8e16c0f3260c2ab1b88855f4253c08c6  kernel/private/classes/cronjobs/trashpurge.php
-0d196c28810206594ac1e6abb2da35d8  kernel/private/classes/cronjobs/unlock.php
+031711e8d0c9d5f941927db58a667e9d  kernel/private/classes/cronjobs/unlock.php
 58d1ed997bede7711ea039a35d85bfbc  kernel/private/classes/cronjobs/unpublish.php
 cbd0095d1c9d85f2c81d35dc9adf9f8a  kernel/private/classes/cronjobs/updateviewcount.php
 ee16f00396bad69ab82dc24f8facd8d8  kernel/private/classes/cronjobs/useraudit.php
@@ -26716,7 +26716,7 @@ f7a06cfa60f80ad82ca6de0a791de8fc  kernel/private/classes/views/content/bookmark.
 fe0842e16ad6106b1e8e1516096611b4  kernel/private/classes/views/content/dashboard.php
 96c0e645374f40ae00198e07eb05d869  kernel/private/classes/views/content/download.php
 b30bb841db39b647f384737f72259351  kernel/private/classes/views/content/draft.php
-b4e56d0ef112590cbc36612526479670  kernel/private/classes/views/content/edit.php
+2288645930abfcc2e9b128a0f474398c  kernel/private/classes/views/content/edit.php
 744961ba5aeb97e886a0ad6c56290181  kernel/private/classes/views/content/hide.php
 71c47dba770c9b33921fa70a34c22998  kernel/private/classes/views/content/history.php
 a6fe6f518c89018d364c2e2113172da4  kernel/private/classes/views/content/hostpreview.php
@@ -29060,7 +29060,7 @@ ae4656c9eb245fd4a1fc4801a0254ce6  share/translations/dzo-BT/translation.ts
 27c0828353fe98bea13c97a1d808551c  share/translations/ell-GR/GUIDE.md
 06b5a639cdd8983d10e004d67122ed2e  share/translations/ell-GR/translation.ts
 6ecf714ef36d13b44e796e233720f4a5  share/translations/eng-AU/translation.ts
-733334579dc923154de249da2922bb4e  share/translations/eng-US/translation.ts
+8c481762f042584aafbf16703c0da82b  share/translations/eng-US/translation.ts
 c4aefd9911e5b7b7646f05df605f6902  share/translations/epo-EO/GUIDE.md
 b910b83da0d41d98d3e7f7beabdb2fe6  share/translations/epo-EO/translation.ts
 efca7798a9e1f1f216aa838154d35110  share/translations/esl-ES/GUIDE.md
@@ -29092,7 +29092,7 @@ c2233e66a8471d50161b3b8e61918ff4  share/translations/fre-FR/translation.ts
 ccf8758ef6ea0b6f639323dd1573c204  share/translations/ger-DE/GUIDE.md
 109960e8e1491b81891da3dcce66c170  share/translations/ger-DE/phrasebook.qph
 f5931abbf601f1654073a3de6f2bbc0d  share/translations/ger-DE/readme.txt
-c20c90b75e941ab955e02dfcb428314e  share/translations/ger-DE/translation.ts
+0ce46411a41073932f5f5dfef4417913  share/translations/ger-DE/translation.ts
 1663811be417a845709468b796268b8e  share/translations/gla-GB/GUIDE.md
 9f19c52f292dbcf7f7a51785b143073d  share/translations/gla-GB/translation.ts
 c9c96be6fea59b4e6e70919f636e2de8  share/translations/gle-IE/GUIDE.md
@@ -29289,7 +29289,7 @@ f4a10e145f076f3cc254fd7b47a6ef82  share/translations/uig-CN/translation.ts
 8b26a8d47d928d0b0bd5c6885bd87f3f  share/translations/ukr-UA/GUIDE.md
 93896ff37fbdc2da40af179e017c0f30  share/translations/ukr-UA/translation.ts
 0b1b76b5ad6b2f923afd6fd9a9937a8b  share/translations/untranslated/readme.txt
-78c727d4b30657a75684e407245c82da  share/translations/untranslated/translation.ts
+6254e08506f9f7f5ee8723e5aabb8327  share/translations/untranslated/translation.ts
 50c0423066d265dc70107a85555ec431  share/translations/urd-PK/GUIDE.md
 f725e5b44efe4c40026b7cfd2eaccab9  share/translations/urd-PK/translation.ts
 9e9e7eefce4bcdac8cdf37ea44206f6e  share/translations/uzb-UZ/GUIDE.md
@@ -32240,7 +32240,7 @@ b2b09d443ecff78480d16b7e1c5c4eb1  doc/ger-de/funktionen/6.0/bearbeitungssperren.
 64ab6ed8fe4ed593359a85f40e98638b  doc/ger-de/headless/versionen-und-redaktion.md
 e59daf274c75dba5633df961b7b06286  kernel/classes/api/expapieditorialevents.php
 ae63b3289b9e3b6a6a989fc619d01855  kernel/classes/api/sets/expapieditorialoperations.php
-09942ccaa14185d7732f91bcfe059e64  kernel/classes/expcontentlock.php
+fd30c6f8b37f0843b6cc192cb5e52be1  kernel/classes/expcontentlock.php
 fec5d5a8486520b95a93fb7031bdae6b  kernel/classes/upgrade/steps/expupgradestepcontentlocktable.php
 7d12148d6a35f6e8e0907bddc8672982  openspec/changes/add-api-content-locks/proposal.md
 b91cd633702310c7ea384f827119542c  openspec/changes/add-api-content-locks/tasks.md

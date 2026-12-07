@@ -231,12 +231,15 @@ class expContentLock
                     . " AND language_code = '" . $db->escapeString( (string)$language ) . "' AND user_id = " . (int)$row['user_id'] );
         if ( class_exists( 'expAuditHook' ) )
         {
-            expAuditHook::emit( 'content.object.lock.break', array(
-                'object' => expAuditHook::object( (int)$objectId ),
-                'before' => array( 'language' => (string)$language, 'holder_id' => (int)$row['user_id'], 'acquired' => (int)$row['acquired'],
-                                   'expires' => (int)$row['expires'] ),
-                'after' => array( 'broken_by' => (int)$byUserId ),
-            ) );
+            // built only when the name is recorded, and never failing the break (the hook catches)
+            expAuditHook::emit( 'content.object.lock.break', function () use ( $objectId, $language, $row, $byUserId ) {
+                return array(
+                    'object' => expAuditHook::object( (int)$objectId ),
+                    'before' => array( 'language' => (string)$language, 'holder_id' => (int)$row['user_id'], 'acquired' => (int)$row['acquired'],
+                                       'expires' => (int)$row['expires'] ),
+                    'after' => array( 'broken_by' => (int)$byUserId ),
+                );
+            } );
         }
         expApiEditorialEvents::lockReleased( (int)$objectId, (string)$language, (int)$row['user_id'], true );
         return $row;

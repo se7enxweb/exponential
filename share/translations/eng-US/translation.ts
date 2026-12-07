@@ -45835,6 +45835,49 @@ If you want to send comments to the approver or view the status use the URL belo
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>Edit %1</source>
+        <translation>Edit %1</translation>
+    </message>
+    <message>
+        <source>%name is editing this since %since.</source>
+        <translation>%name is editing this since %since.</translation>
+    </message>
+    <message>
+        <source>The lock ends at %expires unless they store their draft again. You may view the object meanwhile.</source>
+        <translation>The lock ends at %expires unless they store their draft again. You may view the object meanwhile.</translation>
+    </message>
+    <message>
+        <source>Breaking the lock lets you edit now; %name is told at their next store.</source>
+        <translation>Breaking the lock lets you edit now; %name is told at their next store.</translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation>View</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Break the lock and edit</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator.</source>
+        <translation>Your edit lock was broken by an administrator.</translation>
+    </message>
+    <message>
+        <source>Somebody may have edited the object meanwhile; check before publishing. You hold the lock again.</source>
+        <translation>Somebody may have edited the object meanwhile; check before publishing. You hold the lock again.</translation>
+    </message>
+    <message>
+        <source>%name is editing this now.</source>
+        <translation>%name is editing this now.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft; publishing is not blocked.</source>
+        <translation>%name holds the edit lock until %expires. Your changes stay in your draft; publishing is not blocked.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>
