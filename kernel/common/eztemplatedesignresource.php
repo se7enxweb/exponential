@@ -321,71 +321,11 @@ class eZTemplateDesignResource extends eZTemplateFileResource
 
             $matchFile = $matchFileArray[$template];
 
-            if ( isset( $matchFile['custom_match'] ) )
-            {
-                $matchFound = false;
-                foreach ( $matchFile['custom_match'] as $customMatch )
-                {
-                    $matchOverride = true;
-                    if ( !empty( $customMatch['conditions'] ) && is_array( $customMatch['conditions'] ) )
-                    {
-                        foreach ( array_keys( $customMatch['conditions'] ) as $conditionKey )
-                        {
-                            // Create special substring match for subtree override
-                            if ( $conditionKey == 'url_alias' )
-                            {
-                                if ( strpos( $matchKeys['url_alias'], $customMatch['conditions'][$conditionKey] ) === 0 )
-                                {
-                                }
-                                else
-                                {
-                                    $matchOverride = false;
-                                }
-                            }
-                            else if ( isset( $matchKeys[$conditionKey] ) and
-                                      isset( $customMatch['conditions'][$conditionKey] ) )
-                            {
-                                if ( is_array( $matchKeys[$conditionKey] ) )
-                                {
-                                    if ( !in_array( $customMatch['conditions'][$conditionKey], $matchKeys[$conditionKey] ) )
-                                    {
-                                        $matchOverride = false;
-                                    }
-                                }
-                                else if ( $matchKeys[$conditionKey] != $customMatch['conditions'][$conditionKey] )
-                                {
-                                    $matchOverride = false;
-                                }
-                            }
-                            else
-                            {
-                                $matchOverride = false;
-                            }
-                        }
-                        if ( $matchOverride == true )
-                        {
-                            $match['file'] = $customMatch['match_file'];
-                            $matchFound = true;
-                            break;
-                        }
-                        else
-                        {
-                        }
-                    }
-                    else
-                    {
-                        // Default match without conditions
-                        $match['file'] = $customMatch['match_file'];
-                        $matchFound = true;
-                    }
-                }
-                if ( !$matchFound )
-                    $match['file'] = $matchFile['base_dir'] . $matchFile['template'];
-            }
+            $customMatch = isset( $matchFile['custom_match'] ) ? self::matchingOverride( $matchFile['custom_match'], $matchKeys ) : null;
+            if ( $customMatch !== null )
+                $match['file'] = $customMatch['match_file'];
             else
-            {
                 $match['file'] = $matchFile['base_dir'] . $matchFile['template'];
-            }
         }
         eZDebug::accumulatorStop( 'override_cache' );
         if ( isset( $match ) )
@@ -412,6 +352,63 @@ class eZTemplateDesignResource extends eZTemplateFileResource
         }
         $this->Keys = array_pop( $this->KeyStack );
         return $result;
+    }
+
+    /**
+     * The override of a template that the keys of a request select, as handleResource() picks it: the first rule
+     * (override.ini, in Priority order) whose Match conditions all hold; else the last rule without conditions; else
+     * none. The compiled override cache (createOverrideCache()) answers the same.
+     *
+     * @param array $customMatches the custom_match list of an entry of overrideArray()
+     * @param array $matchKeys key => value, as keys() gives them (a list value matches when it contains the condition)
+     * @return array|null the custom_match entry (conditions, match_file, match_file_raw, override_name), or null for
+     *                    the template itself
+     */
+    static function matchingOverride( array $customMatches, array $matchKeys )
+    {
+        $default = null;
+        foreach ( $customMatches as $customMatch )
+        {
+            if ( empty( $customMatch['conditions'] ) || !is_array( $customMatch['conditions'] ) )
+            {
+                // a rule without conditions replaces the template, unless a rule with conditions matches
+                $default = $customMatch;
+                continue;
+            }
+            if ( self::overrideConditionsMatch( $customMatch['conditions'], $matchKeys ) )
+                return $customMatch;
+        }
+        return $default;
+    }
+
+    /**
+     * @param array $conditions the Match[] conditions of an override rule, key => value
+     * @param array $matchKeys key => value
+     * @return bool every condition holds: url_alias is a prefix match (a subtree), a list key contains the value,
+     *              any other key equals it; a key the request does not have fails
+     */
+    static function overrideConditionsMatch( array $conditions, array $matchKeys )
+    {
+        foreach ( $conditions as $conditionKey => $conditionValue )
+        {
+            if ( !isset( $matchKeys[$conditionKey] ) )
+                return false;
+            if ( $conditionKey == 'url_alias' )
+            {
+                if ( strpos( (string)$matchKeys['url_alias'], (string)$conditionValue ) !== 0 )
+                    return false;
+            }
+            else if ( is_array( $matchKeys[$conditionKey] ) )
+            {
+                if ( !in_array( $conditionValue, $matchKeys[$conditionKey] ) )
+                    return false;
+            }
+            else if ( $matchKeys[$conditionKey] != $conditionValue )
+            {
+                return false;
+            }
+        }
+        return true;
     }
 
     /*!
