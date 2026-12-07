@@ -236,6 +236,10 @@ class eZDFSFileHandlerDFSBackend implements eZDFSFileHandlerDFSBackendInterface
     /**
      * Creates the file $filePath on DFS with content $contents
      *
+     * The contents are written under a temporary name in the same folder and then renamed, as copyToDFS() does: the
+     * share is read by the other servers while it is written, and a server that copied the file in the middle of
+     * the write got half of it ("Size ... of written data ... does not match expected size").
+     *
      * @param string $filePath
      * @param binary $contents
      *
@@ -246,7 +250,7 @@ class eZDFSFileHandlerDFSBackend implements eZDFSFileHandlerDFSBackendInterface
         $this->accumulatorStart();
 
         $filePath = $this->makeDFSPath( $filePath );
-        $ret = $this->createFile( $filePath, $contents, false );
+        $ret = $this->createFile( $filePath, $contents, true );
 
         $this->accumulatorStop();
 

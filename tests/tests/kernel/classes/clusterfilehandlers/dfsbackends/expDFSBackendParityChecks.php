@@ -321,8 +321,108 @@ trait expDFSBackendParityChecks
     }
 
     /**
+     * A copy that came back with another size because another server stored the file on the share again meanwhile
+     * is retried against the size the share has now: the fetch gets the new file instead of failing on every try
+     * against the size read before the first one.
+     */
+    public function testFetchComparesEachTryWithTheSizeTheShareHasNow()
+    {
+        $path = $this->path( 'local/replaced.bin' );
+        eZDir::mkdir( dirname( $path ), false, true );
+        file_put_contents( $path, str_repeat( 'a', 1000 ) );
+        $this->backend->_store( $path, 'application/octet-stream', 'image' );
+        unlink( $path );
+
+        $real = $this->swapDfsBackend( 'replaced' );
+        try
+        {
+            $this->assertSame( $path, $this->backend->_fetch( $path ) );
+        }
+        finally
+        {
+            $this->swapDfsBackend( $real );
+        }
+        clearstatcache();
+        $this->assertSame( 3000, filesize( $path ), 'the file the share holds now' );
+        $this->assertSame( array(), glob( dirname( $path ) . '/replaced*tmp*' ), 'no temporary copy is left behind' );
+    }
+
+    /**
+     * Without a generation of its own (a start time of false) the check answers false and sends no statement: on
+     * MySQL it ended in "AND mtime = " with no value, an SQL syntax error that answered the request with a 500.
+     */
+    public function testCheckCacheGenerationTimeoutWithoutAStartTime()
+    {
+        $path = $this->path( 'cache/gen/nostart.cache' );
+        $this->assertFalse( $this->backend->_checkCacheGenerationTimeout( "$path.generating", false ) );
+        $this->assertFalse( $this->backend->_checkCacheGenerationTimeout( "$path.generating", null ) );
+    }
+
+    /**
+     * The handler on this backend, after a fetch that got no complete copy: processCache() generates the data again
+     * under its own generation lock and stores it, and a storeCache() of a handler that never started a generation
+     * stores nothing, runs no generation check and leaves the cache every other server reads in place (it used to
+     * abort a generation it did not have, which removed the file's metadata and its file on the share).
+     */
+    public function testHandlerRegeneratesAfterAFailedFetchAndNeverAbortsAGenerationItDoesNotHave()
+    {
+        $property = new ReflectionProperty( 'eZDFSFileHandler', 'dbbackend' );
+        if ( PHP_VERSION_ID < 80100 )
+            $property->setAccessible( true );
+        $saved = $property->getValue();
+        $savedInfo = $GLOBALS['eZClusterInfo'] ?? null;
+        $property->setValue( null, $this->backend );
+        unset( $GLOBALS['eZClusterInfo'] );
+        $real = null;
+        try
+        {
+            $path = $this->path( 'cache/template-block/1/2/3/123456.cache' );
+            ( new eZDFSFileHandler( $path ) )->fileStoreContents( $path, 'stored by another server', 'template-block', 'text/plain' );
+            $this->assertTrue( $this->onDFS( $path ) );
+            if ( file_exists( $path ) )
+                unlink( $path );
+
+            // storeCache() without startCacheGeneration(): the result comes back, nothing is removed
+            unset( $GLOBALS['eZClusterInfo'] );
+            $notGenerating = new eZDFSFileHandler( $path );
+            $this->assertSame( 'generated here', $notGenerating->storeCache( 'generated here' ) );
+            $this->assertNotFalse( $this->backend->_fetchMetadata( $path ), 'the metadata of the file is kept' );
+            $this->assertTrue( $this->onDFS( $path ), 'the file on the share is kept' );
+            $this->assertFalse( $notGenerating->checkCacheGenerationTimeout() );
+            $notGenerating->abortCacheGeneration();
+            $this->assertNotFalse( $this->backend->_fetchMetadata( $path ), 'an abort without a generation removes nothing' );
+
+            // every copy from the share fails: the data is generated again and stored, never a failure
+            $real = $this->swapDfsBackend( 'fail' );
+            unset( $GLOBALS['eZClusterInfo'] );
+            $generated = 0;
+            $result = ( new eZDFSFileHandler( $path ) )->processCache(
+                function ( $file, $mtime ) { return file_get_contents( $file ); },
+                function ( $file ) use ( &$generated ) { ++$generated; return 'generated again'; }
+            );
+            $this->swapDfsBackend( $real );
+            $real = null;
+            $this->assertSame( 'generated again', $result );
+            $this->assertSame( 1, $generated );
+            $this->assertFalse( $this->backend->_fetchMetadata( "$path.generating" ), 'the generation was ended' );
+            $this->assertSame( 'generated again', $this->backend->_fetchContents( $path ), 'and its data stored' );
+        }
+        finally
+        {
+            if ( $real !== null )
+                $this->swapDfsBackend( $real );
+            $property->setValue( null, $saved );
+            if ( $savedInfo === null )
+                unset( $GLOBALS['eZClusterInfo'] );
+            else
+                $GLOBALS['eZClusterInfo'] = $savedInfo;
+        }
+    }
+
+    /**
      * Puts a DFS file backend in front of the real one whose copies to the local disk come back short ('short') or
-     * fail ('fail'); with an object, puts that object back. Returns the backend it replaced.
+     * fail ('fail'), or whose first copy finds the file stored again on the share with three times its size
+     * ('replaced'); with an object, puts that object back. Returns the backend it replaced.
      */
     protected function swapDfsBackend( $mode )
     {
@@ -344,6 +444,13 @@ trait expDFSBackendParityChecks
             {
                 if ( $this->mode === 'fail' )
                     return false;
+                if ( $this->mode === 'replaced' )
+                {
+                    $this->mode = 'replaced-done';
+                    $this->inner->createFileOnDFS( $srcFilePath, str_repeat( 'b', 3 * (int)$this->inner->getDfsFileSize( $srcFilePath ) ) );
+                }
+                if ( $this->mode === 'replaced-done' )
+                    return $this->inner->copyFromDFS( $srcFilePath, $dstFilePath );
                 if ( !$this->inner->copyFromDFS( $srcFilePath, $dstFilePath ) )
                     return false;
                 $dst = $dstFilePath === false ? $srcFilePath : $dstFilePath;

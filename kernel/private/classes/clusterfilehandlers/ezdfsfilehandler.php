@@ -619,7 +619,13 @@ class eZDFSFileHandler implements eZClusterFileHandlerInterface, ezpDatabaseBase
                         {
                             if ( $this->fetch() === false )
                             {
-                                return new eZClusterFileFailure( eZClusterFileFailure::FILE_RETRIEVAL_FAILED, "Failed retrieving file $this->filePath from DFS." );
+                                // No complete copy came from the share after every try of _fetch() (a server that has
+                                // just joined the cluster, reading a file another server rewrites). The data is
+                                // generated again, as for an expired file, under the generation lock below, instead of
+                                // a failure that left the caller storing a cache it never started to generate.
+                                eZDebug::writeWarning( "Failed retrieving file {$this->filePath} from DFS, generating it again", __METHOD__ );
+                                $retval = new eZClusterFileFailure( eZClusterFileFailure::FILE_EXPIRED, "Failed retrieving file {$this->filePath} from DFS." );
+                                break;
                             }
 
                             // Figure out which mtime to use for new file, must be larger than
@@ -833,8 +839,10 @@ class eZDFSFileHandler implements eZClusterFileHandlerInterface, ezpDatabaseBase
             $binaryData = $fileData;
 
         // This checks if we entered timeout and got our generating file stolen
-        // If this happens, we don't store our cache
-        if ( $store and $this->checkCacheGenerationTimeout() )
+        // If this happens, we don't store our cache. Without a generation of ours (stale-cache mode, or a caller
+        // that stores what it generated after a failed read) there is nothing to check and nothing is stored.
+        $generating = $this->realFilePath !== null;
+        if ( $store and $generating and $this->checkCacheGenerationTimeout() )
             $storeCache = true;
 
         $result = null;
@@ -845,7 +853,8 @@ class eZDFSFileHandler implements eZClusterFileHandlerInterface, ezpDatabaseBase
             // removed meanwhile): that is its documented answer, not a faulty callback.
             if ( $fileData !== null )
                 eZDebug::writeError( "Write callback need to set the 'content' or 'binarydata' entry for '{$this->filePath}'", __METHOD__ );
-            $this->abortCacheGeneration();
+            if ( $generating )
+                $this->abortCacheGeneration();
             return null;
         }
 
@@ -866,7 +875,8 @@ class eZDFSFileHandler implements eZClusterFileHandlerInterface, ezpDatabaseBase
         {
             eZDebugSetting::writeDebug( 'kernel-clustering',
                 "Not storing this cache", __METHOD__ );
-            $this->abortCacheGeneration();
+            if ( $generating )
+                $this->abortCacheGeneration();
             return $result;
         }
 
@@ -1396,6 +1406,13 @@ class eZDFSFileHandler implements eZClusterFileHandlerInterface, ezpDatabaseBase
      */
     public function abortCacheGeneration()
     {
+        // Not generating: $this->filePath is the file itself, and aborting would remove its metadata and its file on
+        // the share, the cache every other server reads.
+        if ( $this->realFilePath === null )
+        {
+            eZDebugSetting::writeDebug( 'kernel-clustering', "$this->filePath is not generating", "dfs::abortCacheGeneration( '{$this->filePath}' )" );
+            return;
+        }
         eZDebugSetting::writeDebug( 'kernel-clustering', 'Aborting cache generation', "dfs::abortCacheGeneration( '{$this->filePath}' )" );
         self::$dbbackend->_abortCacheGeneration( $this->filePath );
         $this->filePath = $this->realFilePath;
@@ -1411,6 +1428,9 @@ class eZDFSFileHandler implements eZClusterFileHandlerInterface, ezpDatabaseBase
     public function checkCacheGenerationTimeout()
     {
         eZDebugSetting::writeDebug( 'kernel-clustering', 'Checking cache generation timeout', "dfs::checkCacheGenerationTimeout( '{$this->filePath}' )" );
+        // no generation of ours to check (startCacheGeneration() was not called or did not grant one)
+        if ( $this->realFilePath === null || $this->generationStartTimestamp === false )
+            return false;
         return self::$dbbackend->_checkCacheGenerationTimeout( $this->filePath, $this->generationStartTimestamp );
     }
 

@@ -908,6 +908,10 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
                     unlink( $tmpFilePath );
                 usleep( self::TIME_UNTIL_RETRY );
                 ++$loopCount;
+                // Another server may have stored the file again while it was copied (a server that has just joined
+                // the cluster reads cache files the others keep rewriting): the next try compares with the size the
+                // share has now, not with the one read before the first try.
+                $dfsFileSize = $this->dfsbackend->getDfsFileSize( $filePath );
                 continue;
             }
 
