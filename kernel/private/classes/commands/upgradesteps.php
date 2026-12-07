@@ -47,7 +47,7 @@ class Upgradesteps extends UpgradeBase
             $this->usage( "unknown stage $stage; stages: " . implode( ', ', \expUpgradeRegistry::STAGES ) );
         $engine = isset( $options['engine'] ) && $options['engine'] ? (string)$options['engine'] : null;
         $registry = \expUpgradeRegistry::fromSettings();
-        $kernel = (array)\eZINI::instance( 'upgrade.ini' )->variable( 'UpgradeSettings', 'StepList' );
+        $kernel = (array)\expUpgradeRegistry::settings()->variable( 'UpgradeSettings', 'StepList' );
         $steps = array();
         foreach ( $registry->steps() as $step )
         {
