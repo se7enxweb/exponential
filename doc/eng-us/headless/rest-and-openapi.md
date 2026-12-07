@@ -226,9 +226,9 @@ Clients are generated from the server's document; no client code is written by h
 **TypeScript** (types and a typed client, no runtime dependency):
 
 ```bash
-npx github:se7enxweb/exponentialcms-codegen --openapi https://www.example.com/api/openapi.json --out src/exponential.ts
+npx -p @exponentialcms/codegen exponential-codegen --openapi https://www.example.com/api/openapi.json --out src/exponential.ts
 # or from the GraphQL SDL
-npx github:se7enxweb/exponentialcms-codegen --sdl https://www.example.com/api/graphql/schema.graphql --out src/exponential-graphql.ts
+npx -p @exponentialcms/codegen exponential-codegen --sdl https://www.example.com/api/graphql/schema.graphql --out src/exponential-graphql.ts
 ```
 
 `EXPONENTIAL_API_KEY` is sent as the bearer token when it is set (the contract is readable for signed-in requests by

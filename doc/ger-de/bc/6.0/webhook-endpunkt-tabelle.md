@@ -24,14 +24,16 @@ ezoracle) und MongoDB (eine Collection) aus derselben Beschreibung durch den Upg
 
 | Spalte | |
 |---|---|
+| `id` | der Primärschlüssel (eine ganze Zahl, von der Datenbank vergeben) |
 | `name` | eindeutig, wie in `EndpointList[]` |
 | `url` | die Adresse |
-| `settings` | die Filter als JSON: `Events`, `SiteAccessList`, `ClassList`, `SubtreeList`, `Payload`, `Query`, `QueryUser`, `Delivery` |
+| `settings` | die Filter als JSON: `Events`, `SiteAccessList`, `ClassList`, `SubtreeList`, `Payload`; `Query` und `QueryUser` nur mit `Payload=query`, `Delivery` nur bei `queue` oder wenn es gesetzt wurde |
 | `secret` | der Name des Signaturgeheimnisses im Geheimnisspeicher (Setup > Secrets) oder `env:VARIABLE`; nie das Geheimnis |
 | `enabled` | 1 an, 0 aus |
 | `created`, `creator_id`, `modified`, `modifier_id` | wer ihn angelegt und geändert hat, wann |
 
-Solange die Tabelle fehlt, schreiben `webhooks.create` und Setup > GraphQL wie bisher `settings/override`.
+Solange die Tabelle fehlt, schreiben `webhooks.create` und Setup > GraphQL wie bisher `settings/override`, und
+`--import --apply` schreibt nichts: es meldet `not_written` und bittet darum, zuerst `./console exp:upgrade` auszuführen.
 
 ## Endpunkte in die Tabelle verschieben
 

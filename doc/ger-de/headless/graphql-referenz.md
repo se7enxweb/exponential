@@ -73,6 +73,7 @@ Klassenbezeichner ein.
 |---|---|---|
 | `/api/graphql` | `POST`, `GET` | Abfragen und Mutationen (Mutationen: nur `POST`) |
 | `/api/graphql/subscribe` | `POST`, `GET` | Subscriptions als Server-Sent Events (graphql-sse); WebSocket über Velocity |
+| `/api/graphql/schema.graphql` | `GET` | die SDL des Siteaccess, mit `ETag` und `X-GraphQL-Schema` (ihrem Hash); lesbar, wie `rest.ini [ContentApiSettings] SchemaAccess` es sagt (standardmäßig wie die Introspection: angemeldete Anfragen) |
 | `/api/graphql/playground` | `GET` | leitet zum Playground der Administration weiter (`/graphql/playground`) |
 | `/graphql/query` | `POST` | der Sitzungs-Endpunkt: die angemeldete Browsersitzung der Administration (Richtlinie `graphql/query`; Mutationen brauchen den Header `X-CSRF-Token`) |
 
@@ -253,9 +254,10 @@ berechnet: Ein `limit: $n` zählt als `$n`.
 | `tags` | `parentId = 0`, `keyword`, `limit`, `offset`, `language` | `[Tag!]!` | eztags: die Tags unter einem Tag, oder jedes Tag mit einem Schlüsselwort |
 | `layout` | genau eines von `id`, `identifier`, `urlAlias` (ein ausdrückliches `null` ist keines: `BAD_USER_INPUT`) | `Layout` | Exponential Layouts (explayouts): ein veröffentlichtes Layout, oder das Layout, das seine Regeln einer Seite geben |
 | `layoutDraft` | genau eines von `id`, `identifier` | `LayoutDraft` | mit `LayoutEditor=enabled` (standardmäßig aus, wie der ganze Layout-Editor): der Entwurf eines Layouts (die Felder von `Layout` und `publishedId`), mit `explayouts_ui_api/edit` |
-| `layoutPreview` | `token: String!`, `language` | `Layout` | der Entwurf (sonst das veröffentlichte Layout), den ein Layout-Vorschau-Token nennt, mit den Inhaltsversionen, die es nennt; ohne Anmeldung |
+| `layoutPreview` | `token: String!`, `language` | `Layout` | mit `LayoutEditor=enabled`: der Entwurf (sonst das veröffentlichte Layout), den ein Layout-Vorschau-Token nennt, mit den Inhaltsversionen, die es nennt; ohne Anmeldung |
 | `migrationStatus`, `migrations`, `migrationRuns`, `migrationRun` | siehe [unten](#tags-layouts-migrationen-und-die-website-seitenleiste) | | die Migrationen, für Benutzer mit `migration/read` |
 | `expwtRead` | `action: String!`, `input: String` | `ExpwtAnswer!` | eine lesende Aktion der Website-Seitenleiste (expwt) |
+| die Operationen der Funktionsbereiche | wie die Eingabe jeder Operation | der Ausgabetyp jeder Operation | ein Root-Feld je lesender Operation jedes Bereichs, der in `rest.ini [ApiOperationSettings] EnabledSetList[]` eingeschaltet ist (`searchQuery`, `healthReady`, `formsDefinition`, `commerceProducts` ...); Schreibvorgänge sind Mutationen mit derselben Benennung. Siehe [Funktionsbereiche](funktionsbereiche.md) |
 
 Eine Abfrage der Wurzel, die die falsche Kombination von Argumenten erhält, antwortet mit `BAD_USER_INPUT` und einer
 Meldung, die die Regel nennt, zum Beispiel `node needs exactly one of id, remoteId, path and urlAlias.`
@@ -299,6 +301,7 @@ Inline-Fragment auf ihrem Typ gelesen:
 | `remoteId` | `String!` | die Remote-Id des Objekts |
 | `name` | `String!` | der Name in der gelesenen Übersetzung |
 | `classIdentifier` | `String!` | der Klassenbezeichner (`ng_article`) |
+| `currentVersion` | `Int!` | die jetzt veröffentlichte Version; senden Sie sie als `publishDraft(expectedVersion:)`, um mit `CONFLICT` abgewiesen zu werden, wenn jemand dazwischen veröffentlicht hat |
 | `className` | `String!` | der Klassenname |
 | `published`, `modified` | `String` | ISO 8601 mit dem Zeitzonenversatz des Servers (`2023-01-25T09:51:01-08:00`) |
 | `language` | `String!` | die Übersetzung, in der die Felder gelesen werden |
@@ -591,7 +594,7 @@ Dann prüft jede Mutation die Richtlinien des Benutzers für den Inhalt, den sie
 | `updateContent` | `id: Int!`, `fields: [FieldInput!]!`, `language`, `publish = true` | `content/edit` |
 | `translateContent` | `id: Int!`, `language: String!`, `fields: [FieldInput!]`, `publish = true` | `content/edit` in der neuen Sprache (eine auf Sprachen beschränkte Rolle muss sie einschließen) |
 | `publishDraft` | `id: Int!`, `version: Int!`, `expectedVersion: Int` | der eigene Entwurf des Benutzers, oder einer, den der Benutzer lesen und bearbeiten darf; `CONFLICT`, wenn `expectedVersion` angegeben ist und jetzt eine andere Version veröffentlicht ist |
-| `updateDraft` | `id: Int!`, `version: Int!`, `fields: [FieldInput!]!`, `language` | mit `DraftEditing=enabled` (standardmäßig aus): der eigene Entwurf des Benutzers (dieselbe Version wird geschrieben, keine neue), `content/edit` in der Sprache |
+| `updateDraft` | `id: Int!`, `version: Int!`, `fields: [FieldInput!]!`, `language` | mit `DraftEditing=enabled` (standardmäßig aus; `./console exp:graphql:enable --draft-editing --apply`): der eigene Entwurf des Benutzers (dieselbe Version wird geschrieben, keine neue), `content/edit` in der Sprache |
 | `discardDraft` | `id: Int!`, `version: Int!` | mit `DraftEditing=enabled` (standardmäßig aus): der eigene Entwurf des Benutzers, oder einer, den der Benutzer bearbeiten darf; Status `DELETED` |
 | `deleteContent` | genau eines von `id: Int` (jeder Ort) und `nodeId: Int` (einer); `trash = true` | `content/remove` |
 | `moveContent` | `nodeId: Int!`, `newParentId: Int!` | `content/edit` und `content/remove` hier, `content/create` dort |
@@ -603,10 +606,10 @@ Dann prüft jede Mutation die Richtlinien des Benutzers für den Inhalt, den sie
 | `uploadImage` | `file: Upload!`, `parentId: Int!`, `name`, `alt`, `classIdentifier = "image"`, `fieldIdentifier = "image"`, `nameIdentifier = "name"`, `language`, `publish = true` | wie `createContent` |
 | `uploadFromUrl` | `url: String!` und die Argumente von `uploadImage` ohne `file` | wie `createContent`; nur Hosts aus `UploadFromUrlHostList[]` |
 | `createPreviewToken` | `id: Int!`, `version`, `language`, `ttl` | Lesen dieser Version |
-| `createLayoutDraft` | genau eines von `id`, `identifier` | `explayouts_ui_api/edit`; antwortet mit `LayoutDraftPayload` (`status`, `layoutId`, `publishedId`, `layout`, `published`) |
-| `updateLayoutBlock` | `layoutId: Int!`, genau eines von `blockId: Int`, `uuid: String`; `parameters: [LayoutBlockParameterInput!]`, `viewType`, `itemViewType`, `name` | `explayouts_ui_api/edit`; ein Block des Entwurfs (ein Block, den eine verknüpfte Zone zeigt, ist `FORBIDDEN`); antwortet mit `LayoutBlockPayload` (`status`, `block`, `layout`) |
-| `publishLayout`, `discardLayoutDraft` | `id: Int!` | `explayouts_ui_api/edit`; `LayoutDraftPayload` |
-| `createLayoutPreviewToken` | `layoutId: Int!`, `contents: [PreviewVersionInput!]` (höchstens 50), `ttl` | `explayouts_ui_api/edit` und Lesen jeder Version; antwortet mit `LayoutPreviewToken` (`token`, `expires`, `layoutId`, `contents`) |
+| `createLayoutDraft` | genau eines von `id`, `identifier` | mit `LayoutEditor=enabled` (`exp:graphql:enable --layout-editor`) und explayouts_core: `explayouts_ui_api/edit`; antwortet mit `LayoutDraftPayload` (`status`, `layoutId`, `publishedId`, `layout`, `published`) |
+| `updateLayoutBlock` | `layoutId: Int!`, genau eines von `blockId: Int`, `uuid: String`; `parameters: [LayoutBlockParameterInput!]`, `viewType`, `itemViewType`, `name` | mit `LayoutEditor=enabled`: `explayouts_ui_api/edit`; ein Block des Entwurfs (ein Block, den eine verknüpfte Zone zeigt, ist `FORBIDDEN`); antwortet mit `LayoutBlockPayload` (`status`, `block`, `layout`) |
+| `publishLayout`, `discardLayoutDraft` | `id: Int!` | mit `LayoutEditor=enabled` (`exp:graphql:enable --layout-editor`) und explayouts_core: `explayouts_ui_api/edit`; `LayoutDraftPayload` |
+| `createLayoutPreviewToken` | `layoutId: Int!`, `contents: [PreviewVersionInput!]` (höchstens 50), `ttl` | mit `LayoutEditor=enabled`: `explayouts_ui_api/edit` und Lesen jeder Version; antwortet mit `LayoutPreviewToken` (`token`, `expires`, `layoutId`, `contents`) |
 
 **Zu schreibende Felder** sind eine Liste von `FieldInput`:
 

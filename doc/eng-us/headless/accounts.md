@@ -1,8 +1,9 @@
 # Accounts (self-service)
 
 **What this is.** The feature set `account` ([Feature sets](feature-sets.md)) gives a signed-in user's front end the
-self-service it needs, through the API contract: who the request acts as, the preferences a site opens to the API, and
-the user's own API keys (list, make, revoke).
+self-service it needs, through the API contract: who the request acts as, the profile and picture, the e-mail address,
+the password, the sessions, the preferences a site opens to the API, the user's own API keys (list, make, revoke), and
+the data export and deletion requests (GDPR).
 
 | Operation | REST | GraphQL | What |
 |---|---|---|---|
@@ -117,7 +118,7 @@ re-authentication (`access.session.reauth.failed`).
 
 | Operation | REST | What |
 |---|---|---|
-| `account.gdpr.export` | `GET /api/content/v1/account/gdpr/export` | the account as `exp:user:export` writes it: `id`, `login`, `email`, `first_name`, `last_name`, `name`, `enabled`, `states`, `groups`, `main_group`, `last_visit`, `login_count`; never a password or its hash |
+| `account.gdpr.export` | `GET /api/content/v1/account/gdpr/export` | `{format, exported, account}`: `account` is the account as `exp:user:export` writes it: `id`, `login`, `email`, `first_name`, `last_name`, `name`, `enabled`, `states`, `groups`, `main_group`, `last_visit`, `login_count`; never a password or its hash |
 | `account.gdpr.deletion.status` | `GET /api/content/v1/account/gdpr/deletion` | whether a request is pending, when it was asked and when it is due |
 | `account.gdpr.deletion.request` | `POST /api/content/v1/account/gdpr/deletion` `{currentPassword, confirmLogin}` | ask to delete the account; the login typed again |
 | `account.gdpr.deletion.cancel` | `DELETE /api/content/v1/account/gdpr/deletion` | cancel it before it is due |
@@ -153,7 +154,9 @@ account is heard them, over the GraphQL subscription stream or `events.feed`; th
 
 | HTTP | `code` | When |
 |---|---|---|
-| 403 | `forbidden` | an API key for e-mail change or deletion; deletion not enabled |
+| 400 | `bad_request` | a picture whose `data` is not base64 |
+| 403 | `forbidden` | an API key for e-mail change or deletion |
+| 404 | `not_found` | the deletion operations while `SelfDeletion=disabled` (they are not offered) |
 | 403 | `web_form_required` | an account with two-step sign-in |
 | 403 | `wrong_password` | the current password is wrong |
 | 409 | `not_configured` | no picture field; `deactivate` without DeactivateAndMove |

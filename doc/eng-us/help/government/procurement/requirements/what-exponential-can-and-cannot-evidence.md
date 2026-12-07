@@ -55,7 +55,7 @@ lose points.
 | **Kernel logs without an age limit** by default | same |
 | **No tagged PDF** (PDF/UA Does not comply) | [Documentation and publishing standards](../../../../standards/documentation-and-publishing.md) |
 | **No plural-form support** in interface translations | [Internationalization standards](../../../../standards/internationalization.md) |
-| **No OpenAPI description** of the kernel REST API | [APIs and protocols standards](../../../../standards/apis-and-protocols.md) |
+| **No OpenAPI description** of REST v1/v2 (the content API of 6.0.15 has one) | [APIs and protocols standards](../../../../standards/apis-and-protocols.md) |
 | **Unsigned commits and tags**; no branch protection on `main` | [Source control and releases](../../../../standards/source-control-and-releases.md) |
 | **No published code coverage** | [Testing and continuous integration](../../../../standards/testing-and-ci.md) |
 | **No published SLA** from the project | [SLA options](../../../hosting/business/sla-options.md) |

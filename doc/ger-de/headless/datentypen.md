@@ -396,5 +396,5 @@ Schreiben Sie `""`, um die meisten Felder zu leeren (eine Ganzzahl, eine Gleitko
 ## Verwandte Seiten
 
 - [GraphQL-API-Referenz](graphql-referenz.md) · [Rezepte](rezepte.md) · [Leitfaden für Maintainer](leitfaden-fuer-maintainer.md)
-- Die SDK-Typen der Feldwerte: [exponentialcms-datatypes](https://github.com/se7enxweb/exponentialcms-datatypes);
-  Rich Text: [exponentialcms-richtext](https://github.com/se7enxweb/exponentialcms-richtext)
+- Die SDK-Typen der Feldwerte: [exponentialcms-datatypes](https://github.com/se7enxweb/exponentialcms-datatypes#readme);
+  Rich Text: [exponentialcms-richtext](https://github.com/se7enxweb/exponentialcms-richtext#readme)

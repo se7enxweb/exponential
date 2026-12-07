@@ -45,7 +45,7 @@ Sie sehen die API-Version, die Anzahl der Klassen und den Schema-Hash.
 npm create vite@latest exp-react -- --template react-ts
 cd exp-react
 npm install
-npx -y github:se7enxweb/exponentialcms-codegen --openapi "$EXPONENTIAL_URL/api/openapi.json" --out src/exponential.ts
+npx -y -p @exponentialcms/codegen exponential-codegen --openapi "$EXPONENTIAL_URL/api/openapi.json" --out src/exponential.ts
 echo "VITE_EXPONENTIAL_URL=$EXPONENTIAL_URL" > .env.local
 ```
 
@@ -103,7 +103,7 @@ läuft nur während des Builds.
 ```bash
 npm create astro@latest exp-astro -- --template minimal --install --no-git --yes
 cd exp-astro
-npx -y github:se7enxweb/exponentialcms-codegen --openapi "$EXPONENTIAL_URL/api/openapi.json" --out src/exponential.ts
+npx -y -p @exponentialcms/codegen exponential-codegen --openapi "$EXPONENTIAL_URL/api/openapi.json" --out src/exponential.ts
 echo "EXPONENTIAL_URL=$EXPONENTIAL_URL" > .env
 ```
 
@@ -140,7 +140,7 @@ Das generierte Modul kennt den Schema-Hash, aus dem es stammt (`SCHEMA_HASH`); j
 aktuellen (`X-Exponential-Schema`). Ändert sich auf der Site eine Klasse, generieren Sie erneut. In der CI:
 
 ```bash
-npx -y github:se7enxweb/exponentialcms-codegen --openapi "$EXPONENTIAL_URL/api/openapi.json" --out src/exponential.ts --check
+npx -y -p @exponentialcms/codegen exponential-codegen --openapi "$EXPONENTIAL_URL/api/openapi.json" --out src/exponential.ts --check
 ```
 
 beendet sich mit 1, wenn `src/exponential.ts` veraltet ist. Zur Laufzeit meldet es `createContentApi({ onSchemaDrift })`.

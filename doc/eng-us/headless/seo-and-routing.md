@@ -86,7 +86,8 @@ curl -s 'https://www.example.com/api/content/v1/seo/sitemap?limit=500&offset=0'
 ## Next in this set
 
 Meta data (title, description, robots, canonical, Open Graph, JSON-LD) from xrowmetadata ships with an xrowmetadata
-release; writing redirects and alias change events follow.
+release. Redirecting URL wildcards are written through the set `urlaliases` ([URL aliases and wildcards](url-aliases.md));
+writing the redirects of `exp_url_redirect` and alias change events follow.
 
 ## Tests
 

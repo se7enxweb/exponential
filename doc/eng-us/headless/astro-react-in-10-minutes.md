@@ -43,7 +43,7 @@ You see the API version, the number of classes and the schema hash.
 npm create vite@latest exp-react -- --template react-ts
 cd exp-react
 npm install
-npx -y github:se7enxweb/exponentialcms-codegen --openapi "$EXPONENTIAL_URL/api/openapi.json" --out src/exponential.ts
+npx -y -p @exponentialcms/codegen exponential-codegen --openapi "$EXPONENTIAL_URL/api/openapi.json" --out src/exponential.ts
 echo "VITE_EXPONENTIAL_URL=$EXPONENTIAL_URL" > .env.local
 ```
 
@@ -100,7 +100,7 @@ the build.
 ```bash
 npm create astro@latest exp-astro -- --template minimal --install --no-git --yes
 cd exp-astro
-npx -y github:se7enxweb/exponentialcms-codegen --openapi "$EXPONENTIAL_URL/api/openapi.json" --out src/exponential.ts
+npx -y -p @exponentialcms/codegen exponential-codegen --openapi "$EXPONENTIAL_URL/api/openapi.json" --out src/exponential.ts
 echo "EXPONENTIAL_URL=$EXPONENTIAL_URL" > .env
 ```
 
@@ -137,7 +137,7 @@ The generated module knows the schema hash it came from (`SCHEMA_HASH`); every a
 one (`X-Exponential-Schema`). When a class changes on the site, generate again. In CI:
 
 ```bash
-npx -y github:se7enxweb/exponentialcms-codegen --openapi "$EXPONENTIAL_URL/api/openapi.json" --out src/exponential.ts --check
+npx -y -p @exponentialcms/codegen exponential-codegen --openapi "$EXPONENTIAL_URL/api/openapi.json" --out src/exponential.ts --check
 ```
 
 exits 1 when `src/exponential.ts` is out of date. At run time, `createContentApi({ onSchemaDrift })` tells you.

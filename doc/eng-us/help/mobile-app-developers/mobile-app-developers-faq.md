@@ -102,7 +102,10 @@ No. It is the place for a site project's design overrides and settings, layered 
 (its `README.md`).
 
 **My browser app gets a CORS error.**
-Exponential sends no CORS headers. Serve the app from the same origin or add the headers at the web server
+Since 6.0.15 everything under `/api/` (the GraphQL API, the content REST API, REST v1/v2) sends CORS headers for the
+origins listed in `rest.ini [CorsSettings]`: ask the site to add your app's origin
+([CORS, rate limits and the request shield](../../headless/cors-rate-limits-and-shield.md)). ezjscore and expservices
+send none: serve the app from the same origin or add the headers at the web server
 ([Web apps, CORS and CSP](offline-and-performance/web-apps-cors-and-csp.md)).
 
 **Where do I test without breaking a real site?**

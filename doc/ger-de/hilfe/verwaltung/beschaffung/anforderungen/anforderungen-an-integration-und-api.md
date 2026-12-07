@@ -58,14 +58,14 @@ sind es nicht.
 | INT-05 | Audit-Senken einschließlich eines signierten ausgehenden Webhooks (HMAC-SHA-256) ([Audit-Protokoll](../../../../funktionen/6.0/pruefprotokoll.md)) | **Erfüllt** mit seinem eigenen dokumentierten Vertrag |
 | INT-06 | SMTP-Transport mit STARTTLS | **Erfüllt** |
 | INT-07 | Exportwerkzeuge (Website-Archiv, CSV, JSON, Pakete) ([Von Exponential migrieren](../../../../installation/migration/exponential-verlassen.md)); Importwerkzeuge ([Die Werkzeuge von Exponential](../../../../installation/migration/exponential-tools.md)) | dokumentiert |
-| INT-08 | Die API-Leitfäden und Seiten zu den Standards oben sind öffentlich in `doc/` unter der GNU FDL | kein OpenAPI-Dokument für die REST API des Kernels |
+| INT-08 | Die API-Leitfäden und Seiten zu den Standards oben sind öffentlich in `doc/` unter der GNU FDL; die Inhalts-API von 6.0.15 liefert ein OpenAPI-3.1-Dokument, das aus den Inhaltsklassen erzeugt wird (`/api/openapi.json`, [Die Content-REST-API](../../../../headless/rest-und-openapi.md)) | Inhalts-API **Erfüllt**; REST v1/v2 haben kein OpenAPI-Dokument |
 
 ## Lücken, nach denen Sie fragen sollten
 
 Aus den [Standards zu APIs und Protokollen](../../../../standards/apis-und-protokolle.md):
 
-- **Keine OpenAPI-Beschreibung** der REST API des Kernels; fragen Sie den Bieter, wie er die Endpunkte dokumentiert, die
-  er baut.
+- **Keine OpenAPI-Beschreibung** der älteren REST API v1/v2 (die Inhalts-API von 6.0.15 hat eine); fragen Sie den
+  Bieter, wie er die Endpunkte dokumentiert, die er baut.
 - **SAML** ist unter den dokumentierten Protokollen nicht aufgeführt. Verlangt Ihr Verzeichnisdienst Single Sign-on über
   SAML, fragen Sie den Bieter, wie er es liefert, und behandeln Sie es als eigens entwickelte Arbeit.
 - Die Standardwerte für **LDAP** (Version 2, kein StartTLS) müssen geändert werden oder brauchen einen sicheren

@@ -103,7 +103,9 @@ write next. Needs the new policy function `search/stats` (an administrator has i
 
 | HTTP | `code` | When |
 |---|---|---|
-| 400 | `bad_request` | a date that is not one; a parameter outside its schema (with `errors`) |
+| 400 | `bad_request` | a date that is not one |
+| 422 | `invalid` | a parameter outside its schema (with `errors[]`) |
+| 422 | `refused` | `search.saved.create` refused the saved search |
 | 401 / 403 | `unauthorized` / `forbidden` | `search.top` without `search/stats` |
 | 404 | `not_found` | the set is off |
 | 404 | `not_found` | `search.similar`: a location that does not exist or that the requester may not read; a saved search that is not the requester's |

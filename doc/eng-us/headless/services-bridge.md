@@ -201,9 +201,9 @@ mutation. Its answer is passed on as it is (no envelope).
 `rest.ini` ships with 627 functions: the headless-useful **reads** of the expservices domains, made with
 `exp:api:ezjscore:inventory --allowlist --reads` on the full installation, without the administration internals
 (`expsessionadmin`, `expsession`, `expcache`, `expcronjob`, `expextension`, `exppackage`, `expsystem`, `expaudit`,
-`expworkflow`, the catalogue `expservices`). By domain: expnode 33, expuser 32, expobject 25, expclass 25, exptags 21,
-explayout 21, exporder 20, expurlalias 18, expproduct 18, expversion 17, expimage 17, expstats 16, expattribute 16,
-expsearch 15, expfile 15, and the rest of the content, user, commerce, community and media domains. Writes are
+`expworkflow`, the catalogue `expservices`). By domain: expnode 31, expclass 25, expobject 22, exptags 21, explayout 21,
+expurlalias 18, expimage 17, expproduct 16, exporder 16, expstats 15, expfile 15, expsearch 14, expversion 13,
+expuser 12, and the rest of the content, user, commerce, community and media domains. Writes are
 opt-in per site. The set itself stays off until a site switches it on.
 
 ### What the default list leaves out

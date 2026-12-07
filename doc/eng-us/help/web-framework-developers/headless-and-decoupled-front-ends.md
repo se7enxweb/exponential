@@ -41,7 +41,7 @@ tags on every answer, a webhook route that purges exactly what changed, and draf
 working starter project:
 
 ```sh
-npx github:se7enxweb/create-exponentialcms my-site --sdk-source github --framework next --url https://www.example.com --siteaccess site
+npm create exponentialcms@latest my-site -- --framework next --url https://www.example.com --siteaccess site
 ```
 
 Start with [The TypeScript SDK: getting started](../../headless/typescript-sdk.md); the

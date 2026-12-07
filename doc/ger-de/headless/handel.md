@@ -42,7 +42,9 @@ Warenkorb-Operation des Shops mit ihren Workflows, wie im Web. Ein Warenkorb ver
 `commerce.checkout.start` (`POST /checkout`, Konto und Adresse; die vorläufige Bestellung mit dem Bestätigungsschritt
 des Shops, nichts wird belastet), `commerce.checkout.confirm` (`POST /checkout/confirm`: `placed`, `payment` mit
 `redirectUrl`, wenn ein Zahlungs-Gateway übernimmt und die Bestellung auf seinen Rückruf abschließt, oder `cancelled`),
-`commerce.checkout.cancel`. Anonyme Käufer nur mit `shop.ini [ShopSettings] AllowGuestCheckout=true`. Kartendaten
+`commerce.checkout.cancel`. Anonyme Käufer nur mit `shop.ini [ShopSettings] AllowGuestCheckout=true`, einer Einstellung, die die `shop.ini` des
+Kernels nicht deklariert (aus, solange eine Site sie nicht in ihrem Override ergänzt); sonst 401 `sign_in_required`.
+Kartendaten
 berühren Exponential nie.
 
 ## Wunschliste
@@ -53,9 +55,11 @@ berühren Exponential nie.
 
 Jede Operation nennt in ihrem Deskriptor die Probleme, mit denen sie antwortet (`problem+json`, `Problem.code`); das
 OpenAPI-Dokument hat für jeden Status eine Antwort mit ihren Codes, und generierte Clients kennen jeden. Die
-Warenkorb-Operationen teilen die Probleme des Warenkorbs der Anfrage: 401 `basket_token_invalid` (ein gefälschtes Token),
+Warenkorb-Operationen, die einen Warenkorb ändern oder auschecken, teilen die Probleme des Warenkorbs der Anfrage: 401 `basket_token_invalid` (ein gefälschtes Token),
 401 `basket_token_required` (ein anonymer Aufruf ohne Token), 404 `basket_gone` (abgelaufen, ausgecheckt oder noch
-keiner), 503 `unavailable` (kein Secret Store für die Tokens). Jede Operation antwortet mit 422 `invalid` auf eine
+keiner), 503 `unavailable` (kein Secret Store für die Tokens). `commerce.basket.get` antwortet weder mit 401
+`basket_token_required` noch mit 404 `basket_gone`: Ohne Token, oder für einen angemeldeten Benutzer ohne Warenkorb,
+antwortet es mit einem leeren Warenkorb. Jede Operation antwortet mit 422 `invalid` auf eine
 Eingabe, die ihr Schema verletzt, und mit 401 `unauthorized`, wenn ihre Richtlinie einen angemeldeten Benutzer braucht.
 
 | Operation | Antworten neben den gemeinsamen |

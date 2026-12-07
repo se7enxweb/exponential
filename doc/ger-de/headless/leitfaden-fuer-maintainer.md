@@ -217,7 +217,7 @@ damit er nur per Upload geschrieben wird.
 
 **Schreiben.** `FieldInput.value` läuft über das `fromString()` des Datentyps; stellen Sie sicher, dass es liest, was
 `toString()` schreibt. Dokumentieren Sie das Format in [Datentypen in GraphQL](datentypen.md) und in
-[exponentialcms-datatypes](https://github.com/se7enxweb/exponentialcms-datatypes).
+[exponentialcms-datatypes](https://github.com/se7enxweb/exponentialcms-datatypes#readme).
 
 ## Eine Mutation hinzufügen
 
@@ -252,7 +252,7 @@ Rechteprüfung und eigenes Ratenlimit), da `refusal()` den anonymen Benutzer abl
 **Checkliste:** Richtlinien; die Operation und ihre Workflows; Hinweise zur Idempotenz (kann eine Wiederholung
 duplizieren?); Audit; Cache; Ereignis; Status von `ContentPayload`; `expGraphQLMutationsTest` (erlaubt, abgelehnt je
 Regel, die Audit-Zeilen, das Ereignis); Dokumentation (Referenz EN/DE, das SDK-Paket
-[exponentialcms-write](https://github.com/se7enxweb/exponentialcms-write)).
+[exponentialcms-write](https://github.com/se7enxweb/exponentialcms-write#readme)).
 
 ## Eine Ereignisart hinzufügen
 
@@ -323,7 +323,7 @@ php vendor/bin/phpunit --no-coverage tests/tests/kernel/classes/graphql/expGraph
 ```
 
 Die Vertragstests des SDK laufen gegen eine Testinstallation: `EXPONENTIAL_CONTRACT_URL=https://test.example.com npm run
-test:contract` in [exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client). Richten Sie sie nie auf
+test:contract` in [exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client#readme). Richten Sie sie nie auf
 die Produktion.
 
 ## Die Gates ausführen

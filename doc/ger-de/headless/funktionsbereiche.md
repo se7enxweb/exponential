@@ -21,6 +21,47 @@ Content-API eingeschaltet ist (`rest.ini [ContentApiSettings] Enabled`) **und** 
 [ApiOperationSettings] EnabledSetList[]` steht. Solange kein Bereich eingeschaltet ist, sind das OpenAPI-Dokument, die
 SDL und ihre Hashes genau so wie vor den Funktionsbereichen. Nichts davon braucht Node.js.
 
+## Die Bereiche
+
+| Bereich (`EnabledSetList[]`) | Seite |
+|---|---|
+| `operations` | diese Seite (kommt mit dem ersten Bereich) |
+| `services` | [Die Dienste-Brücke](dienste-bruecke.md) |
+| `health` | [Zustand und Status](zustand-und-status.md) |
+| `tron` | [Der Werkzeugkatalog von tron](tron-werkzeuge.md) |
+| `search` | [Suche](suche.md) |
+| `media` | [Medien](medien.md) |
+| `i18n` | [Sprachen (i18n)](sprachen-i18n.md) |
+| `seo` | [SEO und Routing](seo-und-routing.md) |
+| `webhooks` | [Die Webhooks-API](webhooks-api.md) |
+| `account` | [Konten (Selbstbedienung)](konten.md) |
+| `sites` | [Mehrere Sites](mehrere-sites.md) |
+| `audit`, `analytics` | [Analyse und Audit](analyse-und-audit.md) |
+| `bulk`, `migration` | [Massenoperationen und Content-Jobs](massenoperationen-und-jobs.md) |
+| `events` | [Der Ereignis-Feed](ereignis-feed.md) |
+| `forms` | [Formulare](formulare.md) |
+| `commerce` | [Handel](handel.md) |
+| `access` | [Zugriff: was darf ich?](zugriff.md) |
+| `navigation` | [Navigation](navigation.md) |
+| `objects` | [Beziehungen, Zustände, Sektionen und Papierkorb](objekte.md) |
+| `cache` | [Cache: Zustand und Leeren](cache.md) |
+| `mailpreferences` | [E-Mail-Einstellungen und Einwilligung](mail-einstellungen.md) |
+| `bookmarks` | [Lesezeichen](lesezeichen.md) |
+| `community` | [Community: Kommentare, Bewertungen, Umfragen](community.md) |
+| `feeds` | [Feeds als JSON Feed](feeds.md) |
+| `export` | [Inhalte als PDF](pdf-export.md) |
+| `editorial` | [Versionen und redaktionelle Arbeit](versionen-und-redaktion.md) |
+| `notifications` | [Benachrichtigungen](benachrichtigungen.md) |
+| `links` | [Links](links.md) |
+| `roles` | [Rollen](rollen.md) |
+| `urlaliases` | [URL-Aliase und Platzhalter](url-aliase.md) |
+| `contentclasses` | [Inhaltsklassen](inhaltsklassen.md) |
+| `users` | [Benutzerverzeichnis](benutzer.md) |
+| `workflows` | [Workflows](workflows.md) |
+| `collaboration` | [Kollaboration](kollaboration.md) |
+
+Erweiterungen bringen eigene Bereiche mit (eZ Tags, der Newsletter, der Helpdesk ...); ihre Dokumentation führt sie auf.
+
 ## Inhalt
 
 - [Einen Bereich einschalten](#einen-bereich-einschalten)
@@ -81,13 +122,13 @@ curl -s https://www.example.com/api/content/v1/operations
 
 ```json
 {"hash":"3f1c0e9a2b7d",
- "sets":[{"set":"health","description":"Health and status of the installation.","version":"1","operations":2},
+ "sets":[{"set":"health","description":"Health and status of the installation.","version":"1","operations":3},
          {"set":"operations","description":"The operations of the contract: what this request may call.","version":"1","operations":2}],
  "operations":[{"id":"health.live","set":"health","kind":"query","method":"GET","path":"/health/live",
                 "graphqlField":"Query.healthLive","summary":"...","scope":"read","deprecated":null,"events":[]}, "..."]}
 ```
 
-`/api/content/v1/operations/{id}` liefert eine Operation mit dem JSON Schema ihrer Eingabe und ihrer Antwort.
+`/api/content/v1/operations/{id}` (Operation `operations.get`, GraphQL `operationsGet`) liefert eine Operation mit dem JSON Schema ihrer Eingabe und ihrer Antwort.
 
 ## Eine Operation aufrufen
 
@@ -136,8 +177,10 @@ REST antwortet mit `application/problem+json` (RFC 9457); GraphQL liefert den Fe
 | 403 | `insufficient_scope` | `FORBIDDEN` | dem API-Schlüssel fehlt der Scope |
 | 404 | `not_found` | `NOT_FOUND` | keine solche Operation hier (oder der Bereich ist aus), oder das Erfragte gibt es nicht |
 | 422 | `invalid` | `VALIDATION` | die Eingabe passt nicht zum Eingabe-Schema; `errors[]` nennt jede fehlgeschlagene Prüfung (`/limit: greater than 50`) |
+| 409 | `conflict` (oder ein eigener Code des Bereichs) | `BAD_USER_INPUT` | der Zustand erlaubt es gerade nicht (ein Job, der schon beendet ist, ein Download, der noch nicht bereit ist) |
 | 429 | `rate_limited` | `RATE_LIMITED` | über dem Ratenlimit |
 | 500 | `internal`, `contract_violation` | `INTERNAL` | die Operation ist fehlgeschlagen (der Grund steht im Fehlerprotokoll der Website), oder sie hat bei `ValidateAnswers=enabled` außerhalb ihres Ausgabe-Schemas geantwortet |
+| 503 | `unavailable` | `INTERNAL` | ein Dienst, den die Operation braucht, ist nicht da (der Geheimnisspeicher, das Gateway des Shops) |
 
 Ein Bereich kann eigene Codes hinzufügen; seine Seite nennt sie. Ein einmal veröffentlichter Code bleibt. Ein
 Bereich, der GraphQL-Felder einer Erweiterung übernommen hat, behält deren `extensions.code` (etwa `DISABLED`) mit dem
@@ -342,6 +385,9 @@ ValidateAnswers=disabled
 
 [ApiKeySettings]
 RouteScopes[expApiOperationRestController_operation]=read|graphql:read|edit|graphql:write|publish|remove
+# die signierten Datei-Routen der Bereiche (Downloads von Exporten, Uploads von Medien)
+RouteScopes[expApiOperationRestController_exportFile]=read|graphql:read
+RouteScopes[expApiOperationRestController_uploadFile]=edit|graphql:write
 ```
 
 `graphql.ini [GraphQLSettings] SchemaExtensionList[]=expApiOperationGraphQLExtension` bringt die Operationen in das

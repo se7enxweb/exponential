@@ -37,18 +37,18 @@ These are stable: they keep their name, type and meaning in every later release,
 
 | Surface | Stable |
 |---|---|
-| End points | `/api/graphql`, `/api/graphql/subscribe`, `/graphql/query`; GET and POST; the request formats (JSON, `application/graphql`, form, multipart) |
-| Error codes | every `extensions.code` once released (`PARSE`, `VALIDATION`, `BAD_USER_INPUT`, `DEPTH_LIMIT`, `COMPLEXITY_LIMIT`, `INTROSPECTION_DISABLED`, `RATE_LIMITED`, `DISABLED`, `INTERNAL`, `FORBIDDEN`, `NOT_FOUND`, `PERSISTED_QUERY_NOT_FOUND`, `PERSISTED_QUERY_NOT_SUPPORTED`, `PERSISTED_QUERY_REQUIRED`, `SUBSCRIPTION_LIMIT`); the rule is written at the constants in `expGraphQLError`: a code once released stays |
+| End points | `/api/graphql`, `/api/graphql/subscribe`, `/api/graphql/schema.graphql`, `/graphql/query`; the content REST API `/api/content/v1/*` and `/api/openapi.json` under its own versioning policy ([The content REST API](rest-and-openapi.md#versioning-policy)), the feature-set operations under [theirs](feature-sets.md); GET and POST; the request formats (JSON, `application/graphql`, form, multipart) |
+| Error codes | every `extensions.code` once released (`PARSE`, `VALIDATION`, `BAD_USER_INPUT`, `CONFLICT`, `DEPTH_LIMIT`, `COMPLEXITY_LIMIT`, `INTROSPECTION_DISABLED`, `RATE_LIMITED`, `DISABLED`, `INTERNAL`, `FORBIDDEN`, `NOT_FOUND`, `PERSISTED_QUERY_NOT_FOUND`, `PERSISTED_QUERY_NOT_SUPPORTED`, `PERSISTED_QUERY_REQUIRED`, `SUBSCRIPTION_LIMIT`); the rule is written at the constants in `expGraphQLError`: a code once released stays |
 | Kernel types and fields | the root queries, `Content`, `Location`, `ContentConnection`, `PageInfo`, the value types of datatypes, `ContentPayload`, `MutationStatus`, `ContentEvent` and their fields and arguments |
 | Headers | `X-Request-Id`, `X-GraphQL-Schema`, `X-GraphQL-Cache`, `X-Exponential-Cache-Tags`, `X-RateLimit-*`, `Retry-After`, `ETag` |
-| Cache tag vocabulary | `ez-all`, `c`, `ct`, `s`, `l`, `pl`, `p`, `dq` (shared with the kernel's HTTP cache) |
+| Cache tag vocabulary | `ez-all`, `c`, `ct`, `s`, `l`, `pl`, `p`, `dq` (shared with the kernel's HTTP cache); `lay<id>` for layouts of Exponential Layouts |
 | Webhooks | the body's shape (`data.contentEvent`, `extensions` with `schema: "exp-graphql-webhook/1"`), the headers, the signature (`sha256=` HMAC of `timestamp.body`), the 300 s tolerance |
-| Event kinds and fields | `publish`, `update`, `trash`, `delete`, `move`, `hide`, `reveal`, `mutation`, `clear`, `ping`; the fields of the event record; the journal line format `"v": 1` |
+| Event kinds and fields | `publish`, `update`, `trash`, `delete`, `move`, `hide`, `reveal`, `mutation`, `clear`, `ping`; the kinds packages register (`layout.publish`, `newsletter.subscription.confirmed`), which the GraphQL enum `ContentEventKind` lists with `_` for `.` (`layout_publish`); the fields of the event record; the journal line format `"v": 1` |
 | Keys | the format `expk_<12>_<40>`, the header `Authorization: Bearer`, the scopes `graphql:read` and `graphql:write` |
 | Preview tokens | the prefix `exp1.` (a new format gets a new prefix; old tokens simply expire) |
 | SSE | graphql-sse "distinct connections", `event: next`/`complete`, positions as `id:` |
-| Console commands | the names `exp:graphql:*` and their documented options; `--apply` as the only way to write |
-| Settings | the names in `graphql.ini`, the `[ApiKeySettings]` and `[CorsSettings]` of `rest.ini`, and their meanings |
+| Console commands | the names `exp:graphql:*` and `exp:api:*` and their documented options; `--apply` as the only way to write |
+| Settings | the names in `graphql.ini`, the `[ApiKeySettings]`, `[CorsSettings]`, `[ContentApiSettings]` and `[ApiOperationSettings]` of `rest.ini` (and the `[<Set>ApiSettings]` of each feature set), and their meanings |
 
 **Messages are not part of the contract.** Error messages are translated and may be reworded; decide by
 `extensions.code`.
@@ -90,6 +90,11 @@ every release.
 This is the rule for maintainers of the kernel (see the [Maintainer guide](maintainer-guide.md#the-release-checklist));
 as of 6.0.15 no field, argument or setting of the headless features is deprecated.
 
+The same rule applies to **your** fields: `graphql.ini [GraphQLSettings] DeprecatedFieldList[article/short_title]=Use
+title.` marks a field `@deprecated(reason:)` in the SDL and `deprecated: true` in the OpenAPI document, and
+`./console exp:api:contract:check --against=<baseline>` refuses the removal of a field that was not deprecated in the
+baseline ([Class changes are contract changes](rest-and-openapi.md#class-changes-are-contract-changes)).
+
 - A field or argument to be removed is first marked `@deprecated(reason: "...")` in the schema (introspection shows
   it; code generators warn), named in the changelog of the release, and kept for **at least two releases and twelve
   months**, whichever is longer.
@@ -106,7 +111,7 @@ Your code generator (`@exponentialcms/codegen`, graphql-codegen) shows deprecate
 | Exponential | 6.0.15 and later on the 6.0 line (the headless features do not exist before 6.0.15) |
 | PHP | the kernel's `composer.json` accepts PHP 7.4 and every 8.x; the continuous integration runs the test suites on PHP 8.1 to 8.5 and checks the syntax of every file with PHP 8.0 and 7.4. Recommended for production: PHP 8.3 or later |
 | GraphQL library | `webonyx/graphql-php` 15 (`^15.32.3`); version 14 and older are refused (`exp:graphql:status` says so) |
-| Databases | every database the kernel supports (MySQL/MariaDB, PostgreSQL, SQLite, Oracle, MongoDB); the API has no tables of its own except the keys (`expapikey`) |
+| Databases | every database the kernel supports (MySQL/MariaDB, PostgreSQL, SQLite, Oracle, MongoDB); the API's own tables are the keys (`expapikey`) and the webhook end points (`exp_webhook_endpoint`); several feature sets use kernel tables that also came with 6.0.15 (notifications, mail preferences, bookmark folders) |
 | Web servers | Apache or nginx with PHP-FPM, LiteSpeed, Velocity; WebSocket subscriptions need Velocity |
 | Search | the kernel's search engine; Solr through ezfind (facets) |
 | Browsers (SDK) | those with `fetch`, `ReadableStream` and Web Crypto |
@@ -138,20 +143,22 @@ later), and tell the client teams. Check every stored query before you publish a
 **Before.**
 
 1. Read the changelogs between your version and the target (`doc/changelogs/6.0/`), and the upgrade notes of the
-   headless features (`doc/eng-us/bc/6.0/`: [api-keys](../bc/6.0/api-keys.md), [rest-cors](../bc/6.0/rest-cors.md),
+   headless features (`doc/eng-us/bc/6.0/`: [headless-api](../bc/6.0/headless-api.md) first, then [api-keys](../bc/6.0/api-keys.md), [rest-cors](../bc/6.0/rest-cors.md),
    [request-shield](../bc/6.0/request-shield.md), [webhook-policies](../bc/6.0/webhook-policies.md),
    [webhook-endpoint-table](../bc/6.0/webhook-endpoint-table.md)).
 2. Save the current state: `exp:graphql:status --format=json`, the schema of each siteaccess (`exp:graphql:schema
    --output=...`), `exp:graphql:persist --list --format=json`, `exp:graphql:keys --list --format=json`,
-   `exp:graphql:webhooks --format=json`.
-3. Back up the database and `var/<site>/graphql/persisted/`, the settings overrides and the secret store.
+   `exp:graphql:webhooks --format=json`, the contract (`exp:graphql:schema:export --output=...` writes the SDL and its
+   `.sha`; `exp:api:openapi:export --output=...` the OpenAPI document as the baseline for `exp:api:contract:check`).
+3. Back up the database (with `expapikey` and `exp_webhook_endpoint`) and `var/<site>/graphql/persisted/`, the settings overrides and the secret store.
 4. Let the webhook outbox drain (`exp:graphql:webhooks --deliver --apply` until nothing waits), or accept that it is
    sent after the upgrade.
 
 **During.**
 
 5. Upgrade on a staging copy first. Run the kernel's upgrade steps (the upgrade guide, `exp:upgrade:*`, the database
-   updates; the table `expapikey` comes with 6.0.15).
+   updates: `./console exp:upgrade --plan`, then `./console exp:upgrade`; the tables `expapikey` and
+   `exp_webhook_endpoint` and the policy `oauth/authorize` come with 6.0.15).
 6. Keep `webonyx/graphql-php` within `^15` (Composer does, from the kernel's `composer.json`).
 7. Regenerate autoloads, clear the INI, template and content caches, reload PHP-FPM, restart Velocity
    (`exp:velocity deploy` does all of it).
@@ -159,7 +166,8 @@ later), and tell the client teams. Check every stored query before you publish a
 **After.**
 
 8. `exp:graphql:status` must `PASS`; compare the schema with the saved one (`diff`): additions are fine; a removed
-   field is a break you must handle before clients see it.
+   field is a break you must handle before clients see it. `exp:api:contract:check --siteaccess=site
+   --against=<the saved OpenAPI document>` makes the same check for the content REST API (exit 1 on a breaking change).
 9. `exp:graphql:persist queries/` (without `--apply`) against the new schema; store them again if the deployment
    does (`--apply`).
 10. Run the client's contract tests against staging (the SDK: `EXPONENTIAL_CONTRACT_URL=https://staging... npm run
@@ -184,7 +192,7 @@ new one may need the old ones back.
 
 | Release | Added |
 |---|---|
-| 6.0.15 | the GraphQL API (`/api/graphql`, schema from content classes, persisted queries, response cache with early answer, cache tags, rate limits), mutations (create, update, translate, publish drafts, delete, move, hide, reveal, locations, sections, object states, restore, uploads, preview tokens), the event journal, signed webhooks with retries and job-queue delivery, subscriptions over SSE and WebSocket, event kinds of packages, personal API keys with scopes, keys limited to siteaccesses, public read keys, CORS for the REST layer, the request shield |
+| 6.0.15 | the GraphQL API (`/api/graphql`, schema from content classes, persisted queries, response cache with early answer, cache tags, rate limits), mutations (create, update, translate, publish drafts, delete, move, hide, reveal, locations, sections, object states, restore, uploads, preview tokens), the event journal, signed webhooks with retries and job-queue delivery, subscriptions over SSE and WebSocket, event kinds of packages, personal API keys with scopes, keys limited to siteaccesses, public read keys (`exp:graphql:public-key`), CORS for the REST layer, the request shield; `Content.currentVersion` and `publishDraft(expectedVersion:)` (`CONFLICT`); the opt-ins `DraftEditing` (`updateDraft`, `discardDraft`) and `LayoutEditor` (layout drafts, blocks, publish, previews); `RichText.links`; the schema extensions of eZ Tags, Exponential Layouts and the migrations; the content REST API `/api/content/v1` with its OpenAPI 3.1 document and the SDL, the contract commands `exp:api:*`; the feature sets of the operation catalogue; webhook end points in the table `exp_webhook_endpoint` (`--import`), secret rotation with a grace period (`--rotate`), replay (`--replay`), the policies `webhook/read` and `webhook/manage`; the policy `oauth/authorize` and PKCE |
 
 Later releases list their additions in their changelogs; this table is extended with each.
 

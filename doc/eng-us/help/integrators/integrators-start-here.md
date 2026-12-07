@@ -59,8 +59,9 @@ integration project from discovery to handover.
 - **Everything runs as an extension.** An integration is an extension: settings, classes, cronjob parts, console
   commands, workflow events. It can be versioned, tested, released and contributed back
   ([Building an integration as an extension](building-an-integration-as-an-extension.md)).
-- **What is not there.** No OpenAPI description of the content API, no XML-RPC, no SAML, no message broker
-  connector in the kernel, and no content update over REST (GraphQL has one). Plan these as custom work
+- **What is not there.** No XML-RPC, no SAML, no message broker connector in the kernel, and no OpenAPI description
+  of REST v1/v2 (the content API of 6.0.15 has one: [The content REST API](../../headless/rest-and-openapi.md)).
+  Content updates go through GraphQL or REST v2 (`ezprestapi` 1.2.9). Plan these as custom work
   ([Integration surfaces at a glance](integration-surfaces-at-a-glance.md#what-is-not-provided)).
 
 ## What this section covers, and what it does not

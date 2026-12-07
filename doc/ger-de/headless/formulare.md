@@ -21,7 +21,7 @@ Speichern geht die Mail des Formulars hinaus, wenn `collect.ini [EmailSettings] 
 mit derselben Vorlage `design:content/collectedinfomail/<typ>.tpl`. `mailSent` sagt, ob der Mailtransport sie annahm;
 gespeichert wird die Einsendung in jedem Fall.
 
-**Fehler.** 404 `not_found`, 401 (anonyme Einsendung, wo sie nicht erlaubt ist), 409 `already_submitted` oder
+**Fehler.** 404 `not_found`, 401 (anonyme Einsendung, wo sie nicht erlaubt ist), 403 `forbidden` (der Benutzer darf es nicht einsenden), 409 `already_submitted` oder
 `not_api_submittable`, 422 `invalid` mit `errors[]` (`field`, `message`: die Meldung des Datentyps), 422 `unknown_field`
 mit `errors[]` für den Wert eines Felds, das die Definition nicht anbietet. Das OpenAPI-Dokument führt diese Antworten
 für `formsSubmit`, und `Problem.code` enthält jeden Code, den eine Operation nennt.

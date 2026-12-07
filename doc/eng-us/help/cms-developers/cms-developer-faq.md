@@ -90,8 +90,9 @@ removals at v2; authentication by personal API key or OAuth2. Updates need `ezpr
 [The REST API](the-rest-api.md).
 
 **Is there GraphQL?**
-Not in Exponential 6. The Exponential Platform line, on the Symfony stack, has it.
-[Headless delivery](headless-delivery.md#what-is-not-there).
+Yes, since 6.0.15: `/api/graphql` in every siteaccess where it is switched on, with a content REST API and an OpenAPI
+document beside it ([Headless Exponential: start here](../../headless/README.md)). It is off until switched on
+(`./console exp:graphql:enable`). [Headless delivery](headless-delivery.md#what-is-not-there).
 
 **Where do hooks go?**
 Workflow events on triggers, event listeners in `site.ini [Event]`, or template operators, depending on the need.

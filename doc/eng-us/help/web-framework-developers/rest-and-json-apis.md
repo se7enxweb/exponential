@@ -100,8 +100,8 @@ Fine for one endpoint; for anything larger use a layer above ([Responses](respon
 |---|---|---|
 | Resources from models | generated | the content API covers content; your own resources are routes of a REST provider |
 | Serialization | serializers, resources | your controller builds arrays; REST returns fields, optionally rendered as XHTML |
-| OpenAPI documentation | generated | not generated |
-| GraphQL | available as packages | not in Exponential 6; the Symfony platform products have it ([The platform products](the-platform-products.md)) |
+| OpenAPI documentation | generated | generated for the content API since 6.0.15: `/api/openapi.json` from the content classes and the feature sets ([The content REST API](../../headless/rest-and-openapi.md)); not for REST v1/v2 or your own providers |
+| GraphQL | available as packages | in the kernel since 6.0.15, `/api/graphql`, off until switched on ([GraphQL API reference](../../headless/graphql-reference.md)) |
 | Authentication | tokens, OAuth | API keys, OAuth2, expservices tokens |
 
 ## Related pages

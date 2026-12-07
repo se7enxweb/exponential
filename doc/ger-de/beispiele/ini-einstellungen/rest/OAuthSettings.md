@@ -103,7 +103,7 @@ AuthorizeRequiresPolicy=enabled
 ## RequirePkceForPublicClients
 
 > PKCE (RFC 7636) für den Authorization-Code-Flow. Ein Client sendet code\_challenge und code\_challenge\_method an  
-> oauth/authorize und den passenden code\_verifier an den Token-Endpunkt (/api/oauth/token); ohne ihn wird der Code  
+> oauth/authorize und den passenden code\_verifier an den Token-Endpunkt (/api/auth/v1/oauth/token); ohne ihn wird der Code  
 > dort abgelehnt. doc/eng-us/bc/6.0/oauth-pkce.md  
 > enabled (der Standard) oder disabled. enabled: Ein öffentlicher Client (einer, der ohne Client-Secret gespeichert ist, etwa eine mobile  
 > oder Browser-Anwendung) muss PKCE verwenden; oauth/authorize antwortet ohne code\_challenge mit error=invalid\_request.  

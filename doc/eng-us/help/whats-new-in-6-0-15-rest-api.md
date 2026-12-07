@@ -13,6 +13,11 @@ Exponential 6.0.15 with `ezprestapi` 1.2.9 closes the gap that integrators and a
 API can now **update** content, not only create and remove it, and every write goes through the kernel itself. The
 extension `nxc_powercontent`, which the REST writes needed until now, is no longer required.
 
+6.0.15 also brings a second, newer API for headless front ends and apps: the GraphQL API (`/api/graphql`) and the
+content REST API (`/api/content/v1`) with an OpenAPI document generated from the content classes, the feature sets,
+signed webhooks and the TypeScript SDK (available on npm as `@exponentialcms/*`). It is off until a site switches it
+on; see [Headless Exponential: start here](../headless/README.md). This page is about the REST API v1/v2.
+
 ## What you'll have at the end
 
 An overview of what the REST API does since 6.0.15, what changed release by release, and the page to read next.

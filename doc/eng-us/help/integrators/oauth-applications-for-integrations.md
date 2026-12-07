@@ -86,8 +86,7 @@ From [API and protocol standards](../../standards/apis-and-protocols.md#oauth-20
 
 | Gap | Consequence | Mitigation |
 |---|---|---|
-| `state` is not returned to the client | No built-in cross-site request forgery protection of the redirect | Bind the flow to your own session (a value you store before redirecting and check against the code you receive) |
-| No PKCE | A public client (a mobile app) cannot prove it started the flow | Keep the code exchange on your server, never in the app |
+| `state` and PKCE before 6.0.15 | Older installations drop `state` and read no `code_verifier`; since 6.0.15 both work and a client without a secret is a public client that must use PKCE ([PKCE and state](../../bc/6.0/oauth-pkce.md)) | On an older installation, bind the flow to your own session and keep the code exchange on your server |
 | Only `authorization_code` and `refresh_token` grants | No `client_credentials` for machine-to-machine | Use a personal API key of a service account |
 | `response_type=token` (implicit) still accepted | Tokens in the query string | Do not use it |
 | No revocation or introspection endpoint | A token cannot be revoked by the client | Remove the application, or wait for the token's lifetime; keep `TokenTTL` short |

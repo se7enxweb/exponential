@@ -152,6 +152,9 @@ Two independent limits can apply to an API request.
 
 ### The GraphQL rate limit (`graphql.ini`)
 
+The content REST API (`/api/content/v1`, `/api/openapi.json`) and the operations of the feature sets count against
+the same budget as GraphQL: one limit per identity for all of them.
+
 A fixed window per identity, counted in small files under `var/cache/graphql/rate/` with an exclusive lock, so every
 PHP-FPM and Velocity worker of one server counts the same requests (no database, no shared memory).
 

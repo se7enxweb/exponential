@@ -28,7 +28,7 @@ eigene Endpunkte hinzufügen. Der Stand jedes Protokolls, mit Belegen und Lücke
 | Schnittstelle | Für | Stand |
 |---|---|---|
 | REST-Inhalts-API (`ezprestapi`) | Lesen und Schreiben von Inhalten aus anderen Systemen und Apps | entspricht teilweise der HTTP-Semantik |
-| OAuth-2.0-Token-Endpunkt | Anwendungen, die für einen Benutzer handeln | teilweise erfüllt (kein PKCE, kein `state` auf der Serverseite) |
+| OAuth-2.0-Token-Endpunkt | Anwendungen, die für einen Benutzer handeln | PKCE (S256) und `state` seit 6.0.15 ([PKCE und state](../../bc/6.0/oauth-pkce-und-state.md)) |
 | Persönliche API-Schlüssel | Skripte, die als ein Benutzer handeln, mit Geltungsbereichen | Exponential 6.0.15 |
 | `ezjscore`-Aufrufschnittstelle | JSON-Aufrufe von PHP aus JavaScript und Apps | erfüllt (JSON) |
 | `expservices` | benannte entfernte Dienste auf der Aufrufschnittstelle | siehe [Entfernte Dienste und Apps](../../anleitungen/entfernte-dienste-und-apps.md) |
@@ -95,9 +95,11 @@ Details: [Headless Exponential](../ersteller/anwendungsentwickler/headless-expon
 
 ## Bekannte Lücken
 
-Laut Standard: keine OpenAPI-Beschreibung der REST-API des Kernels (Velocity veröffentlicht eine nur für seine eigenen
-Handler), kein JSON:API, keine bedingten Anfragen bei Schreibzugriffen gefunden, keine allgemeinen Inhalts-Webhooks, kein
-Endpunkt für eingehende Webhooks, und dem OAuth-Server fehlt PKCE.
+Laut Standard: keine OpenAPI-Beschreibung von REST v1/v2 (die Inhalts-API von 6.0.15 hat eine, `/api/openapi.json`,
+und Velocity veröffentlicht eine für seine eigenen Handler), kein JSON:API, keine bedingten Anfragen bei
+Schreibzugriffen gefunden und kein Endpunkt für eingehende Webhooks. Inhalts-Webhooks gibt es seit 6.0.15 (signiert, mit
+Wiederholungen: [Ereignisse, Webhooks und Subscriptions](../../headless/ereignisse-und-webhooks.md)), und der
+OAuth-Server unterstützt PKCE ([PKCE und state](../../bc/6.0/oauth-pkce-und-state.md)).
 
 ## Verwandte Seiten
 
