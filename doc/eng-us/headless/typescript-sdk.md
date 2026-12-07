@@ -1,7 +1,8 @@
 # The TypeScript SDK: getting started
 
 **What this is.** A guide to the `@exponentialcms` TypeScript SDK: a set of npm packages that read and write an
-Exponential site through its GraphQL API (`/api/graphql`). It covers a first app in five minutes, picking the
+Exponential site through its GraphQL API (`/api/graphql`), its content REST API (`/api/content/v1`) and the feature
+sets of its API contract. It covers a first app in five minutes, picking the
 packages for your framework, typed queries generated from your site's schema, tests without a site, and which
 packages still wait for a kernel feature. The [Headless overview](overview.md#the-typescript-sdk) lists every
 package; this page puts them in order.
@@ -10,24 +11,27 @@ package; this page puts them in order.
 answers, the stable error codes, cache tags and webhooks without writing the HTTP by hand. Everything the SDK does
 also works with plain `fetch`: the [GraphQL API reference](graphql-reference.md) is the contract behind it.
 
-> **Status.** Every package is at version 1.0.0 and tested in CI on Node 20, 22 and 24, but **not published to npm
-> yet**. Until then, install from GitHub: `npm install github:se7enxweb/exponentialcms-client`, or let
-> `create-exponentialcms` do it with `--sdk-source github`. Each package lives in its own repository at
-> `https://github.com/se7enxweb/exponentialcms-<name>`; its `docs/` folder is the full reference.
+> **Packages.** Every package is available on npm as `@exponentialcms/<name>` (version 1.0.0, tested in CI on Node 20,
+> 22 and 24) and lives in its own repository at `https://github.com/se7enxweb/exponentialcms-<name>`, whose `docs/`
+> folder is the full reference. The project generator is `create-exponentialcms`. The packages need an Exponential
+> 6.0.15 site with the API switched on; nothing on the server needs Node.js.
 
 ## Contents
 
 1. [Hello World in five minutes](#hello-world-in-five-minutes)
-2. [A query by hand](#a-query-by-hand)
-3. [Full-stack starters](#full-stack-starters)
-4. [Choosing packages](#choosing-packages)
-5. [Typed content: codegen](#typed-content-codegen)
-6. [Keys: what goes where](#keys-what-goes-where)
-7. [Caching and webhooks](#caching-and-webhooks)
-8. [Rich text, images and links](#rich-text-images-and-links)
-9. [Tests without a site: the mock](#tests-without-a-site-the-mock)
-10. [Packages that wait for kernel features](#packages-that-wait-for-kernel-features)
-11. [Troubleshooting](#troubleshooting)
+2. [The packages and how to install them](#the-packages-and-how-to-install-them)
+3. [A query by hand](#a-query-by-hand)
+4. [Full-stack starters](#full-stack-starters)
+5. [Choosing packages](#choosing-packages)
+6. [Typed content: codegen](#typed-content-codegen)
+7. [Keys: what goes where](#keys-what-goes-where)
+8. [Caching and webhooks](#caching-and-webhooks)
+9. [Rich text, images and links](#rich-text-images-and-links)
+10. [The feature sets: @exponentialcms/api](#the-feature-sets-exponentialcmsapi)
+11. [Forms, commerce and layouts](#forms-commerce-and-layouts)
+12. [Tests without a site: the mock](#tests-without-a-site-the-mock)
+13. [Which kernel features each package uses](#which-kernel-features-each-package-uses)
+14. [Troubleshooting](#troubleshooting)
 
 ## Hello World in five minutes
 
@@ -35,10 +39,10 @@ You need Node 20.19 or later and Docker (or Podman).
 
 ```sh
 # 1. Exponential 6 with Velocity on http://localhost:8080, the GraphQL API switched on
-npx github:se7enxweb/create-exponentialcms server
+npx create-exponentialcms@latest server
 
 # 2. A React app that reads it (or --framework vue)
-npx github:se7enxweb/create-exponentialcms my-site --sdk-source github --framework react --url http://localhost:8080 --siteaccess site --yes
+npm create exponentialcms@latest my-site -- --framework react --url http://localhost:8080 --siteaccess site --yes
 
 # 3. Run it, then open http://localhost:5173
 cd my-site && npm install && npm run dev
@@ -76,9 +80,38 @@ Already have a site? Skip step 1 and pass its address to `--url`. The API must b
 ([Operations, "Switching the API on"](operations.md#switching-the-api-on)), and a browser app needs its origin in the
 CORS list ([CORS, rate limits and the request shield](cors-rate-limits-and-shield.md)).
 
+## The packages and how to install them
+
+Every package is installed from npm; peers (React, Vue, the framework) are those your project already has.
+
+| Package | Install | What it is for |
+|---|---|---|
+| [`@exponentialcms/client`](https://github.com/se7enxweb/exponentialcms-client) | `npm install @exponentialcms/client` | the dependency-free GraphQL client: queries, mutations, persisted queries, uploads, subscriptions, keys and tokens, retries, errors, cache tags, webhook verification |
+| [`@exponentialcms/query`](https://github.com/se7enxweb/exponentialcms-query) | `npm install @exponentialcms/query @exponentialcms/client` | a typed query builder |
+| [`@exponentialcms/write`](https://github.com/se7enxweb/exponentialcms-write) | `npm install @exponentialcms/write @exponentialcms/client` | typed mutations, drafts, publishing |
+| [`@exponentialcms/codegen`](https://github.com/se7enxweb/exponentialcms-codegen) | `npm install -D @exponentialcms/codegen` | types per content class from the GraphQL schema, the SDL or the OpenAPI document |
+| [`@exponentialcms/datatypes`](https://github.com/se7enxweb/exponentialcms-datatypes) | `npm install @exponentialcms/datatypes` | the field value types and write formats of every datatype |
+| [`@exponentialcms/richtext`](https://github.com/se7enxweb/exponentialcms-richtext) | `npm install @exponentialcms/richtext` | rich text as a tree; HTML, text, Markdown |
+| [`@exponentialcms/api`](https://github.com/se7enxweb/exponentialcms-api) | `npm install @exponentialcms/api` | a typed client of every feature set, generated from the kernel's operations OpenAPI document |
+| [`@exponentialcms/layouts`](https://github.com/se7enxweb/exponentialcms-layouts) | `npm install @exponentialcms/layouts @exponentialcms/client @exponentialcms/query` | pages of Exponential Layouts in React, Vue, Svelte and Astro; live editing |
+| [`@exponentialcms/forms`](https://github.com/se7enxweb/exponentialcms-forms) | `npm install @exponentialcms/forms @exponentialcms/client` | information collection forms: definitions, validation, submit |
+| [`@exponentialcms/commerce`](https://github.com/se7enxweb/exponentialcms-commerce) | `npm install @exponentialcms/commerce @exponentialcms/api @exponentialcms/client` | money, prices, basket, checkout, orders |
+| [`@exponentialcms/auth`](https://github.com/se7enxweb/exponentialcms-auth) | `npm install @exponentialcms/auth` | sign-in through the site's web form (authorization code with PKCE), tokens |
+| [`@exponentialcms/realtime`](https://github.com/se7enxweb/exponentialcms-realtime) | `npm install @exponentialcms/realtime @exponentialcms/client` | live updates over subscriptions, resumed with `Last-Event-ID` |
+| [`@exponentialcms/react`](https://github.com/se7enxweb/exponentialcms-react), [`vue`](https://github.com/se7enxweb/exponentialcms-vue), [`angular`](https://github.com/se7enxweb/exponentialcms-angular), [`solid`](https://github.com/se7enxweb/exponentialcms-solid), [`qwik`](https://github.com/se7enxweb/exponentialcms-qwik), [`lit`](https://github.com/se7enxweb/exponentialcms-lit), [`ember`](https://github.com/se7enxweb/exponentialcms-ember), [`web-components`](https://github.com/se7enxweb/exponentialcms-web-components) | `npm install @exponentialcms/react @exponentialcms/client` (likewise for the others) | UI bindings |
+| [`@exponentialcms/next`](https://github.com/se7enxweb/exponentialcms-next), [`nuxt`](https://github.com/se7enxweb/exponentialcms-nuxt), [`sveltekit`](https://github.com/se7enxweb/exponentialcms-sveltekit), [`astro`](https://github.com/se7enxweb/exponentialcms-astro), [`react-router`](https://github.com/se7enxweb/exponentialcms-react-router), [`deno-fresh`](https://github.com/se7enxweb/exponentialcms-deno-fresh) | `npm install @exponentialcms/next @exponentialcms/client` (likewise) | full-stack adapters: revalidation by cache tag, previews, webhook routes |
+| [`@exponentialcms/node`](https://github.com/se7enxweb/exponentialcms-node), [`edge`](https://github.com/se7enxweb/exponentialcms-edge) | `npm install @exponentialcms/node @exponentialcms/client` | servers (Express, Fastify, Hono) and edge runtimes |
+| [`@exponentialcms/gatsby`](https://github.com/se7enxweb/exponentialcms-gatsby), [`eleventy`](https://github.com/se7enxweb/exponentialcms-eleventy), [`docusaurus`](https://github.com/se7enxweb/exponentialcms-docusaurus), [`vitepress`](https://github.com/se7enxweb/exponentialcms-vitepress) | `npm install @exponentialcms/gatsby @exponentialcms/client` (likewise) | static site generators |
+| [`@exponentialcms/expo`](https://github.com/se7enxweb/exponentialcms-expo), [`electron`](https://github.com/se7enxweb/exponentialcms-electron), [`tauri`](https://github.com/se7enxweb/exponentialcms-tauri) | `npm install @exponentialcms/expo @exponentialcms/client` (likewise) | mobile and desktop apps |
+| [`@exponentialcms/ai-tools`](https://github.com/se7enxweb/exponentialcms-ai-tools) | `npm install @exponentialcms/ai-tools @exponentialcms/client` | typed tools for AI agents, including the tron catalogue |
+| [`@exponentialcms/mock`](https://github.com/se7enxweb/exponentialcms-mock), [`devtools`](https://github.com/se7enxweb/exponentialcms-devtools) | `npm install -D @exponentialcms/mock @exponentialcms/devtools` | tests and debugging |
+| [`create-exponentialcms`](https://github.com/se7enxweb/create-exponentialcms) | `npm create exponentialcms@latest <dir>` | the project generator and the local server |
+
+Each package's README names its peers and the kernel features it uses.
+
 ## A query by hand
 
-Without a framework, the client is all you need. It has no runtime dependencies and runs wherever `fetch` does:
+Without a framework, the client is all you need (`npm install @exponentialcms/client`). It has no runtime dependencies and runs wherever `fetch` does:
 Node.js, Bun, Deno, edge runtimes and browsers.
 
 ```ts
@@ -106,7 +139,7 @@ on 502, 503 and 504, mutations never unless you ask.
 `create-exponentialcms` also writes complete server-rendered projects:
 
 ```sh
-npx github:se7enxweb/create-exponentialcms my-site --sdk-source github --framework next --url https://www.example.com --siteaccess site
+npm create exponentialcms@latest my-site -- --framework next --url https://www.example.com --siteaccess site
 ```
 
 | `--framework` | What you get |
@@ -150,9 +183,14 @@ schema hash it was made from:
 
 ```sh
 EXPONENTIAL_API_KEY=expk_... npx exponential-codegen --url https://www.example.com --siteaccess site --out src/exponential/types.ts
+# or from the contract documents the site serves (see "The content REST API and the contract")
+EXPONENTIAL_API_KEY=expk_... npx exponential-codegen --openapi https://www.example.com/api/openapi.json --out src/exponential.ts
+EXPONENTIAL_API_KEY=expk_... npx exponential-codegen --sdl https://www.example.com/api/graphql/schema.graphql --out src/exponential-graphql.ts
 ```
 
-The key must belong to a signed-in user (a public read key cannot read `contentClasses`). Run it again when the
+The key must belong to a signed-in user: `contentClasses`, the OpenAPI document and the SDL follow
+`graphql.ini [GraphQLSettings] Introspection` and `rest.ini [ContentApiSettings] SchemaAccess` (signed-in requests by
+default). Add `--check` in CI to fail when the generated file is out of date. Run it again when the
 `schemaHash` of an answer differs from the `SCHEMA_HASH` the module records.
 
 ## Keys: what goes where
@@ -199,9 +237,51 @@ More: [Cache tags and invalidation](caching.md), [Events, webhooks and subscript
 - **Rich text**: ask for `xml`, render it with `@exponentialcms/richtext` (`toHtml`, `toText`, `toMarkdown`) or the
   `RichText` component of React or Vue. Every text and attribute is escaped and only safe link addresses are kept.
   Links stored as `url_id`, `node_id` or `object_id` take their address from `links` of the same field
-  (`body { xml links { urlId nodeId objectId href } }`) once the site offers it (see below).
+  (`body { xml links { urlId nodeId objectId href } }`; in the REST answers `links` of the rich text value).
 - **Images**: ask for the aliases you show (`variations(aliases: ["medium", "large"])`); `imageAttributes` of the
   client and the image components of React and Vue give a safe `src`, width, height and `srcset`.
+
+## The feature sets: @exponentialcms/api
+
+The operations of the [feature sets](feature-sets.md) (search, media, forms, commerce, webhooks, cache, health ...)
+have a typed client generated from an OpenAPI document; no line of it is written by hand.
+
+```ts
+import { createContentApi } from '@exponentialcms/api';
+import { createSearchApi } from '@exponentialcms/api/search';   // one entry point per set
+
+const api = createContentApi({ baseUrl: 'https://www.example.com', apiKey: process.env.EXPONENTIAL_API_KEY });
+const ready = await api.healthReady();                               // GET /api/content/v1/health/ready
+const { hits, facets } = await createSearchApi({ baseUrl: 'https://www.example.com' })
+  .searchQuery({ q: 'fitness', facets: ['class'] });               // GET /api/content/v1/search/query
+```
+
+**How the types are made.** The kernel exports one OpenAPI document of every operation of every set an installation
+with all shipped extensions offers: `./console exp:api:operations:export --output=exponential-operations.openapi.json`.
+The package commits it as `reference/exponential-operations.openapi.json` and generates `src/generated/` from it with
+`@exponentialcms/codegen --openapi --split-by-set`; its CI fails when the generated client differs from the document.
+A site answers only the sets it switched on (`rest.ini [ApiOperationSettings] EnabledSetList[]`), and other calls
+answer 404 (`ExponentialApiError`). For a client of exactly what one site serves, generate it from that site:
+
+```sh
+npx exponential-codegen --openapi https://www.example.com/api/openapi.json --out src/exponential.ts
+```
+
+The site's `/api/openapi.json` contains its classes and the operations of its switched-on sets, readable by
+signed-in requests by default ([The content REST API and the contract](rest-and-openapi.md#generating-clients)).
+
+## Forms, commerce and layouts
+
+- **Forms** ([Forms](forms.md)): the kernel's set `forms` gives a form's fields and JSON Schema (`formsDefinition`),
+  takes a submission as the form view does (`formsSubmit`, `POST /api/content/v1/forms/forms/{nodeId}/submissions`)
+  and lists submissions for editors. `@exponentialcms/forms` renders and validates forms from the class definition.
+- **Commerce** ([Commerce](commerce.md)): the set `commerce` has products with prices and options, the basket (a
+  signed token for anonymous buyers, `X-Exponential-Basket`), checkout through the shop's operations and payment
+  gateways, orders and the wish list. `@exponentialcms/commerce` uses it through `@exponentialcms/api`; its server
+  part keeps the basket token on the server.
+- **Layouts** ([Layouts](layouts.md)): `layout(urlAlias:)` reads a page of Exponential Layouts with its zones and
+  blocks; the opt-in `LayoutEditor` adds drafts, block changes, publishing and previews. `@exponentialcms/layouts`
+  maps blocks to components and drives live editing.
 
 ## Tests without a site: the mock
 
@@ -227,20 +307,26 @@ const data = await client.request<{ node: { children: { nodes: { name: string }[
 serves a mock over HTTP for a browser or a whole app. `@exponentialcms/devtools` records every
 request (operation, status, duration, retries, cache tags) for a debug panel or a log.
 
-## Packages that wait for kernel features
+## Which kernel features each package uses
 
-Some packages are complete on the SDK side but use API features that are proposed for the kernel and not yet in a
-release. Until then they raise `KernelPieceMissingError`, naming the missing feature, instead of failing silently.
-Each repository's `docs/design.md` lists the pieces.
+All of these are in the 6.0.15 kernel; most are off until a site switches them on. A package that calls a feature the
+site has not switched on gets the server's error (`DISABLED`, or 404 for a set that is off), never a silent failure.
 
-| Package | Works today | Waits for |
+| Package | Kernel features | Switched on by |
 |---|---|---|
-| `@exponentialcms/layouts` | rendering layouts, zones and blocks; editing the text of content in manual collections | draft editing and the layout editor over GraphQL (opt-in settings `DraftEditing` and `LayoutEditor`, under review) |
-| `@exponentialcms/auth` | sign-in with the site's web form (authorization code with PKCE), tokens, sign-out | discovery, JWKS and id tokens, token revocation, refresh reuse detection |
-| `@exponentialcms/forms` | rendering forms from the class definition, validation in the browser | `submitCollection` (information collection over the API) and the collector and constraint fields of `contentClasses` |
-| `@exponentialcms/realtime` | refetching the queries a published change touches, over the event subscription | a resume position at subscribe time and a reset when the position is lost |
-| `@exponentialcms/commerce` | the typed model and the components | prices, basket, checkout, orders and business accounts in the API |
-| `RichText.links` in the starters | rich text without links into the site | `RichText.links` in the kernel (under review) |
+| `@exponentialcms/client`, `query`, framework adapters | `/api/graphql`, cache tags, persisted queries | `exp:graphql:enable` |
+| `@exponentialcms/write` | the mutations; `updateDraft` and `discardDraft` | `MutationsEnabled` (on with the API); `DraftEditing=enabled` (`--draft-editing`) |
+| `@exponentialcms/layouts` | `layout`, `Location.layout`; with editing: `layoutDraft`, the layout mutations, `layoutPreview` | explayouts active; editing: `LayoutEditor=enabled` (`--layout-editor`) |
+| `@exponentialcms/forms` | `contentClasses`; the set `forms` | `EnabledSetList[]=forms` |
+| `@exponentialcms/commerce` | the set `commerce` (products, basket, checkout, orders, wish list) | `EnabledSetList[]=commerce` and a configured shop; business accounts are not in the kernel |
+| `@exponentialcms/api` | every feature set | `EnabledSetList[]` per set |
+| `@exponentialcms/auth` | the OAuth server with PKCE and `state`, the policy `oauth/authorize` | an OAuth application in Setup > oAuth admin |
+| `@exponentialcms/realtime` | subscriptions at `/api/graphql/subscribe` (SSE) or WebSocket through Velocity | the API; `AnonymousSubscriptions` for anonymous use |
+| `@exponentialcms/ai-tools` | the tron tool catalogue (set `tron`) and tron's MCP end point | `EnabledSetList[]=tron`, the tron extension |
+| rich text links | `RichText.links` (GraphQL and REST) | always there |
+
+Where a package README still names a kernel piece as missing, the package raises `KernelPieceMissingError` for it
+until its next release wires the kernel feature listed here.
 
 Two-factor sign-in is only ever done on the site's web form: no API (GraphQL, REST, SOAP) asks for a second factor,
 and `@exponentialcms/auth` sends people to that form.
@@ -255,6 +341,7 @@ and `@exponentialcms/auth` sends people to that form.
 | `Cannot query field` for a field the class has | the field is in `HiddenFieldList[]` or the class in `ExcludedClassList[]` of `graphql.ini`: both are left out of the schema |
 | `ExponentialShieldChallengeError` | the request shield asked for a browser check: add the API path to the shield's exceptions |
 | types no longer match the answers | the schema hash changed: run codegen again |
-| `npm install` cannot find `@exponentialcms/...` | not on npm yet: install from GitHub or use `--sdk-source github` |
+| `npm install` cannot find `@exponentialcms/...` | check the name (`@exponentialcms/<name>`, see [the package table](#the-packages-and-how-to-install-them)) and your registry settings (`.npmrc`) |
+| a feature-set call answers 404 | the set is not in `rest.ini [ApiOperationSettings] EnabledSetList[]` of that siteaccess ([Feature sets](feature-sets.md)) |
 
 More symptoms and fixes: [Operations, "Troubleshooting"](operations.md#troubleshooting-common-errors-and-fixes).

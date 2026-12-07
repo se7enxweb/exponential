@@ -23,14 +23,16 @@ ezoracle) and MongoDB (a collection) from the same definition by the upgrade ste
 
 | Column | |
 |---|---|
+| `id` | the primary key (an integer, set by the database) |
 | `name` | unique, as in `EndpointList[]` |
 | `url` | the address |
-| `settings` | the filters as JSON: `Events`, `SiteAccessList`, `ClassList`, `SubtreeList`, `Payload`, `Query`, `QueryUser`, `Delivery` |
+| `settings` | the filters as JSON: `Events`, `SiteAccessList`, `ClassList`, `SubtreeList`, `Payload`; `Query` and `QueryUser` only with `Payload=query`, `Delivery` only for `queue` or when it was set |
 | `secret` | the name of the signing secret in the secret store (Setup > Secrets), or `env:VARIABLE`; never the secret |
 | `enabled` | 1 on, 0 off |
 | `created`, `creator_id`, `modified`, `modifier_id` | who made and changed it, when |
 
-Until the table exists, `webhooks.create` and Setup > GraphQL keep writing `settings/override` as before.
+Until the table exists, `webhooks.create` and Setup > GraphQL keep writing `settings/override` as before, and
+`--import --apply` writes nothing: it reports `not_written` and asks you to run `./console exp:upgrade` first.
 
 ## Moving end points into the table
 

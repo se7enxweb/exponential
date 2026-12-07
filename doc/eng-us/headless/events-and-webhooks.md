@@ -205,7 +205,8 @@ journal ──► cron part graphqlwebhooks (frequent group)                 ┌
 - One run at a time (a lock file); a second run at the same moment does nothing.
 - A new end point gets what happens **after** it was set up: the first run starts at the end of the journal.
 - Files under `var/<site>/graphql/webhooks/`: `cursor.json` (`{"position":"1.734211","time":...}`), `outbox/`,
-  `failed/`, `deliveries.jsonl` (the log), `deliver.lock`.
+  `failed/`, `deliveries.jsonl` (the log), `deliver.lock`, `rotations.json` (the previous signing secret of an end point
+  and the end of its grace period, while a rotation is in its grace period).
 
 ## Setting up a webhook
 
@@ -217,11 +218,24 @@ journal ──► cron part graphqlwebhooks (frequent group)                 ┌
     --events=publish,update,trash,delete,move,hide,reveal --classes=ng_article,ng_recipe --siteaccess=site --apply
 ./console exp:graphql:webhooks                                 # the list: state, waiting, given up
 ./console exp:graphql:webhooks --test=front --apply            # a ping, now
-./console exp:graphql:webhooks --remove=front --apply          # and its signing secret
+./console exp:graphql:webhooks --remove=front --apply          # and its signing secret, when it has the default name
 ```
 
-Or in **Setup > GraphQL**, section *Webhooks* (policy `graphql/administrate`), which also shows the last deliveries.
-Either way the end point becomes settings:
+More options of `--add`: `--subtree=<node ids>`, `--secret-name=<name|env:VARIABLE>` (default
+`graphql.webhook.<name>`), `--payload=event|query` with `--query` and `--as`, and `--delivery=outbox|queue`.
+`--remove` removes the signing secret only when it has the default name `graphql.webhook.<name>`; a secret named with
+`--secret-name` stays in the store.
+
+Or in **Setup > GraphQL**, section *Webhooks* (policy `webhook/read` to see it, `webhook/manage` to change it;
+`graphql/administrate` grants both, see [webhook-policies.md](../bc/6.0/webhook-policies.md)), which also shows the
+last deliveries, or through the [webhooks API](webhooks-api.md) (`webhooks.create`, `update`, `delete`).
+
+**Where an end point is kept.** The console's `--add` writes settings (`settings/override/graphql.ini.append.php`).
+Setup > GraphQL and `webhooks.create` write a row of the table `exp_webhook_endpoint` when the installation has it
+(created by `./console exp:upgrade` on 6.0.15, see [webhook-endpoint-table.md](../bc/6.0/webhook-endpoint-table.md)),
+else settings. Both kinds are sent alike; the list and the API name each end point's `source` (`ini` or `table`).
+`./console exp:graphql:webhooks --import --apply` moves the end points of the settings into the table (one: `--import=front`).
+An end point in settings looks like this:
 
 ```ini
 [GraphQLWebhooks]
@@ -284,7 +298,8 @@ remove the document by `extensions.event.objectId`.
 **The signing secret** is never in a settings file, a log or a page after it was made: `--add` makes 32 random bytes
 (64 hexadecimal characters), keeps them encrypted in the kernel's [secret store](../features/6.0/secret-store.md) under
 the name of `Secret`, and shows them once. `Secret=env:FRONT_HOOK_SECRET` reads an environment variable of the PHP
-process instead. To change a secret, set a new value in Setup > Secrets and on the receiver (see
+process instead. To change a secret without losing deliveries, rotate it with a grace period:
+`./console exp:graphql:webhooks --rotate=front --grace=86400 --apply` or the operation `webhooks.secret.rotate` (see
 [Rotating a signing secret](#rotating-a-signing-secret)).
 
 ## The request a receiver gets
@@ -429,8 +444,12 @@ The receiver can switch to the new secret at any moment in that period, and the 
 store when it ends. The examples above, `verifyWebhook()` of `@exponentialcms/client` and `expGraphQLWebhooks::verify()`
 accept either value.
 
-**Without one** (the console, Setup > Secrets, or `Secret=env:...`), the installation signs with the one secret at
-once. To rotate without losing deliveries:
+The console does the same: `./console exp:graphql:webhooks --rotate=front --grace=86400 --apply` makes a new secret,
+shows it once, and keeps the old one signing beside it for `--grace` seconds (0 to 604800; the default 0 replaces it
+at once).
+
+**Without a grace period** (a new value set in Setup > Secrets, or `Secret=env:...`, which cannot be rotated by the
+installation), the installation signs with the one secret at once. To rotate without losing deliveries:
 
 1. Make the receiver accept **two** secrets (the current and the next): valid if either matches.
 2. Set the new value in Setup > Secrets (name `graphql.webhook.<name>`), or change the environment variable of
@@ -455,7 +474,7 @@ A failed attempt is tried again after `RetryBackoff` seconds (30), doubled after
 
 The times are lower bounds: an attempt is made by the next run of the cron part after it is due. After the last
 failure the delivery moves to `var/<site>/graphql/webhooks/failed/` and the log says `gave-up`. A delivery whose end
-point was removed from the settings gives up at once.
+point was removed (from the settings or the table `exp_webhook_endpoint`) gives up at once.
 
 Raise `MaxAttempts` (and `MaxBackoff`) when a receiver may be down longer: with `MaxAttempts=12` and `MaxBackoff=3600`
 deliveries are tried for about five hours.
@@ -497,7 +516,8 @@ CREATE TABLE exponential_deliveries ( delivery_id VARCHAR(64) PRIMARY KEY, recei
 
 | What to replay | How |
 |---|---|
-| Deliveries that gave up | after fixing the receiver: move their files from `failed/` back to `outbox/` with `attempts` 0 and `next` 0 (below), then `exp:graphql:webhooks --deliver --apply` |
+| One delivery, or the deliveries of one end point in a time range | `./console exp:graphql:webhooks --replay=<delivery id> --apply`, or `--replay=front --from=2026-12-01T00:00:00Z --to=2026-12-02T00:00:00Z [--result=gave-up\|sent\|any] --apply` (default `gave-up`; at most 7 days and 100 deliveries), or the operation `webhooks.replay` ([The webhooks API](webhooks-api.md)). The delivery id stays the same, so an idempotent receiver drops what it already has; deliveries that were sent are rebuilt from the journal |
+| Deliveries that gave up, by hand (fallback) | after fixing the receiver: move their files from `failed/` back to `outbox/` with `attempts` 0 and `next` 0 (below), then `exp:graphql:webhooks --deliver --apply` |
 | Everything since a point in time, for every end point | set the webhooks' cursor back to a position (below); every event since then is queued again to every end point that wants it |
 | A subscription after a disconnect | the client sends `Last-Event-ID` (the SDK and `EventSource` do it by themselves) |
 | Dead jobs of `Delivery=queue` | Setup > Job queue, or `./console ext:expqueue:retry --dead` |
@@ -506,7 +526,7 @@ CREATE TABLE exponential_deliveries ( delivery_id VARCHAR(64) PRIMARY KEY, recei
 Back up `var/<site>/graphql/webhooks/` before you touch it, and stop the cron part while you do (or run it by hand
 afterwards).
 
-**Deliveries that gave up**, as the site user (one file per delivery, `<delivery id>-<end point>.json`):
+**Deliveries that gave up, by hand** (only when `--replay` cannot be used), as the site user (one file per delivery, `<delivery id>-<end point>.json`):
 
 ```bash
 cd /path/to/installation/var/site/graphql/webhooks
@@ -560,7 +580,15 @@ a retry button, or when several nodes should share the sending.
 ./console exp:graphql:webhooks --format=json
 ./console exp:graphql:webhooks --log --limit=50      # the delivery log
 ./console exp:graphql:webhooks --test=front --apply  # exit code 1 when not answered with 2xx
+./console exp:graphql:webhooks --rotate=front --grace=86400 --apply   # a new signing secret, the old one signs for a day
+./console exp:graphql:webhooks --replay=front --from=2026-12-01T00:00:00Z --to=2026-12-01T23:59:59Z --apply
+./console exp:graphql:webhooks --import --apply      # move the end points of the settings into exp_webhook_endpoint
 ```
+
+The list warns when an end point of the settings has the same name as a row of the table: the settings one is used and the
+row is shadowed, so nothing is sent twice. The same
+operations are open to programs through the feature set `webhooks` ([The webhooks API](webhooks-api.md)), with the
+policies `webhook/read` and `webhook/manage`.
 
 A line of `deliveries.jsonl` (kept as `deliveries.1.jsonl` past `LogMaxBytes`, 1 MB):
 
@@ -568,7 +596,7 @@ A line of `deliveries.jsonl` (kept as `deliveries.1.jsonl` past `LogMaxBytes`, 1
 {"time":1796376240,"delivery":"1796376240004112-c41d9e02","endpoint":"front","event":"publish","eventId":"1796376216010281-d9f6e3ce","objectId":312,"attempt":1,"status":204,"ms":87,"result":"sent","error":null}
 ```
 
-`result` is `sent`, `retry` or `gave-up`; `error` the reason (`HTTP 500`, a cURL error, `the signing secret ... is not
+`result` is `sent`, `retry` or `gave-up` (a test ping that failed: `failed`); `error` the reason (`HTTP 500`, a cURL error, `the signing secret ... is not
 set (Setup > Secrets)`). Never a body or a secret.
 
 **Monitor**: the number of files in `outbox/` (a growing outbox means the cron part does not run or a receiver is

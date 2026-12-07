@@ -32,7 +32,7 @@ Values are field identifier => value: text as a string, numbers as numbers, a ch
 its id.
 
 **Errors.** 404 `not_found` (no readable form at the node), 401 (anonymous submission of a form that does not allow
-it), 409 `already_submitted` or `not_api_submittable`, 422 `invalid` with `errors[]` (`field`, `message`: the datatype's
+it), 403 `forbidden` (the user may not submit it), 409 `already_submitted` or `not_api_submittable`, 422 `invalid` with `errors[]` (`field`, `message`: the datatype's
 own message), 422 `unknown_field` with `errors[]` for a value of a field the definition does not offer. The OpenAPI
 document lists these answers for `formsSubmit`, and `Problem.code` has every code an operation names. Anonymous requests are limited by the API's rate limits
 ([CORS, rate limits and the request shield](cors-rate-limits-and-shield.md)); a public read key cannot submit

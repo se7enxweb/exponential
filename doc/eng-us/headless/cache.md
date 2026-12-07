@@ -15,6 +15,9 @@ curl -s -X POST https://www.example.com/api/content/v1/cache/purge -H "Authoriza
 # {"dryRun":false,"http":"tags","responses":"expired","tags":["c329","l331"],"all":false}
 ```
 
+**Errors.** `422 invalid` when the request names neither `tags` nor `all` ("Name the tags to purge, or all: true."),
+or a tag that does not match `^[a-z][a-z0-9_:-]{0,63}$`; at most 500 tags in one request.
+
 **What is purged.** The role-aware HTTP cache (`httpcache.ini`) purges exactly the entries of those tags (`http: tags`;
 `off` while it is switched off). The API's response cache of persisted GraphQL queries keeps no tags: any purge expires
 it as a whole (`responses: expired`). A CDN in front of the site purges on the events of the journal (webhooks, the

@@ -59,8 +59,9 @@ cleanup (`cronjobs/basket_cleanup.php`) removes it. The basket and checkout oper
 | `commerce.checkout.cancel` | `POST /checkout/cancel` | `commerceCheckoutCancel` | drops the temporary order: the basket is the buyer's again |
 
 The account and address go into the order as the shop's account handler `ez` keeps them (one address, as the
-`shop/userregister` form writes it). An anonymous buyer checks out when `shop.ini [ShopSettings] AllowGuestCheckout=true`;
-otherwise 401 `sign_in_required`. While a checkout runs the basket answers 409 `checkout_running` to changes. Card
+`shop/userregister` form writes it). An anonymous buyer checks out when `shop.ini [ShopSettings] AllowGuestCheckout=true`,
+a setting the kernel's `shop.ini` does not declare (off unless a site adds it to its override); otherwise 401
+`sign_in_required`. While a checkout runs the basket answers 409 `checkout_running` to changes. Card
 data never touches Exponential: the gateway extensions do the payment, their workflow events run in the checkout as
 on the web. A gateway that renders its own page in the checkout (such as the Payment Element of
 `sevenx_payment_stripe`) answers `payment` without a `redirectUrl`; a hosted Stripe Checkout with a callback is the
@@ -75,10 +76,11 @@ list of the user, each item with the product's price now.
 ## Problems
 
 Each operation names the problems it answers in its descriptor (`problem+json`, `Problem.code`), so the OpenAPI
-document has a response per status with its codes and generated clients know every one. The basket operations share
-the problems of the request's basket: 401 `basket_token_invalid` (a forged token), 401 `basket_token_required` (an
+document has a response per status with its codes and generated clients know every one. The basket operations that change
+or check out a basket share the problems of the request's basket: 401 `basket_token_invalid` (a forged token), 401 `basket_token_required` (an
 anonymous basket call without one), 404 `basket_gone` (expired, checked out, or none yet), 503 `unavailable` (no secret
-store for the tokens). Every operation answers 422 `invalid` for an input that fails its schema, and 401 `unauthorized`
+store for the tokens). `commerce.basket.get` answers neither 401 `basket_token_required` nor 404 `basket_gone`:
+without a token, or for a signed-in user without a basket, it answers an empty basket. Every operation answers 422 `invalid` for an input that fails its schema, and 401 `unauthorized`
 when its policy needs a signed-in user.
 
 | Operation | Answers besides the shared ones |

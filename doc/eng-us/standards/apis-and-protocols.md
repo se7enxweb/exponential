@@ -25,7 +25,7 @@ says what the standard is, what Exponential implements, where the code, settings
 | OAuth 2.0 / OpenID Connect, client for social login | RFC 6749, RFC 7636, OIDC Core 1.0 | **Partly complies** | `sevenx_authentication_2fa` extension: authorization code flow with `state` and PKCE S256; ID tokens not validated |
 | REST over HTTP | HTTP semantics, RFC 9110 | **Partly complies** | `ezprestapi` routes `/api/ezp/v1`, `/api/ezp/v2`; status classes in `kernel/private/rest/classes/` |
 | JSON | RFC 8259 | **Complies** | `ezpRestJsonView` (`application/json`, UTF-8), `ezjscore` call interface |
-| OpenAPI description | 3.x | **Not applicable** (kernel) | no OpenAPI document for the kernel's REST API; Velocity publishes one for its own handlers |
+| OpenAPI description | 3.1 | **Complies** (content API); **Not applicable** (REST v1/v2) | the content API of 6.0.15 serves an OpenAPI 3.1 document generated from the content classes and the feature sets (`/api/openapi.json`, `expContentApiOpenApi`; [The content REST API](../headless/rest-and-openapi.md)); none for REST v1/v2; Velocity publishes one for its own handlers |
 | WebDAV | RFC 4918 | **Partly complies** | `index_webdav.php`, `kernel/private/classes/webdav/` on `se7enxweb/expcomponents-webdav`; lock ownership not implemented |
 | SOAP | 1.1 (W3C Note) | **Partly complies** | `lib/ezsoap/`, `index_soap.php`, `settings/soap.ini [GeneralSettings] EnableSOAP=false`; no WSDL |
 | XML-RPC | 1999 specification | **Not applicable** | not implemented |
@@ -189,7 +189,10 @@ The JavaScript Object Notation (JSON) Data Interchange Format, IETF RFC 8259 (De
 
 ## OpenAPI and JSON:API
 
-The kernel's REST API has no OpenAPI description and does not follow JSON:API; neither standard applies to it.
+The content API of 6.0.15 (`/api/content/v1`) is described by an OpenAPI 3.1 document generated from the content
+classes and the switched-on feature sets (`/api/openapi.json`; checked for validity in CI, workflow `api-contract.yml`;
+[The content REST API](../headless/rest-and-openapi.md)). The older REST API v1/v2 has no OpenAPI description. None of
+the kernel's REST routes follows JSON:API.
 Velocity, the separately packaged web server, publishes `/.well-known/openapi.json` for its own handlers
 ([Velocity discovery, federation and deploy](../features/6.0/velocity-discovery-federation-and-deploy.md)); that
 document does not describe the content API. **Not applicable** to the kernel.

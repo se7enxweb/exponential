@@ -16,7 +16,7 @@ curl -s "$EXP/api/graphql" -H 'Content-Type: application/json' \
 ```
 
 ```json
-{"data":{"node":{"name":"Fit & Healthy","url":"https://alpha.se7enx.com/","children":{"totalCount":16,
+{"data":{"node":{"name":"Fit & Healthy","url":"https://www.example.com/","children":{"totalCount":16,
  "nodes":[{"name":"Fitness","urlAlias":"fitness"},{"name":"Healthy eating","urlAlias":"healthy-eating"},
  {"name":"Recipes","urlAlias":"recipes"}]}}},"extensions":{"requestId":"9ec7706373d6dfc4","schemaHash":"19deb36636de"}}
 ```
@@ -44,11 +44,14 @@ administration, the templates keep serving the classic site, and the API serves 
 content model changes for the API: content classes, translations, locations, sections, object states, roles and
 workflows are exactly those of the administration.
 
-The kernel offers three programmatic interfaces. This section is about the first:
+The kernel offers these programmatic interfaces. This section is about the first three, which share one contract,
+one set of credentials and one rate limit:
 
 | Interface | Address | Use it for |
 |---|---|---|
 | **GraphQL API** | `/api/graphql` (per siteaccess) | everything new: reading content with exactly the fields a page needs, writing it with policy checks, real-time events |
+| **Content REST API** | `/api/content/v1`, the OpenAPI 3.1 document at `/api/openapi.json` | plain HTTP and JSON with the same classes and fields; clients generated from the OpenAPI document ([The content REST API](rest-and-openapi.md)); on wherever GraphQL is on |
+| **Feature sets** | `/api/content/v1/<set>/...` and root fields of GraphQL | search, media, forms, commerce, webhooks, cache purge and 30 more, each switched on by name ([Feature sets](feature-sets.md)) |
 | REST API v1/v2 | `/api/ezp/v1/...`, `/api/ezp/v2/...` | existing integrations built on it; see [REST API v1 and v2](../guides/rest-api-v1-and-v2.md) |
 | Templates and `ezjscore` calls | the site's pages | classic server-rendered pages |
 
@@ -210,8 +213,8 @@ A first app in five minutes, the starters and the order to add packages in: [The
 started](typescript-sdk.md).
 
 The SDK is a set of npm packages under `@exponentialcms/`, one repository each at
-`https://github.com/se7enxweb/exponentialcms-<name>`. All of them build on the client. Version 1.0.0 is prepared;
-until the packages are on npm, install from GitHub (`npm install github:se7enxweb/exponentialcms-client`).
+`https://github.com/se7enxweb/exponentialcms-<name>`, available on npm as `@exponentialcms/<name>`
+(`npm install @exponentialcms/client`). All of them build on the client.
 
 | Package | Repository | What it adds |
 |---|---|---|
@@ -244,6 +247,14 @@ until the packages are on npm, install from GitHub (`npm install github:se7enxwe
 | `@exponentialcms/expo` | [exponentialcms-expo](https://github.com/se7enxweb/exponentialcms-expo) | Expo and React Native |
 | `@exponentialcms/electron` | [exponentialcms-electron](https://github.com/se7enxweb/exponentialcms-electron) | Electron, the key kept in the main process |
 | `@exponentialcms/tauri` | [exponentialcms-tauri](https://github.com/se7enxweb/exponentialcms-tauri) | Tauri, the key in the OS keyring |
+| `@exponentialcms/api` | [exponentialcms-api](https://github.com/se7enxweb/exponentialcms-api) | a typed client of every feature set, generated from the kernel's operations OpenAPI document |
+| `@exponentialcms/layouts` | [exponentialcms-layouts](https://github.com/se7enxweb/exponentialcms-layouts) | pages of Exponential Layouts: zones and blocks to components, live editing with the opt-in layout editor |
+| `@exponentialcms/forms` | [exponentialcms-forms](https://github.com/se7enxweb/exponentialcms-forms) | forms from the class definition, validation, submit through the set `forms` |
+| `@exponentialcms/commerce` | [exponentialcms-commerce](https://github.com/se7enxweb/exponentialcms-commerce) | products, basket, checkout and orders through the set `commerce` |
+| `@exponentialcms/auth` | [exponentialcms-auth](https://github.com/se7enxweb/exponentialcms-auth) | sign-in with the site's form (OAuth authorization code with PKCE), tokens, sign-out |
+| `@exponentialcms/realtime` | [exponentialcms-realtime](https://github.com/se7enxweb/exponentialcms-realtime) | refetch the queries a published change touches, over subscriptions |
+| `@exponentialcms/mock` | [exponentialcms-mock](https://github.com/se7enxweb/exponentialcms-mock) | an in-memory site for tests |
+| `@exponentialcms/devtools` | [exponentialcms-devtools](https://github.com/se7enxweb/exponentialcms-devtools) | a request log for debug panels |
 | `@exponentialcms/ai-tools` | [exponentialcms-ai-tools](https://github.com/se7enxweb/exponentialcms-ai-tools) | typed tools for AI agents on the client and Exponential Tron (MCP) |
 
 The kernel also ships starter projects: `./console exp:graphql:starter --kit=next|nuxt|astro|expo|html --to=<dir>
@@ -253,9 +264,10 @@ The kernel also ships starter projects: `./console exp:graphql:starter --kit=nex
 
 Knowing the edges saves time:
 
-- **No user administration.** Users, user groups, roles and policies are not in the schema (the classes `user` and
-  `user_group` are excluded, `ezuser` and `ezpassword` hidden). Manage them in the administration or with the
-  console.
+- **No user administration.** Users, user groups, roles and policies are never changed through the API (the classes
+  `user` and `user_group` are excluded, `ezuser` and `ezpassword` hidden). Administrators can read them through the
+  feature sets `users` and `roles` when a site switches them on ([Users](users.md), [Roles](roles.md)); manage them in
+  the administration or with the console.
 - **No class administration.** Content classes are read (`contentClasses`), never changed through GraphQL. Change them
   in the administration or with migrations.
 - **No rendering of pages.** The API gives data. `RichText.html` is rendered rich text and `url` fields are site

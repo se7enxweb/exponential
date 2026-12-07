@@ -19,6 +19,47 @@ The same input and the same checks apply on both transports, so REST and GraphQL
 EnabledSetList[]`. While no set is on, the OpenAPI document, the SDL and their hashes are exactly what they were
 before feature sets existed. Nothing needs Node.js.
 
+## The sets
+
+| Set (`EnabledSetList[]`) | Page |
+|---|---|
+| `operations` | this page (comes with the first set) |
+| `services` | [The services bridge](services-bridge.md) |
+| `health` | [Health and status](health-and-status.md) |
+| `tron` | [The tron tool catalogue](tron-tools.md) |
+| `search` | [Search](search.md) |
+| `media` | [Media](media.md) |
+| `i18n` | [Languages (i18n)](i18n.md) |
+| `seo` | [SEO and routing](seo-and-routing.md) |
+| `webhooks` | [The webhooks API](webhooks-api.md) |
+| `account` | [Accounts (self-service)](accounts.md) |
+| `sites` | [Multi-site](multi-site.md) |
+| `audit`, `analytics` | [Analytics and audit](analytics-and-audit.md) |
+| `bulk`, `migration` | [Bulk operations and content jobs](bulk-and-jobs.md) |
+| `events` | [The event feed](events-feed.md) |
+| `forms` | [Forms](forms.md) |
+| `commerce` | [Commerce](commerce.md) |
+| `access` | [Access: what may I do?](access.md) |
+| `navigation` | [Navigation](navigation.md) |
+| `objects` | [Relations, states, sections and the trash](objects.md) |
+| `cache` | [Cache: state and purge](cache.md) |
+| `mailpreferences` | [E-mail preferences and consent](mail-preferences.md) |
+| `bookmarks` | [Bookmarks](bookmarks.md) |
+| `community` | [Community: comments, reviews, polls](community.md) |
+| `feeds` | [Feeds as JSON Feed](feeds.md) |
+| `export` | [Content as PDF](pdf-export.md) |
+| `editorial` | [Versions and editorial work](versions-and-editorial.md) |
+| `notifications` | [Notifications](notifications.md) |
+| `links` | [Links](links.md) |
+| `roles` | [Roles](roles.md) |
+| `urlaliases` | [URL aliases and wildcards](url-aliases.md) |
+| `contentclasses` | [Content classes](content-classes.md) |
+| `users` | [Users directory](users.md) |
+| `workflows` | [Workflows](workflows.md) |
+| `collaboration` | [Collaboration](collaboration.md) |
+
+Extensions add sets of their own (eZ Tags, the newsletter, the help desk ...); their documentation lists them.
+
 ## Contents
 
 - [Switching a set on](#switching-a-set-on)
@@ -78,13 +119,14 @@ curl -s https://www.example.com/api/content/v1/operations
 
 ```json
 {"hash":"3f1c0e9a2b7d",
- "sets":[{"set":"health","description":"Health and status of the installation.","version":"1","operations":2},
+ "sets":[{"set":"health","description":"Health and status of the installation.","version":"1","operations":3},
          {"set":"operations","description":"The operations of the contract: what this request may call.","version":"1","operations":2}],
  "operations":[{"id":"health.live","set":"health","kind":"query","method":"GET","path":"/health/live",
                 "graphqlField":"Query.healthLive","summary":"...","scope":"read","deprecated":null,"events":[]}, "..."]}
 ```
 
-`/api/content/v1/operations/{id}` gives one operation with its input and output JSON Schema.
+`/api/content/v1/operations/{id}` (operation `operations.get`, GraphQL `operationsGet`) gives one operation with its
+input and output JSON Schema.
 
 ## Calling an operation
 
@@ -132,8 +174,10 @@ REST answers `application/problem+json` (RFC 9457); GraphQL gives the error with
 | 403 | `insufficient_scope` | `FORBIDDEN` | the API key lacks the scope |
 | 404 | `not_found` | `NOT_FOUND` | no such operation here (or the set is off), or the thing asked for is not there |
 | 422 | `invalid` | `VALIDATION` | the input does not fit the input schema; `errors[]` lists each failed check (`/limit: greater than 50`) |
+| 409 | `conflict` (or a set's own code) | `BAD_USER_INPUT` | the state does not allow it now (a job that already finished, a download that is not ready) |
 | 429 | `rate_limited` | `RATE_LIMITED` | over the rate limit |
 | 500 | `internal`, `contract_violation` | `INTERNAL` | the operation failed (the site's error log has the reason), or answered outside its output schema while `ValidateAnswers=enabled` |
+| 503 | `unavailable` | `INTERNAL` | a service the operation needs is not there (the secret store, the shop's gateway) |
 
 A set may add codes of its own; its page lists them. A code, once released, stays. A set that took over GraphQL
 fields an extension defined before keeps their `extensions.code` (`DISABLED`, say) with the fifth argument of
@@ -330,6 +374,9 @@ ValidateAnswers=disabled
 
 [ApiKeySettings]
 RouteScopes[expApiOperationRestController_operation]=read|graphql:read|edit|graphql:write|publish|remove
+# the signed file routes of the sets (downloads of exports, uploads of media)
+RouteScopes[expApiOperationRestController_exportFile]=read|graphql:read
+RouteScopes[expApiOperationRestController_uploadFile]=edit|graphql:write
 ```
 
 `graphql.ini [GraphQLSettings] SchemaExtensionList[]=expApiOperationGraphQLExtension` puts the operations into the

@@ -72,6 +72,7 @@ classes of the media site (`ng_article`, `ng_recipe` ...): put your own class id
 |---|---|---|
 | `/api/graphql` | `POST`, `GET` | queries and mutations (mutations: `POST` only) |
 | `/api/graphql/subscribe` | `POST`, `GET` | subscriptions as Server-Sent Events (graphql-sse); WebSocket through Velocity |
+| `/api/graphql/schema.graphql` | `GET` | the SDL of the siteaccess, with `ETag` and `X-GraphQL-Schema` (its hash); readable as `rest.ini [ContentApiSettings] SchemaAccess` says (by default as introspection: signed-in requests) |
 | `/api/graphql/playground` | `GET` | redirects to the playground of the administration (`/graphql/playground`) |
 | `/graphql/query` | `POST` | the session end point: the signed-in browser session of the administration (policy `graphql/query`; mutations need the header `X-CSRF-Token`) |
 
@@ -252,9 +253,10 @@ names no operation of the document."). The complexity of a query is computed wit
 | `tags` | `parentId = 0`, `keyword`, `limit`, `offset`, `language` | `[Tag!]!` | eztags: the tags below a tag, or every tag with a keyword |
 | `layout` | exactly one of `id`, `identifier`, `urlAlias` (an explicit `null` is none: `BAD_USER_INPUT`) | `Layout` | Exponential Layouts (explayouts): a published layout, or the layout its rules give a page |
 | `layoutDraft` | exactly one of `id`, `identifier` | `LayoutDraft` | with `LayoutEditor=enabled` (off by default, as all of the layout editor): the draft of a layout (the fields of `Layout` and `publishedId`), for `explayouts_ui_api/edit` |
-| `layoutPreview` | `token: String!`, `language` | `Layout` | the draft (else the published layout) a layout preview token names, with the content versions it names; no sign-in |
+| `layoutPreview` | `token: String!`, `language` | `Layout` | with `LayoutEditor=enabled`: the draft (else the published layout) a layout preview token names, with the content versions it names; no sign-in |
 | `migrationStatus`, `migrations`, `migrationRuns`, `migrationRun` | see [below](#tags-layouts-migrations-and-the-website-sidebar) | | the migrations, for users with `migration/read` |
 | `expwtRead` | `action: String!`, `input: String` | `ExpwtAnswer!` | a reading action of the website sidebar (expwt) |
+| the operations of the feature sets | as each operation's input | each operation's output type | one root field per read operation of every set switched on in `rest.ini [ApiOperationSettings] EnabledSetList[]` (`searchQuery`, `healthReady`, `formsDefinition`, `commerceProducts` ...); writes are mutations of the same naming. See [Feature sets](feature-sets.md) |
 
 A root query that gets the wrong combination of arguments answers `BAD_USER_INPUT` with a message that names the
 rule, for example `node needs exactly one of id, remoteId, path and urlAlias.`
@@ -298,6 +300,7 @@ on its type:
 | `remoteId` | `String!` | the object's remote id |
 | `name` | `String!` | the name in the translation read |
 | `classIdentifier` | `String!` | the class identifier (`ng_article`) |
+| `currentVersion` | `Int!` | the version published now; send it as `publishDraft(expectedVersion:)` to be refused with `CONFLICT` when someone published in between |
 | `className` | `String!` | the class name |
 | `published`, `modified` | `String` | ISO 8601 with the server's time zone offset (`2023-01-25T09:51:01-08:00`) |
 | `language` | `String!` | the translation the fields are read in |
@@ -581,7 +584,7 @@ to this content.", content that is not there or not readable is `NOT_FOUND`.
 | `updateContent` | `id: Int!`, `fields: [FieldInput!]!`, `language`, `publish = true` | `content/edit` |
 | `translateContent` | `id: Int!`, `language: String!`, `fields: [FieldInput!]`, `publish = true` | `content/edit` in the new language (a role limited to languages must include it) |
 | `publishDraft` | `id: Int!`, `version: Int!`, `expectedVersion: Int` | the user's own draft, or one the user may read and edit; `CONFLICT` when `expectedVersion` is given and another version is published now |
-| `updateDraft` | `id: Int!`, `version: Int!`, `fields: [FieldInput!]!`, `language` | with `DraftEditing=enabled` (off by default): the user's own draft (the same version is written, no new one), `content/edit` in the language |
+| `updateDraft` | `id: Int!`, `version: Int!`, `fields: [FieldInput!]!`, `language` | with `DraftEditing=enabled` (off by default; `./console exp:graphql:enable --draft-editing --apply`): the user's own draft (the same version is written, no new one), `content/edit` in the language |
 | `discardDraft` | `id: Int!`, `version: Int!` | with `DraftEditing=enabled` (off by default): the user's own draft, or one the user may edit; status `DELETED` |
 | `deleteContent` | exactly one of `id: Int` (every location) and `nodeId: Int` (one); `trash = true` | `content/remove` |
 | `moveContent` | `nodeId: Int!`, `newParentId: Int!` | `content/edit` and `content/remove` here, `content/create` there |
@@ -593,10 +596,10 @@ to this content.", content that is not there or not readable is `NOT_FOUND`.
 | `uploadImage` | `file: Upload!`, `parentId: Int!`, `name`, `alt`, `classIdentifier = "image"`, `fieldIdentifier = "image"`, `nameIdentifier = "name"`, `language`, `publish = true` | as `createContent` |
 | `uploadFromUrl` | `url: String!` and the arguments of `uploadImage` without `file` | as `createContent`; only hosts of `UploadFromUrlHostList[]` |
 | `createPreviewToken` | `id: Int!`, `version`, `language`, `ttl` | reading that version |
-| `createLayoutDraft` | exactly one of `id`, `identifier` | `explayouts_ui_api/edit`; answers `LayoutDraftPayload` (`status`, `layoutId`, `publishedId`, `layout`, `published`) |
-| `updateLayoutBlock` | `layoutId: Int!`, exactly one of `blockId: Int`, `uuid: String`; `parameters: [LayoutBlockParameterInput!]`, `viewType`, `itemViewType`, `name` | `explayouts_ui_api/edit`; a block of the draft (a block a linked zone shows is `FORBIDDEN`); answers `LayoutBlockPayload` (`status`, `block`, `layout`) |
-| `publishLayout`, `discardLayoutDraft` | `id: Int!` | `explayouts_ui_api/edit`; `LayoutDraftPayload` |
-| `createLayoutPreviewToken` | `layoutId: Int!`, `contents: [PreviewVersionInput!]` (at most 50), `ttl` | `explayouts_ui_api/edit` and reading each version; answers `LayoutPreviewToken` (`token`, `expires`, `layoutId`, `contents`) |
+| `createLayoutDraft` | exactly one of `id`, `identifier` | with `LayoutEditor=enabled` (`exp:graphql:enable --layout-editor`) and explayouts_core: `explayouts_ui_api/edit`; answers `LayoutDraftPayload` (`status`, `layoutId`, `publishedId`, `layout`, `published`) |
+| `updateLayoutBlock` | `layoutId: Int!`, exactly one of `blockId: Int`, `uuid: String`; `parameters: [LayoutBlockParameterInput!]`, `viewType`, `itemViewType`, `name` | with `LayoutEditor=enabled`: `explayouts_ui_api/edit`; a block of the draft (a block a linked zone shows is `FORBIDDEN`); answers `LayoutBlockPayload` (`status`, `block`, `layout`) |
+| `publishLayout`, `discardLayoutDraft` | `id: Int!` | with `LayoutEditor=enabled` (`exp:graphql:enable --layout-editor`) and explayouts_core: `explayouts_ui_api/edit`; `LayoutDraftPayload` |
+| `createLayoutPreviewToken` | `layoutId: Int!`, `contents: [PreviewVersionInput!]` (at most 50), `ttl` | with `LayoutEditor=enabled`: `explayouts_ui_api/edit` and reading each version; answers `LayoutPreviewToken` (`token`, `expires`, `layoutId`, `contents`) |
 
 **Fields to write** are a list of `FieldInput`:
 

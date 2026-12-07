@@ -353,6 +353,10 @@ Setup > GraphQL shows the response cache (entries, size, last expiry) and clears
 the content caches as a whole writes a `clear` event (with `data.scope` `content` or `graphql`) to receivers that ask
 for it; purge `ez-all` then.
 
+A program can do the same by tag through the feature set `cache` ([Cache: state and purge](cache.md)):
+`POST /api/content/v1/cache/purge` with `{"tags":["c57","l59"]}` purges the kernel's own HTTP cache by those tags and
+expires the response cache (policy `setup/managecache`, key scope `cache`).
+
 ## Settings
 
 | `graphql.ini [GraphQLSettings]` | Default | Meaning |

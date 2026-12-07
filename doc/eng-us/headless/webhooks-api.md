@@ -7,9 +7,9 @@ can ask for, and adding, changing and removing end points with their signing sec
 
 | Operation | REST | GraphQL | What |
 |---|---|---|---|
-| `webhooks.list` | `GET /api/content/v1/webhooks/endpoints` | `webhooksList` | every end point: address, events, filters, payload, delivery, enabled, `secretSet`, `problem`, warnings, waiting and failed deliveries, last result |
+| `webhooks.list` | `GET /api/content/v1/webhooks/endpoints` | `webhooksList` | every end point: address, events, filters, payload, delivery, enabled, `secretSet`, `problem`, warnings, waiting and failed deliveries, last result, `source` (`ini` or `table`), `readOnly` (an end point of `graphql.ini`) |
 | `webhooks.get` | `GET /api/content/v1/webhooks/endpoints/{name}` | `webhooksGet` | one end point |
-| `webhooks.deliveries` | `GET /api/content/v1/webhooks/deliveries[?endpoint=&result=&limit=]` | `webhooksDeliveries` | the delivery log (`deliveries.jsonl`), newest first; `result` sent, retry or gave-up |
+| `webhooks.deliveries` | `GET /api/content/v1/webhooks/deliveries[?endpoint=&result=&limit=]` | `webhooksDeliveries` | the delivery log (`deliveries.jsonl`), newest first; `result` sent, retry or gave-up; `limit` 1 to 500 (default 50), from the last 5000 lines of the log |
 | `webhooks.test` | `POST /api/content/v1/webhooks/endpoints/{name}/test` | `webhooksTest` (mutation) | sends a signed `ping` now; answers `sent`, the receiver's status, time and error |
 | `webhooks.eventKinds` | `GET /api/content/v1/webhooks/event-kinds` | `webhooksEventKinds` | content kinds, `clear`, `ping`, and the kinds of installed packages with their descriptions |
 | `webhooks.create` | `POST /api/content/v1/webhooks/endpoints` | `webhooksCreate` (mutation) | a new end point (`name`, `url`, and `events`, `siteAccesses`, `classes`, `subtrees`, `delivery`, `enabled`); answers it with its **signing secret, shown this once** |
@@ -35,7 +35,8 @@ curl -s -H 'Authorization: Bearer expk_...' https://www.example.com/api/content/
 ```json
 {"items":[{"name":"front","url":"https://front.example.com/hooks/in","events":["publish","trash"],"siteAccesses":[],
   "classes":[],"subtrees":[],"payload":"event","delivery":"outbox","enabled":true,"secretSet":true,"problem":null,
-  "warnings":[],"waiting":0,"failed":0,"lastResult":"sent","lastTime":"2026-12-04T16:21:55+00:00"}]}
+  "warnings":[],"waiting":0,"failed":0,"lastResult":"sent","lastTime":"2026-12-04T16:21:55+00:00",
+  "source":"table","readOnly":false}]}
 ```
 
 ```bash
@@ -132,18 +133,18 @@ Scopes[webhooks]=webhook/manage,graphql/administrate`: its owner needs one of th
 
 | HTTP | `code` | When |
 |---|---|---|
-| 401 / 403 | `unauthorized` / `forbidden` / `insufficient_scope` | without `graphql/administrate`; `test` with a read-only key |
-| 404 | `not_found` | no such end point; a delivery in neither the outbox, `failed/` nor the log (`webhooks.replay`); or the set is off |
+| 401 / 403 | `unauthorized` / `forbidden` / `insufficient_scope` | reads without `webhook/read`, `webhook/manage` or `graphql/administrate`; `test` and changes without `webhook/manage` or `graphql/administrate`; `test` with a read-only key |
+| 404 | `not_found` | no such end point; a delivery in neither the outbox, `failed/` nor the log (`webhooks.replay`); a replay range for an end point that does not exist; or the set is off |
 | 409 | `exists` | `webhooks.create` with the name of an end point that exists (change it with `webhooks.update`) |
 | 409 | `ini_endpoint` | `webhooks.update` or `webhooks.delete` of an end point of `graphql.ini` (change it in the settings, or `--import` it) |
-| 422 | `invalid` | an address, event, siteaccess or name that would not work; rotating a secret read from the environment; a replay naming both a delivery and a range, or a range over 7 days |
+| 422 | `invalid` | an address, event, siteaccess or name that would not work; rotating a secret read from the environment; a replay naming both a delivery and a range, a range over 7 days, a `to` before `from`, or a time that is not ISO 8601 |
 | 422 | `recipient_only` | an event kind meant for one recipient |
 | 500 | `not_written` | the row of `exp_webhook_endpoint` could not be written, or (without the table) the settings file (permissions of `settings/override`) |
 | 500 | `secret_not_stored` | the secret store could not keep the secret (Setup > Secrets); the end point is saved, `webhooks.secret.rotate` makes one |
 
 ## Rotating with a grace period
 
-`webhooks.secret.rotate` with `graceSeconds` (1 to 604800, 7 days) keeps the old secret in the secret store as
+`webhooks.secret.rotate` with `graceSeconds` (0 to 604800, 7 days; default 0: the old secret is gone at once) keeps the old secret in the secret store as
 `<secret name>.previous` until `graceUntil`. Until then every request carries two signatures, the new secret's first:
 
 ```text
@@ -186,7 +187,7 @@ The console does the same through the same code (`expGraphQLWebhooks::rotate()`,
 Replays always go through the outbox (also for `Delivery=queue`: the job queue keys a job by the delivery id and would
 answer the job it ran already) and are sent by the next run of the cron part. Each delivery is answered with `queued`,
 or with a `reason`: `pending` (still waiting), `endpoint_gone`, `event_gone` (also a test ping), `not_wanted` (the end
-point no longer asks for the event), `recipient_only` (an event for one recipient: never to a webhook), `not_written`.
+point no longer asks for the event), `recipient_only` (an event for one recipient: never to a webhook), `not_found` (no such delivery), `not_written`.
 
 ```bash
 curl -s -X POST -H 'Authorization: Bearer expk_...' -H 'Content-Type: application/json' \
@@ -209,7 +210,7 @@ not queued (its reason is printed), 2 for a delivery that is not there or a rang
 
 ## Tests
 
-`tests/tests/kernel/classes/api/expApiWebhookOperationsTest.php`: descriptors, `graphql/administrate` only and never
+`tests/tests/kernel/classes/api/expApiWebhookOperationsTest.php`: descriptors, `webhook/read` and `webhook/manage` (or `graphql/administrate`) and never
 public, no secret, password or token in an end point, the log newest first and filtered, the event kinds, the changes
 with the scope `webhooks`, settings merged over the current ones, Setup > GraphQL calling the same functions.
 `tests/tests/kernel/classes/graphql/expGraphQLWebhookEndpointTableTest.php`: a row's settings round trip without a

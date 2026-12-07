@@ -57,13 +57,14 @@ that list are concrete; requirements written as "must have an open API" are not.
 | INT-05 | Audit sinks including a signed outgoing webhook (HMAC-SHA-256) ([Audit trail](../../../../features/6.0/audit-trail.md)) | **Complies** with its own documented contract |
 | INT-06 | SMTP transport with STARTTLS | **Complies** |
 | INT-07 | Export tools (site archive, CSV, JSON, packages) ([Migrating away from Exponential](../../../../install/migration/leaving-exponential.md)); import tools ([Exponential's tools](../../../../install/migration/exponential-tools.md)) | documented |
-| INT-08 | The API guides and standards pages above are public in `doc/` under the GNU FDL | no OpenAPI document for the kernel REST API |
+| INT-08 | The API guides and standards pages above are public in `doc/` under the GNU FDL; the content API of 6.0.15 serves an OpenAPI 3.1 document generated from the content classes (`/api/openapi.json`, [The content REST API](../../../../headless/rest-and-openapi.md)) | content API **Complies**; REST v1/v2 have no OpenAPI document |
 
 ## Gaps to ask about
 
 From [APIs and protocols standards](../../../../standards/apis-and-protocols.md):
 
-- **No OpenAPI description** of the kernel's REST API; ask the bidder how they document the endpoints they build.
+- **No OpenAPI description** of the older REST API v1/v2 (the content API of 6.0.15 has one); ask the bidder how they
+  document the endpoints they build.
 - **SAML** is not listed among the documented protocols. If your directory requires SAML single sign-on, ask the
   bidder how they deliver it and treat it as custom work.
 - **LDAP** defaults (version 2, no StartTLS) need changing or a secure network path; put the target configuration in
