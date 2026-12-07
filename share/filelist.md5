@@ -25918,7 +25918,7 @@ f32e5c9ced19378ae45cab2e980662a4  kernel/classes/upgrade/expupgradecontext.php
 cb3fdd4dcec474185b4ad94053ddb888  kernel/classes/upgrade/expupgradegit.php
 50322945130ef8b052b873e5c5575cb9  kernel/classes/upgrade/expupgradelock.php
 b0743e50c5d9b1b70d049149899776d2  kernel/classes/upgrade/expupgraderecord.php
-06aa91febd94800d7d122368fd33e110  kernel/classes/upgrade/expupgraderegistry.php
+fe976362c603f6264e42d245fd9374af  kernel/classes/upgrade/expupgraderegistry.php
 ad43f52a1abdd49b637adfa5c693c942  kernel/classes/upgrade/expupgraderollback.php
 75631a8287189a63e30a02b161743f50  kernel/classes/upgrade/expupgradeschemastep.php
 c82aa283628d800244510cc82cc771e0  kernel/classes/upgrade/expupgradescriptstep.php
@@ -26552,7 +26552,7 @@ a818f228676c909d7a85bb619f97d6cd  kernel/private/classes/commands/upgradedatabas
 4b36f5921b4d090372ac4dbec7a3e465  kernel/private/classes/commands/upgraderollback.php
 9c44e97b66b1d85654a566bc20795248  kernel/private/classes/commands/upgradescripts.php
 fd2468fc8e88da5a5e25f645c9b22a45  kernel/private/classes/commands/upgradestatus.php
-779204aeb066c220d7bbe8940c1632ed  kernel/private/classes/commands/upgradesteps.php
+37061bdd43e6f89ebef062ba79e11069  kernel/private/classes/commands/upgradesteps.php
 17ecd5648d56fa50c922a3d5489bf422  kernel/private/classes/commands/upgradeverify.php
 4d5b91dec82d92b0555e75103bcf5260  kernel/private/classes/commands/userlogincheck.php
 87746228d18ed6cf18f1e7948ad5cb70  kernel/private/classes/commands/userpasswordchangerequired.php
@@ -31963,6 +31963,7 @@ a5dc829fdb371186e55ad5d2a06ea273  tests/tests/kernel/classes/help/expHelpPageDat
 e8a786105c447a238e05ac17a1dfb355  tests/tests/lib/ezdb/expDBLikeEscapeTest.php
 0a229e447cedb6a6312ef63c6193bcdc  tests/tests/lib/ezdb/expDBLimitOffsetIntegersTest.php
 d00e0cc7406561eb41b70454f1a05d91  tests/tests/kernel/classes/upgrade/expUpgradeGitTest.php
+2c1c88dd631c8e7b426d9eaa75ff45cf  tests/tests/kernel/classes/upgrade/expUpgradeRegistrySettingsTest.php
 1e59295048c7e77317f53ed5ee038508  tests/tests/kernel/classes/httpcache/ezpHttpCacheRequestResetTest.php
 f6c98ab779332003d6a80c94bac42c2f  kernel/classes/passkey/exppasskeyprompts.php
 a52b9bebf4f6b8c24d90ba294c78192a  tests/tests/kernel/classes/passkey/expPasskeyPromptsTest.php
