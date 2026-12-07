@@ -533,7 +533,7 @@ Connection; `depth` wird ignoriert). Felder des Datentyps `eztags` sind `[Tag!]!
 Layout, seine `zones` (`identifier`, `linkedLayoutId`, `linkedZone`, `sourceLayoutId`, `sourceZone`, `blocks`),
 `zone(identifier:)` sowie von jedem Block `uuid`, `definition`, `viewType`, `itemViewType`, `name`, `position`,
 `placeholder`, `parameters { name value }`, `parameter(name:)`, `collectionType` (`manual`, `dynamic` oder `null`),
-`items` (die von Hand platzierten Inhalte) und `children` (Blöcke in einem Container). Eine Zone, die mit einer Zone
+`items` (die von Hand platzierten Inhalte oder das Ergebnis der Abfrage einer dynamischen Sammlung, wie die Seite sie rendert) und `children` (Blöcke in einem Container). Eine Zone, die mit einer Zone
 eines geteilten Layouts verknüpft ist, zeigt die Blöcke dieser Zone; `sourceLayoutId` und `sourceZone` nennen das Ende
 der Verknüpfungskette (eine Zone mit eigenen Blöcken: ihr eigenes Layout und sich selbst). Die `uuid` eines Blocks ist
 im Entwurf und nach dem Veröffentlichen dieselbe, seine `id` ändert sich mit jeder Kopie. Eine Antwort mit einem
