@@ -44762,6 +44762,25 @@ Jei norite išsiųsti komentarus patvirtintojui arba peržiūrėti būseną, nau
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name tai redaguoja nuo %since. Užraktas baigiasi %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Nutraukti užraktą ir redaguoti</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Administratorius nutraukė jūsų redagavimo užraktą. Prieš skelbdami patikrinkite objektą.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name laiko redagavimo užraktą iki %expires. Jūsų pakeitimai lieka jūsų juodraštyje.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

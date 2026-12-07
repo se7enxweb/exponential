@@ -276,6 +276,7 @@ nginx mit PHP-FPM funktionieren weiter wie bisher.
 - [Das Prüfprotokoll: wer was getan hat, und der Nachweis, dass niemand den Eintrag geändert hat](pruefprotokoll.md)
 - [Der Geheimnisspeicher: Passwörter und Schlüssel der Werkzeuge, verschlüsselt, nach Namen](geheimnisspeicher.md)
 - [Content Security Policy](content-security-policy.md)
+- [Bearbeitungssperren: ein Redakteur je Objekt und Sprache](bearbeitungssperren.md), auf der Bearbeitungsseite und in der API
 - [Sichere Weiterleitungen und „zurück, woher Sie gekommen sind“](sichere-weiterleitungen.md)
 - [Korrekturen aus den Forks von Opencontent und Mugo Web: Grenzen, einzeilige Logs und sicherere Standards](korrekturen-aus-den-legacy-forks.md):
   `MaxPathDepth`, einzeilige `eZLog`-Einträge, REST-Listener, die Upload-Sperrliste, das `HardLimit` für Teilbäume

@@ -44823,6 +44823,25 @@ If you want to send comments to the approver or view the status use the URL belo
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name %since थमां इसगी संपादित करा करदा ऐ। लॉक %expires पर खत्म होग।</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>लॉक त्रोड़ियै संपादित करो</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>इक प्रशासक ने तुंदा संपादन लॉक त्रोड़ी दित्ता। प्रकाशत करने शा पैह्लें वस्तु दी जांच करो।</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name %expires तगर संपादन लॉक रक्खे दा ऐ। तुंदे बदलाव तुंदे ड्राफ्ट च रौंह्दे न।</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

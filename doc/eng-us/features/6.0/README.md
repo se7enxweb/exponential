@@ -304,6 +304,7 @@ nginx with PHP-FPM keep working as before.
 - [The preview in the siteaccess and on the host the content belongs to](preview-in-owning-siteaccess.md): multisite installations with one siteaccess per host
 - [Content Security Policy](content-security-policy.md)
 - [Review hold: no editing or publishing of a page until a reviewer releases it](review-hold.md), and the auto-hold of visitors' submissions
+- [Content edit locks: one editor per object and language at a time](content-edit-locks.md), shown on the edit page and in the API
 - [Recent content: the newest content, held submissions and actions on a selection](moderation.md)
 - [Safe redirects and "back to where you came from"](safe-redirects.md)
 - [Fixes from the Opencontent and Mugo Web forks: limits, one-line logs and safer defaults](legacy-fork-fixes.md):

@@ -44762,6 +44762,25 @@ Jekk trid tibgħat kummenti lill-approvatur jew tara l-istatus, uża l-URL hawn 
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name ilu jeditja dan minn %since. Is-serratura tispiċċa fil-%expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Kisser is-serratura u editja</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Amministratur kiser is-serratura tal-editjar tiegħek. Iċċekkja l-oġġett qabel tippubblika.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name għandu s-serratura tal-editjar sa %expires. Il-bidliet tiegħek jibqgħu fl-abbozz tiegħek.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

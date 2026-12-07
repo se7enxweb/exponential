@@ -44823,6 +44823,25 @@ Nếu bạn muốn gửi bình luận cho người phê duyệt hoặc xem tình
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name đang chỉnh sửa mục này từ %since. Khóa sẽ hết hạn lúc %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Phá khóa và chỉnh sửa</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Một quản trị viên đã phá khóa chỉnh sửa của bạn. Hãy kiểm tra đối tượng trước khi xuất bản.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name giữ khóa chỉnh sửa đến %expires. Các thay đổi của bạn vẫn nằm trong bản nháp của bạn.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

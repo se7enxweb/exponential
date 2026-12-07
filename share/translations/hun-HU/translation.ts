@@ -44762,6 +44762,25 @@ Ha megjegyzést szeretne küldeni a jóváhagyónak, vagy meg szeretné tekinten
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name %since óta szerkeszti ezt. A zárolás %expires időpontban jár le.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Zárolás feloldása és szerkesztés</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Egy rendszergazda feloldotta a szerkesztési zárolását. Közzététel előtt ellenőrizze az objektumot.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name tartja a szerkesztési zárolást eddig: %expires. A módosításai a piszkozatában maradnak.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

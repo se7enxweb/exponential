@@ -830,6 +830,15 @@ CREATE TABLE `exp_webhook_endpoint` (
 ,  `settings` longtext
 ,  `url` varchar(1000) NOT NULL DEFAULT ''
 );
+CREATE TABLE `ezcontentobject_lock` (
+  `acquired` integer NOT NULL DEFAULT '0'
+,  `broken_by` integer NOT NULL DEFAULT '0'
+,  `contentobject_id` integer NOT NULL DEFAULT '0'
+,  `expires` integer NOT NULL DEFAULT '0'
+,  `language_code` varchar(20) NOT NULL DEFAULT ''
+,  `user_id` integer NOT NULL DEFAULT '0'
+,  PRIMARY KEY (`contentobject_id`,`language_code`)
+);
 CREATE TABLE `exp_data_sync` (
   `class_name` varchar(128) NOT NULL DEFAULT ''
 ,  `conflict_rule` varchar(16) NOT NULL DEFAULT ''
@@ -1628,6 +1637,8 @@ CREATE UNIQUE INDEX exp_data_connection_identifier ON exp_data_connection ( iden
 CREATE UNIQUE INDEX exp_secret_name ON exp_secret ( name );
 CREATE INDEX exp_secret_scope ON exp_secret ( scope );
 CREATE UNIQUE INDEX exp_webhook_endpoint_name ON exp_webhook_endpoint ( name );
+CREATE INDEX ezcontentobject_lock_expires ON ezcontentobject_lock ( expires );
+CREATE INDEX ezcontentobject_lock_user ON ezcontentobject_lock ( user_id );
 CREATE INDEX exp_data_sync_mode ON exp_data_sync ( run_mode, state );
 CREATE INDEX exp_data_sync_conflict_state ON exp_data_sync_conflict ( sync_id, state );
 CREATE UNIQUE INDEX exp_data_sync_link_key ON exp_data_sync_link ( sync_id, row_key );

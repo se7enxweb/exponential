@@ -47294,6 +47294,25 @@ Puedes editar uno de tus borradores o crear uno nuevo.</translation>
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name está editando esto desde %since. El bloqueo termina a las %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Romper el bloqueo y editar</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Un administrador rompió tu bloqueo de edición. Revisa el objeto antes de publicarlo.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name tiene el bloqueo de edición hasta %expires. Tus cambios se quedan en tu borrador.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

@@ -44823,6 +44823,25 @@ Ma tebɣiḍ ad tazneḍ iwenniten i umqebbel neɣ ad twaliḍ liḥala seqdec U
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name yettẓerrig aya seg %since. Asekkeṛ ad yekfu deg %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Rrẓ asekkeṛ syin ẓreg</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Anedbal yerrẓa asekkeṛ-ik n uẓrag. Senqed taɣawsa send asuffeɣ.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name yeṭṭef asekkeṛ n uẓrag alamma %expires. Isnifal-ik qqimen deg urewway-ik.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

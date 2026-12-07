@@ -44762,6 +44762,25 @@ If you want to send comments to the approver or view the status use the URL belo
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>Ο χρήστης %name το επεξεργάζεται από %since. Το κλείδωμα λήγει στις %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Άρση κλειδώματος και επεξεργασία</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Ένας διαχειριστής ήρε το κλείδωμα επεξεργασίας σας. Ελέγξτε το αντικείμενο πριν από τη δημοσίευση.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>Ο χρήστης %name κρατά το κλείδωμα επεξεργασίας έως %expires. Οι αλλαγές σας μένουν στο πρόχειρό σας.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

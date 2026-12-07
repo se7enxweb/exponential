@@ -44823,6 +44823,25 @@ Kung gusto mong magpadala ng mga komento sa tagapag-apruba o tingnan ang status,
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>Ine-edit ito ni %name mula %since. Matatapos ang lock sa %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Sirain ang lock at i-edit</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Sinira ng isang administrator ang iyong edit lock. Suriin ang object bago i-publish.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>Hawak ni %name ang edit lock hanggang %expires. Mananatili ang iyong mga pagbabago sa iyong draft.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

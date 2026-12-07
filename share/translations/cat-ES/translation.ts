@@ -44762,6 +44762,25 @@ Si vols enviar comentaris a l&apos;aprovador o veure&apos;n l&apos;estat, utilit
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name està editant això des de %since. El bloqueig acaba a les %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Trenca el bloqueig i edita</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Un administrador ha trencat el vostre bloqueig d'edició. Comproveu l'objecte abans de publicar-lo.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name té el bloqueig d'edició fins a %expires. Els vostres canvis es queden al vostre esborrany.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

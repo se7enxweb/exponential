@@ -1261,6 +1261,18 @@ CREATE TABLE exp_webhook_endpoint (
 ALTER TABLE exp_webhook_endpoint ADD CONSTRAINT PRIMARY KEY (id) CONSTRAINT pk_exp_webhook_endpoint;
 CREATE UNIQUE INDEX exp_webhook_endpoint_name ON exp_webhook_endpoint (name);
 
+CREATE TABLE ezcontentobject_lock (
+  acquired INTEGER DEFAULT 0 NOT NULL,
+  broken_by INTEGER DEFAULT 0 NOT NULL,
+  contentobject_id INTEGER DEFAULT 0 NOT NULL,
+  expires INTEGER DEFAULT 0 NOT NULL,
+  language_code VARCHAR(80) DEFAULT '' NOT NULL,
+  user_id INTEGER DEFAULT 0 NOT NULL
+);
+ALTER TABLE ezcontentobject_lock ADD CONSTRAINT PRIMARY KEY (contentobject_id, language_code) CONSTRAINT pk_ezcontentobject_lock;
+CREATE INDEX ezcontentobject_lock_expires ON ezcontentobject_lock (expires);
+CREATE INDEX ezcontentobject_lock_user ON ezcontentobject_lock (user_id);
+
 CREATE TABLE exp_data_sync (
   class_name LVARCHAR(512) DEFAULT '' NOT NULL,
   conflict_rule VARCHAR(64) DEFAULT '' NOT NULL,

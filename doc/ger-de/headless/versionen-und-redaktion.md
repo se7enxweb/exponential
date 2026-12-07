@@ -19,6 +19,10 @@ Veröffentlichungsplan, den Kollaborations-Eingang und die Entscheidungen von Fr
 | `editorial.schedule.set` | `POST .../objects/{objectId}/versions/{version}/schedule` | `editorialScheduleSet` | schreibt `publishAt` (ISO 8601; fehlt oder null: jetzt) und `takeDownAt` (fehlt: bleibt; null: gelöscht) in einen eigenen Entwurf; mit `publish: true` wird er über content/publish veröffentlicht, wo ein „Warten bis Datum“-Ereignis ihn bis zum Datum hält (`status` pending, `deferred` true) |
 | `editorial.drafts.publish` | `POST .../objects/{objectId}/versions/{version}/publish` | `editorialDraftsPublish` | veröffentlicht einen eigenen Entwurf über content/publish: `status` published, pending (ein Workflow wartet: Freigabe, Datum) oder cancelled |
 | `editorial.editing` | `GET .../objects/{objectId}/editing` | `editorialEditing` | wer bearbeitet: die in den letzten 60 Minuten geänderten Entwürfe mit `version`, `language`, `creatorId`, `mine`, `modified` |
+| `editorial.lock.get` | `GET .../objects/{objectId}/lock?language=` | `editorialLockGet` | die Bearbeitungssperre des Objekts in `language` (Standard: seine Hauptsprache): `held`, wer sie hält (`userId`, `userName`), `acquired`, `expires`, `mine`; nur aufgeführt, wenn [Bearbeitungssperren](../funktionen/6.0/bearbeitungssperren.md) eingeschaltet sind |
+| `editorial.lock.acquire` | `POST .../objects/{objectId}/lock` | `editorialLockAcquire` | nimmt die Sperre oder verlängert die eigene; 409 `locked` (mit dem Halter in `lock`), solange ein anderer Benutzer sie hält, 403 ohne `content/edit` in der Sprache |
+| `editorial.lock.release` | `POST .../objects/{objectId}/lock/release` | `editorialLockRelease` | gibt die eigene Sperre zurück |
+| `editorial.lock.forceRelease` | `POST .../objects/{objectId}/lock/force-release` | `editorialLockForceRelease` | bricht die Sperre eines anderen Benutzers: braucht `content/unlock` (sonst 403), wird protokolliert (`content.object.lock.break`), und der Halter erfährt es beim nächsten Speichern |
 
 **Rechte.** Versionen: `content/versionread` und die Prüfung jeder Version (`canVersionRead()`). Unterschied:
 `content/diff`. Entwürfe: `content/edit`; Verwerfen braucht `canVersionRemove()`. Plan: `content/edit`. Eingang,
@@ -34,11 +38,12 @@ Datumsfeld der Klasse, das ein „Warten bis Datum“-Ereignis des Workflows an 
 Feld aus `content.ini [HideSettings] HideDateAttributeList[<Klasse>]`. Nur der Autor des Entwurfs, der das Objekt
 bearbeiten darf, plant oder veröffentlicht ihn.
 
-**Ereignisse.** Der Bereich bringt vier Arten ins Ereignisjournal, notiert, wo immer es geschieht (Administration, API,
+**Ereignisse.** Der Bereich bringt sechs Arten ins Ereignisjournal, notiert, wo immer es geschieht (Administration, API,
 Workflow), solange der Bereich angeboten wird, jeweils an das Objekt und `content/versionread` gebunden:
 `version.created` (`version`, `language`, `creatorId`, `fromVersion`), `version.scheduled` (`version`, `publishAt`,
 `takeDownAt`, `deferred`, `status`), `approval.requested` (`itemId`, `version`, `authorId`), `approval.decided`
-(`itemId`, `version`, `decision`: approved oder denied, `deciderId`). Webhooks, GraphQL-Subscriptions und `events.feed`
+(`itemId`, `version`, `decision`: approved oder denied, `deciderId`), `content.lock.acquired` (`language`, `userId`: der
+Halter, `expires`), `content.lock.released` (`language`, `userId`, `forced`: von einem Administrator gebrochen). Webhooks, GraphQL-Subscriptions und `events.feed`
 bieten sie an. Eine Freigabe von „Benutzerkonten freigeben“ über die API setzt ihren Workflow sofort fort, wie die
 Freigabeseite.
 

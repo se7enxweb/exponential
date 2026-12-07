@@ -44823,6 +44823,25 @@ Don sáhtát joatkit rievdadit ovtta iežat luonosiin dahje ráhkadit ođđa luo
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name lea rievdadan dán %since rájes. Lohkka nohká %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Cuvke lohka ja rievdat</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Hálddahalli cuvkkii du rievdadanlohka. Dárkkis objeavtta ovdal go almmuhat.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name doallá rievdadanlohka gitta %expires rádjái. Du rievdadusat bissot du konseaptas.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>
