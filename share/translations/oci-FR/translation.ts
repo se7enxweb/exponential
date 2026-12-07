@@ -44823,6 +44823,25 @@ Se volètz mandar de comentaris a l'aprobador o ne veire l'estat, utilizatz l'UR
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name modifica aquò dempuèi %since. Lo varrolh s’acaba a %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Rompre lo varrolh e modificar</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Un administrator a romput vòstre varrolh de modificacion. Verificatz l’objècte abans de lo publicar.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name ten lo varrolh de modificacion fins a %expires. Vòstras modificacions demòran dins vòstre borrolhon.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

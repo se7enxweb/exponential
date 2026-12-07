@@ -44765,6 +44765,25 @@ Si commentaria approbatori mittere aut statum inspicere vis, URL infra adhibe.</
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name hoc ab %since emendat. Sera desinit %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Seram frange et emenda</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Administrator seram tuam emendandi fregit. Rem inspice antequam edas.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name seram emendandi tenet usque ad %expires. Mutationes tuae in exemplari tuo manent.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

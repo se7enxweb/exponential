@@ -276,8 +276,6 @@ Die Grenzen zu kennen spart Zeit:
   Sie sie in der Administration oder mit Migrationen.
 - **Kein Rendern von Seiten.** Die API liefert Daten. `RichText.html` ist gerenderter Rich Text, und `url`-Felder sind
   Adressen der Website, aber ganze Seiten kommen aus Ihrem Frontend (oder aus den klassischen Templates).
-- **Dynamische Collections von Layouts werden nicht ausgeführt.** `LayoutBlock.items` führt die von Hand platzierten
-  Elemente auf; die Query einer dynamischen Collection läuft nur, wenn die klassische Seite rendert.
 - **Keine Zustellung genau einmal.** Webhooks werden mindestens einmal zugestellt: Entfernen Sie Duplikate anhand von
   `X-Exponential-Delivery`.
 - **Keine Garantie der Reihenfolge über Wiederholungen hinweg.** Zustellungen werden die ältesten zuerst gesendet,

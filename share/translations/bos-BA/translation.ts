@@ -44762,6 +44762,25 @@ Ako želite poslati komentare odobravatelju ili vidjeti status, koristite URL ad
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name ovo uređuje od %since. Zaključavanje ističe u %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Prekini zaključavanje i uredi</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Administrator je prekinuo vaše zaključavanje za uređivanje. Provjerite objekt prije objavljivanja.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name drži zaključavanje za uređivanje do %expires. Vaše izmjene ostaju u vašem nacrtu.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

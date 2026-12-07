@@ -44823,6 +44823,25 @@ Soki olingi kotinda makanisi epai ya mondimisi to komona ezalela salelá URL oyo
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name azali kobongisa yango banda %since. Kokanga ekosila na %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Bebisa kokanga mpe bongisa</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Moyangeli moko abebisi kokanga na yo ya kobongisa. Talá eloko liboso ya kobimisa yango.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name azali na kokanga ya kobongisa tii %expires. Mbongwana na yo etikali na brouillon na yo.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

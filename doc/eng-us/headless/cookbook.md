@@ -443,8 +443,9 @@ const components: Record<string, (block: any) => string> = {
 const html = layout.zones.map((z: any) => z.blocks.map((b: any) => (components[b.definition] ?? (() => ''))(b)).join('')).join('');
 ```
 
-Notes: `items` are the items placed by hand; a **dynamic** collection's query (`collectionType: "dynamic"`) runs only
-when the classic page renders: reproduce it with `children` or `search` from the block's parameters. Tag the page
+Notes: `items` are the items placed by hand, or for a **dynamic** collection (`collectionType: "dynamic"`) the result
+of its query as the classic page renders it (its offset, limit and pinned items, as the reader may read them; the
+answer then carries the tag `dq`). Tag the page
 with the answer's tags (`lay<id>` of the layout and of the shared layouts it shows) and purge them on the event
 `layout.publish`; the draft of a layout, its blocks and a layout preview are on
 [the GraphQL page](../features/6.0/graphql.md#changing-layouts-drafts-blocks-publish).

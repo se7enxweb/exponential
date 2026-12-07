@@ -44823,6 +44823,25 @@ Se quere enviar comentarios ao aprobador ou ver a situación, use o URL de abaix
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name está a editar isto desde %since. O bloqueo remata ás %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Romper o bloqueo e editar</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Un administrador rompeu o seu bloqueo de edición. Comprobe o obxecto antes de publicalo.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name ten o bloqueo de edición ata %expires. Os seus cambios quedan no seu borrador.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

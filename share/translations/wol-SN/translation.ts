@@ -44823,6 +44823,25 @@ Su nga bëggee yónni xalaat ci ki koy nangu walla xool xaalaatam, jëfandikoo U
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name mi ngi soppi lii dale ci %since. Caabi ji dina jeex ci %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Damm caabi ji te soppi</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Benn njiite damm na sa caabiy soppi. Seetal lii laata ngay siiwal.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name moo yor caabiy soppi ba %expires. Say coppite ngi des ci sa kaayit.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

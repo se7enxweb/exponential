@@ -92,6 +92,9 @@ if ( !function_exists( 'expContentEditCheckContentActions' ) )
             $http->setSessionVariable( 'DiscardObjectVersion', $EditVersion );
             $http->setSessionVariable( 'DiscardObjectLanguage', $EditLanguage );
             $http->setSessionVariable( 'DiscardConfirm', $discardConfirm );
+            // the edit lock goes with the draft (content edit locks)
+            if ( class_exists( 'expContentLock' ) && expContentLock::isEnabled() )
+                expContentLock::release( $objectID, $EditLanguage, eZUser::currentUserID() );
             $module->redirectTo( $module->functionURI( 'removeeditversion' ) . '/' );
             return eZModule::HOOK_STATUS_CANCEL_RUN;
         }
@@ -402,6 +405,10 @@ if ( !function_exists( 'expContentEditCheckContentActions' ) )
 
             $http = eZHTTPTool::instance();
 
+            // published: the edit lock is given back (content edit locks)
+            if ( class_exists( 'expContentLock' ) && expContentLock::isEnabled() )
+                expContentLock::release( $object->attribute( 'id' ), $EditLanguage, eZUser::currentUserID() );
+
             expModuleViewContentEditComputeRedirect( $module, $object, $version, $EditLanguage );
             // we have set redirection URI for module so we don't need to continue module execution
             return eZModule::HOOK_STATUS_CANCEL_RUN;
@@ -643,6 +650,9 @@ class Edit extends \Exponential\Runnable\ModuleView
                                              array( 'AccessList' => $obj->accessList( 'edit' ) ) ) );
             }
         }
+        if ( ( $__return = $this->editLock( $http, $obj, $version, $EditVersion, $EditLanguage, $FromLanguage, $Result, $Module ) ) !== $this )
+            return $__return;
+
         $Module->addHook( 'action_check', 'expContentEditCheckContentActions' );
 
         $includeResult = include( 'kernel/content/attribute_edit.php' );
@@ -651,6 +661,50 @@ class Edit extends \Exponential\Runnable\ModuleView
             return $this->viewResult( isset( $Result ) ? $Result : null,  $includeResult );
 
         return $this->viewResult( isset( $Result ) ? $Result : null, null );
+    }
+
+    /**
+     * Content edit locks (content.ini [EditLockSettings] Enabled=true): every request of the draft page takes or
+     * extends the editor's lock of the object in the language. While another user holds it, opening the page shows
+     * who and until when instead of the form, with a link to the object and, for a user with content/unlock, a button
+     * to break the lock (BreakEditLockButton). A posted form is never refused (publishing is not blocked by a lock):
+     * the page tells the editor when their lock was broken or another user holds the object now
+     * (design:content/edit/lock_notice.tpl, $content_lock_warning).
+     *
+     * @return mixed what run() returns, or $this when run() goes on
+     */
+    protected function editLock( &$http, &$obj, &$version, &$EditVersion, &$EditLanguage, &$FromLanguage, &$Result, &$Module )
+    {
+        if ( !class_exists( '\expContentLock' ) || !\expContentLock::isEnabled() || !$version instanceof \eZContentObjectVersion )
+            return $this;
+        $user = \eZUser::currentUser();
+        $userId = (int)$user->attribute( 'contentobject_id' );
+        $objectId = (int)$obj->attribute( 'id' );
+        $language = is_string( $EditLanguage ) && $EditLanguage !== '' ? $EditLanguage : (string)$version->initialLanguageCode();
+        $canUnlock = \expContentLock::canUnlock( $user );
+        if ( $http->hasPostVariable( 'BreakEditLockButton' ) && $canUnlock )
+            \expContentLock::forceRelease( $objectId, $language, $userId );
+        $result = \expContentLock::acquire( $objectId, $language, $userId );
+        $tpl = \eZTemplate::factory();
+        $posted = $Module->currentAction() !== false && $Module->currentAction() !== '';
+        if ( $result['status'] === 'locked' && !$posted )
+        {
+            $tpl->setVariable( 'object', $obj );
+            $tpl->setVariable( 'edit_version', $EditVersion );
+            $tpl->setVariable( 'edit_language', $language );
+            $tpl->setVariable( 'from_language', $FromLanguage );
+            $tpl->setVariable( 'content_lock', \expContentLock::describe( $result['lock'], $userId ) );
+            $tpl->setVariable( 'can_unlock', $canUnlock );
+            $Result = array();
+            $Result['content'] = $tpl->fetch( 'design:content/edit_locked.tpl' );
+            $Result['path'] = array( array( 'text' => \ezpI18n::tr( 'kernel/content', 'Content' ), 'url' => false ),
+                                     array( 'text' => (string)$obj->attribute( 'name' ), 'url' => false ) );
+            return $this->viewResult( $Result, null );
+        }
+        $warning = $result['status'] === 'locked' ? 'taken' : $result['warning'];
+        $tpl->setVariable( 'content_lock_warning', $warning === 'broken' || $warning === 'taken' ? $warning : false );
+        $tpl->setVariable( 'content_lock', is_array( $result['lock'] ) ? \expContentLock::describe( $result['lock'], $userId ) : false );
+        return $this;
     }
 
     /**

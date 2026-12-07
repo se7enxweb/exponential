@@ -866,5 +866,9 @@ $FunctionList['jobs'] = array();
 // [NotificationSettings] PublishWithoutNotification is enabled. Without the function the button is hidden and a
 // posted one publishes with notification. No limitations of its own: a content/* policy grants it.
 $FunctionList['publish_without_notification'] = array();
+// Breaking the edit lock another user holds on an object (content edit locks, content.ini [EditLockSettings]): the
+// edit page's "Break the lock and edit" and editorial.lock.forceRelease of the API. No limitations of its own: a
+// content/* policy grants it (Administrator).
+$FunctionList['unlock'] = array();
 
 ?>

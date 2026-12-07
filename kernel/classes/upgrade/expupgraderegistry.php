@@ -17,6 +17,11 @@
  * a step that names another in after() comes after it. A class that does not exist or does not implement
  * expUpgradeStep, a duplicate id and an after() that names no step or makes a cycle are reported in errors().
  *
+ * The lists are read from the files, never from the INI cache (settings()): an upgrade runs right after the code
+ * changed, and where config.php turns the cache's file time check off (EZP_INI_FILEMTIME_CHECK false) the cached
+ * upgrade.ini is still the one of the code before. The steps the new code added (6.0.15-user-notification-tables
+ * ...) were then never seen by the run and stayed pending once the cache was cleared.
+ *
  * @since 6.0.15
  * @package kernel
  */
@@ -42,6 +47,18 @@ class expUpgradeRegistry
     }
 
     /**
+     * upgrade.ini as the files on disk say now, with the overrides and the settings of the active extensions: read
+     * past the INI cache, which may predate the code (see the class comment).
+     *
+     * @param string $rootDir
+     * @return eZINI
+     */
+    public static function settings( $rootDir = 'settings' )
+    {
+        return new eZINI( 'upgrade.ini', $rootDir, null, false );
+    }
+
+    /**
      * The registry of the installation's settings.
      *
      * @param eZINI|null $ini upgrade.ini
@@ -49,7 +66,7 @@ class expUpgradeRegistry
      */
     public static function fromSettings( $ini = null )
     {
-        $ini = $ini ?: eZINI::instance( 'upgrade.ini' );
+        $ini = $ini ?: self::settings();
         $classes = array();
         foreach ( array( 'StepList', 'ExtensionStepList' ) as $list )
             if ( $ini->hasVariable( 'UpgradeSettings', $list ) )

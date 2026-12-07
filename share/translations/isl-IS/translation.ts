@@ -44762,6 +44762,25 @@ Ef þú vilt senda samþykkjandanum athugasemdir eða skoða stöðuna skaltu no
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name hefur breytt þessu síðan %since. Lásinn rennur út %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Brjóta lásinn og breyta</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Kerfisstjóri braut breytingalásinn þinn. Athugaðu hlutinn áður en þú birtir.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name heldur breytingalásnum til %expires. Breytingarnar þínar haldast í drögunum þínum.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

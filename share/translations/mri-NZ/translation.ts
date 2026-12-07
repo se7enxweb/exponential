@@ -44823,6 +44823,25 @@ Mēnā e hiahia ana koe ki te tuku kōrero ki te kaiwhakamana, ki te tiro rānei
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>Kei te whakatika a %name i tēnei mai i %since. Ka mutu te raka i %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Wāwāhia te raka ka whakatika</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Kua wāwāhia e tētahi kaiwhakahaere tō raka whakatika. Tirohia te ahanoa i mua i te whakaputa.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>Kei a %name te raka whakatika tae noa ki %expires. Ka noho ō panonitanga ki tō tauira.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

@@ -1,7 +1,7 @@
 # Proposal
 
 Set 7 (versions and editorial), content locks: who holds an object for editing, taking and giving back that hold, and
-an administrator breaking it. A design for review first; nothing is implemented in this change. Meant for upstream.
+an administrator breaking it. Reviewed: option B, implemented (tasks.md). Meant for upstream.
 
 ## Why
 

@@ -258,7 +258,8 @@ class expGraphQLLayoutsSource
     }
 
     /**
-     * The collections of several blocks at once, with their items (two queries).
+     * The collections of several blocks at once, with their items: the items placed by hand of a manual collection
+     * (two queries for all), the result of the query of a dynamic collection (dynamicNodeIds()).
      *
      * @param int[] $blockIds
      * @return array block id => array( type, offset, limit, nodeIds ) or null (no collection)
@@ -270,20 +271,21 @@ class expGraphQLLayoutsSource
         if ( !$ids )
             return $answer;
         $byId = array();
-        foreach ( (array)eZPersistentObject::fetchObjectList( expLayoutsCollection::definition(), null, array( 'block_id' => array( $ids ) ),
-                                                              array( 'id' => 'asc' ), null, false ) as $row )
+        foreach ( $this->collectionRows( $ids ) as $row )
         {
             if ( isset( $answer[(int)$row['block_id']] ) )
                 continue; // a block has one collection; the first
             $answer[(int)$row['block_id']] = array( 'type' => (string)$row['collection_type'], 'offset' => (int)$row['offset_value'],
                                                     'limit' => (int)$row['limit_value'], 'nodeIds' => array() );
-            $byId[(int)$row['id']] = (int)$row['block_id'];
+            // a dynamic collection is a query: run it as the page does
+            if ( (string)$row['collection_type'] === 'dynamic' )
+                $answer[(int)$row['block_id']]['nodeIds'] = $this->dynamicNodeIds( $row, (int)$row['block_id'] );
+            else
+                $byId[(int)$row['id']] = (int)$row['block_id'];
         }
         if ( $byId )
         {
-            foreach ( (array)eZPersistentObject::fetchObjectList( expLayoutsCollectionItem::definition(), null,
-                                                                  array( 'collection_id' => array( array_keys( $byId ) ) ),
-                                                                  array( 'position' => 'asc', 'id' => 'asc' ), null, false ) as $item )
+            foreach ( $this->collectionItemRows( array_keys( $byId ) ) as $item )
             {
                 $blockId = $byId[(int)$item['collection_id']];
                 if ( (int)$item['value_id'] > 0 )
@@ -291,6 +293,100 @@ class expGraphQLLayoutsSource
             }
         }
         return $answer;
+    }
+
+    /**
+     * @param int[] $blockIds
+     * @return array[] the rows of explayouts_collection of these blocks, by id
+     */
+    protected function collectionRows( array $blockIds )
+    {
+        return (array)eZPersistentObject::fetchObjectList( expLayoutsCollection::definition(), null, array( 'block_id' => array( $blockIds ) ),
+                                                          array( 'id' => 'asc' ), null, false );
+    }
+
+    /**
+     * @param int[] $collectionIds
+     * @return array[] the rows of explayouts_collection_item of these collections, by position
+     */
+    protected function collectionItemRows( array $collectionIds )
+    {
+        return (array)eZPersistentObject::fetchObjectList( expLayoutsCollectionItem::definition(), null, array( 'collection_id' => array( $collectionIds ) ),
+                                                          array( 'position' => 'asc', 'id' => 'asc' ), null, false );
+    }
+
+    /**
+     * The items of a dynamic collection, as the content blocks of explayouts render them
+     * (expLayoutsAbstractContentBlockHandler::fetchItemsFromSource()): the collection's own query
+     * (expLayoutsDynamicCollection::fetch(), with its offset, limit and pinned items), else the query of the block's
+     * query_type parameter (default children). The queries fetch as the current user, so a reader gets only what they
+     * may read.
+     *
+     * @param array $row the collection's row (explayouts_collection)
+     * @param int $blockId
+     * @return int[] node ids, in the order of the result
+     */
+    protected function dynamicNodeIds( array $row, $blockId )
+    {
+        if ( !class_exists( 'expLayoutsDynamicCollection' ) || !class_exists( 'expLayoutsCollection' ) )
+            return array();
+        $result = expLayoutsDynamicCollection::fetch( new expLayoutsCollection( $row ) );
+        if ( $result === false )
+        {
+            $parameters = $this->parametersOf( array( $blockId ) );
+            $result = self::blockQuery( isset( $parameters[$blockId] ) ? (array)$parameters[$blockId] : array() );
+        }
+        return self::nodeIdsOf( $result );
+    }
+
+    /**
+     * The query a content block runs from its parameters when its collection has none of its own (query_type, else
+     * children of parent_node_id), as expLayoutsAbstractContentBlockHandler::fetchItemsFromSource() runs it.
+     *
+     * @param array $parameters the block's parameters, name => value
+     * @return array|false array( total, items ) or false
+     */
+    protected static function blockQuery( array $parameters )
+    {
+        $queryType = isset( $parameters['query_type'] ) && trim( (string)$parameters['query_type'] ) !== '' ? trim( (string)$parameters['query_type'] ) : 'children';
+        $handler = class_exists( 'expLayoutsQueryHandlerFactory' ) ? expLayoutsQueryHandlerFactory::get( $queryType ) : null;
+        if ( $handler )
+        {
+            if ( !isset( $parameters['node_id'] ) || (int)$parameters['node_id'] === 0 )
+                $parameters['node_id'] = isset( $parameters['parent_node_id'] ) ? (int)$parameters['parent_node_id'] : 0;
+            return $handler->fetch( $parameters );
+        }
+        $parentNodeId = isset( $parameters['parent_node_id'] ) ? (int)$parameters['parent_node_id'] : 0;
+        if ( $parentNodeId <= 0 || !class_exists( 'expLayoutsSiteAPI' ) )
+            return false;
+        return expLayoutsSiteAPI::filterChildren( $parentNodeId, array(
+            'limit' => isset( $parameters['limit'] ) ? (int)$parameters['limit'] : 10,
+            'offset' => isset( $parameters['offset'] ) ? (int)$parameters['offset'] : 0,
+            'class_filter' => isset( $parameters['class_filter'] ) ? trim( (string)$parameters['class_filter'] ) : '',
+            'sort' => isset( $parameters['sort'] ) ? $parameters['sort'] : 'published' ) );
+    }
+
+    /**
+     * @param mixed $result array( total, items ) of a query: locations, or arrays or objects with a node id
+     * @return int[] the node ids of its items, in order, each once
+     */
+    public static function nodeIdsOf( $result )
+    {
+        $ids = array();
+        $items = is_array( $result ) && isset( $result['items'] ) && is_array( $result['items'] ) ? $result['items'] : array();
+        foreach ( $items as $item )
+        {
+            $id = 0;
+            if ( $item instanceof eZContentObjectTreeNode )
+                $id = (int)$item->attribute( 'node_id' );
+            else if ( is_array( $item ) && isset( $item['node_id'] ) )
+                $id = (int)$item['node_id'];
+            else if ( is_object( $item ) && method_exists( $item, 'attribute' ) && method_exists( $item, 'hasAttribute' ) && $item->hasAttribute( 'node_id' ) )
+                $id = (int)$item->attribute( 'node_id' );
+            if ( $id > 0 && !in_array( $id, $ids, true ) )
+                $ids[] = $id;
+        }
+        return $ids;
     }
 
     // ----------------------------------------------------------------------------------------------- the editor

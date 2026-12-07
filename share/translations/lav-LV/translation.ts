@@ -44762,6 +44762,25 @@ Ja vēlaties nosūtīt komentārus apstiprinātājam vai skatīt statusu, izmant
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name to rediģē kopš %since. Bloķēšana beidzas %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Atcelt bloķēšanu un rediģēt</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Administrators atcēla jūsu rediģēšanas bloķēšanu. Pārbaudiet objektu pirms publicēšanas.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name tur rediģēšanas bloķēšanu līdz %expires. Jūsu izmaiņas paliek jūsu melnrakstā.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

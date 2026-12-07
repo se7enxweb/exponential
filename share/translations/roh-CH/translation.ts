@@ -44823,6 +44823,25 @@ Sche Vus vulais trametter commentaris a l'approvader u guardar il status, duvrai
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name modifitgescha quai dapi %since. La serrada finescha a las %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Rumper la serrada e modifitgar</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>In administratur ha rut Vossa serrada da modificaziun. Controllai l’object avant che publitgar.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name ha la serrada da modificaziun fin %expires. Vossas midadas restan en Voss sboz.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

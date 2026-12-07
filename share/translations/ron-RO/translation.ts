@@ -44762,6 +44762,25 @@ Dacă doriți să trimiteți comentarii aprobatorului sau să vizualizați stare
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name editează acest conținut din %since. Blocarea se încheie la %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Rupe blocarea și editează</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Un administrator v-a rupt blocarea de editare. Verificați obiectul înainte de publicare.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name deține blocarea de editare până la %expires. Modificările dvs. rămân în ciorna dvs.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>
