@@ -1,10 +1,12 @@
 # Headless Exponential: Beginnen Sie hier
 
 **Was das ist.** Die Dokumentation all dessen, was ein Programm braucht, um eine Exponential-Installation als
-Headless-Content-Repository zu verwenden: die GraphQL-API unter `/api/graphql`, ihre Schlüssel und Token, ihre
-Cache-Tags, ihr Ereignisjournal mit Webhooks und Subscriptions sowie die Regeln für CORS, Ratenlimits und den Request
-Shield, die vor ihr stehen. Das [@exponentialcms TypeScript SDK](https://github.com/se7enxweb/exponentialcms-client)
-baut genau auf diesen Funktionen auf, daher sind diese Seiten auch die Referenz hinter jedem SDK-Paket.
+Headless-Content-Repository zu verwenden: die GraphQL-API unter `/api/graphql`, die Content-REST-API unter
+`/api/content/v1` mit ihrem OpenAPI-Dokument, die Funktionsbereiche des API-Vertrags (Suche, Medien, Formulare, Handel,
+Webhooks ...), ihre Schlüssel und Token, ihre Cache-Tags, ihr Ereignisjournal mit Webhooks und Subscriptions sowie die
+Regeln für CORS, Ratenlimits und den Request Shield, die vor ihr stehen. Das
+[@exponentialcms TypeScript SDK](typescript-sdk.md) (auf npm als `@exponentialcms/*` verfügbar) baut genau auf diesen
+Funktionen auf, daher sind diese Seiten auch die Referenz hinter jedem SDK-Paket.
 
 **Wann Sie es verwenden.** Lesen Sie diesen Abschnitt, wenn Sie ein Frontend, eine App, eine statische Website, einen
 Suchindex oder eine Integration auf Basis von Exponential-Inhalten bauen; wenn Sie eine Installation betreiben, die
@@ -43,10 +45,10 @@ HTTP 404 erhalten, schalten Sie die API zuerst ein: [Betrieb, „Die API einscha
 | 2i | [Sprachen (i18n)](sprachen-i18n.md) | der Bereich i18n: die Fallback-Reihenfolge eines Siteaccess, die Übersetzungen eines Inhalts (veraltet, fehlend), die Übersetzungsabdeckung eines Teilbaums |
 | 2j | [SEO und Routing](seo-und-routing.md) | der Bereich seo: jede Adresse wie die Site auflösen (Weiterleitungen, Aliase, Wildcards, nicht gefunden), hreflang-Alternativen, Sitemap-Einträge, die Weiterleitungen alter Adressen |
 | 2k | [Die Webhooks-API](webhooks-api.md) | der Bereich webhooks: Endpunkte mit Zustand, das Zustellprotokoll, ein signierter Test-Ping, alle Ereignisarten; Endpunkte anlegen, ändern und löschen, das Signaturgeheimnis erneuern (einmal gezeigt); nie ein gespeichertes Geheimnis oder Token in einer Antwort |
-| 2l | [Konten (Selbstbedienung)](konten.md) | der Bereich account: wer bin ich, Einstellungen, die eine Site öffnet, die eigenen API-Schlüssel (ein API-Schlüssel legt nie einen an; kein 2FA über die API) |
+| 2l | [Konten (Selbstbedienung)](konten.md) | der Bereich account: wer bin ich, Profil und Bild, E-Mail-Adresse, Passwort, Sitzungen, Einstellungen, die eine Site öffnet, die eigenen API-Schlüssel, Datenexport und Löschanträge (ein API-Schlüssel legt nie einen an; kein 2FA über die API) |
 | 2m | [Mehrere Sites](mehrere-sites.md) | der Bereich sites: die sichtbaren Siteaccesses mit Sprachen, Wurzelknoten, Design und Adresse, geprüfte Einstellungen (nie ein Geheimnis) |
 | 2n | [Analyse und Audit](analyse-und-audit.md) | die Bereiche analytics und audit: Aufrufzahlen, beliebte Inhalte, Veröffentlichungen pro Tag; das Audit-Log mit den Filtern der Konsole, Kettenzustände |
-| 2o | [Massenoperationen und Content-Jobs](massenoperationen-und-jobs.md) | der Bereich bulk: Content-Jobs des Kernels planen (Probelauf), starten, verfolgen und abbrechen (Teilbaum löschen, kopieren, verschieben, verbergen, Sektion, Zustand, Orte) |
+| 2o | [Massenoperationen und Content-Jobs](massenoperationen-und-jobs.md) | der Bereich bulk: Content-Jobs des Kernels planen (Probelauf), starten, verfolgen und abbrechen (Teilbaum löschen, kopieren, verschieben, verbergen, Sektion, Zustand, Orte, Inhaltsexport und -import); der Bereich migration: der Zustand und die Läufe der Migrationen |
 | 2p | [Der Ereignis-Feed](ereignis-feed.md) | der Bereich events: das Ereignisjournal als seitenweiser Feed nach einem Cursor, wie der Anfragende es lesen darf (das Abfrage-Gegenstück zu Subscriptions und Webhooks) |
 | 2q | [Formulare](formulare.md) | der Bereich forms: Felder und JSON-Schema eines Formulars der Informationssammlung, Absenden wie die Formularansicht (Regeln, Prüfung, Mail), die Einsendungen für Redakteure |
 | 2r | [Handel](handel.md) | der Bereich commerce: Produkte mit Preisen (MwSt., Rabatte, andere Währung) und Optionen, die eigenen Bestellungen, Warenkorb (Token oder Benutzer), Checkout über die Operationen und Gateways des Shops, Wunschliste |
@@ -68,6 +70,7 @@ HTTP 404 erhalten, schalten Sie die API zuerst ein: [Betrieb, „Die API einscha
 | 2z | [Inhaltsklassen](inhaltsklassen.md) | der Bereich contentclasses: die Klassendefinitionen wie die Klassenseiten sie zeigen (Gruppen, Muster, Standardsortierung, Übersetzungen, Objektzahlen, jedes Attribut, Datentypen); nur lesend (class/*) |
 | 2z | [URL-Aliase und Platzhalter](url-aliase.md) | der Bereich urlaliases: die erzeugten und eigenen Aliase eines Knotens, URL-Platzhalter; hinzufügen und entfernen wie die URL-Alias-Seiten (content/urltranslator) |
 | 2z | [Benachrichtigungen](benachrichtigungen.md) | der Bereich notifications: die eigenen Benutzer-Benachrichtigungen, ungelesen, gelesen, entfernen, Typen, eigene Kanal-Einstellungen je Typ |
+| 2z | [Layouts](layouts.md) | Seiten von Exponential Layouts: das veröffentlichte Layout mit Zonen und Blöcken, geteilte Layouts, Cache-Tags, der optionale Layout-Editor (Entwürfe, Blöcke, Veröffentlichen, Vorschauen), das SDK-Paket |
 | 2a | [Datentypen in GraphQL](datentypen.md) | die GraphQL-Form jedes Datentyps beim Lesen und das String-Format jedes Datentyps beim Schreiben |
 | 3 | [Authentifizierung](authentifizierung.md) | anonymer Zugriff, persönliche API-Schlüssel, öffentliche Leseschlüssel, auf Siteaccesses beschränkte Schlüssel, OAuth-Token, Sessions; Rotation; die benötigten Rollen und Richtlinien |
 | 4 | [Cache-Tags und Invalidierung](caching-und-invalidierung.md) | der Antwort-Cache, ETags, HTTP-Caching, das Leeren des CDN und der Cache des SDK |
@@ -178,6 +181,7 @@ Das allgemeine Glossar von Exponential ist [glossar.md](../glossar.md).
 | Die Funktionsseite | [Die GraphQL-API](../funktionen/6.0/graphql.md) |
 | Persönliche API-Schlüssel | [Persönliche API-Schlüssel](../anleitungen/api-schluessel.md) (Anleitung), [api-schluessel.md](../bc/6.0/api-schluessel.md) (Upgrade-Hinweise) |
 | CORS der REST-Schicht | [CORS für die REST-API](../bc/6.0/cors-fuer-die-rest-api.md) |
+| Upgrade auf 6.0.15 | [headless-api.md](../bc/6.0/headless-api.md) (Upgrade-Hinweise: was die Headless-API mitbringt, die Datenbankschritte, das Einschalten) |
 | Webhook-Richtlinien | [webhook-richtlinien.md](../bc/6.0/webhook-richtlinien.md) (Upgrade-Hinweise: `webhook/read`, `webhook/manage`) |
 | Webhook-Endpunkte in der Datenbank | [webhook-endpunkt-tabelle.md](../bc/6.0/webhook-endpunkt-tabelle.md) (Upgrade-Hinweise: Tabelle `exp_webhook_endpoint`, `--import`) |
 | Der Request Shield | [Der Request Shield](../funktionen/6.0/request-shield.md), [Den Request Shield einrichten](../anleitungen/request-shield.md) |

@@ -16,7 +16,7 @@ curl -s "$EXP/api/graphql" -H 'Content-Type: application/json' \
 ```
 
 ```json
-{"data":{"node":{"name":"Fit & Healthy","url":"https://alpha.se7enx.com/","children":{"totalCount":16,
+{"data":{"node":{"name":"Fit & Healthy","url":"https://www.example.com/","children":{"totalCount":16,
  "nodes":[{"name":"Fitness","urlAlias":"fitness"},{"name":"Healthy eating","urlAlias":"healthy-eating"},
  {"name":"Recipes","urlAlias":"recipes"}]}}},"extensions":{"requestId":"9ec7706373d6dfc4","schemaHash":"19deb36636de"}}
 ```
@@ -44,11 +44,14 @@ Installation laufen: Die Redakteure behalten die Administration, die Templates b
 Website, und die API bedient die neuen Clients. Am Inhaltsmodell ändert sich für die API nichts: Inhaltsklassen,
 Übersetzungen, Locations, Sektionen, Objektzustände, Rollen und Workflows sind genau die der Administration.
 
-Der Kernel bietet drei programmatische Schnittstellen. Dieser Abschnitt behandelt die erste:
+Der Kernel bietet diese programmatischen Schnittstellen. Dieser Abschnitt behandelt die ersten drei, die sich einen
+Vertrag, einen Satz Zugangsdaten und ein Ratenlimit teilen:
 
 | Schnittstelle | Adresse | Verwenden Sie sie für |
 |---|---|---|
 | **GraphQL-API** | `/api/graphql` (je Siteaccess) | alles Neue: Inhalte mit genau den Feldern lesen, die eine Seite braucht, sie mit Prüfung der Richtlinien schreiben, Ereignisse in Echtzeit |
+| **Content-REST-API** | `/api/content/v1`, das OpenAPI-3.1-Dokument unter `/api/openapi.json` | einfaches HTTP und JSON mit denselben Klassen und Feldern; Clients, die aus dem OpenAPI-Dokument generiert werden ([Die Content-REST-API](rest-und-openapi.md)); eingeschaltet, wo GraphQL eingeschaltet ist |
+| **Funktionsbereiche** | `/api/content/v1/<set>/...` und Root-Felder von GraphQL | Suche, Medien, Formulare, Handel, Webhooks, Cache-Leerung und 30 weitere, jeder einzeln per Namen eingeschaltet ([Funktionsbereiche](funktionsbereiche.md)) |
 | REST API v1/v2 | `/api/ezp/v1/...`, `/api/ezp/v2/...` | bestehende Integrationen, die darauf aufbauen; siehe [REST API v1 und v2](../anleitungen/rest-api-v1-und-v2.md) |
 | Templates und `ezjscore`-Aufrufe | die Seiten der Website | klassische, auf dem Server gerenderte Seiten |
 
@@ -225,9 +228,8 @@ Eine erste App in fünf Minuten, die Starter und die Reihenfolge, in der Sie Pak
 erste Schritte](typescript-sdk.md).
 
 Das SDK ist eine Reihe von npm-Paketen unter `@exponentialcms/`, jedes in einem eigenen Repository unter
-`https://github.com/se7enxweb/exponentialcms-<name>`. Alle bauen auf dem Client auf. Version 1.0.0 ist vorbereitet;
-solange die Pakete nicht auf npm sind, installieren Sie von GitHub
-(`npm install github:se7enxweb/exponentialcms-client`).
+`https://github.com/se7enxweb/exponentialcms-<name>`, auf npm verfügbar als `@exponentialcms/<name>`
+(`npm install @exponentialcms/client`). Alle bauen auf dem Client auf.
 
 | Paket | Repository | Was es ergänzt |
 |---|---|---|
@@ -260,6 +262,14 @@ solange die Pakete nicht auf npm sind, installieren Sie von GitHub
 | `@exponentialcms/expo` | [exponentialcms-expo](https://github.com/se7enxweb/exponentialcms-expo) | Expo und React Native |
 | `@exponentialcms/electron` | [exponentialcms-electron](https://github.com/se7enxweb/exponentialcms-electron) | Electron, der Schlüssel bleibt im Hauptprozess |
 | `@exponentialcms/tauri` | [exponentialcms-tauri](https://github.com/se7enxweb/exponentialcms-tauri) | Tauri, der Schlüssel im Schlüsselbund des Betriebssystems |
+| `@exponentialcms/api` | [exponentialcms-api](https://github.com/se7enxweb/exponentialcms-api) | ein typisierter Client jedes Funktionsbereichs, generiert aus dem OpenAPI-Dokument der Operationen des Kernels |
+| `@exponentialcms/layouts` | [exponentialcms-layouts](https://github.com/se7enxweb/exponentialcms-layouts) | Seiten von Exponential Layouts: Zonen und Blöcke zu Komponenten, Live-Bearbeitung mit dem optionalen Layout-Editor |
+| `@exponentialcms/forms` | [exponentialcms-forms](https://github.com/se7enxweb/exponentialcms-forms) | Formulare aus der Klassendefinition, Validierung, Einsenden über den Bereich `forms` |
+| `@exponentialcms/commerce` | [exponentialcms-commerce](https://github.com/se7enxweb/exponentialcms-commerce) | Produkte, Warenkorb, Checkout und Bestellungen über den Bereich `commerce` |
+| `@exponentialcms/auth` | [exponentialcms-auth](https://github.com/se7enxweb/exponentialcms-auth) | Anmeldung über das Formular der Site (OAuth-Autorisierungscode mit PKCE), Token, Abmeldung |
+| `@exponentialcms/realtime` | [exponentialcms-realtime](https://github.com/se7enxweb/exponentialcms-realtime) | die Queries neu laden, die eine veröffentlichte Änderung berührt, über Subscriptions |
+| `@exponentialcms/mock` | [exponentialcms-mock](https://github.com/se7enxweb/exponentialcms-mock) | eine Site im Speicher für Tests |
+| `@exponentialcms/devtools` | [exponentialcms-devtools](https://github.com/se7enxweb/exponentialcms-devtools) | ein Anfragelog für Debug-Panels |
 | `@exponentialcms/ai-tools` | [exponentialcms-ai-tools](https://github.com/se7enxweb/exponentialcms-ai-tools) | typisierte Werkzeuge für KI-Agenten auf dem Client und Exponential Tron (MCP) |
 
 Der Kernel liefert auch Starterprojekte mit: `./console exp:graphql:starter --kit=next|nuxt|astro|expo|html --to=<dir>
@@ -269,9 +279,11 @@ Der Kernel liefert auch Starterprojekte mit: `./console exp:graphql:starter --ki
 
 Die Grenzen zu kennen spart Zeit:
 
-- **Keine Benutzerverwaltung.** Benutzer, Benutzergruppen, Rollen und Richtlinien sind nicht im Schema (die Klassen
-  `user` und `user_group` sind ausgeschlossen, `ezuser` und `ezpassword` verborgen). Verwalten Sie sie in der
-  Administration oder mit der Konsole.
+- **Keine Benutzerverwaltung.** Benutzer, Benutzergruppen, Rollen und Richtlinien werden nie über die API geändert
+  (die Klassen `user` und `user_group` sind ausgeschlossen, `ezuser` und `ezpassword` verborgen). Administratoren
+  können sie über die Funktionsbereiche `users` und `roles` lesen, wenn eine Site diese einschaltet
+  ([Benutzerverzeichnis](benutzer.md), [Rollen](rollen.md)); verwalten Sie sie in der Administration oder mit der
+  Konsole.
 - **Keine Klassenverwaltung.** Inhaltsklassen werden gelesen (`contentClasses`), niemals über GraphQL geändert. Ändern
   Sie sie in der Administration oder mit Migrationen.
 - **Kein Rendern von Seiten.** Die API liefert Daten. `RichText.html` ist gerenderter Rich Text, und `url`-Felder sind

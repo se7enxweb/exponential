@@ -62,7 +62,9 @@ Die Antwort folgt der Reihenfolge einer Web-Anfrage:
 ## Als Nächstes in diesem Bereich
 
 Metadaten (Titel, Beschreibung, robots, canonical, Open Graph, JSON-LD) aus xrowmetadata kommen mit einem
-xrowmetadata-Release; Weiterleitungen schreiben und Ereignisse bei Alias-Änderungen folgen.
+xrowmetadata-Release. Weiterleitende URL-Platzhalter werden über den Bereich `urlaliases` geschrieben
+([URL-Aliase und Platzhalter](url-aliase.md)); das Schreiben der Weiterleitungen von `exp_url_redirect` und Ereignisse
+bei Alias-Änderungen folgen.
 
 ## Tests
 

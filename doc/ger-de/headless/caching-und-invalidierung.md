@@ -370,6 +370,10 @@ Setup > GraphQL zeigt den Antwort-Cache (Einträge, Größe, letzter Ablauf) und
 Leeren der Inhalts-Caches als Ganzes schreibt ein `clear`-Ereignis (mit `data.scope` `content` oder `graphql`) an
 Empfänger, die danach fragen; leeren Sie dann `ez-all`.
 
+Ein Programm kann dasselbe nach Tags über den Funktionsbereich `cache` tun ([Cache: Zustand und Leeren](cache.md)):
+`POST /api/content/v1/cache/purge` mit `{"tags":["c57","l59"]}` leert den eigenen HTTP-Cache des Kernels nach diesen
+Tags und lässt den Antwort-Cache verfallen (Richtlinie `setup/managecache`, Schlüssel-Scope `cache`).
+
 ## Einstellungen
 
 | `graphql.ini [GraphQLSettings]` | Standard | Bedeutung |

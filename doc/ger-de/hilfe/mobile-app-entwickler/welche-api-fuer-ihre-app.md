@@ -23,25 +23,33 @@ zählen: was jede kann, wie sie authentifiziert, wie ihre Antworten aussehen und
 
 ## Die kurze Antwort
 
-Lesen Sie Inhalte mit der **REST-API** (`/api/ezp/v1` oder `/api/ezp/v2`). Nutzen Sie die **Remote-Dienste**
+**Auf Exponential 6.0.15 mit eingeschalteter Headless-API** nutzen Sie zuerst diese: Die GraphQL-API (`/api/graphql`)
+oder die Inhalts-REST-API (`/api/content/v1`, beschrieben durch ein OpenAPI-Dokument, aus dem Sie Ihren Client
+erzeugen) lesen Inhalte mit Suche, Bildaliasen, Deep Links über URL-Alias, Sprachen und Schreibzugriffen, und die
+Funktionsbereiche ergänzen Medien-Uploads, Formulare, Handel, Benachrichtigungen und mehr. Sie sendet CORS-Header, hat
+öffentliche Leseschlüssel, die für Apps gedacht sind, und das TypeScript SDK ist auf npm verfügbar als
+`@exponentialcms/*`. Siehe [Headless Exponential: Beginnen Sie hier](../../headless/README.md) und die Spalte
+„Headless-API“ unten.
+
+Ohne sie: Lesen Sie Inhalte mit der **REST-API** (`/api/ezp/v1` oder `/api/ezp/v2`). Nutzen Sie die **Remote-Dienste**
 (`expservices`) für das, was REST nicht bietet: Suche, Bildalias-URLs, URL-Aliase, Sprachen, das Aktualisieren von
 Inhalten. Bitten Sie einen PHP-Entwickler nur dann um eine **ezjscore-Serverfunktion**, wenn keine der beiden hat, was
 ein Bildschirm braucht.
 
 ## Nach Aufgabe
 
-| Aufgabe | REST-API | expservices | Lesen |
-|---|---|---|---|
-| Ein Element mit seinen Feldern lesen | `GET /content/node/<id>?ResponseGroups=Fields` | `expnode::get`, `expnode::dataMap` | [Einen Knoten lesen](rest-api/einen-knoten-lesen.md) |
-| Einen Ordner seitenweise auflisten | `GET /content/node/<id>/list/offset/<n>/limit/<n>` | `expnode::children` | [Unterknoten auflisten und Paginierung](rest-api/unterknoten-auflisten-und-paginierung.md) |
-| Unterknoten zählen | `GET /content/node/<id>/childrenCount` | `expnode::childrenCount` | dieselbe Seite |
-| Suchen | keine | `expsearch::search` | [Inhalte suchen](json-endpunkte/inhalte-suchen.md) |
-| Bild in einer Bildschirmgröße | keine (nur der Originalpfad) | `expimage::url`, `expimage::urls` | [Bildaliase für Bildschirmgrößen](medien-und-bilder/bildaliase-fuer-bildschirmgroessen.md) |
-| Element über den URL-Pfad (Deep Link) | keine | `expnode::getByPath` | [Knoten-IDs, Remote-IDs und Deep Links](inhaltsmodellierung/knoten-ids-remote-ids-und-deep-links.md) |
-| Anlegen und veröffentlichen | `POST /api/ezp/v2/content/node/create` | `expnode::create` | [Inhalte anlegen und entfernen](rest-api/inhalte-anlegen-und-entfernen.md) |
-| Aktualisieren | `POST` oder `PUT /api/ezp/v2/content/node/<id>` (eine neue Version; `ezprestapi` 1.2.9) | `expnode::update` | [Inhalte anlegen und entfernen](rest-api/inhalte-anlegen-und-entfernen.md), [Über expservices schreiben](json-endpunkte/ueber-expservices-schreiben.md) |
-| Entfernen | `DELETE /api/ezp/v2/content/node/delete/<id>` | `expnode::remove` | [Inhalte anlegen und entfernen](rest-api/inhalte-anlegen-und-entfernen.md) |
-| Sprachen der Website | keine | `explanguage::prioritized`, `explanguage::languages` | [Mehrsprachige Inhalte](inhaltsmodellierung/mehrsprachige-inhalte.md) |
+| Aufgabe | Headless-API (6.0.15) | REST-API | expservices | Lesen |
+|---|---|---|---|---|
+| Ein Element mit seinen Feldern lesen | `GET /api/content/v1/locations/<id>`, GraphQL `node(id:)` | `GET /content/node/<id>?ResponseGroups=Fields` | `expnode::get`, `expnode::dataMap` | [Einen Knoten lesen](rest-api/einen-knoten-lesen.md) |
+| Einen Ordner seitenweise auflisten | `GET /api/content/v1/locations/<id>/children?limit=&cursor=`, GraphQL `children` | `GET /content/node/<id>/list/offset/<n>/limit/<n>` | `expnode::children` | [Unterknoten auflisten und Paginierung](rest-api/unterknoten-auflisten-und-paginierung.md) |
+| Unterknoten zählen | `total` einer Seite, GraphQL `totalCount` | `GET /content/node/<id>/childrenCount` | `expnode::childrenCount` | dieselbe Seite |
+| Suchen | `GET /api/content/v1/search?q=`, GraphQL `search`, der Funktionsbereich `search` | keine | `expsearch::search` | [Inhalte suchen](json-endpunkte/inhalte-suchen.md) |
+| Bild in einer Bildschirmgröße | `imageAliases=` auf jeder Inhaltsroute, GraphQL `variations(aliases:)`, der Funktionsbereich `media` | keine (nur der Originalpfad) | `expimage::url`, `expimage::urls` | [Bildaliase für Bildschirmgrößen](medien-und-bilder/bildaliase-fuer-bildschirmgroessen.md) |
+| Element über den URL-Pfad (Deep Link) | `GET /api/content/v1/resolve?path=`, GraphQL `node(urlAlias:)` | keine | `expnode::getByPath` | [Knoten-IDs, Remote-IDs und Deep Links](inhaltsmodellierung/knoten-ids-remote-ids-und-deep-links.md) |
+| Anlegen und veröffentlichen | GraphQL `createContent` | `POST /api/ezp/v2/content/node/create` | `expnode::create` | [Inhalte anlegen und entfernen](rest-api/inhalte-anlegen-und-entfernen.md) |
+| Aktualisieren | GraphQL `updateContent`, Entwürfe mit `DraftEditing` | `POST` oder `PUT /api/ezp/v2/content/node/<id>` (eine neue Version; `ezprestapi` 1.2.9) | `expnode::update` | [Inhalte anlegen und entfernen](rest-api/inhalte-anlegen-und-entfernen.md), [Über expservices schreiben](json-endpunkte/ueber-expservices-schreiben.md) |
+| Entfernen | GraphQL `deleteContent` | `DELETE /api/ezp/v2/content/node/delete/<id>` | `expnode::remove` | [Inhalte anlegen und entfernen](rest-api/inhalte-anlegen-und-entfernen.md) |
+| Sprachen der Website | GraphQL `siteaccess { languages }`, der Funktionsbereich `i18n` | keine | `explanguage::prioritized`, `explanguage::languages` | [Mehrsprachige Inhalte](inhaltsmodellierung/mehrsprachige-inhalte.md) |
 
 Die Namen der expservices stammen aus den Dienstdeklarationen in `extension/expservices/classes/`; der vollständige
 Katalog steht in der [expservices-Referenz](../../bc/6.0/backend-dienste-ueber-ezjscore.md).

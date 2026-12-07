@@ -62,8 +62,8 @@ verborgen ist (`graphql.ini HiddenFieldList[]`, `HiddenDatatypeList[]`); sonst 4
 Zuschnitt (`crop: {x, y, width, height}`) eines Bildfelds in einem Entwurf (`version`), wie der Bildeditor der
 Administration (`eZImageAliasHandler::setFocalPoint()`): Das Original wird für den Entwurf neu gespeichert, die
 Varianten anderer Versionen bleiben unberührt, und das Veröffentlichen des Entwurfs veröffentlicht den Fokuspunkt.
-`null` entfernt ihn. `content/edit`, nur der Autor des Entwurfs; 409 `not_a_draft` für jede andere Version, 409
-`unsupported` für SVG oder ein Bild ohne gespeichertes Original, 422 für Werte außerhalb von 0 bis 1.
+`null` entfernt ihn. `content/edit`, nur der Autor des Entwurfs (sonst 403 `forbidden`); 409 `not_a_draft` für jede andere Version, 409
+`unsupported` für SVG oder ein Bild ohne gespeichertes Original, 422 `invalid` für Werte außerhalb von 0 bis 1.
 
 ## Eine Datei in einen Entwurf hochladen (signierte Uploads)
 
@@ -72,7 +72,7 @@ reist nie mit dem Schlüssel:
 
 | Schritt | REST | GraphQL | Was |
 |---|---|---|---|
-| 1 signieren | `POST /api/content/v1/media/uploads` | `mediaUploadSign` | `contentId`, `version` (ein eigener Entwurf, z. B. aus `editorialDraftsCreate`), `attribute`, `name`, `type`, `size`: antwortet mit der `url` für die Datei, `method` PUT, `headers`, `maxBytes` und dem `upload` |
+| 1 signieren | `POST /api/content/v1/media/uploads` | `mediaUploadSign` | `contentId`, `version` (ein eigener Entwurf, z. B. aus `editorialDraftsCreate`), `attribute`, `name`, `size`, optional `type` (der MIME-Typ) und `language`: antwortet mit der `url` für die Datei, `method` PUT, `headers`, `maxBytes` und dem `upload` |
 | 2 senden | `PUT <url>` (`/api/content/v1/media/uploads/{uploadId}/file?expires=&signature=`) | - | die Datei als Body, **ohne Schlüssel**: die Signatur ist die Berechtigung; eine Datei, höchstens die signierte Größe |
 | 3 übernehmen | `POST /api/content/v1/media/uploads/{uploadId}/commit` | `mediaUploadCommit` | schreibt die geprüfte Datei in das Feld des Entwurfs (`text`: Alternativtext eines Bildes, angezeigter Name einer Datei); der Entwurf wird nicht veröffentlicht |
 
@@ -108,6 +108,8 @@ Benutzer, der ihn signiert hat; niemand sonst sieht oder übernimmt ihn.
 | 410 | `expired` | der Upload ist abgelaufen, bevor die Datei kam |
 | 413 | `too_large` | mehr Bytes als signiert |
 | 422 | `too_large` / `refused` | beim Signieren größer als `MaxUploadSize`; von `UploadCheckList[]` abgelehnt |
+| 422 | `invalid` | das Übernehmen konnte die Datei nicht im Feld speichern |
+| 500 | `internal` | der Upload konnte auf dem Server nicht vorbereitet oder geschrieben werden |
 
 ## Tests
 

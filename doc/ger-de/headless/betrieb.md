@@ -59,13 +59,26 @@ funktioniert wie bisher.
 ./console exp:graphql:enable                                             # was sich ändern würde (ein Diff), nichts wird geschrieben
 ./console exp:graphql:enable --siteaccess=site --apply                   # eingeschaltet, nur im Siteaccess site
 ./console exp:graphql:enable --siteaccess=site --origin=https://shop.example.com --key-for=frontend --apply
+./console exp:graphql:enable --draft-editing --layout-editor --apply     # die Opt-ins des Live-Editors (unten)
 ```
 
 `exp:graphql:enable` schreibt `settings/override/graphql.ini.append.php` (`Enabled=enabled`, den Siteaccess in
 `SiteAccessList[]`), mit `--origin` die CORS-Einstellungen von `rest.ini`, mit `--key-for` einen persönlichen
-API-Schlüssel (einmal angezeigt; `--key-limited`, `--key-public`, `--scope`, `--days`), prüft, dass sich das Schema
+API-Schlüssel (einmal angezeigt; `--key-name`, `--key-limited`, `--key-public`, `--scope`, `--days`; für einen
+öffentlichen Leseschlüssel mit eigenem, nur lesendem Besitzer verwenden Sie `exp:graphql:public-key`, siehe
+[Authentifizierung](authentifizierung.md#öffentliche-leseschlüssel)), prüft, dass sich das Schema
 bauen lässt, sichert jede Datei, die es ändert, leert die INI-Caches und gibt den Endpunkt, ein curl-Beispiel und den
 Playground aus. Oder erledigen Sie es in **Setup > GraphQL** (Richtlinie `graphql/administrate`).
+
+**Die REST-Content-API und die Funktionsbereiche folgen.** `rest.ini [ContentApiSettings] Enabled=graphql` (der
+Standard) schaltet `/api/content/v1`, `/api/openapi.json` und `/api/graphql/schema.graphql` überall dort ein, wo die
+GraphQL-API eingeschaltet ist. Die Funktionsbereiche bleiben aus, bis sie in `rest.ini [ApiOperationSettings]
+EnabledSetList[]` genannt werden ([Funktionsbereiche](funktionsbereiche.md)).
+
+**Zwei Opt-ins, standardmäßig aus.** `--draft-editing` setzt `DraftEditing=enabled` (die Mutationen `updateDraft` und
+`discardDraft`); `--layout-editor` setzt `LayoutEditor=enabled` (`layoutDraft`, `layoutPreview`, die Layout-Mutationen
+und das Ereignis `layout.publish`, mit aktivem explayouts). Schalten Sie `LayoutEditor` auch in dem Siteaccess ein, in
+dem Layouts veröffentlicht werden, sonst wird das Ereignis nicht geschrieben. Siehe [Layouts](layouts.md).
 
 Von Hand:
 
@@ -331,7 +344,7 @@ Unterschieden:
 
 | Sichern | Warum |
 |---|---|
-| die Datenbank | Schlüssel (`expapikey`), Inhalte, das Audit |
+| die Datenbank | Schlüssel (`expapikey`), Webhook-Endpunkte, die in Setup > GraphQL oder über die API angelegt wurden (`exp_webhook_endpoint`), Inhalte, das Audit |
 | `var/<site>/graphql/persisted/` | Clients rufen diese Abfragen über ihren Namen auf |
 | `settings/override/graphql.ini.append.php`, `rest.ini.append.php` | die Schalter, Webhooks, CORS |
 | der Geheimnisspeicher (Setup > Secrets) und `EXP_SECRET_KEY` / `var/secrets/exp_secret.key` | Signaturgeheimnisse der Webhooks; Vorschau-Tokens hängen vom geheimen Schlüssel ab |
@@ -354,7 +367,12 @@ mehr (`401`), Schlüssel, die danach widerrufen wurden, sind wieder gültig: Wid
 | `exp:graphql:query` | eine Abfrage als ein Benutzer (`--as`), eine Datei, eine gespeicherte Abfrage (`--id`) ausführen, `--format=table` |
 | `exp:graphql:persist` | gespeicherte Abfragen prüfen, speichern, auflisten und entfernen |
 | `exp:graphql:keys` | API-Schlüssel mit GraphQL-Scopes auflisten, anlegen und widerrufen |
-| `exp:graphql:webhooks` | Webhooks auflisten, hinzufügen, entfernen, testen; zustellen; das Log |
+| `exp:graphql:public-key` | ein öffentlicher Leseschlüssel mit seinem nur lesenden Besitzer (Rolle, versteckte Gruppe, Benutzer) in einem Schritt; auflisten, widerrufen |
+| `exp:graphql:schema:export` | die SDL eines Siteaccess in eine Datei, mit ihrem Hash in `<file>.sha` |
+| `exp:graphql:webhooks` | Webhooks auflisten, hinzufügen, entfernen, testen; zustellen; das Log; `--import` in die Tabelle `exp_webhook_endpoint`; `--rotate` mit `--grace`; `--replay` mit `--from`, `--to`, `--result` |
+| `exp:api:contract`, `exp:api:contract:check` | die Versionen und Hashes des Vertrags (`--check=<hash>`); eine brechende Änderung gegenüber einem gesicherten OpenAPI-Dokument |
+| `exp:api:openapi:export`, `exp:api:operations:export` | das OpenAPI-Dokument eines Siteaccess (`--core`: ohne Klassen); das Dokument jeder Operation der Funktionsbereiche |
+| `exp:api:ezjscore:inventory` | die ezjscore-Serverfunktionen, die eine Site überbrücken könnte ([Die Dienste-Brücke](dienste-bruecke.md)) |
 | `exp:graphql:starter` | ein Starter-Frontend schreiben (html, next, nuxt, astro, expo) |
 | `exp:graphql:bench` | den Endpunkt messen |
 | `php bin/php/ezcache.php --clear-id=graphql` | den Antwort-Cache ablaufen lassen |

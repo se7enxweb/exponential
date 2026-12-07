@@ -1,8 +1,9 @@
 # Konten (Selbstbedienung)
 
 **Worum es geht.** Der Bereich `account` ([Funktionsbereiche](funktionsbereiche.md)) gibt dem Frontend eines
-angemeldeten Benutzers die Selbstbedienung, die es braucht, über den API-Vertrag: als wer die Anfrage handelt, die
-Einstellungen, die eine Site der API öffnet, und die eigenen API-Schlüssel (auflisten, anlegen, widerrufen).
+angemeldeten Benutzers die Selbstbedienung, die es braucht, über den API-Vertrag: als wer die Anfrage handelt, Profil
+und Bild, die E-Mail-Adresse, das Passwort, die Sitzungen, die Einstellungen, die eine Site der API öffnet, die eigenen
+API-Schlüssel (auflisten, anlegen, widerrufen) sowie Datenexport und Löschanträge (DSGVO).
 
 | Operation | REST | GraphQL | Was |
 |---|---|---|---|
@@ -105,7 +106,7 @@ Adresse, bis der Link aufgerufen wird (`status: pending_confirmation`); mit `Con
 
 | Operation | REST | Was |
 |---|---|---|
-| `account.gdpr.export` | `GET /api/content/v1/account/gdpr/export` | das Konto, wie `exp:user:export` es schreibt: `id`, `login`, `email`, `first_name`, `last_name`, `name`, `enabled`, `states`, `groups`, `main_group`, `last_visit`, `login_count`; nie ein Passwort oder sein Hash |
+| `account.gdpr.export` | `GET /api/content/v1/account/gdpr/export` | `{format, exported, account}`: `account` ist das Konto, wie `exp:user:export` es schreibt: `id`, `login`, `email`, `first_name`, `last_name`, `name`, `enabled`, `states`, `groups`, `main_group`, `last_visit`, `login_count`; nie ein Passwort oder sein Hash |
 | `account.gdpr.deletion.status` | `GET /api/content/v1/account/gdpr/deletion` | ob eine Anfrage offen ist, wann sie gestellt wurde und wann sie fällig ist |
 | `account.gdpr.deletion.request` | `POST /api/content/v1/account/gdpr/deletion` `{currentPassword, confirmLogin}` | die Löschung des Kontos beantragen; das Login noch einmal getippt |
 | `account.gdpr.deletion.cancel` | `DELETE /api/content/v1/account/gdpr/deletion` | sie zurückziehen, bevor sie fällig ist |
@@ -143,7 +144,9 @@ des Kontos hört sie, über den GraphQL-Subscription-Stream oder `events.feed`; 
 
 | HTTP | `code` | Wann |
 |---|---|---|
-| 403 | `forbidden` | ein API-Schlüssel bei E-Mail-Änderung oder Löschung; Löschung nicht eingeschaltet |
+| 400 | `bad_request` | ein Bild, dessen `data` nicht base64 ist |
+| 403 | `forbidden` | ein API-Schlüssel bei E-Mail-Änderung oder Löschung |
+| 404 | `not_found` | die Lösch-Operationen, solange `SelfDeletion=disabled` gilt (sie werden nicht angeboten) |
 | 403 | `web_form_required` | ein Konto mit zweistufiger Anmeldung |
 | 403 | `wrong_password` | das aktuelle Passwort ist falsch |
 | 409 | `not_configured` | kein Bildfeld; `deactivate` ohne DeactivateAndMove |

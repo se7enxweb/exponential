@@ -105,7 +105,10 @@ Nein. Es ist der Ort für die Design-Overrides und Einstellungen eines Website-P
 gelegt (laut seinem `README.md`).
 
 **Meine Browser-App bekommt einen CORS-Fehler.**
-Exponential sendet keine CORS-Header. Liefern Sie die App vom selben Origin aus oder setzen Sie die Header im Webserver
+Seit 6.0.15 sendet alles unter `/api/` (die GraphQL-API, die Inhalts-REST-API, REST v1/v2) CORS-Header für die
+Origins, die in `rest.ini [CorsSettings]` stehen: Bitten Sie die Website, den Origin Ihrer App einzutragen
+([CORS, Ratenlimits und der Request Shield](../../headless/cors-ratenlimits-und-request-shield.md)). ezjscore und
+expservices senden keine: Liefern Sie die App vom selben Origin aus oder setzen Sie die Header im Webserver
 ([Web-Apps, CORS und CSP](offline-und-leistung/web-apps-cors-und-csp.md)).
 
 **Wo teste ich, ohne eine echte Website zu beschädigen?**

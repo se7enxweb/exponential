@@ -158,6 +158,9 @@ Zwei voneinander unabhängige Limits können für eine API-Anfrage gelten.
 
 ### Das GraphQL-Ratenlimit (`graphql.ini`)
 
+Die Content-REST-API (`/api/content/v1`, `/api/openapi.json`) und die Operationen der Funktionsbereiche zählen gegen
+dasselbe Budget wie GraphQL: ein Limit je Identität für alle zusammen.
+
 Ein festes Zeitfenster je Identität, gezählt in kleinen Dateien unter `var/cache/graphql/rate/` mit einer exklusiven
 Sperre, sodass jeder PHP-FPM- und Velocity-Worker eines Servers dieselben Anfragen zählt (keine Datenbank, kein
 gemeinsamer Speicher).

@@ -55,7 +55,7 @@ was das Repository nicht zeigen kann, sollte aber Punkte verlieren.
 | **Kernel-Protokolle ohne Altersgrenze** in der Standardeinstellung | ebenda |
 | **Kein getaggtes PDF** (PDF/UA Nicht erfüllt) | [Standards zu Dokumentation und Veröffentlichung](../../../../standards/dokumentation-und-veroeffentlichung.md) |
 | **Keine Unterstützung von Pluralformen** in Übersetzungen der Oberfläche | [Standards zur Internationalisierung](../../../../standards/internationalisierung.md) |
-| **Keine OpenAPI-Beschreibung** der REST API des Kernels | [Standards zu APIs und Protokollen](../../../../standards/apis-und-protokolle.md) |
+| **Keine OpenAPI-Beschreibung** von REST v1/v2 (die Inhalts-API von 6.0.15 hat eine) | [Standards zu APIs und Protokollen](../../../../standards/apis-und-protokolle.md) |
 | **Unsignierte Commits und Tags**; kein Branch-Schutz auf `main` | [Quellcodeverwaltung und Releases](../../../../standards/versionsverwaltung-und-releases.md) |
 | **Keine veröffentlichte Codeabdeckung** | [Tests und kontinuierliche Integration](../../../../standards/tests-und-ci.md) |
 | **Kein veröffentlichtes SLA** des Projekts | [SLA-Optionen](../../../hosting/geschaeft/sla-optionen-fuer-exponential-hosting.md) |

@@ -79,7 +79,7 @@ Planen Sie Folgendes als individuelle Arbeit ein, oder wählen Sie einen anderen
 
 | Nicht angeboten | Was Sie stattdessen tun |
 |---|---|
-| Eine OpenAPI-Beschreibung der Inhalts-API | Ihre Routen in Ihrer Schnittstellenspezifikation dokumentieren ([Vorlage](vorlage-fuer-eine-schnittstellenspezifikation.md)) |
+| Eine OpenAPI-Beschreibung von REST v1/v2 und Ihrer eigenen REST-Provider | Die Inhalts-API von 6.0.15 hat eine (`/api/openapi.json`, [Die Content-REST-API](../../headless/rest-und-openapi.md)); andere Routen in Ihrer Schnittstellenspezifikation dokumentieren ([Vorlage](vorlage-fuer-eine-schnittstellenspezifikation.md)) |
 | XML-RPC | nicht umgesetzt; REST oder SOAP verwenden |
 | SAML oder ein OpenID-Connect-Provider | einen Login- oder SSO-Handler schreiben oder einen identitätsbewussten Proxy vorschalten ([Single Sign-on](single-sign-on-und-social-login.md)) |
 | Inhalts-Webhooks ohne GraphQL | die GraphQL-Webhooks oben brauchen den eingeschalteten GraphQL-Endpunkt; sonst die Webhook-Senke des Audit-Trails mit eingeschaltetem `content.object.publish` ([Audit-Webhooks](ausgehende-webhooks-aus-dem-audit-trail.md)) oder ein eigenes Workflow-Ereignis oder ein eigener Event-Listener |

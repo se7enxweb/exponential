@@ -7,9 +7,9 @@ Endpunkt abonnieren kann, und das Anlegen, Ändern und Entfernen von Endpunkten 
 
 | Operation | REST | GraphQL | Was |
 |---|---|---|---|
-| `webhooks.list` | `GET /api/content/v1/webhooks/endpoints` | `webhooksList` | alle Endpunkte: Adresse, Ereignisse, Filter, Payload, Zustellung, aktiv, `secretSet`, `problem`, Warnungen, wartende und fehlgeschlagene Zustellungen, letztes Ergebnis |
+| `webhooks.list` | `GET /api/content/v1/webhooks/endpoints` | `webhooksList` | alle Endpunkte: Adresse, Ereignisse, Filter, Payload, Zustellung, aktiv, `secretSet`, `problem`, Warnungen, wartende und fehlgeschlagene Zustellungen, letztes Ergebnis, `source` (`ini` oder `table`), `readOnly` (ein Endpunkt der `graphql.ini`) |
 | `webhooks.get` | `GET /api/content/v1/webhooks/endpoints/{name}` | `webhooksGet` | ein Endpunkt |
-| `webhooks.deliveries` | `GET /api/content/v1/webhooks/deliveries[?endpoint=&result=&limit=]` | `webhooksDeliveries` | das Zustellprotokoll, neueste zuerst; `result` sent, retry oder gave-up |
+| `webhooks.deliveries` | `GET /api/content/v1/webhooks/deliveries[?endpoint=&result=&limit=]` | `webhooksDeliveries` | das Zustellprotokoll (`deliveries.jsonl`), neueste zuerst; `result` sent, retry oder gave-up; `limit` 1 bis 500 (Standard 50), aus den letzten 5000 Zeilen des Protokolls |
 | `webhooks.test` | `POST /api/content/v1/webhooks/endpoints/{name}/test` | `webhooksTest` (Mutation) | sendet sofort einen signierten `ping`; antwortet `sent`, Status des Empfängers, Dauer und Fehler |
 | `webhooks.eventKinds` | `GET /api/content/v1/webhooks/event-kinds` | `webhooksEventKinds` | Inhaltsereignisse, `clear`, `ping` und die Ereignisarten installierter Pakete mit Beschreibung |
 | `webhooks.create` | `POST /api/content/v1/webhooks/endpoints` | `webhooksCreate` (Mutation) | ein neuer Endpunkt (`name`, `url` und `events`, `siteAccesses`, `classes`, `subtrees`, `delivery`, `enabled`); liefert ihn mit seinem **Signaturgeheimnis, nur dieses eine Mal** |
@@ -111,18 +111,18 @@ Anfrage gezeigt. `webhooks.test` ist eine Mutation: ein API-Schlüssel braucht d
 
 | HTTP | `code` | Wann |
 |---|---|---|
-| 401 / 403 | `unauthorized` / `forbidden` / `insufficient_scope` | ohne `graphql/administrate`; `test` mit einem Nur-Lese-Schlüssel |
-| 404 | `not_found` | kein solcher Endpunkt; eine Zustellung weder in der Outbox, in `failed/` noch im Protokoll (`webhooks.replay`); oder der Bereich ist aus |
+| 401 / 403 | `unauthorized` / `forbidden` / `insufficient_scope` | Lesen ohne `webhook/read`, `webhook/manage` oder `graphql/administrate`; `test` und Änderungen ohne `webhook/manage` oder `graphql/administrate`; `test` mit einem Nur-Lese-Schlüssel |
+| 404 | `not_found` | kein solcher Endpunkt; eine Zustellung weder in der Outbox, in `failed/` noch im Protokoll (`webhooks.replay`); ein Replay-Zeitraum für einen Endpunkt, den es nicht gibt; oder der Bereich ist aus |
 | 409 | `exists` | `webhooks.create` mit dem Namen eines bestehenden Endpunkts (ändern mit `webhooks.update`) |
 | 409 | `ini_endpoint` | `webhooks.update` oder `webhooks.delete` eines Endpunkts der `graphql.ini` (in den Einstellungen ändern oder mit `--import` übernehmen) |
-| 422 | `invalid` | eine Adresse, Ereignisart, ein Siteaccess oder Name, der nicht funktionieren würde; Rotation eines Geheimnisses aus der Umgebung; ein Replay mit Zustellung und Zeitraum zugleich, oder ein Zeitraum über 7 Tage |
+| 422 | `invalid` | eine Adresse, Ereignisart, ein Siteaccess oder Name, der nicht funktionieren würde; Rotation eines Geheimnisses aus der Umgebung; ein Replay mit Zustellung und Zeitraum zugleich, ein Zeitraum über 7 Tage, ein `to` vor `from` oder eine Zeit, die nicht ISO 8601 ist |
 | 422 | `recipient_only` | eine Ereignisart für eine einzige Empfängerin |
 | 500 | `not_written` | die Zeile von `exp_webhook_endpoint` konnte nicht geschrieben werden, oder (ohne die Tabelle) die Einstellungsdatei (Rechte von `settings/override`) |
 | 500 | `secret_not_stored` | der Secret Store konnte das Geheimnis nicht ablegen (Setup > Secrets); der Endpunkt ist gespeichert, `webhooks.secret.rotate` erzeugt eines |
 
 ## Rotation mit Übergangszeit
 
-`webhooks.secret.rotate` mit `graceSeconds` (1 bis 604800, 7 Tage) behält das alte Geheimnis im Secret Store als
+`webhooks.secret.rotate` mit `graceSeconds` (0 bis 604800, 7 Tage; Standard 0: das alte Geheimnis ist sofort weg) behält das alte Geheimnis im Secret Store als
 `<Name des Geheimnisses>.previous` bis `graceUntil`. Bis dahin trägt jede Anfrage zwei Signaturen, die des neuen
 Geheimnisses zuerst:
 
@@ -162,7 +162,7 @@ Erneute Zustellungen gehen immer über die Outbox (auch bei `Delivery=queue`: di
 Zustell-ID und würde den schon gelaufenen nennen) und werden beim nächsten Lauf des Cronjob-Teils gesendet. Jede
 Zustellung wird mit `queued` beantwortet oder mit einem `reason`: `pending` (wartet noch), `endpoint_gone`,
 `event_gone` (auch ein Test-Ping), `not_wanted` (der Endpunkt will das Ereignis nicht mehr), `recipient_only` (ein
-Ereignis für eine Empfängerin: nie an einen Webhook), `not_written`.
+Ereignis für eine Empfängerin: nie an einen Webhook), `not_found` (keine solche Zustellung), `not_written`.
 
 Auf der Konsole nimmt `--replay` eine Zustell-ID oder einen Endpunkt mit `--from`, `--to` und `--result`; es ruft
 `replay()` und `replayRange()` auf und prüft den Zeitraum mit `replayRangeProblem()`, wie die Operation. Ohne `--apply`

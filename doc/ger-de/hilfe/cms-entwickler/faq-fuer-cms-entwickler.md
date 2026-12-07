@@ -93,8 +93,9 @@ Aktualisieren und Entfernen in v2; Authentifizierung über persönlichen API-Sch
 brauchen `ezprestapi` 1.2.9 und Exponential 6.0.15. [Die REST-API](die-rest-api.md).
 
 **Gibt es GraphQL?**
-Nicht in Exponential 6. Die Linie Exponential Platform auf dem Symfony-Stack hat es.
-[Headless-Auslieferung](headless-auslieferung.md#was-es-nicht-gibt).
+Ja, seit 6.0.15: `/api/graphql` in jedem Siteaccess, in dem es eingeschaltet ist, daneben eine Inhalts-REST-API und
+ein OpenAPI-Dokument ([Headless Exponential: Beginnen Sie hier](../../headless/README.md)). Es ist ausgeschaltet, bis es
+eingeschaltet wird (`./console exp:graphql:enable`). [Headless-Auslieferung](headless-auslieferung.md#was-es-nicht-gibt).
 
 **Wohin gehören Hooks?**
 Workflow-Events an Auslösern, Event-Listener in `site.ini [Event]` oder Template-Operatoren, je nach Bedarf.

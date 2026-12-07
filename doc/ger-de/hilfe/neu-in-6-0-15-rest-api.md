@@ -14,6 +14,12 @@ stießen: Die REST API kann Inhalte jetzt **ändern**, nicht nur anlegen und ent
 über den Kernel selbst. Die Extension `nxc_powercontent`, die die REST-Schreibzugriffe bisher brauchten, ist nicht mehr
 erforderlich.
 
+6.0.15 bringt außerdem eine zweite, neuere API für Headless-Frontends und Apps: die GraphQL-API (`/api/graphql`) und
+die Inhalts-REST-API (`/api/content/v1`) mit einem OpenAPI-Dokument, das aus den Inhaltsklassen erzeugt wird, die
+Funktionsbereiche, signierte Webhooks und das TypeScript SDK (auf npm verfügbar als `@exponentialcms/*`). Sie ist
+ausgeschaltet, bis eine Website sie einschaltet; siehe [Headless Exponential: Beginnen Sie hier](../headless/README.md).
+Diese Seite handelt von der REST API v1/v2.
+
 ## Was Sie am Ende haben
 
 Einen Überblick, was die REST API seit 6.0.15 tut, was sich von Release zu Release geändert hat, und die Seite, die Sie

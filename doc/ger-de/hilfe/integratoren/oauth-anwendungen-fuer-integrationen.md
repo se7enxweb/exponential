@@ -93,8 +93,7 @@ Aus [API- und Protokollstandards](../../standards/apis-und-protokolle.md#oauth-2
 
 | Lücke | Folge | Abhilfe |
 |---|---|---|
-| `state` wird nicht an den Client zurückgegeben | kein eingebauter Schutz der Weiterleitung gegen Cross-Site Request Forgery | binden Sie den Ablauf an Ihre eigene Sitzung (ein Wert, den Sie vor der Weiterleitung speichern und mit dem erhaltenen Code abgleichen) |
-| Kein PKCE | ein öffentlicher Client (eine mobile App) kann nicht beweisen, dass er den Ablauf gestartet hat | den Codetausch auf Ihrem Server halten, nie in der App |
+| `state` und PKCE vor 6.0.15 | ältere Installationen verwerfen `state` und lesen keinen `code_verifier`; seit 6.0.15 funktionieren beide, und ein Client ohne Geheimnis ist ein öffentlicher Client, der PKCE verwenden muss ([PKCE und state](../../bc/6.0/oauth-pkce-und-state.md)) | auf einer älteren Installation den Ablauf an Ihre eigene Sitzung binden und den Codetausch auf Ihrem Server halten |
 | Nur die Grants `authorization_code` und `refresh_token` | kein `client_credentials` für Maschine-zu-Maschine | einen persönlichen API-Schlüssel eines Dienstkontos verwenden |
 | `response_type=token` (implizit) wird noch akzeptiert | Tokens im Query-String | nicht verwenden |
 | Kein Endpunkt für Widerruf oder Introspektion | ein Token kann vom Client nicht widerrufen werden | die Anwendung entfernen oder die Lebensdauer des Tokens abwarten; `TokenTTL` kurz halten |
