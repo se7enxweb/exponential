@@ -59,6 +59,7 @@ abstract class ExpuserBase extends \Exponential\Runnable\Command
             'exp:user:hygiene' => '[days:][format:]',
             'exp:user:whoami' => '[as:][format:]',
             'exp:user:check-login' => '[password-stdin][format:]',
+            'exp:user:purge-leftovers' => '[apply][dry-run][as:][format:]',
         );
     }
 

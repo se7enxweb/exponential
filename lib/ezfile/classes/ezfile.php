@@ -228,8 +228,8 @@ class eZFile
 
             if ( $atomic )
             {
-                // If the renaming process fails, delete the temporary file
-                eZFile::rename( $filepath, $realpath, false, eZFile::CLEAN_ON_FAILURE );
+                // If the renaming process fails, delete the temporary file; the file was not created then
+                return eZFile::rename( $filepath, $realpath, false, eZFile::CLEAN_ON_FAILURE );
             }
             return true;
         }

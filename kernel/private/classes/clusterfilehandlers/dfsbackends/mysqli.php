@@ -751,6 +751,10 @@ class eZDFSFileHandlerMySQLiBackend implements eZClusterEventNotifier, expDFSFil
                     unlink( $tmpFilePath );
                 usleep( self::TIME_UNTIL_RETRY );
                 ++$loopCount;
+                // Another server may have stored the file again while it was copied (a server that has just joined
+                // the cluster reads cache files the others keep rewriting): the next try compares with the size the
+                // share has now, not with the one read before the first try.
+                $dfsFileSize = $this->dfsbackend->getDfsFileSize( $filePath );
                 continue;
             }
 
@@ -1676,8 +1680,13 @@ class eZDFSFileHandlerMySQLiBackend implements eZClusterEventNotifier, expDFSFil
         $query = 'INSERT INTO ' . $this->dbTable( $filePath ) . ' ( '. implode(', ', array_keys( $insertData ) ) . ' ) ' .
                  "VALUES(" . implode( ', ', $insertData ) . ")";
 
-        if ( !$this->_query( $query, "_startCacheGeneration( $filePath )", false ) )
+        // Up to three tries: the .generating row a duplicate key reports can be gone (its generation ended) before
+        // it is read, and the insert is then tried again
+        for ( $attempt = 0; $attempt < 3; ++$attempt )
         {
+            if ( $this->_query( $query, "_startCacheGeneration( $filePath )", false ) )
+                return array( 'result' => 'ok', 'mtime' => $mtime );
+
             $errno = mysqli_errno( $this->db );
 
             // once deadlock found / lock wait timeout found, we return ko status which will force read from stale cache
@@ -1697,46 +1706,52 @@ class eZDFSFileHandlerMySQLiBackend implements eZClusterEventNotifier, expDFSFil
                 // @todo throw an exception
                 return array( 'result' => 'error' );
             }
+
             // error 1062 is expected, since it means duplicate key (file is being generated)
-            else
+            // generation timout check
+            $row = $this->_selectOneRow( "SELECT mtime FROM " . $this->dbTable( $filePath ) . " WHERE name_hash = {$nameHash}", $fname, false, false );
+
+            // The generation ended between the two statements (the row was renamed or removed): the next try takes the
+            // next generation. Taking over a row that is not there built "... AND mtime = " with no value, an SQL
+            // syntax error that ended the request with a 500.
+            if ( !$row || !isset( $row[0] ) || !is_numeric( $row[0] ) )
+                continue;
+
+            $remainingGenerationTime = $this->remainingCacheGenerationTime( $row );
+            if ( $remainingGenerationTime >= 0 )
+                return array( 'result' => 'ko', 'remaining' => $remainingGenerationTime );
+
+            $previousMTime = (int)$row[0];
+
+            eZDebugSetting::writeDebug( 'kernel-clustering', "$filePath generation has timedout, taking over", __METHOD__ );
+            $updateQuery = "UPDATE " . $this->dbTable( $filePath ) . " SET mtime = {$mtime} WHERE name_hash = {$nameHash} AND mtime = {$previousMTime}";
+
+            // we run the query manually since the default _query won't
+            // report affected rows
+            try
             {
-                // generation timout check
-                $query = "SELECT mtime FROM " . $this->dbTable( $filePath ) . " WHERE name_hash = {$nameHash}";
-                $row = $this->_selectOneRow( $query, $fname, false, false );
-
-                // file has been renamed, i.e it is no longer a .generating file
-                if ( $row and !isset( $row[0] ) )
-                    return array( 'result' => 'ok', 'mtime' => $mtime );
-
-                $remainingGenerationTime = $this->remainingCacheGenerationTime( $row );
-                if ( $remainingGenerationTime < 0 )
-                {
-                    $previousMTime = $row[0];
-
-                    eZDebugSetting::writeDebug( 'kernel-clustering', "$filePath generation has timedout, taking over", __METHOD__ );
-                    $updateQuery = "UPDATE " . $this->dbTable( $filePath ) . " SET mtime = {$mtime} WHERE name_hash = {$nameHash} AND mtime = {$previousMTime}";
-
-                    // we run the query manually since the default _query won't
-                    // report affected rows
-                    $res = mysqli_query( $this->db, $updateQuery );
-                    if ( ( $res !== false ) and mysqli_affected_rows( $this->db ) == 1 )
-                    {
-                        return array( 'result' => 'ok', 'mtime' => $mtime );
-                    }
-                    else
-                    {
-                        // @todo This would require an actual error handling
-                        eZDebug::writeError( "An error occured taking over timedout generating cache file $generatingFilePath (".mysqli_error( $this->db ).")", __METHOD__ );
-                        return array( 'result' => 'error' );
-                    }
-                }
-                else
-                {
-                    return array( 'result' => 'ko', 'remaining' => $remainingGenerationTime );
-                }
+                $res = mysqli_query( $this->db, $updateQuery );
             }
+            catch ( mysqli_sql_exception $e )
+            {
+                $res = false;
+            }
+            if ( ( $res !== false ) and mysqli_affected_rows( $this->db ) == 1 )
+            {
+                return array( 'result' => 'ok', 'mtime' => $mtime );
+            }
+            if ( $res !== false )
+            {
+                // another process took the generation over first
+                return array( 'result' => 'ko', 'remaining' => (int)self::$dbparams['cache_generation_timeout'] );
+            }
+
+            // @todo This would require an actual error handling
+            eZDebug::writeError( "An error occured taking over timedout generating cache file $generatingFilePath (".mysqli_error( $this->db ).")", __METHOD__ );
+            return array( 'result' => 'error' );
         }
-        return array( 'result' => 'ok', 'mtime' => $mtime );
+
+        return array( 'result' => 'ko', 'remaining' => 0 );
     }
 
     /**
@@ -1862,12 +1877,30 @@ class eZDFSFileHandlerMySQLiBackend implements eZClusterEventNotifier, expDFSFil
         eZDebug::accumulatorStart( 'mysql_cluster_query', 'MySQL Cluster', 'DB queries' );
         $time = microtime( true );
 
+        // No generation of this process (its start time is false when startCacheGeneration() was never called or
+        // did not grant one, as after a failed fetch): there is no .generating row of ours to check. The query
+        // below would end in "AND mtime = " with no value, an SQL syntax error.
+        if ( !is_numeric( $generatingFileMtime ) )
+        {
+            eZDebug::accumulatorStop( 'mysql_cluster_query' );
+            return false;
+        }
+        $generatingFileMtime = (int)$generatingFileMtime;
+
         $nameHash = $this->_md5( $generatingFilePath );
         $newMtime = time();
 
         // The update query will only succeed if the mtime wasn't changed in between
         $query = "UPDATE " . $this->dbTable( $generatingFilePath ) . " SET mtime = $newMtime WHERE name_hash = {$nameHash} AND mtime = $generatingFileMtime";
-        $res = mysqli_query( $this->db, $query );
+        // a lock wait or a lost connection says "not ours any more" (nothing is stored) instead of ending the request
+        try
+        {
+            $res = mysqli_query( $this->db, $query );
+        }
+        catch ( mysqli_sql_exception $e )
+        {
+            $res = false;
+        }
         if ( !$res )
         {
             // @todo Throw an exception
@@ -1887,7 +1920,14 @@ class eZDFSFileHandlerMySQLiBackend implements eZClusterEventNotifier, expDFSFil
         if ( $numRows == 0 )
         {
             $query = "SELECT mtime FROM " . $this->dbTable( $generatingFilePath ) . " WHERE name_hash = {$nameHash}";
-            $res = mysqli_query( $this->db, $query );
+            try
+            {
+                $res = mysqli_query( $this->db, $query );
+            }
+            catch ( mysqli_sql_exception $e )
+            {
+                $res = false;
+            }
             if ( !$res )
                 return false;
             $row = mysqli_fetch_row( $res );

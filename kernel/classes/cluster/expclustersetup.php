@@ -354,9 +354,29 @@ class expClusterSetup
 
     // ------------------------------------------------------------------------------------------------ the work
 
-    /** Whether a table answers. */
-    protected static function hasTable( eZDBInterface $db, $table )
+    /**
+     * The tables of the database in lower case, from its own list (relationList()), or null for a driver that keeps
+     * none.
+     *
+     * @return string[]|null
+     */
+    public static function tableList( eZDBInterface $db )
     {
+        $list = $db->relationList( eZDBInterface::RELATION_TABLE );
+        return is_array( $list ) ? array_map( 'strtolower', array_map( 'strval', $list ) ) : null;
+    }
+
+    /**
+     * Whether a table is there: from the database's list of tables when $tables holds it, else by a statement on the
+     * table. That statement on a table that is not there yet is an error in the database's log and in the debug
+     * output ("Table ... doesn't exist"), which is why the list is asked first.
+     *
+     * @param string[]|null $tables tableList()
+     */
+    protected static function hasTable( eZDBInterface $db, $table, $tables = null )
+    {
+        if ( is_array( $tables ) )
+            return in_array( strtolower( (string)$table ), $tables, true );
         try
         {
             $db->setErrorHandling( eZDB::ERROR_HANDLING_EXCEPTIONS );
@@ -371,6 +391,48 @@ class expClusterSetup
         {
             $db->setErrorHandling( eZDB::ERROR_HANDLING_STANDARD );
         }
+    }
+
+    /**
+     * Creates the cluster tables of $schema that the database lacks, and checks that both are there afterwards. Nothing
+     * reads ezdfsfile or ezdfsfile_cache before that: whether a table is there comes from the database's list of
+     * tables. An index or sequence is created with the table it belongs to (CREATE INDEX ... ON <table>); a table that
+     * was there keeps the indexes it has. Every table's indexes are created, also those of the second table, which an
+     * earlier version skipped once both tables existed.
+     *
+     * @param string $schema the statements of kernel/sql/<engine>/cluster_dfs_schema.sql
+     * @return string|null why the tables could not be made, null when they are there
+     */
+    public static function createTables( eZDBInterface $db, $schema )
+    {
+        $statements = self::schemaStatements( $schema );
+        if ( !$statements )
+            return 'the cluster schema has no CREATE statements (kernel/sql/<engine>/cluster_dfs_schema.sql missing or empty); nothing was changed';
+        $tables = self::tableList( $db );
+        $created = array();
+        foreach ( $statements as $st )
+        {
+            if ( $st['kind'] === 'TABLE' )
+            {
+                if ( self::hasTable( $db, $st['name'], $tables ) )
+                    continue;
+                $created[strtolower( $st['name'] )] = true;
+            }
+            elseif ( $st['kind'] === 'SEQUENCE' )
+            {
+                if ( !$created )
+                    continue;
+            }
+            elseif ( !preg_match( '/\bON\s+(\w+)/i', $st['sql'], $m ) || !isset( $created[strtolower( $m[1] )] ) )
+                continue;
+            if ( $db->query( $st['sql'] ) === false )
+                return 'creating ' . $st['name'] . ' failed: ' . $db->errorMessage();
+        }
+        $tables = self::tableList( $db );
+        foreach ( array( 'ezdfsfile', 'ezdfsfile_cache' ) as $table )
+            if ( !self::hasTable( $db, $table, $tables ) )
+                return 'the table ' . $table . ' is not there after the cluster schema ran';
+        return null;
     }
 
     /** Writes a file through a temporary file and a rename, after a backup of the old one. @return string|null an error */
@@ -504,15 +566,9 @@ class expClusterSetup
         $db = eZDB::instance();
         $schema = self::schemaFor( (string)@file_get_contents( $root . '/kernel/sql/' . $plan['sql'] . '/cluster_dfs_schema.sql' ),
                                    (string)$plan['db']['DatabaseImplementation'] );
-        foreach ( self::schemaStatements( $schema ) as $st )
-        {
-            if ( $st['kind'] === 'TABLE' && self::hasTable( $db, $st['name'] ) )
-                continue;
-            if ( $st['kind'] !== 'TABLE' && self::hasTable( $db, 'ezdfsfile' ) && self::hasTable( $db, 'ezdfsfile_cache' ) )
-                continue;
-            if ( $db->query( $st['sql'] ) === false )
-                return array( 'ok' => false, 'error' => 'creating ' . $st['name'] . ' failed: ' . $db->errorMessage() );
-        }
+        $error = self::createTables( $db, $schema );
+        if ( $error !== null )
+            return array( 'ok' => false, 'error' => $error );
         $rows = (array)$db->arrayQuery( 'SELECT COUNT(*) AS n FROM ezdfsfile' );
         if ( (int)( $rows[0]['n'] ?? 0 ) > 0 )
         {

@@ -1,0 +1,22 @@
+{
+    "command:expuserpurgeleftovers": {
+        "en": "Remove the rows that removed user accounts left behind (last visit, role and discount rule assignments, collaboration inbox, user notifications, OAuth and service tokens); a dry run unless --apply",
+        "de": "Die Zeilen entfernen, die entfernte Benutzerkonten zurückgelassen haben (letzter Besuch, Zuweisungen von Rollen und Rabattregeln, Posteingang der Zusammenarbeit, Benutzerbenachrichtigungen, OAuth- und Diensttokens); ein Probelauf ohne --apply"
+    },
+    "command:expuserpurgeleftovers --apply": {
+        "en": "Make the change; without it the command only lists what it would change (a dry run)",
+        "de": "Die Änderung vornehmen; ohne die Option listet der Befehl nur auf, was er ändern würde (ein Probelauf)"
+    },
+    "command:expuserpurgeleftovers --as": {
+        "en": "Act as this user (login, e-mail or id; default the user of [UserSettings] UserCreatorID); the audit records it as who did it",
+        "de": "Als dieser Benutzer handeln (Anmeldename, E-Mail-Adresse oder ID; Vorgabe der Benutzer aus [UserSettings] UserCreatorID); das Audit hält ihn als Handelnden fest"
+    },
+    "command:expuserpurgeleftovers --dry-run": {
+        "en": "The default, kept for scripts that pass it: list what would change, change nothing",
+        "de": "Die Vorgabe, beibehalten für Skripte, die sie übergeben: auflisten, was sich ändern würde, nichts ändern"
+    },
+    "command:expuserpurgeleftovers --format": {
+        "en": "text (default) or json (the machine output exp-user/1)",
+        "de": "text (Vorgabe) oder json (die maschinenlesbare Ausgabe exp-user/1)"
+    }
+}
