@@ -10,6 +10,8 @@
  *  CS-04 - config.cluster.php is valid PHP with every value quoted, and is recognized as ours
  *  CS-05 - The schema statements, the default share, the web server rules, the aliases of the commands
  *  CS-06 - The share is writable for its group (the other nodes write as the group over NFS), keeps owner and setgid
+ *  CS-07 - The tables: nothing reads ezdfsfile before it is created (the database's list of tables says what is there),
+ *          every table gets its own indexes, tables that are there are left alone, a missing schema or table is an error
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -306,5 +308,79 @@ class expClusterSetupTest extends PHPUnit\Framework\TestCase
             $this->assertLessThan( $static, $cluster, "$file: the cluster rule stands before the disk rule" );
             $this->assertLessThan( $gate, $cluster, "$file: the cluster rules stand together, before index_cluster.php's own" );
         }
+    }
+
+    /**
+     * A database that records its statements and answers relationList() from the tables it was told to create.
+     *
+     * @param string[] $tables the tables there at the start
+     * @param bool $list whether the driver keeps a list of tables (false: relationList() answers false)
+     */
+    private static function recordingDb( array $tables, $list = true )
+    {
+        return new class( $tables, $list ) extends eZDBInterface
+        {
+            public $tables;
+            public $list;
+            public $statements = array();
+            public function __construct( $tables, $list ) { $this->tables = $tables; $this->list = $list; }
+            function relationList( $relationType = eZDBInterface::RELATION_TABLE ) { return $this->list ? $this->tables : false; }
+            function query( $sql, $server = false )
+            {
+                $this->statements[] = $sql;
+                if ( preg_match( '/^CREATE TABLE (\w+)/i', $sql, $m ) )
+                    $this->tables[] = $m[1];
+                return true;
+            }
+            function arrayQuery( $sql, $params = array(), $server = false )
+            {
+                $this->statements[] = $sql;
+                return array();
+            }
+            function errorMessage() { return 'no'; }
+        };
+    }
+
+    public function testTheTablesAreCreatedBeforeAnythingReadsThem()
+    {
+        foreach ( array( 'sqlite', 'postgresql', 'mysql', 'oracle', 'sqlserver' ) as $engine )
+        {
+            $schema = file_get_contents( __DIR__ . '/../../../../../kernel/sql/' . $engine . '/cluster_dfs_schema.sql' );
+            $db = self::recordingDb( array( 'ezcontentobject', 'ezuser' ) );
+            $this->assertNull( expClusterSetup::createTables( $db, $schema ), $engine );
+            $this->assertNotEmpty( $db->statements, $engine );
+            foreach ( $db->statements as $sql )
+                $this->assertMatchesRegularExpression( '/^CREATE /i', $sql, "$engine: only CREATE statements, nothing reads a cluster table" );
+            $expected = array();
+            foreach ( expClusterSetup::schemaStatements( $schema ) as $st )
+                $expected[] = $st['sql'];
+            $this->assertSame( $expected, $db->statements, "$engine: every statement of the schema, the indexes of both tables too" );
+        }
+    }
+
+    public function testTablesThatAreThereAreLeftAlone()
+    {
+        $schema = file_get_contents( __DIR__ . '/../../../../../kernel/sql/sqlite/cluster_dfs_schema.sql' );
+        $db = self::recordingDb( array( 'EZDFSFILE', 'ezdfsfile_cache' ) );
+        $this->assertNull( expClusterSetup::createTables( $db, $schema ) );
+        $this->assertSame( array(), $db->statements, 'both tables there: nothing is run' );
+
+        $db = self::recordingDb( array( 'ezdfsfile' ) );
+        $this->assertNull( expClusterSetup::createTables( $db, $schema ) );
+        $this->assertCount( 5, $db->statements, 'the missing table with its four indexes' );
+        $this->assertStringStartsWith( 'CREATE TABLE ezdfsfile_cache', $db->statements[0] );
+        foreach ( array_slice( $db->statements, 1 ) as $sql )
+            $this->assertMatchesRegularExpression( '/^CREATE INDEX \w+ ON ezdfsfile_cache /', $sql );
+    }
+
+    public function testAMissingSchemaOrTableIsAnError()
+    {
+        $db = self::recordingDb( array() );
+        $this->assertStringContainsString( 'no CREATE statements', (string)expClusterSetup::createTables( $db, '' ) );
+        $this->assertSame( array(), $db->statements );
+
+        // a schema without the cache table: the check afterwards says so
+        $db = self::recordingDb( array() );
+        $this->assertStringContainsString( 'ezdfsfile_cache is not there', (string)expClusterSetup::createTables( $db, "CREATE TABLE ezdfsfile ( id INT );\n" ) );
     }
 }
