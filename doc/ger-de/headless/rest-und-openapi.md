@@ -203,7 +203,7 @@ Dieselben Zugangsdaten wie bei der GraphQL-API ([Authentifizierung](authentifizi
 | `ImageAliases[]` | `original` | die Aliase, die ein Bildfeld standardmäßig auflistet |
 
 Schalten Sie Headless mit einem Befehl ein: `./console exp:graphql:enable --siteaccess=site --apply` (siehe
-[Betrieb](betrieb.md#switching-the-api-on)); die REST-API folgt.
+[Betrieb](betrieb.md#die-api-einschalten)); die REST-API folgt.
 
 ## Wenn sich eine Klasse ändert
 
@@ -237,9 +237,9 @@ Clients werden aus dem Dokument des Servers generiert; kein Client-Code wird von
 **TypeScript** (Typen und ein typisierter Client, keine Laufzeitabhängigkeit):
 
 ```bash
-npx github:se7enxweb/exponentialcms-codegen --openapi https://www.example.com/api/openapi.json --out src/exponential.ts
+npx -p @exponentialcms/codegen exponential-codegen --openapi https://www.example.com/api/openapi.json --out src/exponential.ts
 # or from the GraphQL SDL
-npx github:se7enxweb/exponentialcms-codegen --sdl https://www.example.com/api/graphql/schema.graphql --out src/exponential-graphql.ts
+npx -p @exponentialcms/codegen exponential-codegen --sdl https://www.example.com/api/graphql/schema.graphql --out src/exponential-graphql.ts
 ```
 
 `EXPONENTIAL_API_KEY` wird als Bearer-Token gesendet, wenn es gesetzt ist (der Vertrag ist standardmäßig für

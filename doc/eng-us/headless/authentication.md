@@ -53,9 +53,11 @@ says **which user** and, for keys, **which part of the user's rights** (the scop
 | `session` | the browser session of the administration | the session cookie (playground, `/graphql/query`) |
 | `console` | `./console exp:graphql:query --as=<login>` | none |
 
-Credentials are read **only from the `Authorization` header**. A key sent as `api_key`, `access_token` or
+API keys are read **only from the `Authorization` header**. A key sent as `api_key`, `access_token` or
 `oauth_token` in the query string or the body is refused without being looked up (it would end up in access logs);
-the refusal is recorded with the reason `transport`.
+the refusal is recorded with the reason `transport`. OAuth access tokens follow the REST layer's own rules:
+`rest.ini [OAuthSettings] AllowTokenInBody` (enabled by default) also accepts `oauth_token` in a POST body,
+`AllowTokenInQuery` (disabled by default) in the address. Send tokens in the header all the same.
 
 ## Which credential for which client
 
@@ -122,13 +124,15 @@ on every request. The scopes of the GraphQL API:
 
 | Scope | Needs the policy | Allows |
 |---|---|---|
-| `graphql:read` | `content/read` | queries at `/api/graphql`, subscriptions at `/api/graphql/subscribe` |
-| `graphql:write` | `content/edit` | mutations (together with `graphql:read`, which the route needs); each mutation still checks the owner's policies on the content it changes |
+| `graphql:read` | `content/read` | queries at `/api/graphql`, subscriptions at `/api/graphql/subscribe`; the content REST API (`/api/content/v1`), `/api/openapi.json`, `/api/graphql/schema.graphql`, and the read operations of the feature sets |
+| `graphql:write` | `content/edit` | mutations (together with `graphql:read`, which the route needs), the write operations of the feature sets and their uploads; each mutation still checks the owner's policies on the content it changes |
 
 The route `/api/graphql` needs `graphql:read` (`RouteScopes[expGraphQLRestController_query]`); a key without it answers
 `403` `insufficient_scope` before GraphQL runs. A mutation with a key without `graphql:write` answers `FORBIDDEN` ("The
-API key has no scope graphql:write."). Other scopes (`read`, `publish`, `edit`, `remove`, `help`, `migration:read`)
-belong to other REST routes; give a GraphQL key only the GraphQL scopes.
+API key has no scope graphql:write."). Other scopes (`read`, `publish`, `edit`, `remove`, `help`,
+`migration:read`, `cache` with `setup/managecache` for `cache.purge`, `webhooks` with `webhook/manage` or
+`graphql/administrate` for the changes of the set `webhooks`) belong to other REST routes and operations; give a key
+only the scopes its client needs. A route may accept any of several scopes: `RouteScopes[...]=read|graphql:read`.
 
 ## Keys limited to siteaccesses
 
@@ -149,7 +153,8 @@ an early answer never serves a limited key an answer made in another siteaccess.
 A public read key is the one kind of key designed to be shipped in a browser or an app. The kernel refuses to make one
 unless:
 
-- its **only** scope is `graphql:read` (it can never send a mutation or use another REST route);
+- its **only** scope is `graphql:read`: it can only read (GraphQL queries and subscriptions, the content REST API, the
+  OpenAPI document and the SDL, the read operations of the feature sets); it can never send a mutation or write;
 - it is limited to **at least one siteaccess**;
 - its **owner only reads**: no `content/create`, `content/edit` or `content/remove` of any kind. Create a dedicated
   user (for example `frontend-reader`) whose roles grant `content/read` on what the public may see, and nothing else.
@@ -158,7 +163,17 @@ unless:
 It has its own rate limit, `RateLimitPublicKey` (3000 per `RateLimitWindow`), shared by every visitor of the front end,
 instead of each visitor's address counting under `RateLimitAnonymous`.
 
+The shortest way is one command that makes the owner as well: `exp:graphql:public-key` creates the role
+"GraphQL public reader" (`content/read` as the anonymous user of the siteaccesses reads, and `apikey/create` with the
+scope `graphql:read`; no `user/login`), the hidden user group "GraphQL public readers" with the user `graphql-public`
+in it, and then the key, shown once. Run again, it reuses them.
+
 ```bash
+./console exp:graphql:public-key --siteaccess=site                     # what would be made
+./console exp:graphql:public-key --siteaccess=site,site_de --name='Shop front end' --apply
+./console exp:graphql:public-key --list
+./console exp:graphql:public-key --revoke=expk_4f2a9c1d7e3b --apply
+# with an owner of your own:
 ./console exp:graphql:keys --create --for=frontend-reader --scope=graphql:read --key-siteaccess=site --public --apply
 # or while switching the API on:
 ./console exp:graphql:enable --siteaccess=site --key-for=frontend-reader --key-public --apply
@@ -177,7 +192,8 @@ replace it when it is abused; the front end needs a deploy with the new key.
 |---|---|---|
 | The user's page **API access** (`/apikey/list`, linked from **My account**) | the user, with the policy `apikey/create` | name, scopes (only those the user's rights allow), siteaccesses, lifetime; shown once |
 | The console | an operator | `./console exp:graphql:keys --create --for=<login> --name='...' --scope=graphql:read[,graphql:write] [--key-siteaccess=a,b] [--public] [--days=90] --apply` |
-| While switching on | an operator | `./console exp:graphql:enable --siteaccess=site --key-for=<login> [--key-limited] [--key-public] [--scope=...] [--days=...] --apply` |
+| While switching on | an operator | `./console exp:graphql:enable --siteaccess=site --key-for=<login> [--key-name='...'] [--key-limited] [--key-public] [--scope=...] [--days=...] --apply` |
+| A public read key with its owner | an operator | `./console exp:graphql:public-key --siteaccess=site[,site_de] [--name='...'] [--new] [--days=...] --apply` |
 | Setup > GraphQL | an administrator with `graphql/administrate` | lists the API keys of every user |
 | Setup > oAuth admin > API keys (`/oauthadmin/keys`) | `oauthadmin/*` | every key of every user: filter, search, revoke |
 
@@ -283,7 +299,12 @@ cannot make the editor's browser change content. The session end point always ac
 | The owner of a public read key | the above, and **no** `content/create`, `content/edit`, `content/remove` |
 | The owner of a writing key | `content/read`, `content/edit`; `content/create` for the classes and places it creates; `content/publish` where the workflow requires it; `content/remove` to delete; `content/hide` to hide and reveal; for a move `content/edit` and `content/remove` at the old place and `content/create` at the new one; `section/assign`, `state/assign`, `content/restore` for those mutations; `content/versionread` to read others' drafts |
 | An editor using the playground | `graphql/playground`, `graphql/query` |
-| An administrator of the API | `graphql/administrate` (switches, cache, persisted queries, keys in Setup > GraphQL) |
+| An administrator of the API | `graphql/administrate` (switches, cache, persisted queries, keys in Setup > GraphQL; includes the webhooks) |
+| Who sees or manages the webhooks | `webhook/read`, `webhook/manage` ([webhook-policies](../bc/6.0/webhook-policies.md)) |
+| An editor of drafts over the API (`DraftEditing=enabled`) | `content/edit` on the draft's content; nothing more for `updateDraft` and `discardDraft` |
+| An editor of layouts over the API (`LayoutEditor=enabled`) | `explayouts_ui_api/edit` (`layoutDraft`, the layout mutations, layout preview tokens) |
+| A program purging caches (set `cache`) | `setup/managecache` (key scope `cache`) |
+| Who may authorize an OAuth app | `oauth/authorize` ([oauth-authorize-policy](../bc/6.0/oauth-authorize-policy.md)) |
 | The migrations queries | `migration/read` |
 | Who may make keys at all | `apikey/create` (with a `Scope` limitation listing the scopes allowed); no role has it in a new installation |
 
@@ -343,6 +364,7 @@ with status `401`: fix the key, do not retry.
 | `RateLimitPerMinute` | 120 | per key except public read keys, in APCu; 0 no limit |
 | `Scopes[graphql:read]`, `Scopes[graphql:write]` | `content/read`, `content/edit` | the policy behind each scope |
 | `RouteScopes[expGraphQLRestController_query]`, `[..._subscribe]` | `graphql:read` | the scope the routes need |
+| `RouteScopes[expContentApiRestController_*]` | `read\|graphql:read` | the content REST API: a value may name several scopes separated by `\|`, the key needs one of them |
 | `graphql.ini [GraphQLSettings] Introspection` | `signed-in` | who may read the schema |
 | `AnonymousMutations` / `AnonymousSubscriptions` | `disabled` | |
 | `RateLimit` / `RateLimitAnonymous` / `RateLimitPublicKey` / `RateLimitWindow` | 600 / 120 / 3000 / 60 | |

@@ -21,7 +21,7 @@ curl -s https://www.example.com/api/graphql -H 'Content-Type: application/json' 
   `ng_frontpage`): Listen Sie Ihre mit `./console exp:graphql:schema --format=summary` auf.
 - `EXP` ist die Adresse der Site (`EXP=https://www.example.com`); das JavaScript verwendet `const EXP =
   'https://www.example.com'` oder `process.env.EXP`.
-- `@exponentialcms/client` ist der SDK-Client ([exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client));
+- `@exponentialcms/client` ist der SDK-Client ([exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client#readme));
   jedes Rezept funktioniert auch mit einfachem `fetch`, wie Rezept 1 zeigt.
 - Serverseitiger Code verwendet einen Leseschlüssel in `EXPONENTIAL_API_KEY` (Scope `graphql:read`) und für
   Schreibzugriffe einen Schlüssel in `EXPONENTIAL_WRITE_KEY` (`graphql:read,graphql:write`); siehe
@@ -263,7 +263,7 @@ query Body($alias: String!) { node(urlAlias: $alias) { ... on ng_article { body 
 | Bedarf | Verwenden Sie |
 |---|---|
 | das eigene Markup der Site ist in Ordnung | `html` (gerendert von den Templates des Siteaccess) |
-| volle Kontrolle (ein Designsystem, eine native App) | `xml` mit [@exponentialcms/richtext](https://github.com/se7enxweb/exponentialcms-richtext) (in einen Baum parsen, HTML, Text oder Markdown mit eigenen Link- und Embed-Handlern rendern) |
+| volle Kontrolle (ein Designsystem, eine native App) | `xml` mit [@exponentialcms/richtext](https://github.com/se7enxweb/exponentialcms-richtext#readme) (in einen Baum parsen, HTML, Text oder Markdown mit eigenen Link- und Embed-Handlern rendern) |
 | Meta-Beschreibung, Suchausschnitt, Sprachausgabe | `text` oder `excerpt(length:)` |
 
 ```tsx
@@ -665,7 +665,7 @@ const receive = createWebhookReceiver({
 export async function POST(request: Request) { return webhookResponse(await receive(request)); }
 ```
 
-Hinweise: [@exponentialcms/next](https://github.com/se7enxweb/exponentialcms-next) verpackt dieses Muster (Tags für
+Hinweise: [@exponentialcms/next](https://github.com/se7enxweb/exponentialcms-next#readme) verpackt dieses Muster (Tags für
 gecachte Funktionen, die Webhook-Route, Vorschauen). Die Tags eines Ereignisses enthalten `p<ancestor>` der Pfade des
 Inhalts und `dq`, sodass auch Teilbaumlisten und Suchseiten neu validiert werden.
 
@@ -975,7 +975,7 @@ if (schemaHash !== expected) {
 }
 ```
 
-Hinweise: Erzeugen Sie die Typen mit [@exponentialcms/codegen](https://github.com/se7enxweb/exponentialcms-codegen) (es
+Hinweise: Erzeugen Sie die Typen mit [@exponentialcms/codegen](https://github.com/se7enxweb/exponentialcms-codegen#readme) (es
 liest `contentClasses`, was eine angemeldete Anfrage braucht) oder mit graphql-codegen aus `schema.graphql`; schreiben
 Sie den Hash daneben. Führen Sie `exp:graphql:persist queries/` (nur prüfen) auf Staging als zweites Gate aus.
 
@@ -1128,6 +1128,6 @@ dann können die Betreiber die Anfrage finden ([Betrieb](betrieb.md#eine-anfrage
 
 - [Hier beginnen und Glossar](README.md) · [GraphQL-API-Referenz](graphql-referenz.md) · [Datentypen](datentypen.md) ·
   [Cache-Tags und Invalidierung](caching-und-invalidierung.md) · [Ereignisse, Webhooks und Subscriptions](ereignisse-und-webhooks.md)
-- Das SDK: [exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client) und die Framework-Pakete im
+- Das SDK: [exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client#readme) und die Framework-Pakete im
   [Überblick](ueberblick.md#das-typescript-sdk)
 - Die Starter-Projekte: `./console exp:graphql:starter --list`

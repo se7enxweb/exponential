@@ -207,9 +207,9 @@ Die Eigenschaften der Eingabe sind die Positionsargumente der Funktion, in ihrer
 `rest.ini` wird mit 627 Funktionen ausgeliefert: die als headless-useful eingestuften **Lesefunktionen** der
 expservices-Bereiche, erzeugt mit `exp:api:ezjscore:inventory --allowlist --reads` auf der vollständigen Installation,
 ohne die Verwaltungsinterna (`expsessionadmin`, `expsession`, `expcache`, `expcronjob`, `expextension`, `exppackage`,
-`expsystem`, `expaudit`, `expworkflow`, der Katalog `expservices`). Nach Bereich: expnode 33, expuser 32, expobject 25,
-expclass 25, exptags 21, explayout 21, exporder 20, expurlalias 18, expproduct 18, expversion 17, expimage 17,
-expstats 16, expattribute 16, expsearch 15, expfile 15 und die übrigen Inhalts-, Benutzer-, Commerce-, Community-
+`expsystem`, `expaudit`, `expworkflow`, der Katalog `expservices`). Nach Bereich: expnode 31, expclass 25, expobject 22,
+exptags 21, explayout 21, expurlalias 18, expimage 17, expproduct 16, exporder 16, expstats 15, expfile 15,
+expsearch 14, expversion 13, expuser 12 und die übrigen Inhalts-, Benutzer-, Commerce-, Community-
 und Medienbereiche. Änderungen gibt jede Website selbst frei. Der Bereich selbst bleibt aus, bis eine Website ihn
 einschaltet.
 

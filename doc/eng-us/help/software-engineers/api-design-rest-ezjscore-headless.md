@@ -27,7 +27,7 @@ their own. The status of each protocol, with evidence and gaps, is in [API and p
 | Interface | For | Status |
 |---|---|---|
 | REST content API (`ezprestapi`) | reading and writing content from other systems and apps | partly complies with HTTP semantics |
-| OAuth 2.0 token endpoint | applications acting for a user | partly complies (no PKCE, no `state` on the server side) |
+| OAuth 2.0 token endpoint | applications acting for a user | PKCE (S256) and `state` since 6.0.15 ([PKCE and state](../../bc/6.0/oauth-pkce.md)) |
 | Personal API keys | scripts acting as one user, with scopes | Exponential 6.0.15 |
 | `ezjscore` call interface | JSON calls to PHP from JavaScript and apps | complies (JSON) |
 | `expservices` | named remote services on top of the call interface | see [Remote services and apps](../../guides/remote-services-and-apps.md) |
@@ -92,9 +92,11 @@ Details: [Headless Exponential](../creators/app-creators/headless-exponential.md
 
 ## Known gaps
 
-From the standard: no OpenAPI description of the kernel's REST API (Velocity publishes one for its own handlers only),
-no JSON:API, no conditional requests on writes found, no generic content webhooks, no incoming webhook endpoint, and
-the OAuth server lacks PKCE.
+From the standard: no OpenAPI description of REST v1/v2 (the content API of 6.0.15 has one, `/api/openapi.json`, and
+Velocity publishes one for its own handlers), no JSON:API, no conditional requests on writes found, and no incoming
+webhook endpoint. Content webhooks exist since 6.0.15 (signed, with retries: [Events, webhooks and
+subscriptions](../../headless/events-and-webhooks.md)), and the OAuth server supports PKCE
+([PKCE and state](../../bc/6.0/oauth-pkce.md)).
 
 ## Related pages
 

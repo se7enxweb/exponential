@@ -58,13 +58,25 @@ The API is **off** until it is switched on (`graphql.ini [GraphQLSettings] Enabl
 ./console exp:graphql:enable                                             # what would change (a diff), nothing written
 ./console exp:graphql:enable --siteaccess=site --apply                   # on, in the siteaccess site only
 ./console exp:graphql:enable --siteaccess=site --origin=https://shop.example.com --key-for=frontend --apply
+./console exp:graphql:enable --draft-editing --layout-editor --apply     # the opt-ins of the live editor (below)
 ```
 
 `exp:graphql:enable` writes `settings/override/graphql.ini.append.php` (`Enabled=enabled`, the siteaccess into
 `SiteAccessList[]`), with `--origin` the CORS settings of `rest.ini`, with `--key-for` a personal API key (shown once;
-`--key-limited`, `--key-public`, `--scope`, `--days`), checks that the schema builds, backs up every file it changes,
+`--key-name`, `--key-limited`, `--key-public`, `--scope`, `--days`; for a public read key with its own read-only
+owner use `exp:graphql:public-key`, see [Authentication](authentication.md#public-read-keys)), checks that the schema builds, backs up every file it changes,
 clears the INI caches, and prints the end point, a curl example and the playground. Or do it in **Setup > GraphQL**
 (policy `graphql/administrate`).
+
+**The REST content API and the feature sets follow.** `rest.ini [ContentApiSettings] Enabled=graphql` (the default)
+switches `/api/content/v1`, `/api/openapi.json` and `/api/graphql/schema.graphql` on wherever the GraphQL API is on.
+The feature sets stay off until named in `rest.ini [ApiOperationSettings] EnabledSetList[]` ([Feature
+sets](feature-sets.md)).
+
+**Two opt-ins, off by default.** `--draft-editing` sets `DraftEditing=enabled` (the mutations `updateDraft` and
+`discardDraft`); `--layout-editor` sets `LayoutEditor=enabled` (`layoutDraft`, `layoutPreview`, the layout mutations
+and the event `layout.publish`, with explayouts active). Switch `LayoutEditor` on in the siteaccess where layouts are
+published too, or the event is not written. See [Layouts](layouts.md).
 
 By hand:
 
@@ -324,7 +336,7 @@ Under Velocity (Exponential's persistent-worker server) the API behaves the same
 
 | Back up | Why |
 |---|---|
-| the database | keys (`expapikey`), content, the audit |
+| the database | keys (`expapikey`), webhook end points made in Setup > GraphQL or through the API (`exp_webhook_endpoint`), content, the audit |
 | `var/<site>/graphql/persisted/` | clients call these queries by name |
 | `settings/override/graphql.ini.append.php`, `rest.ini.append.php` | the switches, webhooks, CORS |
 | the secret store (Setup > Secrets) and `EXP_SECRET_KEY` / `var/secrets/exp_secret.key` | webhook signing secrets; preview tokens depend on the secret key |
@@ -346,7 +358,12 @@ valid again: revoke them anew.
 | `exp:graphql:query` | run a query as a user (`--as`), a file, a persisted query (`--id`), `--format=table` |
 | `exp:graphql:persist` | check, store, list and remove persisted queries |
 | `exp:graphql:keys` | list, create and revoke API keys with GraphQL scopes |
-| `exp:graphql:webhooks` | list, add, remove, test webhooks; deliver; the log |
+| `exp:graphql:public-key` | a public read key with its read-only owner (role, hidden group, user) in one step; list, revoke |
+| `exp:graphql:schema:export` | the SDL of a siteaccess to a file, with its hash in `<file>.sha` |
+| `exp:graphql:webhooks` | list, add, remove, test webhooks; deliver; the log; `--import` into the table `exp_webhook_endpoint`; `--rotate` with `--grace`; `--replay` with `--from`, `--to`, `--result` |
+| `exp:api:contract`, `exp:api:contract:check` | the contract's versions and hashes (`--check=<hash>`); a breaking change against a saved OpenAPI document |
+| `exp:api:openapi:export`, `exp:api:operations:export` | the OpenAPI document of a siteaccess (`--core`: without classes); the document of every feature-set operation |
+| `exp:api:ezjscore:inventory` | the ezjscore server functions a site could bridge ([The services bridge](services-bridge.md)) |
 | `exp:graphql:starter` | write a starter front end (html, next, nuxt, astro, expo) |
 | `exp:graphql:bench` | measure the end point |
 | `php bin/php/ezcache.php --clear-id=graphql` | expire the response cache |

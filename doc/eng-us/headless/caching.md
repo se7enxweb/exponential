@@ -276,12 +276,12 @@ The framework packages tie the tags to the framework's cache:
 
 | Package | Cache | Purge |
 |---|---|---|
-| [@exponentialcms/next](https://github.com/se7enxweb/exponentialcms-next) | the Next.js data cache (`fetch` tags, `unstable_cache`) | a webhook route that calls `revalidateTag()` |
-| [@exponentialcms/nuxt](https://github.com/se7enxweb/exponentialcms-nuxt) | the Nitro cache with a tag index | the webhook handler |
-| [@exponentialcms/sveltekit](https://github.com/se7enxweb/exponentialcms-sveltekit) | the page's purge tags in load functions | the webhook route |
-| [@exponentialcms/astro](https://github.com/se7enxweb/exponentialcms-astro) | cached pages | the webhook end point |
-| [@exponentialcms/edge](https://github.com/se7enxweb/exponentialcms-edge) | answers in the edge cache | the webhook fetch handler |
-| [@exponentialcms/node](https://github.com/se7enxweb/exponentialcms-node) | CDN tag headers for Express, Fastify, Hono | the webhook route |
+| [@exponentialcms/next](https://github.com/se7enxweb/exponentialcms-next#readme) | the Next.js data cache (`fetch` tags, `unstable_cache`) | a webhook route that calls `revalidateTag()` |
+| [@exponentialcms/nuxt](https://github.com/se7enxweb/exponentialcms-nuxt#readme) | the Nitro cache with a tag index | the webhook handler |
+| [@exponentialcms/sveltekit](https://github.com/se7enxweb/exponentialcms-sveltekit#readme) | the page's purge tags in load functions | the webhook route |
+| [@exponentialcms/astro](https://github.com/se7enxweb/exponentialcms-astro#readme) | cached pages | the webhook end point |
+| [@exponentialcms/edge](https://github.com/se7enxweb/exponentialcms-edge#readme) | answers in the edge cache | the webhook fetch handler |
+| [@exponentialcms/node](https://github.com/se7enxweb/exponentialcms-node#readme) | CDN tag headers for Express, Fastify, Hono | the webhook route |
 
 A minimal tag-indexed cache of your own (any runtime):
 
@@ -352,6 +352,10 @@ php bin/php/ezcache.php --clear-tag=content --allow-root-user       # content ca
 Setup > GraphQL shows the response cache (entries, size, last expiry) and clears it (`graphql/administrate`). Clearing
 the content caches as a whole writes a `clear` event (with `data.scope` `content` or `graphql`) to receivers that ask
 for it; purge `ez-all` then.
+
+A program can do the same by tag through the feature set `cache` ([Cache: state and purge](cache.md)):
+`POST /api/content/v1/cache/purge` with `{"tags":["c57","l59"]}` purges the kernel's own HTTP cache by those tags and
+expires the response cache (policy `setup/managecache`, key scope `cache`).
 
 ## Settings
 

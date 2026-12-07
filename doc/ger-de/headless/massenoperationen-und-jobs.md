@@ -16,7 +16,7 @@ Fortschritt und bricht sie ab. Die Jobs der Job-Warteschlange (expqueue) sind de
 
 Angeboten werden die Typen aus `rest.ini [BulkApiSettings] ContentJobTypeList[]`, die registriert sind
 (`content.ini [ContentJobSettings] JobTypes[]`): standardmäßig `remove`, `copy`, `move`, `hide`, `reveal`, `section`,
-`state`, `addlocation`, `removelocation`. Paketinstallationen, Audit-Exporte, Handbücher, Übertragungen und Moderation
+`state`, `addlocation`, `removelocation`, `contentexport`, `contentimport`. Paketinstallationen, Audit-Exporte, Handbücher, Übertragungen und Moderation
 bleiben in der Administration.
 
 **Wer.** Nur angemeldete Benutzer, nie eine öffentliche Anfrage. Beim Start gelten die Regeln des Typs für den
@@ -29,7 +29,9 @@ Kopie), wie auf den Job-Seiten; jeder andere Job antwortet 404 wie ein unbekannt
 **Antworten.** Ein Job ohne Prozessdaten des Workers, Stapel und Protokoll (die bleiben auf den Job-Seiten). Fehler:
 404 `unknown_type` (ein nicht angebotener Typ), 422 `refused` (der Typ lehnt die Operation ab: fehlender Knoten, kein
 Recht, Verschieben in den eigenen Teilbaum), 409 `locked` (ein anderer Job hält den Teilbaum), 409 `conflict`
-(Abbrechen eines beendeten Jobs), 403 (`all=true` ohne `content/jobs`). Anlegen und Abbrechen protokolliert die
+(Abbrechen eines beendeten Jobs), 403 (`all=true` ohne `content/jobs`). Der Download eines Exports: 404 für einen
+Job, der kein Export ist, 403 für jeden außer seinem Besitzer oder `content/jobs`, 409 `not_ready`, bevor der Export
+fertig ist, 503 `unavailable` ohne Geheimnisspeicher zum Signieren des Downloads. Anlegen und Abbrechen protokolliert die
 Engine im Audit (`content.job.create`, `content.job.cancel`).
 
 **Standardmäßig aus.** Pro Siteaccess einschalten:

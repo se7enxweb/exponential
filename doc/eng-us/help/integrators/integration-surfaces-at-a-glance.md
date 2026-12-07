@@ -78,7 +78,7 @@ Plan the following as custom work, or choose another approach:
 
 | Not provided | What to do instead |
 |---|---|
-| An OpenAPI description of the content API | Document your routes in your interface specification ([template](interface-specification-template.md)) |
+| An OpenAPI description of REST v1/v2 and of your own REST providers | The content API of 6.0.15 has one (`/api/openapi.json`, [The content REST API](../../headless/rest-and-openapi.md)); document other routes in your interface specification ([template](interface-specification-template.md)) |
 | XML-RPC | Not implemented; use REST or SOAP |
 | SAML or an OpenID Connect provider | Write a login or SSO handler, or put an identity-aware proxy in front ([Single sign-on](single-sign-on-and-social-login.md)) |
 | Content webhooks without GraphQL | The GraphQL webhooks above need the GraphQL end point switched on; otherwise use the audit webhook sink with `content.object.publish` switched on ([Audit webhooks](outgoing-webhooks-from-the-audit-trail.md)), or a workflow event or event listener of your own |

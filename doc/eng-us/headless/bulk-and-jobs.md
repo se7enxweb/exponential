@@ -17,7 +17,7 @@ operation without writing anything, starts it, follows its progress and cancels 
 
 The types offered are those of `rest.ini [BulkApiSettings] ContentJobTypeList[]` that are registered
 (`content.ini [ContentJobSettings] JobTypes[]`): by default `remove`, `copy`, `move`, `hide`, `reveal`, `section`,
-`state`, `addlocation`, `removelocation`. Package installs, audit exports, help manuals, transfers and moderation stay
+`state`, `addlocation`, `removelocation`, `contentexport`, `contentimport`. Package installs, audit exports, help manuals, transfers and moderation stay
 in the administration.
 
 ```bash
@@ -37,7 +37,9 @@ the job pages; any other job answers 404, as an unknown one. Mutations need the 
 **Answers.** A job without the worker's process data, its batches and its log (those stay on the job pages). Errors:
 404 `unknown_type` (a type not offered), 422 `refused` (the type refused the operation: a missing node, no
 permission, a move into its own subtree), 409 `locked` (another job holds the subtree), 409 `conflict` (cancel of a
-finished job), 403 (`all=true` without `content/jobs`). Creating and cancelling are audited by the engine
+finished job), 403 (`all=true` without `content/jobs`). The download of an export: 404 for a job that is not an
+export, 403 for anyone but its owner or `content/jobs`, 409 `not_ready` before the export is done, 503 `unavailable`
+without a secret store to sign the download. Creating and cancelling are audited by the engine
 (`content.job.create`, `content.job.cancel`).
 
 **Off by default.** Switch it on per siteaccess:

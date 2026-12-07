@@ -88,8 +88,8 @@ curl -s -X POST -H "Authorization: Bearer $KEY" -H 'Content-Type: application/js
 # {"contentId":116,"attribute":"image","version":2,"focalPoint":{"x":0.25,"y":0.4},"crop":{"x":0.1,"y":0,"width":0.8,"height":1}}
 ```
 
-`content/edit`, and only the author of the draft; 409 `not_a_draft` for any other version, 409 `unsupported` for an
-SVG or an image without a stored original, 422 for values outside 0 to 1.
+`content/edit`, and only the author of the draft (else 403 `forbidden`); 409 `not_a_draft` for any other version,
+409 `unsupported` for an SVG or an image without a stored original, 422 `invalid` for values outside 0 to 1.
 
 ## Uploading a file into a draft (signed uploads)
 
@@ -98,7 +98,7 @@ with the key:
 
 | Step | REST | GraphQL | What |
 |---|---|---|---|
-| 1 sign | `POST /api/content/v1/media/uploads` | `mediaUploadSign` | `contentId`, `version` (a draft of yours, e.g. from `editorialDraftsCreate`), `attribute`, `name`, `type`, `size`: answers the `url` to send the file to, `method` PUT, `headers`, `maxBytes` and the `upload` |
+| 1 sign | `POST /api/content/v1/media/uploads` | `mediaUploadSign` | `contentId`, `version` (a draft of yours, e.g. from `editorialDraftsCreate`), `attribute`, `name`, `size`, optionally `type` (the MIME type) and `language`: answers the `url` to send the file to, `method` PUT, `headers`, `maxBytes` and the `upload` |
 | 2 send | `PUT <url>` (`/api/content/v1/media/uploads/{uploadId}/file?expires=&signature=`) | - | the file as the body, **no key**: the signature is the permission; one file, at most the signed size |
 | 3 commit | `POST /api/content/v1/media/uploads/{uploadId}/commit` | `mediaUploadCommit` | writes the checked file into the field of the draft (`text`: the alternative text of an image, the shown name of a file); the draft is not published |
 
@@ -138,6 +138,8 @@ who signed it; nobody else sees or commits it.
 | 410 | `expired` | the upload expired before its file came |
 | 413 | `too_large` | more bytes than the upload was signed for |
 | 422 | `too_large` / `refused` | a size above `MaxUploadSize` when signing; refused by `UploadCheckList[]` |
+| 422 | `invalid` | the commit could not store the file in the field |
+| 500 | `internal` | the upload could not be prepared or written on the server |
 
 ## Tests
 

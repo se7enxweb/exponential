@@ -26,7 +26,7 @@ Tests liegen und was fehlt.
 | OAuth 2.0 / OpenID Connect, Client für Social Login | RFC 6749, RFC 7636, OIDC Core 1.0 | **Teilweise erfüllt** | Extension `sevenx_authentication_2fa`: Authorization-Code-Flow mit `state` und PKCE S256; ID-Tokens werden nicht validiert |
 | REST über HTTP | HTTP-Semantik, RFC 9110 | **Teilweise erfüllt** | `ezprestapi`-Routen `/api/ezp/v1`, `/api/ezp/v2`; Statusklassen in `kernel/private/rest/classes/` |
 | JSON | RFC 8259 | **Erfüllt** | `ezpRestJsonView` (`application/json`, UTF-8), Aufrufschnittstelle von `ezjscore` |
-| OpenAPI-Beschreibung | 3.x | **Nicht anwendbar** (Kernel) | kein OpenAPI-Dokument für die REST-API des Kernels; Velocity veröffentlicht eines für seine eigenen Handler |
+| OpenAPI-Beschreibung | 3.1 | **Erfüllt** (Inhalts-API); **Nicht anwendbar** (REST v1/v2) | die Inhalts-API von 6.0.15 liefert ein OpenAPI-3.1-Dokument, das aus den Inhaltsklassen und den Funktionsbereichen erzeugt wird (`/api/openapi.json`, `expContentApiOpenApi`; [Die Content-REST-API](../headless/rest-und-openapi.md)); keines für REST v1/v2; Velocity veröffentlicht eines für seine eigenen Handler |
 | WebDAV | RFC 4918 | **Teilweise erfüllt** | `index_webdav.php`, `kernel/private/classes/webdav/` auf Basis von `se7enxweb/expcomponents-webdav`; Sperr-Eigentümerschaft nicht implementiert |
 | SOAP | 1.1 (W3C Note) | **Teilweise erfüllt** | `lib/ezsoap/`, `index_soap.php`, `settings/soap.ini [GeneralSettings] EnableSOAP=false`; keine WSDL |
 | XML-RPC | Spezifikation von 1999 | **Nicht anwendbar** | nicht implementiert |
@@ -200,8 +200,11 @@ Das JavaScript Object Notation (JSON) Data Interchange Format, IETF RFC 8259 (De
 
 ## OpenAPI und JSON:API
 
-Die REST-API des Kernels hat keine OpenAPI-Beschreibung und folgt nicht JSON:API; keiner der beiden Standards trifft
-auf sie zu. Velocity, der separat paketierte Webserver, veröffentlicht `/.well-known/openapi.json` für seine eigenen
+Die Inhalts-API von 6.0.15 (`/api/content/v1`) wird durch ein OpenAPI-3.1-Dokument beschrieben, das aus den
+Inhaltsklassen und den eingeschalteten Funktionsbereichen erzeugt wird (`/api/openapi.json`; in der CI auf Gültigkeit
+geprüft, Workflow `api-contract.yml`; [Die Content-REST-API](../headless/rest-und-openapi.md)). Die ältere REST-API
+v1/v2 hat keine OpenAPI-Beschreibung. Keine der REST-Routen des Kernels folgt JSON:API.
+Velocity, der separat paketierte Webserver, veröffentlicht `/.well-known/openapi.json` für seine eigenen
 Handler ([Velocity: Discovery, Föderation und Deployment](../funktionen/6.0/velocity-erkennung-foederation-und-deployment.md));
 dieses Dokument beschreibt die Inhalts-API nicht. **Nicht anwendbar** auf den Kernel.
 
@@ -290,7 +293,7 @@ IETF Atom Syndication Format, RFC 4287 (Dezember 2005). OPML 2.0 listet Feeds au
 - **Import** (`kernel/classes/ezrssimport.php`, Cronjob-Teil `kernel/private/classes/cronjobs/rssimport.php`): RSS
   0.91, 0.92, 1.0 und 2.0, gelesen mit abgewiesenen externen Entitäten und abgeschaltetem Netzwerk (`LIBXML_NONET`).
 - Leitfäden: [RSS-Feeds](../anleitungen/rss-feeds.md), [RSS: Feeds für Apple Podcasts, eine seitenweise Feed-Liste und
-  sicherere Exporte](../features/6.0/rss-podcast-and-feed-list.md), [OPML-Exporte](../bc/6.0/opml.md).
+  sicherere Exporte](../funktionen/6.0/rss-podcast-und-feed-liste.md), [OPML-Exporte](../bc/6.0/opml.md).
 - Tests: `tests/tests/kernel/classes/eZRSSExportTest.php`, `eZRSSExportOPMLItemTest.php`.
 
 ### Status

@@ -23,24 +23,31 @@ how it authenticates, how its answers look and what the server team must set up.
 
 ## The short answer
 
-Read content with the **REST API** (`/api/ezp/v1` or `/api/ezp/v2`). Use the **remote services** (`expservices`) for
+**On Exponential 6.0.15 with the headless API switched on**, use it first: the GraphQL API (`/api/graphql`) or the
+content REST API (`/api/content/v1`, described by an OpenAPI document you generate your client from) read content
+with search, image aliases, deep links by URL alias, languages and writes, and the feature sets add media uploads,
+forms, commerce, notifications and more. It sends CORS headers, has public read keys meant for apps, and the
+TypeScript SDK is available on npm as `@exponentialcms/*`. See [Headless Exponential: start here](../../headless/README.md)
+and the column "Headless API" below.
+
+Without it: read content with the **REST API** (`/api/ezp/v1` or `/api/ezp/v2`). Use the **remote services** (`expservices`) for
 what REST does not offer: search, image alias URLs, URL aliases, languages, updating content. Ask a PHP developer for
 an **ezjscore server function** only when neither has what a screen needs.
 
 ## By task
 
-| Task | REST API | expservices | Read |
-|---|---|---|---|
-| Read one item with its fields | `GET /content/node/<id>?ResponseGroups=Fields` | `expnode::get`, `expnode::dataMap` | [Reading a node](rest-api/reading-a-node.md) |
-| List a folder, paged | `GET /content/node/<id>/list/offset/<n>/limit/<n>` | `expnode::children` | [Listing children and pagination](rest-api/listing-children-and-pagination.md) |
-| Count children | `GET /content/node/<id>/childrenCount` | `expnode::childrenCount` | same |
-| Search | none | `expsearch::search` | [Searching content](json-endpoints/searching-content.md) |
-| Image in a screen size | none (original path only) | `expimage::url`, `expimage::urls` | [Image aliases for screen sizes](media-and-images/image-aliases-for-screen-sizes.md) |
-| Item by URL path (deep link) | none | `expnode::getByPath` | [Node ids, remote ids and deep links](content-modeling/node-ids-remote-ids-and-deep-links.md) |
-| Create and publish | `POST /api/ezp/v2/content/node/create` | `expnode::create` | [Creating and removing content](rest-api/creating-and-removing-content.md) |
-| Update | `POST` or `PUT /api/ezp/v2/content/node/<id>` (a new version; `ezprestapi` 1.2.9) | `expnode::update` | [Creating and removing content](rest-api/creating-and-removing-content.md), [Writing through expservices](json-endpoints/writing-through-expservices.md) |
-| Remove | `DELETE /api/ezp/v2/content/node/delete/<id>` | `expnode::remove` | [Creating and removing content](rest-api/creating-and-removing-content.md) |
-| Languages of the site | none | `explanguage::prioritized`, `explanguage::languages` | [Multilingual content](content-modeling/multilingual-content.md) |
+| Task | Headless API (6.0.15) | REST API | expservices | Read |
+|---|---|---|---|---|
+| Read one item with its fields | `GET /api/content/v1/locations/<id>`, GraphQL `node(id:)` | `GET /content/node/<id>?ResponseGroups=Fields` | `expnode::get`, `expnode::dataMap` | [Reading a node](rest-api/reading-a-node.md) |
+| List a folder, paged | `GET /api/content/v1/locations/<id>/children?limit=&cursor=`, GraphQL `children` | `GET /content/node/<id>/list/offset/<n>/limit/<n>` | `expnode::children` | [Listing children and pagination](rest-api/listing-children-and-pagination.md) |
+| Count children | `total` of a page, GraphQL `totalCount` | `GET /content/node/<id>/childrenCount` | `expnode::childrenCount` | same |
+| Search | `GET /api/content/v1/search?q=`, GraphQL `search`, the set `search` | none | `expsearch::search` | [Searching content](json-endpoints/searching-content.md) |
+| Image in a screen size | `imageAliases=` on every content route, GraphQL `variations(aliases:)`, the set `media` | none (original path only) | `expimage::url`, `expimage::urls` | [Image aliases for screen sizes](media-and-images/image-aliases-for-screen-sizes.md) |
+| Item by URL path (deep link) | `GET /api/content/v1/resolve?path=`, GraphQL `node(urlAlias:)` | none | `expnode::getByPath` | [Node ids, remote ids and deep links](content-modeling/node-ids-remote-ids-and-deep-links.md) |
+| Create and publish | GraphQL `createContent` | `POST /api/ezp/v2/content/node/create` | `expnode::create` | [Creating and removing content](rest-api/creating-and-removing-content.md) |
+| Update | GraphQL `updateContent`, drafts with `DraftEditing` | `POST` or `PUT /api/ezp/v2/content/node/<id>` (a new version; `ezprestapi` 1.2.9) | `expnode::update` | [Creating and removing content](rest-api/creating-and-removing-content.md), [Writing through expservices](json-endpoints/writing-through-expservices.md) |
+| Remove | GraphQL `deleteContent` | `DELETE /api/ezp/v2/content/node/delete/<id>` | `expnode::remove` | [Creating and removing content](rest-api/creating-and-removing-content.md) |
+| Languages of the site | GraphQL `siteaccess { languages }`, the set `i18n` | none | `explanguage::prioritized`, `explanguage::languages` | [Multilingual content](content-modeling/multilingual-content.md) |
 
 The expservices names come from the service declarations in `extension/expservices/classes/`; the full catalog is
 in the [expservices reference](../../bc/6.0/backend_ezjscore_services.md).

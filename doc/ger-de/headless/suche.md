@@ -82,7 +82,9 @@ den man als Nächstes schreiben sollte. Braucht die neue Richtlinien-Funktion `s
 
 | HTTP | `code` | Wann |
 |---|---|---|
-| 400 | `bad_request` | ein Datum, das keines ist; ein Parameter außerhalb seines Schemas (mit `errors`) |
+| 400 | `bad_request` | ein Datum, das keines ist |
+| 422 | `invalid` | ein Parameter außerhalb seines Schemas (mit `errors[]`) |
+| 422 | `refused` | `search.saved.create` hat die gespeicherte Suche abgelehnt |
 | 401 / 403 | `unauthorized` / `forbidden` | `search.top` ohne `search/stats` |
 | 404 | `not_found` | der Bereich ist aus |
 | 404 | `not_found` | `search.similar`: ein Knoten, den es nicht gibt oder den der Anfragende nicht lesen darf; eine gespeicherte Suche, die nicht die eigene ist |

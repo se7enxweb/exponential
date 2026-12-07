@@ -83,8 +83,10 @@ FrankenPHP ist die Alternative ([Server und Deployment](server-und-deployment.md
 
 ## Gibt es GraphQL?
 
-Nicht in Exponential 6; seine APIs sind REST, ezjscore und expservices. Die auf Symfony basierenden Plattformprodukte
-liefern GraphQL mit ([REST- und JSON-APIs](rest-und-json-apis.md), [Die Plattformprodukte](die-plattformprodukte.md)).
+Ja, seit Exponential 6.0.15: die GraphQL-API unter `/api/graphql`, mit einer Inhalts-REST-API (`/api/content/v1`) und
+einem OpenAPI-3.1-Dokument, das aus den Inhaltsklassen erzeugt wird, ausgeschaltet, bis eine Website sie einschaltet
+([Headless Exponential: Beginnen Sie hier](../../headless/README.md)). REST v1/v2, ezjscore und expservices bleiben
+([REST- und JSON-APIs](rest-und-json-apis.md)).
 
 ## Wie teste ich?
 

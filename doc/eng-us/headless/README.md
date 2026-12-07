@@ -1,9 +1,10 @@
 # Headless Exponential: start here
 
 **What this is.** The documentation of everything a program needs to use an Exponential installation as a headless
-content repository: the GraphQL API at `/api/graphql`, its keys and tokens, its cache tags, its event journal with
+content repository: the GraphQL API at `/api/graphql`, the content REST API at `/api/content/v1` with its OpenAPI
+document, the feature sets of the API contract (search, media, forms, commerce, webhooks ...), its keys and tokens, its cache tags, its event journal with
 webhooks and subscriptions, and the CORS, rate-limit and request-shield rules in front of it. The
-[@exponentialcms TypeScript SDK](https://github.com/se7enxweb/exponentialcms-client) is built on exactly these
+[@exponentialcms TypeScript SDK](typescript-sdk.md) (available on npm as `@exponentialcms/*`) is built on exactly these
 features, so these pages are also the reference behind every SDK package.
 
 **When to use it.** Read this section when you build a front end, an app, a static site, a search index or an
@@ -43,10 +44,10 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 2i | [Languages (i18n)](i18n.md) | the set i18n: the fallback order of a siteaccess, the translations of an item (outdated, missing), translation coverage of a subtree |
 | 2j | [SEO and routing](seo-and-routing.md) | the set seo: resolve every address as the site does (redirects, aliases, wildcards, not found), hreflang alternates, sitemap entries, the redirects of old addresses |
 | 2k | [The webhooks API](webhooks-api.md) | the set webhooks: end points with their state, the delivery log, a signed test ping, every event kind; create, update and delete end points, rotate the signing secret (shown once); never a stored secret or token in an answer |
-| 2l | [Accounts (self-service)](accounts.md) | the set account: who am I, preferences a site opens, the own API keys (an API key never makes a key; no 2FA through the API) |
+| 2l | [Accounts (self-service)](accounts.md) | the set account: who am I, profile and picture, e-mail address, password, sessions, preferences a site opens, the own API keys, data export and deletion requests (an API key never makes a key; no 2FA through the API) |
 | 2m | [Multi-site](multi-site.md) | the set sites: the siteaccesses a requester may see with languages, root node, design and address, reviewed settings (never a secret) |
 | 2n | [Analytics and audit](analytics-and-audit.md) | the sets analytics and audit: view counts, popular content, publishing per day; the audit log with the console's filters, chain states |
-| 2o | [Bulk operations and content jobs](bulk-and-jobs.md) | the set bulk: plan (dry run), start, follow and cancel the kernel's content jobs (subtree remove, copy, move, hide, section, state, locations) |
+| 2o | [Bulk operations and content jobs](bulk-and-jobs.md) | the set bulk: plan (dry run), start, follow and cancel the kernel's content jobs (subtree remove, copy, move, hide, section, state, locations, content export and import); the set migration: the state and runs of the migrations |
 | 2p | [The event feed](events-feed.md) | the set events: the event journal as a paged feed after a cursor, as the requester may read it (the polling counterpart of subscriptions and webhooks) |
 | 2q | [Forms](forms.md) | the set forms: the fields and JSON Schema of an information collection form, submitting it as the form view does (rules, validation, mail), its submissions for editors |
 | 2r | [Commerce](commerce.md) | the set commerce: products with prices (VAT, discounts, another currency) and options, the customer's own orders, basket (token or user), checkout through the shop's operations and gateways, wish list |
@@ -68,6 +69,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 2z | [Content classes](content-classes.md) | the set contentclasses: the class definitions as the class pages show them (groups, patterns, default sort, translations, object counts, every attribute, datatypes); read only (class/*) |
 | 2z | [URL aliases and wildcards](url-aliases.md) | the set urlaliases: the generated and custom aliases of a node, URL wildcards; add and remove as the URL alias pages do (content/urltranslator) |
 | 2z | [Notifications](notifications.md) | the set notifications: the requester's user notifications, unread count, read, dismiss, types, one's own channel preferences per type |
+| 2z | [Layouts](layouts.md) | pages of Exponential Layouts: the published layout with zones and blocks, shared layouts, cache tags, the opt-in layout editor (drafts, blocks, publish, previews), the SDK package |
 | 2a | [Datatypes in GraphQL](datatypes.md) | the GraphQL shape of every datatype when read, and the string format of every datatype when written |
 | 3 | [Authentication](authentication.md) | anonymous access, personal API keys, public read keys, keys limited to siteaccesses, OAuth tokens, sessions; rotation; the roles and policies needed |
 | 4 | [Cache tags and invalidation](caching.md) | the response cache, ETags, HTTP caching, CDN purging and the SDK's cache |
@@ -176,7 +178,8 @@ The general glossary of Exponential is [glossary.md](../glossary.md).
 | The feature page | [The GraphQL API](../features/6.0/graphql.md) |
 | Personal API keys | [Personal API keys](../guides/api-keys.md) (guide), [api-keys.md](../bc/6.0/api-keys.md) (upgrade notes) |
 | CORS of the REST layer | [CORS for the REST API](../bc/6.0/rest-cors.md) |
+| Upgrading to 6.0.15 | [headless-api.md](../bc/6.0/headless-api.md) (upgrade notes: what the headless API brings, the database steps, switching it on) |
 | Webhook policies | [webhook-policies.md](../bc/6.0/webhook-policies.md) (upgrade notes: `webhook/read`, `webhook/manage`) |
 | Webhook end points in the database | [webhook-endpoint-table.md](../bc/6.0/webhook-endpoint-table.md) (upgrade notes: table `exp_webhook_endpoint`, `--import`) |
 | The request shield | [The request shield](../features/6.0/request-shield.md), [Setting up the request shield](../guides/request-shield.md) |
-| The SDK | [exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client) and the framework packages listed in the [overview](overview.md#the-typescript-sdk) |
+| The SDK | [exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client#readme) and the framework packages listed in the [overview](overview.md#the-typescript-sdk) |

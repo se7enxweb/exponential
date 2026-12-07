@@ -105,8 +105,8 @@ Für einen einzelnen Endpunkt in Ordnung; für alles Größere verwenden Sie ein
 |---|---|---|
 | Ressourcen aus Modellen | generiert | die Inhalts-API deckt Inhalte ab; eigene Ressourcen sind Routen eines REST-Providers |
 | Serialisierung | Serializer, Resources | Ihr Controller baut Arrays; REST gibt Felder zurück, optional als XHTML gerendert |
-| OpenAPI-Dokumentation | generiert | nicht generiert |
-| GraphQL | als Pakete verfügbar | nicht in Exponential 6; die Symfony-Plattformprodukte bieten es ([Die Plattformprodukte](die-plattformprodukte.md)) |
+| OpenAPI-Dokumentation | generiert | für die Inhalts-API seit 6.0.15 generiert: `/api/openapi.json` aus den Inhaltsklassen und den Funktionsbereichen ([Die Content-REST-API](../../headless/rest-und-openapi.md)); nicht für REST v1/v2 oder Ihre eigenen Provider |
+| GraphQL | als Pakete verfügbar | im Kernel seit 6.0.15, `/api/graphql`, ausgeschaltet, bis es eingeschaltet wird ([GraphQL-API-Referenz](../../headless/graphql-referenz.md)) |
 | Authentifizierung | Tokens, OAuth | API-Schlüssel, OAuth2, expservices-Tokens |
 
 ## Verwandte Seiten
