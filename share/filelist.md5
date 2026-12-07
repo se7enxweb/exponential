@@ -32246,4 +32246,3 @@ fec5d5a8486520b95a93fb7031bdae6b  kernel/classes/upgrade/steps/expupgradestepcon
 b91cd633702310c7ea384f827119542c  openspec/changes/add-api-content-locks/tasks.md
 5b247a12bfdbcb605df3c37669e2cff0  tests/tests/kernel/classes/api/expApiEditorialOperationsTest.php
 cf8f6aa4ab76b2966e6ff5170b202ee3  tests/tests/kernel/classes/expContentLockTest.php
-3b5f990a3438a10fe91665316fa7af04  .phpunit.cache/test-run-history
