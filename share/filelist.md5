@@ -32,7 +32,7 @@ da08b7036fa3ea877d5b1208eeb18149  CONTRIBUTING.md
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-540d417105d26226eaa25bb22a19d479  autoload/ezp_kernel.php
+9f903af7b7d1f2ba8e26458c6e49e28f  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -13724,7 +13724,7 @@ f9c1b32a75bd2edbc8184732bf534afa  doc/eng-us/standards/patterns/module-view.md
 aa57a726dc0740993dd6d133be08b6f5  doc/eng-us/standards/patterns/value-object.md
 96f72b089201975aefdf81972c112f5a  doc/eng-us/standards/patterns/workflow-event.md
 9c4512b5494338d752c1d6de747a2878  doc/eng-us/standards/php-and-composer.md
-87df41521cce4e5a98523c7ca712a585  doc/eng-us/standards/planned-changes-with-openspec.md
+b28767110abb28c6847556ab39d137bf  doc/eng-us/standards/planned-changes-with-openspec.md
 31a8b4b37b1e81858be9ab41d77db05a  doc/eng-us/standards/privacy.md
 fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
@@ -23532,7 +23532,7 @@ aa6410529e6e248086ac638655440bc5  doc/ger-de/standards/apis-und-protokolle.md
 895087530b3b9a0d16ffd2c63a217928  doc/ger-de/standards/datenbanken-und-sql.md
 182aa838e35c4d7562910e0049130398  doc/ger-de/standards/datenschutz.md
 169104cdf8d670bcd81533d69c602ca6  doc/ger-de/standards/dokumentation-und-veroeffentlichung.md
-e780e3e0377df2f891edd35e8bcade8b  doc/ger-de/standards/geplante-aenderungen-mit-openspec.md
+a79db9a3c6c7076a7ba198771ff899c4  doc/ger-de/standards/geplante-aenderungen-mit-openspec.md
 fa3f046274916cda2ef3f9d4f2556b93  doc/ger-de/standards/internationalisierung.md
 ea1da7df313d79fe60797487451d4584  doc/ger-de/standards/kopfzeile.txt
 cb1b1be62c82c33a8d2e77dc6ef248f4  doc/ger-de/standards/muster/README.md
@@ -25340,7 +25340,7 @@ c177b1187c67f562007719743cafbb27  kernel/classes/ezdiscountsubrulevalue.php
 e30a7ef167021bdff442cf3638f53a0a  kernel/classes/eznamepatternresolver.php
 38d4654a32facadae6e482e52f67f9d3  kernel/classes/eznavigationpart.php
 0456af9cb3776943727e133078d57a57  kernel/classes/eznodeassignment.php
-aa36c5f3c66fe0fc9fb420928098500a  kernel/classes/eznodeviewfunctions.php
+baacea1e4a3407756445838966bbcfd6  kernel/classes/eznodeviewfunctions.php
 e1d1026af196a7d2f39251eeb8c5c175  kernel/classes/ezorder.php
 003c52d73b1fe83286b216ff1931cb81  kernel/classes/ezorderitem.php
 2f83f9c2e4865f0edd8161a17aed4a61  kernel/classes/ezorderstatus.php
@@ -26096,7 +26096,7 @@ cc685aead8cb4855eac2315619942ceb  kernel/common/ezpackageoperator.php
 0962b380283b77d7e8d748fd0c4b64c1  kernel/common/ezpsiteaccessurloperator.php
 6bfdf87fcdba86ebd54462c1f88dae6c  kernel/common/ezsimpletagsoperator.php
 4b5d1a973e57e215dd13d7c727304976  kernel/common/eztemplateautoload.php
-3a32c2c13b97a68f121cef6a49383c23  kernel/common/eztemplatedesignresource.php
+15938dcd6161e38f4139194f96a2194e  kernel/common/eztemplatedesignresource.php
 ac7e3938ab7259fdf202ac413202294f  kernel/common/eztemplatesstatisticsreporter.php
 1aa32dd9cfb3ea04f18ddc493fe13d9b  kernel/common/eztocoperator.php
 cb36361739426650a047ff6ae2fff3d1  kernel/common/eztopmenuoperator.php
@@ -27996,7 +27996,7 @@ cd6e72f7a165cd2867446bc7bc7aad5a  settings/package.ini
 21696fbd63b02afd759ad1e39c5a8e8a  settings/rad.ini
 ed3939b3ee8263c326063584d635acc9  settings/requestclassifier.ini
 f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
-7de803488c044e5afbb6f9760ebbcca4  settings/rest.ini
+37a8f220f9602e4aa1348924b8962537  settings/rest.ini
 0e25e6140fca0aab71d94cdb05352146  settings/secrets.ini
 b75d6cc4813cbfb205d287d31c50890a  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
@@ -32094,7 +32094,7 @@ da9dbd968566c4bcbb2c6b6b9ad2de39  openspec/specs/newsletter/graphql-api/spec.md
 7f74bf556949e404896bda63dfefd596  openspec/specs/newsletter/layout-editions/spec.md
 dd9f94fa956861a416027ecc3facbb60  openspec/specs/newsletter/queue-delivery/spec.md
 1e640deae4327abcc0f0ea8997d5d5bd  openspec/specs/newsletter/signup-consent/spec.md
-c3eb734d183984bbd39a7dcef2967189  doc/eng-us/headless/README.md
+123a6aaa7f1006007ddba6005c8e9610  doc/eng-us/headless/README.md
 6b72f5d550b3883fb6d6ddf8eaf36324  doc/eng-us/headless/accounts.md
 3afdbd91b4320ffc08e4feedded2305b  doc/eng-us/headless/analytics-and-audit.md
 f5313a36fbf1eba571b92b38ce84e835  doc/eng-us/headless/overview.md
@@ -32122,7 +32122,7 @@ a8f5a866c7c6554560f0e7935ed4ebfb  doc/ger-de/headless/kompatibilitaet-und-upgrad
 552b7c35bb5d2b993f4543eb54c01549  doc/ger-de/headless/leitfaden-fuer-maintainer.md
 77ebef13ab1c086e6219b9471d8c181f  doc/ger-de/headless/medien.md
 66056dcee7f76eadd84caadd48c9b0b0  doc/ger-de/headless/mehrere-sites.md
-74bca079f9631048ff92a8066ab5d280  doc/ger-de/headless/README.md
+cc7eb59eba5e81ed9a6ed952bb3a389d  doc/ger-de/headless/README.md
 aa948bd9c810de631efa9e1e35c6a247  doc/ger-de/headless/analyse-und-audit.md
 fefc93e1938076989ced993ba754d376  doc/ger-de/headless/rezepte.md
 ecc6ff82f582ad67e3f775e4ca1b8035  doc/ger-de/headless/seo-und-routing.md
@@ -32267,3 +32267,10 @@ b831a8cfdb7941ef2dca99adb5071c94  doc/ger-de/headless/formulare.md
 57b9e57b798da2780275631e68a384ea  doc/ger-de/headless/handel.md
 d20ede250f1939c7152159a33b197bf6  doc/ger-de/headless/layouts.md
 71fc10fff594a4a8ec1970469a808f3d  doc/ger-de/headless/massenoperationen-und-jobs.md
+a2bfe94f83d9796d461c0ec0e903fbf5  doc/eng-us/headless/view-resolve.md
+ccb464c8a0c1f17f081beaeb30666d15  doc/ger-de/headless/ansicht-aufloesen.md
+f4dbdd459ff23e19ef55935d83334a79  kernel/classes/api/sets/expapiviewoperations.php
+eafb3fe256afe08b80985b14a5b0ad6d  openspec/changes/add-api-view-resolve/proposal.md
+a52ebfc9932a739a24d09f7025eea4ee  openspec/changes/add-api-view-resolve/specs/api/view/spec.md
+13c3c1d1bfd07f407bb6c51a8c2f5658  openspec/changes/add-api-view-resolve/tasks.md
+5aca64d21443d8d24dd93866bd0a5ab9  tests/tests/kernel/classes/api/expApiViewOperationsTest.php
