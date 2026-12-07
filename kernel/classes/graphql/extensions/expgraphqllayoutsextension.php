@@ -689,12 +689,15 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
                                                        return $collection( $b, $ctx, function ( $c ) { return $c ? $c['type'] : null; } );
                                                    } ),
                         'items' => array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( $types->content() ) ) ),
-                                          'description' => 'The content of the block\'s collection placed by hand, at their locations, as the user may read it (a dynamic collection\'s query runs when the page renders); in a layout preview, the versions its token names.',
+                                          'description' => 'The content of the block\'s collection at their locations, as the user may read it: the items placed by hand, or the result of a dynamic collection\'s query as the page renders it (offset, limit, pinned items); in a layout preview, the versions its token names.',
                                           'resolve' => function ( array $b, $args, expGraphQLContext $ctx ) use ( $collection, $source ) {
                                               return $collection( $b, $ctx, function ( $c ) use ( $ctx, $b, $source ) {
                                                   $language = isset( $b['language'] ) ? $b['language'] : false;
                                                   $loader = $ctx->loader( 'node', $language );
                                                   $ids = $c ? $c['nodeIds'] : array();
+                                                  // a query's result can change with any content change
+                                                  if ( $c && $c['type'] === 'dynamic' )
+                                                      $ctx->noteCacheTags( array( 'dq' ) );
                                                   foreach ( $ids as $id )
                                                       $loader->want( $id );
                                                   $loader->flush();

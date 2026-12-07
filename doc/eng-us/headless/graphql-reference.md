@@ -527,7 +527,7 @@ ignored). Fields of the datatype `eztags` are `[Tag!]!`.
 **Layouts (Exponential Layouts).** `layout(id | identifier | urlAlias)` and `Location.layout`: the published layout,
 its `zones` (`identifier`, `linkedLayoutId`, `linkedZone`, `blocks`), `zone(identifier:)`, and each block's
 `definition`, `viewType`, `itemViewType`, `name`, `position`, `placeholder`, `parameters { name value }`,
-`parameter(name:)`, `collectionType` (`manual`, `dynamic` or `null`), `items` (the content placed by hand) and
+`parameter(name:)`, `collectionType` (`manual`, `dynamic` or `null`), `items` (the content placed by hand, or the result of a dynamic collection's query as the page renders it) and
 `children` (blocks in a container). A zone linked to a zone of a shared layout shows that zone's blocks; `sourceLayoutId`
 and `sourceZone` name the end of the link chain (a zone of its own: its own layout and itself). A block's `uuid` is the
 same in the draft and after the publish, while its `id` changes with every copy. An answer with a published layout

@@ -272,8 +272,6 @@ Knowing the edges saves time:
   in the administration or with migrations.
 - **No rendering of pages.** The API gives data. `RichText.html` is rendered rich text and `url` fields are site
   addresses, but whole pages come from your front end (or from the classic templates).
-- **Dynamic collections of layouts are not run.** `LayoutBlock.items` lists the items placed by hand; a dynamic
-  collection's query runs only when the classic page renders.
 - **No exactly-once delivery.** Webhooks are at least once: de-duplicate by `X-Exponential-Delivery`.
 - **No ordering guarantee across retries.** Deliveries are sent oldest first, but a retried delivery can arrive after
   a later one. See [Events, webhooks and subscriptions, "Ordering"](events-and-webhooks.md#ordering).
