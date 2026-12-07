@@ -2651,6 +2651,17 @@ CREATE TABLE exp_webhook_endpoint (
 
 
 
+CREATE TABLE ezcontentobject_lock (
+    acquired integer DEFAULT 0 NOT NULL,
+    broken_by integer DEFAULT 0 NOT NULL,
+    contentobject_id integer DEFAULT 0 NOT NULL,
+    expires integer DEFAULT 0 NOT NULL,
+    language_code character varying(20) DEFAULT ''::character varying NOT NULL,
+    user_id integer DEFAULT 0 NOT NULL
+);
+
+
+
 CREATE TABLE exp_data_sync (
     class_name character varying(128) DEFAULT ''::character varying NOT NULL,
     conflict_rule character varying(16) DEFAULT ''::character varying NOT NULL,
@@ -4457,6 +4468,14 @@ CREATE UNIQUE INDEX exp_webhook_endpoint_name ON exp_webhook_endpoint USING btre
 
 
 
+CREATE INDEX ezcontentobject_lock_expires ON ezcontentobject_lock USING btree (expires);
+
+
+
+CREATE INDEX ezcontentobject_lock_user ON ezcontentobject_lock USING btree (user_id);
+
+
+
 CREATE INDEX exp_data_sync_mode ON exp_data_sync USING btree (run_mode, state);
 
 
@@ -5641,6 +5660,11 @@ ALTER TABLE ONLY exp_secret
 
 ALTER TABLE ONLY exp_webhook_endpoint
     ADD CONSTRAINT exp_webhook_endpoint_pkey PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY ezcontentobject_lock
+    ADD CONSTRAINT ezcontentobject_lock_pkey PRIMARY KEY (contentobject_id, language_code);
 
 
 

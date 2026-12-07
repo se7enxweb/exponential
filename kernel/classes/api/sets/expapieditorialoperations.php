@@ -13,6 +13,10 @@
  *   POST /api/content/v1/editorial/objects/{objectId}/versions/{version}/schedule  editorialScheduleSet
  *   POST /api/content/v1/editorial/objects/{objectId}/versions/{version}/publish   editorialDraftsPublish
  *   GET  /api/content/v1/editorial/objects/{objectId}/editing                      editorialEditing
+ *   GET  /api/content/v1/editorial/objects/{objectId}/lock                         editorialLockGet
+ *   POST /api/content/v1/editorial/objects/{objectId}/lock                         editorialLockAcquire
+ *   POST /api/content/v1/editorial/objects/{objectId}/lock/release                 editorialLockRelease
+ *   POST /api/content/v1/editorial/objects/{objectId}/lock/force-release           editorialLockForceRelease
  *   GET  /api/content/v1/editorial/inbox                                           editorialInbox
  *   POST /api/content/v1/editorial/approvals/{itemId}/approve                      editorialApprovalApprove
  *   POST /api/content/v1/editorial/approvals/{itemId}/reject                       editorialApprovalReject
@@ -24,8 +28,12 @@
  * an unknown object, version or item and one the requester may not see answer 404 alike. A user or password field is
  * never answered in a difference.
  *
- * Events (expApiEditorialEvents): version.created, version.scheduled, approval.requested, approval.decided, noted
- * wherever it happens (the administration too) while the set is served.
+ * The lock operations (content edit locks, expContentLock) are listed only with content.ini [EditLockSettings]
+ * Enabled=true; breaking the lock of another user needs content/unlock.
+ *
+ * Events (expApiEditorialEvents): version.created, version.scheduled, approval.requested, approval.decided,
+ * content.lock.acquired, content.lock.released, noted wherever it happens (the administration too) while the set is
+ * served.
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -55,7 +63,7 @@ class expApiEditorialOperations implements expApiOperationEventProvider
 
     public function version()
     {
-        return '2';
+        return '3';
     }
 
     public function eventKinds()
@@ -117,6 +125,14 @@ class expApiEditorialOperations implements expApiOperationEventProvider
                                          'properties' => array( 'objectId' => $int,
                                                                 'minutes' => array( 'type' => 'integer', 'description' => 'A draft changed within these minutes counts.' ),
                                                                 'items' => array( 'type' => 'array', 'items' => $ref( 'EditorialEditingItem' ) ) ) ),
+            'EditorialLock' => array( 'type' => 'object', 'required' => array( 'objectId', 'language', 'held', 'userId', 'userName', 'acquired', 'expires', 'mine' ),
+                                      'properties' => array( 'objectId' => $int, 'language' => $string,
+                                                             'held' => array( 'type' => 'boolean', 'description' => 'Somebody holds the object in the language now.' ),
+                                                             'userId' => array( 'type' => array( 'integer', 'null' ), 'description' => 'The holder.' ),
+                                                             'userName' => $nullable,
+                                                             'acquired' => array( 'type' => array( 'string', 'null' ), 'description' => 'ISO 8601.' ),
+                                                             'expires' => array( 'type' => array( 'string', 'null' ), 'description' => 'ISO 8601: the lock ends then unless it is extended.' ),
+                                                             'mine' => $bool ) ),
             'EditorialInboxItem' => array(
                 'type' => 'object',
                 'required' => array( 'id', 'type', 'typeName', 'state', 'title', 'objectId', 'version', 'authorId', 'isCreator', 'isApprover', 'unread', 'unreadMessages',
@@ -146,7 +162,7 @@ class expApiEditorialOperations implements expApiOperationEventProvider
         };
         $internal = array( 'internal' => true );
         $comment = array( 'type' => 'string', 'maxLength' => 2000, 'description' => 'A comment kept as a message of the item.' );
-        return array(
+        return array_merge( array(
             array( 'id' => 'editorial.versions', 'http' => array( 'GET', '/objects/{objectId}/versions' ), 'summary' => 'The versions of an object the requester may read, newest first.',
                    'input' => $object( array( 'objectId' => $objectId,
                                               'status' => array( 'type' => 'string', 'enum' => array_merge( array( 'all' ), array_keys( self::STATUSES ) ), 'default' => 'all' ),
@@ -216,6 +232,42 @@ class expApiEditorialOperations implements expApiOperationEventProvider
                    'output' => $ref( 'EditorialInboxItem' ), 'policy' => 'user',
                    'problems' => array( 404 => array( 'not_found' ), 409 => array( 'closed', 'no_messages' ), 422 => array( 'invalid', 'too_long' ) ),
                    'handler' => array( __CLASS__, 'comment' ) ) + $internal,
+        ), expContentLock::isEnabled() ? self::lockOperations() : array() );
+    }
+
+    /**
+     * The operations of content edit locks (listed only with content.ini [EditLockSettings] Enabled=true).
+     *
+     * @return array
+     */
+    public static function lockOperations()
+    {
+        $object = function ( array $properties, array $required ) {
+            return array( 'type' => 'object', 'additionalProperties' => false, 'required' => $required, 'properties' => $properties );
+        };
+        $input = $object( array( 'objectId' => array( 'type' => 'integer', 'minimum' => 1 ),
+                                 'language' => array( 'type' => 'string', 'pattern' => '^[a-z]{3}-[A-Z]{2}$', 'description' => 'Default: the object\'s main language.' ) ),
+                          array( 'objectId' ) );
+        $output = array( '$ref' => '#/components/schemas/EditorialLock' );
+        $common = array( 'input' => $input, 'output' => $output, 'internal' => true );
+        return array(
+            array( 'id' => 'editorial.lock.get', 'http' => array( 'GET', '/objects/{objectId}/lock' ),
+                   'summary' => 'Who holds an object in a language for editing, since when and until when.',
+                   'policy' => array( 'content', 'versionread' ), 'handler' => array( __CLASS__, 'lockGet' ) ) + $common,
+            array( 'id' => 'editorial.lock.acquire', 'kind' => 'mutation', 'http' => array( 'POST', '/objects/{objectId}/lock' ),
+                   'summary' => 'Takes the edit lock of an object in a language, or extends one\'s own; 409 locked while another user holds it.',
+                   'policy' => array( 'content', 'edit' ), 'events' => array( expApiEditorialEvents::LOCK_ACQUIRED ),
+                   'problems' => array( 403 => array( 'forbidden' ), 404 => array( 'not_found' ), 409 => array( 'locked' ), 422 => array( 'invalid' ) ),
+                   'handler' => array( __CLASS__, 'lockAcquire' ) ) + $common,
+            array( 'id' => 'editorial.lock.release', 'kind' => 'mutation', 'http' => array( 'POST', '/objects/{objectId}/lock/release' ),
+                   'summary' => 'Gives back one\'s own edit lock of an object in a language.',
+                   'policy' => array( 'content', 'edit' ), 'events' => array( expApiEditorialEvents::LOCK_RELEASED ),
+                   'handler' => array( __CLASS__, 'lockRelease' ) ) + $common,
+            array( 'id' => 'editorial.lock.forceRelease', 'kind' => 'mutation', 'http' => array( 'POST', '/objects/{objectId}/lock/force-release' ),
+                   'summary' => 'Breaks the edit lock of another user (content/unlock); the break is audited and its holder told at the next store.',
+                   'policy' => array( 'content', 'edit' ), 'events' => array( expApiEditorialEvents::LOCK_RELEASED ),
+                   'problems' => array( 403 => array( 'forbidden' ), 404 => array( 'not_found' ) ),
+                   'handler' => array( __CLASS__, 'lockForceRelease' ) ) + $common,
         );
     }
 
@@ -670,6 +722,81 @@ class expApiEditorialOperations implements expApiOperationEventProvider
         }
         return array( 'objectId' => (int)$object->attribute( 'id' ), 'minutes' => self::EDITING_MINUTES,
                       'items' => self::editingItems( $drafts, (int)$call->user->attribute( 'contentobject_id' ), time(), self::EDITING_MINUTES ) );
+    }
+
+    // ------------------------------------------------------------------ content edit locks
+
+    /**
+     * @return array( eZContentObject, string ) the object the requester may read and the language asked for
+     */
+    protected static function lockTarget( array $input )
+    {
+        $object = self::object( $input['objectId'] );
+        if ( isset( $input['language'] ) )
+        {
+            if ( !eZContentLanguage::fetchByLocale( $input['language'] ) )
+                throw new expApiProblem( 422, 'There is no language ' . $input['language'] . '.', 'invalid' );
+            return array( $object, (string)$input['language'] );
+        }
+        return array( $object, (string)$object->attribute( 'initial_language_code' ) );
+    }
+
+    /**
+     * @param array|null $row
+     * @return array EditorialLock
+     */
+    public static function lockShape( $objectId, $language, $row, $userId )
+    {
+        if ( !is_array( $row ) )
+            return array( 'objectId' => (int)$objectId, 'language' => (string)$language, 'held' => false, 'userId' => null, 'userName' => null,
+                          'acquired' => null, 'expires' => null, 'mine' => false );
+        $lock = expContentLock::describe( $row, $userId );
+        return array( 'objectId' => (int)$objectId, 'language' => (string)$language, 'held' => true, 'userId' => $lock['userId'], 'userName' => $lock['userName'],
+                      'acquired' => self::iso( $lock['acquired'] ), 'expires' => self::iso( $lock['expires'] ), 'mine' => $lock['mine'] );
+    }
+
+    public static function lockGet( array $input, expApiOperationCall $call )
+    {
+        list( $object, $language ) = self::lockTarget( $input );
+        $id = (int)$object->attribute( 'id' );
+        return self::lockShape( $id, $language, expContentLock::holderOf( $id, $language ), (int)$call->user->attribute( 'contentobject_id' ) );
+    }
+
+    public static function lockAcquire( array $input, expApiOperationCall $call )
+    {
+        list( $object, $language ) = self::lockTarget( $input );
+        if ( !$object->canEdit( false, false, false, $language ) )
+            throw new expApiProblem( 403, 'You may not edit this object in ' . $language . '.' );
+        $id = (int)$object->attribute( 'id' );
+        $userId = (int)$call->user->attribute( 'contentobject_id' );
+        $result = expContentLock::acquire( $id, $language, $userId );
+        if ( $result['status'] === 'locked' )
+        {
+            $holder = self::lockShape( $id, $language, $result['lock'], $userId );
+            throw new expApiProblem( 409, 'Object ' . $id . ' in ' . $language . ' is locked by user ' . $holder['userId'] . ' until ' . $holder['expires'] . '.',
+                                     'locked', array( 'lock' => $holder ) );
+        }
+        return self::lockShape( $id, $language, $result['lock'], $userId );
+    }
+
+    public static function lockRelease( array $input, expApiOperationCall $call )
+    {
+        list( $object, $language ) = self::lockTarget( $input );
+        $id = (int)$object->attribute( 'id' );
+        $userId = (int)$call->user->attribute( 'contentobject_id' );
+        expContentLock::release( $id, $language, $userId );
+        return self::lockShape( $id, $language, expContentLock::holderOf( $id, $language ), $userId );
+    }
+
+    public static function lockForceRelease( array $input, expApiOperationCall $call )
+    {
+        list( $object, $language ) = self::lockTarget( $input );
+        if ( !expContentLock::canUnlock( $call->user ) )
+            throw new expApiProblem( 403, 'Breaking the lock of another user needs the policy content/unlock.' );
+        $id = (int)$object->attribute( 'id' );
+        $userId = (int)$call->user->attribute( 'contentobject_id' );
+        expContentLock::forceRelease( $id, $language, $userId );
+        return self::lockShape( $id, $language, expContentLock::holderOf( $id, $language ), $userId );
     }
 }
 

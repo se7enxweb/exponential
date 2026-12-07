@@ -1455,6 +1455,20 @@ CREATE TABLE IF NOT EXISTS exp_webhook_endpoint (
   CONSTRAINT exp_webhook_endpoint_name UNIQUE ( name )
 );
 
+CREATE TABLE IF NOT EXISTS ezcontentobject_lock (
+  acquired integer DEFAULT 0 NOT NULL,
+  broken_by integer DEFAULT 0 NOT NULL,
+  contentobject_id integer DEFAULT 0 NOT NULL,
+  expires integer DEFAULT 0 NOT NULL,
+  language_code character varying(20) DEFAULT '' NOT NULL,
+  user_id integer DEFAULT 0 NOT NULL,
+  PRIMARY KEY ( contentobject_id, language_code )
+);
+CREATE INDEX ezcontentobject_lock_expires ON ezcontentobject_lock ( expires );
+
+CREATE INDEX ezcontentobject_lock_user ON ezcontentobject_lock ( user_id );
+
+
 CREATE SEQUENCE exp_data_sync_id_seq AS INTEGER START WITH 1;
 CREATE TABLE IF NOT EXISTS exp_data_sync (
   class_name character varying(128) DEFAULT '' NOT NULL,

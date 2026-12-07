@@ -525,6 +525,25 @@ CREATE TABLE IF NOT EXISTS exp_webhook_endpoint (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS exp_webhook_endpoint_name ON exp_webhook_endpoint ( name );
 
+--
+-- Content edit locks (doc/eng-us/features/6.0/content-edit-locks.md).
+--
+-- One row per object and language held for editing: who holds it, since when and until when, and who broke it
+-- (broken_by, so the holder is told at the next store). Written only with content.ini [EditLockSettings]
+-- Enabled=true; expired rows are removed by the cronjob part unlock.
+-- Written with IF NOT EXISTS, so running these statements again changes nothing.
+CREATE TABLE IF NOT EXISTS ezcontentobject_lock (
+  acquired integer NOT NULL DEFAULT 0,
+  broken_by integer NOT NULL DEFAULT 0,
+  contentobject_id integer NOT NULL DEFAULT 0,
+  expires integer NOT NULL DEFAULT 0,
+  language_code varchar(20) NOT NULL DEFAULT '',
+  user_id integer NOT NULL DEFAULT 0,
+  PRIMARY KEY ( contentobject_id, language_code )
+);
+CREATE INDEX IF NOT EXISTS ezcontentobject_lock_expires ON ezcontentobject_lock ( expires );
+CREATE INDEX IF NOT EXISTS ezcontentobject_lock_user ON ezcontentobject_lock ( user_id );
+
 -- The synchronisation between content and data tables (doc/eng-us/features/6.0/data-tables.md, "Synchronisation").
 --
 -- exp_data_sync holds the definitions (class, content class, node, map, key, direction, mode, conflict rule),

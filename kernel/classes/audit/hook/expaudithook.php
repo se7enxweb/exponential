@@ -90,6 +90,7 @@ class expAuditHook
         'content.object.hold.auto' => 'hold',
         'content.object.hold.place' => 'hold',
         'content.object.hold.release' => 'release',
+        'content.object.lock.break' => 'release',
         'content.moderation.action' => 'change',
         'content.object.translation.remove' => 'remove',
         'content.search.query' => 'read',
