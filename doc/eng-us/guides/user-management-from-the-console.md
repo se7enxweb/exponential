@@ -180,6 +180,18 @@ the trash, so the account, its settings and its sessions go. The content the per
 
 `exp:user:show` says whether an account is protected and why.
 
+**What goes with an account.** Besides the account, its settings and sessions, a removal takes the rows that mean
+nothing without it: the last visit, its role and discount rule assignments, its collaboration inbox, its user
+notifications, the OAuth tokens and authorized clients of the REST API and the service tokens. History stays: who
+created a version, an object, a class or an order, and the audit events. Accounts removed before 6.0.15 left those
+rows behind; `exp:user:purge-leftovers` lists them (a row is left over when the id in it names no content object any
+more) and removes them with `--apply`:
+
+```bash
+./console exp:user:purge-leftovers
+./console exp:user:purge-leftovers --apply
+```
+
 ## Reset a password
 
 ```bash

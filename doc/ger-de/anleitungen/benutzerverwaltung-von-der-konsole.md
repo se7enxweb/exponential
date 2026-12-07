@@ -186,6 +186,19 @@ hat, bleiben.
 
 `exp:user:show` sagt, ob ein Konto geschützt ist und warum.
 
+**Was mit einem Konto geht.** Außer dem Konto, seinen Einstellungen und Sitzungen entfernt das Entfernen die Zeilen,
+die ohne das Konto nichts bedeuten: den letzten Besuch, seine Zuweisungen von Rollen und Rabattregeln, seinen
+Posteingang der Zusammenarbeit, seine Benutzerbenachrichtigungen, die OAuth-Tokens und autorisierten Clients der
+REST-API und die Diensttokens. Die Geschichte bleibt: wer eine Version, ein Objekt, eine Klasse oder eine Bestellung
+angelegt hat, und die Ereignisse des Audits. Konten, die vor 6.0.15 entfernt wurden, haben diese Zeilen
+zurückgelassen; `exp:user:purge-leftovers` listet sie auf (eine Zeile ist übrig, wenn die ID darin kein
+Inhaltsobjekt mehr nennt) und entfernt sie mit `--apply`:
+
+```bash
+./console exp:user:purge-leftovers
+./console exp:user:purge-leftovers --apply
+```
+
 ## Ein Passwort zurücksetzen
 
 ```bash

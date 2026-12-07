@@ -453,6 +453,7 @@
     "beispiele/befehle/expuserimport.md": "examples/commands/expuserimport.md",
     "beispiele/befehle/expuserlist.md": "examples/commands/expuserlist.md",
     "beispiele/befehle/expuserpending.md": "examples/commands/expuserpending.md",
+    "beispiele/befehle/expuserpurgeleftovers.md": "examples/commands/expuserpurgeleftovers.md",
     "beispiele/befehle/expuserrequirepasswordchange.md": "examples/commands/expuserrequirepasswordchange.md",
     "beispiele/befehle/expuserresendactivation.md": "examples/commands/expuserresendactivation.md",
     "beispiele/befehle/expuserresetpassword.md": "examples/commands/expuserresetpassword.md",

@@ -924,6 +924,10 @@ WHERE user_id = '" . $userID . "' AND
         eZContentBrowseBookmark::removeByUserID( $userID );
         if ( class_exists( 'expApiKey' ) )
             expApiKey::removeForUser( $userID );
+        // the account's rows in the tables without a removal of their own (expUserRemovalCleanup::tables()): the last
+        // visit, role and discount rule assignments, the collaboration inbox, the user notifications, the OAuth tokens
+        // of the REST API and the service tokens. Removals before it left them; exp:user:purge-leftovers removes those.
+        expUserRemovalCleanup::removeForUser( $userID );
 
         eZPersistentObject::removeObject( eZUser::definition(),
                                           array( 'contentobject_id' => $userID ) );
