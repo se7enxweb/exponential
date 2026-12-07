@@ -44823,6 +44823,25 @@ Ma tha sibh airson beachdan a chur chun an neach-aontachaidh no an staid fhaicin
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>Tha %name a' deasachadh seo bho %since. Thig a' ghlas gu crìch aig %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Bris a' ghlas is deasaich</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Bhris rianaire do ghlas deasachaidh. Thoir sùil air an oibseact mus foillsich thu e.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>Tha a' ghlas deasachaidh aig %name gu %expires. Fanaidh na h-atharraichean agad san dreachd agad.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

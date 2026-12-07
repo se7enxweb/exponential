@@ -44823,6 +44823,25 @@ Kon gusto nimong magpadala og mga komento sa tigpaluyo o tan-awon ang status gam
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>Gi-edit ni %name kini sukad %since. Matapos ang kandado sa %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Gubaa ang kandado ug i-edit</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Giguba sa usa ka administrador ang imong kandado sa pag-edit. Susiha ang butang sa dili pa imantala.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>Gikuptan ni %name ang kandado sa pag-edit hangtod %expires. Ang imong mga kausaban magpabilin sa imong draft.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

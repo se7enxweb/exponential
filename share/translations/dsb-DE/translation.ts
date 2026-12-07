@@ -44762,6 +44762,25 @@ Jolic cośo wósobje, kótaraž pśizwólijo, komentary pósłaś abo status wi�
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name to wobźěłujo wót %since. Zawrěśe se skóńcyjo %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Zawrěśe wótpóraś a wobźěłaś</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Administrator jo wótpórał wašo wobźěłowańske zawrěśe. Pśeglědajśo objekt pśed wózjawjenim.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name źaržy wobźěłowańske zawrěśe až do %expires. Waše změny wóstanu we wašom nacerjenju.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

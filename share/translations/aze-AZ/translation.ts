@@ -44823,6 +44823,25 @@ Təsdiqləyiciyə şərh göndərmək və ya statusa baxmaq istəyirsinizsə, a�
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name bunu %since tarixindən redaktə edir. Kilid %expires tarixində bitir.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Kilidi qır və redaktə et</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Redaktə kilidinizi administrator qırıb. Dərc etməzdən əvvəl obyekti yoxlayın.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name redaktə kilidini %expires tarixinədək saxlayır. Dəyişiklikləriniz qaralamanızda qalır.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

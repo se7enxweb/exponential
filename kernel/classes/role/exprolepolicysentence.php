@@ -273,6 +273,7 @@ class expRolePolicySentence
             'content/versionread'        => 'read old versions and drafts of content',
             'content/versionremove'      => 'remove versions of content',
             'content/diff'               => 'compare versions of content',
+            'content/unlock'             => 'break the edit lock of another user',
             'content/pdf'                => 'view content as PDF',
             'content/view_embed'         => 'view embedded content',
             'content/reverserelatedlist' => 'see what links to content',

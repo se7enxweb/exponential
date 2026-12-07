@@ -3644,6 +3644,15 @@ class eZContentObject extends eZPersistentObject
         }
         $db->commit();
         unset( $this->ContentObjectAttributes );
+        // a store of the edit form or the autosave extends the editor's edit lock (content.ini [EditLockSettings])
+        if ( class_exists( 'expContentLock' ) && expContentLock::isEnabled() )
+        {
+            foreach ( $contentObjectAttributes as $contentObjectAttribute )
+            {
+                expContentLock::extend( (int)$this->ID, (string)$contentObjectAttribute->attribute( 'language_code' ), eZUser::currentUserID() );
+                break;
+            }
+        }
     }
 
     /**

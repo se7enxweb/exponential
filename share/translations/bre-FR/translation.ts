@@ -44823,6 +44823,25 @@ Ma fell deoc'h kas evezhiadennoù d'an aprouer pe welout ar statud, implijit an 
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>Emañ %name oc'h aozañ an dra-mañ abaoe %since. Echuiñ a ra ar prenn da %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Terriñ ar prenn hag aozañ</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Torret eo bet ho prenn aozañ gant ur merour. Gwiriit an objed a-raok embann.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>Derc'hel a ra %name ar prenn aozañ betek %expires. Chom a ra ho kemmoù en ho prouenn.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

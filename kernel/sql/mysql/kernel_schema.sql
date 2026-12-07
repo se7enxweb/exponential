@@ -1385,6 +1385,22 @@ CREATE TABLE exp_webhook_endpoint (
 
 
 
+CREATE TABLE ezcontentobject_lock (
+  acquired int(11) NOT NULL default '0',
+  broken_by int(11) NOT NULL default '0',
+  contentobject_id int(11) NOT NULL default '0',
+  expires int(11) NOT NULL default '0',
+  language_code varchar(20) NOT NULL default '',
+  user_id int(11) NOT NULL default '0',
+  PRIMARY KEY  (contentobject_id,language_code),
+  KEY ezcontentobject_lock_expires (expires),
+  KEY ezcontentobject_lock_user (user_id)
+) ENGINE=InnoDB;
+
+
+
+
+
 CREATE TABLE exp_data_sync (
   class_name varchar(128) NOT NULL default '',
   conflict_rule varchar(16) NOT NULL default '',

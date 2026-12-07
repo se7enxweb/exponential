@@ -44823,6 +44823,25 @@ I bɛ se ka i ka bruyɔn dɔ yɛlɛma tugu, walima ka bruyɔn kura dilan.</trans
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name bɛ nin labɛn kabini %since. Datugulan bɛna ban %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Datugulan ci ka labɛn</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Ɲɛmɔgɔ dɔ ye i ka labɛnni datugulan ci. Fɛn in lajɛ sani i k’a bɔ kɛnɛ kan.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name bɛ labɛnni datugulan minɛ fo %expires. I ka yɛlɛmaliw bɛ to i ka sɛbɛnni na.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

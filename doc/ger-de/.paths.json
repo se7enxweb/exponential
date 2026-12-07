@@ -3484,6 +3484,7 @@
     "funktionen/6.0/ansichtsmodi-der-versionsvorschau.md": "features/6.0/version-preview-view-modes.md",
     "funktionen/6.0/ase-datenbanktreiber.md": "features/6.0/ase-database-driver.md",
     "funktionen/6.0/ausgeblendete-admin-reiter.md": "features/6.0/hidden-admin-tabs.md",
+    "funktionen/6.0/bearbeitungssperren.md": "features/6.0/content-edit-locks.md",
     "funktionen/6.0/befehle-fuer-htaccess-und-config-php.md": "features/6.0/setup-files-and-config-php-commands.md",
     "funktionen/6.0/befehle-fuer-webserver-und-solr.md": "features/6.0/web-server-and-solr-commands.md",
     "funktionen/6.0/benachrichtigungen.md": "features/6.0/notifications.md",

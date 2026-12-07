@@ -44762,6 +44762,25 @@ Nëse dëshironi t&apos;i dërgoni komente miratuesit ose të shihni statusin, p
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name po e redakton këtë që nga %since. Kyçja mbaron në %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Thye kyçjen dhe redakto</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Një administrator theu kyçjen tuaj të redaktimit. Kontrolloni objektin para publikimit.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name mban kyçjen e redaktimit deri më %expires. Ndryshimet tuaja mbeten në draftin tuaj.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

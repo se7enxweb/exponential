@@ -758,6 +758,32 @@ BEGIN
 END
 $$;
 
+--
+-- Content edit locks (doc/eng-us/features/6.0/content-edit-locks.md).
+--
+-- One row per object and language held for editing: who holds it, since when and until when, and who broke it
+-- (broken_by, so the holder is told at the next store). Written only with content.ini [EditLockSettings]
+-- Enabled=true; expired rows are removed by the cronjob part unlock.
+-- Created only when the table is missing (a DO block, PostgreSQL 9.0 or newer), so running this block again
+-- changes nothing.
+DO $$
+BEGIN
+    IF NOT EXISTS ( SELECT 1 FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'ezcontentobject_lock' ) THEN
+        CREATE TABLE ezcontentobject_lock (
+          acquired integer DEFAULT 0 NOT NULL,
+          broken_by integer DEFAULT 0 NOT NULL,
+          contentobject_id integer DEFAULT 0 NOT NULL,
+          expires integer DEFAULT 0 NOT NULL,
+          language_code character varying(20) DEFAULT ''::character varying NOT NULL,
+          user_id integer DEFAULT 0 NOT NULL
+        );
+        ALTER TABLE ONLY ezcontentobject_lock ADD CONSTRAINT ezcontentobject_lock_pkey PRIMARY KEY ( contentobject_id, language_code );
+        CREATE INDEX ezcontentobject_lock_expires ON ezcontentobject_lock USING btree ( expires );
+        CREATE INDEX ezcontentobject_lock_user ON ezcontentobject_lock USING btree ( user_id );
+    END IF;
+END
+$$;
+
 -- The synchronisation between content and data tables (doc/eng-us/features/6.0/data-tables.md, "Synchronisation").
 --
 -- exp_data_sync holds the definitions (class, content class, node, map, key, direction, mode, conflict rule),

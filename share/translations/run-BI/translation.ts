@@ -44823,6 +44823,25 @@ Nimba mushaka kurungikira uwemeza ibitekerezo canke kuraba uko bihagaze, mukores
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name amaze guhindura ibi kuva %since. Ugufunga kurangira %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Kuraho ugufunga uhindure</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Umuyobozi yakuyeho ugufunga kwawe kwo guhindura. Suzuma ikintu imbere yo kugisohora.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name afise ugufunga kwo guhindura gushika %expires. Amahinduka yawe aguma mu nyandiko yawe y’agateganyo.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

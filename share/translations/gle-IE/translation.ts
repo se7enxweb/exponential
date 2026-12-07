@@ -44762,6 +44762,25 @@ Más mian leat nótaí tráchta a sheoladh chuig an gceadaitheoir nó an stádas
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>Tá %name ag eagarthóireacht air seo ó %since. Críochnaíonn an glas ag %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Bris an glas agus cuir in eagar</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Bhris riarthóir do ghlas eagarthóireachta. Seiceáil an réad sula bhfoilseoidh tú é.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>Tá an glas eagarthóireachta ag %name go dtí %expires. Fanann d’athruithe i do dhréacht.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

@@ -100,6 +100,14 @@ class Unlock extends \Exponential\Runnable\CronjobPart
                 ${$__name} = &$scope[$__name];
         unset( $__name );
 
+        // content edit locks (content.ini [EditLockSettings]) that ended: expired ones and the notes of broken ones
+        if ( class_exists( '\\expContentLock' ) && \expContentLock::isEnabled() )
+        {
+            $removed = \expContentLock::removeExpired();
+            \eZCLI::instance()->output( $removed === null ? 'Edit locks: the table ezcontentobject_lock is not there (upgrade step 6.0.15-content-lock-table).'
+                                            : 'Edit locks: ' . (int)$removed . ' ended lock(s) removed.' );
+        }
+
         $cli->output( 'Fetching objects with status : "locked"' );
 
         $lockedObjectIDList = fetchLockedObjects();

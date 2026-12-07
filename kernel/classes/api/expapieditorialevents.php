@@ -2,7 +2,7 @@
 /**
  * The events of the set editorial (doc/eng-us/headless/versions-and-editorial.md) in the event journal, so webhooks,
  * GraphQL subscriptions and events.feed offer them: a version was created, a draft was scheduled, an approval was
- * requested or decided. They are noted wherever it happens (the administration, the API, a workflow), but only where
+ * requested or decided, an edit lock was taken or given back (content edit locks, expContentLock). They are noted wherever it happens (the administration, the API, a workflow), but only where
  * the set editorial is served (its kinds are registered) and somebody listens; anywhere else noting is a no-op and
  * never fails the work that caused it.
  *
@@ -20,6 +20,8 @@ class expApiEditorialEvents
     const VERSION_SCHEDULED = 'version.scheduled';
     const APPROVAL_REQUESTED = 'approval.requested';
     const APPROVAL_DECIDED = 'approval.decided';
+    const LOCK_ACQUIRED = 'content.lock.acquired';
+    const LOCK_RELEASED = 'content.lock.released';
 
     /**
      * @return array the kinds, as expApiOperationEventProvider::eventKinds() declares them
@@ -38,6 +40,10 @@ class expApiEditorialEvents
                                                'fields' => array( 'itemId' => 'int', 'version' => 'int', 'authorId' => 'int' ) ),
             self::APPROVAL_DECIDED => array( 'description' => 'An approval was decided: approved or denied.', 'object' => true, 'policy' => $policy,
                                              'fields' => array( 'itemId' => 'int', 'version' => 'int', 'decision' => 'string', 'deciderId' => 'int' ) ),
+            self::LOCK_ACQUIRED => array( 'description' => 'A user took the edit lock of a content object in a language.', 'object' => true, 'policy' => $policy,
+                                          'fields' => array( 'language' => 'string', 'userId' => 'int', 'expires' => 'string' ) ),
+            self::LOCK_RELEASED => array( 'description' => 'The edit lock of a content object in a language was given back or broken (forced).', 'object' => true,
+                                          'policy' => $policy, 'fields' => array( 'language' => 'string', 'userId' => 'int', 'forced' => 'bool' ) ),
         );
     }
 
@@ -107,6 +113,23 @@ class expApiEditorialEvents
     {
         return self::note( self::VERSION_SCHEDULED, array( 'version' => (int)$version, 'publishAt' => (string)$publishAt, 'takeDownAt' => (string)$takeDownAt,
                                                            'deferred' => (bool)$deferred, 'status' => (string)$status ), (int)$objectId );
+    }
+
+    /**
+     * expContentLock::acquire() took a lock (not when it only extended one).
+     */
+    public static function lockAcquired( $objectId, $language, $userId, $expires )
+    {
+        return self::note( self::LOCK_ACQUIRED, array( 'language' => (string)$language, 'userId' => (int)$userId,
+                                                       'expires' => gmdate( 'Y-m-d\TH:i:s\Z', (int)$expires ) ), (int)$objectId );
+    }
+
+    /**
+     * expContentLock::release() gave back or forceRelease() broke a lock; userId is the holder.
+     */
+    public static function lockReleased( $objectId, $language, $userId, $forced )
+    {
+        return self::note( self::LOCK_RELEASED, array( 'language' => (string)$language, 'userId' => (int)$userId, 'forced' => (bool)$forced ), (int)$objectId );
     }
 }
 

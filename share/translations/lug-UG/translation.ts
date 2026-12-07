@@ -44823,6 +44823,25 @@ Bw'oyagala okutuma endowooza eri akkiriza oba okulaba omutendera kozesa URL eri 
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name abadde alongoosa kino okuva %since. Ekisiba kiggwaako ku %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Mmenya ekisiba olongoose</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Omukulu w’enkola amenye ekisiba kyo eky’okulongoosa. Kebera ekintu nga tonnakifulumya.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name akutte ekisiba eky’okulongoosa okutuusa %expires. Enkyukakyuka zo zisigala mu nkoleeza yo.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

@@ -44823,6 +44823,25 @@ Si quies unviar comentarios al aprobador o ver l'estáu, usa la URL d'abaxo.</tr
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name ta editando esto dende %since. El bloquéu acaba a les %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Romper el bloquéu y editar</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Un alministrador rompió'l to bloquéu d'edición. Comprueba l'oxetu enantes d'espublizalu.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name tien el bloquéu d'edición hasta %expires. Los tos cambeos queden nel to borrador.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

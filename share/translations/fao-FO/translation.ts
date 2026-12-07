@@ -44823,6 +44823,25 @@ Um tú vilt senda viðmerkingar til góðkennaran ella síggja støðuna, brúka
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name hevur rættað hetta síðan %since. Lásið endar %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Brót lásið og rætta</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Ein umsitari hevur brotið rættingarlásið hjá tær. Kanna lutin áðrenn útgávu.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name hevur rættingarlásið til %expires. Broytingar tínar verða verandi í kladdu tíni.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

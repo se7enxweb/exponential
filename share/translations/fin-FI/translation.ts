@@ -44762,6 +44762,25 @@ Jos haluat lähettää kommentteja hyväksyjälle tai tarkastella tilaa, käytä
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name on muokannut tätä %since alkaen. Lukitus päättyy %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Pura lukitus ja muokkaa</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Ylläpitäjä purki muokkauslukituksesi. Tarkista kohde ennen julkaisua.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name pitää muokkauslukitusta %expires asti. Muutoksesi säilyvät luonnoksessasi.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>

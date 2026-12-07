@@ -44823,6 +44823,25 @@ Kapau ʻokú ke loto ke fekau ha ngaahi fakakaukau ki he tokotaha fakangofua pe 
     </message>
 </context>
 <context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>ʻOku fakatonutonu ʻe %name ʻeni talu mei %since. ʻE ngata ʻa e loka ʻi he %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Maumauʻi ʻa e loka pea fakatonutonu</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Kuo maumauʻi ʻe ha pule hoʻo loka fakatonutonu. Siviʻi ʻa e meʻa ki muʻa pea pulusi.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>ʻOku puke ʻe %name ʻa e loka fakatonutonu ʻo aʻu ki he %expires. ʻOku nofo hoʻo ngaahi liliu ʻi hoʻo tohi fakatātā.</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/content/edit_languages</name>
     <message>
         <source>Existing languages</source>
