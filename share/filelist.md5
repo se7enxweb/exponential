@@ -25315,7 +25315,7 @@ b65694da3655c15b9163466f8d814452  kernel/classes/ezcontentclassname.php
 39a0500a696009d0cb46471a8640500a  kernel/classes/ezcontentclassoperations.php
 c363421d42930e0f43208d87f8de7c3a  kernel/classes/ezcontentfunctions.php
 aa1e71691fee63cecbcf9a7a7e583698  kernel/classes/ezcontentlanguage.php
-30267ee5cd0885e0bf6a9084c884cb27  kernel/classes/ezcontentobject.php
+b32eb1c9acf7a60fb869b008de7403d0  kernel/classes/ezcontentobject.php
 8d0b64560b90445ae64fdeda995fece9  kernel/classes/ezcontentobjectassignmenthandler.php
 87eb6cd5ef0739b8d4c9a572ad89e078  kernel/classes/ezcontentobjectattribute.php
 5952412606856c73114b64187e87c938  kernel/classes/ezcontentobjectedithandler.php
@@ -32240,9 +32240,10 @@ b2b09d443ecff78480d16b7e1c5c4eb1  doc/ger-de/funktionen/6.0/bearbeitungssperren.
 64ab6ed8fe4ed593359a85f40e98638b  doc/ger-de/headless/versionen-und-redaktion.md
 e59daf274c75dba5633df961b7b06286  kernel/classes/api/expapieditorialevents.php
 ae63b3289b9e3b6a6a989fc619d01855  kernel/classes/api/sets/expapieditorialoperations.php
-6ffc258b67ebcebb4b0a0a4841fd7c09  kernel/classes/expcontentlock.php
+09942ccaa14185d7732f91bcfe059e64  kernel/classes/expcontentlock.php
 fec5d5a8486520b95a93fb7031bdae6b  kernel/classes/upgrade/steps/expupgradestepcontentlocktable.php
 7d12148d6a35f6e8e0907bddc8672982  openspec/changes/add-api-content-locks/proposal.md
 b91cd633702310c7ea384f827119542c  openspec/changes/add-api-content-locks/tasks.md
 5b247a12bfdbcb605df3c37669e2cff0  tests/tests/kernel/classes/api/expApiEditorialOperationsTest.php
-eb48ace67967c7179962fea36a802426  tests/tests/kernel/classes/expContentLockTest.php
+cf8f6aa4ab76b2966e6ff5170b202ee3  tests/tests/kernel/classes/expContentLockTest.php
+3b5f990a3438a10fe91665316fa7af04  .phpunit.cache/test-run-history

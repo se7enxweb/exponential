@@ -6,7 +6,7 @@
  *  CL-01 the table is in the kernel schema, every engine's schema, the update SQL and an upgrade step
  *  CL-02 decide() and warning(): free, mine, locked; broken and expired notes of the holder
  *  CL-03 acquire(): one holder per object and language; a second user is answered locked with the holder
- *  CL-04 acquire() extends one's own lock; release() removes only one's own
+ *  CL-04 acquire() and extend() extend one's own lock, extend() takes none; release() removes only one's own
  *  CL-05 forceRelease() breaks the lock, the holder is told at the next acquire, another user may take it
  *  CL-06 removeExpired() removes ended locks and broken notes, keeps the others; a missing table answers null
  *  CL-07 off by default: no lock operation listed, the settings, the policy function, the edit view and the cronjob
@@ -173,6 +173,13 @@ class expContentLockTest extends PHPUnit\Framework\TestCase
         $this->assertSame( self::NOW, $later['lock']['acquired'], 'acquired stays' );
         $this->assertSame( self::NOW + 600 + expContentLock::timeout(), expContentLock::row( 57, 'eng-GB', $db )['expires'] );
 
+        // a store outside the edit page (the autosave) extends only a lock the user holds
+        $this->assertTrue( expContentLock::extend( 57, 'eng-GB', 14, self::NOW + 650, $db ) );
+        $this->assertSame( self::NOW + 650 + expContentLock::timeout(), expContentLock::row( 57, 'eng-GB', $db )['expires'] );
+        $this->assertFalse( expContentLock::extend( 57, 'eng-GB', 15, self::NOW + 650, $db ), 'not the lock of another' );
+        $this->assertFalse( expContentLock::extend( 59, 'eng-GB', 15, self::NOW + 650, $db ), 'and it takes none' );
+        $this->assertNull( expContentLock::row( 59, 'eng-GB', $db ) );
+
         $this->assertFalse( expContentLock::release( 57, 'eng-GB', 15, self::NOW + 700, $db ), 'nobody gives back the lock of another' );
         $this->assertNotNull( expContentLock::holderOf( 57, 'eng-GB', self::NOW + 700, $db ) );
         $this->assertTrue( expContentLock::release( 57, 'eng-GB', 14, self::NOW + 700, $db ) );
@@ -262,6 +269,7 @@ class expContentLockTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( '$this->editLock(', $edit );
         $this->assertStringContainsString( "design:content/edit_locked.tpl", $edit );
         $this->assertSame( 2, substr_count( $edit, 'expContentLock::release(' ), 'publishing and discarding give the lock back' );
+        $this->assertStringContainsString( 'expContentLock::extend(', (string)file_get_contents( "$root/kernel/classes/ezcontentobject.php" ), 'storeInput() extends' );
         $this->assertStringContainsString( 'expContentLock::removeExpired()', (string)file_get_contents( "$root/kernel/private/classes/cronjobs/unlock.php" ) );
         foreach ( array( 'standard', 'admin4' ) as $design )
             foreach ( array( 'content/edit_locked.tpl', 'content/edit/lock_notice.tpl' ) as $template )

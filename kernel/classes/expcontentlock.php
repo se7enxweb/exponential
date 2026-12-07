@@ -169,6 +169,32 @@ class expContentLock
     }
 
     /**
+     * Moves the end of the user's own lock that holds now to now + Timeout, and does nothing else: a store that does
+     * not go through the edit page (the autosave, eZContentObject::storeInput()) keeps the lock alive, and a script
+     * that never took one takes none.
+     *
+     * @return bool the user held the lock and it was extended
+     */
+    public static function extend( $objectId, $language, $userId, $now = null, $db = null )
+    {
+        try
+        {
+            $db = $db ?: eZDB::instance();
+            $now = $now === null ? time() : (int)$now;
+            $row = self::row( $objectId, $language, $db );
+            if ( self::decide( $row, $userId, $now ) !== self::MINE )
+                return false;
+            $db->query( 'UPDATE ' . self::TABLE . ' SET expires = ' . ( $now + self::timeout() ) . ' WHERE contentobject_id = ' . (int)$objectId
+                        . " AND language_code = '" . $db->escapeString( (string)$language ) . "' AND user_id = " . (int)$userId );
+            return true;
+        }
+        catch ( Throwable $e )
+        {
+            return false;
+        }
+    }
+
+    /**
      * Gives back the user's own lock (also an expired or broken row of theirs, which is only a note then).
      *
      * @return bool a row of the user was removed
