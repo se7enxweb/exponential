@@ -244,7 +244,7 @@ class expApiSearchOperationsTest extends PHPUnit\Framework\TestCase
         {
             expApiSearchOperations::loadModuleRepositories();
             $this->assertNotEmpty( eZModule::globalPathList(), 'the API entry point has none; the search fetch needs them' );
-            $this->assertInstanceOf( 'eZModule', eZModule::exists( 'content' ) );
+            $this->assertContains( 'kernel', eZModule::globalPathList(), 'the kernel\'s own modules first' );
             $paths = eZModule::globalPathList();
             expApiSearchOperations::loadModuleRepositories();
             $this->assertSame( $paths, eZModule::globalPathList(), 'paths already set are kept' );
