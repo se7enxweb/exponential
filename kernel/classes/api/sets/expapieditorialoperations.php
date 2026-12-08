@@ -63,7 +63,7 @@ class expApiEditorialOperations implements expApiOperationEventProvider
 
     public function version()
     {
-        return '4';
+        return '5';
     }
 
     public function eventKinds()
@@ -122,14 +122,31 @@ class expApiEditorialOperations implements expApiOperationEventProvider
             'EditorialForm' => array(
                 'type' => 'object',
                 'required' => array( 'objectId', 'version', 'language', 'languageName', 'initialLanguage', 'objectName', 'classIdentifier', 'className',
-                                     'classDescription', 'additionalTemplates', 'formToken', 'redirectAfter', 'fields' ),
+                                     'classDescription', 'categories', 'additionalTemplates', 'formToken', 'redirectAfter', 'fields', 'page' ),
                 'properties' => array( 'objectId' => $int, 'version' => $int, 'language' => $string,
                                        'languageName' => array( 'type' => 'string', 'description' => 'The language\'s international name, as the form\'s language line shows it.' ),
                                        'initialLanguage' => $string, 'objectName' => $string, 'classIdentifier' => $string, 'className' => $string, 'classDescription' => $string,
+                                       'categories' => array( 'type' => 'object', 'description' => 'content.ini [ClassAttributeSettings]: the default category and the name of each category.', 'required' => array( 'default', 'names' ),
+                                                              'properties' => array( 'default' => $string,
+                                                                                     'names' => array( 'type' => 'array', 'items' => array( 'type' => 'object', 'required' => array( 'identifier', 'name' ),
+                                                                                                                                            'properties' => array( 'identifier' => $string, 'name' => $string ) ) ) ) ),
                                        'additionalTemplates' => array( 'type' => 'array', 'items' => $string, 'description' => 'content.ini [EditSettings] AdditionalTemplates: the templates the form includes before its fields.' ),
                                        'formToken' => array( 'type' => array( 'string', 'null' ), 'description' => 'The session\'s form token (ezxform_token), null without the form token extension.' ),
                                        'redirectAfter' => array( 'type' => 'string', 'description' => 'The session\'s LastAccessesURI: where the kernel goes after publish or discard.' ),
-                                       'fields' => array( 'type' => 'array', 'items' => $ref( 'EditorialFormField' ) ) ),
+                                       'fields' => array( 'type' => 'array', 'items' => $ref( 'EditorialFormField' ) ),
+                                       'page' => $ref( 'EditorialFormPage' ) ),
+            ),
+            'EditorialFormPage' => array(
+                'type' => 'object',
+                'description' => 'What the edit page adds around the fields in the siteaccess\'s design: the AdditionalTemplates rendered for the draft, and the stylesheets and scripts they asked for (ezcss_require, ezscript_require), packed as ezjscore packs them.',
+                'required' => array( 'locked', 'blocks', 'stylesheetFiles', 'scriptFiles', 'stylesheets', 'scripts' ),
+                'properties' => array( 'locked' => array( 'type' => 'boolean', 'description' => 'Another user holds the edit lock (content.ini [EditLockSettings]): the page shows the lock instead of the form, so a client leaves it to the PHP design.' ),
+                                       'blocks' => array( 'type' => 'array', 'items' => array( 'type' => 'object', 'required' => array( 'template', 'html' ),
+                                                                                               'properties' => array( 'template' => $string, 'html' => array( 'type' => 'string', 'description' => 'The template\'s output for this draft, as the form includes it.' ) ) ) ),
+                                       'stylesheetFiles' => array( 'type' => 'array', 'items' => $string, 'description' => 'The design stylesheets the blocks require, in order.' ),
+                                       'scriptFiles' => array( 'type' => 'array', 'items' => $string, 'description' => 'The design scripts the blocks require, in order.' ),
+                                       'stylesheets' => array( 'type' => 'array', 'items' => $string, 'description' => 'stylesheetFiles packed: the addresses to link.' ),
+                                       'scripts' => array( 'type' => 'array', 'items' => $string, 'description' => 'scriptFiles packed: the addresses to load.' ) ),
             ),
             'EditorialVersionPage' => array( 'type' => 'object', 'required' => array( 'items', 'total', 'offset', 'limit' ),
                                              'properties' => array( 'items' => array( 'type' => 'array', 'items' => $ref( 'EditorialVersion' ) ), 'total' => $int, 'offset' => $int, 'limit' => $int ) ),
@@ -670,14 +687,77 @@ class expApiEditorialOperations implements expApiOperationEventProvider
         return array( 'objectId' => (int)$object->attribute( 'id' ), 'version' => (int)$v->attribute( 'version' ), 'language' => $language,
                       'languageName' => $locale ? (string)$locale->attribute( 'intl_language_name' ) : (string)$languageObject->attribute( 'name' ),
                       'initialLanguage' => (string)$object->attribute( 'initial_language_code' ),
-                      'objectName' => (string)$object->name( (int)$v->attribute( 'version' ), $language ),
+                      // a new draft has no name of its own until it is stored: the page shows the object's name
+                      'objectName' => (string)$object->name( (int)$v->attribute( 'version' ), $language ) !== ''
+                          ? (string)$object->name( (int)$v->attribute( 'version' ), $language ) : (string)$object->attribute( 'name' ),
                       'classIdentifier' => $classIdentifier,
                       'className' => $class ? (string)$class->name( $siteLocale ) : '',
                       'classDescription' => $class ? (string)$class->description( $siteLocale ) : '',
+                      'categories' => self::formCategories(),
                       'additionalTemplates' => array_values( array_filter( array_map( 'strval', (array)eZINI::instance( 'content.ini' )->variable( 'EditSettings', 'AdditionalTemplates' ) ) ) ),
                       'formToken' => class_exists( 'ezxFormToken' ) ? (string)ezxFormToken::getToken() : null,
                       'redirectAfter' => $http->hasSessionVariable( 'LastAccessesURI' ) ? (string)$http->sessionVariable( 'LastAccessesURI' ) : '',
-                      'fields' => $fields );
+                      'fields' => $fields,
+                      'page' => self::formPage( $object, $v, $language ) );
+    }
+
+    /**
+     * content.ini [ClassAttributeSettings]: the names of the attribute categories and the default one (the form groups
+     * the fields of every other category in a fieldset with the category's name).
+     */
+    public static function formCategories()
+    {
+        $ini = eZINI::instance( 'content.ini' );
+        $names = array();
+        foreach ( (array)$ini->variable( 'ClassAttributeSettings', 'CategoryList' ) as $key => $name )
+            $names[] = array( 'identifier' => (string)$key, 'name' => (string)$name );
+        return array( 'default' => (string)$ini->variable( 'ClassAttributeSettings', 'DefaultCategory' ), 'names' => $names );
+    }
+
+    /**
+     * What the edit page adds around the fields (editorial.drafts.form, "page"): content.ini [EditSettings]
+     * AdditionalTemplates rendered with the variables content/edit gives them (the object, the version, the
+     * language, the edit lock's notice), and the design stylesheets and scripts they require, packed. Like opening
+     * the page, it takes or extends the requester's edit lock when locks are on; when another user holds the lock,
+     * the page shows the lock instead of the form, and "locked" says so.
+     */
+    public static function formPage( eZContentObject $object, eZContentObjectVersion $v, $language )
+    {
+        $tpl = eZTemplate::factory();
+        $warning = false;
+        $lock = false;
+        if ( class_exists( 'expContentLock' ) && expContentLock::isEnabled() )
+        {
+            $userId = (int)eZUser::currentUserID();
+            $result = expContentLock::acquire( (int)$object->attribute( 'id' ), $language, $userId );
+            if ( $result['status'] === 'locked' )
+                return array( 'locked' => true, 'blocks' => array(), 'stylesheetFiles' => array(), 'scriptFiles' => array(), 'stylesheets' => array(), 'scripts' => array() );
+            $warning = $result['warning'] === 'broken' ? 'broken' : false;
+            $lock = is_array( $result['lock'] ) ? expContentLock::describe( $result['lock'], $userId ) : false;
+        }
+        $templates = array_values( array_filter( array_map( 'strval', (array)eZINI::instance( 'content.ini' )->variable( 'EditSettings', 'AdditionalTemplates' ) ) ) );
+        $variables = array( 'object' => $object, 'class' => $object->contentClass(), 'content_version' => $v,
+                            'edit_version' => (int)$v->attribute( 'version' ), 'edit_language' => $language,
+                            'from_language' => false, 'is_translating_content' => false, 'attribute_base' => 'ContentObjectAttribute',
+                            'view_parameters' => array(), 'content_lock_warning' => $warning, 'content_lock' => $lock,
+                            'persistent_variable' => array() );
+        foreach ( $variables as $name => $value )
+            $tpl->setVariable( $name, $value );
+        $blocks = array();
+        foreach ( $templates as $template )
+            $blocks[] = array( 'template' => $template, 'html' => (string)$tpl->fetch( 'design:' . $template ) );
+        $persistent = $tpl->variable( 'persistent_variable' );
+        $files = function ( $key ) use ( $persistent )
+        {
+            return is_array( $persistent ) && isset( $persistent[$key] ) && is_array( $persistent[$key] )
+                ? array_values( array_unique( array_map( 'strval', $persistent[$key] ) ) ) : array();
+        };
+        $stylesheetFiles = $files( 'css_files' );
+        $scriptFiles = $files( 'js_files' );
+        $packer = class_exists( 'ezjscPacker' );
+        return array( 'locked' => false, 'blocks' => $blocks, 'stylesheetFiles' => $stylesheetFiles, 'scriptFiles' => $scriptFiles,
+                      'stylesheets' => $packer && $stylesheetFiles ? array_values( array_filter( array_map( 'strval', (array)ezjscPacker::buildStylesheetFiles( $stylesheetFiles, 3 ) ) ) ) : array(),
+                      'scripts' => $packer && $scriptFiles ? array_values( array_filter( array_map( 'strval', (array)ezjscPacker::buildJavascriptFiles( $scriptFiles, 2 ) ) ) ) : array() );
     }
 
     /**
