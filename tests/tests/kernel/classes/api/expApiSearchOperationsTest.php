@@ -46,6 +46,7 @@ class expApiSearchOperationsTest extends PHPUnit\Framework\TestCase
     {
         expApiSearchOperations::$engine = null;
         expApiSearchOperations::$phraseSource = null;
+        expApiSearchOperations::$pageSearch = null;
     }
 
     protected static function catalogue()
@@ -63,7 +64,7 @@ class expApiSearchOperationsTest extends PHPUnit\Framework\TestCase
     {
         $catalogue = self::catalogue();
         $this->assertSame( array(), $catalogue->errors() );
-        $this->assertSame( array( 'search.query', 'search.similar', 'search.spell', 'search.suggest', 'search.top' ), self::ids( $catalogue ) );
+        $this->assertSame( array( 'search.page', 'search.query', 'search.similar', 'search.spell', 'search.suggest', 'search.top' ), self::ids( $catalogue ) );
         $this->assertContains( 'expApiSearchOperations', expApiOperationCatalogue::listSetting( 'ProviderList' ) );
         $this->assertNotContains( 'search', expApiOperationCatalogue::listSetting( 'EnabledSetList' ), 'off by default' );
         $document = expContentApiOpenApi::core()->withOperations( $catalogue )->document();
@@ -76,8 +77,8 @@ class expApiSearchOperationsTest extends PHPUnit\Framework\TestCase
         $catalogue = self::catalogue();
         $anonymous = new expApiSearchTestUser( array(), true );
         $editor = new expApiSearchTestUser( array( 'search/stats' => 'yes' ) );
-        $this->assertSame( array( 'search.query', 'search.similar', 'search.spell', 'search.suggest' ), self::ids( $catalogue->visibleTo( $anonymous, true ) ) );
-        $this->assertSame( array( 'search.query', 'search.similar', 'search.spell', 'search.suggest', 'search.top' ), self::ids( $catalogue->visibleTo( $editor, false ) ) );
+        $this->assertSame( array( 'search.page', 'search.query', 'search.similar', 'search.spell', 'search.suggest' ), self::ids( $catalogue->visibleTo( $anonymous, true ) ) );
+        $this->assertSame( array( 'search.page', 'search.query', 'search.similar', 'search.spell', 'search.suggest', 'search.top' ), self::ids( $catalogue->visibleTo( $editor, false ) ) );
         $this->assertNotContains( 'search.top', self::ids( $catalogue->visibleTo( $editor, true ) ) );
         $FunctionList = null;
         include 'kernel/search/module.php';
@@ -174,6 +175,65 @@ class expApiSearchOperationsTest extends PHPUnit\Framework\TestCase
         $catalogue = self::catalogue();
         $operation = $catalogue->operation( 'search.suggest' );
         $this->assertSame( array(), expJsonSchemaValidator::validate( array( 'query' => 'oster', 'items' => $items ), $catalogue->resolvable( $operation['output'] ) ) );
+    }
+
+    public function testPageReadsTheViewParametersOfTheAddress()
+    {
+        list( $params, $offset ) = expApiSearchOperations::pageParameters( '/(text)/easter~20eggs/(class)/2,16/(offset)/20' );
+        $this->assertSame( array( 'UserParameters' => array( 'text' => 'easter~20eggs', 'class' => '2,16', 'offset' => '20' ) ), $params );
+        $this->assertSame( 20, $offset );
+        $request = expContentSearchFilters::requestFromViewParameters( $params );
+        $this->assertSame( 'easter eggs', $request['SearchText'] );
+        $this->assertSame( array( '2', '16' ), $request['ClassID'] );
+        $this->assertSame( array( array( 'UserParameters' => array() ), 0 ), expApiSearchOperations::pageParameters( '' ) );
+        $this->assertSame( 0, expApiSearchOperations::pageParameters( '/(offset)/-5' )[1], 'a page that is not a number is the first' );
+    }
+
+    public function testPageOffersTheClassesAsTheSearchPageDoes()
+    {
+        $groups = array(
+            array( 'id' => 1, 'name' => 'Content', 'more' => 0, 'classes' => array(
+                array( 'id' => 2, 'identifier' => 'article', 'name' => 'Article', 'count' => null, 'selected' => false, 'more' => false ),
+                array( 'id' => 4, 'identifier' => 'user', 'name' => 'User', 'count' => null, 'selected' => false, 'more' => false ),
+                array( 'id' => 16, 'identifier' => 'blog_post', 'name' => 'Blog post', 'count' => 0, 'selected' => false, 'more' => false ),
+                array( 'id' => 17, 'identifier' => 'folder', 'name' => 'Folder', 'count' => 0, 'selected' => true, 'more' => false ) ) ),
+            array( 'id' => 2, 'name' => 'Users', 'more' => 0, 'classes' => array(
+                array( 'id' => 4, 'identifier' => 'user_group', 'name' => 'User group', 'count' => null, 'selected' => false, 'more' => false ) ) ),
+        );
+        $offered = expApiSearchOperations::offeredClassGroups( $groups, array( 'user', 'user_group' ), array() );
+        $this->assertSame( array( array( 'id' => 1, 'name' => 'Content', 'classes' => array(
+            array( 'id' => 2, 'identifier' => 'article', 'name' => 'Article', 'count' => null, 'selected' => false ),
+            array( 'id' => 17, 'identifier' => 'folder', 'name' => 'Folder', 'count' => 0, 'selected' => true ) ) ) ), $offered,
+            'excluded classes, classes without hits (unless chosen) and empty groups are left out' );
+        $only = expApiSearchOperations::offeredClassGroups( $groups, array(), array( 'article' ) );
+        $this->assertSame( array( 'article' ), array_column( $only[0]['classes'], 'identifier' ), 'IncludeClasses lists the only ones offered' );
+    }
+
+    public function testPageAnswersWhatTheSearchPageShows()
+    {
+        $seen = array();
+        expApiSearchOperations::$pageSearch = function ( array $request, $offset ) use ( &$seen ) {
+            $seen = array( $request, $offset );
+            return array( 'engine' => 'kernel', 'requested' => true, 'failed' => false, 'spellcheck' => null, 'text_shortened' => false,
+                          'filters' => array( 'text' => 'recipe', 'text_shortened' => false, 'limit' => 10, 'sort' => 'modified_desc' ),
+                          'has_filters' => false, 'result' => array(), 'count' => 24, 'offset' => 10,
+                          'chips' => array( array( 'type' => 'class', 'value' => 2, 'label' => 'Article', 'query' => '/(text)/recipe' ) ),
+                          'query' => '/(text)/recipe', 'subtrees' => array( array( 'node_id' => 2, 'name' => 'Home', 'path' => 'Home' ) ),
+                          'sorts' => array( 'name_asc', 'modified_desc' ),
+                          'class_groups' => array( array( 'id' => 1, 'name' => 'Content', 'more' => 0, 'classes' => array(
+                              array( 'id' => 2, 'identifier' => 'article', 'name' => 'Article', 'count' => null, 'selected' => true, 'more' => false ) ) ) ) );
+        };
+        $catalogue = self::catalogue();
+        $operation = $catalogue->operation( 'search.page' );
+        $call = new expApiOperationCall( $operation, new expApiSearchTestUser( array(), true ) );
+        $answer = expApiSearchOperations::page( array( 'path' => '/(text)/recipe/(offset)/10' ), $call );
+        $this->assertSame( array( array( 'SearchText' => 'recipe' ), 10 ), $seen );
+        $this->assertTrue( $answer['requested'] );
+        $this->assertSame( array( 24, 10, 10, 'modified_desc' ), array( $answer['total'], $answer['offset'], $answer['limit'], $answer['sort'] ) );
+        $this->assertSame( array( 2 ), $answer['subtrees'] );
+        $this->assertSame( array( array( 'type' => 'class', 'label' => 'Article', 'query' => '/(text)/recipe' ) ), $answer['chips'] );
+        $this->assertNull( $answer['spellcheck'] );
+        $this->assertSame( array(), expJsonSchemaValidator::validate( json_decode( json_encode( $answer ), true ), $catalogue->resolvable( $operation['output'] ) ) );
     }
 }
 
