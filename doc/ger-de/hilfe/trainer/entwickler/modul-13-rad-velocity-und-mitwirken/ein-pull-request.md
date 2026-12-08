@@ -53,7 +53,7 @@ und `CONTRIBUTING.md` im Wurzelverzeichnis der Installation.
    derselben Lizenz veröffentlicht (`CONTRIBUTING.md`). Die Dokumentation ist unter der GNU FDL 1.3 frei.
 3. **Die Schritte** (5 Minuten). Forken auf GitHub; `git remote add fork https://github.com/<you>/<repository>.git`;
    ein Zweig pro Änderung; die Änderung; die Prüfungen aus Lektion 12.3; beim Kernel das Manifest
-   (`make manifest-fix`); ein Commit `Fixed: ...`; `git push -u fork <branch>`; den Pull Request über den Link
+   unverändert lassen; ein Commit `Fixed: ...`; `git push -u fork <branch>`; den Pull Request über den Link
    eröffnen, den GitHub ausgibt (oder `gh pr create`).
 4. **Eine gute Beschreibung** (3 Minuten). Was falsch war, was die Änderung tut, wie sie getestet wurde und alles,
    was sich der Reviewer ansehen sollte. Ein Thema pro Pull Request.
@@ -106,8 +106,8 @@ Im Kernel-Klon Ihrer Entwicklungsinstallation (oder im Klon einer Erweiterung, d
 2. Legen Sie einen Zweig an: `git switch -c fix-<short-name>`.
 3. Nehmen Sie die Änderung vor. Prüfen Sie bei einer Dokumentationsseite ihre Links mit der Hilfeprüfung:
    `php bin/php/console exp:help check --below=help/<folder>/`.
-4. Führen Sie die zutreffenden Prüfungen aus Lektion 12.3 aus; aktualisieren Sie beim Kernel das Manifest:
-   `make manifest-fix`.
+4. Führen Sie die zutreffenden Prüfungen aus Lektion 12.3 aus; lassen Sie beim Kernel `share/filelist.md5`
+   unverändert (main frischt es auf).
 5. Prüfen Sie, was committet wird: `git status` und `git diff --cached --name-only` nach `git add`. Nichts aus
    `settings/override/` oder `var/`.
 6. Committen Sie: `git commit -m "Fixed: <what the change does>"`.

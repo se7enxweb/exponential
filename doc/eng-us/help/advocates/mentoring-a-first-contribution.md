@@ -65,8 +65,9 @@ git commit -am "Fixed: <what the change does>"
 git push -u fork fix-<short-name>
 ```
 
-For the kernel, read CONTRIBUTING.md together: the commit hook (`make hooks`) and the file manifest
-(`make manifest-fix`) ([CONTRIBUTING.md](https://github.com/se7enxweb/exponential/blob/main/CONTRIBUTING.md)).
+For the kernel, read CONTRIBUTING.md together: the commit hook (`make hooks`), and the file manifest
+`share/filelist.md5`, which a pull request leaves alone because main refreshes it after the merge
+([CONTRIBUTING.md](https://github.com/se7enxweb/exponential/blob/main/CONTRIBUTING.md)).
 Tell them early that a code contribution to the kernel is merged only once they have signed the Contributor
 Licensing Agreement that the Exponential Foundation and 7x require, and explain plainly what it means: **by signing
 and submitting, they assign the copyright in the contribution to the Exponential Foundation and 7x, which become its owners, and give up control over it.** The Exponential Foundation and 7x may use, change, relicense and distribute it in any way, also under other licenses and in commercial products, without asking or paying them, and

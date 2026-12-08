@@ -50,7 +50,8 @@ git push -u origin help-fix-layouts
 
 In einer Installation meldet `./console exp:help check` defekte Links und Bilder in `doc/`
 ([Das Hilfesystem, Auf der Kommandozeile](../../funktionen/6.0/hilfesystem.md#auf-der-kommandozeile)). Für Pull Requests am
-Kernel beschreibt CONTRIBUTING.md außerdem den Commit-Hook und das Dateimanifest (`make hooks`, `make manifest-fix`).
+Kernel beschreibt CONTRIBUTING.md außerdem den Commit-Hook (`make hooks`) und warum ein Pull Request das Dateimanifest
+`share/filelist.md5` unverändert lässt: main frischt es nach dem Merge auf.
 
 ## Was am meisten hilft
 

@@ -71,10 +71,9 @@ Set up an installation to test on ([Setting up a PHP development checkout](a-php
 ## Check it
 
 ```bash
-make check                                   # syntax, manifest, code style, PHPStan
+make check                                   # syntax, code style, PHPStan
 make lint80                                  # PHP 8.0 syntax of changed files (needs a PHP 8.0 binary)
 php vendor/bin/phpunit <your test files>
-make manifest-fix                            # refresh share/filelist.md5 for added and changed files
 ```
 
 [CI and reproducing a red check](ci-and-reproducing-a-red-check.md) lists what CI runs and how to reproduce each step.
@@ -91,8 +90,8 @@ paged lists lost their page after a save.
 ```
 
 Prefixes: `Added: `, `Updated: `, `Fixed: `, `Removed: `, `Renamed: `. The commit-msg hook checks them
-([Commit messages](../extension-development/part-5-extend-fork-contribute/commit-messages.md)). Commit
-`share/filelist.md5` with the change.
+([Commit messages](../extension-development/part-5-extend-fork-contribute/commit-messages.md)). Leave
+`share/filelist.md5` alone: main refreshes it after the merge.
 
 ## The pull request and the review
 

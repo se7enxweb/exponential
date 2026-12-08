@@ -18,7 +18,7 @@
 - [ ] Squashed and rebased onto main (`git fetch origin`, `git rebase -i origin/main`, `git push --force-with-lease`
       to this branch only; see [Code reviews](../CONTRIBUTING.md#code-reviews)).
 - [ ] Commit subjects start with `Added: `, `Updated: `, `Fixed: `, `Removed: ` or `Renamed: `.
-- [ ] The file manifest is current (`make manifest-fix`; `make hooks` checks it on every commit).
+- [ ] `share/filelist.md5` is left alone: the Manifest workflow refreshes it on `main` after the merge.
 - [ ] The tests pass, and the documentation is updated where the behavior changed.
 - [ ] Administration templates carry no `<style>` block or `style=""` attribute
       ([Styling the administration](../doc/eng-us/bc/6.0/admin4-styling.md)).

@@ -48,8 +48,8 @@ GitHub pull requests. The binding rules are in `CONTRIBUTING.md`; this page puts
 
 - **Commit messages** start with `Added: `, `Updated: `, `Fixed: `, `Removed: ` or `Renamed: `, for example
   `Fixed: The redirect keeps the query string on the own host` (`CONTRIBUTING.md`).
-- **The manifest**: "every commit that adds, changes or removes a file updates its line in `share/filelist.md5`
-  (`make manifest-fix`)".
+- **The manifest**: "Do not touch `share/filelist.md5`"; after every merge a workflow refreshes it on main, so a pull
+  request that edits it only invites conflicts (`CONTRIBUTING.md`).
 - **Tests pass**, and the documentation is updated if behavior changed.
 - **Your CLA is on file** with 7x ([The CLA explained](the-cla-explained.md)).
 

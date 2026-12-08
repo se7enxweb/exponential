@@ -47,8 +47,9 @@ Quellen: [Qualitätsprüfungen](../../../../funktionen/6.0/qualitaetspruefungen.
    Dateimanifest, Commit-Nachrichten, PHPStan (blockierend), Codestil (Warnung). Der PHPUnit-Workflow: die Suites
    unter PHP 8.1 bis 8.5 und ein Datenbank-Job.
 2. **Das Manifest** (3 Minuten). `share/filelist.md5` führt eine Prüfsumme pro Datei der Distribution; die
-   Upgrade-Prüfung vergleicht Installationen damit. Eine Kernel-Änderung aktualisiert es im selben Commit: `php
-   bin/php/checkmanifest.php --staged` prüft, `--fix` schreibt es neu.
+   Upgrade-Prüfung vergleicht Installationen damit. Eine Kernel-Änderung lässt es unverändert: Nach jedem Merge führt ein
+   Workflow `php bin/php/checkmanifest.php --refresh` auf main aus und committet das Ergebnis (`make manifest-refresh`
+   ist der Probelauf).
 3. **Commit-Nachrichten** (2 Minuten). Der Betreff beginnt mit `Added: `, `Updated: `, `Fixed: `, `Removed: ` oder
    `Renamed: ` und sagt, was die Änderung tut.
 4. **Hooks und Werkzeuge** (3 Minuten). `make hooks` setzt `core.hooksPath` auf `.githooks`: Der Pre-Commit-Hook
@@ -84,7 +85,8 @@ Im Kernel-Klon Ihrer Entwicklungsinstallation, auf Ihrem Zweig `my-dev`.
 1. Installieren Sie die Hooks: `make hooks`, und prüfen Sie: `git config core.hooksPath`.
 2. Nehmen Sie eine kleine Änderung an einer Dokumentationsseite in `doc/` vor (korrigieren Sie einen Tippfehler, den
    Sie im Kurs gefunden haben) und merken Sie sie vor.
-3. Prüfen Sie das Manifest für die vorgemerkten Dateien: `php bin/php/checkmanifest.php --staged`.
+3. Prüfen Sie, dass das Manifest nicht vorgemerkt ist: `git diff --cached --name-only` darf `share/filelist.md5` nicht
+   auflisten.
 4. Committen Sie zuerst mit einem falschen Betreff: `git commit -m "typo"`. Lesen Sie die Ablehnung des Hooks.
 5. Committen Sie mit einem korrekten Betreff: `git commit -m "Fixed: Typo in <page name>"`.
 6. Prüfen Sie die Syntax der seit `origin/main` geänderten PHP-Dateien:
@@ -96,8 +98,7 @@ Im Kernel-Klon Ihrer Entwicklungsinstallation, auf Ihrem Zweig `my-dev`.
 ## Erwartetes Ergebnis
 
 - Schritt 1 gibt `.githooks` aus.
-- Schritt 3 meldet die Dokumentationsdatei als veraltet oder fehlend im Manifest oder besteht, wenn Dokumentation
-  nicht aufgeführt ist; mit `--fix` wird das Manifest aktualisiert.
+- Schritt 3 listet nur die Dokumentationsseite auf; main frischt ihre Zeile im Manifest nach dem Merge auf.
 - Schritt 4 wird mit einer Meldung zum Betreff abgelehnt; Schritt 5 wird angenommen.
 - Schritt 7 besteht für den Commit aus Schritt 5.
 - Schritt 8: Alle Teilnehmenden haben eine schriftliche Checkliste für `mysite_hello`.
@@ -116,7 +117,8 @@ Im Kernel-Klon Ihrer Entwicklungsinstallation, auf Ihrem Zweig `my-dev`.
 
 1. `Added:`, `Updated:`, `Fixed:`, `Removed:` und `Renamed:`.
 2. **B.** Codestil; gemeldet werden nur neue Verstöße in geänderten Dateien.
-3. `php bin/php/checkmanifest.php --fix` (oder `make manifest-fix`).
+3. `php bin/php/checkmanifest.php --refresh`, das der Manifest-Workflow nach jedem Merge auf main ausführt
+   (`make manifest-refresh` ist der Probelauf); `--fix` ergänzt außerdem jede Git-Datei, die das Manifest auslässt.
 4. Es setzt `git config core.hooksPath .githooks`, sodass die Hooks des Projekts bei Commit und Push laufen.
 5. Sie sind in wenigen Minuten fertig und finden die meisten Probleme; der vollständige Lauf bleibt die Prüfung vor
    einem Release oder einer großen Änderung.

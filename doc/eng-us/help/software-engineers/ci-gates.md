@@ -54,7 +54,7 @@ Then run the step's command from a checkout of the same commit:
 | Failed step | Command |
 |---|---|
 | PHP syntax | `php -l` on the changed files |
-| File manifest | `php bin/php/checkmanifest.php --all`; fix with `make manifest-fix` |
+| File manifest | `php bin/php/checkmanifest.php --refresh`, then `--all` (a release tag: `--all` alone); never commit the refresh in a pull request, main refreshes it after the merge |
 | Commit messages | `sh .githooks/check-commit-range $BASE HEAD` |
 | Code style | `make phpcs BASE=$BASE` |
 | PHPStan | `make devtools` once, then `make phpstan` |

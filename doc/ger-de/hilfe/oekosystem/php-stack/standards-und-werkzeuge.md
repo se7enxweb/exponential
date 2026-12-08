@@ -31,7 +31,7 @@ Pakete, die denselben Standards folgen, arbeiten leichter zusammen und lassen si
 | Konvention | Quelle |
 |---|---|
 | Commit-Nachrichten beginnen mit `Added:`, `Updated:`, `Fixed:`, `Removed:` oder `Renamed:` | `CONTRIBUTING.md` |
-| Jede geänderte Datei aktualisiert ihre Zeile in `share/filelist.md5` (`make manifest-fix`) | `CONTRIBUTING.md` |
+| Ein Pull Request lässt `share/filelist.md5` unverändert; main frischt es nach dem Merge auf | `CONTRIBUTING.md` |
 | `make hooks` installiert die Hooks pre-commit und commit-msg | `CONTRIBUTING.md` |
 | Pull-Requests werden mit Squash und Rebase übernommen; `main` wird nie umgeschrieben | `CONTRIBUTING.md` |
 | Veröffentlichte Tags ändern sich nie | `SECURITY.md` |

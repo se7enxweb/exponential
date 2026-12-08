@@ -245,8 +245,8 @@ yourself. This works the same for the kernel and for any extension; the example 
 
 A clone made by Composer already has a remote named `origin` that points at the project; pushes go to your fork
 instead, so you need no write access to the project. For the kernel itself, read `CONTRIBUTING.md` in the root of the
-installation first: it explains the commit hook (`make hooks`) and the file manifest (`make manifest-fix`) that every
-kernel pull request keeps current.
+installation first: it explains the commit hook (`make hooks`) and why a kernel pull request leaves the file manifest
+`share/filelist.md5` alone (main refreshes it after the merge).
 
 **Expect many review rounds.** 7x reviews a commit or pull request in many more rounds than usual, sometimes hundreds
 of revisions; be ready to revise your change until it is simple to accept. A fix for behavior that turns out to be

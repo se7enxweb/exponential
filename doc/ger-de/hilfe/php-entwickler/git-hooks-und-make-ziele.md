@@ -39,7 +39,7 @@ weiterhin und überspringen Code-Stil und PHPStan mit einem Hinweis.
 | pre-commit | `php -l` auf jeder vorgemerkten PHP-Datei | einen Syntaxfehler |
 | pre-commit | `php -l` mit PHP 8.0, wenn eines gefunden wird (`EXP_PHP80`, `php8.0`, `php80`, `/opt/plesk/php/8.0/bin/php`) | Syntax von PHP 8.1 und neuer |
 | pre-commit | `node --check` auf vorgemerktem JavaScript (nicht `*.min.js`), wenn node installiert ist | einen Syntaxfehler |
-| pre-commit | `php bin/php/checkmanifest.php --staged` | eine vorgemerkte Datei, deren Prüfsumme in `share/filelist.md5` fehlt oder veraltet ist |
+| pre-commit | ein Hinweis, wenn `share/filelist.md5` vorgemerkt ist | nichts: `main` aktualisiert das Manifest nach dem Merge |
 | pre-commit | `php bin/php/checkcodestyle.php --staged` | eine Änderung, die Verstöße gegen den Code-Stil hinzufügt |
 | commit-msg | das Format des Betreffs | einen Betreff ohne eines der fünf Präfixe |
 | pre-push | PHPStan gegen `phpstan-baseline.neon` | einen Befund, der nicht in der Baseline steht |
@@ -48,12 +48,13 @@ weiterhin und überspringen Code-Stil und PHPStan mit einem Hinweis.
 
 | Ziel | Tut |
 |---|---|
-| `make check` | `lint`, `manifest-check`, `phpcs` und `phpstan`, wie die CI |
+| `make check` | `lint`, `phpcs` und `phpstan`, wie die CI bei einem Pull Request |
 | `make lint` | `php -l` auf den PHP-Dateien, die seit `origin/main` geändert wurden (`BASE=<ref>` für eine andere Basis) |
 | `make lint80` | dasselbe mit PHP 8.0 (`PHP80=/path/to/php` oder `EXP_PHP80`) |
 | `make lint80-all` | PHP-8.0-Syntax jeder PHP-Datei in git, 8 parallel, wie der CI-Job `php80` (etwa 25 Sekunden) |
 | `make manifest-check` | `php bin/php/checkmanifest.php --all`: Jeder Eintrag in `share/filelist.md5` existiert und stimmt überein |
-| `make manifest-fix` | `php bin/php/checkmanifest.php --fix`: schreibt veraltete Prüfsummen neu, fügt fehlende Dateien hinzu, entfernt gelöschte |
+| `make manifest-refresh` | `sh bin/shell/refreshmanifest.sh`: Probelauf der Aktualisierung, die `main` nach jedem Merge erhält |
+| `make manifest-fix` | `php bin/php/checkmanifest.php --fix`: schreibt veraltete Prüfsummen neu, ergänzt jede Git-Datei, die das Manifest auslässt, entfernt gelöschte; nicht für Pull Requests |
 | `make phpcs` | `php bin/php/checkcodestyle.php --base=$(BASE)`: Code-Stil geänderter Dateien, nur neue Verstöße schlagen fehl |
 | `make phpstan` | PHPStan, nur Befunde, die in der Baseline fehlen, schlagen fehl |
 | `make phpstan-baseline` | akzeptiert alle aktuellen Befunde als neue Baseline (selten, in einer eigenen Änderung) |
@@ -62,16 +63,15 @@ weiterhin und überspringen Code-Stil und PHPStan mit einem Hinweis.
 
 `share/filelist.md5` listet `md5  path` für die Dateien der Distribution auf. Die Upgrade-Prüfung der Administration
 (**Setup > Upgrade-Prüfung**, Dateikonsistenz) vergleicht die installierten Dateien damit, sodass ein veralteter Eintrag
-dort auf jeder Installation als „geänderte“ Datei erscheint. Nach dem Ändern oder Hinzufügen einer Datei:
+dort auf jeder Installation als „geänderte“ Datei erscheint. `var/`, `extension/ezoe/` und das Manifest selbst liegen
+außerhalb davon.
 
-```bash
-make manifest-fix
-git add share/filelist.md5
-```
-
-`var/`, `extension/ezoe/` und das Manifest selbst liegen außerhalb davon. In der CI blockiert die Manifest-Prüfung bei
-einem Push auf `main` und ist bei einem Pull Request eine Warnung, wo die Person, die den Merge durchführt, es
-aktualisiert ([Prüfung der Dateikonsistenz](../../funktionen/6.0/dateikonsistenzpruefung.md)).
+**Lassen Sie es in einem Branch unverändert.** Nach jedem Merge aktualisiert der Manifest-Workflow die Zeilen der
+geänderten, hinzugefügten und entfernten Dateien auf `main` und committet sie als `github-actions[bot]`, sodass ein
+Pull Request das Manifest nie ändert und nie darin in Konflikt gerät. Was die Aktualisierung tun würde, zeigt
+`make manifest-refresh` (nichts wird committet; rückgängig mit `git checkout -- share/filelist.md5`). Ein Release-Tag
+wird streng geprüft ([Das Dateimanifest](../../funktionen/6.0/qualitaetspruefungen.md#das-dateimanifest),
+[Prüfung der Dateikonsistenz](../../funktionen/6.0/dateikonsistenzpruefung.md)).
 
 ## Commit-Nachrichten
 

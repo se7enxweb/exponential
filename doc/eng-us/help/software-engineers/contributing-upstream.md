@@ -55,7 +55,7 @@ Then, on a branch:
 - name new code with the `exp` prefix ([The prefix rule](../../standards/naming-prefixes-sevenx-and-exp.md));
 - add a test that fails without your change and passes with it;
 - update the documentation and the changelog where needed;
-- refresh the file manifest: `make manifest-fix`, and commit `share/filelist.md5` with the change;
+- leave the file manifest `share/filelist.md5` alone: main refreshes it after the merge;
 - run `make check` and the tests of your change ([CI gates](ci-gates.md)).
 
 Use the [Code review checklist](code-review-checklist.md) on your own change before anyone else does.

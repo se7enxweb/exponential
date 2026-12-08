@@ -29,8 +29,9 @@ Aus CONTRIBUTING.md und [Mit Git entwickeln](../mit-git-entwickeln.md):
    folgen den Gestaltungsregeln (keine `<style>`-Blöcke oder `style=""`-Attribute; gemeinsame Komponenten und Tokens).
 4. Committen Sie mit einer Betreffzeile, die damit beginnt, was die Änderung tut: `Added: `, `Updated: `, `Fixed: `,
    `Removed: ` oder `Renamed: `.
-5. Halten Sie das Datei-Manifest aktuell: Jede hinzugefügte, geänderte oder entfernte Datei aktualisiert ihre Zeile in
-   `share/filelist.md5` (`make manifest-fix`); `make hooks` installiert den Pre-Commit-Hook, der es prüft.
+5. Lassen Sie das Datei-Manifest `share/filelist.md5` unverändert: main frischt es nach dem Merge auf, und ein Pull
+   Request, der es ändert, führt nur zu Konflikten mit anderen. `make hooks` installiert den Pre-Commit-Hook, der
+   Syntax und Codestil prüft.
 6. Stellen Sie sicher, dass die Tests bestehen, aktualisieren Sie die Dokumentation, pushen Sie in Ihren Fork und
    eröffnen Sie einen Pull Request.
 7. Stellen Sie sicher, dass bei 7x ein unterzeichnetes Contributor Licensing Agreement vorliegt, im Wissen, dass es die

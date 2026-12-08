@@ -49,8 +49,8 @@ Code-Beiträge gehen als GitHub-Pull-Requests an das Kernel-Repository
 
 - **Commit-Nachrichten** beginnen mit `Added: `, `Updated: `, `Fixed: `, `Removed: ` oder `Renamed: `, zum Beispiel
   `Fixed: The redirect keeps the query string on the own host` (`CONTRIBUTING.md`).
-- **Das Manifest**: „Jeder Commit, der eine Datei hinzufügt, ändert oder entfernt, aktualisiert ihre Zeile in
-  `share/filelist.md5` (`make manifest-fix`)“.
+- **Das Manifest**: `share/filelist.md5` bleibt unverändert; nach jedem Merge frischt ein Workflow es auf main auf, und
+  ein Pull Request, der es ändert, führt nur zu Konflikten (`CONTRIBUTING.md`).
 - **Die Tests bestehen**, und die Dokumentation ist aktualisiert, wenn sich Verhalten geändert hat.
 - **Ihr CLA liegt** bei 7x **vor** ([Das CLA erklärt](das-cla-erklaert.md)).
 

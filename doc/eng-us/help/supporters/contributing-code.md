@@ -32,8 +32,8 @@ database, so a development installation needs no database server ([Database supp
    blocks, no `style=""` attributes; shared components and tokens) (CONTRIBUTING.md).
 4. Commit with a subject that starts with `Added: `, `Updated: `, `Fixed: `, `Removed: ` or `Renamed: `, for
    example `Fixed: The redirect keeps the query string on the own host` (CONTRIBUTING.md).
-5. Update `share/filelist.md5` for every file you add, change or remove (`make manifest-fix`); `make hooks` installs
-   a pre-commit hook that checks it, the PHP syntax and the code style.
+5. Leave `share/filelist.md5` alone, even when you add, change or remove files: main refreshes it after the merge.
+   `make hooks` installs a pre-commit hook that checks the PHP syntax and the code style.
 6. Run the tests, update the documentation, push and open a pull request. "Keep your pull request focused. If you
    have multiple contributions, submit multiple pull requests."
 

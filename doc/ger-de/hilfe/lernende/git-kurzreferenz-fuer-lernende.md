@@ -94,7 +94,7 @@ git rebase -i origin/main
 git push --force-with-lease     # only to your own pull request branch
 ```
 
-Für den Kernel: einmal `make hooks`, und `make manifest-fix`, um `share/filelist.md5` aktuell zu halten.
+Für den Kernel: einmal `make hooks`, und `share/filelist.md5` unverändert lassen (main frischt es nach dem Merge auf).
 
 ## Auf dem neuesten Stand bleiben
 

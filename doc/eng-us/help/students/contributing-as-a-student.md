@@ -54,8 +54,8 @@ From `CONTRIBUTING.md` in the root of the kernel ([Contributors guidelines](../.
 - Always work on a new branch; keep each pull request focused, one change per pull request.
 - Commit subjects start with what the change does: `Added: `, `Updated: `, `Fixed: `, `Removed: ` or `Renamed: `.
 - Follow the [coding standards](../../standards/coding-standards.md) and the style of the files around your change.
-- Keep the file manifest `share/filelist.md5` current (`make manifest-fix`); `make hooks` installs a pre-commit hook
-  that checks it, the PHP syntax and the code style.
+- Leave the file manifest `share/filelist.md5` alone: main refreshes it after the merge. `make hooks` installs a
+  pre-commit hook that checks the PHP syntax and the code style.
 - Add tests where you can, and update the documentation if needed.
 
 ## How review works

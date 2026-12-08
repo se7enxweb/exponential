@@ -81,9 +81,9 @@ Nach [Mit Git entwickeln](../mit-git-entwickeln.md#eine-änderung-per-pull-reque
 
 4. Folgen Sie dem Link, den GitHub ausgibt, um einen Pull Request zu eröffnen (oder `gh pr create`).
 
-Lesen Sie für den Kernel selbst zuerst `CONTRIBUTING.md`: Führen Sie einmal `make hooks` aus, halten Sie
-`share/filelist.md5` mit `make manifest-fix` aktuell und sorgen Sie dafür, dass Ihre unterzeichnete CLA vor dem Merge
-hinterlegt ist ([Die CLA für Lernende](die-cla-fuer-lernende.md)).
+Lesen Sie für den Kernel selbst zuerst `CONTRIBUTING.md`: Führen Sie einmal `make hooks` aus, lassen Sie
+`share/filelist.md5` unverändert (main frischt es nach dem Merge auf) und sorgen Sie dafür, dass Ihre unterzeichnete
+CLA vor dem Merge hinterlegt ist ([Die CLA für Lernende](die-cla-fuer-lernende.md)).
 
 ## Den Pull Request schreiben
 

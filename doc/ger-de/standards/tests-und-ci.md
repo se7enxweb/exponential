@@ -22,7 +22,7 @@ abgedeckt ist. Die Einzelheiten der Arbeit stehen unter [Qualitätsprüfungen](.
 | Unit- und Integrationstests mit PHPUnit | PHPUnit 10.5, 11.5, 13 (je nach PHP-Version) | **Erfüllt** | `phpunit.xml` (23 Suites), 874 `*Test.php`-Dateien unter `tests/tests/` |
 | Continuous Integration | GitHub Actions | **Erfüllt** | `.github/workflows/quality.yml`, `phpunit.yml`, `performance.yml`, `ci-health.yml` |
 | Tests gegen echte Datenbanken | MySQL 8.0, PostgreSQL 15 | **Teilweise erfüllt** | `phpunit.yml`, Job `phpunit-db`; kein Job für SQLite-, MariaDB-, Oracle- oder MongoDB-Server |
-| Dateimanifest | `share/filelist.md5` | **Erfüllt** | `bin/php/checkmanifest.php`, blockierend bei einem Push auf `main` |
+| Dateimanifest | `share/filelist.md5` | **Erfüllt** | `bin/php/checkmanifest.php`; nach jedem Merge auf `main` aktualisiert (`manifest.yml`), streng bei einem Release-Tag |
 | Git-Hooks | Git `core.hooksPath` | **Erfüllt** (Opt-in) | `.githooks/pre-commit`, `commit-msg`, `pre-push`; `make hooks` |
 | Prüfung der Commit-Nachrichten | Projektrichtlinie | **Erfüllt** | `.githooks/check-commit-range`, `quality.yml`, Schritt „Commit messages“ |
 | Testauswahl für eine Änderung | `tests/test-map.json` | **Erfüllt** | [Qualitätsprüfungen](../funktionen/6.0/qualitaetspruefungen.md), „Nur die Tests einer Änderung ausführen“ |
@@ -120,12 +120,14 @@ Gemeinsame Eigenschaften, alle aus den Workflow-Dateien gelesen:
 Aktualisierungsprüfung der Administrationsoberfläche vergleicht die installierten Dateien damit; eine veraltete Zeile
 erscheint dort als geänderte Datei. Siehe [Prüfung der Dateikonsistenz](../funktionen/6.0/dateikonsistenzpruefung.md).
 
-- `bin/php/checkmanifest.php --all` prüft jeden Eintrag, `--staged` die vorgemerkten Dateien, `--fix` schreibt
-  veraltete Prüfsummen neu und ergänzt fehlende Dateien. Es braucht weder Kernel noch Datenbank und verwendet dieselbe
+- `bin/php/checkmanifest.php --all` prüft jeden Eintrag, `--staged` die vorgemerkten Dateien, `--refresh` schreibt
+  veraltete Prüfsummen neu und ergänzt die seit der letzten Änderung des Manifests hinzugefügten Dateien, `--fix`
+  ergänzt zusätzlich jede ausgelassene Git-Datei. Es braucht weder Kernel noch Datenbank und verwendet dieselbe
   Klasse wie die Aktualisierungsprüfung (`kernel/private/classes/expfileconsistencyreport.php`).
-- `make manifest-check` und `make manifest-fix` kapseln es.
-- Pre-Commit-Hook: `--staged`. CI: blockierend bei einem Push auf `main`, bei einem Pull Request eine Warnung mit dem
-  genauen Patch.
+- `make manifest-check`, `make manifest-refresh` und `make manifest-fix` kapseln es.
+- Der Manifest-Workflow (`manifest.yml`) aktualisiert und committet es nach jedem Merge auf `main`; Pull Requests
+  lassen es unverändert, und der Pre-Commit-Hook prüft es nicht. Quality: aktualisiert, dann geprüft, bei einem Pull
+  Request (Warnung) und auf `main` (blockierend); streng bei einem Release-Tag.
 
 **Status: Erfüllt.**
 
@@ -135,7 +137,7 @@ erscheint dort als geänderte Datei. Siehe [Prüfung der Dateikonsistenz](../fun
 
 | Hook | Was er ausführt |
 |---|---|
-| `pre-commit` | `php -l` für jede vorgemerkte PHP-Datei (auch mit PHP 8.0, falls vorhanden), `node --check` für vorgemerkte Skripte (falls Node.js installiert ist), `checkmanifest.php --staged`, `checkcodestyle.php --staged` |
+| `pre-commit` | `php -l` für jede vorgemerkte PHP-Datei (auch mit PHP 8.0, falls vorhanden), `node --check` für vorgemerkte Skripte (falls Node.js installiert ist), ein Hinweis, wenn `share/filelist.md5` vorgemerkt ist, `checkcodestyle.php --staged` |
 | `commit-msg` | der Betreff muss mit `Added: `, `Updated: `, `Fixed: `, `Removed: ` oder `Renamed: ` beginnen (`Merge`, `Revert`, `fixup!`, `squash!`, `amend!` von Git sind erlaubt) |
 | `pre-push` | PHPStan, wenn die Entwicklungswerkzeuge installiert sind |
 

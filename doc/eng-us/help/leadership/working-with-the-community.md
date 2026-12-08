@@ -145,8 +145,8 @@ and [CONTRIBUTING.md](https://github.com/se7enxweb/exponential/blob/main/CONTRIB
 
 For the kernel, CONTRIBUTING.md adds:
 
-- `make hooks` once in your clone: the commit hook checks syntax, the file manifest and the code style.
-- Every commit that adds, changes or removes a file updates its line in `share/filelist.md5` (`make manifest-fix`).
+- `make hooks` once in your clone: the commit hook checks syntax and the code style.
+- Leave `share/filelist.md5` alone: main refreshes it after the merge, and a pull request that edits it only conflicts.
 - Administration templates and stylesheets follow [Styling the administration](../../bc/6.0/admin4-styling.md):
   no inline CSS, shared components and tokens.
 - Keep a pull request focused; several contributions are several pull requests.
