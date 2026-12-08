@@ -1746,6 +1746,13 @@ the session end point**; on `/api/graphql` (a token, an API key, a public key, a
   keep them either: the challenge, the token and the e-mail address belong to one session.
 - Anonymous visitors reach the session end point only with the policy `graphql/query` for the Anonymous role in that
   siteaccess (a limitation by siteaccess keeps it to the siteaccess that needs it).
+- A server that draws a page for a **signed-in** session (react_media) needs the session's form token to post to the
+  session end point (ezformtoken checks every POST of a signed-in user). `GET <siteaccess>/graphql/token` (policy
+  `graphql/query`, since 6.0.15) answers it as JSON, `{"token": "...", "field": "ezxform_token"}` (`token` null
+  when none is needed: no session, an anonymous user, ezformtoken off), with `Cache-Control: private, no-store` and no
+  CORS headers, so only the holder of the session cookie gets it and no page of another origin can read it, as with the
+  csrf-token meta tag of the PHP pages. The server then sends it in `X-CSRF-Token`. Only GET and HEAD; 404 while the
+  API is off.
 
 ## Schema extensions
 

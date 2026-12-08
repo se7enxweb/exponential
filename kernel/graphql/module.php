@@ -7,6 +7,8 @@
  *                        persisted queries and the API keys, changed with the policy graphql/administrate
  *   graphql/query        the session end point: a query as the signed-in user, JSON (policy graphql/query); the
  *                        playground posts to it
+ *   graphql/token        the form token of the session, JSON, GET only (policy graphql/query): a server that draws
+ *                        a page for the session (react_media) reads it first, then posts to graphql/query with it
  *
  * Both answer 404 while the API is switched off in the siteaccess (graphql.ini [GraphQLSettings] Enabled).
  *
@@ -33,6 +35,13 @@ $ViewList['query'] = array(
     'ui_context' => 'ajax',
     'default_navigation_part' => 'ezsetupnavigationpart',
     'params' => array() );
+
+$ViewList[token] = array(
+    functions => array( query ),
+    script => token.php,
+    ui_context => ajax,
+    default_navigation_part => ezsetupnavigationpart,
+    params => array() );
 
 $FunctionList = array();
 // Open the playground of Setup > GraphQL
