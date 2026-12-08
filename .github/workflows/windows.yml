@@ -245,11 +245,12 @@ jobs:
       # support that, so sqlservr.exe dies at once ("SQL Server process failed to start", event 528 of SQLLocalDB with
       # Windows error 575) however often it is started on that VM. Microsoft's fix (ForcedPhysicalSectorSizeInBytes)
       # needs a reboot, so the job gives the instance a volume of its own instead: a small VHDX, whose sector size is
-      # 4 KB on every host. sqllocaldb creates the instance (it starts it too, which fails on such a VM), the job stops
-      # it, moves its folder onto the VHDX and leaves a junction in its place; sqllocaldb does not accept an instance
-      # folder that exists before the instance, so the volume cannot simply be mounted there first. The job then
-      # starts the instance, waits until it answers a query (not only until sqllocaldb says Running), and tries the
-      # start once more if it does not; if it never answers, the event log and the instance's error log say why.
+      # 4 KB on every host, with a drive letter. sqllocaldb creates the instance (it starts it too, which fails on such
+      # a VM), the job stops it, copies its files onto the VHDX and points the instance's DataDirectory in the registry
+      # there; sqllocaldb refuses an instance folder that exists before the instance or is a junction, so the volume
+      # cannot take the folder's place. The job then starts the instance, waits until it answers a query (not only
+      # until sqllocaldb says Running), and tries the start once more if it does not; if it never answers, the event
+      # log and the instance's error log say why.
       - name: Start LocalDB and pick the ODBC driver
         shell: pwsh
         run: |
@@ -262,9 +263,9 @@ jobs:
           }
           Show-SectorSize (Split-Path -Qualifier $env:LOCALAPPDATA)
 
-          # the VHDX, formatted and mounted at an empty folder of the work disk
-          $volume = Join-Path $env:RUNNER_TEMP 'localdb-volume'
-          New-Item -ItemType Directory -Force -Path $volume | Out-Null
+          # the VHDX, formatted, with the first free drive letter from L on
+          $used = (Get-PSDrive -PSProvider FileSystem).Name
+          $letter = [char[]]'LMNOPQRSTUVWXYZ' | Where-Object { $used -notcontains [string]$_ } | Select-Object -First 1
           $vhd = Join-Path $env:RUNNER_TEMP 'localdb.vhdx'
           $diskpartScript = Join-Path $env:RUNNER_TEMP 'localdb-vhd.txt'
           @(
@@ -273,28 +274,30 @@ jobs:
             'attach vdisk',
             'create partition primary',
             'format fs=ntfs quick label=LocalDB',
-            "assign mount=`"$volume`""
+            "assign letter=$letter"
           ) | Set-Content -Path $diskpartScript -Encoding ascii
-          diskpart /s $diskpartScript | Write-Output
+          diskpart /s $diskpartScript | Where-Object { $_ -match 'DiskPart|rror' } | Write-Output
           $diskpartExit = $LASTEXITCODE
-          if ($diskpartExit -ne 0 -or -not (Get-Volume | Where-Object FileSystemLabel -eq 'LocalDB')) {
-            Write-Output '::error::could not mount a volume for the LocalDB instance'; exit 1
-          }
-          Show-SectorSize "$volume\"
+          if ($diskpartExit -ne 0 -or -not (Test-Path "${letter}:\")) { Write-Output '::error::could not mount a volume for the LocalDB instance'; exit 1 }
+          Show-SectorSize "${letter}:"
 
-          # the instance, created where sqllocaldb wants it, then moved onto the VHDX behind a junction
+          # the instance, created where sqllocaldb wants it, then moved onto the VHDX through its registry entry
           sqllocaldb create $name 2>&1 | Write-Output
           sqllocaldb stop $name -k 2>&1 | Write-Output
-          $folder = Join-Path $env:LOCALAPPDATA "Microsoft\Microsoft SQL Server Local DB\Instances\$name"
-          if (-not (Test-Path (Join-Path $folder 'master.mdf'))) {
-            Get-ChildItem $folder -ErrorAction SilentlyContinue | Format-Table Name, Length
-            Write-Output "::error::sqllocaldb did not create the files of instance $name in $folder"; exit 1
+          $entry = Get-ChildItem 'HKCU:\Software\Microsoft\Microsoft SQL Server\UserInstances' -ErrorAction SilentlyContinue |
+            Where-Object { (Get-ItemProperty $_.PSPath).InstanceName -eq $name } | Select-Object -First 1
+          if (-not $entry) { Write-Output "::error::no registry entry for LocalDB instance $name"; exit 1 }
+          $folder = (Get-ItemProperty $entry.PSPath).DataDirectory
+          if (-not $folder -or -not (Test-Path (Join-Path $folder 'master.mdf'))) {
+            Get-ItemProperty $entry.PSPath | Format-List
+            Write-Output "::error::sqllocaldb did not create the files of instance $name"; exit 1
           }
-          $target = Join-Path $volume $name
-          Copy-Item -Path $folder -Destination $target -Recurse
-          Remove-Item -Path $folder -Recurse -Force
-          New-Item -ItemType Junction -Path $folder -Target $target | Out-Null
-          Get-ChildItem $folder | Format-Table Name, Length
+          $target = "${letter}:\$name"
+          Copy-Item -Path $folder.TrimEnd('\') -Destination $target -Recurse
+          # the same form as sqllocaldb wrote it, with or without the closing backslash
+          Set-ItemProperty -Path $entry.PSPath -Name DataDirectory -Value ($(if ($folder.EndsWith('\')) { "$target\" } else { $target }))
+          $folder = $target
+          Write-Output "LocalDB instance $name now keeps its files in $((Get-ItemProperty $entry.PSPath).DataDirectory)"
 
           function Test-LocalDB {
             $out = sqlcmd -S $server -E -l 5 -b -h -1 -Q 'SET NOCOUNT ON; SELECT 1' 2>&1
