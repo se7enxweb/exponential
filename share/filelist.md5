@@ -16,9 +16,9 @@ a65c763ef0340e232cfe8c274f56fca0  .github/FUNDING.yml
 3ad227203cbaeb04fb419dd65705a914  .github/workflows/mysqlwire-engines.yml
 7b14c3fc679b38939404ba07c35fb46e  .github/workflows/odbc-platforms.yml
 f6d2e90fc321498d48898102e07b6c97  .github/workflows/performance.yml
-bd2cc9fef2efa9d4f7d82944f6b8e862  .github/workflows/phpunit.yml
+44b993593d4707d4e4cba8949355ba68  .github/workflows/phpunit.yml
 5c0e5e28aa0765fa353cda8a9ced88a1  .github/workflows/quality.yml
-c33c61efb91660d7431de8bd342f5619  .github/workflows/windows.yml
+bf06313a015ddf47c52f6584dee18f0c  .github/workflows/windows.yml
 e0789eab0276845d6e161898fbc6aef7  .gitignore
 1942bd02f05e39a47b6f0c82d826f841  .htaccess_root
 611220d94480211641f3087b69ad7c11  .htaccess_root_static
@@ -3620,7 +3620,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-1f1d627b06667fd1a6f43928bda340a7  doc/changelogs/6.0/6.0.15.md
+7a97732e99cc4816faafe3a2f3151126  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -24117,7 +24117,7 @@ e9d30140fbd42f2815532e7daf033609  extension/ezformtoken/README.rst
 d5afc55f60c268bd17b2e7b1602b2bd7  extension/ezformtoken/extension.xml
 d026b4b6493a2fbdafad45ce440bcce2  extension/ezformtoken/settings/debug.ini.append.php
 904cefcac39deefdc471b89751b82a85  extension/ezformtoken/settings/site.ini.append.php
-02e077d26c65744568a5098779515c74  extension/ezjscore/CHANGELOG
+329859fc1013d82d9c6260b1f4bcb40b  extension/ezjscore/CHANGELOG
 0636e73ff0215e8d672dc4c32c317bb3  extension/ezjscore/LICENSE
 d41d8cd98f00b204e9800998ecf8427e  extension/ezjscore/README
 7990697ef6973d796164853626de310f  extension/ezjscore/autoloads/ezjscaccesstemplatefunctions.php
@@ -24127,7 +24127,7 @@ eb4821be993923e989e8e373f47ed141  extension/ezjscore/autoloads/eztemplateautoloa
 085f0c74fcd47634d69afe00cb78f6e3  extension/ezjscore/classes/ajaxuploader/ezpajaxuploaderhandlerinterface.php
 de0f7b4808cdb175c7e8d387a1ef9869  extension/ezjscore/classes/ajaxuploader/ezprelationajaxuploader.php
 60250f0b9bafe2588d91d0ac69ddbcfd  extension/ezjscore/classes/ajaxuploader/ezprelationlistajaxuploader.php
-4690e329445e337692050f03f28cafb7  extension/ezjscore/classes/ezjscajaxcontent.php
+27a2399e397ef639a0d4ec357e4648c8  extension/ezjscore/classes/ezjscajaxcontent.php
 086708e7b7c35ad13cbd799aba3cfbbf  extension/ezjscore/classes/ezjsccachemanager.php
 8fa24023960ca540de1c6f051f8f6973  extension/ezjscore/classes/ezjsccssoptimizer.php
 850d8833e4e0e843a9a1b50d9a18755d  extension/ezjscore/classes/ezjscjavascriptoptimizer.php
@@ -26745,7 +26745,7 @@ f4848bf934b5aedbffa6710f019ca20f  kernel/private/classes/views/content/search.ph
 48d687d76241788355838fdf97372314  kernel/private/classes/views/content/translation.php
 7b2222b3e3962db5dc2e98421b0067ea  kernel/private/classes/views/content/translations.php
 9e3205aed541f8cd2cc5539932bfb6cc  kernel/private/classes/views/content/trash.php
-7b38241fac14cd50d0021464de981480  kernel/private/classes/views/content/treemenu.php
+2f682e96d66f0ba965cd6622f0d91ad5  kernel/private/classes/views/content/treemenu.php
 eda2d426fcd21d8bcb205a1060ebb8dc  kernel/private/classes/views/content/upload.php
 f2c6930d00ffcc179d9ac392728f309f  kernel/private/classes/views/content/urlalias.php
 7915deb844749881588af4553cf272d0  kernel/private/classes/views/content/urlalias_global.php
