@@ -199,4 +199,23 @@ class MaintenanceRequestTest extends PHPUnit\Framework\TestCase
             $this->assertStringContainsString( $rule, $m[1] );
         }
     }
+
+    public function testTheVisitorsOwnPagesStayWithTheBrowserUnderASiteaccessInThePathToo()
+    {
+        $js = file_get_contents( $this->kernelRoot . '/index.js' );
+        $this->assertSame( 1, preg_match( '/const OFF_LIMITS = \[(.*?)\n\];/s', $js, $m ) );
+        // the rules are JavaScript regular expression literals; these read the same in PCRE
+        preg_match_all( '#^\s*(/\^.*/),\s*$#m', $m[1], $rules );
+        $offLimits = function ( $path ) use ( $rules ) {
+            foreach ( $rules[1] as $rule )
+                if ( preg_match( $rule, $path ) )
+                    return true;
+            return false;
+        };
+        // a stored copy replayed after each post made the basket's and the checkout's buttons seem to do nothing
+        foreach ( array( '/shop/basket', '/react/shop/basket', '/react/shop/userregister', '/react/shop', '/react/user/login', '/eng/user/register' ) as $path )
+            $this->assertTrue( $offLimits( $path ), $path );
+        foreach ( array( '/', '/react', '/react/fitness', '/react/shopping', '/shopping', '/react/a/shop' ) as $path )
+            $this->assertFalse( $offLimits( $path ), $path );
+    }
 }
