@@ -86,7 +86,8 @@ class expGraphQLCommandContractTest extends PHPUnit\Framework\TestCase
                                   'LayoutBlockParameterInput', 'LayoutPreviewToken', 'PreviewVersion', 'PreviewVersionInput',
                                   'Upload', 'FieldInput', 'FieldFormat', 'MutationStatus', 'ContentPayload', 'PreviewToken',
                                   'ContentEvent', 'ContentEventKind', 'ContentEventDatum', 'ContentClass', 'ContentClassField', 'Migration', 'MigrationStatus', 'MigrationRun', 'MigrationRunEntry',
-                                  'JSONValue', 'OperationsSet', 'OperationsOperation', 'OperationsList', 'OperationsDetail' );
+                                  'JSONValue', 'OperationsSet', 'OperationsOperation', 'OperationsList', 'OperationsDetail',
+                                  'AccountForms', 'AccountLoginForm', 'AccountProfile', 'AccountMenu', 'AccountLinks' );
 
     const SORT_FIELDS = array( 'PATH', 'PUBLISHED', 'MODIFIED', 'SECTION', 'DEPTH', 'CLASS_IDENTIFIER', 'CLASS_NAME', 'PRIORITY', 'NAME', 'NODE_ID' );
 
