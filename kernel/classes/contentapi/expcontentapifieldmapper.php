@@ -80,7 +80,9 @@ class expContentApiFieldMapper
                 'alias' => $string, 'url' => $nString, 'width' => $nInt, 'height' => $nInt, 'mimeType' => $nString ) ),
             'Image' => $object( 'An image field: the original and the aliases asked for (imageAliases).', array(
                 'alt' => $nString, 'url' => $nString, 'width' => $nInt, 'height' => $nInt, 'mimeType' => $nString,
+                'focalPoint' => self::nullable( self::ref( 'ImageFocalPoint' ) ) + array( 'description' => 'The focal point the editor set, in whole percent of the original; null without one.' ),
                 'variations' => self::listOf( self::ref( 'ImageVariation' ) ) ) ),
+            'ImageFocalPoint' => $object( 'A focal point in whole percent from the left and from the top.', array( 'x' => array( 'type' => 'integer' ), 'y' => array( 'type' => 'integer' ) ) ),
             'RichText' => $object( 'A rich text field (ezxmltext).', array(
                 'html' => $nString + array( 'description' => 'Rendered HTML, as the site shows it.' ),
                 'text' => $nString + array( 'description' => 'Plain text.' ),
@@ -96,7 +98,9 @@ class expContentApiFieldMapper
                 'objectRemoteId' => $nString + array( 'description' => 'The remote id of the content object (as stored, or of the content the reader may read).' ),
                 'href' => $nString + array( 'description' => 'The address the site links to; null when the reader may not read the content, it does not exist, or the address is unsafe.' ),
                 'anchor' => $nString + array( 'description' => 'The anchor of the link (anchor_name), already added to href after a #.' ) ) ),
-            'BinaryFile' => $object( 'A file field.', array( 'fileName' => $nString, 'mimeType' => $nString, 'size' => $nInt, 'url' => $nString ) ),
+            'BinaryFile' => $object( 'A file field.', array( 'fileName' => $nString, 'mimeType' => $nString, 'size' => $nInt, 'url' => $nString,
+                'storedName' => $nString + array( 'description' => 'The name of the file in the storage.' ),
+                'path' => $nString + array( 'description' => 'The file in the storage, as a design links it (/var/site/storage/original/image/<name>).' ) ) ),
             'Price' => $object( 'A price field.', array( 'price' => $nNumber, 'incVat' => $nNumber, 'exVat' => $nNumber, 'vatPercent' => $nNumber ) ),
             'Link' => $object( 'A URL field.', array( 'url' => $nString, 'text' => $nString ) ),
             'SelectionOption' => $object( 'A chosen option of a selection field.', array( 'id' => array( 'type' => 'integer' ), 'name' => $nString ) ),
@@ -114,6 +118,7 @@ class expContentApiFieldMapper
                 'type' => array( 'type' => array( 'string', 'null' ), 'enum' => array( 'internal', 'external', null ), 'description' => 'internal or external.' ),
                 'url' => $nString + array( 'description' => 'The address: of the content in this siteaccess, or the external one.' ),
                 'label' => $nString, 'target' => $nString, 'suffix' => $nString, 'rel' => $nString,
+                'reference' => $nString + array( 'description' => 'The reference as stored: the content id of an internal link (content imported from another installation may keep that installation\'s id), the address of an external one.' ),
                 'content' => self::nullable( self::ref( 'ContentReference' ) ) ) ),
             'Option' => $object( 'A choice of an option field (ezoption).', array( 'id' => $nInt, 'value' => $nString, 'additionalPrice' => $nNumber ) ),
             'OptionList' => $object( 'An option field (ezoption): its name and its choices.', array(
@@ -222,8 +227,11 @@ class expContentApiFieldMapper
                     if ( !is_object( $file ) )
                         return null;
                     $name = (string)$file->attribute( 'original_filename' );
+                    $stored = (string)$file->attribute( 'filename' );
+                    $path = (string)$file->attribute( 'filepath' );
                     return array( 'fileName' => $name, 'mimeType' => (string)$file->attribute( 'mime_type' ),
                                   'size' => (int)$file->attribute( 'filesize' ),
+                                  'storedName' => $stored !== '' ? $stored : null, 'path' => $path !== '' ? '/' . ltrim( $path, '/' ) : null,
                                   'url' => $ctx->siteUrl( 'content/download/' . (int)$f->attribute( 'contentobject_id' ) . '/' . (int)$f->attribute( 'id' ) . '/file/' . rawurlencode( $name ) ) );
                 }, null ) : self::nullable( self::ref( 'BinaryFile' ) );
             case 'ezprice':
@@ -363,7 +371,7 @@ class expContentApiFieldMapper
                                   'label' => $link->label !== null && $link->label !== '' ? (string)$link->label : null,
                                   'target' => $link->target !== null ? (string)$link->target : null,
                                   'suffix' => $suffix, 'rel' => $link->relAttribute !== null ? (string)$link->relAttribute : null,
-                                  'content' => $reference );
+                                  'reference' => (string)$link->reference, 'content' => $reference );
                 }, null ) : self::nullable( self::ref( 'EnhancedLink' ) );
             case 'ezoption':
                 return $withValue ? array( function ( eZContentObjectAttribute $f ) {

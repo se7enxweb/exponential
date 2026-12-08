@@ -241,19 +241,56 @@ jobs:
           tools: composer:v2
 
       # LocalDB and Microsoft's ODBC driver come with the runner image: the newest driver it has is the one tested.
-      # On some fresh runner VMs sqlservr.exe does not start ("SQL Server process failed to start", SQLLocalDB event
-      # 528, Windows error 575) while sqllocaldb itself exits 0, and four quick tries within a minute all failed the
-      # same way. The job creates a named instance of its own, starts it and waits until it answers a query through
-      # sqlcmd (not only until sqllocaldb says Running), for up to 120 s. If it does not answer, it deletes the
-      # instance, waits 90 s and creates and starts it once more. If it still does not answer, the sector size of the
-      # system disk, the event log and the instance's error log say why.
+      # Some runner VMs have a system disk whose physical sector size is 8 KB (measured: PhysicalBytesPerSector 8192 on
+      # a failing VM, 4096 on the others). SQL Server supports at most 4 KB, so sqlservr.exe stops at once ("SQL Server
+      # process failed to start", SQLLocalDB event 528, Windows error 575) however often it is started there.
+      # Microsoft's fix (ForcedPhysicalSectorSizeInBytes) needs a reboot, so the job gives LocalDB a volume of its own:
+      # a small VHDX, 4 KB sectors on any host, with a drive letter. LocalDB keeps its instances below the user's Local
+      # AppData known folder and accepts no other place (not a folder made before the instance, not a junction, not
+      # another DataDirectory), so the job points that known folder (User Shell Folders, read by every new process; the
+      # job's LOCALAPPDATA variable stays as it is) at the VHDX and gives the user full control of the folder (the new
+      # volume's root lets the non-elevated sqlservr.exe create files there but not open them again: OS error 5). This
+      # runs on every VM, so the path is tested on every run. The job then starts the instance, waits until it answers
+      # a query through sqlcmd, and retries once after 90 s; if it never answers, the sector sizes, the event log and
+      # the instance's error log say why.
       - name: Start LocalDB and pick the ODBC driver
         shell: pwsh
         run: |
           $name = 'ExpCI'
           $server = "(localdb)\$name"
-          $folder = Join-Path $env:LOCALAPPDATA "Microsoft\Microsoft SQL Server Local DB\Instances\$name"
           if (-not (Get-Command sqlcmd -ErrorAction SilentlyContinue)) { Write-Output '::error::no sqlcmd on this runner'; exit 1 }
+          function Show-SectorSize($volume) {
+            Write-Output "== sector size of $volume"
+            fsutil fsinfo sectorinfo $volume 2>&1 | Select-String 'PhysicalBytesPerSector|rror' | ForEach-Object { "  $($_.Line.Trim())" }
+          }
+          Show-SectorSize (Split-Path -Qualifier $env:LOCALAPPDATA)
+
+          # the VHDX, formatted, with the first free drive letter from L on
+          $used = (Get-PSDrive -PSProvider FileSystem).Name
+          $letter = [char[]]'LMNOPQRSTUVWXYZ' | Where-Object { $used -notcontains [string]$_ } | Select-Object -First 1
+          $vhd = Join-Path $env:RUNNER_TEMP 'localdb.vhdx'
+          $diskpartScript = Join-Path $env:RUNNER_TEMP 'localdb-vhd.txt'
+          @(
+            "create vdisk file=`"$vhd`" maximum=4096 type=expandable",
+            "select vdisk file=`"$vhd`"",
+            'attach vdisk',
+            'create partition primary',
+            'format fs=ntfs quick label=LocalDB',
+            "assign letter=$letter"
+          ) | Set-Content -Path $diskpartScript -Encoding ascii
+          diskpart /s $diskpartScript | Where-Object { $_ -match 'DiskPart|rror' } | Write-Output
+          if ($LASTEXITCODE -ne 0 -or -not (Test-Path "${letter}:\")) { Write-Output '::error::could not mount a volume for LocalDB'; exit 1 }
+          Show-SectorSize "${letter}:"
+
+          # this user's Local AppData, for every new process, on the VHDX, with full control for the user
+          $appData = "${letter}:\LocalAppData"
+          New-Item -ItemType Directory -Force -Path $appData | Out-Null
+          icacls $appData /grant "$($env:USERDOMAIN)\$($env:USERNAME):(OI)(CI)F" | Write-Output
+          if ($LASTEXITCODE -ne 0) { Write-Output "::error::could not give $($env:USERNAME) full control of $appData"; exit 1 }
+          foreach ($key in 'User Shell Folders', 'Shell Folders') {
+            Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\$key" -Name 'Local AppData' -Value $appData
+          }
+          $folder = Join-Path $appData "Microsoft\Microsoft SQL Server Local DB\Instances\$name"
           function Test-LocalDB {
             $out = sqlcmd -S $server -E -l 5 -b -h -1 -Q 'SET NOCOUNT ON; SELECT 1' 2>&1
             $global:lastAnswer = ($out | Out-String).Trim()
@@ -278,7 +315,6 @@ jobs:
             }
           }
           if (-not $ready) {
-            fsutil fsinfo sectorinfo (Split-Path -Qualifier $env:LOCALAPPDATA) 2>&1 | Select-String 'BytesPerSector' | ForEach-Object { $_.Line.Trim() }
             Get-WinEvent -LogName Application -MaxEvents 500 -ErrorAction SilentlyContinue |
               Where-Object { $_.ProviderName -match 'LocalDB|SQL|Application Error' -or $_.Message -match 'LocalDB|sqlservr' } |
               Select-Object -First 12 | Format-List TimeCreated, ProviderName, Id, LevelDisplayName, Message
