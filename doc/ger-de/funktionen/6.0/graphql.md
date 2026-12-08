@@ -332,8 +332,8 @@ Wählen Sie den Stil, bevor Clients sich darauf verlassen: Die Abfragen eines Cl
 | `ezdatetime` | `String`, ISO 8601 |
 | `eztime` | `String`, `13:45:00` |
 | `ezxmltext` | `RichText`: `html`, `text`, `xml`, `excerpt(length: 200)`, `links` (`RichTextLink`: `urlId`, `url`, `nodeId`, `objectId`, `nodeRemoteId`, `objectRemoteId`, `href`, `anchor`) |
-| `ezimage` | `Image`: `url(alias:)`, `width`, `height`, `mimeType` (jeweils mit `alias`), `alt`, `variations(aliases:)` |
-| `ezbinaryfile`, `ezmedia` | `BinaryFile`: `fileName`, `mimeType`, `size`, `url` (die Download-Adresse) |
+| `ezimage` | `Image`: `url(alias:)`, `width`, `height`, `mimeType` (jeweils mit `alias`), `alt`, `focalPoint(alias:)` (`x`, `y`: der Fokuspunkt der Redaktion in ganzen Prozent dessen, was der Alias zeigt), `variations(aliases:)` |
+| `ezbinaryfile`, `ezmedia` | `BinaryFile`: `fileName`, `mimeType`, `size`, `url` (die Download-Adresse), `storedName` und `path` (die Datei im Speicher, wie ein Design sie verlinkt) |
 | `ezprice` | `Price`: `price`, `incVat`, `exVat`, `vatPercent` |
 | `ezurl` | `Link`: `url`, `text` |
 | `ezselection` | `[SelectionOption!]!`: `id`, `name` der gewählten Optionen |
@@ -346,7 +346,7 @@ Wählen Sie den Stil, bevor Clients sich darauf verlassen: Die Abfragen eines Cl
 | `ezgmaplocation` | `GeoLocation`: `latitude`, `longitude`, `address` |
 | `ezsrrating` (Sternebewertung) | `Rating`: `average` (null ohne Stimmen), `count` |
 | `xrowmetadata` | `Metadata`: `title`, `description`, `keywords`, `priority`, `change`, `sitemapUse`, `canonicalUrl` |
-| `ngenhancedlink` | `EnhancedLink`: `type` (`internal`, `external`), `url`, `label`, `target`, `suffix`, `rel`, `content` (der verlinkte Inhalt, wenn lesbar) |
+| `ngenhancedlink` | `EnhancedLink`: `type` (`internal`, `external`), `url`, `label`, `target`, `suffix`, `rel`, `reference` (wie gespeichert: die Content-ID oder die Adresse), `content` (der verlinkte Inhalt, wenn lesbar) |
 | `sckenhancedselection` | `[String!]!`: die gewählten Bezeichner |
 | `ngclasslist` | `[String!]!`: Klassenbezeichner |
 | `ezoption` | `OptionList`: `name`, `options` (`id`, `value`, `additionalPrice`) |

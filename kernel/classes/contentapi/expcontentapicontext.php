@@ -135,6 +135,8 @@ class expContentApiContext
                       'width' => $original !== null ? $original['width'] : null,
                       'height' => $original !== null ? $original['height'] : null,
                       'mimeType' => $original !== null ? $original['mimeType'] : null,
+                      'focalPoint' => method_exists( $handler, 'focalPoint' )
+                          ? expGraphQLImage::focalPercent( $handler->focalPoint(), method_exists( $handler, 'cropRectangle' ) ? $handler->cropRectangle() : null, 'original' ) : null,
                       'variations' => $variations );
     }
 
