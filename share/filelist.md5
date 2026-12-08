@@ -33,7 +33,7 @@ e0789eab0276845d6e161898fbc6aef7  .gitignore
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-fb18ade2a104130f76ddca2239f0129f  autoload/ezp_kernel.php
+b9164098f4065c46c7472d18d44b13aa  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -25108,7 +25108,7 @@ f3bc4372ec9424f9b43f66d7f95a3bb4  kernel/classes/datatypes/ezfloat/ezfloattype.p
 82cbd972bfba03e2d68c5863e2deef22  kernel/classes/datatypes/ezimage/expimagecopy.php
 cb69cc8c71c0f2e1c29330256503c11c  kernel/classes/datatypes/ezimage/ezimagealiashandler.php
 506f585bc69bb4bdc406201cef856e12  kernel/classes/datatypes/ezimage/ezimagefile.php
-88248a222bdcb71a6f2837ac063b08f7  kernel/classes/datatypes/ezimage/ezimagetype.php
+e0035b8ed2989de7ea82d606f1aed652  kernel/classes/datatypes/ezimage/ezimagetype.php
 97d9c3a24bb91eb97f3c221c4da87028  kernel/classes/datatypes/ezinisetting/ezinisettingtype.php
 fc55cb27d76c2119ce48d5dfec8f3f0a  kernel/classes/datatypes/ezinteger/ezintegertype.php
 48a9036955bb967d1ba1dd8f7c43897f  kernel/classes/datatypes/ezisbn/ezisbn10to13converter.php
@@ -32252,16 +32252,16 @@ b0d543fc4d74c4bf41c057de7b3c3c2f  tests/tests/kernel/classes/user/expUserRemoval
 778c8372d1c18d01a75c786c0fdef0aa  design/standard/templates/content/edit/lock_notice.tpl
 ca29839f93fe0b0c8f19d092db104f2a  design/standard/templates/content/edit_locked.tpl
 c465a73d320800c374c7a4034452c398  doc/eng-us/features/6.0/content-edit-locks.md
-ce901dcc7fa9bed964210b1cf5f95d35  doc/eng-us/headless/versions-and-editorial.md
+e6a4799ad5b4e4323bbc7ea9d8aa19dd  doc/eng-us/headless/versions-and-editorial.md
 b2b09d443ecff78480d16b7e1c5c4eb1  doc/ger-de/funktionen/6.0/bearbeitungssperren.md
-fa85c1e0e16b124da1f3cc786ff28581  doc/ger-de/headless/versionen-und-redaktion.md
+69c2bc587c9ba33e6e97eb9897203180  doc/ger-de/headless/versionen-und-redaktion.md
 e59daf274c75dba5633df961b7b06286  kernel/classes/api/expapieditorialevents.php
-6dc0afe543f2e74d16ab505c0693bfb0  kernel/classes/api/sets/expapieditorialoperations.php
+bdc26f16939a8236258831e9efa574e4  kernel/classes/api/sets/expapieditorialoperations.php
 fd30c6f8b37f0843b6cc192cb5e52be1  kernel/classes/expcontentlock.php
 fec5d5a8486520b95a93fb7031bdae6b  kernel/classes/upgrade/steps/expupgradestepcontentlocktable.php
 7d12148d6a35f6e8e0907bddc8672982  openspec/changes/add-api-content-locks/proposal.md
 b91cd633702310c7ea384f827119542c  openspec/changes/add-api-content-locks/tasks.md
-c7ee4dab319c7589f2202ae0111acc09  tests/tests/kernel/classes/api/expApiEditorialOperationsTest.php
+edd403326ef6ccb68d386c01f8ff20b6  tests/tests/kernel/classes/api/expApiEditorialOperationsTest.php
 cf8f6aa4ab76b2966e6ff5170b202ee3  tests/tests/kernel/classes/expContentLockTest.php
 5c7623537a01fa6f6694dd5495837440  doc/eng-us/bc/6.0/headless-api.md
 ae15f40c3d2006d19dafd918ab8cbfe8  doc/eng-us/headless/bulk-and-jobs.md
@@ -32285,3 +32285,4 @@ a52ebfc9932a739a24d09f7025eea4ee  openspec/changes/add-api-view-resolve/specs/ap
 42ab3847b216564097d5fe694dc183fb  kernel/classes/graphql/extensions/expgraphqlaccountformsextension.php
 00df1decabf354f899fb496928a1031d  kernel/classes/graphql/extensions/expgraphqlaccountformssource.php
 e86ad5b30a079f796f79debd89611b11  tests/tests/kernel/classes/graphql/expGraphQLAccountFormsExtensionTest.php
+e4f731b6f439ce2ef0aff4afe1e352e4  kernel/classes/api/expapiformfieldstate.php

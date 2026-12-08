@@ -100,7 +100,7 @@ class expApiEditorialOperations implements expApiOperationEventProvider
             'EditorialFormField' => array(
                 'type' => 'object',
                 'required' => array( 'id', 'classAttributeId', 'identifier', 'name', 'description', 'datatype', 'category', 'required', 'informationCollector',
-                                     'canTranslate', 'groupedInput', 'hidden', 'dataText', 'dataInt', 'dataFloat', 'account' ),
+                                     'canTranslate', 'groupedInput', 'hidden', 'dataText', 'dataInt', 'dataFloat', 'account', 'settings', 'state' ),
                 'properties' => array( 'id' => $int, 'classAttributeId' => $int, 'identifier' => $string,
                                        'name' => array( 'type' => 'string', 'description' => 'The class attribute\'s name in the site\'s locale.' ),
                                        'description' => $string,
@@ -111,15 +111,22 @@ class expApiEditorialOperations implements expApiOperationEventProvider
                                        'hidden' => array( 'type' => 'boolean', 'description' => 'graphql.ini hides the field: no value is answered, and a client leaves the form to the PHP design.' ),
                                        'dataText' => $nullable, 'dataInt' => array( 'type' => array( 'integer', 'null' ) ), 'dataFloat' => array( 'type' => array( 'number', 'null' ) ),
                                        'account' => array( 'type' => array( 'object', 'null' ), 'description' => 'ezuser: the login, the e-mail and whether the login is stored; never a password.',
-                                                           'properties' => array( 'login' => $string, 'email' => $string, 'hasStoredLogin' => $bool ) ) ),
+                                                           'properties' => array( 'login' => $string, 'email' => $string, 'hasStoredLogin' => $bool ) ),
+                                       'settings' => array( 'type' => 'object', 'description' => 'The class attribute\'s settings: dataInt1-4, dataFloat1-4, dataText1-5 (eztext: dataInt1 rows; ezimage: dataInt1 the largest file in MB).',
+                                                            'properties' => array( 'dataInt1' => $int, 'dataInt2' => $int, 'dataInt3' => $int, 'dataInt4' => $int,
+                                                                                   'dataFloat1' => array( 'type' => 'number' ), 'dataFloat2' => array( 'type' => 'number' ),
+                                                                                   'dataFloat3' => array( 'type' => 'number' ), 'dataFloat4' => array( 'type' => 'number' ),
+                                                                                   'dataText1' => $string, 'dataText2' => $string, 'dataText3' => $string, 'dataText4' => $string, 'dataText5' => $string ) ),
+                                       'state' => array( 'type' => array( 'object', 'null' ), 'description' => 'What the datatype\'s edit template reads beyond the stored columns (expApiFormFieldState); null: the datatype answers none.' ) ),
             ),
             'EditorialForm' => array(
                 'type' => 'object',
                 'required' => array( 'objectId', 'version', 'language', 'languageName', 'initialLanguage', 'objectName', 'classIdentifier', 'className',
-                                     'classDescription', 'formToken', 'redirectAfter', 'fields' ),
+                                     'classDescription', 'additionalTemplates', 'formToken', 'redirectAfter', 'fields' ),
                 'properties' => array( 'objectId' => $int, 'version' => $int, 'language' => $string,
                                        'languageName' => array( 'type' => 'string', 'description' => 'The language\'s international name, as the form\'s language line shows it.' ),
                                        'initialLanguage' => $string, 'objectName' => $string, 'classIdentifier' => $string, 'className' => $string, 'classDescription' => $string,
+                                       'additionalTemplates' => array( 'type' => 'array', 'items' => $string, 'description' => 'content.ini [EditSettings] AdditionalTemplates: the templates the form includes before its fields.' ),
                                        'formToken' => array( 'type' => array( 'string', 'null' ), 'description' => 'The session\'s form token (ezxform_token), null without the form token extension.' ),
                                        'redirectAfter' => array( 'type' => 'string', 'description' => 'The session\'s LastAccessesURI: where the kernel goes after publish or discard.' ),
                                        'fields' => array( 'type' => 'array', 'items' => $ref( 'EditorialFormField' ) ) ),
@@ -667,6 +674,7 @@ class expApiEditorialOperations implements expApiOperationEventProvider
                       'classIdentifier' => $classIdentifier,
                       'className' => $class ? (string)$class->name( $siteLocale ) : '',
                       'classDescription' => $class ? (string)$class->description( $siteLocale ) : '',
+                      'additionalTemplates' => array_values( array_filter( array_map( 'strval', (array)eZINI::instance( 'content.ini' )->variable( 'EditSettings', 'AdditionalTemplates' ) ) ) ),
                       'formToken' => class_exists( 'ezxFormToken' ) ? (string)ezxFormToken::getToken() : null,
                       'redirectAfter' => $http->hasSessionVariable( 'LastAccessesURI' ) ? (string)$http->sessionVariable( 'LastAccessesURI' ) : '',
                       'fields' => $fields );
@@ -704,7 +712,37 @@ class expApiEditorialOperations implements expApiOperationEventProvider
                       'dataText' => $hidden || $secret ? null : (string)$attribute->attribute( 'data_text' ),
                       'dataInt' => $hidden || $secret || $attribute->attribute( 'data_int' ) === null ? null : (int)$attribute->attribute( 'data_int' ),
                       'dataFloat' => $hidden || $secret || $attribute->attribute( 'data_float' ) === null ? null : (float)$attribute->attribute( 'data_float' ),
-                      'account' => $account );
+                      'account' => $account,
+                      'settings' => self::classSettings( $classAttribute ),
+                      'state' => $hidden ? null : self::fieldState( $attribute ) );
+    }
+
+    /**
+     * The class attribute's settings columns, as the edit templates read them (contentclass_attribute.data_int1 ...).
+     */
+    public static function classSettings( $classAttribute )
+    {
+        $settings = array();
+        foreach ( array( 1, 2, 3, 4 ) as $n )
+        {
+            $settings['dataInt' . $n] = $classAttribute ? (int)$classAttribute->attribute( 'data_int' . $n ) : 0;
+            $settings['dataFloat' . $n] = $classAttribute ? (float)$classAttribute->attribute( 'data_float' . $n ) : 0.0;
+        }
+        foreach ( array( 1, 2, 3, 4, 5 ) as $n )
+            $settings['dataText' . $n] = $classAttribute ? (string)$classAttribute->attribute( 'data_text' . $n ) : '';
+        return $settings;
+    }
+
+    /**
+     * The state a datatype answers for its edit form (expApiFormFieldState), or null.
+     */
+    public static function fieldState( eZContentObjectAttribute $attribute )
+    {
+        $datatype = $attribute->dataType();
+        if ( !$datatype instanceof expApiFormFieldState )
+            return null;
+        $state = $datatype->apiFormFieldState( $attribute );
+        return is_array( $state ) ? $state : null;
     }
 
     /**
