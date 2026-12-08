@@ -18,6 +18,15 @@
  *   php bin/php/checkmanifest.php --fix     rewrites stale checksums, adds missing files at
  *                                           their sorted place and drops entries of removed
  *                                           files; the order of the other lines is kept
+ *   php bin/php/checkmanifest.php --refresh [--base=<rev>]
+ *                                           what the Manifest workflow runs on main after every
+ *                                           merge: rewrites the checksum of every listed file,
+ *                                           drops the lines of files that are gone and adds only
+ *                                           the files ADDED in <rev>..HEAD (default <rev>: the last
+ *                                           commit that changed the manifest) that the manifest
+ *                                           covers. Unlike --fix it never adds a git file that was
+ *                                           left out of the manifest before; header, order and
+ *                                           every other line stay as they are
  *
  * With --all:
  *   --extensions   also checks the share/filelist.md5 every extension may carry of its own
@@ -82,11 +91,16 @@ $arguments = array_slice( $argv, 1 );
 $mode = '';
 $withExtensions = false;
 $csv = false;
+$base = '';
 foreach ( $arguments as $argument )
 {
-    if ( in_array( $argument, array( '--all', '--staged', '--fix' ), true ) && $mode === '' )
+    if ( in_array( $argument, array( '--all', '--staged', '--fix', '--refresh' ), true ) && $mode === '' )
     {
         $mode = $argument;
+    }
+    else if ( strpos( $argument, '--base=' ) === 0 && strlen( $argument ) > 7 )
+    {
+        $base = substr( $argument, 7 );
     }
     else if ( $argument === '--extensions' )
     {
@@ -102,10 +116,106 @@ foreach ( $arguments as $argument )
         break;
     }
 }
-if ( $mode === '' || ( ( $withExtensions || $csv ) && $mode !== '--all' ) )
+if ( $mode === '' || ( ( $withExtensions || $csv ) && $mode !== '--all' ) || ( $base !== '' && $mode !== '--refresh' ) )
 {
-    fwrite( STDERR, "Usage: php bin/php/checkmanifest.php --all [--extensions] [--csv] | --staged | --fix\n" );
+    fwrite( STDERR, "Usage: php bin/php/checkmanifest.php --all [--extensions] [--csv] | --staged | --fix | --refresh [--base=<rev>]\n" );
     exit( 1 );
+}
+
+if ( $mode === '--refresh' )
+{
+    $text = @file_get_contents( EXP_MANIFEST_FILE );
+    if ( !is_string( $text ) || trim( $text ) === '' )
+    {
+        fwrite( STDERR, "checkmanifest: " . EXP_MANIFEST_FILE . " is missing or empty\n" );
+        exit( 1 );
+    }
+    if ( $base === '' )
+    {
+        $last = gitList( 'log -1 --format=%H%x00 -- ' . escapeshellarg( EXP_MANIFEST_FILE ) );
+        if ( !$last )
+        {
+            fwrite( STDERR, "checkmanifest: no commit changed " . EXP_MANIFEST_FILE . " (a shallow clone?); pass --base=<rev>\n" );
+            exit( 1 );
+        }
+        $base = trim( $last[0] );
+    }
+    $changes = gitList( 'diff --name-status --no-renames -z ' . escapeshellarg( $base ) . ' HEAD --' );
+    if ( $changes === false )
+    {
+        fwrite( STDERR, "checkmanifest: git cannot compare $base with HEAD\n" );
+        exit( 1 );
+    }
+    $added = array();
+    for ( $i = 0; $i + 1 < count( $changes ); $i += 2 )
+    {
+        $path = $changes[$i + 1];
+        if ( $changes[$i] === 'A' && expFileConsistencyReport::covers( $path, $manifestExcludes ) && is_file( $path ) )
+        {
+            $added[$path] = true;
+        }
+    }
+
+    // Line by line, so the header, the order and any line the parser would not take stay as they are
+    $lines = explode( "\n", $text );
+    if ( end( $lines ) === '' )
+    {
+        array_pop( $lines );
+    }
+    $refreshed = 0;
+    $dropped = 0;
+    $out = array();
+    $listed = array();
+    foreach ( $lines as $line )
+    {
+        if ( !preg_match( '/^([0-9a-fA-F]{32})  (.+?)\r?$/', $line, $match ) || isset( $listed[$match[2]] ) )
+        {
+            $out[] = array( null, $line );
+            continue;
+        }
+        $path = $match[2];
+        $listed[$path] = true;
+        if ( !is_file( $path ) )
+        {
+            echo "dropped: $path\n";
+            $dropped++;
+            continue;
+        }
+        $md5 = md5_file( $path );
+        if ( $md5 !== strtolower( $match[1] ) )
+        {
+            echo "refreshed: $path\n";
+            $refreshed++;
+        }
+        $out[] = array( $path, $md5 . '  ' . $path );
+    }
+    $new = array_diff_key( $added, $listed );
+    ksort( $new, SORT_STRING );
+    foreach ( array_keys( $new ) as $path )
+    {
+        $position = count( $out );
+        foreach ( $out as $index => $entry )
+        {
+            if ( $entry[0] !== null && strcmp( $entry[0], $path ) > 0 )
+            {
+                $position = $index;
+                break;
+            }
+        }
+        array_splice( $out, $position, 0, array( array( $path, md5_file( $path ) . '  ' . $path ) ) );
+        echo "added: $path\n";
+    }
+    $result = '';
+    foreach ( $out as $entry )
+    {
+        $result .= $entry[1] . "\n";
+    }
+    if ( $result !== $text )
+    {
+        file_put_contents( EXP_MANIFEST_FILE, $result );
+    }
+    echo "checkmanifest: " . EXP_MANIFEST_FILE . " refreshed against $base: $refreshed checksum(s) rewritten, " . count( $new ) . " file(s) added, $dropped line(s) dropped\n";
+    exit( 0 );
 }
 
 $errors = array();

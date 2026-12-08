@@ -1,0 +1,63 @@
+name: Manifest
+
+# Keeps share/filelist.md5 (the checksum manifest of the admin's upgrade check, "Check file
+# consistency") current on main, so pull requests never touch it and never conflict in it.
+#
+# After every push to main it runs `php bin/php/checkmanifest.php --refresh` on the newest main:
+# every listed file gets its current checksum, the lines of removed files go, and the files ADDED
+# since the last commit that changed the manifest are listed when the manifest covers their path.
+# A git file that was left out of the manifest before is never added (that is what --fix would do).
+# Then `checkmanifest.php --all` must pass, and when the manifest changed it is committed alone as
+# "Updated: share/filelist.md5 for the files changed in <short sha>" by github-actions[bot].
+#
+# No loop: a push made with GITHUB_TOKEN starts no workflow, the refresh of an up-to-date manifest
+# changes nothing (so nothing is committed), and a run for the bot's own commit is skipped anyway.
+# No race: one run at a time for main; each run works on the newest main, and a push rejected
+# because main moved on is refreshed again on top of it.
+#
+# Needs: "Read and write permissions" for GITHUB_TOKEN (Settings, Actions, General, Workflow
+# permissions) and no branch protection or ruleset on main that keeps github-actions from pushing.
+# See doc/eng-us/features/6.0/quality-checks.md.
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      base:
+        description: 'List the files added since this commit (default: the last commit that changed share/filelist.md5)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+# Never cancelled: a run in progress finishes; the next one waits and then works on the newest main
+concurrency:
+  group: manifest-refresh-main
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Refresh share/filelist.md5 on main
+    if: github.repository == 'se7enxweb/exponential' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: Refresh, check, commit and push
+        env:
+          BASE: ${{ github.event.inputs.base }}
+        run: sh bin/shell/refreshmanifest.sh --push

@@ -3,13 +3,15 @@ name: Quality
 # The checks of the git hooks (.githooks/), run for every push and pull request.
 # Blocking: PHP syntax (also every file with PHP 8.0, the oldest supported version,
 # and a boot smoke test on 8.0), JavaScript syntax of changed scripts (node --check),
-# the file manifest, commit messages, PHPStan and the tests of the own sniffs.
+# the file manifest (refreshed automatically on main, strict on release tags), commit messages, PHPStan and the tests of the own sniffs.
 # Warning only for now: the code style of changed files (phpcs.xml.dist).
 # See doc/eng-us/features/6.0/quality-checks.md.
 
 on:
   push:
     branches: [ main, master ]
+    # A release tag: the file manifest is checked strictly (no automatic refresh)
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
@@ -87,48 +89,37 @@ jobs:
           done
           exit $status
 
-      # Blocking on a push to main: a stale line on main shows up in every site's upgrade check as
-      # a modified file. A WARNING on a pull request: the check runs on the merge of the branch into
-      # the current main, so when main changed the same files the contributor cannot produce the
-      # merged checksums, and the person merging refreshes the manifest anyway. On a mismatch the job
-      # prints the lines to change and the command that changes them.
+      # share/filelist.md5 maintains itself: after every push to main the Manifest workflow
+      # (manifest.yml) runs `checkmanifest.php --refresh` and commits the refreshed lines, so
+      # nobody refreshes the manifest in a pull request any more and pull requests stop
+      # conflicting in it.
+      # - pull request and push to main: the step first applies the same refresh to its own
+      #   checkout (it is not committed here), then checks the result. What the refresh cannot
+      #   repair (a malformed or unreadable manifest) still fails main; on a pull request it is
+      #   a warning. A stale line of a file the change touched is never reported.
+      # - release tag (v*) and a manual run: strict. The committed manifest must match the
+      #   files as they are, with no refresh, because a tag is permanent.
       - name: File manifest (share/filelist.md5)
         env:
-          MANIFEST_BLOCKING: ${{ github.event_name == 'pull_request' && '0' || '1' }}
+          MANIFEST_MODE: ${{ (startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch') && 'strict' || (github.event_name == 'pull_request' && 'warning' || 'refreshed') }}
         run: |
+          if [ "$MANIFEST_MODE" != strict ]; then
+            php bin/php/checkmanifest.php --refresh
+          fi
+          if [ "$MANIFEST_MODE" = warning ] && ! git diff --quiet ${{ steps.range.outputs.base }} ${{ steps.range.outputs.head }} -- share/filelist.md5; then
+            echo "::notice file=share/filelist.md5::This change edits share/filelist.md5. That is no longer needed: the Manifest workflow refreshes it on main after the merge, and leaving it out avoids conflicts with other pull requests."
+          fi
           if php bin/php/checkmanifest.php --all; then
             exit 0
           fi
-          if [ "$MANIFEST_BLOCKING" = 0 ]; then
-            level=warning
-          else
-            level=error
-          fi
-          php bin/php/checkmanifest.php --fix > /dev/null || true
-          patch_file="$RUNNER_TEMP/filelist.md5.diff"
-          git diff -- share/filelist.md5 > "$patch_file"
-          git checkout -- share/filelist.md5
-          echo "::${level} file=share/filelist.md5::share/filelist.md5 does not match the files of this change. Run 'make manifest-fix' (php bin/php/checkmanifest.php --fix) in the branch and commit share/filelist.md5 (or 'make hooks' once, so the pre-commit hook checks it). The lines to change follow; see doc/eng-us/features/6.0/quality-checks.md"
-          echo "--- The change to share/filelist.md5 that makes it match (or save it and git apply it) ---"
-          cat "$patch_file"
-          {
-            echo "### share/filelist.md5 does not match the files of this change"
-            echo
-            echo "Run \`make manifest-fix\` (\`php bin/php/checkmanifest.php --fix\`) in your branch and commit \`share/filelist.md5\`"
-            echo "with a message such as \`Updated: The file manifest carries the checksums of ...\`."
-            echo "Or apply this change. Run \`make hooks\` once, so the pre-commit hook checks it for every commit."
-            echo
-            echo '```diff'
-            cat "$patch_file"
-            echo '```'
-            if [ "$MANIFEST_BLOCKING" = 0 ]; then
-              echo
-              echo "This is a warning on a pull request: the person merging it refreshes share/filelist.md5 on main."
-            fi
-          } >> "$GITHUB_STEP_SUMMARY"
-          if [ "$MANIFEST_BLOCKING" = 0 ]; then
-            echo "::warning::share/filelist.md5 does not match; a warning on a pull request, the person merging refreshes the manifest on main"
+          if [ "$MANIFEST_MODE" = warning ]; then
+            echo "::warning file=share/filelist.md5::share/filelist.md5 has problems the automatic refresh cannot repair (see above). A warning on a pull request; see doc/eng-us/features/6.0/quality-checks.md"
             exit 0
+          fi
+          if [ "$MANIFEST_MODE" = strict ]; then
+            echo "::error file=share/filelist.md5::share/filelist.md5 does not match the files of this release. Run the Manifest workflow on main (or 'make manifest-refresh' and commit share/filelist.md5) before tagging; see doc/eng-us/features/6.0/quality-checks.md"
+          else
+            echo "::error file=share/filelist.md5::share/filelist.md5 has problems the automatic refresh cannot repair (see above); see doc/eng-us/features/6.0/quality-checks.md"
           fi
           exit 1
 

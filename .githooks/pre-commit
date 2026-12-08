@@ -1,7 +1,8 @@
 #!/bin/sh
 # Checks the staged files before a commit: PHP syntax, JavaScript syntax (when node
-# is installed), the file manifest (share/filelist.md5) and the code style of
-# changed PHP files.
+# is installed) and the code style of changed PHP files. The file manifest
+# (share/filelist.md5) is not checked: the Manifest workflow refreshes it on main
+# after every merge, so a commit never needs to change it.
 # Enable once with: make hooks   Skip in an emergency with: git commit --no-verify
 
 cd "$(git rev-parse --show-toplevel)" || exit 1
@@ -49,7 +50,11 @@ if command -v node >/dev/null 2>&1; then
     rm -rf "$tmpjs"
 fi
 
-php bin/php/checkmanifest.php --staged || status=1
+# share/filelist.md5 maintains itself on main; a branch that edits it only collides with other pull requests
+if git diff --cached --name-only -- share/filelist.md5 | grep -q .; then
+    echo "pre-commit: note: share/filelist.md5 is staged. It is refreshed on main after every merge, so a branch"
+    echo "            does not need to change it (git restore --staged share/filelist.md5); committing it anyway is allowed"
+fi
 php bin/php/checkcodestyle.php --staged || status=1
 
 if [ $status -ne 0 ]; then
