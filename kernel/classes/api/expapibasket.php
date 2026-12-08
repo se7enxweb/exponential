@@ -20,6 +20,11 @@
  * When a signed-in request also sends a basket token, the token's lines move into the user's basket and the token's
  * basket is removed (a sign-in after shopping anonymously).
  *
+ * A request through the session end point graphql/query (expGraphQLContext::$webSession) works on the basket of the
+ * visitor's own web session instead, the one the site's shop pages show, signed in or not: reading it needs only the
+ * session (without one, or without a basket yet, the basket is empty and nothing is created); a change needs the
+ * form token of the session as well (header X-CSRF-Token), as the shop's forms do. Basket tokens are not used there.
+ *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
  * @package kernel
@@ -199,6 +204,8 @@ class expApiBasket
      */
     public static function forCall( expApiOperationCall $call, $create )
     {
+        if ( $call->context instanceof expGraphQLContext && $call->context->webSession )
+            return self::forWebSession( $call, $create );
         $token = self::requestToken();
         $tokenId = $token !== null ? self::tokenId( $token ) : null;
         if ( $token !== null && $tokenId === null )
@@ -234,6 +241,43 @@ class expApiBasket
         self::touch( $key, (int)$call->user->attribute( 'contentobject_id' ) );
         eZBasket::setSessionKeyOverride( $key );
         return array( $basket, $token );
+    }
+
+    /**
+     * What a request of the web session may do with the session's basket.
+     *
+     * @param bool $hasSession the visitor sent the session cookie and the session runs
+     * @param bool $create the operation changes the basket (or makes one)
+     * @param bool $formTokenChecked the request sent the form token of the session
+     * @return string none (no session, or a read: answered without a basket of the session), read, write, or
+     *                form_token (a change without the form token: refused)
+     */
+    public static function webSessionAccess( $hasSession, $create, $formTokenChecked )
+    {
+        if ( $create )
+            return $hasSession && $formTokenChecked ? 'write' : 'form_token';
+        return $hasSession ? 'read' : 'none';
+    }
+
+    /**
+     * The basket of the visitor's web session (a request through graphql/query).
+     *
+     * @return array( eZBasket|null, null )
+     * @throws expApiProblem 403 form_token for a change without the form token of the session
+     */
+    protected static function forWebSession( expApiOperationCall $call, $create )
+    {
+        $hasSession = eZSession::hasStarted() && (string)session_id() !== '';
+        $access = self::webSessionAccess( $hasSession, $create, (bool)$call->context->formTokenChecked );
+        if ( $access === 'form_token' )
+            throw new expApiProblem( 403, 'A change to the basket of the session needs the form token of the session (header X-CSRF-Token).', 'form_token' );
+        if ( $access === 'none' )
+            return array( null, null );
+        // reading never makes a basket: only a session that has one gets it
+        if ( $access === 'read' && !eZBasket::fetch( (string)session_id() ) instanceof eZBasket )
+            return array( null, null );
+        $basket = eZBasket::currentBasket();
+        return array( $basket instanceof eZBasket ? $basket : null, null );
     }
 
     /**

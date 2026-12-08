@@ -1,6 +1,6 @@
 <?php
 /**
- * The eztags schema extension of the GraphQL API (doc/eng-us/features/6.0/graphql.md, "Tags"): tag and tags, a
+ * The eztags schema extension of the GraphQL API (doc/eng-us/features/6.0/graphql.md, "Tags"): tag, tags and tagCloud, a
  * tag's place in the tree, its synonyms and main tag through one batch, the content tagged with it, the eztags fields
  * of content, and the policy tags/read. No database, no eztags: a source of fixture tags.
  *
@@ -73,6 +73,16 @@ class expGraphQLTestTagsSource extends expGraphQLTagsSource
     }
     public function tagsOfField( eZContentObjectAttribute $field ) { return array( $this->tags[2], $this->tags[3] ); }
     public function mayRead( $user ) { return $this->mayRead; }
+
+    /** @var array[] the arguments of cloud() */
+    public $clouds = array();
+
+    public function cloud( $parentNodeId, $classIdentifier, $sortBy, $limit, $offset, $language = false )
+    {
+        $this->clouds[] = array( $parentNodeId, $classIdentifier, $sortBy, $limit, $offset );
+        return array( array( 'tag' => $this->tags[2], 'count' => 2 ), array( 'tag' => $this->tags[3], 'count' => 5 ),
+                      array( 'tag' => $this->tags[5], 'count' => 3 ) );
+    }
 }
 
 class expGraphQLTestTaggedRepository extends expGraphQLTestRepository
@@ -150,6 +160,28 @@ class expGraphQLTagsExtensionTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( array( 'name' => 'Carbonara' ) ), $answer['data']['noodles']['content']['nodes'] );
         $this->assertSame( array( 2 ), $repository->asked[0]['tagIds'], 'a synonym lists the content of its main tag' );
         $this->assertSame( 0, $repository->asked[0]['depth'], 'the whole subtree' );
+    }
+
+    public function testTheTagCloudOfALocationSizesEachTagByItsUse()
+    {
+        $source = new expGraphQLTestTagsSource();
+        $source->mayRead = false;
+        $answer = self::query( '{ root: tagCloud { count } below: tagCloud(locationId: 11, classIdentifier: "article", sortBy: COUNT_DESC, limit: 200, offset: 3) {
+                                  tag { keyword url } count fontSize } }', $source );
+        $this->assertArrayNotHasKey( 'errors', $answer, json_encode( $answer ) );
+        $this->assertSame( array( array( 'tag' => array( 'keyword' => 'Pasta', 'url' => '/tags/view/Pasta' ), 'count' => 2, 'fontSize' => 100.0 ),
+                                  array( 'tag' => array( 'keyword' => 'Soup', 'url' => '/tags/view/Soup' ), 'count' => 5, 'fontSize' => 200.0 ),
+                                  array( 'tag' => array( 'keyword' => 'Spaghetti', 'url' => '/tags/view/Spaghetti' ), 'count' => 3, 'fontSize' => 100 + 100 / 3 ) ),
+                           $answer['data']['below'], 'sizes from 100 (least used) to 200 (most used), as eztagscloud()' );
+        $this->assertSame( array( 2, '', 'keyword', 25, 0 ), $source->clouds[0], 'the root of the siteaccess, sorted by keyword, the default page' );
+        $this->assertSame( array( 11, 'article', 'count_desc', 100, 3 ), $source->clouds[1], 'MaxListLimit caps the limit' );
+    }
+
+    public function testATagCloudOfOneUseOrNoneHasNoSpread()
+    {
+        $this->assertSame( array(), expGraphQLTagsExtension::withFontSizes( array() ) );
+        $this->assertSame( array( array( 'tag' => null, 'count' => 4, 'fontSize' => 100 ), array( 'tag' => null, 'count' => 4, 'fontSize' => 100 ) ),
+                           expGraphQLTagsExtension::withFontSizes( array( array( 'tag' => null, 'count' => 4 ), array( 'tag' => null, 'count' => 4 ) ) ) );
     }
 
     public function testTagsNeedTheirPolicyAndOneWayToNameATag()

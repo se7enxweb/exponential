@@ -26,6 +26,9 @@ class Myorders extends \Exponential\Runnable\ModuleView
         // the including function's variables: only $Params is needed
         $Params = isset( $scope['Params'] ) && is_array( $scope['Params'] ) ? $scope['Params'] : array();
         $module = $Params['Module'];
+        // the visitor's own page (the session's basket, checkout, wish list or orders): never stored by a cache or
+        // the site's service worker, under any siteaccess and engine alike
+        header( 'Cache-Control: private, no-store' );
         $user = \eZUser::currentUser();
         if ( !$user->isRegistered() )
         {

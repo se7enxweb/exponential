@@ -315,12 +315,46 @@ on its type:
 | `locations` | `[Location!]!` | every location the user may read |
 | `parent` | `Content` | the content of the parent of the location it was reached by |
 | `children(...)` | `ContentConnection!` | the content below that location (same arguments as the root `children`, without `parentId` and `language`) |
+| `formFields(all:)` | `[FormField!]!` | its information collector fields (a contact form, a poll) in the order of the class; `[]` for content that collects nothing; `all: true` lists every field (see "Form fields" below) |
+
+**Form fields.** A form view (the media design's contact form, a poll) posts to the kernel's `content/action` with
+`ActionCollectInformation=1`, `ContentNodeID`, `ContentObjectID`, `ViewMode` and one input per information collector,
+named after the field's attribute id. `formFields` gives what such a form needs, so a headless front end posts exactly
+what the PHP template posts and the kernel validates, stores and mails the collection as usual:
+
+| `FormField` field | Type | Meaning |
+|---|---|---|
+| `identifier` | `String!` | the class attribute identifier (`sender_email`) |
+| `attributeId` | `Int!` | the content object attribute id: the `<id>` of the input name |
+| `name`, `description` | `String!` | the class attribute's name and description, for the label |
+| `datatype` | `String!` | `ezstring`, `eztext`, `ezemail`, `ezboolean` ... |
+| `required` | `Boolean!` | the class attribute is required |
+| `collector` | `Boolean!` | it is an information collector (always `true` without `all: true`) |
+| `rows` | `Int` | the rows of an `eztext` text block (its class setting), else `null` |
+| `value` | `String` | the stored text of a text field (the form's default), else `null` |
+| `checked` | `Boolean` | the stored state of an `ezboolean` checkbox, else `null` |
+
+The input names are the datatypes' own: `ContentObjectAttribute_ezstring_data_text_<id>` (`ezstring`),
+`ContentObjectAttribute_data_text_<id>` (`eztext`, `ezemail`) and `ContentObjectAttribute_data_boolean_<id>`
+(`ezboolean`). A template may also name an input after a field that collects nothing (the media design's
+honeypot uses the id of `honeypot_field_name`): `formFields(all: true)` lists every field with its `collector` flag.
+`formFields` reads no collected data: what visitors sent stays in the kernel.
+
+```graphql
+{
+  node(urlAlias: "contact") {
+    id
+    location { id }
+    formFields { identifier attributeId name datatype required rows }
+  }
+}
+```
 
 **Field names.** With `NamingStyle=identifier` (the default) a class `ng_article` is the type `ng_article` and its
 attribute `teaser_title` the field `teaser_title`. `NamingStyle=pascal` gives `NgArticle` and `teaserTitle`;
 `NamingStyle=map` takes the names of `[GraphQLNaming] TypeNames[]` and `FieldNames[]`. A name that is not a valid
 GraphQL name has every invalid character replaced by `_` (and a `_` in front when it starts with a digit). An attribute
-named like a field every content has (`name`, `id`, `children` ...) gets the suffix `_field`: the attribute `name`
+named like a field every content has (`name`, `id`, `children`, `formFields` ...) gets the suffix `_field`: the attribute `name`
 is `name_field`. A class whose type name would be a name the kernel uses (`Image`, `Tag`, `Location` ...) gets the
 suffix `Content` (`ImageContent`). Changing the naming style changes the schema hash and breaks every query that used
 the old names: decide it once, before the first client.
@@ -990,6 +1024,11 @@ interface Content {
   location: Location  mainLocation: Location  locations: [Location!]!  parent: Content
   children(classes: [String!], sortField: ContentSortField, sortOrder: SortOrder, depth: Int = 1,
            limit: Int, offset: Int, first: Int, after: String): ContentConnection!
+  formFields(all: Boolean = false): [FormField!]!
+}
+type FormField {
+  identifier: String!  attributeId: Int!  name: String!  description: String!  datatype: String!  required: Boolean!
+  collector: Boolean!  rows: Int  value: String  checked: Boolean
 }
 type Location {
   id: Int!  remoteId: String  parentId: Int  depth: Int!  pathString: String!  priority: Int
