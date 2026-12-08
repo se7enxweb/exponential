@@ -36,9 +36,13 @@ class expApiEditorialOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'content', 'edit' ), $policies['editorial.schedule.set'] );
         $this->assertSame( array( 'content', 'edit' ), $policies['editorial.drafts.publish'] );
         $this->assertSame( array( 'content', 'versionread' ), $policies['editorial.editing'] );
-        $this->assertCount( 13, $policies );
+        $this->assertSame( array( 'content', 'edit' ), $policies['editorial.drafts.form'] );
+        $this->assertCount( 14, $policies );
         $this->assertSame( 'editorialScheduleSet', $catalogue->operation( 'editorial.schedule.set' )['name'] );
         $this->assertSame( 'editorialApprovalApprove', $catalogue->operation( 'editorial.approval.approve' )['name'] );
+        $form = $catalogue->operation( 'editorial.drafts.form' );
+        $this->assertSame( 'editorialDraftsForm', $form['name'] );
+        $this->assertNotSame( 'mutation', isset( $form['kind'] ) ? $form['kind'] : 'query', 'a read: the form posts to content/edit' );
     }
 
     public function testTheEventKinds()
@@ -106,6 +110,21 @@ class expApiEditorialOperationsTest extends PHPUnit\Framework\TestCase
         $d = expApiEditorialOperations::difference( array( 'recipient' => array( 'ezemail', null, true ) ), array( 'recipient' => array( 'ezemail', null, true ) ) );
         $this->assertSame( 0, $d['changed'] );
         $this->assertNull( $d['fields'][0]['from'] );
+    }
+
+    public function testTheFormAnswersSettingsStateAndAdditionalTemplates()
+    {
+        $this->assertTrue( interface_exists( 'expApiFormFieldState' ) );
+        $this->assertTrue( in_array( 'expApiFormFieldState', class_implements( 'eZImageType' ), true ) );
+        $schemas = ( new expApiEditorialOperations() )->schemas();
+        foreach ( array( 'settings', 'state' ) as $key )
+            $this->assertContains( $key, $schemas['EditorialFormField']['required'], $key );
+        $this->assertContains( 'additionalTemplates', $schemas['EditorialForm']['required'] );
+        $this->assertSame( array( 'object', 'null' ), $schemas['EditorialFormField']['properties']['state']['type'] );
+        $settings = expApiEditorialOperations::classSettings( null );
+        $this->assertSame( 0, $settings['dataInt1'] );
+        $this->assertSame( '', $settings['dataText5'] );
+        $this->assertCount( 13, $settings );
     }
 }
 

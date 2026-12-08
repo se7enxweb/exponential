@@ -23,7 +23,7 @@
   Portions derived from LoveStack (mugoweb/ezpublish-legacy, commit a28863d9c0), Copyright (C) Mugo Web, GPL v2
 */
 
-class eZImageType extends eZDataType
+class eZImageType extends eZDataType implements expApiFormFieldState
 {
     const FILESIZE_FIELD = 'data_int1';
     const FILESIZE_VARIABLE = '_ezimage_max_filesize_';
@@ -990,6 +990,35 @@ class eZImageType extends eZDataType
         if ( !$handler )
             return false;
         return $handler->attribute( 'is_valid' );
+    }
+
+    /**
+     * The edit form's state (expApiFormFieldState): the original image, the alias content.ini [ImageSettings]
+     * DefaultEditAlias shows, and the "choose an existing image" pick (its search text, error and source).
+     */
+    public function apiFormFieldState( eZContentObjectAttribute $attribute )
+    {
+        $content = $attribute->content();
+        $original = $content ? $content->attribute( 'original' ) : null;
+        $valid = is_array( $original ) && !empty( $original['is_valid'] );
+        $aliasName = (string)eZINI::instance( 'content.ini' )->variable( 'ImageSettings', 'DefaultEditAlias' );
+        $alias = null;
+        if ( $valid && $content->hasAttribute( $aliasName ) )
+        {
+            $a = $content->attribute( $aliasName );
+            if ( is_array( $a ) && !empty( $a['url'] ) )
+                $alias = array( 'name' => $aliasName, 'url' => (string)$a['url'], 'width' => (int)$a['width'], 'height' => (int)$a['height'] );
+        }
+        $pick = $content && $content->hasAttribute( 'existing_image_pick' ) ? (array)$content->attribute( 'existing_image_pick' ) : array();
+        return array( 'isValid' => $valid,
+                      'originalFilename' => $valid ? (string)$original['original_filename'] : '',
+                      'mimeType' => $valid ? (string)$original['mime_type'] : '',
+                      'filesize' => $valid ? (int)$original['filesize'] : 0,
+                      'alternativeText' => $content ? (string)$content->attribute( 'alternative_text' ) : '',
+                      'editAlias' => $alias,
+                      'pick' => array( 'text' => isset( $pick['text'] ) ? (string)$pick['text'] : '',
+                                       'error' => isset( $pick['error'] ) ? (string)$pick['error'] : '',
+                                       'copiedFrom' => isset( $pick['copied_from'] ) ? (string)$pick['copied_from'] : '' ) );
     }
 
     function objectAttributeContent( $contentObjectAttribute )
