@@ -84,7 +84,9 @@ class expGraphQLAccountFormsExtension implements expGraphQLSchemaExtension
     {
         $login = $this->loginType( $types );
         $profile = $this->profileType( $types );
-        return $types->register( 'AccountForms', function () use ( $login, $profile ) {
+        $register = $this->registerType( $types );
+        $source = $this->source;
+        return $types->register( 'AccountForms', function () use ( $login, $profile, $register, $source ) {
             return new ObjectType( array(
                 'name' => 'AccountForms',
                 'description' => 'The user pages of the session of the request.',
@@ -95,6 +97,9 @@ class expGraphQLAccountFormsExtension implements expGraphQLSchemaExtension
                                         'resolve' => function ( $root, $args, expGraphQLContext $ctx ) {
                                             return $ctx->user instanceof eZUser && !$ctx->user->isAnonymous() ? array() : null;
                                         } ),
+                    'register' => array( 'type' => $register,
+                        'description' => 'The registration form (user/register) of this session: the draft account the view keeps in the session, made now when there is none. Null when the view would not draw the form (no session cookie yet, a registration being sent).',
+                        'resolve' => function () use ( $source ) { return $source->registerForm(); } ),
                 ),
             ) );
         } );
@@ -162,6 +167,61 @@ class expGraphQLAccountFormsExtension implements expGraphQLSchemaExtension
                                      'resolve' => function () { return array(); } ),
                     'links' => array( 'type' => Type::nonNull( $links ), 'description' => 'The account pages the profile links to, as the user may open them.',
                         'resolve' => function () { return array(); } ),
+                ),
+            ) );
+        } );
+    }
+
+    /**
+     * @param expGraphQLTypes $types
+     * @return ObjectType
+     */
+    protected function registerType( expGraphQLTypes $types )
+    {
+        $source = $this->source;
+        $attribute = $types->register( 'AccountFormAttribute', function () {
+            $value = function ( $key ) { return function ( array $a ) use ( $key ) { return $a[$key]; }; };
+            return new ObjectType( array(
+                'name' => 'AccountFormAttribute',
+                'description' => 'A field of the draft account: what its edit template names its inputs after.',
+                'fields' => array(
+                    'id' => array( 'type' => Type::nonNull( Type::int() ), 'description' => 'The content object attribute id (ContentObjectAttribute_..._<id>).', 'resolve' => $value( 'id' ) ),
+                    'classAttributeId' => array( 'type' => Type::nonNull( Type::int() ), 'resolve' => $value( 'classAttributeId' ) ),
+                    'identifier' => array( 'type' => Type::nonNull( Type::string() ), 'resolve' => $value( 'identifier' ) ),
+                    'name' => array( 'type' => Type::nonNull( Type::string() ), 'description' => 'The class attribute\'s name.', 'resolve' => $value( 'name' ) ),
+                    'dataType' => array( 'type' => Type::nonNull( Type::string() ), 'resolve' => $value( 'dataType' ) ),
+                    'classIdentifier' => array( 'type' => Type::nonNull( Type::string() ), 'resolve' => $value( 'classIdentifier' ) ),
+                ),
+            ) );
+        } );
+        $category = $types->register( 'AccountMailCategory', function () {
+            $value = function ( $key ) { return function ( array $c ) use ( $key ) { return $c[$key]; }; };
+            return new ObjectType( array(
+                'name' => 'AccountMailCategory',
+                'description' => 'An optional e-mail category the registration form offers, unticked.',
+                'fields' => array(
+                    'identifier' => array( 'type' => Type::nonNull( Type::string() ), 'resolve' => $value( 'identifier' ) ),
+                    'name' => array( 'type' => Type::nonNull( Type::string() ), 'resolve' => $value( 'name' ) ),
+                    'description' => array( 'type' => Type::nonNull( Type::string() ), 'resolve' => $value( 'description' ) ),
+                    'doubleOptIn' => array( 'type' => Type::nonNull( Type::boolean() ), 'resolve' => $value( 'doubleOptIn' ) ),
+                ),
+            ) );
+        } );
+        return $types->register( 'AccountRegisterForm', function () use ( $source, $attribute, $category ) {
+            return new ObjectType( array(
+                'name' => 'AccountRegisterForm',
+                'description' => 'The registration form of this session as the view draws it on a first visit.',
+                'fields' => array(
+                    'attributes' => array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( $attribute ) ) ),
+                        'resolve' => function ( array $form ) { return $form['attributes']; } ),
+                    'errorMessage' => array( 'type' => Type::string(), 'description' => 'The view\'s error (no DefaultUserPlacement node): the form cannot be sent.',
+                        'resolve' => function ( array $form ) { return $form['errorMessage']; } ),
+                    'mailCategories' => array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( $category ) ) ),
+                        'resolve' => function () use ( $source ) { return $source->signupCategories(); } ),
+                    'requireConfirmEmail' => array( 'type' => Type::nonNull( Type::boolean() ), 'description' => '[UserSettings] RequireConfirmEmail.',
+                        'resolve' => function () use ( $source ) { return $source->requireConfirmEmail(); } ),
+                    'socialLogin' => array( 'type' => Type::nonNull( Type::boolean() ), 'description' => 'Registering through a social login is offered (user2fa/oauth).',
+                        'resolve' => function () use ( $source ) { return $source->moduleAllowed( 'user2fa/oauth' ); } ),
                 ),
             ) );
         } );

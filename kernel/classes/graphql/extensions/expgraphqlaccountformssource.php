@@ -13,6 +13,88 @@
 class expGraphQLAccountFormsSource
 {
     /**
+     * The registration form (user/register) of this session as the view draws it on a first visit: the draft account
+     * the view keeps in the session (RegisterUserID; made here as the view makes it when there is none yet), and its
+     * attributes. Null when the view would not draw the form: no session cookie (the view first checks that the
+     * browser keeps cookies), a registration already being sent (StartedRegistration), or no user class.
+     *
+     * @return array|null attributes (id, classAttributeId, identifier, name, dataType, classIdentifier), errorMessage
+     */
+    public function registerForm()
+    {
+        if ( !eZSession::userHasSessionCookie() )
+            return null;
+        $http = eZHTTPTool::instance();
+        if ( $http->hasSessionVariable( 'StartedRegistration' ) )
+            return null;
+        $ini = eZINI::instance();
+        $db = eZDB::instance();
+        $object = null;
+        if ( $http->hasSessionVariable( 'RegisterUserID' ) )
+        {
+            $object = eZContentObject::fetch( (int)$http->sessionVariable( 'RegisterUserID' ) );
+            if ( !$object instanceof eZContentObject )
+                $http->removeSessionVariable( 'RegisterUserID' );
+        }
+        $errorMessage = null;
+        $placement = (int)$ini->variable( 'UserSettings', 'DefaultUserPlacement' );
+        $placementNode = eZContentObjectTreeNode::fetch( $placement );
+        if ( !$placementNode instanceof eZContentObjectTreeNode )
+            $errorMessage = ezpI18n::tr( 'design/standard/user', 'The node (%1) specified in [UserSettings].DefaultUserPlacement setting in site.ini does not exist!', null, array( $placement ) );
+        if ( !$object instanceof eZContentObject )
+        {
+            // the draft account of user/register (kernel/private/classes/views/user/register.php), in this session
+            $class = eZContentClass::fetch( $ini->variable( 'UserSettings', 'UserClassID' ) );
+            if ( !$class instanceof eZContentClass )
+                return null;
+            $sectionID = (int)$ini->variable( 'UserSettings', 'DefaultSectionID' );
+            if ( $sectionID == 0 && $placementNode instanceof eZContentObjectTreeNode )
+                $sectionID = (int)$placementNode->object()->attribute( 'section_id' );
+            $db->begin();
+            $object = $class->instantiate( $ini->variable( 'UserSettings', 'UserCreatorID' ), $sectionID );
+            $http->setSessionVariable( 'RegisterUserID', $object->attribute( 'id' ) );
+            eZNodeAssignment::create( array( 'contentobject_id' => $object->attribute( 'id' ), 'contentobject_version' => 1,
+                                             'parent_node' => $placement, 'is_main' => 1 ) )->store();
+            $db->commit();
+        }
+        $classIdentifier = (string)$object->attribute( 'class_identifier' );
+        $attributes = array();
+        foreach ( $object->fetchDataMap( 1 ) as $attribute )
+        {
+            $classAttribute = $attribute->contentClassAttribute();
+            $attributes[] = array( 'id' => (int)$attribute->attribute( 'id' ), 'classAttributeId' => (int)$attribute->attribute( 'contentclassattribute_id' ),
+                                   'identifier' => (string)$attribute->attribute( 'contentclass_attribute_identifier' ),
+                                   'name' => $classAttribute instanceof eZContentClassAttribute ? (string)$classAttribute->attribute( 'name' ) : '',
+                                   'dataType' => (string)$attribute->attribute( 'data_type_string' ), 'classIdentifier' => $classIdentifier );
+        }
+        return array( 'attributes' => $attributes, 'errorMessage' => $errorMessage );
+    }
+
+    /**
+     * The optional e-mail categories of the registration form (design:mailpreferences/parts/signup.tpl), none ticked.
+     *
+     * @return array[] identifier, name, description, doubleOptIn
+     */
+    public function signupCategories()
+    {
+        if ( !class_exists( 'Exponential\Service\MailPreferencesPage' ) )
+            return array();
+        $out = array();
+        foreach ( \Exponential\Service\MailPreferencesPage::signupCategories( eZHTTPTool::instance() ) as $c )
+            $out[] = array( 'identifier' => (string)$c['identifier'], 'name' => (string)$c['name'], 'description' => (string)$c['description'],
+                            'doubleOptIn' => (bool)$c['double_opt_in'] );
+        return $out;
+    }
+
+    /**
+     * @return bool site.ini [UserSettings] RequireConfirmEmail: the form asks for the e-mail address twice
+     */
+    public function requireConfirmEmail()
+    {
+        return eZINI::instance()->variable( 'UserSettings', 'RequireConfirmEmail' ) === 'true';
+    }
+
+    /**
      * The options of the browser's passkey dialog for the sign-in form, as user/login writes them into
      * data-exp-passkey-options: a new challenge, issued into the session of this request (which it starts), each time.
      *

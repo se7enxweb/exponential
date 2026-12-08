@@ -1713,6 +1713,8 @@ the session end point**; on `/api/graphql` (a token, an API key, a public key, a
 {
   accountForms {
     login { passkeyOptions rememberMe canRegister socialLogin }
+    register { attributes { id classAttributeId identifier name dataType classIdentifier } errorMessage
+               mailCategories { identifier name description doubleOptIn } requireConfirmEmail socialLogin }
     profile { id login email name formToken formTokenField menu { profile edit password basket adminSiteAccess }
               links { apiKeysCanCreate apiKeysActive twoFactorPresent twoFactorActive twoFactorMethod
                       passkeys sessions security bookmarks drafts orders pendingList notifications shop basketCount } }
@@ -1726,6 +1728,12 @@ the session end point**; on `/api/graphql` (a token, an API key, a public key, a
   the browser, which then signs in with the passkey against the same session. `null` when the form offers no
   passkeys (`[PasskeySettings]`). `rememberMe` follows `[Session] RememberMeTimeout`, `canRegister` the visitor's right
   to open `user/register`, `socialLogin` the view `user2fa/oauth`.
+- `register` is the registration form (`user/register`) as the view draws it on a first visit: the attributes of the
+  draft account the view keeps in the session (`RegisterUserID`), which the field makes when there is none yet,
+  exactly as the view does, so a form drawn from it posts to `user/register` and the view finds its draft. The inputs
+  are named after the attribute ids (`ContentObjectAttribute_ezstring_data_text_<id>`). `null` when the view would
+  not draw the form: the browser has no session cookie yet (the view checks first that cookies work) or a
+  registration is being sent.
 - `profile` is the profile page (`user/edit`) of the **signed-in** user, `null` for an anonymous session.
   `formToken` is the value ezformtoken writes into every form of a signed-in user's page (field `formTokenField`,
   `ezxform_token`); `null` when ezformtoken is off. `links` says which account pages the profile links to, with the

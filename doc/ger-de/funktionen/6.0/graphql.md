@@ -1763,6 +1763,8 @@ sie immer `null`.
 {
   accountForms {
     login { passkeyOptions rememberMe canRegister socialLogin }
+    register { attributes { id classAttributeId identifier name dataType classIdentifier } errorMessage
+               mailCategories { identifier name description doubleOptIn } requireConfirmEmail socialLogin }
     profile { id login email name formToken formTokenField menu { profile edit password basket adminSiteAccess }
               links { apiKeysCanCreate apiKeysActive twoFactorPresent twoFactorActive twoFactorMethod
                       passkeys sessions security bookmarks drafts orders pendingList notifications shop basketCount } }
@@ -1776,6 +1778,12 @@ sie immer `null`.
   den Browser weiter, der sich dann mit dem Passkey in derselben Sitzung anmeldet. `null`, wenn das Formular keine
   Passkeys anbietet (`[PasskeySettings]`). `rememberMe` folgt `[Session] RememberMeTimeout`, `canRegister` dem Recht
   des Besuchers, `user/register` zu öffnen, `socialLogin` der Ansicht `user2fa/oauth`.
+- `register` ist das Registrierungsformular (`user/register`), wie die Ansicht es beim ersten Besuch zeichnet: die
+  Attribute des Kontoentwurfs, den die Ansicht in der Sitzung hält (`RegisterUserID`); fehlt er, legt das Feld ihn
+  genau wie die Ansicht an. Ein daraus gezeichnetes Formular sendet an `user/register`, und die Ansicht findet ihren
+  Entwurf. Die Eingaben heißen nach den Attribut-IDs (`ContentObjectAttribute_ezstring_data_text_<id>`). `null`,
+  wenn die Ansicht das Formular nicht zeichnen würde: Der Browser hat noch kein Sitzungs-Cookie (die Ansicht prüft
+  zuerst, ob Cookies gehen), oder eine Registrierung wird gerade gesendet.
 - `profile` ist die Profilseite (`user/edit`) des **angemeldeten** Benutzers, `null` für eine anonyme Sitzung.
   `formToken` ist der Wert, den ezformtoken in jedes Formular der Seite eines angemeldeten Benutzers schreibt (Feld
   `formTokenField`, `ezxform_token`); `null`, wenn ezformtoken aus ist. `links` sagt, auf welche Kontoseiten das

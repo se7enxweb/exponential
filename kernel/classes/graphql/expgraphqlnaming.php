@@ -37,7 +37,8 @@ class expGraphQLNaming
                                   'Upload', 'FieldInput', 'FieldFormat', 'MutationStatus', 'ContentPayload', 'PreviewToken',
                                   'ContentEvent', 'ContentEventKind', 'ContentEventDatum', 'ContentClass', 'ContentClassField', 'Migration', 'MigrationStatus', 'MigrationRun', 'MigrationRunEntry',
                                   'JSONValue', 'OperationsSet', 'OperationsOperation', 'OperationsList', 'OperationsDetail', 'FormField',
-                                  'AccountForms', 'AccountLoginForm', 'AccountProfile', 'AccountMenu', 'AccountLinks' );
+                                  'AccountForms', 'AccountLoginForm', 'AccountProfile', 'AccountMenu', 'AccountLinks',
+                                  'AccountRegisterForm', 'AccountFormAttribute', 'AccountMailCategory' );
 
     /** The fields every content type has (the interface Content): an attribute of the same name gets _field. */
     const CONTENT_FIELDS = array( 'id', 'remoteId', 'name', 'classIdentifier', 'className', 'published', 'modified', 'language',

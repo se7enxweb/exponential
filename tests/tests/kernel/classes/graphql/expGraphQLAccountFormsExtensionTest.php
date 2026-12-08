@@ -40,6 +40,17 @@ class expGraphQLTestAccountFormsSource extends expGraphQLAccountFormsSource
     public function headerBasket() { return true; }
     public function adminSiteAccess( eZUser $user ) { return 'admin'; }
     public function redirectIfDiscarded() { return '/fitness'; }
+    /** @var int how often a draft account was asked for */
+    public $drafts = 0;
+    public function registerForm()
+    {
+        $this->drafts++;
+        return array( 'attributes' => array( array( 'id' => 212046, 'classAttributeId' => 8, 'identifier' => 'first_name', 'name' => 'First name', 'dataType' => 'ezstring', 'classIdentifier' => 'user' ),
+                                             array( 'id' => 212048, 'classAttributeId' => 12, 'identifier' => 'user_account', 'name' => 'User account', 'dataType' => 'ezuser', 'classIdentifier' => 'user' ) ),
+                      'errorMessage' => null );
+    }
+    public function signupCategories() { return array( array( 'identifier' => 'newsletter', 'name' => 'Newsletters', 'description' => 'The newsletters.', 'doubleOptIn' => true ) ); }
+    public function requireConfirmEmail() { return false; }
 }
 
 #[\PHPUnit\Framework\Attributes\Group('kernel')]
@@ -134,9 +145,28 @@ class expGraphQLAccountFormsExtensionTest extends PHPUnit\Framework\TestCase
         }
     }
 
+    public function testTheRegistrationFormGivesTheSessionsDraftAccountOnTheSessionEndPointOnly()
+    {
+        $query = '{ accountForms { register { attributes { id classAttributeId identifier name dataType classIdentifier } errorMessage mailCategories { identifier doubleOptIn } requireConfirmEmail socialLogin } } }';
+        $source = new expGraphQLTestAccountFormsSource();
+        $answer = self::query( $query, $source, self::anonymous(), expGraphQLContext::AUTH_SESSION, true );
+        $this->assertArrayNotHasKey( 'errors', $answer, json_encode( $answer ) );
+        $form = $answer['data']['accountForms']['register'];
+        $this->assertSame( array( 212046, 212048 ), array_column( $form['attributes'], 'id' ) );
+        $this->assertSame( 'ezuser', $form['attributes'][1]['dataType'] );
+        $this->assertSame( array( array( 'identifier' => 'newsletter', 'doubleOptIn' => true ) ), $form['mailCategories'] );
+        $this->assertNull( $form['errorMessage'] );
+        $this->assertSame( 1, $source->drafts );
+        // no other end point makes a draft account
+        $other = new expGraphQLTestAccountFormsSource();
+        $answer = self::query( $query, $other, self::anonymous(), expGraphQLContext::AUTH_ANONYMOUS, false );
+        $this->assertNull( $answer['data']['accountForms'] );
+        $this->assertSame( 0, $other->drafts );
+    }
+
     public function testTheTypesAreReservedNames()
     {
-        foreach ( array( 'AccountForms', 'AccountLoginForm', 'AccountProfile', 'AccountMenu', 'AccountLinks' ) as $type )
+        foreach ( array( 'AccountForms', 'AccountLoginForm', 'AccountProfile', 'AccountMenu', 'AccountLinks', 'AccountRegisterForm', 'AccountFormAttribute', 'AccountMailCategory' ) as $type )
             $this->assertContains( $type, expGraphQLNaming::RESERVED_TYPES );
     }
 }
