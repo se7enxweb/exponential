@@ -434,6 +434,9 @@ class expGraphQLTypes
                                              'resolve' => function ( expGraphQLImage $i, $args ) { return $i->value( $args['alias'], 'mimeType' ); } ),
                         'alt' => array( 'type' => Type::string(), 'description' => 'The alternative text.',
                                         'resolve' => function ( expGraphQLImage $i ) { return $i->alternativeText(); } ),
+                        'focalPoint' => array( 'type' => $types->focalPoint(), 'args' => $aliasArg,
+                                               'description' => 'The focal point the editor set, in whole percent of what the alias shows (of its crop); null without one.',
+                                               'resolve' => function ( expGraphQLImage $i, $args ) { return $i->focalPoint( $args['alias'] ); } ),
                         'variations' => array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( $types->imageVariation() ) ) ),
                                                'args' => array( 'aliases' => array( 'type' => Type::listOf( Type::nonNull( Type::string() ) ),
                                                                                     'description' => 'The aliases (default: graphql.ini ImageAliasList[]).' ) ),
@@ -446,6 +449,13 @@ class expGraphQLTypes
                 },
             ) );
         } );
+    }
+
+    /** @return ObjectType */
+    public function focalPoint()
+    {
+        return $this->arrayType( 'ImageFocalPoint', 'A focal point in whole percent from the left and from the top.', array(
+            'x' => array( Type::nonNull( Type::int() ), 'x' ), 'y' => array( Type::nonNull( Type::int() ), 'y' ) ) );
     }
 
     /** @return ObjectType */
@@ -547,7 +557,8 @@ class expGraphQLTypes
     {
         return $this->arrayType( 'BinaryFile', 'A file field.', array(
             'fileName' => array( Type::string(), 'fileName' ), 'mimeType' => array( Type::string(), 'mimeType' ),
-            'size' => array( Type::int(), 'size' ), 'url' => array( Type::string(), 'url' ) ) );
+            'size' => array( Type::int(), 'size' ), 'url' => array( Type::string(), 'url' ),
+            'storedName' => array( Type::string(), 'storedName' ), 'path' => array( Type::string(), 'path' ) ) );
     }
 
     /** @return ObjectType */
@@ -716,6 +727,9 @@ class expGraphQLTypes
                                             } );
                                         } ),
                         'label' => array( 'type' => Type::string(), 'resolve' => $value( 'label' ) ),
+                        'reference' => array( 'type' => Type::string(),
+                                              'description' => 'The reference as stored: the content id of an internal link (content imported from another installation may keep that installation\'s id), the address of an external one.',
+                                              'resolve' => function ( array $v ) { return $v['reference'] === null || $v['reference'] === '' ? null : (string)$v['reference']; } ),
                         'target' => array( 'type' => Type::string(), 'description' => 'How the link opens (link, link_new_tab, modal, embed).', 'resolve' => $value( 'target' ) ),
                         'suffix' => array( 'type' => Type::string(), 'description' => 'What is added to the address of internal content (#part, ?query).', 'resolve' => $value( 'suffix' ) ),
                         'rel' => array( 'type' => Type::string(), 'resolve' => $value( 'rel' ) ),
