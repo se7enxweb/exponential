@@ -369,6 +369,32 @@ class expHelpTranslatedDocumentationTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'README-LICENSE.md', $languages->canonical( 'ger-de', 'README-LIZENZ.md' ) );
     }
 
+    /**
+     * TD-04c: every page of the German translation reaches its English original: a translated file name is listed in
+     * doc/ger-de/.paths.json, a kept one has its namesake in doc/eng-us/ (headless/ansicht-aufloesen.md was missing).
+     */
+    public function testEveryShippedTranslatedPageHasItsOriginal()
+    {
+        $files = self::trackedFiles( 'doc/ger-de' );
+        if ( $files === null )
+            $this->markTestSkipped( 'no git checkout' );
+        $root = self::installRoot();
+        $languages = new expHelpLanguage( array( 'default' => 'eng-us', 'directories' => array( 'eng-us', 'ger-de' ) ), $root );
+        $orphans = array();
+        foreach ( $files as $file )
+        {
+            if ( substr( $file, -3 ) !== '.md' )
+                continue;
+            $page = substr( $file, strlen( 'doc/ger-de/' ) );
+            $original = $languages->canonical( 'ger-de', $page );
+            if ( !is_file( $root . '/doc/eng-us/' . $original ) )
+                $orphans[] = $page . ' -> ' . $original;
+        }
+        $this->assertSame( array(), $orphans, 'German pages without an English original (add them to doc/ger-de/.paths.json)' );
+        $this->assertSame( 'headless/view-resolve.md', $languages->canonical( 'ger-de', 'headless/ansicht-aufloesen.md' ) );
+        $this->assertSame( 'headless/layouts.md', $languages->canonical( 'ger-de', 'headless/layouts.md' ) );
+    }
+
     /** TD-05 */
     public function testPathMap()
     {
