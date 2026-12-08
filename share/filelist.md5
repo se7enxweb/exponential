@@ -25911,7 +25911,7 @@ f15de844a6f48039d87fced91d51c2c3  kernel/classes/transfer/expkerneltransferrunsc
 7e13a9af23255faac1bcfc8a3d140aa8  kernel/classes/uiswitch/expuiswitchlanguageprovider.php
 f45e34d12ad6a7e1568acf45fa911975  kernel/classes/uiswitch/expuiswitchprovider.php
 4825d31b955a10f61cc0471d83819048  kernel/classes/uiswitch/expuiswitchproviderinterface.php
-1b8a04e3922802ae51bf045abe7f3a36  kernel/classes/upgrade/expupgrade.php
+39236f8f1e4b7dcbea2b1f747ab3e9b8  kernel/classes/upgrade/expupgrade.php
 83a0f152dfdaddb1167fcf37a154e73d  kernel/classes/upgrade/expupgradebackup.php
 db01749d43797cb195a44fad8511aea4  kernel/classes/upgrade/expupgradebasestep.php
 94bb0a92580e87e39256145b525166bd  kernel/classes/upgrade/expupgradecaption.php
@@ -25922,7 +25922,7 @@ f32e5c9ced19378ae45cab2e980662a4  kernel/classes/upgrade/expupgradecontext.php
 cb3fdd4dcec474185b4ad94053ddb888  kernel/classes/upgrade/expupgradegit.php
 50322945130ef8b052b873e5c5575cb9  kernel/classes/upgrade/expupgradelock.php
 b0743e50c5d9b1b70d049149899776d2  kernel/classes/upgrade/expupgraderecord.php
-fe976362c603f6264e42d245fd9374af  kernel/classes/upgrade/expupgraderegistry.php
+aff112a9b1e696886ba563bbfe7a2b91  kernel/classes/upgrade/expupgraderegistry.php
 ad43f52a1abdd49b637adfa5c693c942  kernel/classes/upgrade/expupgraderollback.php
 75631a8287189a63e30a02b161743f50  kernel/classes/upgrade/expupgradeschemastep.php
 c82aa283628d800244510cc82cc771e0  kernel/classes/upgrade/expupgradescriptstep.php

@@ -287,6 +287,10 @@ class expUpgrade
                 return $report;
             }
             $registry = isset( $options['registry'] ) ? $options['registry'] : expUpgradeRegistry::fromSettings();
+            // also on their own (registry_errors): a step the registry could not load or place never runs, and a caller
+            // such as xne fails the run on them once the autoloads are in place (as warnings only, they passed unseen)
+            $report['registry_errors'] = array_values( $registry->errors() );
+            $report['summary']['registry_errors'] = count( $report['registry_errors'] );
             foreach ( $registry->errors() as $error )
                 $report['warnings'][] = $error;
             $context = new expUpgradeContext( $db, $apply, $options + array( 'mode' => $mode, 'root' => rtrim( eZSys::rootDir(), '/' ) ),
