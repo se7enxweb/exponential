@@ -39,6 +39,7 @@ curl -s -H 'X-Siteaccess: media' 'https://www.example.com/api/content/v1/view/re
 |---|---|
 | `path` | die angefragte Adresse, normalisiert, **ohne** View-Parameter (bei `nodeId`: die Adresse des Knotens) |
 | `kind`, `status`, `location` | wie bei `seo.resolve`: `content` 200, `redirect` 301/302/303/307/308 mit Ziel, `module` 200, `forbidden` 403, `notFound` 404 |
+| `kernelError` | der Kernel-Fehler, den die Site für die Adresse zeigt, damit ein Frontend dieselbe Fehlerseite zeichnen kann: `1` Zugriff verweigert (`forbidden`), `3` nicht verfügbar (kein solcher Knoten), `20` Modul nicht gefunden (nichts unter der Adresse; die Seite der Site nennt den ersten Teil der Adresse); `null` für Inhalte, Weiterleitungen, Module sowie verborgene Knoten und Knoten einer Klasse, die der Vertrag nicht zeigt |
 | `siteaccess` | der Siteaccess, in dem die Antwort entstand |
 | `node` | nur bei Inhalten: Knoten-ID, Inhalts-ID, Remote-ID, Name, Klasse, Elternknoten, Tiefe, `urlAlias` (im Siteaccess), Sprache, Hauptknoten, letzte Änderung (ISO 8601) |
 | `viewMode` | `full`, außer `viewMode=` verlangt einen anderen (`line`, `embed` ...); eine Systemadresse `content/view/line/12` nennt ihren eigenen |

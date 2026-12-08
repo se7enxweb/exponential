@@ -61,6 +61,8 @@ class expApiViewOperations implements expApiOperationProvider
                                                                 'description' => 'content: the template file content/view renders (the override, else the template itself).' ),
                                            'viewParameters' => array( 'type' => 'object', 'additionalProperties' => array( 'type' => array( 'string', 'integer' ) ),
                                                                       'description' => 'The view parameters of the address, /(offset)/10 as {"offset":10}.' ),
+                                           'kernelError' => array( 'type' => array( 'integer', 'null' ),
+                                                                   'description' => 'The kernel error the site shows for the address (eZError kernel numbers), so a front end can draw the same error page: 1 access denied (forbidden), 3 not available (no such location), 20 module not found (nothing at the address; the site names the first part of the address). Null for content, redirects, modules, and the notFound answers the site does not show as one of these (a hidden location, a class the contract does not show).' ),
                                        ) ),
             'ViewNode' => array( 'type' => 'object',
                                  'required' => array( 'id', 'contentId', 'remoteId', 'name', 'classIdentifier', 'parentNodeId', 'depth', 'urlAlias', 'languageCode', 'mainNodeId', 'modified' ),
@@ -120,7 +122,8 @@ class expApiViewOperations implements expApiOperationProvider
             $node = eZContentObjectTreeNode::fetch( (int)$input['nodeId'] );
             $kind = self::viewability( $node, $call );
             if ( $kind !== 'content' )
-                return self::answer( '/content/view/' . $viewMode . '/' . (int)$input['nodeId'], $kind, self::statusOf( $kind ), null, $siteaccess, $viewMode );
+                return self::answer( '/content/view/' . $viewMode . '/' . (int)$input['nodeId'], $kind, self::statusOf( $kind ), null, $siteaccess, $viewMode,
+                                     array(), self::errorOf( $kind, self::exists( $node ) ) );
             return self::content( $node, '/' . ltrim( (string)$node->urlAlias(), '/' ), $viewMode, array(), $siteaccess, $call );
         }
         if ( !isset( $input['path'] ) )
@@ -142,11 +145,13 @@ class expApiViewOperations implements expApiOperationProvider
             return self::answer( $routed['path'], 'redirect', $routed['status'], $location, $siteaccess, $viewMode, $viewParameters );
         }
         if ( $routed['kind'] !== 'content' )
-            return self::answer( $routed['path'], $routed['kind'], $routed['status'], null, $siteaccess, $viewMode, $viewParameters );
+            return self::answer( $routed['path'], $routed['kind'], $routed['status'], null, $siteaccess, $viewMode, $viewParameters,
+                                 isset( $routed['kernelError'] ) ? $routed['kernelError'] : null );
         $node = eZContentObjectTreeNode::fetch( (int)$routed['nodeId'] );
         $kind = self::viewability( $node, $call );
         if ( $kind !== 'content' )
-            return self::answer( $routed['path'], $kind, self::statusOf( $kind ), null, $siteaccess, $viewMode, $viewParameters );
+            return self::answer( $routed['path'], $kind, self::statusOf( $kind ), null, $siteaccess, $viewMode, $viewParameters,
+                                 self::errorOf( $kind, self::exists( $node ) ) );
         return self::content( $node, $routed['path'], $viewMode, $viewParameters, $siteaccess, $call );
     }
 
@@ -207,6 +212,34 @@ class expApiViewOperations implements expApiOperationProvider
         if ( !$readable )
             return 'forbidden';
         return $shown ? 'content' : 'notFound';
+    }
+
+    /**
+     * The kernel error the site shows for a location that is not content, by content/view's own checks: a location
+     * the requester may not read is kernel 1 (access denied, the sign-in page), a missing one kernel 3 (not
+     * available). A hidden location and one of a class the contract does not show get null: the contract does not
+     * say what the site draws for them.
+     *
+     * @param string $kind forbidden or notFound (kindOf())
+     * @param bool $exists the location and its object are there
+     * @return int|null
+     */
+    public static function errorOf( $kind, $exists )
+    {
+        if ( $kind === 'forbidden' )
+            return 1;
+        if ( $kind === 'notFound' && !$exists )
+            return 3;
+        return null;
+    }
+
+    /**
+     * @param mixed $node
+     * @return bool a location with its object
+     */
+    protected static function exists( $node )
+    {
+        return $node instanceof eZContentObjectTreeNode && $node->object() instanceof eZContentObject;
     }
 
     /**
@@ -328,11 +361,12 @@ class expApiViewOperations implements expApiOperationProvider
     /**
      * @return array a ViewResolution without content
      */
-    public static function answer( $path, $kind, $status, $location, $siteaccess, $viewMode, array $viewParameters = array() )
+    public static function answer( $path, $kind, $status, $location, $siteaccess, $viewMode, array $viewParameters = array(), $kernelError = null )
     {
         return array( 'path' => (string)$path, 'kind' => (string)$kind, 'status' => (int)$status, 'location' => $location,
                       'siteaccess' => (string)$siteaccess, 'node' => null, 'viewMode' => (string)$viewMode,
-                      'override' => null, 'template' => null, 'viewParameters' => (object)$viewParameters );
+                      'override' => null, 'template' => null, 'viewParameters' => (object)$viewParameters,
+                      'kernelError' => $kernelError !== null ? (int)$kernelError : null );
     }
 }
 

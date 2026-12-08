@@ -56,6 +56,7 @@ class expApiSeoOperations implements expApiOperationProvider
                                           'location' => $nullableString + array( 'description' => 'redirect: the target, an address of the site (leading slash) or a full URL.' ),
                                           'nodeId' => $nullableInt, 'contentId' => $nullableInt, 'classIdentifier' => $nullableString,
                                           'canonical' => $nullableString + array( 'description' => 'content: the main address of the location (leading slash).' ),
+                                          'kernelError' => $nullableInt + array( 'description' => 'The kernel error the site shows for the address (eZError kernel numbers): 1 access denied (forbidden), 3 not available (no such location), 20 module not found (nothing at the address); null for every other answer.' ),
                                       ) ),
             'SeoAlternate' => array( 'type' => 'object', 'required' => array( 'locale', 'path' ),
                                      'properties' => array( 'locale' => $string, 'path' => array( 'type' => 'string', 'description' => 'Leading slash, inside the siteaccess.' ) ) ),
@@ -148,7 +149,7 @@ class expApiSeoOperations implements expApiOperationProvider
                     // a system address (content/view/full/101, user/login) is served by its module
                     $segments = explode( '/', $uri );
                     if ( self::nodeOfAction( $uri ) === null && !( preg_match( '/^[a-z][a-z0-9_]*$/', $segments[0] ) && self::moduleExists( $segments[0] ) ) )
-                        return self::answer( $path, 'notFound', 404, null );
+                        return self::answer( $path, 'notFound', 404, null, 20 );
                     $translated = $uri;
                 }
                 // a forwarding wildcard names an alias or a system address
@@ -169,7 +170,7 @@ class expApiSeoOperations implements expApiOperationProvider
         $kind = expApiViewOperations::kindOf( $exists, true, $readable,
                                               $readable && $catalogue->classByIdentifier( (string)$node->attribute( 'class_identifier' ) ) !== null );
         if ( $kind !== 'content' )
-            return self::answer( $path, $kind, expApiViewOperations::statusOf( $kind ), null );
+            return self::answer( $path, $kind, expApiViewOperations::statusOf( $kind ), null, expApiViewOperations::errorOf( $kind, $exists ) );
         $answer = self::answer( $path, 'content', 200, null );
         $answer['nodeId'] = (int)$node->attribute( 'node_id' );
         $answer['contentId'] = (int)$node->attribute( 'contentobject_id' );
@@ -229,10 +230,11 @@ class expApiSeoOperations implements expApiOperationProvider
     /**
      * @return array a SeoResolution without content
      */
-    public static function answer( $path, $kind, $status, $location )
+    public static function answer( $path, $kind, $status, $location, $kernelError = null )
     {
         return array( 'path' => (string)$path, 'kind' => (string)$kind, 'status' => (int)$status, 'location' => $location,
-                      'nodeId' => null, 'contentId' => null, 'classIdentifier' => null, 'canonical' => null );
+                      'nodeId' => null, 'contentId' => null, 'classIdentifier' => null, 'canonical' => null,
+                      'kernelError' => $kernelError !== null ? (int)$kernelError : null );
     }
 
     // ------------------------------------------------------------------ seo.alternates

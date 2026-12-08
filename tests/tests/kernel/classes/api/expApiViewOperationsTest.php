@@ -155,6 +155,20 @@ class expApiViewOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertNull( $answer['template'] );
         $this->assertNull( $answer['location'] );
     }
+
+    public function testTheKernelErrorNamesTheErrorPageTheSiteShows()
+    {
+        // what content/view answers for a location that is not content
+        $this->assertSame( 1, expApiViewOperations::errorOf( 'forbidden', true ), 'kernel 1, access denied: the sign-in page' );
+        $this->assertSame( 3, expApiViewOperations::errorOf( 'notFound', false ), 'kernel 3, not available: no such location' );
+        $this->assertNull( expApiViewOperations::errorOf( 'notFound', true ), 'hidden, or a class the contract does not show: not stated' );
+        $this->assertNull( expApiViewOperations::errorOf( 'content', true ) );
+        // nothing at the address (seo.resolve): kernel 20, module not found
+        $answer = expApiViewOperations::answer( '/does-not-exist', 'notFound', 404, null, 'site', 'full', array(), 20 );
+        $this->assertSame( 20, $answer['kernelError'] );
+        $this->assertSame( array(), self::check( $answer ) );
+        $this->assertNull( expApiViewOperations::answer( '/', 'content', 200, null, 'site', 'full' )['kernelError'], 'content: null' );
+    }
 }
 
 ?>

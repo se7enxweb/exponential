@@ -58,6 +58,7 @@ An example (ids and dates for illustration):
 |---|---|
 | `path` | the address asked for, normalized, **without** its view parameters (for `nodeId`: the location's address) |
 | `kind`, `status`, `location` | as `seo.resolve`: `content` 200, `redirect` 301/302/303/307/308 with its target, `module` 200, `forbidden` 403, `notFound` 404 |
+| `kernelError` | the kernel error the site shows for the address, so a front end can draw the same error page: `1` access denied (`forbidden`), `3` not available (no such location), `20` module not found (nothing at the address; the site's page names the first part of the address); `null` for content, redirects, modules, and a hidden location or one of a class the contract does not show |
 | `siteaccess` | the siteaccess the answer was made in |
 | `node` | content only: node id, content id, remote id, name, class, parent node, depth, `urlAlias` (inside the siteaccess), language, main node, last change (ISO 8601) |
 | `viewMode` | `full` unless `viewMode=` asks for another (`line`, `embed` ...); a system address `content/view/line/12` names its own |

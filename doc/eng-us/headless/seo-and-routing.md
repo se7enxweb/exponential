@@ -48,6 +48,10 @@ The answer follows the order of a web request:
 6. Anything else, and content whose class the contract does not show, is `notFound` 404, so a front end never learns
    of hidden content.
 
+`kernelError` names the kernel error the site shows for a `forbidden` or `notFound` answer: `1` access denied, `3` no
+such location, `20` nothing at the address (module not found); `null` otherwise. A front end draws the site's own error
+page with it (doc/eng-us/headless/view-resolve.md).
+
 ```ts
 const r = await api.seoResolve({ path: url.pathname });
 if (r.kind === 'redirect') return Response.redirect(new URL(r.location!, url), r.status);
