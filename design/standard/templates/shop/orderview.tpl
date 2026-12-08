@@ -62,7 +62,7 @@
 {section name=ProductItem loop=$order.product_items show=$order.product_items sequence=array(bglight,bgdark)}
 <tr>
 	<td class="{$ProductItem:sequence}">
-	<a href={concat("/content/view/full/",$ProductItem:item.node_id,"/")|ezurl}>{$ProductItem:item.object_name|wash}</a>
+	{if $ProductItem:item.item_object.contentobject.main_node}<a href={$ProductItem:item.item_object.contentobject.main_node.url_alias|ezurl}>{$ProductItem:item.object_name|wash}</a>{else}{$ProductItem:item.object_name|wash}{/if}
 	</td>
 	<td class="{$ProductItem:sequence}">
 	{$ProductItem:item.item_count}

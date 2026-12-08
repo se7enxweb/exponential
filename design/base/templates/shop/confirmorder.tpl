@@ -37,7 +37,7 @@
     {section var=product_item loop=$order.product_items sequence=array(bglight,bgdark)}
     <tr>
         <td class="{$product_item.sequence} product-name" colspan="6">
-        <a href={concat("/content/view/full/",$product_item.node_id,"/")|ezurl}>{$product_item.object_name|wash}</a>
+        {if $product_item.item_object.contentobject.main_node}<a href={$product_item.item_object.contentobject.main_node.url_alias|ezurl}>{$product_item.object_name|wash}</a>{else}{$product_item.object_name|wash}{/if}
         </td>
     </tr>
     <tr>
