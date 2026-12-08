@@ -50,7 +50,7 @@ and `CONTRIBUTING.md` in the installation root.
 2. **The license** (2 minutes). Exponential is under the GNU GPL, version 2 or later; contributions are released under
    the same license (`CONTRIBUTING.md`). Documentation is free under the GNU FDL 1.3.
 3. **The steps** (5 minutes). Fork on GitHub; `git remote add fork https://github.com/<you>/<repository>.git`; a
-   branch per change; the change; the checks of lesson 12.3; for the kernel, the manifest (`make manifest-fix`); a
+   branch per change; the change; the checks of lesson 12.3; for the kernel, leave the manifest alone; a
    commit `Fixed: ...`; `git push -u fork <branch>`; open the pull request from the link GitHub prints (or
    `gh pr create`).
 4. **A good description** (3 minutes). What was wrong, what the change does, how it was tested, and anything the
@@ -101,7 +101,7 @@ In the kernel clone of your development installation (or in the clone of an exte
 2. Create a branch: `git switch -c fix-<short-name>`.
 3. Make the change. For a documentation page, check its links with the help checker:
    `php bin/php/console exp:help check --below=help/<folder>/`.
-4. Run the checks of lesson 12.3 that apply; for the kernel, update the manifest: `make manifest-fix`.
+4. Run the checks of lesson 12.3 that apply; for the kernel, leave `share/filelist.md5` alone (main refreshes it).
 5. Review what will be committed: `git status` and `git diff --cached --name-only` after `git add`. Nothing from
    `settings/override/` or `var/`.
 6. Commit: `git commit -m "Fixed: <what the change does>"`.

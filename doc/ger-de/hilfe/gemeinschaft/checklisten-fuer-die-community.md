@@ -52,7 +52,7 @@ Seite: [Einen Fehler melden](mitwirken/einen-fehler-melden.md).
 [ ] One change only
 [ ] make hooks installed; hooks pass
 [ ] Commit message starts with Added: / Updated: / Fixed: / Removed: / Renamed:
-[ ] share/filelist.md5 updated (make manifest-fix)
+[ ] share/filelist.md5 left alone (main refreshes it after the merge)
 [ ] Tests added that fail without the change
 [ ] Coding standards and naming prefixes followed; no inline styles in admin templates
 [ ] Documentation updated if behavior changed

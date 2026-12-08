@@ -25,7 +25,7 @@ type: help
 | **GNU FDL** | The GNU Free Documentation License 1.3 or later, the license of the documentation | [Free documentation](../free-documentation.md) |
 | **GPL** | The GNU General Public License version 2 or later, the license of the code | [Licenses in the community](how-it-works/licenses-in-the-community.md) |
 | **Maintainer** | Someone responsible for keeping a repository or area working: issues, reviews, releases | [From contributor to maintainer](paths/from-contributor-to-maintainer.md) |
-| **Manifest** | `share/filelist.md5`, the list of files and checksums every commit keeps current (`make manifest-fix`) | [Contributing code](contributing/contributing-code.md) |
+| **Manifest** | `share/filelist.md5`, the list of files and checksums, kept current on main automatically after every merge | [Contributing code](contributing/contributing-code.md) |
 | **Partner** | A company in the Exponential Partner Program that funds the project, contributes back and engages directly with 7x and the Foundation | [Partners: start here](../partners/partners-start-here.md) |
 | **Projects** | projects.exponential.earth, where community projects and extensions are listed | [Where people meet](joining/where-people-meet.md) |
 | **Pull request** | A proposed change on GitHub, reviewed before it is merged | [Contributing code](contributing/contributing-code.md) |

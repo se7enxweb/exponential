@@ -78,8 +78,9 @@ From [Develop with Git](../develop-with-git.md#contribute-a-change-with-a-pull-r
 
 4. Follow the link GitHub prints to open a pull request (or `gh pr create`).
 
-For the kernel itself, read `CONTRIBUTING.md` first: run `make hooks` once, keep `share/filelist.md5` current with
-`make manifest-fix`, and make sure your signed CLA is on file before the merge ([The CLA for students](the-cla-for-students.md)).
+For the kernel itself, read `CONTRIBUTING.md` first: run `make hooks` once, leave `share/filelist.md5` alone (main
+refreshes it after the merge), and make sure your signed CLA is on file before the merge
+([The CLA for students](the-cla-for-students.md)).
 
 ## Writing the pull request
 

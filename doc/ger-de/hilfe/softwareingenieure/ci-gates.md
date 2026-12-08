@@ -58,7 +58,7 @@ Führen Sie dann den Befehl des Schritts in einem Checkout desselben Commits aus
 | Fehlgeschlagener Schritt | Befehl |
 |---|---|
 | PHP-Syntax | `php -l` auf die geänderten Dateien |
-| Dateimanifest | `php bin/php/checkmanifest.php --all`; korrigieren mit `make manifest-fix` |
+| Dateimanifest | `php bin/php/checkmanifest.php --refresh`, dann `--all` (ein Release-Tag: nur `--all`); committen Sie die Auffrischung nie in einem Pull Request, main frischt es nach dem Merge auf |
 | Commit-Nachrichten | `sh .githooks/check-commit-range $BASE HEAD` |
 | Codestil | `make phpcs BASE=$BASE` |
 | PHPStan | einmal `make devtools`, dann `make phpstan` |

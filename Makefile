@@ -2,12 +2,13 @@
 #
 #   make devtools          install PHP_CodeSniffer and PHPStan into .devtools/
 #   make hooks             run the checks of .githooks/ on every commit and push
-#   make check             syntax, manifest, code style and PHPStan, as CI does
+#   make check             syntax, code style and PHPStan, as CI does for a pull request
+#                          (share/filelist.md5 is refreshed on main by the Manifest workflow)
 
 BASE ?= origin/main
 DEVTOOLS = .devtools/vendor/bin
 
-.PHONY: devtools hooks check lint lint74 lint74-all lint80 lint80-all manifest-check manifest-fix phpcs phpstan phpstan-baseline
+.PHONY: devtools hooks check lint lint74 lint74-all lint80 lint80-all manifest-check manifest-fix manifest-refresh phpcs phpstan phpstan-baseline
 
 # PHP_CodeSniffer and PHPStan from composer.dev.json, never into vendor/
 devtools:
@@ -18,7 +19,7 @@ hooks:
 	git config core.hooksPath .githooks
 	@echo "Git hooks enabled: pre-commit, commit-msg, pre-push"
 
-check: lint manifest-check phpcs phpstan
+check: lint phpcs phpstan
 
 # PHP syntax of the PHP files changed since $(BASE)
 lint:
@@ -53,11 +54,19 @@ lint74-all:
 	@git ls-files -z '*.php' | xargs -0 -n 1 -P 8 $(PHP74) -l 2>&1 | grep -v '^No syntax errors' | \
 		{ if grep .; then exit 1; else echo "lint74-all: every PHP file is valid PHP 7.4"; fi; }
 
-# share/filelist.md5 against the files
+# share/filelist.md5 against the files (strict; what a release tag is checked with)
 manifest-check:
 	php bin/php/checkmanifest.php --all
 
-# Rewrite stale checksums and add missing files to share/filelist.md5
+# What the Manifest workflow does on main after every merge, as a dry run in the working tree:
+# refresh the listed checksums, drop removed files, list the files added since the manifest last
+# changed. Pull requests never need it; maintainers use it on main before a release
+# (sh bin/shell/refreshmanifest.sh --commit commits the result).
+manifest-refresh:
+	sh bin/shell/refreshmanifest.sh
+
+# Rewrite stale checksums and add EVERY git file the manifest does not list, including files that
+# were left out of it on purpose. Not for pull requests; prefer manifest-refresh.
 manifest-fix:
 	php bin/php/checkmanifest.php --fix
 

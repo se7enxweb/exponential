@@ -12,7 +12,7 @@ make devtools   # PHP_CodeSniffer and PHPStan into .devtools/ (composer.dev.json
 make hooks      # git config core.hooksPath .githooks
 ```
 
-`make devtools` is optional: without it the hooks still check syntax, the manifest and the commit message, and skip
+`make devtools` is optional: without it the hooks still check syntax and the commit message, and skip
 the code style and PHPStan with a hint.
 
 ## What runs when
@@ -22,7 +22,7 @@ the code style and PHPStan with a hint.
 | `git commit` (pre-commit) | `php -l` on every staged PHP file | a syntax error |
 | `git commit` (pre-commit) | `php -l` with PHP 8.0, when `EXP_PHP80` names it, `php8.0` or `php80` is on the PATH, or `/opt/plesk/php/8.0/bin/php` exists | syntax of PHP 8.1 and later: enums, readonly properties, `never`, `new` in initializers, first-class callables, ... |
 | `git commit` (pre-commit) | `node --check` on every staged JavaScript file (not `*.min.js`), when node is installed | a syntax error |
-| `git commit` (pre-commit) | `php bin/php/checkmanifest.php --staged` | a staged file whose checksum is missing or stale in `share/filelist.md5` |
+| `git commit` (pre-commit) | a note when `share/filelist.md5` is staged | nothing: the manifest is refreshed on `main` after the merge (see [The file manifest](#the-file-manifest)) |
 | `git commit` (pre-commit) | `php bin/php/checkcodestyle.php --staged` | a change that adds code style violations to a PHP file |
 | `git commit` (commit-msg) | subject format | a subject that does not start with `Added: `, `Updated: `, `Fixed: `, `Removed: ` or `Renamed: ` |
 | `git push` (pre-push) | PHPStan against `phpstan-baseline.neon` | a finding that is not in the baseline |
@@ -33,12 +33,13 @@ Skip the hooks in an emergency with `git commit --no-verify` or `git push --no-v
 
 | Target | Does |
 |---|---|
-| `make check` | lint, manifest-check, phpcs and phpstan, as CI does |
+| `make check` | lint, phpcs and phpstan, as CI does for a pull request |
 | `make lint` | `php -l` on the PHP files changed since `origin/main` (`BASE=...` to compare with another ref) |
 | `make lint80` | the same with PHP 8.0 (`PHP80=/path/to/php` or `EXP_PHP80`; found as in the pre-commit hook) |
 | `make lint80-all` | PHP 8.0 syntax of every PHP file in git, as the CI job `php80` runs it (about 25 s) |
-| `make manifest-check` | every entry of `share/filelist.md5` exists and matches; git files missing from it are warnings |
-| `make manifest-fix` | rewrites stale checksums, adds missing files at their sorted place, drops entries of removed files |
+| `make manifest-check` | every entry of `share/filelist.md5` exists and matches; git files missing from it are warnings (the strict check of a release tag) |
+| `make manifest-refresh` | dry run of the Manifest workflow (`sh bin/shell/refreshmanifest.sh`): refreshes the listed checksums, drops removed files, lists the files added since the manifest last changed |
+| `make manifest-fix` | rewrites stale checksums, adds every git file the manifest does not list (also those left out on purpose), drops entries of removed files; not for pull requests |
 | `make phpcs` | code style of the PHP files changed since `origin/main`; only new violations fail |
 | `make phpstan` | PHPStan; only findings missing from the baseline fail |
 | `make phpstan-baseline` | accepts all current findings as the new baseline |
@@ -46,9 +47,29 @@ Skip the hooks in an emergency with `git commit --no-verify` or `git push --no-v
 ## The file manifest
 
 `share/filelist.md5` lists `md5  path` for the files of the distribution; the system upgrade check of the admin
-interface compares the files against it, so a stale entry shows up there as a modified file. After changing or adding a
-file, run `make manifest-fix` and commit the manifest with the change. `var/`, `extension/ezoe/` and the manifest
-itself are outside it.
+interface compares the files against it, so a stale entry shows up there as a modified file. `var/`,
+`extension/ezoe/` and the manifest itself are outside it.
+
+**The manifest maintains itself; a branch or pull request does not touch it** (from 2026-12-08). After every push to
+`main` the Manifest workflow (`.github/workflows/manifest.yml`) runs `sh bin/shell/refreshmanifest.sh --push` on the
+newest `main`:
+
+1. `php bin/php/checkmanifest.php --refresh` rewrites the checksum of every listed file, drops the lines of removed
+   files and lists the files **added** since the last commit that changed the manifest, when the manifest covers their
+   path. A git file that was left out of the manifest before is never added (that is the difference to `--fix`).
+2. `php bin/php/checkmanifest.php --all` must pass.
+3. When the manifest changed, it is committed on its own by `github-actions[bot]` as
+   `Updated: share/filelist.md5 for the files changed in <short sha>` and pushed to `main`.
+
+One run at a time (`concurrency`, never cancelled); each run works on the newest `main`, and a push rejected because
+`main` moved on is refreshed again on top of it. It cannot loop: a push made with `GITHUB_TOKEN` starts no workflow,
+the job skips runs started by the bot, and refreshing a current manifest changes nothing. `workflow_dispatch` runs it
+by hand, with an optional `base` (the commit the added files are counted from). It needs "Read and write
+permissions" for `GITHUB_TOKEN` (Settings, Actions, General) and no branch protection or ruleset on `main` that keeps
+`github-actions` from pushing; if `main` is ever protected, allow that actor to push or the run fails at the push.
+
+Before a release, a maintainer runs `make manifest-refresh` (the same refresh as a dry run) or
+`sh bin/shell/refreshmanifest.sh --commit` on `main`; Quality checks a release tag (`v*`) strictly.
 
 ## Code style
 
@@ -142,16 +163,14 @@ and the benchmark ran nothing.
 A pull request gets the same blocking checks as a push to `main`, on the merge of the branch into `main`. Two of
 them depend on the branch, not on the code:
 
-- **The file manifest.** Every commit that adds, changes or removes a file updates its line in
-  `share/filelist.md5`; `make hooks` makes the pre-commit hook refuse a commit that forgets it. When CI finds a stale
-  line, the job prints the change to `share/filelist.md5` that makes it match, as an annotation, in the log and in
-  the job summary. Run `make manifest-fix` (`php bin/php/checkmanifest.php --fix`) in the branch and commit the
-  result, e.g. `Updated: The file manifest carries the checksums of ...`. On a pull request the check is a
-  **warning** (a `::warning::` annotation and a note in the job summary), never a failure: it runs on the merge of
-  the branch into the current `main`, so when `main` changed the same files the contributor cannot produce the
-  merged checksums, and the person merging the pull request refreshes the manifest on `main` in the same push. On
-  a push to `main` the check stays **blocking**: a stale line on `main` makes every site's upgrade check list the
-  file as modified.
+- **The file manifest.** Leave `share/filelist.md5` alone: the Manifest workflow refreshes it on `main` after the
+  merge (see [The file manifest](#the-file-manifest)). On a pull request and on a push to `main` the Quality step
+  first applies the same refresh to its own checkout (it is not committed there) and then runs
+  `checkmanifest.php --all`, so a stale line of a file the change touched is never reported. What the refresh cannot
+  repair (a malformed or unreadable manifest) is a **warning** on a pull request and **blocks** `main`. A pull
+  request that edits the manifest gets a notice that it need not. A release tag (`v*`) and a manual run check the
+  committed manifest **strictly**, without a refresh: a stale line in a release makes every site's upgrade check
+  list the file as modified.
 - **The commit messages.** `.githooks/check-commit-range <base> <head>` checks every commit of the push or the pull
   request; CI and the local gates run the same script. A commit by a project author (an address listed in
   `.githooks/commit-msg-authors`) starts with `Added: `, `Updated: `, `Fixed: `, `Removed: ` or `Renamed: `, or the
@@ -162,8 +181,9 @@ them depend on the branch, not on the code:
   not checked. `EXP_COMMIT_MSG_STRICT_ALL=1` makes every author strict, for a contributor who wants the project's
   check on their own branch.
 
-When `main` changed `share/filelist.md5` since the branch started, merge `main` into the branch and run
-`make manifest-fix` again rather than resolving the conflict by hand.
+When an older branch still carries its own change to `share/filelist.md5` and conflicts in it, take `main`'s
+version (`git checkout --theirs` in a merge of `main`, or drop the file from the branch); the refresh after the merge
+writes the right lines.
 
 The PHPUnit workflow runs for every push and pull request (from 2026-10-17). Until then it ran only when a `.php`
 file, `composer.json`, `composer.lock` or `phpunit.xml` changed, although the tests also read templates,

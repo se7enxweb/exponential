@@ -186,7 +186,8 @@ Die Regeln stehen in [CONTRIBUTING.md](../../CONTRIBUTING.md); kurz:
 - **Programmierstandards:** PSR und [die Programmierstandards des Projekts](standards/programmierstandards.md); neuer
   Kernel-Code verwendet das Präfix `exp`; Templates der Administration folgen
   [Styling der Administration](bc/6.0/admin4-gestaltung.md).
-- **Halten Sie das Manifest aktuell** (`make manifest-fix`) und lassen Sie die Tests laufen, bevor Sie pushen.
+- **Lassen Sie `share/filelist.md5` unverändert** (main frischt es nach dem Merge auf) und lassen Sie die Tests laufen,
+  bevor Sie pushen.
 - **Die CLA.** Ein Beitrag zum Core-Kernel wird übernommen, sobald die unterschriebene Contributor Licensing Agreement
   seines Autors vorliegt; Sie unterschreiben einmal. Ihre eigenen Erweiterungen und Websites sind nicht betroffen
   ([CONTRIBUTING.md, Copyright assignment](../../CONTRIBUTING.md#copyright-assignment-cla),

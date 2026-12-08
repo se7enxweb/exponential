@@ -180,7 +180,7 @@ The rules are in [CONTRIBUTING.md](../../CONTRIBUTING.md); in short:
   `commit-msg` hook (`make hooks`) and CI check it ([the quality checks](features/6.0/quality-checks.md)).
 - **Coding standards**: PSR and [the project's coding standards](standards/coding-standards.md); new kernel code uses
   the `exp` prefix; administration templates follow [Styling the administration](bc/6.0/admin4-styling.md).
-- **Keep the manifest current** (`make manifest-fix`) and run the tests before you push.
+- **Leave `share/filelist.md5` alone** (main refreshes it after the merge) and run the tests before you push.
 - **The CLA.** A contribution to the core kernel is merged once its author's signed Contributor Licensing Agreement
   is on file; you sign once. Your own extensions and sites are not affected
   ([CONTRIBUTING.md, Copyright assignment](../../CONTRIBUTING.md#copyright-assignment-cla),

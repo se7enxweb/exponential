@@ -255,8 +255,9 @@ verwendet `eztags`.
 
 Ein von Composer erstellter Klon hat bereits ein Remote namens `origin`, das auf das Projekt zeigt; Pushes gehen
 stattdessen in Ihren Fork, sodass Sie keinen Schreibzugriff auf das Projekt brauchen. Lesen Sie für den Kernel selbst
-zuerst `CONTRIBUTING.md` im Wurzelverzeichnis der Installation: Es erklärt den Commit-Hook (`make hooks`) und das
-Dateimanifest (`make manifest-fix`), die jeder Pull-Request für den Kernel aktuell hält.
+zuerst `CONTRIBUTING.md` im Wurzelverzeichnis der Installation: Es erklärt den Commit-Hook (`make hooks`) und warum
+ein Pull-Request für den Kernel das Dateimanifest `share/filelist.md5` unverändert lässt (main frischt es nach dem
+Merge auf).
 
 **Rechnen Sie mit vielen Prüfrunden.** 7x prüft einen Commit oder Pull-Request in viel mehr Runden als üblich,
 manchmal in Hunderten von Überarbeitungen; seien Sie bereit, Ihre Änderung zu überarbeiten, bis sie sich einfach

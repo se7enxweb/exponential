@@ -809,8 +809,6 @@ php bin/php/ezchecktranslation.php <Code> --allow-root-user
 php bin/php/exphelpexamples.php --check --allow-root-user
 # diese Seite: die gezeigten Prozentwerte sind die gemessenen
 ./console exp:i18n waves --check
-# das Manifest der mitgelieferten Dateien, vor jedem Commit
-php bin/php/checkmanifest.php --fix
 ```
 
 Lesen Sie danach das Ergebnis im laufenden Produkt: die Administration mit einer Benutzereinstellung oder einem
@@ -836,8 +834,8 @@ Welle, damit die Warteschlange die nächste zeigt.
   `vendor/autoload.php` (Kopien; die Pakete dürfen Links bleiben) und prüfen Sie, dass der Testlauf Tests und
   Assertions meldet, nicht „No tests executed“.
 - **Das Manifest.** `share/filelist.md5` listet jede mitgelieferte Datei mit ihrer Prüfsumme; die
-  Aktualisierungsprüfung meldet jede Datei, die davon abweicht. Führen Sie vor jedem Commit, nach der letzten Änderung,
-  `php bin/php/checkmanifest.php --fix` aus.
+  Aktualisierungsprüfung meldet jede Datei, die davon abweicht. Lassen Sie es aus den Commits einer Welle
+  heraus: Der Manifest-Workflow frischt es nach jedem Push oder Merge auf main auf.
 - **Platzhalter und Markup.** `%1`, `%name`, `<b>`, `&nbsp;` bleiben genau so; an einen Platzhalter wird nichts
   angehängt (`TRANSLATING.md`, Regel 1). Der Qualitätstest fängt das meiste davon, nicht alles.
 - **Der Übersetzungscache.** Ein geänderter Katalog zeigt sich erst nach `php bin/php/ezcache.php --clear-tag=i18n`.

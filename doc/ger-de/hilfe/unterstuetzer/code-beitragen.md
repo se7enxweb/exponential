@@ -33,9 +33,9 @@ ist die Standarddatenbank, eine Entwicklungsinstallation braucht also keinen Dat
    (keine `<style>`-Blöcke, keine `style=""`-Attribute; gemeinsame Komponenten und Tokens) (CONTRIBUTING.md).
 4. Committen Sie mit einer Betreffzeile, die mit `Added: `, `Updated: `, `Fixed: `, `Removed: ` oder `Renamed: `
    beginnt, zum Beispiel `Fixed: The redirect keeps the query string on the own host` (CONTRIBUTING.md).
-5. Aktualisieren Sie `share/filelist.md5` für jede Datei, die Sie hinzufügen, ändern oder entfernen
-   (`make manifest-fix`); `make hooks` installiert einen Pre-Commit-Hook, der das Manifest, die PHP-Syntax und den
-   Programmierstil prüft.
+5. Lassen Sie `share/filelist.md5` unverändert, auch wenn Sie Dateien hinzufügen, ändern oder entfernen: main frischt
+   es nach dem Merge auf. `make hooks` installiert einen Pre-Commit-Hook, der die PHP-Syntax und den Programmierstil
+   prüft.
 6. Führen Sie die Tests aus, aktualisieren Sie die Dokumentation, pushen Sie und eröffnen Sie einen Pull-Request.
    „Halten Sie Ihren Pull-Request fokussiert. Wenn Sie mehrere Beiträge haben, reichen Sie mehrere Pull-Requests ein.“
 

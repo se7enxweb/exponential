@@ -124,10 +124,12 @@ Referenz: [Metadaten von Extensions](../../spezifikationen/6.0/extension-metadat
 ### Das Datei-Manifest
 
 `share/filelist.md5` listet die Prüfsumme jeder ausgelieferten Datei auf (etwa 9.500 Zeilen). Die Aktualisierungsprüfung
-im Admin und `php bin/php/checkmanifest.php --all` vergleichen eine Installation damit. Es **muss** zu den Dateien jedes
-Commits auf dem Hauptbranch passen: Der CI-Job *File manifest (share/filelist.md5)* in `.github/workflows/quality.yml`
-schlägt auf `main` fehl (und warnt bei einem Pull Request), wenn es nicht passt, und
-`php bin/php/checkmanifest.php --fix` (oder `make manifest-fix`) aktualisiert es. Eine Extension mit einer eigenen
+im Admin und `php bin/php/checkmanifest.php --all` vergleichen eine Installation damit. Es pflegt sich selbst: Nach jedem
+Push auf den Hauptbranch frischt der Workflow *Manifest* (`.github/workflows/manifest.yml`) es mit
+`php bin/php/checkmanifest.php --refresh` auf und committet das Ergebnis, daher lassen Pull Requests es unverändert.
+Release-Tags (`v*`) prüft der CI-Job *File manifest (share/filelist.md5)* in `.github/workflows/quality.yml` streng;
+vor einem Release führt ein Maintainer `make manifest-refresh` (Probelauf) oder
+`sh bin/shell/refreshmanifest.sh --commit` aus. Eine Extension mit einer eigenen
 `share/filelist.md5` aktualisiert sie im selben Release. Siehe
 [Prüfung der Dateikonsistenz](../../funktionen/6.0/dateikonsistenzpruefung.md).
 

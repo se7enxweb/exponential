@@ -70,7 +70,7 @@ Liste macht jede Runde kürzer. Kombinieren Sie sie mit der [Checkliste für Sic
 - [ ] Tests brauchen keine Datenbank, sofern sie nicht SQL testen, und lesen nichts aus der Installation eines Entwicklers.
 - [ ] Die Tests gehören zu einer Suite in `phpunit.xml`, sonst laufen sie nie.
 - [ ] Quality und PHPUnit sind beim Merge mit `main` grün ([CI-Gates](ci-gates.md)).
-- [ ] `share/filelist.md5` hat die Prüfsumme jeder hinzugefügten, geänderten oder entfernten Datei (`make manifest-fix`).
+- [ ] `share/filelist.md5` unverändert gelassen (main frischt es nach dem Merge auf).
 
 ## Einstellungen, Templates und Gestaltung
 

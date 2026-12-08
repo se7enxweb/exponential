@@ -176,10 +176,11 @@ git checkout -b feature/your-feature
 
 2. Update the documentation if necessary.
 
-3. Keep the file manifest current: every commit that adds, changes or removes a file updates its line in
-   `share/filelist.md5` (`make manifest-fix`). Run `make hooks` once in your clone, and the pre-commit hook checks
-   it, the PHP syntax and the code style for every commit. When CI still finds a stale line, its summary shows the
-   lines to change; see [Pull requests](doc/eng-us/features/6.0/quality-checks.md#pull-requests).
+3. Do not touch `share/filelist.md5` (the checksum manifest of the upgrade check). It maintains itself: after
+   every merge the Manifest workflow refreshes the lines of the files that changed on main and commits them, so
+   a pull request that edits it only invites conflicts with the others. Run `make hooks` once in your clone, and
+   the pre-commit hook checks the PHP syntax and the code style for every commit; see
+   [Pull requests](doc/eng-us/features/6.0/quality-checks.md#pull-requests).
 
 4. Push your changes to your fork.
 

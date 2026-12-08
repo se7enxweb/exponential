@@ -136,7 +136,8 @@ each change without opening it. Adopt the same rule for your own repositories.
 
 **The file manifest** `share/filelist.md5` lists the checksum of every file of the distribution. The upgrade check
 of the administration compares the installed files with it, so a stale line shows up as a "modified" file on every
-site. Every commit that adds, changes or removes a file updates its line (`make manifest-fix`).
+site. Nobody updates it by hand any more: after every merge a workflow refreshes the lines of the changed files on
+`main` and commits them, so pull requests leave it alone and stop conflicting in it.
 
 `make check` runs lint, manifest, phpcs and phpstan as CI does. Your own repositories can reuse the idea even if not
 the tools: one command that every developer runs before pushing, the same one that CI runs.

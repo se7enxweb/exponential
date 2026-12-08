@@ -120,8 +120,8 @@ wertvoll.
 - Forken, Branch anlegen, committen, pushen, einen Pull-Request öffnen
   ([Mit Git entwickeln](../mit-git-entwickeln.md#eine-änderung-per-pull-request-beitragen)).
 - Folgen Sie `CONTRIBUTING.md`: Commit-Betreffzeilen beginnen mit `Added:`, `Updated:`, `Fixed:`, `Removed:` oder
-  `Renamed:`; eine fokussierte Änderung pro Pull-Request; die Dokumentation aktualisieren; das Dateimanifest aktuell
-  halten (`make manifest-fix`; `make hooks` installiert die Prüfungen).
+  `Renamed:`; eine fokussierte Änderung pro Pull-Request; die Dokumentation aktualisieren; das Dateimanifest
+  `share/filelist.md5` unverändert lassen (main frischt es nach dem Merge auf; `make hooks` installiert die Prüfungen).
 - Kennen Sie die Lizenz: „alle am Projekt vorgenommenen Änderungen werden ebenfalls unter derselben Lizenz GPLv2 oder
   später veröffentlicht“ (`CONTRIBUTING.md`).
 - Die Praxis des Projekts ist großzügig gegenüber Mitwirkenden: „Jeder Pull-Request wird gemergt, und seine Commits

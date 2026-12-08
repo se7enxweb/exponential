@@ -48,7 +48,8 @@ git push -u origin help-fix-layouts
 
 In an installation, `./console exp:help check` reports broken links and images in `doc/`
 ([The help system, On the command line](../../features/6.0/help-system.md#on-the-command-line)). For kernel pull
-requests, CONTRIBUTING.md also describes the commit hook and the file manifest (`make hooks`, `make manifest-fix`).
+requests, CONTRIBUTING.md also describes the commit hook (`make hooks`) and why a pull request leaves the file manifest
+`share/filelist.md5` alone: main refreshes it after the merge.
 
 ## What helps most
 

@@ -104,7 +104,7 @@ Copy a list into your pull request description or your review notes.
 
 - [ ] Subject starts with `Added: `, `Updated: `, `Fixed: `, `Removed: ` or `Renamed: `; the body says why
 - [ ] The product is written Exponential in the message
-- [ ] `share/filelist.md5` refreshed (`make manifest-fix`) and committed
+- [ ] `share/filelist.md5` left alone (main refreshes it after the merge)
 - [ ] `make check` passes
 - [ ] CLA on file; pull request small and focused; squashed and rebased onto `main` ([Contributing PHP changes](contributing-php-changes.md))
 

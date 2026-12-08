@@ -67,7 +67,8 @@ git push -u fork fix-<short-name>
 ```
 
 Lesen Sie beim Kernel gemeinsam CONTRIBUTING.md: den Commit-Hook (`make hooks`) und das Dateimanifest
-(`make manifest-fix`) ([CONTRIBUTING.md](https://github.com/se7enxweb/exponential/blob/main/CONTRIBUTING.md)).
+`share/filelist.md5`, das ein Pull Request unverändert lässt, weil main es nach dem Merge auffrischt
+([CONTRIBUTING.md](https://github.com/se7enxweb/exponential/blob/main/CONTRIBUTING.md)).
 Sagen Sie der Person früh, dass ein Code-Beitrag zum Kernel erst übernommen wird, wenn sie das Contributor Licensing
 Agreement unterzeichnet hat, das 7x und die Exponential Foundation verlangen, und erklären Sie klar, was es bedeutet:
 **Mit Unterschrift und Einreichung überträgt sie das Urheberrecht an dem Beitrag an 7x, das damit sein Eigentümer wird,

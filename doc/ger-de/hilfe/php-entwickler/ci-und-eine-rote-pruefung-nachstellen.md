@@ -46,7 +46,7 @@ Führen Sie es im Wurzelverzeichnis eines Checkouts desselben Commits aus; `BASE
 |---|---|
 | PHP-Syntax geänderter Dateien | `git diff --name-only --diff-filter=ACMR $BASE HEAD -- '*.php' \| xargs -r -n1 php -l` |
 | JavaScript-Syntax | `git diff --name-only --diff-filter=ACMR $BASE HEAD -- '*.js' ':!*.min.js' \| xargs -r -n1 node --check` |
-| Datei-Manifest | `php bin/php/checkmanifest.php --all`, beheben mit `make manifest-fix` |
+| Datei-Manifest | `php bin/php/checkmanifest.php --refresh`, dann `--all` (ein Release-Tag: nur `--all`); committen Sie die Auffrischung nie in einem Pull Request, main frischt es nach dem Merge auf |
 | Commit-Nachrichten | `sh .githooks/check-commit-range $BASE HEAD` |
 | Code-Stil | `make phpcs BASE=$BASE` |
 | PHPStan | einmal `make devtools`, dann `make phpstan` |

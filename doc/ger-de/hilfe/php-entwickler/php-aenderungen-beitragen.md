@@ -73,10 +73,9 @@ Richten Sie eine Installation zum Testen ein ([Einen PHP-Entwicklungs-Checkout e
 ## Prüfen
 
 ```bash
-make check                                   # syntax, manifest, code style, PHPStan
+make check                                   # syntax, code style, PHPStan
 make lint80                                  # PHP 8.0 syntax of changed files (needs a PHP 8.0 binary)
 php vendor/bin/phpunit <your test files>
-make manifest-fix                            # refresh share/filelist.md5 for added and changed files
 ```
 
 [CI und das Nachstellen einer roten Prüfung](ci-und-eine-rote-pruefung-nachstellen.md) listet auf, was die CI ausführt und wie
@@ -94,8 +93,8 @@ paged lists lost their page after a save.
 ```
 
 Präfixe: `Added: `, `Updated: `, `Fixed: `, `Removed: `, `Renamed: `. Der commit-msg-Hook prüft sie
-([Commit-Nachrichten](../erweiterungsentwicklung/teil-5-erweitern-forken-zurueckgeben/commit-nachrichten.md)). Committen Sie
-`share/filelist.md5` mit der Änderung.
+([Commit-Nachrichten](../erweiterungsentwicklung/teil-5-erweitern-forken-zurueckgeben/commit-nachrichten.md)). Lassen Sie
+`share/filelist.md5` unverändert: main frischt es nach dem Merge auf.
 
 ## Der Pull Request und das Review
 

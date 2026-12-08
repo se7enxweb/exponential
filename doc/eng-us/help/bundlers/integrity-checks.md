@@ -39,6 +39,7 @@ The script "needs no kernel and no database", so it runs in any build step:
 | `php bin/php/checkmanifest.php --all --csv` | the findings as CSV, "the same columns as the download of the upgrade check" |
 | `php bin/php/checkmanifest.php --staged` | the files staged for the next commit (for development) |
 | `php bin/php/checkmanifest.php --fix` | rewrites stale checksums, adds missing files, drops removed ones |
+| `php bin/php/checkmanifest.php --refresh` | rewrites the checksums of listed files, drops removed ones and adds the files added since the manifest last changed; what the kernel's Manifest workflow runs on main after every merge |
 
 "Exit code 0 when everything matches, 1 otherwise." Run `--all` on the built bundle and record the result in the build
 record ([Lock files and reproducible builds](lock-files-and-reproducible-builds.md#the-build-record)).

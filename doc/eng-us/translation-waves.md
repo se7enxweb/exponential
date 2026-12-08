@@ -798,8 +798,6 @@ php bin/php/ezchecktranslation.php <code> --allow-root-user
 php bin/php/exphelpexamples.php --check --allow-root-user
 # this page: the percentages it shows are the measured ones
 ./console exp:i18n waves --check
-# the manifest of the shipped files, before every commit
-php bin/php/checkmanifest.php --fix
 ```
 
 Then read the result in the running product: the administration with a user preference or a siteaccess
@@ -822,7 +820,8 @@ commit the updated page with the wave, so that the queue shows the next one.
   pass. Give the worktree its own `vendor/composer/` and `vendor/autoload.php` (copies; the packages may stay links)
   and confirm that the test run reports tests and assertions, not "No tests executed".
 - **The manifest.** `share/filelist.md5` lists every shipped file with its checksum; the upgrade check reports every
-  file that differs from it. Run `php bin/php/checkmanifest.php --fix` before each commit, after the last change.
+  file that differs from it. Leave it out of a wave's commits: the Manifest workflow refreshes it
+  on main after every push or merge.
 - **Placeholders and markup.** `%1`, `%name`, `<b>`, `&nbsp;` stay exactly; nothing is glued to a placeholder
   (`TRANSLATING.md`, rule 1). The quality test catches most of it, not all of it.
 - **The translation cache.** A changed catalogue shows only after `php bin/php/ezcache.php --clear-tag=i18n`.

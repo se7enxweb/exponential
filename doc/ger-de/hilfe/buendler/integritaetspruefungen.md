@@ -39,6 +39,7 @@ Das Skript "braucht keinen Kernel und keine Datenbank", es läuft also in jedem 
 | `php bin/php/checkmanifest.php --all --csv` | die Befunde als CSV, "dieselben Spalten wie der Download der Upgrade-Prüfung" |
 | `php bin/php/checkmanifest.php --staged` | die für den nächsten Commit vorgemerkten Dateien (für die Entwicklung) |
 | `php bin/php/checkmanifest.php --fix` | schreibt veraltete Prüfsummen neu, ergänzt fehlende Dateien, entfernt gelöschte |
+| `php bin/php/checkmanifest.php --refresh` | schreibt die Prüfsummen aufgeführter Dateien neu, entfernt gelöschte und ergänzt die Dateien, die seit der letzten Änderung des Manifests hinzugekommen sind; das führt der Manifest-Workflow des Kernels nach jedem Merge auf main aus |
 
 "Exit-Code 0, wenn alles übereinstimmt, sonst 1." Führen Sie `--all` auf dem gebauten Bundle aus und halten Sie das
 Ergebnis im Build-Protokoll fest
