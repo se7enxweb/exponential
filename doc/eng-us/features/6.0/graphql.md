@@ -325,8 +325,8 @@ Choose the style before clients depend on it: a client's queries name the types 
 | `ezdatetime` | `String`, ISO 8601 |
 | `eztime` | `String`, `13:45:00` |
 | `ezxmltext` | `RichText`: `html`, `text`, `xml`, `excerpt(length: 200)`, `links` (`RichTextLink`: `urlId`, `url`, `nodeId`, `objectId`, `nodeRemoteId`, `objectRemoteId`, `href`, `anchor`) |
-| `ezimage` | `Image`: `url(alias:)`, `width`, `height`, `mimeType` (each with `alias`), `alt`, `variations(aliases:)` |
-| `ezbinaryfile`, `ezmedia` | `BinaryFile`: `fileName`, `mimeType`, `size`, `url` (the download address) |
+| `ezimage` | `Image`: `url(alias:)`, `width`, `height`, `mimeType` (each with `alias`), `alt`, `focalPoint(alias:)` (`x`, `y`: the editor's focal point in whole percent of what the alias shows), `variations(aliases:)` |
+| `ezbinaryfile`, `ezmedia` | `BinaryFile`: `fileName`, `mimeType`, `size`, `url` (the download address), `storedName` and `path` (the file in the storage, as a design links it) |
 | `ezprice` | `Price`: `price`, `incVat`, `exVat`, `vatPercent` |
 | `ezurl` | `Link`: `url`, `text` |
 | `ezselection` | `[SelectionOption!]!`: `id`, `name` of the chosen options |
@@ -339,7 +339,7 @@ Choose the style before clients depend on it: a client's queries name the types 
 | `ezgmaplocation` | `GeoLocation`: `latitude`, `longitude`, `address` |
 | `ezsrrating` (star rating) | `Rating`: `average` (null without votes), `count` |
 | `xrowmetadata` | `Metadata`: `title`, `description`, `keywords`, `priority`, `change`, `sitemapUse`, `canonicalUrl` |
-| `ngenhancedlink` | `EnhancedLink`: `type` (`internal`, `external`), `url`, `label`, `target`, `suffix`, `rel`, `content` (the linked content, when readable) |
+| `ngenhancedlink` | `EnhancedLink`: `type` (`internal`, `external`), `url`, `label`, `target`, `suffix`, `rel`, `reference` (as stored: the content id, or the address), `content` (the linked content, when readable) |
 | `sckenhancedselection` | `[String!]!`: the identifiers chosen |
 | `ngclasslist` | `[String!]!`: class identifiers |
 | `ezoption` | `OptionList`: `name`, `options` (`id`, `value`, `additionalPrice`) |

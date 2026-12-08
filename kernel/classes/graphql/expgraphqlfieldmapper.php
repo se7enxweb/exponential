@@ -214,8 +214,12 @@ class expGraphQLFieldMapper
                     if ( !is_object( $file ) )
                         return null;
                     $name = (string)$file->attribute( 'original_filename' );
+                    $stored = (string)$file->attribute( 'filename' );
+                    $path = (string)$file->attribute( 'filepath' );
                     return array( 'fileName' => $name, 'mimeType' => (string)$file->attribute( 'mime_type' ),
                                   'size' => (int)$file->attribute( 'filesize' ),
+                                  // the file's name and place in the storage, as a design links it (/var/site/storage/original/image/<name>)
+                                  'storedName' => $stored !== '' ? $stored : null, 'path' => $path !== '' ? '/' . ltrim( $path, '/' ) : null,
                                   'url' => $ctx->siteUrl( 'content/download/' . (int)$f->attribute( 'contentobject_id' ) . '/' . (int)$f->attribute( 'id' ) . '/file/' . rawurlencode( $name ) ) );
                 } );
             case 'ezprice':

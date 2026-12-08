@@ -73,6 +73,43 @@ class expGraphQLImage
     }
 
     /**
+     * The editor's focal point in whole percent of what an alias shows, as the media design writes it into
+     * data-focal-x and data-focal-y: of the crop rectangle for an alias, of the whole image for original.
+     *
+     * @param string $alias
+     * @return array|null x, y; null without a focal point
+     */
+    public function focalPoint( $alias = 'original' )
+    {
+        $handler = $this->attribute->content();
+        if ( !is_object( $handler ) || !method_exists( $handler, 'focalPoint' ) )
+            return null;
+        $crop = method_exists( $handler, 'cropRectangle' ) ? $handler->cropRectangle() : null;
+        return self::focalPercent( $handler->focalPoint(), $crop, (string)$alias );
+    }
+
+    /**
+     * @param array|null $focal x, y: fractions of the original
+     * @param array|null $crop x, y, width, height: fractions of the original, or null (the whole image)
+     * @param string $alias
+     * @return array|null x, y in whole percent, within 0 to 100
+     */
+    public static function focalPercent( $focal, $crop, $alias )
+    {
+        if ( !is_array( $focal ) || !isset( $focal['x'], $focal['y'] ) )
+            return null;
+        $x = (float)$focal['x'];
+        $y = (float)$focal['y'];
+        if ( ( $alias !== '' ? $alias : 'original' ) !== 'original' && is_array( $crop ) && isset( $crop['x'], $crop['y'], $crop['width'], $crop['height'] )
+             && $crop['width'] > 0 && $crop['height'] > 0 )
+        {
+            $x = ( $x - (float)$crop['x'] ) / (float)$crop['width'];
+            $y = ( $y - (float)$crop['y'] ) / (float)$crop['height'];
+        }
+        return array( 'x' => (int)round( max( 0.0, min( 1.0, $x ) ) * 100 ), 'y' => (int)round( max( 0.0, min( 1.0, $y ) ) * 100 ) );
+    }
+
+    /**
      * @param string[] $aliases
      * @return array[] the image in each alias that can be made
      */

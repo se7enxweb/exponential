@@ -3,12 +3,12 @@
     "info": {
         "title": "Exponential content API",
         "description": "The content REST API of an Exponential site, generated from its content classes. Version 1 of the API; the build metadata of info.version is the schema hash.",
-        "version": "1.0.0+8e988784b946",
+        "version": "1.0.0+28571cb1d9df",
         "license": {
             "name": "GPL-2.0-or-later",
             "identifier": "GPL-2.0-or-later"
         },
-        "x-exponential-schema-hash": "8e988784b946"
+        "x-exponential-schema-hash": "28571cb1d9df"
     },
     "security": [
         {},
@@ -684,7 +684,9 @@
                     "fileName",
                     "mimeType",
                     "size",
-                    "url"
+                    "url",
+                    "storedName",
+                    "path"
                 ],
                 "properties": {
                     "fileName": {
@@ -710,6 +712,20 @@
                             "string",
                             "null"
                         ]
+                    },
+                    "storedName": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The name of the file in the storage."
+                    },
+                    "path": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The file in the storage, as a design links it (/var/site/storage/original/image/<name>)."
                     }
                 }
             },
@@ -1075,6 +1091,7 @@
                     "target",
                     "suffix",
                     "rel",
+                    "reference",
                     "content"
                 ],
                 "properties": {
@@ -1120,6 +1137,13 @@
                             "string",
                             "null"
                         ]
+                    },
+                    "reference": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The reference as stored: the content id of an internal link (content imported from another installation may keep that installation's id), the address of an external one."
                     },
                     "content": {
                         "oneOf": [
@@ -1193,6 +1217,7 @@
                     "width",
                     "height",
                     "mimeType",
+                    "focalPoint",
                     "variations"
                 ],
                 "properties": {
@@ -1226,11 +1251,38 @@
                             "null"
                         ]
                     },
+                    "focalPoint": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/ImageFocalPoint"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "The focal point the editor set, in whole percent of the original; null without one."
+                    },
                     "variations": {
                         "type": "array",
                         "items": {
                             "$ref": "#/components/schemas/ImageVariation"
                         }
+                    }
+                }
+            },
+            "ImageFocalPoint": {
+                "type": "object",
+                "description": "A focal point in whole percent from the left and from the top.",
+                "required": [
+                    "x",
+                    "y"
+                ],
+                "properties": {
+                    "x": {
+                        "type": "integer"
+                    },
+                    "y": {
+                        "type": "integer"
                     }
                 }
             },

@@ -123,7 +123,7 @@ class expGraphQLDatatypesTest extends PHPUnit\Framework\TestCase
             'classes' => array( 'ngclasslist', new expGraphQLTestAttribute( 'ngclasslist', array( 'class_identifiers' => array( 'article', 'folder' ) ) ) ),
         ), 'place { latitude longitude address } stars { average count } unrated { average count }
             seo { title description keywords priority change sitemapUse }
-            external { type url label target rel content { id } } internal { type url label suffix content { name } } size classes' );
+            external { type url label target rel reference content { id } } internal { type url label suffix reference content { name } } size classes' );
         $this->assertArrayNotHasKey( 'errors', $answer, json_encode( $answer ) );
         $thing = $answer['data']['node'];
         $this->assertSame( array( 'latitude' => 52.52, 'longitude' => 13.405, 'address' => 'Berlin' ), $thing['place'] );
@@ -132,7 +132,8 @@ class expGraphQLDatatypesTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'title' => 'Title', 'description' => null, 'keywords' => array( 'a', 'b' ), 'priority' => '0.8', 'change' => 'daily',
                                   'sitemapUse' => true ), $thing['seo'] );
         $this->assertSame( array( 'type' => 'external', 'url' => 'https://example.org/', 'label' => 'Out', 'target' => '_blank', 'rel' => 'nofollow',
-                                  'content' => null ), $thing['external'] );
+                                  'reference' => 'https://example.org/', 'content' => null ), $thing['external'] );
+        $this->assertSame( '7', $thing['internal']['reference'], 'the content id as stored' );
         $this->assertSame( 'internal', $thing['internal']['type'] );
         $this->assertSame( '/#top', $thing['internal']['url'], 'the address of the linked content and the suffix' );
         $this->assertSame( array( 'name' => 'Thing' ), $thing['internal']['content'] );
@@ -167,6 +168,29 @@ class expGraphQLDatatypesTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( array( 'element' => 'Good', 'value' => '2' ) ), $thing['grade'] );
         $this->assertTrue( $thing['subscribe'] );
         $this->assertSame( 'Books', $thing['category'] );
+    }
+
+    public function testAFileNamesItsStoredFile()
+    {
+        $file = new expGraphQLTestValue( array( 'original_filename' => 'Logo.svg', 'mime_type' => 'image/svg+xml', 'filesize' => 812,
+                                                'filename' => '4f76992f.svg', 'filepath' => 'var/site/storage/original/image/4f76992f.svg' ) );
+        $answer = self::read( array( 'logo' => array( 'ezbinaryfile', new expGraphQLTestAttribute( 'ezbinaryfile', $file, array( 'contentobject_id' => 7, 'id' => 31 ) ) ) ),
+                              'logo { fileName mimeType size storedName path }' );
+        $this->assertArrayNotHasKey( 'errors', $answer, json_encode( $answer ) );
+        $this->assertSame( array( 'fileName' => 'Logo.svg', 'mimeType' => 'image/svg+xml', 'size' => 812, 'storedName' => '4f76992f.svg',
+                                  'path' => '/var/site/storage/original/image/4f76992f.svg' ), $answer['data']['node']['logo'] );
+    }
+
+    public function testAFocalPointInPercentOfWhatTheAliasShows()
+    {
+        $this->assertSame( array( 'x' => 30, 'y' => 70 ), expGraphQLImage::focalPercent( array( 'x' => 0.3, 'y' => 0.7 ), null, 'i770' ), 'no crop: of the whole image' );
+        $this->assertSame( array( 'x' => 50, 'y' => 50 ), expGraphQLImage::focalPercent( array( 'x' => 0.3, 'y' => 0.7 ), array( 'x' => 0.1, 'y' => 0.5, 'width' => 0.4, 'height' => 0.4 ), 'i770' ),
+                           'an alias shows the crop' );
+        $this->assertSame( array( 'x' => 30, 'y' => 70 ), expGraphQLImage::focalPercent( array( 'x' => 0.3, 'y' => 0.7 ), array( 'x' => 0.1, 'y' => 0.5, 'width' => 0.4, 'height' => 0.4 ), 'original' ),
+                           'the original is never cropped' );
+        $this->assertSame( array( 'x' => 0, 'y' => 100 ), expGraphQLImage::focalPercent( array( 'x' => 0.05, 'y' => 0.99 ), array( 'x' => 0.1, 'y' => 0.5, 'width' => 0.4, 'height' => 0.4 ), 'i480' ),
+                           'outside the crop: at its edge' );
+        $this->assertNull( expGraphQLImage::focalPercent( null, null, 'i480' ) );
     }
 
     public function testASchemaExtensionAddsADatatypeAQueryAndALocationField()
