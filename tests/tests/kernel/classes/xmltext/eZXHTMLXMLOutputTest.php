@@ -228,6 +228,17 @@ class eZXHTMLXMLOutputTest extends eZXMLTextTestCase
         $this->assertSame( '[header level=1 header_number=1 toc_anchor_name=4711_1]A[/header]', $output->outputText() );
     }
 
+    public function testEveryRenderNumbersTheHeadersFromOne()
+    {
+        $attribute = $this->objectAttribute( 'ezxmltext' );
+        $output = new eZXMLTextTestXHTMLOutput( self::ROOT . '<section><header>A</header><section><header>A1</header></section></section><section><header>B</header></section></section>', false, $attribute );
+        $first = $output->outputText();
+        $this->assertSame( '[header level=1 header_number=1 toc_anchor_name=4711_1]A[/header][header level=2 header_number=1.1 toc_anchor_name=4711_1_1]A1[/header][header level=1 header_number=2 toc_anchor_name=4711_2]B[/header]', $first );
+        // the same handler asked again (the field shown twice, or asked twice in one API answer) gives the same anchors
+        $this->assertSame( $first, $output->outputText() );
+        $this->assertSame( $first, $output->attribute( 'output_text' ) );
+    }
+
     public function testNothingOrBrokenStoredXml()
     {
         foreach ( array( '', null, false, '<section><paragraph>broken', 'not xml' ) as $xml )
