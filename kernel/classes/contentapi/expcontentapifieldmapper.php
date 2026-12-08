@@ -101,7 +101,11 @@ class expContentApiFieldMapper
             'BinaryFile' => $object( 'A file field.', array( 'fileName' => $nString, 'mimeType' => $nString, 'size' => $nInt, 'url' => $nString,
                 'storedName' => $nString + array( 'description' => 'The name of the file in the storage.' ),
                 'path' => $nString + array( 'description' => 'The file in the storage, as a design links it (/var/site/storage/original/image/<name>).' ) ) ),
-            'Price' => $object( 'A price field.', array( 'price' => $nNumber, 'incVat' => $nNumber, 'exVat' => $nNumber, 'vatPercent' => $nNumber ) ),
+            'Price' => $object( 'A price field.', array( 'price' => $nNumber, 'incVat' => $nNumber, 'exVat' => $nNumber, 'vatPercent' => $nNumber,
+                'hasDiscount' => array( 'type' => array( 'boolean', 'null' ), 'description' => 'Whether a discount of the reader applies (eZDiscount rules).' ),
+                'discountPercent' => $nNumber + array( 'description' => 'The reader\'s discount in percent; 0 without one.' ),
+                'discountIncVat' => $nNumber + array( 'description' => 'The price with VAT after the reader\'s discount.' ),
+                'discountExVat' => $nNumber + array( 'description' => 'The price without VAT after the reader\'s discount.' ) ) ),
             'Link' => $object( 'A URL field.', array( 'url' => $nString, 'text' => $nString ) ),
             'SelectionOption' => $object( 'A chosen option of a selection field.', array( 'id' => array( 'type' => 'integer' ), 'name' => $nString ) ),
             'Country' => $object( 'A country.', array( 'code' => $string, 'name' => $nString ) ),
@@ -240,7 +244,10 @@ class expContentApiFieldMapper
                     if ( !is_object( $price ) )
                         return null;
                     return array( 'price' => (float)$price->attribute( 'price' ), 'incVat' => (float)$price->attribute( 'inc_vat_price' ),
-                                  'exVat' => (float)$price->attribute( 'ex_vat_price' ), 'vatPercent' => (float)$price->attribute( 'vat_percent' ) );
+                                  'exVat' => (float)$price->attribute( 'ex_vat_price' ), 'vatPercent' => (float)$price->attribute( 'vat_percent' ),
+                                  // the discount of the reader (eZDiscount rules of the current user), as a design's price shows it
+                                  'hasDiscount' => (bool)$price->attribute( 'has_discount' ), 'discountPercent' => (float)$price->attribute( 'discount_percent' ),
+                                  'discountIncVat' => (float)$price->attribute( 'discount_price_inc_vat' ), 'discountExVat' => (float)$price->attribute( 'discount_price_ex_vat' ) );
                 }, null ) : self::nullable( self::ref( 'Price' ) );
             case 'ezurl':
                 return $withValue ? array( function ( eZContentObjectAttribute $f ) {

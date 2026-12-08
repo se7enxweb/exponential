@@ -566,7 +566,9 @@ class expGraphQLTypes
     {
         return $this->arrayType( 'Price', 'A price field.', array(
             'price' => array( Type::float(), 'price' ), 'incVat' => array( Type::float(), 'incVat' ),
-            'exVat' => array( Type::float(), 'exVat' ), 'vatPercent' => array( Type::float(), 'vatPercent' ) ) );
+            'exVat' => array( Type::float(), 'exVat' ), 'vatPercent' => array( Type::float(), 'vatPercent' ),
+            'hasDiscount' => array( Type::boolean(), 'hasDiscount' ), 'discountPercent' => array( Type::float(), 'discountPercent' ),
+            'discountIncVat' => array( Type::float(), 'discountIncVat' ), 'discountExVat' => array( Type::float(), 'discountExVat' ) ) );
     }
 
     /** @return ObjectType */

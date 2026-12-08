@@ -3,12 +3,12 @@
     "info": {
         "title": "Exponential content API",
         "description": "The content REST API of an Exponential site, generated from its content classes. Version 1 of the API; the build metadata of info.version is the schema hash.",
-        "version": "1.0.0+28571cb1d9df",
+        "version": "1.0.0+da5fb4df49c5",
         "license": {
             "name": "GPL-2.0-or-later",
             "identifier": "GPL-2.0-or-later"
         },
-        "x-exponential-schema-hash": "28571cb1d9df"
+        "x-exponential-schema-hash": "da5fb4df49c5"
     },
     "security": [
         {},
@@ -1603,7 +1603,11 @@
                     "price",
                     "incVat",
                     "exVat",
-                    "vatPercent"
+                    "vatPercent",
+                    "hasDiscount",
+                    "discountPercent",
+                    "discountIncVat",
+                    "discountExVat"
                 ],
                 "properties": {
                     "price": {
@@ -1629,6 +1633,34 @@
                             "number",
                             "null"
                         ]
+                    },
+                    "hasDiscount": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ],
+                        "description": "Whether a discount of the reader applies (eZDiscount rules)."
+                    },
+                    "discountPercent": {
+                        "type": [
+                            "number",
+                            "null"
+                        ],
+                        "description": "The reader's discount in percent; 0 without one."
+                    },
+                    "discountIncVat": {
+                        "type": [
+                            "number",
+                            "null"
+                        ],
+                        "description": "The price with VAT after the reader's discount."
+                    },
+                    "discountExVat": {
+                        "type": [
+                            "number",
+                            "null"
+                        ],
+                        "description": "The price without VAT after the reader's discount."
                     }
                 }
             },
