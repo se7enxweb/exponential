@@ -3,7 +3,6 @@
     <div class="toolbox">
         <div class="toolbox-design">
     {let basket=fetch( shop, basket )
-         use_urlalias=ezini( 'URLTranslator', 'Translation' )|eq( 'enabled' )
          basket_items=$basket.items
          currency=false()
          $locale = false()
@@ -20,13 +19,12 @@
             <ul>
                 {section var=product loop=$basket_items}
                     <li>
-                    {$product.item.item_count} x <a href={cond( $use_urlalias, $product.item.item_object.contentobject.main_node.url_alias,
-                                                                concat( "content/view/full/", $product.item.node_id ) )|ezurl}>{$product.item.object_name}</a>
+                    {$product.item.item_count} x {if $product.item.item_object.contentobject.main_node}<a href={$product.item.item_object.contentobject.main_node.url_alias|ezurl}>{$product.item.object_name}</a>{else}{$product.item.object_name}{/if}
                     </li>
                 {/section}
             </ul>
             <div class="price"><p>{$basket.total_inc_vat|l10n( 'currency', $locale, $symbol )}</p></div>
-            <p><a href={"/shop/basket"|ezurl}>{"View all details"|i18n("design/standard/toolbar")}</a></p>
+            <p><a href={concat( "/shop/", fetch( "shop", "basket_view_name" ) )|ezurl}>{"View all details"|i18n("design/standard/toolbar")}</a></p>
         {section-else}
             <p>{"Your basket is empty"|i18n("design/standard/toolbar")}</p>
         {/section}

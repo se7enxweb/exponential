@@ -3373,7 +3373,7 @@ b6bc507e4b9b3dd6df8736a3d0e69579  design/standard/templates/state/view.tpl
 dafaa032d875609aaf3d9be66c08bc3e  design/standard/templates/subitems/columns/statusbadge.tpl
 5c190fbf9c37b550e301d5aee276abf9  design/standard/templates/subitems/columns/teaser.tpl
 3849ea310de06119c266711eada7b7f4  design/standard/templates/test/helloworld.tpl
-7ea86ac03e7f11f39c647ae7c82f75ad  design/standard/templates/toolbar/full/basket.tpl
+8fb7a0759d4b2f2a51f07efd716f3352  design/standard/templates/toolbar/full/basket.tpl
 63f0f8104e090989318d19f23936784c  design/standard/templates/toolbar/full/best_seller.tpl
 16b7f257a0e1f800936d29fb8c9d34fa  design/standard/templates/toolbar/full/calendar.tpl
 8fed480075e1cb0c1366c23707ddae17  design/standard/templates/toolbar/full/create_object.tpl
@@ -3386,7 +3386,7 @@ aed700cf156cf69ac750303b6bc8d451  design/standard/templates/toolbar/full/preferr
 6482caaa2346691d58fa5f0d4cb6062d  design/standard/templates/toolbar/full/searchbox.tpl
 5824805429c7d2e64ea64d1a03c3014e  design/standard/templates/toolbar/full/user_country.tpl
 ed940d1a6818822a83531b3f13239f8c  design/standard/templates/toolbar/full/users.tpl
-a666eb204b5fa1316269f7ec7d038c2d  design/standard/templates/toolbar/line/basket.tpl
+dc5c6ace9e82da90c0c100fa8aa6dccc  design/standard/templates/toolbar/line/basket.tpl
 3ca72ec65e8284485e2344ba9e9465f4  design/standard/templates/toolbar/line/link.tpl
 3ea19beaf9661def9106ff75c7360073  design/standard/templates/toolbar/line/login.tpl
 ae2e9135bb5590d8c6a29323dee3f340  design/standard/templates/toolbar/line/node_list.tpl
@@ -27300,9 +27300,9 @@ f51c8e74d200f24be37a9363831576af  kernel/shop/discountgroupmembershipview.php
 e107252c0a42e144148c55da73f57f05  kernel/shop/editcurrency.php
 33d983dc1de6528aee9d9299737d5577  kernel/shop/editvatrule.php
 0d45e688b07417fee76bd2dff2de783f  kernel/shop/errors.php
-10aa6e959be1abe28ef3cf5ab54e843e  kernel/shop/ezshopfunctioncollection.php
+113398d7e6fcdce8a2f7319d10bb2839  kernel/shop/ezshopfunctioncollection.php
 f0fc87fde6bb17d2f3ba6a099ecc6277  kernel/shop/ezshopoperationcollection.php
-9eed87f694b3c45a6317969bff5a1bbe  kernel/shop/function_definition.php
+ef6636c34657b5cb35eebc705b9cefb6  kernel/shop/function_definition.php
 b7007352d2758b8745ed17b7473fed65  kernel/shop/module.php
 836159c99dcb126762d65bf07e2e96cc  kernel/shop/operation_definition.php
 5dd22bbaaf6a9aee647621c31cc2f879  kernel/shop/orderlist.php
