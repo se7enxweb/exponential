@@ -123,7 +123,7 @@ class CiWorkflowPullRequestTest extends PHPUnit\Framework\TestCase
         // only the warning mode ends a mismatch in exit 0; the step ends in exit 1
         $this->assertMatchesRegularExpression(
             '/if \[ "\$MANIFEST_MODE" = warning \]; then\s*\n\s*echo "::warning [^\n]*\n\s*exit 0\s*\n\s*fi/', $step );
-        $this->assertMatchesRegularExpression( '/\n\s*exit 1\s*$/', $step, 'a mismatch on main or a tag must exit 1' );
+        $this->assertMatchesRegularExpression( '/\n\s*fi\s*\n\s*exit 1\s*\n/', $step, 'a mismatch on main or a tag must exit 1' );
     }
 
     /**
