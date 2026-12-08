@@ -241,67 +241,27 @@ jobs:
           tools: composer:v2
 
       # LocalDB and Microsoft's ODBC driver come with the runner image: the newest driver it has is the one tested.
-      # Some runner VMs have an NVMe system disk that reports a physical sector size above 4 KB. SQL Server does not
-      # support that, so sqlservr.exe dies at once ("SQL Server process failed to start", event 528 of SQLLocalDB with
-      # Windows error 575) however often it is started on that VM. Microsoft's fix (ForcedPhysicalSectorSizeInBytes)
-      # needs a reboot, so the job gives LocalDB a volume of its own instead: a small VHDX, whose sector size is 4 KB on
-      # every host, with a drive letter. LocalDB keeps its instances in the user's Local AppData known folder and
-      # accepts no other place (not a folder that exists before the instance, not a junction, not another
-      # DataDirectory), so the job points that known folder (User Shell Folders, read by every new process; the
-      # LOCALAPPDATA variable of the job stays as it is) at the VHDX before it creates the instance. It then starts
-      # the instance, waits until it answers a query (not only until sqllocaldb says Running), and tries the start
-      # once more if it does not; if it never answers, the event log and the instance's error log say why.
+      # On some fresh runner VMs sqlservr.exe does not start ("SQL Server process failed to start", SQLLocalDB event
+      # 528, Windows error 575) while sqllocaldb itself exits 0, and four quick tries within a minute all failed the
+      # same way. The job creates a named instance of its own, starts it and waits until it answers a query through
+      # sqlcmd (not only until sqllocaldb says Running), for up to 120 s. If it does not answer, it deletes the
+      # instance, waits 90 s and creates and starts it once more. If it still does not answer, the sector size of the
+      # system disk, the event log and the instance's error log say why.
       - name: Start LocalDB and pick the ODBC driver
         shell: pwsh
         run: |
           $name = 'ExpCI'
           $server = "(localdb)\$name"
+          $folder = Join-Path $env:LOCALAPPDATA "Microsoft\Microsoft SQL Server Local DB\Instances\$name"
           if (-not (Get-Command sqlcmd -ErrorAction SilentlyContinue)) { Write-Output '::error::no sqlcmd on this runner'; exit 1 }
-          function Show-SectorSize($volume) {
-            Write-Output "== sector size of $volume"
-            fsutil fsinfo sectorinfo $volume 2>&1 | Select-String 'BytesPerSector|error' | ForEach-Object { "  $($_.Line.Trim())" }
-          }
-          Show-SectorSize (Split-Path -Qualifier $env:LOCALAPPDATA)
-
-          # the VHDX, formatted, with the first free drive letter from L on
-          $used = (Get-PSDrive -PSProvider FileSystem).Name
-          $letter = [char[]]'LMNOPQRSTUVWXYZ' | Where-Object { $used -notcontains [string]$_ } | Select-Object -First 1
-          $vhd = Join-Path $env:RUNNER_TEMP 'localdb.vhdx'
-          $diskpartScript = Join-Path $env:RUNNER_TEMP 'localdb-vhd.txt'
-          @(
-            "create vdisk file=`"$vhd`" maximum=4096 type=expandable",
-            "select vdisk file=`"$vhd`"",
-            'attach vdisk',
-            'create partition primary',
-            'format fs=ntfs quick label=LocalDB',
-            "assign letter=$letter"
-          ) | Set-Content -Path $diskpartScript -Encoding ascii
-          diskpart /s $diskpartScript | Where-Object { $_ -match 'DiskPart|rror' } | Write-Output
-          $diskpartExit = $LASTEXITCODE
-          if ($diskpartExit -ne 0 -or -not (Test-Path "${letter}:\")) { Write-Output '::error::could not mount a volume for the LocalDB instance'; exit 1 }
-          Show-SectorSize "${letter}:"
-
-          # Local AppData of this user, for new processes, on the VHDX; LocalDB creates the instance below it
-          $appData = "${letter}:\LocalAppData"
-          New-Item -ItemType Directory -Force -Path $appData | Out-Null
-          foreach ($key in 'User Shell Folders', 'Shell Folders') {
-            Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\$key" -Name 'Local AppData' -Value $appData
-          }
-          sqllocaldb create $name 2>&1 | Write-Output
-          $folder = Join-Path $appData "Microsoft\Microsoft SQL Server Local DB\Instances\$name"
-          if (-not (Test-Path (Join-Path $folder 'master.mdf'))) {
-            Get-ChildItem $appData -Recurse -ErrorAction SilentlyContinue | Select-Object -First 30 | Format-Table FullName
-            Write-Output "::error::sqllocaldb did not create the files of instance $name in $folder"; exit 1
-          }
-          Write-Output "LocalDB instance $name keeps its files in $folder"
-
           function Test-LocalDB {
             $out = sqlcmd -S $server -E -l 5 -b -h -1 -Q 'SET NOCOUNT ON; SELECT 1' 2>&1
             $global:lastAnswer = ($out | Out-String).Trim()
             return ($LASTEXITCODE -eq 0 -and $global:lastAnswer -eq '1')
           }
           $ready = $false
-          for ($attempt = 1; $attempt -le 2 -and -not $ready; $attempt++) {
+          for ($attempt = 1; $attempt -le 2; $attempt++) {
+            sqllocaldb create $name 2>&1 | Write-Output
             sqllocaldb start $name 2>&1 | Write-Output
             sqllocaldb info $name 2>&1 | Write-Output
             $deadline = (Get-Date).AddSeconds(120)
@@ -309,15 +269,19 @@ jobs:
               if (Test-LocalDB) { $ready = $true; break }
               Start-Sleep -Seconds 3
             }
-            if ($ready) { Write-Output "LocalDB instance $name answers (start attempt $attempt)"; break }
-            Write-Output "::warning::LocalDB instance $name does not answer after 120 s (start attempt $attempt of 2): $lastAnswer"
-            sqllocaldb stop $name -k 2>&1 | Write-Output
-            Start-Sleep -Seconds 10
+            if ($ready) { Write-Output "LocalDB instance $name answers (attempt $attempt of 2)"; break }
+            Write-Output "::warning::LocalDB instance $name does not answer after 120 s (attempt $attempt of 2): $lastAnswer"
+            if ($attempt -lt 2) {
+              sqllocaldb stop $name -k 2>&1 | Write-Output
+              sqllocaldb delete $name 2>&1 | Write-Output
+              Start-Sleep -Seconds 90
+            }
           }
           if (-not $ready) {
+            fsutil fsinfo sectorinfo (Split-Path -Qualifier $env:LOCALAPPDATA) 2>&1 | Select-String 'BytesPerSector' | ForEach-Object { $_.Line.Trim() }
             Get-WinEvent -LogName Application -MaxEvents 500 -ErrorAction SilentlyContinue |
-              Where-Object { $_.ProviderName -match 'LocalDB|SQL' -or $_.Message -match 'LocalDB' } |
-              Select-Object -First 20 | Format-List TimeCreated, ProviderName, Id, LevelDisplayName, Message
+              Where-Object { $_.ProviderName -match 'LocalDB|SQL|Application Error' -or $_.Message -match 'LocalDB|sqlservr' } |
+              Select-Object -First 12 | Format-List TimeCreated, ProviderName, Id, LevelDisplayName, Message
             $log = Join-Path $folder 'error.log'
             if (Test-Path $log) { "=== $log"; Get-Content $log -Tail 60 }
             Write-Output '::error::SQL Server LocalDB did not start'
