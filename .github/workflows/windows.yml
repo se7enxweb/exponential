@@ -284,9 +284,16 @@ jobs:
           # the instance, created where sqllocaldb wants it, then moved onto the VHDX through its registry entry
           sqllocaldb create $name 2>&1 | Write-Output
           sqllocaldb stop $name -k 2>&1 | Write-Output
-          $entry = Get-ChildItem 'HKCU:\Software\Microsoft\Microsoft SQL Server\UserInstances' -ErrorAction SilentlyContinue |
-            Where-Object { (Get-ItemProperty $_.PSPath).InstanceName -eq $name } | Select-Object -First 1
-          if (-not $entry) { Write-Output "::error::no registry entry for LocalDB instance $name"; exit 1 }
+          # LocalDB keeps one registry key per instance (InstanceName, DataDirectory ...) under the user's SQL Server key
+          $roots = 'HKCU:\Software\Microsoft\Microsoft SQL Server', 'HKCU:\Software\Microsoft\Microsoft SQL Server Local DB'
+          $entry = Get-ChildItem $roots -Recurse -ErrorAction SilentlyContinue |
+            Where-Object { $p = Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue; $p.InstanceName -eq $name -and $p.DataDirectory } |
+            Select-Object -First 1
+          if (-not $entry) {
+            Get-ChildItem $roots -Recurse -ErrorAction SilentlyContinue | ForEach-Object { "== $($_.Name)"; Get-ItemProperty $_.PSPath | Format-List * } | Out-String -Width 200
+            Write-Output "::error::no registry entry for LocalDB instance $name"; exit 1
+          }
+          Write-Output "LocalDB instance $name is registered at $($entry.Name)"
           $folder = (Get-ItemProperty $entry.PSPath).DataDirectory
           if (-not $folder -or -not (Test-Path (Join-Path $folder 'master.mdf'))) {
             Get-ItemProperty $entry.PSPath | Format-List
