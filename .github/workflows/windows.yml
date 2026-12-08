@@ -245,46 +245,62 @@ jobs:
       # support that, so sqlservr.exe dies at once ("SQL Server process failed to start", event 528 of SQLLocalDB with
       # Windows error 575) however often it is started on that VM. Microsoft's fix (ForcedPhysicalSectorSizeInBytes)
       # needs a reboot, so the job gives the instance a volume of its own instead: a small VHDX, whose sector size is
-      # 4 KB on every host, mounted at the instance's folder before the instance is created. It then starts the
-      # instance, waits until it answers a query (not only until sqllocaldb says Running), and tries the start once
-      # more if it does not; if it never answers, the sector sizes, the event log and the instance's error log say why.
+      # 4 KB on every host. sqllocaldb creates the instance (it starts it too, which fails on such a VM), the job stops
+      # it, moves its folder onto the VHDX and leaves a junction in its place; sqllocaldb does not accept an instance
+      # folder that exists before the instance, so the volume cannot simply be mounted there first. The job then
+      # starts the instance, waits until it answers a query (not only until sqllocaldb says Running), and tries the
+      # start once more if it does not; if it never answers, the event log and the instance's error log say why.
       - name: Start LocalDB and pick the ODBC driver
         shell: pwsh
         run: |
           $name = 'ExpCI'
           $server = "(localdb)\$name"
           if (-not (Get-Command sqlcmd -ErrorAction SilentlyContinue)) { Write-Output '::error::no sqlcmd on this runner'; exit 1 }
-          function Show-SectorSize($path) {
-            Write-Output "== sector size of $path"
-            fsutil fsinfo sectorinfo $path | Select-String 'BytesPerSector' | ForEach-Object { "  $($_.Line.Trim())" }
+          function Show-SectorSize($volume) {
+            Write-Output "== sector size of $volume"
+            fsutil fsinfo sectorinfo $volume 2>&1 | Select-String 'BytesPerSector|error' | ForEach-Object { "  $($_.Line.Trim())" }
           }
-          Show-SectorSize $env:LOCALAPPDATA
+          Show-SectorSize (Split-Path -Qualifier $env:LOCALAPPDATA)
 
-          $instances = Join-Path $env:LOCALAPPDATA 'Microsoft\Microsoft SQL Server Local DB\Instances'
-          $folder = Join-Path $instances $name
-          New-Item -ItemType Directory -Force -Path $folder | Out-Null
+          # the VHDX, formatted and mounted at an empty folder of the work disk
+          $volume = Join-Path $env:RUNNER_TEMP 'localdb-volume'
+          New-Item -ItemType Directory -Force -Path $volume | Out-Null
           $vhd = Join-Path $env:RUNNER_TEMP 'localdb.vhdx'
-          $script = Join-Path $env:RUNNER_TEMP 'localdb-vhd.txt'
+          $diskpartScript = Join-Path $env:RUNNER_TEMP 'localdb-vhd.txt'
           @(
             "create vdisk file=`"$vhd`" maximum=4096 type=expandable",
             "select vdisk file=`"$vhd`"",
             'attach vdisk',
             'create partition primary',
             'format fs=ntfs quick label=LocalDB',
-            "assign mount=`"$folder`""
-          ) | Set-Content -Path $script -Encoding ascii
-          diskpart /s $script | Write-Output
+            "assign mount=`"$volume`""
+          ) | Set-Content -Path $diskpartScript -Encoding ascii
+          diskpart /s $diskpartScript | Write-Output
           $diskpartExit = $LASTEXITCODE
-          $mounted = Get-Volume | Where-Object FileSystemLabel -eq 'LocalDB'
-          if ($diskpartExit -ne 0 -or -not $mounted) { Write-Output '::error::could not mount a volume for the LocalDB instance'; exit 1 }
-          Show-SectorSize $folder
+          if ($diskpartExit -ne 0 -or -not (Get-Volume | Where-Object FileSystemLabel -eq 'LocalDB')) {
+            Write-Output '::error::could not mount a volume for the LocalDB instance'; exit 1
+          }
+          Show-SectorSize "$volume\"
+
+          # the instance, created where sqllocaldb wants it, then moved onto the VHDX behind a junction
+          sqllocaldb create $name 2>&1 | Write-Output
+          sqllocaldb stop $name -k 2>&1 | Write-Output
+          $folder = Join-Path $env:LOCALAPPDATA "Microsoft\Microsoft SQL Server Local DB\Instances\$name"
+          if (-not (Test-Path (Join-Path $folder 'master.mdf'))) {
+            Get-ChildItem $folder -ErrorAction SilentlyContinue | Format-Table Name, Length
+            Write-Output "::error::sqllocaldb did not create the files of instance $name in $folder"; exit 1
+          }
+          $target = Join-Path $volume $name
+          Copy-Item -Path $folder -Destination $target -Recurse
+          Remove-Item -Path $folder -Recurse -Force
+          New-Item -ItemType Junction -Path $folder -Target $target | Out-Null
+          Get-ChildItem $folder | Format-Table Name, Length
 
           function Test-LocalDB {
             $out = sqlcmd -S $server -E -l 5 -b -h -1 -Q 'SET NOCOUNT ON; SELECT 1' 2>&1
             $global:lastAnswer = ($out | Out-String).Trim()
             return ($LASTEXITCODE -eq 0 -and $global:lastAnswer -eq '1')
           }
-          sqllocaldb create $name 2>&1 | Write-Output
           $ready = $false
           for ($attempt = 1; $attempt -le 2 -and -not $ready; $attempt++) {
             sqllocaldb start $name 2>&1 | Write-Output
