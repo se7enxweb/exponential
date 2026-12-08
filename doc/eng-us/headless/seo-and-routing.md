@@ -6,7 +6,7 @@ pages of a subtree for a sitemap, through the API contract. Editors get the list
 
 | Operation | REST | GraphQL | Who | What |
 |---|---|---|---|---|
-| `seo.resolve` | `GET /api/content/v1/seo/resolve?path=&query=` | `seoResolve` | everybody | `kind` content, redirect, module or notFound; `status`; `location` of a redirect; node, content, class and `canonical` of content |
+| `seo.resolve` | `GET /api/content/v1/seo/resolve?path=&query=` | `seoResolve` | everybody | `kind` content, redirect, module, forbidden or notFound; `status`; `location` of a redirect; node, content, class and `canonical` of content |
 | `seo.alternates` | `GET /api/content/v1/seo/alternates/{nodeId}` | `seoAlternates` | who may read the location | the address in each language the content is translated into |
 | `seo.sitemap` | `GET /api/content/v1/seo/sitemap[?subtree=&classes=&limit=&offset=]` | `seoSitemap` | everybody (what the requester may read) | visible main locations, address, class, last change, depth; paged |
 | `seo.redirects` | `GET /api/content/v1/seo/redirects` | `seoRedirects` | `content/urltranslator`, never public | the redirects of old addresses (`exp_url_redirect`) |
@@ -43,12 +43,15 @@ The answer follows the order of a web request:
 3. **Wildcards**: a redirecting wildcard answers `redirect` 301; a forwarding one is followed.
 4. **System addresses**: `content/view/full/101` is `content`; the address of another module (`user/login`) is
    `module` (the site serves it; a front end usually links to the site for it).
-5. Anything else, and content the requester may not read or whose class the contract does not show, is
-   `notFound` 404, so a front end never learns of hidden content.
+5. Content the requester may not read is `forbidden` 403, without its node, content or class, as the site answers it
+   (403 and its sign-in page).
+6. Anything else, and content whose class the contract does not show, is `notFound` 404, so a front end never learns
+   of hidden content.
 
 ```ts
 const r = await api.seoResolve({ path: url.pathname });
 if (r.kind === 'redirect') return Response.redirect(new URL(r.location!, url), r.status);
+if (r.kind === 'forbidden') return signIn(403);
 if (r.kind === 'notFound') return notFound();
 if (r.kind === 'content') return renderNode(r.nodeId!, { canonical: r.canonical });
 ```

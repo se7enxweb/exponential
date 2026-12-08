@@ -110,6 +110,7 @@ class expApiSeoOperationsTest extends PHPUnit\Framework\TestCase
     {
         $this->assertSame( array(), self::check( 'seo.resolve', expApiSeoOperations::answer( '/old', 'redirect', 301, '/new' ) ) );
         $this->assertSame( array(), self::check( 'seo.resolve', expApiSeoOperations::answer( '/nope', 'notFound', 404, null ) ) );
+        $this->assertSame( array(), self::check( 'seo.resolve', expApiSeoOperations::answer( '/members', 'forbidden', 403, null ) ) );
         $content = expApiSeoOperations::answer( '/', 'content', 200, null );
         $content = array( 'nodeId' => 2, 'contentId' => 1, 'classIdentifier' => 'folder', 'canonical' => '/' ) + $content;
         $this->assertSame( array(), self::check( 'seo.resolve', $content ) );

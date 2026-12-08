@@ -8,7 +8,7 @@ override, so it follows the same rules the PHP design follows without reading `o
 
 | Operation | REST | GraphQL | Who | What |
 |---|---|---|---|---|
-| `view.resolve` | `GET /api/content/v1/view/resolve?path=&nodeId=&viewMode=&query=` | `viewResolve` | everybody | routing as `seo.resolve` (content, redirect, module, notFound); for content the location, the view mode, the override and the template file, the view parameters |
+| `view.resolve` | `GET /api/content/v1/view/resolve?path=&nodeId=&viewMode=&query=` | `viewResolve` | everybody | routing as `seo.resolve` (content, redirect, module, forbidden, notFound); for content the location, the view mode, the override and the template file, the view parameters |
 
 **Off by default.** Switch it on per siteaccess:
 
@@ -57,7 +57,7 @@ An example (ids and dates for illustration):
 | Field | Meaning |
 |---|---|
 | `path` | the address asked for, normalized, **without** its view parameters (for `nodeId`: the location's address) |
-| `kind`, `status`, `location` | as `seo.resolve`: `content` 200, `redirect` 301/302/303/307/308 with its target, `module` 200, `notFound` 404 |
+| `kind`, `status`, `location` | as `seo.resolve`: `content` 200, `redirect` 301/302/303/307/308 with its target, `module` 200, `forbidden` 403, `notFound` 404 |
 | `siteaccess` | the siteaccess the answer was made in |
 | `node` | content only: node id, content id, remote id, name, class, parent node, depth, `urlAlias` (inside the siteaccess), language, main node, last change (ISO 8601) |
 | `viewMode` | `full` unless `viewMode=` asks for another (`line`, `embed` ...); a system address `content/view/line/12` names its own |
@@ -91,6 +91,7 @@ with its own keys, `{set-block}`) is not the node view's and is not reported.
 ```ts
 const r = await api.viewResolve({ path: url.pathname });
 if (r.kind === 'redirect') return Response.redirect(new URL(r.location!, url), r.status);
+if (r.kind === 'forbidden') return signIn(403);
 if (r.kind === 'notFound') return notFound();
 if (r.kind === 'module') return proxyToSite(url);
 const Component = components[r.override?.block ?? `node/view/${r.viewMode}`];
@@ -106,8 +107,10 @@ return render(Component, { node: r.node, viewParameters: r.viewParameters });
 |---|---|---|
 | `view.resolve` | public; content by `content/read`, the classes the contract shows, and `ShowHiddenNodes` of the siteaccess | yes |
 
-A location the requester may not read, of a class the contract does not show, or hidden where the siteaccess does not
-show hidden locations is `kind: notFound`, `status: 404`, with no node, so a front end never learns of hidden content.
+A location the requester may not read is `kind: forbidden`, `status: 403`, with no node, as the site answers it (403
+and its sign-in page): the answer says only that the address needs another account, which the site's own 403 page
+says too. A location of a class the contract does not show, or hidden where the siteaccess does not show hidden
+locations, is `kind: notFound`, `status: 404`, with no node, so a front end never learns of hidden content.
 
 ## Errors
 
