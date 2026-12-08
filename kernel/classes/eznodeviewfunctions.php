@@ -65,6 +65,69 @@ class eZNodeviewfunctions
     }
 
     /**
+     * The design keys of a node view (the Match[] keys of override.ini): what generateNodeViewData() gives the
+     * templates of content/view, and what the operation view.resolve matches the overrides with.
+     *
+     * @param eZContentObjectTreeNode $node
+     * @param eZContentObject $object
+     * @param string $viewMode
+     * @param int $offset
+     * @param eZSection|null|false $section the object's section; false: fetched here
+     * @return array a list of array( key, value ), for eZTemplateDesignResource::setKeys()
+     */
+    static function nodeViewKeys( eZContentObjectTreeNode $node, eZContentObject $object, $viewMode, $offset, $section = false )
+    {
+        if ( $section === false )
+            $section = eZSection::fetch( $object->attribute( 'section_id' ) );
+        $navigationPartIdentifier = $section ? $section->attribute( 'navigation_part_identifier' ) : null;
+        $sectionIdentifier = $section ? $section->attribute( 'identifier' ) : null;
+
+        $keyArray = array( array( 'object', $object->attribute( 'id' ) ),
+                           array( 'node', $node->attribute( 'node_id' ) ),
+                           array( 'parent_node', $node->attribute( 'parent_node_id' ) ),
+                           array( 'class', $object->attribute( 'contentclass_id' ) ),
+                           array( 'class_identifier', $node->attribute( 'class_identifier' ) ),
+                           array( 'view_offset', $offset ),
+                           array( 'viewmode', $viewMode ),
+                           array( 'remote_id', $object->attribute( 'remote_id' ) ),
+                           array( 'node_remote_id', $node->attribute( 'remote_id' ) ),
+                           array( 'navigation_part_identifier', $navigationPartIdentifier ),
+                           array( 'depth', $node->attribute( 'depth' ) ),
+                           array( 'url_alias', $node->attribute( 'url_alias' ) ),
+                           array( 'class_group', $object->attribute( 'match_ingroup_id_list' ) ),
+                           array( 'state', $object->attribute( 'state_id_array' ) ),
+                           array( 'state_identifier', $object->attribute( 'state_identifier_array' ) ),
+                           array( 'section', $object->attribute( 'section_id' ) ),
+                           array( 'section_identifier', $sectionIdentifier ) );
+
+        $parentNode = $node->attribute( 'parent' );
+        if ( is_object( $parentNode ) )
+        {
+            $parentNodeRemoteID = $parentNode->attribute( 'remote_id' );
+            $keyArray[] = array( 'parent_node_remote_id', $parentNodeRemoteID );
+
+            $parentObject = $parentNode->attribute( 'object' );
+            if ( is_object( $parentObject ) )
+            {
+                $parentObjectRemoteID = $parentObject->attribute( 'remote_id' );
+                $keyArray[] = array( 'parent_object_remote_id', $parentObjectRemoteID );
+
+                $parentClass = $parentObject->contentClass();
+                if ( is_object( $parentClass ) )
+                {
+                    $parentClassID = $parentClass->attribute( 'id' );
+                    $parentClassIdentifier = $parentClass->attribute( 'identifier' );
+
+                    $keyArray[] = array( 'parent_class', $parentClassID );
+                    $keyArray[] = array( 'parent_class_identifier', $parentClassIdentifier );
+                }
+            }
+        }
+
+        return $keyArray;
+    }
+
+    /**
      * Generate result data for a node view
      *
      * @param eZTemplate $tpl
@@ -100,53 +163,19 @@ class eZNodeviewfunctions
             $sectionIdentifier = null;
         }
 
-        $keyArray = array( array( 'object', $object->attribute( 'id' ) ),
-                           array( 'node', $node->attribute( 'node_id' ) ),
-                           array( 'parent_node', $node->attribute( 'parent_node_id' ) ),
-                           array( 'class', $object->attribute( 'contentclass_id' ) ),
-                           array( 'class_identifier', $node->attribute( 'class_identifier' ) ),
-                           array( 'view_offset', $offset ),
-                           array( 'viewmode', $viewMode ),
-                           array( 'remote_id', $object->attribute( 'remote_id' ) ),
-                           array( 'node_remote_id', $node->attribute( 'remote_id' ) ),
-                           array( 'navigation_part_identifier', $navigationPartIdentifier ),
-                           array( 'depth', $node->attribute( 'depth' ) ),
-                           array( 'url_alias', $node->attribute( 'url_alias' ) ),
-                           array( 'class_group', $object->attribute( 'match_ingroup_id_list' ) ),
-                           array( 'state', $object->attribute( 'state_id_array' ) ),
-                           array( 'state_identifier', $object->attribute( 'state_identifier_array' ) ),
-                           array( 'section', $object->attribute( 'section_id' ) ),
-                           array( 'section_identifier', $sectionIdentifier ) );
-
-        $parentClassID = false;
-        $parentClassIdentifier = false;
-        $parentNodeRemoteID = false;
-        $parentObjectRemoteID = false;
-        $parentNode = $node->attribute( 'parent' );
-        if ( is_object( $parentNode ) )
-        {
-            $parentNodeRemoteID = $parentNode->attribute( 'remote_id' );
-            $keyArray[] = array( 'parent_node_remote_id', $parentNodeRemoteID );
-
-            $parentObject = $parentNode->attribute( 'object' );
-            if ( is_object( $parentObject ) )
-            {
-                $parentObjectRemoteID = $parentObject->attribute( 'remote_id' );
-                $keyArray[] = array( 'parent_object_remote_id', $parentObjectRemoteID );
-
-                $parentClass = $parentObject->contentClass();
-                if ( is_object( $parentClass ) )
-                {
-                    $parentClassID = $parentClass->attribute( 'id' );
-                    $parentClassIdentifier = $parentClass->attribute( 'identifier' );
-
-                    $keyArray[] = array( 'parent_class', $parentClassID );
-                    $keyArray[] = array( 'parent_class_identifier', $parentClassIdentifier );
-                }
-            }
-        }
-
+        $keyArray = self::nodeViewKeys( $node, $object, $viewMode, $offset, $section ? $section : null );
         $res->setKeys( $keyArray );
+        $parentKeys = array( 'parent_class' => false, 'parent_class_identifier' => false,
+                             'parent_node_remote_id' => false, 'parent_object_remote_id' => false );
+        foreach ( $keyArray as $key )
+        {
+            if ( array_key_exists( $key[0], $parentKeys ) )
+                $parentKeys[$key[0]] = $key[1];
+        }
+        $parentClassID = $parentKeys['parent_class'];
+        $parentClassIdentifier = $parentKeys['parent_class_identifier'];
+        $parentNodeRemoteID = $parentKeys['parent_node_remote_id'];
+        $parentObjectRemoteID = $parentKeys['parent_object_remote_id'];
 
         if ( $languageCode )
         {

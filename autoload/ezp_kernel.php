@@ -1281,6 +1281,7 @@ return array(
       'expApiTronOperations'                                         => 'kernel/classes/api/sets/expapitronoperations.php',
       'expApiUrlAliasOperations'                                     => 'kernel/classes/api/sets/expapiurlaliasoperations.php',
       'expApiUserOperations'                                         => 'kernel/classes/api/sets/expapiuseroperations.php',
+      'expApiViewOperations'                                         => 'kernel/classes/api/sets/expapiviewoperations.php',
       'expApiContentClassOperations'                                 => 'kernel/classes/api/sets/expapicontentclassoperations.php',
       'expApiWebhookOperations'                                      => 'kernel/classes/api/sets/expapiwebhookoperations.php',
       'expApiWorkflowOperations'                                     => 'kernel/classes/api/sets/expapiworkflowoperations.php',
