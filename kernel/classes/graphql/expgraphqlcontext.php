@@ -64,6 +64,9 @@ class expGraphQLContext
     /** @var string|null GET or POST: the HTTP method of the request (null: the console) */
     public $httpMethod = null;
 
+    /** @var bool the request came to the session end point (<siteaccess>/graphql/query): accountForms answers only there */
+    public $sessionEndpoint = false;
+
     /** @var bool a request of a session sent the form token of the session (X-CSRF-Token): it may run mutations */
     public $formTokenChecked = false;
 
