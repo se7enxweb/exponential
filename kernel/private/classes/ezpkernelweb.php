@@ -1512,6 +1512,60 @@ class ezpKernelWeb implements ezpWebBasedKernelHandler
     }
 
     /**
+     * The address a module's redirect goes to (before the query string is carried over): an absolute URL as it is,
+     * anything else translated to its URL alias when URL translation is on and joined to the siteaccess's index
+     * directory. Also asked by the API's session end point (accountForms.shop), so a page drawn from the API
+     * redirects to the very address the PHP view would.
+     *
+     * @param string $moduleRedirectUri what the view gave $module->redirectTo()
+     * @return string
+     */
+    public static function moduleRedirectAddress( $moduleRedirectUri )
+    {
+        $ini = eZINI::instance();
+        $redirectURI = eZSys::indexDir();
+
+        if ( $ini->variable( 'URLTranslator', 'Translation' ) === 'enabled' &&
+                eZURLAliasML::urlTranslationEnabledByUri( new eZURI( $moduleRedirectUri ) ) )
+        {
+            $translatedModuleRedirectUri = $moduleRedirectUri;
+            if ( eZURLAliasML::translate( $translatedModuleRedirectUri, true ) )
+            {
+                $moduleRedirectUri = $translatedModuleRedirectUri;
+                if ( strlen( $moduleRedirectUri ) > 0 && $moduleRedirectUri[0] !== '/' )
+                    $moduleRedirectUri = '/' . $moduleRedirectUri;
+            }
+        }
+
+        if ( preg_match( '#^(\w+:)|^//#', $moduleRedirectUri ) )
+        {
+            $redirectURI = $moduleRedirectUri;
+        }
+        else
+        {
+            $leftSlash = strlen( $redirectURI ) > 0 && $redirectURI[strlen( $redirectURI ) - 1] === '/';
+            $rightSlash = strlen( $moduleRedirectUri ) > 0 && $moduleRedirectUri[0] === '/';
+
+            if ( !$leftSlash && !$rightSlash ) // Both are without a slash, so add one
+                $moduleRedirectUri = '/' . $moduleRedirectUri;
+            else if ( $leftSlash && $rightSlash ) // Both are with a slash, so we remove one
+                $moduleRedirectUri = substr( $moduleRedirectUri, 1 );
+
+            // In some cases $moduleRedirectUri can already contain $redirectURI (including the siteaccess).
+            if ( !empty( $redirectURI ) && strpos( $moduleRedirectUri, $redirectURI ) === 0 )
+            {
+                $redirectURI = $moduleRedirectUri;
+            }
+            else
+            {
+                $redirectURI .= $moduleRedirectUri;
+            }
+        }
+
+        return $redirectURI;
+    }
+
+    /**
      * Carries the query string of the current request over a module redirect.
      *
      * Redirects to another host keep their URL untouched: a payment window
@@ -1645,45 +1699,7 @@ class ezpKernelWeb implements ezpWebBasedKernelHandler
             }
         }
 
-        $redirectURI = eZSys::indexDir();
-
-        $moduleRedirectUri = $this->module->redirectURI();
-        if ( $ini->variable( 'URLTranslator', 'Translation' ) === 'enabled' &&
-                eZURLAliasML::urlTranslationEnabledByUri( new eZURI( $moduleRedirectUri ) ) )
-        {
-            $translatedModuleRedirectUri = $moduleRedirectUri;
-            if ( eZURLAliasML::translate( $translatedModuleRedirectUri, true ) )
-            {
-                $moduleRedirectUri = $translatedModuleRedirectUri;
-                if ( strlen( $moduleRedirectUri ) > 0 && $moduleRedirectUri[0] !== '/' )
-                    $moduleRedirectUri = '/' . $moduleRedirectUri;
-            }
-        }
-
-        if ( preg_match( '#^(\w+:)|^//#', $moduleRedirectUri ) )
-        {
-            $redirectURI = $moduleRedirectUri;
-        }
-        else
-        {
-            $leftSlash = strlen( $redirectURI ) > 0 && $redirectURI[strlen( $redirectURI ) - 1] === '/';
-            $rightSlash = strlen( $moduleRedirectUri ) > 0 && $moduleRedirectUri[0] === '/';
-
-            if ( !$leftSlash && !$rightSlash ) // Both are without a slash, so add one
-                $moduleRedirectUri = '/' . $moduleRedirectUri;
-            else if ( $leftSlash && $rightSlash ) // Both are with a slash, so we remove one
-                $moduleRedirectUri = substr( $moduleRedirectUri, 1 );
-
-            // In some cases $moduleRedirectUri can already contain $redirectURI (including the siteaccess).
-            if ( !empty( $redirectURI ) && strpos( $moduleRedirectUri, $redirectURI ) === 0 )
-            {
-                $redirectURI = $moduleRedirectUri;
-            }
-            else
-            {
-                $redirectURI .= $moduleRedirectUri;
-            }
-        }
+        $redirectURI = self::moduleRedirectAddress( $this->module->redirectURI() );
 
         // After the module redirect url is completed, add the queryString params so they carry over the redirect operation
         // (not after a redirect of exp_url_redirect: it matched the query itself, which the target does not want)

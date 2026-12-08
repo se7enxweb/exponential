@@ -332,6 +332,243 @@ class expGraphQLAccountFormsSource
                 $count += (int)$item['item_count'];
         return $count;
     }
+
+    // ------------------------------------------------------------------ the checkout pages (accountForms.shop)
+
+    /**
+     * shop/userregister before anything is posted: the values the form starts with and the country select's groups.
+     *
+     * @param eZUser $user
+     * @return array ShopAccountForm
+     */
+    public function shopAccountForm( eZUser $user )
+    {
+        $values = expShopWebSteps::accountFormValues( $user );
+        // a single select: "All countries" repeats the ranked ones (fetch( 'content', 'country_groups', hash( 'repeat', true() ) ))
+        return self::accountFormAnswer( $values, class_exists( 'expCountryGroups' ) ? expCountryGroups::fetch( true ) : array() );
+    }
+
+    /**
+     * shop/confirmorder as the visitor opens it: the temporary order of the session, the basket's prices, the confirm
+     * order operation (expShopWebSteps, the view's own steps).
+     *
+     * @return array ShopStep
+     */
+    public function shopConfirmOrder()
+    {
+        self::modules();
+        $http = eZHTTPTool::instance();
+        $step = expShopWebSteps::confirmOrderOrder( $http );
+        if ( $step['kind'] === 'order' )
+            $step = expShopWebSteps::confirmOrderPrepare( $step['order'] );
+        return $this->stepAnswer( $step );
+    }
+
+    /**
+     * shop/checkout as the visitor opens it after Confirm (expShopWebSteps::checkout()).
+     *
+     * @return array ShopStep
+     */
+    public function shopCheckout()
+    {
+        self::modules();
+        return $this->stepAnswer( expShopWebSteps::checkout( eZHTTPTool::instance() ) );
+    }
+
+    /**
+     * shop/orderview/<orderId> for the user of the request and this session.
+     *
+     * @param int $orderId
+     * @param eZUser $user
+     * @return array ShopStep
+     */
+    public function shopOrderView( $orderId, eZUser $user )
+    {
+        return $this->stepAnswer( expShopWebSteps::orderView( (int)$orderId, $user, eZHTTPTool::instance() ) );
+    }
+
+    /**
+     * The module paths the shop's operations are looked up in, when the entry point has not set them.
+     */
+    protected static function modules()
+    {
+        if ( !eZModule::globalPathList() )
+            eZModule::setGlobalPathList( eZModule::activeModuleRepositories() );
+    }
+
+    /**
+     * A step of expShopWebSteps as answered: an order drawn from its parts, a template drawn to HTML in the design of
+     * the request's siteaccess, a redirect completed as the kernel completes a module's redirect.
+     *
+     * @param array $step
+     * @return array ShopStep
+     */
+    public function stepAnswer( array $step )
+    {
+        $answer = array( 'kind' => $step['kind'], 'redirect' => null, 'html' => null, 'order' => null,
+                         'path' => self::pathTexts( isset( $step['path'] ) ? $step['path'] : array() ) );
+        switch ( $step['kind'] )
+        {
+            case 'redirect':
+                $answer['redirect'] = $this->redirectAddress( (string)$step['redirect'] );
+                break;
+            case 'order':
+                $answer['order'] = $step['order'] instanceof eZOrder ? $this->orderAnswer( $step['order'] ) : null;
+                if ( $answer['order'] === null )
+                    $answer['kind'] = 'empty';
+                break;
+            case 'template':
+                $tpl = eZTemplate::factory();
+                foreach ( $step['variables'] as $name => $value )
+                    $tpl->setVariable( $name, $value );
+                $answer['kind'] = 'content';
+                $answer['html'] = (string)$tpl->fetch( $step['template'] );
+                break;
+            case 'content':
+                $answer['html'] = is_string( $step['content'] ) ? $step['content'] : '';
+                break;
+            case 'error':
+                $answer['html'] = $step['error'] == eZError::KERNEL_NOT_AVAILABLE ? 'notFound' : 'denied';
+                break;
+        }
+        return $answer;
+    }
+
+    /**
+     * ezpKernelWeb::moduleRedirectAddress(): the address the view's redirect goes to.
+     *
+     * @param string $uri
+     * @return string
+     */
+    public function redirectAddress( $uri )
+    {
+        return class_exists( 'ezpKernelWeb' ) && method_exists( 'ezpKernelWeb', 'moduleRedirectAddress' ) ? ezpKernelWeb::moduleRedirectAddress( $uri ) : $uri;
+    }
+
+    /**
+     * An order as shop/confirmorder.tpl and shop/orderview.tpl show it: every amount formatted as the templates do
+     * (the l10n currency of the order's currency, fetch( 'shop', 'currency' )), the history's dates as shortdatetime.
+     *
+     * @param eZOrder $order
+     * @return array ShopOrder
+     */
+    public function orderAnswer( eZOrder $order )
+    {
+        $code = '';
+        $collection = $order->attribute( 'productcollection' );
+        if ( $collection instanceof eZProductCollection )
+            $code = (string)$collection->attribute( 'currency_code' );
+        $money = $this->moneyFormatter( $code );
+        $items = array();
+        foreach ( (array)$order->attribute( 'product_items' ) as $item )
+        {
+            $object = $item['item_object'] instanceof eZProductCollectionItem ? $item['item_object']->attribute( 'contentobject' ) : null;
+            $node = $object instanceof eZContentObject ? $object->attribute( 'main_node' ) : null;
+            $options = array();
+            foreach ( $item['item_object'] instanceof eZProductCollectionItem ? (array)$item['item_object']->attribute( 'option_list' ) : array() as $option )
+                $options[] = array( 'name' => (string)$option->attribute( 'name' ), 'value' => (string)$option->attribute( 'value' ), 'price' => $money( $option->attribute( 'price' ) ) );
+            $items[] = array( 'id' => (int)$item['id'], 'name' => (string)$item['object_name'],
+                              'urlAlias' => $node instanceof eZContentObjectTreeNode ? (string)$node->attribute( 'url_alias' ) : null,
+                              'count' => (string)$item['item_count'], 'vat' => (string)$item['vat_value'], 'discount' => (string)$item['discount_percent'],
+                              'priceIncVat' => $money( $item['price_inc_vat'] ), 'totalPriceExVat' => $money( $item['total_price_ex_vat'] ),
+                              'totalPriceIncVat' => $money( $item['total_price_inc_vat'] ), 'options' => $options );
+        }
+        $extra = array();
+        foreach ( (array)$order->attribute( 'order_items' ) as $orderItem )
+            $extra[] = array( 'description' => (string)$orderItem->attribute( 'description' ), 'priceExVat' => $money( $orderItem->attribute( 'price_ex_vat' ) ),
+                              'priceIncVat' => $money( $orderItem->attribute( 'price_inc_vat' ) ) );
+        $history = array();
+        $locale = eZLocale::instance();
+        foreach ( (array)eZOrderStatusHistory::fetchListByOrder( (int)$order->attribute( 'order_nr' ) ) as $entry )
+            $history[] = array( 'modified' => (string)$locale->formatShortDateTime( $entry->attribute( 'modified' ) ), 'statusName' => (string)$entry->attribute( 'status_name' ) );
+        return array( 'id' => (int)$order->attribute( 'id' ), 'orderNr' => (int)$order->attribute( 'order_nr' ), 'statusName' => (string)$order->attribute( 'status_name' ),
+                      'account' => self::orderAccountAnswer( $order->attribute( 'account_identifier' ) === 'ez' ? $order->attribute( 'account_information' ) : null ),
+                      'productItems' => $items, 'orderItems' => $extra,
+                      'productTotalExVat' => $money( $order->attribute( 'product_total_ex_vat' ) ), 'productTotalIncVat' => $money( $order->attribute( 'product_total_inc_vat' ) ),
+                      'totalExVat' => $money( $order->attribute( 'total_ex_vat' ) ), 'totalIncVat' => $money( $order->attribute( 'total_inc_vat' ) ),
+                      'history' => $history );
+    }
+
+    /**
+     * `|l10n( 'currency', $locale, $symbol )` with the locale and symbol of fetch( 'shop', 'currency', hash( 'code', $code ) ).
+     *
+     * @param string $code
+     * @return callable amount => string
+     */
+    public function moneyFormatter( $code )
+    {
+        $localeString = false;
+        $symbol = false;
+        $currency = $code !== '' && class_exists( 'eZCurrencyData' ) ? eZCurrencyData::fetch( $code ) : null;
+        if ( $currency )
+        {
+            $localeString = $currency->attribute( 'locale' );
+            $symbol = $currency->attribute( 'symbol' );
+        }
+        $locale = $localeString ? eZLocale::instance( $localeString ) : eZLocale::instance();
+        $method = $locale->getFormattingFunction( 'currency' );
+        if ( $symbol === false )
+            $symbol = $locale->attribute( 'currency_symbol' );
+        return function ( $amount ) use ( $locale, $method, $symbol ) {
+            return (string)$locale->$method( $amount, $symbol );
+        };
+    }
+
+    /**
+     * The values of shop/userregister as answered (pure).
+     *
+     * @param array $values expShopWebSteps::accountFormValues()
+     * @param array $groups expCountryGroups::fetch()
+     * @return array ShopAccountForm
+     */
+    public static function accountFormAnswer( array $values, array $groups )
+    {
+        $answer = array();
+        foreach ( array( 'firstName' => 'first_name', 'lastName' => 'last_name', 'email' => 'email', 'street1' => 'street1', 'street2' => 'street2',
+                         'zip' => 'zip', 'city' => 'place', 'state' => 'state', 'phone' => 'phone', 'country' => 'country', 'comment' => 'comment' ) as $key => $name )
+            $answer[$key] = isset( $values[$name] ) ? (string)$values[$name] : '';
+        $answer['countryGroups'] = array();
+        foreach ( $groups as $group )
+        {
+            $countries = array();
+            foreach ( isset( $group['countries'] ) ? (array)$group['countries'] : array() as $country )
+                $countries[] = array( 'alpha2' => (string)$country['Alpha2'], 'name' => (string)$country['Name'], 'repeated' => isset( $country['Repeated'] ) );
+            $answer['countryGroups'][] = array( 'label' => (string)$group['label'], 'countries' => $countries );
+        }
+        return $answer;
+    }
+
+    /**
+     * The customer of an order as shop/accounthandlers/html/ez.tpl reads it (pure): city falls back to place.
+     *
+     * @param array|null $account eZOrder::accountInformation()
+     * @return array|null ShopOrderAccount
+     */
+    public static function orderAccountAnswer( $account )
+    {
+        if ( !is_array( $account ) )
+            return null;
+        $read = function ( $key ) use ( $account ) { return isset( $account[$key] ) ? (string)$account[$key] : ''; };
+        return array( 'firstName' => $read( 'first_name' ), 'lastName' => $read( 'last_name' ), 'email' => $read( 'email' ), 'phone' => $read( 'phone' ),
+                      'street1' => $read( 'street1' ), 'street2' => $read( 'street2' ), 'zip' => $read( 'zip' ),
+                      'city' => $read( 'city' ) !== '' ? $read( 'city' ) : $read( 'place' ), 'state' => $read( 'state' ), 'country' => $read( 'country' ),
+                      'comment' => $read( 'comment' ) );
+    }
+
+    /**
+     * The texts of a module result's path (pure).
+     *
+     * @param array $path
+     * @return string[]
+     */
+    public static function pathTexts( array $path )
+    {
+        $texts = array();
+        foreach ( $path as $element )
+            if ( is_array( $element ) && isset( $element['text'] ) )
+                $texts[] = (string)$element['text'];
+        return $texts;
+    }
 }
 
 ?>

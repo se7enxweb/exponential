@@ -2067,6 +2067,7 @@ return array(
       'expSetupSecret'                                               => 'kernel/setup/expsetupsecret.php',
       'expSetupSharedState'                                          => 'kernel/classes/expsetupsharedstate.php',
       'expSetupWizardGuard'                                          => 'kernel/classes/expsetupwizardguard.php',
+      'expShopWebSteps'                                              => 'kernel/classes/expshopwebsteps.php',
       'expSignInSecondFactor'                                        => 'kernel/classes/user/expsigninsecondfactor.php',
       'expSignInSecondFactorHandler'                                 => 'kernel/classes/user/expsigninsecondfactorhandler.php',
       'expSingleStoreDB'                                             => 'lib/ezdb/classes/expsinglestoredb.php',
