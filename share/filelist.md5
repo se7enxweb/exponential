@@ -18,7 +18,7 @@ a65c763ef0340e232cfe8c274f56fca0  .github/FUNDING.yml
 f6d2e90fc321498d48898102e07b6c97  .github/workflows/performance.yml
 d79526a398375196baf25cb4b62b263e  .github/workflows/phpunit.yml
 5c0e5e28aa0765fa353cda8a9ced88a1  .github/workflows/quality.yml
-bf06313a015ddf47c52f6584dee18f0c  .github/workflows/windows.yml
+9cf7d1cbaf9fc818c43d00e8b5ab5171  .github/workflows/windows.yml
 e0789eab0276845d6e161898fbc6aef7  .gitignore
 1942bd02f05e39a47b6f0c82d826f841  .htaccess_root
 611220d94480211641f3087b69ad7c11  .htaccess_root_static
@@ -24944,7 +24944,7 @@ ba026a9307f57697bc0dae41a1ba3367  kernel/classes/api/sets/expapicommerceoperatio
 83c8028740c48403e935fa87d00fa66e  kernel/classes/api/sets/expapihealthoperations.php
 99c2ee8694617e4bed2c43edb1b2ead7  kernel/classes/api/sets/expapii18noperations.php
 0a8076612e5f4f9fb542b8bbbb79e155  kernel/classes/api/sets/expapimediaoperations.php
-9e51721b5a34172bd9d5b2aa886bb247  kernel/classes/api/sets/expapisearchoperations.php
+7017355942bedafd488e266e31047304  kernel/classes/api/sets/expapisearchoperations.php
 ca04f7c9db22e129247aa6058b5287c8  kernel/classes/api/sets/expapiseooperations.php
 6a91fd8666b706437e1224a123ab6ccf  kernel/classes/api/sets/expapisiteoperations.php
 010b205a0e88dbce9e0a67b7738242a2  kernel/classes/api/sets/expapitronoperations.php
@@ -29738,7 +29738,7 @@ da9a0ffaac6fa930e3463c7df32f64a4  tests/tests/kernel/classes/api/expApiEzjscoreB
 615336ab79509367e7e7f8ef40a4fafd  tests/tests/kernel/classes/api/expApiI18nOperationsTest.php
 b7791adac6ebe8e3797b5c6fb9ef16b2  tests/tests/kernel/classes/api/expApiMediaOperationsTest.php
 a65de98c3bd7197e2515c4ebb3bc6324  tests/tests/kernel/classes/api/expApiOperationTest.php
-e10c211da80588203a604c57e3f3fdc4  tests/tests/kernel/classes/api/expApiSearchOperationsTest.php
+77cc88cc08565de779ac007fe13383d2  tests/tests/kernel/classes/api/expApiSearchOperationsTest.php
 f8c1c45c64a0ce141c44b6ac4e384aa6  tests/tests/kernel/classes/api/expApiSeoOperationsTest.php
 e2124dc8e4e5582975fe872e69828c32  tests/tests/kernel/classes/api/expApiSiteOperationsTest.php
 09d2205467e93525b8808a22db5d672b  tests/tests/kernel/classes/api/expApiTronOperationsTest.php

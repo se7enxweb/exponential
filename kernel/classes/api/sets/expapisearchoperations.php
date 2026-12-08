@@ -667,6 +667,16 @@ class expApiSearchOperations implements expApiOperationEventProvider
     }
 
     /**
+     * The module repositories of the kernel and the active extensions, where eZFunctionHandler finds a module's fetch
+     * functions; index.php sets them, the API's entry point does not.
+     */
+    public static function loadModuleRepositories()
+    {
+        if ( !eZModule::globalPathList() )
+            eZModule::setGlobalPathList( eZModule::activeModuleRepositories() );
+    }
+
+    /**
      * search.page: the search of the site's search page, from the view parameters of its address.
      */
     public static function page( array $input, expApiOperationCall $call )
@@ -677,6 +687,9 @@ class expApiSearchOperations implements expApiOperationEventProvider
             $page = call_user_func( self::$pageSearch, $request, $offset );
         else
         {
+            // the search runs as the template's fetch does (content/search, ezfind/search): the API's entry point has
+            // not loaded the module repositories that fetch functions are found in
+            self::loadModuleRepositories();
             $filters = new expContentSearchFilters( $request, expContentSearchFilters::currentEngine(), expContentSearchFilters::currentCatalog() );
             $page = $filters->fetch( $offset );
         }
