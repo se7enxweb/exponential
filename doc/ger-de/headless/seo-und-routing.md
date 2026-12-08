@@ -7,7 +7,7 @@ Weiterleitungen alter Adressen.
 
 | Operation | REST | GraphQL | Wer | Was |
 |---|---|---|---|---|
-| `seo.resolve` | `GET /api/content/v1/seo/resolve?path=&query=` | `seoResolve` | alle | `kind` content, redirect, module oder notFound; `status`; `location` einer Weiterleitung; Knoten, Inhalt, Klasse und `canonical` eines Inhalts |
+| `seo.resolve` | `GET /api/content/v1/seo/resolve?path=&query=` | `seoResolve` | alle | `kind` content, redirect, module, forbidden oder notFound; `status`; `location` einer Weiterleitung; Knoten, Inhalt, Klasse und `canonical` eines Inhalts |
 | `seo.alternates` | `GET /api/content/v1/seo/alternates/{nodeId}` | `seoAlternates` | wer den Knoten lesen darf | die Adresse in jeder Sprache, in die der Inhalt übersetzt ist |
 | `seo.sitemap` | `GET /api/content/v1/seo/sitemap[?subtree=&classes=&limit=&offset=]` | `seoSitemap` | alle (was der Anfragende lesen darf) | sichtbare Hauptknoten, Adresse, Klasse, letzte Änderung, Tiefe; seitenweise |
 | `seo.redirects` | `GET /api/content/v1/seo/redirects` | `seoRedirects` | `content/urltranslator`, nie öffentlich | die Weiterleitungen alter Adressen (`exp_url_redirect`) |
@@ -31,8 +31,10 @@ Die Antwort folgt der Reihenfolge einer Web-Anfrage:
 3. **Wildcards**: eine weiterleitende Wildcard ergibt `redirect` 301; eine durchreichende wird verfolgt.
 4. **Systemadressen**: `content/view/full/101` ist `content`; die Adresse eines anderen Moduls (`user/login`) ist
    `module`.
-5. Alles andere, und Inhalte, die der Anfragende nicht lesen darf oder deren Klasse der Vertrag nicht zeigt, ist
-   `notFound` 404; ein Frontend erfährt so nie von verborgenen Inhalten.
+5. Inhalte, die der Anfragende nicht lesen darf, sind `forbidden` 403, ohne Knoten, Inhalt und Klasse, wie die Site
+   selbst antwortet (403 mit ihrer Anmeldeseite).
+6. Alles andere, und Inhalte, deren Klasse der Vertrag nicht zeigt, ist `notFound` 404; ein Frontend erfährt so nie
+   von verborgenen Inhalten.
 
 ## hreflang und Sitemaps
 

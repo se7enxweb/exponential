@@ -121,6 +121,7 @@ class expApiViewOperationsTest extends PHPUnit\Framework\TestCase
     {
         $this->assertSame( array(), self::check( expApiViewOperations::answer( '/old', 'redirect', 301, '/new/(offset)/10', 'site', 'full', array( 'offset' => 10 ) ) ) );
         $this->assertSame( array(), self::check( expApiViewOperations::answer( '/nope', 'notFound', 404, null, 'site', 'full' ) ) );
+        $this->assertSame( array(), self::check( expApiViewOperations::answer( '/members', 'forbidden', 403, null, 'site', 'full' ) ) );
         $content = expApiViewOperations::answer( '/', 'content', 200, null, 'site', 'full' );
         $content['node'] = array( 'id' => 2, 'contentId' => 1, 'remoteId' => 'f3e90596361e31d496d4026eb624c983', 'name' => 'Home',
                                   'classIdentifier' => 'frontpage', 'parentNodeId' => 1, 'depth' => 1, 'urlAlias' => '/',
@@ -129,6 +130,30 @@ class expApiViewOperationsTest extends PHPUnit\Framework\TestCase
         $content['template'] = expApiViewOperations::template( array(), self::fullOverrides()[0], 'node/view/full.tpl' );
         $this->assertSame( array(), self::check( $content ) );
         $this->assertSame( '{}', json_encode( $content['viewParameters'] ), 'an empty object, never a list' );
+    }
+
+    public function testAReaderWhoMayNotReadIsForbiddenAsTheWebKernelAnswers()
+    {
+        // exists, visible, readable, class shown
+        $this->assertSame( 'content', expApiViewOperations::kindOf( true, true, true, true ) );
+        $this->assertSame( 'forbidden', expApiViewOperations::kindOf( true, true, false, false ), 'content/view: 403, the sign-in page' );
+        $this->assertSame( 'forbidden', expApiViewOperations::kindOf( true, true, false, true ) );
+        $this->assertSame( 'notFound', expApiViewOperations::kindOf( false, false, false, false ), 'no location' );
+        $this->assertSame( 'notFound', expApiViewOperations::kindOf( true, false, false, false ), 'hidden: the kernel answers 404' );
+        $this->assertSame( 'notFound', expApiViewOperations::kindOf( true, false, true, true ), 'hidden, readable or not' );
+        $this->assertSame( 'notFound', expApiViewOperations::kindOf( true, true, true, false ), 'a class the contract does not show' );
+        $this->assertSame( 403, expApiViewOperations::statusOf( 'forbidden' ) );
+        $this->assertSame( 404, expApiViewOperations::statusOf( 'notFound' ) );
+        $this->assertSame( 200, expApiViewOperations::statusOf( 'content' ) );
+    }
+
+    public function testAForbiddenAnswerTellsNothingOfTheContent()
+    {
+        $answer = expApiViewOperations::answer( '/members/minutes', 'forbidden', 403, null, 'site', 'full' );
+        $this->assertNull( $answer['node'] );
+        $this->assertNull( $answer['override'] );
+        $this->assertNull( $answer['template'] );
+        $this->assertNull( $answer['location'] );
     }
 }
 

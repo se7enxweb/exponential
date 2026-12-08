@@ -49,8 +49,8 @@ class expApiViewOperations implements expApiOperationProvider
                                        'required' => array( 'path', 'kind', 'status', 'location', 'siteaccess', 'node', 'viewMode', 'override', 'template', 'viewParameters' ),
                                        'properties' => array(
                                            'path' => array( 'type' => 'string', 'description' => 'The address asked for, normalized, without its view parameters; for nodeId the address of the location.' ),
-                                           'kind' => array( 'type' => 'string', 'enum' => array( 'content', 'redirect', 'module', 'notFound' ) ),
-                                           'status' => array( 'type' => 'integer', 'description' => 'The HTTP status the site answers: 200, 301, 302, 303, 307, 308 or 404.' ),
+                                           'kind' => array( 'type' => 'string', 'enum' => array( 'content', 'redirect', 'module', 'forbidden', 'notFound' ) ),
+                                           'status' => array( 'type' => 'integer', 'description' => 'The HTTP status the site answers: 200, 301, 302, 303, 307, 308, 403 or 404.' ),
                                            'location' => $nullableString + array( 'description' => 'redirect: the target, an address of the site (leading slash, with the view parameters) or a full URL.' ),
                                            'siteaccess' => array( 'type' => 'string', 'description' => 'The siteaccess the answer was made in (its aliases, override.ini and designs).' ),
                                            'node' => array( 'oneOf' => array( array( 'type' => 'null' ), array( '$ref' => '#/components/schemas/ViewNode' ) ) ),
@@ -118,8 +118,9 @@ class expApiViewOperations implements expApiOperationProvider
         {
             $viewMode = $viewMode !== null ? $viewMode : 'full';
             $node = eZContentObjectTreeNode::fetch( (int)$input['nodeId'] );
-            if ( !self::isViewable( $node, $call ) )
-                return self::answer( '/content/view/' . $viewMode . '/' . (int)$input['nodeId'], 'notFound', 404, null, $siteaccess, $viewMode );
+            $kind = self::viewability( $node, $call );
+            if ( $kind !== 'content' )
+                return self::answer( '/content/view/' . $viewMode . '/' . (int)$input['nodeId'], $kind, self::statusOf( $kind ), null, $siteaccess, $viewMode );
             return self::content( $node, '/' . ltrim( (string)$node->urlAlias(), '/' ), $viewMode, array(), $siteaccess, $call );
         }
         if ( !isset( $input['path'] ) )
@@ -143,8 +144,9 @@ class expApiViewOperations implements expApiOperationProvider
         if ( $routed['kind'] !== 'content' )
             return self::answer( $routed['path'], $routed['kind'], $routed['status'], null, $siteaccess, $viewMode, $viewParameters );
         $node = eZContentObjectTreeNode::fetch( (int)$routed['nodeId'] );
-        if ( !self::isViewable( $node, $call ) )
-            return self::answer( $routed['path'], 'notFound', 404, null, $siteaccess, $viewMode, $viewParameters );
+        $kind = self::viewability( $node, $call );
+        if ( $kind !== 'content' )
+            return self::answer( $routed['path'], $kind, self::statusOf( $kind ), null, $siteaccess, $viewMode, $viewParameters );
         return self::content( $node, $routed['path'], $viewMode, $viewParameters, $siteaccess, $call );
     }
 
@@ -176,19 +178,44 @@ class expApiViewOperations implements expApiOperationProvider
 
     /**
      * @param mixed $node
-     * @return bool there, readable by the requester, of a class the contract shows, and not hidden unless the
-     *              siteaccess shows hidden locations (content/view's own checks)
+     * @return string content (there, readable by the requester, of a class the contract shows, and not hidden unless
+     *                the siteaccess shows hidden locations: content/view's own checks), forbidden or notFound
      */
-    protected static function isViewable( $node, expApiOperationCall $call )
+    protected static function viewability( $node, expApiOperationCall $call )
     {
         if ( !$node instanceof eZContentObjectTreeNode || !$node->object() instanceof eZContentObject )
-            return false;
-        if ( $node->attribute( 'is_invisible' ) && !eZContentObjectTreeNode::showInvisibleNodes() )
-            return false;
-        if ( !$node->canRead() )
-            return false;
-        $catalogue = expGraphQLClassCatalogue::cached()->readableBy( $call->user, $call->public );
-        return $catalogue->classByIdentifier( (string)$node->attribute( 'class_identifier' ) ) !== null;
+            return self::kindOf( false, false, false, false );
+        $visible = !$node->attribute( 'is_invisible' ) || eZContentObjectTreeNode::showInvisibleNodes();
+        $readable = $visible && $node->canRead();
+        $shown = $readable && expGraphQLClassCatalogue::cached()->readableBy( $call->user, $call->public )
+                                  ->classByIdentifier( (string)$node->attribute( 'class_identifier' ) ) !== null;
+        return self::kindOf( true, $visible, $readable, $shown );
+    }
+
+    /**
+     * What content/view answers for a location, as a kind: a location the requester may not read is forbidden, as the
+     * web kernel answers it (403, the sign-in page), and nothing more is told of it (no node, no class); a missing
+     * location, a hidden one where the siteaccess does not show hidden locations (the kernel's 404), and one of a
+     * class the contract does not show are notFound.
+     *
+     * @return string content, forbidden or notFound
+     */
+    public static function kindOf( $exists, $visible, $readable, $shown )
+    {
+        if ( !$exists || !$visible )
+            return 'notFound';
+        if ( !$readable )
+            return 'forbidden';
+        return $shown ? 'content' : 'notFound';
+    }
+
+    /**
+     * @param string $kind
+     * @return int the HTTP status of a kind without content
+     */
+    public static function statusOf( $kind )
+    {
+        return $kind === 'forbidden' ? 403 : ( $kind === 'content' ? 200 : 404 );
     }
 
     /**
