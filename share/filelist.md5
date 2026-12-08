@@ -16,7 +16,7 @@ a65c763ef0340e232cfe8c274f56fca0  .github/FUNDING.yml
 3ad227203cbaeb04fb419dd65705a914  .github/workflows/mysqlwire-engines.yml
 7b14c3fc679b38939404ba07c35fb46e  .github/workflows/odbc-platforms.yml
 f6d2e90fc321498d48898102e07b6c97  .github/workflows/performance.yml
-44b993593d4707d4e4cba8949355ba68  .github/workflows/phpunit.yml
+d79526a398375196baf25cb4b62b263e  .github/workflows/phpunit.yml
 5c0e5e28aa0765fa353cda8a9ced88a1  .github/workflows/quality.yml
 bf06313a015ddf47c52f6584dee18f0c  .github/workflows/windows.yml
 e0789eab0276845d6e161898fbc6aef7  .gitignore
@@ -24943,7 +24943,7 @@ c1b40345a7e4662d4b036fd3ed14daf9  kernel/classes/api/sets/expapiauditoperations.
 99c2ee8694617e4bed2c43edb1b2ead7  kernel/classes/api/sets/expapii18noperations.php
 0a8076612e5f4f9fb542b8bbbb79e155  kernel/classes/api/sets/expapimediaoperations.php
 9e51721b5a34172bd9d5b2aa886bb247  kernel/classes/api/sets/expapisearchoperations.php
-b5dd8adc355bc0ac7916102da979e625  kernel/classes/api/sets/expapiseooperations.php
+ca04f7c9db22e129247aa6058b5287c8  kernel/classes/api/sets/expapiseooperations.php
 6a91fd8666b706437e1224a123ab6ccf  kernel/classes/api/sets/expapisiteoperations.php
 010b205a0e88dbce9e0a67b7738242a2  kernel/classes/api/sets/expapitronoperations.php
 cd0f0376a1647d49dfe8fe8726b5d343  kernel/classes/api/sets/expapiwebhookoperations.php
@@ -29736,7 +29736,7 @@ da9a0ffaac6fa930e3463c7df32f64a4  tests/tests/kernel/classes/api/expApiEzjscoreB
 b7791adac6ebe8e3797b5c6fb9ef16b2  tests/tests/kernel/classes/api/expApiMediaOperationsTest.php
 a65de98c3bd7197e2515c4ebb3bc6324  tests/tests/kernel/classes/api/expApiOperationTest.php
 e10c211da80588203a604c57e3f3fdc4  tests/tests/kernel/classes/api/expApiSearchOperationsTest.php
-7c3fb5beaa8ab1c106bb5067aec22769  tests/tests/kernel/classes/api/expApiSeoOperationsTest.php
+f8c1c45c64a0ce141c44b6ac4e384aa6  tests/tests/kernel/classes/api/expApiSeoOperationsTest.php
 e2124dc8e4e5582975fe872e69828c32  tests/tests/kernel/classes/api/expApiSiteOperationsTest.php
 09d2205467e93525b8808a22db5d672b  tests/tests/kernel/classes/api/expApiTronOperationsTest.php
 eaebab2a5cc1f15e71ae1e07a423490a  tests/tests/kernel/classes/api/expApiWebhookOperationsTest.php
@@ -32125,7 +32125,7 @@ a8f5a866c7c6554560f0e7935ed4ebfb  doc/ger-de/headless/kompatibilitaet-und-upgrad
 cc7eb59eba5e81ed9a6ed952bb3a389d  doc/ger-de/headless/README.md
 aa948bd9c810de631efa9e1e35c6a247  doc/ger-de/headless/analyse-und-audit.md
 9f6466990e01f58690e4173e3e0620ec  doc/ger-de/headless/rezepte.md
-ecc6ff82f582ad67e3f775e4ca1b8035  doc/ger-de/headless/seo-und-routing.md
+f15fce6477e2ca601dbf7adab2dad518  doc/ger-de/headless/seo-und-routing.md
 7667c45dc184549427c2ac7d12cecd3d  doc/ger-de/headless/sprachen-i18n.md
 b4b4c7a12de8f1382cf8b0e8f183353c  doc/ger-de/headless/suche.md
 f81bb9f1cf07b0e236b204500bfb2e2e  doc/ger-de/headless/tron-werkzeuge.md
@@ -32139,7 +32139,7 @@ aabf680cc524a327fc245cabda743c5e  doc/ger-de/headless/ueberblick.md
 7a64a62764d9848ec09147013544a427  doc/eng-us/headless/astro-react-in-10-minutes.md
 c052b894e73ab899a117ebee29c577d9  doc/eng-us/headless/rest-and-openapi.md
 256277a8fba6cd619b358c91e44e3a15  doc/eng-us/headless/search.md
-3b5537165c15c2a8f96aa4f8c0eb855e  doc/eng-us/headless/seo-and-routing.md
+6dc177f387e7c4dd5a12a5ef127c490e  doc/eng-us/headless/seo-and-routing.md
 5763bc96f707fbee4381a8da2120d56d  doc/ger-de/headless/astro-react-in-10-minuten.md
 e29d33fd90fcab8d03085f56f36329d7  doc/ger-de/headless/rest-und-openapi.md
 f64b47c031b27dc712f83642e097215b  kernel/classes/contentapi/expcontentapi.php
@@ -32268,13 +32268,13 @@ b831a8cfdb7941ef2dca99adb5071c94  doc/ger-de/headless/formulare.md
 24133218c9b2c0bfbc358e050d7f38fa  doc/ger-de/headless/handel.md
 87626c733b527c3177e160de9432054a  doc/ger-de/headless/layouts.md
 71fc10fff594a4a8ec1970469a808f3d  doc/ger-de/headless/massenoperationen-und-jobs.md
-a2bfe94f83d9796d461c0ec0e903fbf5  doc/eng-us/headless/view-resolve.md
-ccb464c8a0c1f17f081beaeb30666d15  doc/ger-de/headless/ansicht-aufloesen.md
-f4dbdd459ff23e19ef55935d83334a79  kernel/classes/api/sets/expapiviewoperations.php
+0929aa79063797154882ff0be45929d2  doc/eng-us/headless/view-resolve.md
+cd4ea1dba8719be38090727293e7e290  doc/ger-de/headless/ansicht-aufloesen.md
+8eeb94673c8dd1fe15a3e8fd9f2163ef  kernel/classes/api/sets/expapiviewoperations.php
 eafb3fe256afe08b80985b14a5b0ad6d  openspec/changes/add-api-view-resolve/proposal.md
 a52ebfc9932a739a24d09f7025eea4ee  openspec/changes/add-api-view-resolve/specs/api/view/spec.md
 13c3c1d1bfd07f407bb6c51a8c2f5658  openspec/changes/add-api-view-resolve/tasks.md
-5aca64d21443d8d24dd93866bd0a5ab9  tests/tests/kernel/classes/api/expApiViewOperationsTest.php
+6f1920e3fead8ad97a7dabbbeb4b6683  tests/tests/kernel/classes/api/expApiViewOperationsTest.php
 42ab3847b216564097d5fe694dc183fb  kernel/classes/graphql/extensions/expgraphqlaccountformsextension.php
 00df1decabf354f899fb496928a1031d  kernel/classes/graphql/extensions/expgraphqlaccountformssource.php
 e86ad5b30a079f796f79debd89611b11  tests/tests/kernel/classes/graphql/expGraphQLAccountFormsExtensionTest.php
