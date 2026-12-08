@@ -33,7 +33,12 @@ oder die Bestellung eines anderen Kunden ergibt 404. Ohne E-Mail-Adresse, Konton
 im Header `X-Exponential-Basket` mit (signiert mit dem Secret `api_basket_signing`; ein gefälschtes ergibt 401
 `basket_token_invalid`, ein fehlendes 401 `basket_token_required`, ein abgelaufener oder ausgecheckter Warenkorb 404
 `basket_gone`). Ein **angemeldeter Benutzer** hat einen API-Warenkorb; sendet eine angemeldete Anfrage auch ein Token,
-wandern dessen Positionen in den Warenkorb des Benutzers. Preise, Rabatte, MwSt. und Versand kommen aus der
+wandern dessen Positionen in den Warenkorb des Benutzers. Eine **Seite der Site selbst** (etwa ein serverseitig
+gerendertes Frontend ihres eigenen Designs) arbeitet über den Sitzungs-Endpunkt `graphql/query` mit dem
+Sitzungscookie des Besuchers auf dessen Web-Warenkorb, dem, den die Shop-Seiten der Site zeigen, angemeldet oder
+nicht: Lesen braucht nur die Sitzung (ohne Sitzung oder Warenkorb ist er leer, und nichts wird angelegt); eine
+Änderung braucht zusätzlich das Formular-Token der Sitzung im Header `X-CSRF-Token`, sonst 403 `form_token`. Tokens
+werden dort nicht verwendet; der Endpunkt braucht die Richtlinie `graphql/query`. Preise, Rabatte, MwSt. und Versand kommen aus der
 Warenkorb-Operation des Shops mit ihren Workflows, wie im Web. Ein Warenkorb verfällt wie ein Sitzungswarenkorb nach
 `site.ini [Session] SessionTimeout` ohne Gebrauch; die Warenkorb-Bereinigung entfernt ihn. Richtlinie `shop/buy`.
 
@@ -56,7 +61,8 @@ berühren Exponential nie.
 Jede Operation nennt in ihrem Deskriptor die Probleme, mit denen sie antwortet (`problem+json`, `Problem.code`); das
 OpenAPI-Dokument hat für jeden Status eine Antwort mit ihren Codes, und generierte Clients kennen jeden. Die
 Warenkorb-Operationen, die einen Warenkorb ändern oder auschecken, teilen die Probleme des Warenkorbs der Anfrage: 401 `basket_token_invalid` (ein gefälschtes Token),
-401 `basket_token_required` (ein anonymer Aufruf ohne Token), 404 `basket_gone` (abgelaufen, ausgecheckt oder noch
+401 `basket_token_required` (ein anonymer Aufruf ohne Token), 403 `form_token` (eine Änderung am Web-Warenkorb der
+Sitzung ohne ihr Formular-Token), 404 `basket_gone` (abgelaufen, ausgecheckt oder noch
 keiner), 503 `unavailable` (kein Secret Store für die Tokens). `commerce.basket.get` antwortet weder mit 401
 `basket_token_required` noch mit 404 `basket_gone`: Ohne Token, oder für einen angemeldeten Benutzer ohne Warenkorb,
 antwortet es mit einem leeren Warenkorb. Jede Operation antwortet mit 422 `invalid` auf eine

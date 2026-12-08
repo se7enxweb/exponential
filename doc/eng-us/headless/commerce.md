@@ -43,6 +43,12 @@ to a token or to a user:
 - A **signed-in user** has one API basket, whatever key or token signs in. When a signed-in request also sends a
   basket token, the token's lines move into the user's basket and the token's basket goes away (shopping
   anonymously, then signing in).
+- A **page of the site itself** (a server-rendered front end of the site's own design, say) works on the visitor's
+  web session basket, the one the site's shop pages show, through the session end point `graphql/query` with the
+  visitor's session cookie, signed in or not. Reading needs only the session: without one, or without a basket yet,
+  the basket is empty and nothing is made. A change (add, update, remove, checkout) also needs the session's form
+  token in the header `X-CSRF-Token`, as the shop's forms send it; without it the answer is 403 `form_token`.
+  Basket tokens are not used there. The session end point needs the policy `graphql/query`.
 
 The basket's prices come from the shop's own add-to-basket operation, with its workflows (`pre_addtobasket`,
 `post_addtobasket`), discount rules, VAT rules and shipping handler (`shop.ini`), exactly as for the web basket. A
@@ -78,7 +84,7 @@ list of the user, each item with the product's price now.
 Each operation names the problems it answers in its descriptor (`problem+json`, `Problem.code`), so the OpenAPI
 document has a response per status with its codes and generated clients know every one. The basket operations that change
 or check out a basket share the problems of the request's basket: 401 `basket_token_invalid` (a forged token), 401 `basket_token_required` (an
-anonymous basket call without one), 404 `basket_gone` (expired, checked out, or none yet), 503 `unavailable` (no secret
+anonymous basket call without one), 403 `form_token` (a change to the web session's basket without its form token), 404 `basket_gone` (expired, checked out, or none yet), 503 `unavailable` (no secret
 store for the tokens). `commerce.basket.get` answers neither 401 `basket_token_required` nor 404 `basket_gone`:
 without a token, or for a signed-in user without a basket, it answers an empty basket. Every operation answers 422 `invalid` for an input that fails its schema, and 401 `unauthorized`
 when its policy needs a signed-in user.
