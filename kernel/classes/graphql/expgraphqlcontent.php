@@ -212,9 +212,11 @@ class expGraphQLContent
      * The information collector fields: what a form view (a contact form, a poll) needs to post to content/action
      * as the PHP design does, with the field names ContentObjectAttribute_*_<attributeId>.
      *
-     * @return array[] one array per collector field, in the order of the class (see formField())
+     * @param bool $all every field, not only the information collectors (a form view also names fields of its own
+     *                  in its inputs, such as a honeypot's)
+     * @return array[] one array per field, in the order of the class (see formField())
      */
-    public function formFields()
+    public function formFields( $all = false )
     {
         $fields = array();
         foreach ( $this->dataMap() as $attribute )
@@ -222,7 +224,7 @@ class expGraphQLContent
             if ( !$attribute instanceof eZContentObjectAttribute )
                 continue;
             $classAttribute = $attribute->contentClassAttribute();
-            if ( !$classAttribute instanceof eZContentClassAttribute || !$classAttribute->attribute( 'is_information_collector' ) )
+            if ( !$classAttribute instanceof eZContentClassAttribute || ( !$all && !$classAttribute->attribute( 'is_information_collector' ) ) )
                 continue;
             $fields[] = self::formField( $attribute, $classAttribute );
         }
@@ -232,7 +234,7 @@ class expGraphQLContent
     /**
      * @param eZContentObjectAttribute $attribute
      * @param eZContentClassAttribute $classAttribute its class attribute
-     * @return array identifier, attributeId, name, description, datatype, required, rows (a text block's rows),
+     * @return array identifier, attributeId, name, description, datatype, required, collector, rows (a text block's rows),
      *               value (the stored text of a text field) and checked (a checkbox's stored state)
      */
     public static function formField( eZContentObjectAttribute $attribute, eZContentClassAttribute $classAttribute )
@@ -246,6 +248,7 @@ class expGraphQLContent
             'description' => (string)$classAttribute->description(),
             'datatype' => $datatype,
             'required' => (bool)$classAttribute->attribute( 'is_required' ),
+            'collector' => (bool)$classAttribute->attribute( 'is_information_collector' ),
             'rows' => $datatype === 'eztext' ? (int)$classAttribute->attribute( 'data_int1' ) : null,
             'value' => $text ? (string)$attribute->attribute( 'data_text' ) : null,
             'checked' => $datatype === 'ezboolean' ? (int)$attribute->attribute( 'data_int' ) === 1 : null,

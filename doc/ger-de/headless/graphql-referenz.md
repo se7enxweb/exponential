@@ -316,7 +316,7 @@ Inline-Fragment auf ihrem Typ gelesen:
 | `locations` | `[Location!]!` | jeder Ort, den der Benutzer lesen darf |
 | `parent` | `Content` | der Inhalt des Elternortes des Ortes, über den er erreicht wurde |
 | `children(...)` | `ContentConnection!` | die Inhalte unter diesem Ort (dieselben Argumente wie das `children` der Wurzel, ohne `parentId` und `language`) |
-| `formFields` | `[FormField!]!` | seine Felder zum Sammeln von Informationen (ein Kontaktformular, eine Umfrage) in der Reihenfolge der Klasse; `[]` bei Inhalten, die nichts sammeln (siehe „Formularfelder“ unten) |
+| `formFields(all:)` | `[FormField!]!` | seine Felder zum Sammeln von Informationen (ein Kontaktformular, eine Umfrage) in der Reihenfolge der Klasse; `[]` bei Inhalten, die nichts sammeln; `all: true` liefert alle Felder (siehe „Formularfelder“ unten) |
 
 **Formularfelder.** Eine Formularansicht (das Kontaktformular des media-Designs, eine Umfrage) sendet an
 `content/action` des Kernels, mit `ActionCollectInformation=1`, `ContentNodeID`, `ContentObjectID`, `ViewMode` und
@@ -331,13 +331,16 @@ speichert und verschickt die Sammlung wie gewohnt.
 | `name`, `description` | `String!` | Name und Beschreibung des Klassenattributs, für die Beschriftung |
 | `datatype` | `String!` | `ezstring`, `eztext`, `ezemail`, `ezboolean` ... |
 | `required` | `Boolean!` | das Klassenattribut ist ein Pflichtfeld |
+| `collector` | `Boolean!` | es sammelt Informationen (ohne `all: true` immer `true`) |
 | `rows` | `Int` | die Zeilen eines Textblocks `eztext` (seine Klasseneinstellung), sonst `null` |
 | `value` | `String` | der gespeicherte Text eines Textfelds (der Vorgabewert des Formulars), sonst `null` |
 | `checked` | `Boolean` | der gespeicherte Zustand einer Checkbox `ezboolean`, sonst `null` |
 
 Die Namen der Eingabefelder sind die der Datentypen: `ContentObjectAttribute_ezstring_data_text_<id>` (`ezstring`),
 `ContentObjectAttribute_data_text_<id>` (`eztext`, `ezemail`) und `ContentObjectAttribute_data_boolean_<id>`
-(`ezboolean`). `formFields` liest keine gesammelten Daten: Was Besucher gesendet haben, bleibt im Kernel.
+(`ezboolean`). Ein Template kann ein Eingabefeld auch nach einem Feld benennen, das nichts sammelt (der Honeypot des
+media-Designs nutzt die ID von `honeypot_field_name`): `formFields(all: true)` liefert alle Felder mit ihrem Merkmal
+`collector`. `formFields` liest keine gesammelten Daten: Was Besucher gesendet haben, bleibt im Kernel.
 
 ```graphql
 {
@@ -1043,11 +1046,11 @@ interface Content {
   location: Location  mainLocation: Location  locations: [Location!]!  parent: Content
   children(classes: [String!], sortField: ContentSortField, sortOrder: SortOrder, depth: Int = 1,
            limit: Int, offset: Int, first: Int, after: String): ContentConnection!
-  formFields: [FormField!]!
+  formFields(all: Boolean = false): [FormField!]!
 }
 type FormField {
   identifier: String!  attributeId: Int!  name: String!  description: String!  datatype: String!  required: Boolean!
-  rows: Int  value: String  checked: Boolean
+  collector: Boolean!  rows: Int  value: String  checked: Boolean
 }
 type Location {
   id: Int!  remoteId: String  parentId: Int  depth: Int!  pathString: String!  priority: Int

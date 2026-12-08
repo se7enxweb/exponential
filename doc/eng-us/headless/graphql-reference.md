@@ -315,7 +315,7 @@ on its type:
 | `locations` | `[Location!]!` | every location the user may read |
 | `parent` | `Content` | the content of the parent of the location it was reached by |
 | `children(...)` | `ContentConnection!` | the content below that location (same arguments as the root `children`, without `parentId` and `language`) |
-| `formFields` | `[FormField!]!` | its information collector fields (a contact form, a poll) in the order of the class; `[]` for content that collects nothing (see "Form fields" below) |
+| `formFields(all:)` | `[FormField!]!` | its information collector fields (a contact form, a poll) in the order of the class; `[]` for content that collects nothing; `all: true` lists every field (see "Form fields" below) |
 
 **Form fields.** A form view (the media design's contact form, a poll) posts to the kernel's `content/action` with
 `ActionCollectInformation=1`, `ContentNodeID`, `ContentObjectID`, `ViewMode` and one input per information collector,
@@ -329,13 +329,16 @@ what the PHP template posts and the kernel validates, stores and mails the colle
 | `name`, `description` | `String!` | the class attribute's name and description, for the label |
 | `datatype` | `String!` | `ezstring`, `eztext`, `ezemail`, `ezboolean` ... |
 | `required` | `Boolean!` | the class attribute is required |
+| `collector` | `Boolean!` | it is an information collector (always `true` without `all: true`) |
 | `rows` | `Int` | the rows of an `eztext` text block (its class setting), else `null` |
 | `value` | `String` | the stored text of a text field (the form's default), else `null` |
 | `checked` | `Boolean` | the stored state of an `ezboolean` checkbox, else `null` |
 
 The input names are the datatypes' own: `ContentObjectAttribute_ezstring_data_text_<id>` (`ezstring`),
 `ContentObjectAttribute_data_text_<id>` (`eztext`, `ezemail`) and `ContentObjectAttribute_data_boolean_<id>`
-(`ezboolean`). `formFields` reads no collected data: what visitors sent stays in the kernel.
+(`ezboolean`). A template may also name an input after a field that collects nothing (the media design's
+honeypot uses the id of `honeypot_field_name`): `formFields(all: true)` lists every field with its `collector` flag.
+`formFields` reads no collected data: what visitors sent stays in the kernel.
 
 ```graphql
 {
@@ -1021,11 +1024,11 @@ interface Content {
   location: Location  mainLocation: Location  locations: [Location!]!  parent: Content
   children(classes: [String!], sortField: ContentSortField, sortOrder: SortOrder, depth: Int = 1,
            limit: Int, offset: Int, first: Int, after: String): ContentConnection!
-  formFields: [FormField!]!
+  formFields(all: Boolean = false): [FormField!]!
 }
 type FormField {
   identifier: String!  attributeId: Int!  name: String!  description: String!  datatype: String!  required: Boolean!
-  rows: Int  value: String  checked: Boolean
+  collector: Boolean!  rows: Int  value: String  checked: Boolean
 }
 type Location {
   id: Int!  remoteId: String  parentId: Int  depth: Int!  pathString: String!  priority: Int

@@ -101,16 +101,16 @@ class expGraphQLFormFieldsTest extends PHPUnit\Framework\TestCase
 
     public function testFormFieldsListTheInformationCollectorsInClassOrder()
     {
-        $answer = self::read( 'formFields { identifier attributeId name datatype required rows value checked }' );
+        $answer = self::read( 'formFields { identifier attributeId name datatype required collector rows value checked }' );
         $this->assertArrayNotHasKey( 'errors', $answer, json_encode( $answer ) );
         $this->assertSame( array(
-            array( 'identifier' => 'sender_first_name', 'attributeId' => 12, 'name' => 'First name', 'datatype' => 'ezstring', 'required' => true,
+            array( 'identifier' => 'sender_first_name', 'attributeId' => 12, 'name' => 'First name', 'datatype' => 'ezstring', 'required' => true, 'collector' => true,
                    'rows' => null, 'value' => '', 'checked' => null ),
-            array( 'identifier' => 'sender_email', 'attributeId' => 13, 'name' => 'E-mail', 'datatype' => 'ezemail', 'required' => true,
+            array( 'identifier' => 'sender_email', 'attributeId' => 13, 'name' => 'E-mail', 'datatype' => 'ezemail', 'required' => true, 'collector' => true,
                    'rows' => null, 'value' => '', 'checked' => null ),
-            array( 'identifier' => 'sender_message', 'attributeId' => 14, 'name' => 'Message', 'datatype' => 'eztext', 'required' => false,
+            array( 'identifier' => 'sender_message', 'attributeId' => 14, 'name' => 'Message', 'datatype' => 'eztext', 'required' => false, 'collector' => true,
                    'rows' => 5, 'value' => '', 'checked' => null ),
-            array( 'identifier' => 'gdpr_consent', 'attributeId' => 15, 'name' => 'GDPR consent', 'datatype' => 'ezboolean', 'required' => true,
+            array( 'identifier' => 'gdpr_consent', 'attributeId' => 15, 'name' => 'GDPR consent', 'datatype' => 'ezboolean', 'required' => true, 'collector' => true,
                    'rows' => null, 'value' => null, 'checked' => true ),
         ), $answer['data']['node']['formFields'] );
     }
@@ -124,6 +124,15 @@ class expGraphQLFormFieldsTest extends PHPUnit\Framework\TestCase
         $answer = self::read( '... on Content { formFields { attributeId } }' );
         $this->assertArrayNotHasKey( 'errors', $answer, json_encode( $answer ) );
         $this->assertSame( array( 12, 13, 14, 15 ), array_column( $answer['data']['node']['formFields'], 'attributeId' ) );
+    }
+
+    public function testAllListsEveryFieldWithItsCollectorFlag()
+    {
+        $answer = self::read( 'formFields(all: true) { identifier attributeId collector value }' );
+        $this->assertArrayNotHasKey( 'errors', $answer, json_encode( $answer ) );
+        $this->assertSame( array( 'identifier' => 'title', 'attributeId' => 11, 'collector' => false, 'value' => 'Contact' ),
+                           $answer['data']['node']['formFields'][0] );
+        $this->assertSame( array( 11, 12, 13, 14, 15 ), array_column( $answer['data']['node']['formFields'], 'attributeId' ) );
     }
 
     public function testAnAttributeNamedFormFieldsDoesNotHideTheField()
