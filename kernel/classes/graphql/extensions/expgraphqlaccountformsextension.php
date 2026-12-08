@@ -82,10 +82,9 @@ class expGraphQLAccountFormsExtension implements expGraphQLSchemaExtension
      */
     protected function formsType( expGraphQLTypes $types )
     {
-        $source = $this->source;
         $login = $this->loginType( $types );
         $profile = $this->profileType( $types );
-        return $types->register( 'AccountForms', function () use ( $source, $login, $profile ) {
+        return $types->register( 'AccountForms', function () use ( $login, $profile ) {
             return new ObjectType( array(
                 'name' => 'AccountForms',
                 'description' => 'The user pages of the session of the request.',
