@@ -24943,7 +24943,7 @@ c1b40345a7e4662d4b036fd3ed14daf9  kernel/classes/api/sets/expapiauditoperations.
 99c2ee8694617e4bed2c43edb1b2ead7  kernel/classes/api/sets/expapii18noperations.php
 0a8076612e5f4f9fb542b8bbbb79e155  kernel/classes/api/sets/expapimediaoperations.php
 fad818d5ecda036ceee6fb51691fb10c  kernel/classes/api/sets/expapisearchoperations.php
-b5dd8adc355bc0ac7916102da979e625  kernel/classes/api/sets/expapiseooperations.php
+d7697901ddd78a8b7332ebcdabbf77fe  kernel/classes/api/sets/expapiseooperations.php
 6a91fd8666b706437e1224a123ab6ccf  kernel/classes/api/sets/expapisiteoperations.php
 010b205a0e88dbce9e0a67b7738242a2  kernel/classes/api/sets/expapitronoperations.php
 cd0f0376a1647d49dfe8fe8726b5d343  kernel/classes/api/sets/expapiwebhookoperations.php
@@ -29736,7 +29736,7 @@ da9a0ffaac6fa930e3463c7df32f64a4  tests/tests/kernel/classes/api/expApiEzjscoreB
 b7791adac6ebe8e3797b5c6fb9ef16b2  tests/tests/kernel/classes/api/expApiMediaOperationsTest.php
 a65de98c3bd7197e2515c4ebb3bc6324  tests/tests/kernel/classes/api/expApiOperationTest.php
 0f8e3de1983c033cab69fb51d9f4d177  tests/tests/kernel/classes/api/expApiSearchOperationsTest.php
-7c3fb5beaa8ab1c106bb5067aec22769  tests/tests/kernel/classes/api/expApiSeoOperationsTest.php
+0ba22b7385369f4770195960b2e1c521  tests/tests/kernel/classes/api/expApiSeoOperationsTest.php
 e2124dc8e4e5582975fe872e69828c32  tests/tests/kernel/classes/api/expApiSiteOperationsTest.php
 09d2205467e93525b8808a22db5d672b  tests/tests/kernel/classes/api/expApiTronOperationsTest.php
 eaebab2a5cc1f15e71ae1e07a423490a  tests/tests/kernel/classes/api/expApiWebhookOperationsTest.php
@@ -32125,7 +32125,7 @@ a8f5a866c7c6554560f0e7935ed4ebfb  doc/ger-de/headless/kompatibilitaet-und-upgrad
 cc7eb59eba5e81ed9a6ed952bb3a389d  doc/ger-de/headless/README.md
 aa948bd9c810de631efa9e1e35c6a247  doc/ger-de/headless/analyse-und-audit.md
 9f6466990e01f58690e4173e3e0620ec  doc/ger-de/headless/rezepte.md
-ecc6ff82f582ad67e3f775e4ca1b8035  doc/ger-de/headless/seo-und-routing.md
+103c405b90514d5df26419904c1961eb  doc/ger-de/headless/seo-und-routing.md
 7667c45dc184549427c2ac7d12cecd3d  doc/ger-de/headless/sprachen-i18n.md
 43354b21fb94a1dae1be9edfa4b03ffb  doc/ger-de/headless/suche.md
 f81bb9f1cf07b0e236b204500bfb2e2e  doc/ger-de/headless/tron-werkzeuge.md
@@ -32139,7 +32139,7 @@ aabf680cc524a327fc245cabda743c5e  doc/ger-de/headless/ueberblick.md
 7a64a62764d9848ec09147013544a427  doc/eng-us/headless/astro-react-in-10-minutes.md
 c052b894e73ab899a117ebee29c577d9  doc/eng-us/headless/rest-and-openapi.md
 09c2d231f6edee45d781fe0eeec45bb2  doc/eng-us/headless/search.md
-3b5537165c15c2a8f96aa4f8c0eb855e  doc/eng-us/headless/seo-and-routing.md
+8ea11da1801df3accd8dc0741d4ab75d  doc/eng-us/headless/seo-and-routing.md
 5763bc96f707fbee4381a8da2120d56d  doc/ger-de/headless/astro-react-in-10-minuten.md
 e29d33fd90fcab8d03085f56f36329d7  doc/ger-de/headless/rest-und-openapi.md
 f64b47c031b27dc712f83642e097215b  kernel/classes/contentapi/expcontentapi.php
@@ -32267,10 +32267,10 @@ b831a8cfdb7941ef2dca99adb5071c94  doc/ger-de/headless/formulare.md
 57b9e57b798da2780275631e68a384ea  doc/ger-de/headless/handel.md
 4abf0b9c659161c9b915d71aba22a391  doc/ger-de/headless/layouts.md
 71fc10fff594a4a8ec1970469a808f3d  doc/ger-de/headless/massenoperationen-und-jobs.md
-a2bfe94f83d9796d461c0ec0e903fbf5  doc/eng-us/headless/view-resolve.md
-ccb464c8a0c1f17f081beaeb30666d15  doc/ger-de/headless/ansicht-aufloesen.md
-f4dbdd459ff23e19ef55935d83334a79  kernel/classes/api/sets/expapiviewoperations.php
+d2d162a7d71f4dec96fd9bab563de78e  doc/eng-us/headless/view-resolve.md
+4ecd0ef06bd6132381b71e4a25b17e76  doc/ger-de/headless/ansicht-aufloesen.md
+26499ed1133963ee28498cf20eccd5dd  kernel/classes/api/sets/expapiviewoperations.php
 eafb3fe256afe08b80985b14a5b0ad6d  openspec/changes/add-api-view-resolve/proposal.md
 a52ebfc9932a739a24d09f7025eea4ee  openspec/changes/add-api-view-resolve/specs/api/view/spec.md
 13c3c1d1bfd07f407bb6c51a8c2f5658  openspec/changes/add-api-view-resolve/tasks.md
-5aca64d21443d8d24dd93866bd0a5ab9  tests/tests/kernel/classes/api/expApiViewOperationsTest.php
+54a495a3965ea4bfbfb32e12cbf7f76c  tests/tests/kernel/classes/api/expApiViewOperationsTest.php
