@@ -22,6 +22,7 @@ class expGraphQLDynamicTestLayoutsSource extends expGraphQLLayoutsSource
             array( 'id' => 1, 'block_id' => 407, 'collection_type' => 'dynamic', 'offset_value' => 0, 'limit_value' => 3 ),
             array( 'id' => 2, 'block_id' => 20, 'collection_type' => 'manual', 'offset_value' => 0, 'limit_value' => 0 ),
             array( 'id' => 3, 'block_id' => 415, 'collection_type' => 'dynamic', 'offset_value' => 2, 'limit_value' => 4 ),
+            array( 'id' => 4, 'block_id' => 30, 'collection_type' => 'manual', 'offset_value' => 1, 'limit_value' => 2 ),
         );
         return array_values( array_filter( $rows, function ( $row ) use ( $blockIds ) { return in_array( $row['block_id'], $blockIds, true ); } ) );
     }
@@ -29,7 +30,10 @@ class expGraphQLDynamicTestLayoutsSource extends expGraphQLLayoutsSource
     protected function collectionItemRows( array $collectionIds )
     {
         $this->ran[] = 'items:' . implode( ',', $collectionIds );
-        return array( array( 'collection_id' => 2, 'value_id' => 11 ), array( 'collection_id' => 2, 'value_id' => 0 ), array( 'collection_id' => 2, 'value_id' => 12 ) );
+        $rows = array( array( 'collection_id' => 2, 'value_id' => 11 ), array( 'collection_id' => 2, 'value_id' => 0 ), array( 'collection_id' => 2, 'value_id' => 12 ),
+                       array( 'collection_id' => 4, 'value_id' => 41 ), array( 'collection_id' => 4, 'value_id' => 42 ), array( 'collection_id' => 4, 'value_id' => 43 ),
+                       array( 'collection_id' => 4, 'value_id' => 44 ) );
+        return array_values( array_filter( $rows, function ( $row ) use ( $collectionIds ) { return in_array( $row['collection_id'], $collectionIds, true ); } ) );
     }
 
     protected function dynamicResult( array $row, $blockId, $pageNodeId = null )
@@ -87,6 +91,15 @@ class expGraphQLLayoutsDynamicCollectionTest extends PHPUnit\Framework\TestCase
         $this->assertNull( $answer[99], 'no collection' );
         // the dynamic collections run with their own offset and limit; the items table is read for the manual one only
         $this->assertSame( array( 'dynamic:407:0:3', 'dynamic:415:2:4', 'items:2' ), $source->ran );
+    }
+
+    public function testAManualCollectionKeepsItsOffsetAndLimit()
+    {
+        $source = new expGraphQLDynamicTestLayoutsSource();
+        $answer = $source->collectionsOf( array( 30, 20 ) );
+        $this->assertSame( array( 'type' => 'manual', 'offset' => 1, 'limit' => 2, 'nodeIds' => array( 42, 43 ), 'total' => 4 ), $answer[30],
+                           'the items the page shows (offset 1, limit 2) and the total of all placed by hand' );
+        $this->assertSame( array( 11, 12 ), $answer[20]['nodeIds'], 'no offset and no limit: all of them' );
     }
 
     public function testTheCollectionsOfAPageRunForThatPage()

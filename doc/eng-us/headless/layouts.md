@@ -35,7 +35,7 @@ is active in the siteaccess.
 - **Block identity.** A block's `uuid` stays the same in the draft and after the publish; its `id` changes with every
   copy. Key your components by `uuid`.
 - **Items.** `items` lists the content of a block's collection, as `Content` (ask for the fields your component
-  needs): the content placed by hand, or the result of a dynamic collection's query as the classic page renders it;
+  needs): the content placed by hand (within the collection's stored offset and limit, as the page shows it), or the result of a dynamic collection's query as the classic page renders it;
   `collectionType` says which kind a block has. For `layout(urlAlias:)` and `Location.layout` a dynamic collection runs for that page, so a list of the page's own children, a list without the page itself and the content of the page's topic answer as on the page; `layout(id:)` and `layout(identifier:)` name no page. `totalCount` is the number of items of the whole collection (all results of a dynamic collection's query, `items` being one page of them), for paging; null for a block without a collection.
 - **Rendering.** The API gives data: map `definition` (and `viewType`) to your own components, and keep a fallback
   for definitions you do not know.

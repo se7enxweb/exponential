@@ -321,6 +321,13 @@ class expGraphQLLayoutsSource
                     $answer[$blockId]['total']++;
                 }
             }
+            // a manual collection's stored offset and limit, as the page applies them (expLayoutsManualQueryHandler)
+            foreach ( $byId as $blockId )
+            {
+                $c = $answer[$blockId];
+                if ( $c['offset'] > 0 || $c['limit'] > 0 )
+                    $answer[$blockId]['nodeIds'] = array_values( array_slice( $c['nodeIds'], $c['offset'], $c['limit'] > 0 ? $c['limit'] : null ) );
+            }
         }
         return $answer;
     }

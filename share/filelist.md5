@@ -25459,7 +25459,7 @@ b67fc8e6a30a8e1a8c08a38e0be4769c  kernel/classes/graphql/expgraphqlsubscriptions
 f92f94a4d3441adb689f5f678f58f4a2  kernel/classes/graphql/expgraphqlwebhooks.php
 b1e66c757ee7f8543f8b4f34ac8a00a2  kernel/classes/graphql/expgraphqlwriter.php
 b779ba6854513b7f8527c0e1d60a00a6  kernel/classes/graphql/extensions/expgraphqllayoutsextension.php
-f24124b598864bda991d0ebc2ca949fc  kernel/classes/graphql/extensions/expgraphqllayoutssource.php
+46c6c0e8d1ac57907ea9bf7034361ffc  kernel/classes/graphql/extensions/expgraphqllayoutssource.php
 ee50a43f841150ad469290b14dab4d95  kernel/classes/graphql/extensions/expgraphqltagsextension.php
 7cc12b7c83a2c0492effe32563d66ad1  kernel/classes/graphql/extensions/expgraphqltagssource.php
 cd960512e464fc9010dad3e7843a0dd8  kernel/classes/graphql/rest/expgraphqlrestcontroller.php
@@ -30157,7 +30157,7 @@ ada12a27bcfadf71919b4c8019d3cafd  tests/tests/kernel/classes/ezxFormTokenCompare
 dabd0190b7e61dca150b7236f9593d27  tests/tests/kernel/classes/graphql/expGraphQLBenchTest.php
 d3342c430a38267db60efb41d1718241  tests/tests/kernel/classes/graphql/expGraphQLDatatypesTest.php
 892a0cf653747c07d4b40858094f11cd  tests/tests/kernel/classes/graphql/expGraphQLEventKindsTest.php
-55c6a190d46cc9d44611cf04ded0e054  tests/tests/kernel/classes/graphql/expGraphQLLayoutsDynamicCollectionTest.php
+514ee730a0a7b8dfd130ce2ea9175043  tests/tests/kernel/classes/graphql/expGraphQLLayoutsDynamicCollectionTest.php
 4c99449d3721b6646bdc3624b465c274  tests/tests/kernel/classes/graphql/expGraphQLLayoutsExtensionTest.php
 2747cbf13120a40a1f8354122c219858  tests/tests/kernel/classes/graphql/expGraphQLLibraryMissingTest.php
 f1a07634f6c4a53a484b6228653af6d5  tests/tests/kernel/classes/graphql/expGraphQLMessageTest.php
@@ -32260,12 +32260,12 @@ ae15f40c3d2006d19dafd918ab8cbfe8  doc/eng-us/headless/bulk-and-jobs.md
 26363937592b90bb41d83f1cf02014f9  doc/eng-us/headless/cache.md
 90bc3635509528b5ac3901a10c40358c  doc/eng-us/headless/commerce.md
 a63bcb528058b13da818dbfe5579a051  doc/eng-us/headless/forms.md
-3ca3b50a9e17e1fe6d4c6b93eac285af  doc/eng-us/headless/layouts.md
+ae60e797db7f44d95281478eb3f7d02b  doc/eng-us/headless/layouts.md
 91bcc8ac7188c955cd5a8089e78b9759  doc/ger-de/bc/6.0/headless-api.md
 547e2251dcfa1b70aca49a1bbcfcfa31  doc/ger-de/headless/cache.md
 b831a8cfdb7941ef2dca99adb5071c94  doc/ger-de/headless/formulare.md
 57b9e57b798da2780275631e68a384ea  doc/ger-de/headless/handel.md
-4abf0b9c659161c9b915d71aba22a391  doc/ger-de/headless/layouts.md
+87626c733b527c3177e160de9432054a  doc/ger-de/headless/layouts.md
 71fc10fff594a4a8ec1970469a808f3d  doc/ger-de/headless/massenoperationen-und-jobs.md
 a2bfe94f83d9796d461c0ec0e903fbf5  doc/eng-us/headless/view-resolve.md
 ccb464c8a0c1f17f081beaeb30666d15  doc/ger-de/headless/ansicht-aufloesen.md
