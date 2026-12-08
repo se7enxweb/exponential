@@ -5,18 +5,21 @@
  *
  *   tag(id | remoteId | path, language): Tag       one tag (path: the keywords from the top, food/pasta)
  *   tags(parentId, keyword, limit, offset, language): [Tag!]!   the tags below a tag (0: the top), or by keyword
+ *   tagCloud(locationId, classIdentifier, sortBy, limit, offset, language): [TagCloudItem!]!   the tags of the content
+ *       below a location with their use counts and sizes (eztagscloud())
  *   the eztags fields of content: [Tag!]!
  *
  * A Tag has its keyword in a translation, its place in the tree (parent, children, path), its synonyms and main tag,
  * and content: the content tagged with it (or a synonym of it), a list as every list, as the user may read it. The
- * root queries answer only for a user with the policy tags/read; the tags of a content's field are part of the
- * content and need none.
+ * root queries tag and tags answer only for a user with the policy tags/read; the tags of a content's field and the
+ * tag cloud (the tags of content the user may read) are part of that content and need none.
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
  * @package kernel
  */
 
+use GraphQL\Type\Definition\EnumType;
 use GraphQL\Type\Definition\ObjectType;
 use GraphQL\Type\Definition\Type;
 
@@ -100,7 +103,81 @@ class expGraphQLTagsExtension implements expGraphQLSchemaExtension
                     return $source->children( (int)$args['parentId'], $limit, $offset, $language );
                 },
             ),
+            'tagCloud' => array(
+                'type' => Type::nonNull( Type::listOf( Type::nonNull( $this->tagCloudItemType( $types ) ) ) ),
+                'description' => 'The tags of the content below a location (default: the root of the siteaccess), each with how many objects use it '
+                               . 'and its size in the cloud (100 to 200 percent), as the template operator eztagscloud() lists them.',
+                'args' => array( 'locationId' => array( 'type' => Type::int(), 'description' => 'Below this location (itself left out); default: the root of the siteaccess.' ),
+                                 'classIdentifier' => array( 'type' => Type::string(), 'description' => 'Only content of this class.' ),
+                                 'sortBy' => array( 'type' => $this->tagCloudSortType( $types ), 'defaultValue' => 'keyword', 'description' => 'KEYWORD (the default), KEYWORD_DESC, COUNT or COUNT_DESC.' ),
+                                 'limit' => array( 'type' => Type::int() ), 'offset' => array( 'type' => Type::int() ) ) + $language,
+                'complexity' => function ( $childrenComplexity, $args ) { return 1 + $childrenComplexity * expGraphQLConnection::complexityCount( $args ); },
+                'resolve' => function ( $root, $args, expGraphQLContext $ctx ) use ( $source ) {
+                    // the tags of content the user may read are part of that content: no tags/read, as the tags of a field
+                    $siteAccess = $ctx->repository->siteAccess();
+                    $locationId = isset( $args['locationId'] ) ? (int)$args['locationId'] : (int)$siteAccess['rootNodeId'];
+                    $ctx->noteCacheTags( array( 'dq', 'p' . $locationId ) );
+                    list( $limit, $offset ) = expGraphQLConnection::page( $args );
+                    $cloud = $source->cloud( $locationId, isset( $args['classIdentifier'] ) ? (string)$args['classIdentifier'] : '',
+                                             (string)$args['sortBy'], $limit, $offset, isset( $args['language'] ) ? (string)$args['language'] : false );
+                    return self::withFontSizes( $cloud );
+                },
+            ),
         );
+    }
+
+    /**
+     * The size of each tag in the cloud, as eztags' eZTagsCloud normalizes it: 100 percent for the least used tag of
+     * the list, 200 for the most used, in proportion between.
+     *
+     * @param array[] $cloud each array( 'tag' => ..., 'count' => int )
+     * @return array[] the same, each with fontSize
+     */
+    public static function withFontSizes( array $cloud )
+    {
+        if ( !$cloud )
+            return array();
+        $counts = array_map( function ( array $item ) { return (int)$item['count']; }, $cloud );
+        $min = min( $counts );
+        $spread = max( $counts ) - $min;
+        $step = 100 / ( $spread == 0 ? 1 : $spread );
+        foreach ( $cloud as $i => $item )
+            $cloud[$i]['fontSize'] = 100 + ( (int)$item['count'] - $min ) * $step;
+        return $cloud;
+    }
+
+    /**
+     * @param expGraphQLTypes $types
+     * @return ObjectType
+     */
+    public function tagCloudItemType( expGraphQLTypes $types )
+    {
+        $tag = $this->tagType( $types );
+        return $types->register( 'TagCloudItem', function () use ( $tag ) {
+            return new ObjectType( array(
+                'name' => 'TagCloudItem',
+                'description' => 'A tag of a tag cloud: the tag, how many objects below the location use it, its size.',
+                'fields' => array(
+                    'tag' => array( 'type' => Type::nonNull( $tag ), 'resolve' => function ( array $i ) { return $i['tag']; } ),
+                    'count' => array( 'type' => Type::nonNull( Type::int() ), 'resolve' => function ( array $i ) { return (int)$i['count']; } ),
+                    'fontSize' => array( 'type' => Type::nonNull( Type::float() ), 'description' => 'Percent, 100 (the least used) to 200 (the most used).',
+                                         'resolve' => function ( array $i ) { return (float)$i['fontSize']; } ),
+                ),
+            ) );
+        } );
+    }
+
+    /**
+     * @param expGraphQLTypes $types
+     * @return EnumType
+     */
+    public function tagCloudSortType( expGraphQLTypes $types )
+    {
+        return $types->register( 'TagCloudSort', function () {
+            return new EnumType( array( 'name' => 'TagCloudSort', 'description' => 'The order of a tag cloud.',
+                                        'values' => array( 'KEYWORD' => array( 'value' => 'keyword' ), 'KEYWORD_DESC' => array( 'value' => 'keyword_desc' ),
+                                                           'COUNT' => array( 'value' => 'count' ), 'COUNT_DESC' => array( 'value' => 'count_desc' ) ) ) );
+        } );
     }
 
     /**

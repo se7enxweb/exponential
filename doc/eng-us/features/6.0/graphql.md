@@ -216,7 +216,7 @@ type Query {
 | `content` | a content object at its main location, by exactly one of its id or its remote id |
 | `children` | the content below a location (see [Lists](#lists-limit-and-offset-or-cursors)) |
 | `search` | content the search engine finds, by text and filters (see [Search](#search)) |
-| `tag`, `tags` | tags of eztags (see [Tags](#tags)) |
+| `tag`, `tags`, `tagCloud` | tags of eztags and the tag cloud of a location (see [Tags](#tags)) |
 | `layout` | a layout of the page builder (see [Layouts](#layouts)) |
 | `layoutDraft`, `layoutPreview` | the draft of a layout, and a layout with the drafts a preview token names (see [Changing layouts](#changing-layouts-drafts-blocks-publish)) |
 | `currentUser` | `id`, `login`, `name`, `anonymous`, `signedInBy` of the user the request runs as |
@@ -577,6 +577,24 @@ the root queries `tag` and `tags`, and every `eztags` field of content is a list
 - The parents, main tags and paths of a level are read in one batch.
 - `tag` and `tags` answer only for a user with the policy `tags/read` (else `null` and `[]`); the tags of a content's
   field are part of the content and need no policy of their own.
+
+The tag cloud of a location is the list the template operator `eztagscloud()` draws: the tags of the content below it
+(the location itself left out; published objects at their main location, visible, in the content languages), each with
+how many objects use it and its size in the cloud, 100 percent for the least used tag of the list and 200 for the most
+used:
+
+```graphql
+{
+  tagCloud(locationId: 89, sortBy: KEYWORD, limit: 100) {   # default: the root of the siteaccess, by keyword
+    count fontSize                                          # 18, 132.0
+    tag { keyword url }
+  }
+}
+```
+
+- `sortBy`: `KEYWORD` (the default), `KEYWORD_DESC`, `COUNT` or `COUNT_DESC`; `classIdentifier` counts only content of
+  that class; `limit` and `offset` as for every list (`MaxListLimit` caps the limit).
+- It counts only content the user may read, so like the tags of a field it needs no `tags/read`.
 
 ### Layouts
 
