@@ -49,7 +49,7 @@ berühren Exponential nie.
 
 ## Wunschliste
 
-`commerce.wishlist.get`, `.add`, `.remove`: nur angemeldete Benutzer, mit dem aktuellen Preis jedes Produkts.
+`commerce.wishlist.get`, `.add`, `.remove`: nur angemeldete Benutzer, mit der Anzahl jedes Eintrags (wie die Wunschzettel-Seite sie zeigt und speichert) und dem aktuellen Preis jedes Produkts.
 
 ## Probleme
 

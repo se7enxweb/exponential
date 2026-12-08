@@ -115,4 +115,19 @@ class expApiCommerceBasketTest extends PHPUnit\Framework\TestCase
         foreach ( array( 'commerce.wishlist.get', 'commerce.wishlist.add', 'commerce.wishlist.remove' ) as $id )
             $this->assertSame( array( 'user', true ), $policies[$id], $id );
     }
+
+    public function testAWishListItemCarriesItsCount()
+    {
+        $catalogue = new expApiOperationCatalogue( array( new expApiCommerceOperations() ), expApiOperationCatalogue::reservedPaths(), expApiOperationCatalogue::reservedSchemas() );
+        $item = expApiCommerceOperations::wishlistItemAnswer( 4, 57, 61, 'Yoga mat', 3, array( array( 'name' => 'Size', 'value' => 'L', 'additionalPrice' => 1.5 ) ), null );
+        $this->assertSame( 3, $item['count'] );
+        $this->assertNull( expApiCommerceOperations::wishlistItemAnswer( 4, 57, null, 'Gone', 1, array(), null )['nodeId'] );
+        $operation = $catalogue->operation( 'commerce.wishlist.get' );
+        $errors = expJsonSchemaValidator::validate( json_decode( json_encode( array( 'items' => array( $item ) ) ), true ), $catalogue->resolvable( $operation['output'] ) );
+        $this->assertSame( array(), $errors );
+        $this->assertNotSame( array(), expJsonSchemaValidator::validate( array( 'items' => array( array_diff_key( $item, array( 'count' => 1 ) ) ) ), $catalogue->resolvable( $operation['output'] ) ),
+                              'count is required' );
+    }
 }
+
+?>
