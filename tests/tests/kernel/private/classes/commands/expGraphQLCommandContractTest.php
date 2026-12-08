@@ -74,7 +74,7 @@ class expGraphQLCommandContractTest extends PHPUnit\Framework\TestCase
 
     const CONTENT_FIELDS = array( 'id', 'remoteId', 'name', 'classIdentifier', 'className', 'published', 'modified', 'language',
                                   'languages', 'mainLanguage', 'ownerId', 'ownerName', 'sectionId', 'url', 'urlAlias', 'location',
-                                  'mainLocation', 'locations', 'parent', 'children', 'currentVersion' );
+                                  'mainLocation', 'locations', 'parent', 'children', 'currentVersion', 'formFields' );
 
     const RESERVED_TYPES = array( 'Query', 'Mutation', 'Subscription', 'Content', 'Location', 'ContentConnection', 'ContentEdge',
                                   'PageInfo', 'ContentSortField', 'SortOrder', 'Image', 'ImageVariation', 'RichText', 'RichTextLink', 'BinaryFile',
@@ -86,7 +86,7 @@ class expGraphQLCommandContractTest extends PHPUnit\Framework\TestCase
                                   'LayoutBlockParameterInput', 'LayoutPreviewToken', 'PreviewVersion', 'PreviewVersionInput',
                                   'Upload', 'FieldInput', 'FieldFormat', 'MutationStatus', 'ContentPayload', 'PreviewToken',
                                   'ContentEvent', 'ContentEventKind', 'ContentEventDatum', 'ContentClass', 'ContentClassField', 'Migration', 'MigrationStatus', 'MigrationRun', 'MigrationRunEntry',
-                                  'JSONValue', 'OperationsSet', 'OperationsOperation', 'OperationsList', 'OperationsDetail' );
+                                  'JSONValue', 'OperationsSet', 'OperationsOperation', 'OperationsList', 'OperationsDetail', 'FormField' );
 
     const SORT_FIELDS = array( 'PATH', 'PUBLISHED', 'MODIFIED', 'SECTION', 'DEPTH', 'CLASS_IDENTIFIER', 'CLASS_NAME', 'PRIORITY', 'NAME', 'NODE_ID' );
 

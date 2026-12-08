@@ -189,7 +189,27 @@ class expGraphQLTypes
                                } ),
             'children' => $this->childrenField( function ( expGraphQLContent $c ) { return $c->location(); },
                                                 'The content below the location it was reached by.' ),
+            'formFields' => array( 'type' => function () use ( $types ) { return Type::nonNull( Type::listOf( Type::nonNull( $types->formField() ) ) ); },
+                                   'description' => 'Its information collector fields (a form: contact form, poll), in the order of the class; empty for content that collects nothing.',
+                                   'resolve' => function ( expGraphQLContent $c ) { return $c->formFields(); } ),
         );
+    }
+
+    /** @return ObjectType an information collector field: what posting it to content/action needs */
+    public function formField()
+    {
+        $string = Type::nonNull( Type::string() );
+        return $this->arrayType( 'FormField', 'An information collector field of a content: its input posts as ContentObjectAttribute_<datatype part>_<attributeId> to content/action (ActionCollectInformation).', array(
+            'identifier' => array( $string, 'identifier' ),
+            'attributeId' => array( Type::nonNull( Type::int() ), 'attributeId' ),
+            'name' => array( $string, 'name' ),
+            'description' => array( $string, 'description' ),
+            'datatype' => array( $string, 'datatype' ),
+            'required' => array( Type::nonNull( Type::boolean() ), 'required' ),
+            'rows' => array( Type::int(), 'rows' ),
+            'value' => array( Type::string(), 'value' ),
+            'checked' => array( Type::boolean(), 'checked' ),
+        ) );
     }
 
     /**
