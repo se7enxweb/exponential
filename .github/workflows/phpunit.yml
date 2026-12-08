@@ -933,7 +933,9 @@ jobs:
       # images in the Actions cache, one entry per pair of digests, and pulls from icr.io only when the cache has none
       # (or it does not load): up to three tries, 30 s and then 60 s apart. The images are not mirrored to a registry
       # of ours: IBM's licence for Db2 Community Edition and Informix Developer Edition does not allow redistributing
-      # them, and a cache entry is only the job's own copy.
+      # them, and a cache entry is only the job's own copy. Only a run that is not a pull request (the nightly run, a
+      # dispatch, a tag) writes the entry: about 4.3 GB for both rows in a repository cache of 10 GB, so writing it from
+      # every pull request would push out the Composer caches. A pull request reads its base branch's entry.
       - name: Restore the Db2 and Informix images from the cache
         id: ibm-images
         uses: actions/cache/restore@v6
@@ -969,7 +971,7 @@ jobs:
           echo "save=true" >> "$GITHUB_OUTPUT"
 
       - name: Save the Db2 and Informix images to the cache
-        if: steps.ibm-pull.outputs.save == 'true'
+        if: steps.ibm-pull.outputs.save == 'true' && github.event_name != 'pull_request'
         uses: actions/cache/save@v6
         with:
           path: ${{ runner.temp }}/ibm-images
