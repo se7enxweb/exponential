@@ -4,6 +4,7 @@
  * siteaccess (the kernel's own, or Solr through ezfind).
  *
  *   GET /api/content/v1/search/query     searchQuery     hits with highlights, sort, filters, facets (class, section)
+ *   GET /api/content/v1/search/page      searchPage      the site's search page (content/search) as its template sees it
  *   GET /api/content/v1/search/suggest   searchSuggest   type-ahead: titles of content and phrases others searched for
  *   GET /api/content/v1/search/top       searchTop       the phrases searched for most (search/stats, never public)
  *   GET /api/content/v1/search/spell     searchSpell     a corrected text, where the engine has a spell checker (ezfind)
@@ -120,7 +121,58 @@ class expApiSearchOperations implements expApiOperationEventProvider
 
     public function schemas()
     {
-        return $this->baseSchemas() + $this->savedSchemas();
+        return $this->baseSchemas() + $this->pageSchemas() + $this->savedSchemas();
+    }
+
+    /**
+     * The schemas of search.page: the site's search page (content/search) as its template sees it.
+     */
+    protected function pageSchemas()
+    {
+        $string = array( 'type' => 'string' );
+        $int = array( 'type' => 'integer' );
+        $bool = array( 'type' => 'boolean' );
+        $ref = function ( $name ) { return array( '$ref' => '#/components/schemas/' . $name ); };
+        return array(
+            'SearchPageClass' => array( 'type' => 'object', 'required' => array( 'id', 'identifier', 'name', 'count', 'selected' ),
+                                        'properties' => array( 'id' => $int, 'identifier' => $string, 'name' => $string,
+                                                               'count' => array( 'type' => array( 'integer', 'null' ), 'description' => 'Hits of the class; null when the engine does not count them.' ),
+                                                               'selected' => $bool ) ),
+            'SearchPageClassGroup' => array( 'type' => 'object', 'required' => array( 'id', 'name', 'classes' ),
+                                             'properties' => array( 'id' => $int, 'name' => $string,
+                                                                    'classes' => array( 'type' => 'array', 'items' => $ref( 'SearchPageClass' ) ) ) ),
+            'SearchPageLink' => array( 'type' => 'object', 'required' => array( 'type', 'label', 'query' ),
+                                       'properties' => array( 'type' => array( 'type' => 'string', 'description' => 'class, section, subtree, language, mode, ... (a chip), or spellcheck.' ),
+                                                              'label' => $string,
+                                                              'query' => array( 'type' => 'string', 'description' => 'The view parameters of the search it links to, e.g. /(text)/easter.' ) ) ),
+            'SearchPageHit' => array( 'type' => 'object', 'required' => array( 'nodeId', 'contentId', 'name', 'classIdentifier', 'className', 'urlAlias', 'published', 'exposed' ),
+                                      'properties' => array( 'nodeId' => $int, 'contentId' => $int, 'name' => $string, 'classIdentifier' => $string,
+                                                             'className' => $string,
+                                                             'urlAlias' => array( 'type' => 'string', 'description' => 'The URL alias of the location, without a leading slash.' ),
+                                                             'published' => array( 'type' => 'string', 'description' => 'ISO 8601.' ),
+                                                             'exposed' => array( 'type' => 'boolean', 'description' => 'The content API serves the class to the requester (its fields can be read there).' ) ) ),
+            'SearchPage' => array( 'type' => 'object',
+                                   'required' => array( 'requested', 'engine', 'text', 'textShortened', 'failed', 'total', 'offset', 'limit', 'sort', 'sorts',
+                                                        'hasFilters', 'query', 'chips', 'spellcheck', 'subtrees', 'classGroups', 'hits' ),
+                                   'properties' => array(
+                                       'requested' => array( 'type' => 'boolean', 'description' => 'A search was asked for (false: the empty page).' ),
+                                       'engine' => array( 'type' => 'string', 'description' => 'kernel (the built-in engine) or ezfind.' ),
+                                       'text' => $string, 'textShortened' => $bool,
+                                       'failed' => array( 'type' => 'boolean', 'description' => 'The engine could not run the search.' ),
+                                       'total' => $int, 'offset' => $int,
+                                       'limit' => array( 'type' => 'integer', 'description' => 'Hits per page.' ),
+                                       'sort' => array( 'type' => 'string', 'description' => 'The sort order in effect (name_asc, modified_desc, ...).' ),
+                                       'sorts' => array( 'type' => 'array', 'items' => $string, 'description' => 'The sort orders the engine offers, in the order of the filter bar.' ),
+                                       'hasFilters' => $bool,
+                                       'query' => array( 'type' => 'string', 'description' => 'This search as view parameters without the page: the suffix of the pager\'s addresses.' ),
+                                       'chips' => array( 'type' => 'array', 'items' => $ref( 'SearchPageLink' ), 'description' => 'The active filters, each linking to the search without it.' ),
+                                       'spellcheck' => array( 'oneOf' => array( $ref( 'SearchPageLink' ), array( 'type' => 'null' ) ), 'description' => '"Did you mean": the search with the corrected text (ezfind).' ),
+                                       'subtrees' => array( 'type' => 'array', 'items' => $int, 'description' => 'The node ids the search is limited to by the request.' ),
+                                       'classGroups' => array( 'type' => 'array', 'items' => $ref( 'SearchPageClassGroup' ),
+                                                               'description' => 'The content type filter as the site\'s search page offers it ([SiteSearchSuggestSettings] ExcludeClasses, IncludeClasses; classes without hits left out where the engine counts them).' ),
+                                       'hits' => array( 'type' => 'array', 'items' => $ref( 'SearchPageHit' ) ),
+                                   ) ),
+        );
     }
 
     /**
@@ -225,6 +277,14 @@ class expApiSearchOperations implements expApiOperationEventProvider
                    ) ),
                    'output' => array( '$ref' => '#/components/schemas/SearchResults' ), 'policy' => 'public',
                    'problems' => array( 400 => array( 'bad_request' ) ), 'handler' => array( __CLASS__, 'query' ) ),
+            array( 'id' => 'search.page', 'http' => array( 'GET', '/page' ),
+                   'summary' => 'The site\'s search page (content/search) as its template sees it: the search of view parameters, the filter bar (content types, sort orders), the active filters, "Did you mean", the page of hits and the pager\'s numbers, from the same engine and settings.',
+                   'input' => array( 'type' => 'object', 'additionalProperties' => false, 'properties' => array(
+                       'path' => array( 'type' => 'string', 'maxLength' => 2000, 'default' => '',
+                                        'description' => 'The view parameters of the address after content/search, e.g. /(text)/easter/(class)/2,16/(offset)/10; empty: the empty search page.' ),
+                   ) ),
+                   'output' => array( '$ref' => '#/components/schemas/SearchPage' ), 'policy' => 'public',
+                   'problems' => array( 400 => array( 'bad_request' ) ), 'handler' => array( __CLASS__, 'page' ) ),
             array( 'id' => 'search.suggest', 'http' => array( 'GET', '/suggest' ),
                    'summary' => 'Type-ahead: titles of content and phrases others searched for that start like the text.',
                    'input' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'q' ), 'properties' => array(
@@ -549,6 +609,117 @@ class expApiSearchOperations implements expApiOperationEventProvider
         }
         $call->addTags( array( 'exp-search' ) );
         return $answer;
+    }
+
+    /**
+     * @var callable|null tests: function( array $request, int $offset ): array the answer of
+     *                    expContentSearchFilters::fetch() instead of the installation's search
+     */
+    public static $pageSearch = null;
+
+    /**
+     * The view parameters of an address part (/(text)/easter/(offset)/10) as a view's $Params gives them, and the page.
+     *
+     * @param string $path
+     * @return array array( array( 'UserParameters' => name => raw value ), int offset )
+     */
+    public static function pageParameters( $path )
+    {
+        $user = array();
+        if ( preg_match_all( '#/\(([A-Za-z_]+)\)/([^/]*)#', (string)$path, $matches, PREG_SET_ORDER ) )
+        {
+            foreach ( $matches as $match )
+                $user[$match[1]] = $match[2];
+        }
+        $offset = isset( $user['offset'] ) && ctype_digit( $user['offset'] ) ? (int)$user['offset'] : 0;
+        return array( array( 'UserParameters' => $user ), $offset );
+    }
+
+    /**
+     * The content type filter as the site's search page (content/front_search_page.tpl) offers it: not in
+     * [SiteSearchSuggestSettings] ExcludeClasses, in IncludeClasses when the site lists some, and with hits (or
+     * chosen) where the engine counts them.
+     *
+     * @param array[] $groups expContentSearchFilters::classGroups()
+     * @param string[] $excluded
+     * @param string[] $included
+     * @return array[] SearchPageClassGroup
+     */
+    public static function offeredClassGroups( array $groups, array $excluded, array $included )
+    {
+        $out = array();
+        foreach ( $groups as $group )
+        {
+            $classes = array();
+            foreach ( $group['classes'] as $class )
+            {
+                if ( in_array( $class['identifier'], $excluded, true ) || ( $included && !in_array( $class['identifier'], $included, true ) ) )
+                    continue;
+                if ( !$class['selected'] && $class['count'] !== null && (int)$class['count'] <= 0 )
+                    continue;
+                $classes[] = array( 'id' => (int)$class['id'], 'identifier' => (string)$class['identifier'], 'name' => (string)$class['name'],
+                                    'count' => $class['count'] === null ? null : (int)$class['count'], 'selected' => (bool)$class['selected'] );
+            }
+            if ( $classes )
+                $out[] = array( 'id' => (int)$group['id'], 'name' => (string)$group['name'], 'classes' => $classes );
+        }
+        return $out;
+    }
+
+    /**
+     * search.page: the search of the site's search page, from the view parameters of its address.
+     */
+    public static function page( array $input, expApiOperationCall $call )
+    {
+        list( $params, $offset ) = self::pageParameters( isset( $input['path'] ) ? $input['path'] : '' );
+        $request = expContentSearchFilters::requestFromViewParameters( $params );
+        if ( self::$pageSearch !== null )
+            $page = call_user_func( self::$pageSearch, $request, $offset );
+        else
+        {
+            $filters = new expContentSearchFilters( $request, expContentSearchFilters::currentEngine(), expContentSearchFilters::currentCatalog() );
+            $page = $filters->fetch( $offset );
+        }
+        $ini = eZINI::instance();
+        $list = function ( $name ) use ( $ini ) {
+            return $ini->hasVariable( 'SiteSearchSuggestSettings', $name ) ? array_values( array_filter( (array)$ini->variable( 'SiteSearchSuggestSettings', $name ), 'is_string' ) ) : array();
+        };
+        $repository = null;
+        $hits = array();
+        foreach ( (array)$page['result'] as $node )
+        {
+            if ( $repository === null )
+                $repository = new expGraphQLRepository( expGraphQLClassCatalogue::cached()->readableBy( $call->user, $call->public ) );
+            if ( !$node instanceof eZContentObjectTreeNode )
+                continue;
+            $object = $node->object();
+            if ( !$object instanceof eZContentObject )
+                continue;
+            $identifier = (string)$object->attribute( 'class_identifier' );
+            $hits[] = array( 'nodeId' => (int)$node->attribute( 'node_id' ), 'contentId' => (int)$object->attribute( 'id' ),
+                             'name' => (string)$object->attribute( 'name' ), 'classIdentifier' => $identifier,
+                             'className' => (string)$node->attribute( 'class_name' ),
+                             'urlAlias' => ltrim( (string)$node->attribute( 'url_alias' ), '/' ),
+                             'published' => gmdate( 'c', (int)$object->attribute( 'published' ) ),
+                             'exposed' => $repository->isExposed( $identifier ) );
+        }
+        $f = $page['filters'];
+        $chips = array();
+        foreach ( (array)$page['chips'] as $chip )
+            $chips[] = array( 'type' => (string)$chip['type'], 'label' => (string)$chip['label'], 'query' => (string)$chip['query'] );
+        $subtrees = array();
+        foreach ( (array)$page['subtrees'] as $subtree )
+            $subtrees[] = (int)$subtree['node_id'];
+        $call->addTags( array( 'exp-search' ) );
+        return array( 'requested' => (bool)$page['requested'], 'engine' => (string)$page['engine'],
+                      'text' => (string)$f['text'], 'textShortened' => (bool)( $f['text_shortened'] || $page['text_shortened'] ),
+                      'failed' => (bool)$page['failed'], 'total' => (int)$page['count'], 'offset' => (int)$page['offset'],
+                      'limit' => (int)$f['limit'], 'sort' => (string)$f['sort'], 'sorts' => array_values( array_map( 'strval', (array)$page['sorts'] ) ),
+                      'hasFilters' => (bool)$page['has_filters'], 'query' => (string)$page['query'], 'chips' => $chips,
+                      'spellcheck' => is_array( $page['spellcheck'] ) ? array( 'type' => 'spellcheck', 'label' => (string)$page['spellcheck']['text'], 'query' => (string)$page['spellcheck']['query'] ) : null,
+                      'subtrees' => $subtrees,
+                      'classGroups' => self::offeredClassGroups( (array)$page['class_groups'], $list( 'ExcludeClasses' ), $list( 'IncludeClasses' ) ),
+                      'hits' => $hits );
     }
 
     /**
