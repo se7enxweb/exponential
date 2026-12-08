@@ -1,4 +1,8 @@
 # 1.8.8 (unreleased)
+- Fixed: ezjscnode::subtree (the admin's sub-items list) no longer fails with "Call to a member function attribute()
+  on false" for a node whose object or whose object's current version is gone, as happens while a subtree removal
+  runs in batches: ezjscAjaxContent::simplify() gives null for such a node and nodeEncode() leaves it out, and the
+  creator of an object without its current version is answered with a null id and name (ezjscAjaxContent::creatorOf()).
 - Updated: the copyright notice in every file header and in the metadata reads "Copyright (C) 1998 - 2026
   Exponential Foundation and 7x; All rights reserved.", with a semicolon after the holders instead of a full stop.
 - Updated: ezjscore.ini [ezjscServer_ezjscnode] HardLimit is 500 instead of false, so ezjscnode::subtree and the

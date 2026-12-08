@@ -212,10 +212,16 @@ class Treemenu extends \Exponential\Runnable\ModuleView
             foreach ( $children as $child )
             {
                 $childObject = $child->object();
+                // A node whose object is gone (a subtree removal deletes the object while its node is still
+                // listed): left out, never a fatal error on false that leaves the whole level unloaded.
+                if ( !$childObject instanceof \eZContentObject )
+                {
+                    continue;
+                }
                 $childResponse = array();
                 $childResponse['node_id'] = (int)$child->NodeID;
                 $childResponse['object_id'] = (int)$child->ContentObjectID;
-                $object = $child->object();
+                $object = $childObject;
                 $childResponse['class_id'] = (int)$object->ClassID;
                 $childResponse['has_children'] = $child->subTreeCount( $conditions ) > 0;
                 $childResponse['name'] = htmlentities( $child->getName(), ENT_COMPAT, $httpCharset );
@@ -244,6 +250,8 @@ class Treemenu extends \Exponential\Runnable\ModuleView
                 \eZContentObject::clearCache();
             }
 
+            // the tree reads children_count entries from children: they must agree when a child was left out
+            $response['children_count'] = count( $response['children'] );
             $jsonText= json_encode( $response );
 
             $codec = \eZTextCodec::instance( $httpCharset, 'unicode' );
