@@ -3,7 +3,7 @@
 <ul>
 {/if}
 <li class="toolbar-item {$placement}">
-<a href={"/shop/basket/"|ezurl}>{"View basket"|i18n("design/standard/toolbar")}</a>&nbsp;
+<a href={concat( "/shop/", fetch( "shop", "basket_view_name" ), "/" )|ezurl}>{"View basket"|i18n("design/standard/toolbar")}</a>&nbsp;
 </li>
 {if $last}
 </ul>

@@ -189,7 +189,29 @@ class expGraphQLTypes
                                } ),
             'children' => $this->childrenField( function ( expGraphQLContent $c ) { return $c->location(); },
                                                 'The content below the location it was reached by.' ),
+            'formFields' => array( 'type' => function () use ( $types ) { return Type::nonNull( Type::listOf( Type::nonNull( $types->formField() ) ) ); },
+                                   'description' => 'Its information collector fields (a form: contact form, poll), in the order of the class; empty for content that collects nothing. all: true lists every field (a form view also names other fields in its inputs).',
+                                   'args' => array( 'all' => array( 'type' => Type::boolean(), 'defaultValue' => false, 'description' => 'Every field, not only the information collectors.' ) ),
+                                   'resolve' => function ( expGraphQLContent $c, $args ) { return $c->formFields( !empty( $args['all'] ) ); } ),
         );
+    }
+
+    /** @return ObjectType an information collector field: what posting it to content/action needs */
+    public function formField()
+    {
+        $string = Type::nonNull( Type::string() );
+        return $this->arrayType( 'FormField', 'An information collector field of a content: its input posts as ContentObjectAttribute_<datatype part>_<attributeId> to content/action (ActionCollectInformation).', array(
+            'identifier' => array( $string, 'identifier' ),
+            'attributeId' => array( Type::nonNull( Type::int() ), 'attributeId' ),
+            'name' => array( $string, 'name' ),
+            'description' => array( $string, 'description' ),
+            'datatype' => array( $string, 'datatype' ),
+            'required' => array( Type::nonNull( Type::boolean() ), 'required' ),
+            'collector' => array( Type::nonNull( Type::boolean() ), 'collector' ),
+            'rows' => array( Type::int(), 'rows' ),
+            'value' => array( Type::string(), 'value' ),
+            'checked' => array( Type::boolean(), 'checked' ),
+        ) );
     }
 
     /**

@@ -51,8 +51,8 @@ class expApiSeoOperations implements expApiOperationProvider
                                       'required' => array( 'path', 'kind', 'status', 'location', 'nodeId', 'contentId', 'classIdentifier', 'canonical' ),
                                       'properties' => array(
                                           'path' => array( 'type' => 'string', 'description' => 'The address asked for, normalized.' ),
-                                          'kind' => array( 'type' => 'string', 'enum' => array( 'content', 'redirect', 'module', 'notFound' ) ),
-                                          'status' => array( 'type' => 'integer', 'description' => 'The HTTP status the site answers: 200, 301, 302, 303, 307, 308 or 404.' ),
+                                          'kind' => array( 'type' => 'string', 'enum' => array( 'content', 'redirect', 'module', 'forbidden', 'notFound' ) ),
+                                          'status' => array( 'type' => 'integer', 'description' => 'The HTTP status the site answers: 200, 301, 302, 303, 307, 308, 403 or 404.' ),
                                           'location' => $nullableString + array( 'description' => 'redirect: the target, an address of the site (leading slash) or a full URL.' ),
                                           'nodeId' => $nullableInt, 'contentId' => $nullableInt, 'classIdentifier' => $nullableString,
                                           'canonical' => $nullableString + array( 'description' => 'content: the main address of the location (leading slash).' ),
@@ -163,8 +163,13 @@ class expApiSeoOperations implements expApiOperationProvider
             return self::answer( $path, 'module', 200, null );
         $node = eZContentObjectTreeNode::fetch( $nodeId );
         $catalogue = expGraphQLClassCatalogue::cached()->readableBy( $call->user, $call->public );
-        if ( !$node instanceof eZContentObjectTreeNode || !$node->canRead() || $catalogue->classByIdentifier( (string)$node->attribute( 'class_identifier' ) ) === null )
-            return self::answer( $path, 'notFound', 404, null );
+        // a location the requester may not read: forbidden, as the web kernel answers it (403), without its node
+        $exists = $node instanceof eZContentObjectTreeNode;
+        $readable = $exists && $node->canRead();
+        $kind = expApiViewOperations::kindOf( $exists, true, $readable,
+                                              $readable && $catalogue->classByIdentifier( (string)$node->attribute( 'class_identifier' ) ) !== null );
+        if ( $kind !== 'content' )
+            return self::answer( $path, $kind, expApiViewOperations::statusOf( $kind ), null );
         $answer = self::answer( $path, 'content', 200, null );
         $answer['nodeId'] = (int)$node->attribute( 'node_id' );
         $answer['contentId'] = (int)$node->attribute( 'contentobject_id' );

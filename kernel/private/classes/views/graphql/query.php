@@ -48,8 +48,11 @@ class Query extends \Exponential\Runnable\ModuleView
         $builder = \expGraphQLSchemaBuilder::fromSettings();
         $context = new \expGraphQLContext( $user, \expGraphQLContext::AUTH_SESSION, new \expGraphQLRepository( $builder->catalogue() ),
                                            \expGraphQLContext::requestBaseUrl() );
+        $context->sessionEndpoint = true;
         // a mutation of a session needs the form token of the session (expGraphQLMutations::refusal())
         $context->formTokenChecked = \expGraphQLMutations::formTokenMatches( $_SERVER, $_POST );
+        // the visitor's own web session: the commerce basket is the session's basket (expApiBasket::forWebSession())
+        $context->webSession = true;
         $answer = ( new \expGraphQLServer( $builder ) )->run( $request, $context )['answer'];
         header( 'X-GraphQL-Schema: ' . $builder->schemaHash() );
         self::send( 200, $answer );

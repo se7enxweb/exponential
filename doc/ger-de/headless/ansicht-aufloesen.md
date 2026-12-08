@@ -9,7 +9,7 @@ selbst zu lesen.
 
 | Operation | REST | GraphQL | Wer | Was |
 |---|---|---|---|---|
-| `view.resolve` | `GET /api/content/v1/view/resolve?path=&nodeId=&viewMode=&query=` | `viewResolve` | alle | Routing wie `seo.resolve` (content, redirect, module, notFound); für Inhalte der Knoten, der Ansichtsmodus, das Override und die Template-Datei, die View-Parameter |
+| `view.resolve` | `GET /api/content/v1/view/resolve?path=&nodeId=&viewMode=&query=` | `viewResolve` | alle | Routing wie `seo.resolve` (content, redirect, module, forbidden, notFound); für Inhalte der Knoten, der Ansichtsmodus, das Override und die Template-Datei, die View-Parameter |
 
 **Standardmäßig aus.** Pro Siteaccess einschalten:
 
@@ -38,7 +38,7 @@ curl -s -H 'X-Siteaccess: media' 'https://www.example.com/api/content/v1/view/re
 | Feld | Bedeutung |
 |---|---|
 | `path` | die angefragte Adresse, normalisiert, **ohne** View-Parameter (bei `nodeId`: die Adresse des Knotens) |
-| `kind`, `status`, `location` | wie bei `seo.resolve`: `content` 200, `redirect` 301/302/303/307/308 mit Ziel, `module` 200, `notFound` 404 |
+| `kind`, `status`, `location` | wie bei `seo.resolve`: `content` 200, `redirect` 301/302/303/307/308 mit Ziel, `module` 200, `forbidden` 403, `notFound` 404 |
 | `siteaccess` | der Siteaccess, in dem die Antwort entstand |
 | `node` | nur bei Inhalten: Knoten-ID, Inhalts-ID, Remote-ID, Name, Klasse, Elternknoten, Tiefe, `urlAlias` (im Siteaccess), Sprache, Hauptknoten, letzte Änderung (ISO 8601) |
 | `viewMode` | `full`, außer `viewMode=` verlangt einen anderen (`line`, `embed` ...); eine Systemadresse `content/view/line/12` nennt ihren eigenen |
@@ -68,7 +68,9 @@ Nichts wird geraten: die Operation verwendet den Code des Kernels.
 |---|---|---|
 | `view.resolve` | öffentlich; Inhalte nach `content/read`, den Klassen, die der Vertrag zeigt, und `ShowHiddenNodes` des Siteaccess | ja |
 
-Ein Knoten, den der Anfragende nicht lesen darf, dessen Klasse der Vertrag nicht zeigt oder der verborgen ist, wo der
+Ein Knoten, den der Anfragende nicht lesen darf, ergibt `kind: forbidden`, `status: 403`, ohne Knoten, wie die Site
+selbst antwortet (403 mit ihrer Anmeldeseite): die Antwort sagt nur, dass die Adresse ein anderes Konto braucht, was
+die 403-Seite der Site ebenso sagt. Ein Knoten, dessen Klasse der Vertrag nicht zeigt oder der verborgen ist, wo der
 Siteaccess verborgene Knoten nicht zeigt, ergibt `kind: notFound`, `status: 404`, ohne Knoten.
 
 ## Fehler

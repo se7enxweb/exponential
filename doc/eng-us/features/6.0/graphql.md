@@ -216,7 +216,7 @@ type Query {
 | `content` | a content object at its main location, by exactly one of its id or its remote id |
 | `children` | the content below a location (see [Lists](#lists-limit-and-offset-or-cursors)) |
 | `search` | content the search engine finds, by text and filters (see [Search](#search)) |
-| `tag`, `tags` | tags of eztags (see [Tags](#tags)) |
+| `tag`, `tags`, `tagCloud` | tags of eztags and the tag cloud of a location (see [Tags](#tags)) |
 | `layout` | a layout of the page builder (see [Layouts](#layouts)) |
 | `layoutDraft`, `layoutPreview` | the draft of a layout, and a layout with the drafts a preview token names (see [Changing layouts](#changing-layouts-drafts-blocks-publish)) |
 | `currentUser` | `id`, `login`, `name`, `anonymous`, `signedInBy` of the user the request runs as |
@@ -577,6 +577,24 @@ the root queries `tag` and `tags`, and every `eztags` field of content is a list
 - The parents, main tags and paths of a level are read in one batch.
 - `tag` and `tags` answer only for a user with the policy `tags/read` (else `null` and `[]`); the tags of a content's
   field are part of the content and need no policy of their own.
+
+The tag cloud of a location is the list the template operator `eztagscloud()` draws: the tags of the content below it
+(the location itself left out; published objects at their main location, visible, in the content languages), each with
+how many objects use it and its size in the cloud, 100 percent for the least used tag of the list and 200 for the most
+used:
+
+```graphql
+{
+  tagCloud(locationId: 89, sortBy: KEYWORD, limit: 100) {   # default: the root of the siteaccess, by keyword
+    count fontSize                                          # 18, 132.0
+    tag { keyword url }
+  }
+}
+```
+
+- `sortBy`: `KEYWORD` (the default), `KEYWORD_DESC`, `COUNT` or `COUNT_DESC`; `classIdentifier` counts only content of
+  that class; `limit` and `offset` as for every list (`MaxListLimit` caps the limit).
+- It counts only content the user may read, so like the tags of a field it needs no `tags/read`.
 
 ### Layouts
 
@@ -1682,6 +1700,52 @@ A page of the site may use it too, for the signed-in user of the browser.
 
 Neither policy has limitations; what a query reads is decided by the content policies, as always. `/api/graphql`
 needs no policy of its own: a token or key runs with its user's rights, and a key needs the scope `graphql:read`.
+
+### Account forms
+
+A design that draws the user pages from the API (the React design `react_media`) needs what the PHP views of those
+pages read from the session: the passkey challenge of the sign-in form, the visitor's rights, the account of the
+signed-in user and the form token of the session. The kernel's schema extension `expGraphQLAccountFormsExtension`
+(since 6.0.15, listed in `SchemaExtensionList[]`) adds the root query `accountForms` for that. It answers **only on
+the session end point**; on `/api/graphql` (a token, an API key, a public key, anonymous) it is always `null`.
+
+```graphql
+{
+  accountForms {
+    login { passkeyOptions rememberMe canRegister socialLogin }
+    register { attributes { id classAttributeId identifier name dataType classIdentifier } errorMessage
+               mailCategories { identifier name description doubleOptIn } requireConfirmEmail socialLogin }
+    profile { id login email name formToken formTokenField menu { profile edit password basket adminSiteAccess }
+              links { apiKeysCanCreate apiKeysActive twoFactorPresent twoFactorActive twoFactorMethod
+                      passkeys sessions security bookmarks drafts orders pendingList notifications shop basketCount } }
+  }
+}
+```
+
+- `login` is the sign-in form (`user/login`) as a visitor first sees it. `passkeyOptions` is the value of
+  `data-exp-passkey-options`: a **new challenge each time it is asked for**, issued into the session of the request
+  (which starts one, so the answer carries its `Set-Cookie`). A server that draws the page passes that cookie on to
+  the browser, which then signs in with the passkey against the same session. `null` when the form offers no
+  passkeys (`[PasskeySettings]`). `rememberMe` follows `[Session] RememberMeTimeout`, `canRegister` the visitor's right
+  to open `user/register`, `socialLogin` the view `user2fa/oauth`.
+- `register` is the registration form (`user/register`) as the view draws it on a first visit: the attributes of the
+  draft account the view keeps in the session (`RegisterUserID`), which the field makes when there is none yet,
+  exactly as the view does, so a form drawn from it posts to `user/register` and the view finds its draft. The inputs
+  are named after the attribute ids (`ContentObjectAttribute_ezstring_data_text_<id>`). `null` when the view would
+  not draw the form: the browser has no session cookie yet (the view checks first that cookies work) or a
+  registration is being sent.
+- `profile` is the profile page (`user/edit`) of the **signed-in** user, `null` for an anonymous session.
+  `formToken` is the value ezformtoken writes into every form of a signed-in user's page (field `formTokenField`,
+  `ezxform_token`); `null` when ezformtoken is off. `links` says which account pages the profile links to, with the
+  same checks as the template (policies, modules, settings). `menu` holds the entries of the header's user menu
+  (My profile, Edit profile, Change password, Cart, and `adminSiteAccess`: the first siteaccess of menu.ini
+  `[HeaderUserMenu] AdminSiteAccessList` the user may sign in to).
+- The forms still post to the PHP views, which check everything as before. Signing in with a second step (two-factor)
+  stays on its PHP page.
+- The session end point answers with `Cache-Control: private, no-store`, and a server that draws these pages must not
+  keep them either: the challenge, the token and the e-mail address belong to one session.
+- Anonymous visitors reach the session end point only with the policy `graphql/query` for the Anonymous role in that
+  siteaccess (a limitation by siteaccess keeps it to the siteaccess that needs it).
 
 ## Schema extensions
 
