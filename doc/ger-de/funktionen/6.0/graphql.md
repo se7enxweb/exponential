@@ -627,8 +627,9 @@ Seitenbaukastens, seine Zonen und deren Blöcke, damit ein Frontend eine Seite s
   und sich selbst), `blocks`.
 - `LayoutBlock`: `id`, `uuid`, `definition` (die Blockdefinition: `list`, `title`, `html` ...), `viewType`,
   `itemViewType`, `name`, `position`, `placeholder`, `parameters` (`name`, `value` wie gespeichert), `parameter(name)`,
-  `collectionType` (`manual`, `dynamic` oder null), `items` (die von Hand in seine Sammlung gelegten Inhalte, an ihren
-  Orten, so wie der Benutzer sie lesen darf), `children` (die Blöcke eines Containers).
+  `collectionType` (`manual`, `dynamic` oder null), `totalCount` (alle Einträge seiner Sammlung, zum Blättern; null
+  ohne Sammlung), `items` (die Inhalte seiner Sammlung an ihren Orten, so wie der Benutzer sie lesen darf: von Hand
+  gelegt oder das Ergebnis der Abfrage einer dynamischen Sammlung), `children` (die Blöcke eines Containers).
 - `id` ist die ID einer Zeile: Der Entwurf und jede Veröffentlichung kopieren die Blöcke in neue Zeilen. `uuid` ist
   der Block selbst, im Entwurf und nach der Veröffentlichung derselbe (seit 6.0.15 mit explayouts 1.4.58 und
   explayouts_core 1.0.16; ein vorher gespeicherter und noch nicht nachgetragener Block antwortet `block-<id>`, was sich
@@ -636,8 +637,9 @@ Seitenbaukastens, seine Zonen und deren Blöcke, damit ein Frontend eine Seite s
 - `layout` nimmt genau eines von `id`, `identifier`, `urlAlias`; ein ausdrückliches `null` ist kein Argument, also
   wird `layout(id: null)` mit `BAD_USER_INPUT` abgelehnt und nie mit dem Layout der Startseite beantwortet.
 - `layout` beantwortet nur veröffentlichte Layouts der Site: nie einen Entwurf, nie ein Layout der Administration. Die
-  Abfrage einer dynamischen Sammlung läuft, wenn die Seite gerendert wird; ihr Block liefert seinen `collectionType`
-  und seine Parameter, aber keine Einträge.
+  Abfrage einer dynamischen Sammlung läuft wie beim Rendern der Seite (Offset, Limit, angeheftete Einträge), für die
+  Seite von `urlAlias` oder des Orts: Sammlungen, die der Seite folgen (ihre Kinder, ohne sie selbst, ihr Thema),
+  antworten wie auf der Seite.
 - Eine Antwort mit einem veröffentlichten Layout nennt sein [Purge-Tag](#geschwindigkeit) `lay<id>`, und `lay<id>` der
   Layouts, die seine verknüpften Zonen zeigen (die erste Verknüpfung und das Ende der Kette). Das Veröffentlichen eines
   Layouts vermerkt das Ereignis `layout.publish` mit den `purgeTags` `lay<id>`: Ein Frontend leert jede Seite, die das

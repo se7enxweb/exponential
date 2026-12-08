@@ -616,16 +616,17 @@ blocks, so a front end can lay out a page as the site does.
   a seen-list; a zone of its own names its own layout and itself), `blocks`.
 - `LayoutBlock`: `id`, `uuid`, `definition` (the block definition: `list`, `title`, `html` ...), `viewType`,
   `itemViewType`, `name`, `position`, `placeholder`, `parameters` (`name`, `value` as stored), `parameter(name)`,
-  `collectionType` (`manual`, `dynamic` or null), `items` (the content placed by hand in its collection, at their
-  locations, as the user may read it), `children` (the blocks of a container).
+  `collectionType` (`manual`, `dynamic` or null), `totalCount` (all items of its collection, for paging; null without
+  a collection), `items` (the content of its collection at their locations, as the user may read it: placed by hand,
+  or the result of a dynamic collection's query), `children` (the blocks of a container).
 - `id` is the id of a row: the draft and every publish copy the blocks into new rows. `uuid` is the block itself, the
   same in the draft and after the publish (since 6.0.15 with explayouts 1.4.58 and explayouts_core 1.0.16; a block
   stored before and not yet backfilled answers `block-<id>`, which changes on publish).
 - `layout` takes exactly one of `id`, `identifier`, `urlAlias`; an explicit `null` is no argument, so `layout(id: null)`
   is refused with `BAD_USER_INPUT`, never answered with the front page.
 - Only published layouts of the site are answered by `layout`: never a draft, never a layout of the administration. A
-  dynamic collection's query runs when the page renders; its block gives its `collectionType` and its parameters, and
-  no items.
+  dynamic collection's query runs as the page renders it (offset, limit, pinned items), for the page of `urlAlias` or
+  of the location: collections that follow the page (its children, without itself, its topic) answer as on the page.
 - An answer with a published layout names its [purge tag](#speed) `lay<id>`, and `lay<id>` of the layouts its linked
   zones show (the first link and the end of the chain). Publishing a layout notes the event `layout.publish`, whose
   `purgeTags` are `lay<id>`: a front end purges every page that showed the layout, or a shared header or footer in it.

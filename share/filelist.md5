@@ -7176,7 +7176,7 @@ c1612437070da67fdd2723c6b1e1c2b2  doc/eng-us/features/6.0/extensions/xrowmetadat
 3f29ad01e9f5d278ca8af3fe2d21d253  doc/eng-us/features/6.0/form-expired-page.md
 c07093f263cd19afba94ebf074a3f885  doc/eng-us/features/6.0/front-design-switch.md
 116827cf0f48e6e069ac9c1f5619c8b0  doc/eng-us/features/6.0/graph-databases.md
-190782476f7594d51878ffc13b2f8d74  doc/eng-us/features/6.0/graphql.md
+dd08fd7dfe188337c7a9ac4d2d1e9d5a  doc/eng-us/features/6.0/graphql.md
 d764ef1d7e05fc5071e8521fe1dbe843  doc/eng-us/features/6.0/help-content.md
 6f76040d22d45061631359cc18017aec  doc/eng-us/features/6.0/help-system.md
 1497f038f1fb68bf320b385032fe2e31  doc/eng-us/features/6.0/hidden-admin-tabs.md
@@ -17408,7 +17408,7 @@ b1f10199d3eaa2ca42f0dc2506b7daaa  doc/ger-de/funktionen/6.0/freigabe-von-redakte
 c86b628979e2e65666467fe3f589272a  doc/ger-de/funktionen/6.0/geheimnisspeicher.md
 eb3d2bb16f19518e5d5f40301852dfa7  doc/ger-de/funktionen/6.0/generator-fuer-den-statischen-cache.md
 9f144004af3e40c8a5a3be97243a21e8  doc/ger-de/funktionen/6.0/graph-datenbanken.md
-f68dedb7d7fb4805651c38a0fdac5410  doc/ger-de/funktionen/6.0/graphql.md
+592c330cb5edba2b2a7ee5b438646651  doc/ger-de/funktionen/6.0/graphql.md
 e667b2bcfdc637b0ebf0d7ce755249e5  doc/ger-de/funktionen/6.0/handler-fuer-inhaltseinschraenkungen.md
 68d47347beaa485aeeced24a6f68bde7  doc/ger-de/funktionen/6.0/hilfeinhalte.md
 f0d8239e2e06e1134f092d3ac98bb1a1  doc/ger-de/funktionen/6.0/hilfesystem.md
@@ -25458,8 +25458,8 @@ b67fc8e6a30a8e1a8c08a38e0be4769c  kernel/classes/graphql/expgraphqlsubscriptions
 158d768824dc3abaa42e6b651c71faa0  kernel/classes/graphql/expgraphqlwebhookendpoint.php
 f92f94a4d3441adb689f5f678f58f4a2  kernel/classes/graphql/expgraphqlwebhooks.php
 b1e66c757ee7f8543f8b4f34ac8a00a2  kernel/classes/graphql/expgraphqlwriter.php
-3b654ffb272e1d857c0532cc418055bc  kernel/classes/graphql/extensions/expgraphqllayoutsextension.php
-f3a9e5bb5a6745272870d23b3ad514c4  kernel/classes/graphql/extensions/expgraphqllayoutssource.php
+b779ba6854513b7f8527c0e1d60a00a6  kernel/classes/graphql/extensions/expgraphqllayoutsextension.php
+f24124b598864bda991d0ebc2ca949fc  kernel/classes/graphql/extensions/expgraphqllayoutssource.php
 ee50a43f841150ad469290b14dab4d95  kernel/classes/graphql/extensions/expgraphqltagsextension.php
 7cc12b7c83a2c0492effe32563d66ad1  kernel/classes/graphql/extensions/expgraphqltagssource.php
 cd960512e464fc9010dad3e7843a0dd8  kernel/classes/graphql/rest/expgraphqlrestcontroller.php
@@ -30157,8 +30157,8 @@ ada12a27bcfadf71919b4c8019d3cafd  tests/tests/kernel/classes/ezxFormTokenCompare
 dabd0190b7e61dca150b7236f9593d27  tests/tests/kernel/classes/graphql/expGraphQLBenchTest.php
 d3342c430a38267db60efb41d1718241  tests/tests/kernel/classes/graphql/expGraphQLDatatypesTest.php
 892a0cf653747c07d4b40858094f11cd  tests/tests/kernel/classes/graphql/expGraphQLEventKindsTest.php
-5f6ab7ed698e6a12c9df31d82efc01bd  tests/tests/kernel/classes/graphql/expGraphQLLayoutsDynamicCollectionTest.php
-37d5a006561e30c2ce9075407d015cf8  tests/tests/kernel/classes/graphql/expGraphQLLayoutsExtensionTest.php
+55c6a190d46cc9d44611cf04ded0e054  tests/tests/kernel/classes/graphql/expGraphQLLayoutsDynamicCollectionTest.php
+4c99449d3721b6646bdc3624b465c274  tests/tests/kernel/classes/graphql/expGraphQLLayoutsExtensionTest.php
 2747cbf13120a40a1f8354122c219858  tests/tests/kernel/classes/graphql/expGraphQLLibraryMissingTest.php
 f1a07634f6c4a53a484b6228653af6d5  tests/tests/kernel/classes/graphql/expGraphQLMessageTest.php
 6678c1ff82f17ea3b2d77ffbd4088043  tests/tests/kernel/classes/graphql/expGraphQLMutationExtensionTest.php
@@ -32098,7 +32098,7 @@ c3eb734d183984bbd39a7dcef2967189  doc/eng-us/headless/README.md
 6b72f5d550b3883fb6d6ddf8eaf36324  doc/eng-us/headless/accounts.md
 3afdbd91b4320ffc08e4feedded2305b  doc/eng-us/headless/analytics-and-audit.md
 f5313a36fbf1eba571b92b38ce84e835  doc/eng-us/headless/overview.md
-a226b1ab96c8f88b4eedacd20cd2fd45  doc/eng-us/headless/graphql-reference.md
+19e30962dd4042bcb20d3b5e5d162f36  doc/eng-us/headless/graphql-reference.md
 4c9d92b6368089f7e8bf6afdd3b7fd0e  doc/eng-us/headless/datatypes.md
 d91f169353628fd5aec254dc61f5c8af  doc/eng-us/headless/authentication.md
 8d16e1fd98627433b757d0fded84aa96  doc/eng-us/headless/caching.md
@@ -32109,14 +32109,14 @@ d91f169353628fd5aec254dc61f5c8af  doc/eng-us/headless/authentication.md
 77cb82572f840a469b8cca9e51848fc8  doc/eng-us/headless/maintainer-guide.md
 cecaaf8da579eee0fa779ae48bc68a6c  doc/eng-us/headless/media.md
 bff77fe9f7876b56209ddd4dc7e77073  doc/eng-us/headless/multi-site.md
-deccf99b7b076c36c10d2962e99d232d  doc/eng-us/headless/cookbook.md
+a2cad5eb0905732826f862c279064290  doc/eng-us/headless/cookbook.md
 1c8b28cbada81b370a761ae1adfb19d3  doc/ger-de/headless/authentifizierung.md
 aa7c83a88e93ab7b0b54112712a03eda  doc/ger-de/headless/betrieb.md
 1edddf5b3308559fc66c3c429d0bdeef  doc/ger-de/headless/caching-und-invalidierung.md
 422ee493072168e0671f6b40e1325d20  doc/ger-de/headless/cors-ratenlimits-und-request-shield.md
 2d219eb473f6c5636bed8913732fecd4  doc/ger-de/headless/datentypen.md
 6de212540a55d5a85e359932cad1e931  doc/ger-de/headless/ereignisse-und-webhooks.md
-0242ecd77494918fa617d1e60df50f99  doc/ger-de/headless/graphql-referenz.md
+51cbdfb422b311566630eb01b7475d20  doc/ger-de/headless/graphql-referenz.md
 a8f5a866c7c6554560f0e7935ed4ebfb  doc/ger-de/headless/kompatibilitaet-und-upgrades.md
 86c878524d5d26360493e26882953906  doc/ger-de/headless/konten.md
 552b7c35bb5d2b993f4543eb54c01549  doc/ger-de/headless/leitfaden-fuer-maintainer.md
@@ -32124,7 +32124,7 @@ a8f5a866c7c6554560f0e7935ed4ebfb  doc/ger-de/headless/kompatibilitaet-und-upgrad
 66056dcee7f76eadd84caadd48c9b0b0  doc/ger-de/headless/mehrere-sites.md
 74bca079f9631048ff92a8066ab5d280  doc/ger-de/headless/README.md
 aa948bd9c810de631efa9e1e35c6a247  doc/ger-de/headless/analyse-und-audit.md
-fefc93e1938076989ced993ba754d376  doc/ger-de/headless/rezepte.md
+9f6466990e01f58690e4173e3e0620ec  doc/ger-de/headless/rezepte.md
 ecc6ff82f582ad67e3f775e4ca1b8035  doc/ger-de/headless/seo-und-routing.md
 7667c45dc184549427c2ac7d12cecd3d  doc/ger-de/headless/sprachen-i18n.md
 43354b21fb94a1dae1be9edfa4b03ffb  doc/ger-de/headless/suche.md
@@ -32230,7 +32230,7 @@ b1d4afc78b8f4a406a1f7a7c9f1e5e28  kernel/classes/graphql/expgraphqlrichtextlinks
 111ecd2ce12ffc3912ce8542f992b3f1  tests/tests/kernel/classes/graphql/expGraphQLRichTextLinksTest.php
 ffeaaeac254b37c752ca4f4bad18cc5a  doc/ger-de/.examples/descriptions/56-graphql-draft-editing-layout-editor-2026-12-04.json
 449462b599cadffb1034baa5f9b0bada  tests/tests/kernel/classes/graphql/expGraphQLLayoutsEditorSqliteTest.php
-8c24231e2b25dfb5475a17832bcf4fa9  tests/tests/kernel/classes/graphql/expGraphQLLayoutsEditorTest.php
+fbe465a6c474802a5ede9edcc2563c0f  tests/tests/kernel/classes/graphql/expGraphQLLayoutsEditorTest.php
 5eeeef252a12bbac7f22a1ffb1c89e06  tests/tests/kernel/classes/graphql/expGraphQLWriterDraftsSqliteTest.php
 716eee7afcb1fda3ed05c452233e11d1  bin/php/expuserpurgeleftovers.php
 adafd66cc36a4cf8cf268b4ccbc33550  doc/eng-us/examples/commands/expuserpurgeleftovers.md
@@ -32260,10 +32260,10 @@ ae15f40c3d2006d19dafd918ab8cbfe8  doc/eng-us/headless/bulk-and-jobs.md
 26363937592b90bb41d83f1cf02014f9  doc/eng-us/headless/cache.md
 90bc3635509528b5ac3901a10c40358c  doc/eng-us/headless/commerce.md
 a63bcb528058b13da818dbfe5579a051  doc/eng-us/headless/forms.md
-16213d189140e26b8f82e7ca7ab166ab  doc/eng-us/headless/layouts.md
+3ca3b50a9e17e1fe6d4c6b93eac285af  doc/eng-us/headless/layouts.md
 91bcc8ac7188c955cd5a8089e78b9759  doc/ger-de/bc/6.0/headless-api.md
 547e2251dcfa1b70aca49a1bbcfcfa31  doc/ger-de/headless/cache.md
 b831a8cfdb7941ef2dca99adb5071c94  doc/ger-de/headless/formulare.md
 57b9e57b798da2780275631e68a384ea  doc/ger-de/headless/handel.md
-d20ede250f1939c7152159a33b197bf6  doc/ger-de/headless/layouts.md
+4abf0b9c659161c9b915d71aba22a391  doc/ger-de/headless/layouts.md
 71fc10fff594a4a8ec1970469a808f3d  doc/ger-de/headless/massenoperationen-und-jobs.md

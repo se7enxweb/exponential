@@ -86,11 +86,11 @@ class expGraphQLTestLayoutsEditorSource extends expGraphQLTestLayoutsSource
         return parent::blocks( $zoneId, $status );
     }
 
-    public function collectionsOf( array $blockIds )
+    public function collectionsOf( array $blockIds, $pageNodeId = null )
     {
-        $answer = parent::collectionsOf( $blockIds );
+        $answer = parent::collectionsOf( $blockIds, $pageNodeId );
         if ( array_key_exists( 120, $answer ) )
-            $answer[120] = array( 'type' => 'manual', 'offset' => 0, 'limit' => 0, 'nodeIds' => array( 11, 12 ) );
+            $answer[120] = array( 'type' => 'manual', 'offset' => 0, 'limit' => 0, 'nodeIds' => array( 11, 12 ), 'total' => 2 );
         return $answer;
     }
 

@@ -27,16 +27,16 @@ is active in the siteaccess.
 | `layout` | exactly one of `id`, `identifier`, `urlAlias` | the published layout: `id`, `identifier`, `name`, `zones`, `zone(identifier:)` |
 | `Location.layout` | | the layout the rules give the page of that location |
 | `LayoutZone` | | `identifier`, `linkedLayoutId`, `linkedZone`, `sourceLayoutId`, `sourceZone`, `blocks` |
-| `LayoutBlock` | | `id`, `uuid`, `definition`, `viewType`, `itemViewType`, `name`, `position`, `placeholder`, `parameters { name value }`, `parameter(name:)`, `collectionType` (`manual`, `dynamic` or `null`), `items`, `children` |
+| `LayoutBlock` | | `id`, `uuid`, `definition`, `viewType`, `itemViewType`, `name`, `position`, `placeholder`, `parameters { name value }`, `parameter(name:)`, `collectionType` (`manual`, `dynamic` or `null`), `totalCount`, `items`, `children` |
 
 - **Shared layouts and linked zones.** A zone linked to a zone of a shared layout (a header, a footer) shows that
   zone's blocks. `sourceLayoutId` and `sourceZone` name the end of the link chain; a zone of its own names its own
   layout and itself.
 - **Block identity.** A block's `uuid` stays the same in the draft and after the publish; its `id` changes with every
   copy. Key your components by `uuid`.
-- **Items.** `items` lists the content placed by hand in a block's collection, as `Content` (ask for the fields your
-  component needs). The query of a dynamic collection runs only when the classic page renders; `collectionType`
-  says which kind a block has.
+- **Items.** `items` lists the content of a block's collection, as `Content` (ask for the fields your component
+  needs): the content placed by hand, or the result of a dynamic collection's query as the classic page renders it;
+  `collectionType` says which kind a block has. For `layout(urlAlias:)` and `Location.layout` a dynamic collection runs for that page, so a list of the page's own children, a list without the page itself and the content of the page's topic answer as on the page; `layout(id:)` and `layout(identifier:)` name no page. `totalCount` is the number of items of the whole collection (all results of a dynamic collection's query, `items` being one page of them), for paging; null for a block without a collection.
 - **Rendering.** The API gives data: map `definition` (and `viewType`) to your own components, and keep a fallback
   for definitions you do not know.
 

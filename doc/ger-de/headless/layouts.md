@@ -28,16 +28,16 @@ solange explayouts im Siteaccess aktiv ist.
 | `layout` | genau eines von `id`, `identifier`, `urlAlias` | das veröffentlichte Layout: `id`, `identifier`, `name`, `zones`, `zone(identifier:)` |
 | `Location.layout` | | das Layout, das die Regeln der Seite dieses Knotens geben |
 | `LayoutZone` | | `identifier`, `linkedLayoutId`, `linkedZone`, `sourceLayoutId`, `sourceZone`, `blocks` |
-| `LayoutBlock` | | `id`, `uuid`, `definition`, `viewType`, `itemViewType`, `name`, `position`, `placeholder`, `parameters { name value }`, `parameter(name:)`, `collectionType` (`manual`, `dynamic` oder `null`), `items`, `children` |
+| `LayoutBlock` | | `id`, `uuid`, `definition`, `viewType`, `itemViewType`, `name`, `position`, `placeholder`, `parameters { name value }`, `parameter(name:)`, `collectionType` (`manual`, `dynamic` oder `null`), `totalCount`, `items`, `children` |
 
 - **Geteilte Layouts und verknüpfte Zonen.** Eine Zone, die mit einer Zone eines geteilten Layouts verknüpft ist (eine
   Kopfzeile, eine Fußzeile), zeigt die Blöcke dieser Zone. `sourceLayoutId` und `sourceZone` nennen das Ende der
   Verknüpfungskette; eine Zone mit eigenen Blöcken nennt ihr eigenes Layout und sich selbst.
 - **Identität eines Blocks.** Die `uuid` eines Blocks bleibt im Entwurf und nach dem Veröffentlichen dieselbe; seine
   `id` ändert sich mit jeder Kopie. Schlüsseln Sie Ihre Komponenten nach `uuid`.
-- **Elemente.** `items` listet die von Hand in die Sammlung eines Blocks gesetzten Inhalte als `Content` (fragen Sie
-  die Felder ab, die Ihre Komponente braucht). Die Abfrage einer dynamischen Sammlung läuft nur, wenn die klassische
-  Seite gerendert wird; `collectionType` sagt, welche Art ein Block hat.
+- **Elemente.** `items` listet die Inhalte der Sammlung eines Blocks als `Content` (fragen Sie die Felder ab, die Ihre
+  Komponente braucht): die von Hand gesetzten Inhalte oder das Ergebnis der Abfrage einer dynamischen Sammlung, wie die
+  klassische Seite sie rendert; `collectionType` sagt, welche Art ein Block hat. Bei `layout(urlAlias:)` und `Location.layout` läuft eine dynamische Sammlung für diese Seite, also antworten eine Liste der eigenen Kinder der Seite, eine Liste ohne die Seite selbst und die Inhalte zum Thema der Seite wie auf der Seite; `layout(id:)` und `layout(identifier:)` nennen keine Seite. `totalCount` ist die Zahl der Einträge der ganzen Sammlung (alle Ergebnisse der Abfrage einer dynamischen Sammlung, von denen `items` eine Seite ist), zum Blättern; null bei einem Block ohne Sammlung.
 - **Rendern.** Die API liefert Daten: Ordnen Sie `definition` (und `viewType`) Ihren eigenen Komponenten zu und
   halten Sie einen Ersatz für Definitionen bereit, die Sie nicht kennen.
 
