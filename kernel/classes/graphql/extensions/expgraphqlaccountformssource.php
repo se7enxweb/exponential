@@ -179,6 +179,17 @@ class expGraphQLAccountFormsSource
     }
 
     /**
+     * eZRedirectManager::formReturnURI(): the page the profile form carries in RedirectIfDiscarded.
+     *
+     * @return string|null
+     */
+    public function redirectIfDiscarded()
+    {
+        $uri = class_exists( 'eZRedirectManager' ) ? (string)eZRedirectManager::formReturnURI( null ) : '';
+        return $uri !== '' ? $uri : null;
+    }
+
+    /**
      * The user may edit their own account object (the header's "Edit profile").
      *
      * @param eZUser $user

@@ -32274,6 +32274,6 @@ eafb3fe256afe08b80985b14a5b0ad6d  openspec/changes/add-api-view-resolve/proposal
 a52ebfc9932a739a24d09f7025eea4ee  openspec/changes/add-api-view-resolve/specs/api/view/spec.md
 13c3c1d1bfd07f407bb6c51a8c2f5658  openspec/changes/add-api-view-resolve/tasks.md
 5aca64d21443d8d24dd93866bd0a5ab9  tests/tests/kernel/classes/api/expApiViewOperationsTest.php
-2764d30e7ef690baeda419b8bf4f810a  kernel/classes/graphql/extensions/expgraphqlaccountformsextension.php
-c210c7008dc07bb1be4eccf3e6e27cfc  kernel/classes/graphql/extensions/expgraphqlaccountformssource.php
-07621fc210c6acabe112989a6148a533  tests/tests/kernel/classes/graphql/expGraphQLAccountFormsExtensionTest.php
+d56f1c1d39c2c7984adb68203ae367a9  kernel/classes/graphql/extensions/expgraphqlaccountformsextension.php
+e1e2d30ef75fe4d2777e60fbacd9d6fb  kernel/classes/graphql/extensions/expgraphqlaccountformssource.php
+2f753c8f473238369d2e016c3d6d3e98  tests/tests/kernel/classes/graphql/expGraphQLAccountFormsExtensionTest.php

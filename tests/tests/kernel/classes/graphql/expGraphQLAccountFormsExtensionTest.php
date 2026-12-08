@@ -39,13 +39,14 @@ class expGraphQLTestAccountFormsSource extends expGraphQLAccountFormsSource
     public function canEditOwnAccount( eZUser $user ) { return true; }
     public function headerBasket() { return true; }
     public function adminSiteAccess( eZUser $user ) { return 'admin'; }
+    public function redirectIfDiscarded() { return '/fitness'; }
 }
 
 #[\PHPUnit\Framework\Attributes\Group('kernel')]
 class expGraphQLAccountFormsExtensionTest extends PHPUnit\Framework\TestCase
 {
     const QUERY = '{ accountForms { login { passkeyOptions rememberMe canRegister socialLogin }
-        profile { id login email name formToken formTokenField menu { profile edit password basket adminSiteAccess } links { apiKeysCanCreate apiKeysTotal apiKeysActive twoFactorSetup twoFactorPresent
+        profile { id login email name formToken formTokenField redirectIfDiscarded menu { profile edit password basket adminSiteAccess } links { apiKeysCanCreate apiKeysTotal apiKeysActive twoFactorSetup twoFactorPresent
         twoFactorActive twoFactorMethod passkeys sessions security bookmarks drafts orders pendingList notifications shop basketCount } } } }';
 
     public static function setUpBeforeClass(): void
@@ -94,7 +95,7 @@ class expGraphQLAccountFormsExtensionTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'passkeyOptions' => '{"challenge":"c1","rpId":"example.com"}', 'rememberMe' => true, 'canRegister' => true,
                                   'socialLogin' => false ), $forms['login'] );
         $this->assertSame( array( 'id' => 42, 'login' => 'jane', 'email' => 'jane@example.com', 'name' => 'Jane Doe',
-                                  'formToken' => 'token-of-the-session', 'formTokenField' => 'ezxform_token' ),
+                                  'formToken' => 'token-of-the-session', 'formTokenField' => 'ezxform_token', 'redirectIfDiscarded' => '/fitness' ),
                            array_diff_key( $forms['profile'], array( 'links' => 1, 'menu' => 1 ) ) );
         $this->assertSame( array( 'profile' => false, 'edit' => true, 'password' => false, 'basket' => true, 'adminSiteAccess' => 'admin' ), $forms['profile']['menu'] );
         $this->assertSame( array( 'apiKeysCanCreate' => true, 'apiKeysTotal' => 2, 'apiKeysActive' => 1, 'twoFactorSetup' => false,
