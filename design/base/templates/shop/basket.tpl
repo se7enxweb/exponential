@@ -9,7 +9,7 @@
         <h2>{"The following items were removed from your basket because the products were changed"|i18n("design/base/shop",,)}</h2>
         <ul>
         {section name=RemovedItem loop=$removed_items}
-            <li> <a href={concat("/content/view/full/",$RemovedItem:item.contentobject.main_node_id,"/")|ezurl}>{$RemovedItem:item.contentobject.name|wash}</a></li>
+            <li> {if $RemovedItem:item.contentobject.main_node}<a href={$RemovedItem:item.contentobject.main_node.url_alias|ezurl}>{$RemovedItem:item.contentobject.name|wash}</a>{else}{$RemovedItem:item.contentobject.name|wash}{/if}</li>
         {/section}
         </ul>
     </div>
@@ -77,7 +77,7 @@
     {section var=product_item loop=$basket.items sequence=array(bglight,bgdark)}
     <tr>
         <td class="{$product_item.sequence} product-name" colspan="6">
-        <a href={concat("/content/view/full/",$product_item.node_id,"/")|ezurl}>{$product_item.object_name|wash}</a>
+        {if $product_item.item_object.contentobject.main_node}<a href={$product_item.item_object.contentobject.main_node.url_alias|ezurl}>{$product_item.object_name|wash}</a>{else}{$product_item.object_name|wash}{/if}
         </td>
     </tr>
     <tr>

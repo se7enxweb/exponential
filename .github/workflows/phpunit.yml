@@ -905,35 +905,87 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { db2: '12.1.6.0', informix: '15.0.1.0.3', php: '8.5', install: true }
-          - { db2: '11.5.9.0', informix: '14.10.FC9W1DE', php: '8.3', install: false }
+          # each image pinned by the digest icr.io gave for its tag (docker buildx imagetools inspect <image>:<tag>)
+          - db2: '12.1.6.0'
+            db2_digest: 'sha256:394fc08a7cf6be388e1740a26983fc01325a61718f85f307b14074d2d4ebb938'
+            informix: '15.0.1.0.3'
+            informix_digest: 'sha256:8202d69ba5674df4b13140d5121dd11b7b26b28dc60119b7e8f87e533e538ba1'
+            php: '8.5'
+            install: true
+          - db2: '11.5.9.0'
+            db2_digest: 'sha256:77095d4e04cf4448c0257086afcb2c166193d718dc33441da3b949f97e21efd5'
+            informix: '14.10.FC9W1DE'
+            informix_digest: 'sha256:5eb0d519188d1c5d655775343974cec2063244b7a0f60b4e4dda8809ca9b376e'
+            php: '8.3'
+            install: false
+    env:
+      DB2_IMAGE: icr.io/db2_community/db2:${{ matrix.db2 }}@${{ matrix.db2_digest }}
+      IFX_IMAGE: icr.io/informix/informix-developer-database:${{ matrix.informix }}@${{ matrix.informix_digest }}
+      # the local names the containers start from, whether the image came from the cache or from icr.io
+      DB2_LOCAL: exp-ci/db2:${{ matrix.db2 }}
+      IFX_LOCAL: exp-ci/informix:${{ matrix.informix }}
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      # IBM's registry (icr.io) sometimes times out ("context deadline exceeded"): each image is pulled up to three
-      # times, 30 s and then 60 s apart, before the containers are started from the local copies
-      - name: Pull the Db2 and Informix images
+      # IBM's registry (icr.io) is slow and sometimes times out ("context deadline exceeded"), so the job keeps the two
+      # images in the Actions cache, one entry per pair of digests, and pulls from icr.io only when the cache has none
+      # (or it does not load): up to three tries, 30 s and then 60 s apart. The images are not mirrored to a registry
+      # of ours: IBM's licence for Db2 Community Edition and Informix Developer Edition does not allow redistributing
+      # them, and a cache entry is only the job's own copy. Only a run that is not a pull request (the nightly run, a
+      # dispatch, a tag) writes the entry: about 4.3 GB for both rows in a repository cache of 10 GB, so writing it from
+      # every pull request would push out the Composer caches. A pull request reads its base branch's entry.
+      - name: Restore the Db2 and Informix images from the cache
+        id: ibm-images
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/ibm-images
+          key: ibm-images-${{ matrix.db2_digest }}-${{ matrix.informix_digest }}
+
+      - name: Load or pull the Db2 and Informix images
+        id: ibm-pull
         run: |
-          for image in icr.io/db2_community/db2:${{ matrix.db2 }} icr.io/informix/informix-developer-database:${{ matrix.informix }}; do
+          dir="$RUNNER_TEMP/ibm-images"
+          if [ "${{ steps.ibm-images.outputs.cache-hit }}" = true ] \
+            && zstd -dc "$dir/db2.tar.zst" | docker load && zstd -dc "$dir/informix.tar.zst" | docker load \
+            && docker image inspect "$DB2_LOCAL" "$IFX_LOCAL" >/dev/null; then
+            echo "Images loaded from the cache"
+            exit 0
+          fi
+          [ "${{ steps.ibm-images.outputs.cache-hit }}" = true ] && echo "::warning::the cached images did not load, pulling them from icr.io"
+          for pair in "$DB2_IMAGE $DB2_LOCAL" "$IFX_IMAGE $IFX_LOCAL"; do
+            set -- $pair
             for attempt in 1 2 3; do
-              docker pull --quiet "$image" && break
-              if [ "$attempt" = 3 ]; then echo "::error::could not pull $image from icr.io in 3 tries"; exit 1; fi
-              echo "::warning::pulling $image failed (try $attempt of 3), trying again in $((attempt * 30)) s"
+              docker pull --quiet "$1" && break
+              if [ "$attempt" = 3 ]; then echo "::error::could not pull $1 from icr.io in 3 tries"; exit 1; fi
+              echo "::warning::pulling $1 failed (try $attempt of 3), trying again in $((attempt * 30)) s"
               sleep $((attempt * 30))
             done
+            docker tag "$1" "$2"
           done
+          rm -rf "$dir" && mkdir -p "$dir"
+          docker save "$DB2_LOCAL" | zstd -q -T0 -3 -o "$dir/db2.tar.zst"
+          docker save "$IFX_LOCAL" | zstd -q -T0 -3 -o "$dir/informix.tar.zst"
+          ls -l "$dir"
+          echo "save=true" >> "$GITHUB_OUTPUT"
+
+      - name: Save the Db2 and Informix images to the cache
+        if: steps.ibm-pull.outputs.save == 'true' && github.event_name != 'pull_request'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ runner.temp }}/ibm-images
+          key: ibm-images-${{ matrix.db2_digest }}-${{ matrix.informix_digest }}
 
       - name: Start Db2 and Informix
         run: |
           docker run -d --name db2 --privileged -p 50000:50000 -e LICENSE=accept -e DB2INSTANCE=db2inst1 \
             -e DB2INST1_PASSWORD=Ci-Db2-2026 -e SAMPLEDB=false -e ARCHIVE_LOGS=false -e AUTOCONFIG=false \
-            -e PERSISTENT_HOME=false icr.io/db2_community/db2:${{ matrix.db2 }}
+            -e PERSISTENT_HOME=false "$DB2_LOCAL"
           # Informix's entrypoint gives up ("Informix is offline") when the sysadmin database takes more than 60 s
           # to appear, which it does on a runner busy starting Db2 too: its wait is raised to 600 s before the start
           docker create --name ifx --privileged -p 9089:9089 -e LICENSE=accept \
-            icr.io/informix/informix-developer-database:${{ matrix.informix }} >/dev/null
+            "$IFX_LOCAL" >/dev/null
           docker cp ifx:/opt/ibm/scripts/informix_init.sh informix_init.sh
           sed -i -E 's/-lt 60 \]/-lt 600 ]/; s/-gt 60 \]/-ge 600 ]/' informix_init.sh
           grep -q -- '-lt 600 ]' informix_init.sh || echo "::warning::Informix's sysadmin wait was not found, left as it is"
