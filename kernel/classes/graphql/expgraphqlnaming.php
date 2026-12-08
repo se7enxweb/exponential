@@ -36,13 +36,13 @@ class expGraphQLNaming
                                   'LayoutBlockParameterInput', 'LayoutPreviewToken', 'PreviewVersion', 'PreviewVersionInput',
                                   'Upload', 'FieldInput', 'FieldFormat', 'MutationStatus', 'ContentPayload', 'PreviewToken',
                                   'ContentEvent', 'ContentEventKind', 'ContentEventDatum', 'ContentClass', 'ContentClassField', 'Migration', 'MigrationStatus', 'MigrationRun', 'MigrationRunEntry',
-                                  'JSONValue', 'OperationsSet', 'OperationsOperation', 'OperationsList', 'OperationsDetail',
+                                  'JSONValue', 'OperationsSet', 'OperationsOperation', 'OperationsList', 'OperationsDetail', 'FormField',
                                   'AccountForms', 'AccountLoginForm', 'AccountProfile', 'AccountMenu', 'AccountLinks' );
 
     /** The fields every content type has (the interface Content): an attribute of the same name gets _field. */
     const CONTENT_FIELDS = array( 'id', 'remoteId', 'name', 'classIdentifier', 'className', 'published', 'modified', 'language',
                                   'languages', 'mainLanguage', 'ownerId', 'ownerName', 'sectionId', 'url', 'urlAlias', 'location',
-                                  'mainLocation', 'locations', 'parent', 'children', 'currentVersion' );
+                                  'mainLocation', 'locations', 'parent', 'children', 'currentVersion', 'formFields' );
 
     /** @var string */
     protected $style;

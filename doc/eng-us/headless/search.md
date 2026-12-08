@@ -8,6 +8,7 @@ for editors the phrases people search for; spelling corrections, similar content
 | Operation | REST | GraphQL | Who | What |
 |---|---|---|---|---|
 | `search.query` | `GET /api/content/v1/search/query` | `searchQuery` | everybody (hits by read rights) | hits, total, facets (`class`, `section`) |
+| `search.page` | `GET /api/content/v1/search/page?path=` | `searchPage` | everybody (hits by read rights) | the site's search page as its template sees it: filter bar, active filters, hits, pager |
 | `search.suggest` | `GET /api/content/v1/search/suggest?q=` | `searchSuggest` | everybody | titles of content, then phrases others searched for |
 | `search.top` | `GET /api/content/v1/search/top` | `searchTop` | `search/stats`, never public | the phrases searched for most; `zeroHits=true`: those that found nothing |
 | `search.spell` | `GET /api/content/v1/search/spell?q=` | `searchSpell` | everybody | the text as the engine's spell checker corrects it (ezfind); a no-op with the kernel's engine |
@@ -67,6 +68,33 @@ curl -s 'https://www.example.com/api/content/v1/search/query?q=fit&limit=1&facet
 - The first page of a search with text is written to the search statistics when `site.ini [SearchSettings]
   LogSearchStats=enabled`, as the search page does.
 
+## search.page
+
+The site's search page (`content/search`, the template `content/front_search_page.tpl`) as data, so a front end
+draws the same page: the same engine, sort order, page size, subtree (`[SiteAccessSettings] PathPrefix`) and filters
+as the PHP page, from the same code (`fetch( 'content', 'filtered_search' )`).
+
+| Parameter | What |
+|---|---|
+| `path` | the view parameters of the address after `content/search`: `/(text)/easter/(class)/2,16/(sort)/name_asc/(offset)/10`; empty: the empty search page |
+
+The answer: `requested` (false: the empty page, "Type the words to search for."), `engine`, `text`,
+`textShortened`, `failed`, `total`, `offset`, `limit` (hits per page), `sort` (the order in effect: `modified_desc`
+by default with the kernel's engine, `relevance` with ezfind) and `sorts` (those the engine offers), `hasFilters`,
+`query` (the search as view parameters without the page: the pager's suffix), `chips` (each active filter with the
+`query` of the search without it), `spellcheck` ("Did you mean", ezfind), `subtrees` (node ids the request limits
+the search to), `classGroups` (the content type filter as the page offers it: not in `[SiteSearchSuggestSettings]
+ExcludeClasses`, in `IncludeClasses` when set, with hits or chosen where the engine counts; `count` null with the
+kernel's engine) and `hits` (`nodeId`, `contentId`, `name`, `classIdentifier`, `className`, `urlAlias`,
+`published`, and `exposed`: the content API serves the class, so its fields can be read there).
+
+```graphql
+{ searchPage(path: "/(text)/recipe/(offset)/10") { total offset limit sort sorts query
+    classGroups { name classes { id name count selected } } hits { nodeId name urlAlias className exposed } } }
+```
+
+The forms of the page post to `content/search` as before; the kernel answers them with a 303 to the view parameters.
+
 ## search.suggest
 
 ```bash
@@ -94,6 +122,7 @@ write next. Needs the new policy function `search/stats` (an administrator has i
 
 | Operation | Policy | Public request (anonymous, public read key) |
 |---|---|---|
+| `search.page` | public; the hits are what the site's search page lists (`content/read`), also of classes the contract does not show (`exposed: false`: name, address and dates only) | yes |
 | `search.query`, `search.suggest` | public; every hit by `content/read` (the engine applies the user's rights), only classes the contract shows the requester | yes, never internal classes (user, user group ...) |
 | `search.top` | `search/stats` | never (internal) |
 | `search.spell`, `search.similar` | public; `search.similar` reads the location with `content/read`, takes words only from fields the request may be answered, and finds hits by `content/read` | yes |

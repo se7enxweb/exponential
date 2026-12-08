@@ -3,7 +3,8 @@
  * The basket, checkout and wish list of the set commerce without a database (expApiBasket, expApiCommerceOperations):
  * basket tokens signed and checked, session keys derived and never the token, the current basket's key for one
  * request only, a basket's VAT groups, shipping and totals, the account XML of the shop's account handler read back,
- * and the operations' policies (shop/buy for the basket and the checkout, signed-in users for the wish list).
+ * and the operations' policies (shop/buy for the basket and the checkout, signed-in users for the wish list); the
+ * basket of the web session through graphql/query (read with the session, changed with its form token as well).
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -115,4 +116,63 @@ class expApiCommerceBasketTest extends PHPUnit\Framework\TestCase
         foreach ( array( 'commerce.wishlist.get', 'commerce.wishlist.add', 'commerce.wishlist.remove' ) as $id )
             $this->assertSame( array( 'user', true ), $policies[$id], $id );
     }
+
+    protected static function webSessionCall( $formTokenChecked )
+    {
+        $context = new expGraphQLContext( new eZUser( array( 'contentobject_id' => 10 ) ), expGraphQLContext::AUTH_SESSION,
+                                          new expGraphQLRepository( new expGraphQLClassCatalogue( array() ) ) );
+        $context->webSession = true;
+        $context->formTokenChecked = $formTokenChecked;
+        $call = new expApiOperationCall( array( 'id' => 'commerce.basket.get' ), new eZUser( array( 'contentobject_id' => 10 ) ), null, true,
+                                         expApiOperationCall::TRANSPORT_GRAPHQL );
+        $call->context = $context;
+        return $call;
+    }
+
+    public function testTheWebSessionReadsItsBasketAndChangesItWithTheFormToken()
+    {
+        $this->assertSame( 'none', expApiBasket::webSessionAccess( false, false, false ), 'no session: an empty basket' );
+        $this->assertSame( 'read', expApiBasket::webSessionAccess( true, false, false ), 'reading needs no form token' );
+        $this->assertSame( 'write', expApiBasket::webSessionAccess( true, true, true ) );
+        $this->assertSame( 'form_token', expApiBasket::webSessionAccess( true, true, false ), 'a change without the form token' );
+        $this->assertSame( 'form_token', expApiBasket::webSessionAccess( false, true, true ), 'a change without a session' );
+        $this->assertSame( 'form_token', expApiBasket::webSessionAccess( false, true, false ) );
+    }
+
+    public function testAWebSessionRequestNeverUsesABasketToken()
+    {
+        // no session runs here (no database, no cookie): reading answers no basket, with no token, and makes none;
+        // a forged token in the header is not even looked at
+        expApiBasket::$requestToken = 'not-a-token';
+        try
+        {
+            $this->assertSame( array( null, null ), expApiBasket::forCall( self::webSessionCall( false ), false ) );
+            try
+            {
+                expApiBasket::forCall( self::webSessionCall( false ), true );
+                $this->fail( 'a change without the form token is refused' );
+            }
+            catch ( expApiProblem $problem )
+            {
+                $this->assertSame( 403, $problem->status );
+                $this->assertSame( 'form_token', $problem->problemCode );
+            }
+        }
+        finally
+        {
+            expApiBasket::$requestToken = null;
+        }
+    }
+
+    public function testTheChangesOfABasketNameTheFormTokenProblem()
+    {
+        $catalogue = new expApiOperationCatalogue( array( new expApiCommerceOperations() ), expApiOperationCatalogue::reservedPaths(), expApiOperationCatalogue::reservedSchemas() );
+        foreach ( array( 'commerce.basket.add', 'commerce.basket.update', 'commerce.basket.remove' ) as $id )
+        {
+            $operation = $catalogue->operation( $id );
+            $this->assertContains( 'form_token', $operation['problems'][403] ?? array(), $id );
+        }
+    }
 }
+
+?>

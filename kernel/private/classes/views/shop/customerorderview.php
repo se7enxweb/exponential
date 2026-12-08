@@ -29,6 +29,10 @@ class Customerorderview extends \Exponential\Runnable\ModuleView
                 ${$__name} = &$scope[$__name];
         unset( $__name );
 
+        // the visitor's own page (the session's basket, checkout, wish list or orders): never stored by a cache or
+        // the site's service worker, under any siteaccess and engine alike
+        header( 'Cache-Control: private, no-store' );
+
         $CustomerID = $Params['CustomerID'];
         $Email = $Params['Email'];
         $module = $Params['Module'];

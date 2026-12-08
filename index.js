@@ -113,6 +113,10 @@ const OFF_LIMITS = [
 	// session (an HttpOnly cookie the worker cannot see). Handled here, a basket
 	// update came back showing the basket as it was before the change.
 	/^\/shop(\/|$)/,
+	// the same pages of a siteaccess in the path (/react/shop/basket, /react/user/login): the worker
+	// replayed a stored copy after each post of the basket and the checkout, so their buttons seemed
+	// to do nothing
+	/^\/[A-Za-z0-9_-]+\/(?:user|shop)(\/|$)/,
 	/^\/explayouts_ui/,
 	/^\/var\/site\/cache\//,
 	/\/api(\/|$)/,

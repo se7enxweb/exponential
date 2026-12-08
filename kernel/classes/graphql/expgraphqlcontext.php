@@ -70,6 +70,13 @@ class expGraphQLContext
     /** @var bool a request of a session sent the form token of the session (X-CSRF-Token): it may run mutations */
     public $formTokenChecked = false;
 
+    /**
+     * @var bool the request came through the session end point graphql/query with the visitor's web session, also for
+     *           an anonymous visitor (whose authMode is anonymous): the basket of the set commerce is then the session's
+     *           own basket, the one the site's shop pages show (expApiBasket::forWebSession())
+     */
+    public $webSession = false;
+
     /** @var string|null query, mutation or subscription: the operation the request runs, once it is known */
     public $operationType = null;
 

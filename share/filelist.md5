@@ -24887,7 +24887,7 @@ e65182a8e462ca0d7bd99f6011003023  extension/ezoe/translations/zul-ZA/translation
 cbe9a08c29ffd2a90e2f051e3f6cb388  ezpm.php
 855e225a60e154204dde78feafe5d1b5  ezpublish.cron
 91b1aa0e8f21ce629c9cf29eef5a4569  favicon.ico
-438349f46161768c5968c4327c194a4e  index.js
+abafa2d6977dcbcb1f05a13dbf40a6f8  index.js
 f5b5f06221a271e2d71ad696c3c26a3a  index.php
 c152df423c6b74ee65b5bb3bb295551f  index_cluster.php
 6569b144dc9e9b6eedf926abe8c397c1  index_image.php
@@ -24942,7 +24942,7 @@ c1b40345a7e4662d4b036fd3ed14daf9  kernel/classes/api/sets/expapiauditoperations.
 83c8028740c48403e935fa87d00fa66e  kernel/classes/api/sets/expapihealthoperations.php
 99c2ee8694617e4bed2c43edb1b2ead7  kernel/classes/api/sets/expapii18noperations.php
 0a8076612e5f4f9fb542b8bbbb79e155  kernel/classes/api/sets/expapimediaoperations.php
-fad818d5ecda036ceee6fb51691fb10c  kernel/classes/api/sets/expapisearchoperations.php
+9e51721b5a34172bd9d5b2aa886bb247  kernel/classes/api/sets/expapisearchoperations.php
 b5dd8adc355bc0ac7916102da979e625  kernel/classes/api/sets/expapiseooperations.php
 6a91fd8666b706437e1224a123ab6ccf  kernel/classes/api/sets/expapisiteoperations.php
 010b205a0e88dbce9e0a67b7738242a2  kernel/classes/api/sets/expapitronoperations.php
@@ -26910,12 +26910,12 @@ ea9a7ebb318687e61c00a3efb5bc9101  kernel/private/classes/views/setup/toolbarlist
 4d0361bff7110d1601ec62a8d25d745a  kernel/private/classes/views/shop/add.php
 4b85dc50fe6cc8d7f6d1afd3531a3bba  kernel/private/classes/views/shop/archivelist.php
 c97d38a8d275cc9e54cbbbe6aae8fe73  kernel/private/classes/views/shop/archiveorder.php
-0aba9c0776b11f8fe378370fd3e36b1d  kernel/private/classes/views/shop/basket.php
-424a776295df14995109315820fd507e  kernel/private/classes/views/shop/checkout.php
-226a2a97b7e92d3caf0b096386996fe3  kernel/private/classes/views/shop/confirmorder.php
+bfb42bd6a1c74f038eb250b20a1efc2d  kernel/private/classes/views/shop/basket.php
+443d76a8873884fc8c863b4d1f8dfac4  kernel/private/classes/views/shop/checkout.php
+feabdd87064a874496dd8233a32b6409  kernel/private/classes/views/shop/confirmorder.php
 7b7cbb6fa7825f4e784454095bf02e94  kernel/private/classes/views/shop/currencylist.php
 12afe741287d4a10e60b3cb2566d64c0  kernel/private/classes/views/shop/customerlist.php
-8c8f8039234ed25af85dde7e78827408  kernel/private/classes/views/shop/customerorderview.php
+ff3b9675962d59d5e4e2638c4e9c103d  kernel/private/classes/views/shop/customerorderview.php
 6ce59d6abef49f458c62d6ca0efca5d9  kernel/private/classes/views/shop/dashboard.php
 d28818d7faa9765dc2ee687cdc2e1d0c  kernel/private/classes/views/shop/discountgroup.php
 c82901be4a2e8196ae466f96f02523a5  kernel/private/classes/views/shop/discountgroupedit.php
@@ -26927,11 +26927,11 @@ f4959c738a33b30769a7e32853b764e2  kernel/private/classes/views/shop/editvatrule.
 ebe3644349b0344918fd4c09f4a1e270  kernel/private/classes/views/shop/orderreceipt.php
 a778b8bb4f37d19dfca2036b4726f6f5  kernel/private/classes/views/shop/orderreciept.php
 2e061fd4839761d52e0bd3e8a288f3c2  kernel/private/classes/views/shop/orderstatistics.php
-997a2bf67e632f1a21961a646bc98b42  kernel/private/classes/views/shop/orderview.php
+85571f3bc2b7e12ee8fd70b2f97c0bce  kernel/private/classes/views/shop/orderview.php
 6b531dfeee4b672d958892e9cca459d5  kernel/private/classes/views/shop/preferredcurrency.php
 d805e8df4b2f0ef75b048297be62218e  kernel/private/classes/views/shop/productcategories.php
 fffc3c96b1583870c966a898586b45a8  kernel/private/classes/views/shop/productsoverview.php
-be8d2dd8a296ef653088ff454d9738a7  kernel/private/classes/views/shop/register.php
+4ee4509621708ec0f7b4df48f42d6d15  kernel/private/classes/views/shop/register.php
 9a08461f1a603afc20f0bde9555c4592  kernel/private/classes/views/shop/removeorder.php
 cf097ca88f3df2402d1fce49a0243a0c  kernel/private/classes/views/shop/setpreferredcurrency.php
 48d7f8a68a1beffa9434aa9ceacc249a  kernel/private/classes/views/shop/setstatus.php
@@ -26939,10 +26939,10 @@ cf097ca88f3df2402d1fce49a0243a0c  kernel/private/classes/views/shop/setpreferred
 d40e9624af3594623732b0ab229f9ed9  kernel/private/classes/views/shop/status.php
 3177f8fbc95fe061f33a50b761894da1  kernel/private/classes/views/shop/unarchiveorder.php
 36e94fee13d5cb50e45f461253365605  kernel/private/classes/views/shop/updatebasket.php
-7de52db64ab7e51b57c5264fd1050f00  kernel/private/classes/views/shop/userregister.php
+10cd7e08f4045c95195ca61cb43eeeca  kernel/private/classes/views/shop/userregister.php
 697b6883561e1b3c00585ff13ceca9fa  kernel/private/classes/views/shop/vatrules.php
 eff986d69e4ec6a9e913ac6311adfcd4  kernel/private/classes/views/shop/vattype.php
-19f40c1287c660b0a2340464b9d000e9  kernel/private/classes/views/shop/wishlist.php
+3014aa2bd9dec472909a0c868c58d843  kernel/private/classes/views/shop/wishlist.php
 747742feb8b3ae3bf4f28f6177d27537  kernel/private/classes/views/state/assign.php
 ce18a6ad4c096270abdb545243e408c7  kernel/private/classes/views/state/edit.php
 b64120203eed2bfbca576cf3316ec673  kernel/private/classes/views/state/group.php
@@ -29735,7 +29735,7 @@ da9a0ffaac6fa930e3463c7df32f64a4  tests/tests/kernel/classes/api/expApiEzjscoreB
 615336ab79509367e7e7f8ef40a4fafd  tests/tests/kernel/classes/api/expApiI18nOperationsTest.php
 b7791adac6ebe8e3797b5c6fb9ef16b2  tests/tests/kernel/classes/api/expApiMediaOperationsTest.php
 a65de98c3bd7197e2515c4ebb3bc6324  tests/tests/kernel/classes/api/expApiOperationTest.php
-0f8e3de1983c033cab69fb51d9f4d177  tests/tests/kernel/classes/api/expApiSearchOperationsTest.php
+e10c211da80588203a604c57e3f3fdc4  tests/tests/kernel/classes/api/expApiSearchOperationsTest.php
 7c3fb5beaa8ab1c106bb5067aec22769  tests/tests/kernel/classes/api/expApiSeoOperationsTest.php
 e2124dc8e4e5582975fe872e69828c32  tests/tests/kernel/classes/api/expApiSiteOperationsTest.php
 09d2205467e93525b8808a22db5d672b  tests/tests/kernel/classes/api/expApiTronOperationsTest.php
@@ -30544,7 +30544,7 @@ c1b9ac43b382d3adacd97179e3c97551  tests/tests/kernel/classes/setup/EditorSiteacc
 3b7ea86dfa929a731ae3f4940d9741b2  tests/tests/kernel/classes/setup/KickstarterOptionsTest.php
 e6da37a9a7a0c362d187f67607aad7df  tests/tests/kernel/classes/setup/KickstarterResumeTest.php
 e9ef215e419a941a527aa5d5a5c36a17  tests/tests/kernel/classes/setup/MaintenancePageTest.php
-4cbea42d022c9e128a3f8f7947fb7400  tests/tests/kernel/classes/setup/MaintenanceRequestTest.php
+6c1c4693203924cf827814931e0c165b  tests/tests/kernel/classes/setup/MaintenanceRequestTest.php
 c9294c6716c91f230e67d754a097e6d2  tests/tests/kernel/classes/setup/MaintenanceRunTest.php
 76fc04e999530d7662097e7461250bf4  tests/tests/kernel/classes/setup/RegistrationAndDryRunTest.php
 0b5560bf9e64e63016f6c8b75ff2d447  tests/tests/kernel/classes/setup/SessionPageTest.php
@@ -31892,7 +31892,7 @@ bd0b20233e55db547dd4615a5afb4224  tests/toolkit/exptestchildenvironment.php
 fc218dcb185a768f27d4ac5790f4ab47  design/standard/templates/shop/myorders.tpl
 960e6fe8df56e1b98fa03f72ae4b7fe4  doc/eng-us/features/6.0/my-orders.md
 0f1554951bd811504c71f35fc1c377d7  doc/ger-de/funktionen/6.0/meine-bestellungen.md
-fe1496bdc9e0826ba179ead7905eb2c7  kernel/private/classes/views/shop/myorders.php
+dcb6e5fcc2120bc64a39fbaa23c23f8d  kernel/private/classes/views/shop/myorders.php
 a8bff2772dd2d28e006986d0c6a33631  kernel/shop/myorders.php
 71d044da80444a8ca56c84b5c5900d82  tests/tests/kernel/classes/shopprices/eZShopMyOrdersViewTest.php
 aa6cf92b0994e24fe4e84a7b96e34b13  kernel/classes/expsetupsharedstate.php
@@ -32127,7 +32127,7 @@ aa948bd9c810de631efa9e1e35c6a247  doc/ger-de/headless/analyse-und-audit.md
 9f6466990e01f58690e4173e3e0620ec  doc/ger-de/headless/rezepte.md
 ecc6ff82f582ad67e3f775e4ca1b8035  doc/ger-de/headless/seo-und-routing.md
 7667c45dc184549427c2ac7d12cecd3d  doc/ger-de/headless/sprachen-i18n.md
-43354b21fb94a1dae1be9edfa4b03ffb  doc/ger-de/headless/suche.md
+b4b4c7a12de8f1382cf8b0e8f183353c  doc/ger-de/headless/suche.md
 f81bb9f1cf07b0e236b204500bfb2e2e  doc/ger-de/headless/tron-werkzeuge.md
 aabf680cc524a327fc245cabda743c5e  doc/ger-de/headless/ueberblick.md
 01ba09d714a77ca3bb5469da3fcc2d4b  doc/ger-de/headless/webhooks-api.md
@@ -32138,7 +32138,7 @@ aabf680cc524a327fc245cabda743c5e  doc/ger-de/headless/ueberblick.md
 212d15d29613d1bfaa8afac7e26370fd  bin/php/expgraphqlschemaexport.php
 7a64a62764d9848ec09147013544a427  doc/eng-us/headless/astro-react-in-10-minutes.md
 c052b894e73ab899a117ebee29c577d9  doc/eng-us/headless/rest-and-openapi.md
-09c2d231f6edee45d781fe0eeec45bb2  doc/eng-us/headless/search.md
+256277a8fba6cd619b358c91e44e3a15  doc/eng-us/headless/search.md
 3b5537165c15c2a8f96aa4f8c0eb855e  doc/eng-us/headless/seo-and-routing.md
 5763bc96f707fbee4381a8da2120d56d  doc/ger-de/headless/astro-react-in-10-minuten.md
 e29d33fd90fcab8d03085f56f36329d7  doc/ger-de/headless/rest-und-openapi.md
@@ -32221,6 +32221,7 @@ b22e61dad6d22ae5280fb3fd11fd8171  tests/tests/kernel/classes/usernotification/ex
 4c45c065c133a86d85734b8d31c8a6e4  tests/tests/kernel/classes/usernotification/expUserNotificationViewTest.php
 dd9cff852f7973c6484796c01db20395  tests/tests/kernel/classes/usernotification/expUserNotificationViewsTest.php
 6f27ca114ce103096833a7b87d152dfe  tests/tests/kernel/private/classes/commands/expUserNotificationSubscriptionsCommandTest.php
+c8942e2c62fd49411b84130d5d3d71e3  tests/tests/kernel/private/expShopPersonalPagesNoStoreTest.php
 bc281c736a46abce3e41ee5ff7f729dc  tests/tests/lib/usernotification/expUserNotificationSettingsGuardTest.php
 4c28ecf9c14659ae800aed6f29c04354  .github/scripts/msaccess-phpunit.ps1
 ab33c13e535de4545018ad290b9d14e7  doc/eng-us/headless/typescript-sdk.md

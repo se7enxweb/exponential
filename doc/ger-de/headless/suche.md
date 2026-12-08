@@ -8,6 +8,7 @@ Vorschläge beim Tippen und für Redakteure die Begriffe, nach denen gesucht wir
 | Operation | REST | GraphQL | Wer | Was |
 |---|---|---|---|---|
 | `search.query` | `GET /api/content/v1/search/query` | `searchQuery` | alle (Treffer nach Leserechten) | Treffer, Gesamtzahl, Facetten (`class`, `section`) |
+| `search.page` | `GET /api/content/v1/search/page?path=` | `searchPage` | alle (Treffer nach Leserechten) | die Suchseite der Site, wie ihr Template sie sieht: Filterleiste, aktive Filter, Treffer, Seitenleiste |
 | `search.suggest` | `GET /api/content/v1/search/suggest?q=` | `searchSuggest` | alle | Titel von Inhalten, dann Begriffe, nach denen andere gesucht haben |
 | `search.top` | `GET /api/content/v1/search/top` | `searchTop` | `search/stats`, nie öffentlich | die häufigsten Suchbegriffe; `zeroHits=true`: die ohne Treffer |
 | `search.spell` | `GET /api/content/v1/search/spell?q=` | `searchSpell` | alle | der Text, wie die Rechtschreibprüfung der Suchmaschine ihn korrigiert (ezfind); mit der Suchmaschine des Kernels ohne Wirkung |
@@ -57,6 +58,30 @@ curl -s 'https://www.example.com/api/content/v1/search/query?q=fit&limit=1&facet
 - Die erste Seite einer Suche mit Text wird in die Suchstatistik geschrieben, wenn `site.ini [SearchSettings]
   LogSearchStats=enabled`, wie es die Suchseite tut.
 
+## search.page
+
+Die Suchseite der Site (`content/search`, das Template `content/front_search_page.tpl`) als Daten, damit ein Front
+End dieselbe Seite zeichnet: dieselbe Suchmaschine, Sortierung, Seitengröße, derselbe Teilbaum
+(`[SiteAccessSettings] PathPrefix`) und dieselben Filter wie die PHP-Seite, aus demselben Code
+(`fetch( 'content', 'filtered_search' )`).
+
+| Parameter | Was |
+|---|---|
+| `path` | die View-Parameter der Adresse nach `content/search`: `/(text)/ostern/(class)/2,16/(sort)/name_asc/(offset)/10`; leer: die leere Suchseite |
+
+Die Antwort: `requested` (false: die leere Seite), `engine`, `text`, `textShortened`, `failed`, `total`, `offset`,
+`limit` (Treffer je Seite), `sort` (die geltende Sortierung: mit der Suchmaschine des Kernels `modified_desc`, mit
+ezfind `relevance`) und `sorts` (die angebotenen), `hasFilters`, `query` (die Suche als View-Parameter ohne Seite:
+das Suffix der Seitenleiste), `chips` (jeder aktive Filter mit der `query` der Suche ohne ihn), `spellcheck`
+("Meinten Sie", ezfind), `subtrees` (Knoten-IDs, auf die die Anfrage die Suche begrenzt), `classGroups` (der
+Inhaltstyp-Filter, wie die Seite ihn anbietet: nicht in `[SiteSearchSuggestSettings] ExcludeClasses`, in
+`IncludeClasses`, wenn gesetzt, mit Treffern oder gewählt, wo die Suchmaschine zählt; `count` ist mit der
+Suchmaschine des Kernels null) und `hits` (`nodeId`, `contentId`, `name`, `classIdentifier`, `className`,
+`urlAlias`, `published` und `exposed`: die Inhalts-API liefert die Klasse, ihre Felder sind dort lesbar).
+
+Die Formulare der Seite senden wie bisher an `content/search`; der Kernel antwortet mit einem 303 auf die
+View-Parameter.
+
 ## search.suggest
 
 Zuerst Inhalte (`kind: content`, Knoten und URL-Alias; mit `site.ini [SearchSettings] EnableWildcard=true` wird das
@@ -73,6 +98,7 @@ den man als Nächstes schreiben sollte. Braucht die neue Richtlinien-Funktion `s
 
 | Operation | Richtlinie | Öffentliche Anfrage (anonym, öffentlicher Leseschlüssel) |
 |---|---|---|
+| `search.page` | öffentlich; die Treffer sind, was die Suchseite der Site listet (`content/read`), auch von Klassen, die der Vertrag nicht zeigt (`exposed: false`: nur Name, Adresse und Daten) | ja |
 | `search.query`, `search.suggest` | öffentlich; jeder Treffer nach `content/read` (die Suchmaschine wendet die Rechte an), nur Klassen, die der Vertrag dem Anfragenden zeigt | ja, nie interne Klassen (Benutzer, Benutzergruppe ...) |
 | `search.top` | `search/stats` | nie (intern) |
 | `search.spell`, `search.similar` | öffentlich; `search.similar` liest den Knoten mit `content/read`, nimmt Wörter nur aus Feldern, die die Anfrage bekommen darf, und findet Treffer nach `content/read` | ja |
