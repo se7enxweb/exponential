@@ -78,6 +78,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 6 | [CORS, rate limits and the request shield](cors-rate-limits-and-shield.md) | calling the API from browsers and programs without being refused |
 | 7 | [Operations](operations.md) | switching on, monitoring, logs, troubleshooting (a table of errors and fixes), performance tuning |
 | 8 | [Compatibility and upgrades](compatibility-and-upgrades.md) | what stays stable, how things are deprecated, which PHP and Exponential versions are supported, how to upgrade safely |
+| 9 | [Exponential React: developer and operations guide](react/README.md) | the design `react_media` rendered by a Node.js SSR service with the PHP `media` design as fallback: the request flow, the caches, the API operations it uses (`view.resolve`, `search.page`, `accountForms`), porting a page type with the parity gate, building, deploying and upgrading, operations and a full reference |
 | 9 | [Maintainer guide](maintainer-guide.md) | where the code lives; how to add a field, a datatype, a mutation or an event kind; the tests; the release checklist |
 | 10 | [Cookbook](cookbook.md) | 30 complete recipes: listings, menus, search, images, forms, previews, multisite, languages, sitemaps, static rebuilds and more |
 | 11 | [The TypeScript SDK: getting started](typescript-sdk.md) | a first app in five minutes, the full-stack starters, which packages to use, codegen, keys, webhooks, tests with the mock, the packages that wait for kernel features |
