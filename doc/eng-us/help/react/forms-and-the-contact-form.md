@@ -32,7 +32,7 @@ on a kernel without them, PHP draws the contact page.
 ## The forgotten password form
 
 `user/forgotpassword` is drawn by React for visitors without a session (switch `user/forgotpassword` in
-`enabledModules`). It posts your e-mail address (`UserEmail`) to the kernel; the answer (link sent, unknown address)
+`enabledModules`). It posts your email address (`UserEmail`) to the kernel; the answer (link sent, unknown address)
 is the kernel's page.
 
 ## Sign-in, registration and the profile

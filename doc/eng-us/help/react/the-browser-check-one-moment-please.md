@@ -1,5 +1,5 @@
 ---
-title: "The browser check: \"One moment, please\""
+title: 'The browser check: "One moment, please"'
 audience: user, editor, admin
 category: getting-started
 order: 8
