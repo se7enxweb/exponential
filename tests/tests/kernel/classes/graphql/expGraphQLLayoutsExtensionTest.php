@@ -31,7 +31,12 @@ class expGraphQLTestLayoutsSource extends expGraphQLLayoutsSource
     public function isAvailable() { return true; }
     public function layoutById( $id ) { return (int)$id === 9 ? array( 'id' => 9, 'identifier' => 'home', 'name' => 'Home', 'type' => 'layout_2', 'shared' => false, 'modified' => 1767225600 ) : null; }
     public function layoutByIdentifier( $identifier ) { return $identifier === 'home' ? $this->layoutById( 9 ) : null; }
-    public function layoutForPath( $urlAlias ) { $this->paths[] = $urlAlias; return $this->layoutById( 9 ); }
+    public function layoutForPath( $urlAlias, $nodeId = null )
+    {
+        $this->paths[] = $urlAlias;
+        // the node of the page: the location's own, else found by the alias (the front page is node 2 here)
+        return $this->layoutById( 9 ) + array( 'pageNodeId' => $nodeId !== null ? (int)$nodeId : ( $urlAlias === '' ? 2 : null ) );
+    }
     public function zones( $layoutId, $status = self::PUBLISHED )
     {
         return array( array( 'id' => 1, 'identifier' => 'header', 'layoutId' => 9, 'linkedLayoutId' => 2, 'linkedZone' => 'header', 'sourceZoneId' => 50 ),
@@ -52,12 +57,14 @@ class expGraphQLTestLayoutsSource extends expGraphQLLayoutsSource
             $answer[21] = array( 'title' => 'Latest', 'tag' => 'h2' );
         return $answer;
     }
-    public function collectionsOf( array $blockIds )
+    public function collectionsOf( array $blockIds, $pageNodeId = null )
     {
-        $this->batches[] = 'collections:' . implode( ',', $blockIds );
+        $this->batches[] = 'collections:' . implode( ',', $blockIds ) . ( $pageNodeId ? '@' . $pageNodeId : '' );
         $answer = array_fill_keys( $blockIds, null );
         if ( array_key_exists( 20, $answer ) )
-            $answer[20] = array( 'type' => 'manual', 'offset' => 0, 'limit' => 0, 'nodeIds' => array( 11, 999, 12 ) );
+            $answer[20] = array( 'type' => 'manual', 'offset' => 0, 'limit' => 0, 'nodeIds' => array( 11, 999, 12 ), 'total' => 3 );
+        if ( array_key_exists( 23, $answer ) )
+            $answer[23] = array( 'type' => 'dynamic', 'offset' => 0, 'limit' => 2, 'nodeIds' => $pageNodeId ? array( 12 ) : array(), 'total' => $pageNodeId ? 17 : 0 );
         return $answer;
     }
 }
@@ -120,5 +127,27 @@ class expGraphQLLayoutsExtensionTest extends PHPUnit\Framework\TestCase
                                   'node' => array( 'location' => array( 'layout' => array( 'identifier' => 'home' ) ) ) ), $answer['data'] );
         $this->assertSame( array( '', 'one' ), $source->paths, 'the front page and the URL alias of the location' );
         $this->assertSame( 'BAD_USER_INPUT', self::query( '{ layout { id } }', $source )['errors'][0]['extensions']['code'] );
+    }
+
+    public function testTheCollectionsOfAPageRunForThatPageWithTheirTotal()
+    {
+        $source = new expGraphQLTestLayoutsSource();
+        $answer = self::query( '{ layout(urlAlias: "") { zone(identifier: "main") { blocks { id totalCount items { name } children { id collectionType totalCount items { name } } } } } }', $source );
+        $this->assertArrayNotHasKey( 'errors', $answer, json_encode( $answer ) );
+        $blocks = $answer['data']['layout']['zone']['blocks'];
+        $this->assertSame( 3, $blocks[0]['totalCount'], 'a manual collection counts its items' );
+        $this->assertNull( $blocks[1]['totalCount'], 'no collection' );
+        $this->assertSame( array( array( 'id' => 23, 'collectionType' => 'dynamic', 'totalCount' => 17, 'items' => array( array( 'name' => 'Two' ) ) ) ),
+                           $blocks[2]['children'], 'a dynamic collection of a nested block runs for the page and counts all of its results' );
+        sort( $source->batches );
+        $this->assertSame( array( 'collections:20,21,22,23@2' ), $source->batches,
+                           'the collections are read for the page (node 2), the blocks and their children in one batch' );
+
+        // a location's layout runs them for that location; a layout by identifier for no page, as before
+        $source = new expGraphQLTestLayoutsSource();
+        $answer = self::query( '{ node(id: 11) { location { layout { zone(identifier: "main") { blocks { totalCount } } } } } byId: layout(identifier: "home") { zone(identifier: "main") { blocks { totalCount } } } }', $source );
+        $this->assertArrayNotHasKey( 'errors', $answer, json_encode( $answer ) );
+        sort( $source->batches );
+        $this->assertSame( array( 'collections:20,21,22', 'collections:20,21,22@11' ), $source->batches );
     }
 }

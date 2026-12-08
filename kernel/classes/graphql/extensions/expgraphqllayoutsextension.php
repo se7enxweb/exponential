@@ -221,7 +221,7 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
                 'type' => $this->layoutType( $types ),
                 'description' => 'The layout of the page builder the rules give the page of this location (explayouts).',
                 'resolve' => function ( expGraphQLLocation $l, $args, expGraphQLContext $ctx ) use ( $source ) {
-                    return expGraphQLLayoutsExtension::noted( $ctx, $source->layoutForPath( $l->urlAlias() ) );
+                    return expGraphQLLayoutsExtension::noted( $ctx, $source->layoutForPath( $l->urlAlias(), $l->id() ) );
                 },
             ),
         );
@@ -502,6 +502,8 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
                 }
                 if ( isset( $v['preview'] ) )
                     $z += array( 'preview' => $v['preview'], 'language' => $v['language'] );
+                if ( !empty( $v['pageNodeId'] ) )
+                    $z['pageNodeId'] = (int)$v['pageNodeId'];
                 $list[] = $z;
             }
             return $list;
@@ -605,7 +607,8 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
     }
 
     /**
-     * The blocks of a zone or a block with what a preview carries (the versions of its token, the language).
+     * The blocks of a zone or a block with what a preview carries (the versions of its token, the language) and the
+     * page they are shown on (pageNodeId, for the dynamic collections that follow the page).
      *
      * @param array[] $blocks
      * @param array $from the zone or the block
@@ -613,10 +616,15 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
      */
     public static function carry( array $blocks, array $from )
     {
-        if ( !isset( $from['preview'] ) )
+        $carried = array();
+        if ( isset( $from['preview'] ) )
+            $carried += array( 'preview' => $from['preview'], 'language' => $from['language'] );
+        if ( !empty( $from['pageNodeId'] ) )
+            $carried['pageNodeId'] = (int)$from['pageNodeId'];
+        if ( !$carried )
             return $blocks;
         foreach ( $blocks as $i => $b )
-            $blocks[$i] += array( 'preview' => $from['preview'], 'language' => $from['language'] );
+            $blocks[$i] += $carried;
         return $blocks;
     }
 
@@ -631,8 +639,10 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
             $parameters = function ( expGraphQLContext $ctx ) use ( $source ) {
                 return $ctx->loader( 'layoutBlockParameters', false, function ( array $ids ) use ( $source ) { return $source->parametersOf( $ids ); } );
             };
-            $collections = function ( expGraphQLContext $ctx ) use ( $source ) {
-                return $ctx->loader( 'layoutBlockCollections', false, function ( array $ids ) use ( $source ) { return $source->collectionsOf( $ids ); } );
+            // one batch per page: a dynamic collection that follows the page answers for that page
+            $collections = function ( expGraphQLContext $ctx, $pageNodeId ) use ( $source ) {
+                return $ctx->loader( 'layoutBlockCollections', $pageNodeId ? 'page' . (int)$pageNodeId : false,
+                                     function ( array $ids ) use ( $source, $pageNodeId ) { return $source->collectionsOf( $ids, $pageNodeId ?: null ); } );
             };
             return new ObjectType( array(
                 'name' => 'LayoutBlock',
@@ -646,7 +656,7 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
                     } );
                     $value = function ( $key ) { return function ( array $v ) use ( $key ) { return $v[$key] !== '' ? $v[$key] : null; }; };
                     $collection = function ( array $b, expGraphQLContext $ctx, callable $then ) use ( $collections ) {
-                        $loader = $collections( $ctx );
+                        $loader = $collections( $ctx, !empty( $b['pageNodeId'] ) ? (int)$b['pageNodeId'] : 0 );
                         $loader->want( $b['id'] );
                         return new \GraphQL\Deferred( function () use ( $loader, $b, $then ) { return $then( $loader->value( $b['id'] ) ); } );
                     };
@@ -688,6 +698,11 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
                                                    'resolve' => function ( array $b, $args, expGraphQLContext $ctx ) use ( $collection ) {
                                                        return $collection( $b, $ctx, function ( $c ) { return $c ? $c['type'] : null; } );
                                                    } ),
+                        'totalCount' => array( 'type' => Type::int(),
+                                               'description' => 'How many items the collection has in all, for paging: every result of a dynamic collection\'s query (items holds one page of them, its limit), the items placed by hand of a manual one; null for a block without a collection.',
+                                               'resolve' => function ( array $b, $args, expGraphQLContext $ctx ) use ( $collection ) {
+                                                   return $collection( $b, $ctx, function ( $c ) { return $c ? (int)$c['total'] : null; } );
+                                               } ),
                         'items' => array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( $types->content() ) ) ),
                                           'description' => 'The content of the block\'s collection at their locations, as the user may read it: the items placed by hand, or the result of a dynamic collection\'s query as the page renders it (offset, limit, pinned items); in a layout preview, the versions its token names.',
                                           'resolve' => function ( array $b, $args, expGraphQLContext $ctx ) use ( $collection, $source ) {

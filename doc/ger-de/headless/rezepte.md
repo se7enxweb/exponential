@@ -455,7 +455,9 @@ const html = layout.zones.map((z: any) => z.blocks.map((b: any) => (components[b
 
 Hinweise: `items` sind die von Hand platzierten Elemente oder bei einer **dynamischen** Sammlung
 (`collectionType: "dynamic"`) das Ergebnis ihrer Abfrage, so wie die klassische Seite sie rendert (Offset, Limit und
-angeheftete Elemente, so wie der Leser sie lesen darf; die Antwort trägt dann den Tag `dq`). Versehen Sie die Seite mit den Tags der Antwort (`lay<id>` des Layouts und der
+angeheftete Elemente, so wie der Leser sie lesen darf; die Antwort trägt dann den Tag `dq`). Die Abfrage läuft für die Seite von `urlAlias`, also antworten Sammlungen, die der
+Seite folgen (ihre Kinder, ohne sie selbst, ihr Thema), wie auf der Seite; `totalCount` nennt die Zahl aller Einträge
+zum Blättern. Versehen Sie die Seite mit den Tags der Antwort (`lay<id>` des Layouts und der
 geteilten Layouts, die es zeigt) und leeren Sie sie beim Ereignis `layout.publish`; der Entwurf eines Layouts, seine
 Blöcke und eine Layout-Vorschau stehen auf
 [der GraphQL-Seite](../funktionen/6.0/graphql.md#layouts-ändern-entwürfe-blöcke-veröffentlichen).

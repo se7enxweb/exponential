@@ -82,15 +82,34 @@ class expGraphQLLayoutsSource
     }
 
     /**
-     * The layout the rules of explayouts give a page of the site (the resolver, as the page itself resolves it).
+     * The layout the rules of explayouts give a page of the site (the resolver, as the page itself resolves it), with
+     * the page's node (pageNodeId): its dynamic collections that follow the page (the current location, the topic of
+     * the page) run for that page, as they do when the page renders.
      *
      * @param string $urlAlias the URL alias of the page ('' for the front page)
+     * @param int|null $nodeId the node of the page when the caller has it (Location.layout); else found by the alias
      * @return array|null
      */
-    public function layoutForPath( $urlAlias )
+    public function layoutForPath( $urlAlias, $nodeId = null )
     {
         $path = trim( (string)$urlAlias, '/' );
-        return $this->layout( expLayoutsResolver::resolve( $path === '' ? 'home' : $path ) );
+        $layout = $this->layout( expLayoutsResolver::resolve( $path === '' ? 'home' : $path ) );
+        if ( $layout === null )
+            return null;
+        $layout['pageNodeId'] = (int)$nodeId > 0 ? (int)$nodeId : $this->nodeIdOfPath( $path );
+        return $layout;
+    }
+
+    /**
+     * @param string $path the URL alias of a page ('' for the front page)
+     * @return int|null the node of the page, as the page's own dynamic collections find it
+     */
+    protected function nodeIdOfPath( $path )
+    {
+        if ( !method_exists( 'expLayoutsResolver', 'nodeFromPath' ) )
+            return null;
+        $node = expLayoutsResolver::nodeFromPath( $path );
+        return $node instanceof eZContentObjectTreeNode ? (int)$node->attribute( 'node_id' ) : null;
     }
 
     /**
@@ -259,12 +278,15 @@ class expGraphQLLayoutsSource
 
     /**
      * The collections of several blocks at once, with their items: the items placed by hand of a manual collection
-     * (two queries for all), the result of the query of a dynamic collection (dynamicNodeIds()).
+     * (two queries for all), the result of the query of a dynamic collection (dynamicResult()), for the page.
      *
      * @param int[] $blockIds
-     * @return array block id => array( type, offset, limit, nodeIds ) or null (no collection)
+     * @param int|null $pageNodeId the node of the page the blocks are shown on (a dynamic collection that follows the
+     *                             page runs for it); null: none, as before
+     * @return array block id => array( type, offset, limit, nodeIds, total ) or null (no collection); total counts
+     *               every item of a dynamic collection's query (for paging), the items of a manual one
      */
-    public function collectionsOf( array $blockIds )
+    public function collectionsOf( array $blockIds, $pageNodeId = null )
     {
         $ids = array_values( array_unique( array_filter( array_map( 'intval', $blockIds ) ) ) );
         $answer = array_fill_keys( $ids, null );
@@ -276,10 +298,15 @@ class expGraphQLLayoutsSource
             if ( isset( $answer[(int)$row['block_id']] ) )
                 continue; // a block has one collection; the first
             $answer[(int)$row['block_id']] = array( 'type' => (string)$row['collection_type'], 'offset' => (int)$row['offset_value'],
-                                                    'limit' => (int)$row['limit_value'], 'nodeIds' => array() );
-            // a dynamic collection is a query: run it as the page does
+                                                    'limit' => (int)$row['limit_value'], 'nodeIds' => array(), 'total' => 0 );
+            // a dynamic collection is a query: run it as the page does, for the page
             if ( (string)$row['collection_type'] === 'dynamic' )
-                $answer[(int)$row['block_id']]['nodeIds'] = $this->dynamicNodeIds( $row, (int)$row['block_id'] );
+            {
+                $result = $this->dynamicResult( $row, (int)$row['block_id'], $pageNodeId );
+                $nodeIds = self::nodeIdsOf( $result );
+                $answer[(int)$row['block_id']]['nodeIds'] = $nodeIds;
+                $answer[(int)$row['block_id']]['total'] = is_array( $result ) && isset( $result['total'] ) ? max( (int)$result['total'], count( $nodeIds ) ) : count( $nodeIds );
+            }
             else
                 $byId[(int)$row['id']] = (int)$row['block_id'];
         }
@@ -289,7 +316,10 @@ class expGraphQLLayoutsSource
             {
                 $blockId = $byId[(int)$item['collection_id']];
                 if ( (int)$item['value_id'] > 0 )
+                {
                     $answer[$blockId]['nodeIds'][] = (int)$item['value_id'];
+                    $answer[$blockId]['total']++;
+                }
             }
         }
         return $answer;
@@ -322,21 +352,67 @@ class expGraphQLLayoutsSource
      * query_type parameter (default children). The queries fetch as the current user, so a reader gets only what they
      * may read.
      *
+     * The request is the API's, not the page's, so the page is set as the collection's context node
+     * (expLayoutsDynamicCollection::setContextNode()) for the fetch and set back in a finally block: a collection that
+     * follows the current location, excludes it or shares its topic runs for the page, and a persistent worker never
+     * carries the page into the next request.
+     *
      * @param array $row the collection's row (explayouts_collection)
      * @param int $blockId
-     * @return int[] node ids, in the order of the result
+     * @param int|null $pageNodeId the node of the page
+     * @return array|false array( total, items ) of the query, or false
      */
-    protected function dynamicNodeIds( array $row, $blockId )
+    protected function dynamicResult( array $row, $blockId, $pageNodeId = null )
+    {
+        $context = (int)$pageNodeId > 0 ? $this->contextNode( (int)$pageNodeId ) : null;
+        if ( $context !== null )
+            $this->setContextNode( $context );
+        try
+        {
+            return $this->runDynamic( $row, $blockId );
+        }
+        finally
+        {
+            if ( $context !== null )
+                $this->setContextNode( null );
+        }
+    }
+
+    /**
+     * @param array $row the collection's row (explayouts_collection)
+     * @param int $blockId
+     * @return array|false array( total, items ): the collection's own query, else the query of the block's parameters
+     */
+    protected function runDynamic( array $row, $blockId )
     {
         if ( !class_exists( 'expLayoutsDynamicCollection' ) || !class_exists( 'expLayoutsCollection' ) )
-            return array();
+            return false;
         $result = expLayoutsDynamicCollection::fetch( new expLayoutsCollection( $row ) );
         if ( $result === false )
         {
             $parameters = $this->parametersOf( array( $blockId ) );
             $result = self::blockQuery( isset( $parameters[$blockId] ) ? (array)$parameters[$blockId] : array() );
         }
-        return self::nodeIdsOf( $result );
+        return $result;
+    }
+
+    /**
+     * @param eZContentObjectTreeNode|null $node the page a collection is fetched for; null: the request's own again
+     */
+    protected function setContextNode( $node )
+    {
+        if ( class_exists( 'expLayoutsDynamicCollection' ) && method_exists( 'expLayoutsDynamicCollection', 'setContextNode' ) )
+            expLayoutsDynamicCollection::setContextNode( $node );
+    }
+
+    /**
+     * @param int $nodeId
+     * @return eZContentObjectTreeNode|null the page's node, to run its collections for
+     */
+    protected function contextNode( $nodeId )
+    {
+        $node = eZContentObjectTreeNode::fetch( (int)$nodeId );
+        return $node instanceof eZContentObjectTreeNode ? $node : null;
     }
 
     /**

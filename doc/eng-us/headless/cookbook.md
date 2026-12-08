@@ -445,7 +445,8 @@ const html = layout.zones.map((z: any) => z.blocks.map((b: any) => (components[b
 
 Notes: `items` are the items placed by hand, or for a **dynamic** collection (`collectionType: "dynamic"`) the result
 of its query as the classic page renders it (its offset, limit and pinned items, as the reader may read them; the
-answer then carries the tag `dq`). Tag the page
+answer then carries the tag `dq`). The query runs for the page of `urlAlias`, so collections that follow the page (its
+children, without itself, its topic) answer as on the page; `totalCount` gives the number of all items for paging. Tag the page
 with the answer's tags (`lay<id>` of the layout and of the shared layouts it shows) and purge them on the event
 `layout.publish`; the draft of a layout, its blocks and a layout preview are on
 [the GraphQL page](../features/6.0/graphql.md#changing-layouts-drafts-blocks-publish).

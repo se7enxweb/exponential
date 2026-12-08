@@ -13,6 +13,9 @@ class expGraphQLDynamicTestLayoutsSource extends expGraphQLLayoutsSource
 {
     public $ran = array();
 
+    /** @var int[] the node the collection's context was set to during each fetch (0: none) */
+    public $contexts = array();
+
     protected function collectionRows( array $blockIds )
     {
         $rows = array(
@@ -29,10 +32,42 @@ class expGraphQLDynamicTestLayoutsSource extends expGraphQLLayoutsSource
         return array( array( 'collection_id' => 2, 'value_id' => 11 ), array( 'collection_id' => 2, 'value_id' => 0 ), array( 'collection_id' => 2, 'value_id' => 12 ) );
     }
 
-    protected function dynamicNodeIds( array $row, $blockId )
+    protected function dynamicResult( array $row, $blockId, $pageNodeId = null )
     {
-        $this->ran[] = 'dynamic:' . $blockId . ':' . $row['offset_value'] . ':' . $row['limit_value'];
-        return $blockId === 407 ? array( 101, 102, 103 ) : array();
+        $this->ran[] = 'dynamic:' . $blockId . ':' . $row['offset_value'] . ':' . $row['limit_value'] . ( $pageNodeId ? '@' . $pageNodeId : '' );
+        if ( $blockId === 407 )
+            return array( 'total' => 9, 'items' => array( array( 'node_id' => 101 ), array( 'node_id' => 102 ), array( 'node_id' => 103 ) ) );
+        return $blockId === 415 ? false : array( 'total' => 0, 'items' => array() );
+    }
+}
+
+/** The real dynamicResult() without the explayouts query: the order of setting the page, running, setting it back. */
+class expGraphQLContextTestLayoutsSource extends expGraphQLLayoutsSource
+{
+    public $log = array();
+    public $fail = false;
+
+    protected function contextNode( $nodeId )
+    {
+        return new eZContentObjectTreeNode( array( 'node_id' => (int)$nodeId ) );
+    }
+
+    protected function setContextNode( $node )
+    {
+        $this->log[] = $node instanceof eZContentObjectTreeNode ? 'context:' . $node->attribute( 'node_id' ) : 'context:none';
+    }
+
+    protected function runDynamic( array $row, $blockId )
+    {
+        $this->log[] = 'run:' . $blockId;
+        if ( $this->fail )
+            throw new RuntimeException( 'the query failed' );
+        return array( 'total' => 1, 'items' => array( array( 'node_id' => 5 ) ) );
+    }
+
+    public function run( array $row, $blockId, $pageNodeId )
+    {
+        return $this->dynamicResult( $row, $blockId, $pageNodeId );
     }
 }
 
@@ -44,12 +79,45 @@ class expGraphQLLayoutsDynamicCollectionTest extends PHPUnit\Framework\TestCase
     {
         $source = new expGraphQLDynamicTestLayoutsSource();
         $answer = $source->collectionsOf( array( 407, 20, 415, 99 ) );
-        $this->assertSame( array( 'type' => 'dynamic', 'offset' => 0, 'limit' => 3, 'nodeIds' => array( 101, 102, 103 ) ), $answer[407] );
-        $this->assertSame( array( 'type' => 'manual', 'offset' => 0, 'limit' => 0, 'nodeIds' => array( 11, 12 ) ), $answer[20] );
-        $this->assertSame( array(), $answer[415]['nodeIds'], 'a query without results is empty' );
+        $this->assertSame( array( 'type' => 'dynamic', 'offset' => 0, 'limit' => 3, 'nodeIds' => array( 101, 102, 103 ), 'total' => 9 ), $answer[407],
+                           'one page of the query, and the total of all its results for paging' );
+        $this->assertSame( array( 'type' => 'manual', 'offset' => 0, 'limit' => 0, 'nodeIds' => array( 11, 12 ), 'total' => 2 ), $answer[20] );
+        $this->assertSame( array(), $answer[415]['nodeIds'], 'a query that cannot run is empty' );
+        $this->assertSame( 0, $answer[415]['total'] );
         $this->assertNull( $answer[99], 'no collection' );
         // the dynamic collections run with their own offset and limit; the items table is read for the manual one only
         $this->assertSame( array( 'dynamic:407:0:3', 'dynamic:415:2:4', 'items:2' ), $source->ran );
+    }
+
+    public function testTheCollectionsOfAPageRunForThatPage()
+    {
+        $source = new expGraphQLDynamicTestLayoutsSource();
+        $source->collectionsOf( array( 407, 20 ), 164 );
+        $this->assertSame( array( 'dynamic:407:0:3@164', 'items:2' ), $source->ran, 'the page goes to the query of a dynamic collection' );
+    }
+
+    public function testThePageIsTheContextNodeOnlyWhileTheQueryRuns()
+    {
+        $row = array( 'id' => 1, 'block_id' => 407, 'collection_type' => 'dynamic', 'offset_value' => 0, 'limit_value' => 3 );
+        $source = new expGraphQLContextTestLayoutsSource();
+        $this->assertSame( array( 5 ), expGraphQLLayoutsSource::nodeIdsOf( $source->run( $row, 407, 164 ) ) );
+        $this->assertSame( array( 'context:164', 'run:407', 'context:none' ), $source->log );
+
+        $source = new expGraphQLContextTestLayoutsSource();
+        $source->run( $row, 407, null );
+        $this->assertSame( array( 'run:407' ), $source->log, 'no page: the request\'s own context, untouched' );
+
+        $source = new expGraphQLContextTestLayoutsSource();
+        $source->fail = true;
+        try
+        {
+            $source->run( $row, 407, 164 );
+            $this->fail( 'the failure goes on' );
+        }
+        catch ( RuntimeException $e )
+        {
+        }
+        $this->assertSame( array( 'context:164', 'run:407', 'context:none' ), $source->log, 'set back after a failure too, so a persistent worker never keeps the page' );
     }
 
     public function testNothingIsReadWithoutBlocks()
