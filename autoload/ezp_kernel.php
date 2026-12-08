@@ -427,6 +427,7 @@ return array(
       'Exponential\\View\\Kernel\\Ezinfo\\Isalive'                   => 'kernel/private/classes/views/ezinfo/isalive.php',
       'Exponential\\View\\Kernel\\GraphQL\\Playground'               => 'kernel/private/classes/views/graphql/playground.php',
       'Exponential\\View\\Kernel\\GraphQL\\Query'                    => 'kernel/private/classes/views/graphql/query.php',
+      'Exponential\\View\\Kernel\\GraphQL\\Token'                    => 'kernel/private/classes/views/graphql/token.php',
       'Exponential\\View\\Kernel\\Infocollector\\Collectionlist'     => 'kernel/private/classes/views/infocollector/collectionlist.php',
       'Exponential\\View\\Kernel\\Infocollector\\Export'             => 'kernel/private/classes/views/infocollector/export.php',
       'Exponential\\View\\Kernel\\Infocollector\\Overview'           => 'kernel/private/classes/views/infocollector/overview.php',
