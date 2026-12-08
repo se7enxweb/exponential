@@ -21,9 +21,10 @@ class expGraphQLFormTestClassAttribute extends eZContentClassAttribute
 
     public function __construct( $identifier, $datatype, $name, $collector, $required, $rows = 0 )
     {
-        parent::__construct( array( 'id' => crc32( $identifier ), 'identifier' => $identifier, 'data_type_string' => $datatype,
-                                    'is_information_collector' => $collector ? 1 : 0, 'is_required' => $required ? 1 : 0,
-                                    'data_int1' => $rows, 'serialized_name_list' => '', 'serialized_description_list' => '' ) );
+        // eZPersistentObject's constructor: eZContentClassAttribute's reads the languages from the database
+        eZPersistentObject::__construct( array( 'id' => crc32( $identifier ), 'identifier' => $identifier, 'data_type_string' => $datatype,
+                                                'is_information_collector' => $collector ? 1 : 0, 'is_required' => $required ? 1 : 0,
+                                                'data_int1' => $rows ) );
         $this->givenName = $name;
     }
 
