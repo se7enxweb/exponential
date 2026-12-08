@@ -147,7 +147,10 @@ class ezjscAjaxContent
             $ret = array();
             foreach ( $obj as $ob )
             {
-                $ret[] = self::simplify( $ob, $params );
+                $item = self::simplify( $ob, $params );
+                // null: a node whose object is gone (removed while the list was read), left out of the list
+                if ( $item !== null )
+                    $ret[] = $item;
             }
         }
         else
@@ -164,11 +167,36 @@ class ezjscAjaxContent
     }
 
     /**
+     * The creator of an object's current version as array( 'id', 'name' ): the name null when the user has been
+     * deleted, both null when the current version is not there (an object being removed, or a broken one), never
+     * a failed attribute() call on false.
+     *
+     * @param eZContentObject $contentObject
+     * @return array
+     */
+    public static function creatorOf( $contentObject )
+    {
+        $current = $contentObject->attribute( 'current' );
+        if ( !$current instanceof eZContentObjectVersion )
+        {
+            return array( 'id' => null, 'name' => null );
+        }
+        $creator = $current->attribute( 'creator' );
+        if ( $creator instanceof eZContentObject )
+        {
+            return array( 'id'   => $creator->attribute( 'id' ),
+                          'name' => $creator->attribute( 'name' ) );
+        }
+        return array( 'id'   => $current->attribute( 'creator_id' ),
+                      'name' => null );// user has been deleted
+    }
+
+    /**
      * Function for simplifying a content object or node
      *
      * @param mixed $obj
      * @param array $params
-     * @return array
+     * @return array|string|null null for a node whose object is gone
      */
     public static function simplify( $obj, $params = array() )
     {
@@ -185,6 +213,12 @@ class ezjscAjaxContent
         {
             $node          = $obj;
             $contentObject = $obj->attribute( 'object' );
+            // A node whose object is gone: a subtree removal (a content job's batches) deletes the object while
+            // its node is still listed. Nothing to describe, and every attribute() below would fail on false.
+            if ( !$contentObject instanceof eZContentObject )
+            {
+                return null;
+            }
         }
         else if( isset( $params['fetchNodeFunction'] ) && method_exists( $obj, $params['fetchNodeFunction'] ) )
         {
@@ -195,6 +229,10 @@ class ezjscAjaxContent
                 return '';
             }
             $contentObject = $node->attribute( 'object' );
+            if ( !$contentObject instanceof eZContentObject )
+            {
+                return null;
+            }
         }
         else if ( is_array( $obj ) )
         {
@@ -257,17 +295,7 @@ class ezjscAjaxContent
 
         if ( isset( $params['fetchCreator'] ) )
         {
-            $creator = $contentObject->attribute( 'current' )->attribute('creator');
-            if ( $creator instanceof eZContentObject )
-            {
-                $ret['creator'] = array( 'id'   => $creator->attribute( 'id' ),
-                                         'name' => $creator->attribute('name') );
-            }
-            else
-            {
-                $ret['creator'] = array( 'id'   => $contentObject->attribute( 'current' )->attribute('creator_id'),
-                                         'name' => null );// user has been deleted
-            }
+            $ret['creator'] = self::creatorOf( $contentObject );
         }
 
         if ( isset( $params['fetchClassIcon'] ) )
