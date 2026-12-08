@@ -145,6 +145,21 @@ class eZXHTMLXMLOutput extends eZXMLOutputHandler
             $this->RenderParagraphInTableCells = false;
     }
 
+    /**
+     * Renders the stored XML. Every render numbers the headers from 1 again: the handler is kept on the field's
+     * content and asked again (a template that shows a field twice, an API answer that asks a field twice), and the
+     * same text must give the same anchors each time.
+     *
+     * @return string
+     */
+    function &outputText()
+    {
+        $this->HeaderCount = array();
+        $this->SectionLevelStack = array();
+        $output =& parent::outputText();
+        return $output;
+    }
+
     function initHandlerSection( $element, &$attributes, &$siblingParams, &$parentParams )
     {
         $ret = array();
