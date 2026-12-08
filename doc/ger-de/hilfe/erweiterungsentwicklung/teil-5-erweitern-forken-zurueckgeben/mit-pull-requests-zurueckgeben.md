@@ -55,7 +55,8 @@ ein Problem mit dem einen hält den anderen nicht auf.
 - Schreiben Sie Commit-Nachrichten, aus denen das Projekt ein Changelog bauen kann
   ([Commit-Nachrichten, aus denen das Projekt ein Changelog bauen kann](commit-nachrichten.md)). Der commit-msg-Hook
   des Kernels (führen Sie in Ihrem Klon einmal `make hooks` aus) prüft den Betreff für Sie.
-- Halten Sie im Kernel `share/filelist.md5` aktuell (`make manifest-fix`); sein pre-commit-Hook prüft es.
+- Lassen Sie im Kernel `share/filelist.md5` unverändert: main frischt es nach dem Merge auf, ein Pull Request, der es
+  ändert, führt nur zu Konflikten mit anderen.
 - Fügen Sie einen Test hinzu oder ändern Sie einen, der ohne Ihre Änderung fehlschlägt und mit ihr besteht.
 - Aktualisieren Sie die Dokumentation, die von der Änderung betroffen ist.
 

@@ -112,6 +112,12 @@ files.
 3. An extension with its own `share/filelist.md5` needs its own refresh in its
    own release.
 
+From 2026-12-08 the kernel's list maintains itself between releases: after every
+merge the Manifest workflow refreshes it on `main` and commits it, so pull
+requests never touch it. Before tagging, check that the last run on `main` passed
+(or run `make manifest-refresh`); Quality checks a release tag (`v*`) strictly
+([Quality checks](quality-checks.md#the-file-manifest)).
+
 In the 6.0.14 release (June 2026) the list was committed seven times between 5 and 7 June (`git log --format="%ad %h" --date=short v6.0.13..v6.0.14 -- share/filelist.md5`)
 while last fixes landed; that is the symptom of step 1 being done in the wrong
 order, and the reason for the rule.

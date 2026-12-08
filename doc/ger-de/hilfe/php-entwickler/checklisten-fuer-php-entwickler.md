@@ -104,7 +104,7 @@ die Seite, die sie erklärt. Kopieren Sie eine Liste in die Beschreibung Ihres P
 
 - [ ] Betreff beginnt mit `Added: `, `Updated: `, `Fixed: `, `Removed: ` oder `Renamed: `; der Text sagt, warum
 - [ ] Das Produkt wird in der Nachricht Exponential geschrieben
-- [ ] `share/filelist.md5` aktualisiert (`make manifest-fix`) und committet
+- [ ] `share/filelist.md5` unverändert gelassen (main frischt es nach dem Merge auf)
 - [ ] `make check` besteht
 - [ ] CLA hinterlegt; Pull Request klein und fokussiert; gesquasht und auf `main` rebased ([PHP-Änderungen beitragen](php-aenderungen-beitragen.md))
 

@@ -28,9 +28,9 @@ Wählen Sie einen der drei. Jeder dauert beim ersten Mal weniger als eine Stunde
    `Updated:`, `Fixed:`, `Removed:`, `Renamed:`; `CONTRIBUTING.md`, „Making Changes“).
 5. Schlagen Sie die Änderung als Pull Request vor und beschreiben Sie in einem Satz, was falsch war.
 
-Das Repository führt ein Manifest aller Dateien, `share/filelist.md5`, und die CI prüft es. Schlägt die Prüfung bei
-Ihrem Pull Request fehl, „zeigt“ ihre Zusammenfassung „die zu ändernden Zeilen“ (`CONTRIBUTING.md`, „Submitting
-Changes“); eine prüfende Person kann helfen.
+Das Repository führt ein Manifest aller Dateien, `share/filelist.md5`. Lassen Sie es unverändert: main frischt es nach
+dem Merge auf, und ein Pull Request, der es ändert, führt nur zu Konflikten mit anderen (`CONTRIBUTING.md`,
+„Submitting Changes“).
 
 ## Möglichkeit B: einen Fehler melden
 
@@ -53,12 +53,12 @@ erst nach sorgfältigem Review kommt.
 
 1. Forken Sie [se7enxweb/exponential](https://github.com/se7enxweb/exponential) und klonen Sie Ihren Fork.
 2. Führen Sie `composer install` aus und richten Sie eine Testinstallation ein ([Mit Git entwickeln](../../mit-git-entwickeln.md)).
-3. Führen Sie einmal `make hooks` aus: Die Hooks prüfen die Commit-Nachricht, die PHP-Syntax, den Code-Stil und das
-   Manifest (`CONTRIBUTING.md`, „Submitting Changes“).
+3. Führen Sie einmal `make hooks` aus: Die Hooks prüfen die Commit-Nachricht, die PHP-Syntax und den Code-Stil
+   (`CONTRIBUTING.md`, „Submitting Changes“).
 4. Legen Sie einen Branch an, zum Beispiel `git checkout -b fix/typo-in-setup-message`.
 5. Nehmen Sie eine kleine Änderung vor, testen Sie sie und committen Sie mit einer Nachricht mit Präfix.
-6. Aktualisieren Sie das Manifest mit `make manifest-fix`, wenn Ihre Änderung eine Datei hinzufügt, ändert oder
-   entfernt.
+6. Lassen Sie `share/filelist.md5` unverändert, auch wenn Ihre Änderung eine Datei hinzufügt, ändert oder entfernt:
+   main frischt es nach dem Merge auf.
 7. Pushen Sie in Ihren Fork und eröffnen Sie einen Pull Request. Kreuzen Sie das CLA-Kästchen der Vorlage an, sobald
    Ihr unterschriebenes CLA vorliegt ([Das CLA erklärt](das-cla-erklaert.md)).
 

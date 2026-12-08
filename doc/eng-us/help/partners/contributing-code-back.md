@@ -29,8 +29,8 @@ From CONTRIBUTING.md and [Develop with Git](../develop-with-git.md):
    (no `<style>` blocks or `style=""` attributes; shared components and tokens).
 4. Commit with a subject that starts with what the change does: `Added: `, `Updated: `, `Fixed: `, `Removed: ` or
    `Renamed: `.
-5. Keep the file manifest current: every added, changed or removed file updates its line in `share/filelist.md5`
-   (`make manifest-fix`); `make hooks` installs the pre-commit hook that checks it.
+5. Leave the file manifest `share/filelist.md5` alone: main refreshes it after the merge, and a pull request that
+   edits it only conflicts with others. `make hooks` installs the pre-commit hook that checks syntax and code style.
 6. Make sure the tests pass, update the documentation, push to your fork and open a pull request.
 7. Make sure a signed Contributor Licensing Agreement is on file with 7x, knowing that it gives control of the
    contribution to the Exponential Foundation and 7x (see below)

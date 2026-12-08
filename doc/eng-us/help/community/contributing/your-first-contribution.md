@@ -28,8 +28,8 @@ Choose one of the three. Each takes less than an hour the first time.
    `Updated:`, `Fixed:`, `Removed:`, `Renamed:`; `CONTRIBUTING.md`, "Making Changes").
 5. Propose the change as a pull request and describe in one sentence what was wrong.
 
-The repository keeps a manifest of all files, `share/filelist.md5`, and CI checks it. If the check fails on your pull
-request, its summary "shows the lines to change" (`CONTRIBUTING.md`, "Submitting Changes"); a reviewer can help.
+The repository keeps a manifest of all files, `share/filelist.md5`. Leave it alone: main refreshes it after the merge,
+and a pull request that edits it only conflicts with others (`CONTRIBUTING.md`, "Submitting Changes").
 
 ## Option B: report a bug
 
@@ -50,11 +50,12 @@ over: explain your use case, and expect a change to come as an option and only a
 
 1. Fork [se7enxweb/exponential](https://github.com/se7enxweb/exponential) and clone your fork.
 2. Run `composer install` and set up a test installation ([Develop with Git](../../develop-with-git.md)).
-3. Run `make hooks` once: the hooks check the commit message, the PHP syntax, the code style and the manifest
+3. Run `make hooks` once: the hooks check the commit message, the PHP syntax and the code style
    (`CONTRIBUTING.md`, "Submitting Changes").
 4. Create a branch, for example `git checkout -b fix/typo-in-setup-message`.
 5. Make one small change, test it, and commit with a prefixed message.
-6. Update the manifest with `make manifest-fix` if your change adds, changes or removes a file.
+6. Leave `share/filelist.md5` alone, even if your change adds, changes or removes a file: main refreshes it after the
+   merge.
 7. Push to your fork and open a pull request. Tick the CLA checkbox of the template once your signed CLA is on file
    ([The CLA explained](the-cla-explained.md)).
 

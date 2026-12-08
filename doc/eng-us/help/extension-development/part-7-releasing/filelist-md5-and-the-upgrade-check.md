@@ -66,9 +66,10 @@ if your extension's `.gitattributes` excludes them from the Composer archive.
 
 ## The kernel's own manifest
 
-The kernel keeps its manifest current with every commit: `make manifest-fix` rewrites the lines of changed files, and
-the pre-commit hook and CI check it ([Quality checks](../../../features/6.0/quality-checks.md)). An extension can do
-the same with a small check in its own CI.
+The kernel's manifest maintains itself: after every merge to main, a workflow runs
+`php bin/php/checkmanifest.php --refresh` and commits the refreshed lines, and CI checks release tags strictly
+([Quality checks](../../../features/6.0/quality-checks.md)). An extension can keep its own manifest the same way, or
+with a small check in its own CI.
 
 ## Related pages
 

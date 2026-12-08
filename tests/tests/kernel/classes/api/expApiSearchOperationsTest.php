@@ -235,6 +235,25 @@ class expApiSearchOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertNull( $answer['spellcheck'] );
         $this->assertSame( array(), expJsonSchemaValidator::validate( json_decode( json_encode( $answer ), true ), $catalogue->resolvable( $operation['output'] ) ) );
     }
+
+    public function testPageLoadsTheModuleRepositoriesItsFetchNeeds()
+    {
+        $before = eZModule::globalPathList();
+        eZModule::setGlobalPathList( array() );
+        try
+        {
+            expApiSearchOperations::loadModuleRepositories();
+            $this->assertNotEmpty( eZModule::globalPathList(), 'the API entry point has none; the search fetch needs them' );
+            $this->assertContains( 'kernel', eZModule::globalPathList(), 'the kernel\'s own modules first' );
+            $paths = eZModule::globalPathList();
+            expApiSearchOperations::loadModuleRepositories();
+            $this->assertSame( $paths, eZModule::globalPathList(), 'paths already set are kept' );
+        }
+        finally
+        {
+            eZModule::setGlobalPathList( $before );
+        }
+    }
 }
 
 ?>

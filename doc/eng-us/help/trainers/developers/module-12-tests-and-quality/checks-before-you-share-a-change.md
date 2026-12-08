@@ -46,8 +46,8 @@ Sources: [Quality checks](../../../../features/6.0/quality-checks.md) and
    manifest, commit messages, PHPStan (blocking), code style (warning). The PHPUnit workflow: the suites on PHP 8.1
    to 8.5 and a database job.
 2. **The manifest** (3 minutes). `share/filelist.md5` lists a checksum per file of the distribution; the upgrade
-   check compares installations against it. A kernel change updates it in the same commit: `php
-   bin/php/checkmanifest.php --staged` checks, `--fix` rewrites.
+   check compares installations against it. A kernel change leaves it alone: after every merge, a workflow runs
+   `php bin/php/checkmanifest.php --refresh` on main and commits the result (`make manifest-refresh` is the dry run).
 3. **Commit messages** (2 minutes). The subject starts with `Added: `, `Updated: `, `Fixed: `, `Removed: ` or
    `Renamed: ` and says what the change does.
 4. **Hooks and tools** (3 minutes). `make hooks` sets `core.hooksPath` to `.githooks`: the pre-commit hook runs
@@ -79,7 +79,7 @@ In the kernel clone of your development installation, on your branch `my-dev`.
 
 1. Install the hooks: `make hooks`, and check: `git config core.hooksPath`.
 2. Make a small change to a documentation page in `doc/` (fix a typo you found during the course) and stage it.
-3. Check the manifest for the staged files: `php bin/php/checkmanifest.php --staged`.
+3. Check that the manifest is not staged: `git diff --cached --name-only` must not list `share/filelist.md5`.
 4. Commit with a wrong subject first: `git commit -m "typo"`. Read the hook's refusal.
 5. Commit with a correct subject: `git commit -m "Fixed: Typo in <page name>"`.
 6. Check the syntax of the PHP files changed since `origin/main`:
@@ -91,8 +91,7 @@ In the kernel clone of your development installation, on your branch `my-dev`.
 ## Expected result
 
 - Step 1 prints `.githooks`.
-- Step 3 reports the documentation file as stale or missing in the manifest, or passes if documentation is not
-  listed; with `--fix` the manifest is updated.
+- Step 3 lists the documentation page only; main refreshes its line in the manifest after the merge.
 - Step 4 is refused with a message about the subject; step 5 is accepted.
 - Step 7 passes for the commit of step 5.
 - Step 8: each learner has a written checklist for `mysite_hello`.
@@ -111,7 +110,8 @@ In the kernel clone of your development installation, on your branch `my-dev`.
 
 1. `Added:`, `Updated:`, `Fixed:`, `Removed:` and `Renamed:`.
 2. **B.** Code style; only new violations in changed files are reported.
-3. `php bin/php/checkmanifest.php --fix` (or `make manifest-fix`).
+3. `php bin/php/checkmanifest.php --refresh`, which the Manifest workflow runs on main after every merge
+   (`make manifest-refresh` is the dry run); `--fix` also adds every Git file the manifest leaves out.
 4. It sets `git config core.hooksPath .githooks`, so the project's hooks run on commit and push.
 5. They finish in minutes and find most problems; the full run stays the check before a release or a large change.
 

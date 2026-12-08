@@ -44,8 +44,8 @@ request to 7x's repository, where it is reviewed and, when merged, released to e
 4. **Write the commit message the project's way.** The subject starts with what the change does: `Added:`,
    `Updated:`, `Fixed:`, `Removed:` or `Renamed:`, for example `Fixed: The redirect keeps the query string`.
 5. **Keep the checks green.** Run `make hooks` once in your clone; the hooks then check the commit message, the PHP
-   syntax, the code style and the file manifest (`share/filelist.md5`, fixed with `make manifest-fix`) at every
-   commit. Run the tests and update the documentation when your change needs it.
+   syntax and the code style at every commit. Leave the file manifest `share/filelist.md5` alone: main refreshes it
+   after the merge. Run the tests and update the documentation when your change needs it.
 6. **Open the pull request** and describe what you changed, why, and how you tested it. Mention the issue it fixes
    (`Fixes #123`). If the "bug" you fix is behavior that is deliberate or open to interpretation, a
    [negative feature](getting-support.md#negative-features) other sites depend on, explain the use case carefully,

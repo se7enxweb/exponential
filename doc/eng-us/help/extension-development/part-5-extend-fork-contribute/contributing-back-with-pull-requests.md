@@ -49,7 +49,8 @@ pull requests: each can be reviewed and merged on its own, and a problem with on
 - Write commit messages the project can build a changelog from
   ([Commit messages the project can build a changelog from](commit-messages.md)). The kernel's commit-msg hook (run
   `make hooks` once in your clone) checks the subject for you.
-- In the kernel, keep `share/filelist.md5` current (`make manifest-fix`); its pre-commit hook checks it.
+- In the kernel, leave `share/filelist.md5` alone: main refreshes it after the merge, so a pull request that edits it
+  only conflicts with others.
 - Add or change a test that fails without your change and passes with it.
 - Update the documentation the change affects.
 

@@ -56,7 +56,7 @@ Dann, auf einem Branch:
 - benennen Sie neuen Code mit dem Präfix `exp` ([Die Präfixregel](../../standards/namenspraefixe-sevenx-und-exp.md));
 - fügen Sie einen Test hinzu, der ohne Ihre Änderung scheitert und mit ihr besteht;
 - aktualisieren Sie, wo nötig, die Dokumentation und das Changelog;
-- erneuern Sie das Dateimanifest: `make manifest-fix`, und committen Sie `share/filelist.md5` mit der Änderung;
+- lassen Sie das Dateimanifest `share/filelist.md5` unverändert: main frischt es nach dem Merge auf;
 - führen Sie `make check` und die Tests Ihrer Änderung aus ([CI-Gates](ci-gates.md)).
 
 Wenden Sie die [Checkliste für Code-Reviews](checkliste-fuer-code-reviews.md) auf Ihre eigene Änderung an, bevor es jemand anderes tut.

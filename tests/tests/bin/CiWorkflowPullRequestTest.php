@@ -9,7 +9,10 @@
  * - every workflow resolves the root package as dev-main (a pull request is checked out as
  *   a detached merge commit, where Composer finds no branch and every install failed);
  * - no workflow runs on pull_request_target or asks for write permissions, so the code of
- *   a fork never runs with a token that can change the repository.
+ *   a fork never runs with a token that can change the repository; the one exception is the
+ *   Manifest workflow (manifest.yml), which never runs for a pull request;
+ * - share/filelist.md5 is refreshed before it is checked on a pull request and on main, and
+ *   checked strictly on a release tag.
  *
  * Run: php vendor/bin/phpunit tests/tests/bin/CiWorkflowPullRequestTest.php
  *
@@ -99,20 +102,44 @@ class CiWorkflowPullRequestTest extends PHPUnit\Framework\TestCase
     }
 
     /**
-     * The manifest check is a warning on a pull request (the person merging refreshes the
-     * manifest on main) and stays blocking on a push to main.
+     * share/filelist.md5 maintains itself: on a pull request and on a push to main the step first applies the
+     * refresh of the Manifest workflow to its checkout, so a stale line of a changed file is never reported; what
+     * the refresh cannot repair is a warning on a pull request and blocks main. A release tag and a manual run
+     * check the committed manifest strictly, without a refresh.
      */
-    public function testManifestWarnsOnPullRequestsAndBlocksOnPush()
+    public function testManifestIsRefreshedOnPullRequestsAndMainAndStrictOnTags()
     {
-        $step = self::step( self::workflow( 'quality.yml' ), 'File manifest (share/filelist.md5)' );
+        $text = self::workflow( 'quality.yml' );
+        $this->assertMatchesRegularExpression( "/^\s+tags:\s*\[\s*'v\*'\s*\]\s*$/m", self::triggers( $text ), 'a release tag runs Quality' );
+        $step = self::step( $text, 'File manifest (share/filelist.md5)' );
         $this->assertStringNotContainsString( 'continue-on-error', $step, 'a push to main must stay blocking' );
         $this->assertMatchesRegularExpression(
-            "/MANIFEST_BLOCKING:\s*\\$\{\{\s*github\.event_name == 'pull_request' && '0' \|\| '1'\s*\}\}/", $step,
-            'the warning mode is chosen by the event: pull_request only' );
-        // a mismatch ends in exit 1 unless the step is in warning mode
+            "/MANIFEST_MODE:\s*\\$\{\{\s*\(startsWith\(github\.ref, 'refs\/tags\/'\) \|\| github\.event_name == 'workflow_dispatch'\) && 'strict' \|\| \(github\.event_name == 'pull_request' && 'warning' \|\| 'refreshed'\)\s*\}\}/",
+            $step, 'strict on a tag and a manual run, a warning on a pull request only' );
         $this->assertMatchesRegularExpression(
-            '/if \[ "\$MANIFEST_BLOCKING" = 0 \]; then\s*\n\s*echo "::warning::[^\n]*\n\s*exit 0\s*\n\s*fi\s*\n\s*exit 1\s*\n/', $step,
-            'a mismatch on push must exit 1' );
+            '/if \[ "\$MANIFEST_MODE" != strict \]; then\s*\n\s*php bin\/php\/checkmanifest\.php --refresh\s*\n\s*fi/', $step,
+            'no refresh in strict mode' );
         $this->assertStringContainsString( 'php bin/php/checkmanifest.php --all', $step );
+        // only the warning mode ends a mismatch in exit 0; the step ends in exit 1
+        $this->assertMatchesRegularExpression(
+            '/if \[ "\$MANIFEST_MODE" = warning \]; then\s*\n\s*echo "::warning [^\n]*\n\s*exit 0\s*\n\s*fi/', $step );
+        $this->assertMatchesRegularExpression( '/\n\s*fi\s*\n\s*exit 1\s*\n/', $step, 'a mismatch on main or a tag must exit 1' );
+    }
+
+    /**
+     * The Manifest workflow is the only one with a write token: it runs on a push to main and by hand, never for a
+     * pull request, so no code of a fork ever runs with it. One run at a time, never cancelled.
+     */
+    public function testManifestWorkflowPushesOnlyFromMain()
+    {
+        $text = self::workflow( 'manifest.yml' );
+        $on = self::triggers( $text );
+        $this->assertStringNotContainsString( 'pull_request', $text, 'manifest.yml must never run for a pull request' );
+        $this->assertMatchesRegularExpression( '/^\s+push:\s*\n\s+branches:\s*\[\s*main\s*\]\s*$/m', $on );
+        $this->assertStringContainsString( 'workflow_dispatch:', $on );
+        $this->assertMatchesRegularExpression( '/^permissions:\s*\n\s+contents:\s*write\s*$/m', $text );
+        $this->assertMatchesRegularExpression( '/^concurrency:\s*\n\s+group:\s*\S+\s*\n\s+cancel-in-progress:\s*false\s*$/m', $text );
+        $this->assertStringContainsString( "github.actor != 'github-actions[bot]'", $text );
+        $this->assertStringContainsString( 'sh bin/shell/refreshmanifest.sh --push', $text );
     }
 }

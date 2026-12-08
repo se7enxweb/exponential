@@ -13,7 +13,7 @@ make devtools   # PHP_CodeSniffer and PHPStan into .devtools/ (composer.dev.json
 make hooks      # git config core.hooksPath .githooks
 ```
 
-`make devtools` ist optional: Ohne diesen Schritt prüfen die Hooks weiterhin Syntax, Manifest und Commit-Nachricht und
+`make devtools` ist optional: Ohne diesen Schritt prüfen die Hooks weiterhin Syntax und Commit-Nachricht und
 überspringen Code-Stil und PHPStan mit einem Hinweis.
 
 ## Was wann läuft
@@ -23,7 +23,7 @@ make hooks      # git config core.hooksPath .githooks
 | `git commit` (pre-commit) | `php -l` auf jeder vorgemerkten PHP-Datei | einen Syntaxfehler |
 | `git commit` (pre-commit) | `php -l` mit PHP 8.0, wenn `EXP_PHP80` es nennt, `php8.0` oder `php80` im PATH liegt oder `/opt/plesk/php/8.0/bin/php` existiert | Syntax von PHP 8.1 und neuer: Enums, readonly-Eigenschaften, `never`, `new` in Initialisierern, First-Class-Callables, ... |
 | `git commit` (pre-commit) | `node --check` auf jeder vorgemerkten JavaScript-Datei (nicht `*.min.js`), wenn node installiert ist | einen Syntaxfehler |
-| `git commit` (pre-commit) | `php bin/php/checkmanifest.php --staged` | eine vorgemerkte Datei, deren Prüfsumme in `share/filelist.md5` fehlt oder veraltet ist |
+| `git commit` (pre-commit) | ein Hinweis, wenn `share/filelist.md5` vorgemerkt ist | nichts: Das Manifest wird nach dem Merge auf `main` aktualisiert (siehe [Das Dateimanifest](#das-dateimanifest)) |
 | `git commit` (pre-commit) | `php bin/php/checkcodestyle.php --staged` | eine Änderung, die einer PHP-Datei Verstöße gegen den Code-Stil hinzufügt |
 | `git commit` (commit-msg) | Format des Betreffs | einen Betreff, der nicht mit `Added: `, `Updated: `, `Fixed: `, `Removed: ` oder `Renamed: ` beginnt |
 | `git push` (pre-push) | PHPStan gegen `phpstan-baseline.neon` | einen Befund, der nicht in der Baseline steht |
@@ -35,12 +35,13 @@ Prüfungen aus.
 
 | Ziel | Wirkung |
 |---|---|
-| `make check` | lint, manifest-check, phpcs und phpstan, wie in der CI |
+| `make check` | lint, phpcs und phpstan, wie die CI bei einem Pull Request |
 | `make lint` | `php -l` auf den seit `origin/main` geänderten PHP-Dateien (`BASE=...`, um mit einer anderen Referenz zu vergleichen) |
 | `make lint80` | dasselbe mit PHP 8.0 (`PHP80=/path/to/php` oder `EXP_PHP80`; gefunden wie im pre-commit-Hook) |
 | `make lint80-all` | PHP-8.0-Syntax jeder PHP-Datei in Git, so wie der CI-Job `php80` sie prüft (etwa 25 s) |
-| `make manifest-check` | jeder Eintrag von `share/filelist.md5` existiert und stimmt; darin fehlende Git-Dateien sind Warnungen |
-| `make manifest-fix` | schreibt veraltete Prüfsummen neu, fügt fehlende Dateien an ihrer sortierten Stelle ein, entfernt Einträge gelöschter Dateien |
+| `make manifest-check` | jeder Eintrag von `share/filelist.md5` existiert und stimmt; darin fehlende Git-Dateien sind Warnungen (die strenge Prüfung eines Release-Tags) |
+| `make manifest-refresh` | Probelauf des Manifest-Workflows (`sh bin/shell/refreshmanifest.sh`): aktualisiert die aufgeführten Prüfsummen, entfernt gelöschte Dateien, ergänzt die seit der letzten Änderung des Manifests hinzugefügten Dateien |
+| `make manifest-fix` | schreibt veraltete Prüfsummen neu, ergänzt jede Git-Datei, die das Manifest nicht aufführt (auch absichtlich ausgelassene), entfernt Einträge gelöschter Dateien; nicht für Pull Requests |
 | `make phpcs` | Code-Stil der seit `origin/main` geänderten PHP-Dateien; nur neue Verstöße scheitern |
 | `make phpstan` | PHPStan; nur Befunde, die in der Baseline fehlen, scheitern |
 | `make phpstan-baseline` | übernimmt alle aktuellen Befunde als neue Baseline |
@@ -49,8 +50,31 @@ Prüfungen aus.
 
 `share/filelist.md5` listet `md5  path` für die Dateien der Distribution auf; die System-Aktualisierungsprüfung der
 Administrationsoberfläche vergleicht die Dateien damit, sodass ein veralteter Eintrag dort als geänderte Datei
-erscheint. Führen Sie nach dem Ändern oder Hinzufügen einer Datei `make manifest-fix` aus und committen Sie das Manifest
-mit der Änderung. `var/`, `extension/ezoe/` und das Manifest selbst liegen außerhalb davon.
+erscheint. `var/`, `extension/ezoe/` und das Manifest selbst liegen außerhalb davon.
+
+**Das Manifest pflegt sich selbst; ein Branch oder Pull Request ändert es nicht** (seit 08.12.2026). Nach jedem Push auf
+`main` führt der Manifest-Workflow (`.github/workflows/manifest.yml`) `sh bin/shell/refreshmanifest.sh --push` auf dem
+neuesten `main` aus:
+
+1. `php bin/php/checkmanifest.php --refresh` schreibt die Prüfsumme jeder aufgeführten Datei neu, entfernt die Zeilen
+   gelöschter Dateien und ergänzt die Dateien, die seit dem letzten Commit, der das Manifest geändert hat,
+   **hinzugefügt** wurden, sofern das Manifest ihren Pfad abdeckt. Eine Git-Datei, die das Manifest schon vorher
+   ausgelassen hat, wird nie ergänzt (das ist der Unterschied zu `--fix`).
+2. `php bin/php/checkmanifest.php --all` muss bestehen.
+3. Hat sich das Manifest geändert, committet `github-actions[bot]` es allein als
+   `Updated: share/filelist.md5 for the files changed in <short sha>` und pusht es auf `main`.
+
+Es läuft immer nur ein Lauf (`concurrency`, nie abgebrochen); jeder Lauf arbeitet auf dem neuesten `main`, und ein
+abgewiesener Push, weil `main` inzwischen weiter ist, wird darauf neu aktualisiert. Eine Schleife ist ausgeschlossen:
+Ein Push mit `GITHUB_TOKEN` startet keinen Workflow, der Job überspringt vom Bot gestartete Läufe, und die
+Aktualisierung eines aktuellen Manifests ändert nichts. `workflow_dispatch` startet ihn von Hand, mit einer optionalen
+`base` (dem Commit, ab dem hinzugefügte Dateien gezählt werden). Er braucht „Read and write permissions" für
+`GITHUB_TOKEN` (Settings, Actions, General) und keinen Branch-Schutz und kein Ruleset auf `main`, das
+`github-actions` am Push hindert; wird `main` einmal geschützt, erlauben Sie diesem Akteur den Push, sonst scheitert
+der Lauf beim Push.
+
+Vor einem Release führt ein Maintainer auf `main` `make manifest-refresh` (dieselbe Aktualisierung als Probelauf) oder
+`sh bin/shell/refreshmanifest.sh --commit` aus; Quality prüft ein Release-Tag (`v*`) streng.
 
 ## Code-Stil
 
@@ -152,17 +176,15 @@ mit ihnen PHPStan, PHPUnit, der PHP-8.0-Job und die Sniff-Tests, und der Benchma
 Ein Pull Request erhält dieselben blockierenden Prüfungen wie ein Push auf `main`, auf dem Merge des Branches in
 `main`. Zwei davon hängen vom Branch ab, nicht vom Code:
 
-- **Das Dateimanifest.** Jeder Commit, der eine Datei hinzufügt, ändert oder entfernt, aktualisiert ihre Zeile in
-  `share/filelist.md5`; `make hooks` lässt den pre-commit-Hook einen Commit ablehnen, der das vergisst. Findet die CI
-  eine veraltete Zeile, gibt der Job die Änderung an `share/filelist.md5`, die sie passend macht, als Annotation, im
-  Protokoll und in der Job-Zusammenfassung aus. Führen Sie im Branch `make manifest-fix`
-  (`php bin/php/checkmanifest.php --fix`) aus und committen Sie das Ergebnis, z. B. `Updated: The file manifest carries
-  the checksums of ...`. Bei einem Pull Request ist die Prüfung eine **Warnung** (eine Annotation `::warning::` und
-  ein Vermerk in der Job-Zusammenfassung), niemals ein Fehler: Sie läuft auf dem Merge des Branches in das aktuelle
-  `main`, sodass der Mitwirkende die zusammengeführten Prüfsummen nicht erzeugen kann, wenn `main` dieselben Dateien
-  geändert hat, und die Person, die den Pull Request zusammenführt, das Manifest auf `main` im selben Push
-  aktualisiert. Bei einem Push auf `main` bleibt die Prüfung **blockierend**: Eine veraltete Zeile auf `main` lässt
-  die Aktualisierungsprüfung jeder Website die Datei als geändert aufführen.
+- **Das Dateimanifest.** Lassen Sie `share/filelist.md5` unverändert: Der Manifest-Workflow aktualisiert es nach dem
+  Merge auf `main` (siehe [Das Dateimanifest](#das-dateimanifest)). Bei einem Pull Request und bei einem Push auf
+  `main` wendet der Quality-Schritt zuerst dieselbe Aktualisierung auf seinen eigenen Checkout an (dort wird sie nicht
+  committet) und führt dann `checkmanifest.php --all` aus, sodass eine veraltete Zeile einer geänderten Datei nie
+  gemeldet wird. Was die Aktualisierung nicht reparieren kann (ein fehlerhaftes oder unlesbares Manifest), ist bei
+  einem Pull Request eine **Warnung** und **blockiert** `main`. Ein Pull Request, der das Manifest ändert, erhält einen
+  Hinweis, dass das nicht nötig ist. Ein Release-Tag (`v*`) und ein manueller Lauf prüfen das committete Manifest
+  **streng**, ohne Aktualisierung: Eine veraltete Zeile in einem Release lässt die Aktualisierungsprüfung jeder Website
+  die Datei als geändert aufführen.
 - **Die Commit-Nachrichten.** `.githooks/check-commit-range <base> <head>` prüft jeden Commit des Pushs oder des Pull
   Requests; die CI und die lokalen Prüfschritte führen dasselbe Skript aus. Ein Commit eines Projektautors (eine in
   `.githooks/commit-msg-authors` aufgeführte Adresse) beginnt mit `Added: `, `Updated: `, `Fixed: `, `Removed: ` oder
@@ -174,8 +196,9 @@ Ein Pull Request erhält dieselben blockierenden Prüfungen wie ein Push auf `ma
   nicht geprüft. `EXP_COMMIT_MSG_STRICT_ALL=1` macht jeden Autor streng, für einen Mitwirkenden, der die Prüfung des
   Projekts auf seinem eigenen Branch möchte.
 
-Wenn `main` `share/filelist.md5` seit Beginn des Branches geändert hat, führen Sie `main` in den Branch zusammen und
-führen `make manifest-fix` erneut aus, statt den Konflikt von Hand zu lösen.
+Trägt ein älterer Branch noch eine eigene Änderung an `share/filelist.md5` und gerät damit in Konflikt, übernehmen Sie
+die Fassung von `main` (`git checkout --theirs` beim Merge von `main`, oder nehmen Sie die Datei aus dem Branch); die
+Aktualisierung nach dem Merge schreibt die richtigen Zeilen.
 
 Der PHPUnit-Workflow läuft bei jedem Push und Pull Request (seit 17.10.2026). Bis dahin lief er nur, wenn eine
 `.php`-Datei, `composer.json`, `composer.lock` oder `phpunit.xml` geändert wurde, obwohl die Tests auch Templates,

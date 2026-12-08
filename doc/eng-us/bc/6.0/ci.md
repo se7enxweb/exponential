@@ -64,7 +64,7 @@ or `origin/main` for a pull request.
 |---|---|
 | PHP syntax of changed files | `git diff --name-only --diff-filter=ACMR $BASE HEAD -- '*.php' \| xargs -r -n1 php -l` |
 | JavaScript syntax of changed files | `git diff --name-only --diff-filter=ACMR $BASE HEAD -- '*.js' ':!*.min.js' \| xargs -r -n1 node --check` (Node.js 22 or later) |
-| File manifest (share/filelist.md5) | `php bin/php/checkmanifest.php --all`; fix with `make manifest-fix` and commit `share/filelist.md5` (blocking on a push to `main`, a warning on a pull request: the person merging refreshes it) |
+| File manifest (share/filelist.md5) | `php bin/php/checkmanifest.php --refresh`, then `--all` (a release tag: `--all` alone, strict). Never commit the refresh in a pull request: the Manifest workflow (`manifest.yml`) refreshes `share/filelist.md5` on `main` after every merge. What the refresh cannot repair blocks `main` and is a warning on a pull request |
 | Commit messages | `sh .githooks/check-commit-range $BASE HEAD` (see the policy below) |
 | Code style of changed files | `make phpcs BASE=$BASE` (a warning in CI) |
 | PHPStan | `make devtools` once, then `make phpstan`; only findings missing from `phpstan-baseline.neon` fail |
@@ -195,5 +195,7 @@ the sniff tests) and real test failures. The tests that failed most were the tra
 content security policy and admin tab order tests. Six runs passed on a rerun. Compare later reports with these
 figures.
 
-A pull request whose branch leaves `share/filelist.md5` stale gets a warning from the Quality check, not a
-failure; the person merging it refreshes the manifest on `main`.
+A pull request leaves `share/filelist.md5` alone. After every push to `main` the Manifest workflow (`manifest.yml`)
+runs `sh bin/shell/refreshmanifest.sh --push` and commits the refreshed manifest as `github-actions[bot]`
+("Updated: share/filelist.md5 for the files changed in <sha>"); see
+[The file manifest](../../features/6.0/quality-checks.md#the-file-manifest).

@@ -139,8 +139,9 @@ Ein einmaliges `make hooks` in einem Kernel-Klon setzt den Hook-Pfad von Git auf
 
 **Das Dateimanifest** `share/filelist.md5` enthält die Prüfsumme jeder Datei der Distribution. Die Upgrade-Prüfung der
 Administration vergleicht die installierten Dateien damit; eine veraltete Zeile erscheint daher auf jeder Site als
-„geänderte“ Datei. Jeder Commit, der eine Datei hinzufügt, ändert oder entfernt, aktualisiert ihre Zeile
-(`make manifest-fix`).
+„geänderte“ Datei. Niemand aktualisiert es mehr von Hand: Nach jedem Merge frischt ein Workflow die Zeilen der
+geänderten Dateien auf `main` auf und committet sie, daher lassen Pull-Requests es unverändert und geraten darin nicht
+mehr in Konflikt.
 
 `make check` führt Lint, Manifest, phpcs und phpstan so aus wie die CI. Ihre eigenen Repositorys können die Idee
 übernehmen, auch wenn nicht die Werkzeuge: ein einziger Befehl, den jeder Entwickler vor dem Pushen ausführt und den

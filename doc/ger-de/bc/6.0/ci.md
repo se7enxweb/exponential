@@ -68,7 +68,7 @@ Commit vor dem Push, oder `origin/main` bei einem Pull Request.
 |---|---|
 | PHP syntax of changed files | `git diff --name-only --diff-filter=ACMR $BASE HEAD -- '*.php' \| xargs -r -n1 php -l` |
 | JavaScript syntax of changed files | `git diff --name-only --diff-filter=ACMR $BASE HEAD -- '*.js' ':!*.min.js' \| xargs -r -n1 node --check` (Node.js 22 oder neuer) |
-| File manifest (share/filelist.md5) | `php bin/php/checkmanifest.php --all`; beheben Sie es mit `make manifest-fix` und committen Sie `share/filelist.md5` (blockierend bei einem Push auf `main`, eine Warnung bei einem Pull Request: Wer mergt, aktualisiert es) |
+| File manifest (share/filelist.md5) | `php bin/php/checkmanifest.php --refresh`, dann `--all` (ein Release-Tag: nur `--all`, streng). Committen Sie die Aktualisierung nie in einem Pull Request: Der Manifest-Workflow (`manifest.yml`) aktualisiert `share/filelist.md5` nach jedem Merge auf `main`. Was die Aktualisierung nicht reparieren kann, blockiert `main` und ist bei einem Pull Request eine Warnung |
 | Commit messages | `sh .githooks/check-commit-range $BASE HEAD` (siehe die Regeln unten) |
 | Code style of changed files | `make phpcs BASE=$BASE` (in der CI eine Warnung) |
 | PHPStan | einmal `make devtools`, dann `make phpstan`; nur Befunde, die in `phpstan-baseline.neon` fehlen, schlagen fehl |
@@ -210,5 +210,7 @@ die am häufigsten fehlschlugen, waren die Tests zur Qualität der Übersetzunge
 der Administration und zur Tab-Reihenfolge der Administration. Sechs Läufe bestanden bei einer Wiederholung.
 Vergleichen Sie spätere Berichte mit diesen Zahlen.
 
-Ein Pull Request, dessen Branch `share/filelist.md5` veraltet lässt, erhält von der Quality-Prüfung eine Warnung, keinen
-Fehlschlag; wer ihn mergt, aktualisiert das Manifest auf `main`.
+Ein Pull Request lässt `share/filelist.md5` unverändert. Nach jedem Push auf `main` führt der Manifest-Workflow
+(`manifest.yml`) `sh bin/shell/refreshmanifest.sh --push` aus und committet das aktualisierte Manifest als
+`github-actions[bot]` („Updated: share/filelist.md5 for the files changed in <sha>"); siehe
+[Das Dateimanifest](../../funktionen/6.0/qualitaetspruefungen.md#das-dateimanifest).

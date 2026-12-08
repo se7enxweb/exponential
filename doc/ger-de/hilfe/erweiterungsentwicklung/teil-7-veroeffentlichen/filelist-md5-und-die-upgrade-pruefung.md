@@ -68,10 +68,10 @@ werden (Tests, CI-Konfiguration), wenn die `.gitattributes` Ihrer Erweiterung si
 
 ## Das eigene Manifest des Kernels
 
-Der Kernel hält sein Manifest mit jedem Commit aktuell: `make manifest-fix` schreibt die Zeilen geänderter Dateien neu,
-und der pre-commit-Hook und die CI prüfen es
-([Qualitätsprüfungen](../../../funktionen/6.0/qualitaetspruefungen.md), auf Englisch). Eine Erweiterung kann dasselbe
-mit einer kleinen Prüfung in ihrer eigenen CI tun.
+Das Manifest des Kernels pflegt sich selbst: Nach jedem Merge auf main führt ein Workflow
+`php bin/php/checkmanifest.php --refresh` aus und committet die aufgefrischten Zeilen, und die CI prüft Release-Tags
+streng ([Qualitätsprüfungen](../../../funktionen/6.0/qualitaetspruefungen.md), auf Englisch). Eine Erweiterung kann
+ihr eigenes Manifest ebenso pflegen oder mit einer kleinen Prüfung in ihrer eigenen CI.
 
 ## Verwandte Seiten
 

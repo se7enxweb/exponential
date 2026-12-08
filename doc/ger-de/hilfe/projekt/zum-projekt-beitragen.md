@@ -48,9 +48,9 @@ veröffentlicht wird. Im Einzelnen:
    tut: `Added:`, `Updated:`, `Fixed:`, `Removed:` oder `Renamed:`, zum Beispiel
    `Fixed: The redirect keeps the query string`.
 5. **Halten Sie die Prüfungen grün.** Führen Sie in Ihrem Klon einmal `make hooks` aus; die Hooks prüfen dann bei
-   jedem Commit die Commit-Nachricht, die PHP-Syntax, den Codestil und das Dateimanifest (`share/filelist.md5`, zu
-   korrigieren mit `make manifest-fix`). Führen Sie die Tests aus und aktualisieren Sie die Dokumentation, wenn Ihre
-   Änderung das erfordert.
+   jedem Commit die Commit-Nachricht, die PHP-Syntax und den Codestil. Lassen Sie das Dateimanifest
+   `share/filelist.md5` unverändert: main frischt es nach dem Merge auf. Führen Sie die Tests aus und aktualisieren
+   Sie die Dokumentation, wenn Ihre Änderung das erfordert.
 6. **Eröffnen Sie den Pull-Request** und beschreiben Sie, was Sie geändert haben, warum und wie Sie es getestet
    haben. Nennen Sie das Issue, das er behebt (`Fixes #123`). Ist der „Fehler“, den Sie beheben, ein Verhalten, das
    beabsichtigt oder Auslegungssache ist, eine [negative Funktion](unterstuetzung-erhalten.md#negative-funktionen),

@@ -46,7 +46,7 @@ Run from the root of a checkout of the same commit; `BASE` is `origin/main` for 
 |---|---|
 | PHP syntax of changed files | `git diff --name-only --diff-filter=ACMR $BASE HEAD -- '*.php' \| xargs -r -n1 php -l` |
 | JavaScript syntax | `git diff --name-only --diff-filter=ACMR $BASE HEAD -- '*.js' ':!*.min.js' \| xargs -r -n1 node --check` |
-| File manifest | `php bin/php/checkmanifest.php --all`, fix with `make manifest-fix` |
+| File manifest | `php bin/php/checkmanifest.php --refresh`, then `--all` (a release tag: `--all` alone); never commit the refresh in a pull request, main refreshes it after the merge |
 | Commit messages | `sh .githooks/check-commit-range $BASE HEAD` |
 | Code style | `make phpcs BASE=$BASE` |
 | PHPStan | `make devtools` once, then `make phpstan` |

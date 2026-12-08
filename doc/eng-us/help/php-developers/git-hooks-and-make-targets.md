@@ -39,7 +39,7 @@ and skip code style and PHPStan with a hint.
 | pre-commit | `php -l` on every staged PHP file | a syntax error |
 | pre-commit | `php -l` with PHP 8.0 when one is found (`EXP_PHP80`, `php8.0`, `php80`, `/opt/plesk/php/8.0/bin/php`) | syntax of PHP 8.1 and later |
 | pre-commit | `node --check` on staged JavaScript (not `*.min.js`), when node is installed | a syntax error |
-| pre-commit | `php bin/php/checkmanifest.php --staged` | a staged file whose checksum is missing or stale in `share/filelist.md5` |
+| pre-commit | a note when `share/filelist.md5` is staged | nothing: `main` refreshes the manifest after the merge |
 | pre-commit | `php bin/php/checkcodestyle.php --staged` | a change that adds code style violations |
 | commit-msg | the subject format | a subject without one of the five prefixes |
 | pre-push | PHPStan against `phpstan-baseline.neon` | a finding that is not in the baseline |
@@ -48,12 +48,13 @@ and skip code style and PHPStan with a hint.
 
 | Target | Does |
 |---|---|
-| `make check` | `lint`, `manifest-check`, `phpcs` and `phpstan`, as CI does |
+| `make check` | `lint`, `phpcs` and `phpstan`, as CI does for a pull request |
 | `make lint` | `php -l` on the PHP files changed since `origin/main` (`BASE=<ref>` for another base) |
 | `make lint80` | the same with PHP 8.0 (`PHP80=/path/to/php` or `EXP_PHP80`) |
 | `make lint80-all` | PHP 8.0 syntax of every PHP file in git, 8 in parallel, as CI's `php80` job (about 25 seconds) |
 | `make manifest-check` | `php bin/php/checkmanifest.php --all`: every entry of `share/filelist.md5` exists and matches |
-| `make manifest-fix` | `php bin/php/checkmanifest.php --fix`: rewrites stale checksums, adds missing files, drops removed ones |
+| `make manifest-refresh` | `sh bin/shell/refreshmanifest.sh`: dry run of the refresh `main` gets after every merge |
+| `make manifest-fix` | `php bin/php/checkmanifest.php --fix`: rewrites stale checksums, adds every git file the manifest leaves out, drops removed ones; not for pull requests |
 | `make phpcs` | `php bin/php/checkcodestyle.php --base=$(BASE)`: code style of changed files, only new violations fail |
 | `make phpstan` | PHPStan, only findings missing from the baseline fail |
 | `make phpstan-baseline` | accepts all current findings as the new baseline (rarely, in a change of its own) |
@@ -62,16 +63,14 @@ and skip code style and PHPStan with a hint.
 
 `share/filelist.md5` lists `md5  path` for the files of the distribution. The admin's upgrade check (**Setup >
 Upgrade check**, file consistency) compares the installed files against it, so a stale entry shows up there as a
-"modified" file on every installation. After changing or adding a file:
+"modified" file on every installation. `var/`, `extension/ezoe/` and the manifest itself are outside it.
 
-```bash
-make manifest-fix
-git add share/filelist.md5
-```
-
-`var/`, `extension/ezoe/` and the manifest itself are outside it. In CI the manifest check blocks on a push to `main`
-and is a warning on a pull request, where the person merging refreshes it
-([File consistency check](../../features/6.0/file-consistency-check.md)).
+**Leave it alone in a branch.** After every merge the Manifest workflow refreshes the lines of the changed, added and
+removed files on `main` and commits them as `github-actions[bot]`, so a pull request never edits the manifest and
+never conflicts in it. To see what the refresh would do, run `make manifest-refresh` (nothing is committed; undo with
+`git checkout -- share/filelist.md5`). A release tag is checked strictly
+([The file manifest](../../features/6.0/quality-checks.md#the-file-manifest),
+[File consistency check](../../features/6.0/file-consistency-check.md)).
 
 ## Commit messages
 

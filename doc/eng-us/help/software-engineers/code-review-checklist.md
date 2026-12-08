@@ -68,7 +68,7 @@ shorter. Pair it with the [Security review checklist](security-review-checklist.
 - [ ] Tests need no database unless they test SQL, and read nothing from a developer's installation.
 - [ ] The tests are in a suite of `phpunit.xml`, or they never run.
 - [ ] Quality and PHPUnit are green on the merge with `main` ([CI gates](ci-gates.md)).
-- [ ] `share/filelist.md5` has the checksum of every added, changed or removed file (`make manifest-fix`).
+- [ ] `share/filelist.md5` left alone (main refreshes it after the merge).
 
 ## Settings, templates and styling
 

@@ -21,7 +21,7 @@ runs on every push and pull request, what runs only locally, and what is not cov
 | Unit and integration tests with PHPUnit | PHPUnit 10.5, 11.5, 13 (by PHP version) | **Complies** | `phpunit.xml` (23 suites), 874 `*Test.php` files under `tests/tests/` |
 | Continuous integration | GitHub Actions | **Complies** | `.github/workflows/quality.yml`, `phpunit.yml`, `performance.yml`, `ci-health.yml` |
 | Tests against real databases | MySQL 8.0, PostgreSQL 15 | **Partly complies** | `phpunit.yml` job `phpunit-db`; no SQLite, MariaDB, Oracle or MongoDB server job |
-| File manifest | `share/filelist.md5` | **Complies** | `bin/php/checkmanifest.php`, blocking on a push to `main` |
+| File manifest | `share/filelist.md5` | **Complies** | `bin/php/checkmanifest.php`; refreshed on `main` after every merge (`manifest.yml`), strict on a release tag |
 | Git hooks | git `core.hooksPath` | **Complies** (opt-in) | `.githooks/pre-commit`, `commit-msg`, `pre-push`; `make hooks` |
 | Commit message check | project policy | **Complies** | `.githooks/check-commit-range`, `quality.yml` step "Commit messages" |
 | Test selection for a change | `tests/test-map.json` | **Complies** | [Quality checks](../features/6.0/quality-checks.md), "Run only the tests of a change" |
@@ -127,11 +127,13 @@ Common properties, all read from the workflow files:
 administration's upgrade check compares the installed files against it; a stale line shows up there as a modified
 file. See [File consistency check](../features/6.0/file-consistency-check.md).
 
-- `bin/php/checkmanifest.php --all` checks every entry, `--staged` the staged files, `--fix` rewrites stale
-  checksums and adds missing files. It needs no kernel and no database, and uses the same class as the upgrade check
+- `bin/php/checkmanifest.php --all` checks every entry, `--staged` the staged files, `--refresh` rewrites stale
+  checksums and lists the files added since the manifest last changed, `--fix` also adds every git file it leaves out. It needs no kernel and no database, and uses the same class as the upgrade check
   (`kernel/private/classes/expfileconsistencyreport.php`).
-- `make manifest-check` and `make manifest-fix` wrap it.
-- Pre-commit hook: `--staged`. CI: blocking on a push to `main`, a warning with the exact patch on a pull request.
+- `make manifest-check`, `make manifest-refresh` and `make manifest-fix` wrap it.
+- The Manifest workflow (`manifest.yml`) refreshes and commits it on `main` after every merge; pull requests leave it
+  alone and the pre-commit hook does not check it. Quality: refreshed, then checked, on a pull request (warning) and on
+  `main` (blocking); strict on a release tag.
 
 **Status: Complies.**
 
@@ -141,7 +143,7 @@ file. See [File consistency check](../features/6.0/file-consistency-check.md).
 
 | Hook | What it runs |
 |---|---|
-| `pre-commit` | `php -l` of each staged PHP file (also with PHP 8.0 if found), `node --check` of staged scripts (if Node.js is installed), `checkmanifest.php --staged`, `checkcodestyle.php --staged` |
+| `pre-commit` | `php -l` of each staged PHP file (also with PHP 8.0 if found), `node --check` of staged scripts (if Node.js is installed), a note when `share/filelist.md5` is staged, `checkcodestyle.php --staged` |
 | `commit-msg` | subject must start with `Added: `, `Updated: `, `Fixed: `, `Removed: ` or `Renamed: ` (git's `Merge`, `Revert`, `fixup!`, `squash!`, `amend!` pass) |
 | `pre-push` | PHPStan, when the development tools are installed |
 

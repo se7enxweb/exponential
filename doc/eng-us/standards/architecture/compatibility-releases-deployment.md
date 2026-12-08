@@ -112,10 +112,12 @@ Extensions shipped inside the kernel repository carry the kernel version. Refere
 ### The file manifest
 
 `share/filelist.md5` lists the checksum of every shipped file (about 9,500 lines). The admin upgrade check and
-`php bin/php/checkmanifest.php --all` compare an installation against it. It **must** match the files of every
-commit on the main branch: the CI job *File manifest (share/filelist.md5)* in `.github/workflows/quality.yml` fails on
-`main` (and warns on a pull request) when it does not, and `php bin/php/checkmanifest.php --fix` (or
-`make manifest-fix`) refreshes it. An extension with its own `share/filelist.md5` refreshes it in the same release.
+`php bin/php/checkmanifest.php --all` compare an installation against it. It maintains itself: after every push to
+the main branch, the *Manifest* workflow (`.github/workflows/manifest.yml`) refreshes it with
+`php bin/php/checkmanifest.php --refresh` and commits the result, so pull requests leave it alone. Release tags (`v*`)
+are checked strictly by the CI job *File manifest (share/filelist.md5)* in `.github/workflows/quality.yml`; before a
+release, a maintainer runs `make manifest-refresh` (a dry run) or `sh bin/shell/refreshmanifest.sh --commit`. An
+extension with its own `share/filelist.md5` refreshes it in the same release.
 See [File consistency check](../../features/6.0/file-consistency-check.md).
 
 ### Known gaps

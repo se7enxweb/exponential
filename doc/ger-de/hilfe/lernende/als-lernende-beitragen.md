@@ -57,8 +57,8 @@ Aus `CONTRIBUTING.md` im Wurzelverzeichnis des Kernels ([Richtlinien für Mitwir
   `Renamed: `.
 - Folgen Sie den [Coding-Standards](../../standards/programmierstandards.md) und dem Stil der Dateien rund um Ihre
   Änderung.
-- Halten Sie das Dateimanifest `share/filelist.md5` aktuell (`make manifest-fix`); `make hooks` installiert einen
-  Pre-Commit-Hook, der es, die PHP-Syntax und den Codestil prüft.
+- Lassen Sie das Dateimanifest `share/filelist.md5` unverändert: main frischt es nach dem Merge auf. `make hooks`
+  installiert einen Pre-Commit-Hook, der die PHP-Syntax und den Codestil prüft.
 - Fügen Sie Tests hinzu, wo Sie können, und aktualisieren Sie bei Bedarf die Dokumentation.
 
 ## Wie die Begutachtung abläuft

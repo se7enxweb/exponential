@@ -150,9 +150,9 @@ und in [CONTRIBUTING.md](https://github.com/se7enxweb/exponential/blob/main/CONT
 
 Für den Kernel ergänzt CONTRIBUTING.md:
 
-- Einmal `make hooks` in Ihrem Klon: Der Commit-Hook prüft Syntax, Dateimanifest und Codestil.
-- Jeder Commit, der eine Datei hinzufügt, ändert oder entfernt, aktualisiert ihre Zeile in `share/filelist.md5`
-  (`make manifest-fix`).
+- Einmal `make hooks` in Ihrem Klon: Der Commit-Hook prüft Syntax und Codestil.
+- Lassen Sie `share/filelist.md5` unverändert: main frischt es nach dem Merge auf, und ein Pull-Request, der es ändert,
+  führt nur zu Konflikten.
 - Templates und Stylesheets der Administration folgen [Die Administration gestalten](../../bc/6.0/admin4-gestaltung.md):
   kein Inline-CSS, gemeinsame Komponenten und Tokens.
 - Halten Sie einen Pull-Request fokussiert; mehrere Beiträge sind mehrere Pull-Requests.

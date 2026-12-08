@@ -25,7 +25,7 @@ type: help
 | **GNU FDL** | Die GNU Free Documentation License 1.3 oder neuer, die Lizenz der Dokumentation | [Freie Dokumentation](../freie-dokumentation.md) |
 | **GPL** | Die GNU General Public License Version 2 oder neuer, die Lizenz des Codes | [Lizenzen in der Community](so-funktioniert-es/lizenzen-in-der-community.md) |
 | **Maintainer** | Jemand, der dafür verantwortlich ist, ein Repository oder einen Bereich funktionsfähig zu halten: Issues, Reviews, Releases | [Vom Mitwirkenden zum Maintainer](lernpfade/vom-mitwirkenden-zum-maintainer.md) |
-| **Manifest** | `share/filelist.md5`, die Liste der Dateien und Prüfsummen, die jeder Commit aktuell hält (`make manifest-fix`) | [Code beitragen](mitwirken/code-beitragen.md) |
+| **Manifest** | `share/filelist.md5`, die Liste der Dateien und Prüfsummen, die nach jedem Merge automatisch auf main aktuell gehalten wird | [Code beitragen](mitwirken/code-beitragen.md) |
 | **Partner** | Ein Unternehmen im Exponential-Partnerprogramm, das das Projekt finanziert, Beiträge zurückgibt und direkt mit 7x und der Foundation zusammenarbeitet | [Partner: hier beginnen](../partner/partner-hier-beginnen.md) |
 | **Projects** | projects.exponential.earth, wo Community-Projekte und Erweiterungen aufgeführt sind | [Wo sich Menschen treffen](beitreten/wo-sich-menschen-treffen.md) |
 | **Pull Request** | Eine vorgeschlagene Änderung auf GitHub, die vor dem Mergen geprüft wird | [Code beitragen](mitwirken/code-beitragen.md) |

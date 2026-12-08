@@ -40,8 +40,8 @@ From [Contributing code back](../partners/contributing-code-back.md#the-workflow
 1. Fork the repository and create a branch for one change.
 2. Make the change, following the coding style.
 3. Commit with a subject that starts with what it does: `Added: `, `Updated: `, `Fixed: `, `Removed: ` or `Renamed: `.
-4. Keep the file manifest current: every added, changed or removed file updates its line in `share/filelist.md5`
-   (`make manifest-fix`; `make hooks` installs the check).
+4. Leave the file manifest `share/filelist.md5` alone: main refreshes it after the merge, and a pull request that
+   edits it only conflicts with others (`make hooks` installs the syntax and code style checks).
 5. Make sure the tests pass, update the documentation, push and open a pull request.
 6. Have a signed Contributor Licensing Agreement on file with 7x.
 

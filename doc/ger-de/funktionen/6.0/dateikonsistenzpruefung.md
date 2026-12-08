@@ -102,6 +102,11 @@ Prüfung der Administrationsoberfläche nach den Dateien.
 2. Committen Sie die Liste in derselben Änderung, die die Version anhebt.
 3. Eine Extension mit eigener `share/filelist.md5` braucht eine eigene Erneuerung in ihrem eigenen Release.
 
+Seit 08.12.2026 pflegt sich die Liste des Kernels zwischen den Releases selbst: Nach jedem Merge aktualisiert der
+Manifest-Workflow sie auf `main` und committet sie, sodass Pull Requests sie nie ändern. Prüfen Sie vor dem Tag, dass
+der letzte Lauf auf `main` bestanden hat (oder führen Sie `make manifest-refresh` aus); Quality prüft ein Release-Tag
+(`v*`) streng ([Qualitätsprüfungen](qualitaetspruefungen.md#das-dateimanifest)).
+
 Im Release 6.0.14 (Juni 2026) wurde die Liste zwischen dem 5. und 7. Juni siebenmal committet
 (`git log --format="%ad %h" --date=short v6.0.13..v6.0.14 -- share/filelist.md5`), während die letzten Korrekturen
 eingingen; das ist das Symptom dafür, dass Schritt 1 in der falschen Reihenfolge getan wurde, und der Grund für die

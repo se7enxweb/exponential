@@ -30,7 +30,7 @@ Packages that follow the same standards work together more easily and are easier
 | Convention | Source |
 |---|---|
 | Commit messages start with `Added:`, `Updated:`, `Fixed:`, `Removed:` or `Renamed:` | `CONTRIBUTING.md` |
-| Every changed file updates its line in `share/filelist.md5` (`make manifest-fix`) | `CONTRIBUTING.md` |
+| A pull request leaves `share/filelist.md5` alone; main refreshes it after the merge | `CONTRIBUTING.md` |
 | `make hooks` installs pre-commit and commit-msg hooks | `CONTRIBUTING.md` |
 | Squash and rebase pull requests; never rewrite `main` | `CONTRIBUTING.md` |
 | Published tags never change | `SECURITY.md` |

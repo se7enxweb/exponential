@@ -42,8 +42,9 @@ Aus [Code zurückgeben](../partner/code-zurueckgeben.md#der-ablauf) und `CONTRIB
 2. Nehmen Sie die Änderung vor und folgen Sie dabei dem Programmierstil.
 3. Committen Sie mit einem Betreff, der damit beginnt, was die Änderung tut: `Added: `, `Updated: `, `Fixed: `,
    `Removed: ` oder `Renamed: `.
-4. Halten Sie das Dateimanifest aktuell: Jede hinzugefügte, geänderte oder entfernte Datei aktualisiert ihre Zeile in
-   `share/filelist.md5` (`make manifest-fix`; `make hooks` installiert die Prüfung).
+4. Lassen Sie das Dateimanifest `share/filelist.md5` unverändert: main frischt es nach dem Merge auf, und ein Pull
+   Request, der es ändert, führt nur zu Konflikten mit anderen (`make hooks` installiert die Prüfungen von Syntax und
+   Codestil).
 5. Sorgen Sie dafür, dass die Tests bestehen, aktualisieren Sie die Dokumentation, pushen Sie und eröffnen Sie einen
    Pull Request.
 6. Hinterlegen Sie bei 7x eine unterschriebene Contributor Licensing Agreement.

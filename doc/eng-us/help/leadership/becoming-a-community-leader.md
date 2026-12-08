@@ -115,8 +115,8 @@ Each step builds on the one before. You can stay on any step as long as you like
   extension as Git clones with their full history" (`README.md`, "Installation"; [Develop with Git](../develop-with-git.md)).
 - Fork, branch, commit, push, open a pull request ([Develop with Git](../develop-with-git.md#contribute-a-change-with-a-pull-request)).
 - Follow `CONTRIBUTING.md`: commit subjects start with `Added:`, `Updated:`, `Fixed:`, `Removed:` or `Renamed:`;
-  one focused change per pull request; update the documentation; keep the file manifest current (`make manifest-fix`;
-  `make hooks` installs the checks).
+  one focused change per pull request; update the documentation; leave the file manifest `share/filelist.md5` alone
+  (main refreshes it after the merge; `make hooks` installs the checks).
 - Know the license: "any modifications made to the project are also released under the same GPLv2 or later
   license" (`CONTRIBUTING.md`).
 - The project's practice is generous to contributors: every pull request is merged, once its author has squashed it
