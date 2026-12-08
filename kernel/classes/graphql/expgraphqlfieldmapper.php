@@ -228,7 +228,10 @@ class expGraphQLFieldMapper
                     if ( !is_object( $price ) )
                         return null;
                     return array( 'price' => (float)$price->attribute( 'price' ), 'incVat' => (float)$price->attribute( 'inc_vat_price' ),
-                                  'exVat' => (float)$price->attribute( 'ex_vat_price' ), 'vatPercent' => (float)$price->attribute( 'vat_percent' ) );
+                                  'exVat' => (float)$price->attribute( 'ex_vat_price' ), 'vatPercent' => (float)$price->attribute( 'vat_percent' ),
+                                  // the discount of the reader (eZDiscount rules of the current user), as a design's price shows it
+                                  'hasDiscount' => (bool)$price->attribute( 'has_discount' ), 'discountPercent' => (float)$price->attribute( 'discount_percent' ),
+                                  'discountIncVat' => (float)$price->attribute( 'discount_price_inc_vat' ), 'discountExVat' => (float)$price->attribute( 'discount_price_ex_vat' ) );
                 } );
             case 'ezurl':
                 return array( $types->link(), function ( eZContentObjectAttribute $f ) {
