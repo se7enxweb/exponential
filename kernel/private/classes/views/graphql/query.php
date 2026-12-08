@@ -48,6 +48,7 @@ class Query extends \Exponential\Runnable\ModuleView
         $builder = \expGraphQLSchemaBuilder::fromSettings();
         $context = new \expGraphQLContext( $user, \expGraphQLContext::AUTH_SESSION, new \expGraphQLRepository( $builder->catalogue() ),
                                            \expGraphQLContext::requestBaseUrl() );
+        $context->sessionEndpoint = true;
         // a mutation of a session needs the form token of the session (expGraphQLMutations::refusal())
         $context->formTokenChecked = \expGraphQLMutations::formTokenMatches( $_SERVER, $_POST );
         $answer = ( new \expGraphQLServer( $builder ) )->run( $request, $context )['answer'];

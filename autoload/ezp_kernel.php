@@ -1539,6 +1539,8 @@ return array(
       'expGraphQLSetup'                                              => 'kernel/classes/graphql/expgraphqlsetup.php',
       'expGraphQLStarter'                                            => 'kernel/classes/graphql/expgraphqlstarter.php',
       'expGraphQLSubscriptions'                                      => 'kernel/classes/graphql/expgraphqlsubscriptions.php',
+      'expGraphQLAccountFormsExtension'                              => 'kernel/classes/graphql/extensions/expgraphqlaccountformsextension.php',
+      'expGraphQLAccountFormsSource'                                 => 'kernel/classes/graphql/extensions/expgraphqlaccountformssource.php',
       'expGraphQLTagsExtension'                                      => 'kernel/classes/graphql/extensions/expgraphqltagsextension.php',
       'expGraphQLTagsSource'                                         => 'kernel/classes/graphql/extensions/expgraphqltagssource.php',
       'expGraphQLTypes'                                              => 'kernel/classes/graphql/expgraphqltypes.php',

@@ -1750,6 +1750,43 @@ Keine der beiden Richtlinien hat Einschränkungen; was eine Abfrage liest, entsc
 Inhalte. `/api/graphql` braucht keine eigene Richtlinie: Ein Token oder Schlüssel läuft mit den Rechten seines
 Benutzers, und ein Schlüssel braucht den Bereich `graphql:read`.
 
+### Kontoformulare
+
+Ein Design, das die Benutzerseiten aus der API zeichnet (das React-Design `react_media`), braucht, was die PHP-Ansichten
+dieser Seiten aus der Sitzung lesen: die Passkey-Challenge des Anmeldeformulars, die Rechte des Besuchers, das Konto
+des angemeldeten Benutzers und das Formular-Token der Sitzung. Dafür fügt die Schema-Erweiterung des Kernels
+`expGraphQLAccountFormsExtension` (seit 6.0.15, in `SchemaExtensionList[]`) die Abfrage `accountForms` hinzu. Sie
+antwortet **nur am Sitzungs-Endpunkt**; an `/api/graphql` (Token, API-Schlüssel, öffentlicher Schlüssel, anonym) ist
+sie immer `null`.
+
+```graphql
+{
+  accountForms {
+    login { passkeyOptions rememberMe canRegister socialLogin }
+    profile { id login email name formToken formTokenField
+              links { apiKeysCanCreate apiKeysActive twoFactorPresent twoFactorActive twoFactorMethod
+                      passkeys sessions security bookmarks drafts orders pendingList notifications shop basketCount } }
+  }
+}
+```
+
+- `login` ist das Anmeldeformular (`user/login`), wie ein Besucher es zuerst sieht. `passkeyOptions` ist der Wert von
+  `data-exp-passkey-options`: **bei jeder Abfrage eine neue Challenge**, ausgestellt in die Sitzung der Anfrage (die
+  dabei beginnt; die Antwort trägt deshalb ihr `Set-Cookie`). Ein Server, der die Seite zeichnet, gibt dieses Cookie an
+  den Browser weiter, der sich dann mit dem Passkey in derselben Sitzung anmeldet. `null`, wenn das Formular keine
+  Passkeys anbietet (`[PasskeySettings]`). `rememberMe` folgt `[Session] RememberMeTimeout`, `canRegister` dem Recht
+  des Besuchers, `user/register` zu öffnen, `socialLogin` der Ansicht `user2fa/oauth`.
+- `profile` ist die Profilseite (`user/edit`) des **angemeldeten** Benutzers, `null` für eine anonyme Sitzung.
+  `formToken` ist der Wert, den ezformtoken in jedes Formular der Seite eines angemeldeten Benutzers schreibt (Feld
+  `formTokenField`, `ezxform_token`); `null`, wenn ezformtoken aus ist. `links` sagt, auf welche Kontoseiten das
+  Profil verweist, mit denselben Prüfungen wie das Template (Richtlinien, Module, Einstellungen).
+- Die Formulare senden weiter an die PHP-Ansichten, die alles prüfen wie bisher. Die Anmeldung mit einem zweiten
+  Schritt (Zwei-Faktor) bleibt auf ihrer PHP-Seite.
+- Der Sitzungs-Endpunkt antwortet mit `Cache-Control: private, no-store`, und ein Server, der diese Seiten zeichnet,
+  darf sie ebenfalls nicht aufbewahren: Challenge, Token und E-Mail-Adresse gehören zu einer Sitzung.
+- Anonyme Besucher erreichen den Sitzungs-Endpunkt nur mit der Richtlinie `graphql/query` für die Rolle Anonymous in
+  diesem Siteaccess (eine Einschränkung nach Siteaccess hält sie auf den Siteaccess, der sie braucht).
+
 ## Schema-Erweiterungen
 
 Eine Erweiterung ergänzt das Schema mit einer Klasse, die `expGraphQLSchemaExtension` implementiert und in
