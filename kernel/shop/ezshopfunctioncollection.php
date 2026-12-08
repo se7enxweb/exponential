@@ -297,6 +297,20 @@ class eZShopFunctionCollection
     {
         return array( 'result' => eZProductCategory::fetchList() );
     }
+
+    /**
+     * The basket page's view name, from shop.ini [BasketSettings] BasketViewName.
+     *
+     * Templates outside the basket view build their basket links from it:
+     * fetch( 'shop', 'basket_view_name' ) gives basket, cart or whatever the
+     * setting names, validated by eZBasket::viewName().
+     *
+     * @return array
+     */
+    function fetchBasketViewName()
+    {
+        return array( 'result' => eZBasket::viewName() );
+    }
 }
 }
 

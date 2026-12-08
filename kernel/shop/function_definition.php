@@ -15,6 +15,15 @@ $FunctionList['basket'] = array( 'name' => 'basket',
                                  'parameter_type' => 'standard',
                                  'parameters' => array( ) );
 
+// The basket page's view name (shop.ini [BasketSettings] BasketViewName), for
+// templates that link the basket from outside the basket view.
+$FunctionList['basket_view_name'] = array( 'name' => 'basket_view_name',
+                                           'operation_types' => array( 'read' ),
+                                           'call_method' => array( 'class' => 'eZShopFunctionCollection',
+                                                                   'method' => 'fetchBasketViewName' ),
+                                           'parameter_type' => 'standard',
+                                           'parameters' => array( ) );
+
 $FunctionList['best_sell_list'] = array( 'name' => 'best_sell_list',
                                          'operation_types' => array( 'read' ),
                                          'call_method' => array( 'class' => 'eZShopFunctionCollection',
