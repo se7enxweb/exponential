@@ -209,8 +209,9 @@ class expApiCommerceOperations implements expApiOperationProvider
         $text = function ( $max ) { return array( 'type' => 'string', 'maxLength' => $max ); };
         // the problems of the basket (expApiBasket::forCall(), requestBasket()): every operation that reads the basket
         // of the request answers them; 503 unavailable when there is no secret store for the basket tokens
-        $token = array( 401 => array( 'unauthorized', 'basket_token_invalid', 'basket_token_required' ), 404 => array( 'not_found', 'basket_gone' ),
-                        422 => array( 'invalid' ), 503 => array( 'unavailable' ) );
+        // 403 form_token: a change to the basket of the web session (graphql/query) without the session's form token
+        $token = array( 401 => array( 'unauthorized', 'basket_token_invalid', 'basket_token_required' ), 403 => array( 'form_token' ),
+                        404 => array( 'not_found', 'basket_gone' ), 422 => array( 'invalid' ), 503 => array( 'unavailable' ) );
         $problems = function ( array $more ) use ( $token ) {
             foreach ( $more as $status => $codes )
                 $token[$status] = array_values( array_unique( array_merge( isset( $token[$status] ) ? $token[$status] : array(), $codes ) ) );
