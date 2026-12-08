@@ -36,13 +36,16 @@ class expGraphQLTestAccountFormsSource extends expGraphQLAccountFormsSource
     public function apiKeys() { return array( 'canCreate' => true, 'total' => 2, 'active' => 1 ); }
     public function twoFactor( eZUser $user ) { return array( 'active' => true, 'method' => 'totp' ); }
     public function basketCount() { return 3; }
+    public function canEditOwnAccount( eZUser $user ) { return true; }
+    public function headerBasket() { return true; }
+    public function adminSiteAccess( eZUser $user ) { return 'admin'; }
 }
 
 #[\PHPUnit\Framework\Attributes\Group('kernel')]
 class expGraphQLAccountFormsExtensionTest extends PHPUnit\Framework\TestCase
 {
     const QUERY = '{ accountForms { login { passkeyOptions rememberMe canRegister socialLogin }
-        profile { id login email name formToken formTokenField links { apiKeysCanCreate apiKeysTotal apiKeysActive twoFactorSetup twoFactorPresent
+        profile { id login email name formToken formTokenField menu { profile edit password basket adminSiteAccess } links { apiKeysCanCreate apiKeysTotal apiKeysActive twoFactorSetup twoFactorPresent
         twoFactorActive twoFactorMethod passkeys sessions security bookmarks drafts orders pendingList notifications shop basketCount } } } }';
 
     public static function setUpBeforeClass(): void
@@ -92,7 +95,8 @@ class expGraphQLAccountFormsExtensionTest extends PHPUnit\Framework\TestCase
                                   'socialLogin' => false ), $forms['login'] );
         $this->assertSame( array( 'id' => 42, 'login' => 'jane', 'email' => 'jane@example.com', 'name' => 'Jane Doe',
                                   'formToken' => 'token-of-the-session', 'formTokenField' => 'ezxform_token' ),
-                           array_diff_key( $forms['profile'], array( 'links' => 1 ) ) );
+                           array_diff_key( $forms['profile'], array( 'links' => 1, 'menu' => 1 ) ) );
+        $this->assertSame( array( 'profile' => false, 'edit' => true, 'password' => false, 'basket' => true, 'adminSiteAccess' => 'admin' ), $forms['profile']['menu'] );
         $this->assertSame( array( 'apiKeysCanCreate' => true, 'apiKeysTotal' => 2, 'apiKeysActive' => 1, 'twoFactorSetup' => false,
                                   'twoFactorPresent' => true, 'twoFactorActive' => true, 'twoFactorMethod' => 'totp', 'passkeys' => true,
                                   'sessions' => true, 'security' => false, 'bookmarks' => false, 'drafts' => true, 'orders' => false,
@@ -131,7 +135,7 @@ class expGraphQLAccountFormsExtensionTest extends PHPUnit\Framework\TestCase
 
     public function testTheTypesAreReservedNames()
     {
-        foreach ( array( 'AccountForms', 'AccountLoginForm', 'AccountProfile', 'AccountLinks' ) as $type )
+        foreach ( array( 'AccountForms', 'AccountLoginForm', 'AccountProfile', 'AccountMenu', 'AccountLinks' ) as $type )
             $this->assertContains( $type, expGraphQLNaming::RESERVED_TYPES );
     }
 }

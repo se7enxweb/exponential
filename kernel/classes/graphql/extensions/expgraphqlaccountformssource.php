@@ -179,6 +179,53 @@ class expGraphQLAccountFormsSource
     }
 
     /**
+     * The user may edit their own account object (the header's "Edit profile").
+     *
+     * @param eZUser $user
+     * @return bool
+     */
+    public function canEditOwnAccount( eZUser $user )
+    {
+        $object = $user->contentObject();
+        return $object instanceof eZContentObject && (bool)$object->canEdit();
+    }
+
+    /**
+     * menu.ini [HeaderUserMenu] ShowBasket is not disabled and the user may open shop/basket (the header's "Cart").
+     *
+     * @return bool
+     */
+    public function headerBasket()
+    {
+        $menu = eZINI::instance( 'menu.ini' );
+        if ( $menu->hasVariable( 'HeaderUserMenu', 'ShowBasket' ) && $menu->variable( 'HeaderUserMenu', 'ShowBasket' ) === 'disabled' )
+            return false;
+        return $this->canOpen( 'shop/basket' );
+    }
+
+    /**
+     * The first siteaccess of menu.ini [HeaderUserMenu] AdminSiteAccessList the user may sign in to (the header's
+     * "Administration"), or null.
+     *
+     * @param eZUser $user
+     * @return string|null
+     */
+    public function adminSiteAccess( eZUser $user )
+    {
+        $menu = eZINI::instance( 'menu.ini' );
+        if ( !$menu->hasVariable( 'HeaderUserMenu', 'AdminSiteAccessList' ) || !$user->isRegistered() )
+            return null;
+        $available = (array)eZINI::instance()->variable( 'SiteAccessSettings', 'AvailableSiteAccessList' );
+        foreach ( (array)$menu->variable( 'HeaderUserMenu', 'AdminSiteAccessList' ) as $siteaccess )
+        {
+            if ( is_string( $siteaccess ) && $siteaccess !== '' && in_array( $siteaccess, $available, true )
+                 && $user->canLoginToSiteAccess( array( 'name' => $siteaccess ) ) )
+                return $siteaccess;
+        }
+        return null;
+    }
+
+    /**
      * The number of items in the user's basket (the sum of their counts), as user/edit.tpl shows it.
      *
      * @return int

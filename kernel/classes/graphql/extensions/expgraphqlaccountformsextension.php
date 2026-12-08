@@ -9,7 +9,7 @@
  *       passkeyOptions                a NEW passkey challenge, issued into the session of the request (it starts one)
  *       rememberMe, canRegister, socialLogin
  *     profile: AccountProfile         the profile (user/edit) of the signed-in user; null for an anonymous one
- *       id, login, email, name, formToken, formTokenField, links (the account links the page offers)
+ *       id, login, email, name, formToken, formTokenField, menu (the header's user menu), links (the account links)
  *
  * Only the session end point answers: what it gives belongs to the session of the request (a challenge, a form token,
  * the e-mail address), so it is never part of an answer for a token, an API key, a public key or the anonymous
@@ -135,7 +135,8 @@ class expGraphQLAccountFormsExtension implements expGraphQLSchemaExtension
     {
         $source = $this->source;
         $links = $this->linksType( $types );
-        return $types->register( 'AccountProfile', function () use ( $source, $links ) {
+        $menu = $this->menuType( $types );
+        return $types->register( 'AccountProfile', function () use ( $source, $links, $menu ) {
             $fact = function ( $key ) use ( $source ) {
                 return function ( $root, $args, expGraphQLContext $ctx ) use ( $source, $key ) {
                     $account = $source->account( $ctx->user );
@@ -155,8 +156,40 @@ class expGraphQLAccountFormsExtension implements expGraphQLSchemaExtension
                         'resolve' => function () use ( $source ) { return $source->formToken(); } ),
                     'formTokenField' => array( 'type' => Type::nonNull( Type::string() ), 'description' => 'The name of the form token\'s field (ezxform_token).',
                         'resolve' => function () use ( $source ) { return $source->formTokenField(); } ),
+                    'menu' => array( 'type' => Type::nonNull( $menu ), 'description' => 'The entries of the header\'s user menu for the signed-in user.',
+                                     'resolve' => function () { return array(); } ),
                     'links' => array( 'type' => Type::nonNull( $links ), 'description' => 'The account pages the profile links to, as the user may open them.',
                         'resolve' => function () { return array(); } ),
+                ),
+            ) );
+        } );
+    }
+
+    /**
+     * @param expGraphQLTypes $types
+     * @return ObjectType
+     */
+    protected function menuType( expGraphQLTypes $types )
+    {
+        $source = $this->source;
+        $open = function ( $uri, $what ) use ( $source ) {
+            return array( 'type' => Type::nonNull( Type::boolean() ), 'description' => "$what: the user may open $uri.",
+                          'resolve' => function () use ( $source, $uri ) { return $source->canOpen( $uri ); } );
+        };
+        return $types->register( 'AccountMenu', function () use ( $source, $open ) {
+            return new ObjectType( array(
+                'name' => 'AccountMenu',
+                'description' => 'The header\'s user menu of a signed-in user (pagelayout/header/user_menu.tpl of a design).',
+                'fields' => array(
+                    'profile' => $open( 'user/edit', 'My profile' ),
+                    'edit' => array( 'type' => Type::nonNull( Type::boolean() ), 'description' => 'Edit profile: the user may edit their own account object.',
+                        'resolve' => function ( $root, $args, expGraphQLContext $ctx ) use ( $source ) { return $source->canEditOwnAccount( $ctx->user ); } ),
+                    'password' => $open( 'user/password', 'Change password' ),
+                    'basket' => array( 'type' => Type::nonNull( Type::boolean() ), 'description' => 'Cart: menu.ini [HeaderUserMenu] ShowBasket and the right to open shop/basket.',
+                        'resolve' => function () use ( $source ) { return $source->headerBasket(); } ),
+                    'adminSiteAccess' => array( 'type' => Type::string(),
+                        'description' => 'Administration: the first siteaccess of menu.ini [HeaderUserMenu] AdminSiteAccessList the user may sign in to; null for none.',
+                        'resolve' => function ( $root, $args, expGraphQLContext $ctx ) use ( $source ) { return $source->adminSiteAccess( $ctx->user ); } ),
                 ),
             ) );
         } );

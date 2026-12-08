@@ -1763,7 +1763,7 @@ sie immer `null`.
 {
   accountForms {
     login { passkeyOptions rememberMe canRegister socialLogin }
-    profile { id login email name formToken formTokenField
+    profile { id login email name formToken formTokenField menu { profile edit password basket adminSiteAccess }
               links { apiKeysCanCreate apiKeysActive twoFactorPresent twoFactorActive twoFactorMethod
                       passkeys sessions security bookmarks drafts orders pendingList notifications shop basketCount } }
   }
@@ -1779,7 +1779,10 @@ sie immer `null`.
 - `profile` ist die Profilseite (`user/edit`) des **angemeldeten** Benutzers, `null` für eine anonyme Sitzung.
   `formToken` ist der Wert, den ezformtoken in jedes Formular der Seite eines angemeldeten Benutzers schreibt (Feld
   `formTokenField`, `ezxform_token`); `null`, wenn ezformtoken aus ist. `links` sagt, auf welche Kontoseiten das
-  Profil verweist, mit denselben Prüfungen wie das Template (Richtlinien, Module, Einstellungen).
+  Profil verweist, mit denselben Prüfungen wie das Template (Richtlinien, Module, Einstellungen). `menu` enthält die
+  Einträge des Benutzermenüs im Seitenkopf (Mein Profil, Profil bearbeiten, Passwort ändern, Warenkorb und
+  `adminSiteAccess`: der erste Siteaccess aus `[HeaderUserMenu] AdminSiteAccessList` der menu.ini, in dem sich der
+  Benutzer anmelden darf).
 - Die Formulare senden weiter an die PHP-Ansichten, die alles prüfen wie bisher. Die Anmeldung mit einem zweiten
   Schritt (Zwei-Faktor) bleibt auf ihrer PHP-Seite.
 - Der Sitzungs-Endpunkt antwortet mit `Cache-Control: private, no-store`, und ein Server, der diese Seiten zeichnet,

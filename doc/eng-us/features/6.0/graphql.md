@@ -1695,7 +1695,7 @@ the session end point**; on `/api/graphql` (a token, an API key, a public key, a
 {
   accountForms {
     login { passkeyOptions rememberMe canRegister socialLogin }
-    profile { id login email name formToken formTokenField
+    profile { id login email name formToken formTokenField menu { profile edit password basket adminSiteAccess }
               links { apiKeysCanCreate apiKeysActive twoFactorPresent twoFactorActive twoFactorMethod
                       passkeys sessions security bookmarks drafts orders pendingList notifications shop basketCount } }
   }
@@ -1711,7 +1711,9 @@ the session end point**; on `/api/graphql` (a token, an API key, a public key, a
 - `profile` is the profile page (`user/edit`) of the **signed-in** user, `null` for an anonymous session.
   `formToken` is the value ezformtoken writes into every form of a signed-in user's page (field `formTokenField`,
   `ezxform_token`); `null` when ezformtoken is off. `links` says which account pages the profile links to, with the
-  same checks as the template (policies, modules, settings).
+  same checks as the template (policies, modules, settings). `menu` holds the entries of the header's user menu
+  (My profile, Edit profile, Change password, Cart, and `adminSiteAccess`: the first siteaccess of menu.ini
+  `[HeaderUserMenu] AdminSiteAccessList` the user may sign in to).
 - The forms still post to the PHP views, which check everything as before. Signing in with a second step (two-factor)
   stays on its PHP page.
 - The session end point answers with `Cache-Control: private, no-store`, and a server that draws these pages must not
