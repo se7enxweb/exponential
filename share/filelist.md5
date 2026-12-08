@@ -25164,7 +25164,7 @@ a418654f597a243e04c1e6b9117ad8b9  kernel/classes/datatypes/ezxmltext/ezxmlinputp
 b75618df236184189f52b8bd5c21e401  kernel/classes/datatypes/ezxmltext/handlers/input/ezsimplifiedxmlinputparser.php
 908fc7f74c3dac12ac0c5ca8f80209d6  kernel/classes/datatypes/ezxmltext/handlers/output/ezpdfxmloutput.php
 6875f345d31a3c230ab2a4518c7ed1d4  kernel/classes/datatypes/ezxmltext/handlers/output/ezplainxmloutput.php
-7a1423f5e2e4c315732191736a7a0163  kernel/classes/datatypes/ezxmltext/handlers/output/ezxhtmlxmloutput.php
+203e74f0389f819e38edde3c9751e4fe  kernel/classes/datatypes/ezxmltext/handlers/output/ezxhtmlxmloutput.php
 0a3450b35616b5f6d95be4b84660c269  kernel/classes/debugbar/expdebugbariplist.php
 f22c2f3f568883a80b5594285821d809  kernel/classes/debugbar/expdebugbarlog.php
 551b83dd3707a8c31cb38ab2ae097651  kernel/classes/debugbar/expdebugbarpanelinterface.php
@@ -30724,7 +30724,7 @@ d4508ad0c5e4f94391960c5a82244313  tests/tests/kernel/classes/webauthn/fixtures/v
 44d5fd0724281e8f0d5822cef7d36ef4  tests/tests/kernel/classes/workflowtypes/ezapprovetype_regression.php
 88d27f83827928dccebee0baec44bcc2  tests/tests/kernel/classes/xmltext/eZSimplifiedXMLEditOutputTest.php
 c8ac85d4cf0c441a312b0fa0ce667e13  tests/tests/kernel/classes/xmltext/eZSimplifiedXMLInputParserTest.php
-451697f7880a3df91aa2ba7074aeed63  tests/tests/kernel/classes/xmltext/eZXHTMLXMLOutputTest.php
+8a8b6cc70620db609e5bd7d8e677b225  tests/tests/kernel/classes/xmltext/eZXHTMLXMLOutputTest.php
 96f3c156d52c83434f82469237c56415  tests/tests/kernel/classes/xmltext/eZXMLSchemaAndOtherOutputsTest.php
 63cab5824482e07812bb30d4a429386b  tests/tests/kernel/classes/xmltext/eZXMLTextTestFixtures.php
 201f827cff5ce5eb076b18ebcd4837a4  tests/tests/kernel/classes/xmltext/eZXMLTextTypeTest.php
