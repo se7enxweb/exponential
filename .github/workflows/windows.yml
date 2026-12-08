@@ -284,13 +284,14 @@ jobs:
           # the instance, created where sqllocaldb wants it, then moved onto the VHDX through its registry entry
           sqllocaldb create $name 2>&1 | Write-Output
           sqllocaldb stop $name -k 2>&1 | Write-Output
-          # LocalDB keeps one registry key per instance (InstanceName, DataDirectory ...) under the user's SQL Server key
-          $roots = 'HKCU:\Software\Microsoft\Microsoft SQL Server', 'HKCU:\Software\Microsoft\Microsoft SQL Server Local DB'
-          $entry = Get-ChildItem $roots -Recurse -ErrorAction SilentlyContinue |
-            Where-Object { $p = Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue; $p.InstanceName -eq $name -and $p.DataDirectory } |
+          # LocalDB keeps one key per instance under UserInstances: its InstanceName is an internal one (LOCALDB#...), its
+          # DataDirectory the instance's folder, named after the instance
+          $roots = 'HKCU:\Software\Microsoft\Microsoft SQL Server\UserInstances'
+          $entry = Get-ChildItem $roots -ErrorAction SilentlyContinue |
+            Where-Object { $p = Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue; $p.DataDirectory -and (Split-Path $p.DataDirectory.TrimEnd('\') -Leaf) -eq $name } |
             Select-Object -First 1
           if (-not $entry) {
-            Get-ChildItem $roots -Recurse -ErrorAction SilentlyContinue | ForEach-Object { "== $($_.Name)"; Get-ItemProperty $_.PSPath | Format-List * } | Out-String -Width 200
+            Get-ChildItem $roots -ErrorAction SilentlyContinue | ForEach-Object { "== $($_.Name)"; Get-ItemProperty $_.PSPath | Format-List * } | Out-String -Width 200
             Write-Output "::error::no registry entry for LocalDB instance $name"; exit 1
           }
           Write-Output "LocalDB instance $name is registered at $($entry.Name)"
