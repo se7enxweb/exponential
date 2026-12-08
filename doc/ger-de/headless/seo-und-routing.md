@@ -36,6 +36,10 @@ Die Antwort folgt der Reihenfolge einer Web-Anfrage:
 6. Alles andere, und Inhalte, deren Klasse der Vertrag nicht zeigt, ist `notFound` 404; ein Frontend erfährt so nie
    von verborgenen Inhalten.
 
+`kernelError` nennt den Kernel-Fehler, den die Site für eine Antwort `forbidden` oder `notFound` zeigt: `1` Zugriff
+verweigert, `3` kein solcher Knoten, `20` nichts unter der Adresse (Modul nicht gefunden); sonst `null`. Ein Frontend
+zeichnet damit die eigene Fehlerseite der Site (doc/ger-de/headless/ansicht-aufloesen.md).
+
 ## hreflang und Sitemaps
 
 - `alternates` gibt den Pfad des URL-Alias des Knotens in jeder Übersetzung, innerhalb des Siteaccess (ohne dessen

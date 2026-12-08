@@ -111,6 +111,9 @@ class expApiSeoOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array(), self::check( 'seo.resolve', expApiSeoOperations::answer( '/old', 'redirect', 301, '/new' ) ) );
         $this->assertSame( array(), self::check( 'seo.resolve', expApiSeoOperations::answer( '/nope', 'notFound', 404, null ) ) );
         $this->assertSame( array(), self::check( 'seo.resolve', expApiSeoOperations::answer( '/members', 'forbidden', 403, null ) ) );
+        $this->assertSame( array(), self::check( 'seo.resolve', expApiSeoOperations::answer( '/does-not-exist', 'notFound', 404, null, 20 ) ), 'kernelError: nothing at the address' );
+        $this->assertSame( 1, expApiSeoOperations::answer( '/members', 'forbidden', 403, null, 1 )['kernelError'] );
+        $this->assertNull( expApiSeoOperations::answer( '/', 'content', 200, null )['kernelError'] );
         $content = expApiSeoOperations::answer( '/', 'content', 200, null );
         $content = array( 'nodeId' => 2, 'contentId' => 1, 'classIdentifier' => 'folder', 'canonical' => '/' ) + $content;
         $this->assertSame( array(), self::check( 'seo.resolve', $content ) );
