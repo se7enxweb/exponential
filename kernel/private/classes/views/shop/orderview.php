@@ -35,67 +35,19 @@ class Orderview extends \Exponential\Runnable\ModuleView
         $OrderID = $Params['OrderID'];
         $module = $Params['Module'];
 
-
-        $ini = \eZINI::instance();
-        $http = \eZHTTPTool::instance();
-        $user = \eZUser::currentUser();
-        $access = false;
-        $order = \eZOrder::fetch( $OrderID );
-        if ( !$order )
+        // staff with shop/administrate; a customer with shop/buy their own order, or, signed out, the order this
+        // session just made: expShopWebSteps, which the API's session end point (accountForms.shop) asks too
+        $step = \expShopWebSteps::orderView( $OrderID, \eZUser::currentUser(), \eZHTTPTool::instance() );
+        if ( $step['kind'] === 'error' )
         {
-            return $this->viewResult( isset( $Result ) ? $Result : null,  $module->handleError( \eZError::KERNEL_NOT_AVAILABLE, 'kernel' ) );
-        }
-
-        $accessToAdministrate = $user->hasAccessTo( 'shop', 'administrate' );
-        $accessToAdministrateWord = $accessToAdministrate['accessWord'];
-
-        $accessToBuy = $user->hasAccessTo( 'shop', 'buy' );
-        $accessToBuyWord = $accessToBuy['accessWord'];
-
-        if ( $accessToAdministrateWord != 'no' )
-        {
-            $access = true;
-        }
-        elseif ( $accessToBuyWord != 'no' )
-        {
-            if ( $user->id() == $ini->variable( 'UserSettings', 'AnonymousUserID' ) )
-            {
-                if( $OrderID != $http->sessionVariable( 'UserOrderID' ) )
-                {
-                    $access = false;
-                }
-                else
-                {
-                    $access = true;
-                }
-            }
-            else
-            {
-                if ( $order->attribute( 'user_id' ) == $user->id() )
-                {
-                    $access = true;
-                }
-                else
-                {
-                    $access = false;
-                }
-            }
-        }
-        if ( !$access )
-        {
-             return $this->viewResult( isset( $Result ) ? $Result : null,  $module->handleError( \eZError::KERNEL_ACCESS_DENIED, 'kernel' ) );
+            return $this->viewResult( isset( $Result ) ? $Result : null,  $module->handleError( $step['error'], 'kernel' ) );
         }
         $tpl = \eZTemplate::factory();
-
-
-        $tpl->setVariable( "order", $order );
+        $tpl->setVariable( "order", $step['order'] );
 
         $Result = array();
         $Result['content'] = $tpl->fetch( "design:shop/orderview.tpl" );
-        $Result['path'] = array( array( 'url' => 'shop/orderlist',
-                                        'text' => \ezpI18n::tr( 'kernel/shop', 'Order list' ) ),
-                                 array( 'url' => false,
-                                        'text' => \ezpI18n::tr( 'kernel/shop', 'Order #%order_id', null, array( '%order_id' => $order->attribute( 'order_nr' ) ) ) ) );
+        $Result['path'] = $step['path'];
 
         return $this->viewResult( isset( $Result ) ? $Result : null, null );
     }

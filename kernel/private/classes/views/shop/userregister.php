@@ -46,39 +46,20 @@ class Userregister extends \Exponential\Runnable\ModuleView
 
         $user = \eZUser::currentUser();
 
-        $firstName = '';
-        $lastName = '';
-        $email = '';
-        if ( $user->isRegistered() )
-        {
-            $userObject = $user->attribute( 'contentobject' );
-            $userMap = $userObject->dataMap();
-            $firstName = $userMap['first_name']->content();
-            $lastName = $userMap['last_name']->content();
-            $email = $user->attribute( 'email' );
-        }
-
-        // Initialize variables
-        $street1 = $street2 = $zip = $place = $state = $country = $comment = $phone = '';
-
-
-        // Check if user has an earlier order, copy order info from that one
-        $orderList = \eZOrder::activeByUserID( $user->attribute( 'contentobject_id' ) );
-        if ( count( $orderList ) > 0 and  $user->isRegistered() )
-        {
-            $accountInfo = $orderList[0]->accountInformation();
-            $street1 = $accountInfo['street1'];
-            $street2 = $accountInfo['street2'];
-            $zip = $accountInfo['zip'];
-            // The handler returns the address under both names; prefer the current
-            // one and fall back for orders stored before the rename.
-            $place = isset( $accountInfo['city'] ) && $accountInfo['city'] !== ''
-                     ? $accountInfo['city'] : $accountInfo['place'];
-            if ( isset( $accountInfo['phone'] ) )
-                $phone = $accountInfo['phone'];
-            $state = $accountInfo['state'];
-            $country = $accountInfo['country'];
-        }
+        // the values the form starts with (the signed-in user's name and e-mail address, the address of their latest
+        // active order): expShopWebSteps, which the API's session end point (accountForms.shop) reads too
+        $values = \expShopWebSteps::accountFormValues( $user );
+        $firstName = $values['first_name'];
+        $lastName = $values['last_name'];
+        $email = $values['email'];
+        $street1 = $values['street1'];
+        $street2 = $values['street2'];
+        $zip = $values['zip'];
+        $place = $values['place'];
+        $phone = $values['phone'];
+        $state = $values['state'];
+        $country = $values['country'];
+        $comment = $values['comment'];
 
         $tpl->setVariable( "input_error", false );
         if ( $module->isCurrentAction( 'Store' ) )
