@@ -114,7 +114,7 @@ class CiWorkflowPullRequestTest extends PHPUnit\Framework\TestCase
         $step = self::step( $text, 'File manifest (share/filelist.md5)' );
         $this->assertStringNotContainsString( 'continue-on-error', $step, 'a push to main must stay blocking' );
         $this->assertMatchesRegularExpression(
-            "/MANIFEST_MODE:\s*\$\{\{\s*\(startsWith\(github\.ref, 'refs\/tags\/'\) \|\| github\.event_name == 'workflow_dispatch'\) && 'strict' \|\| \(github\.event_name == 'pull_request' && 'warning' \|\| 'refreshed'\)\s*\}\}/",
+            "/MANIFEST_MODE:\s*\\$\{\{\s*\(startsWith\(github\.ref, 'refs\/tags\/'\) \|\| github\.event_name == 'workflow_dispatch'\) && 'strict' \|\| \(github\.event_name == 'pull_request' && 'warning' \|\| 'refreshed'\)\s*\}\}/",
             $step, 'strict on a tag and a manual run, a warning on a pull request only' );
         $this->assertMatchesRegularExpression(
             '/if \[ "\$MANIFEST_MODE" != strict \]; then\s*\n\s*php bin\/php\/checkmanifest\.php --refresh\s*\n\s*fi/', $step,
