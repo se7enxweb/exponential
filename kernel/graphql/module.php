@@ -36,12 +36,12 @@ $ViewList['query'] = array(
     'default_navigation_part' => 'ezsetupnavigationpart',
     'params' => array() );
 
-$ViewList[token] = array(
-    functions => array( query ),
-    script => token.php,
-    ui_context => ajax,
-    default_navigation_part => ezsetupnavigationpart,
-    params => array() );
+$ViewList['token'] = array(
+    'functions' => array( 'query' ),
+    'script' => 'token.php',
+    'ui_context' => 'ajax',
+    'default_navigation_part' => 'ezsetupnavigationpart',
+    'params' => array() );
 
 $FunctionList = array();
 // Open the playground of Setup > GraphQL
