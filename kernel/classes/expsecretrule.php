@@ -129,6 +129,100 @@ class expSecretRule
     }
 
     /**
+     * Whether a command line option carries a secret as its value: every name isSecretName() recognises
+     * (--password, --db-password, --admin-password, --token, --secret, --api-key, --dsn ...), and the short
+     * names a command line uses for a password: -p, --pw, --pass, --db-pass.
+     *
+     * @param string $name the option without its leading dashes and without =value ('password', 'db-pass', 'p')
+     * @return bool
+     */
+    public static function isSecretOption( $name )
+    {
+        $name = (string)$name;
+        if ( $name === '' )
+            return false;
+        if ( self::isSecretName( $name ) )
+            return true;
+        $lower = strtolower( $name );
+        if ( $lower === 'p' || $lower === 'pw' )
+            return true;
+        return (bool)preg_match( '#(^|[_-])pass($|[_-])#', $lower );
+    }
+
+    /**
+     * A command line (argv) as it may be written to a log: the value of every secret option masked, in each form
+     * a command line gives it (--password=..., --password ..., -p ..., -pVALUE), and every other argument passed
+     * through maskInline(), so that an address with user:password@ or a password=... pair is masked too. The
+     * script name and all other arguments stay as they were. After a bare -- the arguments are no options any
+     * more and only maskInline() applies.
+     *
+     * The one place this is done for a command line: eZLog's line prefix (every log the kernel writes, error.log
+     * and the debug output included), the audit log's cli.command and the setup log all use it.
+     *
+     * @param array $argv $_SERVER['argv'] (element 0 is the script)
+     * @param string $mask what a secret is shown as
+     * @return string[]
+     */
+    public static function maskArgv( array $argv, $mask = '***' )
+    {
+        $mask = (string)$mask;
+        $out = array();
+        $maskNext = false;
+        $options = true;
+        foreach ( array_values( $argv ) as $i => $arg )
+        {
+            $arg = (string)$arg;
+            if ( $maskNext )
+            {
+                $maskNext = false;
+                // The value of --password; unless the option had none and this is already the next long option
+                if ( substr( $arg, 0, 2 ) !== '--' )
+                {
+                    $out[] = $mask;
+                    continue;
+                }
+            }
+            if ( $i > 0 && $options && $arg === '--' )
+            {
+                $options = false;
+                $out[] = $arg;
+                continue;
+            }
+            if ( $i > 0 && $options && strlen( $arg ) > 1 && $arg[0] === '-' )
+            {
+                if ( preg_match( '#^(-{1,2})([^=\s]+)=(.*)$#s', $arg, $m ) )
+                {
+                    if ( self::isSecretOption( $m[2] ) )
+                        $out[] = $m[1] . $m[2] . '=' . $mask;
+                    else
+                    {
+                        $value = self::maskInline( $m[3], $mask );
+                        $out[] = $m[1] . $m[2] . '=' . ( $value === null ? $mask : $value );
+                    }
+                    continue;
+                }
+                if ( self::isSecretOption( ltrim( $arg, '-' ) ) )
+                {
+                    $maskNext = true;
+                    $out[] = $arg;
+                    continue;
+                }
+                // -pVALUE, the way mysql takes a password
+                if ( $arg[1] === 'p' && strlen( $arg ) > 2 )
+                {
+                    $out[] = '-p' . $mask;
+                    continue;
+                }
+                $out[] = $arg;
+                continue;
+            }
+            $value = self::maskInline( $arg, $mask );
+            $out[] = $value === null ? $mask : $value;
+        }
+        return $out;
+    }
+
+    /**
      * Whether a value carries a secret that maskInline() replaces.
      *
      * @param string $value

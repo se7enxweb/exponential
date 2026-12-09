@@ -697,8 +697,12 @@ class expSetupLog
     /** Passwords never reach the log. */
     protected static function mask( $text )
     {
-        return preg_replace( array( '/(password\s*[=:]\s*)(\S+)/i', '/(--password[= ])(\S+)/i', '/(:\/\/[^:\/\s]+:)([^@\s]+)(@)/' ),
-                             array( '$1****', '$1****', '$1****$3' ), (string)$text );
+        // --password, --db-password, --admin-password, --token, --secret, --api-key, --pass, -p: =value or " value"
+        return preg_replace( array( '/(password\s*[=:]\s*)(\S+)/i',
+                                    '/((?:^|\s)--?[\w.\-]*(?:password|passwd|passphrase|secret|token|api[_\-]?key|(?<![a-z])pass(?![a-z])|(?<![a-z])pw(?![a-z]))[\w.\-]*[= ])(\S+)/i',
+                                    '/((?:^|\s)-p )(\S+)/',
+                                    '/(:\/\/[^:\/\s]+:)([^@\s]+)(@)/' ),
+                             array( '$1****', '$1****', '$1****', '$1****$3' ), (string)$text );
     }
 
     protected static function ownerName( $path )

@@ -140,7 +140,26 @@ class eZLog
             return ( $https ? 'https' : 'http' ) . '://' . $clean( $host ) . $clean( $_SERVER['REQUEST_URI'] );
         }
         $argv = isset( $_SERVER['argv'] ) && is_array( $_SERVER['argv'] ) ? $_SERVER['argv'] : array();
-        return $argv ? $clean( implode( ' ', $argv ) ) : $clean( PHP_SAPI );
+        return $argv ? $clean( self::commandLine( $argv ) ) : $clean( PHP_SAPI );
+    }
+
+    /**
+     * A command line as a log line may show it: the values of --password, --token, -p and every other secret
+     * option masked (expSecretRule::maskArgv()). exp:install, the kickstarter and other commands take passwords
+     * on their command line, and this prefix goes into every log the kernel writes. When the rule cannot be
+     * loaded (a very early error, before the autoloads), only the script is named, never the arguments.
+     *
+     * @param array $argv
+     * @return string
+     */
+    public static function commandLine( array $argv )
+    {
+        if ( !$argv )
+            return '';
+        if ( class_exists( 'expSecretRule' ) )
+            return implode( ' ', expSecretRule::maskArgv( $argv ) );
+        $first = reset( $argv );
+        return (string)$first . ( count( $argv ) > 1 ? ' ...' : '' );
     }
 
     /*!
