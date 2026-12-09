@@ -7494,7 +7494,7 @@ ba6c6e3806e95b1fc79ffa6020f4bac3  doc/eng-us/guides/your-devices-and-sessions.md
 7547292d23359433013bdd264cd1e885  doc/eng-us/headless/health-and-status.md
 b9c93cccd92d128397e271f2bbcf76bd  doc/eng-us/headless/i18n.md
 5f074a4b5849310722db5d965c6d4ad1  doc/eng-us/headless/react/README.md
-c9c3532ff1d1bf58445a09cb95357ef1  doc/eng-us/headless/react/account-forms.md
+938f41dfac51a247eb592b749594ddec  doc/eng-us/headless/react/account-forms.md
 f0e18fe27c8697ff6183f50055d22b93  doc/eng-us/headless/react/api-answer-cache.md
 aec510bce7134eee7858c532bb5ce7e8  doc/eng-us/headless/react/api-overview.md
 ea0d704573f3036710b6a7b94f323fcc  doc/eng-us/headless/react/architecture-parts.md
@@ -18072,7 +18072,7 @@ b444416e6166d7c7a04ad810f5a275ce  doc/ger-de/headless/react/hydration-abweichung
 b3aefa8c89cc0c82dd3355059ac00545  doc/ger-de/headless/react/interaktive-teile.md
 9558b7fbe093e63cfe22e0f74c171700  doc/ger-de/headless/react/kernelfehler-und-fehlerseiten.md
 e38912b4ee46447b8e64bafd6d54a4d8  doc/ger-de/headless/react/kontaktformulare.md
-0573bafd8280781f29ce923ba0aed3bd  doc/ger-de/headless/react/kontoformulare.md
+eb18248a1f8f49509effd5388e793ab5  doc/ger-de/headless/react/kontoformulare.md
 0e65160643f2fa69bc9cf2d75fd30452  doc/ger-de/headless/react/kopf-und-seo.md
 e67636b3ed01aab7e7b11698d238cff3  doc/ger-de/headless/react/layouts-api.md
 84896179c471d3ded536fcba10c84e5a  doc/ger-de/headless/react/leeren-und-webhooks.md
@@ -32609,7 +32609,7 @@ eafb3fe256afe08b80985b14a5b0ad6d  openspec/changes/add-api-view-resolve/proposal
 a52ebfc9932a739a24d09f7025eea4ee  openspec/changes/add-api-view-resolve/specs/api/view/spec.md
 13c3c1d1bfd07f407bb6c51a8c2f5658  openspec/changes/add-api-view-resolve/tasks.md
 54a495a3965ea4bfbfb32e12cbf7f76c  tests/tests/kernel/classes/api/expApiViewOperationsTest.php
-fcf2a4167ed1bc4634e07f54bb90ab96  kernel/classes/graphql/extensions/expgraphqlaccountformsextension.php
-07f3a66035033ec5706501d4a29148a2  kernel/classes/graphql/extensions/expgraphqlaccountformssource.php
-e86ad5b30a079f796f79debd89611b11  tests/tests/kernel/classes/graphql/expGraphQLAccountFormsExtensionTest.php
+fec7065b933fa74aa88d684d48ac32d8  kernel/classes/graphql/extensions/expgraphqlaccountformsextension.php
+28711b34659f1490947a82a862e4e18c  kernel/classes/graphql/extensions/expgraphqlaccountformssource.php
+80742ea889fd66b6980d4029a0197476  tests/tests/kernel/classes/graphql/expGraphQLAccountFormsExtensionTest.php
 e4f731b6f439ce2ef0aff4afe1e352e4  kernel/classes/api/expapiformfieldstate.php
