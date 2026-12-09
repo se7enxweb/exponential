@@ -13893,7 +13893,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 d540df62aa49e479062d2e4c943f13b8  doc/eng-us/standards/web-platform.md
-8b4075baf854026fa26c08d722195511  doc/eng-us/translation-waves.md
+33e45bcc1ae3e7afc090f0d3884b2b02  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 5326137e7fef823ead0a674a13e47dc1  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 0e81113b726d51b19af7e2cfe986c37e  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -24051,7 +24051,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 9e515575ffc50620e08b29cbb7a63894  doc/ger-de/standards/webplattform.md
-f1fc01580493464ebc89764677fa7dff  doc/ger-de/uebersetzungswellen.md
+95ccbade83eecc3039c725532638af63  doc/ger-de/uebersetzungswellen.md
 d9e9ce839a81021a31411fb57ae96eba  doc/ger-de/wettbewerb/README.md
 fe69325110b28a3d4f93bea4c20e0564  doc/ger-de/wettbewerb/andere-sprachen.md
 6c44cb5435a6f2a5302356e0175921cb  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -25295,7 +25295,7 @@ e089e5d5185c7a7a041bf735d4077363  kernel/classes/audit/console/expauditfunctionc
 11d5c10b388d02df94f5906b2ee0be68  kernel/classes/audit/console/expauditsourcebase.php
 b7fa29e7c84e135044672ba7fcdc9ead  kernel/classes/audit/console/expauditsourceregistry.php
 ddfdf97f685dee5aa3e05a70df78f391  kernel/classes/audit/console/expaudittemplateoperator.php
-9e07442e1fca1dc928b43e314a7640da  kernel/classes/audit/expaudit.php
+99db6c7d45015a04b072d029c655bf7a  kernel/classes/audit/expaudit.php
 7efc278d41cc81e1a863c8cb92a0a2a3  kernel/classes/audit/expauditalertrule.php
 9106e4ec3e22877a72c34d23085de424  kernel/classes/audit/expauditbuffer.php
 6f41cca95f6ca5765421b5c82b73bac4  kernel/classes/audit/expauditconfig.php
@@ -25582,9 +25582,9 @@ ef06559f449cd7ac6647772a73e61a38  kernel/classes/exppreloadlock.php
 f9c3a2f76b2cdf5e438c789b896f715b  kernel/classes/expreviewholdauto.php
 afb2513e75fc4aac5845415fcb286b09  kernel/classes/expscriptstatus.php
 96fd9b39e84a7734ae00ce7f05907025  kernel/classes/expsearchsuggest.php
-fca699a4c3df7cff3d9c09dbb2ef3e28  kernel/classes/expsecretrule.php
+8009178667cce9418da66a4daa741878  kernel/classes/expsecretrule.php
 9f97a60176a20903e12d18fc338f76a8  kernel/classes/expsetupfilecopy.php
-baa533c89e08cb470b6cf4f3f0c8412e  kernel/classes/expsetuplog.php
+dafd4286a313588255c4010ba5f24b94  kernel/classes/expsetuplog.php
 fa1354d6242e845e0ca309f25e209cff  kernel/classes/expsetupwizardguard.php
 8173703285e056644a1ea1ec706e2d6d  kernel/classes/expshopwebsteps.php
 db9f242bb5c064641868a67dd67c3064  kernel/classes/expsiteaccessfornode.php
@@ -27847,7 +27847,7 @@ d87b0e5504400227e7c327ea6fd5a092  lib/ezfile/classes/ezfilehandler.php
 3299c0f59fad392cd17fc4421d9cd631  lib/ezfile/classes/ezgzipcompressionhandler.php
 3db3342c705f341cbbd62e67ecfe97e5  lib/ezfile/classes/ezgzipshellcompressionhandler.php
 de5a48c57ea10ce84fde14e66e0017c0  lib/ezfile/classes/ezgzipzlibcompressionhandler.php
-76486800eff036e6ea71c1a25aa02163  lib/ezfile/classes/ezlog.php
+949746f82edab7de80a2aa5200701748  lib/ezfile/classes/ezlog.php
 2736c4f7eddd4a07800d3f5c9cffb5cf  lib/ezfile/classes/ezmd5.php
 f8a93eabae4824f14d0d0b3c8e3f5c01  lib/ezfile/classes/eznocompressionhandler.php
 4a865e5feddeeb6d9d7facdfb1557695  lib/ezi18n/classes/expi18nfallbackconfiguredrule.php
@@ -30859,6 +30859,7 @@ cd0df33127aea30289ff55824df77907  tests/tests/kernel/classes/runnable/fixtures/r
 867c9108ee34f5cb934fb10ebd314eec  tests/tests/kernel/classes/secrets/expSecretsTest.php
 009b14baa5d280ca73275d084ff56f23  tests/tests/kernel/classes/security/eZRSSSecurityTest.php
 aecf287bbb9c415967e01c254eca9d8b  tests/tests/kernel/classes/security/eZSecurityHardeningTest.php
+9d6497720cc18266eb9f2f27349a941e  tests/tests/kernel/classes/security/expCommandLineSecretMaskTest.php
 9fef42dbd0e03979053e3205236877d4  tests/tests/kernel/classes/security/expFileModeLimitsTest.php
 59d589a0d7f7c655f9dfa90746b7975c  tests/tests/kernel/classes/security/expIniPhpWrapperTest.php
 52c0cb8886e545acc558d24ac6ec602f  tests/tests/kernel/classes/security/expRandomSourcesTest.php
