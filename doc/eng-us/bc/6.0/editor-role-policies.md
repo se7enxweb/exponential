@@ -91,6 +91,17 @@ ContainersAreParents=true
 WebsiteToolbar=true
 ```
 
+## GraphQL and the media site's forms (9 December 2026)
+
+- **`graphql/query`**: the session end point `<siteaccess>/graphql/query`, which a site drawn by a GraphQL client
+  (`react_media` of `sevenx_themes_react`) reads for an editor's in-place editing, the own drafts and their edit
+  forms. What a query returns still follows the editor's own policies. It is a kernel module, so the policy is added
+  wherever the Editor role and the roles of the same groups lack it.
+- **`info-collection/read`**: the forms the media site opens from a button (`info-collection/view-modal`, posted back
+  to `info-collection/submit`), a module of `sevenx_themes_media`. Added only where that module exists; the setup
+  step finds it in the extension directory when the new installation activates `sevenx_themes_media`. The Member role
+  of the site packages has it already, so on their Editors group nothing is added.
+
 ## What stays as it is, and why
 
 - **Emptying the trash** (`content/cleantrash`) removes everybody's trashed objects for good; editors restore, an

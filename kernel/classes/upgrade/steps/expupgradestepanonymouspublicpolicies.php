@@ -8,8 +8,9 @@
  */
 
 /**
- * The public policies of the Anonymous role (registration, password reset ...), through expAnonymousPublicPolicies
- * as bin/php/addanonymouspublicpolicies.php with its default options. Not applicable without a role Anonymous.
+ * The public policies of the Anonymous role (registration, the RSS feeds, graphql/query ...), through
+ * expAnonymousPublicPolicies as bin/php/addanonymouspublicpolicies.php with its default options. A policy another role
+ * of the same users and groups grants is not added. Not applicable without a role Anonymous.
  *
  * @since 6.0.15
  * @package kernel
@@ -30,7 +31,8 @@ class expUpgradeStepAnonymousPublicPolicies extends expUpgradeScriptStep
     protected function grants( $role )
     {
         $out = array();
-        foreach ( expAnonymousPublicPolicies::plan( expAnonymousPublicPolicies::policiesOf( $role ), expAnonymousPublicPolicies::availableModules(), array(), array() ) as $entry )
+        foreach ( expAnonymousPublicPolicies::plan( expAnonymousPublicPolicies::policiesOf( $role ), expAnonymousPublicPolicies::availableModules(), array(), array(),
+                                                             expAnonymousPublicPolicies::heldAlongside( $role ) ) as $entry )
             if ( $entry['action'] === 'grant' )
                 $out[] = $entry;
         return $out;
