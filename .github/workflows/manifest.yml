@@ -10,6 +10,12 @@ name: Manifest
 # Then `checkmanifest.php --all` must pass, and when the manifest changed it is committed alone as
 # "Updated: share/filelist.md5 for the files changed in <short sha>" by github-actions[bot].
 #
+# Before the manifest it regenerates the translation waves pages (doc/eng-us/translation-waves.md and
+# doc/ger-de/uebersetzungswellen.md) with `php bin/php/console exp:i18n waves` (no database, but the Composer
+# dependencies), and commits them on their own as "Updated: translation waves for the changes in <short sha>" when
+# their figures changed, so a pull request that adds documentation pages never turns main red at
+# expI18nTranslationWavesTest. The manifest is refreshed after that commit and carries the pages' new checksums.
+#
 # No loop: a push made with GITHUB_TOKEN starts no workflow, the refresh of an up-to-date manifest
 # changes nothing (so nothing is committed), and a run for the bot's own commit is skipped anyway.
 # No race: one run at a time for main; each run works on the newest main, and a push rejected
@@ -56,8 +62,14 @@ jobs:
         with:
           php-version: '8.3'
           coverage: none
+          tools: composer:v2
+
+      # exp:i18n waves counts the translations of the extensions Composer installs, as the PHPUnit job does
+      - name: Install dependencies
+        run: composer install --no-scripts --no-dev --prefer-dist --no-progress --no-interaction --ignore-platform-reqs
 
       - name: Refresh, check, commit and push
         env:
           BASE: ${{ github.event.inputs.base }}
+          WAVES: '1'
         run: sh bin/shell/refreshmanifest.sh --push
