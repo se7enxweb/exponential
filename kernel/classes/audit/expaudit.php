@@ -1407,13 +1407,8 @@ class expAudit
         if ( !$argv )
             return null;
         $out = array();
-        foreach ( $argv as $i => $arg )
-        {
-            $arg = preg_replace( '/[\x00-\x1F\x7F]+/', '', (string)$arg );
-            if ( preg_match( '/^(--?)([^=]+)=(.*)$/', $arg, $m ) && expAuditPrivacy::isSecretName( $m[2] ) )
-                $arg = $m[1] . $m[2] . '=' . expAuditPrivacy::SECRET;
-            $out[] = $arg;
-        }
+        foreach ( expSecretRule::maskArgv( $argv, expAuditPrivacy::SECRET ) as $arg )
+            $out[] = preg_replace( '/[\x00-\x1F\x7F]+/', '', (string)$arg );
         return expAuditPrivacy::cut( implode( ' ', $out ), 512 );
     }
 
