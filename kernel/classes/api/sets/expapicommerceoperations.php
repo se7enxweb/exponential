@@ -154,8 +154,9 @@ class expApiCommerceOperations implements expApiOperationProvider
                                              'totalIncVat' => $number, 'totalExVat' => $number, 'currency' => $string,
                                              'redirectUrl' => array( 'type' => array( 'string', 'null' ), 'description' => 'Where the buyer pays, when the gateway gives one.' ),
                                              'message' => $string ) ),
-            'CommerceWishlistItem' => array( 'type' => 'object', 'required' => array( 'id', 'objectId', 'nodeId', 'name', 'options', 'price' ),
+            'CommerceWishlistItem' => array( 'type' => 'object', 'required' => array( 'id', 'objectId', 'nodeId', 'name', 'count', 'options', 'price' ),
                                              'properties' => array( 'id' => $int, 'objectId' => $int, 'nodeId' => array( 'type' => array( 'integer', 'null' ) ), 'name' => $string,
+                                                                    'count' => array( 'type' => 'integer', 'description' => 'How many the list keeps of it (the wish list page\'s count field).' ),
                                                                     'options' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/CommerceLineOption' ) ),
                                                                     'price' => array( 'oneOf' => array( array( '$ref' => '#/components/schemas/CommercePrice' ), array( 'type' => 'null' ) ),
                                                                                       'description' => 'The product\'s price now; null when it is gone or unreadable.' ) ) ),
@@ -737,6 +738,17 @@ class expApiCommerceOperations implements expApiOperationProvider
         return self::answerBasket( $basket );
     }
 
+    /**
+     * An item of the wish list as answered (pure): its count too, which shop/wishlist.tpl shows in its count field.
+     *
+     * @return array CommerceWishlistItem
+     */
+    public static function wishlistItemAnswer( $id, $objectId, $nodeId, $name, $count, array $options, $price )
+    {
+        return array( 'id' => (int)$id, 'objectId' => (int)$objectId, 'nodeId' => $nodeId === null ? null : (int)$nodeId, 'name' => (string)$name,
+                      'count' => (int)$count, 'options' => $options, 'price' => $price );
+    }
+
     protected static function wishlistAnswer( eZWishList $list )
     {
         $collection = eZProductCollection::fetch( (int)$list->attribute( 'productcollection_id' ) );
@@ -748,9 +760,10 @@ class expApiCommerceOperations implements expApiOperationProvider
             $options = array();
             foreach ( $item->attribute( 'option_list' ) as $o )
                 $options[] = array( 'name' => (string)$o->attribute( 'name' ), 'value' => (string)$o->attribute( 'value' ), 'additionalPrice' => expCommerceExport::num( $o->attribute( 'price' ) ) );
-            $items[] = array( 'id' => (int)$item->attribute( 'id' ), 'objectId' => (int)$item->attribute( 'contentobject_id' ),
-                              'nodeId' => $node instanceof eZContentObjectTreeNode ? (int)$node->attribute( 'node_id' ) : null, 'name' => (string)$item->attribute( 'name' ),
-                              'options' => $options, 'price' => $node instanceof eZContentObjectTreeNode ? self::priceAnswer( expCommerceExport::price( $node->attribute( 'data_map' ) ) ) : null );
+            $items[] = self::wishlistItemAnswer( (int)$item->attribute( 'id' ), (int)$item->attribute( 'contentobject_id' ),
+                                                 $node instanceof eZContentObjectTreeNode ? (int)$node->attribute( 'node_id' ) : null, (string)$item->attribute( 'name' ),
+                                                 (int)$item->attribute( 'item_count' ), $options,
+                                                 $node instanceof eZContentObjectTreeNode ? self::priceAnswer( expCommerceExport::price( $node->attribute( 'data_map' ) ) ) : null );
         }
         return array( 'items' => $items );
     }
