@@ -35,6 +35,7 @@ not signed in calls the session end point.
 | `AccountProfile` | `id`, `login`, `email`, `name` | the account |
 | | `formToken`, `formTokenField` | the session's form token and its field name (`ezxform_token`) |
 | | `redirectIfDiscarded` | where the profile's Cancel returns to |
+| | `access(module, function)` | whether the user holds the policy (with or without limitations), e.g. `access(module: "expwt", function: "use")` for the editor sidebar of extension expwt; only the user's own rights |
 | | `menu: AccountMenu`, `links: AccountLinks` | the header's user menu, the account pages the profile links to |
 | `AccountRegisterForm` | `attributes` | `{ id classAttributeId identifier name dataType classIdentifier }` of the draft account |
 | | `errorMessage`, `mailCategories`, `requireConfirmEmail`, `socialLogin` | the view's error, optional e-mail categories, `[UserSettings] RequireConfirmEmail` |

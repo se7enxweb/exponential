@@ -9,7 +9,8 @@
  *       passkeyOptions                a NEW passkey challenge, issued into the session of the request (it starts one)
  *       rememberMe, canRegister, socialLogin
  *     profile: AccountProfile         the profile (user/edit) of the signed-in user; null for an anonymous one
- *       id, login, email, name, formToken, formTokenField, menu (the header's user menu), links (the account links)
+ *       id, login, email, name, formToken, formTokenField, menu (the header's user menu), links (the account links),
+ *       access(module, function) (whether the user holds a policy: a design's own feature, such as an extension's toolbar)
  *     shop: AccountShopForms!         the checkout pages of the session (expShopWebSteps, the same steps as the views)
  *       account                       shop/userregister: the values the form starts with, the country list
  *       confirmOrder                  shop/confirmorder: RUNS the view's steps (the basket's prices, the confirm
@@ -176,6 +177,16 @@ class expGraphQLAccountFormsExtension implements expGraphQLSchemaExtension
                                      'resolve' => function () { return array(); } ),
                     'links' => array( 'type' => Type::nonNull( $links ), 'description' => 'The account pages the profile links to, as the user may open them.',
                         'resolve' => function () { return array(); } ),
+                    'access' => array( 'type' => Type::nonNull( Type::boolean() ),
+                        'description' => 'Whether the signed-in user holds the policy module/function (with or without limitations), as a design checks it '
+                                       . 'before it shows a feature of its own, such as an extension\'s toolbar. Only the user\'s own rights; false for a '
+                                       . 'name that is not a module or function name.',
+                        'args' => array( 'module' => array( 'type' => Type::nonNull( Type::string() ) ),
+                                         'function' => array( 'type' => Type::nonNull( Type::string() ) ) ),
+                        'resolve' => function ( $root, $args, expGraphQLContext $ctx ) use ( $source ) {
+                            return expGraphQLAccountFormsSource::isPolicyName( $args['module'] ) && expGraphQLAccountFormsSource::isPolicyName( $args['function'] )
+                                && $source->hasAccessTo( $ctx->user, $args['module'], $args['function'] );
+                        } ),
                 ),
             ) );
         } );
