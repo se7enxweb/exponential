@@ -430,12 +430,19 @@ class eZRSSExportOPMLItem extends eZPersistentObject
      * Used when an export is opened for editing - the valid rows become the
      * draft the edit works on - and when it is published, the other way round.
      *
+     * Every copy is a new row with a new id, so a line's parent_id has to be
+     * moved onto the copy of its parent: kept as it was, it would point at a
+     * row of the other status, and the folder the line sat in would be left
+     * empty with the line beside it at the top of the document.
+     *
      * @param int $exportId
      * @param int $fromStatus
      * @param int $toStatus
+     * @return array old id => id of its copy.
      */
     static function copyStatus( $exportId, $fromStatus, $toStatus )
     {
+        $newIDs = array();
         $db = eZDB::instance();
         $db->begin();
         try
@@ -443,16 +450,32 @@ class eZRSSExportOPMLItem extends eZPersistentObject
             $db->query( 'DELETE FROM ezrss_export_opml_item WHERE rssexport_id=' . (int) $exportId
                         . ' AND status=' . (int) $toStatus );
 
+            // First every row, so that each parent has its new id whatever the
+            // order the rows come in; then the parents, onto those new ids.
+            $copies    = array();
+            $oldParent = array();
             foreach ( self::fetchList( $exportId, $fromStatus ) as $item )
             {
+                $oldID = (int) $item->attribute( 'id' );
                 $copy = self::create( $exportId,
                                       $item->attribute( 'target_export_id' ),
                                       $item->attribute( 'priority' ) );
-                $copy->setAttribute( 'parent_id', $item->attribute( 'parent_id' ) );
                 foreach ( self::copiedFields() as $field )
                     $copy->setAttribute( $field, $item->attribute( $field ) );
                 $copy->setAttribute( 'status', $toStatus );
                 $copy->store();
+
+                $newIDs[$oldID]    = (int) $copy->attribute( 'id' );
+                $copies[$oldID]    = $copy;
+                $oldParent[$oldID] = (int) $item->attribute( 'parent_id' );
+            }
+
+            foreach ( self::remapParents( $oldParent, $newIDs ) as $oldID => $parentID )
+            {
+                if ( !$parentID )
+                    continue;
+                $copies[$oldID]->setAttribute( 'parent_id', $parentID );
+                $copies[$oldID]->store();
             }
         }
         catch ( Throwable $e )
@@ -463,6 +486,32 @@ class eZRSSExportOPMLItem extends eZPersistentObject
             throw $e;
         }
         $db->commit();
+
+        return $newIDs;
+    }
+
+    /**
+     * The parents of copied lines, moved onto the ids of the copies.
+     *
+     * A parent that was not copied with its children, or a line naming itself,
+     * gives 0: the line goes to the top level, as fetchTree() would put it
+     * anyway, rather than pointing at a row of another status.
+     *
+     * @param array $parentByID old id => old parent id.
+     * @param array $newIDs old id => new id.
+     * @return array old id => new parent id (0 for the top level).
+     */
+    static function remapParents( array $parentByID, array $newIDs )
+    {
+        $parents = array();
+        foreach ( $parentByID as $oldID => $oldParent )
+        {
+            $oldID     = (int) $oldID;
+            $oldParent = (int) $oldParent;
+            $parents[$oldID] = ( $oldParent && $oldParent !== $oldID && isset( $newIDs[$oldParent] ) )
+                               ? (int) $newIDs[$oldParent] : 0;
+        }
+        return $parents;
     }
 
     /**
