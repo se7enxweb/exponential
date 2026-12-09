@@ -77,7 +77,8 @@ gateway's next step.
 
 `commerce.wishlist.get` (`GET /wishlist`), `commerce.wishlist.add` (`POST /wishlist/items`, `{nodeId, options}`, once
 per product), `commerce.wishlist.remove` (`DELETE /wishlist/items/{itemId}`): signed-in users only, the shop's wish
-list of the user, each item with the product's price now.
+list of the user, each item with its count (since 6.0.15, the count field of the wish list page) and the product's
+price now.
 
 ## Problems
 
