@@ -20,7 +20,7 @@
         <a class="a4-btn" href={concat( '/content/view/full/', $object.main_node_id )|ezurl}>{'View'|i18n( 'design/admin/content/edit' )}</a>
         {/if}
         {if $can_unlock}
-        <button class="a4-btn a4-btn-primary" type="submit" name="BreakEditLockButton" value="1">{'Break the lock and edit'|i18n( 'design/standard/content/edit_locked' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="BreakEditLockButton" value="1"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Break the lock and edit'|i18n( 'design/standard/content/edit_locked' )}</button>
         {/if}
     </div>
 </div>
