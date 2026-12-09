@@ -76,7 +76,7 @@ Ebenen 2 und 3 ab, arbeiten die Ebenen 1 und 4 genau gleich.
 - **Idempotent und additiv.** Inhalte werden über die Remote-ID gefunden, Layouts über die Kennung, Regeln über Layout
   und Ziele. Ein zweiter Lauf derselben Spec ändert nichts; eine Spec entfernt nie, was sie nicht nennt.
 - **Festgehalten.** Jede Layoutänderung steht in der Historie des Layouts (Rückgängig, Wiederholen) und im
-  Audit-Protokoll (`data.explayouts_core.spec.change`); jede Inhaltsänderung in den Audit-Ereignissen des
+  Prüfprotokoll (`data.explayouts_core.spec.change`); jede Inhaltsänderung in den Audit-Ereignissen des
   Inhaltsdienstes; jeder Lauf einer Site-Spec in `var/log/site-spec.log` und im Audit-Ereignis
   `data.explayouts_core.site_spec.apply`.
 
@@ -138,11 +138,11 @@ veröffentlicht (`Publish=false` für Entwürfe). Ohne Spec arbeiten die Install
         ] }
     ] },
     "layouts": [
-        { "layout": { "identifier": "garten_start", "name": "Garten: Start", "type": "1_column" },
+        { "layout": { "identifier": "garten_start", "name": "Garten: Start", "type": "layout_1" },
           "zones": { "main": { "blocks": [
               { "type": "title", "parameters": { "title": "Willkommen im Garten" } },
               { "type": "list", "collection": { "type": "dynamic", "limit": 6,
-                "query": { "type": "children", "parameters": { "parent_location_id": "@neues" } } } }
+                "query": { "type": "exponential_content_search", "parameters": { "parent_location_id": "@neues" } } } }
           ] } } }
     ],
     "rules": [ { "layout": "garten_start", "targets": [ { "type": "node", "value": "@garten" } ], "priority": 10 } ],
@@ -169,5 +169,5 @@ veröffentlicht (`Publish=false` für Entwürfe). Ohne Spec arbeiten die Install
 
 ## Verwandte Seiten
 
-- [Benutzer-Auditprotokoll](benutzer-auditprotokoll.md): Ereignisse rund um Benutzerkonten.
+- [Prüfprotokoll](pruefprotokoll.md): wo jede Änderung eines Spec-Laufs festgehalten wird.
 - [E-Mail-Layout](e-mail-layout.md): Layouts der Gruppe mail, die Layout-Specs ebenfalls ändern können.
