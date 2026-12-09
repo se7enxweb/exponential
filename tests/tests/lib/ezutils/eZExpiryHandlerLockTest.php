@@ -16,6 +16,11 @@
  * which file it writes; a child that wrote to the default VarDir made whole writers' keys disappear from the test's
  * file (testParallelDistinctKeys lost all keys of two of its four children on a CI runner).
  *
+ * A child waits for the file "go" in VarDir, which the parent creates once every child is started, so the children
+ * of a parallel test write at the same time instead of one after the other as their start-up times would have them.
+ * A counting child reports every value increment() gave it: testParallelIncrements checks that the 200 increments
+ * got 1 to 200 between them, so a failure shows which child lost or repeated which values.
+ *
  * @copyright Copyright CJW Network - Coolscreen.de, JAC Systeme GmbH, Webmanufaktur and Exponential Foundation. All rights reserved.
  * @license For full copyright and license information view LICENSE file distributed with this source code.
  * @package tests
@@ -90,6 +95,19 @@ if ( str_replace( "\\\\", "/", eZExpiryHandler::instance()->CacheFile->name() ) 
     fwrite( STDERR, "writes to " . eZExpiryHandler::instance()->CacheFile->name() . " instead of $varDir/cache/expiry.php\n" );
     exit( 3 );
 }
+// the parent starts every child first and then creates "go": the children write at the same time, not one after
+// the other as their start-up times would have them
+$go = $varDir . "/go";
+for ( $wait = 0; !file_exists( $go ) && $wait < 3000; $wait++ )
+{
+    usleep( 10000 );
+    clearstatcache( true, $go );
+}
+if ( !file_exists( $go ) )
+{
+    fwrite( STDERR, "no start signal after 30 seconds\n" );
+    exit( 4 );
+}
 $action = $argv[2];
 if ( $action === "set" )
 {
@@ -98,8 +116,11 @@ if ( $action === "set" )
 }
 elseif ( $action === "increment" )
 {
+    // every value increment() hands out, so the parent sees which values each child got
+    $values = array();
     for ( $i = 0; $i < (int)$argv[4]; $i++ )
-        eZExpiryHandler::increment( $argv[3] );
+        $values[] = eZExpiryHandler::increment( $argv[3] );
+    echo "values " . implode( ",", $values ) . "\n";
 }
 elseif ( $action === "keys" )
 {
@@ -108,6 +129,10 @@ elseif ( $action === "keys" )
         eZExpiryHandler::instance()->setTimestamp( $argv[3] . $i, $i + 1 );
         eZExpiryHandler::instance()->store();
     }
+    // what this child wrote last, read back from its own file, so the parent can tell a child that did not run its
+    // writes from one whose writes were lost afterwards
+    $own = eZExpiryHandler::currentValues( array( $argv[3] . ( (int)$argv[4] - 1 ) ) );
+    echo "stored " . (int)$argv[4] . " last=" . var_export( reset( $own ), true ) . " file=" . eZExpiryHandler::instance()->CacheFile->name() . "\n";
 }
 ';
         file_put_contents( $script, $code );
@@ -131,6 +156,12 @@ elseif ( $action === "keys" )
         return $output;
     }
 
+    /**
+     * Starts one child per action, lets them all begin at once (the file "go" in VarDir) and waits for every one of
+     * them to end.
+     *
+     * @return string[] the output of each child, in the order of $actions
+     */
     private function runChildren( array $actions )
     {
         $children = array();
@@ -138,12 +169,23 @@ elseif ( $action === "keys" )
         {
             $children[] = $this->startChild( $action );
         }
-        $output = '';
-        foreach ( $children as $i => $child )
+        touch( $this->varDir . '/go' );
+        $outputs = array();
+        foreach ( $children as $child )
         {
-            $output .= "child $i: " . $this->finishChild( $child ) . "\n";
+            $outputs[] = $this->finishChild( $child );
         }
-        return $output;
+        return $outputs;
+    }
+
+    private static function describe( array $outputs )
+    {
+        $text = '';
+        foreach ( $outputs as $i => $output )
+        {
+            $text .= "child $i: " . trim( $output ) . "\n";
+        }
+        return $text;
     }
 
     private function holdLock()
@@ -158,6 +200,7 @@ elseif ( $action === "keys" )
         $this->writeFile( array() );
         $handle = $this->holdLock();
         $child = $this->startChild( array( 'set', 'a', '5' ) );
+        touch( $this->varDir . '/go' );
         usleep( 500000 );
         $this->assertSame( array( 'a' => null ), eZExpiryHandler::currentValues( array( 'a' ) ) );
         flock( $handle, LOCK_UN );
@@ -189,6 +232,7 @@ elseif ( $action === "keys" )
         $this->writeFile( array( 'held' => 1 ) );
         $handle = $this->holdLock();
         $child = $this->startChild( array( 'set', 'a', '5' ) );
+        touch( $this->varDir . '/go' );
         usleep( 6000000 );
         $this->assertSame( array( 'a' => null ), eZExpiryHandler::currentValues( array( 'a' ) ), 'the writer wrote without the lock' );
         // what the lock holder writes now must survive the waiting writer
@@ -207,6 +251,7 @@ elseif ( $action === "keys" )
         $handle = fopen( $this->lockPath(), 'r' );
         $this->assertTrue( flock( $handle, LOCK_EX ) );
         $child = $this->startChild( array( 'set', 'a', '5' ) );
+        touch( $this->varDir . '/go' );
         usleep( 500000 );
         $this->assertSame( array( 'a' => null ), eZExpiryHandler::currentValues( array( 'a' ) ) );
         flock( $handle, LOCK_UN );
@@ -218,8 +263,20 @@ elseif ( $action === "keys" )
     public function testParallelIncrements()
     {
         $this->writeFile( array() );
-        $output = $this->runChildren( array_fill( 0, 4, array( 'increment', 'c', '50' ) ) );
-        $this->assertSame( 200, eZExpiryHandler::currentValues( array( 'c' ) )['c'], $output );
+        $outputs = $this->runChildren( array_fill( 0, 4, array( 'increment', 'c', '50' ) ) );
+        $report = self::describe( $outputs );
+
+        // the lock hands out every value once: the 200 increments got 1 to 200 between them, none twice
+        $all = array();
+        foreach ( $outputs as $i => $output )
+        {
+            $this->assertMatchesRegularExpression( '/^values (\d+(,\d+){49})$/m', $output, "child $i did not report 50 values\n" . $report );
+            preg_match( '/^values (\S+)$/m', $output, $m );
+            $all = array_merge( $all, array_map( 'intval', explode( ',', $m[1] ) ) );
+        }
+        sort( $all );
+        $this->assertSame( range( 1, 200 ), $all, "values handed out twice or not at all\n" . $report );
+        $this->assertSame( 200, eZExpiryHandler::currentValues( array( 'c' ) )['c'], $report );
     }
 
     public function testParallelDistinctKeys()
@@ -230,7 +287,13 @@ elseif ( $action === "keys" )
         {
             $actions[] = array( 'keys', $prefix, '25' );
         }
-        $output = $this->runChildren( $actions );
+        $outputs = $this->runChildren( $actions );
+        $output = self::describe( $outputs );
+        foreach ( $outputs as $i => $childOutput )
+        {
+            // every child ran all its writes and found its last key in the file right after
+            $this->assertMatchesRegularExpression( '/^stored 25 last=25 /m', $childOutput, "child $i did not store its keys\n" . $output );
+        }
 
         $names = array();
         foreach ( array( 'p', 'q', 'r', 's' ) as $prefix )
