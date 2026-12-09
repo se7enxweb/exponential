@@ -3622,7 +3622,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-d51e61ce4f8d4cede45a778acb28c310  doc/changelogs/6.0/6.0.15.md
+30d099163ae9ad592cfac234fa8197af  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -3756,7 +3756,7 @@ cdbe0fdc9c9011438bf808f4842b0982  doc/eng-us/bc/5.90/relation_indexing.md
 d95203ddf57747c5dcb15b6923bd0356  doc/eng-us/bc/6.0/SUBITEMS_MENU_MORE_ACTIONS_MENU_EXPANSION_HIDE_UNHIDE.md
 78bcd0b2447364385ab2d8649880a732  doc/eng-us/bc/6.0/admin4-styling.md
 a98f04025a77698f04dcc7f7114859a2  doc/eng-us/bc/6.0/admin4l.md
-2fdc25f2d9a0e0d333eec6045a319e6a  doc/eng-us/bc/6.0/anonymous-public-policies.md
+17e8de9c068f14aec8e7c16feb76223f  doc/eng-us/bc/6.0/anonymous-public-policies.md
 f0b57cd68a5b41cc14ca22727186740c  doc/eng-us/bc/6.0/api-keys.md
 4eabc4c6ad14d57a19510329fc6b8040  doc/eng-us/bc/6.0/audit.md
 ae36ca4cd0badc551841af1a15c85de9  doc/eng-us/bc/6.0/backend_ezjscore_services.md
@@ -25503,7 +25503,7 @@ eae5c1980063aaa150f6730431ca3c40  kernel/classes/debugbar/expdebugbarserverfunct
 5bf41871556698f14288e88f1a13c12f  kernel/classes/debugbar/expdebugbaruser.php
 98a0a84ea932139ca8c14d3ceaa1e85a  kernel/classes/debugbar/exprenderstats.php
 369e697652d1b086934e3cbe565266e4  kernel/classes/expadminpagination.php
-0990f5aa350263431f5ce690eccb1d68  kernel/classes/expanonymouspublicpolicies.php
+e54a4b6cb5db8f601c880a91a75c8bf0  kernel/classes/expanonymouspublicpolicies.php
 1a4c2bfca56cb09970f8b2fa26d05d9e  kernel/classes/expbenchmark.php
 6120d53f1733f4a86d3b8010acd6cac2  kernel/classes/expbenchmarkhttp.php
 fe1e89bcb91f0204fc0ac50bfc32cdbb  kernel/classes/expbenchmarkkernel.php
@@ -26253,7 +26253,7 @@ a20ef0c5bfdccb72081e9d37df57c19c  kernel/classes/upgrade/expupgradestep.php
 15d206e1c812e71defaea952166abb35  kernel/classes/upgrade/expupgradetableinstallerstep.php
 4652dc42eddba70a6841ac8ece27258f  kernel/classes/upgrade/expupgradeverifyafter.php
 a9c777f7ec3e0a927d501dbca9d6ee2a  kernel/classes/upgrade/steps/expupgradestepactiveextensiontables.php
-b688dd8449cd5eb01a1cf408e436105e  kernel/classes/upgrade/steps/expupgradestepanonymouspublicpolicies.php
+283422cf156c083f0cb70184064930a5  kernel/classes/upgrade/steps/expupgradestepanonymouspublicpolicies.php
 36cc75acaee28d5070a8b486b1d11ece  kernel/classes/upgrade/steps/expupgradestepapikeytable.php
 ee9cd4cb401f14ba3bfbd4eeafea1875  kernel/classes/upgrade/steps/expupgradestepauditindextables.php
 449e9e594abd4d96652854547fa3d327  kernel/classes/upgrade/steps/expupgradestepbookmarkfolders.php
@@ -26655,7 +26655,7 @@ a2398a0243c77d3ec010d63bd968998f  kernel/private/classes/clusterfilehandlers/int
 3c93762221730bf2b229fdae32f6b031  kernel/private/classes/clusterfilehandlers/interfaces/ezclustereventlogger.php
 c0697d87ad8feb029d50d852f1b6dfcf  kernel/private/classes/clusterfilehandlers/interfaces/ezclustereventnotifier.php
 652f322f6aa92d56eb099d1fae198b84  kernel/private/classes/commands/accesscheck.php
-c7d4d5b6a52c88bd57761d286f1f5d69  kernel/private/classes/commands/addanonymouspublicpolicies.php
+5273262c5a617f8f1e2c912da29bb195  kernel/private/classes/commands/addanonymouspublicpolicies.php
 e19464cbdf63a9f16cae672c2e50cb91  kernel/private/classes/commands/adddefaultstates.php
 281236b3b0a0a25a180f2a3077cab45e  kernel/private/classes/commands/addeditorpolicies.php
 a41ba7acea88bb8c2e809b2df3b4be2a  kernel/private/classes/commands/addexphelpreadpolicy.php
@@ -27571,7 +27571,7 @@ a456b6cd95469b00072d6d6008005d78  kernel/setup/settingsextension.php
 e1f1e3367eaa39f82acad5c70b42286e  kernel/setup/setupmenu.php
 fe14b77184ccbafe5fdbd76a0bea9428  kernel/setup/sitedata.php
 72be9314636b1a293c5be6efa675cd04  kernel/setup/staticcachestream.php
-31886b2a0c7cbd2c1a1f336d1b2741f1  kernel/setup/steps/ezstep_create_sites.php
+92c83403b9d7f2004dff3e399f963c10  kernel/setup/steps/ezstep_create_sites.php
 df68e5e07841432d9e6e51b23e5ae234  kernel/setup/steps/ezstep_data.php
 e8b7dc36bcb54bcc32a3e483c4e1ecdc  kernel/setup/steps/ezstep_database_choice.php
 b8dc42a702c3dba1f852d8706fa5ae14  kernel/setup/steps/ezstep_database_init.php
@@ -30329,7 +30329,7 @@ ede25c3745423822ad73ef03b3a81f5e  tests/tests/kernel/classes/eZWorkflowProcessGr
 a401fa5d9dd552f9fe64d228262e3f3a  tests/tests/kernel/classes/engineindex/expPharCheckTest.php
 3379ca36b09e4ceae64a3c5016131202  tests/tests/kernel/classes/expAdminListsRedesignTest.php
 40c3e74f294bd6730eba4d1db72c50cd  tests/tests/kernel/classes/expAdminPaginationTest.php
-77b907bf4732681364d4c564b094992b  tests/tests/kernel/classes/expAnonymousPublicPoliciesTest.php
+081bf90cf8afe443e1ffcb6b2b9defa1  tests/tests/kernel/classes/expAnonymousPublicPoliciesTest.php
 0690950a01882540557db3addd5c427f  tests/tests/kernel/classes/expBaseDataSeedTest.php
 500a66e698181209f8cdfb596d0aa5fe  tests/tests/kernel/classes/expCacheCatalogueTest.php
 4024d73e05334b9ae8c04ad67197c4fc  tests/tests/kernel/classes/expCacheManagerTest.php
