@@ -367,3 +367,25 @@
 ## Where the cluster keeps its files; empty: the folder dfs next to the
 ## installation.
 #Share=
+
+#[site_spec]
+## File=<path>
+## A site spec (format exponential-site-spec, explayouts_core
+## doc/SITE_SPEC.md) the site package installer applies as its last step:
+## content tree, layouts, rules and site settings. A relative path is read
+## from the root of the installation. The environment variable EXP_SITE_SPEC
+## does the same (also for exp:install). Without it nothing is applied.
+## (doc/eng-us/features/6.0/ai-layouts-site-from-a-spec.md)
+#File=site.json
+## Publish=<true|false>
+## true (default): content and layouts are published and rules enabled;
+## false: everything is written as drafts. EXP_SITE_SPEC_PUBLISH.
+#Publish=true
+## User=<login>
+## The user the site is built as; default: the administrator of the new
+## installation. EXP_SITE_SPEC_USER.
+#User=
+## Siteaccess=<name>
+## Where the spec's settings go; default: the site's user siteaccess.
+## EXP_SITE_SPEC_SITEACCESS.
+#Siteaccess=

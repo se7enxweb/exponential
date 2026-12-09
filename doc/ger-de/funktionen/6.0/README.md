@@ -251,6 +251,7 @@ nginx mit PHP-FPM funktionieren weiter wie bisher.
 
 ## Sites, Sprachen und Digital Experience
 
+- [Layouts und ganze Websites aus einer Spec, mit oder ohne KI: prüfen, planen, anwenden, exportieren, und eine Website schon bei der Installation](ki-layouts-website-aus-einer-spec.md)
 - [Links zu Inhalten einer anderen Site einer Multisite-Installation](websiteuebergreifende-links-im-multisite.md)
 - [Siteaccess nach Host-Präfix und die Weiterleitung zur Sprache](siteaccess-zuordnung-nach-host-und-sprache.md)
 - [URL-Zuordnungen importieren und exportieren: alte Adressen nach einem Umzug erhalten, mit Rückgängig](url-zuordnungen-importieren-und-exportieren.md)
