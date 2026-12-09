@@ -109,6 +109,27 @@ class eZRSSExportOPMLItemTest extends PHPUnit\Framework\TestCase
         self::assertSame( '/rss/feed/news', eZRSSExportOPMLItem::absolute( '', 'rss/feed/news' ) );
     }
 
+    // ── Parents of copied lines ───────────────────────────────────────────────
+
+    public function testRemapParentsMovesAParentOntoTheIdOfItsCopy()
+    {
+        // a folder 10 holding 11 and 12, a line 13 at the top; the child listed before its folder
+        $parents = array( 11 => 10, 10 => 0, 12 => 10, 13 => 0 );
+        $newIDs  = array( 10 => 50, 11 => 51, 12 => 52, 13 => 53 );
+        self::assertSame( array( 11 => 50, 10 => 0, 12 => 50, 13 => 0 ),
+                          eZRSSExportOPMLItem::remapParents( $parents, $newIDs ) );
+    }
+
+    public function testRemapParentsNeverKeepsAnIdOfTheOtherStatus()
+    {
+        // a parent that was not copied, and a line naming itself, go to the top level
+        $parents = array( 20 => 99, 21 => 21, 22 => 20 );
+        $newIDs  = array( 20 => 70, 21 => 71, 22 => 72 );
+        self::assertSame( array( 20 => 0, 21 => 0, 22 => 70 ),
+                          eZRSSExportOPMLItem::remapParents( $parents, $newIDs ) );
+        self::assertSame( array(), eZRSSExportOPMLItem::remapParents( array(), array() ) );
+    }
+
     // ── What the format offers ────────────────────────────────────────────────
 
     public function testOutlineTypesCoverWhatOpmlDescribes()
