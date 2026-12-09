@@ -25704,7 +25704,7 @@ feed9e17f0e8655d9fa1ae9ad54e4037  kernel/classes/ezredirectmanager.php
 1a702cd2b7865def3d0adfc5eb9fa638  kernel/classes/ezrole.php
 87fd920cdfc9b08dfd7340038e4aa303  kernel/classes/ezrssexport.php
 df8b1ada63fc852bcf49696f23e5b56a  kernel/classes/ezrssexportitem.php
-b21d239c308cd93aee8de3c1e45a6f1d  kernel/classes/ezrssexportopmlitem.php
+36136551dc8ea9eb619c467e837e7c61  kernel/classes/ezrssexportopmlitem.php
 42deb8284e60f06dd844ea97bf460318  kernel/classes/ezrssimport.php
 d7534a7428cf22b00769f65ac9c1cfd6  kernel/classes/ezruncronjobs.php
 3554e743c755c37805fd32d8b746ea06  kernel/classes/ezscript.php
@@ -30309,7 +30309,8 @@ c1eb42b947c56880b3663d03b5169818  tests/tests/kernel/classes/eZPersistentObjectM
 1a2f04409e98810644b2933af35bc031  tests/tests/kernel/classes/eZProductCollectionItemTest.php
 1c933723f038f2ab8ebe3e74278423b3  tests/tests/kernel/classes/eZProductCollectionTest.php
 8956d9d8bbfe3496c2af409dd84f0675  tests/tests/kernel/classes/eZRSSExportFeedEscapingTest.php
-0529252288bc3ee8a3e31ae5489a773f  tests/tests/kernel/classes/eZRSSExportOPMLItemTest.php
+e4b477e57991357aa219cc238fd312a5  tests/tests/kernel/classes/eZRSSExportOPMLItemCopyStatusTest.php
+d9093bf61cefd05cc47c5b8b474043e9  tests/tests/kernel/classes/eZRSSExportOPMLItemTest.php
 1c41bc26d912adea7beb423dd4953286  tests/tests/kernel/classes/eZRSSExportTest.php
 7dfb406ffa0c7748674f087d799cd567  tests/tests/kernel/classes/eZRedirectManagerSafeURITest.php
 4fe4878998b28eb3c90cc112c3a32a1a  tests/tests/kernel/classes/eZRoleAccessArrayPrefetchLiveTest.php
