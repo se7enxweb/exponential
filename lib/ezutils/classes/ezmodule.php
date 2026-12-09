@@ -1104,6 +1104,32 @@ class eZModule
     }
 
     /**
+     * The address redirectTo() sets for a view's redirect (pure apart from the redirect rules): without its trailing
+     * slashes ("/" stays "/"), and the reason it is refused, if it is.
+     * The rules of eZRedirectManager::unsafeReason(), the same for every redirect: a host that is neither the current
+     * one nor allowed, a scheme other than http(s) (javascript:, data:), a backslash or a control character (CR/LF)
+     * and their percent-encoded forms are refused with 403. Also asked by the API's session end point
+     * (accountForms.shop), so a page drawn from the API redirects to the very address the view would.
+     *
+     * @param string|null $uri what the view passes to redirectTo()
+     * @return array( string uri, string|false refusal reason )
+     */
+    public static function redirectTarget( $uri )
+    {
+        $uri = (string)$uri;
+        $originalURI = $uri;
+        $uri = preg_replace( "#/+$#", "", $uri );
+        if ( strlen( $originalURI ) != 0 and
+             strlen( $uri ) == 0 )
+            $uri = '/';
+
+        $reason = class_exists( 'eZRedirectManager' ) ? eZRedirectManager::unsafeReason( $uri ) : false;
+        if ( $reason === 'empty' )
+            $reason = false;
+        return array( $uri, $reason );
+    }
+
+    /**
      * Sets the module to redirect at the end of the execution
      *
      * @param string $uri the URI to redirect to
@@ -1115,19 +1141,7 @@ class eZModule
     function redirectTo( $uri )
     {
         // No address (a session variable that was never set) is the empty one, as before, without a deprecation
-        $uri = (string)$uri;
-        $originalURI = $uri;
-        $uri = preg_replace( "#/+$#", "", $uri );
-        if ( strlen( $originalURI ) != 0 and
-             strlen( $uri ) == 0 )
-            $uri = '/';
-
-        // The rules of eZRedirectManager::unsafeReason(), the same for every redirect: a host that is neither the
-        // current one nor allowed, a scheme other than http(s) (javascript:, data:), a backslash or a control
-        // character (CR/LF) and their percent-encoded forms are refused with 403.
-        $reason = class_exists( 'eZRedirectManager' ) ? eZRedirectManager::unsafeReason( $uri ) : false;
-        if ( $reason === 'empty' )
-            $reason = false;
+        list( $uri, $reason ) = self::redirectTarget( $uri );
         if ( $reason !== false )
         {
             if ( $reason === 'host' || $reason === 'userinfo' )

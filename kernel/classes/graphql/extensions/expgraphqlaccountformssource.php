@@ -435,14 +435,22 @@ class expGraphQLAccountFormsSource
     }
 
     /**
-     * ezpKernelWeb::moduleRedirectAddress(): the address the view's redirect goes to.
+     * The address the view's redirect goes to, as the PHP view's Location names it: eZModule::redirectTarget()
+     * (redirectTo()), ezpKernelWeb::moduleRedirectAddress() and eZHTTPTool::redirect()'s encoding. Null for an
+     * address the redirect rules refuse (the view answers 403 then).
      *
      * @param string $uri
-     * @return string
+     * @return string|null
      */
     public function redirectAddress( $uri )
     {
-        return class_exists( 'ezpKernelWeb' ) && method_exists( 'ezpKernelWeb', 'moduleRedirectAddress' ) ? ezpKernelWeb::moduleRedirectAddress( $uri ) : $uri;
+        // as $module->redirectTo() sets it (trailing slashes off, the redirect rules), then as the kernel completes it
+        list( $uri, $reason ) = eZModule::redirectTarget( $uri );
+        if ( $reason !== false )
+            return null;
+        $address = class_exists( 'ezpKernelWeb' ) && method_exists( 'ezpKernelWeb', 'moduleRedirectAddress' ) ? ezpKernelWeb::moduleRedirectAddress( $uri ) : $uri;
+        // eZHTTPTool::redirect() encodes the address it sends
+        return eZURI::encodeURL( $address );
     }
 
     /**
