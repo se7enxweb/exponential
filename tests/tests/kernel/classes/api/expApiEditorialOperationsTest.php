@@ -126,6 +126,24 @@ class expApiEditorialOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( '', $settings['dataText5'] );
         $this->assertCount( 13, $settings );
     }
+
+    public function testTheFormAnswersThePageAroundTheFields()
+    {
+        $schemas = ( new expApiEditorialOperations() )->schemas();
+        $this->assertContains( 'page', $schemas['EditorialForm']['required'] );
+        $this->assertSame( expApiOperationCatalogue::REF . 'EditorialFormPage', $schemas['EditorialForm']['properties']['page']['$ref'] );
+        $page = $schemas['EditorialFormPage'];
+        $this->assertSame( array( 'locked', 'blocks', 'stylesheetFiles', 'scriptFiles', 'stylesheets', 'scripts' ), $page['required'] );
+        $this->assertSame( array( 'template', 'html' ), $page['properties']['blocks']['items']['required'] );
+        foreach ( array( 'stylesheetFiles', 'scriptFiles', 'stylesheets', 'scripts' ) as $key )
+            $this->assertSame( array( 'type' => 'string' ), $page['properties'][$key]['items'], $key );
+        $this->assertTrue( method_exists( 'expApiEditorialOperations', 'formPage' ) );
+        $this->assertSame( '5', ( new expApiEditorialOperations() )->version() );
+        $this->assertContains( 'categories', $schemas['EditorialForm']['required'] );
+        $categories = expApiEditorialOperations::formCategories();
+        $this->assertSame( (string)eZINI::instance( 'content.ini' )->variable( 'ClassAttributeSettings', 'DefaultCategory' ), $categories['default'] );
+        $this->assertContains( $categories['default'], array_column( $categories['names'], 'identifier' ) );
+    }
 }
 
 
