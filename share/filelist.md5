@@ -28015,7 +28015,7 @@ ce32f2d16789b0b2679e5107722340b2  lib/ezutils/classes/ezmail.php
 1a02f6d466d564622ea94fc3fd6f7155  lib/ezutils/classes/ezmailtransport.php
 fbf4f79df9f267a89ce462780823b1b4  lib/ezutils/classes/ezmath.php
 11856a106a3152325af431095278755c  lib/ezutils/classes/ezmimetype.php
-bed88eb53379b5e019376af8228653c7  lib/ezutils/classes/ezmodule.php
+edfd41b8305200b94bb7b6481c4719c1  lib/ezutils/classes/ezmodule.php
 0030f162b60015560c9129a02b23219d  lib/ezutils/classes/ezmodulefunctioninfo.php
 ac50c4e0270adf65256bd5fb0b94ca77  lib/ezutils/classes/ezmoduleoperationinfo.php
 b26e87242f9b575a653003fc85321128  lib/ezutils/classes/ezmutex.php
@@ -30485,7 +30485,7 @@ df5294ef1d6126de7fa63d585b9973ac  tests/tests/kernel/classes/ezrss/testCreateRSS
 77b2356ab05cddfe24ff9206d45b4a6f  tests/tests/kernel/classes/ezuserdiscountrule_test.php
 49eb9f7040f37d52bca26ba1a39d478d  tests/tests/kernel/classes/ezworkflowevent_regression.php
 ada12a27bcfadf71919b4c8019d3cafd  tests/tests/kernel/classes/ezxFormTokenCompareTest.php
-fb60cc3191e3ad1aa2cab6e0037300f8  tests/tests/kernel/classes/graphql/expGraphQLAccountFormsShopTest.php
+fdf74846c1ef632485fd4a85d4ef5158  tests/tests/kernel/classes/graphql/expGraphQLAccountFormsShopTest.php
 dabd0190b7e61dca150b7236f9593d27  tests/tests/kernel/classes/graphql/expGraphQLBenchTest.php
 e2cd5649a2a0c313b035f12bf5a6d164  tests/tests/kernel/classes/graphql/expGraphQLDatatypesTest.php
 892a0cf653747c07d4b40858094f11cd  tests/tests/kernel/classes/graphql/expGraphQLEventKindsTest.php
@@ -32610,6 +32610,6 @@ a52ebfc9932a739a24d09f7025eea4ee  openspec/changes/add-api-view-resolve/specs/ap
 13c3c1d1bfd07f407bb6c51a8c2f5658  openspec/changes/add-api-view-resolve/tasks.md
 54a495a3965ea4bfbfb32e12cbf7f76c  tests/tests/kernel/classes/api/expApiViewOperationsTest.php
 fcf2a4167ed1bc4634e07f54bb90ab96  kernel/classes/graphql/extensions/expgraphqlaccountformsextension.php
-6e433543007d599bbdae164067f5fec1  kernel/classes/graphql/extensions/expgraphqlaccountformssource.php
+07f3a66035033ec5706501d4a29148a2  kernel/classes/graphql/extensions/expgraphqlaccountformssource.php
 e86ad5b30a079f796f79debd89611b11  tests/tests/kernel/classes/graphql/expGraphQLAccountFormsExtensionTest.php
 e4f731b6f439ce2ef0aff4afe1e352e4  kernel/classes/api/expapiformfieldstate.php
