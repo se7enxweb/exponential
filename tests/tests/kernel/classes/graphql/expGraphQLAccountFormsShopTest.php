@@ -156,6 +156,20 @@ class expGraphQLAccountFormsShopTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'kind' => 'content', 'content' => false ), expShopWebSteps::operationContent( array() ) );
     }
 
+    public function testARedirectIsSetAsTheViewsRedirectToSetsIt()
+    {
+        // the PHP view's Location has no trailing slash (redirectTo() takes it off): the API's redirect must not either
+        $this->assertSame( array( '/shop/cart', false ), eZModule::redirectTarget( '/shop/cart/' ) );
+        $this->assertSame( array( '/shop/orderview/12', false ), eZModule::redirectTarget( '/shop/orderview/12//' ) );
+        $this->assertSame( array( '/', false ), eZModule::redirectTarget( '/' ) );
+        $this->assertSame( array( '/', false ), eZModule::redirectTarget( '///' ) );
+        $this->assertSame( array( '', false ), eZModule::redirectTarget( null ) );
+        // the redirect rules refuse what the view would answer with 403
+        list( , $reason ) = eZModule::redirectTarget( 'javascript:alert(1)' );
+        $this->assertNotFalse( $reason );
+        $this->assertNull( ( new expGraphQLAccountFormsSource() )->redirectAddress( 'javascript:alert(1)' ) );
+    }
+
     public function testAStepAnswerOfTheSource()
     {
         $source = new expGraphQLAccountFormsSource();
