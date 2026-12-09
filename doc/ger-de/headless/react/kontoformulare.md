@@ -36,6 +36,7 @@ der nicht angemeldet ist, ruft den Sitzungsendpunkt auf.
 | `AccountProfile` | `id`, `login`, `email`, `name` | das Konto |
 | | `formToken`, `formTokenField` | das Formular-Token der Sitzung und der Name seines Feldes (`ezxform_token`) |
 | | `redirectIfDiscarded` | wohin „Cancel“ im Profil zurückführt |
+| | `access(module, function)` | ob der Benutzer die Richtlinie hat (mit oder ohne Einschränkungen), z. B. `access(module: "expwt", function: "use")` für die Redaktionsleiste der Erweiterung expwt; nur die eigenen Rechte |
 | | `menu: AccountMenu`, `links: AccountLinks` | das Benutzermenü im Kopf, die Kontoseiten, auf die das Profil verweist |
 | `AccountRegisterForm` | `attributes` | `{ id classAttributeId identifier name dataType classIdentifier }` des Konto-Entwurfs |
 | | `errorMessage`, `mailCategories`, `requireConfirmEmail`, `socialLogin` | der Fehler der View, optionale E-Mail-Kategorien, `[UserSettings] RequireConfirmEmail` |

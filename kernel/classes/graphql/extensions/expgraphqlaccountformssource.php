@@ -151,6 +151,17 @@ class expGraphQLAccountFormsSource
     }
 
     /**
+     * Whether a string can be a module or function name of a policy (letters, digits, underscore, hyphen; at most 64).
+     *
+     * @param mixed $name
+     * @return bool
+     */
+    public static function isPolicyName( $name )
+    {
+        return is_string( $name ) && preg_match( '/^[A-Za-z0-9_-]{1,64}$/', $name ) === 1;
+    }
+
+    /**
      * fetch( 'user', 'has_access_to', hash( 'module', ..., 'function', ... ) ) for the user of the request.
      *
      * @param eZUser $user

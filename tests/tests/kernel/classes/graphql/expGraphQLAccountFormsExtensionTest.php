@@ -124,6 +124,34 @@ class expGraphQLAccountFormsExtensionTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 2, $source->challenges );
     }
 
+    public function testTheProfileTellsWhetherTheUserHoldsAPolicy()
+    {
+        $source = new expGraphQLTestAccountFormsSource();
+        $source->policies = array( 'content/edit', 'expwt/use' );
+        $query = '{ accountForms { profile { edit: access(module: "content", function: "edit") sidebar: access(module: "expwt", function: "use")
+                    buy: access(module: "shop", function: "buy") path: access(module: "../expwt", function: "use") empty: access(module: "", function: "use") } } }';
+        $answer = self::query( $query, $source, self::signedIn(), expGraphQLContext::AUTH_SESSION, true );
+        $this->assertArrayNotHasKey( 'errors', $answer, json_encode( $answer ) );
+        $this->assertSame( array( 'edit' => true, 'sidebar' => true, 'buy' => false, 'path' => false, 'empty' => false ), $answer['data']['accountForms']['profile'] );
+
+        $source->policies = array( 'content/edit' );
+        $answer = self::query( $query, $source, self::signedIn(), expGraphQLContext::AUTH_SESSION, true );
+        $this->assertFalse( $answer['data']['accountForms']['profile']['sidebar'] );
+
+        // an anonymous session has no profile, so nothing to ask
+        $answer = self::query( $query, $source, self::anonymous(), expGraphQLContext::AUTH_SESSION, true );
+        $this->assertArrayNotHasKey( 'errors', $answer, json_encode( $answer ) );
+        $this->assertNull( $answer['data']['accountForms']['profile'] );
+    }
+
+    public function testPolicyNames()
+    {
+        foreach ( array( 'content', 'expwt', 'info-collection', 'ez_fn_1' ) as $name )
+            $this->assertTrue( expGraphQLAccountFormsSource::isPolicyName( $name ), $name );
+        foreach ( array( '', '*', '../x', 'a b', str_repeat( 'a', 65 ), null, 5, array() ) as $name )
+            $this->assertFalse( expGraphQLAccountFormsSource::isPolicyName( $name ), json_encode( $name ) );
+    }
+
     public function testAnAnonymousSessionGetsTheSignInFormButNoProfileOrToken()
     {
         $source = new expGraphQLTestAccountFormsSource();
