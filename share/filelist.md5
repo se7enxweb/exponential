@@ -12,7 +12,7 @@ e534ae39a7c9e971bf31ed8ca8313cf5  .github/PULL_REQUEST_TEMPLATE.md
 615b46b2d4c1115974bae173147c099f  .github/scripts/ci_health_report.py
 83ebb7a0d04f421bdff8ef89b268e003  .github/workflows/ci-health.yml
 977d08b639f9deaad35d76eb5d28cc2e  .github/workflows/codeql.yml
-80f8ed54c111345a4b4b953ff273cc11  .github/workflows/manifest.yml
+55d627e4a03b2e65c3519fc30621d823  .github/workflows/manifest.yml
 20664eafdcc92f170bfdca10adedd2cd  .github/workflows/mongowire.yml
 3ad227203cbaeb04fb419dd65705a914  .github/workflows/mysqlwire-engines.yml
 7b14c3fc679b38939404ba07c35fb46e  .github/workflows/odbc-platforms.yml
@@ -25,7 +25,7 @@ e0789eab0276845d6e161898fbc6aef7  .gitignore
 611220d94480211641f3087b69ad7c11  .htaccess_root_static
 6f1b96d8c290abdef88145a2d5c34a83  .travis.yml
 0885554911d27ce3062e28ef667da050  CODE_OF_CONDUCT.md
-1dc92b8dd8a8713903356a09a395aaed  CONTRIBUTING.md
+c8b2b843b0b1ddd6e7aad6248c54466f  CONTRIBUTING.md
 24af198bb17531ebf18368df086312e1  COPYRIGHT.md
 761c87979ac8e92df40378abdecee23c  LICENSE
 70a6fb77793402ca3a6cb15cb42d56f2  LICENSE.md
@@ -317,7 +317,7 @@ a70ecda6b7c5cedb698a81581012b9eb  bin/shell/makei18ndist.sh
 af8032341dec0b78d98d309d8da7f875  bin/shell/packext.sh
 a1c3fe685d5a12d91496ea7d56d437d8  bin/shell/phpcheck.sh
 2f657a29792636717f3fab92361ca76d  bin/shell/redumpall.sh
-51b30b338a063ad29fa67e76251be651  bin/shell/refreshmanifest.sh
+1147f2c6cce882b9f701a9514cba8355  bin/shell/refreshmanifest.sh
 b1b5d8e8178b849e417d5d4c7560072b  bin/shell/setdistribution.sh
 7720fe2f1b75c5668cf9662603ec1d89  bin/shell/setupdist.sh
 8c896795b0d80496cff2b97d181b9b42  bin/shell/sqlcommon.sh
@@ -7243,7 +7243,7 @@ cb0153220c0728b0df4f98f3577ff7cf  doc/eng-us/features/6.0/platform-site-bundles.
 c07c4366ceda3d30c77c453388701333  doc/eng-us/features/6.0/preview-in-owning-siteaccess.md
 ae08ede3efea95365e6dbc15478de7cf  doc/eng-us/features/6.0/preview-links.md
 79030ca296afed184958364e53456507  doc/eng-us/features/6.0/publish-without-notification.md
-c126dda7372343d74e931ba7b1af6f90  doc/eng-us/features/6.0/quality-checks.md
+088e5006b1c1b07e2b5093d67a0e9f93  doc/eng-us/features/6.0/quality-checks.md
 0abce1968ade7c7a1806b822ac4e7f28  doc/eng-us/features/6.0/quick-location-buttons.md
 ed0aaba04814f4c4a95783747d008baf  doc/eng-us/features/6.0/rad-tools.md
 f7a865c242f17225cb98ff1463606013  doc/eng-us/features/6.0/rebranding-to-exponential.md
@@ -13893,7 +13893,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 d540df62aa49e479062d2e4c943f13b8  doc/eng-us/standards/web-platform.md
-241ff45355a8ecd16f22c235e6ae7ba9  doc/eng-us/translation-waves.md
+8ebc4aea116b278353082ea78ff1eda2  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 5326137e7fef823ead0a674a13e47dc1  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 0e81113b726d51b19af7e2cfe986c37e  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -13964,7 +13964,7 @@ c5116995edb98ed58f67c2614bdb25a3  doc/ger-de/.examples/descriptions/48-notificat
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-5a05120fe5a482d60c6824048e6e8199  doc/ger-de/.paths.json
+34a58a0f3424536436f51774d02556eb  doc/ger-de/.paths.json
 b1da09a83d9f617f5d2af8b8a5db2ac1  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 25d910b62226fc69ff96814718b5979d  doc/ger-de/DISTRIBUTIONS.md
@@ -24051,7 +24051,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 9e515575ffc50620e08b29cbb7a63894  doc/ger-de/standards/webplattform.md
-1dab236ae48877ae537bdf4696629577  doc/ger-de/uebersetzungswellen.md
+a5b8724400aa788c8c40fa3d1e00d77b  doc/ger-de/uebersetzungswellen.md
 d9e9ce839a81021a31411fb57ae96eba  doc/ger-de/wettbewerb/README.md
 fe69325110b28a3d4f93bea4c20e0564  doc/ger-de/wettbewerb/andere-sprachen.md
 6c44cb5435a6f2a5302356e0175921cb  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -25264,7 +25264,7 @@ ca22b117445181dbbc99bab874c01079  kernel/classes/api/expapicoreoperations.php
 bd5cbb1334309b83b63e0d71cd225699  kernel/classes/api/sets/expapiaccountoperations.php
 aff49465767d1493865576806c630b7b  kernel/classes/api/sets/expapianalyticsoperations.php
 c1b40345a7e4662d4b036fd3ed14daf9  kernel/classes/api/sets/expapiauditoperations.php
-ba026a9307f57697bc0dae41a1ba3367  kernel/classes/api/sets/expapicommerceoperations.php
+d69808ccb4d9b1d118916737f40211aa  kernel/classes/api/sets/expapicommerceoperations.php
 83c8028740c48403e935fa87d00fa66e  kernel/classes/api/sets/expapihealthoperations.php
 99c2ee8694617e4bed2c43edb1b2ead7  kernel/classes/api/sets/expapii18noperations.php
 0a8076612e5f4f9fb542b8bbbb79e155  kernel/classes/api/sets/expapimediaoperations.php
@@ -30060,7 +30060,7 @@ ed1dddf79a6686df4ef67e935cbc7bbe  tests/tests/kernel/classes/SettingsToolbarView
 1f4224c76e2da45206bd04191d247d87  tests/tests/kernel/classes/SiteAccessDesignAndAdminViewWarningsTest.php
 8c8d7e2d429fc202304479b948f45d4f  tests/tests/kernel/classes/api/expApiAccountOperationsTest.php
 fdbab4541fae7d18d96987e6b1b23f69  tests/tests/kernel/classes/api/expApiAnalyticsAuditOperationsTest.php
-19c62bb1325eea18d57735bcc3cf9b8c  tests/tests/kernel/classes/api/expApiCommerceBasketTest.php
+4a2448d4eed878b1a98e155df595484d  tests/tests/kernel/classes/api/expApiCommerceBasketTest.php
 da9a0ffaac6fa930e3463c7df32f64a4  tests/tests/kernel/classes/api/expApiEzjscoreBridgeTest.php
 6204e9afde0f88ef96bbe637fd19ee85  tests/tests/kernel/classes/api/expApiHealthOperationsTest.php
 615336ab79509367e7e7f8ef40a4fafd  tests/tests/kernel/classes/api/expApiI18nOperationsTest.php
@@ -30563,14 +30563,14 @@ e2c1da4c0abdfe8a17f50ace4d5bbe95  tests/tests/kernel/classes/help/expHelpRemoteI
 c400a4746cf4d52ce9587ca3eb8a2c2c  tests/tests/kernel/classes/help/expHelpSearchHrefTest.php
 7e3c27d662e0f7780a74b3391f2077f1  tests/tests/kernel/classes/help/expHelpSearchTest.php
 3646d71b8cc875024a718807727b6b27  tests/tests/kernel/classes/help/expHelpSearchViewParametersTest.php
-aca7abe53c0ac19c6c2b7aba18177ef0  tests/tests/kernel/classes/help/expHelpTranslatedDocumentationTest.php
+90347c35f56a99772336f8767c7b39b9  tests/tests/kernel/classes/help/expHelpTranslatedDocumentationTest.php
 adac5192811bf518d52266dd4a6b0e72  tests/tests/kernel/classes/help/fixtures/branch-overview-svn.txt
 e4c8eb579a5fa41d2944a361f672a541  tests/tests/kernel/classes/httpcache/ezpHttpCacheContractTest.php
 1f191f294be69795ae419cdf939b7b17  tests/tests/kernel/classes/httpcache/ezpHttpCacheDebugViewerTest.php
 8e0808580e979d519cc0c9347676a7c1  tests/tests/kernel/classes/httpcache/ezpHttpCacheModulePagesTest.php
 25dc20a75f24e36ceae1352fc38c31e3  tests/tests/kernel/classes/i18n/expI18nCoverageMapTest.php
 74c9f1f467fdd401d2bd43d13197f351  tests/tests/kernel/classes/i18n/expI18nFallbackReportTest.php
-496dff601a796de92845086c93a8cb6e  tests/tests/kernel/classes/i18n/expI18nTranslationWavesTest.php
+d164d0267c8c04afdbe0269455d1029a  tests/tests/kernel/classes/i18n/expI18nTranslationWavesTest.php
 29bad6a3002a922ca6c896218a5a2758  tests/tests/kernel/classes/imagealias/expImageAliasAdminTest.php
 4f33f1d43fb929553eb01990dd910fcb  tests/tests/kernel/classes/imagealias/expImageAliasAuditTest.php
 38aa8f86107d564c240ae027ce4cc672  tests/tests/kernel/classes/imagealias/expImageAliasBacklogTest.php
@@ -32593,7 +32593,7 @@ cf8f6aa4ab76b2966e6ff5170b202ee3  tests/tests/kernel/classes/expContentLockTest.
 5c7623537a01fa6f6694dd5495837440  doc/eng-us/bc/6.0/headless-api.md
 ae15f40c3d2006d19dafd918ab8cbfe8  doc/eng-us/headless/bulk-and-jobs.md
 26363937592b90bb41d83f1cf02014f9  doc/eng-us/headless/cache.md
-9eaab509ec5d7287433a317700352022  doc/eng-us/headless/commerce.md
+bad74119ef20968359c2271d95fff57b  doc/eng-us/headless/commerce.md
 a63bcb528058b13da818dbfe5579a051  doc/eng-us/headless/forms.md
 ae60e797db7f44d95281478eb3f7d02b  doc/eng-us/headless/layouts.md
 91bcc8ac7188c955cd5a8089e78b9759  doc/ger-de/bc/6.0/headless-api.md
