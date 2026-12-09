@@ -108,6 +108,8 @@ if ( !file_exists( $go ) )
     fwrite( STDERR, "no start signal after 30 seconds\n" );
     exit( 4 );
 }
+// a child that did not run this script (an empty or partly written file) prints nothing: the parent asks for this line
+echo "started\n";
 $action = $argv[2];
 if ( $action === "set" )
 {
@@ -135,7 +137,15 @@ elseif ( $action === "keys" )
     echo "stored " . (int)$argv[4] . " last=" . var_export( reset( $own ), true ) . " file=" . eZExpiryHandler::instance()->CacheFile->name() . "\n";
 }
 ';
-        file_put_contents( $script, $code );
+        // Written once per test and put in place whole: every child runs the same script, and rewriting it for the
+        // next child truncated it while an earlier child was still reading it. That child ran an empty file, printed
+        // nothing and exited with 0 (testParallelIncrements saw two of four children report no values on CI).
+        if ( !is_file( $script ) )
+        {
+            $partial = $script . '.' . getmypid() . '.tmp';
+            file_put_contents( $partial, $code );
+            rename( $partial, $script );
+        }
         $command = array_merge( array( PHP_BINARY, $script, $this->varDir ), $action );
         // The child reads nothing: its stdin is a pipe closed at once, which works on every OS (a "file" descriptor
         // on /dev/null makes proc_open() fail on Windows).
@@ -153,6 +163,7 @@ elseif ( $action === "keys" )
         fclose( $pipes[2] );
         $status = proc_close( $process );
         $this->assertSame( 0, $status, 'child failed: ' . $output );
+        $this->assertMatchesRegularExpression( '/^started$/m', $output, 'child did not run its script: ' . $output );
         return $output;
     }
 
