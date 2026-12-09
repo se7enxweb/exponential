@@ -10,8 +10,10 @@
 /**
  * The policies an editor needs for everyday work and the Editor role of a new installation lacks: hiding and
  * revealing, the trash (looking into it and restoring), the list of what uses an object before it is moved or
- * removed, uploading several files at once into the media library (ezmultiupload), and the editor's own account
- * (password, profile, notifications) on an installation whose Editors group holds no other role.
+ * removed, uploading several files at once into the media library (ezmultiupload), GraphQL with the own web session
+ * (graphql/query, for in-place editing on a site drawn by a GraphQL client), the forms the media site opens from a
+ * button (info-collection/read, where sevenx_themes_media's module exists), and the editor's own account (password,
+ * profile, notifications) on an installation whose Editors group holds no other role.
  *
  * The base data gives the Editor role content/* and assigns it to the Editors group limited to the Content (/1/2/)
  * and Media (/1/43/) subtrees. Every site package except plain_site replaces content/* with a list of single
@@ -83,6 +85,15 @@ class expEditorPolicies
                    'reason' => 'editing the own account (user/edit)' ),
             array( 'module' => 'notification', 'function' => 'use', 'needs' => '',
                    'reason' => 'the own notification settings (notification/settings)' ),
+            // The in-place editing of a site drawn by a GraphQL client (react_media of sevenx_themes_react) reads the
+            // editor's own drafts and edit forms over the session end point <siteaccess>/graphql/query. What a query
+            // returns still follows the editor's own policies.
+            array( 'module' => 'graphql', 'function' => 'query', 'needs' => '',
+                   'reason' => 'GraphQL queries with the own web session (graphql/query; the in-place editing of a site drawn by a GraphQL client, what a query returns still follows the editor\'s own policies)' ),
+            // The forms of the media site opened from a button (info-collection/view-modal, posted back to
+            // info-collection/submit), a module of sevenx_themes_media: only where that module exists.
+            array( 'module' => 'info-collection', 'function' => 'read', 'needs' => 'info-collection',
+                   'reason' => 'the forms the site opens from a button (info-collection/view-modal and info-collection/submit), where the module exists' ),
             // needs "uiswitch:<function>": the function exists only while its provider is in uiswitch.ini ProviderList[]
             array( 'module' => 'uiswitch', 'function' => 'language', 'needs' => 'uiswitch:language',
                    'reason' => 'the display language of the administration interface (the UI switch)' ),
@@ -423,9 +434,10 @@ class expEditorPolicies
     }
 
     /**
-     * The policy modules ensure() plans with: those of the running installation, and the module of each definition's
-     * extension that is in the extension directory and, when $activeExtensions is given (not empty), activated by the
-     * new installation.
+     * The policy modules ensure() plans with: those of the running installation, and the module of each definition
+     * that an extension in the extension directory holds (the extension of the same name or any other, as
+     * sevenx_themes_media holds info-collection) and, when $activeExtensions is given (not empty), that extension is
+     * activated by the new installation.
      *
      * @param string[] $modules the modules of the running installation (availableModules())
      * @param string $extensionRoot the extension directory of the installation
@@ -440,10 +452,19 @@ class expEditorPolicies
             $needs = $definition['needs'];
             if ( $needs === '' || in_array( $needs, $modules, true ) )
                 continue;
-            if ( $checkActive && !in_array( $needs, $activeExtensions, true ) )
-                continue;
-            if ( is_file( rtrim( $extensionRoot, '/' ) . '/' . $needs . '/modules/' . $needs . '/module.php' ) )
+            // the module of the extension of the same name, or of any other extension (info-collection is
+            // sevenx_themes_media's); the extension that holds it must be activated when the list is given
+            $files = array_merge( array( rtrim( $extensionRoot, '/' ) . '/' . $needs . '/modules/' . $needs . '/module.php' ),
+                                  (array)glob( rtrim( $extensionRoot, '/' ) . '/*/modules/' . $needs . '/module.php' ) );
+            foreach ( $files as $file )
+            {
+                if ( !is_file( $file ) )
+                    continue;
+                if ( $checkActive && !in_array( basename( dirname( $file, 3 ) ), $activeExtensions, true ) )
+                    continue;
                 $modules[] = $needs;
+                break;
+            }
         }
         return $modules;
     }

@@ -56,7 +56,8 @@ class expEditorPoliciesTest extends PHPUnit\Framework\TestCase
     public function testPackageEditorGetsHideTrashReverseRelationsAndMultiUpload()
     {
         $plan = expEditorPolicies::plan( self::packageEditor(), array( 'content', 'user', 'ezmultiupload' ), array(), array(), self::packageMember() );
-        $this->assertSame( array( 'content/hide', 'content/restore', 'content/reverserelatedlist', 'ezmultiupload/*' ), self::granted( $plan ) );
+        $this->assertSame( array( 'content/hide', 'content/restore', 'content/reverserelatedlist', 'ezmultiupload/*', 'graphql/query' ),
+                           self::granted( $plan ) );
         $this->assertCount( count( expEditorPolicies::definitions() ), $plan );
     }
 
@@ -99,11 +100,68 @@ class expEditorPoliciesTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'content', 'ezie' ), expEditorPolicies::setupModules( array( 'content', 'ezie' ), $root . '/missing', array( 'ezie' ) ) );
     }
 
+    /**
+     * graphql/query (the session end point the in-place editing of a GraphQL-drawn site reads) is a kernel module: the
+     * Editor role gets it wherever it and the roles of the same groups lack it.
+     */
+    public function testGraphQLSessionQueryForEditors()
+    {
+        $this->assertContains( 'graphql/query', self::granted( expEditorPolicies::plan( self::packageEditor(), array() ) ) );
+        $withIt = array_merge( self::packageEditor(), self::policies( array( 'graphql/query' ) ) );
+        $this->assertNotContains( 'graphql/query', self::granted( expEditorPolicies::plan( $withIt, array() ) ) );
+        $this->assertNotContains( 'graphql/query', self::granted( expEditorPolicies::plan( self::policies( array( 'graphql/*' ) ), array() ) ) );
+        // the module exists in the kernel
+        $this->assertFileExists( dirname( __DIR__, 4 ) . '/kernel/graphql/module.php' );
+        $this->assertStringContainsString( "\$FunctionList['query']", file_get_contents( dirname( __DIR__, 4 ) . '/kernel/graphql/module.php' ) );
+    }
+
+    /**
+     * info-collection/read (the forms the media site opens from a button) only where sevenx_themes_media's module
+     * info-collection exists; not added when a role of the same groups (the Member role of the packages) holds it.
+     */
+    public function testInfoCollectionReadWhereTheModuleExists()
+    {
+        $editor = array_merge( self::packageEditor(), self::policies( array( 'graphql/query' ) ) );
+        $this->assertNotContains( 'info-collection/read', self::granted( expEditorPolicies::plan( $editor, array( 'content' ) ) ) );
+        $this->assertContains( 'info-collection/read', self::granted( expEditorPolicies::plan( $editor, array( 'info-collection' ) ) ) );
+        $this->assertNotContains( 'info-collection/read', self::granted( expEditorPolicies::plan( $editor, array( 'info-collection' ), array(), array(), self::packageMember() ) ) );
+        $withIt = array_merge( $editor, self::policies( array( 'info-collection/read' ) ) );
+        $this->assertNotContains( 'info-collection/read', self::granted( expEditorPolicies::plan( $withIt, array( 'info-collection' ) ) ) );
+    }
+
+    /**
+     * The setup step finds a module an extension of another name holds (info-collection in sevenx_themes_media), and
+     * counts it only when that extension is activated.
+     */
+    public function testSetupModulesFindAModuleOfAnotherExtension()
+    {
+        $root = __DIR__ . '/../../../../var/tmp/exp-editor-policies-' . getmypid();
+        $dir = $root . '/sevenx_themes_media/modules/info-collection';
+        $this->assertTrue( is_dir( $dir ) || mkdir( $dir, 0777, true ) );
+        file_put_contents( $dir . '/module.php', "<?php\n\$FunctionList = array( 'read' => array() );\n" );
+        try
+        {
+            $this->assertContains( 'info-collection', expEditorPolicies::setupModules( array(), $root ) );
+            $this->assertContains( 'info-collection', expEditorPolicies::setupModules( array(), $root, array( 'sevenx_themes_media' ) ) );
+            $this->assertNotContains( 'info-collection', expEditorPolicies::setupModules( array(), $root, array( 'ezjscore' ) ) );
+            $this->assertNotContains( 'info-collection', expEditorPolicies::setupModules( array(), $root . '/missing' ) );
+        }
+        finally
+        {
+            unlink( $dir . '/module.php' );
+            rmdir( $dir );
+            rmdir( dirname( $dir ) );
+            rmdir( $root . '/sevenx_themes_media' );
+            rmdir( $root );
+        }
+    }
+
     /** Without the Member role alongside (plain_site), the own account policies are added to the Editor role too. */
     public function testOwnAccountPoliciesWhenNoOtherRoleHasThem()
     {
         $plan = expEditorPolicies::plan( self::packageEditor(), array(), array(), array(), array() );
-        $this->assertSame( array( 'content/hide', 'content/restore', 'content/reverserelatedlist', 'user/password', 'user/selfedit' ),
+        $this->assertSame( array( 'content/hide', 'content/restore', 'content/reverserelatedlist', 'user/password', 'user/selfedit',
+                                  'graphql/query' ),
                            self::granted( $plan ) );
     }
 
@@ -111,9 +169,9 @@ class expEditorPoliciesTest extends PHPUnit\Framework\TestCase
     public function testBaseDataContentStarAndMissingModule()
     {
         $base = self::policies( array( 'content/*', 'ezoe/*', 'user/login', 'uiswitch/language', 'uiswitch/design', 'oauth/authorize', 'exphelp/read' ) );
-        $this->assertSame( array( 'user/password', 'user/selfedit', 'notification/use' ),
+        $this->assertSame( array( 'user/password', 'user/selfedit', 'notification/use', 'graphql/query' ),
                            self::granted( expEditorPolicies::plan( $base, array( 'content', 'user' ) ) ) );
-        $this->assertSame( array( 'ezmultiupload/*', 'user/password', 'user/selfedit', 'notification/use' ),
+        $this->assertSame( array( 'ezmultiupload/*', 'user/password', 'user/selfedit', 'notification/use', 'graphql/query' ),
                            self::granted( expEditorPolicies::plan( $base, array( 'ezmultiupload' ) ) ) );
     }
 
@@ -133,7 +191,7 @@ class expEditorPoliciesTest extends PHPUnit\Framework\TestCase
         $plan = expEditorPolicies::plan( self::packageEditor(), array( 'ezmultiupload' ), array( 'content/restore' ), array(), self::packageMember() );
         $this->assertSame( array( 'content/restore' ), self::granted( $plan ) );
         $plan = expEditorPolicies::plan( self::packageEditor(), array( 'ezmultiupload' ), array(), array( 'ezmultiupload/*', 'content/hide' ), self::packageMember() );
-        $this->assertSame( array( 'content/restore', 'content/reverserelatedlist' ), self::granted( $plan ) );
+        $this->assertSame( array( 'content/restore', 'content/reverserelatedlist', 'graphql/query' ), self::granted( $plan ) );
     }
 
     /** content/* holds the installation-wide content functions; the package role holds none of them. */
@@ -167,7 +225,7 @@ class expEditorPoliciesTest extends PHPUnit\Framework\TestCase
             $after[] = array( 'module' => 'content', 'function' => $function );
         $this->assertSame( array(), expEditorPolicies::overGrants( $after ) );
         $granted = self::granted( expEditorPolicies::plan( $after, array( 'content', 'user', 'notification' ) ) );
-        $this->assertSame( array( 'user/password', 'user/selfedit', 'notification/use' ), $granted );
+        $this->assertSame( array( 'user/password', 'user/selfedit', 'notification/use', 'graphql/query' ), $granted );
     }
 
     /** Every content function the site packages give editors is in the narrowed list, and no over-grant is. */
@@ -249,7 +307,7 @@ class expEditorPoliciesTest extends PHPUnit\Framework\TestCase
     /** The UI switch's functions only where their provider exists (availableModules() names them uiswitch:<function>). */
     public function testUiSwitchWhereTheProviderExists()
     {
-        $base = self::policies( array( 'content/*', 'user/login', 'user/password', 'user/selfedit', 'notification/use' ) );
+        $base = self::policies( array( 'content/*', 'user/login', 'user/password', 'user/selfedit', 'notification/use', 'graphql/query' ) );
         $this->assertSame( array(), self::granted( expEditorPolicies::plan( $base, array( 'uiswitch' ) ) ) );
         $this->assertSame( array( 'uiswitch/language', 'uiswitch/design' ),
                            self::granted( expEditorPolicies::plan( $base, array( 'uiswitch', 'uiswitch:language', 'uiswitch:design' ) ) ) );
