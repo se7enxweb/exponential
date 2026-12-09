@@ -3622,7 +3622,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-7a97732e99cc4816faafe3a2f3151126  doc/changelogs/6.0/6.0.15.md
+d51e61ce4f8d4cede45a778acb28c310  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -3782,7 +3782,7 @@ cd1045675ccede895995c5f9a4e7e4e5  doc/eng-us/bc/6.0/content-writer-and-rest-writ
 dd5a75132053a4ed2a80e386eebe7f04  doc/eng-us/bc/6.0/demo-mode.md
 68ca2915c347f13a647afb19d14748d0  doc/eng-us/bc/6.0/draft-edit-access.md
 b0fbba2abe4abadee42e57cebb5388fd  doc/eng-us/bc/6.0/eZINI_PRESERVES_COMMENTS.md
-fb309841294a933d05c51d2138dce139  doc/eng-us/bc/6.0/editor-role-policies.md
+f237a259818b86c72229fa424310cc8a  doc/eng-us/bc/6.0/editor-role-policies.md
 80cd38fb90d60e62662bb880d3aefceb  doc/eng-us/bc/6.0/expcomponents.md
 6f84e346bd4e6b717ec6e552f2d152c6  doc/eng-us/bc/6.0/expinfo-operator.md
 dde90f374f5c726818094a022c0d5a7b  doc/eng-us/bc/6.0/exponentialsdk-and-exponential-cron.md
@@ -25537,7 +25537,7 @@ b163cc0f92edc0fa9de9132ab60f1713  kernel/classes/expcontentsearchfilters.php
 421faae3619d42ae540ca6989516e566  kernel/classes/expdatatypeinventory.php
 b7ec59bb6abf71de32133230f3aee695  kernel/classes/expdemomode.php
 a9741884137525706fd62ba0107c030a  kernel/classes/expdependencyorder.php
-96c3e0a9bfe3d33c2b6bd126e65edf94  kernel/classes/expeditorpolicies.php
+bef11634f62efdebc69d62ec8778d0d3  kernel/classes/expeditorpolicies.php
 c04f469f0b649830344878219a4d50c3  kernel/classes/experrorheaderlist.php
 7470cb9344c2937fae7d8ac41fb7186f  kernel/classes/expextensioncatalogue.php
 95d110ddd4ec5f9f668e39123c93df3b  kernel/classes/expextensionchangeplan.php
@@ -30357,7 +30357,7 @@ f82d200acfecbea43b1ec8522e462f5f  tests/tests/kernel/classes/expCronjobRunnerSch
 e186189281a47a45cd355cd745efea67  tests/tests/kernel/classes/expDataTypeInventoryTest.php
 25524ef249a7dba791fc1d0c12913162  tests/tests/kernel/classes/expDebugReportSharedCacheTest.php
 fb3dc9bf9a9386f3ddad688e6f711fda  tests/tests/kernel/classes/expDependencyOrderTest.php
-51875ced2940f8cd578e397e466528d8  tests/tests/kernel/classes/expEditorPoliciesTest.php
+864dac10964c6779c8cdff519f44b343  tests/tests/kernel/classes/expEditorPoliciesTest.php
 bc101de3faa3eadc41f6585f92d263bf  tests/tests/kernel/classes/expEntryScriptRenameRulesTest.php
 f4ec99026acb00f655dc8cfbeacbeb61  tests/tests/kernel/classes/expHtaccessLiteSpeedNoAbortTest.php
 7a1051029cd7e73569dbc3c1413e3a2f  tests/tests/kernel/classes/expImageUploadValidatorTest.php
