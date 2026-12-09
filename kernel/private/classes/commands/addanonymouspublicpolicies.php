@@ -1,7 +1,7 @@
 <?php
 /**
  * The code of bin/php/addanonymouspublicpolicies.php.
- * @description Give the Anonymous role the public policies it lacks: user/register, rss/feed, tags/view, the newsletter's public views (dry run unless --apply)
+ * @description Give the Anonymous role the public policies it lacks: user/register, rss/feed, graphql/query, tags/view, the newsletter's public views (dry run unless --apply)
  * Guide: doc/eng-us/bc/6.0/anonymous-public-policies.md
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -20,10 +20,12 @@ class Addanonymouspublicpolicies extends \Exponential\Runnable\Command
         $script = $this->script(
             array(
                 'description' => "Give the Anonymous role the policies a visitor who is not signed in needs on a public site and\n"
-                    . "it lacks: user/register (a new installation takes it out of PolicyOmitList[]), rss/feed, and where\n"
+                    . "it lacks: user/register (a new installation takes it out of PolicyOmitList[]), rss/feed,\n"
+                    . "graphql/query (the session end point a GraphQL-drawn site asks for the sign-in form), and where\n"
                     . "the module exists tags/view (eztags) and newsletter subscribe, configure, unsubscribe and archive\n"
-                    . "(cjw_newsletter). A policy the role has in any form (also limited, or module/*) is left alone, so\n"
-                    . "the script can run again. Prints PASS or FAIL at the end.\n"
+                    . "(cjw_newsletter). A policy the role has in any form (also limited, or module/*), or another role\n"
+                    . "of the same users and groups has, is left alone, so the script can run again. Prints PASS or FAIL\n"
+                    . "at the end.\n"
                     . "Without --apply nothing is written: the script lists what it would add. --dry-run is still accepted\n"
                     . "and means the same as no flag; --apply together with --dry-run is a usage error (exit 2).\n\n"
                     . "Example: php bin/php/addanonymouspublicpolicies.php\n"
@@ -78,8 +80,9 @@ class Addanonymouspublicpolicies extends \Exponential\Runnable\Command
         }
         $label = sprintf( '%s (%d)', $role->attribute( 'name' ), $role->attribute( 'id' ) );
 
+        $alongside = \expAnonymousPublicPolicies::heldAlongside( $role );
         $plan = \expAnonymousPublicPolicies::plan( \expAnonymousPublicPolicies::policiesOf( $role ),
-                                                   \expAnonymousPublicPolicies::availableModules(), $only, $skip );
+                                                   \expAnonymousPublicPolicies::availableModules(), $only, $skip, $alongside );
         $granted = 0;
         foreach ( $plan as $entry )
         {
@@ -100,7 +103,7 @@ class Addanonymouspublicpolicies extends \Exponential\Runnable\Command
             \eZRole::expireCache();
             // Check what was stored: every planned policy is there now.
             $after = \expAnonymousPublicPolicies::plan( \expAnonymousPublicPolicies::policiesOf( \eZRole::fetch( (int)$role->attribute( 'id' ) ) ),
-                                                        \expAnonymousPublicPolicies::availableModules(), $only, $skip );
+                                                        \expAnonymousPublicPolicies::availableModules(), $only, $skip, $alongside );
             foreach ( $after as $entry )
             {
                 if ( $entry['action'] === 'grant' )

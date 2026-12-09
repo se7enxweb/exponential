@@ -2218,7 +2218,8 @@ language_locale='eng-GB'";
 
         // A new installation takes user/register out of PolicyOmitList[] (PolicyOmitListExclude[], written above), so
         // visitors can register only with the policy user/register. The base data has it from 6.0.15 on; no site
-        // package grants it itself, so it is checked here after the package's roles, whatever base data was loaded
+        // package grants it itself, so it is checked here after the package's roles, whatever base data was loaded.
+        // graphql/query as well: the session end point a site drawn by a GraphQL client asks for the sign-in form
         // (doc/eng-us/bc/6.0/anonymous-public-policies.md).
         if ( class_exists( 'expAnonymousPublicPolicies' ) )
         {

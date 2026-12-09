@@ -19,7 +19,7 @@ from `PolicyOmitList[]`: registration is then open through that list, policy or 
 ## What changes
 
 - **The setup wizard and the kickstarter** check, after the site package's roles, that the Anonymous role has
-  `user/register` and add it when it is missing (`expAnonymousPublicPolicies::ensure()`, in
+  `user/register` and `graphql/query` and add what is missing (`expAnonymousPublicPolicies::ensure()`, in
   `kernel/setup/steps/ezstep_create_sites.php`). This holds for every site package and every base data, on every
   database engine.
 - **The site packages** `sevenx_multisite`, `sevenx_multisite_clean`, `sevenx_site`, `sevenx_site_clean` and
@@ -27,7 +27,21 @@ from `PolicyOmitList[]`: registration is then open through that list, policy or 
   `newsletter/subscribe`, `newsletter/configure`, `newsletter/unsubscribe` and `newsletter/archive`: the subscription
   form, the two links of every newsletter mail and the web version of a sent newsletter are opened by visitors who
   are not signed in. A policy the role has already is never added twice.
-- **`bin/php/addanonymouspublicpolicies.php`** completes the role on an installation that exists (below).
+- **`bin/php/addanonymouspublicpolicies.php`** completes the role on an installation that exists (below); the
+  upgrade step `6.0.15-anonymous-public-policies` (`xne upgrade`) does the same with the script's default options.
+- **A policy another role grants is not added** (9 December 2026): the setup step, the script and the upgrade step
+  leave out a policy that another role assigned to the same users or groups as the Anonymous role grants already
+  (`expAnonymousPublicPolicies::heldAlongside()`); the visitor has it.
+
+## GraphQL with the visitor's session: graphql/query (9 December 2026)
+
+A site drawn by a GraphQL client (`react_media` of `sevenx_themes_react`) asks the session end point
+`<siteaccess>/graphql/query` for the sign-in and registration forms of the visitor's own session (`accountForms`).
+Without `graphql/query` the Anonymous role is refused there, and the sign-in page falls back to PHP. The setup step,
+the script and the upgrade step now add `graphql/query` to the Anonymous role when neither it nor another role of the
+same users or groups has it. It is a kernel module, so it is added on every installation. What a query returns still
+follows the visitor's read rights, and GraphQL itself stays switched off on a siteaccess until
+`graphql.ini [GraphQLSettings] Enabled=enabled` switches it on. `--skip=graphql/query` leaves it out.
 
 ## The policies a public site gives the Anonymous role
 
@@ -38,6 +52,7 @@ from `PolicyOmitList[]`: registration is then open through that list, policy or 
 | user / login, SiteAccess = the public siteaccesses | signing in on the site (not in the administration); also user/activate, which declares *login* | site package |
 | user / register | registering (`user/register`) and the confirmation page (`user/success`, which declares *register*) on a new installation, which takes `user/register` out of `PolicyOmitList[]` | base data from 6.0.15, setup step, site packages, upgrade script |
 | rss / feed | the RSS feeds `rss/feed/<name>` | site packages, upgrade script |
+| graphql / query | the session end point `<siteaccess>/graphql/query`: the sign-in and registration forms of a site drawn by a GraphQL client | setup step, `sevenx_multisite_react`, upgrade script and step |
 | tags / view (eztags) | the tag pages that article and recipe pages link to | site packages, upgrade script |
 | info-collection / read | the lead form of the Bold site | `sevenx_*` and `cjw_multisite` packages |
 | content / read, Section Media | images and files embedded in public pages | site packages (class list or section, by package) |
@@ -93,7 +108,8 @@ keep visitors out of.
 ## What to do when you upgrade
 
 Run the script without options first: it is a dry run. It lists every policy it would add, and the reason a policy
-is left out (the role has it already, in any form, also limited or as `module/*`; or the module is not installed),
+is left out (the role has it already, in any form, also limited or as `module/*`; another role of the same users or
+groups has it; or the module is not installed),
 and ends with `PASS: ... (dry run, nothing changed; --apply writes)`. Then run it with `--apply`:
 
 ```bash
