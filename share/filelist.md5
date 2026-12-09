@@ -31385,7 +31385,7 @@ a372f6e5de1712c3fada5181614e3ddf  tests/tests/lib/ezutils/eZExecutionDatabaseUna
 64d9a92e2dbfc619fb59da22f6a75f36  tests/tests/lib/ezutils/eZExecutionPerRequestRegistrationTest.php
 cbcb2c8f605ba590f0be7688d378548f  tests/tests/lib/ezutils/eZExpiryHandlerCacheDirectoryTest.php
 c22f19740730a1447ef71ebe4fd2e02d  tests/tests/lib/ezutils/eZExpiryHandlerFreshReadTest.php
-2773dc533420a6f25eb0184483d2d538  tests/tests/lib/ezutils/eZExpiryHandlerLockTest.php
+ff6492ea7ff87c04dacf6ea9a7dc3f21  tests/tests/lib/ezutils/eZExpiryHandlerLockTest.php
 8f91fc248bab73e6c8781d9c616cea9b  tests/tests/lib/ezutils/eZExtensionCountsTest.php
 417ffc9e1eca0a60e45f8a0e603c53f6  tests/tests/lib/ezutils/eZExtensionNewestFileTimeTest.php
 27cb687a8e1c708e0bbce77a07cf6644  tests/tests/lib/ezutils/eZExtensionRequiredExtensionsTest.php
