@@ -29752,7 +29752,7 @@ d83ab25207e49a17e37ebc350520a054  tests/tests/design/AdminKernelDesignTemplatesT
 771e2a778a72d9236ad7ed0c6e41e40e  tests/tests/design/AdminLandmarksTest.php
 4b1a09a8bed8b7eb1ba2570d49616fe8  tests/tests/design/AdminLanguageBadgeTest.php
 2fdcfff8cec448992a45782c5ec69e59  tests/tests/design/AdminLanguageStatesTest.php
-51ec96b2b7c395f221a474277ff288e1  tests/tests/design/AdminLayoutEditorWithoutJQueryTest.php
+35b41eb5a7662d7cd777fef78af35155  tests/tests/design/AdminLayoutEditorWithoutJQueryTest.php
 8d052b257b3a0e608fe59a2e441bf53f  tests/tests/design/AdminLeftColumnFontTest.php
 193ae3ee9f3867c05fb734057629710a  tests/tests/design/AdminLeftMenuGroupsTest.php
 71a1d5341f285f91d8c43b0c9ae93760  tests/tests/design/AdminLegacyControlsTest.php
