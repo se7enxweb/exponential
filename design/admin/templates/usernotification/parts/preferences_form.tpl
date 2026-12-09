@@ -65,7 +65,7 @@
         </div>
 {if $optional|gt( 0 )}
         <div class="a4-actions">
-            <button class="a4-btn a4-btn-primary" type="submit" name="StoreButton" value="1">{'Save my choices'|i18n( 'design/admin/usernotification' )}</button>
+            <button class="a4-btn a4-btn-primary" type="submit" name="StoreButton" value="1"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Save my choices'|i18n( 'design/admin/usernotification' )}</button>
         </div>
 {/if}
     </form>

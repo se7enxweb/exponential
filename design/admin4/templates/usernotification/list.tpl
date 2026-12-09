@@ -37,7 +37,7 @@
             <input id="usernotification-to" type="date" name="to" value="{$filter.to|wash}" />
         </div>
         <div class="a4-actions">
-            <button class="a4-btn" type="submit" name="Action" value="filter">{'Apply filter'|i18n( 'design/admin/usernotification' )}</button>
+            <button class="a4-btn" type="submit" name="Action" value="filter"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Apply filter'|i18n( 'design/admin/usernotification' )}</button>
         </div>
     </form>
 
@@ -81,7 +81,7 @@
 {else}
                             <button class="a4-btn a4-btn-small" type="submit" name="Action" value="read">{'Mark as read'|i18n( 'design/admin/usernotification' )}</button>
 {/if}
-                            <button class="a4-btn a4-btn-small a4-btn-outline-danger" type="submit" name="Action" value="delete" data-a4-confirm="{'Delete this notification?'|i18n( 'design/admin/usernotification' )|wash}">{'Delete'|i18n( 'design/admin/usernotification' )}</button>
+                            <button class="a4-btn a4-btn-small a4-btn-outline-danger" type="submit" name="Action" value="delete" data-a4-confirm="{'Delete this notification?'|i18n( 'design/admin/usernotification' )|wash}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Delete'|i18n( 'design/admin/usernotification' )}</button>
                         </form>
                     </td>
                 </tr>
