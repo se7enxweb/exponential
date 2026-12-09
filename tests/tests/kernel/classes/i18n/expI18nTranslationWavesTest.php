@@ -4,7 +4,8 @@
  * at the top of doc/eng-us/translation-waves.md and doc/ger-de/uebersetzungswellen.md, without a database.
  *
  *  TW-01  the committed pages are current (fails when a percentage changed or a size is off: run
- *         ./console exp:i18n waves), and both link to each other through the path map
+ *         ./console exp:i18n waves; only a notice on a pull request and on a push to main, where the Manifest
+ *         workflow regenerates the pages after the merge), and both link to each other through the path map
  *  TW-02  on a private installation: the administration catalogue in parts, each translation's share of it counted as
  *         the translator counts (a source with a Qt byte element included), the shipped extensions from the manifest
  *         only, the help by section and tier, the pages a documentation language has (its path map or the same path),
@@ -126,6 +127,18 @@ class expI18nTranslationWavesTest extends PHPUnit\Framework\TestCase
         $root = dirname( __DIR__, 5 );
         $waves = new expI18nTranslationWaves( $root );
         $problems = $waves->check( date( 'Y-m-d' ) );
+        // As the file manifest: the Manifest workflow regenerates the pages on main after every merge, so a pull
+        // request and the push of the merge to main (whose fix is the bot's next commit, which starts no workflow)
+        // are not held to the committed figures; the rest of this test still is. A release tag, the nightly run, a
+        // manual run and a local run are strict.
+        $event = (string)getenv( 'GITHUB_EVENT_NAME' );
+        if ( $problems !== array()
+             && ( $event === 'pull_request'
+                  || ( $event === 'push' && in_array( (string)getenv( 'GITHUB_REF' ), array( 'refs/heads/main', 'refs/heads/master' ), true ) ) ) )
+        {
+            fwrite( STDERR, "::notice file=doc/eng-us/translation-waves.md::The translation waves pages are out of date; the Manifest workflow regenerates them on main after the merge (./console exp:i18n waves shows the counts)\n" );
+            $problems = array();
+        }
         $this->assertSame( array(), $problems, "The translation waves are out of date: run ./console exp:i18n waves\n" . implode( "\n", $problems ) );
         $map = json_decode( (string)file_get_contents( $root . '/doc/ger-de/.paths.json' ), true );
         $this->assertSame( 'translation-waves.md', $map['uebersetzungswellen.md'], 'the German page translates the English one' );
