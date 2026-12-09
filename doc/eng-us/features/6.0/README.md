@@ -276,6 +276,7 @@ nginx with PHP-FPM keep working as before.
 
 ## Sites, languages and digital experience
 
+- [Layouts and whole sites from a spec, with or without AI: validate, plan, apply, export, and a site built at install](ai-layouts-site-from-a-spec.md)
 - [Links to content of another site of a multisite installation](multisite-cross-site-links.md)
 - [Siteaccess by host prefix, and the redirect to the language](siteaccess-host-and-language-matching.md)
 - [Importing and exporting URL maps: old addresses kept after a move, with undo](url-map-import-export.md)
