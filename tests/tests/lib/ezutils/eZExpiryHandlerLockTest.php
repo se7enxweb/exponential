@@ -129,6 +129,10 @@ elseif ( $action === "keys" )
         eZExpiryHandler::instance()->setTimestamp( $argv[3] . $i, $i + 1 );
         eZExpiryHandler::instance()->store();
     }
+    // what this child wrote last, read back from its own file, so the parent can tell a child that did not run its
+    // writes from one whose writes were lost afterwards
+    $own = eZExpiryHandler::currentValues( array( $argv[3] . ( (int)$argv[4] - 1 ) ) );
+    echo "stored " . (int)$argv[4] . " last=" . var_export( reset( $own ), true ) . " file=" . eZExpiryHandler::instance()->CacheFile->name() . "\n";
 }
 ';
         file_put_contents( $script, $code );
@@ -283,7 +287,13 @@ elseif ( $action === "keys" )
         {
             $actions[] = array( 'keys', $prefix, '25' );
         }
-        $output = self::describe( $this->runChildren( $actions ) );
+        $outputs = $this->runChildren( $actions );
+        $output = self::describe( $outputs );
+        foreach ( $outputs as $i => $childOutput )
+        {
+            // every child ran all its writes and found its last key in the file right after
+            $this->assertMatchesRegularExpression( '/^stored 25 last=25 /m', $childOutput, "child $i did not store its keys\n" . $output );
+        }
 
         $names = array();
         foreach ( array( 'p', 'q', 'r', 's' ) as $prefix )
