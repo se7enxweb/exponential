@@ -63,7 +63,7 @@ class expApiEditorialOperations implements expApiOperationEventProvider
 
     public function version()
     {
-        return '3';
+        return '5';
     }
 
     public function eventKinds()
@@ -96,6 +96,57 @@ class expApiEditorialOperations implements expApiOperationEventProvider
                                        'creatorId' => $int, 'mine' => $bool,
                                        'created' => array( 'type' => 'string', 'description' => 'ISO 8601.' ), 'modified' => array( 'type' => 'string', 'description' => 'ISO 8601.' ),
                                        'initialLanguage' => $string, 'languages' => array( 'type' => 'array', 'items' => $string ) ),
+            ),
+            'EditorialFormField' => array(
+                'type' => 'object',
+                'required' => array( 'id', 'classAttributeId', 'identifier', 'name', 'description', 'datatype', 'category', 'required', 'informationCollector',
+                                     'canTranslate', 'groupedInput', 'hidden', 'dataText', 'dataInt', 'dataFloat', 'account', 'settings', 'state' ),
+                'properties' => array( 'id' => $int, 'classAttributeId' => $int, 'identifier' => $string,
+                                       'name' => array( 'type' => 'string', 'description' => 'The class attribute\'s name in the site\'s locale.' ),
+                                       'description' => $string,
+                                       'datatype' => $string,
+                                       'category' => array( 'type' => 'string', 'description' => 'The class attribute\'s category (empty: the default one).' ),
+                                       'required' => $bool, 'informationCollector' => $bool, 'canTranslate' => $bool,
+                                       'groupedInput' => array( 'type' => 'boolean', 'description' => 'The datatype\'s edit template has several inputs (a fieldset with a legend).' ),
+                                       'hidden' => array( 'type' => 'boolean', 'description' => 'graphql.ini hides the field: no value is answered, and a client leaves the form to the PHP design.' ),
+                                       'dataText' => $nullable, 'dataInt' => array( 'type' => array( 'integer', 'null' ) ), 'dataFloat' => array( 'type' => array( 'number', 'null' ) ),
+                                       'account' => array( 'type' => array( 'object', 'null' ), 'description' => 'ezuser: the login, the e-mail and whether the login is stored; never a password.',
+                                                           'properties' => array( 'login' => $string, 'email' => $string, 'hasStoredLogin' => $bool ) ),
+                                       'settings' => array( 'type' => 'object', 'description' => 'The class attribute\'s settings: dataInt1-4, dataFloat1-4, dataText1-5 (eztext: dataInt1 rows; ezimage: dataInt1 the largest file in MB).',
+                                                            'properties' => array( 'dataInt1' => $int, 'dataInt2' => $int, 'dataInt3' => $int, 'dataInt4' => $int,
+                                                                                   'dataFloat1' => array( 'type' => 'number' ), 'dataFloat2' => array( 'type' => 'number' ),
+                                                                                   'dataFloat3' => array( 'type' => 'number' ), 'dataFloat4' => array( 'type' => 'number' ),
+                                                                                   'dataText1' => $string, 'dataText2' => $string, 'dataText3' => $string, 'dataText4' => $string, 'dataText5' => $string ) ),
+                                       'state' => array( 'type' => array( 'object', 'null' ), 'description' => 'What the datatype\'s edit template reads beyond the stored columns (expApiFormFieldState); null: the datatype answers none.' ) ),
+            ),
+            'EditorialForm' => array(
+                'type' => 'object',
+                'required' => array( 'objectId', 'version', 'language', 'languageName', 'initialLanguage', 'objectName', 'classIdentifier', 'className',
+                                     'classDescription', 'categories', 'additionalTemplates', 'formToken', 'redirectAfter', 'fields', 'page' ),
+                'properties' => array( 'objectId' => $int, 'version' => $int, 'language' => $string,
+                                       'languageName' => array( 'type' => 'string', 'description' => 'The language\'s international name, as the form\'s language line shows it.' ),
+                                       'initialLanguage' => $string, 'objectName' => $string, 'classIdentifier' => $string, 'className' => $string, 'classDescription' => $string,
+                                       'categories' => array( 'type' => 'object', 'description' => 'content.ini [ClassAttributeSettings]: the default category and the name of each category.', 'required' => array( 'default', 'names' ),
+                                                              'properties' => array( 'default' => $string,
+                                                                                     'names' => array( 'type' => 'array', 'items' => array( 'type' => 'object', 'required' => array( 'identifier', 'name' ),
+                                                                                                                                            'properties' => array( 'identifier' => $string, 'name' => $string ) ) ) ) ),
+                                       'additionalTemplates' => array( 'type' => 'array', 'items' => $string, 'description' => 'content.ini [EditSettings] AdditionalTemplates: the templates the form includes before its fields.' ),
+                                       'formToken' => array( 'type' => array( 'string', 'null' ), 'description' => 'The session\'s form token (ezxform_token), null without the form token extension.' ),
+                                       'redirectAfter' => array( 'type' => 'string', 'description' => 'The session\'s LastAccessesURI: where the kernel goes after publish or discard.' ),
+                                       'fields' => array( 'type' => 'array', 'items' => $ref( 'EditorialFormField' ) ),
+                                       'page' => $ref( 'EditorialFormPage' ) ),
+            ),
+            'EditorialFormPage' => array(
+                'type' => 'object',
+                'description' => 'What the edit page adds around the fields in the siteaccess\'s design: the AdditionalTemplates rendered for the draft, and the stylesheets and scripts they asked for (ezcss_require, ezscript_require), packed as ezjscore packs them.',
+                'required' => array( 'locked', 'blocks', 'stylesheetFiles', 'scriptFiles', 'stylesheets', 'scripts' ),
+                'properties' => array( 'locked' => array( 'type' => 'boolean', 'description' => 'Another user holds the edit lock (content.ini [EditLockSettings]): the page shows the lock instead of the form, so a client leaves it to the PHP design.' ),
+                                       'blocks' => array( 'type' => 'array', 'items' => array( 'type' => 'object', 'required' => array( 'template', 'html' ),
+                                                                                               'properties' => array( 'template' => $string, 'html' => array( 'type' => 'string', 'description' => 'The template\'s output for this draft, as the form includes it.' ) ) ) ),
+                                       'stylesheetFiles' => array( 'type' => 'array', 'items' => $string, 'description' => 'The design stylesheets the blocks require, in order.' ),
+                                       'scriptFiles' => array( 'type' => 'array', 'items' => $string, 'description' => 'The design scripts the blocks require, in order.' ),
+                                       'stylesheets' => array( 'type' => 'array', 'items' => $string, 'description' => 'stylesheetFiles packed: the addresses to link.' ),
+                                       'scripts' => array( 'type' => 'array', 'items' => $string, 'description' => 'scriptFiles packed: the addresses to load.' ) ),
             ),
             'EditorialVersionPage' => array( 'type' => 'object', 'required' => array( 'items', 'total', 'offset', 'limit' ),
                                              'properties' => array( 'items' => array( 'type' => 'array', 'items' => $ref( 'EditorialVersion' ) ), 'total' => $int, 'offset' => $int, 'limit' => $int ) ),
@@ -187,6 +238,14 @@ class expApiEditorialOperations implements expApiOperationEventProvider
                    'summary' => 'Discards a draft the requester may remove.',
                    'input' => $object( array( 'objectId' => $objectId, 'version' => $version ), array( 'objectId', 'version' ) ),
                    'output' => $ref( 'EditorialVersion' ), 'policy' => array( 'content', 'edit' ), 'handler' => array( __CLASS__, 'discardDraft' ) ) + $internal,
+            array( 'id' => 'editorial.drafts.form', 'http' => array( 'GET', '/objects/{objectId}/versions/{version}/form' ),
+                   'summary' => 'What the edit form of a draft of the requester shows (content/edit/edit.tpl): the object, its class, the language, the fields with their datatype and stored value, and the session\'s form token. The form posts to content/edit.',
+                   'input' => $object( array( 'objectId' => $objectId, 'version' => $version,
+                                              'language' => array( 'type' => 'string', 'pattern' => '^[a-z]{3}-[A-Z]{2}$', 'description' => 'Default: the draft\'s initial language.' ) ),
+                                       array( 'objectId', 'version' ) ),
+                   'output' => $ref( 'EditorialForm' ), 'policy' => array( 'content', 'edit' ),
+                   'problems' => array( 403 => array( 'forbidden' ), 404 => array( 'not_found' ), 409 => array( 'not_a_draft' ), 422 => array( 'invalid' ) ),
+                   'handler' => array( __CLASS__, 'draftForm' ) ) + $internal,
             array( 'id' => 'editorial.schedule', 'http' => array( 'GET', '/objects/{objectId}/schedule' ),
                    'summary' => 'When an object is to be published and taken down, and whether its class can be scheduled.',
                    'input' => $object( array( 'objectId' => $objectId ), array( 'objectId' ) ),
@@ -603,6 +662,167 @@ class expApiEditorialOperations implements expApiOperationEventProvider
         }
         usort( $items, function ( $a, $b ) { return strcmp( $b['modified'], $a['modified'] ) ?: $b['version'] - $a['version']; } );
         return $items;
+    }
+
+    /**
+     * The edit form of a draft of the requester (editorial.drafts.form): what content/edit/edit.tpl and
+     * content/edit_attribute.tpl read. Only the author of the draft who may edit the object in its language gets it
+     * (ownDraft()); a field graphql.ini hides is answered without its value and marked hidden. Never a password.
+     */
+    public static function draftForm( array $input, expApiOperationCall $call )
+    {
+        list( $object, $v ) = self::ownDraft( $input, $call );
+        $language = isset( $input['language'] ) ? (string)$input['language'] : (string)$v->initialLanguageCode();
+        $languageObject = eZContentLanguage::fetchByLocale( $language );
+        if ( !$languageObject )
+            throw new expApiProblem( 422, 'There is no language ' . $language . '.', 'invalid' );
+        $locale = eZLocale::instance( $language );
+        $siteLocale = (string)eZINI::instance()->variable( 'RegionalSettings', 'Locale' );
+        $class = $object->contentClass();
+        $classIdentifier = (string)$object->attribute( 'class_identifier' );
+        $fields = array();
+        foreach ( (array)$object->fetchDataMap( (int)$v->attribute( 'version' ), $language ) as $identifier => $attribute )
+            $fields[] = self::formField( $classIdentifier, (string)$identifier, $attribute, $siteLocale );
+        $http = eZHTTPTool::instance();
+        return array( 'objectId' => (int)$object->attribute( 'id' ), 'version' => (int)$v->attribute( 'version' ), 'language' => $language,
+                      'languageName' => $locale ? (string)$locale->attribute( 'intl_language_name' ) : (string)$languageObject->attribute( 'name' ),
+                      'initialLanguage' => (string)$object->attribute( 'initial_language_code' ),
+                      // a new draft has no name of its own until it is stored: the page shows the object's name
+                      'objectName' => (string)$object->name( (int)$v->attribute( 'version' ), $language ) !== ''
+                          ? (string)$object->name( (int)$v->attribute( 'version' ), $language ) : (string)$object->attribute( 'name' ),
+                      'classIdentifier' => $classIdentifier,
+                      'className' => $class ? (string)$class->name( $siteLocale ) : '',
+                      'classDescription' => $class ? (string)$class->description( $siteLocale ) : '',
+                      'categories' => self::formCategories(),
+                      'additionalTemplates' => array_values( array_filter( array_map( 'strval', (array)eZINI::instance( 'content.ini' )->variable( 'EditSettings', 'AdditionalTemplates' ) ) ) ),
+                      'formToken' => class_exists( 'ezxFormToken' ) ? (string)ezxFormToken::getToken() : null,
+                      'redirectAfter' => $http->hasSessionVariable( 'LastAccessesURI' ) ? (string)$http->sessionVariable( 'LastAccessesURI' ) : '',
+                      'fields' => $fields,
+                      'page' => self::formPage( $object, $v, $language ) );
+    }
+
+    /**
+     * content.ini [ClassAttributeSettings]: the names of the attribute categories and the default one (the form groups
+     * the fields of every other category in a fieldset with the category's name).
+     */
+    public static function formCategories()
+    {
+        $ini = eZINI::instance( 'content.ini' );
+        $names = array();
+        foreach ( (array)$ini->variable( 'ClassAttributeSettings', 'CategoryList' ) as $key => $name )
+            $names[] = array( 'identifier' => (string)$key, 'name' => (string)$name );
+        return array( 'default' => (string)$ini->variable( 'ClassAttributeSettings', 'DefaultCategory' ), 'names' => $names );
+    }
+
+    /**
+     * What the edit page adds around the fields (editorial.drafts.form, "page"): content.ini [EditSettings]
+     * AdditionalTemplates rendered with the variables content/edit gives them (the object, the version, the
+     * language, the edit lock's notice), and the design stylesheets and scripts they require, packed. Like opening
+     * the page, it takes or extends the requester's edit lock when locks are on; when another user holds the lock,
+     * the page shows the lock instead of the form, and "locked" says so.
+     */
+    public static function formPage( eZContentObject $object, eZContentObjectVersion $v, $language )
+    {
+        $tpl = eZTemplate::factory();
+        $warning = false;
+        $lock = false;
+        if ( class_exists( 'expContentLock' ) && expContentLock::isEnabled() )
+        {
+            $userId = (int)eZUser::currentUserID();
+            $result = expContentLock::acquire( (int)$object->attribute( 'id' ), $language, $userId );
+            if ( $result['status'] === 'locked' )
+                return array( 'locked' => true, 'blocks' => array(), 'stylesheetFiles' => array(), 'scriptFiles' => array(), 'stylesheets' => array(), 'scripts' => array() );
+            $warning = $result['warning'] === 'broken' ? 'broken' : false;
+            $lock = is_array( $result['lock'] ) ? expContentLock::describe( $result['lock'], $userId ) : false;
+        }
+        $templates = array_values( array_filter( array_map( 'strval', (array)eZINI::instance( 'content.ini' )->variable( 'EditSettings', 'AdditionalTemplates' ) ) ) );
+        $variables = array( 'object' => $object, 'class' => $object->contentClass(), 'content_version' => $v,
+                            'edit_version' => (int)$v->attribute( 'version' ), 'edit_language' => $language,
+                            'from_language' => false, 'is_translating_content' => false, 'attribute_base' => 'ContentObjectAttribute',
+                            'view_parameters' => array(), 'content_lock_warning' => $warning, 'content_lock' => $lock,
+                            'persistent_variable' => array() );
+        foreach ( $variables as $name => $value )
+            $tpl->setVariable( $name, $value );
+        $blocks = array();
+        foreach ( $templates as $template )
+            $blocks[] = array( 'template' => $template, 'html' => (string)$tpl->fetch( 'design:' . $template ) );
+        $persistent = $tpl->variable( 'persistent_variable' );
+        $files = function ( $key ) use ( $persistent )
+        {
+            return is_array( $persistent ) && isset( $persistent[$key] ) && is_array( $persistent[$key] )
+                ? array_values( array_unique( array_map( 'strval', $persistent[$key] ) ) ) : array();
+        };
+        $stylesheetFiles = $files( 'css_files' );
+        $scriptFiles = $files( 'js_files' );
+        $packer = class_exists( 'ezjscPacker' );
+        return array( 'locked' => false, 'blocks' => $blocks, 'stylesheetFiles' => $stylesheetFiles, 'scriptFiles' => $scriptFiles,
+                      'stylesheets' => $packer && $stylesheetFiles ? array_values( array_filter( array_map( 'strval', (array)ezjscPacker::buildStylesheetFiles( $stylesheetFiles, 3 ) ) ) ) : array(),
+                      'scripts' => $packer && $scriptFiles ? array_values( array_filter( array_map( 'strval', (array)ezjscPacker::buildJavascriptFiles( $scriptFiles, 2 ) ) ) ) : array() );
+    }
+
+    /**
+     * One field of the edit form.
+     */
+    public static function formField( $classIdentifier, $identifier, eZContentObjectAttribute $attribute, $siteLocale )
+    {
+        $datatype = (string)$attribute->attribute( 'data_type_string' );
+        $classAttribute = $attribute->contentClassAttribute();
+        $hidden = !expApiOperationCall::fieldShown( $classIdentifier, $identifier, $datatype, true );
+        $display = $attribute->attribute( 'display_info' );
+        $account = null;
+        if ( $datatype === 'ezuser' && !$hidden )
+        {
+            $user = $attribute->content();
+            $account = $user instanceof eZUser
+                ? array( 'login' => (string)$user->attribute( 'login' ), 'email' => (string)$user->attribute( 'email' ), 'hasStoredLogin' => (bool)$user->attribute( 'has_stored_login' ) )
+                : array( 'login' => '', 'email' => '', 'hasStoredLogin' => false );
+        }
+        $secret = in_array( $datatype, self::SECRET_DATATYPES, true );
+        return array( 'id' => (int)$attribute->attribute( 'id' ), 'classAttributeId' => (int)$attribute->attribute( 'contentclassattribute_id' ),
+                      'identifier' => $identifier,
+                      'name' => $classAttribute ? (string)$classAttribute->name( $siteLocale ) : $identifier,
+                      'description' => $classAttribute ? (string)$classAttribute->description( $siteLocale ) : '',
+                      'datatype' => $datatype,
+                      'category' => $classAttribute ? (string)$classAttribute->attribute( 'category' ) : '',
+                      'required' => (bool)$attribute->attribute( 'is_required' ),
+                      'informationCollector' => (bool)$attribute->attribute( 'is_information_collector' ),
+                      'canTranslate' => (bool)$attribute->attribute( 'can_translate' ),
+                      'groupedInput' => !empty( $display['edit']['grouped_input'] ),
+                      'hidden' => $hidden,
+                      'dataText' => $hidden || $secret ? null : (string)$attribute->attribute( 'data_text' ),
+                      'dataInt' => $hidden || $secret || $attribute->attribute( 'data_int' ) === null ? null : (int)$attribute->attribute( 'data_int' ),
+                      'dataFloat' => $hidden || $secret || $attribute->attribute( 'data_float' ) === null ? null : (float)$attribute->attribute( 'data_float' ),
+                      'account' => $account,
+                      'settings' => self::classSettings( $classAttribute ),
+                      'state' => $hidden ? null : self::fieldState( $attribute ) );
+    }
+
+    /**
+     * The class attribute's settings columns, as the edit templates read them (contentclass_attribute.data_int1 ...).
+     */
+    public static function classSettings( $classAttribute )
+    {
+        $settings = array();
+        foreach ( array( 1, 2, 3, 4 ) as $n )
+        {
+            $settings['dataInt' . $n] = $classAttribute ? (int)$classAttribute->attribute( 'data_int' . $n ) : 0;
+            $settings['dataFloat' . $n] = $classAttribute ? (float)$classAttribute->attribute( 'data_float' . $n ) : 0.0;
+        }
+        foreach ( array( 1, 2, 3, 4, 5 ) as $n )
+            $settings['dataText' . $n] = $classAttribute ? (string)$classAttribute->attribute( 'data_text' . $n ) : '';
+        return $settings;
+    }
+
+    /**
+     * The state a datatype answers for its edit form (expApiFormFieldState), or null.
+     */
+    public static function fieldState( eZContentObjectAttribute $attribute )
+    {
+        $datatype = $attribute->dataType();
+        if ( !$datatype instanceof expApiFormFieldState )
+            return null;
+        $state = $datatype->apiFormFieldState( $attribute );
+        return is_array( $state ) ? $state : null;
     }
 
     /**

@@ -334,7 +334,7 @@ Wählen Sie den Stil, bevor Clients sich darauf verlassen: Die Abfragen eines Cl
 | `ezxmltext` | `RichText`: `html`, `text`, `xml`, `excerpt(length: 200)`, `links` (`RichTextLink`: `urlId`, `url`, `nodeId`, `objectId`, `nodeRemoteId`, `objectRemoteId`, `href`, `anchor`) |
 | `ezimage` | `Image`: `url(alias:)`, `width`, `height`, `mimeType` (jeweils mit `alias`), `alt`, `focalPoint(alias:)` (`x`, `y`: der Fokuspunkt der Redaktion in ganzen Prozent dessen, was der Alias zeigt), `variations(aliases:)` |
 | `ezbinaryfile`, `ezmedia` | `BinaryFile`: `fileName`, `mimeType`, `size`, `url` (die Download-Adresse), `storedName` und `path` (die Datei im Speicher, wie ein Design sie verlinkt) |
-| `ezprice` | `Price`: `price`, `incVat`, `exVat`, `vatPercent` |
+| `ezprice` | `Price`: `price`, `incVat`, `exVat`, `vatPercent`; der Rabatt des Lesers (eZDiscount-Regeln des aktuellen Benutzers): `hasDiscount`, `discountPercent` (0 ohne Rabatt), `discountIncVat`, `discountExVat` |
 | `ezurl` | `Link`: `url`, `text` |
 | `ezselection` | `[SelectionOption!]!`: `id`, `name` der gewählten Optionen |
 | `ezcountry` | `[Country!]!`: `code`, `name` |

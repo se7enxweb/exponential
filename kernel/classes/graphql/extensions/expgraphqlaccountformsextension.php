@@ -10,6 +10,12 @@
  *       rememberMe, canRegister, socialLogin
  *     profile: AccountProfile         the profile (user/edit) of the signed-in user; null for an anonymous one
  *       id, login, email, name, formToken, formTokenField, menu (the header's user menu), links (the account links)
+ *     shop: AccountShopForms!         the checkout pages of the session (expShopWebSteps, the same steps as the views)
+ *       account                       shop/userregister: the values the form starts with, the country list
+ *       confirmOrder                  shop/confirmorder: RUNS the view's steps (the basket's prices, the confirm
+ *                                     order operation) and answers the order, a redirect or a workflow's page
+ *       checkout                      shop/checkout: RUNS the view's steps (the checkout operation)
+ *       orderView(orderId)            shop/orderview: the order when the session may see it
  *
  * Only the session end point answers: what it gives belongs to the session of the request (a challenge, a form token,
  * the e-mail address), so it is never part of an answer for a token, an API key, a public key or the anonymous
@@ -85,8 +91,9 @@ class expGraphQLAccountFormsExtension implements expGraphQLSchemaExtension
         $login = $this->loginType( $types );
         $profile = $this->profileType( $types );
         $register = $this->registerType( $types );
+        $shop = $this->shopType( $types );
         $source = $this->source;
-        return $types->register( 'AccountForms', function () use ( $login, $profile, $register, $source ) {
+        return $types->register( 'AccountForms', function () use ( $login, $profile, $register, $shop, $source ) {
             return new ObjectType( array(
                 'name' => 'AccountForms',
                 'description' => 'The user pages of the session of the request.',
@@ -100,6 +107,8 @@ class expGraphQLAccountFormsExtension implements expGraphQLSchemaExtension
                     'register' => array( 'type' => $register,
                         'description' => 'The registration form (user/register) of this session: the draft account the view keeps in the session, made now when there is none. Null when the view would not draw the form (no session cookie yet, a registration being sent).',
                         'resolve' => function () use ( $source ) { return $source->registerForm(); } ),
+                    'shop' => array( 'type' => Type::nonNull( $shop ), 'description' => 'The checkout pages of this session (shop/userregister, confirmorder, checkout, orderview).',
+                                     'resolve' => function () { return array(); } ),
                 ),
             ) );
         } );
@@ -303,6 +312,154 @@ class expGraphQLAccountFormsExtension implements expGraphQLSchemaExtension
                         'resolve' => function ( $root, $args, expGraphQLContext $ctx ) use ( $source ) {
                             return $source->hasAccessTo( $ctx->user, 'shop', 'buy' ) ? $source->basketCount() : 0;
                         } ),
+                ),
+            ) );
+        } );
+    }
+
+    /**
+     * The checkout pages of the session: shop/userregister, shop/confirmorder, shop/checkout and shop/orderview, each
+     * null when the user may not open it (the PHP view then answers with its access error).
+     *
+     * @param expGraphQLTypes $types
+     * @return ObjectType
+     */
+    protected function shopType( expGraphQLTypes $types )
+    {
+        $source = $this->source;
+        $value = function ( $key ) { return function ( array $a ) use ( $key ) { return $a[$key]; }; };
+        $string = function ( $key, $description = null ) use ( $value ) {
+            return array( 'type' => Type::nonNull( Type::string() ), 'resolve' => $value( $key ) ) + ( $description !== null ? array( 'description' => $description ) : array() );
+        };
+        $country = $types->register( 'ShopCountry', function () use ( $string, $value ) {
+            return new ObjectType( array(
+                'name' => 'ShopCountry',
+                'description' => 'A country of the country select (design:country/options.tpl).',
+                'fields' => array(
+                    'alpha2' => $string( 'alpha2' ),
+                    'name' => $string( 'name' ),
+                    'repeated' => array( 'type' => Type::nonNull( Type::boolean() ), 'description' => 'Listed again in "All countries" after a ranked group: never selected there.',
+                                         'resolve' => $value( 'repeated' ) ),
+                ),
+            ) );
+        } );
+        $countryGroup = $types->register( 'ShopCountryGroup', function () use ( $string, $value, $country ) {
+            return new ObjectType( array(
+                'name' => 'ShopCountryGroup',
+                'description' => 'A group of the country select (an <optgroup>).',
+                'fields' => array(
+                    'label' => $string( 'label' ),
+                    'countries' => array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( $country ) ) ), 'resolve' => $value( 'countries' ) ),
+                ),
+            ) );
+        } );
+        $account = $types->register( 'ShopAccountForm', function () use ( $string, $value, $countryGroup ) {
+            $fields = array();
+            foreach ( array( 'firstName', 'lastName', 'email', 'street1', 'street2', 'zip', 'city', 'state', 'phone', 'country', 'comment' ) as $key )
+                $fields[$key] = $string( $key );
+            $fields['countryGroups'] = array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( $countryGroup ) ) ), 'resolve' => $value( 'countryGroups' ),
+                                              'description' => 'The country select\'s groups, as design:country/options.tpl lists them.' );
+            return new ObjectType( array(
+                'name' => 'ShopAccountForm',
+                'description' => 'shop/userregister as the view draws it before anything is posted.',
+                'fields' => $fields,
+            ) );
+        } );
+        $option = $types->register( 'ShopOrderOption', function () use ( $string ) {
+            return new ObjectType( array(
+                'name' => 'ShopOrderOption',
+                'fields' => array( 'name' => $string( 'name' ), 'value' => $string( 'value' ), 'price' => $string( 'price', 'Formatted as the templates write it.' ) ),
+            ) );
+        } );
+        $item = $types->register( 'ShopOrderProductItem', function () use ( $string, $value, $option ) {
+            return new ObjectType( array(
+                'name' => 'ShopOrderProductItem',
+                'description' => 'A product line of an order, its amounts formatted as the templates write them (l10n currency).',
+                'fields' => array(
+                    'id' => array( 'type' => Type::nonNull( Type::int() ), 'resolve' => $value( 'id' ) ),
+                    'name' => $string( 'name' ),
+                    'urlAlias' => array( 'type' => Type::string(), 'description' => 'The URL alias of the product\'s main node; null when there is none.', 'resolve' => $value( 'urlAlias' ) ),
+                    'count' => $string( 'count' ), 'vat' => $string( 'vat' ), 'discount' => $string( 'discount' ),
+                    'priceIncVat' => $string( 'priceIncVat' ), 'totalPriceExVat' => $string( 'totalPriceExVat' ), 'totalPriceIncVat' => $string( 'totalPriceIncVat' ),
+                    'options' => array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( $option ) ) ), 'resolve' => $value( 'options' ) ),
+                ),
+            ) );
+        } );
+        $orderItem = $types->register( 'ShopOrderExtraItem', function () use ( $string ) {
+            return new ObjectType( array(
+                'name' => 'ShopOrderExtraItem',
+                'description' => 'An order item (shipping and the like).',
+                'fields' => array( 'description' => $string( 'description' ), 'priceExVat' => $string( 'priceExVat' ), 'priceIncVat' => $string( 'priceIncVat' ) ),
+            ) );
+        } );
+        $history = $types->register( 'ShopOrderHistoryEntry', function () use ( $string ) {
+            return new ObjectType( array(
+                'name' => 'ShopOrderHistoryEntry',
+                'fields' => array( 'modified' => $string( 'modified', 'l10n shortdatetime.' ), 'statusName' => $string( 'statusName' ) ),
+            ) );
+        } );
+        $orderAccount = $types->register( 'ShopOrderAccount', function () use ( $string ) {
+            $fields = array();
+            foreach ( array( 'firstName', 'lastName', 'email', 'phone', 'street1', 'street2', 'zip', 'city', 'state', 'country', 'comment' ) as $key )
+                $fields[$key] = $string( $key );
+            return new ObjectType( array(
+                'name' => 'ShopOrderAccount',
+                'description' => 'The customer of an order (shop/accounthandlers/html/ez.tpl); city falls back to place for older orders.',
+                'fields' => $fields,
+            ) );
+        } );
+        $order = $types->register( 'ShopOrder', function () use ( $string, $value, $item, $orderItem, $history, $orderAccount ) {
+            return new ObjectType( array(
+                'name' => 'ShopOrder',
+                'description' => 'An order as shop/confirmorder.tpl and shop/orderview.tpl show it.',
+                'fields' => array(
+                    'id' => array( 'type' => Type::nonNull( Type::int() ), 'resolve' => $value( 'id' ) ),
+                    'orderNr' => array( 'type' => Type::nonNull( Type::int() ), 'resolve' => $value( 'orderNr' ) ),
+                    'statusName' => $string( 'statusName' ),
+                    'account' => array( 'type' => $orderAccount, 'description' => 'The customer (shop/accounthandlers/html/ez.tpl); null for an order of another account handler, whose own template draws it.', 'resolve' => $value( 'account' ) ),
+                    'productItems' => array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( $item ) ) ), 'resolve' => $value( 'productItems' ) ),
+                    'orderItems' => array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( $orderItem ) ) ), 'resolve' => $value( 'orderItems' ) ),
+                    'productTotalExVat' => $string( 'productTotalExVat' ), 'productTotalIncVat' => $string( 'productTotalIncVat' ),
+                    'totalExVat' => $string( 'totalExVat' ), 'totalIncVat' => $string( 'totalIncVat' ),
+                    'history' => array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( $history ) ) ), 'resolve' => $value( 'history' ) ),
+                ),
+            ) );
+        } );
+        $step = $types->register( 'ShopStep', function () use ( $string, $value, $order ) {
+            return new ObjectType( array(
+                'name' => 'ShopStep',
+                'description' => 'What a checkout page answers: kind order (draw the order), redirect (send the visitor to redirect), '
+                               . 'content (draw html, a workflow\'s or a template\'s page), empty (nothing in the page), '
+                               . 'error (the view answers with its error page: notFound or denied in html).',
+                'fields' => array(
+                    'kind' => $string( 'kind' ),
+                    'redirect' => array( 'type' => Type::string(), 'description' => 'The address the view redirects to, as the kernel completes it (with the siteaccess, translated to its URL alias).',
+                                         'resolve' => $value( 'redirect' ) ),
+                    'html' => array( 'type' => Type::string(), 'description' => 'The page\'s content (kind content), or the error (notFound, denied).', 'resolve' => $value( 'html' ) ),
+                    'path' => array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( Type::string() ) ) ), 'description' => 'The texts of the page\'s path.', 'resolve' => $value( 'path' ) ),
+                    'order' => array( 'type' => $order, 'resolve' => $value( 'order' ) ),
+                ),
+            ) );
+        } );
+        return $types->register( 'AccountShopForms', function () use ( $source, $account, $step ) {
+            $open = function ( $uri, callable $read ) use ( $source ) {
+                return function ( $root, $args, expGraphQLContext $ctx ) use ( $source, $uri, $read ) {
+                    return $source->canOpen( $uri ) ? $read( $args, $ctx ) : null;
+                };
+            };
+            return new ObjectType( array(
+                'name' => 'AccountShopForms',
+                'description' => 'The checkout pages of the session; each null when the user may not open it.',
+                'fields' => array(
+                    'account' => array( 'type' => $account, 'description' => 'shop/userregister before anything is posted.',
+                        'resolve' => $open( 'shop/userregister', function ( $args, expGraphQLContext $ctx ) use ( $source ) { return $source->shopAccountForm( $ctx->user ); } ) ),
+                    'confirmOrder' => array( 'type' => $step, 'description' => 'shop/confirmorder opened: runs the view\'s steps (the basket\'s prices, the confirm order operation).',
+                        'resolve' => $open( 'shop/confirmorder', function () use ( $source ) { return $source->shopConfirmOrder(); } ) ),
+                    'checkout' => array( 'type' => $step, 'description' => 'shop/checkout opened: runs the view\'s steps (the checkout operation of the temporary order).',
+                        'resolve' => $open( 'shop/checkout', function () use ( $source ) { return $source->shopCheckout(); } ) ),
+                    'orderView' => array( 'type' => $step, 'args' => array( 'orderId' => array( 'type' => Type::nonNull( Type::int() ) ) ),
+                        'description' => 'shop/orderview/<orderId>: the order when this session may see it.',
+                        'resolve' => $open( 'shop/orderview', function ( $args, expGraphQLContext $ctx ) use ( $source ) { return $source->shopOrderView( (int)$args['orderId'], $ctx->user ); } ) ),
                 ),
             ) );
         } );

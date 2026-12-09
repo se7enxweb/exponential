@@ -31,6 +31,7 @@ allowed to use is shown grayed out or not at all.
 | [Logging into the Editor](logging-into-the-editor.md) | Sign in to the Editor, the interface for writing and publishing |
 | [Logging into the admin](logging-into-the-admin.md) | Sign in to the administration, with lockout, design and safety tips |
 | [User manual](manual/README.md) | Do one task in the administration: one question per page, with who may do it, the steps and what can go wrong |
+| [Exponential React](react/README.md) | Know the React version of the media site: what visitors, editors, site builders and administrators need, from switching page types on to caching and troubleshooting |
 
 ## Who makes Exponential
 

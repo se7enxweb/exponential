@@ -103,6 +103,17 @@ class expApiCommerceBasketTest extends PHPUnit\Framework\TestCase
         $this->assertNull( expApiCommerceOperations::accountOf( '<other/>' ) );
     }
 
+    public function testAWishListItemCarriesItsCount()
+    {
+        // shop/wishlist.tpl shows each item's count in its count field: the answer carries it, as the schema says
+        $provider = new expApiCommerceOperations();
+        $item = expApiCommerceOperations::wishlistItemAnswer( 7, 70, 301, 'Yoga mat', 3, array( array( 'name' => 'Size', 'value' => 'L', 'additionalPrice' => 1.5 ) ), null );
+        $this->assertSame( 3, $item['count'] );
+        $this->assertSame( $provider->schemas()['CommerceWishlistItem']['required'], array_keys( $item ) );
+        $this->assertSame( 'integer', $provider->schemas()['CommerceWishlistItem']['properties']['count']['type'] );
+        $this->assertNull( expApiCommerceOperations::wishlistItemAnswer( 8, 80, null, 'Gone', 1, array(), null )['nodeId'] );
+    }
+
     public function testPolicies()
     {
         $catalogue = new expApiOperationCatalogue( array( new expApiCommerceOperations() ), expApiOperationCatalogue::reservedPaths(), expApiOperationCatalogue::reservedSchemas() );

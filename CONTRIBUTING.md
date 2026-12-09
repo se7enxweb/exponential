@@ -174,7 +174,9 @@ git checkout -b feature/your-feature
 
 1. Ensure all tests pass.
 
-2. Update the documentation if necessary.
+2. Update the documentation if necessary. The translation waves pages (`doc/eng-us/translation-waves.md`,
+   `doc/ger-de/uebersetzungswellen.md`) are refreshed on `main` automatically after the merge; run
+   `./console exp:i18n waves` locally to see the counts.
 
 3. Do not touch `share/filelist.md5` (the checksum manifest of the upgrade check). It maintains itself: after
    every merge the Manifest workflow refreshes the lines of the files that changed on main and commits them, so

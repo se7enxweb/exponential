@@ -565,7 +565,7 @@ class expGraphQLEvents
      * (X-Exponential-Cache-Tags): c<object> (every answer that showed it, lists included), l<node> of its locations,
      * pl<parent> and l<parent> of their parents and of both parents of a move (the lists of children), p<node> of every
      * node of its paths and of both parents of a move (the lists deeper than the children, which name the ancestor
-     * they list below), and dq (search answers). A cache clear is ez-all; a ping purges nothing, an event of a package
+     * they list below), dq (search answers) and exp-routing (the answers about addresses). A cache clear is ez-all; a ping purges nothing, an event of a package
      * kind the tags its package named when it noted it (lay<id> of layout.publish), else nothing.
      *
      * @param array $event a record of the journal (the paths make the p tags), or the public fields of one
@@ -618,6 +618,10 @@ class expGraphQLEvents
             }
         }
         $tags['dq'] = true;
+        // the answers about addresses (view.resolve, seo.resolve, the sitemap: exp-routing): a content event can give a
+        // node an address, take one away or change it, and an address that answered "not found" before has to be asked
+        // again (a 404 kept by a front end would otherwise stay until its cache expires)
+        $tags['exp-routing'] = true;
         return array_keys( $tags );
     }
 

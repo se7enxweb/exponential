@@ -61,6 +61,13 @@ newest `main`:
 3. When the manifest changed, it is committed on its own by `github-actions[bot]` as
    `Updated: share/filelist.md5 for the files changed in <short sha>` and pushed to `main`.
 
+Before step 1 the same run regenerates the translation waves pages (`doc/eng-us/translation-waves.md` and
+`doc/ger-de/uebersetzungswellen.md`) with `php bin/php/console exp:i18n waves` (`WAVES=1`; no database, the Composer
+dependencies are installed first) and commits them on their own as
+`Updated: translation waves for the changes in <short sha>` when their figures changed, so the manifest refreshed
+after it carries their new checksums. `expI18nTranslationWavesTest` therefore holds a pull request and the push of a
+merge to `main` only to a notice about stale figures; a release tag, the nightly run and a local run are strict.
+
 One run at a time (`concurrency`, never cancelled); each run works on the newest `main`, and a push rejected because
 `main` moved on is refreshed again on top of it. It cannot loop: a push made with `GITHUB_TOKEN` starts no workflow,
 the job skips runs started by the bot, and refreshing a current manifest changes nothing. `workflow_dispatch` runs it

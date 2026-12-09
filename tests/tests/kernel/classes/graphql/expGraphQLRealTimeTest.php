@@ -155,7 +155,7 @@ class expGraphQLRealTimeTest extends PHPUnit\Framework\TestCase
 
     /**
      * The purge tags of an event: c, l, the parents' pl, l and p, p of every node of the paths (lists deeper than the
-     * children), and dq (search answers); a move both parents; a clear ez-all; a ping or a package event nothing.
+     * children), dq (search answers) and exp-routing (the answers about addresses); a move both parents; a clear ez-all; a ping or a package event nothing.
      * They are in the public fields (webhooks) as purgeTags.
      */
     public function testThePurgeTagsOfAnEvent()
@@ -164,7 +164,7 @@ class expGraphQLRealTimeTest extends PHPUnit\Framework\TestCase
                                                                              'parentNodeIds' => array( 60 ), 'pathStrings' => array( '/1/2/60/105/' ) ) ) );
         $tags = expGraphQLEvents::purgeTags( $publish );
         sort( $tags );
-        $this->assertSame( array( 'c5', 'dq', 'l105', 'l60', 'p105', 'p2', 'p60', 'pl60' ), $tags );
+        $this->assertSame( array( 'c5', 'dq', 'exp-routing', 'l105', 'l60', 'p105', 'p2', 'p60', 'pl60' ), $tags );
         $this->assertSame( expGraphQLEvents::purgeTags( $publish ), expGraphQLEvents::publicFields( $publish )['purgeTags'], 'sent with the event' );
 
         $move = expGraphQLEvents::purgeTags( array( 'event' => 'move', 'objectId' => 312, 'nodeIds' => array( 868 ), 'parentNodeIds' => array( 557 ),
@@ -180,6 +180,11 @@ class expGraphQLRealTimeTest extends PHPUnit\Framework\TestCase
         $summary = expGraphQLEvents::purgeTags( array( 'event' => 'mutation', 'mutation' => 'migration', 'objectIds' => array( 8, 9 ), 'nodeIds' => array( 108 ) ) );
         foreach ( array( 'c8', 'c9', 'l108', 'dq' ) as $tag )
             $this->assertContains( $tag, $summary, 'a migration summary purges what it changed' );
+
+        // an address that answered "not found" (or pointed elsewhere) is asked again after any content event
+        foreach ( array( $move, $trash, $summary ) as $kindTags )
+            $this->assertContains( 'exp-routing', $kindTags, 'the answers about addresses' );
+        $this->assertNotContains( 'exp-routing', expGraphQLEvents::purgeTags( array( 'event' => 'newsletter.subscription.confirmed', 'objectId' => 5 ) ) );
 
         $this->assertSame( array( 'ez-all' ), expGraphQLEvents::purgeTags( array( 'event' => 'clear', 'data' => array( 'scope' => 'content' ) ) ) );
         $this->assertSame( array(), expGraphQLEvents::purgeTags( array( 'event' => 'ping' ) ) );

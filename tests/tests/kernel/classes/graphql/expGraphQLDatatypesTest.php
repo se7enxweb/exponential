@@ -170,6 +170,25 @@ class expGraphQLDatatypesTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'Books', $thing['category'] );
     }
 
+    public function testAPriceGivesTheReadersDiscount()
+    {
+        $price = function ( array $discount ) {
+            return new expGraphQLTestAttribute( 'ezprice', new expGraphQLTestValue( $discount + array( 'price' => 20.0, 'inc_vat_price' => 25.0, 'ex_vat_price' => 20.0,
+                                                                                                     'vat_percent' => 25.0 ) ) );
+        };
+        $answer = self::read( array(
+            'sale' => array( 'ezprice', $price( array( 'has_discount' => true, 'discount_percent' => 12.5, 'discount_price_inc_vat' => 21.875,
+                                                       'discount_price_ex_vat' => 17.5 ) ) ),
+            'full' => array( 'ezprice', $price( array( 'has_discount' => false, 'discount_percent' => 0.0, 'discount_price_inc_vat' => 25.0,
+                                                       'discount_price_ex_vat' => 20.0 ) ) ),
+        ), 'sale { incVat vatPercent hasDiscount discountPercent discountIncVat discountExVat } full { price exVat hasDiscount discountPercent }' );
+        $this->assertArrayNotHasKey( 'errors', $answer, json_encode( $answer ) );
+        $thing = $answer['data']['node'];
+        $this->assertSame( array( 'incVat' => 25.0, 'vatPercent' => 25.0, 'hasDiscount' => true, 'discountPercent' => 12.5, 'discountIncVat' => 21.875,
+                                  'discountExVat' => 17.5 ), $thing['sale'] );
+        $this->assertSame( array( 'price' => 20.0, 'exVat' => 20.0, 'hasDiscount' => false, 'discountPercent' => 0.0 ), $thing['full'], 'no discount: 0 percent' );
+    }
+
     public function testAFileNamesItsStoredFile()
     {
         $file = new expGraphQLTestValue( array( 'original_filename' => 'Logo.svg', 'mime_type' => 'image/svg+xml', 'filesize' => 812,

@@ -327,7 +327,7 @@ Choose the style before clients depend on it: a client's queries name the types 
 | `ezxmltext` | `RichText`: `html`, `text`, `xml`, `excerpt(length: 200)`, `links` (`RichTextLink`: `urlId`, `url`, `nodeId`, `objectId`, `nodeRemoteId`, `objectRemoteId`, `href`, `anchor`) |
 | `ezimage` | `Image`: `url(alias:)`, `width`, `height`, `mimeType` (each with `alias`), `alt`, `focalPoint(alias:)` (`x`, `y`: the editor's focal point in whole percent of what the alias shows), `variations(aliases:)` |
 | `ezbinaryfile`, `ezmedia` | `BinaryFile`: `fileName`, `mimeType`, `size`, `url` (the download address), `storedName` and `path` (the file in the storage, as a design links it) |
-| `ezprice` | `Price`: `price`, `incVat`, `exVat`, `vatPercent` |
+| `ezprice` | `Price`: `price`, `incVat`, `exVat`, `vatPercent`; the reader's discount (eZDiscount rules of the current user): `hasDiscount`, `discountPercent` (0 without one), `discountIncVat`, `discountExVat` |
 | `ezurl` | `Link`: `url`, `text` |
 | `ezselection` | `[SelectionOption!]!`: `id`, `name` of the chosen options |
 | `ezcountry` | `[Country!]!`: `code`, `name` |
@@ -1718,6 +1718,7 @@ the session end point**; on `/api/graphql` (a token, an API key, a public key, a
     profile { id login email name formToken formTokenField menu { profile edit password basket adminSiteAccess }
               links { apiKeysCanCreate apiKeysActive twoFactorPresent twoFactorActive twoFactorMethod
                       passkeys sessions security bookmarks drafts orders pendingList notifications shop basketCount } }
+    shop { account { firstName } confirmOrder { kind } }   # the checkout pages, below
   }
 }
 ```
@@ -1742,10 +1743,52 @@ the session end point**; on `/api/graphql` (a token, an API key, a public key, a
   `[HeaderUserMenu] AdminSiteAccessList` the user may sign in to).
 - The forms still post to the PHP views, which check everything as before. Signing in with a second step (two-factor)
   stays on its PHP page.
+- `shop` holds the checkout pages of the session, each `null` when the user may not open the page (the PHP view then
+  answers with its own access error). They read and **run** what their PHP views run when a visitor opens them,
+  through the same code (`expShopWebSteps`, which the views call too), so a page drawn from the API changes the shop
+  exactly as the PHP page does:
+
+  ```graphql
+  { accountForms { shop {
+      account { firstName lastName email street1 street2 zip city state phone country comment
+                countryGroups { label countries { alpha2 name repeated } } }
+      confirmOrder { kind redirect html path order { orderNr statusName account { firstName lastName city country }
+                     productItems { id name urlAlias count vat discount priceIncVat totalPriceExVat totalPriceIncVat
+                                    options { name value price } }
+                     orderItems { description priceExVat priceIncVat } productTotalExVat productTotalIncVat
+                     totalExVat totalIncVat history { modified statusName } } }
+      checkout { kind redirect html path }
+      orderView(orderId: 12) { kind html order { orderNr } }
+  } } }
+  ```
+
+  - `account` is `shop/userregister` before anything is posted: the signed-in user's name and e-mail address, the
+    address of their latest active order, and the groups of the country select (`design:country/options.tpl`, a
+    country of a ranked group repeated in "All countries" with `repeated`).
+  - `confirmOrder` is `shop/confirmorder` opened: the temporary order of the session, the basket's price update and
+    the shop's confirm order operation, as the view runs them on every visit.
+  - `checkout` is `shop/checkout` opened: the checkout operation of the temporary order (or the wait for a payment
+    gateway's callback). Ask for it only where the PHP page would be opened: it completes the order.
+  - `orderView(orderId)` is `shop/orderview/<id>`: the order when this session may see it (`shop/administrate`; the
+    user's own order; signed out, the order the session just made), else `kind` `error` with `html` `notFound` or
+    `denied`.
+  - `kind` says what the view does: `order` (draw `order`; amounts formatted with `l10n( 'currency' )` of the order's
+    currency, dates `shortdatetime`, as the templates write them), `redirect` (send the visitor to `redirect`, completed
+    as the kernel completes a module's redirect: the siteaccess and the URL alias, `ezpKernelWeb::moduleRedirectAddress()`),
+    `content` (draw `html`: a workflow's page, or `shop/checkoutagain.tpl` / `shop/cancelcheckout.tpl` drawn in the
+    siteaccess's design), `empty` (nothing in the page) or `error`. `path` holds the texts of the page's path (its title).
+  - The forms of these pages (Continue, Confirm, Cancel) still post to the PHP views.
 - The session end point answers with `Cache-Control: private, no-store`, and a server that draws these pages must not
   keep them either: the challenge, the token and the e-mail address belong to one session.
 - Anonymous visitors reach the session end point only with the policy `graphql/query` for the Anonymous role in that
   siteaccess (a limitation by siteaccess keeps it to the siteaccess that needs it).
+- A server that draws a page for a **signed-in** session (react_media) needs the session's form token to post to the
+  session end point (ezformtoken checks every POST of a signed-in user). `GET <siteaccess>/graphql/token` (policy
+  `graphql/query`, since 6.0.15) answers it as JSON, `{"token": "...", "field": "ezxform_token"}` (`token` null
+  when none is needed: no session, an anonymous user, ezformtoken off), with `Cache-Control: private, no-store` and no
+  CORS headers, so only the holder of the session cookie gets it and no page of another origin can read it, as with the
+  csrf-token meta tag of the PHP pages. The server then sends it in `X-CSRF-Token`. Only GET and HEAD; 404 while the
+  API is off.
 
 ## Schema extensions
 
