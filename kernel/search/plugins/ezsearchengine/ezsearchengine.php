@@ -732,20 +732,24 @@ class eZSearchEngine implements ezpSearchEngine
                 ];
 
                 // Subtree filter: all listed nodes must be ancestors (path_string prefix match)
-                if ( !empty( $subTreeArray ) )
+                $subTreeNodeIDs = self::subTreeNodeIDList( $subTreeArray );
+                if ( !empty( $subTreeNodeIDs ) )
                 {
                     // Collect path_strings for anchor nodes
                     $anchorPaths = array();
-                    foreach ( $subTreeArray as $anchorNodeID )
+                    foreach ( $subTreeNodeIDs as $anchorNodeID )
                     {
                         $anchorRows = $db->aggregate( 'ezcontentobject_tree', [
-                            [ '$match'   => [ 'node_id' => (int)$anchorNodeID ] ],
+                            [ '$match'   => [ 'node_id' => $anchorNodeID ] ],
                             [ '$project' => [ '_id' => 0, 'path_string' => 1 ] ],
                             [ '$limit'   => 1 ],
                         ] );
                         if ( !empty( $anchorRows ) )
                             $anchorPaths[] = $anchorRows[0]['path_string'];
                     }
+                    // Subtree nodes were asked for and none exists: nothing can be inside them
+                    if ( empty( $anchorPaths ) )
+                        return array( "SearchResult" => array(), "SearchCount" => 0, "StopWordArray" => array() );
                     if ( !empty( $anchorPaths ) )
                     {
                         $regexParts = array_map( function( $p ) {
@@ -1042,6 +1046,9 @@ class eZSearchEngine implements ezpSearchEngine
                     $subTreeSQL = " ( ";
 
                     $nodeArray = $db->arrayQuery( $nodeQuery );
+                    // Valid subtree nodes were asked for and none exists: nothing can be inside them
+                    if ( empty( $nodeArray ) )
+                        return array( "SearchResult" => array(), "SearchCount" => 0, "StopWordArray" => array() );
                     $i = 0;
                     foreach ( $nodeArray as $node )
                     {

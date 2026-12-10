@@ -930,14 +930,25 @@ class eZContentOperationCollection
         $insertPendingAction = false;
         $object = null;
 
-        switch ( $ini->variable( 'SearchSettings', 'DelayedIndexing' ) )
+        $delayedIndexing = $ini->variable( 'SearchSettings', 'DelayedIndexing' );
+        if ( $delayedIndexing !== 'enabled' )
+        {
+            // The object may be gone by now (removed after the request that registered it).
+            $object = eZContentObject::fetch( $objectID );
+            if ( !$object instanceof eZContentObject )
+            {
+                eZDebug::writeWarning( "Object ID $objectID does not exist; it is not indexed", __METHOD__ );
+                return;
+            }
+        }
+
+        switch ( $delayedIndexing )
         {
             case 'enabled':
                 $insertPendingAction = true;
                 break;
             case 'classbased':
                 $classList = $ini->variable( 'SearchSettings', 'DelayedIndexingClassList' );
-                $object = eZContentObject::fetch( $objectID );
                 if ( is_array( $classList ) && in_array( $object->attribute( 'class_identifier' ), $classList ) )
                 {
                     $insertPendingAction = true;

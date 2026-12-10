@@ -45,6 +45,13 @@ class eZContentCacheManager
     private static $additionalNodeIDsPerObject = array();
 
     /**
+     * The unknown ClearCacheMethod values already logged, so each is reported once per class.
+     *
+     * @var array
+     */
+    private static $reportedClearCacheMethods = array();
+
+    /**
      * Adds an additional NodeID to be appended to the node list for clearing view cache.
      *
      * @param int $contentObjectID
@@ -385,37 +392,7 @@ class eZContentCacheManager
                 {
                     $type = $ini->variable( $classID, 'ClearCacheMethod' );
 
-                    if ( is_array( $type ) )
-                    {
-                        if ( in_array( 'none', $type ) )
-                        {
-                            $info['clear_cache_type'] = self::CLEAR_NO_CACHE;
-                        }
-                        elseif ( in_array( 'all', $type ) )
-                        {
-                            $info['clear_cache_type'] = self::CLEAR_ALL_CACHE;
-                        }
-                        else
-                        {
-                            if ( in_array( 'object', $type ) )
-                                $info['clear_cache_type'] |= self::CLEAR_NODE_CACHE;
-
-                            if ( in_array( 'parent', $type ) )
-                                $info['clear_cache_type'] |= self::CLEAR_PARENT_CACHE;
-
-                            if ( in_array( 'relating', $type ) )
-                                $info['clear_cache_type'] |= self::CLEAR_RELATING_CACHE;
-
-                            if ( in_array( 'keyword', $type ) )
-                                $info['clear_cache_type'] |= self::CLEAR_KEYWORD_CACHE;
-
-                            if ( in_array( 'siblings', $type ) )
-                                $info['clear_cache_type'] |= self::CLEAR_SIBLINGS_CACHE;
-
-                            if ( in_array( 'children', $type ) )
-                                $info['clear_cache_type'] |= self::CLEAR_CHILDREN_CACHE;
-                        }
-                    }
+                    $info['clear_cache_type'] = self::clearCacheTypeFromMethods( $classID, $type );
                 }
                 else
                 {
@@ -431,6 +408,64 @@ class eZContentCacheManager
         }
 
         return $info;
+    }
+
+    /**
+     * Returns the CLEAR_* bits for the ClearCacheMethod value of a viewcache.ini class group.
+     *
+     * A single value counts as a list with that one method. A name that is not a known method is ignored and
+     * logged once per class and value list.
+     *
+     * @param string $classIdentifier
+     * @param array|string $methods
+     * @return int
+     */
+    private static function clearCacheTypeFromMethods( $classIdentifier, $methods )
+    {
+        $methods = array_values( array_filter( (array)$methods, function ( $method ) { return $method !== ''; } ) );
+        $flags = array( 'object' => self::CLEAR_NODE_CACHE,
+                        'parent' => self::CLEAR_PARENT_CACHE,
+                        'relating' => self::CLEAR_RELATING_CACHE,
+                        'keyword' => self::CLEAR_KEYWORD_CACHE,
+                        'siblings' => self::CLEAR_SIBLINGS_CACHE,
+                        'children' => self::CLEAR_CHILDREN_CACHE );
+
+        $unknown = array();
+        foreach ( $methods as $method )
+        {
+            if ( !isset( $flags[$method] ) && $method !== 'all' && $method !== 'none' )
+                $unknown[] = $method;
+        }
+
+        if ( in_array( 'none', $methods ) )
+            $type = self::CLEAR_NO_CACHE;
+        elseif ( in_array( 'all', $methods ) )
+            $type = self::CLEAR_ALL_CACHE;
+        else
+        {
+            $type = 0;
+            foreach ( $flags as $name => $flag )
+            {
+                if ( in_array( $name, $methods ) )
+                    $type |= $flag;
+            }
+        }
+
+        if ( count( $unknown ) > 0 )
+        {
+            $key = $classIdentifier . '|' . implode( ',', $unknown );
+            if ( !isset( self::$reportedClearCacheMethods[$key] ) )
+            {
+                self::$reportedClearCacheMethods[$key] = true;
+                $message = "viewcache.ini [$classIdentifier] ClearCacheMethod: unknown value(s) '" . implode( "', '", $unknown ) .
+                           "' ignored; valid values are object, parent, relating, keyword, siblings, children, all, none.";
+                if ( $type == 0 && count( $unknown ) == count( $methods ) )
+                    $message .= ', so publishing an object of this class clears no view cache';
+                eZDebug::writeWarning( $message, __METHOD__ );
+            }
+        }
+
+        return $type;
     }
 
     /*
