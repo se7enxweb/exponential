@@ -19,7 +19,7 @@ e534ae39a7c9e971bf31ed8ca8313cf5  .github/PULL_REQUEST_TEMPLATE.md
 f6d2e90fc321498d48898102e07b6c97  .github/workflows/performance.yml
 d79526a398375196baf25cb4b62b263e  .github/workflows/phpunit.yml
 c1cc09da1409c6ea03514a41e2b9b25d  .github/workflows/quality.yml
-9cf7d1cbaf9fc818c43d00e8b5ab5171  .github/workflows/windows.yml
+6706717ee38497aebe61aaf5db470100  .github/workflows/windows.yml
 e0789eab0276845d6e161898fbc6aef7  .gitignore
 1942bd02f05e39a47b6f0c82d826f841  .htaccess_root
 611220d94480211641f3087b69ad7c11  .htaccess_root_static
