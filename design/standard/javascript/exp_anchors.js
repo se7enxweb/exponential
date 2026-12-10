@@ -73,6 +73,25 @@
         return found;
     }
 
+    // the declared bars are watched from the start, also while they do not cover the window yet
+    function watchDeclared() {
+        if (!resizeObserver || !declared) {
+            return;
+        }
+        var nodes;
+        try {
+            nodes = document.querySelectorAll(declared);
+        } catch (e) {
+            nodes = [];
+        }
+        for (var i = 0; i < nodes.length; i++) {
+            if (observed.indexOf(nodes[i]) === -1) {
+                observed.push(nodes[i]);
+                resizeObserver.observe(nodes[i]);
+            }
+        }
+    }
+
     function measure() {
         var list = covering();
         var bottom = 0;
@@ -216,6 +235,17 @@
         }
     }
 
+    // A header that turns fixed or sticky (or changes size) once the page scrolls: when the jump's scrolling has
+    // stopped, measure again and put the target back below it
+    var scrollTimer = 0;
+    window.addEventListener('scroll', function () {
+        if (Date.now() - lastJump > 2500) {
+            return;
+        }
+        window.clearTimeout(scrollTimer);
+        scrollTimer = window.setTimeout(function () { settle(false); }, 120);
+    }, { passive: true });
+
     ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach(function (type) {
         window.addEventListener(type, function () { userMoved = true; }, { passive: true });
     });
@@ -242,6 +272,7 @@
     });
 
     function init() {
+        watchDeclared();
         measure();
         syncToggles();
         // web fonts that arrive late change the height of the text above the target
