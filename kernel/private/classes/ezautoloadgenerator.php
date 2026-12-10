@@ -179,6 +179,14 @@ class eZAutoloadGenerator
     protected $excludeEntries = array();
 
     /**
+     * Class names found more than once in one run, by mode: mode => class => the files that declare it, the one
+     * kept first. Reported as one warning per mode that walks several extensions (duplicatesWarning()).
+     *
+     * @var array
+     */
+    protected $duplicates = array();
+
+    /**
      * Undefined token value
      */
     const UNDEFINED_TOKEN = -1;
@@ -398,8 +406,33 @@ class eZAutoloadGenerator
     }
 
     /**
+     * The active extensions, in ActiveExtensions order (eZExtension::activeExtensions(): the required ones,
+     * ActiveExtensions, ActiveAccessExtensions), or an empty array when the settings cannot be read.
+     *
+     * @return array
+     */
+    protected function activeExtensionNames()
+    {
+        if ( !class_exists( 'eZExtension' ) )
+            return array();
+        try
+        {
+            return array_values( array_filter( (array)eZExtension::activeExtensions(), 'is_string' ) );
+        }
+        catch ( Throwable $e )
+        {
+            return array();
+        }
+    }
+
+    /**
      * Collects all extension package directories across the configured roots,
-     * applying the later-root-wins precedence rule.
+     * applying the later-root-wins precedence rule, in a fixed order: the active
+     * extensions first, in ActiveExtensions order, then every other package by
+     * name (byte order). When two packages declare the same class, the first
+     * file walked wins, so this order decides which one the arrays name; it no
+     * longer depends on the order the file system lists the directory in, which
+     * differs between two copies of the same tree.
      *
      * @return array Extension name => absolute path
      */
@@ -417,11 +450,18 @@ class eZAutoloadGenerator
             if ( !$d )
                 continue;
 
+            $entries = array();
             while ( ( $entry = $d->read() ) !== false )
             {
                 if ( $entry === '.' || $entry === '..' )
                     continue;
+                $entries[] = $entry;
+            }
+            $d->close();
+            sort( $entries, SORT_STRING );
 
+            foreach ( $entries as $entry )
+            {
                 $fullPath = $root . DIRECTORY_SEPARATOR . $entry;
                 if ( is_dir( $fullPath ) )
                 {
@@ -429,9 +469,29 @@ class eZAutoloadGenerator
                     $packages[$entry] = $fullPath;
                 }
             }
-            $d->close();
         }
-        return $packages;
+        return self::orderExtensionPackages( $packages, $this->activeExtensionNames() );
+    }
+
+    /**
+     * $packages (name => path) with the active extensions first, in the order of $active, then the others by name
+     * in byte order. Names in $active without a package are ignored.
+     *
+     * @param array $packages
+     * @param array $active
+     * @return array
+     */
+    public static function orderExtensionPackages( array $packages, array $active )
+    {
+        $ordered = array();
+        foreach ( $active as $name )
+        {
+            if ( isset( $packages[$name] ) && !isset( $ordered[$name] ) )
+                $ordered[$name] = $packages[$name];
+        }
+        $rest = array_diff_key( $packages, $ordered );
+        ksort( $rest, SORT_STRING );
+        return $ordered + $rest;
     }
 
     /**
@@ -780,8 +840,8 @@ class eZAutoloadGenerator
         self::walkRecursive( $sourceDir, $includeFilters, $excludeFilters,
                 array( 'eZAutoloadGenerator', 'findRecursiveCallback' ), $context );
 
-        // return the found and pattern-matched files
-        sort( $context->elements );
+        // return the found and pattern-matched files, in byte order (never a locale or numeric comparison)
+        sort( $context->elements, SORT_STRING );
 
         $gen->stopProgressOutput( self::OUTPUT_PROGRESS_PHASE1 );
 
@@ -899,7 +959,7 @@ class eZAutoloadGenerator
                 }
             }
         }
-        sort( $elements );
+        sort( $elements, SORT_STRING );
         return $elements;
     }
 
@@ -1129,6 +1189,11 @@ class eZAutoloadGenerator
             }
 
             $this->stopProgressOutput( self::OUTPUT_PROGRESS_PHASE2 );
+            $summary = $this->duplicatesWarning( $mode );
+            if ( $summary !== null )
+            {
+                $this->logWarning( $summary );
+            }
             // Byte order of the class names (SORT_STRING), so the order never depends on how PHP compares
             // two names that look numeric, and a regenerated file is byte-identical to the committed one
             ksort( $retArray, SORT_STRING );
@@ -1456,6 +1521,13 @@ END;
      */
     protected function classCanBeAdded( $class, $file, $mode, $inProgressAutoloadArray )
     {
+        if ( is_array( $inProgressAutoloadArray ) && array_key_exists( $class, $inProgressAutoloadArray ) )
+        {
+            if ( !isset( $this->duplicates[$mode][$class] ) )
+                $this->duplicates[$mode][$class] = array( $inProgressAutoloadArray[$class] );
+            $this->duplicates[$mode][$class][] = $file;
+        }
+
         $addClass = true;
         $sameRepositoryConflict = false;
         $kernelRepositoryConflict = false;
@@ -1517,6 +1589,32 @@ END;
                 break;
         }
         return $addClass;
+    }
+
+    /**
+     * One warning listing every class name that more than one file declares in this run, for the modes that walk
+     * several extensions (extension, kernel override, tests), with the file kept and the ones left out; null when
+     * there is none. The file kept is the first in the walk: active extensions in ActiveExtensions order, then the
+     * other extensions by name, and the files of one extension by path (collectExtensionPackages()).
+     *
+     * @param int $mode
+     * @return string|null
+     */
+    public function duplicatesWarning( $mode )
+    {
+        if ( empty( $this->duplicates[$mode] ) || !in_array( $mode, array( self::MODE_EXTENSION, self::MODE_KERNEL_OVERRIDE, self::MODE_TESTS ), true ) )
+            return null;
+        $list = $this->duplicates[$mode];
+        ksort( $list, SORT_STRING );
+        $lines = array();
+        foreach ( $list as $class => $files )
+        {
+            $kept = array_shift( $files );
+            $lines[] = '  ' . str_replace( '\\\\', '\\', $class ) . ": kept {$kept}; left out " . implode( ', ', $files );
+        }
+        return count( $list ) . " class name(s) declared more than once in the {$this->nameTable( $mode )} array; "
+               . "the first file wins (active extensions in ActiveExtensions order, then the other extensions by name, then by path):\n"
+               . implode( "\n", $lines );
     }
 
     /**
