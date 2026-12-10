@@ -40,7 +40,7 @@ The column **Target** names the decision in `design.md`.
 | 17 | `kernel/classes/migration/expmigrationjob.php` | `<Var>/migration/jobs/<id>.{json,progress,out,err,pid}` | D | Same as 16 for migration runs | D6 run record |
 | 18 | `kernel/classes/exppreloadjob.php` | `<Var>/preload/{run.lock,<id>.json,<id>.jsonl,stop}` | D | Same as 16 for preload | D6 run record |
 | 19 | `kernel/shop/classes/ezshopreceipt.php::fileSecret()` | `<Var>/secrets/orderreceipt.key` | D | Receipt links fail on other servers when no secret is configured | D7 shared secret |
-| 20 | `kernel/classes/requestclassifier/exprequestclassifier.php::salt()` and threshold counters | `<Cache>/requestclassifier/salt.txt`, `counter-*.json` | D | Thresholds per server, client hashes differ | D7 secret, D2 counter |
+| 20 | `kernel/classes/requestclassifier/exprequestclassifier.php::salt()`, `exprequestthresholdcounter.php` | `<Cache>/requestclassifier/salt.txt`, `<Cache>/requestclassifier/counter/counter-<shard>.json` | D | Thresholds per server, client hashes differ | D7 secret, D2 counter |
 | 21 | `kernel/classes/migration/expmigrationtrigger.php::claim()` | `<Var>/migration/trigger/nonces/*` | D | Replay accepted on another server | D2 set-if-absent |
 | 22 | `kernel/private/classes/webdav/ezwebdavcontentbackendauth.php` | `<Var>/webdav/locks/<sha1>.json` | D | LOCK on one server, PUT on another fails | D2 values |
 | 23 | `kernel/classes/urlmap/expurlmapimportsession.php` | `<Var>/urlimport/<token>/*` | D | Wizard steps on other servers: "unknown or expired" | D5 storage |

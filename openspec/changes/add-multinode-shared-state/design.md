@@ -118,9 +118,11 @@ Expiry as today (sweep by age), through `getFileList()`.
 
 ### D7 Secrets the installation generates for itself (inventory 19, 20)
 
-A configured secret (`shop.ini [OrderReceiptSettings] Secret`, `[ClassifierSettings] salt`) wins as today. Without
-one, multi-node mode generates it once with `setIfAbsent( "secret:<name>", random )` and reads it from there; the
-local file is not used. The check (D11) recommends configuring them.
+A configured secret (`shop.ini [OrderReceiptSettings] Secret`) wins as today. The request classifier salt has no
+setting outside tests (`[ClassifierSettings] salt` is a test option); it is the random value of `salt.txt` plus
+`site.ini [HTMLForms] Secret`, and only the random part moves. Without a configured secret, multi-node mode generates
+it once with `setIfAbsent( "secret:<name>", random )` and reads it from there; the local file is not used. The check
+(D11) recommends configuring the order receipt secret.
 
 ### D8 Placeholder images (inventory 30)
 
