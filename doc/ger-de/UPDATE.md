@@ -173,6 +173,12 @@ Sie `ActiveExtensions[]=exp_request_shield` für **Setup** > **Request Shield**,
 Log. Eine Site mit ungewöhnlichen Adressen kann im Monitor-Modus beginnen. Siehe
 [Request Shield (BC)](bc/6.0/request-shield.md) und die [Anleitung Request Shield](anleitungen/request-shield.md).
 
+**Aktualisierung auf 6.0.15 oder später: Seitenanker.** Überschriften und Abschnitte können ids und `#`-Links
+bekommen, und ein angeklickter Link hält unter der Kopfzeile der Website. Standardmäßig aus: Nichts ändert sich, bis
+ein Siteaccess `site.ini [PageAnchorSettings] PageAnchors=enabled` setzt. Eine Rückportierung in einer
+Design-Erweiterung tritt von selbst zurück. Siehe [Seitenanker (BC)](bc/6.0/page-anchors.md) und die Anleitung
+[Seitenanker](anleitungen/seitenanker.md).
+
 **Aktualisierung auf 6.0.15 oder später: Bild-Aliase werden auf Abruf erzeugt.** Ein Template wandelt einen fehlenden
 Bild-Alias nicht mehr beim Erzeugen der Seite um; der Alias wird erzeugt, wenn der Browser danach fragt
 (`image.ini [AliasSettings] AliasGeneration=on-demand`, der neue Standard). Übernehmen Sie die neuen Rewrite-Regeln,

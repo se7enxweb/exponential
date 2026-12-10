@@ -114,3 +114,5 @@ develop the products with us, and that is how Exponential grows. A partner websi
 mid-2027: please become a partner today to speed up our growth rate and land new features faster. Start with
 [Partners: start here](../partners/partners-start-here.md) and [How to apply](../partners/how-to-apply.md).
 <!-- exp-partner-block:end -->
+
+Page anchors use this event too: with `site.ini [PageAnchorSettings] PageAnchors=enabled` the kernel attaches `expPageAnchors::filter` to `response/preoutput` after the listeners of site.ini and the HTTP cache, once per request (also under Velocity). A backport for an older kernel registers its own listener in the siteaccess settings, never in a shared extension's. See [Page anchors](../../guides/page-anchors.md).

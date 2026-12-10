@@ -21,6 +21,8 @@ Every operator the kernel, its libraries and the bundled extensions register (th
 | [addcslashes](addcslashes.md) | eZTemplateStringsOperator | ? |  |
 | [addslashes](addslashes.md) | eZTemplateStringsOperator | ? |  |
 | [alphabet](alphabet.md) | eZAlphabetOperator | ? |  |
+| [anchor_id](anchor_id.md) | expPageAnchorsOperator | 1 |  |
+| [anchors](anchors.md) | expPageAnchorsOperator | 1 |  |
 | [and](and.md) | eZTemplateLogicOperator | 0 | yes |
 | [append](append.md) | eZTemplateArrayOperator | 0 | yes |
 | [array](array.md) | eZTemplateArrayOperator | 0 | yes |

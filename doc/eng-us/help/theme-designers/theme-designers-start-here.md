@@ -205,3 +205,5 @@ develop the products with us, and that is how Exponential grows. A partner websi
 mid-2027: please become a partner today to speed up our growth rate and land new features faster. Start with
 [Partners: start here](../partners/partners-start-here.md) and [How to apply](../partners/how-to-apply.md).
 <!-- exp-partner-block:end -->
+
+Direct links to headings and sections (page anchors) are styled in the design's own stylesheet through custom properties, light and dark, with reduced motion and print honored: see [Styling page anchors](../designers/theme-design/page-anchors-styling.md).

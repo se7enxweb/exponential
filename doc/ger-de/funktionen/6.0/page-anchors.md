@@ -6,6 +6,13 @@ Siteaccess es einschaltet, jede Einstellung, wie eine Website es im hellen und d
 und Rich Text es nutzen und was bleibt, wie es war.
 
 Verwandt: [Direct links to headings and sections](../../../eng-us/features/6.0/page-anchors.md) (englische Fassung),
+[Seitenanker](../../anleitungen/seitenanker.md) (die Anleitung: Einschalten, Versätze, alle Einstellungen mit
+Beispielen), [Seitenanker testen und Fehler suchen](../../anleitungen/seitenanker-testen-und-fehlersuche.md),
+[Seitenanker auf einem älteren Kernel](../../anleitungen/seitenanker-auf-aelterem-kernel.md),
+[Seitenanker gestalten](../../hilfe/designer/theme-design/seitenanker-gestalten.md),
+[anchors und anchor_id](../../hilfe/designer/vorlagen/anchors.md) (Template-Operatoren),
+[Aktualisierung auf 6.0.15: Seitenanker](../../bc/6.0/page-anchors.md),
+[Auf einen Abschnitt einer Seite verlinken](../../hilfe/seitenanker.md) (für Redakteure),
 [cache_until: Seiten, die pünktlich ablaufen](cache-until.md) (eine weitere Funktion zur Ausgabezeit).
 
 ## Kurz gesagt
@@ -125,7 +132,7 @@ getrennt.
 | `ExcludeLayouts[]` | `print`, `outline` | Layouts ohne Anker (`/layout/set/print/...`) |
 | `ExistingLinkClasses[]` | `exp-anchor`, `home-anchor` | `#`-Links, die ein Template selbst schreibt |
 | `ContentSelector` | `main` | der eigene Inhalt der Seite: die Liste zählt seine Überschriften; leer: keine automatische Liste |
-| `Toc` | `enabled` | die Liste "On this page" |
+| `Toc` | `enabled` | die Liste "On this page" (optional: `disabled`, wenn sie nicht zum Seitenfluss des Designs passt) |
 | `TocLevels[]` | `2`, `3` | die Ebenen, die die Liste zeigt |
 | `TocMinimum` | `4` | so viele Überschriften braucht eine Seite für die Liste |
 | `OffsetSelectors[]` | keine | was oben das Fenster verdeckt (Kopfzeile, Unternavigation, Hinweisleiste, `#ezwt`): gemessen, wenn fest oder mitlaufend; keine: jede feste oder mitlaufende Leiste oben |
@@ -291,4 +298,5 @@ in Chromium: jeder Link auf derselben Seite echter Seiten (Startseite, lange Sei
 Blog-Beiträge) bei 1440, 1024, 768, 390 und 320 Pixeln und bei 200 % Zoom, mit und ohne JavaScript, vom Seitenanfang
 aus. Ein Anker besteht, wenn die Oberkante des Ziels 0 bis 16 Pixel unter dem liegt, was oben das Fenster verdeckt,
 oder, wenn die Seite nicht weiter scrollen kann, das Ziel ganz sichtbar und hervorgehoben ist. Eine Domain besteht,
-wenn alle ihre Anker bestehen. WebKit und Firefox sind nicht Teil der Prüfung (nur Chromium).
+wenn alle ihre Anker bestehen. WebKit und Firefox sind nicht Teil der Prüfung (nur Chromium). Die Methode, das Messen der Versätze ohne JavaScript
+und die üblichen Probleme: [Seitenanker testen und Fehler suchen](../../anleitungen/seitenanker-testen-und-fehlersuche.md).

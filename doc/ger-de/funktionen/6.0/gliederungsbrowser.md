@@ -477,3 +477,5 @@ nach Neuladen, keine Konsolenfehler, JavaScript aus.
 - `design/standard/stylesheets/exp-outline.css`, `design/standard/javascript/exp-outline.js`
 - `kernel/classes/pageoutline/exppageoutlinetree.php`, `kernel/common/exppageoutlinetreeoperator.php`
 - `settings/layout.ini` `[outline]`
+
+Mit eingeschalteten Seitenankern verlinken die OPML-Daten einer Seite jeden Abschnitt mit `seite#anker`; das Layout outline selbst bekommt keine eigenen `#`-Links (`[PageAnchorSettings] ExcludeLayouts`). Siehe [Seitenanker](page-anchors.md).

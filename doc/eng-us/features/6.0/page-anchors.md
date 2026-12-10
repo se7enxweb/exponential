@@ -5,8 +5,14 @@ Read this page if visitors, editors or other sites should be able to link straig
 on, every setting, how a site styles it in light and dark, how templates and rich text use it, and what stays as it
 was.
 
-Related: [Template operator reference](../../help/designers/templates/operator-reference.md) (`anchors`,
-`anchor_id`), [Pages that expire on time: cache_until](cache-until.md) (another output-time feature).
+Related: [Page anchors](../../guides/page-anchors.md) (the guide: switching it on, offsets, every setting with
+examples), [Testing and troubleshooting page anchors](../../guides/page-anchors-testing-and-troubleshooting.md),
+[Page anchors on an older kernel](../../guides/page-anchors-backport.md),
+[Styling page anchors](../../help/designers/theme-design/page-anchors-styling.md),
+[anchors and anchor_id](../../help/designers/templates/anchors.md) (template operators),
+[Upgrading to 6.0.15: page anchors](../../bc/6.0/page-anchors.md),
+[Linking to a section of a page](../../help/page-anchors.md) (for editors),
+[Pages that expire on time: cache_until](cache-until.md) (another output-time feature).
 
 ## In short
 
@@ -131,7 +137,7 @@ All in `site.ini [PageAnchorSettings]`, per siteaccess. List settings take one v
 | `ExcludeLayouts[]` | `print`, `outline` | layouts the anchors stay out of (`/layout/set/print/...`) |
 | `ExistingLinkClasses[]` | `exp-anchor`, `home-anchor` | `#` links a template wrote itself |
 | `ContentSelector` | `main` | the page's own content: the list counts its headings; empty: no automatic list |
-| `Toc` | `enabled` | the "On this page" list |
+| `Toc` | `enabled` | the "On this page" list (optional: `disabled` when it does not fit the design's page flow) |
 | `TocLevels[]` | `2`, `3` | the levels the list shows |
 | `TocMinimum` | `4` | the number of headings a page needs for the list |
 | `OffsetSelectors[]` | none | what covers the top of the window on this siteaccess (header, sub-navigation, notice bar, `#ezwt`): measured when fixed or sticky; none: any fixed or sticky bar across the top |
@@ -294,4 +300,6 @@ in Chromium: every same-page link of real pages (the front page, long pages, pag
 posts) at 1440, 1024, 768, 390 and 320 pixels and at 200 % zoom, with and without JavaScript, from the top of the
 page. An anchor passes when the target's top edge is 0 to 16 pixels below what covers the top of the window, or,
 when the page cannot scroll further, the target is fully visible and highlighted. A domain passes when all its
-anchors pass. WebKit and Firefox are not part of the test (Chromium only).
+anchors pass. WebKit and Firefox are not part of the test (Chromium only). The method, how to measure the offsets
+without JavaScript and the usual problems:
+[Testing and troubleshooting page anchors](../../guides/page-anchors-testing-and-troubleshooting.md).
