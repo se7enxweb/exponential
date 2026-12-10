@@ -48011,6 +48011,57 @@ The item be can viewed by using the URL below.</translation>
     </message>
 </context>
 <context>
+    <name>design/standard/outline</name>
+    <message>
+        <source>Outline</source>
+        <translation>Outline</translation>
+    </message>
+    <message>
+        <source>Outline (OPML)</source>
+        <translation>Outline (OPML)</translation>
+    </message>
+    <message>
+        <source>The page</source>
+        <translation>The page</translation>
+    </message>
+    <message>
+        <source>OPML</source>
+        <translation>OPML</translation>
+    </message>
+    <message>
+        <source>Expand all</source>
+        <translation>Expand all</translation>
+    </message>
+    <message>
+        <source>Collapse all</source>
+        <translation>Collapse all</translation>
+    </message>
+    <message>
+        <source>Expand</source>
+        <translation>Expand</translation>
+    </message>
+    <message>
+        <source>Collapse</source>
+        <translation>Collapse</translation>
+    </message>
+    <message>
+        <source>Nothing more on this page</source>
+        <translation>Nothing more on this page</translation>
+    </message>
+    <message>
+        <source>Pages under this page</source>
+        <translation>Pages under this page</translation>
+    </message>
+    <message>
+        <source>The outline of this page</source>
+        <translation>The outline of this page</translation>
+    </message>
+    <message>
+        <source>All %count pages on the page itself</source>
+        <translation>All %count pages on the page itself</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/package</name>
     <message>
         <source>Packages</source>

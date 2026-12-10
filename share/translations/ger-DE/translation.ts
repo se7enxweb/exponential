@@ -53074,6 +53074,57 @@ Das Objekt können Sie bei untenstehendem Link aufrufen.</translation>
     </message>
 </context>
 <context>
+    <name>design/standard/outline</name>
+    <message>
+        <source>Outline</source>
+        <translation>Gliederung</translation>
+    </message>
+    <message>
+        <source>Outline (OPML)</source>
+        <translation>Gliederung (OPML)</translation>
+    </message>
+    <message>
+        <source>The page</source>
+        <translation>Die Seite</translation>
+    </message>
+    <message>
+        <source>OPML</source>
+        <translation>OPML</translation>
+    </message>
+    <message>
+        <source>Expand all</source>
+        <translation>Alle aufklappen</translation>
+    </message>
+    <message>
+        <source>Collapse all</source>
+        <translation>Alle zuklappen</translation>
+    </message>
+    <message>
+        <source>Expand</source>
+        <translation>Aufklappen</translation>
+    </message>
+    <message>
+        <source>Collapse</source>
+        <translation>Zuklappen</translation>
+    </message>
+    <message>
+        <source>Nothing more on this page</source>
+        <translation>Nichts weiter auf dieser Seite</translation>
+    </message>
+    <message>
+        <source>Pages under this page</source>
+        <translation>Seiten unter dieser Seite</translation>
+    </message>
+    <message>
+        <source>The outline of this page</source>
+        <translation>Die Gliederung dieser Seite</translation>
+    </message>
+    <message>
+        <source>All %count pages on the page itself</source>
+        <translation>Alle %count Seiten auf der Seite selbst</translation>
+    </message>
+</context>
+<context>
     <name>design/standard/package</name>
     <message>
         <source>Packages</source>
