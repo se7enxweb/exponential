@@ -145,6 +145,18 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
     }
 
     /**
+     * The layout the rules give a page can change without a publish (a rule edited, enabled or removed), which does not
+     * expire the response cache in every version of explayouts: such an answer is kept at most
+     * ResponseCacheLayoutRuleTtl seconds (graphql.ini, 600; 0: as long as any other answer).
+     *
+     * @param expGraphQLContext $ctx
+     */
+    public static function ruleLifetime( expGraphQLContext $ctx )
+    {
+        $ctx->limitCacheLifetime( (int)expGraphQL::setting( 'ResponseCacheLayoutRuleTtl', 600 ) );
+    }
+
+    /**
      * @param expGraphQLContext $ctx
      * @param array|null $layout a published layout of the source
      * @return array|null the layout, its purge tag noted in the answer
@@ -174,6 +186,7 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
                         return expGraphQLLayoutsExtension::noted( $ctx, $source->layoutById( $args['id'] ) );
                     if ( isset( $args['identifier'] ) )
                         return expGraphQLLayoutsExtension::noted( $ctx, $source->layoutByIdentifier( $args['identifier'] ) );
+                    expGraphQLLayoutsExtension::ruleLifetime( $ctx );
                     return expGraphQLLayoutsExtension::noted( $ctx, $source->layoutForPath( $args['urlAlias'] ) );
                 },
             ),
@@ -221,6 +234,7 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
                 'type' => $this->layoutType( $types ),
                 'description' => 'The layout of the page builder the rules give the page of this location (explayouts).',
                 'resolve' => function ( expGraphQLLocation $l, $args, expGraphQLContext $ctx ) use ( $source ) {
+                    expGraphQLLayoutsExtension::ruleLifetime( $ctx );
                     return expGraphQLLayoutsExtension::noted( $ctx, $source->layoutForPath( $l->urlAlias(), $l->id() ) );
                 },
             ),
@@ -713,25 +727,29 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
                                                   // a query's result can change with any content change
                                                   if ( $c && $c['type'] === 'dynamic' )
                                                       $ctx->noteCacheTags( array( 'dq' ) );
+                                                  // asked for now, read later: the items of every block of a level are read together
                                                   foreach ( $ids as $id )
                                                       $loader->want( $id );
-                                                  $loader->flush();
-                                                  $items = array();
-                                                  foreach ( $ids as $id )
-                                                  {
-                                                      $item = $loader->value( $id );
-                                                      if ( $item === null )
-                                                          continue;
-                                                      if ( isset( $b['preview'][$item->id()] ) )
-                                                          $item = $source->previewItem( $item, $b['preview'][$item->id()], $language );
-                                                      $items[] = $item;
-                                                  }
-                                                  return $items;
+                                                  return new \GraphQL\Deferred( function () use ( $loader, $ids, $b, $source, $language ) {
+                                                      $items = array();
+                                                      foreach ( $ids as $id )
+                                                      {
+                                                          $item = $loader->value( $id );
+                                                          if ( $item === null )
+                                                              continue;
+                                                          if ( isset( $b['preview'][$item->id()] ) )
+                                                              $item = $source->previewItem( $item, $b['preview'][$item->id()], $language );
+                                                          $items[] = $item;
+                                                      }
+                                                      return $items;
+                                                  } );
                                               } );
                                           } ),
                         'children' => array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( $block ) ) ), 'description' => 'The blocks inside it (a container).',
                                              'resolve' => function ( array $b ) use ( $source ) {
-                                                 $children = $source->children( $b['id'], isset( $b['status'] ) ? (int)$b['status'] : expGraphQLLayoutsSource::PUBLISHED );
+                                                 // read with the zone's blocks (expGraphQLLayoutsSource::blockTree()), else one query
+                                                 $children = isset( $b['childBlocks'] ) ? $b['childBlocks']
+                                                     : $source->children( $b['id'], isset( $b['status'] ) ? (int)$b['status'] : expGraphQLLayoutsSource::PUBLISHED );
                                                  return expGraphQLLayoutsExtension::carry( $children, $b );
                                              } ),
                     );

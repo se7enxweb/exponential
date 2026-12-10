@@ -3785,6 +3785,13 @@ CREATE INDEX ezcontentbrowserecent_user ON ezcontentbrowserecent USING btree (us
 
 
 
+CREATE INDEX ezcontentclass_identifier ON ezcontentclass USING btree (identifier, "version");
+
+
+
+
+
+
 CREATE INDEX ezcontentclass_version ON ezcontentclass USING btree ("version");
 
 
@@ -4036,6 +4043,13 @@ CREATE INDEX ezcontentobject_tree_path_ident ON ezcontentobject_tree USING btree
 
 
 
+CREATE INDEX ezcontentobject_tree_remote_id ON ezcontentobject_tree USING btree (remote_id);
+
+
+
+
+
+
 
 CREATE INDEX modified_subnode ON ezcontentobject_tree USING btree (modified_subnode);
 
@@ -4054,6 +4068,13 @@ CREATE INDEX ezcobj_version_creator_id ON ezcontentobject_version USING btree (c
 
 
 CREATE INDEX ezcobj_version_status ON ezcontentobject_version USING btree (status);
+
+
+
+
+
+
+CREATE INDEX ezcontobj_version_obj_status ON ezcontentobject_version USING btree (contentobject_id, status);
 
 
 
@@ -4356,9 +4377,23 @@ CREATE INDEX ezpolicy_original_id ON ezpolicy USING btree (original_id);
 
 
 
+CREATE INDEX ezpolicy_role_id ON ezpolicy USING btree (role_id);
+
+
+
+
+
+
 
 CREATE INDEX policy_id ON ezpolicy_limitation USING btree (policy_id);
 
+
+
+
+
+
+
+CREATE INDEX ezpolicy_limit_value_limit_id ON ezpolicy_limitation_value USING btree (limitation_id);
 
 
 

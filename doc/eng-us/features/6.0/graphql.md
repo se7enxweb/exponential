@@ -1507,6 +1507,8 @@ one item after the other:
   the file, so a request reads no class from the database.
 - **Lists in one query.** A list reads its items with their fields in one subtree fetch, and `totalCount` costs a
   count query only when it is asked for.
+- **Layouts in few queries.** A zone's one query brings its blocks with the blocks in its containers (as the page
+  renderer builds them), and the items of every block of a level are read together, not block by block.
 - **Queries from the read replica, also as `POST`.** With `[DatabaseSettings] UseSlaveServer=enabled`, a `POST` to
   `/api/graphql` reads from the replica like an anonymous `GET` does, when it has no session cookie and no
   credentials (`Authorization`, `X-Api-Key`, HTTP basic authentication) and its document holds queries alone (a
@@ -1542,6 +1544,16 @@ queries](#persisted-queries), in `var/cache/graphql/responses/`:
   a class changes, when persisted queries are stored or removed, after `ResponseCacheTtl` seconds (86400), and by
   `./console ezcache --clear-id=graphql`, which `--clear-tag=content` and `--clear-tag=ini` include: clear the INI caches
   after changing `graphql.ini`, as after any setting.
+- **On a cluster** each node keeps its own answers, and the expiry written above reaches only the node that published.
+  Give every node the same `ResponseCacheSharedDirectory` (a directory on the shared disk, absolute or relative to the
+  installation root): the expiry is written there too and read next to the node's own, so a publish, a class change or
+  a cache clear on one node expires the answers of all of them. The setting is recorded in
+  `var/cache/graphql/shared-expiry`, so the early answer of `index_rest.php` uses it without reading settings; a change
+  of it expires every answer, and when the directory cannot be reached no kept answer is used. Empty (the default) is
+  right for one node.
+- **The layout of a page.** An answer that names the layout the rules give a page (`layout(urlAlias:)`,
+  `Location.layout`) is kept at most `ResponseCacheLayoutRuleTtl` seconds (600): a rule change does not expire the
+  cache in every version of explayouts. 0 keeps it as long as any other answer.
 - **Headers.** `X-GraphQL-Cache: HIT`, `MISS` or `BYPASS` (a persisted query whose answer is not kept); every answer
   has an `ETag` (weak for ad-hoc answers, whose request id differs), and a request with a matching `If-None-Match` gets
   `304 Not Modified` without a body. A cached anonymous answer is `public, max-age=0, must-revalidate` (a proxy may keep
@@ -1997,7 +2009,7 @@ The API keeps no state between requests (only the fact that the library is loade
 (`Enabled`, `SiteAccessList[]`, `LibraryPath`, `NamingStyle`, `ClassList[]`, `ExcludedClassList[]`,
 `HiddenFieldList[]`, `HiddenDatatypeList[]`, `AnonymousHiddenDatatypeList[]`, `AnonymousAllowedFieldList[]`, `Introspection`, `MaxDepth`, `MaxComplexity`, `MaxListLimit`,
 `DefaultListLimit`, `PersistedQueries`, `AutomaticPersistedQueries`, `MaxPersistedQueries`, `PersistedQueriesOnly`,
-`PersistedQueryDirectoryList[]`, `MaxQueryLength`, `ResponseCache`, `ResponseCacheTtl`, `CredentialCacheTtl`, `CacheTags`, `RateLimit`,
+`PersistedQueryDirectoryList[]`, `MaxQueryLength`, `ResponseCache`, `ResponseCacheTtl`, `ResponseCacheSharedDirectory`, `ResponseCacheLayoutRuleTtl`, `CredentialCacheTtl`, `CacheTags`, `RateLimit`,
 `RateLimitAnonymous`, `RateLimitWindow`, `RateLimitPublicKey`, `SchemaExtensionList[]`, `ImageAliasList[]`, `MutationsEnabled`,
 `AnonymousMutations`, `DraftEditing`, `LayoutEditor`, `MaxUploadSize`, `UploadCheckList[]`, `FileDatatypeList[]`, `UploadFromUrlHostList[]`,
 `PreviewTokenTtl`, `MaxPreviewTokenTtl`, `Subscriptions`, `AnonymousSubscriptions`, `MaxSubscriptions`,
