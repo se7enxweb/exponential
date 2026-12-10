@@ -29,8 +29,18 @@ class expGraphQLResponseCache
     /** The longest POST body the early answer reads, in bytes; a longer one goes on to the kernel. */
     const MAX_EARLY_BODY = 65536;
 
+    /**
+     * The file in the cache directory that names the directory the nodes of a cluster share for the expiry
+     * (graphql.ini ResponseCacheSharedDirectory): written by forInstallation(), read by every other path, which reads
+     * no settings (the early answer of index_rest.php, the expiry of eZContentCacheManager).
+     */
+    const SHARED_POINTER = 'shared-expiry';
+
     /** @var string var/cache/graphql of the installation */
     protected $dir;
+
+    /** @var string|false|null the shared directory of the expiry (false: none, null: not read yet) */
+    protected $shared = null;
 
     /**
      * @param string $dir
@@ -54,7 +64,50 @@ class expGraphQLResponseCache
      */
     public static function forInstallation()
     {
-        return new self( self::directoryOf( expGraphQL::rootDir() ) );
+        $cache = new self( self::directoryOf( expGraphQL::rootDir() ) );
+        $cache->useSharedDirectory( (string)expGraphQL::setting( 'ResponseCacheSharedDirectory', '' ), expGraphQL::rootDir() );
+        return $cache;
+    }
+
+    /**
+     * Uses a directory every node of a cluster shares (graphql.ini ResponseCacheSharedDirectory) for the time of the
+     * last expiry, next to the node's own: a publish on one node then expires the answers every node keeps. Recorded
+     * in the cache directory (SHARED_POINTER) when it changes, so the paths that read no settings use it too; a change
+     * expires every answer.
+     *
+     * @param string $shared an absolute directory, one relative to the installation root, or '' for none
+     * @param string $root the installation root
+     */
+    public function useSharedDirectory( $shared, $root )
+    {
+        $shared = rtrim( trim( (string)$shared ), '/' );
+        if ( $shared !== '' && $shared[0] !== '/' )
+            $shared = rtrim( (string)$root, '/' ) . '/' . $shared;
+        $pointer = $this->dir . '/' . self::SHARED_POINTER;
+        $recorded = @file_get_contents( $pointer );
+        $recorded = is_string( $recorded ) ? rtrim( trim( $recorded ), '/' ) : '';
+        $this->shared = $shared === '' ? false : $shared;
+        if ( $recorded === $shared )
+            return;
+        if ( $shared === '' )
+            @unlink( $pointer );
+        else
+            self::writeFile( $pointer, $shared . "\n" );
+        $this->expire();
+    }
+
+    /**
+     * @return string|false the shared directory of the expiry, as SHARED_POINTER records it; false: none
+     */
+    public function sharedDirectory()
+    {
+        if ( $this->shared === null )
+        {
+            $recorded = @file_get_contents( $this->dir . '/' . self::SHARED_POINTER );
+            $recorded = is_string( $recorded ) ? rtrim( trim( $recorded ), '/' ) : '';
+            $this->shared = $recorded === '' ? false : $recorded;
+        }
+        return $this->shared;
     }
 
     /** @return string */
@@ -448,21 +501,52 @@ class expGraphQLResponseCache
      */
     public function expiredAt()
     {
-        $stamp = @file_get_contents( $this->dir . '/expired' );
+        $local = self::readStamp( $this->dir );
+        $shared = $this->sharedDirectory();
+        if ( $shared === false )
+            return $local;
+        // the shared directory cannot be reached: no answer kept here is known to be current
+        if ( !is_dir( $shared ) )
+            return microtime( true );
+        return max( $local, self::readStamp( $shared ) );
+    }
+
+    /**
+     * @param string $dir
+     * @return float the time stamp of the last expiry in a directory (0: never)
+     */
+    protected static function readStamp( $dir )
+    {
+        $stamp = @file_get_contents( $dir . '/expired' );
         return is_string( $stamp ) ? (float)$stamp : 0.0;
     }
 
     /**
-     * Expires every entry made until now.
+     * Expires every entry made until now, on this node and, with a shared directory, on every node of the cluster.
      *
      * @return bool
      */
     public function expire()
     {
-        if ( !self::makeDirectory( $this->dir ) )
+        $now = microtime( true );
+        $done = self::writeStamp( $this->dir, $now );
+        $shared = $this->sharedDirectory();
+        if ( $shared !== false )
+            $done = self::writeStamp( $shared, $now ) && $done;
+        return $done;
+    }
+
+    /**
+     * @param string $dir
+     * @param float $time
+     * @return bool the time stamp of the last expiry was written in a directory
+     */
+    protected static function writeStamp( $dir, $time )
+    {
+        if ( !self::makeDirectory( $dir ) )
             return false;
-        $tmp = $this->dir . '/.expired.' . getmypid() . '.' . mt_rand() . '.tmp';
-        if ( @file_put_contents( $tmp, sprintf( '%.6F', microtime( true ) ) ) === false || !@chmod( $tmp, self::fileMode( 0666 ) ) || !@rename( $tmp, $this->dir . '/expired' ) )
+        $tmp = $dir . '/.expired.' . getmypid() . '.' . mt_rand() . '.tmp';
+        if ( @file_put_contents( $tmp, sprintf( '%.6F', $time ) ) === false || !@chmod( $tmp, self::fileMode( 0666 ) ) || !@rename( $tmp, $dir . '/expired' ) )
         {
             @unlink( $tmp );
             return false;

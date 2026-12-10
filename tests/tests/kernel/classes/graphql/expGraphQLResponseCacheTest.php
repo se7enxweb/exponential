@@ -186,6 +186,63 @@ class expGraphQLResponseCacheTest extends PHPUnit\Framework\TestCase
         $this->assertNull( $cache->read( 'cc33' ) );
     }
 
+    public function testAPublishOnOneNodeExpiresTheAnswersOfEveryNodeThroughTheSharedDirectory()
+    {
+        // two nodes, each with its own var/cache/graphql, and a directory both reach (graphql.ini ResponseCacheSharedDirectory)
+        $a = new expGraphQLResponseCache( $this->dir . '/a' );
+        $b = new expGraphQLResponseCache( $this->dir . '/b' );
+        $a->useSharedDirectory( 'shared/', $this->dir );
+        $b->useSharedDirectory( $this->dir . '/shared', '/elsewhere' );
+        $this->assertSame( $this->dir . '/shared', $a->sharedDirectory() );
+        $this->assertSame( $this->dir . "/shared\n", file_get_contents( $this->dir . '/b/' . expGraphQLResponseCache::SHARED_POINTER ) );
+        // (made after the expiry the switch to the shared directory wrote)
+        usleep( 2000 );
+        $b->write( 'bb22', '{"data":{}}', array( 'etag' => '"e"', 'schemaHash' => 'h', 'ttl' => 0 ) );
+        $this->assertNotNull( $b->read( 'bb22' ) );
+        usleep( 2000 );
+        $a->expire();
+        $this->assertNull( $b->read( 'bb22' ), 'node b: made before node a expired the cache' );
+
+        // the paths that read no settings (the early answer, eZContentCacheManager) find the directory in the pointer
+        $early = new expGraphQLResponseCache( $this->dir . '/b' );
+        $this->assertSame( $this->dir . '/shared', $early->sharedDirectory() );
+        usleep( 2000 );
+        $b->write( 'cc33', '{"data":{}}', array( 'etag' => '"e"', 'schemaHash' => 'h', 'ttl' => 0 ) );
+        $this->assertNotNull( $early->read( 'cc33' ) );
+        usleep( 2000 );
+        ( new expGraphQLResponseCache( $this->dir . '/a' ) )->expire();
+        $this->assertNull( $early->read( 'cc33' ) );
+
+        // the shared directory cannot be reached: no kept answer is used
+        $b->useSharedDirectory( $this->dir . '/unmounted', '/' );
+        usleep( 2000 );
+        $b->write( 'ee55', '{"data":{}}', array( 'etag' => '"e"', 'schemaHash' => 'h', 'ttl' => 0 ) );
+        $this->assertNotNull( ( new expGraphQLResponseCache( $this->dir . '/b' ) )->read( 'ee55' ) );
+        unlink( $this->dir . '/unmounted/expired' );
+        rmdir( $this->dir . '/unmounted' );
+        $this->assertNull( ( new expGraphQLResponseCache( $this->dir . '/b' ) )->read( 'ee55' ) );
+
+        // switched off again: the pointer is removed, each node expires its own answers only
+        $b->useSharedDirectory( '', '/' );
+        $this->assertFileDoesNotExist( $this->dir . '/b/' . expGraphQLResponseCache::SHARED_POINTER );
+        $this->assertFalse( ( new expGraphQLResponseCache( $this->dir . '/b' ) )->sharedDirectory() );
+    }
+
+    public function testAnAnswerCanLimitHowLongItIsKept()
+    {
+        // the layout the rules give a page (expGraphQLLayoutsExtension::ruleLifetime()): the shortest limit counts
+        $context = new expGraphQLContext( new eZUser( array( 'contentobject_id' => 10, 'login' => 'x' ) ), expGraphQLContext::AUTH_ANONYMOUS,
+                                          new expGraphQLTestRepository( expGraphQLClassCatalogue::filtered( array(), array() ), array() ), 'https://example.com' );
+        $this->assertNull( $context->cacheLifetime() );
+        $context->limitCacheLifetime( 0 );
+        $this->assertNull( $context->cacheLifetime(), '0: no limit' );
+        $context->limitCacheLifetime( 600 );
+        $context->limitCacheLifetime( 900 );
+        $this->assertSame( 600, $context->cacheLifetime() );
+        $context->limitCacheLifetime( 60 );
+        $this->assertSame( 60, $context->cacheLifetime() );
+    }
+
     public function testTheEarlyAnswerServesAnEntryWithItsRateLimitAnd304()
     {
         $root = $this->dir . '/root';
