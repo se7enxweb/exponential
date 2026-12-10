@@ -150,6 +150,8 @@ class eZDatatypeValueObjectsTest extends PHPUnit\Framework\TestCase
             'decimal step'    => array( 0, 0.3, 0.1, array( 0, 0.1, 0.2, 0.3 ) ),
             'decimal to one'  => array( 0, 1, 0.25, array( 0, 0.25, 0.5, 0.75, 1 ) ),
             'negative step'   => array( 1, 5, -1, array() ),
+            'stop below next step' => array( 0, 0.9999999999, 1, array( 0 ) ),
+            'large range'          => array( 1000000, 1000003, 1, array( 1000000, 1000001, 1000002, 1000003 ) ),
         );
     }
 
@@ -166,6 +168,27 @@ class eZDatatypeValueObjectsTest extends PHPUnit\Framework\TestCase
         $this->assertCount( count( $values ), $actual, implode( ',', $actual ) );
         foreach ( $values as $i => $value )
             $this->assertEqualsWithDelta( $value, $actual[$i], 1e-9 );
+    }
+
+    public function testRangeOptionKeepsFineStepsDistinct()
+    {
+        $range = new eZRangeOption( 'r' );
+        $range->setStartValue( '0' );
+        $range->setStopValue( '0.000000000003' );
+        $range->setStepValue( '0.000000000001' );
+        $copy = new eZRangeOption( '' );
+        $copy->decodeXML( $range->xmlString() );
+        $actual = array_map( 'strval', array_column( $copy->attribute( 'option_list' ), 'value' ) );
+        $this->assertCount( 4, $actual );
+        $this->assertCount( 4, array_unique( $actual ), implode( ',', $actual ) );
+    }
+
+    public function testRangeOptionCountAllowsOnlyRoundingError()
+    {
+        $this->assertSame( 1, eZRangeOption::rangeCount( 0, 0.9999999999, 1 ) );
+        $this->assertSame( 4, eZRangeOption::rangeCount( 0, 0.3, 0.1 ) );
+        $this->assertSame( 2, eZRangeOption::rangeCount( 0, 1, 1 ) );
+        $this->assertFalse( eZRangeOption::rangeCount( 0, 1e9, 1 ) );
     }
 
     public function testRangeOptionNameAndLimits()
