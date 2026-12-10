@@ -2395,6 +2395,7 @@ return array(
       'expViewCountState'                                            => 'kernel/classes/viewcount/expviewcountstate.php',
       'expViewCountUpdater'                                          => 'kernel/classes/viewcount/expviewcountupdater.php',
       'expViewParameterOperator'                                     => 'kernel/common/expviewparameteroperator.php',
+      'expPageOutlineOperator'                                       => 'kernel/common/exppageoutlineoperator.php',
       'expPageOutline'                                               => 'kernel/classes/pageoutline/exppageoutline.php',
       'expPrintLinkNotes'                                            => 'kernel/classes/pageoutline/expprintlinknotes.php',
       'expRenderedHtml'                                              => 'kernel/classes/pageoutline/exprenderedhtml.php',
