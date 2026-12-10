@@ -3871,6 +3871,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Versija %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Šis lauks tiek rādīts tikai secīgajā izkārtojumā.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Blakus</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Lauks</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Kopīgs visām valodām</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Nav šajā versijā</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Vienāds abās valodās</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Abas valodas tiek rādītas blakus, bez vārdu atzīmēšanas.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Jums nav atļaujas lasīt valodu %2 versijā %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Versijai %1 nav valodas %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Vecākās versijas valoda</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Jaunākās versijas valoda</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Divu tulkojumu salīdzināšana ir pieejama dizainā admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Informācija par objektu</translation>
     </message>
@@ -44874,6 +44926,10 @@ Ja vēlaties nosūtīt komentārus apstiprinātājam vai skatīt statusu, izmant
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Divu tulkojumu salīdzināšana ir pieejama dizainā admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Neizdevās izveidot jaunu versiju</translation>

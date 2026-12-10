@@ -36,6 +36,7 @@ their tables come from: [Extensions of a new installation](../extensions-of-a-ne
 | [ezautosave](ezautosave.md) | draft autosave |
 | [ezflow](ezflow.md) | pages, zones and blocks |
 | [expimageeditor](expimageeditor.md) | image editor of admin4 (raster and SVG), shipped with the kernel |
+| [expworkflow](expworkflow.md) | workflow designer: stages, transitions and gates as validated data, shipped with the kernel |
 | [ezie](ezie.md) | image editor |
 | [ezmultiupload](ezmultiupload.md) | multiple file upload |
 | [ezodf](ezodf.md) | OpenDocument import and export |

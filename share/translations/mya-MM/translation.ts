@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>ဗားရှင်း %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>ဤကွက်လပ်ကို စာကြောင်းတွင်း အပြင်အဆင်တွင်သာ ပြသသည်။</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>ဘေးချင်းကပ်</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>ကွက်လပ်</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>ဘာသာစကားအားလုံးတွင် မျှဝေထားသည်</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>ဤဗားရှင်းတွင် မရှိပါ</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>ဘာသာစကားနှစ်ခုစလုံးတွင် တူညီသည်</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>ဘာသာစကားနှစ်ခုကို စကားလုံးများ မှတ်သားခြင်းမရှိဘဲ ဘေးချင်းကပ် ပြသထားသည်။</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>ဗားရှင်း %1 ၏ ဘာသာစကား %2 ကို ဖတ်ရန် သင့်တွင် ခွင့်ပြုချက် မရှိပါ။</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>ဗားရှင်း %1 တွင် ဘာသာစကား %2 မရှိပါ။</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>ဗားရှင်း ပိုဟောင်း၏ ဘာသာစကား</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>ဗားရှင်း ပိုသစ်၏ ဘာသာစကား</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ဘာသာပြန်ချက်နှစ်ခုကို နှိုင်းယှဉ်ခြင်းကို admin4 ဒီဇိုင်းတွင် အသုံးပြုနိုင်သည်။</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>အရာဝတ္ထု အချက်အလက်</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ဘာသာပြန်ချက်နှစ်ခုကို နှိုင်းယှဉ်ခြင်းကို admin4 ဒီဇိုင်းတွင် အသုံးပြုနိုင်သည်။</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>ဗားရှင်းအသစ် ဖန်တီး၍ မရပါ</translation>

@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Versiya %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Bu sahə yalnız mətn daxilində düzülüşdə göstərilir.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Yan-yana</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Sahə</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Bütün dillər üçün ortaqdır</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Bu versiyada yoxdur</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Hər iki dildə eynidir</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>İki dil yan-yana göstərilir, sözlər işarələnmir.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Versiya %1 üçün %2 dilini oxumaq icazəniz yoxdur.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Versiya %1 üçün %2 dili mövcud deyil.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Köhnə versiyanın dili</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Yeni versiyanın dili</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>İki tərcümənin müqayisəsi admin4 dizaynında mövcuddur.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Obyekt məlumatı</translation>
     </message>
@@ -44935,6 +44987,10 @@ Təsdiqləyiciyə şərh göndərmək və ya statusa baxmaq istəyirsinizsə, a�
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>İki tərcümənin müqayisəsi admin4 dizaynında mövcuddur.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Yeni versiya yaratmaq mümkün deyil</translation>

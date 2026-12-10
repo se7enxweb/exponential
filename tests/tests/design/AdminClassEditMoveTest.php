@@ -45,5 +45,7 @@ class AdminClassEditMoveTest extends PHPUnit\Framework\TestCase
         foreach ( array( 'MoveUp', 'MoveDown' ) as $name )
             $this->assertStringContainsString( "\$http->postVariable( '$name' )", $php );
         $this->assertStringContainsString( "header( 'X-Class-Attribute-Moved: 1' );", $php );
+        $this->assertSame( 6, substr_count( $php, 'self::attributeToMove( $http->postVariable( ' ) );
+        $this->assertSame( 1, substr_count( $php, 'eZContentClassAttribute::fetch(' ) );
     }
 }

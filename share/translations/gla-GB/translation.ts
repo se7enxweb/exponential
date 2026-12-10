@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Tionndadh %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Chan fhaicear an raon seo ach san co-dhealbhachd in-loidhne.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Taobh ri taobh</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Raon</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Cumanta dha gach cànan</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Chan eil e san tionndadh seo</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Co-ionann sa dhà chànan</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Tha an dà chànan air an sealltainn taobh ri taobh, gun fhaclan a chomharrachadh.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Chan fhaod sibh a’ chànan %2 de thionndadh %1 a leughadh.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Chan eil a’ chànan %2 aig tionndadh %1.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Cànan an tionndaidh as sine</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Cànan an tionndaidh as ùire</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Tha coimeas eadar dà eadar-theangachadh ri fhaighinn san dealbhadh admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Fiosrachadh mun oibseact</translation>
     </message>
@@ -44935,6 +44987,10 @@ Ma tha sibh airson beachdan a chur chun an neach-aontachaidh no an staid fhaicin
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Tha coimeas eadar dà eadar-theangachadh ri fhaighinn san dealbhadh admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Cha b' urrainn dhuinn tionndadh ùr a chruthachadh</translation>

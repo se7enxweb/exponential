@@ -229,12 +229,109 @@ class eZDBInterfaceHelpersTest extends PHPUnit\Framework\TestCase
 
     public function testFailedQueryMessage()
     {
-        $this->assertSame( "Query failed: Duplicate key\nQuery: INSERT INTO t VALUES ( 1 )",
+        $this->assertSame( "Query failed: Duplicate key\nQuery: INSERT INTO t VALUES ( ? )",
                            eZDBInterface::failedQueryMessage( " Duplicate key\n", "INSERT INTO t\n   VALUES ( 1 )\n" ) );
-        $this->assertSame( "Query failed: no reason given by the database\nQuery: SELECT 1",
+        $this->assertSame( "Query failed: no reason given by the database\nQuery: SELECT ?",
                            eZDBInterface::failedQueryMessage( '', 'SELECT 1' ) );
         $this->assertSame( "Query failed: x\nQuery: SELECT ... (12 characters in all)",
                            eZDBInterface::failedQueryMessage( 'x', 'SELECT 1 + 1', 6 ) );
+    }
+
+    public static function statementProvider()
+    {
+        return array(
+            array( 'UPDATE ezuser SET password_hash=\'$2y$10$abc\' WHERE contentobject_id=14', true, 'UPDATE ezuser SET password_hash=? WHERE contentobject_id=?' ),
+            array( "x='O\\'Brien' AND y='it''s'", true, 'x=? AND y=?' ),
+            array( "path='C:\\' AND email='jane@example.invalid'", false, 'path=? AND email=?' ),
+            array( "0x41 X'41' b'01' E'a\\'b' \$\$x\$\$ \$t\$y\$t\$", true, '? ? ? ? ? ?' ),
+            array( 'a /* secret */ b -- c', true, 'a ? b ?' ),
+            array( 'a # c', true, 'a ?' ),
+            array( 'SELECT t1.node_id2 FROM ezcontentobject_tree t1 LIMIT 0, 10', true, 'SELECT t1.node_id2 FROM ezcontentobject_tree t1 LIMIT ?, ?' ),
+            array( "`we'ird` = 'v'", true, '`we\'ird` = ?' ),
+            array( "x='abc", true, 'x=?' ),
+        );
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('statementProvider')]
+    public function testStatementWithoutValues( $sql, $backslashEscapes, $expected )
+    {
+        $masked = eZDBInterface::statementWithoutValues( $sql, $backslashEscapes );
+        $this->assertSame( $expected, $masked );
+        $this->assertSame( $masked, eZDBInterface::statementWithoutValues( $masked, $backslashEscapes ) );
+    }
+
+    public static function reasonProvider()
+    {
+        return array(
+            array( "Duplicate entry 'jane@example.invalid' for key 'login'", "Duplicate entry ? for key 'login'" ),
+            array( "Duplicate entry 'a'b' for key 'k'", "Duplicate entry ? for key 'k'" ),
+            array( "You have an error in your SQL syntax; check the manual near 'x'' at line 1", 'You have an error in your SQL syntax; check the manual near ? at line 1' ),
+            array( "Incorrect integer value: 'abc' for column 'c' at row 1", "Incorrect integer value: ? for column 'c' at row 1" ),
+            array( "ERROR:  duplicate key value violates unique constraint \"ezuser_login\"\nDETAIL:  Key (login)=(jane (x)) already exists.", "ERROR:  duplicate key value violates unique constraint \"ezuser_login\"\nDETAIL:  Key (login)=(?) already exists." ),
+            array( "ERROR:  null value in column \"c\" of relation \"t\" violates not-null constraint\nDETAIL:  Failing row contains (1, jane@example.invalid, null).", "ERROR:  null value in column \"c\" of relation \"t\" violates not-null constraint\nDETAIL:  Failing row contains (?)." ),
+            array( "ERROR:  invalid input syntax for type integer: \"abc\"\nLINE 1: SELECT * FROM t WHERE id='abc'\n                                    ^", "ERROR:  invalid input syntax for type integer: ?\nLINE 1: ?" ),
+            array( 'invalid byte sequence for encoding "UTF8": 0xc3 0x28', 'invalid byte sequence for encoding "UTF8": ?' ),
+            array( 'near "jane": syntax error', 'near ?: syntax error' ),
+            array( "DETAIL:  Key (login)=(a\nsecret) already exists.\nHINT:  x", "DETAIL:  Key (login)=(?) already exists.\nHINT:  x" ),
+            array( "DETAIL:  Failing row contains (1, line1\nsecret2, null).\nCONTEXT:  y", "DETAIL:  Failing row contains (?).\nCONTEXT:  y" ),
+            array( "DETAIL:  Key (login)=(a\nsecret", "DETAIL:  Key (login)=(?)" ),
+            array( 'UNIQUE constraint failed: ezuser.login', 'UNIQUE constraint failed: ezuser.login' ),
+        );
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('reasonProvider')]
+    public function testReasonWithoutValues( $reason, $expected )
+    {
+        $masked = eZDBInterface::reasonWithoutValues( $reason );
+        $this->assertSame( $expected, $masked );
+        $this->assertSame( $masked, eZDBInterface::reasonWithoutValues( $masked ) );
+    }
+
+    public function testFailedQueryMessageCutsTheMaskedStatement()
+    {
+        $head = 'SELECT ' . str_repeat( "'" . str_repeat( 'v', 28 ) . "', ", 50 ) . '1 FROM ';
+        $maskedHead = eZDBInterface::statementWithoutValues( $head );
+        $sql = $head . str_repeat( 'a', 2100 - strlen( $maskedHead ) );
+        $this->assertGreaterThan( 3000, strlen( $sql ) );
+        $this->assertSame( 2100, strlen( eZDBInterface::statementWithoutValues( $sql ) ) );
+        $message = eZDBInterface::failedQueryMessage( 'x', $sql, 2000 );
+        $this->assertStringEndsWith( ' ... (2100 characters in all)', $message );
+        $this->assertStringNotContainsString( 'vvvv', $message );
+    }
+
+    public function testMaskingFailsClosed()
+    {
+        $sql = 'SELECT ' . str_repeat( "'secretvalue', ", 400 ) . '1';
+        $reason = str_repeat( "Duplicate entry 'secretvalue' for key 'k'. ", 400 );
+        $old = ini_get( 'pcre.backtrack_limit' );
+        $oldJit = ini_get( 'pcre.jit' );
+        ini_set( 'pcre.jit', '0' );
+        ini_set( 'pcre.backtrack_limit', '1' );
+        try
+        {
+            preg_match( '/(?:\'[^\']*+\'|[^\']++)*+$/', $sql );
+            $this->assertSame( PREG_BACKTRACK_LIMIT_ERROR, preg_last_error() );
+            $maskedSql = eZDBInterface::statementWithoutValues( $sql );
+            $maskedReason = eZDBInterface::reasonWithoutValues( $reason );
+        }
+        finally
+        {
+            ini_set( 'pcre.backtrack_limit', $old );
+            ini_set( 'pcre.jit', $oldJit );
+        }
+        $this->assertSame( '[statement not logged]', $maskedSql );
+        $this->assertSame( '[reason not logged]', $maskedReason );
+        $this->assertStringNotContainsString( 'secretvalue', $maskedSql . $maskedReason );
+    }
+
+    public function testReadsBackslashEscapesFollowsEscapeString()
+    {
+        $slashes = new eZDBInterfaceHelpersSlashDriver();
+        $plain = new eZDBInterfaceHelpersTestDriver();
+        $throwing = new eZDBInterfaceHelpersThrowingDriver();
+        $this->assertTrue( $slashes->readsBackslashEscapes() );
+        $this->assertFalse( $plain->readsBackslashEscapes() );
+        $this->assertTrue( $throwing->readsBackslashEscapes() );
     }
 
     public function testStringSizes()
@@ -418,5 +515,21 @@ class eZDBInterfaceHelpersTest extends PHPUnit\Framework\TestCase
         $db->Relations = array( eZDBInterface::RELATION_TABLE => array( 'eza', 'ezb' ) );
         $db->FailRemove = true;
         $this->assertFalse( eZDBTool::cleanup( $db ) );
+    }
+}
+
+class eZDBInterfaceHelpersSlashDriver extends eZDBInterfaceHelpersTestDriver
+{
+    function escapeString( $str )
+    {
+        return addslashes( $str );
+    }
+}
+
+class eZDBInterfaceHelpersThrowingDriver extends eZDBInterfaceHelpersTestDriver
+{
+    function escapeString( $str )
+    {
+        throw new TypeError( 'connection closed' );
     }
 }

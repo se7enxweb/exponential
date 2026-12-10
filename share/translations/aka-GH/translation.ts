@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Nsakraeɛ %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Wɔkyerɛ saa mmeaeɛ yi wɔ nsɛm no mu nhyehyɛeɛ mu nkoaa.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Nkyɛn nkyɛn</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Mmeaeɛ</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Kasa nyinaa kyɛ</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Ɛnni nsakraeɛ yi mu</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Ɛyɛ pɛ wɔ kasa abien no nyinaa mu</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Wɔkyerɛ kasa abien no nkyɛn nkyɛn, a wɔmmɔ nsɛmfua no ho nsɛnkyerɛnneɛ.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Wonni ho kwan sɛ wobɛkenkan nsakraeɛ %1 kasa %2.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Nsakraeɛ %1 nni kasa %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Nsakraeɛ a ɛtraa so no kasa</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Nsakraeɛ foforɔ no kasa</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Nkyerɛaseɛ abien a wɔde bɛhyia no wɔ hɔ wɔ admin4 nhyehyɛeɛ su mu.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Adeɛ ho nsɛm</translation>
     </message>
@@ -44935,6 +44987,10 @@ Sɛ wopɛ sɛ wosoma adwenkyerɛ kɔma ɔpaafoɔ no anaa wohwɛ gyinabea no a, f
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Nkyerɛaseɛ abien a wɔde bɛhyia no wɔ hɔ wɔ admin4 nhyehyɛeɛ su mu.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Entumi nyɛ nsakraeɛ foforɔ</translation>

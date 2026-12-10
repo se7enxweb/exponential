@@ -33,6 +33,9 @@ class expContentJobHideSubtree extends expContentJobBatchType
         if ( !$node->attribute( 'can_hide' ) )
             throw new expContentJobException( self::tr( $this->hide ? 'You do not have permission to hide the node %1.' : 'You do not have permission to reveal the node %1.',
                                                         array( $node->attribute( 'node_id' ) ) ) );
+        // Asked here as well as in mainStep(): the worker process may not have the listeners of web requests.
+        if ( !$this->hide && !ezpEvent::getInstance()->filter( 'content/show', true, $node ) )
+            throw new expContentJobException( self::tr( 'The node %1 is kept hidden: it may not be shown this way.', array( $node->attribute( 'node_id' ) ) ) );
         return array( 'node_id' => (int) $node->attribute( 'node_id' ), 'path' => $node->attribute( 'path_string' ) );
     }
 
@@ -60,6 +63,10 @@ class expContentJobHideSubtree extends expContentJobBatchType
         $isHidden = (bool) $node->attribute( 'is_hidden' );
         if ( $isHidden === $this->hide )
             return self::tr( $this->hide ? 'The node is hidden already.' : 'The node is visible already.' );
+
+        // Shows without the hide operation: listeners of the filter content/show may keep the node hidden.
+        if ( !$this->hide && !ezpEvent::getInstance()->filter( 'content/show', true, $node ) )
+            throw new expContentJobException( self::tr( 'The node %1 is kept hidden: it may not be shown this way.', array( $p['node_id'] ) ) );
 
         $nodeID = (int) $node->attribute( 'node_id' );
         $db = eZDB::instance();
@@ -111,6 +118,8 @@ class expContentJobHideSubtree extends expContentJobBatchType
         // eZContentOperationCollection::changeHideStatus(): the cache event and the search engine
         ezpEvent::getInstance()->notify( 'content/cache', array( array( $nodeID ), array( (int) $node->attribute( 'contentobject_id' ) ) ) );
         eZSearch::updateNodeVisibility( $nodeID, $this->hide ? 'hide' : 'show' );
+        // as the hide operation does: ( node id, new hidden state )
+        ezpEvent::getInstance()->notify( 'content/hide', array( $nodeID, $this->hide ) );
         $cp['changed']++;
         return self::tr( $this->hide ? 'Hidden; now the caches of the subtree' : 'Revealed; now the caches of the subtree' );
     }

@@ -257,6 +257,11 @@ Read the first lines of a script, or its `--help`, before you run it. The script
 | 6.0 | `createaudittables.php`, `movetrashrecords.php` | the audit index tables of 6.0.15 (see [11.6](#116-from-any-60x-to-today)), who trashed what from `trashed.json` into the trash rows |
 | any | `cleanup.php`, `updatecontentobjectname.php`, `updatenbxmlcontents.php` | general clean-up, object names, non-breaking space encoding in XML content |
 
+A site that ran `5.3/updatenodeassignmentparentremoteids.php` or `updatenbxmlcontents.php` before should run it again.
+Both used to page through their rows with a moving offset while changing the very rows they selected, so a run left
+roughly half of them untouched. They now page by key and handle every row in one run; both exit with code 1 when reading the
+rows fails instead of ending quietly. Running either script a second time is safe.
+
 ### Coming from a 5.x site on the Symfony stack
 
 A 5.x site that ran the legacy kernel inside a Symfony project kept it in `ezpublish_legacy/`; the installer plugin

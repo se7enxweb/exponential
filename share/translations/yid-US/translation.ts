@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>ווערסיע %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>דאָס פֿעלד ווערט געוויזן נאָר אין שורה־אויסלייג.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>איינס לעבן צווייטן</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>פֿעלד</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>געמיינזאַם פֿאַר אַלע שפּראַכן</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>ניטאָ אין דער ווערסיע</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>גלייַך אין ביידע שפּראַכן</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>די צוויי שפּראַכן ווערן געוויזן איינע לעבן דער אַנדערער, אָן אָפּצייכענונג פֿון ווערטער.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>איר מעגט ניט לייענען די שפּראַך %2 פֿון ווערסיע %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>ווערסיע %1 האָט ניט קיין שפּראַך %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>שפּראַך פֿון דער עלטערער ווערסיע</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>שפּראַך פֿון דער נייַערער ווערסיע</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>דער פֿאַרגלייַך פֿון צוויי איבערזעצונגען איז צוטריטלעך אין דיזיין admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>אינפֿאָרמאַציע וועגן דעם אָביעקט</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>דער פֿאַרגלייַך פֿון צוויי איבערזעצונגען איז צוטריטלעך אין דיזיין admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>מען קען ניט שאַפֿן קיין נייַע ווערסיע</translation>

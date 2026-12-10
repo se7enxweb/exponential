@@ -140,6 +140,39 @@ class History extends \Exponential\Runnable\ModuleView
         return $seen;
     }
 
+    /**
+     * The language to compare in: the posted value when it is a non-empty string, else false (a posted list is not a language)
+     * @param mixed $posted
+     * @return string|false
+     */
+    public static function comparisonLanguage( $posted )
+    {
+        return is_string( $posted ) && $posted !== '' ? $posted : false;
+    }
+
+    /**
+     * The attributes of a version to compare. Without a language those of the version itself; with one, those in
+     * that language, or, if the version has none, in the initial language of the version (the version's own
+     * attributes when that language has been removed).
+     * @param \eZContentObject $object
+     * @param int|string $versionNumber
+     * @param \eZContentObjectVersion $version
+     * @param string|false $language
+     * @return array
+     */
+    public static function comparedDataMap( \eZContentObject $object, $versionNumber, \eZContentObjectVersion $version, $language )
+    {
+        if ( !$language )
+            return $version->dataMap();
+        $attributes = $object->fetchDataMap( $versionNumber, $language );
+        if ( !$attributes )
+        {
+            $initialLanguage = $version->initialLanguageCode();
+            $attributes = $initialLanguage ? $object->fetchDataMap( $versionNumber, $initialLanguage ) : $version->dataMap();
+        }
+        return $attributes;
+    }
+
     /** The comparison of two versions (DiffButton, FromVersion, ToVersion, Language, ExtraOptions) */
     protected function compare()
     {
@@ -154,7 +187,7 @@ class History extends \Exponential\Runnable\ModuleView
         if ( !$object->attribute( 'can_diff' ) )
             return $this->module->handleError( \eZError::KERNEL_ACCESS_DENIED, 'kernel' );
 
-        $lang = $http->hasPostVariable( 'Language' ) ? $http->postVariable( 'Language' ) : false;
+        $lang = self::comparisonLanguage( $http->hasPostVariable( 'Language' ) ? $http->postVariable( 'Language' ) : false );
         if ( $compareWith )
         {
             list( $oldVersion, $newVersion ) = self::comparedPair( (int)$compareWith[0], (int)$object->attribute( 'current_version' ),
@@ -179,20 +212,64 @@ class History extends \Exponential\Runnable\ModuleView
             return null;
         }
 
-        if ( $lang )
+        // A language chosen per side was silently replaced by each version's initial language when the version lacked it,
+        // and one language served both sides. A request naming a language per side reads exactly that language or is refused.
+        $strict = false;
+        $oldLocale = $newLocale = false;
+        if ( !$compareWith )
         {
-            $oldAttributes = $object->fetchDataMap( $oldVersion, $lang );
-            // Fallback, if the language asked for is not in the version
-            if ( !$oldAttributes )
-                $oldAttributes = $object->fetchDataMap( $oldVersion, $oldObject->attribute( 'initial_language' )->attribute( 'locale' ) );
-            $newAttributes = $object->fetchDataMap( $newVersion, $lang );
-            if ( !$newAttributes )
-                $newAttributes = $object->fetchDataMap( $newVersion, $newObject->attribute( 'initial_language' )->attribute( 'locale' ) );
+            list( $oldLocale, $newLocale, $strict ) = self::sideLocales( $http->hasPostVariable( 'FromLanguage' ) ? $http->postVariable( 'FromLanguage' ) : false,
+                                                                         $http->hasPostVariable( 'ToLanguage' ) ? $http->postVariable( 'ToLanguage' ) : false,
+                                                                         $lang );
+        }
+        if ( $strict )
+        {
+            $objectLocales = array_keys( $object->allLanguages() );
+            // A side without a language of its own reads that version's initial language
+            $oldLocale = $oldLocale !== false ? $oldLocale : $oldObject->initialLanguageCode();
+            $newLocale = $newLocale !== false ? $newLocale : $newObject->initialLanguageCode();
+            $mayRead = static function ( $locale ) use ( $object )
+            {
+                return (bool)$object->checkAccess( 'read', false, false, false, $locale );
+            };
+            $failed = array();
+            $failedLocales = array();
+            $reason = '';
+            foreach ( array( array( $oldObject, $oldLocale ), array( $newObject, $newLocale ) ) as $side )
+            {
+                $result = self::comparedSide( $side[0], $side[1], $objectLocales, $mayRead );
+                if ( !$result['ok'] )
+                {
+                    $failed[] = (int)$side[0]->attribute( 'version' );
+                    // only the shape of a locale is kept, the raw request value goes to neither the log nor the page
+                    $failedLocales[] = substr( preg_replace( '/[^A-Za-z0-9_-]/', '', $result['locale'] ), 0, 16 );
+                    $reason = $reason !== '' ? $reason : $result['reason'];
+                }
+            }
+            if ( $failed )
+            {
+                $this->refused = array( 'action' => 'diff-language', 'versions' => $failed, 'language' => $failedLocales,
+                                        'reason' => $reason );
+                \eZDebug::writeNotice( 'content/history: comparing versions ' . (int)$oldVersion . ' and ' . (int)$newVersion .
+                                       ' (' . implode( ',', $failedLocales ) . ') of object ' . (int)$object->attribute( 'id' ) . ' refused for user ' . $this->userID .
+                                       ' (language not available)', __METHOD__ );
+                return null;
+            }
+            $oldAttributes = $object->fetchDataMap( $oldVersion, $oldLocale );
+            $newAttributes = $object->fetchDataMap( $newVersion, $newLocale );
+        }
+        elseif ( $lang )
+        {
+            // One language for both sides; a version without it is read in its initial language (comparedDataMap())
+            $oldAttributes = self::comparedDataMap( $object, $oldVersion, $oldObject, $lang );
+            $oldLocale = $object->fetchDataMap( $oldVersion, $lang ) ? $lang : $oldObject->initialLanguageCode();
+            $newAttributes = self::comparedDataMap( $object, $newVersion, $newObject, $lang );
+            $newLocale = $object->fetchDataMap( $newVersion, $lang ) ? $lang : $newObject->initialLanguageCode();
         }
         else
         {
-            $oldAttributes = $oldObject->dataMap();
-            $newAttributes = $newObject->dataMap();
+            $oldAttributes = self::comparedDataMap( $object, $oldVersion, $oldObject, false );
+            $newAttributes = self::comparedDataMap( $object, $newVersion, $newObject, false );
         }
 
         // Extra options to open up for future extensions of the system.
@@ -200,7 +277,14 @@ class History extends \Exponential\Runnable\ModuleView
 
         // The diff method of each datatype
         $diff = array();
-        foreach ( $oldAttributes as $attribute )
+        if ( !$strict && !$lang )
+        {
+            $oldLocale = $oldObject->initialLanguageCode();
+            $newLocale = $newObject->initialLanguageCode();
+        }
+        // Each side in its own initial language (CompareButton, no language given) stays a diff
+        $layout = $strict ? self::compareLayout( $oldLocale, $newLocale ) : 'inline';
+        foreach ( $layout === 'languages' ? array() : $oldAttributes as $attribute )
         {
             $identifier = $attribute->attribute( 'contentclass_attribute_identifier' );
             if ( !isset( $newAttributes[$identifier] ) )
@@ -210,12 +294,39 @@ class History extends \Exponential\Runnable\ModuleView
             $diff[$contentClassAttr->attribute( 'id' )] = $contentClassAttr->diff( $attribute, $newAttr, $extraOptions );
         }
 
+        // The fields of a cross-language comparison, one entry per class attribute
+        $fields = array();
+        if ( $layout === 'languages' )
+        {
+            foreach ( array( 'old' => $oldAttributes, 'new' => $newAttributes ) as $side => $attributes )
+            {
+                foreach ( $attributes as $attribute )
+                {
+                    $id = (int)$attribute->attribute( 'contentclassattribute_id' );
+                    if ( !isset( $fields[$id] ) )
+                        $fields[$id] = array( 'old' => null, 'new' => null, 'class_attribute' => $attribute->attribute( 'contentclass_attribute' ) );
+                    $fields[$id][$side] = $attribute;
+                }
+            }
+            foreach ( $fields as $id => $field )
+            {
+                $classAttribute = $field['class_attribute'];
+                $marks = self::languageMarks( $field['old'], $field['new'], (bool)$classAttribute->attribute( 'can_translate' ),
+                                              (string)$classAttribute->attribute( 'data_type_string' ) );
+                $fields[$id] = array( 'old' => $field['old'], 'new' => $field['new'] ) + $marks;
+            }
+        }
+
+        $this->tpl->setVariable( 'compare_fields', $fields );
         $this->tpl->setVariable( 'oldVersion', $oldVersion );
         $this->tpl->setVariable( 'oldVersionObject', $object->version( $oldVersion ) );
         $this->tpl->setVariable( 'newVersion', $newVersion );
         $this->tpl->setVariable( 'newVersionObject', $object->version( $newVersion ) );
         $this->tpl->setVariable( 'diff', $diff );
         $this->tpl->setVariable( 'diff_language', $lang );
+        $this->tpl->setVariable( 'compare_layout', $layout );
+        $this->tpl->setVariable( 'oldLanguage', $oldLocale );
+        $this->tpl->setVariable( 'newLanguage', $newLocale );
         $this->tpl->setVariable( 'selectOldVersion', (int)$oldVersion );
         $this->tpl->setVariable( 'selectNewVersion', (int)$newVersion );
         return null;
@@ -580,6 +691,92 @@ class History extends \Exponential\Runnable\ModuleView
         return array( min( $version, $other ), max( $version, $other ) );
     }
 
+    /**
+     * The language one side of a version comparison reads. A language asked for per side is never replaced by the
+     * version's initial language; the caller names what is missing.
+     *
+     * @param \eZContentObjectVersion $version
+     * @param string $locale the language asked for
+     * @param string[] $objectLocales the languages the object has
+     * @param callable|null $mayRead called with the locale, returns whether the user may read that language;
+     *        null allows every language
+     * @return array array( 'ok' => bool, 'locale' => string, 'reason' => '' | 'language-missing' | 'language-denied' )
+     */
+    public static function comparedSide( $version, $locale, array $objectLocales, $mayRead = null )
+    {
+        $locale = is_string( $locale ) ? $locale : '';
+        $reason = '';
+        if ( $locale === '' || !in_array( $locale, $objectLocales, true )
+            || !in_array( $locale, self::versionLanguageCodes( $version ), true ) )
+            $reason = 'language-missing';
+        elseif ( $mayRead !== null && !$mayRead( $locale ) )
+            $reason = 'language-denied';
+        return array( 'ok' => $reason === '', 'locale' => $locale, 'reason' => $reason );
+    }
+
+    /**
+     * The locales of the two sides of a comparison. A bare Language keeps the old fallback;
+     * FromLanguage/ToLanguage are strict.
+     *
+     * @param mixed $fromLanguage
+     * @param mixed $toLanguage
+     * @param mixed $language
+     * @return array array( $fromLocale, $toLocale, $strict ), a locale being false when none is given
+     */
+    public static function sideLocales( $fromLanguage, $toLanguage, $language )
+    {
+        $given = static function ( $value )
+        {
+            return is_string( $value ) && $value !== '' ? $value : false;
+        };
+        $from = $given( $fromLanguage );
+        $to = $given( $toLanguage );
+        $bare = $given( $language );
+        if ( $from === false && $to === false )
+            return array( $bare, $bare, false );
+        return array( $from !== false ? $from : $bare, $to !== false ? $to : $bare, true );
+    }
+
+    /**
+     * The layouts a comparison offers: 'inline' for two sides in the same language (inline and side by side),
+     * 'languages' for two different languages (two columns only).
+     *
+     * @param string|false $oldLocale
+     * @param string|false $newLocale
+     * @return string
+     */
+    public static function compareLayout( $oldLocale, $newLocale )
+    {
+        return $oldLocale === $newLocale ? 'inline' : 'languages';
+    }
+
+    /**
+     * The marks of one field in a comparison of two languages. 'identical' is true or false only for datatypes whose
+     * toString() is the plain content (the list below) and when both sides exist and have a string value; otherwise
+     * (other datatype, toString() unsupported, a side missing, a field that is not translatable and so is shared)
+     * it is null, never true.
+     *
+     * @param object|null $oldAttr attribute of the old side, null when the field is missing there
+     * @param object|null $newAttr attribute of the new side, null when the field is missing there
+     * @param bool $canTranslate whether the class attribute is translatable
+     * @param string $datatype the datatype string of the class attribute
+     * @return array array( 'identical' => true|false|null, 'translatable' => bool )
+     */
+    public static function languageMarks( $oldAttr, $newAttr, $canTranslate, $datatype )
+    {
+        $comparable = array( 'ezstring', 'eztext', 'ezxmltext', 'ezcountry', 'ezenum', 'ezinisetting', 'ezmultiprice',
+                             'ezpackage', 'ezproductcategory', 'ezsubtreesubscription', 'ezinteger', 'ezfloat',
+                             'ezboolean', 'ezurl', 'ezkeyword' );
+        $marks = array( 'identical' => null, 'translatable' => (bool)$canTranslate );
+        if ( !$canTranslate || !in_array( $datatype, $comparable, true ) || $oldAttr === null || $newAttr === null )
+            return $marks;
+        $old = $oldAttr->toString();
+        $new = $newAttr->toString();
+        if ( is_string( $old ) && is_string( $new ) )
+            $marks['identical'] = $old === $new;
+        return $marks;
+    }
+
     /** The name of a language by its locale, remembered in $names for the request */
     private static function languageName( $locale, array &$names )
     {
@@ -773,7 +970,7 @@ class History extends \Exponential\Runnable\ModuleView
      * @param \eZContentObjectVersion $version
      * @return string[]
      */
-    private static function versionLanguageCodes( $version )
+    protected static function versionLanguageCodes( $version )
     {
         $codes = array( $version->initialLanguageCode() );
         $translations = $version->translations( false );

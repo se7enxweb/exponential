@@ -3871,6 +3871,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Wersija %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Toś to pólo se pokazujo jano w inline-wugótowanju.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Jadno pódla drugego</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Pólo</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Zgromadnje za wšykne rěcy</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Njejo w toś tej wersiji</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Identiske w wobeju rěcowu</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Wobej rěcy stej pódla se pokazanej, bźez wuznamjenjenja słowow.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Njamaśo pšawo, rěc %2 wersije %1 cytaś.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Wersija %1 njama rěc %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Rěc staršeje wersije</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Rěc nowšeje wersije</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Pśirownowanje dweju pśełožkow jo w designje admin4 k dispoziciji.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Informacije wó objekśe</translation>
     </message>
@@ -44874,6 +44926,10 @@ Jolic cośo wósobje, kótaraž pśizwólijo, komentary pósłaś abo status wi�
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Pśirownowanje dweju pśełožkow jo w designje admin4 k dispoziciji.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Nowa wersija njedajo se napóraś</translation>

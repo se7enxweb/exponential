@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>ورزن %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>هي فيلڊ صرف ان لائين لي آئوٽ ۾ ڏيکاريو ويندو آهي.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>ڀرسان ڀرسان</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>فيلڊ</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>سڀني ٻولين ۾ گڏيل</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>هن ورزن ۾ ناهي</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>ٻنهي ٻولين ۾ هڪ جهڙو</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>ٻئي ٻوليون هڪ ٻئي جي ڀرسان ڏيکاريل آهن، لفظن کي نشانبند ڪرڻ کانسواءِ.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>توهان ورزن %1 جي ٻولي %2 نٿا پڙهي سگهو.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>ورزن %1 ۾ ٻولي %2 ناهي.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>پراڻي ورزن جي ٻولي</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>نئين ورزن جي ٻولي</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ٻن ترجمن جو مقابلو admin4 ڊزائن ۾ موجود آهي.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>شيءِ جي معلومات</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ٻن ترجمن جو مقابلو admin4 ڊزائن ۾ موجود آهي.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>نئون ورزن ٺاهي نه سگهيو</translation>

@@ -1199,23 +1199,53 @@ class eZMail
              $this->TextCodec = eZTextCodec::instance( $this->contentCharset(), $this->outputCharset() );
         }
 
-        if ( function_exists( "mb_encode_mimeheader" ) )
+        $charset = $this->TextCodec->InputCharsetCode;
+        $internalCharset = eZTextCodec::internalCharset();
+        if ( function_exists( "mb_encode_mimeheader" ) && eZTextCodec::mbstringSupportsCharset( $charset ) )
         {
-            $encoded = mb_encode_mimeheader( $str, $this->TextCodec->InputCharsetCode, "B", eZMail::lineSeparator() );
+            // mbstring reads the text in its internal encoding. When it does not know the internal charset
+            // (see eZTextCodec::updateSettings()), hand it UTF-8 for this one call instead.
+            $mbstringInternal = isset( $GLOBALS['eZTextCodecInternalCharset'] ) ?
+                $GLOBALS['eZTextCodecInternalCharset'] : $internalCharset;
+            if ( eZTextCodec::mbstringCharsetFor( $mbstringInternal ) !== false )
+            {
+                $encoded = mb_encode_mimeheader( $str, $charset, "B", eZMail::lineSeparator() );
+            }
+            else
+            {
+                $utf8Codec = eZTextCodec::instance( $internalCharset, 'utf-8', false );
+                $utf8Str = $utf8Codec ? $utf8Codec->convertString( $str ) : $str;
+                $previousInternal = mb_internal_encoding();
+                mb_internal_encoding( 'UTF-8' );
+                try
+                {
+                    $encoded = mb_encode_mimeheader( $utf8Str, $charset, "B", eZMail::lineSeparator() );
+                }
+                finally
+                {
+                    mb_internal_encoding( $previousInternal );
+                }
+            }
         }
         else
         {
+            $codec = eZTextCodec::instance( $internalCharset, $charset, false );
+            if ( $codec )
+            {
+                $str = $codec->convertString( $str );
+            }
+
             if (  0 == preg_match_all( '/[\000-\010\013\014\016-\037\177-\377]/', $str, $matches ) )
                 return $str;
 
-            $maxlen = 75 - 7 - strlen( $this->TextCodec->InputCharsetCode );
+            $maxlen = 75 - 7 - strlen( $charset );
 
             $encoding = 'B';
             $encoded = base64_encode( $str );
             $maxlen -= $maxlen % 4;
             $encoded = trim( chunk_split( $encoded, $maxlen, "\n" ) );
 
-            $encoded = preg_replace( '/^(.*)$/m', " =?".$this->TextCodec->InputCharsetCode."?$encoding?\\1?=", $encoded );
+            $encoded = preg_replace( '/^(.*)$/m', " =?".$charset."?$encoding?\\1?=", $encoded );
 
             $encoded = trim( str_replace( "\n", eZMail::lineSeparator(), $encoded ) );
         }

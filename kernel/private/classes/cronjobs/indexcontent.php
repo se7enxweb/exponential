@@ -122,6 +122,7 @@ class Indexcontent extends \Exponential\Runnable\CronjobPart
                             $params = array( 'Limitation' => array(), 'MainNodeOnly' => true );
 
                             $subtreeCount = $node->subTreeCount( $params );
+                            $failedChildIDs = array();
 
                             while ( $subtreeOffset < $subtreeCount )
                             {
@@ -144,7 +145,19 @@ class Indexcontent extends \Exponential\Runnable\CronjobPart
                                         }
 
                                         $db->begin();
-                                        $searchEngine->addObject( $childObject, false );
+                                        if ( !$searchEngine->addObject( $childObject, false ) )
+                                        {
+                                            $failedChildIDs[] = (int)$childObject->attribute( 'id' );
+                                            // The moved-node entry is removed below, so the child needs an entry of its own.
+                                            // When that entry stays, the next run reindexes the whole subtree anyway.
+                                            if ( $removeFromPendingActions )
+                                            {
+                                                if ( $db->databaseName() === 'mongo' )
+                                                    $db->insert( 'ezpending_actions', [ 'action' => 'index_object', 'created' => time(), 'param' => (string)$childObject->attribute( 'id' ) ] );
+                                                else
+                                                    $db->query( "INSERT INTO ezpending_actions( action, created, param ) VALUES ( 'index_object', " . time() . ", '" . (int)$childObject->attribute( 'id' ) . "' )" );
+                                            }
+                                        }
                                         $db->commit();
 
                                         // clear object cache to conserve memory
@@ -158,6 +171,16 @@ class Indexcontent extends \Exponential\Runnable\CronjobPart
                                 {
                                     break;
                                 }
+                            }
+
+                            if ( !empty( $failedChildIDs ) )
+                            {
+                                $cli->warning(
+                                    "\tFailed indexing " . count( $failedChildIDs ) . " object(s) below the moved object ID #$objectID, "
+                                    . ( $removeFromPendingActions ? 'queued on their own' : 'the moved object stays in the queue' )
+                                    . ": #" . implode( ', #', array_slice( $failedChildIDs, 0, 20 ) )
+                                    . ( count( $failedChildIDs ) > 20 ? ' and ' . ( count( $failedChildIDs ) - 20 ) . ' more' : '' )
+                                );
                             }
                             $db->begin();
                         }

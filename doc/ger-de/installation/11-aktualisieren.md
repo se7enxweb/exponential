@@ -273,6 +273,12 @@ laut eigener Angabe tun:
 | 6.0 | `createaudittables.php`, `movetrashrecords.php` | die Audit-Index-Tabellen von 6.0.15 (siehe [11.6](#116-von-einer-beliebigen-60x-auf-den-heutigen-stand)), wer was in den Papierkorb verschoben hat, aus `trashed.json` in die Papierkorbzeilen |
 | beliebig | `cleanup.php`, `updatecontentobjectname.php`, `updatenbxmlcontents.php` | allgemeine Bereinigung, Objektnamen, Kodierung geschützter Leerzeichen in XML-Inhalten |
 
+Eine Site, die `5.3/updatenodeassignmentparentremoteids.php` oder `updatenbxmlcontents.php` schon ausgeführt hat, sollte
+das Skript erneut ausführen. Beide blätterten mit einem wandernden Offset durch ihre Zeilen, während sie genau die
+ausgewählten Zeilen änderten, sodass ein Lauf ungefähr die Hälfte davon unberührt ließ. Jetzt blättern sie nach dem
+Schlüssel und bearbeiten jede Zeile in einem Lauf; beide enden mit Code 1, wenn das Lesen der Zeilen fehlschlägt, statt
+still aufzuhören. Ein zweiter Lauf eines der beiden Skripte ist sicher.
+
 ### Von einer 5.x-Site auf dem Symfony-Stack
 
 Eine 5.x-Site, die den Legacy-Kernel innerhalb eines Symfony-Projekts betrieb, hatte ihn in `ezpublish_legacy/`; das

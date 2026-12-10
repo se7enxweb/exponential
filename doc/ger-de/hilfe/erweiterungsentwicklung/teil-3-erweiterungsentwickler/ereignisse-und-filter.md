@@ -99,7 +99,9 @@ Im Code des Kernels gefunden mit `grep -rn "getInstance()->notify\|getInstance()
 Die Zugriffsfilter und die Schlüssel des View-Caches sind in
 [Filter für Zugriff und View-Cache](../../../funktionen/6.0/zugriffs-und-cache-filter.md) dokumentiert,
 Inhaltseinschränkungen in
-[Inhaltseinschränkungen von Richtlinien durch Erweiterungen](../../../funktionen/6.0/handler-fuer-inhaltseinschraenkungen.md).
+[Inhaltseinschränkungen von Richtlinien durch Erweiterungen](../../../funktionen/6.0/handler-fuer-inhaltseinschraenkungen.md),
+das Ereignis `content/hide` und die Filter `content/show` und `content/relocate` in
+[Das Ereignis content/hide und die Filter content/show und content/relocate](../../../funktionen/6.0/inhalt-verbergen-ereignis.md).
 
 ## Ereignisse von Befehlen, Cronjobs und Views
 

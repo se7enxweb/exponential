@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Versión %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Esti campu namás s'amuesa na disposición en llinia.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Un al llau del otru</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Campu</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Compartíu por toles llingües</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Nun ta nesta versión</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Idénticu nes dos llingües</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Les dos llingües amuésense una al llau de la otra, ensin marcar pallabres.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Nun pues lleer la llingua %2 de la versión %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>La versión %1 nun tien la llingua %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Llingua de la versión más antigua</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Llingua de la versión más nueva</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Comparar dos traducciones ta disponible nel diseñu admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Información del oxetu</translation>
     </message>
@@ -44935,6 +44987,10 @@ Si quies unviar comentarios al aprobador o ver l'estáu, usa la URL d'abaxo.</tr
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Comparar dos traducciones ta disponible nel diseñu admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Nun se pue crear la versión nueva</translation>

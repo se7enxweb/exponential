@@ -21,6 +21,47 @@ namespace Exponential\View\Kernel\Content
 class Collectinformation extends \Exponential\Runnable\ModuleView
 {
     /**
+     * The node the collection works with. The posted node counts only when it is a location of $object that the
+     * current user may read; otherwise the main node, then any other readable location of the object is used.
+     *
+     * @param \eZContentObject $object
+     * @param mixed $postedNodeID the posted value, anything
+     * @return \eZContentObjectTreeNode|null null when no location of the object is readable
+     */
+    public static function collectorNode( \eZContentObject $object, $postedNodeID )
+    {
+        if ( is_int( $postedNodeID ) || ( is_string( $postedNodeID ) && ctype_digit( $postedNodeID ) ) )
+        {
+            if ( (int)$postedNodeID > 0 )
+            {
+                $node = \eZContentObjectTreeNode::fetch( (int)$postedNodeID );
+                if ( $node instanceof \eZContentObjectTreeNode
+                     && (int)$node->attribute( 'contentobject_id' ) === (int)$object->attribute( 'id' )
+                     && $node->canRead() )
+                {
+                    return $node;
+                }
+            }
+        }
+
+        $node = $object->attribute( 'main_node' );
+        if ( $node instanceof \eZContentObjectTreeNode && $node->canRead() )
+        {
+            return $node;
+        }
+
+        foreach ( $object->assignedNodes() as $node )
+        {
+            if ( $node instanceof \eZContentObjectTreeNode && $node->canRead() )
+            {
+                return $node;
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * Sends the mail of a collection when collect.ini [EmailSettings] SendEmailList[] asks for it for the object's
      * collector type: the template design:content/collectedinfomail/<type>.tpl gives subject, receivers, sender and
      * reply-to, as the form view does. Also called by the API set forms (forms.submit).
@@ -195,6 +236,13 @@ class Collectinformation extends \Exponential\Runnable\ModuleView
                 return $this->viewResult( isset( $Result ) ? $Result : null,  $Module->handleError( \eZError::KERNEL_NOT_AVAILABLE, 'kernel' ) );
             }
 
+            $node = self::collectorNode( $object, $NodeID );
+            if ( $node === null )
+            {
+                return $this->viewResult( isset( $Result ) ? $Result : null,  $Module->handleError( \eZError::KERNEL_NOT_AVAILABLE, 'kernel' ) );
+            }
+            $NodeID = (int)$node->attribute( 'node_id' );
+
             $user = \eZUser::currentUser();
             $isLoggedIn = $user->attribute( 'is_logged_in' );
             $allowAnonymous = true;
@@ -218,8 +266,6 @@ class Collectinformation extends \Exponential\Runnable\ModuleView
 
                 $attributeHideList = \eZInformationCollection::attributeHideList();
                 $informationCollectionTemplate = \eZInformationCollection::templateForObject( $object );
-
-                $node = \eZContentObjectTreeNode::fetch( $NodeID );
 
                 $collectionID = false;
                 if ( $collection )
@@ -397,7 +443,7 @@ class Collectinformation extends \Exponential\Runnable\ModuleView
             {
                 $collection->sync();
 
-                $mailed = self::sendCollectedMail( $object, \eZContentObjectTreeNode::fetch( $NodeID ), $collection, $ViewMode, $userParameters );
+                $mailed = self::sendCollectedMail( $object, $node, $collection, $ViewMode, $userParameters );
                 $redirectToNodeID = $mailed ? $mailed['redirect'] : false;
 
                 $icMap = array();

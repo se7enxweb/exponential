@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>نسخه %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>این فیلد فقط در چیدمان درون‌خطی نمایش داده می‌شود.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>کنار هم</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>فیلد</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>مشترک بین همه زبان‌ها</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>در این نسخه وجود ندارد</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>یکسان در هر دو زبان</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>دو زبان بدون علامت‌گذاری واژه‌ها در کنار هم نمایش داده می‌شوند.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>شما اجازهٔ خواندن زبان %2 از نسخهٔ %1 را ندارید.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>نسخهٔ %1 زبان %2 را ندارد.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>زبان نسخهٔ قدیمی‌تر</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>زبان نسخهٔ جدیدتر</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>مقایسهٔ دو ترجمه در طرح admin4 در دسترس است.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>معلومات شیء</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>مقایسهٔ دو ترجمه در طرح admin4 در دسترس است.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>ایجاد نسخهٔ جدید ممکن نیست</translation>

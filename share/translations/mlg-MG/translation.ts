@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Dikan-teny %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Ity saha ity dia aseho ao amin'ny firafitra tsipika iray ihany.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Mifanila</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Saha</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Iombonan'ny fiteny rehetra</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Tsy ao amin'ity dikan-teny ity</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Mitovy amin'ny fiteny roa</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Aseho mifanila ny fiteny roa, tsy misy teny asiana marika.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Tsy afaka mamaky ny fiteny %2 amin'ny dikan-teny %1 ianao.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Tsy manana ny fiteny %2 ny dikan-teny %1.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Fiteny an'ny dikan-teny taloha</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Fiteny an'ny dikan-teny vaovao</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Azo ampiasaina ao amin'ny endrika admin4 ny fampitahana fandikana roa.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Fampahalalana momba ny zavatra</translation>
     </message>
@@ -44935,6 +44987,10 @@ Raha te handefa fanehoan-kevitra ho an'ny mpankato ianao na hijery ny sata dia a
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Azo ampiasaina ao amin'ny endrika admin4 ny fampitahana fandikana roa.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Tsy afaka mamorona dikan-teny vaovao</translation>

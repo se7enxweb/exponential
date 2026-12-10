@@ -53,20 +53,25 @@ class eZRangeOptionType extends eZDataType
                 }
             }
 
-            if ( $name == '' or
-                 $startValue == '' or
-                 $stopValue == '' or
-                 $stepValue == '' )
+            // No range: none of the three numbers. The name alone does not
+            // count, the form fills it in with the default name of the class.
+            // Anything else needs the name and all three numbers, required or not.
+            if ( $startValue == '' and $stopValue == '' and $stepValue == '' )
             {
-                if ( ( !$classAttribute->attribute( 'is_information_collector' ) and
-                       $contentObjectAttribute->validateIsRequired() ) )
+                if ( !$classAttribute->attribute( 'is_information_collector' ) and
+                     $contentObjectAttribute->validateIsRequired() )
                 {
                     $contentObjectAttribute->setValidationError( ezpI18n::tr( 'kernel/classes/datatypes',
                                                      'Missing range option input.' ) );
                     return eZInputValidator::STATE_INVALID;
                 }
-                else
-                    return eZInputValidator::STATE_ACCEPTED;
+                return eZInputValidator::STATE_ACCEPTED;
+            }
+            if ( $name == '' or $startValue == '' or $stopValue == '' or $stepValue == '' )
+            {
+                $contentObjectAttribute->setValidationError( ezpI18n::tr( 'kernel/classes/datatypes',
+                                                 'Missing range option input.' ) );
+                return eZInputValidator::STATE_INVALID;
             }
 
             // A value that is not a number, a step of zero or less or a range of

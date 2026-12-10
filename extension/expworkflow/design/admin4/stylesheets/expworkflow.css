@@ -1,0 +1,443 @@
+/* Copyright CJW Network and Exponential Foundation. All rights reserved. */
+/* Colours come only from the admin4 tokens (components.css), so the dark mode follows them; a hex value appears only
+   as the var() fallback and equals the token's light value (expWorkflowDesignTest). */
+/* The status line keeps its one-line slot when empty, so a message does not push the page down. */
+.expwf-result { min-height: calc( 1em * var(--a4-leading) ); margin: 0 0 var(--a4-space-3); font-size: var(--a4-text-s); color: var(--a4-muted, #475569); }
+.expwf-plain { list-style: none; margin: 0; padding: 0; }
+/* Flex sits on an inner row: a td with display:flex stops being a table cell. D:fix-workflow-browser-findings/10 */
+.expwf-actions-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--a4-space-1); }
+td.expwf-actions .a4-input { width: 11em; }
+.expwf-duplicate > summary { cursor: pointer; list-style: none; }
+.expwf-duplicate > summary::-webkit-details-marker { display: none; }
+.expwf-duplicate-body { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-1); margin-top: var(--a4-space-1); }
+.expwf-remove { margin-left: var(--a4-space-1); }
+.expwf-by-person { border-left: 3px solid var(--expwf-person); }
+.expwf-by-job { border-left: 3px solid var(--expwf-job); }
+.expwf-by-timer { border-left: 3px solid var(--expwf-timer); }
+.expwf-by-state { border-left: 3px solid var(--expwf-state); }
+.expwf-by-condition { border-left: 3px solid var(--expwf-condition); }
+.expwf-by-callback { border-left: 3px solid var(--expwf-by-callback); }
+.expwf-by-join { border-left: 3px solid var(--expwf-by-join); }
+/* Transition colours: person, job result, timer. The timer takes the warning text colour: amber on white is too pale for a pill text. */
+/* D:add-workflow-translation-join/9 */ :root { --expwf-person: var(--a4-chart-1, #2563eb); --expwf-job: var(--a4-chart-7, #4338ca); --expwf-timer: var(--a4-warn, #92400e); --expwf-state: var(--a4-chart-3, #059669); --expwf-condition: var(--a4-chart-5, #db2777); --expwf-by-callback: var(--a4-chart-2, #ea580c); --expwf-by-join: var(--a4-chart-6, #15803d); }
+
+/* Header, versions, toolbar and bindings above the canvas. */
+.expwf-header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-2); margin: 0 0 var(--a4-space-3); }
+.expwf-header-name { margin-right: var(--a4-space-2); font-size: var(--a4-text-l); }
+.expwf-header-line { flex: 1 0 100%; color: var(--a4-muted, #475569); font-size: var(--a4-text-s); }
+.expwf-chip { display: inline-flex; align-items: center; gap: var(--a4-space-1); margin: 0 var(--a4-space-2) var(--a4-space-1) 0; padding: 2px var(--a4-space-3); font-size: var(--a4-text-s); color: var(--a4-ink, #1e293b); background: var(--a4-card, #fff); border: 1px solid var(--a4-line, #cbd5e1); border-radius: 999px; }
+.expwf-header .expwf-chip { margin: 0; }
+.expwf-chip-switch { margin: 0 0 0 var(--a4-space-1); }
+.expwf-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-2); margin: 0 0 var(--a4-space-3); }
+.expwf-toolbar .expwf-tool-group { display: inline-flex; flex-wrap: nowrap; gap: var(--a4-space-2); margin-inline-start: auto; }
+.expwf-bindings { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-2); margin: 0 0 var(--a4-space-3); }
+.expwf-bindings .expwf-chip { margin: 0; }
+.expwf-binding-break { flex: 0 0 100%; height: 0; }
+.expwf-binding-form { flex: 1 0 100%; max-width: 26em; padding: var(--a4-space-3); background: var(--a4-card, #fff); border: 1px solid var(--a4-line, #cbd5e1); border-radius: var(--a4-radius-s); }
+.expwf-binding-form .a4-btn { margin: 0 var(--a4-space-2) 0 0; }
+.expwf-binding-form .expwf-radio-list { max-height: 12em; overflow-y: auto; padding: var(--a4-space-1) var(--a4-space-2); border: 1px solid var(--a4-line, #cbd5e1); border-radius: var(--a4-radius-s); }
+.expwf-binding-form .expwf-radio-filter { margin-bottom: var(--a4-space-1); }
+.expwf-binding-form label.expwf-choice[hidden] { display: none; }
+.expwf-binding-form .expwf-test-search-row { margin-top: var(--a4-space-1); }
+.expwf-versions { margin: 0 0 var(--a4-space-3); }
+.expwf-versions h2, .expwf-test h2, .expwf-findings-title { display: flex; align-items: center; gap: var(--a4-space-2); }
+.expwf-version-list { list-style: none; margin: 0; padding: 0; }
+.expwf-version-row { display: flex; flex-wrap: wrap; gap: var(--a4-space-2); align-items: center; padding: 2px 0; }
+.expwf-version-more { margin: var(--a4-space-1) 0 0; color: var(--a4-muted, #475569); }
+.expwf-dialog { margin-top: var(--a4-space-2); padding: var(--a4-space-3); background: var(--a4-bad-bg, #fef2f2); border: 1px solid var(--a4-bad-line, #fecaca); border-radius: var(--a4-radius-s); }
+.expwf-dialog .a4-btn { margin: var(--a4-space-2) var(--a4-space-2) 0 0; }
+/* An icon-only control keeps its name in .a4-sr-only. */
+.expwf-icon-btn { min-width: var(--a4-control-h); padding-inline: var(--a4-space-2); }
+
+/* Findings list above the canvas. */
+.expwf-findings:empty { display: none; }
+.expwf-findings { margin: 0 0 var(--a4-space-3); padding: var(--a4-space-3); background: var(--a4-bad-bg, #fef2f2); border: 1px solid var(--a4-bad-line, #fecaca); border-radius: var(--a4-radius-s); }
+.expwf-findings-title { margin: 0 0 var(--a4-space-2); font-size: var(--a4-text-m); color: var(--a4-bad, #b91c1c); }
+.expwf-findings-list { margin: 0; padding: 0; list-style: none; color: var(--a4-bad, #b91c1c); }
+.expwf-findings-list li { margin: 0 0 var(--a4-space-1); }
+/* Every finding is the same row: place in bold, then the text; the whole row shows the place. */
+.expwf-finding-link { display: block; width: 100%; margin: 0; padding: 2px 0; font: inherit; font-size: var(--a4-text-s); text-align: left; white-space: normal; color: inherit; background: none; border: 0; cursor: pointer; }
+.expwf-finding-link:hover .expwf-finding-text, .expwf-finding-link:focus-visible .expwf-finding-text { text-decoration: underline; }
+.expwf-finding-link:focus-visible { outline: 2px solid var(--a4-ring, #c2410c); outline-offset: 2px; }
+.expwf-finding-place { font-weight: var(--a4-weight-strong); }
+.expwf-finding-place::after { content: ": "; }
+/* Not on a canvas node itself: its holder carries the outline, two would draw a double frame. */
+.expwf-has-finding:not(.x6-node) { outline: 2px solid var(--a4-bad, #b91c1c); }
+.x6-node.expwf-has-finding .expwf-stage-holder { outline: 2px solid var(--a4-bad, #b91c1c); }
+.x6-edge.expwf-has-finding .expwf-edge { stroke: var(--a4-bad, #b91c1c); stroke-width: 4px; }
+
+/* Work area: canvas and side panel; below 1100px the panel moves under the canvas. */
+.expwf-workarea { display: flex; gap: var(--a4-space-4); align-items: flex-start; }
+.expwf-canvas-wrap { position: relative; flex: 1 1 auto; min-width: 0; }
+/* X6's autoResize sizes the canvas to its parent: the parent holds the canvas alone and has a height of its own, or the
+   canvas, the foot below it and the parent grew one another without end. The overview sits in it too, absolute, over
+   the canvas's corner. */
+.expwf-canvas-box { position: relative; height: clamp(560px, 70vh, 960px); }
+.expwf-canvas { box-sizing: border-box; height: 100%; border: 1px solid var(--a4-line, #cbd5e1); border-radius: var(--a4-radius-s); background-color: var(--a4-surface, #fff); background-image: radial-gradient( var(--a4-line, #cbd5e1) 1px, transparent 1px ); background-size: 20px 20px; }
+/* The X6 graph fills the canvas host and does its own panning and zoom; the host does not scroll. D:migrate-workflow-canvas-to-x6/8 */
+.expwf-canvas .x6-graph { min-height: 560px; }
+.expwf-canvas { overflow: hidden; }
+/* Palette and legend in a row under the canvas: nothing covers a box, and fit to window sees the whole canvas. */
+.expwf-canvas-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--a4-space-2) var(--a4-space-3); margin: var(--a4-space-2) 0 0; }
+.expwf-palette { display: flex; flex-wrap: wrap; gap: var(--a4-space-2); }
+.expwf-palette .a4-btn { padding-inline: var(--a4-space-2); border-style: dashed; background-color: var(--a4-surface, #fff); }
+.expwf-palette .expwf-by-person, .expwf-palette .expwf-by-job, .expwf-palette .expwf-by-timer, .expwf-palette .expwf-by-state, .expwf-palette .expwf-by-condition, .expwf-palette .expwf-by-callback, .expwf-palette .expwf-by-join { border-left-width: 3px; border-left-style: solid; }
+.expwf-legend { margin-left: auto; display: flex; flex-wrap: wrap; gap: var(--a4-space-3); padding: 2px var(--a4-space-3); font-size: var(--a4-text-xs); color: var(--a4-ink, #1e293b); background: var(--a4-surface, #fff); border: 1px solid var(--a4-line, #cbd5e1); border-radius: 999px; pointer-events: none; }
+.expwf-legend .expwf-legend-item { display: inline-flex; align-items: center; gap: var(--a4-space-1); border-left: 0; }
+.expwf-legend-swatch { display: inline-block; width: .9em; height: 3px; background: currentColor; }
+.expwf-legend .expwf-by-person { color: var(--expwf-person); }
+.expwf-legend .expwf-by-job { color: var(--expwf-job); }
+.expwf-legend .expwf-by-timer { color: var(--expwf-timer); }
+.expwf-legend .expwf-by-state { color: var(--expwf-state); }
+.expwf-legend .expwf-by-condition { color: var(--expwf-condition); }
+.expwf-legend .expwf-by-callback { color: var(--expwf-by-callback); }
+.expwf-legend .expwf-by-join { color: var(--expwf-by-join); }
+.expwf-legend-text { color: var(--a4-ink, #1e293b); }
+
+/* Stage box (the HTML of the X6 stage node), ports, edges, labels and selection. Colours only from tokens.
+   D:migrate-workflow-canvas-to-x6/7, /8 */
+.expwf-canvas .expwf-stage-holder { box-sizing: border-box; width: 100%; height: 100%; overflow: hidden; color: var(--a4-ink, #1e293b); background: var(--a4-card, #fff); border: 1px solid var(--a4-line, #cbd5e1); border-radius: var(--a4-radius-s); box-shadow: var(--a4-shadow-m); }
+.expwf-minimap-stage { box-sizing: border-box; width: 100%; height: 100%; background: var(--a4-card, #fff); border: 1px solid var(--a4-line-strong, #94a3b8); border-radius: var(--a4-radius-s); }
+.x6-node.expwf-selected .expwf-stage-holder { border-color: var(--a4-accent, #f15a28); box-shadow: 0 0 0 2px var(--a4-accent, #f15a28); }
+/* Hover only darkens the border: it must not look like the selection. D:fix-workflow-editor-usability/6 */
+.expwf-canvas .x6-node:not(.expwf-selected) .expwf-stage-holder:hover { border-color: var(--a4-line-strong, #94a3b8); }
+.expwf-canvas .expwf-stage-holder:focus-visible { outline: 2px solid var(--a4-ring, #c2410c); outline-offset: 3px; }
+.expwf-canvas .expwf-port { fill: var(--a4-surface, #fff); stroke: var(--a4-line-strong, #94a3b8); stroke-width: 2px; }
+.expwf-canvas .expwf-port-out:hover, .expwf-canvas .expwf-port.x6-port-highlight, .expwf-canvas .x6-available-magnet { stroke: var(--a4-accent, #f15a28); }
+.expwf-canvas .expwf-edge { color: var(--a4-muted, #475569); stroke: var(--a4-muted, #475569); stroke-width: 3px; fill: none; }
+.x6-edge.expwf-edge-selected .expwf-edge { color: var(--a4-accent, #f15a28); stroke: var(--a4-accent, #f15a28); }
+/* The arrowhead handle of the selected edge shows without hover (touch has none). */
+.x6-edge.expwf-edge-selected .tools, .x6-edge.expwf-edge-selected .arrowheads { opacity: 1; }
+.x6-edge .arrowheads .arrowhead, .x6-edge.expwf-edge-selected .tools path { fill: var(--a4-accent, #f15a28); stroke: var(--a4-surface, #fff); }
+/* Labels by trigger: pill border and text in the trigger colour. */
+.expwf-canvas .expwf-label-body { fill: var(--a4-card, #fff); stroke: var(--a4-line, #cbd5e1); }
+.expwf-canvas .expwf-label-text { fill: var(--a4-ink, #1e293b); font-size: var(--a4-text-xs); }
+.expwf-canvas .expwf-label-body.expwf-by-person { stroke: var(--expwf-person); }
+.expwf-canvas .expwf-label-body.expwf-by-job { stroke: var(--expwf-job); }
+.expwf-canvas .expwf-label-body.expwf-by-timer { stroke: var(--expwf-timer); }
+.expwf-canvas .expwf-label-body.expwf-by-state { stroke: var(--expwf-state); }
+.expwf-canvas .expwf-label-body.expwf-by-condition { stroke: var(--expwf-condition); }
+.expwf-canvas .expwf-label-body.expwf-by-callback { stroke: var(--expwf-by-callback); }
+.expwf-canvas .expwf-label-body.expwf-by-join { stroke: var(--expwf-by-join); }
+.expwf-canvas .expwf-label-text.expwf-by-person { fill: var(--expwf-person); }
+.expwf-canvas .expwf-label-text.expwf-by-job { fill: var(--expwf-job); }
+.expwf-canvas .expwf-label-text.expwf-by-timer { fill: var(--expwf-timer); }
+.expwf-canvas .expwf-label-text.expwf-by-state { fill: var(--expwf-state); }
+.expwf-canvas .expwf-label-text.expwf-by-condition { fill: var(--expwf-condition); }
+.expwf-canvas .expwf-label-text.expwf-by-callback { fill: var(--expwf-by-callback); }
+.expwf-canvas .expwf-label-text.expwf-by-join { fill: var(--expwf-by-join); }
+.expwf-by-icon { margin-inline-start: var(--a4-space-1); color: var(--expwf-state); }
+.expwf-by-icon-condition { color: var(--expwf-condition); }
+/* One bordered row per condition test in the side panel. D:add-workflow-condition-transitions/7 */
+.expwf-condition-row { display: flex; flex-direction: column; gap: var(--a4-space-1); margin-bottom: var(--a4-space-2); }
+.expwf-condition-add { margin-top: var(--a4-space-2); }
+/* Overview (MiniMap) in its host beside the canvas, hidden with the side panel layout below 1100px. */
+.expwf-map { position: absolute; right: var(--a4-space-2); bottom: var(--a4-space-2); z-index: 1; background: var(--a4-surface, #fff); border: 1px solid var(--a4-line, #cbd5e1); border-radius: var(--a4-radius-s); box-shadow: var(--a4-shadow-s); }
+.expwf-map .x6-widget-minimap { background-color: var(--a4-surface, #fff); }
+.expwf-map .x6-widget-minimap-viewport { border-color: var(--a4-accent, #f15a28); }
+.expwf-map .x6-widget-minimap-viewport-zoom { background-color: var(--a4-surface, #fff); border-color: var(--a4-accent, #f15a28); }
+.x6-widget-snapline-vertical, .x6-widget-snapline-horizontal { stroke: var(--a4-accent, #f15a28); }
+@media (max-width: 1100px) { .expwf-map { display: none; } }
+/* Long-press menus and touch: larger targets with a coarse pointer (the port and handle sizes are set in the canvas module). */
+@media (pointer: coarse) {
+  .expwf-canvas .expwf-stage-holder button, .expwf-canvas .expwf-stage-holder .expwf-icon-btn { min-height: 44px; min-width: 44px; }
+  .expwf-canvas .expwf-edge { stroke-width: 4px; }
+}
+.expwf-stage-box { position: relative; padding: var(--a4-space-2) var(--a4-space-3); font-size: var(--a4-text-s); line-height: var(--a4-leading-tight); }
+.expwf-start { border-left: 4px solid var(--a4-accent, #f15a28); border-radius: var(--a4-radius-s) 0 0 var(--a4-radius-s); }
+/* Dot and name on one line; description, kind and marks below. */
+.expwf-dot { display: inline-block; width: 10px; height: 10px; margin-right: var(--a4-space-2); border-radius: 50%; vertical-align: 1px; background: var(--a4-muted, #475569); }
+.expwf-stage-name { display: inline; font-size: var(--a4-text-m); font-weight: var(--a4-weight-strong); }
+.expwf-stage-name::after { content: ""; display: block; }
+.expwf-stage-desc { margin: var(--a4-space-1) 0 0; color: var(--a4-muted, #475569); }
+.expwf-stage-kind { display: inline-block; margin: var(--a4-space-1) 0 0; font-size: var(--a4-text-xs); color: var(--a4-muted, #475569); }
+.expwf-start-mark, .expwf-job-badge { display: inline-block; margin-left: var(--a4-space-1); padding: 0 6px; font-size: var(--a4-text-xs); line-height: 1.5; border-radius: 999px; }
+.expwf-lock-mark { display: inline-block; margin-left: var(--a4-space-1); padding: 0 6px; font-size: var(--a4-text-xs); line-height: 1.5; border: 1px solid currentColor; border-radius: 999px; color: var(--a4-muted, #475569); }
+.expwf-panel label.expwf-choice:has(.expwf-choice-hint) { flex-wrap: wrap; }
+.expwf-choice-hint { flex-basis: 100%; font-size: var(--a4-text-xs); color: var(--a4-muted, #475569); }
+.expwf-start-mark { color: var(--a4-accent-text, #9a3412); border: 1px solid currentColor; }
+.expwf-job-badge { color: var(--a4-surface, #fff); background: var(--expwf-job); }
+.expwf-dot-draft { background: var(--a4-disabled, #94a3b8); }
+.expwf-dot-waiting { background: var(--expwf-person); }
+.expwf-dot-published { background: var(--a4-ok, #166534); }
+.expwf-dot-closed { background: var(--a4-bad, #b91c1c); }
+/* The six stage colours keep their classes (definitions store the values); they render from the chart tokens. */
+.expwf-swatch-0 { background: var(--a4-chart-1, #2563eb); }
+.expwf-swatch-1 { background: var(--a4-chart-6, #15803d); }
+.expwf-swatch-2 { background: var(--a4-chart-4, #d97706); }
+.expwf-swatch-3 { background: var(--a4-chart-8, #dc2626); }
+.expwf-swatch-4 { background: var(--a4-chart-7, #4338ca); }
+.expwf-swatch-5 { background: var(--a4-disabled, #94a3b8); }
+/* Transition rows inside the box. */
+.expwf-stage-box .expwf-plain { margin: var(--a4-space-2) 0 0; }
+.expwf-stage-box .expwf-plain > li { display: flex; align-items: center; gap: var(--a4-space-1); min-height: 24px; margin: 2px 0 0; padding: 0 0 0 var(--a4-space-2); font-size: var(--a4-text-xs); }
+.expwf-transition-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; appearance: none; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
+.expwf-transition-name:focus-visible { outline: 2px solid var(--a4-ring, #c2410c); outline-offset: 1px; }
+.expwf-stage-box .expwf-remove { flex: 0 0 auto; min-width: 22px; min-height: 22px; margin: 0; padding: 0; color: var(--a4-muted, #475569); }
+.expwf-stage-box .expwf-remove:hover:not([disabled]) { color: var(--a4-bad, #b91c1c); border-color: transparent; }
+.expwf-stage-box .expwf-remove .a4-icon { width: 12px; height: 12px; }
+.expwf-outward-mark { display: inline-block; margin-left: var(--a4-space-1); vertical-align: middle; color: var(--a4-warn, #92400e); }
+li.expwf-outward { border-left: 3px solid var(--a4-warn, #92400e); }
+
+/* Edge labels: pills on the path, in the transition colour. */
+.expwf-edge-icon { order: -1; }
+
+/* Side panel: a card with small uppercase section labels and full-width admin4 fields. */
+.expwf-panel { flex: 0 0 22em; max-width: 30%; box-sizing: border-box; padding: var(--a4-space-4); background: var(--a4-card, #fff); border: 1px solid var(--a4-line, #cbd5e1); border-radius: var(--a4-radius-s); overflow-wrap: anywhere; }
+.expwf-panel-title { display: flex; align-items: center; gap: var(--a4-space-2); margin: 0 0 var(--a4-space-3); font-size: var(--a4-text-l); }
+.expwf-panel-empty { margin: 0 0 var(--a4-space-3); color: var(--a4-muted, #475569); font-size: var(--a4-text-s); }
+.expwf-field { margin: 0 0 var(--a4-space-4); }
+.expwf-panel .expwf-field-label, .expwf-binding-form .expwf-field-label { display: block; margin: 0 0 var(--a4-space-1); font-size: var(--a4-text-xs); font-weight: var(--a4-weight-strong); letter-spacing: var(--a4-tracking); text-transform: uppercase; color: var(--a4-muted, #475569); }
+.expwf-panel .expwf-input, .expwf-binding-form .expwf-input { display: block; width: 100%; box-sizing: border-box; }
+.expwf-panel .expwf-number { width: 8em; }
+.expwf-panel .expwf-tokens-extra { margin-top: var(--a4-space-1); }
+.expwf-field-hint { margin: var(--a4-space-1) 0 0; font-size: var(--a4-text-xs); line-height: var(--a4-leading-tight); color: var(--a4-muted, #475569); }
+.expwf-subfield { margin: var(--a4-space-2) 0 0; padding-left: var(--a4-space-3); border-left: 2px solid var(--a4-line, #cbd5e1); }
+.expwf-subfield.expwf-field { margin-bottom: 0; }
+.expwf-duration { display: flex; flex-wrap: wrap; gap: var(--a4-space-2); align-items: stretch; }
+.expwf-duration .expwf-number { width: 6em; flex: 0 0 auto; }
+.expwf-duration .expwf-segment { flex: 1 1 100%; }
+.expwf-duration .expwf-segment-button { white-space: nowrap; }
+.expwf-choices { display: flex; flex-direction: column; gap: 2px; }
+.expwf-panel label.expwf-choice, .expwf-panel label.expwf-check, .expwf-binding-form label.expwf-choice { display: flex; align-items: center; gap: var(--a4-space-2); margin: 0; font-size: var(--a4-text-s); font-weight: normal; color: var(--a4-ink, #1e293b); cursor: pointer; }
+.expwf-panel .expwf-choice-input, .expwf-panel .expwf-check input, .expwf-panel .expwf-toggle { margin: 0; accent-color: var(--a4-accent-strong, #c2410c); }
+.expwf-group { padding-left: var(--a4-space-3); border-left: 2px solid var(--a4-line, #cbd5e1); }
+.expwf-state-line { margin: 0; font-size: var(--a4-text-s); }
+.expwf-panel .a4-btn { white-space: normal; text-align: left; }
+input.expwf-swatch { appearance: none; width: 22px; height: 22px; margin: 0 var(--a4-space-1) 0 0; border-radius: 50%; border: 2px solid transparent; cursor: pointer; vertical-align: middle; }
+input.expwf-swatch:checked { border-color: var(--a4-ink, #1e293b); box-shadow: 0 0 0 2px var(--a4-surface, #fff) inset; }
+input.expwf-swatch:focus-visible { outline: 2px solid var(--a4-ring, #c2410c); outline-offset: 2px; }
+/* The chosen colour also shows a check mark, not only a border. D:fix-workflow-editor-usability/6 */
+.expwf-swatches { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-1); }
+.expwf-swatch-choice { position: relative; display: inline-flex; }
+.expwf-swatch-choice input.expwf-swatch { margin: 0; }
+.expwf-swatch-choice .expwf-swatch-check { position: absolute; top: 4px; left: 4px; width: 14px; height: 14px; color: var(--a4-surface, #fff); pointer-events: none; display: none; }
+.expwf-swatch-choice input.expwf-swatch:checked + .expwf-swatch-check { display: block; }
+/* "Fired by": one segmented control over the panel width. */
+.expwf-segment { display: flex; width: 100%; border: 1px solid var(--a4-line-strong, #94a3b8); border-radius: var(--a4-radius-s); overflow: hidden; }
+.expwf-segment-button { flex: 1 1 0; appearance: none; min-height: var(--a4-control-h); border: 0; border-right: 1px solid var(--a4-line-strong, #94a3b8); background: var(--a4-card, #fff); color: var(--a4-ink, #1e293b); padding: var(--a4-space-1) var(--a4-space-2); cursor: pointer; font: inherit; font-size: var(--a4-text-s); }
+.expwf-segment-button:last-child { border-right: 0; }
+.expwf-segment-button[aria-pressed="true"] { background: var(--a4-accent-strong, #c2410c); color: var(--a4-on-accent, #fff); font-weight: var(--a4-weight-strong); }
+.expwf-segment-button:disabled { opacity: .5; cursor: not-allowed; }
+.expwf-segment-button:focus-visible { outline: 2px solid var(--a4-ring, #c2410c); outline-offset: -2px; }
+/* Actions on entering / of a transition: rows, then the add buttons, which wrap. */
+.expwf-action-rows { display: flex; flex-direction: column; gap: var(--a4-space-2); }
+.expwf-action-row { padding: var(--a4-space-2); background: var(--a4-soft, #f1f5f9); border: 1px solid var(--a4-line, #cbd5e1); border-radius: var(--a4-radius-s); }
+.expwf-action-row > .expwf-field { margin: var(--a4-space-2) 0 0; }
+.expwf-action-head { display: flex; align-items: center; gap: var(--a4-space-1); }
+.expwf-action-name { flex: 1 1 auto; font-size: var(--a4-text-s); font-weight: var(--a4-weight-strong); }
+.expwf-action-remove { flex: 0 0 auto; }
+.expwf-action-add { display: flex; flex-wrap: wrap; gap: var(--a4-space-1); margin-top: var(--a4-space-2); }
+.expwf-action-add .a4-btn { max-width: 100%; }
+.expwf-action-raw .expwf-input { width: 100%; }
+
+/* Workflow list. */
+/* As the editor's canvas: X6 sizes the graph to its parent, so the parent holds it alone and has the height. */
+.expwf-minigraph-box { height: 200px; margin: var(--a4-space-2) 0; }
+.expwf-minigraph { position: relative; box-sizing: border-box; height: 100%; overflow: hidden; border: 1px solid var(--a4-line, #cbd5e1); border-radius: var(--a4-radius-s); }
+.expwf-minigraph .expwf-stage-holder { box-sizing: border-box; width: 100%; height: 100%; overflow: hidden; padding: var(--a4-space-1) var(--a4-space-2); font-size: var(--a4-text-s); color: var(--a4-ink, #1e293b); background: var(--a4-card, #fff); border: 1px solid var(--a4-line, #cbd5e1); border-radius: var(--a4-radius-s); }
+.expwf-minigraph .expwf-port { fill: var(--a4-surface, #fff); stroke: var(--a4-line-strong, #94a3b8); stroke-width: 2px; }
+.expwf-minigraph .expwf-edge { color: var(--a4-muted, #475569); stroke: var(--a4-muted, #475569); stroke-width: 2px; fill: none; }
+.expwf-minigraph .x6-node.expwf-current-stage .expwf-stage-holder { outline: 3px solid var(--a4-accent, #f15a28); outline-offset: 1px; }
+/* Overview page. */
+.expwf-warnings { margin: 0 0 var(--a4-space-3); padding-left: var(--a4-space-5); color: var(--a4-bad, #b91c1c); }
+
+/* Editorial dashboard as a Kanban board in the admin4 look: a compact filter row, per workflow a frame that
+   scrolls in both directions (so the column headers stay at its top), equal columns as light frame cards, white
+   cards with a stripe in the stage colour. --expwf-stage is the stage colour: the swatch, else the kind colour. */
+.expwf-filters { display: flex; flex-wrap: wrap; gap: var(--a4-space-2); align-items: center; padding: var(--a4-space-2) var(--a4-space-3); background: var(--a4-card, #fff); border: 1px solid var(--a4-line, #cbd5e1); border-radius: var(--a4-radius-s); box-shadow: var(--a4-shadow-s); }
+.expwf-filters-icon { color: var(--a4-muted, #475569); }
+.expwf-filters .expwf-filter { width: 10em; min-height: 0; }
+.expwf-filters .expwf-filter-short { width: 6.5em; }
+.expwf-check { display: inline-flex; align-items: center; gap: var(--a4-space-1); white-space: nowrap; font-weight: normal; }
+.expwf-chip-toggle { padding: 2px var(--a4-space-3); font-size: var(--a4-text-s); color: var(--a4-ink, #1e293b); border: 1px solid var(--a4-line, #cbd5e1); border-radius: 999px; cursor: pointer; }
+.expwf-chip-toggle:has(input:checked) { color: var(--a4-accent-text, #9a3412); border-color: var(--a4-accent-strong, #c2410c); background: var(--a4-accent-soft); }
+.expwf-chip-toggle input { margin: 0; accent-color: var(--a4-accent-strong, #c2410c); }
+.expwf-board { margin: var(--a4-space-5) 0 0; }
+.expwf-board-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-2) var(--a4-space-3); margin: 0 0 var(--a4-space-2); }
+.expwf-board-title { display: flex; align-items: center; gap: var(--a4-space-2); margin: 0; }
+.expwf-board-id { font-size: var(--a4-text-xs); color: var(--a4-muted, #475569); }
+.expwf-board-hint, .expwf-scroll-hint { display: inline-flex; align-items: center; gap: var(--a4-space-1); font-size: var(--a4-text-xs); color: var(--a4-muted, #475569); }
+.expwf-board-hint { margin-left: auto; }
+.expwf-scroll-hint[hidden] { display: none; }
+.expwf-board-frame { position: relative; }
+/* The shades at the edges say "more stages there"; expworkflow_board.js sets expwf-more-left/right. */
+.expwf-board-frame::before, .expwf-board-frame::after { content: ""; position: absolute; top: 0; bottom: var(--a4-space-2); width: var(--a4-space-6); pointer-events: none; opacity: 0; transition: opacity var(--a4-duration) ease; z-index: calc( var(--a4-z-sticky) + 1 ); }
+.expwf-board-frame::before { left: 0; background: linear-gradient( to right, var(--a4-head-bg, #e2e8f0), transparent ); }
+.expwf-board-frame::after { right: 0; background: linear-gradient( to left, var(--a4-head-bg, #e2e8f0), transparent ); }
+.expwf-more-left .expwf-board-frame::before, .expwf-more-right .expwf-board-frame::after { opacity: 1; }
+.expwf-columns { display: flex; gap: var(--a4-space-3); align-items: flex-start; max-height: max( 28rem, calc( 100vh - 14rem ) ); overflow: auto; padding: 0 0 var(--a4-space-2); overscroll-behavior-x: contain; }
+.expwf-columns:focus-visible { outline: 2px solid var(--a4-ring, #c2410c); outline-offset: 2px; }
+.expwf-column { --expwf-stage: var(--a4-line-strong, #94a3b8); flex: 1 1 0; min-width: 17rem; box-sizing: border-box; padding: 0 var(--a4-space-2) var(--a4-space-2); background: var(--a4-soft, #f1f5f9); border: 1px solid var(--a4-line, #cbd5e1); border-radius: var(--a4-radius); transition: border-color var(--a4-duration) ease, background-color var(--a4-duration) ease; }
+.expwf-kind-draft { --expwf-stage: var(--a4-disabled, #94a3b8); }
+.expwf-kind-waiting { --expwf-stage: var(--expwf-person); }
+.expwf-kind-published { --expwf-stage: var(--a4-ok, #166534); }
+.expwf-kind-closed { --expwf-stage: var(--a4-bad, #b91c1c); }
+.expwf-stage-0 { --expwf-stage: var(--a4-chart-1, #2563eb); }
+.expwf-stage-1 { --expwf-stage: var(--a4-chart-6, #15803d); }
+.expwf-stage-2 { --expwf-stage: var(--a4-chart-4, #d97706); }
+.expwf-stage-3 { --expwf-stage: var(--a4-chart-8, #dc2626); }
+.expwf-stage-4 { --expwf-stage: var(--a4-chart-7, #4338ca); }
+.expwf-stage-5 { --expwf-stage: var(--a4-disabled, #94a3b8); }
+/* Column header: a white card with a top edge in the stage colour, sticky at the top of the board frame. */
+.expwf-column-head { position: sticky; top: 0; z-index: var(--a4-z-sticky); display: flex; align-items: center; gap: var(--a4-space-2); margin: 0 calc( -1 * var(--a4-space-2) ) var(--a4-space-2); padding: var(--a4-space-2) var(--a4-space-2) var(--a4-space-2) var(--a4-space-3); background: var(--a4-card, #fff); border-bottom: 1px solid var(--a4-line, #cbd5e1); border-top: 3px solid var(--expwf-stage); border-radius: var(--a4-radius) var(--a4-radius) 0 0; }
+.expwf-column-head .expwf-dot { flex: 0 0 auto; margin: 0; }
+.expwf-column-name { flex: 1 1 auto; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--a4-text-m); font-weight: var(--a4-weight-heading); color: var(--a4-ink, #1e293b); }
+.expwf-count { flex: 0 0 auto; min-width: 1.6em; padding: 0 var(--a4-space-2); font-size: var(--a4-text-xs); font-weight: var(--a4-weight-strong); text-align: center; color: var(--a4-ink, #1e293b); background: var(--a4-soft, #f1f5f9); border-radius: 999px; font-variant-numeric: tabular-nums; }
+.expwf-collapse { flex: 0 0 auto; min-width: 0; padding-inline: var(--a4-space-1); color: var(--a4-muted, #475569); }
+/* Collapsed: a narrow strip with the name turned upright and the count, like a hidden board column. */
+.expwf-column.expwf-collapsed { flex: 0 0 2.75rem; min-width: 0; padding: 0; }
+.expwf-collapsed .expwf-column-body { display: none; }
+.expwf-collapsed .expwf-column-head { position: static; flex-direction: column; margin: 0; padding: var(--a4-space-2) 0; border-bottom: 0; border-radius: var(--a4-radius); }
+.expwf-collapsed .expwf-column-head .expwf-collapse { order: -1; }
+.expwf-collapsed .expwf-column-name { writing-mode: vertical-rl; max-height: 16rem; font-size: var(--a4-text-s); }
+.expwf-cards { display: flex; flex-direction: column; gap: var(--a4-space-2); margin: 0; padding: 0; list-style: none; }
+/* Cards: white, a 4px stripe in the stage colour on the left, lifted on hover. */
+.expwf-card { margin: 0; padding: var(--a4-space-2) var(--a4-space-3); background: var(--a4-card, #fff); border: 1px solid var(--a4-line, #cbd5e1); border-left: 4px solid var(--expwf-stage); border-radius: var(--a4-radius-s); box-shadow: var(--a4-shadow-s); transition: box-shadow var(--a4-duration) ease, border-color var(--a4-duration) ease; }
+.expwf-card:hover { border-color: var(--a4-line-strong, #94a3b8); border-left-color: var(--expwf-stage); box-shadow: var(--a4-shadow-m); }
+.expwf-card[draggable="true"] { cursor: grab; }
+.expwf-card-head { display: flex; align-items: center; gap: var(--a4-space-2); min-height: 24px; }
+.expwf-card-ref { font-size: var(--a4-text-s); font-weight: var(--a4-weight-strong); color: var(--a4-muted, #475569); font-variant-numeric: tabular-nums; }
+.expwf-card-class { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.expwf-avatars { display: inline-flex; margin-left: auto; }
+.expwf-avatar { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-left: -4px; font-size: var(--a4-text-xs); font-weight: var(--a4-weight-strong); line-height: 1; color: var(--a4-on-accent, #fff); background: var(--a4-accent-strong, #c2410c); border: 2px solid var(--a4-card, #fff); border-radius: 50%; }
+.expwf-avatar-more { color: var(--a4-ink, #1e293b); background: var(--a4-soft, #f1f5f9); }
+.expwf-card-name { margin: var(--a4-space-1) 0 var(--a4-space-2); font-size: var(--a4-text-m); font-weight: var(--a4-weight-strong); line-height: var(--a4-leading-tight); overflow-wrap: anywhere; }
+.expwf-card-name a { color: var(--a4-ink, #1e293b); text-decoration: none; }
+.expwf-card-name a:hover, .expwf-card-name a:focus-visible { color: var(--a4-accent-text, #9a3412); text-decoration: underline; }
+.expwf-card-meta { display: flex; flex-wrap: wrap; gap: 2px var(--a4-space-3); margin: 0 0 var(--a4-space-2); padding: 0; list-style: none; color: var(--a4-muted, #475569); font-size: var(--a4-text-xs); }
+.expwf-card-meta > li { display: inline-flex; align-items: center; gap: var(--a4-space-1); white-space: nowrap; }
+.expwf-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-1); padding-top: var(--a4-space-2); border-top: 1px solid var(--a4-line, #cbd5e1); }
+.expwf-card-actions:empty { display: none; }
+.expwf-card-actions .a4-btn { white-space: normal; }
+.expwf-card-cancel { padding-top: var(--a4-space-1); }
+.expwf-card-cancel .a4-input { width: 100%; }
+.expwf-card-tab { margin-left: auto; }
+.expwf-overdue { box-shadow: inset 0 0 0 1px var(--a4-bad-line, #fecaca); }
+.expwf-overdue-text, .expwf-card-meta > li.expwf-overdue-text { color: var(--a4-bad, #b91c1c); font-weight: var(--a4-weight-strong); }
+.expwf-column-empty { margin: 0; padding: var(--a4-space-5) var(--a4-space-2); text-align: center; font-style: italic; color: var(--a4-muted, #475569); font-size: var(--a4-text-s); }
+.expwf-paging { display: flex; align-items: center; justify-content: space-between; gap: var(--a4-space-1); margin: var(--a4-space-2) 0 0; }
+/* Drag and drop: the dragged card fades, a column that can take it is outlined in the accent, one that cannot is muted. */
+.expwf-dragging { opacity: .5; }
+.expwf-drag-active .expwf-drop-ok { border: 2px dashed var(--a4-accent-strong, #c2410c); }
+.expwf-drag-active .expwf-drop-ok.expwf-drop-over { background: var(--a4-accent-soft); }
+.expwf-drag-active .expwf-drop-no { opacity: .6; }
+.expwf-drag-active .expwf-drop-no.expwf-drop-over { cursor: not-allowed; }
+
+/* Editor Test panel: a card like the side panel. */
+.expwf-test { margin: var(--a4-space-4) 0; padding: var(--a4-space-4); background: var(--a4-card, #fff); border: 1px solid var(--a4-line, #cbd5e1); border-radius: var(--a4-radius-s); }
+.expwf-test-title { margin: 0 0 var(--a4-space-3); font-size: var(--a4-text-l); }
+.expwf-test .expwf-field { max-width: 36em; }
+.expwf-test .expwf-field-label { display: block; margin: 0 0 var(--a4-space-1); font-size: var(--a4-text-xs); font-weight: var(--a4-weight-strong); letter-spacing: var(--a4-tracking); text-transform: uppercase; color: var(--a4-muted, #475569); }
+.expwf-test .expwf-test-node { display: block; width: 10em; }
+.expwf-test-search-row { display: flex; gap: var(--a4-space-2); }
+.expwf-test-search-row .a4-input { flex: 1 1 auto; min-width: 0; }
+.expwf-test-hits { margin: var(--a4-space-2) 0 0; }
+.expwf-test-hits .a4-btn { white-space: normal; text-align: left; }
+.expwf-test-none { color: var(--a4-muted, #475569); font-size: var(--a4-text-s); }
+.expwf-test-body .a4-btn { margin: 0 var(--a4-space-2) var(--a4-space-1) 0; }
+.expwf-test-stage { margin: 0 0 var(--a4-space-2); font-weight: var(--a4-weight-strong); }
+.expwf-test-steps { margin: var(--a4-space-3) 0 0; font-size: var(--a4-text-s); }
+.expwf-test-steps > li { padding: var(--a4-space-1) 0 var(--a4-space-1) var(--a4-space-3); border-left: 3px solid var(--expwf-person); margin: 0 0 var(--a4-space-1); }
+.expwf-test-sub { margin: 2px 0 0; color: var(--a4-muted, #475569); font-size: var(--a4-text-xs); }
+
+@media (max-width: 1100px) {
+  .expwf-workarea { flex-direction: column; align-items: stretch; }
+  .expwf-workarea > .expwf-panel { flex: 0 0 auto; max-width: none; width: 100%; }
+}
+@media (max-width: 600px) {
+  .expwf-column { min-width: 85vw; }
+  .expwf-board-hint { margin-left: 0; }
+}
+.expwf-flip { scale: -1 1; }
+
+/* ---- Publishing overview: figures on top, cards below. D:fix-workflow-designer-followups/4 ---- */
+.expwf-lead { max-width: 78ch; margin: 0 0 var(--a4-space-4); color: var(--a4-muted); }
+.expwf-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: var(--a4-space-3);
+  margin: 0 0 var(--a4-space-4);
+  padding: 0;
+  list-style: none;
+}
+.expwf-figures > .a4-card + .a4-card { margin-top: 0; }
+.expwf-figure { display: flex; flex-direction: column; justify-content: space-between; gap: var(--a4-space-2); }
+.expwf-figure-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--a4-space-2);
+  color: var(--a4-muted);
+  font-size: var(--a4-text-xs);
+  font-weight: var(--a4-weight-heading);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.expwf-figure-value { font-size: var(--a4-text-2xl); line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--a4-ink); }
+.expwf-figure-word { font-size: var(--a4-text-l); }
+.expwf-figure.is-attention .expwf-figure-value { color: var(--a4-warn); }
+.expwf-figure.is-bad .expwf-figure-value { color: var(--a4-bad); }
+.expwf-figure.is-ok .expwf-figure-value { color: var(--a4-ok); }
+/* Not colour alone: a problem figure carries a mark next to the number. */
+.expwf-figure:is(.is-attention, .is-bad) .expwf-figure-value::after { content: " !"; }
+
+.expwf-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--a4-space-4);
+  align-items: start;
+}
+.expwf-overview-grid > .a4-card + .a4-card { margin-top: 0; }
+.expwf-overview-wide { grid-column: 1 / -1; }
+.expwf-overview .a4-card.is-flush > .a4-card-body { padding: var(--a4-space-3) var(--a4-card-pad-x, var(--a4-space-4)); }
+.expwf-overview .a4-card.is-flush > p.a4-card-body { margin: 0; }
+.expwf-overview-lists > .a4-h3 { margin: var(--a4-space-4) 0 var(--a4-space-2); color: var(--a4-muted); font-size: var(--a4-text-s); }
+.expwf-overview-lists > .a4-h3:first-child { margin-top: 0; }
+.expwf-rows { margin: 0; padding: 0; list-style: none; }
+.expwf-rows > li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--a4-space-3);
+  padding: var(--a4-space-2) 0;
+  border-bottom: 1px solid var(--a4-line);
+}
+.expwf-rows > li:last-child { border-bottom: 0; }
+.expwf-rows.is-stacked > li { flex-direction: column; align-items: flex-start; gap: var(--a4-space-1); }
+.expwf-sep, .expwf-muted { color: var(--a4-muted); }
+.expwf-id { margin-inline-start: var(--a4-space-2); color: var(--a4-muted); font-size: var(--a4-text-xs); }
+.expwf-subtree { font-family: var(--a4-mono); opacity: 0.85; }
+.expwf-overview .expwf-warnings { margin: 0; padding: var(--a4-space-3) var(--a4-card-pad-x, var(--a4-space-4)); list-style: none; background: var(--a4-bad-bg); }
+.expwf-overview .expwf-warnings > li { display: flex; gap: var(--a4-space-2); align-items: baseline; }
+@media (max-width: 900px) {
+  .expwf-overview-grid { grid-template-columns: minmax(0, 1fr); }
+  .expwf-overview .expwf-table td:nth-child(3) .a4-badges { flex-direction: column; align-items: flex-start; }
+}
+/* Phone width: table rows become stacked blocks, so no table is wider than the card. */
+@media (max-width: 600px) {
+  .expwf-overview .expwf-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .expwf-overview .expwf-table, .expwf-overview .expwf-table tbody, .expwf-overview .expwf-table tr, .expwf-overview .expwf-table td { display: block; width: auto; }
+  .expwf-overview .expwf-table tr { padding: var(--a4-space-2) var(--a4-card-pad-x, var(--a4-space-4)); border-bottom: 1px solid var(--a4-line); }
+  .expwf-overview .expwf-table td { padding: var(--a4-space-1) 0 !important; border: 0; }
+  .expwf-figure-value { font-size: var(--a4-text-xl); }
+}
+/* Workflow tab: ended runs sit in one collapsed group. D:fix-workflow-browser-findings/7 */
+.expwf-ended-group > summary { cursor: pointer; font-weight: 600; color: var(--a4-ink); }
+.expwf-ended-group > .expwf-ended { margin-top: var(--a4-space-3); padding-top: var(--a4-space-3); border-top: 1px solid var(--a4-line); }
+.expwf-reviewer-group { display: flex; flex-direction: column; gap: var(--a4-space-2); margin: var(--a4-space-2) 0; }
+.expwf-reviewer-option { display: flex; align-items: center; gap: var(--a4-space-3); }
+/* The page of a mail approval link (approve_pagelayout.tpl): no admin frame, one narrow card. D:add-workflow-mail-approval-links/8 */
+.expwf-approve-page { margin: 0; padding: var(--a4-space-4); color: var(--a4-ink, #1e293b); background: var(--a4-soft, #f1f5f9); font-family: system-ui, sans-serif; line-height: 1.5; }
+.expwf-approve { box-sizing: border-box; max-width: 36rem; margin: var(--a4-space-4) auto; padding: var(--a4-space-4); background: var(--a4-card, #fff); border: 1px solid var(--a4-line, #cbd5e1); border-radius: var(--a4-radius); }
+.expwf-approve-title { margin: 0 0 var(--a4-space-3); font-size: var(--a4-text-l); }
+.expwf-approve-facts { margin: 0 0 var(--a4-space-3); padding: 0; list-style: none; }
+.expwf-approve-transition { font-weight: 600; }
+.expwf-approve-user, .expwf-approve-votes { margin: 0 0 var(--a4-space-3); color: var(--a4-muted, #475569); }
+.expwf-approve-form { display: flex; flex-direction: column; gap: var(--a4-space-2); }
+.expwf-approve-comment { box-sizing: border-box; width: 100%; padding: var(--a4-space-2); font: inherit; color: var(--a4-ink, #1e293b); background: var(--a4-card, #fff); border: 1px solid var(--a4-line, #cbd5e1); border-radius: var(--a4-radius-s); }
+.expwf-approve-required { color: var(--a4-muted, #475569); font-size: var(--a4-text-s); }
+.expwf-approve-button { align-self: flex-start; min-height: 44px; padding: var(--a4-space-2) var(--a4-space-4); font: inherit; font-weight: 600; color: var(--a4-card, #fff); background: var(--a4-chart-1, #2563eb); border: 0; border-radius: var(--a4-radius-s); cursor: pointer; }
+.expwf-approve-message { margin: 0 0 var(--a4-space-2); font-weight: 600; }
+.expwf-approve-ok { color: var(--a4-ok, #166534); }
+.expwf-approve-bad { color: var(--a4-bad, #b91c1c); }
+.expwf-approve-detail { margin: 0; color: var(--a4-muted, #475569); }

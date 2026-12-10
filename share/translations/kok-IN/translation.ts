@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>आवृत्ती %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>हें फील्ड फकत इनलायन मांडावळींत दाखयतात.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>शेजारी शेजारी</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>फील्ड</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>सगळ्या भासांक सारकें</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>ह्या आवृत्तींत ना</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>दोनूय भासांनी सारकें</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>दोनूय भासो एकामेकांच्या शेजारी दाखयल्यात, उतरां मार्क करिनासतना.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>तुमकां आवृत्ती %1 ची %2 भास वाचपाची परवानगी ना.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>आवृत्ती %1 कडेन %2 भास ना.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>जुन्या आवृत्तीची भास</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>नव्या आवृत्तीची भास</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>दोन भाशांतरां तुळा करप admin4 डिझाइनांत मेळटा.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>ऑब्जेक्ट म्हायती</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>दोन भाशांतरां तुळा करप admin4 डिझाइनांत मेळटा.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>नवी आवृत्ती तयार करपाक जालें ना</translation>

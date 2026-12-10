@@ -153,9 +153,11 @@ class eZMultiOption2Type extends eZDataType
                                     $parentOptionGroup->attribute( 'group_id' ) );
         foreach ( $optionGroupIDArray as $key => $optionGroupID )
         {
-            // A group id is a number; anything else would become the group
-            // id in the XML and in the names of the next level's fields
-            if ( !is_numeric( $optionGroupID ) )
+            // A group id is a whole number in canonical form, and every group
+            // has its own name field; anything else would become the group id
+            // in the XML and in the names of the next level's fields, or
+            // would name the group after a field that belongs to another
+            if ( !self::isPostedID( $optionGroupID ) || !array_key_exists( $key, $optionGroupNameList ) )
                 continue;
             // Each group is read once. The form never posts a group twice; a
             // request that lists a group under itself, or the same group many
@@ -165,7 +167,7 @@ class eZMultiOption2Type extends eZDataType
                 continue;
             $seenGroupIDs[$optionGroupID] = true;
             unset( $optionGroup );
-            $optionGroup = new eZMultiOption2( isset( $optionGroupNameList[$key] ) ? $optionGroupNameList[$key] : '', 0,0,0, $optionGroupID );
+            $optionGroup = new eZMultiOption2( $optionGroupNameList[$key], 0,0,0, $optionGroupID );
 
             if ( $http->hasPostVariable( $base . "_data_optiongroup_id_parent_multioption_" .
                                                       $contentObjectAttribute->attribute( "id" ) . '_' .
@@ -188,6 +190,10 @@ class eZMultiOption2Type extends eZDataType
                                                           $optionGroupID );
             foreach( $multioptionIDArray as $multioptionID )
             {
+                // An empty id asks for a new number, anything else must be a
+                // whole number, or the multioption is left out with its options
+                if ( $multioptionID !== '' && !self::isPostedID( $multioptionID ) )
+                    continue;
 
                 $multioptionName = self::postedString( $http, $base . "_data_multioption_name_" .
                                                         $contentObjectAttribute->attribute( "id" ). '_' .
@@ -214,6 +220,10 @@ class eZMultiOption2Type extends eZDataType
                                                             $optionGroupID . '_' .  $multioptionID );
                 for ( $i = 0; $i < count( $optionCountArray ); $i++ )
                 {
+                    // Same rule as for the multioption id; the lists stay
+                    // indexed by position, so the next option keeps its value
+                    if ( $optionCountArray[$i] !== '' && !self::isPostedID( $optionCountArray[$i] ) )
+                        continue;
                     $optionValueArray += array( $i => '' );
                     $optionAdditionalPriceArray += array( $i => '' );
                     $isSelectable = $http->hasPostVariable( $base . "_data_option_is_selectable_" .
@@ -703,6 +713,16 @@ class eZMultiOption2Type extends eZDataType
         foreach ( $value as $item )
             $list[] = is_scalar( $item ) ? (string)$item : '';
         return $list;
+    }
+
+    /*!
+     \static
+     \return true when \a $id is a non-negative whole number of at most nine
+     digits in canonical form ("0", "12"; not "01", "1.5" or "1e3").
+    */
+    private static function isPostedID( $id )
+    {
+        return is_string( $id ) && preg_match( '/^(0|[1-9][0-9]{0,8})$/', $id ) === 1;
     }
 
     /*!

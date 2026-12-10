@@ -94,7 +94,8 @@ Found in the kernel's code with `grep -rn "getInstance()->notify\|getInstance()-
 | `httpcache/store/headers` | filter | headers stored with an HTTP cache entry |
 
 The access filters and view cache keys are documented in [Access and view cache filters](../../../features/6.0/access-and-cache-filters.md),
-content limitations in [Content policy limitations of extensions](../../../features/6.0/content-limitation-handlers.md).
+content limitations in [Content policy limitations of extensions](../../../features/6.0/content-limitation-handlers.md),
+the event `content/hide` and the filters `content/show` and `content/relocate` in [The event content/hide and the filters content/show and content/relocate](../../../features/6.0/content-hide-event.md).
 
 ## Events of commands, cronjobs and views
 

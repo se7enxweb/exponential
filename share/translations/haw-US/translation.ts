@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Mana %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Ua hōʻike ʻia kēia pahu ma ka hoʻolālā inline wale nō.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Kū pili</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Pahu</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Like no nā ʻōlelo a pau</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>ʻAʻole i kēia mana</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Like i nā ʻōlelo ʻelua</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Hōʻike ʻia nā ʻōlelo ʻelua ma kekahi ʻaoʻao o kekahi, me ka hōʻailona ʻole i nā huaʻōlelo.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>ʻAʻole hiki iā ʻoe ke heluhelu i ka ʻōlelo %2 o ka mana %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>ʻAʻohe ʻōlelo %2 i ka mana %1.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Ka ʻōlelo o ka mana kahiko aʻe</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Ka ʻōlelo o ka mana hou aʻe</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Loaʻa ka hoʻohālikelike ʻana i nā unuhi ʻelua ma ke kaila admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>ʻIke o ka mea</translation>
     </message>
@@ -44935,6 +44987,10 @@ INā makemake ʻoe e hoʻouna i nā manaʻo i ka mea hoʻāpono a nānā paha i 
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Loaʻa ka hoʻohālikelike ʻana i nā unuhi ʻelua ma ke kaila admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>ʻAʻole hiki ke hana i mana hou</translation>

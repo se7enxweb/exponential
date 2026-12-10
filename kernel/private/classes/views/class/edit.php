@@ -115,7 +115,7 @@ class Edit extends \Exponential\Runnable\ModuleView
 
         // Ajax actions (normal ones have $contentClassHasInput == 1 and are fixed up
         // later in $dataType->fixupClassAttributeHTTPInput)
-        $this->ajaxMoveAttribute( $contentClassHasInput, $http, $attribute, $top );
+        $this->ajaxMoveAttribute( $ClassID, $contentClassHasInput, $http, $attribute, $top );
 
         // Fetch attributes and definitions
         $attributes = $class->fetchAttributes();
@@ -308,6 +308,25 @@ class Edit extends \Exponential\Runnable\ModuleView
     {
         $default = $fromGroupID === false || $fromGroupID === null ? '/class/grouplist' : '/class/classlist/' . (int)$fromGroupID . '/';
         return \eZRedirectManager::returnURI( $module, $default, \eZRedirectManager::formReturnURIs(), $options );
+    }
+
+    /**
+     * Returns the editing copy of the attribute to move, or null when nothing may be moved.
+     * A stale form or another class's editing copy can post the ID; nothing is moved then.
+     *
+     * @param mixed $attributeID
+     * @param int $classID
+     * @return \eZContentClassAttribute|null
+     */
+    public static function attributeToMove( $attributeID, $classID )
+    {
+        if ( !( is_int( $attributeID ) || ( is_string( $attributeID ) && ctype_digit( $attributeID ) ) ) )
+            return null;
+        $attribute = \eZContentClassAttribute::fetch( $attributeID, true, \eZContentClass::VERSION_STATUS_TEMPORARY,
+                                                      array( 'id', 'contentclass_id', 'version', 'placement' ) );
+        if ( !( $attribute instanceof \eZContentClassAttribute ) || (int)$attribute->attribute( 'contentclass_id' ) !== (int)$classID )
+            return null;
+        return $attribute;
     }
 
     /**
@@ -688,25 +707,24 @@ class Edit extends \Exponential\Runnable\ModuleView
         }
         else if ( $http->hasPostVariable( 'MoveUp' ) )
         {
-            $attribute = \eZContentClassAttribute::fetch( $http->postVariable( 'MoveUp' ), true, \eZContentClass::VERSION_STATUS_TEMPORARY,
-                                                          array( 'id', 'contentclass_id', 'version', 'placement' ) );
-            $attribute->move( false );
+            $attribute = self::attributeToMove( $http->postVariable( 'MoveUp' ), $ClassID );
+            if ( $attribute instanceof \eZContentClassAttribute )
+                $attribute->move( false );
             $Module->redirectTo( $Module->functionURI( 'edit' ) . '/' . $ClassID . '/(language)/' . $EditLanguage );
             return $this->viewResult( isset( $Result ) ? $Result : null, null );
         }
         else if ( $http->hasPostVariable( 'MoveDown' ) )
         {
-            $attribute = \eZContentClassAttribute::fetch( $http->postVariable( 'MoveDown' ), true, \eZContentClass::VERSION_STATUS_TEMPORARY,
-                                                          array( 'id', 'contentclass_id', 'version', 'placement' ) );
-            $attribute->move( true );
+            $attribute = self::attributeToMove( $http->postVariable( 'MoveDown' ), $ClassID );
+            if ( $attribute instanceof \eZContentClassAttribute )
+                $attribute->move( true );
             $Module->redirectTo( $Module->functionURI( 'edit' ) . '/' . $ClassID . '/(language)/' . $EditLanguage );
             return $this->viewResult( isset( $Result ) ? $Result : null, null );
         }
         else if ( $http->hasPostVariable( 'MoveTop' ) || $http->hasPostVariable( 'MoveBottom' ) )
         {
             $top = $http->hasPostVariable( 'MoveTop' );
-            $attribute = \eZContentClassAttribute::fetch( $http->postVariable( $top ? 'MoveTop' : 'MoveBottom' ), true, \eZContentClass::VERSION_STATUS_TEMPORARY,
-                                                          array( 'id', 'contentclass_id', 'version', 'placement' ) );
+            $attribute = self::attributeToMove( $http->postVariable( $top ? 'MoveTop' : 'MoveBottom' ), $ClassID );
             if ( $attribute instanceof \eZContentClassAttribute )
                 $attribute->moveToEdge( $top );
             $Module->redirectTo( $Module->functionURI( 'edit' ) . '/' . $ClassID . '/(language)/' . $EditLanguage );
@@ -719,12 +737,11 @@ class Edit extends \Exponential\Runnable\ModuleView
     /**
      * Part of run(), moved here unchanged (#207 stage 6); run()'s variables are passed by reference.
      */
-    protected function ajaxMoveAttribute( &$contentClassHasInput, &$http, &$attribute, &$top )
+    protected function ajaxMoveAttribute( &$ClassID, &$contentClassHasInput, &$http, &$attribute, &$top )
     {
         if ( $contentClassHasInput == 0 && $http->hasPostVariable( 'MoveUp' ) )
         {
-            $attribute = \eZContentClassAttribute::fetch( $http->postVariable( 'MoveUp' ), true, \eZContentClass::VERSION_STATUS_TEMPORARY,
-                                                          array( 'id', 'contentclass_id', 'version', 'placement' ) );
+            $attribute = self::attributeToMove( $http->postVariable( 'MoveUp' ), $ClassID );
             if ( $attribute instanceof \eZContentClassAttribute )
             {
                 $attribute->move( false );
@@ -737,8 +754,7 @@ class Edit extends \Exponential\Runnable\ModuleView
         }
         else if ( $contentClassHasInput == 0 && $http->hasPostVariable( 'MoveDown' ) )
         {
-            $attribute = \eZContentClassAttribute::fetch( $http->postVariable( 'MoveDown' ), true, \eZContentClass::VERSION_STATUS_TEMPORARY,
-                                                          array( 'id', 'contentclass_id', 'version', 'placement' ) );
+            $attribute = self::attributeToMove( $http->postVariable( 'MoveDown' ), $ClassID );
             if ( $attribute instanceof \eZContentClassAttribute )
             {
                 $attribute->move( true );
@@ -753,8 +769,7 @@ class Edit extends \Exponential\Runnable\ModuleView
         {
             // To the first or the last place.
             $top = $http->hasPostVariable( 'MoveTop' );
-            $attribute = \eZContentClassAttribute::fetch( $http->postVariable( $top ? 'MoveTop' : 'MoveBottom' ), true, \eZContentClass::VERSION_STATUS_TEMPORARY,
-                                                          array( 'id', 'contentclass_id', 'version', 'placement' ) );
+            $attribute = self::attributeToMove( $http->postVariable( $top ? 'MoveTop' : 'MoveBottom' ), $ClassID );
             if ( $attribute instanceof \eZContentClassAttribute )
             {
                 $attribute->moveToEdge( $top );
