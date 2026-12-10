@@ -74,9 +74,31 @@ class expPageOutlineOperator
 
         $head = $options;
         $head['url'] = $url;
-        $operatorValue = expPageOutline::build( $html, $head, $stripTags, $stripClasses, expPageOutline::settings( $layout ) );
+        $operatorValue = expPageOutline::build( $html, $head, $stripTags, $stripClasses, self::buildOptions( $layout, $options ) );
         if ( isset( $options['download'] ) && trim( (string)$options['download'] ) !== '' && !headers_sent() )
             header( 'Content-Disposition: ' . self::attachmentHeader( (string)$options['download'] ) );
+    }
+
+    /**
+     * The options of expPageOutline::build() for a layout: its card settings, and with a node_id in $options the
+     * content of that node and of the nodes the page links to (layout.ini [LayoutSetSettings] NodeContent ...).
+     *
+     * @param string $layout
+     * @param array  $options the operator's: node_id
+     * @return array
+     */
+    public static function buildOptions( $layout, array $options )
+    {
+        $buildOptions = expPageOutline::settings( $layout );
+        $nodeId = isset( $options['node_id'] ) ? (int)$options['node_id'] : 0;
+        $settings = expNodeContentOutline::settings( $layout );
+        if ( $nodeId > 0 && $settings['enabled'] )
+        {
+            $buildOptions['node_content'] = new expNodeContentOutline( $settings );
+            $buildOptions['node_id'] = $nodeId;
+            $buildOptions['node_groups'] = empty( $options['page_only'] );
+        }
+        return $buildOptions;
     }
 
     /**

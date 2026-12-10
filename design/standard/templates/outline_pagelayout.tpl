@@ -8,17 +8,23 @@
      $o_depth = cond( and( is_set( $o_params.depth ), $o_params.depth|int|gt( 0 ) ), $o_params.depth|int, 1 )
      $o_user_key = concat( $current_user.role_id_list|implode( ',' ), ';', $current_user.limited_assignment_value_list|implode( ',' ) )}
 {if and( is_set( $o_params.fragment ), $o_params.fragment|eq( 'children' ) )}{*
-    What an item of the tree opens into: this page's own outline, then the pages under it (each opens the same
-    way, down to layout.ini [outline] MaxSubtreeDepth page levels) *}{if $o_node}{cache-block keys=array( 'outline-node', $o_node.node_id, $o_depth, $o_user_key, $access_type.name ) subtree_expiry=$o_node.node_id}
-{set-block variable=$o_body}{include uri='design:layout_set/page_body.tpl' module_result=$module_result layout_set='outline'}{/set-block}
+    What an item of the tree opens into (a page under the page, a card or link to a node): the node's content by
+    attribute category (Content, Meta ...), its page when it has a layout of its own (its blocks are no attributes),
+    then the pages under it; each opens the same way, down to layout.ini [outline] MaxSubtreeDepth page levels *}{if $o_node}{cache-block keys=array( 'outline-node', $o_node.node_id, $o_depth, $o_user_key, $access_type.name, $o_node.object.current_language ) subtree_expiry=$o_node.node_id}
+{def $o_has_layout = fetch( 'layout', 'page_layout', hash( 'node_id', $o_node.node_id, 'view_mode', 'full', 'layout_set', 'outline', 'values', false() ) )
+     $o_sub = ''}
 <ul class="exp-outline__group">
-{$o_body|page_outline_tree( hash( 'url', $o_node.url_alias|ezurl( 'no', 'full' ) ) )}
-{if and( ezini( 'outline', 'Subtree', 'layout.ini' )|eq( 'enabled' ), $o_node.children_count|gt( 0 ) )}
+{''|page_outline_tree( hash( 'url', $o_node.url_alias|ezurl( 'no', 'full' ), 'node_id', $o_node.node_id, 'node_only', true() ) )}
+{if $o_has_layout}{set-block variable=$o_body}{include uri='design:layout_set/page_body.tpl' module_result=$module_result layout_set='outline'}{/set-block}
+{$o_body|page_outline_tree( hash( 'url', $o_node.url_alias|ezurl( 'no', 'full' ), 'node_id', $o_node.node_id, 'page_only', true() ) )}{/if}
+{if and( ezini( 'outline', 'Subtree', 'layout.ini' )|eq( 'enabled' ), $o_node.children_count|gt( 0 ) )}{set-block variable=$o_sub}{include uri='design:outline/children.tpl' node=$o_node depth=$o_depth}{/set-block}{/if}
+{if $o_sub|trim|ne( '' )}
 <li class="exp-outline__item exp-outline__item--section"><details class="exp-outline__details"><summary class="exp-outline__row"><span class="exp-outline__text">{'Sub items'|i18n( 'design/admin/content/edit' )}</span></summary><ul class="exp-outline__group">
-{include uri='design:outline/children.tpl' node=$o_node depth=$o_depth}
+{$o_sub}
 </ul></details></li>
 {/if}
 </ul>
+{undef $o_has_layout $o_sub}
 {/cache-block}{/if}{else}{*
 *}{def $o_title = cond( $o_node, $o_node.name, '' )
        $o_page = concat( '/', $requested_uri_string|trim( '/' ) )
@@ -57,12 +63,13 @@
 {cache-block keys=array( 'outline', $module_result.uri, $requested_uri_string, $o_user_key, $access_type.name )}
 <ul class="exp-outline" aria-label="{'Content structure'|i18n( 'design/admin/pagelayout' )}: {$o_title|wash}" data-exp-outline-key="{$requested_uri_string|wash}" data-exp-outline-expand="{'Show'|i18n( 'design/admin/content/pendinglist' )}" data-exp-outline-collapse="{'Hide'|i18n( 'design/admin/node/view/full' )}" data-exp-outline-empty="{'The subtree list is empty.'|i18n( 'design/admin/role/createpolicystep3' )}">
 {set-block variable=$o_body}{include uri='design:layout_set/page_body.tpl' module_result=$module_result layout_set='outline'}{/set-block}
-{$o_body|page_outline_tree( hash( 'url', $o_page|ezurl( 'no', 'full' ) ) )}
-{if and( $o_node, ezini( 'outline', 'Subtree', 'layout.ini' )|eq( 'enabled' ), $o_node.children_count|gt( 0 ) )}
+{$o_body|page_outline_tree( hash( 'url', $o_page|ezurl( 'no', 'full' ), 'node_id', cond( $o_node, $o_node.node_id, 0 ) ) )}
+{def $o_sub = ''}{if and( $o_node, ezini( 'outline', 'Subtree', 'layout.ini' )|eq( 'enabled' ), $o_node.children_count|gt( 0 ) )}{set-block variable=$o_sub}{include uri='design:outline/children.tpl' node=$o_node depth=1}{/set-block}{/if}
+{if $o_sub|trim|ne( '' )}
 <li class="exp-outline__item exp-outline__item--section"><details class="exp-outline__details"><summary class="exp-outline__row"><span class="exp-outline__text">{'Sub items'|i18n( 'design/admin/content/edit' )}</span></summary><ul class="exp-outline__group">
-{include uri='design:outline/children.tpl' node=$o_node depth=1}
+{$o_sub}
 </ul></details></li>
-{/if}
+{/if}{undef $o_sub}
 </ul>
 {/cache-block}
 </main>
