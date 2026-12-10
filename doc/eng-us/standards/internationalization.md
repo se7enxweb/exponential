@@ -53,6 +53,10 @@ is its byte-oriented encoding and the encoding of the web.
   internal charset still comes from `i18n.ini`; the code page names are kept for compatibility.
 - The test `tests/tests/lib/ezlocale/expLocaleFilesTest.php` checks that every locale file's names are valid UTF-8
   and that no file holds double-encoded UTF-8.
+- A site may run on another internal charset (for example `windows-1250`). mbstring's internal encoding is set only
+  when mbstring knows the charset (`eZTextCodec::mbstringSupportsCharset()`); otherwise the kernel's code pages
+  convert. Mail headers are converted and encoded for any charset the code pages know. Code page caches written by
+  earlier versions are rebuilt once.
 
 **Status: Complies** for the application's internal encoding and for new installations.
 
