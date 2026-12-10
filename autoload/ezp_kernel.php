@@ -2397,6 +2397,7 @@ return array(
       'expViewParameterOperator'                                     => 'kernel/common/expviewparameteroperator.php',
       'expPageOutlineOperator'                                       => 'kernel/common/exppageoutlineoperator.php',
       'expLayoutSet'                                                 => 'kernel/classes/explayoutset.php',
+      'expLayoutSetPage'                                             => 'kernel/classes/explayoutsetpage.php',
       'expPageOutline'                                               => 'kernel/classes/pageoutline/exppageoutline.php',
       'expPageOutlineTree'                                           => 'kernel/classes/pageoutline/exppageoutlinetree.php',
       'expPageOutlineTreeOperator'                                   => 'kernel/common/exppageoutlinetreeoperator.php',

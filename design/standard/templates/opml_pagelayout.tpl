@@ -19,5 +19,6 @@
 *}{if $o_title|eq( '' )}{set $o_title = $site.title}{/if}{*
 *}{if $o_file|eq( '' )}{set $o_file = 'outline'}{/if}{*
 *}{if and( is_set( $module_result.view_parameters ), is_set( $module_result.view_parameters.download ), $module_result.view_parameters.download )}{set $o_download = concat( $o_file, '.opml' )}{/if}{*
-*}{$module_result.content|page_outline( hash( 'title', $o_title, 'url', $o_url, 'date_created', $o_created, 'date_modified', $o_modified, 'owner_name', ezini( 'SiteSettings', 'SiteName' ), 'download', $o_download ) )}{*
-*}{undef $o_node $o_title $o_url $o_file $o_download $o_created $o_modified}
+*}{set-block variable=$o_body}{include uri='design:layout_set/page_body.tpl' module_result=$module_result layout_set='opml'}{/set-block}{*
+*}{$o_body|page_outline( hash( 'title', $o_title, 'url', $o_url, 'date_created', $o_created, 'date_modified', $o_modified, 'owner_name', ezini( 'SiteSettings', 'SiteName' ), 'download', $o_download ) )}{*
+*}{undef $o_node $o_title $o_url $o_file $o_download $o_created $o_modified $o_body}

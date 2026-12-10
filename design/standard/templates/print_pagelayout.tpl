@@ -21,7 +21,9 @@
     {set $print_title = $print_path.0.text}
 {/if}
 {if $print_title|eq( '' )}{set $print_title = $site.title}{/if}
-{def $print_notes = $module_result.content|print_link_notes( hash( 'url', $print_url ) )}
+{* The page: its content view, or on an Exponential Layouts page its layout's zones (design:layout_set/page_body.tpl) *}
+{set-block variable=$print_body}{include uri='design:layout_set/page_body.tpl' module_result=$module_result layout_set='print'}{/set-block}
+{def $print_notes = $print_body|print_link_notes( hash( 'url', $print_url ) )}
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -63,7 +65,7 @@
     <p class="exp-print-stamp">{'Date'|i18n( 'design/admin/shop/orderview' )} {currentdate()|l10n( 'date' )}</p>
 </footer>
 </div>
-{undef $print_node $print_title $print_url $print_path $print_notes}
+{undef $print_node $print_title $print_url $print_path $print_notes $print_body}
 <!--DEBUG_REPORT-->
 </body>
 </html>
