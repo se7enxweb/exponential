@@ -2200,13 +2200,13 @@ parameters:
 		-
 			message: '#^Undefined variable\: \$Result$#'
 			identifier: variable.undefined
-			count: 6
+			count: 7
 			path: kernel/private/classes/views/content/copy.php
 
 		-
 			message: '#^Variable \$Result in isset\(\) is never defined\.$#'
 			identifier: isset.variable
-			count: 6
+			count: 7
 			path: kernel/private/classes/views/content/copy.php
 
 		-
