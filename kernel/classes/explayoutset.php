@@ -65,6 +65,22 @@ class expLayoutSet
         return 'layout/set/' . $layout . '/' . ltrim( $location, '/' );
     }
 
+    /**
+     * Whether the debug report may be added to the page: not in a layout with layout.ini [<layout>]
+     * DebugOutput=disabled, whose output is not HTML (an OPML or JSON document would no longer parse). Read from the
+     * address of the request, so nothing changes for the next request of a persistent worker.
+     *
+     * @param string|null $requestUri the path of the request (default: this request's)
+     * @return bool
+     */
+    public static function allowsDebugOutput( $requestUri = null )
+    {
+        $layout = $requestUri === null ? self::current() : self::fromUri( $requestUri );
+        if ( $layout === '' )
+            return true;
+        $ini = eZINI::instance( 'layout.ini' );
+        return !( $ini->hasVariable( $layout, 'DebugOutput' ) && $ini->variable( $layout, 'DebugOutput' ) === 'disabled' );
+    }
 }
 
 ?>
