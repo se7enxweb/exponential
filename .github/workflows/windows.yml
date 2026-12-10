@@ -243,22 +243,34 @@ jobs:
       # LocalDB and Microsoft's ODBC driver come with the runner image: the newest driver it has is the one tested.
       # Some runner VMs have a system disk whose physical sector size is 8 KB (measured: PhysicalBytesPerSector 8192 on
       # a failing VM, 4096 on the others). SQL Server supports at most 4 KB, so sqlservr.exe stops at once ("SQL Server
-      # process failed to start", SQLLocalDB event 528, Windows error 575) however often it is started there.
-      # Microsoft's fix (ForcedPhysicalSectorSizeInBytes) needs a reboot, so the job gives LocalDB a volume of its own:
-      # a small VHDX, 4 KB sectors on any host, with a drive letter. LocalDB keeps its instances below the user's Local
-      # AppData known folder and accepts no other place (not a folder made before the instance, not a junction, not
-      # another DataDirectory), so the job points that known folder (User Shell Folders, read by every new process; the
-      # job's LOCALAPPDATA variable stays as it is) at the VHDX and gives the user full control of the folder (the new
-      # volume's root lets the non-elevated sqlservr.exe create files there but not open them again: OS error 5). This
-      # runs on every VM, so the path is tested on every run. The job then starts the instance, waits until it answers
-      # a query through sqlcmd, and retries once after 90 s; if it never answers, the sector sizes, the event log and
-      # the instance's error log say why.
+      # process failed to start", SQLLocalDB event 528, Windows error 575, an access violation in sqllang.dll) however
+      # often it is started there. Microsoft's fix (ForcedPhysicalSectorSizeInBytes) needs a reboot, so the job gives
+      # LocalDB a volume of its own: a small VHDX, 4 KB sectors on any host, with a drive letter. Two things LocalDB
+      # opens have to be on it:
+      # - the instance (master, tempdb, the error log). LocalDB keeps its instances below the user's Local AppData known
+      #   folder and accepts no other place (not a folder made before the instance, not a junction, not another
+      #   DataDirectory), so the job points that known folder (User Shell Folders, read by every new process; the job's
+      #   LOCALAPPDATA variable stays as it is) at the VHDX and gives the user full control of the folder (the new
+      #   volume's root lets the non-elevated sqlservr.exe create files there but not open them again: OS error 5).
+      # - the resource database, mssqlsystemresource.mdf/.ldf, which lives next to sqlservr.exe in LocalDB's Binn
+      #   folder on C: (the instance-only VHDX still failed with "256 misaligned log IOs ... on file C:\Program Files\
+      #   Microsoft SQL Server\150\LocalDB\Binn\mssqlsystemresource.ldf" and then the crash). The job copies LocalDB's
+      #   program folder to the VHDX and points every SQL Server registry value that names that folder at the copy, so
+      #   sqlservr.exe and its resource database run from there; the log says where sqlservr.exe runs from.
+      # This runs on every VM, so the path is tested on every run. The job then starts the instance and waits until it
+      # answers SELECT 1 through sqlcmd, in up to 4 attempts (stop, delete, create, start; 10, 20 and 40 s apart); if it
+      # never answers, the sector sizes, the event log and the instance's error log say why.
       - name: Start LocalDB and pick the ODBC driver
         shell: pwsh
         run: |
           $name = 'ExpCI'
           $server = "(localdb)\$name"
-          if (-not (Get-Command sqlcmd -ErrorAction SilentlyContinue)) { Write-Output '::error::no sqlcmd on this runner'; exit 1 }
+          $maxAttempts = 4
+          $backoffSeconds = 10, 20, 40   # the waits before attempts 2, 3 and 4
+          $answerSeconds = 90            # how long one attempt waits for SELECT 1
+          foreach ($tool in 'sqllocaldb', 'sqlcmd') {
+            if (-not (Get-Command $tool -ErrorAction SilentlyContinue)) { Write-Output "::error::no $tool on this runner"; exit 1 }
+          }
           function Show-SectorSize($volume) {
             Write-Output "== sector size of $volume"
             fsutil fsinfo sectorinfo $volume 2>&1 | Select-String 'PhysicalBytesPerSector|rror' | ForEach-Object { "  $($_.Line.Trim())" }
@@ -291,28 +303,85 @@ jobs:
             Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\$key" -Name 'Local AppData' -Value $appData
           }
           $folder = Join-Path $appData "Microsoft\Microsoft SQL Server Local DB\Instances\$name"
+
+          # LocalDB's program folder (sqlservr.exe and the resource database) on the VHDX: the newest installed version
+          # is the one sqllocaldb create uses. Its InstanceAPIPath alone is not enough (sqlservr.exe still started from
+          # C:), so every value below the SQL Server keys that names the program folder is pointed at the copy.
+          $versions = 'HKLM:\SOFTWARE\Microsoft\Microsoft SQL Server Local DB\Installed Versions'
+          $versionKey = Get-ChildItem $versions -ErrorAction SilentlyContinue | Sort-Object { [version]$_.PSChildName } | Select-Object -Last 1
+          if (-not $versionKey) { Write-Output "::error::no LocalDB version registered below $versions"; exit 1 }
+          $apiPath = $versionKey.GetValue('InstanceAPIPath')
+          if (-not $apiPath -or -not (Test-Path $apiPath)) { Write-Output "::error::LocalDB $($versionKey.PSChildName) has no InstanceAPIPath: $apiPath"; exit 1 }
+          $programFolder = Split-Path -Parent (Split-Path -Parent $apiPath)
+          $programCopy = "${letter}:\LocalDB"
+          robocopy $programFolder $programCopy /E /R:2 /W:2 /NFL /NDL /NP | Write-Output
+          if ($LASTEXITCODE -ge 8) { Write-Output "::error::could not copy $programFolder to $programCopy (robocopy $LASTEXITCODE)"; exit 1 }
+          icacls $programCopy /grant "$($env:USERDOMAIN)\$($env:USERNAME):(OI)(CI)F" | Write-Output
+          if ($LASTEXITCODE -ne 0) { Write-Output "::error::could not give $($env:USERNAME) full control of $programCopy"; exit 1 }
+          Write-Output "== registry values that name $programFolder, now on $programCopy"
+          $repointed = 0
+          $roots = 'HKLM:\SOFTWARE\Microsoft\Microsoft SQL Server', 'HKLM:\SOFTWARE\Microsoft\Microsoft SQL Server Local DB'
+          $keys = foreach ($root in $roots) { Get-Item $root -ErrorAction SilentlyContinue; Get-ChildItem $root -Recurse -ErrorAction SilentlyContinue }
+          foreach ($key in $keys) {
+            foreach ($valueName in $key.GetValueNames()) {
+              $value = $key.GetValue($valueName, $null, 'DoNotExpandEnvironmentNames')
+              if ($value -is [string] -and $value.StartsWith($programFolder, [StringComparison]::OrdinalIgnoreCase)) {
+                $newValue = $programCopy + $value.Substring($programFolder.Length)
+                $shownName = $valueName ? $valueName : '(default)'
+                Set-ItemProperty -Path $key.PSPath -Name $shownName -Value $newValue
+                Write-Output "  $($key.Name) $shownName -> $newValue"
+                $repointed++
+              }
+            }
+          }
+          if ($repointed -eq 0) { Write-Output "::error::no registry value names $programFolder"; exit 1 }
+
           function Test-LocalDB {
             $out = sqlcmd -S $server -E -l 5 -b -h -1 -Q 'SET NOCOUNT ON; SELECT 1' 2>&1
             $global:lastAnswer = ($out | Out-String).Trim()
             return ($LASTEXITCODE -eq 0 -and $global:lastAnswer -eq '1')
           }
-          $ready = $false
-          for ($attempt = 1; $attempt -le 2; $attempt++) {
-            sqllocaldb create $name 2>&1 | Write-Output
-            sqllocaldb start $name 2>&1 | Write-Output
-            sqllocaldb info $name 2>&1 | Write-Output
-            $deadline = (Get-Date).AddSeconds(120)
-            while ((Get-Date) -lt $deadline) {
-              if (Test-LocalDB) { $ready = $true; break }
+          function Wait-LocalDB([int]$seconds) {
+            $deadline = (Get-Date).AddSeconds($seconds)
+            do {
+              if (Test-LocalDB) { return $true }
               Start-Sleep -Seconds 3
+            } while ((Get-Date) -lt $deadline)
+            return $false
+          }
+          $ready = $false
+          $global:lastAnswer = ''
+          for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
+            if ($attempt -gt 1) {
+              $wait = $backoffSeconds[$attempt - 2]
+              Write-Output "LocalDB: waiting $wait s before attempt $attempt of $maxAttempts"
+              Start-Sleep -Seconds $wait
             }
-            if ($ready) { Write-Output "LocalDB instance $name answers (attempt $attempt of 2)"; break }
-            Write-Output "::warning::LocalDB instance $name does not answer after 120 s (attempt $attempt of 2): $lastAnswer"
-            if ($attempt -lt 2) {
-              sqllocaldb stop $name -k 2>&1 | Write-Output
-              sqllocaldb delete $name 2>&1 | Write-Output
-              Start-Sleep -Seconds 90
+            Write-Output "::group::LocalDB attempt $attempt of $maxAttempts"
+            # a clean slate: no instance left over from an earlier attempt
+            sqllocaldb stop $name -k 2>&1 | Out-Null
+            sqllocaldb delete $name 2>&1 | Out-Null
+            sqllocaldb create $name 2>&1 | Write-Output
+            $createExit = $LASTEXITCODE
+            sqllocaldb start $name 2>&1 | Write-Output
+            $startExit = $LASTEXITCODE
+            sqllocaldb info $name 2>&1 | Write-Output
+            Get-Process sqlservr -ErrorAction SilentlyContinue | ForEach-Object {
+              Write-Output "sqlservr.exe (pid $($_.Id)) runs from $($_.Path)"
+              if (-not $_.Path.StartsWith($programCopy, [StringComparison]::OrdinalIgnoreCase)) {
+                Write-Output "::warning::sqlservr.exe does not run from ${programCopy}; on a system disk with 8 KB sectors it will fail"
+              }
             }
+            if ($createExit -ne 0 -or $startExit -ne 0) {
+              # sqlservr.exe has already stopped: polling it would only use up the attempt's time
+              $global:lastAnswer = "sqllocaldb create exited $createExit, start exited $startExit"
+            } else {
+              Write-Output "waiting up to $answerSeconds s for $server to answer SELECT 1"
+              $ready = Wait-LocalDB $answerSeconds
+            }
+            Write-Output '::endgroup::'
+            if ($ready) { Write-Output "LocalDB instance $name answers SELECT 1 (attempt $attempt of $maxAttempts)"; break }
+            Write-Output "::warning::LocalDB instance $name did not answer (attempt $attempt of $maxAttempts): $global:lastAnswer"
           }
           if (-not $ready) {
             Get-WinEvent -LogName Application -MaxEvents 500 -ErrorAction SilentlyContinue |
@@ -320,7 +389,7 @@ jobs:
               Select-Object -First 12 | Format-List TimeCreated, ProviderName, Id, LevelDisplayName, Message
             $log = Join-Path $folder 'error.log'
             if (Test-Path $log) { "=== $log"; Get-Content $log -Tail 60 }
-            Write-Output '::error::SQL Server LocalDB did not start'
+            Write-Output "::error::SQL Server LocalDB did not start in $maxAttempts attempts (see the sector sizes, the event log and the error log above)"
             exit 1
           }
           $global:LASTEXITCODE = 0
