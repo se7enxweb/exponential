@@ -32,6 +32,7 @@ class eZFSFileHandlerPurgeTest extends ezpTestCase
     private $cacheDir;
     private $cacheName;
     private $recorded;
+    private $errorReporting;
 
     public function setUp(): void
     {
@@ -42,10 +43,13 @@ class eZFSFileHandlerPurgeTest extends ezpTestCase
         $this->cacheName = 'fs-purge-' . $suffix;
         $this->cacheDir = eZSys::cacheDirectory() . '/' . $this->cacheName;
         $this->recorded = array();
+        // The test bootstrap masks warnings; the recorder needs them reported, and skips those an @ suppressed.
+        $this->errorReporting = error_reporting( E_ALL );
     }
 
     public function tearDown(): void
     {
+        error_reporting( $this->errorReporting );
         foreach ( array( $this->baseDir, $this->cacheDir ) as $dir )
         {
             if ( is_dir( $dir ) )
@@ -68,7 +72,8 @@ class eZFSFileHandlerPurgeTest extends ezpTestCase
     {
         $recorded = &$this->recorded;
         set_error_handler( function ( $errno, $errstr ) use ( &$recorded ) {
-            $recorded[] = $errstr;
+            if ( $errno & error_reporting() )
+                $recorded[] = $errstr;
             return true;
         }, E_DEPRECATED | E_WARNING | E_NOTICE );
     }
