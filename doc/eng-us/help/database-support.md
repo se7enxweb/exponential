@@ -3,35 +3,102 @@ title: Database support
 audience: admin, developer
 category: install-upgrade
 order: 10
-summary: The support level of every database at a glance (data tables, full site, DFS, multi-server cluster, setup wizard, exp:install and kickstarter, xne upgrade tested) and the planned databases with what each would take; which databases Exponential 6.0.x supports and in which order (SQLite first, then PostgreSQL, MongoDB, MariaDB, Oracle, MySQL and Microsoft SQL Server with Azure SQL), the databases added in 6.0.15 (Firebird, DuckDB, libSQL and Turso, the MySQL and PostgreSQL protocol families, ODBC and MS Access), with a support matrix and the versions, PHP extensions, settings, installers, clustering, character sets, performance, backup and restore, limits, migration and test coverage of each.
+summary: Exponential 6.0.15 supports seven primary databases (SQLite 3, PostgreSQL, MongoDB, MariaDB, Oracle, MySQL, Microsoft SQL Server with Azure SQL) and 27 supported site databases in all, plus 11 experimental site databases and 36 data table connections and import sources (74 products); with an outline, the support level of every database at a glance, each database in the official order, the wire-compatible products, configuration, versions, PHP extensions, installers, xne upgrades, clustering, backup and restore, CI coverage, known limits and the planned databases.
 keywords: database, databases, supported databases, support matrix, support levels, planned databases, AlloyDB, TimescaleDB, Citus, Percona, Dolt, OceanBase, SQLCipher, LiteFS, rqlite, Cloudflare D1, DocumentDB, Cosmos DB, FerretDB, Snowflake, BigQuery, Databricks, Teradata, DynamoDB, Firestore, Neo4j, SurrealDB, Odoo, Firebird, pdo_firebird, DuckDB, FFI, libSQL, sqld, Turso, Hrana, ODBC, pdo_odbc, MS Access, exp:access:import, TiDB, Vitess, PlanetScale, SingleStore, Xpand, Aurora, CockroachDB, YugabyteDB, Spanner, Neon, Supabase, Azure SQL, expSQLServerDB, pdo_sqlsrv, pdo_odbc, SQLite, SQLite3, PostgreSQL, Postgres, MongoDB, MariaDB, MySQL, Oracle, ezoracle, oci8, pgsql, mysqli, sqlite3, mongodb, Microsoft SQL Server, MSSQL, SQL Server, sqlsrv, xrowmssql, xrow, FreeTDS, dblib, DatabaseImplementation, DatabaseSettings, site.ini, backup, restore, migration, character set, utf8mb4, AL32UTF8, CI, requirements, versions, Couchbase, SQL++, N1QL, CouchDB, Mango, exp:couchbase:import, exp:couchdb:import
 featured: true
 context: setup/info, setup/systemupgrade, dse
 type: help
 ---
+
 # Database support
 
+**Exponential 6.0.15 supports seven primary databases**, in this official order: SQLite 3 (the default),
+PostgreSQL (the recommended database server), MongoDB, MariaDB, Oracle, MySQL, and Microsoft SQL Server with Azure
+SQL. Beyond those seven, a whole site runs on **20 more supported databases**: seven on kernel drivers of their own
+(Firebird, DuckDB, libSQL, IBM Db2, IBM Informix, SAP HANA and MonetDB) and 13 products that speak the MySQL,
+PostgreSQL or MongoDB protocol. That makes **27 supported site databases** in all, each with a driver, an installer
+path and continuous integration against a live server. **11 more** hold a site through a driver or profile that is
+ready but not yet tested against a live server (experimental), and **36 more** serve as data table connections or
+import sources: **74 database products** by name, plus any other database with an ODBC driver as a data table
+connection.
+
 This page is for administrators who choose, install and run the database of an Exponential site, and for developers
-who write code that has to work on every database. It answers four questions in one place: which databases
-Exponential 6.0.x supports, in which order they are recommended, what each one needs, and how well each one is
-tested. Every fact on this page was checked against the code and the continuous integration of the 6.0.15 line;
-where something could not be verified, the page says so.
+who write code that has to work on every database. It covers which databases Exponential supports, in which order
+they are recommended, what each one needs, how to configure, install, upgrade, cluster and back up each one, and how
+well each one is tested. Every fact was checked against the code and the continuous integration of the 6.0.15 line.
+
+**On this page**
+
+1. [How many databases Exponential supports](#how-many-databases-exponential-supports)
+2. [At a glance](#at-a-glance): every database in one table
+3. [Choose a database](#choose-a-database):
+   [the official order](#the-supported-databases-in-order),
+   [1. SQLite 3](#1-sqlite-3-the-default), [2. PostgreSQL](#2-postgresql), [3. MongoDB](#3-mongodb),
+   [4. MariaDB](#4-mariadb), [5. Oracle](#5-oracle), [6. MySQL](#6-mysql),
+   [7. Microsoft SQL Server and Azure SQL](#7-microsoft-sql-server-and-azure-sql), [Odoo](#odoo)
+4. [Other site databases](#other-site-databases):
+   [Firebird](#firebird), [DuckDB](#duckdb), [libSQL, Turso and rqlite](#libsql-turso-and-rqlite),
+   [IBM Db2 and IBM Informix](#ibm-db2-and-ibm-informix), [SAP HANA](#sap-hana), [SAP ASE](#sap-ase-sybase),
+   [MonetDB](#monetdb), [ODBC](#odbc)
+5. [Wire-compatible databases](#wire-compatible-databases):
+   [PostgreSQL protocol](#databases-of-the-postgresql-wire-protocol),
+   [MySQL protocol](#databases-that-speak-the-mysql-protocol),
+   [MongoDB protocol](#databases-of-the-mongodb-wire-protocol)
+6. [Data table connections and import sources](#data-table-connections-and-import-sources):
+   [ClickHouse](#clickhouse), [Cassandra and ScyllaDB](#apache-cassandra-and-scylladb),
+   [Couchbase and CouchDB](#couchbase-and-apache-couchdb), [Microsoft Access](#microsoft-access)
+7. [Configuration](#configuration):
+   [DatabaseSettings in site.ini](#the-settings-databasesettings-in-siteini),
+   [versions](#versions-checked-against-the-code), [PHP extensions](#php-extensions),
+   [character sets](#character-sets-and-collations), [which database a site uses](#which-database-is-my-site-using)
+8. [Installation and upgrades](#installation-and-upgrades):
+   [installers](#installer-support-per-path), [upgrades with xne](#upgrades-with-xne),
+   [moving to another database](#moving-a-site-to-another-database)
+9. [Clustering and scaling](#clustering-and-scaling):
+   [DFS backends and read replicas](#dfs-cluster-backends-and-read-replicas),
+   [performance](#performance-and-scaling)
+10. [Backup and restore](#backup-and-restore)
+11. [Testing and quality](#testing-and-quality):
+    [support matrix](#support-matrix), [engine parity](#engine-parity-measured), [CI coverage](#test-coverage-ci)
+12. [Limits and planned work](#limits-and-planned-work):
+    [known limits](#known-limits-in-short), [planned databases](#planned-databases-with-what-each-would-take)
+13. [Related pages](#related-pages)
 
 > **Note:** The overview of every database Exponential works with, and the source of truth for its status, is
-> [Exponential Databases](../DATABASES.md): one page with every engine at a glance, how to choose and install one,
-> clusters, the wire-protocol products, data table connections and imports, CI coverage, the known gaps, and moving
-> between engines. This page keeps the detail behind it.
+> [Exponential Databases](../DATABASES.md). This page keeps the detail behind it. The step-by-step operator's
+> chapter is [chapter 9 of the installation guide, Databases](../install/09-databases.md), and a decision guide per
+> use case is on [Choosing a database](choosing-a-database.md).
 
-The page starts with the support level of every database in one table, then describes each database in the
-project's order of preference, then the products that speak the protocol of one of them, and ends with the
-cross-engine reference tables. Every database is described with the same parts, in the same order: **Status**,
-**Versions**, **PHP extension**, **Settings**, **Installers** and **Limits**, with clustering and setup notes where
-the database has them.
+## How many databases Exponential supports
 
-The step-by-step operator's chapter, with every setting explained, is
-[chapter 9 of the installation guide, Databases](../install/09-databases.md). This page is the overview and the
-support statement; it links to that chapter wherever the details are. Every database 6.0.15 reaches, in one matrix
-with a decision guide per use case, is on [Choosing a database](choosing-a-database.md).
+The counts follow the status words of [Exponential Databases](../DATABASES.md#what-the-status-words-mean):
+**supported** means a driver in the kernel (for Oracle, in the `ezoracle` extension that `composer.json` requires),
+a path in the installers, and continuous integration that runs it against a live server; **experimental** means the
+driver and the installer path exist and pass their tests without a server, but no CI job runs them against a live
+one.
+
+| Category | Count | Databases |
+|---|---|---|
+| Primary supported databases, the official order | **7** | SQLite 3, PostgreSQL, MongoDB, MariaDB, Oracle, MySQL, Microsoft SQL Server (Azure SQL runs on the same driver) |
+| More supported site databases, kernel drivers of their own | **7** | Firebird, DuckDB, libSQL (sqld), IBM Db2, IBM Informix, SAP HANA, MonetDB |
+| More supported site databases, MySQL protocol | **7** | TiDB, Vitess and PlanetScale, SingleStore, Percona Server, Percona XtraDB Cluster, Dolt, OceanBase |
+| More supported site databases, PostgreSQL protocol | **5** | CockroachDB, YugabyteDB, AlloyDB Omni, TimescaleDB, Citus |
+| More supported site databases, MongoDB protocol | **1** | FerretDB |
+| **Supported site databases in all** | **27** | the five rows above |
+| Experimental site databases | **11** | MariaDB Xpand, Amazon Aurora MySQL, Neon, Supabase, Amazon Aurora PostgreSQL, Amazon DocumentDB, Azure Cosmos DB for MongoDB, Turso, rqlite, SQLCipher, SAP ASE |
+| Data table connections and import sources | **36** | ClickHouse, Cassandra, ScyllaDB, Couchbase, CouchDB, Microsoft Access, Spanner (PostgreSQL dialect), StarRocks, Apache Doris, Manticore Search, QuestDB, Materialize, RisingWave, CrateDB, Exasol, Databricks, Snowflake, BigQuery, Teradata, OpenEdge, FileMaker, Ingres, Redis, Valkey, RethinkDB, RavenDB, Riak KV, Neo4j, ArangoDB, SurrealDB, Amazon Neptune, DynamoDB, Firestore, Datastore, Cosmos DB for NoSQL, Cloudflare D1 |
+| **Database products in all** | **74** | plus any other database with an ODBC driver, as a data table connection |
+
+**ODBC** is a route, not a database of its own: the generic ODBC driver carries a whole site on SQL Server,
+PostgreSQL, MariaDB and MySQL (supported) and on Db2 (experimental), and those databases are counted once, above.
+**Odoo** is an application, not a database: it runs side by side with Exponential on the same PostgreSQL server
+([Odoo](#odoo)). rqlite and SQLCipher installed and ran a whole site when measured by hand; they count as experimental
+until a CI job runs them.
+
+**Why other pages say "seven" or "five".** "Seven databases" is the official list of primary supported databases,
+the first row of the table. "Five database engines" is what [xne](#upgrades-with-xne) upgrades with a verified backup
+and an exact rollback: SQLite, PostgreSQL, MariaDB and MySQL (one driver, one engine), MongoDB and Oracle. Both
+numbers are correct for what they count.
 
 ## At a glance
 
@@ -139,6 +206,10 @@ example, the limits and the tested versions. Products being verified on the driv
 that need new driver work, are in [Planned databases](#planned-databases-with-what-each-would-take).
 
 ## Choose a database
+
+The seven primary databases follow, one by one, in the official order. Every database is described with the same
+parts, in the same order: **Status**, **Versions**, **PHP extension**, **Settings**, **Installers** and **Limits**,
+with clustering and setup notes where the database has them.
 
 ### The supported databases, in order
 
@@ -579,12 +650,26 @@ upgrades: there is no verified backup of it yet.
 **Details.** [Microsoft SQL Server driver](../features/6.0/sqlserver-database-driver.md) and
 [Clustering on SQL Server](../features/6.0/sqlserver-dfs-cluster.md).
 
-### Other site databases
+### Odoo
+
+[Odoo](https://www.odoo.com/) is an ERP that runs on PostgreSQL, and Exponential runs side by side with it: on the
+same PostgreSQL server or cluster, in a database of its own, with the same backups and the same replication. What
+PostgreSQL gives Exponential, it gives it next to Odoo: a full site, the DFS metadata, read replicas
+(`UseSlaveServer`) and upgrades with xne and an exact rollback of Exponential's own database. Install Exponential
+with the PostgreSQL driver (`--db=pgsql`, or PostgreSQL in the setup wizard) and a new database and user on the
+server Odoo uses.
+
+> **Attention:** Never install Exponential into Odoo's database. Give it a database and a user of its own.
+
+There is no Odoo connector in Exponential yet: syncing products, customers, orders and stock between the two through
+Odoo's XML-RPC and JSON-RPC APIs and Exponential's REST and GraphQL APIs is planned.
+
+## Other site databases
 
 These databases hold a whole site too. They were added in 6.0.15 and are not part of the official order above. Every
 driver on this page is on the main branch and ships with 6.0.15; none is in development any more.
 
-#### Firebird
+### Firebird
 
 **Status.** A full site database on the kernel's `expFirebirdDB`, tested on every push against both versions. There
 is no DFS cluster backend for it yet and no read replicas: a site on Firebird runs on one web server.
@@ -604,7 +689,7 @@ database must exist (`PAGE_SIZE 16384`, UTF8).
 
 **Limits and details.** [Firebird driver](../features/6.0/firebird-database-driver.md).
 
-#### DuckDB
+### DuckDB
 
 **Status.** Keeps a whole site in one file, reached through PHP's FFI extension. DuckDB lets one process write at a
 time, so it suits small and read-mostly sites, single editors, build and demo sites; there is no DFS cluster on it.
@@ -625,7 +710,7 @@ asks only for a file name (default `exponential.duckdb` in `var/storage/duckdb`)
 **Limits and details.** [DuckDB driver](../features/6.0/duckdb-database-driver.md),
 [what works and what does not](../features/6.0/duckdb-database-driver.md#what-works-and-what-does-not).
 
-#### libSQL, Turso and rqlite
+### libSQL, Turso and rqlite
 
 **Status.** A site's database on a libSQL server (`sqld`) or in Turso's cloud, reached over the server's HTTP API.
 libSQL is a fork of SQLite: the driver `expLibSQLDB` is the SQLite driver with an HTTP transport, the SQL and the
@@ -651,7 +736,7 @@ database is emptied first.
 **Limits and details.** [libSQL and Turso driver](../features/6.0/libsql-database-driver.md),
 [what works and what does not](../features/6.0/libsql-database-driver.md#what-works-and-what-does-not).
 
-#### IBM Db2 and IBM Informix
+### IBM Db2 and IBM Informix
 
 **Status.** The kernel's `expDb2DB` and `expInformixDB` reach their servers over IBM's PECL extensions, tested on every
 push against both versions of each. A whole site installs and runs on both (Db2 12.1 and Informix 15, measured).
@@ -671,7 +756,7 @@ tested), Informix through its DRDA listener.
 **Limits and details.** The server preparation and the limits: [IBM Db2 driver](../features/6.0/db2-database-driver.md),
 [IBM Informix driver](../features/6.0/informix-database-driver.md).
 
-#### SAP HANA
+### SAP HANA
 
 **Status.** A whole site runs on the kernel's `expHANADB` (the database is a schema), measured on HANA, express
 edition 2.00.088 and tested on every push against it. No DFS cluster backend and no read replicas yet.
@@ -688,7 +773,7 @@ accepted); `exp:install --db=hana` (also `saphana`, `hdb`): port 39041, user `SY
 
 **Limits and details.** [SAP HANA driver](../features/6.0/hana-database-driver.md).
 
-#### SAP ASE (Sybase)
+### SAP ASE (Sybase)
 
 **Status.** A driver, **not tested against a server**: the kernel's `expASEDB` is written for ASE 15.7 and 16.0 and
 tested without a server only, as no ASE server could be had.
@@ -704,7 +789,7 @@ tested without a server only, as no ASE server could be had.
 
 **Limits and details.** [SAP ASE driver](../features/6.0/ase-database-driver.md).
 
-#### MonetDB
+### MonetDB
 
 **Status.** A columnar database that holds a whole site, reached without a PHP extension. Its driver lets one writer
 write at a time, as MonetDB's optimistic transactions would otherwise fail one of two writers of a table, and every
@@ -723,7 +808,7 @@ statement costs milliseconds. There is no DFS backend on it.
 **Limits and details.** [Columnar databases: MonetDB and ClickHouse](../features/6.0/columnar-databases.md),
 [what works and what does not](../features/6.0/columnar-databases.md#what-works-and-what-does-not).
 
-#### ODBC
+### ODBC
 
 **Status.** ODBC carries a site on SQL Server, PostgreSQL, MariaDB/MySQL and Db2: `DatabaseImplementation=odbc` with
 the dialect in `[ODBCSettings]`, installed by every installer and clustered by `exp:cluster:enable`. SQL Server and
@@ -745,72 +830,6 @@ takes `--db-dialect`, `--db-odbc-driver`, `--db-dsn` (PostgreSQL, MySQL) and `--
 **Limits and details.** The DFS metadata is the dialect's: SQL Server and PostgreSQL over PDO_ODBC, MariaDB/MySQL
 through `mysqli`. [ODBC driver](../features/6.0/odbc-database-driver.md),
 [A site over ODBC](../features/6.0/odbc-database-driver.md#a-site-over-odbc).
-
-### Data table connections and import sources
-
-These databases do not hold a site. They are [data table connections](../features/6.0/data-tables.md), import sources
-or both, all new in 6.0.15. The graph databases, the cloud NoSQL services and the key-value stores of the
-[At a glance](#at-a-glance) table belong here too; each name there links to its page.
-
-#### ClickHouse
-
-**Status.** A data table connection and an import source: ClickHouse enforces no keys and has no transactions over
-statements, so a site cannot run on it ([why not a site](../features/6.0/columnar-databases.md#why-not-a-site-database)).
-
-**Versions.** 24.8 and later (24.8 and 25.8 tested).
-
-**PHP extension.** None: HTTP through `curl` or PHP's HTTP stream.
-
-**Settings.** `DatabaseImplementation=clickhouse`, for data table connections only.
-
-**Details.** [Columnar databases: MonetDB and ClickHouse](../features/6.0/columnar-databases.md).
-
-#### Apache Cassandra and ScyllaDB
-
-**Status.** Data table connections and an import source (`exp:cassandra:import`), not site databases: CQL has no
-joins, no sub-selects and no transactions across rows, and the kernel resolves every URL with a join
-([why no site](../features/6.0/cassandra-scylladb-driver.md#why-no-site-runs-on-cassandra)).
-
-**Versions.** Cassandra 4.0 to 5.0, ScyllaDB 2025.1 and later (5.0.9 and 2025.1.17 tested).
-
-**PHP extension.** PHP 8.1 and the library `mroosz/php-cassandra`.
-
-**Settings.** `cassandra`; `scylladb` (alias `scylla`), for data table connections only.
-
-**Details.** [Cassandra and ScyllaDB driver](../features/6.0/cassandra-scylladb-driver.md).
-
-#### Couchbase and Apache CouchDB
-
-**Status.** Data table connections and import sources (`exp:couchbase:import`, `exp:couchdb:import`); neither carries a
-site, and both were measured for it. `expCouchbaseDB` (`couchbase`) turns the kernel's SQL into Couchbase's SQL++ and
-answers it in a scope of a bucket, through the Query service's REST API; `expCouchDBDB` (`couchdb`) keeps tables as
-documents of a CouchDB database and answers SQL on an in-memory SQLite copy of the documents a statement needs.
-
-**Versions.** Couchbase Server 7.2 and later, Community or Enterprise (7.6.2 and 7.2.4 tested); CouchDB 3.3 and 3.4
-(3.4.3 and 3.3.3 tested).
-
-**PHP extension.** `curl`; CouchDB also `sqlite3`. No Couchbase SDK and no CouchDB extension is needed.
-
-**Settings.** `couchbase` or `couchdb`, for data table connections only.
-
-**Details.** [Couchbase driver](../features/6.0/couchbase-driver.md) and
-[Apache CouchDB driver](../features/6.0/couchdb-driver.md).
-
-#### Microsoft Access
-
-**Status.** MS Access does not carry a site: `exp:access:import` copies the tables of an Access file (`.accdb`,
-`.mdb`) into the site's database or a data table connection, and on Windows the small driver `expMSAccessDB` reads and
-writes Access files in place.
-
-**Versions.** Access 97 (JET3) to ACE.
-
-**PHP extension.** On Windows `odbc` and `pdo_odbc` with the Access Database Engine 2016 x64 (Microsoft's
-redistributable); on Linux the MDBTools programs (`mdb-tables`, `mdb-schema`, `mdb-json`) for the import, from the
-`mdbtools` package (Debian, Ubuntu, EPEL).
-
-**Settings.** `DatabaseImplementation=msaccess` (alias `access`), on Windows.
-
-**Details.** [MS Access support](../features/6.0/ms-access-support.md).
 
 ## Wire-compatible databases
 
@@ -887,7 +906,76 @@ units, `cosmosdbvcore` for vCore) run on subclasses of the MongoDB adapter (`exp
 PostgreSQL with DocumentDB; DocumentDB and Cosmos DB are untested (their levels are in the
 [At a glance](#at-a-glance) table). Details: [Databases of the MongoDB wire protocol](../features/6.0/mongodb-wire-databases.md).
 
-## Reference
+## Data table connections and import sources
+
+These databases do not hold a site. They are [data table connections](../features/6.0/data-tables.md), import sources
+or both, all new in 6.0.15. The graph databases, the cloud NoSQL services and the key-value stores of the
+[At a glance](#at-a-glance) table belong here too; each name there links to its page.
+
+### ClickHouse
+
+**Status.** A data table connection and an import source: ClickHouse enforces no keys and has no transactions over
+statements, so a site cannot run on it ([why not a site](../features/6.0/columnar-databases.md#why-not-a-site-database)).
+
+**Versions.** 24.8 and later (24.8 and 25.8 tested).
+
+**PHP extension.** None: HTTP through `curl` or PHP's HTTP stream.
+
+**Settings.** `DatabaseImplementation=clickhouse`, for data table connections only.
+
+**Details.** [Columnar databases: MonetDB and ClickHouse](../features/6.0/columnar-databases.md).
+
+### Apache Cassandra and ScyllaDB
+
+**Status.** Data table connections and an import source (`exp:cassandra:import`), not site databases: CQL has no
+joins, no sub-selects and no transactions across rows, and the kernel resolves every URL with a join
+([why no site](../features/6.0/cassandra-scylladb-driver.md#why-no-site-runs-on-cassandra)).
+
+**Versions.** Cassandra 4.0 to 5.0, ScyllaDB 2025.1 and later (5.0.9 and 2025.1.17 tested).
+
+**PHP extension.** PHP 8.1 and the library `mroosz/php-cassandra`.
+
+**Settings.** `cassandra`; `scylladb` (alias `scylla`), for data table connections only.
+
+**Details.** [Cassandra and ScyllaDB driver](../features/6.0/cassandra-scylladb-driver.md).
+
+### Couchbase and Apache CouchDB
+
+**Status.** Data table connections and import sources (`exp:couchbase:import`, `exp:couchdb:import`); neither carries a
+site, and both were measured for it. `expCouchbaseDB` (`couchbase`) turns the kernel's SQL into Couchbase's SQL++ and
+answers it in a scope of a bucket, through the Query service's REST API; `expCouchDBDB` (`couchdb`) keeps tables as
+documents of a CouchDB database and answers SQL on an in-memory SQLite copy of the documents a statement needs.
+
+**Versions.** Couchbase Server 7.2 and later, Community or Enterprise (7.6.2 and 7.2.4 tested); CouchDB 3.3 and 3.4
+(3.4.3 and 3.3.3 tested).
+
+**PHP extension.** `curl`; CouchDB also `sqlite3`. No Couchbase SDK and no CouchDB extension is needed.
+
+**Settings.** `couchbase` or `couchdb`, for data table connections only.
+
+**Details.** [Couchbase driver](../features/6.0/couchbase-driver.md) and
+[Apache CouchDB driver](../features/6.0/couchdb-driver.md).
+
+### Microsoft Access
+
+**Status.** MS Access does not carry a site: `exp:access:import` copies the tables of an Access file (`.accdb`,
+`.mdb`) into the site's database or a data table connection, and on Windows the small driver `expMSAccessDB` reads and
+writes Access files in place.
+
+**Versions.** Access 97 (JET3) to ACE.
+
+**PHP extension.** On Windows `odbc` and `pdo_odbc` with the Access Database Engine 2016 x64 (Microsoft's
+redistributable); on Linux the MDBTools programs (`mdb-tables`, `mdb-schema`, `mdb-json`) for the import, from the
+`mdbtools` package (Debian, Ubuntu, EPEL).
+
+**Settings.** `DatabaseImplementation=msaccess` (alias `access`), on Windows.
+
+**Details.** [MS Access support](../features/6.0/ms-access-support.md).
+
+## Configuration
+
+How a site names its database, which server versions and PHP extensions each database needs, how each one stores
+text, and how to find out which database a running site uses.
 
 ### The settings: DatabaseSettings in site.ini
 
@@ -1023,6 +1111,53 @@ Check what a PHP has with `php -m`, and remember that the web server's PHP and t
 separately: check both. The optional wizard test `database_all_extensions` lists the database extensions that are
 missing; it is information only.
 
+### Character sets and collations
+
+Exponential stores and serves text as UTF-8. Each engine names that differently:
+
+| Database | Create the database with | Notes |
+|---|---|---|
+| 1. SQLite 3 | nothing to choose | SQLite stores text as UTF-8. `=` compares with case; `LIKE` ignores case for ASCII letters only. |
+| 2. PostgreSQL | `--encoding=UTF8 --template=template0` | `template0` lets you choose the encoding regardless of the server's default. Comparisons are case-sensitive. |
+| 3. MongoDB | nothing to choose | BSON strings are UTF-8. Comparisons are case-sensitive unless a collation is set on the query or index. |
+| 4. MariaDB | `CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci` | The wizard refuses a database whose default character set is not UTF-8 ("cannot be used, the setup wizard wants to create the site in ..."). Default collations compare without case. |
+| 5. Oracle | database character set `AL32UTF8` | The driver connects in AL32UTF8; `NLS_LANG` is not needed. Case-sensitive unless `OracleCaseInsensitive=enabled`. |
+| 6. MySQL | `CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci` | As MariaDB. |
+| 7. SQL Server, Azure SQL | a UTF-8 collation (`_UTF8`, 2019 and later), or `NVARCHAR` | See [Microsoft SQL Server driver](../features/6.0/sqlserver-database-driver.md). |
+
+**The MySQL and MariaDB connection.** `Charset=utf-8` (the default) is sent to the server as `utf8`, which both
+servers treat as the three-byte `utf8mb3`. Keep the database in `utf8mb4` anyway: it costs nothing. If the connection
+character set cannot be set, the driver keeps running and logs the warning "could not set the connection charset";
+it is logged only when warnings are (`site.ini [DebugSettings] AlwaysLog[]=warning`).
+
+**Case.** A login or identifier lookup written against MySQL's case-insensitive collations may find nothing on
+PostgreSQL, Oracle or MongoDB. Compare `lower(...)` on both sides where case must not matter.
+
+**The System information page** (Setup > System information) warns when the connection's character set is not UTF-8.
+
+### Which database is my site using?
+
+- In the administration: **Setup > System information**, the **Database** card: engine and server version, driver
+  class, the file (SQLite) or server and database name, character set, number of tables and size.
+- On the command line:
+
+  ```bash
+  php bin/php/console exp:ini get site.ini/DatabaseSettings/DatabaseImplementation --allow-root-user
+  ```
+
+- **Setup > Upgrade check**, "Check database consistency", compares the tables, fields and indexes with the schema
+  of the release for MySQL and MariaDB, PostgreSQL, SQLite and MongoDB ([The upgrade check](../guides/upgrade-check.md)).
+- In code: `eZDB::instance()->databaseName()` returns `sqlite`, `postgresql`, `mongo`, `mysql`, `oracle`, `SQLServer`,
+  `firebird`, `duckdb`, `MSAccess` or, for the generic ODBC dialect, `odbc`. The MySQL protocol databases answer
+  `mysql` and the PostgreSQL protocol databases `postgresql`; on the latter `databaseVariant()` names the database
+  itself. libSQL and Turso answer `sqlite` (the driver is the SQLite driver over HTTP); `instanceof expLibSQLDB` tells
+  them apart.
+
+## Installation and upgrades
+
+Three installers in the kernel set up a site on a database, xne upgrades an installed site, and the schema tools move
+a site from one database to another.
+
 ### Installer support per path
 
 Exponential has three installers in the kernel. All three support the seven databases of the official order,
@@ -1095,6 +1230,121 @@ ODBC dialects, SAP HANA, libSQL and Turso); MonetDB last. Details:
 The installers are described in [chapter 5, the setup wizard](../install/05-setup-wizard.md),
 [chapter 6, the kickstarter](../install/06-kickstarter.md) and [chapter 7, the console install](../install/07-console-install.md).
 
+### Upgrades with xne
+
+xne, the upgrade tool, backs up a site, upgrades it and can roll back files and database exactly. It does so on
+**five database engines**: SQLite (on Linux and Windows), PostgreSQL, MariaDB and MySQL (one driver, tested on
+MariaDB), MongoDB and Oracle. PostgreSQL and MariaDB also roll back exactly after a failed step; MongoDB and Oracle
+passed one full proof run each. xne refuses every database it has no verified backup for, so a site on any other
+database is upgraded with `exp:upgrade` after a backup of your own ([Backup and restore](#backup-and-restore)). The
+procedure is in [Upgrading with xne](../guides/upgrading-with-xne.md#databases).
+
+Each engine reads the schema update files of its own directory (`update/database/sqlite/`, `postgresql/`, `mysql/`;
+Oracle's are in `ezoracle`; MongoDB needs none). **Setup > Upgrade check**, "Check database consistency", compares
+the schema with the release on MySQL and MariaDB, PostgreSQL, SQLite and MongoDB.
+
+### Moving a site to another database
+
+The content stays the same when a site changes its database; only where it is stored changes. Plan a maintenance
+window: nothing may be published between the dump and the switch.
+
+- **Between SQL engines** (SQLite, PostgreSQL, MariaDB, MySQL, and Oracle with `ezoracle`): dump with
+  `bin/php/ezsqldumpschema.php --format=generic --output-array --output-types=all` into a `.dba` file and load it with
+  `bin/php/ezsqlinsertschema.php --insert-types=all`, choosing the engine with `--type` (`mysql`, `postgresql`,
+  `sqlite3`, `oracle`). Then point `DatabaseImplementation` and the connection keys at the new engine, clear all caches
+  and restart the workers.
+- **Into Oracle**: the extension's own `ext:ezoracle:mysql2oracle-schema` and `ext:ezoracle:mysql2oracle-data`.
+- **Into MongoDB**: the scripts in `bin/mongodb/` (`export_mysql.sh`, `mysql2ndjson.py`, `import_all.sh`,
+  `validate_ndjson.sh`) and section 18 of the porting reference.
+- **Check before you reopen**: compare the row counts of `ezcontentobject`, `ezcontentobject_tree` and
+  `ezcontentobject_attribute` on both sides; on PostgreSQL correct the sequences; sign in and publish a test object.
+- **Later upgrades** use the update files of the engine the site runs on now, not the one it was installed on.
+
+The step-by-step version is [9.9 Switching an existing site to another engine](../install/09-databases.md#99-switching-an-existing-site-to-another-engine);
+why and when to move, and which engine to move to: [Moving off an old database](moving-off-an-old-database.md).
+
+## Clustering and scaling
+
+### DFS cluster backends and read replicas
+
+Several web servers share one site through a DFS cluster: the files sit on a shared file system, and their metadata
+in a database. `exp:cluster:enable` sets it up on the site's own database. The kernel has a DFS metadata backend for
+each of these:
+
+| Database | DFS metadata backend | Read replicas |
+|---|---|---|
+| MySQL and MariaDB (measured also on TiDB, Vitess and SingleStore) | the MySQLi backend, the default | `UseSlaveServer` |
+| PostgreSQL (measured also on CockroachDB and YugabyteDB) | `expDFSFileHandlerPostgresqlBackend` (PostgreSQL 13 and later) | `UseSlaveServer` |
+| MongoDB | `expDFSFileHandlerMongoDBBackend` (MongoDB 5.0 and later, one server or a replica set) | the replica set |
+| Oracle | `expDFSFileHandlerOracleBackend` (Oracle 12.1 and later) | `UseSlaveServer` |
+| Microsoft SQL Server, Azure SQL | `expDFSFileHandlerSQLServerBackend` (SQL Server 2017 and later) | Always On, `ApplicationIntent=ReadOnly` |
+| SQLite 3 | `expDFSFileHandlerSQLiteBackend`, for one machine | LiteFS: one primary writes, read replicas on the other nodes |
+
+A site on Firebird, DuckDB, IBM Db2, IBM Informix, SAP HANA or MonetDB runs on one web server; a site on libSQL can
+be shared by several web servers, with the DFS metadata in another database. Each database's section above has the
+details, and the whole picture is in [Clustering in Exponential 6.0](../features/6.0/clustering-overview.md).
+
+### Performance and scaling
+
+- **Most requests never reach the database.** Velocity's response cache (anonymous visitors), the content view cache
+  and the template-block cache answer first; below them the optional SQL query cache (`settings/querycache.ini`,
+  `Mode=off` by default) answers repeated `SELECT` statements on every engine except MongoDB. Measure with
+  `php bin/php/console exp:benchmark`.
+- **SQLite** scales reads with the number of processes, and with LiteFS with the number of nodes; writes queue on
+  one primary. Count up to 64 MB of page cache per process that has opened the database
+  (`SQLitePragmas[]=cache_size=-16384` lowers it to 16 MB).
+- **PostgreSQL, MariaDB, MySQL** scale writes with row-level locking. `UsePersistentConnection=enabled` keeps one
+  connection per PHP process; under Velocity's persistent workers each worker keeps its connection anyway. MySQL,
+  MariaDB, PostgreSQL and Oracle can send reads to replicas (`UseSlaveServer`).
+- **MongoDB**: performance follows the number of statements per page; create the indexes from
+  `bin/mongodb/create_indexes.js`, without which subtree queries and URL alias lookups scan whole collections.
+- **Oracle**: a new dedicated session costs tens of milliseconds; use `Persistent=enabled` and DRCP
+  (`ezoracle.ini [ConnectionSettings]`), and the `Prefetch` settings of `[PerformanceSettings]`.
+- **Slow statements**: `[DatabaseSettings] SlowQueriesOutput=<milliseconds>` with `SQLOutput=enabled` lists the
+  slower statements in the debug output on every engine; on MySQL and MariaDB `QueryAnalysisOutput=enabled` adds
+  `EXPLAIN`; Oracle logs slow statements to `var/log/oracle-slow.log` when `[LogSettings] SlowQueryThreshold` is set.
+
+The comparison table of [9.7](../install/09-databases.md#97-comparison) lists concurrency, replicas and persistent
+connections side by side.
+
+## Backup and restore
+
+A complete backup is the database **and** the files: `var/storage` (uploads and image variations),
+`settings/override` and `settings/siteaccess`. The full procedure is in
+[chapter 10, backups and restore](../install/10-after-installing.md#109-backups-and-restore).
+
+> **Attention:** A restore replaces the site's data. Switch on maintenance mode first
+> (`php bin/php/maintenance.php on --allow-root-user`), and clear every cache afterwards
+> (`php bin/php/ezcache.php --clear-all --allow-root-user` and, with Velocity, `php bin/php/console exp:velocity cache clear --apply --allow-root-user`).
+
+| Database | Backup | Restore |
+|---|---|---|
+| 1. SQLite 3 | `sqlite3 var/storage/sqlite3/exponential.db ".backup '/backup/exponential.db'"` (online, consistent) or `"VACUUM INTO '/backup/exponential.db'"`; check with `PRAGMA integrity_check` | `sqlite3 var/storage/sqlite3/exponential.db ".restore '/backup/exponential.db'"`; never copy a database file that is in use |
+| 2. PostgreSQL | `pg_dump -U exponential -Fc exponential > exponential.dump` | `pg_restore -U exponential -d exponential --clean exponential.dump` |
+| 3. MongoDB | `mongodump --uri="mongodb://exponential@localhost:27017/exponential" --out=/backup/exponential` | `mongorestore --uri="mongodb://exponential@localhost:27017/exponential" --drop /backup/exponential` |
+| 4. MariaDB | `mariadb-dump --single-transaction -u exponential -p exponential > exponential.sql` | `mariadb -u exponential -p exponential < exponential.sql` |
+| 5. Oracle | `php bin/php/console ext:ezoracle:datapump` (see its `--help`), or Oracle's `expdp` | Oracle's `impdp` |
+| 6. MySQL | `mysqldump --single-transaction -u exponential -p exponential > exponential.sql` | `mysql -u exponential -p exponential < exponential.sql` |
+| 7. SQL Server, Azure SQL | `BACKUP DATABASE [site] TO DISK = '/backup/site.bak'`, or the service's automated backups | `RESTORE DATABASE` |
+| Firebird | `gbak -b -user SYSDBA exponential /backup/exponential.fbk` | `gbak -c` into a new database |
+| DuckDB | copy the file while no process writes, or `EXPORT DATABASE '/backup/site'` in the `duckdb` program | the copy, or `IMPORT DATABASE` |
+| libSQL (sqld), Turso | a copy of sqld's data directory while it is stopped; Turso's point-in-time restore | the copy; Turso's restore |
+| YugabyteDB | `ysql_dump` (not PostgreSQL 17's `pg_dump`, whose dump YugabyteDB 2.25 refused) | `ysqlsh` |
+| TiDB, Vitess, SingleStore, CockroachDB, the cloud services | the database's or the service's own backup | the same |
+
+The safety copy `exp:upgrade` makes before it writes (`exp:upgrade:backup`) has a built-in dump for SQLite,
+MySQL/MariaDB, PostgreSQL and MongoDB only; on Oracle, SQL Server, Firebird, DuckDB and libSQL it says "no built-in
+dump" and the upgrade runs with `--no-backup` after your own backup
+([Choosing a database](choosing-a-database.md#backups-and-upgrade-captions)).
+
+`--single-transaction` gives a consistent dump of InnoDB tables without locking them. Commands that take a password
+on the command line show it to other users of the machine; prefer the tools' prompts or option files.
+
+## Testing and quality
+
+Every database with a driver in one matrix, the result of installing the same site on three engines and comparing
+every page, and what the continuous integration runs per database on every push.
+
 ### Support matrix
 
 Versions, PHP extension, installers, clustering, CI and status of every database with a driver, one row each.
@@ -1128,106 +1378,6 @@ Versions, PHP extension, installers, clustering, CI and status of every database
 | Apache Cassandra, ScyllaDB (CQL) | Cassandra 4.0 to 5.0, ScyllaDB 2025.1 and later (5.0.9 and 2025.1.17 tested) | PHP 8.1 and the library `mroosz/php-cassandra` | none: not a site database | none | the live suite `cassandra-live` on Cassandra 5.0 and ScyllaDB 2025.1, PHP 8.1 and 8.5 | data-table connection and import (new in 6.0.15); [why no site](../features/6.0/cassandra-scylladb-driver.md#why-no-site-runs-on-cassandra) |
 | Couchbase | Server 7.2 and later, Community or Enterprise (7.6.2 and 7.2.4 tested) | `curl` (the Query service's REST API) | none: not a site database | none | driver and live tests on Community 7.6.2 and 7.2.4 (job `couch`) | data table connections and import (new in 6.0.15): [Couchbase driver](../features/6.0/couchbase-driver.md) |
 | Apache CouchDB | 3.3 and 3.4 (3.4.3 and 3.3.3 tested) | `curl` and `sqlite3` | none: not a site database | none | driver and live tests on 3.4.3 and 3.3.3 (job `couch`) | data table connections and import (new in 6.0.15): [CouchDB driver](../features/6.0/couchdb-driver.md) |
-
-### Character sets and collations
-
-Exponential stores and serves text as UTF-8. Each engine names that differently:
-
-| Database | Create the database with | Notes |
-|---|---|---|
-| 1. SQLite 3 | nothing to choose | SQLite stores text as UTF-8. `=` compares with case; `LIKE` ignores case for ASCII letters only. |
-| 2. PostgreSQL | `--encoding=UTF8 --template=template0` | `template0` lets you choose the encoding regardless of the server's default. Comparisons are case-sensitive. |
-| 3. MongoDB | nothing to choose | BSON strings are UTF-8. Comparisons are case-sensitive unless a collation is set on the query or index. |
-| 4. MariaDB | `CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci` | The wizard refuses a database whose default character set is not UTF-8 ("cannot be used, the setup wizard wants to create the site in ..."). Default collations compare without case. |
-| 5. Oracle | database character set `AL32UTF8` | The driver connects in AL32UTF8; `NLS_LANG` is not needed. Case-sensitive unless `OracleCaseInsensitive=enabled`. |
-| 6. MySQL | `CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci` | As MariaDB. |
-| 7. SQL Server, Azure SQL | a UTF-8 collation (`_UTF8`, 2019 and later), or `NVARCHAR` | See [Microsoft SQL Server driver](../features/6.0/sqlserver-database-driver.md). |
-
-**The MySQL and MariaDB connection.** `Charset=utf-8` (the default) is sent to the server as `utf8`, which both
-servers treat as the three-byte `utf8mb3`. Keep the database in `utf8mb4` anyway: it costs nothing. If the connection
-character set cannot be set, the driver keeps running and logs the warning "could not set the connection charset";
-it is logged only when warnings are (`site.ini [DebugSettings] AlwaysLog[]=warning`).
-
-**Case.** A login or identifier lookup written against MySQL's case-insensitive collations may find nothing on
-PostgreSQL, Oracle or MongoDB. Compare `lower(...)` on both sides where case must not matter.
-
-**The System information page** (Setup > System information) warns when the connection's character set is not UTF-8.
-
-### Performance and scaling
-
-- **Most requests never reach the database.** Velocity's response cache (anonymous visitors), the content view cache
-  and the template-block cache answer first; below them the optional SQL query cache (`settings/querycache.ini`,
-  `Mode=off` by default) answers repeated `SELECT` statements on every engine except MongoDB. Measure with
-  `php bin/php/console exp:benchmark`.
-- **SQLite** scales reads with the number of processes, and with LiteFS with the number of nodes; writes queue on
-  one primary. Count up to 64 MB of page cache per process that has opened the database
-  (`SQLitePragmas[]=cache_size=-16384` lowers it to 16 MB).
-- **PostgreSQL, MariaDB, MySQL** scale writes with row-level locking. `UsePersistentConnection=enabled` keeps one
-  connection per PHP process; under Velocity's persistent workers each worker keeps its connection anyway. MySQL,
-  MariaDB, PostgreSQL and Oracle can send reads to replicas (`UseSlaveServer`).
-- **MongoDB**: performance follows the number of statements per page; create the indexes from
-  `bin/mongodb/create_indexes.js`, without which subtree queries and URL alias lookups scan whole collections.
-- **Oracle**: a new dedicated session costs tens of milliseconds; use `Persistent=enabled` and DRCP
-  (`ezoracle.ini [ConnectionSettings]`), and the `Prefetch` settings of `[PerformanceSettings]`.
-- **Slow statements**: `[DatabaseSettings] SlowQueriesOutput=<milliseconds>` with `SQLOutput=enabled` lists the
-  slower statements in the debug output on every engine; on MySQL and MariaDB `QueryAnalysisOutput=enabled` adds
-  `EXPLAIN`; Oracle logs slow statements to `var/log/oracle-slow.log` when `[LogSettings] SlowQueryThreshold` is set.
-
-The comparison table of [9.7](../install/09-databases.md#97-comparison) lists concurrency, replicas and persistent
-connections side by side.
-
-### Backup and restore
-
-A complete backup is the database **and** the files: `var/storage` (uploads and image variations),
-`settings/override` and `settings/siteaccess`. The full procedure is in
-[chapter 10, backups and restore](../install/10-after-installing.md#109-backups-and-restore).
-
-> **Attention:** A restore replaces the site's data. Switch on maintenance mode first
-> (`php bin/php/maintenance.php on --allow-root-user`), and clear every cache afterwards
-> (`php bin/php/ezcache.php --clear-all --allow-root-user` and, with Velocity, `php bin/php/console exp:velocity cache clear --apply --allow-root-user`).
-
-| Database | Backup | Restore |
-|---|---|---|
-| 1. SQLite 3 | `sqlite3 var/storage/sqlite3/exponential.db ".backup '/backup/exponential.db'"` (online, consistent) or `"VACUUM INTO '/backup/exponential.db'"`; check with `PRAGMA integrity_check` | `sqlite3 var/storage/sqlite3/exponential.db ".restore '/backup/exponential.db'"`; never copy a database file that is in use |
-| 2. PostgreSQL | `pg_dump -U exponential -Fc exponential > exponential.dump` | `pg_restore -U exponential -d exponential --clean exponential.dump` |
-| 3. MongoDB | `mongodump --uri="mongodb://exponential@localhost:27017/exponential" --out=/backup/exponential` | `mongorestore --uri="mongodb://exponential@localhost:27017/exponential" --drop /backup/exponential` |
-| 4. MariaDB | `mariadb-dump --single-transaction -u exponential -p exponential > exponential.sql` | `mariadb -u exponential -p exponential < exponential.sql` |
-| 5. Oracle | `php bin/php/console ext:ezoracle:datapump` (see its `--help`), or Oracle's `expdp` | Oracle's `impdp` |
-| 6. MySQL | `mysqldump --single-transaction -u exponential -p exponential > exponential.sql` | `mysql -u exponential -p exponential < exponential.sql` |
-| 7. SQL Server, Azure SQL | `BACKUP DATABASE [site] TO DISK = '/backup/site.bak'`, or the service's automated backups | `RESTORE DATABASE` |
-| Firebird | `gbak -b -user SYSDBA exponential /backup/exponential.fbk` | `gbak -c` into a new database |
-| DuckDB | copy the file while no process writes, or `EXPORT DATABASE '/backup/site'` in the `duckdb` program | the copy, or `IMPORT DATABASE` |
-| libSQL (sqld), Turso | a copy of sqld's data directory while it is stopped; Turso's point-in-time restore | the copy; Turso's restore |
-| YugabyteDB | `ysql_dump` (not PostgreSQL 17's `pg_dump`, whose dump YugabyteDB 2.25 refused) | `ysqlsh` |
-| TiDB, Vitess, SingleStore, CockroachDB, the cloud services | the database's or the service's own backup | the same |
-
-The safety copy `exp:upgrade` makes before it writes (`exp:upgrade:backup`) has a built-in dump for SQLite,
-MySQL/MariaDB, PostgreSQL and MongoDB only; on Oracle, SQL Server, Firebird, DuckDB and libSQL it says "no built-in
-dump" and the upgrade runs with `--no-backup` after your own backup
-([Choosing a database](choosing-a-database.md#backups-and-upgrade-captions)).
-
-`--single-transaction` gives a consistent dump of InnoDB tables without locking them. Commands that take a password
-on the command line show it to other users of the machine; prefer the tools' prompts or option files.
-
-### Moving a site to another database
-
-The content stays the same when a site changes its database; only where it is stored changes. Plan a maintenance
-window: nothing may be published between the dump and the switch.
-
-- **Between SQL engines** (SQLite, PostgreSQL, MariaDB, MySQL, and Oracle with `ezoracle`): dump with
-  `bin/php/ezsqldumpschema.php --format=generic --output-array --output-types=all` into a `.dba` file and load it with
-  `bin/php/ezsqlinsertschema.php --insert-types=all`, choosing the engine with `--type` (`mysql`, `postgresql`,
-  `sqlite3`, `oracle`). Then point `DatabaseImplementation` and the connection keys at the new engine, clear all caches
-  and restart the workers.
-- **Into Oracle**: the extension's own `ext:ezoracle:mysql2oracle-schema` and `ext:ezoracle:mysql2oracle-data`.
-- **Into MongoDB**: the scripts in `bin/mongodb/` (`export_mysql.sh`, `mysql2ndjson.py`, `import_all.sh`,
-  `validate_ndjson.sh`) and section 18 of the porting reference.
-- **Check before you reopen**: compare the row counts of `ezcontentobject`, `ezcontentobject_tree` and
-  `ezcontentobject_attribute` on both sides; on PostgreSQL correct the sequences; sign in and publish a test object.
-- **Later upgrades** use the update files of the engine the site runs on now, not the one it was installed on.
-
-The step-by-step version is [9.9 Switching an existing site to another engine](../install/09-databases.md#99-switching-an-existing-site-to-another-engine);
-why and when to move, and which engine to move to: [Moving off an old database](moving-off-an-old-database.md).
 
 ### Engine parity, measured
 
@@ -1303,25 +1453,26 @@ PHP 8.0, the oldest supported version, and PHP 7.4 (usable without support) are 
 a syntax check of every PHP file and a boot smoke test without a database. The test suites and how to run them
 locally are described in [Continuous integration](../specifications/6.0/continuous-integration.md).
 
-### Which database is my site using?
+## Limits and planned work
 
-- In the administration: **Setup > System information**, the **Database** card: engine and server version, driver
-  class, the file (SQLite) or server and database name, character set, number of tables and size.
-- On the command line:
+### Known limits in short
 
-  ```bash
-  php bin/php/console exp:ini get site.ini/DatabaseSettings/DatabaseImplementation --allow-root-user
-  ```
+What to know before you choose, gathered from the sections above:
 
-- **Setup > Upgrade check**, "Check database consistency", compares the tables, fields and indexes with the schema
-  of the release for MySQL and MariaDB, PostgreSQL, SQLite and MongoDB ([The upgrade check](../guides/upgrade-check.md)).
-- In code: `eZDB::instance()->databaseName()` returns `sqlite`, `postgresql`, `mongo`, `mysql`, `oracle`, `SQLServer`,
-  `firebird`, `duckdb`, `MSAccess` or, for the generic ODBC dialect, `odbc`. The MySQL protocol databases answer
-  `mysql` and the PostgreSQL protocol databases `postgresql`; on the latter `databaseVariant()` names the database
-  itself. libSQL and Turso answer `sqlite` (the driver is the SQLite driver over HTTP); `instanceof expLibSQLDB` tells
-  them apart.
+- **SQLite 3** writes one transaction at a time, queued, on one host or on the LiteFS primary.
+- **MongoDB** answers SQL it cannot translate (joins, `UNION`, sub-selects) with its SQL fallback; it has no SQL
+  query cache and no SQL update files ([MongoDB limits](#mongodb-limits)).
+- **Oracle** runs in CI through its DFS backend; the full engine parity check runs by hand against Oracle AI
+  Database 26ai Free.
+- **Microsoft SQL Server and Azure SQL** have no schema update files yet, and xne upgrades them once it has a
+  verified backup for them.
+- **Firebird, IBM Db2, IBM Informix and SAP HANA** serve a site from one web server (no DFS backend yet);
+  **DuckDB** and **MonetDB** let one writer write at a time.
+- The **11 experimental** databases are ready to try and are confirmed for production once a live test runs them.
+- Upgrades with **xne** cover five engines; every other database is upgraded with `exp:upgrade` after your own
+  backup.
 
-## Planned databases, with what each would take
+### Planned databases, with what each would take
 
 Two kinds of work are planned. First, databases that speak a protocol Exponential already has a driver for (the
 PostgreSQL, MySQL, SQLite and MongoDB families, and anything with an ODBC driver): they need measuring, not new code,
@@ -1342,20 +1493,6 @@ here. Second, databases that need new driver work. Sizes are estimates (S: days,
 | Redis and Valkey as a primary store | not planned | caching and import only | Valkey stays a cache (sevenx_valkey_cache); no tables, no joins | not applicable |
 | InterBase, Sybase before SAP, Apache Derby, H2 and HSQLDB | profiles drafted, not on main yet | data tables and import, InterBase possibly a site | InterBase through the Firebird driver with a profile, Sybase through the SAP ASE driver (no server to test against); Derby, H2 and HSQLDB through ODBC, where the first runs found work left: H2's PostgreSQL server refuses psqlODBC's `SET extra_float_digits`, HyperSQL's breaks on a doubled quote, Derby needs IBM's CLI driver installed | S to M |
 <!-- exp-db-planned:end -->
-
-## Odoo
-
-[Odoo](https://www.odoo.com/) is an ERP that runs on PostgreSQL, and Exponential runs side by side with it: on the
-same PostgreSQL server or cluster, in a database of its own, with the same backups and the same replication. What
-PostgreSQL gives Exponential, it gives it next to Odoo: a full site, the DFS metadata, read replicas
-(`UseSlaveServer`) and upgrades with xne and an exact rollback of Exponential's own database. Install Exponential
-with the PostgreSQL driver (`--db=pgsql`, or PostgreSQL in the setup wizard) and a new database and user on the
-server Odoo uses.
-
-> **Attention:** Never install Exponential into Odoo's database. Give it a database and a user of its own.
-
-There is no Odoo connector in Exponential yet: syncing products, customers, orders and stock between the two through
-Odoo's XML-RPC and JSON-RPC APIs and Exponential's REST and GraphQL APIs is planned.
 
 ## Related pages
 
