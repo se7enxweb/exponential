@@ -1,4 +1,4 @@
-4d7a5c2eadaf4f053068cc6db67a9a93  .autoloadignore
+37ccc61552639c56451659458074954a  .autoloadignore
 d3c3da531de3f903a6857f522f3ba0db  .gitattributes
 32f48afaec23888d0a87636ff802ab1a  .githooks/check-commit-range
 292f9b52b050864b2fada11c7844c88d  .githooks/commit-msg
@@ -11,14 +11,14 @@ e534ae39a7c9e971bf31ed8ca8313cf5  .github/PULL_REQUEST_TEMPLATE.md
 8fe2fdb4518283799c82843714155961  .github/dependabot.yml
 615b46b2d4c1115974bae173147c099f  .github/scripts/ci_health_report.py
 83ebb7a0d04f421bdff8ef89b268e003  .github/workflows/ci-health.yml
-977d08b639f9deaad35d76eb5d28cc2e  .github/workflows/codeql.yml
+76581abb3072ccf067187b3de90b9a67  .github/workflows/codeql.yml
 55d627e4a03b2e65c3519fc30621d823  .github/workflows/manifest.yml
 20664eafdcc92f170bfdca10adedd2cd  .github/workflows/mongowire.yml
 3ad227203cbaeb04fb419dd65705a914  .github/workflows/mysqlwire-engines.yml
 7b14c3fc679b38939404ba07c35fb46e  .github/workflows/odbc-platforms.yml
 f6d2e90fc321498d48898102e07b6c97  .github/workflows/performance.yml
-d79526a398375196baf25cb4b62b263e  .github/workflows/phpunit.yml
-c1cc09da1409c6ea03514a41e2b9b25d  .github/workflows/quality.yml
+5c06f5139641643748297f5658db88b3  .github/workflows/phpunit.yml
+19179edc74315a4fc2fabbd4e0aac7e0  .github/workflows/quality.yml
 6706717ee38497aebe61aaf5db470100  .github/workflows/windows.yml
 e0789eab0276845d6e161898fbc6aef7  .gitignore
 1942bd02f05e39a47b6f0c82d826f841  .htaccess_root
@@ -3801,7 +3801,7 @@ e2a516f7c4bc0c989a595f527c163d15  doc/eng-us/bc/6.0/frankenphp.md
 0e2c6e7e224b88704ec2751a68e242f2  doc/eng-us/bc/6.0/help-content-workflow-feedback.md
 574676e730c70304294db7266381f8b6  doc/eng-us/bc/6.0/http-caching.md
 ac6e038afa43bb7abe89a1cfd1a6533e  doc/eng-us/bc/6.0/http2-and-cache-warming.md
-683192abd6345020bb088a4113f4b959  doc/eng-us/bc/6.0/httpcache.md
+5383ce85a366e3e9466592e8741f7235  doc/eng-us/bc/6.0/httpcache.md
 869d3527557d514a7afb1bb6a5062513  doc/eng-us/bc/6.0/image-aliases-on-demand.md
 2b3cb1c9f14801037ef6f761686abd69  doc/eng-us/bc/6.0/image-focal-point.md
 ca5c128dd8208e512e824d14b875859f  doc/eng-us/bc/6.0/ini-save-file-permissions.md
@@ -7394,7 +7394,7 @@ a101a3bb9c015da9204c6718c2598563  doc/eng-us/guides/images/maintenance/installat
 8d19a39038e4b5fd8c9aa3bb1d006424  doc/eng-us/guides/images/workflows/controls.png
 2d0dfaacccd86266df5bfc75450bbcff  doc/eng-us/guides/images/workflows/process-card.png
 261f6c6b6a30183007fd97d521ca819d  doc/eng-us/guides/images/workflows/status-and-overview.png
-e456b5e2c6094026e5c6e7ff0dfa591b  doc/eng-us/guides/layout-sets.md
+42a4b5b3b95515242484be50080ab2d9  doc/eng-us/guides/layout-sets.md
 80cc04993f2642dadbc7986c74bc5c22  doc/eng-us/guides/litespeed-page-cache.md
 c684098728bc6ae22639c7d44fe74013  doc/eng-us/guides/mail-preferences-administrator.md
 d11111815c1efec3a438ecccd836072e  doc/eng-us/guides/mail-preferences-developer.md
@@ -7589,7 +7589,7 @@ d7722b87f2e9f6f7949275425f8ba79c  doc/eng-us/headless/react/why-php-answered.md
 6a185373ce483c83825e4e6aa872516c  doc/eng-us/headless/services-bridge.md
 1c81757d060b7e379ad2e1008e1868d0  doc/eng-us/headless/tron-tools.md
 7bf58cd6a923b41aa5921f2de5455835  doc/eng-us/headless/webhooks-api.md
-9e318e279e747a3263e9f6dfad3852a0  doc/eng-us/help/README.md
+f1db2f906e6f8e4b7848f3772f30d21d  doc/eng-us/help/README.md
 c0dbadb03afd2d838c4286bd16213561  doc/eng-us/help/accounts-and-sign-in.md
 5cff2f12f2c8368c488e37fa2c691f31  doc/eng-us/help/admin-tour.md
 7f1138a79b4899b1a89537b328971761  doc/eng-us/help/adopters/adopters-checklists.md
@@ -13898,7 +13898,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 d540df62aa49e479062d2e4c943f13b8  doc/eng-us/standards/web-platform.md
-495a50cf2bf578eef3dacc5243e2e96e  doc/eng-us/translation-waves.md
+08eade8d2db1d7a3dfbd303350683290  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 5326137e7fef823ead0a674a13e47dc1  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 0e81113b726d51b19af7e2cfe986c37e  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -14060,7 +14060,7 @@ aad417f21c213c37f4d8903aec1a9208  doc/ger-de/anleitungen/inhaltssprachen.md
 54e9abc27cfbca244fc3f19ca62eb500  doc/ger-de/anleitungen/inhaltsverlauf.md
 f20f292d44b8cea7e9a3e921f376e99c  doc/ger-de/anleitungen/klassengruppen.md
 cdb807c8a883bb76e36aac6edc139c2e  doc/ger-de/anleitungen/klassische-menueeinstellungen.md
-5c26901cf739b2b4be288d433656e029  doc/ger-de/anleitungen/layout-sets.md
+f5eee4eb70dbef39db82cf1b4a494b65  doc/ger-de/anleitungen/layout-sets.md
 9dc66e69779c4e6a073c88dfc0948efa  doc/ger-de/anleitungen/lesezeichen.md
 19ad3fdd043c1d4d4d203bb6dd95c158  doc/ger-de/anleitungen/mail-einstellungen-administrator.md
 60703bdde17fe14d72e5fab3560aaf0c  doc/ger-de/anleitungen/mail-einstellungen-entwickler.md
@@ -14215,7 +14215,7 @@ cf889b0a0d4dd069a1e712446b41dc27  doc/ger-de/bc/6.0/hilfeinhalte-dita-ebooks-rev
 51e8b49f488658854f6e5be9919c8014  doc/ger-de/bc/6.0/hilfeinhalte-pruefablauf-rueckmeldung.md
 2f85d280cc30fec78fa498042ebfa2d7  doc/ger-de/bc/6.0/http-caching.md
 43d676b154295b51022f71acc225fb5f  doc/ger-de/bc/6.0/http2-und-cache-vorwaermen.md
-f7d6972443f8f49c0afab80d82f663bf  doc/ger-de/bc/6.0/httpcache.md
+fa0c1b508316c5dcc1ecd2b6fd7ddb37  doc/ger-de/bc/6.0/httpcache.md
 4403130fa41612b509a226976f28e138  doc/ger-de/bc/6.0/inhalte-entfernen-pruefungen.md
 f7afe9eda5b02d1cb4e810857a818dd0  doc/ger-de/bc/6.0/inhaltsjobs.md
 8f0969a969c6db8b47b441c1ae4bd03b  doc/ger-de/bc/6.0/kernel-dienste.md
@@ -18140,7 +18140,7 @@ b3219ef1d7a7e9931564b45cc6bedb6b  doc/ger-de/headless/react/xne-upgrade.md
 34e64f0fa458096127d66fe12d92294a  doc/ger-de/headless/react/zuruecknehmen.md
 ab667d7d6ef1a3300dba6dda0d171c1e  doc/ger-de/headless/react/zustand-und-ueberwachung.md
 95829c09ce01bfbc7ca2aaab77469b7d  doc/ger-de/headless/zustand-und-status.md
-bbee2f399283ec50bd191a884768c408  doc/ger-de/hilfe/README.md
+3e8af6f066d90d88da0b976555f5671e  doc/ger-de/hilfe/README.md
 184a29662c44eee5ace950f8eff0cd18  doc/ger-de/hilfe/administratorpasswort-aendern.md
 576cb2fcc82b008d018d872d90666a88  doc/ger-de/hilfe/anmelden-im-editor.md
 b473aa8178553d782b630e6635214095  doc/ger-de/hilfe/anmelden-in-der-administration.md
@@ -24058,7 +24058,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 9e515575ffc50620e08b29cbb7a63894  doc/ger-de/standards/webplattform.md
-ca970528615b12829a2f0c8dc61acb47  doc/ger-de/uebersetzungswellen.md
+6b7a51b76d2200316f9f0c081b5dd664  doc/ger-de/uebersetzungswellen.md
 d9e9ce839a81021a31411fb57ae96eba  doc/ger-de/wettbewerb/README.md
 fe69325110b28a3d4f93bea4c20e0564  doc/ger-de/wettbewerb/andere-sprachen.md
 6c44cb5435a6f2a5302356e0175921cb  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -26998,7 +26998,7 @@ d9e6ec4058836415bdbe003c424fd159  kernel/private/classes/global_functions.php
 bd72c374868a1e4b37e6b5b3595e8c73  kernel/private/classes/httpcache/exprenderswitch.php
 ebf10ec474bec837bdfc10a5544c5404  kernel/private/classes/httpcache/ezphttpcachecontract.php
 92e8779fda4f87fd8fb93638822e96b1  kernel/private/classes/httpcache/ezphttpcacheearlyexit.php
-a8f92ad20a40ade0ac07e2c153ddb669  kernel/private/classes/httpcache/ezphttpcachelistener.php
+be93388593b7d9a83199037ab72a4dfd  kernel/private/classes/httpcache/ezphttpcachelistener.php
 fd4a2dbdf56f759504388d14823bd41f  kernel/private/classes/httpcache/ezphttpcacheworkerdebug.php
 3d8d94db15749c646d6ce41b9a5333e7  kernel/private/classes/requestrules/ezprequestcontext.php
 82656be600befd671158bc8567268934  kernel/private/classes/requestrules/ezprequestrule.php
@@ -28340,7 +28340,7 @@ dbf595563aaff6035bb474fb7b00247d  settings/httpcache.ini
 cb1b4696dd76b14348c3fb0717259e02  settings/image.ini
 4a4a4433b13da984646838763e782bad  settings/ini.ini
 84963915c9c37378e037c332dc8f57f3  settings/kernelservices.ini
-4c48bd40fcba43bae9b45c3e060b5412  settings/layout.ini
+cc5439faafadee20a40fc68d470c6b87  settings/layout.ini
 ba0c39f06c1735dda504b831ab1f89ef  settings/ldap.ini
 ba6e66cae9f5129ae41b55cec743f423  settings/logfile.ini
 473463c7f61e8acbcf8e30e022d70c59  settings/logviewer.ini
@@ -30600,7 +30600,7 @@ c400a4746cf4d52ce9587ca3eb8a2c2c  tests/tests/kernel/classes/help/expHelpSearchH
 3646d71b8cc875024a718807727b6b27  tests/tests/kernel/classes/help/expHelpSearchViewParametersTest.php
 90347c35f56a99772336f8767c7b39b9  tests/tests/kernel/classes/help/expHelpTranslatedDocumentationTest.php
 adac5192811bf518d52266dd4a6b0e72  tests/tests/kernel/classes/help/fixtures/branch-overview-svn.txt
-e4c8eb579a5fa41d2944a361f672a541  tests/tests/kernel/classes/httpcache/ezpHttpCacheContractTest.php
+9dc2b9a81a9a1ceb15947329f7031232  tests/tests/kernel/classes/httpcache/ezpHttpCacheContractTest.php
 1f191f294be69795ae419cdf939b7b17  tests/tests/kernel/classes/httpcache/ezpHttpCacheDebugViewerTest.php
 8e0808580e979d519cc0c9347676a7c1  tests/tests/kernel/classes/httpcache/ezpHttpCacheModulePagesTest.php
 25dc20a75f24e36ceae1352fc38c31e3  tests/tests/kernel/classes/i18n/expI18nCoverageMapTest.php
