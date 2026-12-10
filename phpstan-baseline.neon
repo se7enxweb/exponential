@@ -823,12 +823,6 @@ parameters:
 			path: kernel/classes/eztrigger.php
 
 		-
-			message: '#^Undefined variable\: \$pathData$#'
-			identifier: variable.undefined
-			count: 1
-			path: kernel/classes/ezurlaliasml.php
-
-		-
 			message: '#^Variable \$redirectOffset might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
