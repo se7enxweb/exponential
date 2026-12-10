@@ -4,6 +4,13 @@ name: CodeQL
 # Results appear under Security, Code scanning. CodeQL has no PHP analysis; the PHP code is checked by
 # PHPStan and the tests (quality.yml, phpunit.yml). Bundled third-party libraries (jQuery, jQuery UI,
 # TinyMCE, React) and minified files are left out, see .github/codeql/codeql-config.yml.
+#
+# Runners chosen by trust: with the repository variable EXP_CI_NAS set to "on", the jobs without a database
+# service (here: both analyses) run on our own ephemeral runners on nas (labels self-hosted, linux, exp-ci: one fresh
+# rootless container per job, no access to nas's data or services) for pushes, schedules, manual runs and
+# pull requests from branches of this repository. A pull request from a fork always runs on GitHub-hosted
+# runners and never reaches nas. EXP_CI_NAS unset or anything but "on" sends every job back to GitHub-hosted
+# runners, with the original time limits; the nas runners are slower per job, so their limits are doubled.
 
 on:
   push:
@@ -26,7 +33,7 @@ concurrency:
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
-    runs-on: ubuntu-latest
+    runs-on: ${{ (vars.EXP_CI_NAS == 'on' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","linux","exp-ci"]') || 'ubuntu-latest' }}
     timeout-minutes: 60
     permissions:
       contents: read

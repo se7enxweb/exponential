@@ -80,6 +80,8 @@ nginx with PHP-FPM keep working as before.
 - [Pages that expire on time: cache_until](cache-until.md): a template says until when its output is true
   (`{cache_until( 'tomorrow' )}`), and the view cache, cache-blocks, the HTTP cache, the response headers, Velocity, a
   CDN and LiteSpeed keep the page no longer; the time zone of new installations
+- [The outline browser: /layout/set/outline/](outline-browser.md): any page as an outline that opens and closes,
+  every page under it opening into its own outline, loaded on demand; keyboard, no-JS, light and dark, OPML data
 - [Cronjobs console](cronjobs-console.md), [Pausing cronjob parts](cronjob-pause.md),
   [Leaving out a cronjob part](cronjob-part-filter.md)
 - [Log rotation and pruning](log-rotation.md), [The log viewer](log-viewer.md),
