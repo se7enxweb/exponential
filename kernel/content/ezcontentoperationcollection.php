@@ -1830,6 +1830,8 @@ class eZContentOperationCollection
     /**
      * Changes an contentobject's status
      *
+     * Raises the event content/hide with ( int node id, bool hidden ) when the node exists.
+     *
      * @param int $nodeID
      *
      * @return array An array with operation status, always true
@@ -1860,6 +1862,10 @@ class eZContentOperationCollection
 
         //call appropriate method from search engine
         eZSearch::updateNodeVisibility( $nodeID, $action );
+
+        // Listeners learn the node's new state (true: hidden), after the subtree and the search index changed
+        if ( is_object( $curNode ) )
+            ezpEvent::getInstance()->notify( 'content/hide', array( (int)$nodeID, $action === 'hide' ) );
 
         return array( 'status' => true );
     }
