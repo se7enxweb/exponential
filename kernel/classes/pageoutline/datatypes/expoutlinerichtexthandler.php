@@ -232,7 +232,7 @@ class expOutlineRichTextHandler extends expOutlineDatatypeHandler
         $embeds = array();
         foreach ( $nodes as $node )
         {
-            $text .= ' ' . $node->textContent;
+            $text .= self::inlineText( $node );
             $this->collect( $node, $links, $embeds );
         }
         $text = expNodeContentOutline::normalize( $text );
@@ -260,6 +260,25 @@ class expOutlineRichTextHandler extends expOutlineDatatypeHandler
         foreach ( $embeds as $embed )
             $item->appendChild( $embed );
         return $item;
+    }
+
+    /**
+     * The words of inline content as they read: text runs joined as they stand (no space where a link or an emphasis
+     * starts or ends), a line break (<line>, <br>) as a space.
+     *
+     * @param DOMNode $node
+     * @return string
+     */
+    private static function inlineText( DOMNode $node )
+    {
+        if ( $node instanceof DOMText )
+            return $node->nodeValue;
+        if ( !$node instanceof DOMElement )
+            return '';
+        $text = '';
+        foreach ( $node->childNodes as $child )
+            $text .= self::inlineText( $child );
+        return in_array( $node->localName, array( 'line', 'br', 'literallayout' ), true ) ? ' ' . $text . ' ' : $text;
     }
 
     /**
