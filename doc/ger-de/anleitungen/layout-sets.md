@@ -335,6 +335,94 @@ Alles dazu, von der Bedienung bis zur Klassenreferenz, Design-Tokens, PHP-Schnit
 [Der Gliederungsbrowser](../funktionen/6.0/gliederungsbrowser.md). Für Leser:
 [Eine Seite als Gliederung lesen](../hilfe/gliederungsbrowser.md).
 
+## Der Inhalt eines Knotens
+
+Das OPML-Layout und der Gliederungsbrowser zeigen mehr als die gezeichnete Seite: den **Inhalt des Knotens der
+Seite**, seine Attribute so gruppiert, wie die Klasse sie im Editor gruppiert (die Kategorien der Klassenattribute aus
+`content.ini [ClassAttributeSettings] CategoryList`: *Content*, *Meta* ...; ein Attribut ohne Kategorie oder mit
+einer, die dort nicht steht, gehört zu `DefaultCategory`). Nach der Seite folgt ein Gliederungsknoten je Kategorie, in
+der Reihenfolge der Klasse und mit dem Namen der Kategorie, darunter die Attribute in der Reihenfolge der Klasse mit
+ihren Namen. Ein Rich Text behält seine Struktur (Überschriften mit dem, was ihnen folgt, Absätze, Listenpunkte,
+Tabellen, Links und eingebettete Bilder), Tags verlinken auf ihre Tag-Seiten, verknüpfte Objekte auf ihre Seiten,
+Daten tragen `created="..."`.
+
+Jede **Karte und jeder Punkt, der nur ein Link auf einen Knoten der Site ist** (ein Teaser in einem Block, ein
+Listenpunkt als Link), trägt ebenfalls die Gruppen dieses Knotens. Die Adresse wird über das URL-Alias-System
+gelesen (mit Pfadpräfix und URI-Teil des Siteaccess), `https://example.com/fitness/running-free` und
+`/react/fitness/running-free` führen also zum selben Knoten. Im OPML stehen die Gruppen unter der Karte, beim ersten
+Link auf einen Knoten (eine zweite Karte desselben Knotens und eine Karte der Seite selbst bekommen keine Kopie), mit
+einer Ebene von Werten (`LinkedNodeDepth`). Im Gliederungsbrowser öffnet sich eine solche Karte: Ihr Inhalt wird beim
+Öffnen von `/layout/set/outline/<ihr Pfad>/(fragment)/children` geladen, und dieses Fragment sind die Gruppen des
+Knotens, seine eigene Seite, wenn er ein eigenes Layout hat (eine Seite von Exponential Layouts: Ihre Blöcke sind keine
+Attribute), dann seine *Unterelemente*, die sich ebenso öffnen, Ebene für Ebene, bis zu `[outline] MaxSubtreeDepth`
+Seitenebenen. Das Fragment wird je Knoten, Tiefe, Sprache, Rollen und Siteaccess zwischengespeichert und verfällt,
+wenn unter dem Knoten Inhalt veröffentlicht wird (`subtree_expiry`). *Unterelemente* erscheint nur, wenn es unter dem
+Knoten eine Seite gibt, die der Leser sehen darf.
+
+Was der Leser nicht lesen darf, bleibt draußen: Ein Knoten ohne Leserecht gibt keine Gruppen, ein verknüpftes oder
+eingebettetes Objekt ohne Leserecht entfällt, und die Gliederung wird für den Benutzer geschrieben, der sie abruft (die
+Caches des Gliederungsbrowsers sind nach Rollen und Einschränkungen getrennt; ein anonymer Besucher bekommt eine
+anonyme Gliederung). Nie in der Gliederung: leere Attribute, Attribute von Informationssammlern (Formularfelder),
+Benutzerkonten und die anderen Datentypen in `SkipDatatypes[]`, sowie E-Mail-Adressen, außer
+`PublicEmailAttributes[]` nennt das Klassenattribut. Die Attribute sind die aktuelle Version des Objekts in der
+Sprache, die der Siteaccess zeigt. Das Drucklayout bleibt, wie es ist: Es druckt die Seite.
+
+```ini
+# settings/override/layout.ini.append.php
+[LayoutSetSettings]
+# enabled oder disabled: der Inhalt von Knoten im OPML-Layout und im Gliederungsbrowser
+NodeContent=enabled
+# inline (OPML: die Gruppen unter der Karte), lazy (Gliederungsbrowser: beim Öffnen geladen) oder none
+LinkedNodeContent=inline
+# Ebenen von Werten, die ein Attribut behält (0: alle): der Knoten der Seite, ein verlinkter Knoten
+NodeDepth=0
+LinkedNodeDepth=1
+# höchstens so viele Punkte Knoteninhalt in einer Gliederung, so viele verlinkte Knoten (0: keine Grenze)
+MaxItems=2000
+MaxLinkedNodes=60
+
+[outline]
+LinkedNodeContent=lazy
+```
+
+### Die Datentyp-Handler
+
+Was aus einem Attribut wird, entscheidet der **Handler** seines Datentyps, eine Klasse, die in
+`layout.ini [OutlineDatatypes]` steht:
+
+| Datentyp | Handler | In der Gliederung |
+|---|---|---|
+| ezstring, eztext, ezisbn, ezidentifier | `expOutlineTextHandler` | „Name: Text“; ein Text aus mehreren Absätzen: ein Knoten mit einem Punkt je Absatz |
+| ezxmltext, ezrichtext | `expOutlineRichTextHandler` | seine Struktur: Überschriften als Eltern, Absätze und Listenpunkte als Punkte, Links als Links, Tabellen als Zeilen „a \| b“, eingebettete Bilder als Bildlinks, andere Einbettungen als Links auf ihre Seiten |
+| ezurl | `expOutlineUrlHandler` | „Name: Linktext“ mit Link auf die Adresse |
+| eztags | `expOutlineTagsHandler` | ein Link je Tag auf seine Tag-Seite (`/tags/view/...`) |
+| ezkeyword | `expOutlineKeywordHandler` | ein Punkt je Schlagwort |
+| ezdate, ezdatetime | `expOutlineDateHandler` | „Name: Datum“ im Format der Locale, `created="..."` |
+| ezimage | `expOutlineImageHandler` | „Name: Alternativtext (oder Dateiname)“ mit Link auf `ImageAlias` (reference) |
+| ezobjectrelation, ezobjectrelationlist | `expOutlineRelationHandler` | ein Link je lesbarem verknüpftem Objekt auf seine Seite |
+| ezauthor | `expOutlineAuthorHandler` | die Namen (nie die E-Mail-Adressen) |
+| ezinteger, ezfloat, ezprice, ezboolean, ezselection, ezcountry, eztime | `expOutlineValueHandler` | „Name: Wert“ (Zahlen und Preise im Format der Locale, Yes/No, die Namen der Optionen) |
+| ezbinaryfile, ezmedia | `expOutlineFileHandler` | „Name: Dateiname“ mit Link auf den Download |
+| ezemail | `expOutlineEmailHandler` | entfällt, außer `PublicEmailAttributes[]` nennt es |
+| alles andere | `expOutlineStringHandler` (`DefaultHandler`) | „Name: Wert“, wenn `toString()` des Datentyps schlichte Wörter sind; ein Dokument aus Feldern (xrowmetadata) als Punkte „Feld: Wert“; Markup, serialisierte Daten und Ähnliches entfallen |
+
+Einen eigenen hinzufügen (für den Datentyp einer Erweiterung oder eine andere Darstellung eines Kernel-Datentyps):
+eine Klasse, die `expOutlineDatatypeHandler` erweitert und `outline( $attribute, expNodeContentOutline $outline )`
+umsetzt (ein `DOMElement` oder `null`), im Autoload der Erweiterung, und in ihrer
+`settings/layout.ini.append.php`:
+
+```ini
+[OutlineDatatypes]
+Handler[ezsrrating]=myRatingOutlineHandler
+# Handler[ezmatrix]=none lässt einen Datentyp weg
+```
+
+`$outline` gibt, womit ein Handler schreibt: `element()`, `valueItem()` („Name: Wert“), `listItem()`, `name()`,
+`url()`, `nodeUrl()`, `readableNode()`, `readableObjectNode()`, `readableObject()` (null für das, was der Benutzer nicht
+lesen darf), `urlById()`, `image()`, `formatDate()`, `translate()`, `setting()`. Ein Beispiel und die Tests ohne
+Datenbank stehen in der englischen Anleitung und in
+`tests/tests/kernel/classes/pageoutline/expNodeContentOutlineTest.php`.
+
 ## Seiten von Exponential Layouts
 
 Auf einer Site mit Exponential Layouts zeichnet nicht die Inhaltsansicht viele Seiten. Die Startseite, eine

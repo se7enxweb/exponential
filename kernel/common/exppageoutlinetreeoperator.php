@@ -18,7 +18,10 @@
  *
  * Options (all optional): url (the page's address, default the request's without /layout/set/<name>), layout (whose
  * Strip* settings apply, default the request's), max_depth (default layout.ini [outline] MaxDepth, else 8),
- * date_format (a date() format, default layout.ini [outline] DateFormat, else 'M j, Y').
+ * date_format (a date() format, default layout.ini [outline] DateFormat, else 'M j, Y'), node_id (the page's node:
+ * its content, grouped by attribute category, after the page, and the items that link to nodes open into theirs;
+ * layout.ini [LayoutSetSettings] NodeContent ...), node_only (true: only the node's content, no page; the fragment
+ * /(fragment)/children), page_only (true: the page and its links to nodes, without the node's own content).
  *
  * Guide: doc/eng-us/features/6.0/outline-browser.md
  *
@@ -72,7 +75,9 @@ class expPageOutlineTreeOperator
         $layout = isset( $options['layout'] ) && $options['layout'] !== '' ? (string)$options['layout'] : self::currentLayout();
         list( $stripTags, $stripClasses ) = expPageOutlineOperator::stripSettings( $layout );
         $url = isset( $options['url'] ) && trim( (string)$options['url'] ) !== '' ? (string)$options['url'] : self::currentUrl();
-        $opml = expPageOutline::build( $html, array( 'url' => $url ), $stripTags, $stripClasses, expPageOutline::settings( $layout ) );
+        if ( !empty( $options['node_only'] ) )
+            $html = '';
+        $opml = expPageOutline::build( $html, array( 'url' => $url ), $stripTags, $stripClasses, expPageOutlineOperator::buildOptions( $layout, $options ) );
 
         $ini = eZINI::instance( 'layout.ini' );
         $treeOptions = array();

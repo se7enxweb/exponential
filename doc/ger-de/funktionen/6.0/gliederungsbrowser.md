@@ -72,6 +72,15 @@ Vollständigkeit verliert: Der Link zur normalen Seite heißt **Zurück**, der S
 ohne JavaScript **Inhaltsstruktur**, der Keil sagt **Zeigen** und **Verstecken**, und ein Seitenpunkt, der sich in nichts
 öffnet, sagt „Die Liste der Teilbäume ist leer.“. Überschreiben Sie die Templates, um sie anders zu formulieren.
 
+### Eine Karte in ihren Knoten öffnen
+
+Eine Karte oder ein Punkt, der auf einen Knoten der Site verlinkt, öffnet sich in den Inhalt dieses Knotens: seine
+Attribute nach Kategorie der Klassenattribute gruppiert (*Content*, *Meta* ...), seine Seite, wenn er ein eigenes
+Layout hat, dann seine *Unterelemente*, die sich ebenso öffnen. Der Knoten der Seite selbst zeigt seine Gruppen nach
+der Seite. Alles wird von `/(fragment)/children` geladen und je Knoten, Tiefe, Sprache, Rollen und Siteaccess
+zwischengespeichert. Einstellungen, Rechte und die Datentyp-Handler:
+[die Anleitung zu Layout-Sets, „Der Inhalt eines Knotens“](../../anleitungen/layout-sets.md#der-inhalt-eines-knotens).
+
 ### Öffnen und Schließen
 
 - Klicken Sie den Keil oder den Text eines Punkts, der kein Link ist, um ihn zu öffnen oder zu schließen. Ein Link
