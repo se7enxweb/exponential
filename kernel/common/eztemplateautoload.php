@@ -102,6 +102,10 @@ $eZTemplateOperatorArray[] = array( 'class' => 'expCacheUntilOperator',
 $eZTemplateOperatorArray[] = array( 'class' => 'expKernelTransferOperator',
                                     'operator_names' => array( 'transfer_tools', 'transfer_actions', 'transfer_related', 'transfer_tool' ) );
 
+// The outline browser, /layout/set/outline/<path> (settings/layout.ini [outline])
+$eZTemplateOperatorArray[] = array( 'class' => 'expPageOutlineTreeOperator',
+                                    'operator_names' => array( 'page_outline_tree' ) );
+
 // Function autoloading
 
 $eZTemplateFunctionArray = array();

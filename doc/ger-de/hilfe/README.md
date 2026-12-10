@@ -59,6 +59,7 @@ ausgegraut oder gar nicht angezeigt.
 | [Veröffentlichen, Versionen und der Papierkorb](veroeffentlichen-und-versionen.md) | Veröffentlichen, Entwürfe aufbewahren, zu einer älteren Version zurückkehren, verbergen, entfernen und wiederherstellen |
 | [Suchen](suchen.md) | Inhalte in der Administration und auf der Site finden |
 | [Eine Seite drucken und ihre Gliederung](drucken-und-gliederungen.md) | Jede Seite als sauberes Papier mit ihren Links am Ende drucken oder ihre Gliederung als OPML-Datei speichern |
+| [Eine Seite als Gliederung lesen](gliederungsbrowser.md) | Jede Seite als Gliederung lesen, Punkt für Punkt auf- und zuklappen, mit den Seiten darunter, die sich jeweils in ihre eigene Gliederung öffnen |
 | [Sprachen](sprachen.md) | Inhalte übersetzen und die Sprache der Administration selbst wählen |
 | [Der Layout-Editor](layout-editor.md) | Die Blöcke einer Seite in Zonen anordnen und das Layout veröffentlichen |
 | [URLs migrieren](urls-migrieren.md) | Die alten Adressen einer Website nach einem Umzug erhalten: sammeln, zuordnen, mit Vorschau importieren, testen, rückgängig machen, exportieren |

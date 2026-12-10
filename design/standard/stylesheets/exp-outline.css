@@ -1,0 +1,194 @@
+/*
+ * The outline browser (/layout/set/outline/<path>, templates/outline_pagelayout.tpl, javascript/exp-outline.js).
+ * A quiet outliner: wedges, generous line height, thin indentation guides. Every colour, size and font is a custom
+ * property: a design sets them on :root (or on .exp-outline-page) to restyle it, light and dark.
+ * Class reference and examples: doc/eng-us/features/6.0/outline-browser.md
+ * Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * License: GNU General Public License v2.0 (or any later version)
+ */
+:root {
+    --exp-outline-bg: #ffffff;
+    --exp-outline-ink: #1f1f1f;
+    --exp-outline-ink-soft: #5c5c5c;
+    --exp-outline-link: #0b57a3;
+    --exp-outline-guide: #dcdcd8;
+    --exp-outline-wedge: #6b6b6b;
+    --exp-outline-hover: #f2f2ef;
+    --exp-outline-focus: #0b57a3;
+    --exp-outline-font: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    --exp-outline-ui-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --exp-outline-size: 1.0625rem;
+    --exp-outline-line: 1.75;
+    --exp-outline-indent: 1.35rem;
+    --exp-outline-max: 46rem;
+    --exp-outline-radius: 4px;
+    color-scheme: light dark;
+}
+@media ( prefers-color-scheme: dark ) {
+    :root {
+        --exp-outline-bg: #121212;
+        --exp-outline-ink: #ececea;
+        --exp-outline-ink-soft: #a8a8a4;
+        --exp-outline-link: #8cc4ff;
+        --exp-outline-guide: #333333;
+        --exp-outline-wedge: #a8a8a4;
+        --exp-outline-hover: #1d1d1d;
+        --exp-outline-focus: #8cc4ff;
+    }
+}
+
+.exp-outline-page {
+    margin: 0;
+    background: var( --exp-outline-bg );
+    color: var( --exp-outline-ink );
+    font: var( --exp-outline-size ) / var( --exp-outline-line ) var( --exp-outline-font );
+}
+.exp-outline-wrap {
+    max-width: var( --exp-outline-max );
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+}
+.exp-outline-site {
+    margin: 0;
+    font: .875rem / 1.4 var( --exp-outline-ui-font );
+    color: var( --exp-outline-ink-soft );
+}
+.exp-outline-site a { color: inherit; }
+.exp-outline-title {
+    margin: .25rem 0 .75rem;
+    font-size: 1.75rem;
+    line-height: 1.25;
+    font-weight: 600;
+}
+.exp-outline-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    margin: 0 0 1.5rem;
+    font: .875rem / 1.4 var( --exp-outline-ui-font );
+    color: var( --exp-outline-ink-soft );
+}
+.exp-outline-tools a { color: var( --exp-outline-link ); }
+.exp-outline-button {
+    font: inherit;
+    color: var( --exp-outline-link );
+    background: none;
+    border: 0;
+    padding: .25rem 0;
+    cursor: pointer;
+    text-decoration: underline;
+}
+.exp-outline-button[hidden] { display: none; }
+
+/* The tree */
+.exp-outline,
+.exp-outline__group {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.exp-outline__group {
+    margin-left: calc( var( --exp-outline-indent ) / 2 - 1px );
+    padding-left: calc( var( --exp-outline-indent ) / 2 );
+    border-left: 1px solid var( --exp-outline-guide );
+}
+.exp-outline__group[hidden] { display: none; }
+.exp-outline__item { margin: 0; }
+.exp-outline__row {
+    display: flex;
+    align-items: baseline;
+    gap: .35rem;
+    padding: .05rem .25rem;
+    border-radius: var( --exp-outline-radius );
+    overflow-wrap: anywhere;
+}
+.exp-outline__row:hover { background: var( --exp-outline-hover ); }
+.exp-outline__link { color: var( --exp-outline-link ); text-decoration: none; }
+.exp-outline__link:hover { text-decoration: underline; }
+.exp-outline__link--image::before { content: "\25A3\00A0"; color: var( --exp-outline-ink-soft ); }
+.exp-outline__date {
+    font: .8125rem / 1 var( --exp-outline-ui-font );
+    color: var( --exp-outline-ink-soft );
+    white-space: nowrap;
+}
+.exp-outline__item--empty { color: var( --exp-outline-ink-soft ); font-style: italic; }
+.exp-outline__item--section > .exp-outline__row,
+.exp-outline__item--section > details > summary { font-weight: 600; }
+
+/* The wedge: a real button, drawn with a border triangle so it follows the text colour */
+.exp-outline__wedge {
+    flex: none;
+    position: relative;
+    top: .1em;
+    width: 1.1em;
+    height: 1.1em;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var( --exp-outline-wedge );
+    cursor: pointer;
+}
+.exp-outline__wedge::before {
+    content: "";
+    position: absolute;
+    left: .35em;
+    top: .25em;
+    border-style: solid;
+    border-width: .3em 0 .3em .45em;
+    border-color: transparent transparent transparent currentColor;
+    transition: transform .12s ease;
+}
+[aria-expanded="true"] > .exp-outline__row > .exp-outline__wedge::before { transform: rotate( 90deg ); }
+.exp-outline__wedge--leaf { cursor: default; }
+.exp-outline__wedge--leaf::before {
+    left: .45em;
+    top: .45em;
+    border: 0;
+    width: .22em;
+    height: .22em;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: .6;
+}
+[aria-busy="true"] > .exp-outline__row > .exp-outline__wedge { opacity: .4; }
+
+/* Focus: the row of the focused item, and every link and button */
+.exp-outline [role="treeitem"]:focus { outline: none; }
+.exp-outline [role="treeitem"]:focus-visible > .exp-outline__row,
+.exp-outline-page a:focus-visible,
+.exp-outline-button:focus-visible,
+.exp-outline__details > summary:focus-visible {
+    outline: 2px solid var( --exp-outline-focus );
+    outline-offset: 1px;
+}
+
+/* Without JavaScript: <details>, with the browser's own marker replaced by the same wedge */
+.exp-outline__details > summary { list-style: none; cursor: pointer; }
+.exp-outline__details > summary::-webkit-details-marker { display: none; }
+.exp-outline__details > summary::before {
+    content: "";
+    flex: none;
+    align-self: center;
+    border-style: solid;
+    border-width: .3em 0 .3em .45em;
+    border-color: transparent transparent transparent var( --exp-outline-wedge );
+    margin: 0 .3em 0 .2em;
+    transition: transform .12s ease;
+}
+.exp-outline__details[open] > summary::before { transform: rotate( 90deg ); }
+
+@media ( max-width: 40rem ) {
+    .exp-outline-wrap { padding: 1.25rem .9rem 3rem; }
+    .exp-outline-title { font-size: 1.4rem; }
+    :root { --exp-outline-indent: 1.05rem; }
+}
+@media ( prefers-reduced-motion: reduce ) {
+    .exp-outline__wedge::before, .exp-outline__details > summary::before { transition: none; }
+}
+@media print {
+    .exp-outline-tools, .exp-outline__wedge { display: none; }
+    .exp-outline__group[hidden] { display: block; }
+    .exp-outline__link { color: inherit; }
+}
