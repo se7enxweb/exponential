@@ -595,6 +595,20 @@ class expNodeContentOutlineTest extends PHPUnit\Framework\TestCase
         $this->assertNotNull( $outline->resolve( 80 ) );
     }
 
+    public function testKernelDatatypesHaveHandlersWithoutSettings()
+    {
+        // where layout.ini [OutlineDatatypes] is not read (an INI cache from before), the kernel's datatypes still
+        // get their handlers; a setting changes one or leaves it out
+        $outline = new expNodeContentOutline();
+        $this->assertInstanceOf( 'expOutlineValueHandler', $outline->handler( 'ezboolean' ) );
+        $this->assertInstanceOf( 'expOutlineRichTextHandler', $outline->handler( 'ezxmltext' ) );
+        $this->assertInstanceOf( 'expOutlineTagsHandler', $outline->handler( 'eztags' ) );
+        $changed = new expNodeContentOutline( array( 'handlers' => array( 'ezboolean' => 'none', 'mytype' => 'expOutlineTextHandler' ) ) );
+        $this->assertNull( $changed->handler( 'ezboolean' ) );
+        $this->assertInstanceOf( 'expOutlineTextHandler', $changed->handler( 'mytype' ) );
+        $this->assertInstanceOf( 'expOutlineImageHandler', $changed->handler( 'ezimage' ) );
+    }
+
     public function testLazyItemIgnoresForeignSources()
     {
         $xml = '<?xml version="1.0"?><opml version="2.0"><body><outline text="X" type="link" url="https://example.com/x" expOutlineSrc="javascript:alert(1)"/></body></opml>';

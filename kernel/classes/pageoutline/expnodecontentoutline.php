@@ -39,6 +39,20 @@ class expNodeContentOutline
     /** The attribute that carries, in the outline browser, the address a card's content loads from */
     const SOURCE_ATTRIBUTE = 'expOutlineSrc';
 
+    /** The handlers of the kernel's datatypes, what layout.ini [OutlineDatatypes] Handler[] adds to or changes: the
+        outline reads each datatype as it should also where the settings are not read (an INI cache from before) */
+    const DEFAULT_HANDLERS = array(
+        'ezstring' => 'expOutlineTextHandler', 'eztext' => 'expOutlineTextHandler', 'ezisbn' => 'expOutlineTextHandler',
+        'ezidentifier' => 'expOutlineTextHandler', 'ezxmltext' => 'expOutlineRichTextHandler', 'ezrichtext' => 'expOutlineRichTextHandler',
+        'ezurl' => 'expOutlineUrlHandler', 'eztags' => 'expOutlineTagsHandler', 'ezkeyword' => 'expOutlineKeywordHandler',
+        'ezdate' => 'expOutlineDateHandler', 'ezdatetime' => 'expOutlineDateHandler', 'eztime' => 'expOutlineValueHandler',
+        'ezimage' => 'expOutlineImageHandler', 'ezobjectrelation' => 'expOutlineRelationHandler',
+        'ezobjectrelationlist' => 'expOutlineRelationHandler', 'ezauthor' => 'expOutlineAuthorHandler',
+        'ezinteger' => 'expOutlineValueHandler', 'ezfloat' => 'expOutlineValueHandler', 'ezprice' => 'expOutlineValueHandler',
+        'ezboolean' => 'expOutlineValueHandler', 'ezselection' => 'expOutlineValueHandler', 'ezcountry' => 'expOutlineValueHandler',
+        'ezbinaryfile' => 'expOutlineFileHandler', 'ezmedia' => 'expOutlineFileHandler', 'ezemail' => 'expOutlineEmailHandler',
+    );
+
     /** @var DOMDocument|null the outline being written */
     protected $document;
 
@@ -63,6 +77,8 @@ class expNodeContentOutline
     public function __construct( array $settings = array() )
     {
         $this->settings = $settings + self::defaults();
+        if ( isset( $settings['handlers'] ) && is_array( $settings['handlers'] ) )
+            $this->settings['handlers'] = $settings['handlers'] + self::DEFAULT_HANDLERS;
     }
 
     /**
@@ -79,7 +95,7 @@ class expNodeContentOutline
             'linked_depth' => 1,
             'max_items' => 2000,
             'max_linked' => 60,
-            'handlers' => array(),
+            'handlers' => self::DEFAULT_HANDLERS,
             'default_handler' => 'expOutlineStringHandler',
             'skip_datatypes' => array( 'ezuser', 'ezpassword', 'ezsubtreesubscription', 'ezinisetting', 'ezpackage' ),
             'public_emails' => array(),
@@ -107,7 +123,8 @@ class expNodeContentOutline
         };
         $settings = self::defaults();
         $settings['enabled'] = trim( (string)$read( 'NodeContent', 'enabled' ) ) !== 'disabled';
-        $linked = trim( (string)$read( 'LinkedNodeContent', 'inline' ) );
+        // the outline browser loads a linked node's content when it opens, OPML carries it
+        $linked = trim( (string)$read( 'LinkedNodeContent', $layoutSet === 'outline' ? 'lazy' : 'inline' ) );
         $settings['linked'] = in_array( $linked, array( 'inline', 'lazy', 'none' ), true ) ? $linked : 'inline';
         $settings['node_depth'] = max( 0, (int)$read( 'NodeDepth', 0 ) );
         $settings['linked_depth'] = max( 0, (int)$read( 'LinkedNodeDepth', 1 ) );
