@@ -303,7 +303,7 @@ angefordert.
 
 `/layout/set/outline/<Pfad>` zeigt die Gliederung des OPML-Layouts als Baum, den ein Leser auf- und zuklappt wie in
 einem Outliner: Jeder Punkt beginnt geschlossen, ein Keil öffnet ihn, Links führen zu den echten Seiten, Daten stehen
-neben den Punkten. Unter den eigenen Punkten der Seite listet *Seiten unter dieser Seite* die Seiten darunter; jede
+neben den Punkten. Unter den eigenen Punkten der Seite listet *Unterelemente* die Seiten darunter; jede
 öffnet sich in ihre eigene Inhaltsgliederung und ihre eigenen Seiten, beim Öffnen geladen von
 `/layout/set/outline/<Pfad>/(fragment)/children` (dasselbe Layout, also dieselben Caches und Rechte). Tastatur (ein
 WAI-ARIA-Baum), ohne JS (`<details>`), hell und dunkel, Telefone und 200 % Zoom sind abgedeckt; die Einstellungen

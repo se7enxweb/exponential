@@ -19,8 +19,8 @@ Related: [Layout sets](../../guides/layout-sets.md) (every `/layout/set/` layout
   version at `/layout/set/opml/`): headings become items with what follows them inside, paragraphs and list items are
   items, links go to their pages, images are named by their description or their file name, dates are shown beside
   the item.
-- The last item, **Pages under this page**, lists the pages below the page. Each of them opens into **its own content
-  outline** and its own *Pages under this page*, loaded when it opens, as deep as the content goes, bounded by a
+- The last item, **Sub items**, lists the pages below the page. Each of them opens into **its own content
+  outline** and its own *Sub items*, loaded when it opens, as deep as the content goes, bounded by a
   setting.
 - Works with a keyboard (a WAI-ARIA tree), with a screen reader, on a phone, at 200% zoom, light and dark, and without
   JavaScript (every item is then a `<details>` element the browser opens by itself).
@@ -36,7 +36,7 @@ Related: [Layout sets](../../guides/layout-sets.md) (every `/layout/set/` layout
 | Address | What it answers |
 |---|---|
 | `/layout/set/outline/<path>` | The outline browser of the page at `<path>` (any URL alias or system address such as `content/view/full/42`). `/layout/set/outline/` is the front page. |
-| `/layout/set/outline/<path>/(fragment)/children` | Only what an item opens into: the page's content outline and *Pages under this page*, as HTML list items. The script loads it; it is a normal page address, so it is cached by every cache in front of the site. |
+| `/layout/set/outline/<path>/(fragment)/children` | Only what an item opens into: the page's content outline and *Sub items*, as HTML list items. The script loads it; it is a normal page address, so it is cached by every cache in front of the site. |
 | `/layout/set/outline/<path>/(fragment)/children/(depth)/<n>` | The same at page level `n` (1 = the pages right under the page you started from). At `MaxSubtreeDepth` the pages are listed as links without a wedge. |
 | `/layout/set/opml/<path>` | The same outline as OPML 2.0 (XML), `/(download)/1` saves it as a file. |
 
@@ -61,9 +61,14 @@ page layout around it (no header, menus or footer). From it:
 | `script`, `style`, `form`, `nav`, `svg` ... and the classes in `StripClasses[]` | Nothing. |
 | An element with the class `exp-no-outline` | Nothing (the OPML and outline layouts leave it out; the normal page ignores the class). |
 
-Then, when the page has pages under it and `Subtree=enabled`: the item **Pages under this page** with one item per
+Then, when the page has pages under it and `Subtree=enabled`: the item **Sub items** with one item per
 page, sorted as the page sorts its children (`sort_array`), at most `ChildLimit`, then a link "All N pages on the
 page itself". Each page item shows the page's name (a link to it) and its publication date.
+
+The labels reuse messages every complete translation already has, so no language loses completeness: the
+link to the normal page is **Back**, the pages item **Sub items**, the no-JS link **Content structure**, the wedge
+says **Show** and **Hide**, and a page item that opens into nothing says "The subtree list is empty.". Override the
+templates to word them differently.
 
 ### Opening and closing
 
@@ -94,12 +99,12 @@ The focused item has a visible focus ring. Screen readers announce the tree, the
 ### Without JavaScript
 
 The server writes every item that has children as `<details><summary>…</summary><ul>…</ul></details>`. Without
-JavaScript the browser opens and closes them itself; the page items contain a link "The outline of this page" to their
+JavaScript the browser opens and closes them itself; the page items contain a link "Content structure" to their
 own outline browser instead of loading in place. Nothing needs the script to be read.
 
 ### The OPML version and the normal page
 
-The header of the outline links to **The page** (the normal page) and to **OPML** (`/layout/set/opml/<path>`). The
+The header of the outline links to **Back** (the normal page) and to **OPML** (`/layout/set/opml/<path>`). The
 head of the outline has `<link rel="canonical">` to the normal page, `<link rel="alternate" type="text/x-opml">` to
 the OPML version and `<meta name="robots" content="noindex, follow">`: search engines index the page, not its
 outline. Designs may add a link to the outline in their page footer:
@@ -134,7 +139,7 @@ Override it in `settings/override/layout.ini.append.php`, a siteaccess, or a des
 | `UseAccessPass` | `false` | Links in the outline go to the normal pages (keep it `false`). |
 | `UseFullUrl` | `false` | `true` writes full addresses (`https://...`) in the outline. |
 | `MaxDepth` | `8` | How deep **the content outline of one page** nests. Deeper items are listed side by side under the item at this depth: nothing is lost. |
-| `Subtree` | `enabled` | `disabled`: no *Pages under this page*; the browser shows only the page's own outline. |
+| `Subtree` | `enabled` | `disabled`: no *Sub items*; the browser shows only the page's own outline. |
 | `ChildLimit` | `50` | Pages listed per level; the rest is one link to the page. |
 | `MaxSubtreeDepth` | `6` | How many **page levels** open below the page you started from. At this level page items are plain links. |
 | `SubtreeClassFilterType` | `exclude` | `include` or `exclude` the classes in `SubtreeClasses[]`. |
@@ -195,7 +200,7 @@ may not read answers as it does without the layout (the login page or "access de
     <p class="exp-outline-site"><a href="/">Site name</a></p>
     <h1 class="exp-outline-title">Page name</h1>
     <nav class="exp-outline-tools">
-      <a href="/about">The page</a> <a href="/layout/set/opml/about" type="text/x-opml">OPML</a>
+      <a href="/about">Back</a> <a href="/layout/set/opml/about" type="text/x-opml">OPML</a>
       <button class="exp-outline-button" data-exp-outline-action="expand">Expand all</button>
       <button class="exp-outline-button" data-exp-outline-action="collapse">Collapse all</button>
     </nav>
@@ -204,13 +209,13 @@ may not read answers as it does without the layout (the login page or "access de
     <ul class="exp-outline" role="tree">                      <!-- role and tabindex: added by the script -->
       <li class="exp-outline__item" role="treeitem" aria-expanded="false">
         <div class="exp-outline__row">
-          <button class="exp-outline__wedge" aria-label="Expand"></button>
+          <button class="exp-outline__wedge" aria-label="Show"></button>
           <a class="exp-outline__link" href="...">Text</a>
           <time class="exp-outline__date" datetime="2026-12-09T21:00:12+00:00">Dec 9, 2026</time>
         </div>
         <ul class="exp-outline__group" role="group" hidden> ... </ul>
       </li>
-      <li class="exp-outline__item exp-outline__item--section"> Pages under this page ... </li>
+      <li class="exp-outline__item exp-outline__item--section"> Sub items ... </li>
     </ul>
   </main>
 </div>
@@ -224,10 +229,10 @@ may not read answers as it does without the layout (the login page or "access de
 | `exp-outline-site`, `exp-outline-title`, `exp-outline-tools`, `exp-outline-button` | The header: site name, page name, the links and buttons |
 | `exp-outline` | The tree (`<ul>`) |
 | `exp-outline__item` | Every item (`<li>`) |
-| `exp-outline__item--node` | An item that is a page (from *Pages under this page*) |
-| `exp-outline__item--section` | The *Pages under this page* item |
-| `exp-outline__item--more` | "All N pages on the page itself" |
-| `exp-outline__item--empty` | "Nothing more on this page" (a page item that opened into nothing) |
+| `exp-outline__item--node` | An item that is a page (from *Sub items*) |
+| `exp-outline__item--section` | The *Sub items* item |
+| `exp-outline__item--more` | "Show all (N)" |
+| `exp-outline__item--empty` | "The subtree list is empty." (a page item that opened into nothing) |
 | `exp-outline__row` | The line of an item: wedge, text, date (`<summary>` without JavaScript) |
 | `exp-outline__wedge`, `exp-outline__wedge--leaf` | The wedge button; a leaf's dot |
 | `exp-outline__text` | Text that is not a link |

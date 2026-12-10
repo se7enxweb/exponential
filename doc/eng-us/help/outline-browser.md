@@ -21,7 +21,7 @@ opens the same address.
 
 ## What you see
 
-The page's name at the top, with links to **The page** (the normal page) and **OPML** (the same outline as a file for
+The page's name at the top, with links to **Back** (the normal page) and **OPML** (the same outline as a file for
 outliners and feed readers), and the buttons **Expand all** and **Collapse all**.
 
 Below them, the outline. **Every item starts closed.** An item with a wedge (▸) in front of it has more inside:
@@ -32,8 +32,8 @@ Below them, the outline. **Every item starts closed.** An item with a wedge (▸
 - **images**, named by their description (or their file name);
 - **dates**, shown in small type beside the item they belong to.
 
-The last item, **Pages under this page**, lists the pages below this one. Open one, and it shows **its own outline**
-(its headings, paragraphs and links) and, below that, its own *Pages under this page*. You can go down page by page
+The last item, **Sub items**, lists the pages below this one. Open one, and it shows **its own outline**
+(its headings, paragraphs and links) and, below that, its own *Sub items*. You can go down page by page
 this way; each opens the first time you need it, in a moment.
 
 Decorations of the page (menus, the share buttons, decorative pictures, the comment form) are left out.
@@ -68,7 +68,7 @@ and whether it is open.
 ## Without JavaScript
 
 The outline still works: every item with more inside opens and closes by itself (your browser does it). A page under
-this page shows a link **The outline of this page** instead of opening in place; follow it to go down.
+this page shows a link **Content structure** instead of opening in place; follow it to go down.
 
 ## Printing an outline
 
@@ -84,7 +84,7 @@ indented list; the wedges and buttons are left out. For a printout of the page i
 | An item "Image" with no description | The image has no description (alternative text). Edit the content and give the image one; the outline uses it. |
 | Something on the page that should not be in the outline | A designer can leave it out: the class `exp-no-outline`, or `StripClasses[]` in `layout.ini [outline]`. |
 | A page you edited still shows the old outline | Outlines are cached like pages and refresh when content is published. Reload after a moment; ask an administrator to clear the template block cache if it stays old. |
-| "Nothing more on this page" | That page has no content of its own that makes an outline (an image only, a video) and no pages under it. |
+| "The subtree list is empty." | That page has no content of its own that makes an outline (an image only, a video) and no pages under it. |
 | A page under this page has no wedge | The outline goes a set number of page levels deep (six by default). Open that page's own outline from its link. |
 
 ## For designers and developers

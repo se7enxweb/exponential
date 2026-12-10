@@ -19,8 +19,8 @@ Siehe auch: [Layout-Sets](../../anleitungen/layout-sets.md) (alle `/layout/set/`
   Daten wie die OPML-Fassung unter `/layout/set/opml/`): Überschriften werden zu Punkten, die enthalten, was ihnen folgt,
   Absätze und Listeneinträge sind Punkte, Links führen zu ihren Seiten, Bilder heißen nach ihrer Beschreibung oder
   ihrem Dateinamen, Daten stehen neben dem Punkt.
-- Der letzte Punkt, **Seiten unter dieser Seite**, listet die Seiten unterhalb der Seite. Jede davon öffnet sich in
-  **ihre eigene Inhaltsgliederung** und ihre eigenen *Seiten unter dieser Seite*, geladen beim Öffnen, so tief der
+- Der letzte Punkt, **Unterelemente**, listet die Seiten unterhalb der Seite. Jede davon öffnet sich in
+  **ihre eigene Inhaltsgliederung** und ihre eigenen *Unterelemente*, geladen beim Öffnen, so tief der
   Inhalt reicht, begrenzt durch eine Einstellung.
 - Funktioniert mit der Tastatur (ein WAI-ARIA-Baum), mit einem Screenreader, auf dem Telefon, bei 200 % Zoom, hell und
   dunkel, und ohne JavaScript (jeder Punkt ist dann ein `<details>`-Element, das der Browser selbst öffnet).
@@ -36,7 +36,7 @@ Siehe auch: [Layout-Sets](../../anleitungen/layout-sets.md) (alle `/layout/set/`
 | Adresse | Was sie liefert |
 |---|---|
 | `/layout/set/outline/<Pfad>` | Den Gliederungsbrowser der Seite unter `<Pfad>` (jeder URL-Alias oder jede Systemadresse wie `content/view/full/42`). `/layout/set/outline/` ist die Startseite. |
-| `/layout/set/outline/<Pfad>/(fragment)/children` | Nur das, worin sich ein Punkt öffnet: die Inhaltsgliederung der Seite und *Seiten unter dieser Seite*, als HTML-Listeneinträge. Das Skript lädt es; es ist eine normale Seitenadresse und wird von jedem Cache vor der Site zwischengespeichert. |
+| `/layout/set/outline/<Pfad>/(fragment)/children` | Nur das, worin sich ein Punkt öffnet: die Inhaltsgliederung der Seite und *Unterelemente*, als HTML-Listeneinträge. Das Skript lädt es; es ist eine normale Seitenadresse und wird von jedem Cache vor der Site zwischengespeichert. |
 | `/layout/set/outline/<Pfad>/(fragment)/children/(depth)/<n>` | Dasselbe auf Seitenebene `n` (1 = die Seiten direkt unter der Ausgangsseite). Bei `MaxSubtreeDepth` werden die Seiten als Links ohne Keil gelistet. |
 | `/layout/set/opml/<Pfad>` | Dieselbe Gliederung als OPML 2.0 (XML), `/(download)/1` speichert sie als Datei. |
 
@@ -61,10 +61,15 @@ Seitenlayout darum (kein Kopf, keine Menüs, keine Fußzeile). Daraus wird:
 | `script`, `style`, `form`, `nav`, `svg` ... und die Klassen in `StripClasses[]` | Nichts. |
 | Ein Element mit der Klasse `exp-no-outline` | Nichts (OPML- und Gliederungslayout lassen es weg; die normale Seite ignoriert die Klasse). |
 
-Danach, wenn die Seite Seiten unter sich hat und `Subtree=enabled` gilt: der Punkt **Seiten unter dieser Seite** mit
+Danach, wenn die Seite Seiten unter sich hat und `Subtree=enabled` gilt: der Punkt **Unterelemente** mit
 einem Punkt je Seite, sortiert wie die Seite ihre Kinder sortiert (`sort_array`), höchstens `ChildLimit`, dann ein
-Link „Alle N Seiten auf der Seite selbst“. Jeder Seitenpunkt zeigt den Namen der Seite (ein Link zu ihr) und ihr
+Link „Alle zeigen (N)“. Jeder Seitenpunkt zeigt den Namen der Seite (ein Link zu ihr) und ihr
 Veröffentlichungsdatum.
+
+Die Beschriftungen nutzen Meldungen, die jede vollständige Übersetzung schon hat, damit keine Sprache an
+Vollständigkeit verliert: Der Link zur normalen Seite heißt **Zurück**, der Seitenpunkt **Unterelemente**, der Link
+ohne JavaScript **Inhaltsstruktur**, der Keil sagt **Zeigen** und **Verstecken**, und ein Seitenpunkt, der sich in nichts
+öffnet, sagt „Die Liste der Teilbäume ist leer.“. Überschreiben Sie die Templates, um sie anders zu formulieren.
 
 ### Öffnen und Schließen
 
@@ -102,7 +107,7 @@ werden.
 
 ### Die OPML-Fassung und die normale Seite
 
-Der Kopf der Gliederung verlinkt **Die Seite** (die normale Seite) und **OPML** (`/layout/set/opml/<Pfad>`). Im `<head>`
+Der Kopf der Gliederung verlinkt **Zurück** (die normale Seite) und **OPML** (`/layout/set/opml/<Pfad>`). Im `<head>`
 stehen `<link rel="canonical">` zur normalen Seite, `<link rel="alternate" type="text/x-opml">` zur OPML-Fassung und
 `<meta name="robots" content="noindex, follow">`: Suchmaschinen indexieren die Seite, nicht ihre Gliederung. Designs
 können in ihrer Fußzeile einen Link zur Gliederung setzen:
@@ -137,7 +142,7 @@ und sie werden zwischengespeichert.
 | `UseAccessPass` | `false` | Links in der Gliederung führen zu den normalen Seiten (bleiben Sie bei `false`). |
 | `UseFullUrl` | `false` | `true` schreibt volle Adressen (`https://...`). |
 | `MaxDepth` | `8` | Wie tief **die Inhaltsgliederung einer Seite** verschachtelt. Tiefere Punkte stehen nebeneinander unter dem Punkt dieser Tiefe: Nichts geht verloren. |
-| `Subtree` | `enabled` | `disabled`: keine *Seiten unter dieser Seite*; der Browser zeigt nur die eigene Gliederung der Seite. |
+| `Subtree` | `enabled` | `disabled`: keine *Unterelemente*; der Browser zeigt nur die eigene Gliederung der Seite. |
 | `ChildLimit` | `50` | Gelistete Seiten je Ebene; der Rest ist ein Link zur Seite. |
 | `MaxSubtreeDepth` | `6` | Wie viele **Seitenebenen** sich unter der Ausgangsseite öffnen. Auf dieser Ebene sind Seitenpunkte einfache Links. |
 | `SubtreeClassFilterType` | `exclude` | Die Klassen in `SubtreeClasses[]` einschließen (`include`) oder ausschließen (`exclude`). |
@@ -200,7 +205,7 @@ Anmeldeseite oder „Zugriff verweigert“).
     <p class="exp-outline-site"><a href="/">Name der Site</a></p>
     <h1 class="exp-outline-title">Name der Seite</h1>
     <nav class="exp-outline-tools">
-      <a href="/about">Die Seite</a> <a href="/layout/set/opml/about" type="text/x-opml">OPML</a>
+      <a href="/about">Zurück</a> <a href="/layout/set/opml/about" type="text/x-opml">OPML</a>
       <button class="exp-outline-button" data-exp-outline-action="expand">Alle aufklappen</button>
       <button class="exp-outline-button" data-exp-outline-action="collapse">Alle zuklappen</button>
     </nav>
@@ -209,13 +214,13 @@ Anmeldeseite oder „Zugriff verweigert“).
     <ul class="exp-outline" role="tree">                      <!-- role und tabindex: vom Skript gesetzt -->
       <li class="exp-outline__item" role="treeitem" aria-expanded="false">
         <div class="exp-outline__row">
-          <button class="exp-outline__wedge" aria-label="Expand"></button>
+          <button class="exp-outline__wedge" aria-label="Show"></button>
           <a class="exp-outline__link" href="...">Text</a>
           <time class="exp-outline__date" datetime="2026-12-09T21:00:12+00:00">Dec 9, 2026</time>
         </div>
         <ul class="exp-outline__group" role="group" hidden> ... </ul>
       </li>
-      <li class="exp-outline__item exp-outline__item--section"> Seiten unter dieser Seite ... </li>
+      <li class="exp-outline__item exp-outline__item--section"> Unterelemente ... </li>
     </ul>
   </main>
 </div>
@@ -229,10 +234,10 @@ Anmeldeseite oder „Zugriff verweigert“).
 | `exp-outline-site`, `exp-outline-title`, `exp-outline-tools`, `exp-outline-button` | Der Kopf: Name der Site, Name der Seite, Links und Knöpfe |
 | `exp-outline` | Der Baum (`<ul>`) |
 | `exp-outline__item` | Jeder Punkt (`<li>`) |
-| `exp-outline__item--node` | Ein Punkt, der eine Seite ist (aus *Seiten unter dieser Seite*) |
-| `exp-outline__item--section` | Der Punkt *Seiten unter dieser Seite* |
-| `exp-outline__item--more` | „Alle N Seiten auf der Seite selbst“ |
-| `exp-outline__item--empty` | „Nichts weiter auf dieser Seite“ (ein Seitenpunkt, der sich in nichts öffnete) |
+| `exp-outline__item--node` | Ein Punkt, der eine Seite ist (aus *Unterelemente*) |
+| `exp-outline__item--section` | Der Punkt *Unterelemente* |
+| `exp-outline__item--more` | „Alle zeigen (N)“ |
+| `exp-outline__item--empty` | „Die Liste der Teilbäume ist leer.“ (ein Seitenpunkt, der sich in nichts öffnete) |
 | `exp-outline__row` | Die Zeile eines Punkts: Keil, Text, Datum (`<summary>` ohne JavaScript) |
 | `exp-outline__wedge`, `exp-outline__wedge--leaf` | Der Keil-Knopf; der Punkt eines Blatts |
 | `exp-outline__text` | Text, der kein Link ist |

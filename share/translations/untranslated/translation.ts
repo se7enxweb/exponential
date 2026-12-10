@@ -46928,57 +46928,6 @@ The item be can viewed by using the URL below.</source>
     </message>
 </context>
 <context>
-    <name>design/standard/outline</name>
-    <message>
-        <source>Outline</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Outline (OPML)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The page</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OPML</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Expand all</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Collapse all</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Expand</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Collapse</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Nothing more on this page</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Pages under this page</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The outline of this page</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>All %count pages on the page itself</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>design/standard/package</name>
     <message>
         <source>Packages</source>

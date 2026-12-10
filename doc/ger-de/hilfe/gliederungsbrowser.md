@@ -21,7 +21,7 @@ OPML-Symbol); er öffnet dieselbe Adresse.
 
 ## Was Sie sehen
 
-Oben den Namen der Seite, mit Links zu **Die Seite** (die normale Seite) und **OPML** (dieselbe Gliederung als Datei
+Oben den Namen der Seite, mit Links zu **Zurück** (die normale Seite) und **OPML** (dieselbe Gliederung als Datei
 für Outliner und Feedreader), und die Knöpfe **Alle aufklappen** und **Alle zuklappen**.
 
 Darunter die Gliederung. **Jeder Punkt beginnt geschlossen.** Ein Punkt mit einem Keil (▸) davor enthält mehr:
@@ -32,9 +32,8 @@ Darunter die Gliederung. **Jeder Punkt beginnt geschlossen.** Ein Punkt mit eine
 - **Bilder**, benannt nach ihrer Beschreibung (oder ihrem Dateinamen);
 - **Daten**, klein neben dem Punkt, zu dem sie gehören.
 
-Der letzte Punkt, **Seiten unter dieser Seite**, listet die Seiten unterhalb dieser Seite. Öffnen Sie eine, zeigt sie
-**ihre eigene Gliederung** (ihre Überschriften, Absätze und Links) und darunter ihre eigenen *Seiten unter dieser
-Seite*. So gehen Sie Seite für Seite hinunter; jede lädt beim ersten Öffnen, in einem Augenblick.
+Der letzte Punkt, **Unterelemente**, listet die Seiten unterhalb dieser Seite. Öffnen Sie eine, zeigt sie
+**ihre eigene Gliederung** (ihre Überschriften, Absätze und Links) und darunter ihre eigenen *Unterelemente*. So gehen Sie Seite für Seite hinunter; jede lädt beim ersten Öffnen, in einem Augenblick.
 
 Verzierungen der Seite (Menüs, Teilen-Knöpfe, dekorative Bilder, das Kommentarformular) bleiben weg.
 
@@ -69,7 +68,7 @@ Punkts und ob er offen ist.
 ## Ohne JavaScript
 
 Die Gliederung funktioniert weiter: Jeder Punkt mit mehr Inhalt öffnet und schließt sich von selbst (Ihr Browser
-erledigt das). Eine Seite unter dieser Seite zeigt einen Link **Die Gliederung dieser Seite**, statt sich an Ort und
+erledigt das). Eine Seite unter dieser Seite zeigt einen Link **Inhaltsstruktur**, statt sich an Ort und
 Stelle zu öffnen; folgen Sie ihm, um hinunterzugehen.
 
 ## Eine Gliederung drucken
@@ -86,7 +85,7 @@ Druckfassung (`/layout/set/print/`, siehe [Eine Seite drucken und ihre Gliederun
 | Einen Punkt „Image“ ohne Beschreibung | Das Bild hat keine Beschreibung (Alternativtext). Bearbeiten Sie den Inhalt und geben Sie dem Bild eine; die Gliederung übernimmt sie. |
 | Etwas von der Seite, das nicht in die Gliederung gehört | Ein Designer kann es weglassen: die Klasse `exp-no-outline` oder `StripClasses[]` in `layout.ini [outline]`. |
 | Eine bearbeitete Seite zeigt noch die alte Gliederung | Gliederungen werden wie Seiten zwischengespeichert und beim Veröffentlichen erneuert. Laden Sie nach einem Moment neu; bleibt sie alt, bitten Sie die Administration, den Template-Block-Cache zu leeren. |
-| „Nichts weiter auf dieser Seite“ | Diese Seite hat keinen eigenen Inhalt, der eine Gliederung ergibt (nur ein Bild, ein Video), und keine Seiten unter sich. |
+| „Die Liste der Teilbäume ist leer.“ | Diese Seite hat keinen eigenen Inhalt, der eine Gliederung ergibt (nur ein Bild, ein Video), und keine Seiten unter sich. |
 | Eine Seite unter dieser Seite hat keinen Keil | Die Gliederung reicht eine festgelegte Zahl von Seitenebenen tief (standardmäßig sechs). Öffnen Sie die eigene Gliederung dieser Seite über ihren Link. |
 
 ## Für Designer und Entwickler

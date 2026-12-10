@@ -285,7 +285,7 @@ Output it as it is, never with `|wash`. Leave `download` empty unless the visito
 
 `/layout/set/outline/<path>` shows the outline of the OPML layout as a tree a reader opens and closes, like an
 outliner: every item starts closed, a wedge opens it, links go to the real pages, dates stand beside the items. Below
-the page's own items, *Pages under this page* lists the pages below it; each opens into its own content outline and
+the page's own items, *Sub items* lists the pages below it; each opens into its own content outline and
 its own pages, loaded when opened from `/layout/set/outline/<path>/(fragment)/children` (the same layout, so the same
 caches and permissions). Keyboard (a WAI-ARIA tree), no-JS (`<details>`), light and dark, phones and 200% zoom are
 covered; settings are in `layout.ini [outline]` (`MaxDepth`, `Subtree`, `ChildLimit`, `MaxSubtreeDepth`, class

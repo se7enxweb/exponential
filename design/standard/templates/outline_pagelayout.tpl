@@ -13,7 +13,7 @@
 <ul class="exp-outline__group">
 {$module_result.content|page_outline_tree( hash( 'url', $o_node.url_alias|ezurl( 'no', 'full' ) ) )}
 {if and( ezini( 'outline', 'Subtree', 'layout.ini' )|eq( 'enabled' ), $o_node.children_count|gt( 0 ) )}
-<li class="exp-outline__item exp-outline__item--section"><details class="exp-outline__details"><summary class="exp-outline__row"><span class="exp-outline__text">{'Pages under this page'|i18n( 'design/standard/outline' )}</span></summary><ul class="exp-outline__group">
+<li class="exp-outline__item exp-outline__item--section"><details class="exp-outline__details"><summary class="exp-outline__row"><span class="exp-outline__text">{'Sub items'|i18n( 'design/admin/content/edit' )}</span></summary><ul class="exp-outline__group">
 {include uri='design:outline/children.tpl' node=$o_node depth=$o_depth}
 </ul></details></li>
 {/if}
@@ -29,10 +29,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{'Outline'|i18n( 'design/standard/outline' )}: {$o_title|wash} - {$site.title|wash}</title>
+    <title>{'Content structure'|i18n( 'design/admin/pagelayout' )}: {$o_title|wash} - {$site.title|wash}</title>
     <meta name="robots" content="noindex, follow">
     <link rel="canonical" href={$o_page|ezurl( 'double', 'full' )}>
-    <link rel="alternate" type="text/x-opml" title="{'Outline (OPML)'|i18n( 'design/standard/outline' )}" href={concat( '/layout/set/opml/', $o_page_path )|ezurl( 'double', 'full' )}>
+    <link rel="alternate" type="text/x-opml" title="OPML" href={concat( '/layout/set/opml/', $o_page_path )|ezurl( 'double', 'full' )}>
     <link rel="stylesheet" href={'stylesheets/exp-outline.css'|ezdesign}>
     {foreach ezini( 'outline', 'StylesheetList', 'layout.ini' ) as $o_css}<link rel="stylesheet" href={concat( 'stylesheets/', $o_css )|ezdesign}>
     {/foreach}
@@ -45,19 +45,19 @@
 <header>
     <p class="exp-outline-site"><a href={'/'|ezurl}>{$site.title|wash}</a></p>
     <h1 class="exp-outline-title">{$o_title|wash}</h1>
-    <nav class="exp-outline-tools" aria-label="{'Outline'|i18n( 'design/standard/outline' )}">
-        <a href={$o_page|ezurl}>{'The page'|i18n( 'design/standard/outline' )}</a>
-        <a href={concat( '/layout/set/opml/', $o_page_path )|ezurl} type="text/x-opml">{'OPML'|i18n( 'design/standard/outline' )}</a>
-        <button type="button" class="exp-outline-button" data-exp-outline-action="expand" hidden>{'Expand all'|i18n( 'design/standard/outline' )}</button>
-        <button type="button" class="exp-outline-button" data-exp-outline-action="collapse" hidden>{'Collapse all'|i18n( 'design/standard/outline' )}</button>
+    <nav class="exp-outline-tools" aria-label="{'Content structure'|i18n( 'design/admin/pagelayout' )}">
+        <a href={$o_page|ezurl}>{'Back'|i18n( 'design/admin/content/browse' )}</a>
+        <a href={concat( '/layout/set/opml/', $o_page_path )|ezurl} type="text/x-opml">OPML</a>
+        <button type="button" class="exp-outline-button" data-exp-outline-action="expand" hidden>{'Expand all'|i18n( 'kernel/exphelp' )}</button>
+        <button type="button" class="exp-outline-button" data-exp-outline-action="collapse" hidden>{'Collapse all'|i18n( 'kernel/exphelp' )}</button>
     </nav>
 </header>
 <main>
 {cache-block keys=array( 'outline', $module_result.uri, $requested_uri_string, $o_user_key, $access_type.name )}
-<ul class="exp-outline" aria-label="{'Outline'|i18n( 'design/standard/outline' )}: {$o_title|wash}" data-exp-outline-key="{$requested_uri_string|wash}" data-exp-outline-expand="{'Expand'|i18n( 'design/standard/outline' )}" data-exp-outline-collapse="{'Collapse'|i18n( 'design/standard/outline' )}" data-exp-outline-empty="{'Nothing more on this page'|i18n( 'design/standard/outline' )}">
+<ul class="exp-outline" aria-label="{'Content structure'|i18n( 'design/admin/pagelayout' )}: {$o_title|wash}" data-exp-outline-key="{$requested_uri_string|wash}" data-exp-outline-expand="{'Show'|i18n( 'design/admin/content/pendinglist' )}" data-exp-outline-collapse="{'Hide'|i18n( 'design/admin/node/view/full' )}" data-exp-outline-empty="{'The subtree list is empty.'|i18n( 'design/admin/role/createpolicystep3' )}">
 {$module_result.content|page_outline_tree( hash( 'url', $o_page|ezurl( 'no', 'full' ) ) )}
 {if and( $o_node, ezini( 'outline', 'Subtree', 'layout.ini' )|eq( 'enabled' ), $o_node.children_count|gt( 0 ) )}
-<li class="exp-outline__item exp-outline__item--section"><details class="exp-outline__details"><summary class="exp-outline__row"><span class="exp-outline__text">{'Pages under this page'|i18n( 'design/standard/outline' )}</span></summary><ul class="exp-outline__group">
+<li class="exp-outline__item exp-outline__item--section"><details class="exp-outline__details"><summary class="exp-outline__row"><span class="exp-outline__text">{'Sub items'|i18n( 'design/admin/content/edit' )}</span></summary><ul class="exp-outline__group">
 {include uri='design:outline/children.tpl' node=$o_node depth=1}
 </ul></details></li>
 {/if}
