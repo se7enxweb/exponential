@@ -2,7 +2,7 @@
 <software>
     <metadata>
         <name>Exponential workflow designer (expworkflow)</name>
-        <version>0.1.0</version>
+        <version>6.0.15</version>
         <copyright>Copyright CJW Network and Exponential Foundation. All rights reserved.</copyright>
         <license>GNU General Public License v2.0 (or any later version)</license>
         <info_url>https://github.com/se7enxweb/exponential</info_url>

@@ -586,7 +586,8 @@ class expWorkflowSweepTest extends TestCase
         $handler = new class( $calls, $fires )
         {
             private $calls;
-            public function __construct( array &$calls, private bool $fires ) { $this->calls = &$calls; }
+            private bool $fires;
+            public function __construct( array &$calls, bool $fires ) { $this->fires = $fires; $this->calls = &$calls; }
             public function execute( array $payload )
             {
                 $this->calls[] = $payload;

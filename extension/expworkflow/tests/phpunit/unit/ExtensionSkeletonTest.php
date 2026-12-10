@@ -18,7 +18,9 @@ class ExtensionSkeletonTest extends TestCase
     {
         $xml = simplexml_load_file( $this->root() . '/extension.xml' );
         self::assertNotFalse( $xml );
-        self::assertSame( '0.1.0', (string) $xml->metadata->version );
+        // Shipped with the kernel: the version is the Exponential release it ships with, in both files
+        self::assertSame( '6.0.15', (string) $xml->metadata->version );
+        self::assertStringContainsString( "'Version'   => \"6.0.15\"", (string) file_get_contents( $this->root() . '/ezinfo.php' ) );
     }
 
     public function testIniIsPhpWrappedAndListsExactlyTheEightActions(): void

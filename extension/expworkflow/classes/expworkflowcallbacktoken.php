@@ -20,7 +20,10 @@ class expWorkflowCallbackToken
      * @return string the token, 43 characters
      * @throws InvalidArgumentException on a short key, or an empty uuid/transition or one containing "|"
      */
-    public static function make( #[\SensitiveParameter] string $key, string $uuid, string $transition, int $entered, int $expiresAt ): string
+    public static function make(
+        // An attribute on a line of its own is a comment to PHP 7.4, which the kernel still parses
+        #[\SensitiveParameter]
+        string $key, string $uuid, string $transition, int $entered, int $expiresAt ): string
     {
         // Messages never carry the key.
         if ( strlen( $key ) < self::MIN_KEY_BYTES )
@@ -36,7 +39,11 @@ class expWorkflowCallbackToken
      * Does not check expiry: the caller compares $expiresAt with the clock, and casts request values to int first.
      * @return bool never throws for a bad $token
      */
-    public static function matches( #[\SensitiveParameter] string $key, string $uuid, string $transition, int $entered, int $expiresAt, #[\SensitiveParameter] $token ): bool
+    public static function matches(
+        #[\SensitiveParameter]
+        string $key, string $uuid, string $transition, int $entered, int $expiresAt,
+        #[\SensitiveParameter]
+        $token ): bool
     {
         if ( !is_string( $token ) || strlen( $token ) !== self::TOKEN_LENGTH )
             return false;

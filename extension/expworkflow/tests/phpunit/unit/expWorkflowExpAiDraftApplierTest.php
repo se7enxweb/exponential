@@ -17,7 +17,8 @@ class expWorkflowExpAiDraftApplierTest extends TestCase
     {
         return new class( $e ) extends expWorkflowExpAiDraftApplier
         {
-            public function __construct( private Throwable $e ) {}
+            private Throwable $e;
+            public function __construct( Throwable $e ) { $this->e = $e; }
             protected function isDraft( $objectId, $version ) { return true; }
             protected function write( $objectId, $language, $target, $html, array $options ) { throw $this->e; }
         };
@@ -41,7 +42,9 @@ class expWorkflowExpAiDraftApplierTest extends TestCase
         return new class( $draft, $result ) extends expWorkflowExpAiDraftApplier
         {
             public $written = array();
-            public function __construct( private bool $draft, private array $result ) {}
+            private bool $draft;
+            private array $result;
+            public function __construct( bool $draft, array $result ) { $this->draft = $draft; $this->result = $result; }
             protected function isDraft( $objectId, $version ) { return $this->draft; }
             protected function write( $objectId, $language, $target, $html, array $options )
             {
