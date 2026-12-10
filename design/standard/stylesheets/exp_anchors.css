@@ -8,9 +8,8 @@
  *   --exp-toc-bg, --exp-toc-border, --exp-toc-color, --exp-toc-radius   the "On this page" list
  */
 
-/* every anchor lands below the fixed header */
+/* every anchor lands below the fixed header (scroll-padding of the page, not scroll-margin of the target: the two add up) */
 html { scroll-padding-top: var(--exp-anchor-offset, 1rem); }
-:target { scroll-margin-top: var(--exp-anchor-offset, 1rem); }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
