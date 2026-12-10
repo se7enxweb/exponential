@@ -266,6 +266,14 @@ wrote it. A page of 250 KB takes about 50 ms; a typical page 15 to 30 ms.
 The role-aware HTTP cache stores the page after the filter (on `response/output`), so a cached page has the anchors
 too and they cost nothing on a cache hit.
 
+## OPML outlines
+
+The OPML outline of a page (`page_outline`, the opml layout) links the node of each section to its anchor on the page:
+`<outline text="Getting started" type="link" url="https://example.com/guide#getting-started"/>`. The anchor is the one
+the section's `#` link names (page anchors, or a template's own `.home-anchor`), else the heading's id; a heading that
+is itself a link keeps its link. With `PageAnchors=enabled` the outline computes the same ids as the page; a heading
+without any id has no link.
+
 ## What stays as it was
 
 - A siteaccess without `PageAnchors=enabled`: nothing changes, byte for byte.

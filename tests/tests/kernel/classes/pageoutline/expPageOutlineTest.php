@@ -49,6 +49,19 @@ class expPageOutlineTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'b', $x->evaluate( 'string(//outline[@text="One.one"]/outline/@text)' ) );
     }
 
+    public function testSectionsLinkToTheirAnchors()
+    {
+        // the "#" links of page anchors (and a template's own .home-anchor) name the section; else the heading's id
+        $x = $this->outline( '<section id="intro"><h2 id="t">Intro <a class="exp-anchor" href="#intro">#</a></h2><p>a</p></section>'
+            . '<h2 id="plain">Plain</h2><p>b</p><h2>No id</h2><p>c</p><h2><a href="/elsewhere">Linked</a></h2>' );
+        $this->assertSame( self::URL . '#intro', $x->evaluate( 'string(//outline[@text="Intro"]/@url)' ) );
+        $this->assertSame( 'link', $x->evaluate( 'string(//outline[@text="Intro"]/@type)' ) );
+        $this->assertSame( self::URL . '#plain', $x->evaluate( 'string(//outline[@text="Plain"]/@url)' ) );
+        $this->assertSame( '', $x->evaluate( 'string(//outline[@text="No id"]/@url)' ) );
+        $this->assertSame( 'https://example.com/elsewhere', $x->evaluate( 'string(//outline[@text="Linked"]/@url)' ) );
+        $this->assertSame( 0, (int)$x->evaluate( 'count(//outline[@text="#"])' ), 'the "#" link is no node of its own' );
+    }
+
     public function testLinksImagesAndListItems()
     {
         $x = $this->outline( '<p>Read <a href="/docs">the docs</a> now.</p><ul><li><a href="https://a.example/">A</a></li>'

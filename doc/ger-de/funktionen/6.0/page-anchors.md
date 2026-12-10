@@ -263,6 +263,14 @@ Seite 15 bis 30 ms.
 Der rollenbewusste HTTP-Cache speichert die Seite nach dem Filter (bei `response/output`); eine Seite aus dem Cache
 hat die Anker also auch, und sie kosten bei einem Treffer nichts.
 
+## OPML-Gliederungen
+
+Die OPML-Gliederung einer Seite (`page_outline`, das Layout opml) verlinkt den Knoten jedes Abschnitts mit seinem
+Anker auf der Seite: `<outline text="Erste Schritte" type="link" url="https://example.com/anleitung#erste-schritte"/>`.
+Der Anker ist der, den der `#`-Link des Abschnitts nennt (Seitenanker oder ein eigenes `.home-anchor` eines
+Templates), sonst die id der Überschrift; eine Überschrift, die selbst ein Link ist, behält ihren Link. Mit
+`PageAnchors=enabled` berechnet die Gliederung dieselben ids wie die Seite; eine Überschrift ohne id hat keinen Link.
+
 ## Was bleibt, wie es war
 
 - Ein Siteaccess ohne `PageAnchors=enabled`: nichts ändert sich, Byte für Byte.

@@ -61,6 +61,9 @@ class expPageOutline
     /** @var array<string, true> spl_object_hash of nodes already used (a heading that titles a link card) */
     private $used = array();
 
+    /** @var string the page's absolute address, for the links to its sections (page#anchor) */
+    private $baseUrl = '';
+
     /** @var string while reading a link card: its own address, which its content does not repeat as a link node */
     private $linkChildOnly = '';
 
@@ -87,8 +90,19 @@ class expPageOutline
      */
     private function __construct( $html, $baseUrl, array $stripTags, array $stripClasses )
     {
+        // Page anchors (site.ini [PageAnchorSettings]): the ids the page gets, so a section's node links to page#anchor
+        if ( class_exists( 'expPageAnchors' ) && eZINI::instance()->hasVariable( 'PageAnchorSettings', 'PageAnchors' )
+            && eZINI::instance()->variable( 'PageAnchorSettings', 'PageAnchors' ) === 'enabled' )
+        {
+            $options = expPageAnchors::optionsFromIni( eZINI::instance() );
+            $options['toc'] = false;
+            $options['fragment'] = true;
+            $html = expPageAnchors::process( $html, $options );
+        }
+        $this->baseUrl = $baseUrl;
         $this->page = new expRenderedHtml( $html, $baseUrl );
         $this->page->strip( array_merge( array( 'script', 'style', 'noscript', 'template' ), $stripTags ), $stripClasses );
+        $this->readAnchors( $this->page->root() );
         self::prepare( $this->page->root() );
         $this->opml = new DOMDocument( '1.0', 'UTF-8' );
         $this->opml->formatOutput = true;
@@ -204,6 +218,13 @@ class expPageOutline
             $node = $this->item( array( $element ), expRenderedHtml::text( $element ) );
             if ( $node === null )
                 return;
+            // a section of the page: its node links to it (page#anchor), unless the heading is a link itself
+            $anchor = $element->getAttribute( 'data-exp-outline-anchor' );
+            if ( $anchor !== '' && $this->baseUrl !== '' && !$node->hasAttribute( 'url' ) )
+            {
+                $node->setAttribute( 'type', 'link' );
+                $node->setAttribute( 'url', expRenderedHtml::cleanUtf8( preg_replace( '/#.*$/', '', $this->baseUrl ) . '#' . $anchor ) );
+            }
             if ( $parent !== null )
             {
                 $parent->appendChild( $node );
@@ -714,6 +735,45 @@ class expPageOutline
                     $outline->setAttribute( 'created', $date );
                     return;
                 }
+            }
+        }
+    }
+
+    /**
+     * The anchors of the page's sections: the "#" link of a heading (page anchors, or a template's own .home-anchor)
+     * names the section's anchor, else the heading's id does. The "#" links themselves are taken out, so they do
+     * not become nodes of their own.
+     *
+     * @param DOMElement $root
+     */
+    private function readAnchors( DOMElement $root )
+    {
+        $remove = array();
+        foreach ( $root->getElementsByTagName( 'a' ) as $link )
+        {
+            $classes = ' ' . strtolower( (string)$link->getAttribute( 'class' ) ) . ' ';
+            if ( strpos( $classes, ' exp-anchor ' ) === false && strpos( $classes, ' home-anchor ' ) === false )
+                continue;
+            $href = (string)$link->getAttribute( 'href' );
+            for ( $heading = $link->parentNode; $heading instanceof DOMElement; $heading = $heading->parentNode )
+            {
+                if ( preg_match( '/^h[1-6]$/i', $heading->nodeName ) )
+                {
+                    if ( strlen( $href ) > 1 && $href[0] === '#' )
+                        $heading->setAttribute( 'data-exp-outline-anchor', rawurldecode( substr( $href, 1 ) ) );
+                    break;
+                }
+            }
+            $remove[] = $link;
+        }
+        foreach ( $remove as $link )
+            $link->parentNode->removeChild( $link );
+        foreach ( array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' ) as $tag )
+        {
+            foreach ( $root->getElementsByTagName( $tag ) as $heading )
+            {
+                if ( $heading->getAttribute( 'data-exp-outline-anchor' ) === '' && $heading->getAttribute( 'id' ) !== '' )
+                    $heading->setAttribute( 'data-exp-outline-anchor', $heading->getAttribute( 'id' ) );
             }
         }
     }
