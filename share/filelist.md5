@@ -3636,7 +3636,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-a347e02cbcbde6f66f5f5f3db4de7710  doc/changelogs/6.0/6.0.15.md
+c2b6b64c7ff33e40dabcfb904ec544ca  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -33479,6 +33479,6 @@ a1003b49d714a78c776fc66eebff3a76  kernel/classes/pageoutline/datatypes/expoutlin
 ca82f29038d880c6c5dab037413b9776  kernel/classes/pageoutline/datatypes/expoutlinetexthandler.php
 69d21ba20f03af3b4af2c49ed23edf25  kernel/classes/pageoutline/datatypes/expoutlineurlhandler.php
 51f3e1b6003f3d1b9461668e308539e1  kernel/classes/pageoutline/datatypes/expoutlinevaluehandler.php
-374860844758db2e9b7c7fac0b594f5d  kernel/classes/pageoutline/expnodecontentoutline.php
+2584968484b7a8c91cb83601c0101d46  kernel/classes/pageoutline/expnodecontentoutline.php
 2aa6da0e1e54580188fe3196a6ebef83  kernel/classes/pageoutline/expoutlinedatatypehandler.php
-6c1506b3dc982b08b8bebbbddbf14f83  tests/tests/kernel/classes/pageoutline/expNodeContentOutlineTest.php
+8cba1e5b867e7201617c8de05cd60c6d  tests/tests/kernel/classes/pageoutline/expNodeContentOutlineTest.php
