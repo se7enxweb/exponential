@@ -28,7 +28,8 @@ Primärserver.
    andere Anweisung, die kein solches `SELECT` ist, bindet den Rest der Anfrage an den Primärserver; eine Anfrage liest
    also, was sie geschrieben hat.
 4. Die Anfrage ist eine Webanfrage (PHP-FPM, Apache oder ein Velocity-Worker) mit der Methode `GET` oder `HEAD`.
-   Cronjobs, Skripte und Konsolenbefehle nutzen immer den Primärserver, ebenso jedes `POST`.
+   Cronjobs, Skripte und Konsolenbefehle nutzen immer den Primärserver, ebenso jedes `POST`, mit einer Ausnahme: ein
+   `POST` an den GraphQL-Endpunkt `/api/graphql`, dessen Dokument nur Abfragen enthält (unten).
 5. Der Besucher ist nicht angemeldet (kein Cookie `is_logged_in`). Redakteure lesen immer vom Primärserver und sehen
    ihre eigene Arbeit sofort.
 6. Das Replikat ist aktuell. Jede Datenbank prüft das auf ihre Weise (unten), mit der ersten Anweisung der Anfrage,
@@ -49,6 +50,32 @@ der Suche und von Rechteprüfungen mit temporären Tabellen übergeben) ist nur 
 
 Das DFS-Cluster-Backend (`file.ini`, `config.cluster.php`) hat seine eigene Verbindung und liest weiter vom
 Primärserver.
+
+### GraphQL-Abfragen als POST
+
+Ein GraphQL-Client sendet seine Abfragen als `POST`; vor dieser Ausnahme las deshalb jede Abfrage eines
+Headless-Frontends (die React- und Next.js-Starter, serverseitiges Rendern) vom Primärserver, auch für Besucher, die
+nicht angemeldet sind. Ein `POST` an `/api/graphql` (nicht `/api/graphql/subscribe`, nicht der Sitzungsendpunkt
+`graphql/query`) liest unter den Regeln 1 bis 3 und 6 oben vom Replikat, wenn **alle** diese Bedingungen gelten
+(`expGraphQLReplicaRequest`):
+
+- Keine Sitzung: kein Cookie `is_logged_in` und kein Sitzungs-Cookie (`[Session] SessionNamePrefix`, standardmäßig
+  `eZSESSID`, oder `PHPSESSID`).
+- Keine Anmeldedaten: kein `Authorization` (OAuth-Token), kein `X-Api-Key`, keine HTTP-Basic-Authentifizierung. Ein
+  Client, der schreibt, liest, was er geschrieben hat.
+- Der Body ist JSON (`application/json`, oder kein Typ und ein Body, der mit `{` beginnt) oder `application/graphql`,
+  höchstens 100 000 Bytes. Ein Formular, ein Multipart-Upload (immer eine Mutation) und eine JSON-Liste (ein Stapel)
+  lesen vom Primärserver.
+- Das Dokument lässt sich parsen, enthält mindestens eine Operation, und **jede** Operation darin ist eine `query`;
+  außer Operationen definiert es nur Fragmente. Ein Dokument mit einer `mutation` oder einer `subscription` an
+  beliebiger Stelle liest vom Primärserver, gleich welche Operation `operationName` wählt. Kommentare und
+  Zeichenketten, die diese Wörter enthalten, zählen nicht: Das Dokument wird geparst, nicht durchsucht.
+- Eine gespeicherte Abfrage (`id`, oder `extensions.persistedQuery.sha256Hash` ohne den Text) wird aus dem Speicher
+  der gespeicherten Abfragen gelesen und nach ihrem gespeicherten Text beurteilt. Eine id, die der Speicher nicht
+  kennt, oder ein Text, der nicht der Text seines Hashes ist, liest vom Primärserver.
+
+Eine Abfrage, die doch schreibt (die erste Anweisung, die kein einfaches `SELECT` ist), bindet den Rest der Anfrage an
+den Primärserver, wie bei einem `GET`.
 
 ## Einstellungen für jede Datenbank
 
