@@ -1535,6 +1535,13 @@ queries](#persisted-queries), in `var/cache/graphql/responses/`:
   a class changes, when persisted queries are stored or removed, after `ResponseCacheTtl` seconds (86400), and by
   `./console ezcache --clear-id=graphql`, which `--clear-tag=content` and `--clear-tag=ini` include: clear the INI caches
   after changing `graphql.ini`, as after any setting.
+- **On a cluster** each node keeps its own answers, and the expiry written above reaches only the node that published.
+  Give every node the same `ResponseCacheSharedDirectory` (a directory on the shared disk, absolute or relative to the
+  installation root): the expiry is written there too and read next to the node's own, so a publish, a class change or
+  a cache clear on one node expires the answers of all of them. The setting is recorded in
+  `var/cache/graphql/shared-expiry`, so the early answer of `index_rest.php` uses it without reading settings; a change
+  of it expires every answer, and when the directory cannot be reached no kept answer is used. Empty (the default) is
+  right for one node.
 - **Headers.** `X-GraphQL-Cache: HIT`, `MISS` or `BYPASS` (a persisted query whose answer is not kept); every answer
   has an `ETag` (weak for ad-hoc answers, whose request id differs), and a request with a matching `If-None-Match` gets
   `304 Not Modified` without a body. A cached anonymous answer is `public, max-age=0, must-revalidate` (a proxy may keep
@@ -1990,7 +1997,7 @@ The API keeps no state between requests (only the fact that the library is loade
 (`Enabled`, `SiteAccessList[]`, `LibraryPath`, `NamingStyle`, `ClassList[]`, `ExcludedClassList[]`,
 `HiddenFieldList[]`, `HiddenDatatypeList[]`, `AnonymousHiddenDatatypeList[]`, `AnonymousAllowedFieldList[]`, `Introspection`, `MaxDepth`, `MaxComplexity`, `MaxListLimit`,
 `DefaultListLimit`, `PersistedQueries`, `AutomaticPersistedQueries`, `MaxPersistedQueries`, `PersistedQueriesOnly`,
-`PersistedQueryDirectoryList[]`, `MaxQueryLength`, `ResponseCache`, `ResponseCacheTtl`, `CredentialCacheTtl`, `CacheTags`, `RateLimit`,
+`PersistedQueryDirectoryList[]`, `MaxQueryLength`, `ResponseCache`, `ResponseCacheTtl`, `ResponseCacheSharedDirectory`, `CredentialCacheTtl`, `CacheTags`, `RateLimit`,
 `RateLimitAnonymous`, `RateLimitWindow`, `RateLimitPublicKey`, `SchemaExtensionList[]`, `ImageAliasList[]`, `MutationsEnabled`,
 `AnonymousMutations`, `DraftEditing`, `LayoutEditor`, `MaxUploadSize`, `UploadCheckList[]`, `FileDatatypeList[]`, `UploadFromUrlHostList[]`,
 `PreviewTokenTtl`, `MaxPreviewTokenTtl`, `Subscriptions`, `AnonymousSubscriptions`, `MaxSubscriptions`,
