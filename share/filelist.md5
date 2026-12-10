@@ -33,7 +33,7 @@ c8b2b843b0b1ddd6e7aad6248c54466f  CONTRIBUTING.md
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-273cb9d143b0c770a1e98b4abcf3d48a  autoload/ezp_kernel.php
+e88b46a6303c8e60a24805cae60b7ba2  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -3117,9 +3117,9 @@ ca32686e25a3c3a274803507eb52f860  design/standard/templates/oauthadmin/list.tpl
 b7da6abefdc09b2c3d3e49195f528d18  design/standard/templates/oauthadmin/parts/tabs.tpl
 06bd244fff1366fb797c6f604068a550  design/standard/templates/oauthadmin/view.tpl
 7bf38d2844444b517a8e4a75e0e5f0d2  design/standard/templates/oauthloginpagelayout.tpl
-4ccf1d8e0883a8f90171b2862f38b3e5  design/standard/templates/opml_pagelayout.tpl
+dc2fbfdb47338f4c04d3ebb1038e9db8  design/standard/templates/opml_pagelayout.tpl
 ddc620c811dd8ae782ca2c822bba5f10  design/standard/templates/outline/children.tpl
-5c6a5ca41d5f4b96d06f6b2b9758d741  design/standard/templates/outline_pagelayout.tpl
+41c6e0cc55b810ba0543bd76a2d2ea03  design/standard/templates/outline_pagelayout.tpl
 2bc50b8943b1aaccd735ca6a4c10af50  design/standard/templates/package/create.tpl
 319f6ef06851071c706993fe60345cd0  design/standard/templates/package/create/changelog.tpl
 0b06e7efdd86094df279ff9b3b0a1027  design/standard/templates/package/create/error.tpl
@@ -3636,7 +3636,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-e47383233e3f97519b4665a6403fcf33  doc/changelogs/6.0/6.0.15.md
+21ddd48d387d349c5b76929241857583  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -7202,7 +7202,7 @@ e4b4e7334f64c71da61f92081d13e89e  doc/eng-us/features/6.0/file-consistency-check
 3f29ad01e9f5d278ca8af3fe2d21d253  doc/eng-us/features/6.0/form-expired-page.md
 c07093f263cd19afba94ebf074a3f885  doc/eng-us/features/6.0/front-design-switch.md
 116827cf0f48e6e069ac9c1f5619c8b0  doc/eng-us/features/6.0/graph-databases.md
-265858da90d2e638c96fccc12e250391  doc/eng-us/features/6.0/graphql.md
+0cc76425d718867e4bf81ba4508d284b  doc/eng-us/features/6.0/graphql.md
 d764ef1d7e05fc5071e8521fe1dbe843  doc/eng-us/features/6.0/help-content.md
 6f76040d22d45061631359cc18017aec  doc/eng-us/features/6.0/help-system.md
 1497f038f1fb68bf320b385032fe2e31  doc/eng-us/features/6.0/hidden-admin-tabs.md
@@ -7245,7 +7245,7 @@ ca1803b4cad67834db19b24272bff69e  doc/eng-us/features/6.0/notifications.md
 e510905150884893d3af084b35ddf870  doc/eng-us/features/6.0/order-list-sorting.md
 28c90ba4d835d68a0013426971fcec5b  doc/eng-us/features/6.0/order-receipts.md
 33feba3558960bdaf6596ac1841d7075  doc/eng-us/features/6.0/order-siteaccess.md
-f49bdbbe1981e16b8df9a42808e40b6a  doc/eng-us/features/6.0/outline-browser.md
+459298328606f5a5a08f87540e957707  doc/eng-us/features/6.0/outline-browser.md
 1658b1350b277d357beb534a6ba9dcc9  doc/eng-us/features/6.0/package-compare-and-import.md
 c4a200c5702d75559c297c3520f503f9  doc/eng-us/features/6.0/package-installer-batching.md
 a965ba169b72f314b100976debf1caf2  doc/eng-us/features/6.0/package-licenses-and-versions.md
@@ -7417,7 +7417,7 @@ a101a3bb9c015da9204c6718c2598563  doc/eng-us/guides/images/maintenance/installat
 8d19a39038e4b5fd8c9aa3bb1d006424  doc/eng-us/guides/images/workflows/controls.png
 2d0dfaacccd86266df5bfc75450bbcff  doc/eng-us/guides/images/workflows/process-card.png
 261f6c6b6a30183007fd97d521ca819d  doc/eng-us/guides/images/workflows/status-and-overview.png
-a655329dfdd8bd6b1647443ca463464f  doc/eng-us/guides/layout-sets.md
+c46ae884c5c433c218268cf362dc1e98  doc/eng-us/guides/layout-sets.md
 80cc04993f2642dadbc7986c74bc5c22  doc/eng-us/guides/litespeed-page-cache.md
 c684098728bc6ae22639c7d44fe74013  doc/eng-us/guides/mail-preferences-administrator.md
 d11111815c1efec3a438ecccd836072e  doc/eng-us/guides/mail-preferences-developer.md
@@ -14108,7 +14108,7 @@ aad417f21c213c37f4d8903aec1a9208  doc/ger-de/anleitungen/inhaltssprachen.md
 3778a11a08880e8b8a4f980c95692350  doc/ger-de/anleitungen/inhaltsverlauf.md
 f20f292d44b8cea7e9a3e921f376e99c  doc/ger-de/anleitungen/klassengruppen.md
 cdb807c8a883bb76e36aac6edc139c2e  doc/ger-de/anleitungen/klassische-menueeinstellungen.md
-66d666caa0dc59b0a8265d2c5fe62370  doc/ger-de/anleitungen/layout-sets.md
+5b9d40d53e5ff2242e3ad97054915062  doc/ger-de/anleitungen/layout-sets.md
 9dc66e69779c4e6a073c88dfc0948efa  doc/ger-de/anleitungen/lesezeichen.md
 19ad3fdd043c1d4d4d203bb6dd95c158  doc/ger-de/anleitungen/mail-einstellungen-administrator.md
 60703bdde17fe14d72e5fab3560aaf0c  doc/ger-de/anleitungen/mail-einstellungen-entwickler.md
@@ -17636,9 +17636,9 @@ b1f10199d3eaa2ca42f0dc2506b7daaa  doc/ger-de/funktionen/6.0/freigabe-von-redakte
 8b55440838516d064377769df21ee89b  doc/ger-de/funktionen/6.0/front-design-umschalter.md
 c86b628979e2e65666467fe3f589272a  doc/ger-de/funktionen/6.0/geheimnisspeicher.md
 eb3d2bb16f19518e5d5f40301852dfa7  doc/ger-de/funktionen/6.0/generator-fuer-den-statischen-cache.md
-9b15b62646fdb48087e649b8c35c9009  doc/ger-de/funktionen/6.0/gliederungsbrowser.md
+d1ff3ea6c8de37448f9cdf14452f0c74  doc/ger-de/funktionen/6.0/gliederungsbrowser.md
 9f144004af3e40c8a5a3be97243a21e8  doc/ger-de/funktionen/6.0/graph-datenbanken.md
-af7ca5af02af571c1b37199bd1e7b3f8  doc/ger-de/funktionen/6.0/graphql.md
+4c6633c88050919d37ab6a8ccf431798  doc/ger-de/funktionen/6.0/graphql.md
 e667b2bcfdc637b0ebf0d7ce755249e5  doc/ger-de/funktionen/6.0/handler-fuer-inhaltseinschraenkungen.md
 68d47347beaa485aeeced24a6f68bde7  doc/ger-de/funktionen/6.0/hilfeinhalte.md
 f0d8239e2e06e1134f092d3ac98bb1a1  doc/ger-de/funktionen/6.0/hilfesystem.md
@@ -26357,6 +26357,7 @@ fc3fcf059e5fdfcf5b462f61345e8128  kernel/classes/graphql/expgraphqlevents.php
 1ceccd60f8d2c4915a5657b04eff887e  kernel/classes/graphql/expgraphqlpreviewtoken.php
 506d3aa653de9785e6613274ba2d1005  kernel/classes/graphql/expgraphqlpublickey.php
 af3c660af301795afe2eab03a53daef1  kernel/classes/graphql/expgraphqlratelimiter.php
+fb7c7986ef965669d6e98cb9744b9557  kernel/classes/graphql/expgraphqlreplicarequest.php
 2d385ca588844901aceafe688821321c  kernel/classes/graphql/expgraphqlrepository.php
 4492d657a7318b37adbcfac3c2726010  kernel/classes/graphql/expgraphqlresponsecache.php
 490e2982f8243815075138402d539f5c  kernel/classes/graphql/expgraphqlrichtext.php
@@ -26685,8 +26686,8 @@ a42714e5d9b868b65cc086dc6a469e57  kernel/classes/packagehandlers/ezextension/eze
 ec11f105687cd87c6950372501587d9b  kernel/classes/packagehandlers/ezinstallscript/ezinstallscriptpackagehandler.php
 36084bc088a2102981f90e2df91c0f20  kernel/classes/packageinstallers/ezcontentobject/ezcontentobjectpackageinstaller.php
 a6e39b4dfba3acb5a785158f637dae90  kernel/classes/packageinstallers/ezinstallscript/ezinstallscriptpackageinstaller.php
-d4e3909b88104a71cd4946b20e80c50f  kernel/classes/pageoutline/exppageoutline.php
-ab075539b6d7e45a0555b819a5fc7075  kernel/classes/pageoutline/exppageoutlinetree.php
+835e6ac36683d19897c80f6aa4e356cb  kernel/classes/pageoutline/exppageoutline.php
+7bdb68b6f6c273a961747eb62c4d4416  kernel/classes/pageoutline/exppageoutlinetree.php
 02575838b94f917dc15d7a0c5e1be5e0  kernel/classes/pageoutline/expprintlinknotes.php
 037d061b7103ed6355b263ec584fe416  kernel/classes/pageoutline/exprenderedhtml.php
 cb58d29d3a1f8bc5953bafba592bd0b0  kernel/classes/passkey/exppasskey.php
@@ -27004,8 +27005,8 @@ edb91f7db4932c68aab10d78e4c719a6  kernel/common/expdemomodeoperator.php
 debc7bfa49a22f5695d05e2ca66331b8  kernel/common/expkerneltransferoperator.php
 8be8f6d34e3442cbd59fb9ae9dd36be4  kernel/common/expnodesiteurloperator.php
 2f1345439f9c1fdeb4279963489ed17b  kernel/common/exppageanchorsoperator.php
-d48e077af3918df7b19b180c7a29056e  kernel/common/exppageoutlineoperator.php
-fc252a1bacb39b4fc811b75dd493f2f3  kernel/common/exppageoutlinetreeoperator.php
+5b8572ad341ef53a189c3a29d845cb8d  kernel/common/exppageoutlineoperator.php
+0819b70d44050b8234714775e7d1721b  kernel/common/exppageoutlinetreeoperator.php
 e3ea4f91072b6787a799a9a430f67be2  kernel/common/expviewparameteroperator.php
 e8992627db9052800a7ca8c745baccb7  kernel/common/ezalphabetoperator.php
 6877d16b55be5a026ce11c91953f81bc  kernel/common/ezautolinkoperator.php
@@ -28411,7 +28412,7 @@ cf770a21f2421d6963c230bca65552e0  lib/ezdb/classes/exptursodb.php
 b0ec48eddd6650b3be7b84dd6ebd2e7b  lib/ezdb/classes/expxpanddb.php
 f43f382da35a63493ef1772e1f3fbe0e  lib/ezdb/classes/expyugabytedb.php
 cb00203f753364ef5deb1ab8fd4b90ec  lib/ezdb/classes/ezdb.php
-2bd3e8f470eacb87ce20a996f341f0f0  lib/ezdb/classes/ezdbinterface.php
+9b3d39426344c8243cd4ac4f2b0c4dd7  lib/ezdb/classes/ezdbinterface.php
 4709d6d15e3a893bf71c6a2dc9e0368c  lib/ezdb/classes/ezdbquerycache.php
 99c3359017655e38dd2900a8a09c982b  lib/ezdb/classes/ezdbtool.php
 f23bc6203fe8986719ddb0ba848d9cb6  lib/ezdb/classes/ezmysqlcharset.php
@@ -29076,7 +29077,7 @@ dbf595563aaff6035bb474fb7b00247d  settings/httpcache.ini
 cb1b4696dd76b14348c3fb0717259e02  settings/image.ini
 4a4a4433b13da984646838763e782bad  settings/ini.ini
 84963915c9c37378e037c332dc8f57f3  settings/kernelservices.ini
-03f4f6924f40bb8f205fc9abe8c0d9e6  settings/layout.ini
+4094f4d8d8196671ae412f5b99cb3ede  settings/layout.ini
 ba0c39f06c1735dda504b831ab1f89ef  settings/ldap.ini
 ba6e66cae9f5129ae41b55cec743f423  settings/logfile.ini
 473463c7f61e8acbcf8e30e022d70c59  settings/logviewer.ini
@@ -31315,6 +31316,7 @@ e62e3b5bdcbdca8fd01da7d7aaf9fa09  tests/tests/kernel/classes/graphql/expGraphQLM
 9b4c90466475e768854c7830697cd072  tests/tests/kernel/classes/graphql/expGraphQLQueryBudgetTest.php
 a449c93f8113c0766b621e201007b5d8  tests/tests/kernel/classes/graphql/expGraphQLRateLimiterTest.php
 8f7c924d58c9d71d2558ce369ff50168  tests/tests/kernel/classes/graphql/expGraphQLRealTimeTest.php
+4dfaca8483fbf87cd5c8ee8f9ace7495  tests/tests/kernel/classes/graphql/expGraphQLReplicaRequestTest.php
 c5a79d1dbc7bbcab3f15578e41931b50  tests/tests/kernel/classes/graphql/expGraphQLResponseCacheTest.php
 5b9810ab39de4662ce863c4f45a2ee3f  tests/tests/kernel/classes/graphql/expGraphQLRestTest.php
 7d9ce70279162f3c3b3525887e4945e7  tests/tests/kernel/classes/graphql/expGraphQLSchemaTest.php
@@ -32888,8 +32890,8 @@ df0a9f5046cb6496859e5d8a2769d085  update/database/postgresql/7.3/dbupdate-7.2.0-
 9190b88bd86581d43564860d5f16e7db  update/database/sqlite/6.0/dbupdate-6.0.0-6.0.15.sql
 b4fe2dd7efdfe60a2316187e32da18b9  webdav.php
 f12416f5c5e0a35618940582961bbd63  tests/tests/lib/ezdb/eZPostgreSQLDBReadReplicaTest.php
-b57b5d3994882cc18ae91c51b21ec4ba  doc/eng-us/bc/6.0/postgresql-read-replica.md
-f27f5e5268a2227d2cd37a56bf679636  doc/ger-de/bc/6.0/postgresql-lesereplikat.md
+d093c97709a7789b54328201380a755a  doc/eng-us/bc/6.0/postgresql-read-replica.md
+a51e1942e09da1d3ba89087bca54ae5e  doc/ger-de/bc/6.0/postgresql-lesereplikat.md
 38692945924c16381cba4c961e1ab87f  tests/tests/kernel/classes/upgrade/expUpgradeBackupPostgresqlToolTest.php
 070ba4dac2995decf236eb74f92932c6  tests/tests/lib/ezdb/eZMySQLiDBReadReplicaTest.php
 3d00b0a839bd26b7d085c56a1c9d5d66  tests/tests/lib/ezdb/eZSQLite3DBReadReplicaTest.php
@@ -33464,3 +33466,19 @@ e4f731b6f439ce2ef0aff4afe1e352e4  kernel/classes/api/expapiformfieldstate.php
 e9a5b99b7140a8d35c7d270aeb6804aa  doc/eng-us/features/6.0/ai-layouts-site-from-a-spec.md
 57423387e29b265e74cb9a0f12790687  doc/ger-de/funktionen/6.0/ki-layouts-website-aus-einer-spec.md
 4bc1fce11291c174d9dde92717766eb6  extension/expworkflow/package_check.ini
+686c387cbce0d63e82ac48a57c63b191  kernel/classes/pageoutline/datatypes/expoutlineauthorhandler.php
+10645fc125a650598478a2f533ab0a78  kernel/classes/pageoutline/datatypes/expoutlinedatehandler.php
+d859c0fe148149fb01627d9e3275b78e  kernel/classes/pageoutline/datatypes/expoutlineemailhandler.php
+0b37ecdc06d42e18132f864307092832  kernel/classes/pageoutline/datatypes/expoutlinefilehandler.php
+755848823225c1a9cb8c9a5fa540d14d  kernel/classes/pageoutline/datatypes/expoutlineimagehandler.php
+b2ab82154d2524af8dd50f5d77d74023  kernel/classes/pageoutline/datatypes/expoutlinekeywordhandler.php
+9e9a20a657b221ab021e98ed68ab1e75  kernel/classes/pageoutline/datatypes/expoutlinerelationhandler.php
+1f366e0752515f4519b9b8f9a82f7113  kernel/classes/pageoutline/datatypes/expoutlinerichtexthandler.php
+a1003b49d714a78c776fc66eebff3a76  kernel/classes/pageoutline/datatypes/expoutlinestringhandler.php
+296d3cc93d572d1c15da501a5fefd51b  kernel/classes/pageoutline/datatypes/expoutlinetagshandler.php
+ca82f29038d880c6c5dab037413b9776  kernel/classes/pageoutline/datatypes/expoutlinetexthandler.php
+69d21ba20f03af3b4af2c49ed23edf25  kernel/classes/pageoutline/datatypes/expoutlineurlhandler.php
+51f3e1b6003f3d1b9461668e308539e1  kernel/classes/pageoutline/datatypes/expoutlinevaluehandler.php
+374860844758db2e9b7c7fac0b594f5d  kernel/classes/pageoutline/expnodecontentoutline.php
+2aa6da0e1e54580188fe3196a6ebef83  kernel/classes/pageoutline/expoutlinedatatypehandler.php
+6c1506b3dc982b08b8bebbbddbf14f83  tests/tests/kernel/classes/pageoutline/expNodeContentOutlineTest.php

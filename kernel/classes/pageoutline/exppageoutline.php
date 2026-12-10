@@ -22,6 +22,12 @@
  * cards after it stay beside it under the block title (an h2 "Most popular") that groups them.
  * layout.ini [LayoutSetSettings] OutlineCards=disabled reads cards as any other content, as before.
  *
+ * With a node (options node_id and node_content, an expNodeContentOutline), the outline also carries the content of
+ * the page's node, its attributes grouped by their class attribute category (Content, Meta ...), after the page; and
+ * each card or item that is nothing but a link to a node of the site carries that node's groups under it (inline,
+ * the first time the node is linked), or, for the outline browser (lazy), the address the browser loads them from
+ * (expOutlineSrc="...", which expPageOutlineTree turns into an item that opens).
+ *
  *   echo expPageOutline::build( $html, array(
  *       'title' => 'About us', 'url' => 'https://example.com/about',
  *       'date_created' => 1700000000, 'date_modified' => 1710000000, 'owner_name' => 'Example',
@@ -88,6 +94,21 @@ class expPageOutline
     /** @var DOMXPath on the page */
     private $xpath;
 
+    /** @var expNodeContentOutline|null what writes the content of nodes */
+    private $nodeContent = null;
+
+    /** @var int the page's node (0: none) */
+    private $nodeId = 0;
+
+    /** @var bool whether the page's node's own groups follow the page */
+    private $nodeGroups = true;
+
+    /** @var string what a link to a node gets: inline (its groups), lazy (expOutlineSrc) or none */
+    private $linked = 'none';
+
+    /** The attribute that marks, while the outline is written, an item that is nothing but a link */
+    const LINK_ITEM = 'data-exp-link-item';
+
     /**
      * @param string $html  the rendered content (UTF-8)
      * @param array  $head  title, url (the page's absolute address), date_created and date_modified (Unix time),
@@ -97,7 +118,10 @@ class expPageOutline
      * @param string[] $stripClasses classes whose elements are left out
      * @param array    $options      cards (bool, default true): a card is one node; card_images ('attribute', 'child'
      *                               or 'none', default 'attribute'): what the card's image becomes. settings() reads
-     *                               them from layout.ini.
+     *                               them from layout.ini. node_content (expNodeContentOutline), node_id (the page's
+     *                               node), linked ('inline', 'lazy' or 'none', default the node content's setting):
+     *                               the content of the page's node and of the nodes its items link to; node_groups
+     *                               (bool, default true): false leaves the page's node's own groups out.
      * @return string the OPML document
      */
     public static function build( $html, array $head = array(), array $stripTags = array(), array $stripClasses = array(), array $options = array() )
@@ -107,6 +131,14 @@ class expPageOutline
             $builder->cards = (bool)$options['cards'];
         if ( isset( $options['card_images'] ) && in_array( $options['card_images'], array( 'attribute', 'child', 'none' ), true ) )
             $builder->cardImages = $options['card_images'];
+        if ( isset( $options['node_content'] ) && $options['node_content'] instanceof expNodeContentOutline )
+        {
+            $builder->nodeContent = $options['node_content'];
+            $builder->nodeId = isset( $options['node_id'] ) ? (int)$options['node_id'] : 0;
+            $linked = isset( $options['linked'] ) ? (string)$options['linked'] : (string)$builder->nodeContent->setting( 'linked' );
+            $builder->linked = in_array( $linked, array( 'inline', 'lazy', 'none' ), true ) ? $linked : 'none';
+            $builder->nodeGroups = !isset( $options['node_groups'] ) || (bool)$options['node_groups'];
+        }
         return $builder->toOpml( $head );
     }
 
@@ -189,8 +221,11 @@ class expPageOutline
         $body = $this->opml->createElement( 'body' );
         $opml->appendChild( $body );
         $this->stack = array( array( 0, $body ) );
+        if ( $this->nodeContent !== null && $this->nodeId > 0 )
+            $this->nodeContent->markWritten( $this->nodeId );
         $this->walk( $this->page->root(), null );
         self::tidy( $body );
+        $this->linkedNodes( $body );
 
         // The page's date on its first heading, where the heading has none of its own
         $created = isset( $head['created'] ) ? $head['created'] : ( isset( $head['date_created'] ) ? $head['date_created'] : 0 );
@@ -204,8 +239,47 @@ class expPageOutline
             }
         }
 
+        // the content of the page's node, after the page
+        if ( $this->nodeContent !== null && $this->nodeId > 0 && $this->nodeGroups )
+            $this->nodeContent->append( $body, $this->nodeId, null, true );
+
         $xml = $this->opml->saveXML();
         return $xml === false ? '' : $xml;
+    }
+
+    /**
+     * The content of the nodes the outline's link items lead to: an item that is nothing but a link (a card, a list
+     * item that is a link) and has nothing under it gets the groups of the node it links to (inline), or the address
+     * the outline browser loads them from (lazy). Links to other sites, to the page itself and to a node that is in
+     * the outline already (inline) get nothing.
+     *
+     * @param DOMElement $body
+     */
+    private function linkedNodes( DOMElement $body )
+    {
+        $items = array();
+        foreach ( $body->getElementsByTagName( 'outline' ) as $node )
+        {
+            if ( $node->hasAttribute( self::LINK_ITEM ) )
+                $items[] = $node;
+        }
+        foreach ( $items as $node )
+        {
+            $node->removeAttribute( self::LINK_ITEM );
+            if ( $this->nodeContent === null || $this->linked === 'none' )
+                continue;
+            $url = (string)$node->getAttribute( 'url' );
+            if ( $url === '' || strpos( $url, '#' ) !== false || $node->getElementsByTagName( 'outline' )->length > 0 )
+                continue;
+            if ( $this->linked === 'inline' )
+            {
+                $this->nodeContent->append( $node, $url );
+                continue;
+            }
+            $target = $this->nodeContent->resolve( $url );
+            if ( $target && (int)$target->attribute( 'node_id' ) !== $this->nodeId )
+                $node->setAttribute( expNodeContentOutline::SOURCE_ATTRIBUTE, $this->nodeContent->fragmentUrl( $target ) );
+        }
     }
 
     /**
@@ -577,6 +651,7 @@ class expPageOutline
             }
         }
         $heading->setAttribute( self::USED, '1' );
+        $node->setAttribute( self::LINK_ITEM, '1' );
         $this->target( $parent )->appendChild( $node );
         return true;
     }
@@ -715,6 +790,7 @@ class expPageOutline
         if ( count( $links ) === 1 && $links[0]['text'] === $text && $links[0]['url'] !== '' )
         {
             $node = $this->outline( $text, $links[0]['url'] );
+            $node->setAttribute( self::LINK_ITEM, '1' );
             foreach ( $images as $image )
                 $node->appendChild( $this->imageNode( $image ) );
             $this->setCreated( $node, $nodes );

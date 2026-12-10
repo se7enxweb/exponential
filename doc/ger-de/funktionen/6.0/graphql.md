@@ -1542,6 +1542,13 @@ wird: in Gruppen, nicht ein Element nach dem anderen.
   der Datenbank.
 - **Listen mit einer Abfrage.** Eine Liste liest ihre Elemente samt Feldern mit einem Teilbaum-Abruf, und `totalCount`
   kostet nur dann eine Zählabfrage, wenn danach gefragt wird.
+- **Abfragen vom Lesereplikat, auch als `POST`.** Mit `[DatabaseSettings] UseSlaveServer=enabled` liest ein `POST` an
+  `/api/graphql` wie ein anonymes `GET` vom Replikat, wenn er kein Sitzungs-Cookie und keine Anmeldedaten
+  (`Authorization`, `X-Api-Key`, HTTP-Basic-Authentifizierung) mitbringt und sein Dokument nur Abfragen enthält (ein
+  JSON- oder `application/graphql`-Body; eine gespeicherte Abfrage über ihren gespeicherten Text). Ein Dokument mit
+  einer Mutation oder einer Subscription an beliebiger Stelle, ein Stapel, ein Formular, ein Upload oder ein Body,
+  der sich nicht lesen lässt, liest vom Primärserver. Der Rest der Replikat-Regel gilt unverändert
+  ([Lesereplikate](../../bc/6.0/postgresql-lesereplikat.md#welche-anweisungen-vom-replikat-lesen)).
 
 **Der Antwort-Cache** (`ResponseCache=enabled`, der Standard) hält die Antworten [gespeicherter
 Abfragen](#gespeicherte-abfragen) in `var/cache/graphql/responses/`:

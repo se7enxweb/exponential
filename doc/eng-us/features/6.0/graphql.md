@@ -1507,6 +1507,13 @@ one item after the other:
   the file, so a request reads no class from the database.
 - **Lists in one query.** A list reads its items with their fields in one subtree fetch, and `totalCount` costs a
   count query only when it is asked for.
+- **Queries from the read replica, also as `POST`.** With `[DatabaseSettings] UseSlaveServer=enabled`, a `POST` to
+  `/api/graphql` reads from the replica like an anonymous `GET` does, when it has no session cookie and no
+  credentials (`Authorization`, `X-Api-Key`, HTTP basic authentication) and its document holds queries alone (a
+  JSON or `application/graphql` body; a persisted query by its stored text). A document with a mutation or a
+  subscription anywhere in it, a batch, a form, an upload, or a body that cannot be read reads the primary. The
+  rest of the replica rule applies unchanged ([Read
+  replicas](../../bc/6.0/postgresql-read-replica.md#which-statements-read-from-the-replica)).
 
 **The response cache** (`ResponseCache=enabled`, the default) keeps the answers of [persisted
 queries](#persisted-queries), in `var/cache/graphql/responses/`:
