@@ -56,6 +56,10 @@ ist seine byteorientierte Kodierung und die Kodierung des Webs.
   Kompatibilitätsgründen erhalten.
 - Der Test `tests/tests/lib/ezlocale/expLocaleFilesTest.php` prüft, dass die Namen in jeder Locale-Datei gültiges
   UTF-8 sind und keine Datei doppelt kodiertes UTF-8 enthält.
+- Eine Site kann mit einem anderen internen Zeichensatz laufen (zum Beispiel `windows-1250`). Die interne Kodierung
+  von mbstring wird nur gesetzt, wenn mbstring den Zeichensatz kennt (`eZTextCodec::mbstringSupportsCharset()`);
+  sonst wandeln die Codepages des Kernels um. Mail-Kopfzeilen werden für jeden Zeichensatz umgewandelt und kodiert,
+  den die Codepages kennen. Von früheren Versionen geschriebene Codepage-Caches werden einmal neu erzeugt.
 
 **Status: Erfüllt** für die interne Kodierung der Anwendung und für neue Installationen.
 
