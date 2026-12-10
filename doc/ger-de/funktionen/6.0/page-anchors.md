@@ -276,3 +276,10 @@ Für jeden Seitentyp der Website (Startseite, Ordner, Artikel, Blog-Beitrag, Pro
 sind auf der Seite eindeutig, jedes `href="#..."` hat ein Ziel, die Liste erscheint auf langen Seiten und öffnet sich
 auf Smartphones, die Seite springt beim Laden nicht, die Browser-Konsole ist sauber, hell und dunkel sehen richtig
 aus, bei 1440px und 390px Breite, und die Druckvorschau hat kein `#`.
+
+Wo ein Anker landet, wird je Domain geprüft (jeder Hostname einer Installation mit eigenem Siteaccess und Design),
+in Chromium: jeder Link auf derselben Seite echter Seiten (Startseite, lange Seiten, Seiten mit Ankern am Ende,
+Blog-Beiträge) bei 1440, 1024, 768, 390 und 320 Pixeln und bei 200 % Zoom, mit und ohne JavaScript, vom Seitenanfang
+aus. Ein Anker besteht, wenn die Oberkante des Ziels 0 bis 16 Pixel unter dem liegt, was oben das Fenster verdeckt,
+oder, wenn die Seite nicht weiter scrollen kann, das Ziel ganz sichtbar und hervorgehoben ist. Eine Domain besteht,
+wenn alle ihre Anker bestehen. WebKit und Firefox sind nicht Teil der Prüfung (nur Chromium).

@@ -279,3 +279,10 @@ For every page type of the site (front page, folder, article, blog post, product
 unique on the page, every `href="#..."` has a target, the list appears on long pages and opens on phones, the page
 does not move while it loads, the browser console is clean, light and dark look right, at 1440px and 390px wide, and
 the print preview has no `#`.
+
+Where an anchor lands is tested per domain (each host name of an installation, with its own siteaccess and design)
+in Chromium: every same-page link of real pages (the front page, long pages, pages with anchors near the end, blog
+posts) at 1440, 1024, 768, 390 and 320 pixels and at 200 % zoom, with and without JavaScript, from the top of the
+page. An anchor passes when the target's top edge is 0 to 16 pixels below what covers the top of the window, or,
+when the page cannot scroll further, the target is fully visible and highlighted. A domain passes when all its
+anchors pass. WebKit and Firefox are not part of the test (Chromium only).
