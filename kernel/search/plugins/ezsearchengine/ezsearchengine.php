@@ -750,13 +750,10 @@ class eZSearchEngine implements ezpSearchEngine
                     // Subtree nodes were asked for and none exists: nothing can be inside them
                     if ( empty( $anchorPaths ) )
                         return array( "SearchResult" => array(), "SearchCount" => 0, "StopWordArray" => array() );
-                    if ( !empty( $anchorPaths ) )
-                    {
-                        $regexParts = array_map( function( $p ) {
-                            return '^' . preg_quote( $p, '/' );
-                        }, $anchorPaths );
-                        $treeMatch['path_string'] = [ '$regex' => implode( '|', $regexParts ) ];
-                    }
+                    $regexParts = array_map( function( $p ) {
+                        return '^' . preg_quote( $p, '/' );
+                    }, $anchorPaths );
+                    $treeMatch['path_string'] = [ '$regex' => implode( '|', $regexParts ) ];
                 }
 
                 $nodeRows = $db->aggregate( 'ezcontentobject_tree', [
