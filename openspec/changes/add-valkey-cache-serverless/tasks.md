@@ -20,7 +20,7 @@ Valkey cluster with TLS (docker compose file in CWT `tests/`).
 ## 3. Cache handler and storage (sevenx_valkey_cache, CWT)
 
 - [ ] 3.1 Use the shared connection everywhere, declare the `sevenx_valkey` dependency in `composer.json` and `extension.xml`; verify the existing extension tests against VALKEY and VALKEYC.
-- [ ] 3.2 Hash tags for cluster mode (D2); verify lock plus entry and the Lua scripts run on VALKEYC without `CROSSSLOT` errors.
+- [ ] 3.2 Hash tags for cluster mode (D2, D2a); verify lock plus entry, the Lua scripts, the index `RENAME` on purge and the member deletion across at least three slots run on VALKEYC without `CROSSSLOT` errors, and `put()` without pipeline in cluster mode.
 - [ ] 3.3 `sevenxValkeyClusterFileHandler`: entries, directory index, wildcard translation, local copies (D3); verify with VALKEY (Scenario: View cache in the store; Scenario: Uploaded image stays on the file storage; Scenario: Second instance hits the cache; Scenario: Compiled cache file is included; Scenario: Node published).
 - [ ] 3.4 Locks and stale entries (D3); verify with two processes against VALKEY (Scenario: Stale entry during regeneration; Scenario: Generating instance dies).
 - [ ] 3.5 Generation-based clear and `ezvalkeycacheclear.php --purge-old` (D5); verify with 100 000 entries that clear-all returns within one second and no old entry is served (Scenario: Clear all).

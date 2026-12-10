@@ -406,6 +406,70 @@ class eZNumericDatatypesTest extends eZDatatypeTestCase
         $this->assertSame( '3', $_POST['ContentClass_ezfloat_max_float_value_901'] );
     }
 
+    private function withLocale( $code, callable $fn )
+    {
+        $had = array_key_exists( 'eZLocaleStringDefault', $GLOBALS );
+        $saved = $had ? $GLOBALS['eZLocaleStringDefault'] : null;
+        $GLOBALS['eZLocaleStringDefault'] = $code;
+        try
+        {
+            $fn();
+        }
+        finally
+        {
+            eZLocale::resetGlobals( $code );
+            if ( $had )
+                $GLOBALS['eZLocaleStringDefault'] = $saved;
+            else
+                unset( $GLOBALS['eZLocaleStringDefault'] );
+        }
+    }
+
+    public function testFloatClassFixupKeepsTheNumberInADecimalCommaLocale()
+    {
+        $type = $this->dataType( 'ezfloat' );
+        $cases = array( array( 'ger-DE', '2,500', '1', 2.5 ), array( 'ger-DE', '1,5', '1', 1.5 ),
+                        array( 'ger-DE', '3,25', '1', 3.25 ), array( 'eng-GB', '2.500', '1', 2.5 ) );
+        foreach ( $cases as $case )
+        {
+            list( $code, $min, $max, $expected ) = $case;
+            $this->withLocale( $code, function () use ( $type, $min, $max, $expected, $code ) {
+                $http = $this->postFloatClassSettings( $min, $max, '' );
+                $classAttribute = $this->classAttribute( 'ezfloat' );
+                $this->assertSame( eZInputValidator::STATE_INTERMEDIATE, $type->validateClassAttributeHTTPInput( $http, 'ContentClass', $classAttribute ), "$code $min" );
+                $type->fixupClassAttributeHTTPInput( $http, 'ContentClass', $classAttribute );
+                $type->fetchClassAttributeHTTPInput( $http, 'ContentClass', $classAttribute );
+                $this->assertEquals( $expected, (float)$classAttribute->attribute( 'data_float1' ), "$code $min min" );
+                $this->assertEquals( $expected, (float)$classAttribute->attribute( 'data_float2' ), "$code $min max" );
+            } );
+        }
+    }
+
+    public function testFloatClassFixupLeavesConsistentLimitsInADecimalCommaLocale()
+    {
+        $type = $this->dataType( 'ezfloat' );
+        $this->withLocale( 'ger-DE', function () use ( $type ) {
+            $http = $this->postFloatClassSettings( '1,5', '3,25', '' );
+            $classAttribute = $this->classAttribute( 'ezfloat' );
+            $type->fixupClassAttributeHTTPInput( $http, 'ContentClass', $classAttribute );
+            $this->assertSame( '3,25', $_POST['ContentClass_ezfloat_max_float_value_901'] );
+            $type->fetchClassAttributeHTTPInput( $http, 'ContentClass', $classAttribute );
+            $this->assertEquals( 1.5, (float)$classAttribute->attribute( 'data_float1' ) );
+            $this->assertEquals( 3.25, (float)$classAttribute->attribute( 'data_float2' ) );
+        } );
+    }
+
+    public function testFloatClassFixupLeavesAnEmptyLimit()
+    {
+        $type = $this->dataType( 'ezfloat' );
+        $http = $this->postFloatClassSettings( '2', '', '' );
+        $classAttribute = $this->classAttribute( 'ezfloat' );
+        $type->fixupClassAttributeHTTPInput( $http, 'ContentClass', $classAttribute );
+        $this->assertSame( '', $_POST['ContentClass_ezfloat_max_float_value_901'] );
+        $type->fetchClassAttributeHTTPInput( $http, 'ContentClass', $classAttribute );
+        $this->assertSame( eZFloatType::HAS_MIN_VALUE, $classAttribute->attribute( eZFloatType::INPUT_STATE_FIELD ) );
+    }
+
     public function testFloatClassSettingsSurviveThePackageSerialization()
     {
         foreach ( array( eZFloatType::NO_MIN_MAX_VALUE => array( '', '' ), eZFloatType::HAS_MIN_VALUE => array( '0.5', '' ),

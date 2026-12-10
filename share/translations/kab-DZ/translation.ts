@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Lqem %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Urti-a yettban kan deg usuddes n yizirig.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Ɣer yidis</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Urti</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Yettwabḍa gar tutlayin meṛṛa</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Ulac-it deg lqem-a</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Yemṣada deg snat tutlayin</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Snat tutlayin ttbanent ɣer yidis, war ticraḍ n wawalen.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Ur tesɛiḍ ara tasiregt ad teɣreḍ tutlayt %2 n lqem %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Lqem %1 ur isɛi ara tutlayt %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Tutlayt n lqem aqbur</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Tutlayt n lqem amaynut</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Amsawa n sin n tsuqilin yella deg wudem admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Talɣut n taɣawsa</translation>
     </message>
@@ -44935,6 +44987,10 @@ Ma tebɣiḍ ad tazneḍ iwenniten i umqebbel neɣ ad twaliḍ liḥala seqdec U
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Amsawa n sin n tsuqilin yella deg wudem admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Ur izmir ara ad yettwasnulfu-d lqem amaynut</translation>

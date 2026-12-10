@@ -3871,6 +3871,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Versio %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Tämä kenttä näytetään vain rivinsisäisessä asettelussa.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Rinnakkain</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Kenttä</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Yhteinen kaikille kielille</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Ei tässä versiossa</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Sama molemmilla kielillä</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Kaksi kieltä näytetään vierekkäin ilman sanojen merkintää.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Sinulla ei ole oikeutta lukea kieltä %2 versiosta %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Versiossa %1 ei ole kieltä %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Vanhemman version kieli</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Uudemman version kieli</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Kahden käännöksen vertailu on käytettävissä admin4-ulkoasussa.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Objektin tiedot</translation>
     </message>
@@ -44874,6 +44926,10 @@ Jos haluat lähettää kommentteja hyväksyjälle tai tarkastella tilaa, käytä
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Kahden käännöksen vertailu on käytettävissä admin4-ulkoasussa.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Uutta versiota ei voi luoda</translation>

@@ -164,6 +164,10 @@ sind Konstanten in `config.cluster.php`: `CLUSTER_STORAGE_BACKEND`, `CLUSTER_STO
 `CLUSTER_EXPIRY_TIMEOUT` und `CLUSTER_IMAGE_ALIAS_ON_DEMAND`. Auf PostgreSQL hält `CLUSTER_PERSISTENT_CONNECTION`
 (Standard false) auf true gesetzt die Datenbankverbindung des Gateways zwischen Anfragen im PHP-Worker offen; ein
 Worker, der viele Bilder ausliefert, meldet sich also einmal an. Zählen Sie diese Verbindungen gegen `max_connections`.
+Mit `CLUSTER_ENABLE_HTTP_CACHE` (Standard) sendet das Gateway `ETag` und `Last-Modified` und beantwortet eine
+bedingte Anfrage nur dann mit `304 Not Modified`, wenn die Datei unverändert ist: ein `If-None-Match`, das das
+Entity-Tag der Datei (oder `*`) nennt, oder, ohne `If-None-Match`, ein `If-Modified-Since`, das nicht älter als die
+Datei ist.
 
 ```apache
 # Apache, im virtuellen Host, vor den eigenen Regeln der Website

@@ -480,7 +480,22 @@ class eZMySQLiDB extends eZDBInterface
                 }
             }
             else
-                $result = mysqli_query( $connection, $sql );
+            {
+                // The exception of the driver repeats the values of the statement ("Duplicate entry '...'"), and
+                // when nothing catches it the exception handler writes that text to the log. Rethrown as the same
+                // object, with the values replaced, so type, code and SQLSTATE stay for callers that catch it.
+                try
+                {
+                    $result = mysqli_query( $connection, $sql );
+                }
+                catch ( mysqli_sql_exception $e )
+                {
+                    $this->ErrorNumber = $e->getCode();
+                    $this->ErrorMessage = self::reasonWithoutValues( $e->getMessage() );
+                    ( new ReflectionProperty( Exception::class, 'message' ) )->setValue( $e, $this->ErrorMessage );
+                    throw $e;
+                }
+            }
             if ( eZDBInterface::$SQLProfileOn !== false )
                 eZDBInterface::profileSQL( $sql, microtime( true ) - $profileStart );
             // A write makes the query cache's results for its tables stale.
@@ -516,7 +531,9 @@ class eZMySQLiDB extends eZDBInterface
                 // The error of the connection the statement ran on: with a separate write server the slave
                 // connection setError() reads by default knows nothing of it, and the number was 0.
                 $this->setError( $connection );
-                $errorMessage = self::failedQueryMessage( '(' . $this->ErrorNumber . ') ' . $this->ErrorMessage, $sql );
+                // The reason repeats values of the statement; the exception and errorMessage() carry it without them.
+                $this->ErrorMessage = self::reasonWithoutValues( $this->ErrorMessage );
+                $errorMessage = self::failedQueryMessage( '(' . $this->ErrorNumber . ') ' . $this->ErrorMessage, $sql, 2000, $this->readsBackslashEscapes() );
                 eZDebug::writeError( $errorMessage, __CLASS__  );
                 // eZDebug writes errors to error.log itself (site.ini [DebugSettings]
                 // AlwaysLog[]=error); written here as well, each failed query was there twice

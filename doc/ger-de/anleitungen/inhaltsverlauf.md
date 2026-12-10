@@ -35,7 +35,7 @@ Sie richtet sich an Redakteure und Administratoren. Jede Seite, jedes Feld und j
 | Filter | **Status**, **Übersetzung** und **Ersteller** (angezeigt, wenn es mehr als einen gibt) und die **Reihenfolge**: neueste zuerst, älteste zuerst, zuletzt geändert |
 | Versionen | Eine Karte pro Version: Nummer, Status, *Aktuelle Version*, *Ihre*, ihre Übersetzungen (die in dieser Version geänderte ist markiert), Ersteller, angelegt und geändert, und die Aktionen |
 | Blättern | 10, 25 oder 50 Versionen pro Seite (`admininterface.ini [PaginationSettings]`, Schlüssel `content/history`; Ihre Wahl wird als Präferenz gespeichert) |
-| Zwei Versionen vergleichen | Zwei Auswahlfelder (ältere, neuere) und die Übersetzung |
+| Zwei Versionen vergleichen | Zwei Auswahlfelder (ältere, neuere) und die Sprache; in `admin4` hat jedes Auswahlfeld seine eigene Sprache |
 | Untere Leiste | **Zurück**, **Ausgewählte Versionen entfernen** (direkt an Ort und Stelle bestätigt) und ob Sie nach dem Anlegen eines neuen Entwurfs auf der Seite bleiben |
 
 ## 2. Die Aktionen einer Version
@@ -52,6 +52,45 @@ Sie richtet sich an Redakteure und Administratoren. Jede Seite, jedes Feld und j
 anderen Version, die Sie lesen dürfen). Die beiden Auswahlfelder vergleichen zwei beliebige Versionen. Die
 Unterschiede werden über der Liste angezeigt: als Änderungen im Text, als Blockänderungen, als alte oder als neue
 Version.
+
+### In einer Sprache oder über Sprachen hinweg vergleichen
+
+Das Vergleichsformular sendet diese Felder an `content/history`:
+
+| Feld | Bedeutung |
+| --- | --- |
+| `FromVersion`, `ToVersion` | Die ältere und die neuere Version |
+| `FromLanguage`, `ToLanguage` | Die Sprache, in der jede Seite gelesen wird. Beide sind streng: Die Seite wird genau in dieser Sprache gelesen |
+| `Language` | Eine Sprache für beide Seiten. Sie behält das frühere Verhalten: Fehlt einer Version die Sprache, wird diese Seite in der Ausgangssprache ihrer Version gelesen |
+
+Wird nur eines von `FromLanguage` und `ToLanguage` gesendet, füllt `Language` die andere Seite, und diese Seite ist dann
+ebenfalls streng. Bekommt eine Seite gar keine Sprache, wird sie in der Ausgangssprache ihrer Version gelesen. Die
+Schaltfläche **Vergleichen** einer Karte nennt keine Sprache, also wird jede Seite in ihrer eigenen Ausgangssprache
+gelesen. Nur `admin4` hat ein Sprachauswahlfeld je Seite; `admin` und `admin3` senden ein einzelnes `Language`.
+
+**Dieselbe Sprache auf beiden Seiten.** Mit JavaScript lässt `admin4` Sie das Layout über dem Ergebnis umschalten,
+unter anderem zwischen den Änderungen im Text (geänderte Wörter in einem Text markiert) und **Nebeneinander** (die
+beiden Seiten in zwei Spalten).
+
+**Zwei verschiedene Sprachen.** Zum Beispiel Version 3 auf Englisch gegen Version 3 auf Deutsch. Die beiden Sprachen
+werden in zwei Spalten nebeneinander gezeigt, ohne Wörter zu markieren, weil sich eine Übersetzung in jedem Wort von
+ihrer Quelle unterscheidet. Jedes Feld eines textartigen Datentyps (Zeichenkette, Text, Rich Text und ähnliche) wird
+als **In beiden Sprachen identisch** markiert, wenn beide Seiten denselben Text enthalten (wahrscheinlich ein nicht
+übersetztes Feld), und ein Feld, das nicht übersetzbar ist, wird einmal gezeigt und als **Für alle Sprachen
+gemeinsam** markiert. Ein Feld eines anderen Datentyps wird nie als identisch markiert. Der Vergleich zweier Sprachen
+ruft die Methode `diff()` der Datentypen nicht auf.
+
+**Wenn ein Vergleich abgelehnt wird.** Eine Seite, deren Sprache nicht gelesen werden kann, wird nicht durch eine
+andere ersetzt; die Seite nennt die Version und die Sprache und sagt, warum:
+
+| Grund | Ursache |
+| --- | --- |
+| `language-missing` | Das Objekt hat diese Sprache nicht, oder diese Version hat keine Übersetzung darin |
+| `language-denied` | Sie dürfen das Objekt in dieser Sprache nicht lesen |
+
+Nichts wird verglichen, wenn eine der beiden Seiten abgelehnt wird. Eine Sprache, die nicht verfügbar ist, wird nie
+aus einer anderen gefüllt, und nur eine bereinigte, gekürzte Form der angefragten Sprache wird protokolliert oder
+angezeigt. Werden beide Seiten aus verschiedenen Gründen abgelehnt, nennt die Seite nur den ersten Grund.
 
 ## 3. Ein neuer Entwurf aus einer alten Version
 
@@ -90,6 +129,7 @@ Objekte](../bc/6.0/zugriff-auf-entwuerfe.md#die-versionen-eines-solchen-objekts-
 | Symptom | Ursache und Lösung |
 | --- | --- |
 | Kein **Neuen Entwurf machen** bei einer Version | Sie dürfen sie nicht lesen (der Entwurf eines anderen), dürfen keine ihrer Übersetzungen bearbeiten, oder es ist ein unberührter Entwurf; die Karte sagt, was zutrifft |
+| „Die Versionen wurden nicht verglichen“ mit einer Sprache | Eine Seite hat eine Sprache verlangt, die das Objekt oder diese Version nicht hat (`language-missing`), oder Sie dürfen sie nicht lesen (`language-denied`); wählen Sie eine andere Sprache |
 | Kein **Ausgewählte Versionen entfernen** | Keine Version auf der Seite kann von Ihnen entfernt werden; die Seite sagt über der Liste, warum |
 | Eine Version ist nach dem Anlegen eines neuen Entwurfs verschwunden | Die Begrenzung der Versionshistorie war erreicht, und die älteste archivierte Version hat Platz gemacht |
 | „Keine Version wurde entfernt“ | Es war nichts markiert |
@@ -100,5 +140,10 @@ Objekte](../bc/6.0/zugriff-auf-entwuerfe.md#die-versionen-eines-solchen-objekts-
   `originURI()`); Liste, Filter und Aktionen: `kernel/classes/expcontenthistorylist.php`
 - Templates: `design/admin4/templates/content/history.tpl` (dasselbe in `design/admin` und `design/admin3`),
   `content/history_access_messages.tpl`; das Aussehen steht in `stylesheets/modules/content.css`
-- Tests: `tests/tests/kernel/classes/expContentHistoryListTest.php`, `eZContentHistoryAccessTest.php` (ohne
+- Vergleich je Sprache: `History::sideLocales()`, `comparedSide()`, `compareLayout()` und `languageMarks()` in der
+  Ansicht; `design/admin4/templates/content/history.tpl` mit `content/history_compare_side.tpl` und
+  `content/history_compare_languages.tpl` (in `design/standard`)
+- Tests: `tests/tests/kernel/private/views/ContentHistoryComparedSideTest.php`, `ContentHistoryCompareLanguagesTest.php`,
+  `tests/tests/design/AdminContentHistoryCompareTest.php`;
+  `tests/tests/kernel/classes/expContentHistoryListTest.php`, `eZContentHistoryAccessTest.php` (ohne
   Datenbank), `eZContentHistoryAccessLiveTest.php`

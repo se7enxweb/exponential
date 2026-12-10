@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Handelv %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>N'eo diskouezet ar maez-mañ nemet er mod gwelout en-linenn.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Unan e-kichen egile</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Maez</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Rannet gant an holl yezhoù</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>N'eo ket er handelv-mañ</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Memes en daou yezh</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>An daou yezh a zo diskouezet unan e-kichen egile, hep merkañ ar gerioù.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>N'hoc'h eus ket an aotre da lenn yezh %2 handelv %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>N'eus ket eus ar yezh %2 e handelv %1.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Yezh an handelv koshoc'h</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Yezh an handelv nevesoc'h</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Posupl eo keñveriañ div droidigezh en neuz admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Titouroù diwar-benn an objed</translation>
     </message>
@@ -44935,6 +44987,10 @@ Ma fell deoc'h kas evezhiadennoù d'an aprouer pe welout ar statud, implijit an 
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Posupl eo keñveriañ div droidigezh en neuz admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Dibosupl krouiñ un handelv nevez</translation>

@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Version %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Esika oyo emonisami kaka na ndenge ya kotya na molongo.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Pembeni na pembeni</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Esika</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Ezali moko mpo na nkóta nyɔ́nsɔ</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Ezali te na version oyo</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Ekokani na nkóta mibale</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Nkóta mibale emonisami pembeni na pembeni, na maloba ezalaka na elembo te.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Ozali na ndingisa te ya kotánga lokóta %2 ya version %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Version %1 ezali na lokóta %2 te.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Lokóta ya version ya kala</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Lokóta ya version ya sika</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Kokokanisa mabongoli mibale ekoki na design admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Mateya ya eloko</translation>
     </message>
@@ -44935,6 +44987,10 @@ Soki olingi kotinda makanisi epai ya mondimisi to komona ezalela salelá URL oyo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Kokokanisa mabongoli mibale ekoki na design admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Ekoki kosala version ya sika te</translation>

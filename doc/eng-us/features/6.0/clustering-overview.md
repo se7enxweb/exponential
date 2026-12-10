@@ -157,6 +157,9 @@ metadata database and streams it from the share, with byte ranges and HTTP cachi
 On PostgreSQL, `CLUSTER_PERSISTENT_CONNECTION` (default false) set to true keeps the gateway's database connection
 open in the PHP worker between requests, so a worker that serves many images logs in once; count those connections
 against `max_connections`.
+With `CLUSTER_ENABLE_HTTP_CACHE` (the default), the gateway sends `ETag` and `Last-Modified` and answers a
+conditional request with `304 Not Modified` only when the file is unchanged: an `If-None-Match` that lists the
+file's entity tag (or `*`), or, without `If-None-Match`, an `If-Modified-Since` that is not older than the file.
 
 ```apache
 # Apache, in the virtual host, before the site's own rules

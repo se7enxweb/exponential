@@ -20,6 +20,66 @@ namespace Exponential\View\Kernel\Error
 
 class View extends \Exponential\Runnable\ModuleView
 {
+    /**
+     * The text of the function a denied request required and the policies that did not match, for the debug output.
+     * A policy that lacks its limitation list, a limitation or a required value, or whose required value is a
+     * single value, is printed as far as it goes instead of failing.
+     *
+     * @param mixed $accessList The access list of the denied check
+     * @return string|null null when $accessList is not a list
+     */
+    public static function accessDeniedDebugText( $accessList )
+    {
+        if ( !is_array( $accessList ) )
+        {
+            return null;
+        }
+
+        $text = "Function required:\n";
+        if ( is_array( $accessList['FunctionRequired'] ?? null ) )
+        {
+            foreach ( $accessList['FunctionRequired'] as $key => $value )
+            {
+                $text .= " $key : " . ( is_scalar( $value ) ? $value : '' ) . "\n";
+            }
+        }
+        $text .= "Policies that didn't match:\n";
+        if ( is_array( $accessList['PolicyList'] ?? null ) )
+        {
+            foreach ( $accessList['PolicyList'] as $policy )
+            {
+                $policy = (array) $policy;
+                $limitations = (array) ( $policy['LimitationList'] ?? array() );
+                $required = array_map( 'strval', array_filter( (array) ( $limitations['Required'] ?? array() ), 'is_scalar' ) );
+                $text .= " PolicyID : " . ( is_scalar( $policy['PolicyID'] ?? null ) ? $policy['PolicyID'] : '' ) . "\n";
+                $text .= "  Limitation : " . ( is_scalar( $limitations['Limitation'] ?? null ) ? $limitations['Limitation'] : '' ) . "\n";
+                $text .= "  Required : " . implode( ', ', $required ) . "\n";
+            }
+        }
+
+        return $text;
+    }
+
+    /**
+     * The template variables that name the missing module and function.
+     *
+     * @param mixed $accessList The access list of the denied check
+     * @param bool $showReason Whether the installation shows the reason
+     * @return array Empty unless the reason is shown and the list names the required function
+     */
+    public static function accessDeniedReason( $accessList, $showReason )
+    {
+        if ( !$showReason || !is_array( $accessList['FunctionRequired'] ?? null ) )
+        {
+            return array();
+        }
+
+        return array(
+            'module_required' => $accessList['FunctionRequired']['Module'] ?? '',
+            'function_required' => $accessList['FunctionRequired']['Function'] ?? '',
+        );
+    }
+
     public function run( array $scope )
     {
         // the including function's variables ($Params, $Module, $cli, ...)
@@ -185,27 +245,9 @@ class View extends \Exponential\Runnable\ModuleView
                 // write reason to debug
         //        $accessMessage = print_r($Params['ExtraParameters']['AccessList']['FunctionRequired'], true);
                 // Function required
-                if ( is_array( $scope['Params']['ExtraParameters']['AccessList'] ?? null ) )
+                $accessMessage = self::accessDeniedDebugText( $scope['Params']['ExtraParameters']['AccessList'] ?? null );
+                if ( $accessMessage !== null )
                 {
-                    $accessMessage = "Function required:\n";
-                    if ( is_array( $scope['Params']['ExtraParameters']['AccessList']['FunctionRequired'] ?? null ) )
-                    {
-                        foreach ( array_keys ( $Params['ExtraParameters']['AccessList']['FunctionRequired'] ) as $key )
-                        {
-                            $accessMessage .= " $key : " . $Params['ExtraParameters']['AccessList']['FunctionRequired'][$key] . "\n" ;
-                        }
-                    }
-                    $accessMessage .= "Policies that didn't match:\n";
-                    if ( is_array( $scope['Params']['ExtraParameters']['AccessList']['PolicyList'] ?? null ) )
-                    {
-                        foreach ( $Params['ExtraParameters']['AccessList']['PolicyList'] as $policy )
-                        {
-                            $accessMessage .= " PolicyID : " . $policy['PolicyID'] . "\n" ;
-                            $accessMessage .= "  Limitation : " . $policy['LimitationList']['Limitation'] . "\n" ;
-                            $accessMessage .= "  Required : " . implode( ', ', $policy['LimitationList']['Required'] ) . "\n";
-                        }
-                    }
-
                     // Which policy was missing, for whoever debugs the role: the refusal itself is the designed answer
                     // (a 403/401 notice above), so the detail is debug output, not a warning
                     \eZDebug::writeDebug( $accessMessage, "Insufficient permissions" );
@@ -224,10 +266,13 @@ class View extends \Exponential\Runnable\ModuleView
         $tpl->setVariable( 'redirect_uri', $userRedirectURI );
         $tpl->setVariable( 'embed_content', $embedContent );
 
-        if ( is_array( $scope['Params']['ExtraParameters']['AccessList']['FunctionRequired'] ?? null ) and  ( $ini->variable( 'RoleSettings', 'ShowAccessDeniedReason' ) === "enabled" ) )
+        $reason = self::accessDeniedReason(
+            $scope['Params']['ExtraParameters']['AccessList'] ?? null,
+            $ini->variable( 'RoleSettings', 'ShowAccessDeniedReason' ) === "enabled"
+        );
+        foreach ( $reason as $name => $value )
         {
-            $tpl->setVariable( 'module_required', $scope['Params']['ExtraParameters']['AccessList']['FunctionRequired']['Module'] ?? '' );
-            $tpl->setVariable( 'function_required', $scope['Params']['ExtraParameters']['AccessList']['FunctionRequired']['Function'] ?? '' );
+            $tpl->setVariable( $name, $value );
         }
 
         $res = \eZTemplateDesignResource::instance();

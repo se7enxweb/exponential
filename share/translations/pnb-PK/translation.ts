@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>ورژن %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>ایہہ خانہ صرف اندر ای اندر ترتیب وچ ویکھایا جاندا اے۔</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>نال نال</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>خانہ</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>سبھ بولیاں وچ سانجھا</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>اس ورژن وچ نہیں</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>دوواں بولیاں وچ اکو جہے</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>دوویں بولیاں نال نال ویکھائیاں گئیاں نیں، لفظاں نوں نشان کیتے بنا۔</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>تہاڈے کول ورژن %1 دی بولی %2 پڑھن دی اجازت نہیں۔</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>ورژن %1 وچ بولی %2 نہیں۔</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>پرانے ورژن دی بولی</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>نویں ورژن دی بولی</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>دو ترجمیاں دا موازنہ admin4 ڈیزائن وچ حاضر اے۔</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>آبجیکٹ دی جاݨکاری</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>دو ترجمیاں دا موازنہ admin4 ڈیزائن وچ حاضر اے۔</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>نواں ورژن بݨاؤݨ ممکن نہیں</translation>

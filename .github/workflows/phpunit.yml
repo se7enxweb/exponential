@@ -5,13 +5,15 @@ name: PHPUnit
 # old filter (only *.php and composer files) a change to those ran no test at all, and the failure
 # it caused appeared on the next unrelated push.
 #
-# Two sizes of run, so a push to main does not queue some 70 jobs behind the free plan's ~20 concurrent ones:
-# - core (a push to main or master): PHPUnit on PHP 8.1 and 8.5 without a database, the database suites on MySQL
-#   and PostgreSQL 18, the DFS cluster backends on PHP 8.5 (PostgreSQL 18, MySQL, SQLite, MongoDB). Every other
-#   job stops at its "if:" and the matrices below shrink to these legs.
-# - full (the nightly schedule, a pull request, a manual dispatch, a release tag): every job, every leg.
-# Nothing loses coverage: each leg that a push skips runs every night and on every pull request and tag.
-# The rule is the expression  github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')  ("full" below).
+# Two sizes of run, so pull requests do not queue some 64 jobs each behind the free plan's ~20 concurrent ones:
+# - lite (a pull request, 26 jobs): PHPUnit on PHP 8.1 and 8.5 without a database (three shards each), the database
+#   suites on MySQL, PostgreSQL 18 and MongoDB, and one leg of every other job: one per database engine family,
+#   mostly on the newest PHP. The matrices below shrink to their first leg.
+# - full (a push to main, master or integration/**, a release tag, the nightly schedule, a manual dispatch; 64
+#   jobs): every job, every leg. A batch of pull requests is merged into an integration/** branch and tested in
+#   full there before it reaches main.
+# Nothing loses coverage: each leg that a pull request skips runs on main, on the integration branch, every night
+# and on every tag. The rule is the expression  github.event_name != 'pull_request'  ("full" below).
 #
 # Where the jobs run: every job with a database runs on GitHub-hosted runners (the repository is public, so they
 # cost nothing). The DB-less PHPUnit job ran on our own runner on db until 2026-12-04; that one runner took the legs
@@ -27,7 +29,7 @@ name: PHPUnit
 # runners, with the original time limits; the nas runners are slower per job, so their limits are doubled.
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, 'integration/**' ]
     tags: [ 'v*' ]
   pull_request:
     branches: [ main, master ]
@@ -66,7 +68,7 @@ jobs:
       fail-fast: false
       matrix:
         # PHPUnit 10+ needs 8.1; PHP 8.0 is checked by quality.yml (php80). Core run: the oldest and the newest only.
-        php: ${{ fromJSON((github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) && '["8.1", "8.2", "8.3", "8.4", "8.5"]' || '["8.1", "8.5"]') }}
+        php: ${{ fromJSON((github.event_name != 'pull_request') && '["8.1", "8.2", "8.3", "8.4", "8.5"]' || '["8.1", "8.5"]') }}
         # The suites of phpunit.xml in three parallel parts: the two largest on their own, every other suite in the
         # third (--exclude-testsuite), so a suite added to phpunit.xml is run without a change here.
         shard: [kernel-classes, lib, other]
@@ -74,6 +76,10 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+        # On the nas runners a full-history fetch borrows the objects of the read-only git mirror and takes seconds,
+        # while a depth-1 fetch cannot use it and downloads the whole tree. GitHub-hosted runners stay at depth 1.
+        with:
+          fetch-depth: ${{ (vars.EXP_CI_NAS == 'on' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && '0' || '1' }}
 
       # The design tests run admin4 JavaScript in node and FAIL without it where CI is set
       # (tests/tests/design/AdminNodeBinary.php), so node is installed here instead of relying on the image.
@@ -183,6 +189,15 @@ jobs:
           esac
           vendor/bin/phpunit --colors=always "${flags[@]}"
 
+      # expworkflow: its unit tests are kernel-free and load their own classes, so they run with their own bootstrap
+      # (they would fail under the root bootstrap while the extension is not active). expqueue comes with the Composer install.
+      - name: Run the expworkflow unit tests
+        if: matrix.shard == 'other'
+        run: |
+          vendor/bin/phpunit --no-coverage --no-extensions --fail-on-risky --fail-on-warning \
+            --bootstrap extension/expworkflow/tests/phpunit/bootstrap.php extension/expworkflow/tests/phpunit/unit/
+          node --test extension/expworkflow/tests/js/*.test.mjs
+
       # The Twig performance guard compares two engines in one process and skips itself while
       # Xdebug is active: "coverage: xdebug" above sets xdebug.mode=coverage, which costs every PHP function call
       # something, and a Twig render makes several times the calls of a compiled .tpl. Under it the twig/tpl ratio
@@ -212,7 +227,7 @@ jobs:
         # Full run: MySQL, PostgreSQL 13, 15, 18 and 19, and MongoDB (the migration engine's checks of every step
         # family, the expMigration* classes of the testsuite mongodb-live, and the adapter's SQL translation,
         # expMongoDBQueryTranslationLiveTest). Core run: MySQL and PostgreSQL 18.
-        include: '${{ fromJSON((github.event_name != ''push'' || startsWith(github.ref, ''refs/tags/'')) && ''[{"php": "8.3", "db": "mysql", "pg": "18", "dsn": "mysql://root@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "13", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "15", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "18", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "19", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "mongodb", "pg": "18", "dsn": "mongodb://127.0.0.1:27017"}]'' || ''[{"php": "8.3", "db": "mysql", "pg": "18", "dsn": "mysql://root@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "18", "dsn": "postgresql://postgres@127.0.0.1/testdb"}]'') }}'
+        include: '${{ fromJSON((github.event_name != ''pull_request'') && ''[{"php": "8.3", "db": "mysql", "pg": "18", "dsn": "mysql://root@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "13", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "15", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "18", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "19", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "mongodb", "pg": "18", "dsn": "mongodb://127.0.0.1:27017"}]'' || ''[{"php": "8.3", "db": "mysql", "pg": "18", "dsn": "mysql://root@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "18", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "mongodb", "pg": "18", "dsn": "mongodb://127.0.0.1:27017"}]'') }}'
 
     services:
       mysql:
@@ -379,7 +394,7 @@ jobs:
       fail-fast: false
       matrix:
         # Full run: PHP 8.3 on PostgreSQL 13 to 19, and PHP 8.5 on 18. Core run (a push to main): PHP 8.5 on 18.
-        include: '${{ fromJSON((github.event_name != ''push'' || startsWith(github.ref, ''refs/tags/'')) && ''[{"php": "8.3", "postgres": "13"}, {"php": "8.3", "postgres": "14"}, {"php": "8.3", "postgres": "15"}, {"php": "8.3", "postgres": "16"}, {"php": "8.3", "postgres": "17"}, {"php": "8.3", "postgres": "18"}, {"php": "8.3", "postgres": "19"}, {"php": "8.5", "postgres": "18"}]'' || ''[{"php": "8.5", "postgres": "18"}]'') }}'
+        include: '${{ fromJSON((github.event_name != ''pull_request'') && ''[{"php": "8.3", "postgres": "13"}, {"php": "8.3", "postgres": "14"}, {"php": "8.3", "postgres": "15"}, {"php": "8.3", "postgres": "16"}, {"php": "8.3", "postgres": "17"}, {"php": "8.3", "postgres": "18"}, {"php": "8.3", "postgres": "19"}, {"php": "8.5", "postgres": "18"}]'' || ''[{"php": "8.5", "postgres": "18"}]'') }}'
 
     services:
       postgresql:
@@ -480,8 +495,7 @@ jobs:
   # in the schema of an account of its own, and the DB-less unit test.
   cluster-oracle:
     name: DFS cluster backend (Oracle Free 23, PHP 8.3)
-    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
-    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
+    # Every leg on a push, the nightly run, a dispatch and a tag; one leg on a pull request
     runs-on: ubuntu-latest
     timeout-minutes: 25
 
@@ -549,21 +563,14 @@ jobs:
   # needs a newer server skips on 2017).
   sqlserver:
     name: SQL Server ${{ matrix.server }} (${{ matrix.layer }}, PHP ${{ matrix.php }})
-    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
-    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
+    # Every leg on a push, the nightly run, a dispatch and a tag; one leg on a pull request
     # Microsoft's apt repository serves Ubuntu 24.04; ubuntu-latest moved to 26.04 before it did
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { server: '2022-latest', layer: sqlsrv, php: '8.5' }
-          - { server: '2022-latest', layer: pdo_sqlsrv, php: '8.4' }
-          - { server: '2022-latest', layer: pdo_odbc, php: '8.3' }
-          - { server: '2025-latest', layer: sqlsrv, php: '8.5' }
-          - { server: '2019-latest', layer: pdo_sqlsrv, php: '8.2' }
-          - { server: '2017-latest', layer: sqlsrv, php: '8.1' }
+        include: '${{ fromJSON((github.event_name != ''pull_request'') && ''[{"server": "2022-latest", "layer": "sqlsrv", "php": "8.5"}, {"server": "2022-latest", "layer": "pdo_sqlsrv", "php": "8.4"}, {"server": "2022-latest", "layer": "pdo_odbc", "php": "8.3"}, {"server": "2025-latest", "layer": "sqlsrv", "php": "8.5"}, {"server": "2019-latest", "layer": "pdo_sqlsrv", "php": "8.2"}, {"server": "2017-latest", "layer": "sqlsrv", "php": "8.1"}]'' || ''[{"server": "2022-latest", "layer": "sqlsrv", "php": "8.5"}]'') }}'
     services:
       sqlserver:
         image: mcr.microsoft.com/mssql/server:${{ matrix.server }}
@@ -674,17 +681,13 @@ jobs:
   # AWS: their live tests skip.
   mysqlwire:
     name: ${{ matrix.label }} (PHP ${{ matrix.php }})
-    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
-    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
+    # Every leg on a push, the nightly run, a dispatch and a tag; one leg on a pull request
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { db: tidb, label: 'TiDB 8.5', php: '8.5' }
-          - { db: vitess, label: 'Vitess (vttestserver)', php: '8.4' }
-          - { db: singlestore, label: 'SingleStore (dev image)', php: '8.3' }
+        include: '${{ fromJSON((github.event_name != ''pull_request'') && ''[{"db": "tidb", "label": "TiDB 8.5", "php": "8.5"}, {"db": "vitess", "label": "Vitess (vttestserver)", "php": "8.4"}, {"db": "singlestore", "label": "SingleStore (dev image)", "php": "8.3"}]'' || ''[{"db": "tidb", "label": "TiDB 8.5", "php": "8.5"}]'') }}'
 
     steps:
       - name: Checkout code
@@ -767,8 +770,7 @@ jobs:
   # has LocalDB (it is not a promise of the image, so the job may not fail the run).
   sqlserver-windows-localdb:
     name: SQL Server LocalDB smoke (Windows, sqlsrv, PHP 8.4)
-    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
-    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
+    # Every leg on a push, the nightly run, a dispatch and a tag; one leg on a pull request
     runs-on: windows-latest
     timeout-minutes: 30
     continue-on-error: true
@@ -824,17 +826,13 @@ jobs:
   # image (FIREBIRD_DATABASE) with pages of 16 KB and UTF8, as the driver's documentation asks.
   firebird:
     name: Firebird ${{ matrix.server }} (PHP ${{ matrix.php }})
-    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
-    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
+    # Every leg on a push, the nightly run, a dispatch and a tag; one leg on a pull request
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { server: '5', php: '8.5' }
-          - { server: '5', php: '8.4' }
-          - { server: '4', php: '8.4' }
+        include: '${{ fromJSON((github.event_name != ''pull_request'') && ''[{"server": "5", "php": "8.5"}, {"server": "5", "php": "8.4"}, {"server": "4", "php": "8.4"}]'' || ''[{"server": "5", "php": "8.5"}]'') }}'
     services:
       firebird:
         image: firebirdsql/firebird:${{ matrix.server }}
@@ -904,27 +902,14 @@ jobs:
   # The first row also installs a whole site on Db2 and renders its front page and admin login.
   db2:
     name: Db2 ${{ matrix.db2 }} and Informix ${{ matrix.informix }} (PHP ${{ matrix.php }})
-    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
-    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
+    # Every leg on a push, the nightly run, a dispatch and a tag; one leg on a pull request
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        include:
-          # each image pinned by the digest icr.io gave for its tag (docker buildx imagetools inspect <image>:<tag>)
-          - db2: '12.1.6.0'
-            db2_digest: 'sha256:394fc08a7cf6be388e1740a26983fc01325a61718f85f307b14074d2d4ebb938'
-            informix: '15.0.1.0.3'
-            informix_digest: 'sha256:8202d69ba5674df4b13140d5121dd11b7b26b28dc60119b7e8f87e533e538ba1'
-            php: '8.5'
-            install: true
-          - db2: '11.5.9.0'
-            db2_digest: 'sha256:77095d4e04cf4448c0257086afcb2c166193d718dc33441da3b949f97e21efd5'
-            informix: '14.10.FC9W1DE'
-            informix_digest: 'sha256:5eb0d519188d1c5d655775343974cec2063244b7a0f60b4e4dda8809ca9b376e'
-            php: '8.3'
-            install: false
+        # each image pinned by the digest icr.io gave for its tag (docker buildx imagetools inspect <image>:<tag>)
+        include: '${{ fromJSON((github.event_name != ''pull_request'') && ''[{"db2": "12.1.6.0", "db2_digest": "sha256:394fc08a7cf6be388e1740a26983fc01325a61718f85f307b14074d2d4ebb938", "informix": "15.0.1.0.3", "informix_digest": "sha256:8202d69ba5674df4b13140d5121dd11b7b26b28dc60119b7e8f87e533e538ba1", "php": "8.5", "install": true}, {"db2": "11.5.9.0", "db2_digest": "sha256:77095d4e04cf4448c0257086afcb2c166193d718dc33441da3b949f97e21efd5", "informix": "14.10.FC9W1DE", "informix_digest": "sha256:5eb0d519188d1c5d655775343974cec2063244b7a0f60b4e4dda8809ca9b376e", "php": "8.3", "install": false}]'' || ''[{"db2": "12.1.6.0", "db2_digest": "sha256:394fc08a7cf6be388e1740a26983fc01325a61718f85f307b14074d2d4ebb938", "informix": "15.0.1.0.3", "informix_digest": "sha256:8202d69ba5674df4b13140d5121dd11b7b26b28dc60119b7e8f87e533e538ba1", "php": "8.5", "install": true}]'') }}'
     env:
       DB2_IMAGE: icr.io/db2_community/db2:${{ matrix.db2 }}@${{ matrix.db2_digest }}
       IFX_IMAGE: icr.io/informix/informix-developer-database:${{ matrix.informix }}@${{ matrix.informix_digest }}
@@ -1167,16 +1152,13 @@ jobs:
   # tests fail here instead of skipping: every target is configured.
   odbc:
     name: ODBC (${{ matrix.layer }}, PHP ${{ matrix.php }})
-    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
-    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
+    # Every leg on a push, the nightly run, a dispatch and a tag; one leg on a pull request
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { layer: pdo_odbc, php: '8.5', install: 'sqlserver mysql' }
-          - { layer: odbc, php: '8.4', install: 'postgresql' }
+        include: '${{ fromJSON((github.event_name != ''pull_request'') && ''[{"layer": "pdo_odbc", "php": "8.5", "install": "sqlserver mysql"}, {"layer": "odbc", "php": "8.4", "install": "postgresql"}]'' || ''[{"layer": "pdo_odbc", "php": "8.5", "install": "sqlserver mysql"}]'') }}'
     services:
       sqlserver:
         image: mcr.microsoft.com/mssql/server:2022-latest
@@ -1337,14 +1319,13 @@ jobs:
   # ones (testsuite pgwire-live). Neon, Supabase and Aurora are services without a container: they have no live job.
   pgwire:
     name: PostgreSQL wire protocol (CockroachDB, YugabyteDB, Spanner emulator; PHP ${{ matrix.php }})
-    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
-    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
+    # Every leg on a push, the nightly run, a dispatch and a tag; one leg on a pull request
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        php: [ '8.1', '8.5' ]
+        php: '${{ fromJSON((github.event_name != ''pull_request'') && ''["8.1", "8.5"]'' || ''["8.5"]'') }}'
 
     steps:
       - name: Checkout code
@@ -1413,16 +1394,13 @@ jobs:
   # embedded: the library is downloaded from DuckDB's releases, no service runs.
   duckdb:
     name: DuckDB ${{ matrix.duckdb }} (PHP ${{ matrix.php }})
-    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
-    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
+    # Every leg on a push, the nightly run, a dispatch and a tag; one leg on a pull request
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { duckdb: '2.0.1', php: '8.5', install: true }
-          - { duckdb: '1.5.6', php: '8.3', install: false }
+        include: '${{ fromJSON((github.event_name != ''pull_request'') && ''[{"duckdb": "2.0.1", "php": "8.5", "install": true}, {"duckdb": "1.5.6", "php": "8.3", "install": false}]'' || ''[{"duckdb": "2.0.1", "php": "8.5", "install": true}]'') }}'
 
     steps:
       - name: Checkout code
@@ -1506,14 +1484,13 @@ jobs:
   # instead of skipping: both servers are configured.
   cassandra:
     name: Cassandra and ScyllaDB (PHP ${{ matrix.php }})
-    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
-    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
+    # Every leg on a push, the nightly run, a dispatch and a tag; one leg on a pull request
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        php: [ '8.1', '8.5' ]
+        php: '${{ fromJSON((github.event_name != ''pull_request'') && ''["8.1", "8.5"]'' || ''["8.5"]'') }}'
 
     steps:
       - name: Checkout code
@@ -1587,8 +1564,7 @@ jobs:
   # no SAP ASE image to test against: the ASE driver has DB-less tests only.
   hana:
     name: SAP HANA express and SAP ASE (PHP 8.5)
-    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
-    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
+    # Every leg on a push, the nightly run, a dispatch and a tag; one leg on a pull request
     runs-on: ubuntu-24.04
     timeout-minutes: 60
 
@@ -1679,16 +1655,13 @@ jobs:
   # installed on the server over its HTTP API, its front page and the admin login. sqld 0.24.33, pinned by digest.
   libsql:
     name: libSQL sqld 0.24 (PHP ${{ matrix.php }})
-    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
-    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
+    # Every leg on a push, the nightly run, a dispatch and a tag; one leg on a pull request
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { php: '8.5', install: true }
-          - { php: '8.3', install: false }
+        include: '${{ fromJSON((github.event_name != ''pull_request'') && ''[{"php": "8.5", "install": true}, {"php": "8.3", "install": false}]'' || ''[{"php": "8.5", "install": true}]'') }}'
 
     services:
       libsql:
@@ -1766,16 +1739,13 @@ jobs:
   # Neither is a site database (see their driver pages), so no site is installed here.
   couch:
     name: Couchbase ${{ matrix.couchbase }} and CouchDB ${{ matrix.couchdb }} (PHP ${{ matrix.php }})
-    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
-    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
+    # Every leg on a push, the nightly run, a dispatch and a tag; one leg on a pull request
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { couchbase: 'community-7.6.2', couchdb: '3.4.3', php: '8.5' }
-          - { couchbase: 'community-7.2.4', couchdb: '3.3.3', php: '8.1' }
+        include: '${{ fromJSON((github.event_name != ''pull_request'') && ''[{"couchbase": "community-7.6.2", "couchdb": "3.4.3", "php": "8.5"}, {"couchbase": "community-7.2.4", "couchdb": "3.3.3", "php": "8.1"}]'' || ''[{"couchbase": "community-7.6.2", "couchdb": "3.4.3", "php": "8.5"}]'') }}'
 
     steps:
       - name: Checkout code
@@ -1856,16 +1826,13 @@ jobs:
   # None is a site database or a data table database: they are import sources (exp:<store>:import).
   keyvalue:
     name: Key-value imports (Redis ${{ matrix.redis }}, Valkey ${{ matrix.valkey }}; PHP ${{ matrix.php }})
-    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
-    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
+    # Every leg on a push, the nightly run, a dispatch and a tag; one leg on a pull request
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { redis: '7.4', valkey: '8.1', rethinkdb: '2.4', ravendb: '6.2-ubuntu-latest', riak: 'ubuntu-2.2.3', php: '8.5' }
-          - { redis: '6.2', valkey: '7.2', rethinkdb: '2.4', ravendb: '6.0-ubuntu-latest', riak: 'ubuntu-2.2.3', php: '8.1' }
+        include: '${{ fromJSON((github.event_name != ''pull_request'') && ''[{"redis": "7.4", "valkey": "8.1", "rethinkdb": "2.4", "ravendb": "6.2-ubuntu-latest", "riak": "ubuntu-2.2.3", "php": "8.5"}, {"redis": "6.2", "valkey": "7.2", "rethinkdb": "2.4", "ravendb": "6.0-ubuntu-latest", "riak": "ubuntu-2.2.3", "php": "8.1"}]'' || ''[{"redis": "7.4", "valkey": "8.1", "rethinkdb": "2.4", "ravendb": "6.2-ubuntu-latest", "riak": "ubuntu-2.2.3", "php": "8.5"}]'') }}'
 
     steps:
       - name: Checkout code
@@ -1943,16 +1910,13 @@ jobs:
   # extension: MonetDB is reached over its protocol MAPI in plain PHP, ClickHouse over HTTP.
   columnar:
     name: Columnar (MonetDB ${{ matrix.monetdb }}, ClickHouse ${{ matrix.clickhouse }}; PHP ${{ matrix.php }})
-    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
-    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
+    # Every leg on a push, the nightly run, a dispatch and a tag; one leg on a pull request
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { monetdb: 'Dec2025-SP5', clickhouse: '25.8.33.6', php: '8.5', install: true }
-          - { monetdb: 'Dec2023-SP4', clickhouse: '24.8', php: '8.1', install: false }
+        include: '${{ fromJSON((github.event_name != ''pull_request'') && ''[{"monetdb": "Dec2025-SP5", "clickhouse": "25.8.33.6", "php": "8.5", "install": true}, {"monetdb": "Dec2023-SP4", "clickhouse": "24.8", "php": "8.1", "install": false}]'' || ''[{"monetdb": "Dec2025-SP5", "clickhouse": "25.8.33.6", "php": "8.5", "install": true}]'') }}'
 
     steps:
       - name: Checkout code
@@ -2044,15 +2008,14 @@ jobs:
   # artifact). The engine is a download from Microsoft, not part of the runner image, so the job may not fail the run.
   msaccess-windows:
     name: MS Access (ACE x64, ${{ matrix.os }}, PHP 8.4)
-    # Full run only (nightly, pull request, dispatch, release tag); a push to main skips it
-    if: ${{ (github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')) }}
+    # Every leg on a push, the nightly run, a dispatch and a tag; one leg on a pull request
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     continue-on-error: true
     strategy:
       fail-fast: false
       matrix:
-        os: [ windows-2022, windows-2025 ]
+        os: '${{ fromJSON((github.event_name != ''pull_request'') && ''["windows-2022", "windows-2025"]'' || ''["windows-2025"]'') }}'
     steps:
       - name: Checkout code
         uses: actions/checkout@v7

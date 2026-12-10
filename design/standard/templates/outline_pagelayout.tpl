@@ -10,8 +10,9 @@
 {if and( is_set( $o_params.fragment ), $o_params.fragment|eq( 'children' ) )}{*
     What an item of the tree opens into: this page's own outline, then the pages under it (each opens the same
     way, down to layout.ini [outline] MaxSubtreeDepth page levels) *}{if $o_node}{cache-block keys=array( 'outline-node', $o_node.node_id, $o_depth, $o_user_key, $access_type.name ) subtree_expiry=$o_node.node_id}
+{set-block variable=$o_body}{include uri='design:layout_set/page_body.tpl' module_result=$module_result layout_set='outline'}{/set-block}
 <ul class="exp-outline__group">
-{$module_result.content|page_outline_tree( hash( 'url', $o_node.url_alias|ezurl( 'no', 'full' ) ) )}
+{$o_body|page_outline_tree( hash( 'url', $o_node.url_alias|ezurl( 'no', 'full' ) ) )}
 {if and( ezini( 'outline', 'Subtree', 'layout.ini' )|eq( 'enabled' ), $o_node.children_count|gt( 0 ) )}
 <li class="exp-outline__item exp-outline__item--section"><details class="exp-outline__details"><summary class="exp-outline__row"><span class="exp-outline__text">{'Sub items'|i18n( 'design/admin/content/edit' )}</span></summary><ul class="exp-outline__group">
 {include uri='design:outline/children.tpl' node=$o_node depth=$o_depth}
@@ -55,7 +56,8 @@
 <main>
 {cache-block keys=array( 'outline', $module_result.uri, $requested_uri_string, $o_user_key, $access_type.name )}
 <ul class="exp-outline" aria-label="{'Content structure'|i18n( 'design/admin/pagelayout' )}: {$o_title|wash}" data-exp-outline-key="{$requested_uri_string|wash}" data-exp-outline-expand="{'Show'|i18n( 'design/admin/content/pendinglist' )}" data-exp-outline-collapse="{'Hide'|i18n( 'design/admin/node/view/full' )}" data-exp-outline-empty="{'The subtree list is empty.'|i18n( 'design/admin/role/createpolicystep3' )}">
-{$module_result.content|page_outline_tree( hash( 'url', $o_page|ezurl( 'no', 'full' ) ) )}
+{set-block variable=$o_body}{include uri='design:layout_set/page_body.tpl' module_result=$module_result layout_set='outline'}{/set-block}
+{$o_body|page_outline_tree( hash( 'url', $o_page|ezurl( 'no', 'full' ) ) )}
 {if and( $o_node, ezini( 'outline', 'Subtree', 'layout.ini' )|eq( 'enabled' ), $o_node.children_count|gt( 0 ) )}
 <li class="exp-outline__item exp-outline__item--section"><details class="exp-outline__details"><summary class="exp-outline__row"><span class="exp-outline__text">{'Sub items'|i18n( 'design/admin/content/edit' )}</span></summary><ul class="exp-outline__group">
 {include uri='design:outline/children.tpl' node=$o_node depth=1}

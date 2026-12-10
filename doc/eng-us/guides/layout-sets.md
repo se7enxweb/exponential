@@ -294,6 +294,90 @@ filter, date formats, extra stylesheets and head scripts, `Strip*`).
 Everything about it, from usage to the class reference, design tokens, the PHP API and extension points:
 [The outline browser](../features/6.0/outline-browser.md). For readers: [Browsing a page as an outline](../help/outline-browser.md).
 
+## Exponential Layouts pages
+
+On a site with Exponential Layouts, many pages are not drawn by their content view. The front page, a landing page or
+a section page is drawn by the design's pagelayout from the page's layout: its zones and their blocks (lists, teasers,
+titles, HTML), resolved for the page by the extension. The content view (`$module_result.content`) of such a page
+holds little or nothing; a print sheet or an outline built from it alone would be an empty page.
+
+The three page layouts of the layout sets (`print_pagelayout.tpl`, `opml_pagelayout.tpl`, `outline_pagelayout.tpl`)
+therefore take the page from `design:layout_set/page_body.tpl`, which draws the page the way the pagelayout does:
+
+1. It asks `fetch( 'layout', 'page_layout', hash( 'node_id', <node>, 'view_mode', 'full', 'layout_set', 'print' ) )`
+   (class `expLayoutSetPage`) for the page's layout. That fetch calls the extension's
+   `fetch( 'explayouts', 'resolve_layout_for_node' )` only when the module `explayouts` is there; it answers `false`
+   without the extension, for a page without a layout, for a layout without a block and for a view mode not in
+   `PageLayoutViewModes[]`.
+2. A layout is drawn with `PageLayoutTemplate` (`design:explayouts/layout.tpl`, the design's own layout renderer,
+   with `layout` and `module_result` as the pagelayout gives them), in a `{cache-block}` keyed by the layout set,
+   the layout, the page, its content and the visitor's roles. Anything else is the content view, as before.
+3. The print notes, the OPML outline and the outline browser are then built from that HTML.
+
+The zones linked from a shared layout (the site's header, footer and pre-footer, the same on every page) carry
+menus and site-wide lists that do not belong on a printout or in a page's outline; they are left out. The settings,
+in `layout.ini [LayoutSetSettings]`:
+
+```ini
+[LayoutSetSettings]
+# enabled or disabled: the layout of an Exponential Layouts page is the page
+PageLayouts=enabled
+PageLayoutViewModes[]
+PageLayoutViewModes[]=full
+PageLayoutTemplate=design:explayouts/layout.tpl
+# exclude: zones linked from a shared layout are left out; include: they are drawn
+LinkedZones=exclude
+# zones left out by identifier
+ExcludeZones[]
+```
+
+A layout set's own group may set `LinkedZones` and `ExcludeZones[]` for itself, for example a print layout that keeps
+the pre-footer:
+
+```ini
+[print]
+LinkedZones=include
+ExcludeZones[]
+ExcludeZones[]=header
+ExcludeZones[]=footer
+```
+
+A site without Exponential Layouts changes nothing: the fetch is `false` and the page is the content view.
+
+## React siteaccesses
+
+A siteaccess whose pages a script draws in the browser (a React design, a single page application) answers the
+server's request for a page with a shell, or with a design that has no content view templates of its own. A print
+sheet, an OPML outline or the outline browser of such a page would be empty.
+
+Such a siteaccess names, in its own settings, the siteaccess whose design draws the same pages on the server:
+
+```ini
+# settings/siteaccess/react/layout.ini.append.php
+[LayoutSetSettings]
+ClassicSiteAccess=site
+# the layout sets drawn with that design (the default)
+ClassicLayouts[]
+ClassicLayouts[]=print
+ClassicLayouts[]=opml
+ClassicLayouts[]=outline
+```
+
+For a layout set in `ClassicLayouts[]`, the view `layout/set` (class `expLayoutSetClassic`) then draws the page with
+the classic siteaccess's design list (`site.ini [DesignSettings] SiteDesign`, `AdditionalSiteDesignList[]`) and its
+template overrides (`override.ini`), before any template of the page is drawn: the same content view templates and the
+same Exponential Layouts zones and blocks as the classic site. Everything else stays the siteaccess's own: its
+content, languages, URL prefix and links, so every link in the printout or the outline leads to the React pages
+(`/react/...`).
+
+- Only a siteaccess listed in `site.ini [SiteAccessSettings] AvailableSiteAccessList[]` is used, never the current
+  one; a layout set not in `ClassicLayouts[]` keeps the siteaccess's own design.
+- The change is for that request only, in memory. `ls-<siteaccess>` joins the request's cache variant key, which keeps
+  the design base cache, compiled templates, `{cache-block}` and the content view cache apart from the siteaccess's
+  own; a persistent Velocity worker puts the design back at the start of the next request.
+- The front of a React site (its Node.js service) has to pass `/layout/set/` addresses to the kernel. The React media
+  design does: an address without a node of its own is declined and answered by the kernel.
+
 ## Possible next
 
 Ideas that the current design allows, none of which ships today:
@@ -316,6 +400,9 @@ Ideas that the current design allows, none of which ships today:
 - `kernel/layout/module.php`, `kernel/layout/set.php`, `kernel/private/classes/views/layout/set.php`: the view.
 - `settings/layout.ini`: the shipped layout sets and every key.
 - `kernel/classes/explayoutset.php`: the layout of a request, redirects that keep it, the debug report.
+- `kernel/classes/explayoutsetpage.php`, `design/standard/templates/layout_set/page_body.tpl`: an Exponential Layouts
+  page drawn from its layout (`fetch( 'layout', 'page_layout' )`).
+- `kernel/classes/explayoutsetclassic.php`: a React siteaccess's layout sets drawn with its classic siteaccess's design.
 - `kernel/classes/pageoutline/exprenderedhtml.php`, `expprintlinknotes.php`, `exppageoutline.php`: reading the content,
   the print footnotes, the OPML outline.
 - `kernel/common/exppageoutlineoperator.php`: the operators `print_link_notes` and `page_outline`.

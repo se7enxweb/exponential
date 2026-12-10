@@ -61,6 +61,9 @@ class eZDebugReportNullLabelTest extends PHPUnit\Framework\TestCase
     {
         $this->messages = array();
         set_error_handler( function ( $errno, $errstr, $errfile = null, $errline = null ) {
+            // A warning silenced with @ (a cache file the cluster handler finds gone) is not raised by the report
+            if ( !( error_reporting() & $errno ) )
+                return false;
             $this->messages[] = $errstr . ( $errfile !== null ? " ($errfile:$errline)" : "" );
             return true;
         } );

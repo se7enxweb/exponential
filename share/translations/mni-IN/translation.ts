@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>ভর্সন %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>ফিল্ড অসি ইনলাইন লেয়ৈটতমক ফোংলি.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>অমা অমগী মনাদা</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>ফিল্ড</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>লোন্ পুম্বদা অমনি</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>ভর্সন অসিদা ঙমদে</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>লোন্ অনিদা অমনি</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>লোন্ অনি অসি অমা অমগী মনাদা ফোংলি, ৱার্দ মার্ক তৌদনা.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>ভর্সন %1 গী লোন্ %2 ফংবা নঙ্গী অনুমতি ঙমদে.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>ভর্সন %1 দা লোন্ %2 ঙমদে.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>অনাবা ভর্সনগী লোন্</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>অনৌবা ভর্সনগী লোন্</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>অনুবাদ অনি তুলনা তৌবা admin4 ডিজাইনদা ফংই.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>অবজেক্টকী তথ্য</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>অনুবাদ অনি তুলনা তৌবা admin4 ডিজাইনদা ফংই.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>অনৌবা ভর্সন সেম্ভ্রদে</translation>

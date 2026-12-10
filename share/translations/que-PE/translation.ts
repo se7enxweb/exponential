@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Versiyun %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Kay qillqanaqa qillqa ukhupi churasqallapi rikuchisqa.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Ladu ladupi</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Qillqana</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Llapa simikunawan rakisqa</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Kay versiyunpi mana kan</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Iskay simipi kikin</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Iskay simikuna ladu ladupi rikuchisqa kachkan, mana simikunata unanchaspa.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>%1 versiyunpa %2 simita ñawiriypaq mana saqillayniyki kanchu.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>%1 versiyunpiqa mana kanchu %2 simi.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Aswan ñawpa versiyunpa simin</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Aswan musuq versiyunpa simin</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Iskay t'ikrasqakunata tupuyqa admin4 rikch'aypi kan.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Objetup willaynin</translation>
     </message>
@@ -44935,6 +44987,10 @@ Chaskiqman rimariykunata kachayta icha kaynin qhawayta munaspaqa uraypi URL-ta a
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Iskay t'ikrasqakunata tupuyqa admin4 rikch'aypi kan.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Mana atikunchu musuq versiyunta paqarichiyta</translation>

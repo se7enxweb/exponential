@@ -3871,6 +3871,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Versioni %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Kjo fushë shfaqet vetëm në faqosjen brenda rreshtit.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Krah për krah</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Fusha</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>E përbashkët për të gjitha gjuhët</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Nuk është në këtë version</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Identike në të dyja gjuhët</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Të dyja gjuhët shfaqen krah për krah, pa shënuar fjalët.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Nuk keni leje të lexoni gjuhën %2 të versionit %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Versioni %1 nuk ka gjuhën %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Gjuha e versionit më të vjetër</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Gjuha e versionit më të ri</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Krahasimi i dy përkthimeve është i disponueshëm në dizajnin admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Informacioni i objektit</translation>
     </message>
@@ -44874,6 +44926,10 @@ Nëse dëshironi t&apos;i dërgoni komente miratuesit ose të shihni statusin, p
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Krahasimi i dy përkthimeve është i disponueshëm në dizajnin admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Nuk mund të krijohet versioni i ri</translation>

@@ -3871,6 +3871,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>الإصدار %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>يُعرض هذا الحقل في التخطيط المضمّن فقط.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>جنبًا إلى جنب</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>الحقل</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>مشترك بين جميع اللغات</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>غير موجود في هذا الإصدار</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>متطابق في اللغتين</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>تُعرض اللغتان جنبًا إلى جنب، دون تمييز الكلمات.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>لا يُسمح بقراءة اللغة %2 من الإصدار %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>لا تتوفر اللغة %2 في الإصدار %1.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>لغة الإصدار الأقدم</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>لغة الإصدار الأحدث</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>المقارنة بين ترجمتين متاحة في تصميم admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>معلومات الكائن</translation>
     </message>
@@ -44874,6 +44926,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>المقارنة بين ترجمتين متاحة في تصميم admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>تعذر إنشاء إصدار جديد</translation>

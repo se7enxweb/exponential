@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Phiên bản %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Trường này chỉ hiển thị trong bố cục nội tuyến.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Cạnh nhau</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Trường</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Dùng chung cho mọi ngôn ngữ</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Không có trong phiên bản này</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Giống nhau ở cả hai ngôn ngữ</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Hai ngôn ngữ được hiển thị cạnh nhau, không đánh dấu từ.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Bạn không có quyền đọc ngôn ngữ %2 của phiên bản %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Phiên bản %1 không có ngôn ngữ %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Ngôn ngữ của phiên bản cũ hơn</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Ngôn ngữ của phiên bản mới hơn</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Tính năng so sánh hai bản dịch có trong thiết kế admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Thông tin đối tượng</translation>
     </message>
@@ -44935,6 +44987,10 @@ Nếu bạn muốn gửi bình luận cho người phê duyệt hoặc xem tình
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Tính năng so sánh hai bản dịch có trong thiết kế admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Không thể tạo phiên bản mới</translation>

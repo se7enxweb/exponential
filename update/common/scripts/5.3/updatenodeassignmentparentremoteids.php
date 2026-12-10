@@ -10,6 +10,79 @@
 
 require_once 'autoload.php';
 
+/**
+ * Fills the empty 'parent_remote_id' of the node assignments in batches.
+ *
+ * Every batch continues behind the highest id of the batch before. The rows that are selected are the rows a batch
+ * fills, so they leave the selection while they are processed, and an offset that grows by the batch size would skip
+ * as many unprocessed rows as the earlier batches have filled.
+ *
+ * @param eZDBInterface $db
+ * @param eZCLI $cli
+ * @param int $batchSize
+ * @param int $sleep Seconds to wait between two batches
+ * @return int|false Number of updated node assignments, false if reading failed
+ */
+function updateNodeAssignmentParentRemoteIdBatches( $db, $cli, $batchSize, $sleep )
+{
+    $count = 0;
+    $lastId = 0;
+    while ( true )
+    {
+        $rows = $db->arrayQuery(
+            "SELECT * FROM eznode_assignment " .
+            "WHERE op_code = " . (int)eZNodeAssignment::OP_CODE_CREATE . " AND parent_remote_id = '' " .
+            "AND id > " . (int)$lastId . " ORDER BY id",
+            array( "limit" => $batchSize, "offset" => 0 )
+        );
+        if ( !is_array( $rows ) )
+        {
+            $cli->error( "Reading the node assignments failed: " . $db->errorMessage() );
+            return false;
+        }
+        if ( count( $rows ) == 0 )
+        {
+            break;
+        }
+
+        $db->begin();
+        foreach ( $rows as $row )
+        {
+            $nodeAssignment = new eZNodeAssignment( $row );
+            $lastId = (int)$row["id"];
+
+            $currentRemoteId = $nodeAssignment->attribute( "remote_id" );
+            if ( !empty( $currentRemoteId ) )
+            {
+                $nodeAssignment->setAttribute( "remote_id", 0 );
+                $nodeAssignment->setAttribute( "parent_remote_id", $currentRemoteId );
+                $cli->output( "Updated node assignment #{$nodeAssignment->ID}: copied 'parent_remote_id' from 'remote_id'" );
+            }
+            else
+            {
+                $nodeAssignment->setAttribute(
+                    "parent_remote_id",
+                    eZRemoteIdUtility::generate( "eznode_assignment" )
+                );
+                $cli->output( "Updated node assignment #{$nodeAssignment->ID}: calculated new 'parent_remote_id'" );
+            }
+
+            $nodeAssignment->store();
+            $count += 1;
+        }
+        $db->commit();
+
+        if ( count( $rows ) < $batchSize )
+        {
+            // A short batch is the last one.
+            break;
+        }
+        sleep( $sleep );
+    }
+
+    return $count;
+}
+
 $cli = eZCLI::instance();
 
 $script = eZScript::instance(
@@ -41,11 +114,6 @@ $condition = array(
     "op_code" => eZNodeAssignment::OP_CODE_CREATE,
     "parent_remote_id" => "",
 );
-$limit = array(
-    "offset" => 0,
-    "limit" => $optIterationLimit,
-);
-$count = 0;
 $totalCount = eZPersistentObject::count( eZNodeAssignment::definition(), $condition );
 
 $cli->warning( "This script will update empty 'parent_remote_id' of all node assignments with OP_CODE_CREATE." );
@@ -55,6 +123,11 @@ $cli->output();
 $cli->warning( "For more details about this cleanup, see https://jira.ez.no/browse/EZP-22260" );
 $cli->output();
 $cli->output( "Found total of {$totalCount} node assignments to be updated" );
+$cli->output();
+
+$db = eZDB::instance();
+$access = eZSiteAccess::current();
+$cli->output( "Siteaccess: {$access['name']}, database: {$db->DB}" );
 $cli->output();
 
 if ( $totalCount == 0 )
@@ -71,53 +144,10 @@ if ( !isset( $options['n'] ) )
     $cli->output();
 }
 
-$db = eZDB::instance();
-
-while (
-    $nodeAssignments = eZPersistentObject::fetchObjectList(
-        eZNodeAssignment::definition(),
-        null,
-        $condition,
-        null,
-        $limit
-    )
-)
+$count = updateNodeAssignmentParentRemoteIdBatches( $db, $cli, $optIterationLimit, $optIterationSleep );
+if ( $count === false )
 {
-    $db->begin();
-
-    /** @var $nodeAssignments \ezNodeAssignment[] */
-    foreach ( $nodeAssignments as $nodeAssignment )
-    {
-        $currentParentRemoteId = $nodeAssignment->attribute( "parent_remote_id" );
-        if ( !empty( $currentParentRemoteId ) )
-        {
-            $cli->output( "Skipped: node assignment #{$nodeAssignment->ID}" );
-            continue;
-        }
-
-        $currentRemoteId = $nodeAssignment->attribute( "remote_id" );
-        if ( !empty( $currentRemoteId ) )
-        {
-            $nodeAssignment->setAttribute( "remote_id", 0 );
-            $nodeAssignment->setAttribute( "parent_remote_id", $currentRemoteId );
-            $cli->output( "Updated node assignment #{$nodeAssignment->ID}: copied 'parent_remote_id' from 'remote_id'" );
-        }
-        else
-        {
-            $nodeAssignment->setAttribute(
-                "parent_remote_id",
-                eZRemoteIdUtility::generate( "eznode_assignment" )
-            );
-            $cli->output( "Updated node assignment #{$nodeAssignment->ID}: calculated new 'parent_remote_id'" );
-        }
-
-        $nodeAssignment->store();
-        $count += 1;
-    }
-
-    $db->commit();
-    $limit["offset"] += $optIterationLimit;
-    sleep( $optIterationSleep );
+    $script->shutdown( 1 );
 }
 
 $cli->output();

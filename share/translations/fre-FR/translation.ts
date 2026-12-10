@@ -4028,6 +4028,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Version %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Ce champ s’affiche uniquement dans la mise en page en ligne.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Côte à côte</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Champ</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Commun à toutes les langues</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Absent de cette version</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Identique dans les deux langues</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Les deux langues sont affichées côte à côte, sans marquage des mots.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Vous n’avez pas le droit de lire la langue %2 de la version %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>La version %1 ne contient pas la langue %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Langue de la version plus ancienne</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Langue de la version plus récente</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>La comparaison de deux traductions est disponible dans le design admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Informations sur l&apos;objet</translation>
     </message>
@@ -37874,6 +37926,10 @@ Si vous voulez laisser un commentaire au responsable de l&apos;approbation ou en
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>La comparaison de deux traductions est disponible dans le design admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Impossible de créer une nouvelle version</translation>
