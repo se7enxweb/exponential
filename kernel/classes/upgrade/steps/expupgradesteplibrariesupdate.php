@@ -56,7 +56,7 @@ class expUpgradeStepLibrariesUpdate extends expUpgradeBaseStep
 
     public function plan( expUpgradeContext $context )
     {
-        return array( 'run composer update ' . implode( ' ', $this->packages( $context ) ) . ' --with-dependencies; commit the new composer.lock' );
+        return array( 'run composer update ' . implode( ' ', $this->packages( $context ) ) . ' --with-all-dependencies; commit the new composer.lock' );
     }
 
     public function apply( expUpgradeContext $context )
@@ -65,7 +65,10 @@ class expUpgradeStepLibrariesUpdate extends expUpgradeBaseStep
         $problem = expUpgradeComposer::ownerProblem( "$root/composer.lock" ) ?: expUpgradeComposer::ownerProblem( $root );
         if ( $problem !== '' )
             throw new RuntimeException( $problem );
-        $args = array_merge( array( 'update' ), $this->packages( $context ), array( '--with-dependencies', '--no-progress' ) );
+        // --with-all-dependencies: a dependency the new release needs newer may be a root requirement too (the
+        // installer se7enxweb/exponential-legacy-installer, locked at 2.2.5 where sevenx_valkey_cache 1.0.2.14 needs
+        // ^2.2.6); --with-dependencies left root requirements at their locked version and the update could not resolve
+        $args = array_merge( array( 'update' ), $this->packages( $context ), array( '--with-all-dependencies', '--no-progress' ) );
         if ( !expUpgradeComposer::installedWithDev( $root ) )
             $args[] = '--no-dev';
         $r = expUpgradeComposer::run( $context, $args );
