@@ -727,25 +727,29 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
                                                   // a query's result can change with any content change
                                                   if ( $c && $c['type'] === 'dynamic' )
                                                       $ctx->noteCacheTags( array( 'dq' ) );
+                                                  // asked for now, read later: the items of every block of a level are read together
                                                   foreach ( $ids as $id )
                                                       $loader->want( $id );
-                                                  $loader->flush();
-                                                  $items = array();
-                                                  foreach ( $ids as $id )
-                                                  {
-                                                      $item = $loader->value( $id );
-                                                      if ( $item === null )
-                                                          continue;
-                                                      if ( isset( $b['preview'][$item->id()] ) )
-                                                          $item = $source->previewItem( $item, $b['preview'][$item->id()], $language );
-                                                      $items[] = $item;
-                                                  }
-                                                  return $items;
+                                                  return new \GraphQL\Deferred( function () use ( $loader, $ids, $b, $source, $language ) {
+                                                      $items = array();
+                                                      foreach ( $ids as $id )
+                                                      {
+                                                          $item = $loader->value( $id );
+                                                          if ( $item === null )
+                                                              continue;
+                                                          if ( isset( $b['preview'][$item->id()] ) )
+                                                              $item = $source->previewItem( $item, $b['preview'][$item->id()], $language );
+                                                          $items[] = $item;
+                                                      }
+                                                      return $items;
+                                                  } );
                                               } );
                                           } ),
                         'children' => array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( $block ) ) ), 'description' => 'The blocks inside it (a container).',
                                              'resolve' => function ( array $b ) use ( $source ) {
-                                                 $children = $source->children( $b['id'], isset( $b['status'] ) ? (int)$b['status'] : expGraphQLLayoutsSource::PUBLISHED );
+                                                 // read with the zone's blocks (expGraphQLLayoutsSource::blockTree()), else one query
+                                                 $children = isset( $b['childBlocks'] ) ? $b['childBlocks']
+                                                     : $source->children( $b['id'], isset( $b['status'] ) ? (int)$b['status'] : expGraphQLLayoutsSource::PUBLISHED );
                                                  return expGraphQLLayoutsExtension::carry( $children, $b );
                                              } ),
                     );

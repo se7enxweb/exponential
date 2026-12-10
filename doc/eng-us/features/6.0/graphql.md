@@ -1507,6 +1507,8 @@ one item after the other:
   the file, so a request reads no class from the database.
 - **Lists in one query.** A list reads its items with their fields in one subtree fetch, and `totalCount` costs a
   count query only when it is asked for.
+- **Layouts in few queries.** A zone's one query brings its blocks with the blocks in its containers (as the page
+  renderer builds them), and the items of every block of a level are read together, not block by block.
 - **Queries from the read replica, also as `POST`.** With `[DatabaseSettings] UseSlaveServer=enabled`, a `POST` to
   `/api/graphql` reads from the replica like an anonymous `GET` does, when it has no session cookie and no
   credentials (`Authorization`, `X-Api-Key`, HTTP basic authentication) and its document holds queries alone (a

@@ -233,13 +233,35 @@ class expGraphQLLayoutsSource
      */
     public function blocks( $zoneId, $status = self::PUBLISHED )
     {
-        $blocks = array();
+        $rows = array();
         foreach ( (array)expLayoutsBlock::fetchByZone( (int)$zoneId, (int)$status ) as $block )
         {
-            if ( $block instanceof expLayoutsBlock && !(int)$block->attribute( 'parent_id' ) )
-                $blocks[] = $this->block( $block );
+            if ( $block instanceof expLayoutsBlock )
+                $rows[] = $this->block( $block );
         }
-        return $blocks;
+        return self::blockTree( $rows );
+    }
+
+    /**
+     * The blocks at the top of a zone with the blocks in each (childBlocks, nested), from every block of the zone: the
+     * zone's one query also answers the children of its containers, as the page renderer builds them
+     * (expLayoutsRenderer), so LayoutBlock.children asks nothing more. A block whose parent is not among them is left
+     * out, as the renderer leaves it out.
+     *
+     * @param array[] $rows every block of a zone (block()), in their order
+     * @return array[] the blocks at the top, each with childBlocks
+     */
+    public static function blockTree( array $rows )
+    {
+        $byParent = array();
+        foreach ( $rows as $row )
+            $byParent[(int)$row['parentId']][] = $row;
+        $attach = function ( array $list ) use ( &$attach, $byParent ) {
+            foreach ( $list as $i => $b )
+                $list[$i]['childBlocks'] = isset( $byParent[(int)$b['id']] ) ? $attach( $byParent[(int)$b['id']] ) : array();
+            return $list;
+        };
+        return isset( $byParent[0] ) ? $attach( $byParent[0] ) : array();
     }
 
     /**

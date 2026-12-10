@@ -230,7 +230,15 @@ class expUpgradeStagesTest extends PHPUnit\Framework\TestCase
         $kernel = expUpgradeComposer::rootVersion( $this->dir );
         $this->assertSame( eZPublishSDK::VERSION_MAJOR . '.' . eZPublishSDK::VERSION_MINOR . '.' . eZPublishSDK::VERSION_RELEASE, $kernel );
         @mkdir( $this->dir . '/.git' );
-        $this->assertNull( expUpgradeComposer::rootVersion( $this->dir, '6.0.15' ), 'a git checkout: Composer reads the branch' );
+        file_put_contents( $this->dir . '/.git/HEAD', "ref: refs/heads/main\n" );
+        file_put_contents( $this->dir . '/composer.json', json_encode( array( 'extra' => array( 'branch-alias' => array( 'dev-main' => '6.0.x-dev' ) ) ) ) );
+        $this->assertNull( expUpgradeComposer::rootVersion( $this->dir, '6.0.15' ), 'a checkout on a branch with an alias: Composer reads the branch' );
+        file_put_contents( $this->dir . '/.git/HEAD', "ref: refs/heads/site-own\n" );
+        $this->assertSame( '6.0.15', expUpgradeComposer::rootVersion( $this->dir, '6.0.15' ), 'another branch: the kernel version (Composer took 1.0.0)' );
+        file_put_contents( $this->dir . '/.git/HEAD', "0123456789abcdef0123456789abcdef01234567\n" );
+        $this->assertSame( '6.0.15', expUpgradeComposer::rootVersion( $this->dir, '6.0.15' ), 'a detached HEAD (an install pinned to a commit)' );
+        unlink( $this->dir . '/.git/HEAD' );
+        unlink( $this->dir . '/composer.json' );
         @rmdir( $this->dir . '/.git' );
 
         $none = function () { return false; };

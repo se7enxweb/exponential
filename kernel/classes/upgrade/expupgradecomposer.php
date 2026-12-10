@@ -107,7 +107,11 @@ class expUpgradeComposer
 
     /**
      * The version Composer gives the installation's own package (se7enxweb/exponential) in $root: the kernel's
-     * version (6.0.15) where $root is no git checkout, null in one (Composer reads the branch and its alias there).
+     * version (6.0.15), except in a git checkout on a branch composer.json gives an alias (extra.branch-alias, such as
+     * dev-main => 6.0.x-dev), where Composer reads the branch and its alias (null). A checkout on another branch or
+     * on a detached HEAD (an install pinned to a commit) got 1.0.0 from Composer, and a package-only update of
+     * expai (exponential ^6.0.14 through exponential-php-floor 1.3) could not resolve (money and graham,
+     * 2026-12-10).
      * Composer cannot tell the version of a release install, which has neither a git checkout nor a "version" in
      * composer.json, and took 1.0.0: a package that requires se7enxweb/exponential ^6.0.14 (expai, through
      * exponential-php-floor 1.3 on PHP 8.4 and later) could then not be installed, and the libraries stage failed.
@@ -118,7 +122,7 @@ class expUpgradeComposer
      */
     public static function rootVersion( $root, $version = null )
     {
-        if ( file_exists( rtrim( (string)$root, '/\\' ) . '/.git' ) )
+        if ( self::branchWithAlias( $root ) )
             return null;
         if ( $version === null )
         {
@@ -127,6 +131,27 @@ class expUpgradeComposer
             $version = eZPublishSDK::VERSION_MAJOR . '.' . eZPublishSDK::VERSION_MINOR . '.' . eZPublishSDK::VERSION_RELEASE;
         }
         return preg_match( '/^[0-9]+\.[0-9]+\.[0-9]+$/', (string)$version ) ? (string)$version : null;
+    }
+
+    /**
+     * Whether $root is a git checkout on a branch its composer.json gives an alias (extra.branch-alias "dev-<branch>").
+     * A worktree's .git is a file naming its git dir; both are read.
+     *
+     * @param string $root
+     * @return bool
+     */
+    public static function branchWithAlias( $root )
+    {
+        $root = rtrim( (string)$root, '/\\' );
+        $git = $root . '/.git';
+        if ( is_file( $git ) && preg_match( '/^gitdir:\s*(.+)$/m', (string)file_get_contents( $git ), $m ) )
+            $git = ( preg_match( '#^([A-Za-z]:)?[/\\\\]#', trim( $m[1] ) ) ? '' : $root . '/' ) . trim( $m[1] );
+        $head = is_file( $git . '/HEAD' ) ? trim( (string)file_get_contents( $git . '/HEAD' ) ) : '';
+        if ( !preg_match( '#^ref:\s*refs/heads/(.+)$#', $head, $m ) )
+            return false;
+        $json = is_file( $root . '/composer.json' ) ? json_decode( (string)file_get_contents( $root . '/composer.json' ), true ) : null;
+        $aliases = is_array( $json ) && isset( $json['extra']['branch-alias'] ) && is_array( $json['extra']['branch-alias'] ) ? $json['extra']['branch-alias'] : array();
+        return isset( $aliases['dev-' . $m[1]] );
     }
 
     /**
