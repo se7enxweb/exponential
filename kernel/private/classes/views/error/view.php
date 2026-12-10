@@ -105,7 +105,8 @@ class View extends \Exponential\Runnable\ModuleView
                             $httpErrorName = $errorHeaders['name'];
                             foreach ( $errorHeaders['headers'] as $header )
                                 header( $header );
-                            $module->redirectTo( $extraErrorParameters['new_location'] );
+                            // inside a layout (/layout/set/print/<old address>) the redirect stays in it (expLayoutSet)
+                            $module->redirectTo( \expLayoutSet::keepInRedirect( $extraErrorParameters['new_location'] ) );
                             $module->setRedirectStatus( "$httpErrorCode $httpErrorName" );
                             return $this->viewResult( isset( $Result ) ? $Result : null,  array() ); // $Result of this view
                         }
