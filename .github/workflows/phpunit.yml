@@ -76,6 +76,10 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+        # On the nas runners a full-history fetch borrows the objects of the read-only git mirror and takes seconds,
+        # while a depth-1 fetch cannot use it and downloads the whole tree. GitHub-hosted runners stay at depth 1.
+        with:
+          fetch-depth: ${{ (vars.EXP_CI_NAS == 'on' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && '0' || '1' }}
 
       # The design tests run admin4 JavaScript in node and FAIL without it where CI is set
       # (tests/tests/design/AdminNodeBinary.php), so node is installed here instead of relying on the image.
