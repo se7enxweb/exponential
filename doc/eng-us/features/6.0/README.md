@@ -80,6 +80,8 @@ nginx with PHP-FPM keep working as before.
 - [Pages that expire on time: cache_until](cache-until.md): a template says until when its output is true
   (`{cache_until( 'tomorrow' )}`), and the view cache, cache-blocks, the HTTP cache, the response headers, Velocity, a
   CDN and LiteSpeed keep the page no longer; the time zone of new installations
+- [Direct links to headings and sections: page anchors](page-anchors.md): ids and `#` links for every heading,
+  section and card, an "On this page" list, scrolling below the header; one setting per siteaccess
 - [Cronjobs console](cronjobs-console.md), [Pausing cronjob parts](cronjob-pause.md),
   [Leaving out a cronjob part](cronjob-part-filter.md)
 - [Log rotation and pruning](log-rotation.md), [The log viewer](log-viewer.md),

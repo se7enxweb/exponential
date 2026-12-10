@@ -3638,6 +3638,7 @@
     "funktionen/6.0/optionen-der-unterelementtabelle.md": "features/6.0/subitems-table-options.md",
     "funktionen/6.0/oracle-datenbank.md": "features/6.0/oracle-database.md",
     "funktionen/6.0/oracle-dfs-cluster.md": "features/6.0/oracle-dfs-cluster.md",
+    "funktionen/6.0/page-anchors.md": "features/6.0/page-anchors.md",
     "funktionen/6.0/paketassistent.md": "features/6.0/package-wizard.md",
     "funktionen/6.0/pakete-vergleichen-und-importieren.md": "features/6.0/package-compare-and-import.md",
     "funktionen/6.0/paketinstallation-in-teilschritten.md": "features/6.0/package-installer-batching.md",
