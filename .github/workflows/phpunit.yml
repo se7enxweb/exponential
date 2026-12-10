@@ -13,11 +13,18 @@ name: PHPUnit
 # Nothing loses coverage: each leg that a push skips runs every night and on every pull request and tag.
 # The rule is the expression  github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')  ("full" below).
 #
-# Where the jobs run: every job of this workflow runs on GitHub-hosted runners (the repository is public, so they
+# Where the jobs run: every job with a database runs on GitHub-hosted runners (the repository is public, so they
 # cost nothing). The DB-less PHPUnit job ran on our own runner on db until 2026-12-04; that one runner took the legs
 # one after the other and, on a busy db, a leg passed its 30 minutes. The databases are service containers of the
 # jobs that need them. The DB-less job is split into three shards per PHP version (kernel-classes, lib, and every
 # other suite), so each one ends well inside its time limit.
+#
+# Runners chosen by trust: with the repository variable EXP_CI_NAS set to "on", the jobs without a database
+# service (here: the DB-less PHPUnit shards) run on our own ephemeral runners on nas (labels self-hosted, linux, exp-ci: one fresh
+# rootless container per job, no access to nas's data or services) for pushes, schedules, manual runs and
+# pull requests from branches of this repository. A pull request from a fork always runs on GitHub-hosted
+# runners and never reaches nas. EXP_CI_NAS unset or anything but "on" sends every job back to GitHub-hosted
+# runners, with the original time limits; the nas runners are slower per job, so their limits are doubled.
 on:
   push:
     branches: [ main, master ]
@@ -51,9 +58,9 @@ env:
 jobs:
   phpunit:
     name: PHPUnit (PHP ${{ matrix.php }}, ${{ matrix.shard }})
-    runs-on: ubuntu-latest
+    runs-on: ${{ (vars.EXP_CI_NAS == 'on' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","linux","exp-ci"]') || 'ubuntu-latest' }}
     # A shard takes well under 15 minutes; a hung test or install stops here, not at the 6 hour default
-    timeout-minutes: 30
+    timeout-minutes: ${{ vars.EXP_CI_NAS == 'on' && 60 || 30 }}
 
     strategy:
       fail-fast: false

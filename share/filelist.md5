@@ -33,7 +33,7 @@ c8b2b843b0b1ddd6e7aad6248c54466f  CONTRIBUTING.md
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-c95b59dc73ce01ed9e94bf1a606f7551  autoload/ezp_kernel.php
+bc8b4bd12f8c4780e6c37a88e363974d  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -2441,6 +2441,7 @@ ff23b2b1387845ae5f541b38a7951963  design/standard/javascript/exp_bookmarks.js
 d08783f2daf83aa4a2db1ee9b6d12d3b  design/standard/javascript/exp_image_swap.js
 e6743fb91e31afb7d9ff3af21e2142af  design/standard/javascript/exp_passkey.js
 3e27389cb0e9b7fcbc78aa9f77b83e9f  design/standard/javascript/exp_password_field.js
+7f23da1cdf85dbe91fa4297eeaa51e87  design/standard/javascript/exp_print.js
 b8c91691f6f4c2a012fac6884a2523b7  design/standard/javascript/expdebugbar-head.js
 28ded16c3e8e8a1c6c1eab4b68f23558  design/standard/javascript/expdebugbar.js
 e999dfbc5213fda2c620cd165159f9d7  design/standard/javascript/exphelp.js
@@ -2473,6 +2474,7 @@ bca28d129e420ebe0e8a332a15c24fd4  design/standard/stylesheets/core.css
 480210c74d385593961fa435116fa328  design/standard/stylesheets/debug.css
 c46ad217a065dc148fedf226794fda26  design/standard/stylesheets/exp_bookmarks.css
 e893b624988aeccab0abef6a46d6e0fa  design/standard/stylesheets/exp_password_page.css
+276c1f545ce4f8c43120d5fef5697c62  design/standard/stylesheets/exp_print.css
 6e0f44e56008bbf5b9ec369378126990  design/standard/stylesheets/expdebugbar-toolbar.css
 52a6560896aff7f2fb8a4e734e4818d5  design/standard/stylesheets/expdebugbar.css
 6be40b2658f59872433cc8104f2deebd  design/standard/stylesheets/ezmedia_silverlight.css
@@ -3106,6 +3108,7 @@ ca32686e25a3c3a274803507eb52f860  design/standard/templates/oauthadmin/list.tpl
 b7da6abefdc09b2c3d3e49195f528d18  design/standard/templates/oauthadmin/parts/tabs.tpl
 06bd244fff1366fb797c6f604068a550  design/standard/templates/oauthadmin/view.tpl
 7bf38d2844444b517a8e4a75e0e5f0d2  design/standard/templates/oauthloginpagelayout.tpl
+7da8b8e4d912982e01b22cfb900f0c6c  design/standard/templates/opml_pagelayout.tpl
 2bc50b8943b1aaccd735ca6a4c10af50  design/standard/templates/package/create.tpl
 319f6ef06851071c706993fe60345cd0  design/standard/templates/package/create/changelog.tpl
 0b06e7efdd86094df279ff9b3b0a1027  design/standard/templates/package/create/error.tpl
@@ -3156,7 +3159,7 @@ d0ba090df7ef9e13793d7802efb17c85  design/standard/templates/parts/sortheader.tpl
 d93c3e31940924af84740b5076241a1c  design/standard/templates/pdf/list.tpl
 99f4ec1fbb739ec20a27f87faf7c5d3d  design/standard/templates/popup_pagelayout.tpl
 9f92c9575c028a8f6c1983779bbdf163  design/standard/templates/popupmenu/popup_menu.tpl
-1e69b2e4d6c21693f277072e20f9d198  design/standard/templates/print_pagelayout.tpl
+9410c66fbf7f0a3c6cc33ba2313cee07  design/standard/templates/print_pagelayout.tpl
 6c81a7470f818d5c29f7cbda6290c360  design/standard/templates/redirect.tpl
 d30ead917803d4810a6ee0bebf1fd7bf  design/standard/templates/reference/view/ez/error.tpl
 194ca8344f76853f8da2f84a4eadea3c  design/standard/templates/reference/view/ez/full.tpl
@@ -7316,7 +7319,7 @@ e8e271a078b41c7c877fad14d5156f2e  doc/eng-us/features/6.0/web-server-and-solr-co
 9a239d46246c4ca0e1d8f6ddd3bf6a24  doc/eng-us/features/6.0/website-sidebar.md
 b98ce1aca91689887d213203fbea6c97  doc/eng-us/glossary.md
 afb367a93b4c39b5a44174aa8dec73c2  doc/eng-us/goals.md
-a2d9b6bcbaac5e33977e1a256c8c796a  doc/eng-us/guides/README.md
+55d06e389c8767620ad9f4365c32c57e  doc/eng-us/guides/README.md
 c3cd4759e8cbd9569458f6ad5c01021a  doc/eng-us/guides/a-static-blog-with-exponential.md
 cb328df2d889368b2297e4864f4c9c19  doc/eng-us/guides/a-static-documentation-site.md
 f3821be18d7d1deb97ea9ddfec7b7065  doc/eng-us/guides/api-keys.md
@@ -7391,6 +7394,7 @@ a101a3bb9c015da9204c6718c2598563  doc/eng-us/guides/images/maintenance/installat
 8d19a39038e4b5fd8c9aa3bb1d006424  doc/eng-us/guides/images/workflows/controls.png
 2d0dfaacccd86266df5bfc75450bbcff  doc/eng-us/guides/images/workflows/process-card.png
 261f6c6b6a30183007fd97d521ca819d  doc/eng-us/guides/images/workflows/status-and-overview.png
+e456b5e2c6094026e5c6e7ff0dfa591b  doc/eng-us/guides/layout-sets.md
 80cc04993f2642dadbc7986c74bc5c22  doc/eng-us/guides/litespeed-page-cache.md
 c684098728bc6ae22639c7d44fe74013  doc/eng-us/guides/mail-preferences-administrator.md
 d11111815c1efec3a438ecccd836072e  doc/eng-us/guides/mail-preferences-developer.md
@@ -7585,7 +7589,7 @@ d7722b87f2e9f6f7949275425f8ba79c  doc/eng-us/headless/react/why-php-answered.md
 6a185373ce483c83825e4e6aa872516c  doc/eng-us/headless/services-bridge.md
 1c81757d060b7e379ad2e1008e1868d0  doc/eng-us/headless/tron-tools.md
 7bf58cd6a923b41aa5921f2de5455835  doc/eng-us/headless/webhooks-api.md
-77e6bf9b100d1a9818076904bedd75b0  doc/eng-us/help/README.md
+9e318e279e747a3263e9f6dfad3852a0  doc/eng-us/help/README.md
 c0dbadb03afd2d838c4286bd16213561  doc/eng-us/help/accounts-and-sign-in.md
 5cff2f12f2c8368c488e37fa2c691f31  doc/eng-us/help/admin-tour.md
 7f1138a79b4899b1a89537b328971761  doc/eng-us/help/adopters/adopters-checklists.md
@@ -12049,6 +12053,7 @@ c1f7a212ea842e5d20ea84e5fb9f577a  doc/eng-us/help/press/why-it-is-called-exponen
 0f29e522057b0fac13c4aa217a6291c0  doc/eng-us/help/press/writing-about-funding-and-sponsors.md
 4596960dd1928e5ff75ece6bb3f1ac1f  doc/eng-us/help/press/writing-about-the-community.md
 3d1e47b6b2c52a73bbb582ae17937106  doc/eng-us/help/press/writing-about-the-ez-publish-years.md
+5d9ae1388c3ab86f59cd0a0c1d77cda4  doc/eng-us/help/printing-and-outlines.md
 2256b8e4072258e6387918b8dec7b3c5  doc/eng-us/help/project-files.md
 61a020971043323372adb5b3563602f6  doc/eng-us/help/project/README.md
 01e4908dd8874e0f7287f22c5b862d1c  doc/eng-us/help/project/about-the-project.md
@@ -13893,7 +13898,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 d540df62aa49e479062d2e4c943f13b8  doc/eng-us/standards/web-platform.md
-baae3cda30a56195f2acb342309f9ea5  doc/eng-us/translation-waves.md
+495a50cf2bf578eef3dacc5243e2e96e  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 5326137e7fef823ead0a674a13e47dc1  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 0e81113b726d51b19af7e2cfe986c37e  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -13964,7 +13969,7 @@ c5116995edb98ed58f67c2614bdb25a3  doc/ger-de/.examples/descriptions/48-notificat
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-e900b2c58cd76d2184049b7c382d5e2f  doc/ger-de/.paths.json
+6600583d86458d57a97086032747b321  doc/ger-de/.paths.json
 b1da09a83d9f617f5d2af8b8a5db2ac1  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 25d910b62226fc69ff96814718b5979d  doc/ger-de/DISTRIBUTIONS.md
@@ -13977,7 +13982,7 @@ f432b186c6d0e634f1310529c22cb81a  doc/ger-de/INSTALL.md
 ddbb3c2493e9b29f1d3369b5cc346376  doc/ger-de/SUPPORT.md
 35f2e2b3176ed05cb4e6cd1a8e7adf0f  doc/ger-de/UNINSTALL.md
 9827fd9d541e98abcadb5be9189171c9  doc/ger-de/UPDATE.md
-d6d148fa5e3b1cd53b8c4cb51d141e27  doc/ger-de/anleitungen/README.md
+ceebd7b86922c1ef8378242d52a5fa26  doc/ger-de/anleitungen/README.md
 8c2b74f8286b5fc50efee14805b92d93  doc/ger-de/anleitungen/aktualisieren-mit-der-konsole.md
 fe04052bdaa9aec92ba08d7e1986bb5b  doc/ger-de/anleitungen/aktualisieren-mit-xne.md
 001c98f331e4718ed8451d4a9a715414  doc/ger-de/anleitungen/aktualisieren.md
@@ -14055,6 +14060,7 @@ aad417f21c213c37f4d8903aec1a9208  doc/ger-de/anleitungen/inhaltssprachen.md
 54e9abc27cfbca244fc3f19ca62eb500  doc/ger-de/anleitungen/inhaltsverlauf.md
 f20f292d44b8cea7e9a3e921f376e99c  doc/ger-de/anleitungen/klassengruppen.md
 cdb807c8a883bb76e36aac6edc139c2e  doc/ger-de/anleitungen/klassische-menueeinstellungen.md
+5c26901cf739b2b4be288d433656e029  doc/ger-de/anleitungen/layout-sets.md
 9dc66e69779c4e6a073c88dfc0948efa  doc/ger-de/anleitungen/lesezeichen.md
 19ad3fdd043c1d4d4d203bb6dd95c158  doc/ger-de/anleitungen/mail-einstellungen-administrator.md
 60703bdde17fe14d72e5fab3560aaf0c  doc/ger-de/anleitungen/mail-einstellungen-entwickler.md
@@ -18134,7 +18140,7 @@ b3219ef1d7a7e9931564b45cc6bedb6b  doc/ger-de/headless/react/xne-upgrade.md
 34e64f0fa458096127d66fe12d92294a  doc/ger-de/headless/react/zuruecknehmen.md
 ab667d7d6ef1a3300dba6dda0d171c1e  doc/ger-de/headless/react/zustand-und-ueberwachung.md
 95829c09ce01bfbc7ca2aaab77469b7d  doc/ger-de/headless/zustand-und-status.md
-c95a7e89f784209b0de88125190428b0  doc/ger-de/hilfe/README.md
+bbee2f399283ec50bd191a884768c408  doc/ger-de/hilfe/README.md
 184a29662c44eee5ace950f8eff0cd18  doc/ger-de/hilfe/administratorpasswort-aendern.md
 576cb2fcc82b008d018d872d90666a88  doc/ger-de/hilfe/anmelden-im-editor.md
 b473aa8178553d782b630e6635214095  doc/ger-de/hilfe/anmelden-in-der-administration.md
@@ -19300,6 +19306,7 @@ d14e5eaa44dc56a77db5d05b9a56602d  doc/ger-de/hilfe/designer/vorlagen/vollansicht
 0411c6dc86a3ddd91cfb840c37fe9dfa  doc/ger-de/hilfe/designer/vorlagen/while-und-do-schleifen.md
 c3c578a466434404ce23d6ec16fc6040  doc/ger-de/hilfe/designer/vorlagen/zeichenketten-operatoren.md
 0153881d22db634ff6fc2ea2324ed4e8  doc/ger-de/hilfe/designer/vorlagen/zeilenansicht.md
+03a22fbe0288ebacd9094fd1b1e73ffd  doc/ger-de/hilfe/drucken-und-gliederungen.md
 098a86704f30fb1479b9cd16bbee8812  doc/ger-de/hilfe/dxp-entwickler/anwendungs-cache-und-redis.md
 ab2e361793af10c43f84aa43c7250665  doc/ger-de/hilfe/dxp-entwickler/assets-mit-yarn-und-encore-bauen.md
 2c25494ec7d6f2885660f9f2c1dc75fa  doc/ger-de/hilfe/dxp-entwickler/aussagen-die-sie-vermeiden-sollten.md
@@ -24051,7 +24058,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 9e515575ffc50620e08b29cbb7a63894  doc/ger-de/standards/webplattform.md
-d0d54c51dc7d4a9a1086c2d39d6fd0f7  doc/ger-de/uebersetzungswellen.md
+ca970528615b12829a2f0c8dc61acb47  doc/ger-de/uebersetzungswellen.md
 d9e9ce839a81021a31411fb57ae96eba  doc/ger-de/wettbewerb/README.md
 fe69325110b28a3d4f93bea4c20e0564  doc/ger-de/wettbewerb/andere-sprachen.md
 6c44cb5435a6f2a5302356e0175921cb  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -25554,6 +25561,7 @@ ea2ac584c29921333e5bcd36e889d4d4  kernel/classes/expkernelservices.php
 8d61bd0b657c7b94696d82dd1f752d08  kernel/classes/expkernelservicescope.php
 54db65369ebf636106b8bce99d723936  kernel/classes/expkickstarter.php
 444b42e5222a4d611ce9c94d1d11df52  kernel/classes/expkickstarterini.php
+0f22d480c1cd0e47fc8f0f291ce597f9  kernel/classes/explayoutset.php
 62c7d643204f1f1f5741e2da8f7acd9f  kernel/classes/explinkcheck.php
 0e7f961116e0722f10ded1ecd4ccdd35  kernel/classes/explovestack.php
 ef6cb5a7dce04db68d46316fb119f31f  kernel/classes/expmaintenance.php
@@ -26096,6 +26104,9 @@ a42714e5d9b868b65cc086dc6a469e57  kernel/classes/packagehandlers/ezextension/eze
 ec11f105687cd87c6950372501587d9b  kernel/classes/packagehandlers/ezinstallscript/ezinstallscriptpackagehandler.php
 36084bc088a2102981f90e2df91c0f20  kernel/classes/packageinstallers/ezcontentobject/ezcontentobjectpackageinstaller.php
 a6e39b4dfba3acb5a785158f637dae90  kernel/classes/packageinstallers/ezinstallscript/ezinstallscriptpackageinstaller.php
+c71442ee83bf6de9b1235c17d944c539  kernel/classes/pageoutline/exppageoutline.php
+02575838b94f917dc15d7a0c5e1be5e0  kernel/classes/pageoutline/expprintlinknotes.php
+037d061b7103ed6355b263ec584fe416  kernel/classes/pageoutline/exprenderedhtml.php
 cb58d29d3a1f8bc5953bafba592bd0b0  kernel/classes/passkey/exppasskey.php
 c6e81d7b207ab8dc726d42ea3ee8de81  kernel/classes/passkey/exppasskeyauthenticators.php
 23db1dafb49d6e3000cd96fdc80a243c  kernel/classes/passkey/exppasskeylogin.php
@@ -26407,6 +26418,7 @@ edb91f7db4932c68aab10d78e4c719a6  kernel/common/expdemomodeoperator.php
 0ee0339d490400b441da69cf83106041  kernel/common/expenvironmentoperator.php
 debc7bfa49a22f5695d05e2ca66331b8  kernel/common/expkerneltransferoperator.php
 8be8f6d34e3442cbd59fb9ae9dd36be4  kernel/common/expnodesiteurloperator.php
+bd58e3e71ce3ef5d20f08b1cabcd28bd  kernel/common/exppageoutlineoperator.php
 e3ea4f91072b6787a799a9a430f67be2  kernel/common/expviewparameteroperator.php
 e8992627db9052800a7ca8c745baccb7  kernel/common/ezalphabetoperator.php
 6877d16b55be5a026ce11c91953f81bc  kernel/common/ezautolinkoperator.php
@@ -26422,7 +26434,7 @@ cc685aead8cb4855eac2315619942ceb  kernel/common/ezpackageoperator.php
 093f83ea21a740542add106d115b7541  kernel/common/ezpsiteaccessmenuoperator.php
 0962b380283b77d7e8d748fd0c4b64c1  kernel/common/ezpsiteaccessurloperator.php
 6bfdf87fcdba86ebd54462c1f88dae6c  kernel/common/ezsimpletagsoperator.php
-4b5d1a973e57e215dd13d7c727304976  kernel/common/eztemplateautoload.php
+5516c2f75a73f2cdcb5a809bf5db3cf4  kernel/common/eztemplateautoload.php
 15938dcd6161e38f4139194f96a2194e  kernel/common/eztemplatedesignresource.php
 ac7e3938ab7259fdf202ac413202294f  kernel/common/eztemplatesstatisticsreporter.php
 1aa32dd9cfb3ea04f18ddc493fe13d9b  kernel/common/eztocoperator.php
@@ -26982,7 +26994,7 @@ b1c3074441e69163b80e67c8dc5eb9d3  kernel/private/classes/ezptemplateoverrides.ph
 f81652582369947a9cc13828ea3c42cb  kernel/private/classes/ezptopologicalsortnode.php
 bb22146ba89ac105febf760ff22ccecf  kernel/private/classes/ezscriptclusterpurge.php
 46bad331fd7475453a1156decf7167a6  kernel/private/classes/ezscripttrashpurge.php
-54670fcf4339afa226097221d1e034c5  kernel/private/classes/global_functions.php
+d9e6ec4058836415bdbe003c424fd159  kernel/private/classes/global_functions.php
 bd72c374868a1e4b37e6b5b3595e8c73  kernel/private/classes/httpcache/exprenderswitch.php
 ebf10ec474bec837bdfc10a5544c5404  kernel/private/classes/httpcache/ezphttpcachecontract.php
 92e8779fda4f87fd8fb93638822e96b1  kernel/private/classes/httpcache/ezphttpcacheearlyexit.php
@@ -27103,7 +27115,7 @@ f7f5835d0413f040eb2afefd24b85ddb  kernel/private/classes/views/contentfinder/sea
 4c421d35bd514d8944b5caa7804a09ad  kernel/private/classes/views/datatable/sync.php
 f9da3e8f438d7ce9b63226e3ed3978b8  kernel/private/classes/views/datatable/syncs.php
 7fc4214abd87a21f70fbd8d4b6b242f3  kernel/private/classes/views/datatable/table.php
-913162425d4035b6a08f5dd8e0c3a472  kernel/private/classes/views/error/view.php
+a8c4b60d8e2b3226c2b4815023fa5a16  kernel/private/classes/views/error/view.php
 568a18aeac387312b107c89496fe34fa  kernel/private/classes/views/exphelp/asset.php
 8e1264eb5abf81f57da5547088867628  kernel/private/classes/views/exphelp/audience.php
 45f5589b62d1efe48a45b2c129193c3e  kernel/private/classes/views/exphelp/contents.php
@@ -28328,7 +28340,7 @@ dbf595563aaff6035bb474fb7b00247d  settings/httpcache.ini
 cb1b4696dd76b14348c3fb0717259e02  settings/image.ini
 4a4a4433b13da984646838763e782bad  settings/ini.ini
 84963915c9c37378e037c332dc8f57f3  settings/kernelservices.ini
-ba31587f56f91488816b2dcd90470594  settings/layout.ini
+4c48bd40fcba43bae9b45c3e060b5412  settings/layout.ini
 ba0c39f06c1735dda504b831ab1f89ef  settings/ldap.ini
 ba6e66cae9f5129ae41b55cec743f423  settings/logfile.ini
 473463c7f61e8acbcf8e30e022d70c59  settings/logviewer.ini
@@ -30811,6 +30823,10 @@ b0c744330b93337faf1c9c0cd5604a55  tests/tests/kernel/classes/packages/fixtures/l
 dbb4f04664cd543ef646f0ce5dbc9d88  tests/tests/kernel/classes/packages/fixtures/legacy/gnutar-v7.ezpkg
 f9c2abc66e8fc929aa346cf8a5ea1b43  tests/tests/kernel/classes/packages/fixtures/legacy/pear-archive-tar.ezpkg
 b9664ba344bd38f6b58a835d1e81c6a9  tests/tests/kernel/classes/packages/fixtures/legacy/ustar-oddities.ezpkg
+1543e88fe58eacbb3aa9d726ee753321  tests/tests/kernel/classes/pageoutline/expLayoutSetTest.php
+5b0ab71bbb27a5a7caf6f014f4dbdb8f  tests/tests/kernel/classes/pageoutline/expPageOutlineTest.php
+226dba810eae52a38e8fd8bf5be84e8f  tests/tests/kernel/classes/pageoutline/expPrintLinkNotesTest.php
+6a759af4c79968490fd31473d33352e3  tests/tests/kernel/classes/pageoutline/expRenderedHtmlTest.php
 93abb40b7c52239e152413687f6bb13d  tests/tests/kernel/classes/passkey/PasskeySchemaSqlTest.php
 a4a426a5e65c3df348ca61d36b6c3caf  tests/tests/kernel/classes/passkey/expPasskeyPolicyTest.php
 868e11f43094f3b36e66adc71b1bbd25  tests/tests/kernel/classes/passkey/expPasskeyTest.php
@@ -31857,7 +31873,7 @@ e7a16ed76a9a07e94c84d901f9ed710c  tests/tests/lib/ezutils/server/vh/view/winvist
 ecba496b84cc725e8644f5e6be11d0d2  tests/tests/lib/ezversion/ExponentialSDKPackageServerPathTest.php
 63f99e424ca44eb992757f04298ae506  tests/tests/lib/smarty/expSmartyDebugBarTest.php
 7dab1c65abc966371f5fc77fcd16581e  tests/tests/lib/smarty/expSmartyOperatorParityTest.php
-1cab1743106d1b07886d7d78a513bd48  tests/tests/lib/smarty/expSmartyParameterOperatorTest.php
+ee7652826d2383b68b3b7d2f50aa6ec0  tests/tests/lib/smarty/expSmartyParameterOperatorTest.php
 2ed39971c7a5905e86f9dbc7a69f63bd  tests/tests/lib/smarty/expSmartyReverseConverterTest.php
 ed30e24484598d33e4c35e13eecda1a0  tests/tests/lib/smarty/expSmartySecurityTest.php
 7bbe1cd69fd587c2ca18ba8b49dc9872  tests/tests/lib/smarty/expSmartyTemplateRenderTest.php
