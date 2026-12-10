@@ -361,7 +361,8 @@ class eZFileHandler
 
     /*!
      Copies the file \a $sourceFilename to \a $destinationFilename.
-     \return \c true if sucessful or \c false if the copy failed.
+     \return \c true only if the copy is complete (or both names are the same file, which is left untouched),
+             \c false otherwise. A destination that was opened but not written completely is removed.
     */
     static function copy( $sourceFilename, $destinationFilename )
     {
@@ -396,26 +397,62 @@ class eZFileHandler
             return true;
         }
 
-        $destinationFD = fopen( $destinationFilename, 'wb' );
-        chmod( $destinationFilename, eZFile::fileMode( octdec( eZINI::instance()->variable( 'FileSettings', 'StorageFilePermissions' ) ) ) );
+        // Two names of one file: opening the destination for writing would empty the source
+        clearstatcache();
+        $sourceStat = @stat( $sourceFilename );
+        $destinationStat = @stat( $destinationFilename );
+        if ( $sourceStat && $destinationStat &&
+             $sourceStat['dev'] == $destinationStat['dev'] &&
+             $sourceStat['ino'] != 0 && $sourceStat['ino'] == $destinationStat['ino'] )
+        {
+            @fclose( $sourceFD );
+            return true;
+        }
+
+        $destinationFD = @fopen( $destinationFilename, 'wb' );
         if ( !$destinationFD )
         {
             @fclose( $sourceFD );
             eZDebug::writeError( "Unable to open destination file $destinationFilename in write mode", __METHOD__ );
             return false;
         }
-        $bytesCopied = 0;
+        chmod( $destinationFilename, eZFile::fileMode( octdec( eZINI::instance()->variable( 'FileSettings', 'StorageFilePermissions' ) ) ) );
+        $complete = true;
         do
         {
             $data = fread( $sourceFD, 4096 );
+            if ( $data === false )
+            {
+                $complete = false;
+                break;
+            }
             if ( strlen( $data ) == 0 )
                 break;
-            fwrite( $destinationFD, $data );
-            $bytesCopied += strlen( $data );
+            $offset = 0;
+            $length = strlen( $data );
+            while ( $offset < $length )
+            {
+                $written = @fwrite( $destinationFD, substr( $data, $offset ) );
+                if ( $written === false || $written === 0 )
+                {
+                    $complete = false;
+                    break 2;
+                }
+                $offset += $written;
+            }
         } while( true );
 
         @fclose( $sourceFD );
-        @fclose( $destinationFD );
+        // Buffered bytes are lost when closing fails
+        if ( @fclose( $destinationFD ) === false )
+            $complete = false;
+
+        if ( !$complete )
+        {
+            @unlink( $destinationFilename );
+            eZDebug::writeError( "Could not write the copy of $sourceFilename to $destinationFilename completely; the incomplete file was removed", __METHOD__ );
+            return false;
+        }
         return true;
     }
 
