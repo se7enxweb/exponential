@@ -1,6 +1,6 @@
 # expworkflow documentation
 
-Version 0.1.0: the extension skeleton.
+Shipped with the kernel since 6.0.15; the version in `extension.xml` and `ezinfo.php` is the kernel's.
 
 - Settings: `[Actions] List[]` in `settings/expworkflow.ini.append.php` lists the eight built-in action names.
 - Definition format and validation rules: see "Definition format" below.

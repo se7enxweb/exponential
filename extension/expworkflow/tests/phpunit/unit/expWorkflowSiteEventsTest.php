@@ -75,7 +75,8 @@ class expWorkflowSiteEventsTest extends TestCase
     {
         $queue = $queue ?? new expWorkflowArrayQueue();
         $source = new class( $hooks ) implements expWorkflowHookSource {
-            public function __construct( private array $hooks ) {}
+            private array $hooks;
+            public function __construct( array $hooks ) { $this->hooks = $hooks; }
             public function fetchByName( $name ) { return null; }
             public function fetchById( $id ) { return null; }
             public function enabledMatching( $identifier, $transition, $stage ) { return array(); }

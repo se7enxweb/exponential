@@ -39,7 +39,7 @@ class expWorkflowBulkTest extends TestCase
             expWorkflowBulk::during( 'import', function () { throw new RuntimeException( 'x' ); } );
             self::fail( 'no exception' );
         }
-        catch ( RuntimeException )
+        catch ( RuntimeException $e )
         {
         }
         self::assertNull( expWorkflowBulk::reason( array(), array(), array() ) );

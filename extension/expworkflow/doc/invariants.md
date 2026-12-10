@@ -1,7 +1,7 @@
 # expworkflow: invariants of the code
 
-The workflow designer of Exponential. Version 0.1.0 is the skeleton: `extension.xml`, `ezinfo.php`,
-`settings/expworkflow.ini.append.php` and the test setup.
+The workflow designer of Exponential, shipped with the kernel since 6.0.15 (its version is the kernel's). The skeleton is
+`extension.xml`, `ezinfo.php`, `settings/expworkflow.ini.append.php` and the test setup.
 
 - Tests: `vendor/bin/phpunit --no-coverage --bootstrap extension/expworkflow/tests/phpunit/bootstrap.php extension/expworkflow/tests/phpunit/unit/`.
   The unit tests are kernel-free; database tests (`tests/phpunit/database/`) run in the root suite `expworkflow`.

@@ -126,8 +126,12 @@ class expWorkflowReferenceCases34Test extends expWorkflowDatabaseTestCase
             }
         } );
         $this->registry = new class( $this->registry, new expWorkflowExpAiDraftAction( $port ) ) extends expWorkflowActionRegistry {
-            public function __construct( private expWorkflowActionRegistry $inner, private expWorkflowAction $draft )
+            private expWorkflowActionRegistry $inner;
+            private expWorkflowAction $draft;
+            public function __construct( expWorkflowActionRegistry $inner, expWorkflowAction $draft )
             {
+                $this->inner = $inner;
+                $this->draft = $draft;
                 parent::__construct( $inner->names(), array() );
             }
             public function hasClass( $name ) { return $name === 'expai.draft' || $this->inner->hasClass( $name ); }

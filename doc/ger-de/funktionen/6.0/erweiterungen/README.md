@@ -38,6 +38,7 @@ Installation](../erweiterungen-einer-neuen-installation.md).
 | [ezautosave](ezautosave.md) | automatisches Speichern von Entwürfen |
 | [ezflow](ezflow.md) | Seiten, Zonen und Blöcke |
 | [expimageeditor](expimageeditor.md) | Bildeditor von admin4 (Raster und SVG), mit dem Kernel ausgeliefert |
+| [expworkflow](expworkflow.md) | Workflow-Designer: Stufen, Übergänge und Gates als geprüfte Daten, mit dem Kernel ausgeliefert |
 | [ezie](ezie.md) | Bildeditor |
 | [ezmultiupload](ezmultiupload.md) | Hochladen mehrerer Dateien |
 | [ezodf](ezodf.md) | Import und Export von OpenDocument |

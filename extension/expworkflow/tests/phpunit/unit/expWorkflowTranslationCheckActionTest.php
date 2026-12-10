@@ -12,7 +12,10 @@ class expWorkflowTranslationCheckActionTest extends TestCase
     {
         return new class( $published, $active, $failing ) implements expWorkflowTranslationPort {
             public $approved = array();
-            public function __construct( private $published, private array $active, private array $failing ) {}
+            private $published;
+            private array $active;
+            private array $failing;
+            public function __construct( $published, array $active, array $failing ) { $this->published = $published; $this->active = $active; $this->failing = $failing; }
             public function publishedVersion( $objectId ) { return $this->published; }
             public function targetLanguages( $objectId ) { return array( 'eng-GB', 'fre-FR' ); }
             public function hasActiveJob( $objectId, $language, $toVersion ) { return in_array( $language, $this->active, true ); }
@@ -92,7 +95,9 @@ class expWorkflowTranslationCheckActionTest extends TestCase
     private function realPort( array $state, bool $active ): expWorkflowExpAiTranslationPort
     {
         return new class( $state, $active ) extends expWorkflowExpAiTranslationPort {
-            public function __construct( private array $s, private bool $a ) {}
+            private array $s;
+            private bool $a;
+            public function __construct( array $s, bool $a ) { $this->s = $s; $this->a = $a; }
             protected function state( $objectId, $language ) { return $this->s; }
             protected function jobActive( $uuid ) { return $this->a && $uuid !== ''; }
         };

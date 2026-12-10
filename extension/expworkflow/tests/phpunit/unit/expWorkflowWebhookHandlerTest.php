@@ -33,7 +33,8 @@ class expWorkflowWebhookHandlerTest extends TestCase
     private function source( ?expWorkflowHook $hook ): expWorkflowHookSource
     {
         return new class( $hook ) implements expWorkflowHookSource {
-            public function __construct( private ?expWorkflowHook $hook ) {}
+            private ?expWorkflowHook $hook;
+            public function __construct( ?expWorkflowHook $hook ) { $this->hook = $hook; }
             public function fetchByName( $name ) { return $this->hook; }
             public function fetchById( $id ) { return $this->hook; }
             public function enabledMatching( $identifier, $transition, $stage ) { return array(); }
@@ -58,8 +59,9 @@ class expWorkflowWebhookHandlerTest extends TestCase
             new expWorkflowOutwardGate( new expWorkflowArrayOutwardLedger(), static function () { return true; } ),
             $callbackSource, $callbackSettings, $logs ) extends expWorkflowWebhookHandler
         {
-            public function __construct( $h, $s, $sec, $st, $c, $i, $g, $src, $set, private array &$sink )
-            {
+            private $sink;
+            public function __construct( $h, $s, $sec, $st, $c, $i, $g, $src, $set, array &$sink )
+            { $this->sink = &$sink;
                 parent::__construct( $h, $s, $sec, $st, $c, $i, $g, $src, $set );
             }
             protected function log( string $message, string $level = 'error' ): void
@@ -82,7 +84,8 @@ class expWorkflowWebhookHandlerTest extends TestCase
         $job->setAttribute( 'payload', json_encode( $payload + array( 'instance' => 'inst-1', 'history' => 3, 'hook' => 4, 'snapshot' => $this->snapshot() ) ) );
         $context = new class( $job ) extends expQueueContext
         {
-            public function __construct( private expQueueJob $j ) {}
+            private expQueueJob $j;
+            public function __construct( expQueueJob $j ) { $this->j = $j; }
             public function job() { return $this->j; }
             public function attempt() { return (int) $this->j->attribute( 'attempts' ); }
         };
@@ -153,7 +156,8 @@ class expWorkflowWebhookHandlerTest extends TestCase
         $job->setAttribute( 'payload', json_encode( array( 'instance' => 'i', 'hook' => 4 ) ) );
         $context = new class( $job ) extends expQueueContext
         {
-            public function __construct( private expQueueJob $j ) {}
+            private expQueueJob $j;
+            public function __construct( expQueueJob $j ) { $this->j = $j; }
             public function attempt() { return 1; }
         };
         $result = $this->handler( $this->hook() )->run( $job, $context );

@@ -12,7 +12,8 @@ class expWorkflowHookDispatcherTest extends TestCase
     private function source( array $hooks ): expWorkflowHookSource
     {
         return new class( $hooks ) implements expWorkflowHookSource {
-            public function __construct( private array $hooks ) {}
+            private array $hooks;
+            public function __construct( array $hooks ) { $this->hooks = $hooks; }
             public function fetchByName( $name )
             {
                 foreach ( $this->hooks as $h )
