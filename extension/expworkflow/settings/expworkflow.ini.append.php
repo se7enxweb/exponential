@@ -19,6 +19,16 @@ SweepGrace=300
 # gives up (D:fix-workflow-runtime-robustness/10).
 SweepMaxAttempts=5
 
+[PublishGate]
+# Pages in preparation: a hidden node whose object has the remote id prefix expai-page- (set by expai). Both
+# settings must be enabled, content_hide must be an operation (workflow.ini [OperationSettings], set by this
+# extension) and the gate must be in the content/hide/before workflow (install-gate), or nothing passes.
+# A page counts only with the site data row expai writes with it (expai-page-prepared-<object id>).
+# enabled: a publication whose every location lies below such a page (or is the page itself) passes the gate.
+PassHiddenPreparation=enabled
+# enabled: showing such a page (content/hide, trigger pre_hide) waits for the workflow bound to the page.
+ReviewRelease=enabled
+
 [Overview]
 # Seconds after which a content stuck in a stage is flagged in the publishing overview. D:add-workflow-admin-ui/10
 WatcherWarnAfter=3600

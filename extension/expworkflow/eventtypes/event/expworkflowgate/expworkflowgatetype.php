@@ -17,12 +17,16 @@ class expWorkflowGateType extends eZWorkflowEventType
     public function __construct()
     {
         parent::__construct( self::WORKFLOW_TYPE_STRING, ezpI18n::tr( 'extension/expworkflow', 'Workflow publish gate' ) );
-        $this->setTriggerTypes( array( 'content' => array( 'publish' => array( 'before' ) ) ) );
+        // content/hide/before: the release of a page in preparation.
+        $this->setTriggerTypes( array( 'content' => array( 'publish' => array( 'before' ), 'hide' => array( 'before' ) ) ) );
     }
 
     public function execute( $process, $event )
     {
         $parameters = $process->attribute( 'parameter_list' );
+        if ( ( $parameters['module_function'] ?? '' ) === 'hide' || ( isset( $parameters['node_id'] ) && !isset( $parameters['object_id'] ) ) )
+            return $this->executeRelease( $process, (int) ( $parameters['node_id'] ?? 0 ) );
+
         $objectId = (int) ( $parameters['object_id'] ?? 0 );
         $versionNo = (int) ( $parameters['version'] ?? 0 );
         $object = eZContentObject::fetch( $objectId );
@@ -30,6 +34,84 @@ class expWorkflowGateType extends eZWorkflowEventType
         if ( !$object || !$version )
             return eZWorkflowType::STATUS_WORKFLOW_CANCELLED;
 
+        // Into a hidden page in preparation: its release is reviewed instead.
+        $repository = new expWorkflowDbInstanceRepository();
+        if ( !$repository->runningForVersion( $objectId, $versionNo ) && expWorkflowPreparation::passes( $object, $version ) )
+            return eZWorkflowType::STATUS_ACCEPTED;
+
+        list( $outcome, $instance ) = $this->decideLoop( $process, $object, $version, false );
+        $processId = (int) $process->attribute( 'id' );
+
+        switch ( expWorkflowGateDecision::statusName( $outcome ) )
+        {
+            case 'deferred':
+                // The cron re-run finds the instance through the process. D:add-workflow-runtime/2
+                if ( isset( $instance ) && $instance && $instance->processId !== $processId )
+                {
+                    $instance->processId = $processId;
+                    $repository->saveFields( $instance, array( 'processId' ) ); // D:fix-workflow-runtime-robustness/7
+                }
+                return eZWorkflowType::STATUS_DEFERRED_TO_CRON_REPEAT;
+            case 'cancelled':
+                if ( $outcome === expWorkflowGateDecision::OUTCOME_CANCEL_SUPERSEDED )
+                {
+                    // The old pending version was replaced by the reviewer's copy; no stray draft stays. D:add-workflow-review-options/6
+                    $version->setAttribute( 'status', eZContentObjectVersion::STATUS_ARCHIVED );
+                    $version->sync();
+                    return eZWorkflowType::STATUS_WORKFLOW_CANCELLED;
+                }
+                // As eZApproveType::checkApproveCollaboration() does on a denial.
+                $version->setAttribute( 'status', eZContentObjectVersion::STATUS_DRAFT );
+                $version->sync();
+                return eZWorkflowType::STATUS_WORKFLOW_CANCELLED;
+        }
+        return eZWorkflowType::STATUS_ACCEPTED;
+    }
+
+    /**
+     * Showing a hidden page in preparation (content/hide/before): the workflow bound to the page decides on its
+     * published version. Hiding, and showing any other node, pass. A cancelled release leaves the node hidden and the
+     * version as it is.
+     */
+    protected function executeRelease( $process, $nodeId )
+    {
+        $node = $nodeId > 0 ? eZContentObjectTreeNode::fetch( $nodeId ) : null;
+        if ( !$node instanceof eZContentObjectTreeNode || !expWorkflowPreparation::isHeldRelease( $node ) )
+            return eZWorkflowType::STATUS_ACCEPTED;
+        $object = $node->object();
+        $version = $object ? $object->currentVersion() : false;
+        if ( !$object || !$version )
+            return eZWorkflowType::STATUS_WORKFLOW_CANCELLED;
+
+        list( $outcome, $instance ) = $this->decideLoop( $process, $object, $version, true );
+        switch ( expWorkflowGateDecision::statusName( $outcome ) )
+        {
+            case 'deferred':
+                $processId = (int) $process->attribute( 'id' );
+                if ( $instance && $instance->processId !== $processId )
+                {
+                    $instance->processId = $processId;
+                    ( new expWorkflowDbInstanceRepository() )->saveFields( $instance, array( 'processId' ) );
+                }
+                return eZWorkflowType::STATUS_DEFERRED_TO_CRON_REPEAT;
+            case 'cancelled':
+                return eZWorkflowType::STATUS_WORKFLOW_CANCELLED;
+        }
+        return eZWorkflowType::STATUS_ACCEPTED;
+    }
+
+    /**
+     * The decision rounds of the gate for one version: start and submit are performed, then decided again.
+     *
+     * @param bool $release the show operation of a page in preparation: no reviewer-copy handling, and a finished
+     *                      instance counts only when it is this process's, so an earlier accepted release does not
+     *                      show the page again unreviewed.
+     * @return array the final outcome and the instance it was decided on (or null)
+     */
+    protected function decideLoop( $process, eZContentObject $object, $version, $release )
+    {
+        $objectId = (int) $object->attribute( 'id' );
+        $versionNo = (int) $version->attribute( 'version' );
         // First run: the publishing user. Later runs come from cron, where nobody is logged in. D:add-workflow-runtime/2b
         if ( (int) $process->attribute( 'user_id' ) === 0 )
             $process->setAttribute( 'user_id', eZUser::currentUser()->id() );
@@ -41,12 +123,22 @@ class expWorkflowGateType extends eZWorkflowEventType
         $outcome = expWorkflowGateDecision::OUTCOME_ACCEPT;
         // Once, for the first round: who the stages of other running instances of the object keep from publishing. The
         // workflow system user (approved publish by the cron part) is exempt; so are the instance's own versions, which
-        // restrictedBy() skips.
-        $lock = $this->editLock( $objectId, $userId, $versionNo );
+        // restrictedBy() skips. Showing a page in preparation is no publish: no lock there.
+        $lock = $release ? null : $this->editLock( $objectId, $userId, $versionNo );
         $submittedHere = false; // only this run's start/submit earns a notice, never the cron re-run. D:fix-workflow-browser-findings/5
+        $instance = null;
+        $own = array();
         for ( $round = 0; $round < self::MAX_ROUNDS; $round++ )
         {
-            $instance = $repository->runningForVersion( $objectId, $versionNo ) ?: $repository->newestFinishedForVersion( $objectId, $versionNo );
+            $instance = $repository->runningForVersion( $objectId, $versionNo );
+            if ( $instance )
+                $own[] = $instance->id;
+            else
+            {
+                $finished = $repository->newestFinishedForVersion( $objectId, $versionNo );
+                if ( $finished && ( !$release || $finished->processId === $processId || in_array( $finished->id, $own, true ) ) )
+                    $instance = $finished;
+            }
             $definition = $instance ? $this->definition( $instance ) : null;
             $stage = $definition ? $definition->stage( $instance->stage ) : null;
             $kind = (string) ( $stage['kind'] ?? '' );
@@ -61,8 +153,8 @@ class expWorkflowGateType extends eZWorkflowEventType
                 'bound' => $instance ? false : $this->boundDefinition( $repository, $engine, $object, $version ) !== null,
                 'processId' => $processId,
                 'cancelledProcess' => $this->isCancelledProcess( $processId, $objectId, $versionNo, (int) $process->attribute( 'created' ) ),
-                'rebaseOf' => !$instance && $repository->runningForEditVersion( $objectId, $versionNo ) !== null,
-                'superseded' => !$instance && $repository->supersededVersion( $objectId, $versionNo ),
+                'rebaseOf' => !$release && !$instance && $repository->runningForEditVersion( $objectId, $versionNo ) !== null,
+                'superseded' => !$release && !$instance && $repository->supersededVersion( $objectId, $versionNo ),
                 'editLocked' => $round === 0 && $lock ? $lock['stage'] : '',
             ) );
             $outcome = $result['outcome'];
@@ -150,32 +242,10 @@ class expWorkflowGateType extends eZWorkflowEventType
         if ( in_array( $outcome, array( expWorkflowGateDecision::OUTCOME_START, expWorkflowGateDecision::OUTCOME_SUBMIT, expWorkflowGateDecision::OUTCOME_REBASE ), true ) )
             $outcome = expWorkflowGateDecision::OUTCOME_CANCEL_TO_DRAFT;
 
-        switch ( expWorkflowGateDecision::statusName( $outcome ) )
-        {
-            case 'deferred':
-                // The cron re-run finds the instance through the process. D:add-workflow-runtime/2
-                if ( isset( $instance ) && $instance && $instance->processId !== $processId )
-                {
-                    $instance->processId = $processId;
-                    $repository->saveFields( $instance, array( 'processId' ) ); // D:fix-workflow-runtime-robustness/7
-                }
-                if ( $submittedHere && isset( $instance ) && $instance && $definition )
-                    expWorkflowNotifications::instance()->submitted( $instance, $definition, $version, $userId );
-                return eZWorkflowType::STATUS_DEFERRED_TO_CRON_REPEAT;
-            case 'cancelled':
-                if ( $outcome === expWorkflowGateDecision::OUTCOME_CANCEL_SUPERSEDED )
-                {
-                    // The old pending version was replaced by the reviewer's copy; no stray draft stays. D:add-workflow-review-options/6
-                    $version->setAttribute( 'status', eZContentObjectVersion::STATUS_ARCHIVED );
-                    $version->sync();
-                    return eZWorkflowType::STATUS_WORKFLOW_CANCELLED;
-                }
-                // As eZApproveType::checkApproveCollaboration() does on a denial.
-                $version->setAttribute( 'status', eZContentObjectVersion::STATUS_DRAFT );
-                $version->sync();
-                return eZWorkflowType::STATUS_WORKFLOW_CANCELLED;
-        }
-        return eZWorkflowType::STATUS_ACCEPTED;
+        // The cron re-run finds the instance through the process (the callers store it); a start or submit made by this run is announced.
+        if ( $submittedHere && $instance && $definition && expWorkflowGateDecision::statusName( $outcome ) === 'deferred' )
+            expWorkflowNotifications::instance()->submitted( $instance, $definition, $version, $userId );
+        return array( $outcome, $instance );
     }
 
     /**

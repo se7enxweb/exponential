@@ -13,6 +13,10 @@ Listeners[]=module/functionlist@expWorkflowStageLimitation::functionList
 Listeners[]=content/state/assign@expWorkflowStateTriggerListener::onStateAssign
 # Queues an instance check after a version is stored: condition transitions. D:add-workflow-condition-transitions/5
 Listeners[]=content/cache/version@expWorkflowConditionSaveListener::onVersionStored
+# Keeps a page in preparation hidden on the ways that show a node without the hide operation (edit form, content job).
+Listeners[]=content/show@expWorkflowPreparation::mayShow
+# Keeps what passed below a page in preparation there until the page is released (move, added location).
+Listeners[]=content/relocate@expWorkflowPreparation::mayRelocate
 
 # The page acts only on a signed link; nothing is shown without one. D:add-workflow-mail-approval-links/11
 [SiteAccessSettings]

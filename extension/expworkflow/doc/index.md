@@ -622,6 +622,46 @@ down) does not abort the publish: it is logged, an existing instance gets the hi
 outcome is `cancel_to_draft`. A sent-back draft sent again after a cancel starts a new instance: its new process is
 younger than the cancel.
 
+### Pages in preparation
+
+A page the assistant of expai writes is published hidden: its object carries the remote id prefix `expai-page-`, expai
+stores the site data row `expai-page-prepared-<object id>` with that remote id, and its node is hidden (`is_hidden`);
+containers and entries are published below it. The site data row is the proof: a remote id can be set through other
+interfaces (the services, imports, tools), so an object with the prefix but without the row is not a page in
+preparation and is gated as any other. Settings in `expworkflow.ini [PublishGate]`:
+
+- `PassHiddenPreparation=enabled`: a publication passes the gate (`accept`, no instance) when every location it has
+  or gets lies in the subtree of such a hidden page (the page node included; for the page's first publication its new
+  location is hidden and its object has the prefix). A second, visible location is enough to be gated as before; so
+  is a publication below a hidden node without the prefix, or below the page once it is visible.
+- `ReviewRelease=enabled`: the gate is also an event of `content/hide/before` (trigger `pre_hide`). Showing such a page
+  runs the binding for the page and its published version, as for a publication: `start`, `submit`, `defer`. The
+  operation is held until the workflow reaches `published` and the kernel's `workflow.php` cron run resumes it; then
+  the subtree is shown and the kernel event `content/hide` lets explayouts publish the page's layout. A send-back
+  (`cancel_to_draft`) cancels the held operation: the page stays hidden, its published version is not touched, and the
+  history holds the reviewer's comment. A later show is reviewed again (the editor's next release submits the
+  instance again); an instance finished by an earlier release does not count for a new one. Hiding, and showing any
+  other node, pass.
+- A page counts as in preparation by its proof row alone, so changing its remote id changes nothing. A publication
+  passes only when every page in preparation above its locations is bound to a workflow (an unbound page is shown
+  without a review).
+- Nothing passes unless both are enabled, `content_hide` is in `workflow.ini [OperationSettings]
+  AvailableOperationList[]` (set by this extension) and the gate is in the `content/hide/before` workflow
+  (`install-gate`): otherwise the tree would go live unreviewed.
+- A second release while the first is held starts nothing new: the kernel resumes the stored operation and its
+  process (one process per node), the gate decides again on the same instance.
+- The review covers the hide operation (`content/hide`). The ways that show a node without that operation ask the
+  kernel filter `content/show` first: the edit form (`FutureNodeHiddenState_<parent>=visible`) and the content job
+  `reveal`. This extension's listener (`expWorkflowPreparation::mayShow()`, `site.ini [Event] Listeners[]`) keeps a
+  page in preparation hidden there while `ReviewRelease` is enabled; the workflow actions `hide`/`unhide` refuse in the
+  same way. `[Event] Listeners[]` is attached to web requests only, and a command reads no extension settings: for the
+  content job worker add `[RunnableSettings] Listeners[]=content/show@expWorkflowPreparation::mayShow` to
+  `settings/override/site.ini.append.php`. The same holds for the filter `content/relocate`
+  (`expWorkflowPreparation::mayRelocate()`), asked by moving a node and by adding a location: content that passed below a
+  page in preparation cannot leave the page before the release. Not covered: the moderation and review-hold actions of the kernel
+  (`changeHideStatus()` without the operation; they raise `content/hide`) and a direct
+  `eZContentObjectTreeNode::unhideSubTree()` in other code.
+
 ### Concurrency and failure handling
 
 - A due timer or a finished job whose fire loses to a concurrent change of the instance (a vote, a reviewer edit, a

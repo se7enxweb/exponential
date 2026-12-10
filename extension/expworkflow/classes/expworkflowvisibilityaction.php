@@ -24,6 +24,12 @@ abstract class expWorkflowVisibilityAction implements expWorkflowAction
         {
             if ( (bool) $node->attribute( 'is_hidden' ) === $hidden )
                 continue;
+            // Showing a page in preparation is the reviewed hide operation; an action must not go around it.
+            if ( !$hidden && expWorkflowPreparation::isHeldRelease( $node ) )
+            {
+                eZDebug::writeWarning( 'Node ' . (int) $node->attribute( 'node_id' ) . ' is a page in preparation: it is shown by its reviewed release, not by the unhide action.', __METHOD__ );
+                continue;
+            }
             if ( $hidden )
                 eZContentObjectTreeNode::hideSubTree( $node );
             else
@@ -33,6 +39,8 @@ abstract class expWorkflowVisibilityAction implements expWorkflowAction
                 array( (int) $node->attribute( 'node_id' ) ),
                 array( (int) $node->attribute( 'contentobject_id' ) ) ) );
             eZSearch::updateNodeVisibility( (int) $node->attribute( 'node_id' ), $hidden ? 'hide' : 'show' );
+            // Listeners of content/hide (e.g. a layout waiting for its page) learn of the change as from the operation.
+            ezpEvent::getInstance()->notify( 'content/hide', array( (int) $node->attribute( 'node_id' ), $hidden ) );
         }
     }
 

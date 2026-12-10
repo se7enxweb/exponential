@@ -10,8 +10,11 @@
    - `--write-files`: rewrite `share/db_schema.dba` and `sql/*/schema*` (development only).
    Then `php extension/expworkflow/bin/php/install-gate.php -s <siteaccess>` puts the publish gate event at the end
    of the `content/publish/before` workflow (creating group, workflow and trigger when there is none); it is
-   idempotent. `--check` only reports (gate missing or twice, workflow system user, `AvailableEventTypes[]`), exit
-   code 1 on a problem.
+   idempotent. With `[PublishGate] ReviewRelease=enabled` (the default) it also puts the gate into the
+   `content/hide/before` workflow (its own workflow "Editorial workflows: release", or at the end of an existing one),
+   where it reviews the release of a page in preparation (`doc/index.md`, "Pages in preparation"). `--check` only
+   reports (gate missing or twice in either trigger, workflow system user, `AvailableEventTypes[]`, `content_hide`
+   missing in `AvailableOperationList[]`), exit code 1 on a problem.
    To hold deleting, moving, hiding or removing locations as well, run
    `php extension/expworkflow/bin/php/install-gate.php -s <siteaccess> --operations=delete,move,hide,removelocation`
    (any subset). It puts the change gate event into the `content/<operation>/before` workflow, creating the trigger
@@ -185,7 +188,9 @@ unpublished version without it.
    transition: older code does not know the trigger and reports it as invalid. Clear all caches after deploying the
    newer code too, so the new `content/cache/version` listener is registered.
 1. Let no instance wait in a waiting stage: look at them with `show.php --object=<id>`, fire or cancel them.
-2. Remove the gate event from the workflow of the `content/publish/before` trigger in the kernel's workflow admin.
+2. Remove the gate event from the workflow of the `content/publish/before` trigger in the kernel's workflow admin,
+   and the `content/hide/before` trigger with its workflow "Editorial workflows: release". A page release the gate
+   holds is dropped when its process is removed; the page stays hidden.
 3. Deactivate the extension and clear all caches.
 
 Step 1 is mandatory. What happens to a publication still waiting at the gate when step 2 removes the gate was

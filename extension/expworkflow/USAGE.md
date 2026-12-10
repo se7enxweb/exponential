@@ -7,7 +7,7 @@ long options use the `=` form. Files are `extension/expworkflow/bin/php/<command
 | Command | Options | Does |
 |---|---|---|
 | `install-schema` | `--install`, `--check`, `--print=<engine>`, `--write-files` | creates or upgrades the tables |
-| `install-gate` | `--check`, `--operations=<list>` | puts the publish gate into the `content/publish/before` workflow; with `--operations=delete,move,hide,removelocation` (any subset) puts the change gate into the `content/<operation>/before` workflows instead; `--operations=register` (also in the same list) puts the account gate into `user/register/before` and `user/activation/before` (needs `AvailableOperationList[]=user_activation`); `--check` also reports every operation that has a rule or a gate (installed once, missing, twice, not in `AvailableOperationList[]`); the INI line is not written, see INSTALL.md |
+| `install-gate` | `--check`, `--operations=<list>` | puts the publish gate into the `content/publish/before` workflow, with `ReviewRelease` also into `content/hide/before`; with `--operations=delete,move,hide,removelocation` (any subset) puts the change gate into the `content/<operation>/before` workflows instead; `--operations=register` (also in the same list) puts the account gate into `user/register/before` and `user/activation/before` (needs `AvailableOperationList[]=user_activation`); `--check` also reports every operation that has a rule or a gate (installed once, missing, twice, not in `AvailableOperationList[]`); the INI line is not written, see INSTALL.md |
 | `import-definition` | `--file=<path>`, `--publish` | stores a definition as a draft, optionally publishes it |
 | `start` | `--object=<id>`, `--version=<n>`, `--user=<id>` | starts the bound workflow (permission as a web request) |
 | `fire` | `--instance=<uuid>`, `--transition=<id>`, `--user=<id>`, `--note=<text>` | fires a person transition |
@@ -40,6 +40,12 @@ cron interval. A version whose publish the gate deferred is finished by the kern
 part: `php runcronjobs.php -s <sa> frequent`); a version that no kernel process waits for (a new object whose first
 publish the gate sent back to draft, or a fire from the Workflow tab, the dashboard, `fire.php`, a timer or a job) is
 published by the cron part `expworkflow` (`php runcronjobs.php -s <sa> expworkflow`) as the version's creator.
+
+Pages the assistant (expai) prepares are published hidden; the publications into such a page pass the gate, and
+showing the page (Reveal in the admin, or expai's Release) is what the workflow bound to the page reviews: the page
+stays hidden until a reviewer accepts and the `frequent` cron part runs; a send-back drops the release, the page stays
+hidden and can be changed and released again (`[PublishGate] PassHiddenPreparation`, `ReviewRelease`; `doc/index.md`,
+"Pages in preparation").
 
 The setting `[Actions] List[]` in `expworkflow.ini` lists the action names a definition may refer to (`notify`,
 `hide`, `unhide`, `webhook`, `expai.draft`, `expai.translation.check`, `approval_mail`, `newsletter.send`).

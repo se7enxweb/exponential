@@ -295,4 +295,84 @@ class expWorkflowGateInstallerTest extends expWorkflowDatabaseTestCase
             self::assertSame( 0, $code, $out );
         } );
     }
+
+    /** @return int workflow ids of the content/hide/before triggers */
+    private function releaseWorkflows()
+    {
+        return array_map( static function ( $t ) { return (int) $t->attribute( 'workflow_id' ); },
+            eZTrigger::fetchList( array( 'module' => 'content', 'function' => 'hide', 'connectType' => 'b' ) ) ?: array() );
+    }
+
+    private function withReviewRelease( $value, callable $call )
+    {
+        $ini = eZINI::instance( 'expworkflow.ini' );
+        $old = $ini->hasVariable( 'PublishGate', 'ReviewRelease' ) ? $ini->variable( 'PublishGate', 'ReviewRelease' ) : null;
+        $ini->setVariable( 'PublishGate', 'ReviewRelease', $value );
+        try
+        {
+            return $call();
+        }
+        finally
+        {
+            if ( $old === null )
+                $ini->removeSetting( 'PublishGate', 'ReviewRelease' );
+            else
+                $ini->setVariable( 'PublishGate', 'ReviewRelease', $old );
+        }
+    }
+
+    /** The release gets its own workflow in the content/hide/before trigger; a second run changes nothing. */
+    public function testReleaseTriggerIsCreatedOnceWithItsOwnWorkflow(): void
+    {
+        $this->withReviewRelease( 'enabled', function () {
+            $publish = $this->triggerWith( array( 'event_ezapprove' ) );
+            self::assertSame( 'create', expWorkflowGateInstaller::installRelease() );
+            $release = $this->releaseWorkflows();
+            self::assertCount( 1, $release );
+            self::assertNotSame( $publish, $release[0], 'not the publish workflow: its approval expects a publication' );
+            self::assertSame( array( self::GATE ), $this->types( $release[0] ) );
+            self::assertSame( expWorkflowGateInstaller::RELEASE_NAME, eZWorkflow::fetch( $release[0] )->attribute( 'name' ) );
+            self::assertSame( array( 'event_ezapprove' ), $this->types( $publish ) );
+            self::assertSame( 'none', expWorkflowGateInstaller::installRelease() );
+            self::assertCount( 1, $this->releaseWorkflows() );
+            self::assertSame( array( self::GATE ), $this->types( $release[0] ) );
+        } );
+    }
+
+    public function testGateIsAppendedToAnExistingHideWorkflow(): void
+    {
+        $this->withReviewRelease( 'enabled', function () {
+            $workflow = eZWorkflow::create( 14 );
+            $workflow->setAttribute( 'name', 'Site hide workflow' );
+            $workflow->setAttribute( 'version', 0 );
+            $workflow->store();
+            $id = (int) $workflow->attribute( 'id' );
+            eZTrigger::createNew( 'content', 'hide', 'b', $id );
+            self::assertSame( 'append', expWorkflowGateInstaller::installRelease() );
+            self::assertSame( array( self::GATE ), $this->types( $id ) );
+            self::assertSame( 'none', expWorkflowGateInstaller::installRelease() );
+        } );
+    }
+
+    public function testCheckReportsAMissingReleaseGate(): void
+    {
+        $this->withReviewRelease( 'enabled', function () {
+            $this->triggerWith( array( self::GATE ) );
+            self::assertArrayHasKey( 'release-gate-missing', expWorkflowGateInstaller::check() );
+            expWorkflowGateInstaller::installRelease();
+            self::assertArrayNotHasKey( 'release-gate-missing', expWorkflowGateInstaller::check() );
+            self::assertArrayNotHasKey( 'release-operation-unavailable', expWorkflowGateInstaller::check(),
+                'expworkflow\'s workflow.ini makes content_hide an operation' );
+        } );
+    }
+
+    public function testNothingForTheReleaseWhileReviewReleaseIsDisabled(): void
+    {
+        $this->withReviewRelease( 'disabled', function () {
+            $this->triggerWith( array( self::GATE ) );
+            self::assertSame( 'none', expWorkflowGateInstaller::installRelease() );
+            self::assertSame( array(), $this->releaseWorkflows() );
+            self::assertArrayNotHasKey( 'release-gate-missing', expWorkflowGateInstaller::check() );
+        } );
+    }
 }

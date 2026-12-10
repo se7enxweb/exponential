@@ -11,6 +11,9 @@ class expWorkflowGateInstaller
 {
     const NAME = 'Editorial workflows';
 
+    /** The workflow of the content/hide/before trigger the installer creates. */
+    const RELEASE_NAME = 'Editorial workflows: release';
+
     /** @return array The facts of expWorkflowGateInstallerLogic for one trigger function, read from the installation. */
     public static function facts( $function = 'publish' )
     {
@@ -31,12 +34,37 @@ class expWorkflowGateInstaller
             'available' => in_array( expWorkflowGateInstallerLogic::eventType( $function ), eZINI::instance( 'workflow.ini' )->variable( 'EventSettings', 'AvailableEventTypes' ), true ),
         );
         if ( $function === 'publish' )
+        {
             $facts['systemUser'] = self::systemUserFacts();
+            $facts['releaseTrigger'] = self::releaseTrigger();
+            $facts['reviewRelease'] = expWorkflowPreparation::reviewRelease();
+            $facts['hideOperation'] = eZOperationHandler::operationIsAvailable( 'content_hide' );
+        }
         else if ( $function === 'activation' )
             $facts['operationAvailable'] = eZOperationHandler::operationIsAvailable( 'user_activation' );
         else if ( $function !== 'register' ) // the kernel runs user/register without a list entry
             $facts['operationAvailable'] = eZOperationHandler::operationIsAvailable( 'content_' . $function );
         return $facts;
+    }
+
+    /** @return array|null workflow_id and events of the first content/hide/before trigger, null without one */
+    protected static function releaseTrigger()
+    {
+        $found = eZTrigger::fetchList( array( 'module' => 'content', 'function' => 'hide', 'connectType' => 'b' ) );
+        if ( !$found )
+            return null;
+        $workflowId = (int) $found[0]->attribute( 'workflow_id' );
+        $events = array();
+        foreach ( eZWorkflowEvent::fetchFilteredList( array( 'workflow_id' => $workflowId, 'version' => 0 ), false ) as $row )
+            $events[] = $row['workflow_type_string'];
+        return array( 'workflow_id' => $workflowId, 'events' => $events );
+    }
+
+    /** @return string[] event types of the content/hide/before workflow (empty without the trigger) */
+    public static function releaseEvents()
+    {
+        $trigger = self::releaseTrigger();
+        return $trigger ? $trigger['events'] : array();
     }
 
     /** @return array id, exists, missing ("group/state" of published definitions the system user may not assign). D:add-workflow-runtime/5 */
@@ -174,8 +202,34 @@ class expWorkflowGateInstaller
         return $actions;
     }
 
-    /** @return int Id of the new, enabled and published workflow in the group "Editorial workflows" (created if missing) */
-    protected static function createWorkflow( $userId, $function = 'publish' )
+    /**
+     * Puts the gate into the content/hide/before workflow, so showing a hidden page in preparation is reviewed.
+     * Idempotent; does nothing while `[PublishGate] ReviewRelease` is disabled.
+     *
+     * @param int $userId Creator of a new group and workflow
+     * @return string expWorkflowGateInstallerLogic::ACTION_* that was carried out
+     */
+    public static function installRelease( $userId = 0 )
+    {
+        $userId = $userId > 0 ? (int) $userId : expWorkflowStateSync::systemUserId();
+        $action = expWorkflowGateInstallerLogic::releaseAction( self::facts() );
+        if ( $action === expWorkflowGateInstallerLogic::ACTION_NONE )
+            return $action;
+        $db = eZDB::instance();
+        $db->begin();
+        if ( $action === expWorkflowGateInstallerLogic::ACTION_CREATE )
+            eZTrigger::createNew( 'content', 'hide', 'b', self::createWorkflow( (int) $userId, 'publish', self::RELEASE_NAME ) );
+        else
+            self::addGateEvent( (int) self::releaseTrigger()['workflow_id'] );
+        $db->commit();
+        return $action;
+    }
+
+    /**
+     * Its own workflow, not the publish workflow: other events of that one (an approval) expect a publication.
+     * @return int Id of the new, enabled and published workflow in the group "Editorial workflows" (created if missing)
+     */
+    protected static function createWorkflow( $userId, $function = 'publish', $name = self::NAME )
     {
         $group = null;
         foreach ( eZWorkflowGroup::fetchList() as $candidate )
@@ -190,7 +244,7 @@ class expWorkflowGateInstaller
             $group->store();
         }
         $workflow = eZWorkflow::create( $userId );
-        $workflow->setAttribute( 'name', self::NAME );
+        $workflow->setAttribute( 'name', $name );
         $workflow->setAttribute( 'version', 0 );
         $workflow->store();
         $workflowId = (int) $workflow->attribute( 'id' );

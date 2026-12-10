@@ -144,6 +144,14 @@ D:add-workflow-runtime/2, /3, /5, /13):
   running, approved, closed, cancelled); its rule for approved mirrors `expWorkflowEngine::isFinal()`: change both
   together. D:add-newsletter-workflow-approval/3
 
+- Pages in preparation: the pass rule lives in `expWorkflowPreparation` only and fails
+  closed (both `[PublishGate]` settings, `content_hide` in `AvailableOperationList[]`, gate in `content/hide/before`).
+  The release path of `expWorkflowGateType` never changes the version's status (it is published), and a finished
+  instance counts for a release only when it belongs to that process. Do not connect the publish workflow to
+  `content/hide/before`: its other events expect a publication. A page counts only with its proof row
+  (`isPreparedObject()`); the kernel filter `content/show` (edit form, content job `reveal`) is answered by
+  `mayShow()`, which fails closed, and the workflow actions `hide`/`unhide` refuse a held release themselves.
+
 ## Review options
 
 A repeated vote for the same transition fires when the quorum is already reached (the move after the last vote
