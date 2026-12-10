@@ -82,6 +82,8 @@ nginx with PHP-FPM keep working as before.
   CDN and LiteSpeed keep the page no longer; the time zone of new installations
 - [Cronjobs console](cronjobs-console.md), [Pausing cronjob parts](cronjob-pause.md),
   [Leaving out a cronjob part](cronjob-part-filter.md)
+- [The event content/hide and the filter content/show](content-hide-event.md): react when a node is hidden or
+  shown, or keep a hidden node hidden
 - [Log rotation and pruning](log-rotation.md), [The log viewer](log-viewer.md),
   [Request logs: 404.log and security.log](request-logs.md)
 - [Per-site settings inside extensions (multi-site hosting)](multi-site-ini-overrides.md)

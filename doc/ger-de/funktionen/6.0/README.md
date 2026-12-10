@@ -88,6 +88,8 @@ nginx mit PHP-FPM funktionieren weiter wie bisher.
   der Browser fragt; WebP/AVIF, Vorab-Erzeugung, Staging aus der Produktion, Setup > Bild-Aliase und `exp:image:alias`
 - [Cronjob-Konsole](cronjobs-in-der-konsole.md), [Cronjob-Teile pausieren](cronjobs-pausieren.md),
   [Einen Cronjob-Teil auslassen](filter-fuer-cronjob-teile.md)
+- [Das Ereignis content/hide und der Filter content/show](inhalt-verbergen-ereignis.md): reagieren, wenn ein Knoten
+  verborgen oder angezeigt wird, oder einen verborgenen Knoten verborgen halten
 - [Rotation und Bereinigung der Logs](log-rotation.md), [Der Log-Viewer](log-betrachter.md),
   [Anfrage-Logs: 404.log und security.log](anfrageprotokolle.md)
 - [Einstellungen pro Site in Erweiterungen (Hosting mehrerer Sites)](ini-ueberschreibungen-fuer-mehrere-websites.md)
