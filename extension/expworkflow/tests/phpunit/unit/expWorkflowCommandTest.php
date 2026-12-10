@@ -250,7 +250,8 @@ class expWorkflowCommandTest extends TestCase
     {
         $lines = array();
         $cli = new class( $lines ) {
-            public function __construct( public array &$lines ) {}
+            public $lines;
+            public function __construct( array &$lines ) { $this->lines = &$lines; }
             public function output( $text ) { $this->lines[] = $text; }
             public function error( $text ) { $this->lines[] = $text; }
         };

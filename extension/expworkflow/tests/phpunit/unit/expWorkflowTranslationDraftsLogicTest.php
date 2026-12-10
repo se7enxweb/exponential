@@ -12,7 +12,8 @@ class expWorkflowTranslationDraftsLogicTest extends TestCase
     {
         return new class( $rows ) {
             public $sql;
-            public function __construct( private array $rows ) {}
+            private array $rows;
+            public function __construct( array $rows ) { $this->rows = $rows; }
             public function arrayQuery( $sql ) { $this->sql = $sql; return $this->rows; }
         };
     }

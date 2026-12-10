@@ -42,7 +42,8 @@ class expWorkflowSiteEventDeliveryTest extends expWorkflowDatabaseTestCase
         $hook = new expWorkflowHook( array( 'id' => self::HOOK_ID, 'name' => 'h', 'url' => 'https://hooks.example/in', 'secret_ref' => 'main',
             'enabled' => true, 'payload_tpl' => '', 'events' => array( array( 'event' => 'newsletter.confirmed' ) ) ) );
         $this->source = new class( $hook ) implements expWorkflowHookSource {
-            public function __construct( private expWorkflowHook $hook ) {}
+            private expWorkflowHook $hook;
+            public function __construct( expWorkflowHook $hook ) { $this->hook = $hook; }
             public function fetchByName( $name ) { return $this->hook; }
             public function fetchById( $id ) { return $this->hook; }
             public function enabledMatching( $identifier, $transition, $stage ) { return array(); }

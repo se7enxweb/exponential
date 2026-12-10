@@ -23,7 +23,9 @@ class expWorkflowExpAiDraftActionTest extends TestCase
     private function reader( array $texts, string $first = 'body' ): expWorkflowDraftReader
     {
         return new class( $texts, $first ) implements expWorkflowDraftReader {
-            public function __construct( private array $texts, private string $first ) {}
+            private array $texts;
+            private string $first;
+            public function __construct( array $texts, string $first ) { $this->texts = $texts; $this->first = $first; }
             public function text( expWorkflowInstance $instance, $attribute ) { return $this->texts[$attribute] ?? null; }
             public function firstXmlTextAttribute( expWorkflowInstance $instance, $exclude ) { return $this->first; }
         };

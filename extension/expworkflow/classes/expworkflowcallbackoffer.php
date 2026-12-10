@@ -18,7 +18,9 @@ class expWorkflowCallbackOffer
      * @return array[] `array( 'transition', 'url', 'token', 'expires_at' )` each; empty when nothing is offered
      */
     public static function forDelivery( expWorkflowDefinition $definition, expWorkflowInstance $instance, expWorkflowHook $hook,
-                                        #[\SensitiveParameter] string $key, string $baseUrl ): array
+                                        // An attribute on a line of its own is a comment to PHP 7.4
+                                        #[\SensitiveParameter]
+                                        string $key, string $baseUrl ): array
     {
         $baseUrl = rtrim( trim( $baseUrl ), '/' );
         if ( $baseUrl === '' || (string) $instance->uuid === '' )
