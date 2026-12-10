@@ -3801,7 +3801,7 @@ e2a516f7c4bc0c989a595f527c163d15  doc/eng-us/bc/6.0/frankenphp.md
 0e2c6e7e224b88704ec2751a68e242f2  doc/eng-us/bc/6.0/help-content-workflow-feedback.md
 574676e730c70304294db7266381f8b6  doc/eng-us/bc/6.0/http-caching.md
 ac6e038afa43bb7abe89a1cfd1a6533e  doc/eng-us/bc/6.0/http2-and-cache-warming.md
-683192abd6345020bb088a4113f4b959  doc/eng-us/bc/6.0/httpcache.md
+5383ce85a366e3e9466592e8741f7235  doc/eng-us/bc/6.0/httpcache.md
 869d3527557d514a7afb1bb6a5062513  doc/eng-us/bc/6.0/image-aliases-on-demand.md
 2b3cb1c9f14801037ef6f761686abd69  doc/eng-us/bc/6.0/image-focal-point.md
 ca5c128dd8208e512e824d14b875859f  doc/eng-us/bc/6.0/ini-save-file-permissions.md
@@ -14215,7 +14215,7 @@ cf889b0a0d4dd069a1e712446b41dc27  doc/ger-de/bc/6.0/hilfeinhalte-dita-ebooks-rev
 51e8b49f488658854f6e5be9919c8014  doc/ger-de/bc/6.0/hilfeinhalte-pruefablauf-rueckmeldung.md
 2f85d280cc30fec78fa498042ebfa2d7  doc/ger-de/bc/6.0/http-caching.md
 43d676b154295b51022f71acc225fb5f  doc/ger-de/bc/6.0/http2-und-cache-vorwaermen.md
-f7d6972443f8f49c0afab80d82f663bf  doc/ger-de/bc/6.0/httpcache.md
+fa0c1b508316c5dcc1ecd2b6fd7ddb37  doc/ger-de/bc/6.0/httpcache.md
 4403130fa41612b509a226976f28e138  doc/ger-de/bc/6.0/inhalte-entfernen-pruefungen.md
 f7afe9eda5b02d1cb4e810857a818dd0  doc/ger-de/bc/6.0/inhaltsjobs.md
 8f0969a969c6db8b47b441c1ae4bd03b  doc/ger-de/bc/6.0/kernel-dienste.md
@@ -26998,7 +26998,7 @@ d9e6ec4058836415bdbe003c424fd159  kernel/private/classes/global_functions.php
 bd72c374868a1e4b37e6b5b3595e8c73  kernel/private/classes/httpcache/exprenderswitch.php
 ebf10ec474bec837bdfc10a5544c5404  kernel/private/classes/httpcache/ezphttpcachecontract.php
 92e8779fda4f87fd8fb93638822e96b1  kernel/private/classes/httpcache/ezphttpcacheearlyexit.php
-a8f92ad20a40ade0ac07e2c153ddb669  kernel/private/classes/httpcache/ezphttpcachelistener.php
+be93388593b7d9a83199037ab72a4dfd  kernel/private/classes/httpcache/ezphttpcachelistener.php
 fd4a2dbdf56f759504388d14823bd41f  kernel/private/classes/httpcache/ezphttpcacheworkerdebug.php
 3d8d94db15749c646d6ce41b9a5333e7  kernel/private/classes/requestrules/ezprequestcontext.php
 82656be600befd671158bc8567268934  kernel/private/classes/requestrules/ezprequestrule.php
@@ -30600,7 +30600,7 @@ c400a4746cf4d52ce9587ca3eb8a2c2c  tests/tests/kernel/classes/help/expHelpSearchH
 3646d71b8cc875024a718807727b6b27  tests/tests/kernel/classes/help/expHelpSearchViewParametersTest.php
 90347c35f56a99772336f8767c7b39b9  tests/tests/kernel/classes/help/expHelpTranslatedDocumentationTest.php
 adac5192811bf518d52266dd4a6b0e72  tests/tests/kernel/classes/help/fixtures/branch-overview-svn.txt
-e4c8eb579a5fa41d2944a361f672a541  tests/tests/kernel/classes/httpcache/ezpHttpCacheContractTest.php
+9dc2b9a81a9a1ceb15947329f7031232  tests/tests/kernel/classes/httpcache/ezpHttpCacheContractTest.php
 1f191f294be69795ae419cdf939b7b17  tests/tests/kernel/classes/httpcache/ezpHttpCacheDebugViewerTest.php
 8e0808580e979d519cc0c9347676a7c1  tests/tests/kernel/classes/httpcache/ezpHttpCacheModulePagesTest.php
 25dc20a75f24e36ceae1352fc38c31e3  tests/tests/kernel/classes/i18n/expI18nCoverageMapTest.php

@@ -193,6 +193,14 @@ SharedStateCacheTime=5
 - Jede Antwort sagt `X-Exp-Cache: HIT`, `STALE`, `MISS (reason)` oder `BYPASS (reason)`. Unter Velocity sagt eine
   Seite, die vom eigenen Antwort-Cache des Servers beantwortet wird (anonyme Besucher), außerdem `X-Cache: HIT`; ihr
   `X-Exp-Cache` ist das mit ihr gespeicherte, oft `MISS` vom Rendern, das beide Caches gefüllt hat.
+- Eine Seite aus dem Cache geht mit `Cache-Control: public, max-age=300` (weniger, wenn die Seite früher abläuft) und
+  einem `ETag` hinaus; eine Anfrage mit diesem `ETag` in `If-None-Match` wird mit `304 Not Modified` beantwortet.
+  Angemeldete Besucher erhalten `private, no-cache, must-revalidate`. Ab 6.0.15 (2026-12-10) sendet das Rendern, das
+  eine Seite für anonyme Besucher ohne Sitzung speichert (`X-Exp-Cache: MISS`), dieselben Header `Cache-Control`,
+  `ETag` und `Vary` statt des `no-cache` des Kernels und seines `Expires` in der Vergangenheit. Ein Proxy oder Browser
+  davor, der diese erste Kopie behält, behält sie damit als cachebar und prüft sie gegen den Cache. Ein Rendern, das
+  nicht gespeichert wird oder für einen angemeldeten Benutzer oder eine Sitzung gespeichert wird, behält die Header
+  des Kernels.
 - **Setup > Systeminformationen** hat einen Kasten „HTTP-Cache (rollenabhängig)“: Trefferquote über alle Server, warum
   Anfragen verfehlt haben, Einträge, Plattenbelegung, Benutzerkontexte, die letzte Leerung, die Einstellungen und
   Schaltflächen, um alles zu leeren, tote Einträge zu entfernen und die Zähler zurückzusetzen.
