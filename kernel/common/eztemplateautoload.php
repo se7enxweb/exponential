@@ -94,6 +94,9 @@ $eZTemplateOperatorArray[] = array( 'class' => 'expViewParameterOperator',
 $eZTemplateOperatorArray[] = array( 'class' => 'expCacheUntilOperator',
                                     'operator_names' => array( 'cache_until', 'seconds_until' ) );
 
+$eZTemplateOperatorArray[] = array( 'class' => 'expPageAnchorsOperator',
+                                    'operator_names' => array( 'anchors', 'anchor_id' ) );
+
 $eZTemplateOperatorArray[] = array( 'class' => 'expKernelTransferOperator',
                                     'operator_names' => array( 'transfer_tools', 'transfer_actions', 'transfer_related', 'transfer_tool' ) );
 
