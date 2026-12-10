@@ -2400,6 +2400,8 @@ return array(
       'expPageOutlineOperator'                                       => 'kernel/common/exppageoutlineoperator.php',
       'expLayoutSet'                                                 => 'kernel/classes/explayoutset.php',
       'expPageOutline'                                               => 'kernel/classes/pageoutline/exppageoutline.php',
+      'expPageOutlineTree'                                           => 'kernel/classes/pageoutline/exppageoutlinetree.php',
+      'expPageOutlineTreeOperator'                                   => 'kernel/common/exppageoutlinetreeoperator.php',
       'expPrintLinkNotes'                                            => 'kernel/classes/pageoutline/expprintlinknotes.php',
       'expRenderedHtml'                                              => 'kernel/classes/pageoutline/exprenderedhtml.php',
       'expViewParameters'                                            => 'kernel/classes/expviewparameters.php',

@@ -81,6 +81,8 @@ nginx mit PHP-FPM funktionieren weiter wie bisher.
 - [cache_until: Seiten, die pünktlich ablaufen](cache-until.md): ein Template sagt, bis wann seine Ausgabe gilt
   (`{cache_until( 'tomorrow' )}`), und View-Cache, Cache-Blöcke, HTTP-Cache, Velocity, CDN und Browser halten die Seite
   höchstens bis dahin; `seconds_until`, die Zeitzone neuer Installationen
+- [Der Gliederungsbrowser: /layout/set/outline/](gliederungsbrowser.md): jede Seite als Gliederung zum Auf- und
+  Zuklappen, jede Seite darunter öffnet sich in ihre eigene Gliederung, nachgeladen bei Bedarf; Tastatur, ohne JS, hell und dunkel
 - [Direkte Links zu Überschriften und Abschnitten: Seitenanker](page-anchors.md): ids und `#`-Links für jede
   Überschrift, jeden Abschnitt und jede Karte, eine Liste "On this page", Scrollen unter die Kopfzeile; eine
   Einstellung je Siteaccess
