@@ -391,8 +391,9 @@ class expPDODB extends eZDBInterface
     protected function failed( Throwable $e, $sql )
     {
         $this->ErrorNumber = self::errorNumberOf( $e );
-        $this->ErrorMessage = $this->mask( $e->getMessage() );
-        eZDebug::writeError( self::failedQueryMessage( '(' . $this->ErrorNumber . ') ' . $this->ErrorMessage, $sql ), __CLASS__ );
+        // The reason can repeat values of the statement; the log, errorMessage() and the exception carry it without them.
+        $this->ErrorMessage = self::reasonWithoutValues( $this->mask( $e->getMessage() ) );
+        eZDebug::writeError( self::failedQueryMessage( '(' . $this->ErrorNumber . ') ' . $this->ErrorMessage, $sql, 2000, $this->readsBackslashEscapes() ), __CLASS__ );
         // in a transaction: rolled back, then the error page or eZDBException
         $this->reportError();
         if ( $this->errorHandling == eZDB::ERROR_HANDLING_EXCEPTIONS )

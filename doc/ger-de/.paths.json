@@ -187,6 +187,7 @@
     "bc/6.0/crontab-bei-der-installation.md": "bc/6.0/installer-crontab.md",
     "bc/6.0/dateimodi.md": "bc/6.0/file-modes.md",
     "bc/6.0/dateirechte-beim-speichern-von-ini-dateien.md": "bc/6.0/ini-save-file-permissions.md",
+    "bc/6.0/datenbankfehler-ohne-werte-und-eingabepruefungen.md": "bc/6.0/failed-query-logs-and-request-checks.md",
     "bc/6.0/debug-leiste.md": "bc/6.0/debug-bar.md",
     "bc/6.0/demomodus.md": "bc/6.0/demo-mode.md",
     "bc/6.0/e-mail-einstellungen.md": "bc/6.0/mail-preferences.md",
