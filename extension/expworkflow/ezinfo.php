@@ -12,7 +12,7 @@ class expworkflowInfo
     {
         return array(
             'Name'      => 'Exponential workflow designer (expworkflow)',
-            'Version'   => "0.1.0",
+            'Version'   => "6.0.15",
             'Author'    => 'CJW Network and Exponential Foundation',
             'Copyright' => "Copyright CJW Network and Exponential Foundation. All rights reserved.",
             'License'   => "GNU General Public License v2.0 (or any later version)",
