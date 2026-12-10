@@ -4,6 +4,14 @@ Read this page before you install or update `ezstarrating`, or to find out which
 
 What each release of `ezstarrating` contains, assembled from its commits. Each line links its commit. Version bumps, merge commits and funding or package metadata that deliver nothing to a user are counted, not listed. The extension is described on its [feature page](../../eng-us/features/6.0/extensions/ezstarrating.md); the story is in the [chronicle](../../eng-us/history/extensions/ezstarrating.md).
 
+## v6.0.24 (2026-12-10)
+
+**Fixed**
+
+- The rating view no longer marks the rating up as an hReview aggregate microformat (Google Search Console: "Item does not support reviews", "Missing field rating", "Value in property votes must be positive"); a rating is described only as a schema.org AggregateRating in JSON-LD, when `ezstarrating.ini [StructuredData]` maps the class to a type Google supports reviews for and the rating has votes, off as shipped ([`37dbb0a`](https://github.com/se7enxweb/ezstarrating/commit/37dbb0a)) Upgrade note.
+
+1 version, merge or metadata commit not listed.
+
 ## v6.0.8 (2026-10-02)
 
 **Updated**
