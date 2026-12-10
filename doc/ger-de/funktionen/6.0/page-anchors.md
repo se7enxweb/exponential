@@ -121,6 +121,7 @@ getrennt.
 | `ContainerSelectors[]` | `section`, `article`, `.card` | Abschnitte und Karten: ihre erste Überschrift verlinkt auf sie |
 | `ContainerIdPrefix[<Selektor>]` | keins | Präfix für die ids einer Art von Abschnitt: `ContainerIdPrefix[.line-blog_post]=post` |
 | `ExcludeSelectors[]` | `nav`, `.exp-toc`, `.no-anchors`, `[data-anchors=off]` | nichts darin wird angefasst |
+| `ExcludeLayouts[]` | `print`, `outline` | Layouts ohne Anker (`/layout/set/print/...`) |
 | `ExistingLinkClasses[]` | `exp-anchor`, `home-anchor` | `#`-Links, die ein Template selbst schreibt |
 | `ContentSelector` | `main` | der eigene Inhalt der Seite: die Liste zählt seine Überschriften; leer: keine automatische Liste |
 | `Toc` | `enabled` | die Liste "On this page" |

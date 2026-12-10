@@ -247,6 +247,16 @@ class expPageAnchorsTest extends PHPUnit\Framework\TestCase
         $this->assertTrue( expPageAnchors::isHtmlPage( self::page( '<h2>x</h2>' ) ) );
     }
 
+    public function testExcludedLayouts()
+    {
+        $this->assertTrue( expPageAnchors::isExcludedLayout( '/layout/set/print/about', array( 'print', 'outline' ) ) );
+        $this->assertTrue( expPageAnchors::isExcludedLayout( '/eng/layout/set/Outline', array( 'print', 'outline' ) ) );
+        $this->assertFalse( expPageAnchors::isExcludedLayout( '/layout/set/opml/about', array( 'print' ) ) );
+        $this->assertFalse( expPageAnchors::isExcludedLayout( '/about/layout-set-print', array( 'print' ) ) );
+        $this->assertFalse( expPageAnchors::isExcludedLayout( '/layout/set/print/about', array() ) );
+        $this->assertSame( array( 'print', 'outline' ), expPageAnchors::optionsFromIni( eZINI::instance() )['exclude_layouts'] );
+    }
+
     public function testInjectAssets()
     {
         $options = array( 'stylesheet' => '/design/standard/stylesheets/exp_anchors.css', 'script' => '/design/standard/javascript/exp_anchors.js', 'www_dir' => '/sub' );

@@ -127,6 +127,7 @@ All in `site.ini [PageAnchorSettings]`, per siteaccess. List settings take one v
 | `ContainerSelectors[]` | `section`, `article`, `.card` | sections and cards: their first heading links to them |
 | `ContainerIdPrefix[<selector>]` | none | a prefix for the ids of a kind of container: `ContainerIdPrefix[.line-blog_post]=post` |
 | `ExcludeSelectors[]` | `nav`, `.exp-toc`, `.no-anchors`, `[data-anchors=off]` | nothing inside is touched |
+| `ExcludeLayouts[]` | `print`, `outline` | layouts the anchors stay out of (`/layout/set/print/...`) |
 | `ExistingLinkClasses[]` | `exp-anchor`, `home-anchor` | `#` links a template wrote itself |
 | `ContentSelector` | `main` | the page's own content: the list counts its headings; empty: no automatic list |
 | `Toc` | `enabled` | the "On this page" list |

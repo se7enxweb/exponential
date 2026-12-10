@@ -104,6 +104,8 @@ class expPageAnchors
         try
         {
             $options = self::optionsFromIni( eZINI::instance() );
+            if ( self::isExcludedLayout( class_exists( 'eZSys' ) ? (string)eZSys::requestURI() : '', $options['exclude_layouts'] ) )
+                return $html;
             $result = self::process( $html, $options );
             if ( $options['inject_assets'] )
                 $result = self::injectAssets( $result, $options );
@@ -134,6 +136,18 @@ class expPageAnchors
                 return false;
         }
         return true;
+    }
+
+    /**
+     * Whether the request asks for one of the layouts the anchors stay out of (/layout/set/print/...).
+     *
+     * @param string $uri
+     * @param string[] $layouts
+     * @return bool
+     */
+    public static function isExcludedLayout( $uri, array $layouts )
+    {
+        return $layouts && preg_match( '#(?:^|/)layout/set/([^/?\#]+)#', $uri, $m ) && in_array( strtolower( $m[1] ), array_map( 'strtolower', $layouts ), true );
     }
 
     /**
@@ -188,6 +202,7 @@ class expPageAnchors
         $options['link_label'] = ezpI18n::tr( 'kernel/pageanchors', (string)$read( 'LinkLabel', $options['link_label'] ) );
         $options['toc_title'] = ezpI18n::tr( 'kernel/pageanchors', (string)$read( 'TocTitle', $options['toc_title'] ) );
         $options['toc_toggle'] = ezpI18n::tr( 'kernel/pageanchors', $options['toc_toggle'] );
+        $options['exclude_layouts'] = $list( $read( 'ExcludeLayouts', array( 'print', 'outline' ) ) );
         $options['inject_assets'] = $read( 'InjectAssets', 'enabled' ) === 'enabled';
         $options['stylesheet'] = (string)$read( 'Stylesheet', '/design/standard/stylesheets/exp_anchors.css' );
         $options['script'] = (string)$read( 'Script', '/design/standard/javascript/exp_anchors.js' );
