@@ -603,8 +603,8 @@ class expAuditIndexer
                 continue;
             clearstatcache( true, $src['path'] );
             $size = (int)@filesize( $src['path'] );
-            $from = self::startFor( $src, $cursors, $node );
-            $offset = $from['cursor'] ? (int)$from['cursor']['byte_offset'] : 0;
+            $start = self::startFor( $src, $cursors, $node );
+            $offset = $start['cursor'] ? (int)$start['cursor']['byte_offset'] : 0;
             if ( $size <= $offset )
                 continue;
             $from = max( $offset, $size - $maxBytes );
@@ -621,7 +621,7 @@ class expAuditIndexer
             foreach ( $lines as $line )
             {
                 $rec = $line === '' ? null : json_decode( $line, true );
-                $row = is_array( $rec ) ? expAuditIndexRow::fromRecord( $rec, $line, $from['key'] ) : null;
+                $row = is_array( $rec ) ? expAuditIndexRow::fromRecord( $rec, $line, $start['key'] ) : null;
                 if ( $row !== null && expAuditIndexRow::matches( $row, $f ) )
                     $rows[] = $row;
             }
