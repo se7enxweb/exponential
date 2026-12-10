@@ -3,7 +3,7 @@ title: graphql.ini [GraphQLSettings]
 audience: developer, admin
 category: examples
 summary: "Die Einstellungen von [GraphQLSettings] in graphql.ini: Enabled, SiteAccessList, LibraryPath, NamingStyle, ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList ..."
-keywords: Einstellung, graphql.ini, GraphQLSettings, INI, setting, Enabled, SiteAccessList, LibraryPath, NamingStyle, ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList, Introspection, MaxDepth, MaxComplexity, MaxListLimit, DefaultListLimit, PersistedQueries, AutomaticPersistedQueries, MaxPersistedQueries, PersistedQueriesOnly, PersistedQueryDirectoryList, MaxQueryLength, ResponseCache, ResponseCacheTtl, ResponseCacheSharedDirectory, CredentialCacheTtl, CacheTags, RateLimit, RateLimitAnonymous, RateLimitWindow, RateLimitPublicKey, SchemaExtensionList, ImageAliasList, MutationsEnabled
+keywords: Einstellung, graphql.ini, GraphQLSettings, INI, setting, Enabled, SiteAccessList, LibraryPath, NamingStyle, ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList, Introspection, MaxDepth, MaxComplexity, MaxListLimit, DefaultListLimit, PersistedQueries, AutomaticPersistedQueries, MaxPersistedQueries, PersistedQueriesOnly, PersistedQueryDirectoryList, MaxQueryLength, ResponseCache, ResponseCacheTtl, ResponseCacheSharedDirectory, ResponseCacheLayoutRuleTtl, CredentialCacheTtl, CacheTags, RateLimit, RateLimitAnonymous, RateLimitWindow, RateLimitPublicKey, SchemaExtensionList, ImageAliasList, MutationsEnabled
 type: generated
 generated: exp:help:examples
 ---
@@ -377,6 +377,22 @@ Standard: leer.
 # settings/override/graphql.ini.append.php
 [GraphQLSettings]
 ResponseCacheSharedDirectory=/mnt/dfs/example/graphql
+*/ ?>
+```
+
+## ResponseCacheLayoutRuleTtl
+
+> Die Sekunden, die eine Antwort höchstens gehalten wird, die das Layout nennt, das die Regeln einer Seite geben  
+> (layout(urlAlias:), Location.layout): Eine Regeländerung lässt den Cache nicht in jeder Version von explayouts  
+> ablaufen. 0: so lange wie jede andere Antwort.  
+
+Standard: `600`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/graphql.ini.append.php
+[GraphQLSettings]
+ResponseCacheLayoutRuleTtl=600
 */ ?>
 ```
 

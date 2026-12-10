@@ -101,6 +101,9 @@ class expGraphQLContext
     /** @var bool a content of the answer could not name its tags */
     protected $cacheTagsUnknown = false;
 
+    /** @var int|null the most seconds the response cache may keep the answer (limitCacheLifetime()); null: no limit */
+    protected $cacheLifetime = null;
+
     /**
      * Notes the purge tags of a content the answer shows (its object, class, section, location, parent and path).
      *
@@ -124,6 +127,27 @@ class expGraphQLContext
     /**
      * @param string[] $tags purge tags of what the answer shows: lower-case letters and dashes, digits at the end
      */
+    /**
+     * Limits how long the response cache keeps the answer: for what can change without the expiry of the cache (a
+     * publish), such as the layout the rules give a page. The shortest limit of a request counts.
+     *
+     * @param int $seconds 0 or less: no limit
+     */
+    public function limitCacheLifetime( $seconds )
+    {
+        $seconds = (int)$seconds;
+        if ( $seconds > 0 && ( $this->cacheLifetime === null || $seconds < $this->cacheLifetime ) )
+            $this->cacheLifetime = $seconds;
+    }
+
+    /**
+     * @return int|null the most seconds the response cache may keep the answer; null: no limit
+     */
+    public function cacheLifetime()
+    {
+        return $this->cacheLifetime;
+    }
+
     public function noteCacheTags( array $tags )
     {
         foreach ( $tags as $tag )

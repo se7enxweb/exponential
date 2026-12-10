@@ -145,6 +145,18 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
     }
 
     /**
+     * The layout the rules give a page can change without a publish (a rule edited, enabled or removed), which does not
+     * expire the response cache in every version of explayouts: such an answer is kept at most
+     * ResponseCacheLayoutRuleTtl seconds (graphql.ini, 600; 0: as long as any other answer).
+     *
+     * @param expGraphQLContext $ctx
+     */
+    public static function ruleLifetime( expGraphQLContext $ctx )
+    {
+        $ctx->limitCacheLifetime( (int)expGraphQL::setting( 'ResponseCacheLayoutRuleTtl', 600 ) );
+    }
+
+    /**
      * @param expGraphQLContext $ctx
      * @param array|null $layout a published layout of the source
      * @return array|null the layout, its purge tag noted in the answer
@@ -174,6 +186,7 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
                         return expGraphQLLayoutsExtension::noted( $ctx, $source->layoutById( $args['id'] ) );
                     if ( isset( $args['identifier'] ) )
                         return expGraphQLLayoutsExtension::noted( $ctx, $source->layoutByIdentifier( $args['identifier'] ) );
+                    expGraphQLLayoutsExtension::ruleLifetime( $ctx );
                     return expGraphQLLayoutsExtension::noted( $ctx, $source->layoutForPath( $args['urlAlias'] ) );
                 },
             ),
@@ -221,6 +234,7 @@ class expGraphQLLayoutsExtension implements expGraphQLSchemaExtension, expGraphQ
                 'type' => $this->layoutType( $types ),
                 'description' => 'The layout of the page builder the rules give the page of this location (explayouts).',
                 'resolve' => function ( expGraphQLLocation $l, $args, expGraphQLContext $ctx ) use ( $source ) {
+                    expGraphQLLayoutsExtension::ruleLifetime( $ctx );
                     return expGraphQLLayoutsExtension::noted( $ctx, $source->layoutForPath( $l->urlAlias(), $l->id() ) );
                 },
             ),

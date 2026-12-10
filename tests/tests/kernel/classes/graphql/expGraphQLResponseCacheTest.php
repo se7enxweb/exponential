@@ -223,6 +223,21 @@ class expGraphQLResponseCacheTest extends PHPUnit\Framework\TestCase
         $this->assertFalse( ( new expGraphQLResponseCache( $this->dir . '/b' ) )->sharedDirectory() );
     }
 
+    public function testAnAnswerCanLimitHowLongItIsKept()
+    {
+        // the layout the rules give a page (expGraphQLLayoutsExtension::ruleLifetime()): the shortest limit counts
+        $context = new expGraphQLContext( new eZUser( array( 'contentobject_id' => 10, 'login' => 'x' ) ), expGraphQLContext::AUTH_ANONYMOUS,
+                                          new expGraphQLTestRepository( expGraphQLClassCatalogue::filtered( array(), array() ), array() ), 'https://example.com' );
+        $this->assertNull( $context->cacheLifetime() );
+        $context->limitCacheLifetime( 0 );
+        $this->assertNull( $context->cacheLifetime(), '0: no limit' );
+        $context->limitCacheLifetime( 600 );
+        $context->limitCacheLifetime( 900 );
+        $this->assertSame( 600, $context->cacheLifetime() );
+        $context->limitCacheLifetime( 60 );
+        $this->assertSame( 60, $context->cacheLifetime() );
+    }
+
     public function testTheEarlyAnswerServesAnEntryWithItsRateLimitAnd304()
     {
         $root = $this->dir . '/root';

@@ -1590,6 +1590,9 @@ Abfragen](#gespeicherte-abfragen) in `var/cache/graphql/responses/`:
   `var/cache/graphql/shared-expiry` festgehalten, damit die frühe Antwort von `index_rest.php` sie ohne Einstellungen
   verwendet; eine Änderung lässt alle Antworten ablaufen, und ist das Verzeichnis nicht erreichbar, wird keine gehaltene
   Antwort verwendet. Leer (Standard) ist richtig für einen Knoten.
+- **Das Layout einer Seite.** Eine Antwort, die das Layout nennt, das die Regeln einer Seite geben (`layout(urlAlias:)`,
+  `Location.layout`), wird höchstens `ResponseCacheLayoutRuleTtl` Sekunden (600) gehalten: Eine Regeländerung lässt den
+  Cache nicht in jeder Version von explayouts ablaufen. 0 hält sie so lange wie jede andere Antwort.
 - **Header.** `X-GraphQL-Cache: HIT`, `MISS` oder `BYPASS` (eine gespeicherte Abfrage, deren Antwort nicht behalten
   wird); jede Antwort hat ein `ETag` (schwach bei Ad-hoc-Antworten, deren Anfrage-Id sich unterscheidet), und eine
   Anfrage mit passendem `If-None-Match` bekommt `304 Not Modified` ohne Body. Eine gecachte anonyme Antwort ist
@@ -2022,7 +2025,7 @@ lesen.
 (`Enabled`, `SiteAccessList[]`, `LibraryPath`, `NamingStyle`, `ClassList[]`, `ExcludedClassList[]`,
 `HiddenFieldList[]`, `HiddenDatatypeList[]`, `AnonymousHiddenDatatypeList[]`, `AnonymousAllowedFieldList[]`, `Introspection`, `MaxDepth`, `MaxComplexity`, `MaxListLimit`,
 `DefaultListLimit`, `PersistedQueries`, `AutomaticPersistedQueries`, `MaxPersistedQueries`, `PersistedQueriesOnly`,
-`PersistedQueryDirectoryList[]`, `MaxQueryLength`, `ResponseCache`, `ResponseCacheTtl`, `ResponseCacheSharedDirectory`, `CredentialCacheTtl`, `CacheTags`, `RateLimit`,
+`PersistedQueryDirectoryList[]`, `MaxQueryLength`, `ResponseCache`, `ResponseCacheTtl`, `ResponseCacheSharedDirectory`, `ResponseCacheLayoutRuleTtl`, `CredentialCacheTtl`, `CacheTags`, `RateLimit`,
 `RateLimitAnonymous`, `RateLimitWindow`, `RateLimitPublicKey`, `SchemaExtensionList[]`, `ImageAliasList[]`, `MutationsEnabled`,
 `AnonymousMutations`, `DraftEditing`, `LayoutEditor`, `MaxUploadSize`, `UploadCheckList[]`, `FileDatatypeList[]`, `UploadFromUrlHostList[]`,
 `PreviewTokenTtl`, `MaxPreviewTokenTtl`, `Subscriptions`, `AnonymousSubscriptions`, `MaxSubscriptions`,
