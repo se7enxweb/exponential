@@ -71,6 +71,14 @@ link to the normal page is **Back**, the pages item **Sub items**, the no-JS lin
 says **Show** and **Hide**, and a page item that opens into nothing says "The subtree list is empty.". Override the
 templates to word them differently.
 
+### Opening a card into its node
+
+A card or item that links to a node of the site opens into that node's content: its attributes grouped by class
+attribute category (*Content*, *Meta* ...), its page when it has a layout of its own, then its *Sub items*, each of
+which opens the same way. The page's own node shows its groups after the page. All of it loads from
+`/(fragment)/children` and is cached per node, depth, language, roles and siteaccess. Settings, permissions and the
+datatype handlers: [the layout sets guide, "The content of a node"](../../guides/layout-sets.md#the-content-of-a-node).
+
 ### Opening and closing
 
 - Click the wedge, or the text of an item that is not a link, to open or close it. A link opens its page.

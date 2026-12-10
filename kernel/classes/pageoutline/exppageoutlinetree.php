@@ -19,7 +19,10 @@
  * image node an <a class="exp-outline__link exp-outline__link--image">, a node with created="..." ends with
  * <time class="exp-outline__date">. A card (expPageOutline) shows its image as a small
  * <a class="exp-outline__image"> after its link and its note (_note: author, duration, a summary) as
- * <span class="exp-outline__note">, in the same row: they are no items of their own.
+ * <span class="exp-outline__note">, in the same row: they are no items of their own. An item that leads to a node
+ * of the site (expOutlineSrc="..." in the outline, expNodeContentOutline) opens into that node's content, loaded when
+ * it opens: <details data-exp-outline-src="/layout/set/outline/<path>/(fragment)/children">, with a link to the
+ * node's own outline until then (and without JavaScript).
  *
  *   echo '<ul class="exp-outline">' . expPageOutlineTree::items( $opml, array( 'max_depth' => 8 ) ) . '</ul>';
  *
@@ -138,6 +141,9 @@ class expPageOutlineTree
             $children = $flat;
         }
         $row = $this->row( $outline );
+        $source = self::safeUrl( (string)$outline->getAttribute( 'expOutlineSrc' ) );
+        if ( !$children && $source !== '' && $source[0] === '/' )
+            return self::lazyItem( $row, $source );
         if ( !$children )
             return '<li class="exp-outline__item"><div class="exp-outline__row">' . $row . '</div></li>';
 
@@ -145,6 +151,23 @@ class expPageOutlineTree
         foreach ( $children as $child )
             $html .= $depth >= $this->maxDepth ? $this->leaf( $child ) : $this->item( $child, $depth + 1 );
         return $html . '</ul></details></li>';
+    }
+
+    /**
+     * An item whose children load when it opens (javascript/exp-outline.js): until then, and without JavaScript, a
+     * link to the outline of the node it leads to.
+     *
+     * @param string $row
+     * @param string $source the address of the fragment: /layout/set/outline/<path>/(fragment)/<name>[/(depth)/<n>]
+     * @return string
+     */
+    public static function lazyItem( $row, $source )
+    {
+        $page = (string)preg_replace( '#/\(fragment\)/.*$#', '', $source );
+        $label = class_exists( 'ezpI18n' ) ? ezpI18n::tr( 'design/admin/pagelayout', 'Content structure' ) : 'Content structure';
+        return '<li class="exp-outline__item exp-outline__item--node"><details class="exp-outline__details" data-exp-outline-src="' . self::escape( $source ) . '">'
+            . '<summary class="exp-outline__row">' . $row . '</summary><ul class="exp-outline__group"><li class="exp-outline__item"><div class="exp-outline__row">'
+            . '<a class="exp-outline__link" href="' . self::escape( $page ) . '">' . self::escape( $label ) . '</a></div></li></ul></details></li>';
     }
 
     /**

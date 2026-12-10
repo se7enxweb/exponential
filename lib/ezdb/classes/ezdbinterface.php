@@ -75,6 +75,11 @@ class eZDBInterface
      * worker; never cronjobs and scripts), GET or HEAD, of a visitor who is not signed in (no is_logged_in cookie:
      * editors always read the primary, so they see their own work at once). The same rule for every driver.
      *
+     * A POST reads the primary, except a POST to the GraphQL end point /api/graphql without a session or credentials
+     * whose document holds queries alone (expGraphQLReplicaRequest::mayReadReplica(); never a mutation or a
+     * subscription, and the primary whenever the body cannot be read with certainty). The body is php://input, read
+     * only for a POST to /api/graphql. (The signature stays as it is: ezoracle's eZOracleDB overrides it.)
+     *
      * @param array $server $_SERVER
      * @param array $cookies $_COOKIE
      * @param bool $isWebProcess
@@ -86,6 +91,9 @@ class eZDBInterface
         if ( !$isWebProcess )
             return false;
         $method = isset( $server['REQUEST_METHOD'] ) ? strtoupper( (string)$server['REQUEST_METHOD'] ) : '';
+        if ( $method === 'POST' )
+            return empty( $cookies['is_logged_in'] ) && class_exists( 'expGraphQLReplicaRequest' )
+                   && expGraphQLReplicaRequest::mayReadReplica( $server, $cookies );
         if ( $method !== 'GET' && $method !== 'HEAD' )
             return false;
         return empty( $cookies['is_logged_in'] );
