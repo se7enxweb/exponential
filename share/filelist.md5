@@ -3636,7 +3636,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-76a9657eab1c5ddfcc3d96382b56c19b  doc/changelogs/6.0/6.0.15.md
+edeca3f95e243855a1043134b71a9d03  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -26833,7 +26833,7 @@ f45e34d12ad6a7e1568acf45fa911975  kernel/classes/uiswitch/expuiswitchprovider.ph
 db01749d43797cb195a44fad8511aea4  kernel/classes/upgrade/expupgradebasestep.php
 94bb0a92580e87e39256145b525166bd  kernel/classes/upgrade/expupgradecaption.php
 4a5e064a94f4fc93dc157da9b90bc151  kernel/classes/upgrade/expupgradecatalog.php
-887288554f373c0e3309cf3dcf7b4a54  kernel/classes/upgrade/expupgradecomposer.php
+748f1f9d7885b74e51f1df91327e462e  kernel/classes/upgrade/expupgradecomposer.php
 f32e5c9ced19378ae45cab2e980662a4  kernel/classes/upgrade/expupgradecontext.php
 7345d98b55be90282eb99450410536c1  kernel/classes/upgrade/expupgradefinishstep.php
 cb3fdd4dcec474185b4ad94053ddb888  kernel/classes/upgrade/expupgradegit.php
@@ -26865,7 +26865,7 @@ a12f73e377039f5765628fb412d8e2b3  kernel/classes/upgrade/steps/expupgradestephel
 6b69ba968e372733f4e32fc05023679a  kernel/classes/upgrade/steps/expupgradestephelpreadpolicy.php
 832d78f572d009d0f94a5bc3f9a07fb0  kernel/classes/upgrade/steps/expupgradestepkerneltables.php
 636a0578270c61cc1ad48e82db857280  kernel/classes/upgrade/steps/expupgradesteplibrariesinstall.php
-a9c9d0ecfa2141e6804acc895b819663  kernel/classes/upgrade/steps/expupgradesteplibrariesupdate.php
+9a9fc2539b5b36ea0454c4fcfa2c660f  kernel/classes/upgrade/steps/expupgradesteplibrariesupdate.php
 3aac35c10fb1cd8cc89fc9998a6ca34c  kernel/classes/upgrade/steps/expupgradestepmailpreferencetables.php
 09eafe6e4474e8a26bdffa1ab5014440  kernel/classes/upgrade/steps/expupgradestepmembermanagement.php
 727744fda343cf1ac9b6d303fef91f16  kernel/classes/upgrade/steps/expupgradestepmigrationdeploytables.php
@@ -31808,7 +31808,7 @@ e0dec99dd4944eec1ad6c2b83a0453b4  tests/tests/kernel/classes/upgrade/expUpgradeC
 c0bc42288f01a5e8c3bac0325a9fa892  tests/tests/kernel/classes/upgrade/expUpgradeRegistryAccessExtensionsTest.php
 ec314851f8b7fb97fad8af6bd4e2b596  tests/tests/kernel/classes/upgrade/expUpgradeRegistryTest.php
 15d206ad872d8022b137f001b0be1624  tests/tests/kernel/classes/upgrade/expUpgradeSqliteCompositeKeysTest.php
-dde859768fb53dc7da8864f98d9bf694  tests/tests/kernel/classes/upgrade/expUpgradeStagesTest.php
+21616129242b5ebc04f24bfdb04ae775  tests/tests/kernel/classes/upgrade/expUpgradeStagesTest.php
 62d76958dec0f86d2b7b4a418fdfe6f7  tests/tests/kernel/classes/upgrade/fixtures/composer_noisy.php
 a74487bb309f2275c4112a388b3dce4a  tests/tests/kernel/classes/urlalias/eZURLAliasMLHistoryLiveTest.php
 d70b199f797dcdbab475150788cbb47c  tests/tests/kernel/classes/urlalias/eZURLAliasMLMongoMoveChildrenTest.php
