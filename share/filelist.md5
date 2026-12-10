@@ -3636,7 +3636,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-45a13d636228cccc493340ca509a1fca  doc/changelogs/6.0/6.0.15.md
+8854aae00cd0993a4f0cd2494b9020cc  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -3772,7 +3772,7 @@ d95203ddf57747c5dcb15b6923bd0356  doc/eng-us/bc/6.0/SUBITEMS_MENU_MORE_ACTIONS_M
 a98f04025a77698f04dcc7f7114859a2  doc/eng-us/bc/6.0/admin4l.md
 17e8de9c068f14aec8e7c16feb76223f  doc/eng-us/bc/6.0/anonymous-public-policies.md
 f0b57cd68a5b41cc14ca22727186740c  doc/eng-us/bc/6.0/api-keys.md
-4eabc4c6ad14d57a19510329fc6b8040  doc/eng-us/bc/6.0/audit.md
+2534150fb50a058b8295e70ed36b163a  doc/eng-us/bc/6.0/audit.md
 ae36ca4cd0badc551841af1a15c85de9  doc/eng-us/bc/6.0/backend_ezjscore_services.md
 74bf211249c836e582f29414b8e78479  doc/eng-us/bc/6.0/behaviour-changes-2026-07-08.md
 41b5bdd9a600e99203e97c58f9fb160d  doc/eng-us/bc/6.0/behaviour-changes-2026-09b.md
@@ -14228,7 +14228,7 @@ dcf1b0b94d93bc43a5091638826844ee  doc/ger-de/bc/5.90/passwortlaenge.md
 4e78fa65819106fb7b5ad9c32bbd555c  doc/ger-de/bc/6.0/anonymous-rolle-richtlinien.md
 693eca963756cd0b335bee8289bc4022  doc/ger-de/bc/6.0/antwort-cache-und-navigation.md
 0e9a9f2936d696af431fdd512833676e  doc/ger-de/bc/6.0/api-schluessel.md
-852b17618db4e2c348f8db6fa14c6687  doc/ger-de/bc/6.0/audit.md
+6aa1f7a49b0a31374a65eb55157d7271  doc/ger-de/bc/6.0/audit.md
 997164447978f77069ebf1c705dd7f5b  doc/ger-de/bc/6.0/aufrufzaehler-fuer-mehrere-sites.md
 7784378538af9d685f39977a7e7aeb1b  doc/ger-de/bc/6.0/backend-dienste-ueber-ezjscore.md
 43f9ce151bcebf6673bf6d7de63ad9ae  doc/ger-de/bc/6.0/benachrichtigungen-oberflaeche-und-befehle.md
@@ -25896,7 +25896,7 @@ e5283ed7e55717fe396c27b86ac94b39  kernel/classes/audit/format/expauditgzipformat
 d8e795774e61ad866d374ca070815443  kernel/classes/audit/format/expauditzipformat.php
 ad22b946784fdbbab023cb796882ebe7  kernel/classes/audit/format/expauditzstdformat.php
 d4ac2b4fde83b99cd8541a75b0843cf6  kernel/classes/audit/hook/expaudithook.php
-a3798e5f82d480d38265508f35bcf7f4  kernel/classes/audit/index/expauditindexer.php
+a03324073e96e7b6390ca5235894f341  kernel/classes/audit/index/expauditindexer.php
 31077f9609ff03bee38819f7b4ea9f54  kernel/classes/audit/index/expauditindexrow.php
 8db227a412557394f7684bb436c4d064  kernel/classes/audit/index/expauditindexschema.php
 547cc5bf3cc10a984dfe631578e2ad04  kernel/classes/audit/index/expauditindexsettings.php
@@ -30890,7 +30890,7 @@ e6ef238ab145101d5fa2d62eea796d46  tests/tests/kernel/classes/audit/expAuditExpor
 d155f5e9bb46f442bce3af6f028b8036  tests/tests/kernel/classes/audit/expAuditForkTest.php
 79af269e0a42014d64cc8d3e0719520b  tests/tests/kernel/classes/audit/expAuditHookTest.php
 0eb70022199648255fdc2b6d3b3fbb70  tests/tests/kernel/classes/audit/expAuditImportTest.php
-2b7b8aceb6311788b2f668315d57281f  tests/tests/kernel/classes/audit/expAuditIndexTest.php
+9113bb65ed82873ebd19e4e3891a93d4  tests/tests/kernel/classes/audit/expAuditIndexTest.php
 4cb256406eb77491570adb414095a067  tests/tests/kernel/classes/audit/expAuditMailRecipientsTest.php
 9eb8c1b8430ad44d3ce88f6b2840fba1  tests/tests/kernel/classes/audit/expAuditPrivacyTest.php
 44d1a5f7340006bdf825bce4fbf8e7ad  tests/tests/kernel/classes/audit/expAuditReaderChunkTest.php
@@ -33339,7 +33339,7 @@ c79c212a6d185e21626ea794a963b3e2  kernel/private/classes/commands/expgraphqlsche
 381375a6909cb61b08f6234e908f10e8  share/api/exponential-core.openapi.json
 f1a0f6ffdc1df38b00a031378d18951c  tests/tests/kernel/NoNodeInDefaultInstallTest.php
 1248d3115bde18150f9c57a415eafa3e  tests/tests/kernel/classes/contentapi/expContentApiOpenApiTest.php
-dd2736a20114bc30dccc46342628ccdd  tests/tests/kernel/classes/audit/expAuditIndexFileKeyTest.php
+e82d9bc5a6567b494b96579836c0ef41  tests/tests/kernel/classes/audit/expAuditIndexFileKeyTest.php
 746b42ee0abf75c01947eea08464dd07  tests/tests/kernel/classes/eZScriptOwnSiteAccessOptionTest.php
 fde64237f771a0dbc6e260607146bf9f  design/admin4/templates/usernotification/header_bell.tpl
 fbe6c8033b9fb4661c014e983da3e2cf  design/admin4/templates/usernotification/list.tpl
