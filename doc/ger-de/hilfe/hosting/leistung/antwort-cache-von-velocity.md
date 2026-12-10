@@ -165,3 +165,5 @@ und entwickeln die Produkte mit uns, und so wächst Exponential. Eine Partner-We
 Sie mit [Partner: hier beginnen](../../partner/partner-hier-beginnen.md) und
 [Wie Sie sich bewerben](../../partner/wie-sie-sich-bewerben.md).
 <!-- exp-partner-block:end -->
+
+Nach dem Einschalten der Seitenanker (oder dem Einspielen einer Rückportierung) Velocity auf jedem Knoten neu starten, der die Website ausliefert: Seine Worker behalten Autoload und Einstellungen ihres Aufwärmens. Danach Antwort- und Seiten-Caches leeren, damit keine vorher gecachte Seite ohne Anker erscheint. Siehe [Seitenanker: Testen und Fehlersuche](../../../anleitungen/seitenanker-testen-und-fehlersuche.md).

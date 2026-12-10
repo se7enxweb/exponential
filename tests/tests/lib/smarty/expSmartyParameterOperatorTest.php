@@ -43,6 +43,7 @@ class expSmartyParameterOperatorTest extends PHPUnit\Framework\TestCase
         'autolink' => 'input', 'ezpackage' => 'input', 'month_overview' => 'input', 'simpletags' => 'input',
         'view_parameter' => 'input', 'x18n' => 'input', 'cache_until' => 'input', 'seconds_until' => 'input',
         'page_outline' => 'input', 'print_link_notes' => 'input', 'page_outline_tree' => 'input',
+        'anchors' => 'input', 'anchor_id' => 'input',
     );
 
     /** @var string directory of this class's template files */

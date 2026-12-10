@@ -33,7 +33,7 @@ c8b2b843b0b1ddd6e7aad6248c54466f  CONTRIBUTING.md
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-b5bf401889f67e3032aa3c0741281160  autoload/ezp_kernel.php
+273cb9d143b0c770a1e98b4abcf3d48a  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -3627,7 +3627,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-03218aa9a54e9dfc92ec165442be5017  doc/changelogs/6.0/6.0.15.md
+45a13d636228cccc493340ca509a1fca  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -3736,7 +3736,7 @@ a22d0be1ce2284b67950a4d1673dd1b0  doc/eng-us/LICENSE-GFDL-1.3.txt
 e94bf215ce25a360619c5214ddb267df  doc/eng-us/README-LICENSE.md
 8285cb495a0778621e3c2e97738fb78e  doc/eng-us/SUPPORT.md
 0ad9c5cf443537f4044d6148bd6729f8  doc/eng-us/UNINSTALL.md
-ee8bfea929968077e3be2f262290b2f4  doc/eng-us/UPDATE.md
+21c3c8cadc94330654434e05cf8527d7  doc/eng-us/UPDATE.md
 18eb180621655795c488a99d85dd26f0  doc/eng-us/bc/4.1/changes-4.1.0.txt
 23d0e20abd1918e03ad0770ee403ff66  doc/eng-us/bc/4.2/changes-4.2.0.txt
 21caf491f15ecab82c5915c46c526f3c  doc/eng-us/bc/4.3/changes-4.3.0.txt
@@ -5735,7 +5735,7 @@ d98157d9fa323471a1d85edbd71dadbb  doc/eng-us/examples/ini-settings/site/PasskeyS
 db568a7c6a790ae47b375a22aff291ab  doc/eng-us/examples/ini-settings/site/PortAccessSettings.md
 2baf39c6e6c0f5b973fbdf55827951b7  doc/eng-us/examples/ini-settings/site/PostgreSQLWireSettings.md
 3714ba86f9deca30858e35271af055af  doc/eng-us/examples/ini-settings/site/ProxySettings.md
-5bf9293565de421af79363d5cab6d2bd  doc/eng-us/examples/ini-settings/site/README.md
+f9f1003495f817404ea6f73bfe923e95  doc/eng-us/examples/ini-settings/site/README.md
 08b294507b813f03bbb995305d430031  doc/eng-us/examples/ini-settings/site/RSSSettings.md
 4d12fc781fc7be917617fa4f3d165142  doc/eng-us/examples/ini-settings/site/ReauthGroup_account.md
 abc8f5ba626146a4e03e45d2cd0a21c8  doc/eng-us/examples/ini-settings/site/ReauthGroup_content.md
@@ -6572,7 +6572,7 @@ f75c6717404d181c69a0f42a30bc82e4  doc/eng-us/examples/template-functions/shop_ac
 79ac0e4658285cc066b118bdf7484718  doc/eng-us/examples/template-functions/tool_bar.md
 eb53f689889b090a6a6decbed5277d91  doc/eng-us/examples/template-functions/undef.md
 e5355c40fe515527462c85a880edcf0a  doc/eng-us/examples/template-functions/while.md
-b97a206fbec60630e9e701e49b1062dd  doc/eng-us/examples/template-operators/README.md
+d93f513b8d7c13371020bf04f5e9c167  doc/eng-us/examples/template-operators/README.md
 94284652ab561535f9c054c1aff5639f  doc/eng-us/examples/template-operators/abs.md
 6339c9515ce47d063fccf61d1a758040  doc/eng-us/examples/template-operators/action_icon.md
 1fa93d6ac83b522d8c35b316154ce5cc  doc/eng-us/examples/template-operators/addcslashes.md
@@ -7074,7 +7074,7 @@ f5132156a14ca2bfc828685864f93610  doc/eng-us/features/5.4/configurable_dfs_clust
 c1e6f7140df76368c9e37c8e9cd04636  doc/eng-us/features/5.4/event.txt
 f419d28c3a4373456e07228fe7a92255  doc/eng-us/features/5.90/README.md
 79726a141ab55b1f07b48c692d681dd3  doc/eng-us/features/5.90/event.md
-0ba1c67abdb2adfcd3db7f639aedf030  doc/eng-us/features/6.0/README.md
+18f85e07677a23fc2894de39c46a83b3  doc/eng-us/features/6.0/README.md
 f55de11d14ed02bbc6737bf957afba48  doc/eng-us/features/6.0/about-and-package-pages.md
 36a71395fa49ed9a5d57c795b275c841  doc/eng-us/features/6.0/access-and-cache-filters.md
 c8c82226e2ad84aaddb04a5964a53c40  doc/eng-us/features/6.0/access-array-prefetch.md
@@ -7321,7 +7321,7 @@ e8e271a078b41c7c877fad14d5156f2e  doc/eng-us/features/6.0/web-server-and-solr-co
 9a239d46246c4ca0e1d8f6ddd3bf6a24  doc/eng-us/features/6.0/website-sidebar.md
 b98ce1aca91689887d213203fbea6c97  doc/eng-us/glossary.md
 afb367a93b4c39b5a44174aa8dec73c2  doc/eng-us/goals.md
-55d06e389c8767620ad9f4365c32c57e  doc/eng-us/guides/README.md
+f442da498432b856abc8e1b329b2c8ca  doc/eng-us/guides/README.md
 c3cd4759e8cbd9569458f6ad5c01021a  doc/eng-us/guides/a-static-blog-with-exponential.md
 cb328df2d889368b2297e4864f4c9c19  doc/eng-us/guides/a-static-documentation-site.md
 f3821be18d7d1deb97ea9ddfec7b7065  doc/eng-us/guides/api-keys.md
@@ -7396,7 +7396,7 @@ a101a3bb9c015da9204c6718c2598563  doc/eng-us/guides/images/maintenance/installat
 8d19a39038e4b5fd8c9aa3bb1d006424  doc/eng-us/guides/images/workflows/controls.png
 2d0dfaacccd86266df5bfc75450bbcff  doc/eng-us/guides/images/workflows/process-card.png
 261f6c6b6a30183007fd97d521ca819d  doc/eng-us/guides/images/workflows/status-and-overview.png
-f2ed6945e907f06975060689d9e13030  doc/eng-us/guides/layout-sets.md
+840e2a80047d4f1336cca9c023e1234d  doc/eng-us/guides/layout-sets.md
 80cc04993f2642dadbc7986c74bc5c22  doc/eng-us/guides/litespeed-page-cache.md
 c684098728bc6ae22639c7d44fe74013  doc/eng-us/guides/mail-preferences-administrator.md
 d11111815c1efec3a438ecccd836072e  doc/eng-us/guides/mail-preferences-developer.md
@@ -7591,7 +7591,7 @@ d7722b87f2e9f6f7949275425f8ba79c  doc/eng-us/headless/react/why-php-answered.md
 6a185373ce483c83825e4e6aa872516c  doc/eng-us/headless/services-bridge.md
 1c81757d060b7e379ad2e1008e1868d0  doc/eng-us/headless/tron-tools.md
 7bf58cd6a923b41aa5921f2de5455835  doc/eng-us/headless/webhooks-api.md
-f1db2f906e6f8e4b7848f3772f30d21d  doc/eng-us/help/README.md
+c561244cdeea9fc266b82e183b5ed5dd  doc/eng-us/help/README.md
 c0dbadb03afd2d838c4286bd16213561  doc/eng-us/help/accounts-and-sign-in.md
 5cff2f12f2c8368c488e37fa2c691f31  doc/eng-us/help/admin-tour.md
 7f1138a79b4899b1a89537b328971761  doc/eng-us/help/adopters/adopters-checklists.md
@@ -8831,7 +8831,7 @@ af3f48bcdd35b6e2d502eaabd70ed791  doc/eng-us/help/database-administrators/upgrad
 9839872697178f8aa366d091c7a02b2c  doc/eng-us/help/default-administrator-password.md
 2ddd3cd22544975c86c9b217d2ddfe49  doc/eng-us/help/demo-mode-faq.md
 dac637795aab4d352c9738272efd804c  doc/eng-us/help/demo-mode.md
-5dfcb519d44f304348c77655779e0e73  doc/eng-us/help/designers/README.md
+6fad90598eb3db0f42fda499dcbc6649  doc/eng-us/help/designers/README.md
 a1e0f9b5c331ce1cc92537402f0da60a  doc/eng-us/help/designers/designers-start-here.md
 e773e3f7d6e696119b69c7e5a26ac540  doc/eng-us/help/designers/distribution/a-pushed-tag-is-permanent.md
 15da780a556eb5f011694416a88644a7  doc/eng-us/help/designers/distribution/annotated-tags.md
@@ -9033,7 +9033,7 @@ b48119cb0f29b121aef902faabcbdccc  doc/eng-us/help/designers/templates/module-res
 0ea728275694529290dbf5e0e76c872b  doc/eng-us/help/designers/templates/node-templates-by-class.md
 b5eb0bbf834df79396a53899373beec8  doc/eng-us/help/designers/templates/node-view-gui.md
 03c2ed44151799f1144180f23682e881  doc/eng-us/help/designers/templates/nodes-objects-attributes.md
-cb128abe4f80575b3616237eb837d052  doc/eng-us/help/designers/templates/operator-reference.md
+c33c26c7cc4912d9f9809e880a1f5362  doc/eng-us/help/designers/templates/operator-reference.md
 1ac31662fb6773634d07d967ba07c38b  doc/eng-us/help/designers/templates/operators-overview.md
 16e2541aed00908ce45f61ded1b38a4d  doc/eng-us/help/designers/templates/override-a-single-node.md
 141396a05d11bd64c5bd190385864e43  doc/eng-us/help/designers/templates/override-by-parent.md
@@ -10518,7 +10518,7 @@ bbc2e47e4c6eeda9e2a8032bcb88e3c5  doc/eng-us/help/hosting/performance/opcache.md
 d131e3ec9e0644c75316ae67fd369a9b  doc/eng-us/help/hosting/performance/static-cache.md
 2f734c46e521148219d206db23aa6126  doc/eng-us/help/hosting/performance/valkey-and-redis.md
 3905029b580d91ef8f5c296b878a7664  doc/eng-us/help/hosting/performance/varnish-and-reverse-proxies.md
-668573e4f35678fc9054d44d93124a51  doc/eng-us/help/hosting/performance/velocity-response-cache.md
+533f24cbbad8dee2190512ceaad6da62  doc/eng-us/help/hosting/performance/velocity-response-cache.md
 a3f4972707c3564d9f2b74477b4d0927  doc/eng-us/help/hosting/provisioning/README.md
 dd582453e1e6183e47880b25389b071a  doc/eng-us/help/hosting/provisioning/automating-provisioning.md
 32fd1d7ac53e83c94ad6338d19b48f3b  doc/eng-us/help/hosting/provisioning/exp-install.md
@@ -12570,7 +12570,7 @@ c484e99139377300b77b87fe8a37a054  doc/eng-us/help/theme-designers/social-share-a
 0ad103d7fe214322bd88440906fa0675  doc/eng-us/help/theme-designers/theme-design-review-checklist.md
 a6a3d44be16474bf83834d91343e5c40  doc/eng-us/help/theme-designers/theme-designer-faq.md
 972d8718a565f595ca1336d89b31785b  doc/eng-us/help/theme-designers/theme-designer-glossary.md
-75861279a41e94aac0e5446d47b20118  doc/eng-us/help/theme-designers/theme-designers-start-here.md
+933c540638b1ac64f089d573e4108ef3  doc/eng-us/help/theme-designers/theme-designers-start-here.md
 9b3f6bbb9460b9f2b6ea7f930048aa0a  doc/eng-us/help/theme-designers/themes-for-exponential-platform.md
 bb18dcd9dd22458d3ef3c275c2234edc  doc/eng-us/help/theme-designers/tools-for-theme-designers.md
 3ee2f3be91520cb494838db439478339  doc/eng-us/help/theme-designers/type-scale.md
@@ -13184,7 +13184,7 @@ ac070f6f1a8afd680e245c31305694ee  doc/eng-us/help/web-framework-developers/conce
 a81f7b860d0d993b3a054ad121e2b440  doc/eng-us/help/web-framework-developers/debugging-logging-and-errors.md
 3544009047d53fcddb2413f8ff9260e3  doc/eng-us/help/web-framework-developers/dependency-injection-and-services.md
 2bab195cee01dfb0466dd50a0ad63be2  doc/eng-us/help/web-framework-developers/environments-and-secrets.md
-7bbc7a07901b84e9a61f5a1a0c9bf670  doc/eng-us/help/web-framework-developers/events-and-listeners.md
+b66dbf6d68cbcc092674b2da6cb418d3  doc/eng-us/help/web-framework-developers/events-and-listeners.md
 ed6f6ea7e9de3f93d3b11edd6ea60076  doc/eng-us/help/web-framework-developers/exponential-for-framework-developers.md
 63172acc1ccfb629babfbb474ec4c72a  doc/eng-us/help/web-framework-developers/extension-points-and-handlers.md
 26bc446bff9962c8e5706351211e351c  doc/eng-us/help/web-framework-developers/fetch-functions-and-template-data.md
@@ -13971,7 +13971,7 @@ c5116995edb98ed58f67c2614bdb25a3  doc/ger-de/.examples/descriptions/48-notificat
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-92179d898e6055c6fbbd8f0b4bc9cda5  doc/ger-de/.paths.json
+1a5304f59705b1f7b3bb629754d913fb  doc/ger-de/.paths.json
 b1da09a83d9f617f5d2af8b8a5db2ac1  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 25d910b62226fc69ff96814718b5979d  doc/ger-de/DISTRIBUTIONS.md
@@ -13983,8 +13983,8 @@ f432b186c6d0e634f1310529c22cb81a  doc/ger-de/INSTALL.md
 2072d6941fefc9115d92914b86485c50  doc/ger-de/README-LIZENZ.md
 ddbb3c2493e9b29f1d3369b5cc346376  doc/ger-de/SUPPORT.md
 35f2e2b3176ed05cb4e6cd1a8e7adf0f  doc/ger-de/UNINSTALL.md
-9827fd9d541e98abcadb5be9189171c9  doc/ger-de/UPDATE.md
-ceebd7b86922c1ef8378242d52a5fa26  doc/ger-de/anleitungen/README.md
+f368ac89a4250a82b12418d58921dabe  doc/ger-de/UPDATE.md
+134e1dcd73cd4605300c8ddb1484e5f5  doc/ger-de/anleitungen/README.md
 8c2b74f8286b5fc50efee14805b92d93  doc/ger-de/anleitungen/aktualisieren-mit-der-konsole.md
 fe04052bdaa9aec92ba08d7e1986bb5b  doc/ger-de/anleitungen/aktualisieren-mit-xne.md
 001c98f331e4718ed8451d4a9a715414  doc/ger-de/anleitungen/aktualisieren.md
@@ -14062,7 +14062,7 @@ aad417f21c213c37f4d8903aec1a9208  doc/ger-de/anleitungen/inhaltssprachen.md
 3778a11a08880e8b8a4f980c95692350  doc/ger-de/anleitungen/inhaltsverlauf.md
 f20f292d44b8cea7e9a3e921f376e99c  doc/ger-de/anleitungen/klassengruppen.md
 cdb807c8a883bb76e36aac6edc139c2e  doc/ger-de/anleitungen/klassische-menueeinstellungen.md
-80ee32ece88ed11177e8f206e7d825ce  doc/ger-de/anleitungen/layout-sets.md
+9b8c35281ad8475ce6c86ff3c4fe920f  doc/ger-de/anleitungen/layout-sets.md
 9dc66e69779c4e6a073c88dfc0948efa  doc/ger-de/anleitungen/lesezeichen.md
 19ad3fdd043c1d4d4d203bb6dd95c158  doc/ger-de/anleitungen/mail-einstellungen-administrator.md
 60703bdde17fe14d72e5fab3560aaf0c  doc/ger-de/anleitungen/mail-einstellungen-entwickler.md
@@ -16123,7 +16123,7 @@ d7409de56b894fc5cde498c2211ba29f  doc/ger-de/beispiele/ini-einstellungen/site/My
 9f62066afe0d2e372c41d004b3e5c85f  doc/ger-de/beispiele/ini-einstellungen/site/PortAccessSettings.md
 ca84e3318c82c0d02201a6dd2d3a9102  doc/ger-de/beispiele/ini-einstellungen/site/PostgreSQLWireSettings.md
 b55d3fdf378e1bcdc3be626fc28ece22  doc/ger-de/beispiele/ini-einstellungen/site/ProxySettings.md
-b2ff80eb6e57f20697c07205dc3054df  doc/ger-de/beispiele/ini-einstellungen/site/README.md
+81b1a9e7e19cfb18f73a1eaf53eb384e  doc/ger-de/beispiele/ini-einstellungen/site/README.md
 7da3655a4fc717865edb47570dea16fd  doc/ger-de/beispiele/ini-einstellungen/site/RSSSettings.md
 2a84114d910780aab58cbed6767c7621  doc/ger-de/beispiele/ini-einstellungen/site/ReauthGroup_account.md
 aced08af929c3205955ec65ed29d4727  doc/ger-de/beispiele/ini-einstellungen/site/ReauthGroup_content.md
@@ -16974,7 +16974,7 @@ fe3d5c331c6a5a8c1f389b536a63713c  doc/ger-de/beispiele/template-funktionen/set.m
 78ea0116c845fb4f8bd0426c2a195cf8  doc/ger-de/beispiele/template-funktionen/tool_bar.md
 1ba2e1857a0ba2493c968dee2b8bf579  doc/ger-de/beispiele/template-funktionen/undef.md
 e98d6ebabc6727998bd863284f809a63  doc/ger-de/beispiele/template-funktionen/while.md
-ea8f5aeffc192a748135e614690c0e85  doc/ger-de/beispiele/template-operatoren/README.md
+8db74566dfdf6a3b764873934221ec4c  doc/ger-de/beispiele/template-operatoren/README.md
 8cfd3af6a328b63da96036d39ae7b081  doc/ger-de/beispiele/template-operatoren/abs.md
 3cc870fe8dc1a50bed27def6c4195c00  doc/ger-de/beispiele/template-operatoren/action_icon.md
 1a425f5fc4a47ff1cb57710e0e4c7442  doc/ger-de/beispiele/template-operatoren/addcslashes.md
@@ -17469,7 +17469,7 @@ acc487d9c36faff1bcb4a95e881e5d84  doc/ger-de/funktionen/5.3/shop_product_datatyp
 81a06529aa5a114c917bea48b5ff371a  doc/ger-de/funktionen/5.4/konfigurierbares-dfs-cluster-backend.md
 9b3af7c6cb2607f23f4c8b1838cc9833  doc/ger-de/funktionen/5.90/README.md
 7ca840569dd5972d84638922dc92a457  doc/ger-de/funktionen/5.90/ereignis.md
-3413834a9a70283203f3a131062d5eb4  doc/ger-de/funktionen/6.0/README.md
+01e16807b42a5c5b202cf4c7fbbba060  doc/ger-de/funktionen/6.0/README.md
 2d9cc7c3abc590659a8e6237312d408e  doc/ger-de/funktionen/6.0/admin-links-der-registrierung.md
 c42f6063193b16db2d02b1241393196b  doc/ger-de/funktionen/6.0/admin-links-folgen-den-berechtigungen.md
 bb1cb6cf268ab524e4a3ea1fd0eef9f6  doc/ger-de/funktionen/6.0/admin3-responsives-admin.md
@@ -18142,7 +18142,7 @@ b3219ef1d7a7e9931564b45cc6bedb6b  doc/ger-de/headless/react/xne-upgrade.md
 34e64f0fa458096127d66fe12d92294a  doc/ger-de/headless/react/zuruecknehmen.md
 ab667d7d6ef1a3300dba6dda0d171c1e  doc/ger-de/headless/react/zustand-und-ueberwachung.md
 95829c09ce01bfbc7ca2aaab77469b7d  doc/ger-de/headless/zustand-und-status.md
-3e8af6f066d90d88da0b976555f5671e  doc/ger-de/hilfe/README.md
+15120d877a0eeeffd593087352233bf1  doc/ger-de/hilfe/README.md
 184a29662c44eee5ace950f8eff0cd18  doc/ger-de/hilfe/administratorpasswort-aendern.md
 576cb2fcc82b008d018d872d90666a88  doc/ger-de/hilfe/anmelden-im-editor.md
 b473aa8178553d782b630e6635214095  doc/ger-de/hilfe/anmelden-in-der-administration.md
@@ -18989,7 +18989,7 @@ c9e1322bd301361c738f1a78433cc268  doc/ger-de/hilfe/datenbankadministratoren/unte
 2b5cfadbaada86d6f653a90427ed3257  doc/ger-de/hilfe/datenbankunterstuetzung.md
 fdd16416b208a5e6077cc28a44e0d6e5  doc/ger-de/hilfe/demomodus-faq.md
 1a8d6bbe231add07ca0c71af36155e2d  doc/ger-de/hilfe/demomodus.md
-1aab9903fa9180953148e48e18a3a17f  doc/ger-de/hilfe/designer/README.md
+5395bc69a7b3c6503f9739b816b3dc53  doc/ger-de/hilfe/designer/README.md
 06c2c34c0d7f802dc3048ca6170fde3a  doc/ger-de/hilfe/designer/designer-hier-beginnen.md
 0c8ac7b3c65a5572103912aaa6e754e9  doc/ger-de/hilfe/designer/erweiterungen/abhaengigkeiten-in-extension-xml.md
 15fa54532dd3c30444cccddeaeeb5081  doc/ger-de/hilfe/designer/erweiterungen/checkliste-theme-erweiterung-bereit.md
@@ -19277,7 +19277,7 @@ b9f9fde8321a362841eb1ba5241c05d9  doc/ger-de/hilfe/designer/vorlagen/menues-und-
 eddea5f481a02291715f38df140e6ebd  doc/ger-de/hilfe/designer/vorlagen/module-result-und-content-info.md
 0c84008f3399db0cb1c60d049d405444  doc/ger-de/hilfe/designer/vorlagen/node-view-gui.md
 363e0c570bd7a3f4ec324606efae4910  doc/ger-de/hilfe/designer/vorlagen/operatoren-ueberblick.md
-24de1e15d5a3f9f858a9d841599c43d9  doc/ger-de/hilfe/designer/vorlagen/operatorreferenz.md
+13c28787f5e64d6566e82df13da034f4  doc/ger-de/hilfe/designer/vorlagen/operatorreferenz.md
 e07d066cfb9fe653ca93638c4cabc572  doc/ger-de/hilfe/designer/vorlagen/override-grundlagen.md
 07dad3f50e7884bb2d594642263ce6e8  doc/ger-de/hilfe/designer/vorlagen/override-match-schluessel.md
 47a59136c03af50dc7c6c0400b74477c  doc/ger-de/hilfe/designer/vorlagen/override-nach-elternknoten.md
@@ -20148,7 +20148,7 @@ bb1c3056e17f1125dc9111572b56aa88  doc/ger-de/hilfe/hosting/grundlagen/such-backe
 bd59a61007349fcdfe1eebc31d6549b2  doc/ger-de/hilfe/hosting/hosting-anbieter-hier-beginnen.md
 b93293be981dd5609e96cf669e0f580e  doc/ger-de/hilfe/hosting/leistung/README.md
 b438f175d145c4d6087878c059c26072  doc/ger-de/hilfe/hosting/leistung/abstimmung-von-php-fpm.md
-7ad1f989e0913d3b5a96a62ee885b7fa  doc/ger-de/hilfe/hosting/leistung/antwort-cache-von-velocity.md
+19fd3410623c288d4067049e4e6d212d  doc/ger-de/hilfe/hosting/leistung/antwort-cache-von-velocity.md
 50872af97d688d9489393bf3df301cce  doc/ger-de/hilfe/hosting/leistung/benchmark-einer-gehosteten-website.md
 dfc0513673234476a910f87c3188708b  doc/ger-de/hilfe/hosting/leistung/cache-schichten.md
 8699752ad01fd3fa4925d271a7e18770  doc/ger-de/hilfe/hosting/leistung/caches-leeren-und-vorwaermen.md
@@ -21672,7 +21672,7 @@ d4f46b5915396b7a70b695760908dc5e  doc/ger-de/hilfe/theme-designer/mit-kunden-und
 016cec15abc802b1c0585f57174d9f2a  doc/ger-de/hilfe/theme-designer/navigation-und-menues-gestalten.md
 9f356a7f1d5490eb7333b098d339ac1f  doc/ger-de/hilfe/theme-designer/newsletter-e-mails-gestalten.md
 05cecf1cab0bee92554a7fefe4f62a9d  doc/ger-de/hilfe/theme-designer/suchergebnisse-gestalten.md
-a7ef34cc5c3150539af7074535caef20  doc/ger-de/hilfe/theme-designer/theme-designer-hier-beginnen.md
+54c7eee844d4fc590b90bf0f5998e541  doc/ger-de/hilfe/theme-designer/theme-designer-hier-beginnen.md
 8d13f7701ca46c84616b1982c269e871  doc/ger-de/hilfe/theme-designer/themes-fuer-exponential-platform.md
 d87033c6b2368fe604a7bb556124aac0  doc/ger-de/hilfe/theme-designer/typografische-skala.md
 c16ffc6c1e6998b014e555df1d5323bf  doc/ger-de/hilfe/theme-designer/vom-mockup-zum-theme.md
@@ -23365,7 +23365,7 @@ ad9793c4dc8e006962d559abb2dfa0bb  doc/ger-de/hilfe/web-framework-entwickler/debu
 fe6fb6b6e6acbb4e4880b213789b1e4e  doc/ger-de/hilfe/web-framework-entwickler/dependency-injection-und-dienste.md
 a847412b065762f6e677baf255787336  doc/ger-de/hilfe/web-framework-entwickler/der-request-lebenszyklus.md
 26c5d95b77c56cf86f3adc7b636033ee  doc/ger-de/hilfe/web-framework-entwickler/die-plattformprodukte.md
-6bc03e0e1de5b5166b2dfabbfff89b29  doc/ger-de/hilfe/web-framework-entwickler/ereignisse-und-listener.md
+28470d5acc4120e5e3b3923ee963b6ef  doc/ger-de/hilfe/web-framework-entwickler/ereignisse-und-listener.md
 99373867b4d922d559ee6d9f29b6a49d  doc/ger-de/hilfe/web-framework-entwickler/erweiterungspunkte-und-handler.md
 054819a6d1d77dff0ed852a492d384a7  doc/ger-de/hilfe/web-framework-entwickler/exponential-fuer-framework-entwickler.md
 9843af36b1ac8e492047d27a3af5e2ba  doc/ger-de/hilfe/web-framework-entwickler/exponential-und-ein-framework-kombinieren.md
@@ -26106,7 +26106,7 @@ a42714e5d9b868b65cc086dc6a469e57  kernel/classes/packagehandlers/ezextension/eze
 ec11f105687cd87c6950372501587d9b  kernel/classes/packagehandlers/ezinstallscript/ezinstallscriptpackagehandler.php
 36084bc088a2102981f90e2df91c0f20  kernel/classes/packageinstallers/ezcontentobject/ezcontentobjectpackageinstaller.php
 a6e39b4dfba3acb5a785158f637dae90  kernel/classes/packageinstallers/ezinstallscript/ezinstallscriptpackageinstaller.php
-c71442ee83bf6de9b1235c17d944c539  kernel/classes/pageoutline/exppageoutline.php
+2a2236fcd3727bfda6aad289d6e9bc29  kernel/classes/pageoutline/exppageoutline.php
 02575838b94f917dc15d7a0c5e1be5e0  kernel/classes/pageoutline/expprintlinknotes.php
 037d061b7103ed6355b263ec584fe416  kernel/classes/pageoutline/exprenderedhtml.php
 cb58d29d3a1f8bc5953bafba592bd0b0  kernel/classes/passkey/exppasskey.php
@@ -26436,7 +26436,7 @@ cc685aead8cb4855eac2315619942ceb  kernel/common/ezpackageoperator.php
 093f83ea21a740542add106d115b7541  kernel/common/ezpsiteaccessmenuoperator.php
 0962b380283b77d7e8d748fd0c4b64c1  kernel/common/ezpsiteaccessurloperator.php
 6bfdf87fcdba86ebd54462c1f88dae6c  kernel/common/ezsimpletagsoperator.php
-99f89f0900441a8a510d4da7fb752d74  kernel/common/eztemplateautoload.php
+d79512bf11c3ebf6e646a253fcc7f18b  kernel/common/eztemplateautoload.php
 15938dcd6161e38f4139194f96a2194e  kernel/common/eztemplatedesignresource.php
 ac7e3938ab7259fdf202ac413202294f  kernel/common/eztemplatesstatisticsreporter.php
 1aa32dd9cfb3ea04f18ddc493fe13d9b  kernel/common/eztocoperator.php
@@ -26972,7 +26972,7 @@ b4e37fbcc91595cdf04e9a1389295ec6  kernel/private/classes/ezpcontentlimitation.ph
 051c383c6ad2ec605bb3574e0e276b2e  kernel/private/classes/ezpcontentpublishingprocess.php
 cf9e1f6817fa602f4feb4c408cd08a6e  kernel/private/classes/ezpcontentpublishingqueue.php
 95481f46891edf83ac877d92fd151aa0  kernel/private/classes/ezpcontentpublishingqueueprocessor.php
-d82d9ac15ef5b24c0343c29cb4c9d076  kernel/private/classes/ezpevent.php
+e5990d6769d6eca590a41ef90db0d982  kernel/private/classes/ezpevent.php
 22cbb610ffab19602417afa10169b2c4  kernel/private/classes/ezpextension.php
 9fdd1ffa29fa3850beb7b23330ee7bc2  kernel/private/classes/ezpformtokenrefusal.php
 e6144e472a2c4552d0be9718564e8b4c  kernel/private/classes/ezpkernel.php
@@ -28366,7 +28366,7 @@ f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
 b75d6cc4813cbfb205d287d31c50890a  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
 536ebb4ea06f8573c443632e889207d9  settings/shopaccount.ini
-3931ca5743ff40396c43f9cad2640c05  settings/site.ini
+fbbe62fb0ef42af0720bfaa2ace50896  settings/site.ini
 6ab42322e9bd79fffa4d3ff3e7876b61  settings/siteaccess/mysite/override.ini.append
 2f9737c378b44049bb74006cdbae6bb9  settings/siteaccess/mysite/site.ini.append
 459570c4f6e440a4f8fdc53cc37675b2  settings/siteaccess/plain/override.ini.append
@@ -30829,7 +30829,7 @@ dbb4f04664cd543ef646f0ce5dbc9d88  tests/tests/kernel/classes/packages/fixtures/l
 f9c2abc66e8fc929aa346cf8a5ea1b43  tests/tests/kernel/classes/packages/fixtures/legacy/pear-archive-tar.ezpkg
 b9664ba344bd38f6b58a835d1e81c6a9  tests/tests/kernel/classes/packages/fixtures/legacy/ustar-oddities.ezpkg
 1543e88fe58eacbb3aa9d726ee753321  tests/tests/kernel/classes/pageoutline/expLayoutSetTest.php
-5b0ab71bbb27a5a7caf6f014f4dbdb8f  tests/tests/kernel/classes/pageoutline/expPageOutlineTest.php
+ea80fb019ef21f7b8bbf6d27fba32e59  tests/tests/kernel/classes/pageoutline/expPageOutlineTest.php
 226dba810eae52a38e8fd8bf5be84e8f  tests/tests/kernel/classes/pageoutline/expPrintLinkNotesTest.php
 6a759af4c79968490fd31473d33352e3  tests/tests/kernel/classes/pageoutline/expRenderedHtmlTest.php
 93abb40b7c52239e152413687f6bb13d  tests/tests/kernel/classes/passkey/PasskeySchemaSqlTest.php
@@ -31880,7 +31880,7 @@ e7a16ed76a9a07e94c84d901f9ed710c  tests/tests/lib/ezutils/server/vh/view/winvist
 ecba496b84cc725e8644f5e6be11d0d2  tests/tests/lib/ezversion/ExponentialSDKPackageServerPathTest.php
 63f99e424ca44eb992757f04298ae506  tests/tests/lib/smarty/expSmartyDebugBarTest.php
 7dab1c65abc966371f5fc77fcd16581e  tests/tests/lib/smarty/expSmartyOperatorParityTest.php
-6a17e45ec3066e0a915e5fe9ed96feff  tests/tests/lib/smarty/expSmartyParameterOperatorTest.php
+bf69a837de4f1c1232dac10f2a34e1ab  tests/tests/lib/smarty/expSmartyParameterOperatorTest.php
 2ed39971c7a5905e86f9dbc7a69f63bd  tests/tests/lib/smarty/expSmartyReverseConverterTest.php
 ed30e24484598d33e4c35e13eecda1a0  tests/tests/lib/smarty/expSmartySecurityTest.php
 7bbe1cd69fd587c2ca18ba8b49dc9872  tests/tests/lib/smarty/expSmartyTemplateRenderTest.php

@@ -208,3 +208,5 @@ und entwickeln die Produkte mit uns, und so wächst Exponential. Eine Partner-We
 Sie mit [Partner: hier beginnen](../partner/partner-hier-beginnen.md) und
 [Wie Sie sich bewerben](../partner/wie-sie-sich-bewerben.md).
 <!-- exp-partner-block:end -->
+
+Direkte Links zu Überschriften und Abschnitten (Seitenanker) werden im eigenen Stylesheet des Designs über Custom Properties gestaltet, hell und dunkel, mit reduzierter Bewegung und Druck: siehe [Seitenanker gestalten](../designer/theme-design/seitenanker-gestalten.md).
