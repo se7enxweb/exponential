@@ -333,7 +333,7 @@ bbaf8a3648252c445900da0976d68858  bin/startup/rhel/ezasynchronouspublisher
 48b0a8f89e5095abc1f6a0e056fd3108  bin/startup/rhel/ezasynchronouspublisher.defaults
 b974dde24700fd18ba9d30714509893a  composer.dev.json
 7e531407fc8efd6cf497d4260dd8897c  composer.dev.lock
-36229e2ce7892f0bab1e885aa3e9f91f  composer.json
+c57ea1d349873d3343de3d1abeb71f78  composer.json
 c6a8ab130bde48b99099f2ddac0c1720  composer.json.dist
 493b236b88d569268b7381a695b9b22a  config.env.php.example
 41291f5ed06ef9f1031d746a24f7c112  config.php-RECOMMENDED
@@ -3625,7 +3625,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-30d099163ae9ad592cfac234fa8197af  doc/changelogs/6.0/6.0.15.md
+c1834568a107f57514cb5f0a2abad72b  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -3689,7 +3689,7 @@ fda4efdf4089002eca986fc1d3478f7b  doc/changelogs/extensions/ezpm.md
 6d289a3d3aef0d9d2faa44875051b83f  doc/changelogs/extensions/ezprestapi.md
 712f056706cf029fa908d78acd9e87cb  doc/changelogs/extensions/ezprestapiprovider.md
 c1ba64d7331756ae3fd9aac1e9b32791  doc/changelogs/extensions/ezpublish-kernel.md
-711c82366c72d9796709b43303c5dce5  doc/changelogs/extensions/ezstarrating.md
+b6909c3a2ea97edd5b498f9ea231713e  doc/changelogs/extensions/ezstarrating.md
 af2e23e0e465f8790791810d69cd49b9  doc/changelogs/extensions/eztags.md
 96bd5b6e3a29a6e37bc5eee113904593  doc/changelogs/extensions/ezupdate.md
 87c564feeccea46be9b55415d128d41f  doc/changelogs/extensions/ezwebin-ezpackage.md
@@ -7152,7 +7152,7 @@ f2b92b0e36552e88377e04008fa73e97  doc/eng-us/features/6.0/extensions/ezpaypal.md
 7638eaf0c246a8e394318c73d2a33a31  doc/eng-us/features/6.0/extensions/ezpm.md
 769860bc93c826635016b35b10f20535  doc/eng-us/features/6.0/extensions/ezprestapi.md
 5300f006e9c1a135dc7fa95771830cc6  doc/eng-us/features/6.0/extensions/ezprestapiprovider.md
-65dde89dc0738636c27854eb5445f92e  doc/eng-us/features/6.0/extensions/ezstarrating.md
+52677efabf770b0bf02af9ae02fd27dd  doc/eng-us/features/6.0/extensions/ezstarrating.md
 42a7c02a709bdc81009b9c9e1620a86d  doc/eng-us/features/6.0/extensions/eztags.md
 6f058d112c216caee545b823cdc8cdee  doc/eng-us/features/6.0/extensions/ezupdate.md
 e4b52cac625e19ba151e02d8cb0b90c3  doc/eng-us/features/6.0/extensions/ezwebin-ezpackage.md
@@ -17540,7 +17540,7 @@ cf58780cff2ec5e323e109c90cede0f6  doc/ger-de/funktionen/6.0/erweiterungen/ezoe.m
 0452413daf2aa59fb141f0ac6af973a0  doc/ger-de/funktionen/6.0/erweiterungen/ezpm.md
 d095d99860f71542f7e0f842965e7f88  doc/ger-de/funktionen/6.0/erweiterungen/ezprestapi.md
 c9d62c18c26635f6ba9e13c09d511f3a  doc/ger-de/funktionen/6.0/erweiterungen/ezprestapiprovider.md
-39a79824894401714b1cacc5c0999813  doc/ger-de/funktionen/6.0/erweiterungen/ezstarrating.md
+7eefe72268d978b216b408de861fb8dc  doc/ger-de/funktionen/6.0/erweiterungen/ezstarrating.md
 c72f72ab9ab7d0ab1d508762e69e378d  doc/ger-de/funktionen/6.0/erweiterungen/eztags.md
 e54c6caba4949d3d842c7be124115012  doc/ger-de/funktionen/6.0/erweiterungen/ezupdate.md
 c3cb31be8b217f3c993b08a8741d31d6  doc/ger-de/funktionen/6.0/erweiterungen/ezwebin-ezpackage.md
@@ -28298,7 +28298,7 @@ cff22610bddd02e8cf7795f65a6e682f  openspec/specs/admin/search-suggestions/spec.m
 b30a45607707aac28b209398030287b4  phpcs.xml.dist
 f40017f741c7a9e30f08d2a4e9aa45f1  phpstan-baseline.neon
 76e999f56db020c395b560bbca127e8f  phpstan.neon.dist
-9aa0945ea83c1c6c0eb1c38b6c75e585  phpunit.xml
+86ffb8136b32a8f14036e20c8e124cff  phpunit.xml
 c981f3e6ff32017cd87f4b02adc3dfa9  robots.txt
 d77deb2bcef50e3568c1cbee780869f6  runcronjobs.php
 17f0220e8e577b7bf95ffbea6f562fd2  schemas/translation/ts.rng
@@ -30064,6 +30064,7 @@ f6920dc7b6d0b625a65bb7ae2f945a1c  tests/tests/extension/ezoe/expOEUrlFetcherTest
 9204c8476f23e906b9e19bda9a15be56  tests/tests/extension/ezoe/ezoeSpellcheckRpcRequestParamTest.php
 8ed3198a5fadd5fd37ed13528d7f7049  tests/tests/extension/ezoe/helpers/run_ezoe_view.php
 0fd2bba714628a6284e7af9c4a871459  tests/tests/extension/ezprestapi/ezprestapiProviderIndependenceTest.php
+0e58753a00aebe58adee3ff76c1df996  tests/tests/extension/ezstarrating/expStarRatingStructuredDataTest.php
 9aeb16003105ce41789d805d3b5bf7e6  tests/tests/extension/ezupdate/ezUpdateAdminStylingTest.php
 c185cf76f94579d70b834b47d0715a0f  tests/tests/extension/ezupdate/ezUpdateComposerLocationTest.php
 37ceab1b557bf46348b215a214ab38e9  tests/tests/extension/ezupdate/ezUpdateComposerVersionCacheTest.php
