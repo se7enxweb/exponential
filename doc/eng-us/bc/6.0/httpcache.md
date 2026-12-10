@@ -215,6 +215,13 @@ SharedStateCacheTime=5
   response cache (anonymous visitors) also says `X-Cache: HIT`; its
   `X-Exp-Cache` is the one stored with it, often `MISS` from the render that
   filled both caches.
+- A page answered from the cache goes out with `Cache-Control: public, max-age=300` (less when the page expires
+  sooner) and an `ETag`; a request with that `ETag` in `If-None-Match` is answered `304 Not Modified`. Signed-in
+  visitors get `private, no-cache, must-revalidate`. From 6.0.15 (2026-12-10) the render that stores a page for
+  anonymous visitors without a session (`X-Exp-Cache: MISS`) sends the same `Cache-Control`, `ETag` and `Vary`
+  instead of the kernel's `no-cache` and its `Expires` in the past, so a proxy or browser in front that keeps that
+  first copy keeps it as cacheable, and revalidates it against the cache. A render that is not stored, or stored for a
+  signed-in user or a session, keeps the kernel's headers.
 - **Setup > System information** has an "HTTP cache (role-aware)" box: hit rate
   across all servers, why requests missed, entries, disk use, user contexts,
   the last purge, the settings, and buttons to purge everything, remove dead
