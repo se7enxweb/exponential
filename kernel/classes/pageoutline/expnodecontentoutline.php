@@ -250,10 +250,14 @@ class expNodeContentOutline
         foreach ( $this->groupedDataMap( $object ) as $category => $attributes )
         {
             $group = null;
+            $full = false;
             foreach ( $attributes as $attribute )
             {
                 if ( !$this->budgetLeft() )
-                    break 2;
+                {
+                    $full = true;
+                    break;
+                }
                 $item = $this->attributeItem( $attribute );
                 if ( $item === null )
                     continue;
@@ -261,8 +265,11 @@ class expNodeContentOutline
                     $group = $this->element( isset( $names[$category] ) ? $names[$category] : ucfirst( (string)$category ) );
                 $group->appendChild( $item );
             }
+            // a group keeps what it has when the outline is full
             if ( $group !== null )
                 $groups[] = $group;
+            if ( $full )
+                break;
         }
         return $groups;
     }
