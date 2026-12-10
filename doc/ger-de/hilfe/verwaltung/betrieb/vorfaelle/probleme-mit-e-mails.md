@@ -44,7 +44,7 @@ Wenn nur per Cron gesendete E-Mails fehlen, beginnen Sie mit der [Überwachung d
 | Transport | Bedeutet |
 |---|---|
 | `sendmail` (ausgeliefert) | an das lokale Programm `sendmail` übergeben; sehen Sie im Mail-Log des Servers nach |
-| `SMTP` | an `TransportServer` gesendet; prüfen Sie Server, Port, `TransportConnectionType` und Anmeldung |
+| `SMTP` | an `TransportServer` gesendet; prüfen Sie Server, Port, `TransportConnectionType` (`ssl` = implizites TLS, meist 465; `tls` = STARTTLS, meist 587) und Anmeldung. "SMTP server does not accept the STARTTLS command" mit `tls` und ohne `TransportUser` bedeutet eine Mail-Bibliothek älter als `se7enxweb/expcomponents-mail` 1.10.6 |
 | `file` | in `var/log/mail/` geschrieben: **es wird nichts gesendet**; **Setup > Systeminformationen** zeigt dies als Hinweis |
 
 `settings/override` hat Vorrang vor den Siteaccess-Einstellungen, ein dort gesetzter `Transport` gilt also überall. Leeren

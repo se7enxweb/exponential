@@ -564,8 +564,8 @@
         "de": "In welchen Zeichensatz E-Mails umgewandelt werden, wenn sie nicht im richtigen Format sind"
     },
     "ini:settings/site.ini [MailSettings] SenderHost": {
-        "en": "The FQDN, used by extended HELO\nSee part \"4.1.1.1  Extended HELLO (EHLO) or HELLO (HELO)\" of http://www.faqs.org/rfcs/rfc2821.html",
-        "de": "Der FQDN, verwendet vom erweiterten HELO\nSiehe Abschnitt \"4.1.1.1  Extended HELLO (EHLO) or HELLO (HELO)\" von http://www.faqs.org/rfcs/rfc2821.html"
+        "en": "The host name (FQDN) this server gives in SMTP EHLO, or HELO when the server\nrefuses EHLO; many servers distrust \"localhost\". See RFC 5321, 4.1.1.1.",
+        "de": "Der Hostname (FQDN), den dieser Server im SMTP-EHLO nennt, oder im HELO, wenn der Server\nEHLO ablehnt; viele Server misstrauen \"localhost\". Siehe RFC 5321, 4.1.1.1."
     },
     "ini:settings/site.ini [MailSettings] SendmailEnvelopeSender": {
         "en": "Whether sendmail is given the sender as envelope sender with -f <sender>.\ndisabled: no -f. A mail without a sender of its own (no sender address and no\nFrom extra header) gets a From header with EmailSender, else AdminEmail, when one\nof them is a valid address (\"address\" or \"Name <address>\"). Needed for msmtp with\n--read-envelope-from, which refuses -f together with that option and reads the\nenvelope sender from the From header.",
@@ -592,12 +592,12 @@
         "de": "SMTP-Anmeldeverfahren: PLAIN, LOGIN, CRAM-MD5, DIGEST-MD5, NTLM oder XOAUTH2.\nLeer: Das stärkste Verfahren, das der Server anbietet, wird versucht (NTLM vor LOGIN und\nPLAIN; NTLM braucht die Erweiterung mcrypt, die es seit PHP 7.2 nicht mehr gibt, und scheitert dann).\nSetzen Sie LOGIN oder PLAIN für einen Server, der NTLM anbietet. Zugangsdaten über eine\nunverschlüsselte Verbindung zu einem anderen Host als localhost schreiben eine Warnung: Verwenden Sie\ndort TransportConnectionType=tls oder ssl."
     },
     "ini:settings/site.ini [MailSettings] TransportConnectionType": {
-        "en": "Connection type in SMTP: <empty>(no encryption)|ssl|sslv2|sslv3|tls",
-        "de": "Verbindungstyp bei SMTP: <empty>(keine Verschlüsselung)|ssl|sslv2|sslv3|tls"
+        "en": "Connection type in SMTP: <empty>|ssl|tls (sslv2 and sslv3 are obsolete).\nEmpty: no encryption, usually port 25.\nssl: implicit TLS, the connection is encrypted from the start, usually port 465.\ntls: STARTTLS, a plain connection that is switched to TLS before any login,\nusually port 587; the server must announce STARTTLS. Since expcomponents-mail\n1.10.6 this works with or without TransportUser (e.g. a relay that allows\nthis server by its IP address and needs no login).\nThe name this server gives in EHLO is SenderHost below.",
+        "de": "Verbindungstyp bei SMTP: <empty>|ssl|tls (sslv2 und sslv3 sind veraltet).\nLeer: keine Verschlüsselung, meist Port 25.\nssl: implizites TLS, die Verbindung ist von Anfang an verschlüsselt, meist Port 465.\ntls: STARTTLS, eine unverschlüsselte Verbindung, die vor jeder Anmeldung auf TLS umgestellt wird,\nmeist Port 587; der Server muss STARTTLS anbieten. Seit expcomponents-mail\n1.10.6 funktioniert das mit oder ohne TransportUser (z. B. ein Relay, das diesen\nServer anhand seiner IP-Adresse zulässt und keine Anmeldung braucht).\nDen Namen, den dieser Server im EHLO nennt, legt SenderHost weiter unten fest."
     },
     "ini:settings/site.ini [MailSettings] TransportPort": {
-        "en": "Default SMTP port is 25, default Secure SMTP port(SSL,TLS) is 465",
-        "de": "Der Standardport für SMTP ist 25, der Standardport für sicheres SMTP (SSL, TLS) 465"
+        "en": "SMTP port; set it to match TransportConnectionType: 25 (empty), usually 465\nfor ssl and 587 for tls.",
+        "de": "SMTP-Port; passend zu TransportConnectionType setzen: 25 (leer), meist 465\nfür ssl und 587 für tls."
     },
     "ini:settings/site.ini [MailSettings] TransportServer": {
         "en": "Configuration for SMTP",
