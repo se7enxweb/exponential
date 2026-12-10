@@ -3,7 +3,7 @@ title: graphql.ini [GraphQLSettings]
 audience: developer, admin
 category: examples
 summary: "The settings of [GraphQLSettings] in graphql.ini: Enabled, SiteAccessList, LibraryPath, NamingStyle, ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList ..."
-keywords: graphql.ini, GraphQLSettings, INI, setting, Enabled, SiteAccessList, LibraryPath, NamingStyle, ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList, Introspection, MaxDepth, MaxComplexity, MaxListLimit, DefaultListLimit, PersistedQueries, AutomaticPersistedQueries, MaxPersistedQueries, PersistedQueriesOnly, PersistedQueryDirectoryList, MaxQueryLength, ResponseCache, ResponseCacheTtl, CredentialCacheTtl, CacheTags, RateLimit, RateLimitAnonymous, RateLimitWindow, RateLimitPublicKey, SchemaExtensionList, ImageAliasList, MutationsEnabled
+keywords: graphql.ini, GraphQLSettings, INI, setting, Enabled, SiteAccessList, LibraryPath, NamingStyle, ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList, Introspection, MaxDepth, MaxComplexity, MaxListLimit, DefaultListLimit, PersistedQueries, AutomaticPersistedQueries, MaxPersistedQueries, PersistedQueriesOnly, PersistedQueryDirectoryList, MaxQueryLength, ResponseCache, ResponseCacheTtl, ResponseCacheSharedDirectory, CredentialCacheTtl, CacheTags, RateLimit, RateLimitAnonymous, RateLimitWindow, RateLimitPublicKey, SchemaExtensionList, ImageAliasList, MutationsEnabled
 type: generated
 generated: exp:help:examples
 ---
@@ -358,6 +358,23 @@ Default: `86400`.
 # settings/override/graphql.ini.append.php
 [GraphQLSettings]
 ResponseCacheTtl=86400
+*/ ?>
+```
+
+## ResponseCacheSharedDirectory
+
+> A directory every node of a cluster shares (a shared disk, e.g. the DFS mount), for the time of the last expiry:  
+> the answers stay on each node, but a publish, a class change or a cache clear on one node expires them on all. Empty  
+> (the default): each node expires its own answers only, which is right for one node. Absolute, or relative to the  
+> installation root. When the directory cannot be reached, no kept answer is used until it can.  
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/graphql.ini.append.php
+[GraphQLSettings]
+ResponseCacheSharedDirectory=/mnt/dfs/example/graphql
 */ ?>
 ```
 

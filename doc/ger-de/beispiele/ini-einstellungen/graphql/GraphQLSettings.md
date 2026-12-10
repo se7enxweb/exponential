@@ -3,7 +3,7 @@ title: graphql.ini [GraphQLSettings]
 audience: developer, admin
 category: examples
 summary: "Die Einstellungen von [GraphQLSettings] in graphql.ini: Enabled, SiteAccessList, LibraryPath, NamingStyle, ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList ..."
-keywords: Einstellung, graphql.ini, GraphQLSettings, INI, setting, Enabled, SiteAccessList, LibraryPath, NamingStyle, ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList, Introspection, MaxDepth, MaxComplexity, MaxListLimit, DefaultListLimit, PersistedQueries, AutomaticPersistedQueries, MaxPersistedQueries, PersistedQueriesOnly, PersistedQueryDirectoryList, MaxQueryLength, ResponseCache, ResponseCacheTtl, CredentialCacheTtl, CacheTags, RateLimit, RateLimitAnonymous, RateLimitWindow, RateLimitPublicKey, SchemaExtensionList, ImageAliasList, MutationsEnabled
+keywords: Einstellung, graphql.ini, GraphQLSettings, INI, setting, Enabled, SiteAccessList, LibraryPath, NamingStyle, ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList, Introspection, MaxDepth, MaxComplexity, MaxListLimit, DefaultListLimit, PersistedQueries, AutomaticPersistedQueries, MaxPersistedQueries, PersistedQueriesOnly, PersistedQueryDirectoryList, MaxQueryLength, ResponseCache, ResponseCacheTtl, ResponseCacheSharedDirectory, CredentialCacheTtl, CacheTags, RateLimit, RateLimitAnonymous, RateLimitWindow, RateLimitPublicKey, SchemaExtensionList, ImageAliasList, MutationsEnabled
 type: generated
 generated: exp:help:examples
 ---
@@ -359,6 +359,24 @@ Standard: `86400`.
 # settings/override/graphql.ini.append.php
 [GraphQLSettings]
 ResponseCacheTtl=86400
+*/ ?>
+```
+
+## ResponseCacheSharedDirectory
+
+> Ein Verzeichnis, das alle Knoten eines Clusters teilen (ein gemeinsamer Datenträger, z. B. der DFS-Mount), für die  
+> Zeit des letzten Ablaufs: Die Antworten bleiben auf jedem Knoten, aber eine Veröffentlichung, eine Klassenänderung oder  
+> ein Leeren des Caches auf einem Knoten lässt sie auf allen ablaufen. Leer (Standard): Jeder Knoten lässt nur seine  
+> eigenen Antworten ablaufen, richtig für einen Knoten. Absolut oder relativ zum Wurzelverzeichnis der Installation.  
+> Ist das Verzeichnis nicht erreichbar, wird keine gehaltene Antwort verwendet, bis es wieder erreichbar ist.  
+
+Standard: leer.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/graphql.ini.append.php
+[GraphQLSettings]
+ResponseCacheSharedDirectory=/mnt/dfs/example/graphql
 */ ?>
 ```
 
