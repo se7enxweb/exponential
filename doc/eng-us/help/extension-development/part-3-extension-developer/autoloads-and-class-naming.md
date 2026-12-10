@@ -50,6 +50,12 @@ packages vendored inside the extension (`kernel/private/classes/ezautoloadgenera
 So your classes can live in `classes/`, `classes/<subfolder>/`, `autoloads/`, `modules/` ... wherever it makes sense.
 `classes/` is the convention.
 
+When two files declare the same class name, the first one walked is kept and the others are left out. The walk has a
+fixed order, so every copy of a tree gets the same arrays: the active extensions first, in `ActiveExtensions` order,
+then every other extension by name, and the files of one extension by path. The run ends with one warning that lists
+each duplicate with the file kept and the files left out (`<n> class name(s) declared more than once ...`). Before
+6.0.15 the order was the one the file system listed the extension folder in, which differs between copies.
+
 ## Naming
 
 Class names are global: two extensions with a class `Helper` break each other. The conventions of this ecosystem:

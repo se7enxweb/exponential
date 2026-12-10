@@ -3627,7 +3627,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-30d099163ae9ad592cfac234fa8197af  doc/changelogs/6.0/6.0.15.md
+590790b83f7e34adbab06b47ef61c93f  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -9353,7 +9353,7 @@ f50f09ebf24e6834ab9accea4708b64c  doc/eng-us/help/extension-development/part-3-e
 d7ba48394d0188d247b384efa308a301  doc/eng-us/help/extension-development/part-3-extension-developer/activating-an-extension.md
 01bf86a3fe5ce3cf45866278a16fe2ac  doc/eng-us/help/extension-development/part-3-extension-developer/admin-pages-in-admin4-style.md
 8f57313c1529e7a80b4cb2c4b4d556c6  doc/eng-us/help/extension-development/part-3-extension-developer/ajax-with-ezjscore-server-functions.md
-d7d9635b1b908ce7627bcde1ffd2f96e  doc/eng-us/help/extension-development/part-3-extension-developer/autoloads-and-class-naming.md
+d806bbd77b298c0a30e407b798b4c96f  doc/eng-us/help/extension-development/part-3-extension-developer/autoloads-and-class-naming.md
 846568d1fe1e98c43c091d7c72c379c7  doc/eng-us/help/extension-development/part-3-extension-developer/cli-scripts-and-console-commands.md
 56b4d1a9d11e483c90c0122aeac736eb  doc/eng-us/help/extension-development/part-3-extension-developer/composer-json-for-extensions.md
 f7a528922281e230da776b001fa9cd9b  doc/eng-us/help/extension-development/part-3-extension-developer/content-security-policy-for-extensions.md
@@ -19606,7 +19606,7 @@ d5465ad88be506e5a9eb7438d0ab3dca  doc/ger-de/hilfe/erweiterungsentwicklung/teil-
 5f7e9f796ce5c3b9dc567243aea12652  doc/ger-de/hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/README.md
 ab4a64666b84db31b5ea159b02e32683  doc/ger-de/hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/admin-seiten-im-admin4-stil.md
 cd930ee088b5be31d6e662def7671359  doc/ger-de/hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/ajax-mit-ezjscore-serverfunktionen.md
-5fa627820e74cbd0f2671d54f114130d  doc/ger-de/hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/autoloads-und-klassennamen.md
+f564c35fd5f7775bda729571d88e7613  doc/ger-de/hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/autoloads-und-klassennamen.md
 a5f16f22d632597e36897d223ff1db14  doc/ger-de/hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/cli-skripte-und-console-befehle.md
 5b8eee11b519cb9d9b53603f253e3a4a  doc/ger-de/hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/composer-json-fuer-erweiterungen.md
 565fab94f875240fc9963257599f7e3c  doc/ger-de/hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/content-security-policy-fuer-erweiterungen.md
@@ -26960,7 +26960,7 @@ fa761a40fe7d41e91ba862bc49165f1b  kernel/private/classes/expcontentsecuritypolic
 593e066cdddeeb429a9d16958b69be48  kernel/private/classes/expcontentsecuritypolicyreport.php
 99a7be417851b08224e1c53742d69089  kernel/private/classes/expfileconsistencyreport.php
 67612bbc46d1919f3e46ee71c78b349b  kernel/private/classes/expschemaconsistencyreport.php
-873b392664c3c5a20c9b2cca0d8d0987  kernel/private/classes/ezautoloadgenerator.php
+3826391a552d25f8c88fbbd0fc740d1f  kernel/private/classes/ezautoloadgenerator.php
 522b28d8908980ff18d5908c5fb9cbc1  kernel/private/classes/ezcontentobjectstate.php
 5982b092a5a3773cf3392220e3331d45  kernel/private/classes/ezcontentobjectstategroup.php
 1a263ba37101496deadc693df037a8d6  kernel/private/classes/ezcontentobjectstategrouplanguage.php
@@ -31251,7 +31251,7 @@ c180086b69ad2bf9f6dbcf2cba9ea491  tests/tests/kernel/logviewer/expLogTailTest.ph
 85bb01b9626567a8d02f7b9f7473e370  tests/tests/kernel/logviewer/expLogViewerTestFixtures.php
 b30d41d661c2cbeecff3207eaaef9812  tests/tests/kernel/logviewer/expLogWebServerFormatsTest.php
 915b0159309b2b0a7d6a3185965ecd2d  tests/tests/kernel/logviewer/expLogWrapPreferenceTest.php
-10354df667ea068a83abb11636baa977  tests/tests/kernel/private/autoload/eZAutoloadGeneratorTest.php
+d137a862389ed379867c163cbc61f47b  tests/tests/kernel/private/autoload/eZAutoloadGeneratorTest.php
 3b436289e6603bf3f85dd06a8320c4de  tests/tests/kernel/private/classes/ContentSearchPathPrefixSubTreeTest.php
 5c1e00eecf1f5e6fd36de05512d36fd3  tests/tests/kernel/private/classes/ContentSearchRequestTest.php
 46082e8cfdf366ee3204ae014910258b  tests/tests/kernel/private/classes/WebDAVPathsTest.php

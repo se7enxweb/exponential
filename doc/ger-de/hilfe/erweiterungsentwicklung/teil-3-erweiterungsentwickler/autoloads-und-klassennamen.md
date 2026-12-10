@@ -53,6 +53,13 @@ Erweiterung mitgeliefert werden (`kernel/private/classes/ezautoloadgenerator.php
 Ihre Klassen können also in `classes/`, `classes/<subfolder>/`, `autoloads/`, `modules/` ... liegen, wo immer es
 sinnvoll ist. `classes/` ist die Konvention.
 
+Deklarieren zwei Dateien denselben Klassennamen, bleibt die zuerst durchlaufene, die anderen werden ausgelassen. Der
+Durchlauf hat eine feste Reihenfolge, daher erhält jede Kopie eines Baums dieselben Arrays: zuerst die aktiven
+Erweiterungen in der Reihenfolge von `ActiveExtensions`, dann alle anderen Erweiterungen nach Namen, innerhalb einer
+Erweiterung die Dateien nach Pfad. Am Ende des Laufs listet eine Warnung jedes Duplikat mit der behaltenen und den
+ausgelassenen Dateien auf (`<n> class name(s) declared more than once ...`). Vor 6.0.15 galt die Reihenfolge, in der
+das Dateisystem den Erweiterungsordner auflistete, und die unterscheidet sich zwischen Kopien.
+
 ## Benennung
 
 Klassennamen sind global: Zwei Erweiterungen mit einer Klasse `Helper` machen sich gegenseitig kaputt. Die Konventionen
