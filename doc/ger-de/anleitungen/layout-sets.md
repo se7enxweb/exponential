@@ -314,6 +314,93 @@ Alles dazu, von der Bedienung bis zur Klassenreferenz, Design-Tokens, PHP-Schnit
 [Der Gliederungsbrowser](../funktionen/6.0/gliederungsbrowser.md). Für Leser:
 [Eine Seite als Gliederung lesen](../hilfe/gliederungsbrowser.md).
 
+## Seiten von Exponential Layouts
+
+Auf einer Site mit Exponential Layouts zeichnet nicht die Inhaltsansicht viele Seiten. Die Startseite, eine
+Landingpage oder eine Rubrikseite zeichnet das Seitenlayout (pagelayout) des Designs aus dem Layout der Seite: seinen
+Zonen und deren Blöcken (Listen, Teaser, Titel, HTML), die die Erweiterung für die Seite auflöst. Die Inhaltsansicht
+(`$module_result.content`) einer solchen Seite enthält wenig oder nichts; ein Druckblatt oder eine Gliederung allein
+daraus wäre eine leere Seite.
+
+Die drei Seitenlayouts der Layout-Sets (`print_pagelayout.tpl`, `opml_pagelayout.tpl`, `outline_pagelayout.tpl`)
+nehmen die Seite deshalb aus `design:layout_set/page_body.tpl`, das die Seite so zeichnet wie das Seitenlayout:
+
+1. Es fragt `fetch( 'layout', 'page_layout', hash( 'node_id', <Knoten>, 'view_mode', 'full', 'layout_set', 'print' ) )`
+   (Klasse `expLayoutSetPage`) nach dem Layout der Seite. Dieser Fetch ruft `fetch( 'explayouts',
+   'resolve_layout_for_node' )` der Erweiterung nur, wenn das Modul `explayouts` da ist; er antwortet `false` ohne die
+   Erweiterung, für eine Seite ohne Layout, für ein Layout ohne Block und für einen View-Modus, der nicht in
+   `PageLayoutViewModes[]` steht.
+2. Ein Layout zeichnet `PageLayoutTemplate` (`design:explayouts/layout.tpl`, der Layout-Renderer des Designs, mit
+   `layout` und `module_result`, wie das Seitenlayout sie übergibt), in einem `{cache-block}` mit dem Layout-Set, dem
+   Layout, der Seite, ihrem Inhalt und den Rollen des Besuchers als Schlüssel. Alles andere ist wie bisher die
+   Inhaltsansicht.
+3. Die Druckfußnoten, die OPML-Gliederung und der Gliederungsbrowser entstehen dann aus diesem HTML.
+
+Die Zonen, die aus einem geteilten Layout verlinkt sind (Kopf, Fuß und Pre-Footer der Site, auf jeder Seite gleich),
+tragen Menüs und siteweite Listen, die nicht auf einen Ausdruck und nicht in die Gliederung einer Seite gehören; sie
+bleiben weg. Die Einstellungen stehen in `layout.ini [LayoutSetSettings]`:
+
+```ini
+[LayoutSetSettings]
+# enabled oder disabled: Das Layout einer Seite von Exponential Layouts ist die Seite
+PageLayouts=enabled
+PageLayoutViewModes[]
+PageLayoutViewModes[]=full
+PageLayoutTemplate=design:explayouts/layout.tpl
+# exclude: Zonen aus einem geteilten Layout bleiben weg; include: Sie werden gezeichnet
+LinkedZones=exclude
+# Zonen, die nach ihrem Bezeichner wegbleiben
+ExcludeZones[]
+```
+
+Die eigene Gruppe eines Layout-Sets kann `LinkedZones` und `ExcludeZones[]` für sich setzen, etwa ein Drucklayout, das
+den Pre-Footer behält:
+
+```ini
+[print]
+LinkedZones=include
+ExcludeZones[]
+ExcludeZones[]=header
+ExcludeZones[]=footer
+```
+
+Auf einer Site ohne Exponential Layouts ändert sich nichts: Der Fetch ist `false`, die Seite ist die Inhaltsansicht.
+
+## React-Siteaccesses
+
+Ein Siteaccess, dessen Seiten ein Skript im Browser zeichnet (ein React-Design, eine Single-Page-Anwendung), antwortet
+auf die Anfrage des Servers nach einer Seite mit einer Hülle oder mit einem Design ohne eigene Templates der
+Inhaltsansicht. Ein Druckblatt, eine OPML-Gliederung oder der Gliederungsbrowser einer solchen Seite wäre leer.
+
+Ein solcher Siteaccess nennt in seinen eigenen Einstellungen den Siteaccess, dessen Design dieselben Seiten auf dem
+Server zeichnet:
+
+```ini
+# settings/siteaccess/react/layout.ini.append.php
+[LayoutSetSettings]
+ClassicSiteAccess=site
+# die Layout-Sets, die mit diesem Design gezeichnet werden (die Voreinstellung)
+ClassicLayouts[]
+ClassicLayouts[]=print
+ClassicLayouts[]=opml
+ClassicLayouts[]=outline
+```
+
+Für ein Layout-Set aus `ClassicLayouts[]` zeichnet die View `layout/set` (Klasse `expLayoutSetClassic`) die Seite dann
+mit der Designliste des klassischen Siteaccess (`site.ini [DesignSettings] SiteDesign`, `AdditionalSiteDesignList[]`)
+und seinen Template-Overrides (`override.ini`), bevor irgendein Template der Seite gezeichnet wird: dieselben Templates
+der Inhaltsansicht und dieselben Zonen und Blöcke von Exponential Layouts wie die klassische Site. Alles andere bleibt
+beim Siteaccess: sein Inhalt, seine Sprachen, sein URL-Präfix und seine Links, sodass jeder Link im Ausdruck oder in
+der Gliederung auf die React-Seiten führt (`/react/...`).
+
+- Nur ein Siteaccess aus `site.ini [SiteAccessSettings] AvailableSiteAccessList[]` wird genommen, nie der aktuelle; ein
+  Layout-Set, das nicht in `ClassicLayouts[]` steht, behält das Design des Siteaccess.
+- Die Änderung gilt nur für diese Anfrage, im Speicher. `ls-<Siteaccess>` kommt zum Cache-Variantenschlüssel der
+  Anfrage, der den Cache der Designbasen, die kompilierten Templates, `{cache-block}` und den View-Cache von denen des
+  Siteaccess trennt; ein dauerhafter Velocity-Worker stellt das Design zu Beginn der nächsten Anfrage wieder her.
+- Die Front einer React-Site (ihr Node.js-Dienst) muss `/layout/set/`-Adressen an den Kernel durchreichen. Das
+  React-Media-Design tut das: Eine Adresse ohne eigenen Knoten lehnt es ab, und der Kernel beantwortet sie.
+
 ## Was als Nächstes möglich wäre
 
 Ideen, die der heutige Aufbau erlaubt und von denen keine heute mitgeliefert wird:
@@ -337,6 +424,10 @@ Ideen, die der heutige Aufbau erlaubt und von denen keine heute mitgeliefert wir
 - `kernel/layout/module.php`, `kernel/layout/set.php`, `kernel/private/classes/views/layout/set.php`: die View.
 - `settings/layout.ini`: die mitgelieferten Layout-Sets und jeder Schlüssel.
 - `kernel/classes/explayoutset.php`: das Layout einer Anfrage, Weiterleitungen, die es behalten, der Debug-Bericht.
+- `kernel/classes/explayoutsetpage.php`, `design/standard/templates/layout_set/page_body.tpl`: eine Seite von
+  Exponential Layouts, aus ihrem Layout gezeichnet (`fetch( 'layout', 'page_layout' )`).
+- `kernel/classes/explayoutsetclassic.php`: die Layout-Sets eines React-Siteaccess, mit dem Design seines klassischen
+  Siteaccess gezeichnet.
 - `kernel/classes/pageoutline/exprenderedhtml.php`, `expprintlinknotes.php`, `exppageoutline.php`: das Lesen des
   Inhalts, die Druck-Fußnoten, die OPML-Gliederung.
 - `kernel/common/exppageoutlineoperator.php`: die Operatoren `print_link_notes` und `page_outline`.
