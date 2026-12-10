@@ -202,6 +202,9 @@ class eZDebugDeprecatedTest extends PHPUnit\Framework\TestCase
         $raised = array();
         set_error_handler( function ( $errno, $errstr, $errfile, $errline ) use ( &$raised )
         {
+            // A warning silenced with @ (a cache file the cluster handler finds gone) is not raised by render()
+            if ( !( error_reporting() & $errno ) )
+                return false;
             $raised[] = "$errstr in $errfile on line $errline";
             return true;
         } );

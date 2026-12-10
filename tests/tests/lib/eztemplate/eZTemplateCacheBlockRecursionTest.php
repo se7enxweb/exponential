@@ -130,6 +130,9 @@ class eZTemplateCacheBlockRecursionTest extends PHPUnit\Framework\TestCase
         $tpl = new eZTemplate();
         set_error_handler( function ( $no, $str, $f, $l ) use ( &$notices )
         {
+            // A warning silenced with @ is not a notice of the rendering.
+            if ( !( error_reporting() & $no ) )
+                return false;
             $notices[] = $str . ' (' . basename( $f ) . ':' . $l . ')';
             return true;
         } );
