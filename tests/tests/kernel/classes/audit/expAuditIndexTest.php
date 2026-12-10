@@ -352,7 +352,11 @@ class expAuditIndexTest extends PHPUnit\Framework\TestCase
         $this->assertNotEmpty( $rows );
         $indexed = array_flip( $this->indexedIds() );
         foreach ( $rows as $r )
+        {
             $this->assertArrayNotHasKey( $r['id'], $indexed );
+            // the file key of the source, as run() stores it (not lost to the byte offset of the tail read)
+            $this->assertNotSame( '', $r['file_name'] );
+        }
         $f = expAuditQuery::normalise( array( 'name' => 'content.*' ) );
         foreach ( $this->indexer()->unindexedRows( $f, self::CHANNELS, 50 ) as $r )
             $this->assertStringStartsWith( 'content.', $r['name'] );

@@ -10,9 +10,12 @@
  *  FK-03 — a cursor under the node key wins over an older one; the 4.x import's files keep their names
  *  FK-04 — cursorFitsFile(): offset 0, beyond the end, not at a line end, a long last line
  *  FK-05 — node names: the short host name, cleaned, at most 24 characters, "node" when nothing is left
+ *  FK-06 — the records not indexed yet (unindexedRows(), merged into the console's first page) carry the node key
+ *          of their file, also when only the tail of the file is read
  *
- * No database: the key and cursor decisions are static (expAuditIndexer::startFor(), cursorFitsFile()); the files
- * are written into var/tmp/audit-filekey-tests/.
+ * No database: the key and cursor decisions are static (expAuditIndexer::startFor(), cursorFitsFile()); FK-06 gives
+ * the indexer a connection that has no audit tables, so it reads every live file from the start. The files are
+ * written into var/tmp/audit-filekey-tests/.
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -196,5 +199,38 @@ class expAuditIndexFileKeyTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'node', expAuditIndexer::cleanNodeName( '///', false ) );
         $this->assertLessThanOrEqual( 64, strlen( expAuditIndexer::cleanNodeName( str_repeat( 'n', 40 ), false ) . '/' . self::FILE ),
                                       'a node key fits file_name (64)' );
+    }
+
+    /** FK-06 */
+    public function testUnindexedRowsCarryTheFileKey()
+    {
+        $file = $this->writeFile( 'web', 6 );
+        // a connection without the audit tables: no cursors, every line of the live file is not indexed yet
+        $db = new class {
+            public function databaseName() { return 'none'; }
+            public function relationList() { return array(); }
+        };
+        $src = $this->src( $file['path'] );
+        $indexer = new class( $db, array( 'logDir' => $this->dir . 'web' ), array( 'nodeName' => 'web', 'indexReads' => false ) ) extends expAuditIndexer {
+            public $src = array();
+            public function sources( $only = null ) { return array( $this->src ); }
+        };
+        $indexer->src = $src;
+
+        $rows = $indexer->unindexedRows( array(), null, 50 );
+        $this->assertCount( 6, $rows );
+        foreach ( $rows as $r )
+            $this->assertSame( 'web/' . self::FILE, $r['file_name'] );
+
+        // only the tail of the file (the byte offset of the read is not the start window)
+        $tail = $file['offsets'][6] - $file['offsets'][4] + 1;
+        $rows = $indexer->unindexedRows( array(), null, 50, $tail );
+        $ids = array_column( $rows, 'id' );
+        sort( $ids );
+        $want = array( $file['ids'][5], $file['ids'][6] );
+        sort( $want );
+        $this->assertSame( $want, $ids, 'the last two lines; the cut line before them is left out' );
+        foreach ( $rows as $r )
+            $this->assertSame( 'web/' . self::FILE, $r['file_name'] );
     }
 }

@@ -2441,6 +2441,7 @@ markiert: `testWriteFailureNeverThrows` ersetzt absichtlich den Error-Handler, u
 | `expAuditHookTest` | 5 | jeder Name des Katalogs hat einen Hook-Punkt; ausgeschaltete Namen bauen nichts; Verben; die Brücke (Live-Datenbank) |
 | `eZAuditLocationTest` | 5 | ein hinzugefügter, als Hauptort gewählter und entfernter Ort (Haupt- und Nebenort) zeichnet add, main, remove und den beförderten Hauptknoten auf; standardmäßig aus; die Ortsnamen aus LoveStack; Beschriftungen (Live-Datenbank, zurückgerollt) |
 | `expAuditIndexTest` | 10 | Schema, inkrementeller Index, Absturz zwischen Stapel und Cursor, Neuaufbau = inkrementell, Suche, Pseudonymisierung, Fetch-Funktionen (Live-Datenbank, Testkanäle) |
+| `expAuditIndexFileKeyTest` | 6 | Dateischlüssel der Knoten: die gleichnamigen Dateien zweier Knoten beanspruchen nie dieselbe Dateizeile, den Cursor einer früheren Version übernimmt nur der Knoten, dessen Datei er folgt, importierte Dateien behalten ihre Namen, Knotennamen, noch nicht indexierte Einträge tragen ihren Dateischlüssel, auch wenn nur das Ende der Datei gelesen wird (ohne Datenbank; FK-01–FK-06) |
 | `expAuditSinksTest` | 5 | RFC 5424 und journald, ein Webhook-Empfänger, der jede Signatur prüft, Ausfall und Wiederholung, Drosselung der E-Mails (E1) |
 | `expAuditAlertsTest` | 9 | jede eingebaute Regel erreicht, nicht erreicht, wiederholt; INI-Regeln; Nachspielen (E2) |
 | `expAuditArchiveTest` | 6 | jeder Format-Handler, Wiederherstellen, Aufbewahrung, T9–T12, Schlüsselrotation, der tägliche Lauf (E3) |
