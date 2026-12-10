@@ -245,6 +245,14 @@ class expPageAnchorsTest extends PHPUnit\Framework\TestCase
         $opml = '<?xml version="1.0"?><opml><body><outline text="x"/></body></opml>';
         $this->assertSame( $opml, expPageAnchors::filter( $opml ) );
         $this->assertTrue( expPageAnchors::isHtmlPage( self::page( '<h2>x</h2>' ) ) );
+        // a filter before may hand on an object that stands for the page (BcMarkupTidyOutputFilter: a tidy document)
+        $page = new class( self::page( '<h2>Tidy</h2>' ) ) {
+            private $html;
+            public function __construct( $html ) { $this->html = $html; }
+            public function __toString() { return $this->html; }
+        };
+        $this->setIni( 'PageAnchors', 'enabled' );
+        $this->assertStringContainsString( 'id="tidy"', expPageAnchors::filter( $page ) );
     }
 
     public function testExcludedLayouts()

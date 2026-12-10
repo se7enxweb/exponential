@@ -99,6 +99,9 @@ class expPageAnchors
      */
     public static function filter( $html )
     {
+        // a filter before this one may hand on an object that stands for the page (a tidy document)
+        if ( is_object( $html ) && method_exists( $html, '__toString' ) )
+            $html = (string)$html;
         if ( !is_string( $html ) || !self::isHtmlPage( $html ) )
             return $html;
         try
