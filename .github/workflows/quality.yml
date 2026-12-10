@@ -6,6 +6,13 @@ name: Quality
 # the file manifest (refreshed automatically on main, strict on release tags), commit messages, PHPStan and the tests of the own sniffs.
 # Warning only for now: the code style of changed files (phpcs.xml.dist).
 # See doc/eng-us/features/6.0/quality-checks.md.
+#
+# Runners chosen by trust: with the repository variable EXP_CI_NAS set to "on", the jobs without a database
+# service (here: every job of this workflow) run on our own ephemeral runners on nas (labels self-hosted, linux, exp-ci: one fresh
+# rootless container per job, no access to nas's data or services) for pushes, schedules, manual runs and
+# pull requests from branches of this repository. A pull request from a fork always runs on GitHub-hosted
+# runners and never reaches nas. EXP_CI_NAS unset or anything but "on" sends every job back to GitHub-hosted
+# runners, with the original time limits; the nas runners are slower per job, so their limits are doubled.
 
 on:
   push:
@@ -37,8 +44,8 @@ concurrency:
 jobs:
   checks:
     name: Syntax, manifest, commit messages, code style
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: ${{ (vars.EXP_CI_NAS == 'on' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","linux","exp-ci"]') || 'ubuntu-latest' }}
+    timeout-minutes: ${{ vars.EXP_CI_NAS == 'on' && 40 || 20 }}
 
     steps:
       - name: Checkout code
@@ -151,8 +158,8 @@ jobs:
 
   phpstan:
     name: PHPStan
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    runs-on: ${{ (vars.EXP_CI_NAS == 'on' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","linux","exp-ci"]') || 'ubuntu-latest' }}
+    timeout-minutes: ${{ vars.EXP_CI_NAS == 'on' && 50 || 30 }}
 
     steps:
       - name: Checkout code
@@ -209,8 +216,8 @@ jobs:
 
   sniffs:
     name: Code style sniff tests
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: ${{ (vars.EXP_CI_NAS == 'on' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","linux","exp-ci"]') || 'ubuntu-latest' }}
+    timeout-minutes: ${{ vars.EXP_CI_NAS == 'on' && 40 || 20 }}
 
     steps:
       - name: Checkout code
@@ -260,8 +267,8 @@ jobs:
 
   php80:
     name: PHP 8.0 (oldest supported) syntax and boot
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: ${{ (vars.EXP_CI_NAS == 'on' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","linux","exp-ci"]') || 'ubuntu-latest' }}
+    timeout-minutes: ${{ vars.EXP_CI_NAS == 'on' && 40 || 20 }}
 
     steps:
       - name: Checkout code
@@ -315,8 +322,8 @@ jobs:
 
   php74:
     name: PHP 7.4 (usable without support from 6.0.15) syntax, install and boot
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: ${{ (vars.EXP_CI_NAS == 'on' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","linux","exp-ci"]') || 'ubuntu-latest' }}
+    timeout-minutes: ${{ vars.EXP_CI_NAS == 'on' && 40 || 20 }}
 
     steps:
       - name: Checkout code

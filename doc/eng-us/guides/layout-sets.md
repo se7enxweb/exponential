@@ -8,10 +8,11 @@ instead of the site's own:
 https://example.com/about                     the page as usual
 https://example.com/layout/set/print/about    the same page as a clean sheet of paper
 https://example.com/layout/set/opml/about     the same page as an OPML outline (XML)
+https://example.com/layout/set/outline/about  the same outline to open and close in the browser
 ```
 
-This guide explains how that works today, every setting you can change, the two layouts that come with
-Exponential 6.0.15 and later (**print** and **opml**), and what could be built on top of it.
+This guide explains how that works today, every setting you can change, the layouts that come with
+Exponential 6.0.15 and later (**print**, **opml** and **outline**), and what could be built on top of it.
 
 It is written for site builders, designers and developers. Everything below was checked against the code of this
 repository on 9 December 2026; the files are listed under [References](#references).
@@ -104,6 +105,7 @@ The shipped groups (`settings/layout.ini`):
 | `popup` | `popup_pagelayout.tpl` | The page in a small window (pickers, previews). |
 | `print` | `print_pagelayout.tpl` | The page as paper. See [The print layout](#the-print-layout). |
 | `opml` | `opml_pagelayout.tpl` | The page as an OPML 2.0 outline. See [The OPML layout](#the-opml-layout). |
+| `outline` | `outline_pagelayout.tpl` | The same outline in the browser, opening and closing, with the pages under the page. See [The outline browser](#the-outline-browser). |
 
 Other layout sets exist in extensions and sites; the administration designs have their own `print_pagelayout.tpl`.
 There is no shipped `json` or `xml` layout set: a site that wants one adds it as described in
@@ -279,6 +281,19 @@ The operator, for your own templates:
 
 Output it as it is, never with `|wash`. Leave `download` empty unless the visitor asked for the file.
 
+## The outline browser
+
+`/layout/set/outline/<path>` shows the outline of the OPML layout as a tree a reader opens and closes, like an
+outliner: every item starts closed, a wedge opens it, links go to the real pages, dates stand beside the items. Below
+the page's own items, *Sub items* lists the pages below it; each opens into its own content outline and
+its own pages, loaded when opened from `/layout/set/outline/<path>/(fragment)/children` (the same layout, so the same
+caches and permissions). Keyboard (a WAI-ARIA tree), no-JS (`<details>`), light and dark, phones and 200% zoom are
+covered; settings are in `layout.ini [outline]` (`MaxDepth`, `Subtree`, `ChildLimit`, `MaxSubtreeDepth`, class
+filter, date formats, extra stylesheets and head scripts, `Strip*`).
+
+Everything about it, from usage to the class reference, design tokens, the PHP API and extension points:
+[The outline browser](../features/6.0/outline-browser.md). For readers: [Browsing a page as an outline](../help/outline-browser.md).
+
 ## Possible next
 
 Ideas that the current design allows, none of which ships today:
@@ -292,7 +307,8 @@ Ideas that the current design allows, none of which ships today:
 - **Per-class print templates** shipped by the standard design (`Match[layout]=print`) for galleries, forms and
   products, where the generic content needs a different shape on paper.
 - **QR codes** for each footnote address in the print layout, so a printed page's links can be opened with a phone.
-- **OPML for whole subtrees**: the outline of a page followed by the outlines of the pages below it, bounded by depth.
+- **OPML for whole subtrees**: the outline of a page followed by the outlines of the pages below it, bounded by depth
+  (the outline browser does this in the browser already, one page at a time).
 - **A layout picker in the website toolbar** that lists the layout sets of the site with their links.
 
 ## References
