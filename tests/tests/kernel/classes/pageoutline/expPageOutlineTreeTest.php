@@ -81,12 +81,63 @@ class expPageOutlineTreeTest extends PHPUnit\Framework\TestCase
         // through expPageOutline::build(), as the operator page_outline_tree does: the same items as OPML
         $html = expPageOutlineTree::items( expPageOutline::build(
             '<section><a href="/song"><img src="/t.jpg" alt=""></a><p><a href="/show">Show</a></p><p>Newest &middot; <time datetime="2026-12-09T21:00:12-08:00">2026/12/09</time></p><h2><a href="/song">Song</a></h2></section>'
-            . '<p><img src="/var/storage/images/blue_sky-2.jpg"></p>', array( 'url' => 'https://e.com/' ) ) );
+            . '<p><img src="/var/storage/images/blue_sky-2.jpg"></p>', array( 'url' => 'https://e.com/' ), array(), array(), array( 'cards' => false ) ) );
         $this->assertSame( 1, substr_count( $html, 'https://e.com/song' ) );
         $this->assertStringNotContainsString( '/t.jpg', $html );
         $this->assertMatchesRegularExpression( '#^<li class="exp-outline__item"><details class="exp-outline__details"><summary class="exp-outline__row"><a class="exp-outline__link" href="https://e.com/song">Song</a>#', $html );
         $this->assertStringContainsString( '<span class="exp-outline__text">Newest</span> <time class="exp-outline__date" datetime="2026-12-10T05:00:12+00:00">', $html );
         $this->assertStringContainsString( '>Image: Blue sky 2</a>', $html );
+    }
+
+    public function testACardIsOneRowWithItsImageDateAndNote()
+    {
+        $html = expPageOutlineTree::items( expPageOutline::build(
+            '<section><a href="/song"><img src="/t.jpg" alt="Cover"></a><p><a href="/show">Show</a></p><p>Newest &middot; <time datetime="2026-12-09T21:00:12-08:00">2026/12/09</time></p><h2><a href="/song">Song</a></h2></section>',
+            array( 'url' => 'https://e.com/' ) ), array( 'date_format' => 'Y-m-d' ) );
+        $this->assertSame( '<li class="exp-outline__item"><div class="exp-outline__row"><a class="exp-outline__link" href="https://e.com/song">Song</a>'
+            . ' <a class="exp-outline__image" href="https://e.com/t.jpg" title="Image: Song" aria-label="Image: Song"></a>'
+            . ' <time class="exp-outline__date" datetime="2026-12-10T05:00:12+00:00">2026-12-10</time>'
+            . ' <span class="exp-outline__note">Show · Newest</span></div></li>', $html );
+    }
+
+    public function testAFrontPageOfExponentialLayoutsBlocksAsRows()
+    {
+        // the first rows of the outline of a front page of Exponential Layouts blocks (the media site, fixtures/layouts-front-page.html):
+        // one row per card, no "Image: ..." rows, the card's metadata in its row, block titles grouping their cards
+        $html = expPageOutlineTree::items( expPageOutline::build( (string)file_get_contents( __DIR__ . '/fixtures/layouts-front-page.html' ),
+            array( 'url' => 'https://example.com/' ) ) );
+        $this->assertStringNotContainsString( '>Image: ', $html );
+        $this->assertSame( 0, substr_count( $html, 'exp-outline__link--image' ) );
+        $document = new DOMDocument();
+        $this->assertTrue( $document->loadXML( '<ul>' . $html . '</ul>' ) );
+        $x = new DOMXPath( $document );
+        $rows = array();
+        foreach ( $x->query( '//*[contains(@class,"exp-outline__row")]' ) as $row )
+        {
+            $depth = (int)$x->evaluate( 'count(ancestor::li)', $row );
+            $link = $x->query( './/a[@class="exp-outline__link"]|.//span[@class="exp-outline__text"]', $row )->item( 0 );
+            $note = $x->query( './/span[@class="exp-outline__note"]', $row )->item( 0 );
+            $rows[] = $depth . ' ' . $link->textContent . ( $note ? ' [' . $note->textContent . ']' : '' );
+            if ( count( $rows ) === 15 )
+                break;
+        }
+        $this->assertSame( array(
+            '1 Do Maximalist Running Shoes Reduce Impact Forces? [Tom Horvat]',
+            '1 We Neglect this Factor when Choosing Healthy Food',
+            '1 How to Follow the Mediterranean Diet for Senior Health [Tom Horvat]',
+            '1 Most Popular this Week',
+            '2 Jump Rope Beginner Basics: HIIT Workout',
+            '2 10 Workout Terms You Need To Know',
+            '2 8 Healthy Avocado Recipes That Can Be Made In Just 10 Minutes',
+            '2 Low Carb Almond Breakfast Muffins [Jane Smith · 40 min · 33 cal]',
+            '2 Avocado Kale Pesto Grilled Cheese [John Doe · 15 min · 390 cal]',
+            '2 Not Ready for Keto? Try No Carbs Before Dinner [John Doe · I’ve been restricting carbohydrates to dinner-only (and usually a small dinner), and doing so has worked well for me.]',
+            '2 Leaderboard Ad.',
+            '1 Editor’s Picks',
+            '2 Workouts',
+            '2 Eat, Fast and Refeed Mindfully: Mindful Eating May Boost Metabolic Health',
+            '2 Home-made Hummus [John Doe · 10 min · 700 cal]',
+        ), $rows );
     }
 
     public function testEmptyAndBrokenOutlines()

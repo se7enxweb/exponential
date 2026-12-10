@@ -261,7 +261,26 @@ page's **rendered** content as one, the way opml.org serves its pages with `?for
   link is the link itself. Images are `type="link"` nodes with the image's address, frames and players links to what
   they show.
 - A node whose content has a date (`<time datetime="...">`) gets `created="..."`; the first node gets the page's date.
+- A **card** or teaser (an element with exactly one heading that links somewhere, or whose image links somewhere: an
+  article in a list, a grid item) is **one** node, as the page shows it: `text` is the heading, `type="link"` and
+  `url` the card's address, `created` its date, `_note="..."` what else it says in a few words (author, duration,
+  calories, a short summary, joined by ` · `; `_note` is the note attribute outliners read from OPML 2.0) and
+  `image="..."` its first image. A card's heading opens no section, so the cards after it stay beside it, and a block
+  title (an `h2` alone in its block, "Most popular this week") is the parent of the cards that follow it, as on the
+  page. An element with more than 500 characters besides its heading, a heading without a link (a page of its own),
+  a table or a player inside it is no card and is read as before.
 - Nothing is cut short: the outline is as deep as the page.
+
+`layout.ini [LayoutSetSettings]` (or the set's own group, `[opml]`, `[outline]`) chooses how cards are read:
+
+```ini
+[LayoutSetSettings]
+# enabled: a card is one node (title, link, date, _note, image); disabled: its image, title, author ... are nodes of
+# their own, as before 6.0.15
+OutlineCards=enabled
+# attribute: image="..." on the card's node; child: an "Image: ..." node under it; none: left out
+OutlineCardImages=attribute
+```
 
 `/layout/set/opml/<path>/(download)/1` adds `Content-Disposition: attachment` with a file name from the page's URL
 alias, so the browser saves `about.opml`. It is a view parameter, so it is cached apart and keeps working through

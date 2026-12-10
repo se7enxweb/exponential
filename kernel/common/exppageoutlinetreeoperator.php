@@ -72,7 +72,7 @@ class expPageOutlineTreeOperator
         $layout = isset( $options['layout'] ) && $options['layout'] !== '' ? (string)$options['layout'] : self::currentLayout();
         list( $stripTags, $stripClasses ) = expPageOutlineOperator::stripSettings( $layout );
         $url = isset( $options['url'] ) && trim( (string)$options['url'] ) !== '' ? (string)$options['url'] : self::currentUrl();
-        $opml = expPageOutline::build( $html, array( 'url' => $url ), $stripTags, $stripClasses );
+        $opml = expPageOutline::build( $html, array( 'url' => $url ), $stripTags, $stripClasses, expPageOutline::settings( $layout ) );
 
         $ini = eZINI::instance( 'layout.ini' );
         $treeOptions = array();

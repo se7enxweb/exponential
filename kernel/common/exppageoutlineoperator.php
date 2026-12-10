@@ -74,7 +74,7 @@ class expPageOutlineOperator
 
         $head = $options;
         $head['url'] = $url;
-        $operatorValue = expPageOutline::build( $html, $head, $stripTags, $stripClasses );
+        $operatorValue = expPageOutline::build( $html, $head, $stripTags, $stripClasses, expPageOutline::settings( $layout ) );
         if ( isset( $options['download'] ) && trim( (string)$options['download'] ) !== '' && !headers_sent() )
             header( 'Content-Disposition: ' . self::attachmentHeader( (string)$options['download'] ) );
     }

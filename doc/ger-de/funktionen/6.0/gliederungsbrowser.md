@@ -54,6 +54,7 @@ Seitenlayout darum (kein Kopf, keine Menüs, keine Fußzeile). Daraus wird:
 | `h1` bis `h6` | Ein Punkt; was bis zur nächsten Überschrift gleicher oder höherer Ebene folgt, steht darin. |
 | Eine Überschrift in `section`, `article`, `aside` oder `header` | Rückt zuerst an den Anfang ihres Abschnitts, damit eine Dachzeile, ein Sendungsname oder ein Datum, das im Markup davor steht, als Teil von ihr gelesen wird. |
 | `p`, `li`, `dt`, `dd`, `figcaption`, `blockquote`, Tabellenzeilen | Je ein Punkt; eine verschachtelte Liste steht in ihrem Listeneintrag. |
+| Eine Karte oder ein Teaser (eine Überschrift, die irgendwohin verlinkt: ein Artikel in einer Liste, ein Element eines Rasters) | **Ein** Punkt: die Überschrift als Link auf die Adresse der Karte, ein kleiner Bild-Link (`exp-outline__image`), wenn sie ein Bild hat, ihr Datum und der Rest der Karte in wenigen Worten (Autor, Dauer, Kalorien, eine kurze Zusammenfassung) als Notiz daneben (`exp-outline__note`). Ein Blocktitel allein in seinem Block („Most popular this week“) enthält die Karten danach. `layout.ini [LayoutSetSettings] OutlineCards=disabled` liest Karten wie anderen Inhalt; `OutlineCardImages=attribute\|child\|none` (siehe [das OPML-Layout](../../anleitungen/layout-sets.md#das-opml-layout)). |
 | Ein Link (`a href`) | Ein Link-Punkt; ein Absatz mit Links enthält einen Punkt je Link. Ein Link, der nur die Adresse des umgebenden Punkts oder eines benannten Links daneben wiederholt, entfällt. |
 | Ein Bild | Ein Punkt mit seinem `alt`-Text, sonst mit seinem Dateinamen („Image: Blue sky 2“). Ein **dekoratives Bild** (`alt=""`, `role="presentation"` oder `"none"`, `aria-hidden="true"`) entfällt. |
 | `<time datetime="...">` | Das Datum des Punkts, in dem es steht, neben dem Punkt angezeigt (und `created="..."` in OPML). |
@@ -216,7 +217,9 @@ Anmeldeseite oder „Zugriff verweigert“).
         <div class="exp-outline__row">
           <button class="exp-outline__wedge" aria-label="Show"></button>
           <a class="exp-outline__link" href="...">Text</a>
+          <a class="exp-outline__image" href="....jpg" aria-label="Image: Text"></a>   <!-- eine Karte mit Bild -->
           <time class="exp-outline__date" datetime="2026-12-09T21:00:12+00:00">Dec 9, 2026</time>
+          <span class="exp-outline__note">Jane Smith · 40 min · 33 cal</span>       <!-- die Notiz einer Karte -->
         </div>
         <ul class="exp-outline__group" role="group" hidden> ... </ul>
       </li>
@@ -243,6 +246,8 @@ Anmeldeseite oder „Zugriff verweigert“).
 | `exp-outline__text` | Text, der kein Link ist |
 | `exp-outline__link`, `exp-outline__link--image` | Ein Link; ein Link zu einem Bild |
 | `exp-outline__date` | Das Datum |
+| `exp-outline__image` | Das Bild einer Karte, ein kleiner Link in ihrer Zeile (ein Symbol aus `::before`, benannt durch `aria-label`) |
+| `exp-outline__note` | Die Notiz einer Karte: Autor, Dauer, eine kurze Zusammenfassung (OPML `_note`) |
 | `exp-outline__group` | Die Kinder eines Punkts |
 | `exp-outline__details` | Das `<details>`, das der Server schreibt (vom Skript ersetzt) |
 
