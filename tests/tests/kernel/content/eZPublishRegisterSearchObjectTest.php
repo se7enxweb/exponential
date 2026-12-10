@@ -12,6 +12,8 @@
  *          operation parameter cannot land in an optional parameter of a step again
  *  RS-05 - Moving a node tells the search engine it is a move: eZContentObjectTreeNodeOperations::move() calls
  *          eZSearch::addNodeAssignment() with $isMoved true, and eZSearch hands it to the engine
+ *  RS-06 - With DelayedIndexing=classbased, an object that does not exist is not queued: a warning, no error
+ *  RS-07 - With DelayedIndexing=disabled, an object that does not exist is not handed to the engine: a warning
  *
  * The database is a driver that records the statements it is given; the search engine is a recorder.
  *
@@ -69,11 +71,23 @@ class eZPublishRegisterSearchObjectTestDB extends eZDBInterface
 }
 
 /**
+ * The same driver, but every query finds no row: no object exists.
+ */
+class eZPublishRegisterSearchObjectTestEmptyDB extends eZPublishRegisterSearchObjectTestDB
+{
+    function arrayQuery( $sql, $params = array(), $server = false )
+    {
+        return array();
+    }
+}
+
+/**
  * A search engine that records the node assignments it is told about.
  */
 class eZPublishRegisterSearchObjectTestEngine implements ezpSearchEngine
 {
     public $added = array();
+    public $addedObjects = array();
 
     public function needCommit()
     {
@@ -87,6 +101,7 @@ class eZPublishRegisterSearchObjectTestEngine implements ezpSearchEngine
 
     public function addObject( $contentObject, $commit = true )
     {
+        $this->addedObjects[] = $contentObject;
         return true;
     }
 
@@ -278,5 +293,71 @@ class eZPublishRegisterSearchObjectTest extends PHPUnit\Framework\TestCase
         eZSearch::addNodeAssignment( 10, 990403, array( 11 ), true );
         eZSearch::addNodeAssignment( 10, 990403, array( 11 ) );
         $this->assertSame( array( array( 10, 990403, array( 11 ), true ), array( 10, 990403, array( 11 ), false ) ), $engine->added );
+    }
+
+    private function withFreshDebug( callable $run )
+    {
+        $keys = array( 'eZDebugGlobalInstance', 'eZDebugEnabled', 'eZDebugLogOnly', 'eZDebugLogFileEnabled' );
+        $saved = array();
+        foreach ( $keys as $key )
+            $saved[$key] = array_key_exists( $key, $GLOBALS ) ? array( $GLOBALS[$key] ) : null;
+        $debug = new eZDebug();
+        $debug->ShowTypes = eZDebug::SHOW_ALL;
+        $GLOBALS['eZDebugGlobalInstance'] = $debug;
+        $GLOBALS['eZDebugEnabled'] = true;
+        $GLOBALS['eZDebugLogOnly'] = false;
+        eZDebug::setLogFileEnabled( false );
+        try
+        {
+            $run();
+            $warnings = array();
+            foreach ( $debug->DebugStrings as $entry )
+                if ( $entry['Level'] === eZDebug::LEVEL_WARNING )
+                    $warnings[] = $entry['String'];
+            return $warnings;
+        }
+        finally
+        {
+            foreach ( $saved as $key => $value )
+            {
+                if ( $value === null )
+                    unset( $GLOBALS[$key] );
+                else
+                    $GLOBALS[$key] = $value[0];
+            }
+        }
+    }
+
+    /** RS-06 */
+    public function testAMissingObjectIsNotQueuedWithClassBasedIndexing()
+    {
+        ezpINIHelper::setINISetting( 'site.ini', 'SearchSettings', 'DelayedIndexing', 'classbased' );
+        ezpINIHelper::setINISetting( 'site.ini', 'SearchSettings', 'DelayedIndexingClassList', array( 'folder' ) );
+        $db = new eZPublishRegisterSearchObjectTestEmptyDB();
+        eZDB::setInstance( $db );
+        $warnings = $this->withFreshDebug( function ()
+        {
+            eZContentOperationCollection::registerSearchObject( 990403 );
+        } );
+        $this->assertSame( array(), $db->Statements, 'nothing is queued' );
+        $this->assertCount( 1, $warnings );
+        $this->assertStringContainsString( '990403', $warnings[0] );
+    }
+
+    /** RS-07 */
+    public function testAMissingObjectIsNotIndexedImmediately()
+    {
+        ezpINIHelper::setINISetting( 'site.ini', 'SearchSettings', 'DelayedIndexing', 'disabled' );
+        $db = new eZPublishRegisterSearchObjectTestEmptyDB();
+        eZDB::setInstance( $db );
+        $engine = new eZPublishRegisterSearchObjectTestEngine();
+        $GLOBALS[$this->engineKey] = $engine;
+        $warnings = $this->withFreshDebug( function ()
+        {
+            eZContentOperationCollection::registerSearchObject( 990403 );
+        } );
+        $this->assertSame( array(), $engine->addedObjects, 'the engine is not called' );
+        $this->assertCount( 1, $warnings );
+        $this->assertStringContainsString( '990403', $warnings[0] );
     }
 }

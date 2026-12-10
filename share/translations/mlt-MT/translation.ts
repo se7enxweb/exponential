@@ -3871,6 +3871,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Verżjoni %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Dan il-qasam jintwera biss fit-tqassim fil-linja.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Ħdejn xulxin</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Qasam</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Maqsum mal-lingwi kollha</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Mhux f'din il-verżjoni</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Identiku fiż-żewġ lingwi</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Iż-żewġ lingwi jintwerew ħdejn xulxin, mingħajr immarkar tal-kliem.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>M'għandekx permess taqra l-lingwa %2 tal-verżjoni %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Il-verżjoni %1 m'għandhiex il-lingwa %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Lingwa tal-verżjoni eqdem</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Lingwa tal-verżjoni iġded</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>It-tqabbil ta' żewġ traduzzjonijiet huwa disponibbli fid-disinn admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Informazzjoni dwar l-oġġett</translation>
     </message>
@@ -44874,6 +44926,10 @@ Jekk trid tibgħat kummenti lill-approvatur jew tara l-istatus, uża l-URL hawn 
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>It-tqabbil ta' żewġ traduzzjonijiet huwa disponibbli fid-disinn admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Ma setgħetx tinħoloq verżjoni ġdida</translation>

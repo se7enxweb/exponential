@@ -202,19 +202,24 @@ abstract class ezpClusterGateway
 
             header( "ETag: \"$mtime-$filesize\"" );
             $serverVariables = array_change_key_case( $_SERVER, CASE_UPPER );
-            if ( isset( $serverVariables['HTTP_IF_NONE_MATCH'] ) && trim( $serverVariables['HTTP_IF_NONE_MATCH'] ) != "$mtime-$filesize" )
+            // If-None-Match takes precedence: If-Modified-Since is only looked at when it is absent
+            if ( isset( $serverVariables['HTTP_IF_NONE_MATCH'] ) )
             {
-                $this->notModified();
+                if ( self::entityTagMatches( $serverVariables['HTTP_IF_NONE_MATCH'], "$mtime-$filesize" ) )
+                {
+                    $this->notModified();
+                }
             }
-
-            if ( isset( $serverVariables['HTTP_IF_MODIFIED_SINCE'] ) )
+            elseif ( isset( $serverVariables['HTTP_IF_MODIFIED_SINCE'] ) )
             {
                 $value = $serverVariables['HTTP_IF_MODIFIED_SINCE'];
 
                 // strip the garbage prepended by a semi-colon used by some browsers
                 if ( ( $pos = strpos( $value , ';' ) ) !== false )
                     $value = substr( $value, 0, $pos );
-                if ( strtotime( $value ) <= $mtime )
+                // an invalid date is ignored
+                $since = strtotime( $value );
+                if ( $since !== false && $since >= $mtime )
                 {
                     $this->notModified();
                 }
@@ -274,6 +279,30 @@ abstract class ezpClusterGateway
         }
 
         $this->close();
+    }
+
+    /**
+     * Whether an If-None-Match header value matches the entity tag of the file.
+     * The value is a comma separated list; "*" matches; tags are compared weakly (a W/ prefix is ignored)
+     * and a tag without quotes is accepted.
+     *
+     * @param string $header the If-None-Match header value
+     * @param string $tag the entity tag of the file, without quotes
+     * @return bool
+     */
+    private static function entityTagMatches( $header, $tag )
+    {
+        foreach ( explode( ',', $header ) as $entry )
+        {
+            $entry = trim( $entry );
+            if ( $entry === '*' )
+                return true;
+            if ( strncmp( $entry, 'W/', 2 ) === 0 )
+                $entry = substr( $entry, 2 );
+            if ( trim( $entry, '"' ) === $tag )
+                return true;
+        }
+        return false;
     }
 
     /**

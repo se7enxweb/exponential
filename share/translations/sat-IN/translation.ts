@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>ᱵᱷᱟᱨᱥᱚᱱ %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>ᱱᱚᱶᱟ ᱯᱷᱤᱞᱰ ᱫᱚ ᱞᱟᱭᱤᱱ ᱞᱮᱟᱣᱴ ᱨᱮᱜᱮ ᱧᱮᱞᱚᱜ ᱠᱟᱱᱟ᱾</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>ᱥᱟᱞᱟᱜ ᱥᱟᱞᱟᱜ</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>ᱯᱷᱤᱞᱰ</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>ᱡᱷᱚᱛᱚ ᱯᱟᱨᱥᱤ ᱠᱚ ᱨᱮᱭᱟᱜ ᱥᱟᱫᱷᱟᱨᱚᱬ</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>ᱱᱚᱶᱟ ᱵᱷᱟᱨᱥᱚᱱ ᱨᱮ ᱵᱟᱝ ᱢᱮᱱᱟᱜᱼᱟ</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>ᱵᱟᱨᱭᱟ ᱯᱟᱨᱥᱤ ᱨᱮ ᱥᱚᱢᱟᱱ</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>ᱵᱟᱨᱭᱟ ᱯᱟᱨᱥᱤ ᱥᱟᱞᱟᱜ ᱥᱟᱞᱟᱜ ᱧᱮᱞᱚᱜ ᱠᱟᱱᱟ, ᱟᱹᱲᱟᱹ ᱠᱚ ᱪᱤᱱᱦᱟᱹ ᱵᱟᱝ ᱟᱠᱟᱫ ᱛᱮ᱾</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>ᱟᱢ ᱵᱷᱟᱨᱥᱚᱱ %1 ᱨᱮᱭᱟᱜ ᱯᱟᱨᱥᱤ %2 ᱯᱷᱚᱨᱟᱭ ᱫᱟᱲᱮᱭᱟᱜ ᱠᱟᱱᱟ ᱵᱟᱝ᱾</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>ᱵᱷᱟᱨᱥᱚᱱ %1 ᱨᱮ ᱯᱟᱨᱥᱤ %2 ᱵᱟᱝ ᱢᱮᱱᱟᱜᱼᱟ᱾</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>ᱯᱩᱨᱟᱹᱱ ᱵᱷᱟᱨᱥᱚᱱ ᱨᱮᱭᱟᱜ ᱯᱟᱨᱥᱤ</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>ᱱᱟᱣᱟ ᱵᱷᱟᱨᱥᱚᱱ ᱨᱮᱭᱟᱜ ᱯᱟᱨᱥᱤ</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ᱵᱟᱨᱭᱟ ᱛᱚᱨᱡᱚᱢᱟ ᱛᱩᱞᱱᱟ ᱫᱚ admin4 ᱰᱤᱡᱟᱭᱤᱱ ᱨᱮ ᱧᱟᱢ ᱫᱟᱲᱮᱭᱟᱜ ᱠᱟᱱᱟ᱾</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>ᱡᱤᱱᱤᱥ ᱠᱷᱚᱵᱚᱨ</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ᱵᱟᱨᱭᱟ ᱛᱚᱨᱡᱚᱢᱟ ᱛᱩᱞᱱᱟ ᱫᱚ admin4 ᱰᱤᱡᱟᱭᱤᱱ ᱨᱮ ᱧᱟᱢ ᱫᱟᱲᱮᱭᱟᱜ ᱠᱟᱱᱟ᱾</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>ᱱᱟᱣᱟ ᱵᱷᱟᱨᱥᱚᱱ ᱛᱮᱭᱟᱨ ᱫᱟᱲᱮᱭᱟᱜ ᱠᱟᱱᱟ ᱵᱟᱝ</translation>

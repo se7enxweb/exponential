@@ -99,11 +99,7 @@ class eZMutex
     */
     function setMeta( $key, $value )
     {
-        $content = array();
-        if ( file_exists( $this->MetaFileName ) )
-        {
-            $content = unserialize( file_get_contents( $this->MetaFileName ) );
-        }
+        $content = $this->readMeta();
         $content[$key] = $value;
         eZFile::create( $this->MetaFileName, false, serialize( $content), true );
     }
@@ -117,12 +113,25 @@ class eZMutex
     */
     function meta( $key )
     {
-        $content = array();
-        if ( file_exists( $this->MetaFileName ) )
-        {
-            $content = unserialize( file_get_contents( $this->MetaFileName ) );
-        }
+        $content = $this->readMeta();
         return isset( $content[$key] ) ? $content[$key] : null;
+    }
+
+    /*!
+     Read the meta file as an array; empty if it is missing, unreadable or
+     not a list of values.
+     No file_exists() first: the holder's unlock() may delete the file between
+     the check and the read. The file holds data, never objects.
+    */
+    private function readMeta()
+    {
+        $data = @file_get_contents( $this->MetaFileName );
+        if ( $data === false || $data === '' )
+        {
+            return array();
+        }
+        $content = @unserialize( $data, array( 'allowed_classes' => false ) );
+        return is_array( $content ) ? $content : array();
     }
 
     /*!

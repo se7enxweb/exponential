@@ -118,10 +118,13 @@ class eZFSFileHandler implements eZClusterFileHandlerInterface
             // filemtime() give exactly those, and under Exponential Velocity
             // they are answered without a full stat through the file wrapper,
             // which costs the worker a resource per call; a page stats every
-            // image variation it shows.
-            $this->metaData = file_exists( $this->filePath )
-                ? array( 'size' => filesize( $this->filePath ), 'mtime' => filemtime( $this->filePath ) )
-                : false;
+            // image variation it shows. There is no file_exists() first: another
+            // process may purge the file in between, and a missing file gives false.
+            $size = @filesize( $this->filePath );
+            $mtime = $size === false ? false : @filemtime( $this->filePath );
+            $this->metaData = ( $size === false || $mtime === false )
+                ? false
+                : array( 'size' => $size, 'mtime' => $mtime );
             eZDebug::accumulatorStop( 'dbfile' );
         }
     }

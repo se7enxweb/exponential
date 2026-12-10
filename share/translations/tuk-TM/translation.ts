@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Wersiýa %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Bu meýdan diňe setir içindäki maketde görkezilýär.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Ýanaşyk</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Meýdan</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Ähli diller üçin umumy</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Bu wersiýada ýok</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Iki dilde birmeňzeş</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Iki dil ýanaşyk görkezilýär, sözler bellenmeýär.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Siziň %2 dilini okamaga rugsadyňyz ýok (wersiýa %1).</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Wersiýa %1 üçin %2 dili ýok.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Has köne wersiýanyň dili</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Has täze wersiýanyň dili</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Iki terjimäni deňeşdirmek admin4 dizaýnynda elýeterli.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Obýekt barada maglumat</translation>
     </message>
@@ -44935,6 +44987,10 @@ Tassyklaýja teswir ibermek ýa-da statusy görmek isleseňiz, aşakdaky URL-ni 
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Iki terjimäni deňeşdirmek admin4 dizaýnynda elýeterli.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Täze wersiýany döretmek mümkin däl</translation>

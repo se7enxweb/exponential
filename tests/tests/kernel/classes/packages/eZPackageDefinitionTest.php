@@ -369,4 +369,64 @@ XML;
         $package->Parameters['simple-file-list']['k'] = array( 'original-path' => 'a.png', 'package-path' => 'simplefiles/abc.png' );
         $this->assertSame( $this->dir . '/k1_test_package/simplefiles/abc.png', $package->simpleFilePath( 'k' ) );
     }
+
+    /**
+     * Writes a package cache file the way storeCache() does, newer than the package.xml in the same directory.
+     */
+    private function writeCache( $dir, $codeDate, array $parameters )
+    {
+        mkdir( $dir, 0775, true );
+        touch( $dir . '/package.xml', time() - 100 );
+        $cacheDir = $dir . '/' . eZPackage::cacheDirectory();
+        mkdir( $cacheDir, 0775, true );
+        $php = new eZPHPCreator( $cacheDir, 'package.php' );
+        $php->addVariable( 'CacheCodeDate', $codeDate );
+        $php->addVariable( 'Parameters', $parameters, eZPHPCreator::VARIABLE_ASSIGNMENT, array( 'full-tree' => true ) );
+        $php->addVariable( 'InstallData', array(), eZPHPCreator::VARIABLE_ASSIGNMENT, array( 'full-tree' => true ) );
+        $php->addVariable( 'RepositoryPath', $this->dir );
+        $php->store();
+        return $dir;
+    }
+
+    public static function cacheTokenProvider()
+    {
+        return array(
+            'version' => array( 'version-number', '1.0<img src=x>' ),
+            'release' => array( 'release-number', '"><b>' ),
+            'type' => array( 'type', 'site"><svg>' ),
+        );
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('cacheTokenProvider')]
+    public function testCacheWithMarkupInATokenIsNotUsed( $key, $value )
+    {
+        $parameters = array( 'name' => 'k1_cached', 'version-number' => '1.0', 'release-number' => '1', 'type' => 'extension' );
+        $parameters[$key] = $value;
+        $dir = $this->writeCache( $this->dir . '/k1_cached', eZPackage::CACHE_CODE_DATE, $parameters );
+
+        $expired = false;
+        $this->assertFalse( eZPackage::fetchFromCache( $dir, filemtime( $dir . '/package.xml' ), $expired ) );
+        $this->assertTrue( $expired );
+    }
+
+    public function testCacheOfAnOlderCodeIsExpired()
+    {
+        $parameters = array( 'name' => 'k1_cached', 'version-number' => '1.0', 'release-number' => '1', 'type' => 'extension' );
+        $dir = $this->writeCache( $this->dir . '/k1_cached', 1069339607, $parameters );
+
+        $expired = false;
+        $this->assertFalse( eZPackage::fetchFromCache( $dir, filemtime( $dir . '/package.xml' ), $expired ) );
+        $this->assertTrue( $expired );
+    }
+
+    public function testCurrentCacheIsUsed()
+    {
+        $parameters = array( 'name' => 'k1_cached', 'version-number' => '1.0', 'release-number' => '1', 'type' => 'extension' );
+        $dir = $this->writeCache( $this->dir . '/k1_cached', eZPackage::CACHE_CODE_DATE, $parameters );
+
+        $expired = true;
+        $package = eZPackage::fetchFromCache( $dir, filemtime( $dir . '/package.xml' ), $expired );
+        $this->assertInstanceOf( 'eZPackage', $package );
+        $this->assertFalse( $expired );
+    }
 }

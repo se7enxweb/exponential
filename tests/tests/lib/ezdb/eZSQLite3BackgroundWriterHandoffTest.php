@@ -214,7 +214,7 @@ class eZSQLite3BackgroundWriterHandoffTest extends PHPUnit\Framework\TestCase
         $source = file_get_contents( self::root() . '/kernel/private/classes/cronjobs/indexcontent.php' );
         $this->assertNotFalse( $source );
         $this->assertSame( 1, preg_match(
-            '/\$db->begin\(\);\s*\$searchEngine->addObject\( \$childObject, false \);\s*\$db->commit\(\);/', $source ),
+            '/\$db->begin\(\);\s*if \( !\$searchEngine->addObject\( \$childObject, false \) \)\s*\{.*?\}\s*\$db->commit\(\);/s', $source ),
             'every object of a moved subtree is indexed in its own transaction' );
         $this->assertSame( 1, preg_match(
             "/if \( \\\$object && \\\$action == 'index_moved_node' \)\s*\{\s*\\\$db->commit\(\);/", $source ),

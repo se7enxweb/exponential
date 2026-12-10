@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>भार्सन %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>बे फिल्डखौ इनलाइन लेआउटआवसे नायनाय जादों।</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>गुबुनै दिन्थि</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>फिल्ड</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>जोबोद रावआव मोनसे</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>बे भार्सनआव दैया</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>गुबुनै रावआव बाहायनाय</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>गुबुनै राव दिन्थिनाय जादों; सोदोबफोरखौ चिनि खालामनाय दैया।</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>भार्सन %1 नि राव %2 खौ फोरनो नोंथाङै अनुमति दैया।</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>भार्सन %1 आव राव %2 दैया।</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>सिगांनि भार्सननि राव</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>गोदान भार्सननि राव</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>अनुबाद गुबुनै पासे खालामनाय admin4 डिजाइनआव दोन्नाय जायो।</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>बस्तुनि खौसिनाय</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>अनुबाद गुबुनै पासे खालामनाय admin4 डिजाइनआव दोन्नाय जायो।</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>गोदान भार्सन सर्जिनो हायाखै</translation>

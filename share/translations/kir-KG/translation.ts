@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Версия %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Бул талаа ичке жайгашуу режиминде гана көрсөтүлөт.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Жанаша</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Талаа</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Бардык тилдер үчүн жалпы</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Бул версияда жок</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Эки тилде бирдей</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Эки тил бири-бирине жанаша көрсөтүлөт, сөздөр белгиленбейт.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Сизге %1 версиясынын %2 тилин окууга уруксат жок.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>%1 версиясында %2 тили жок.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Эски версиянын тили</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Жаңы версиянын тили</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Эки котормону салыштыруу admin4 дизайнында жеткиликтүү.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Объект жөнүндө маалымат</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Эки котормону салыштыруу admin4 дизайнында жеткиликтүү.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Жаңы версияны түзүү мүмкүн эмес</translation>

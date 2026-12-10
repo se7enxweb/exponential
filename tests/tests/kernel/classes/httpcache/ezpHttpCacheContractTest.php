@@ -31,6 +31,7 @@
  *  HC-27 — SharedStateCacheTime: the shared state comes from APCu, is read again when due; own purges apply at once
  *  HC-28 — A due shared state is read by one request while the others use the copy; a failed read keeps the copy
  *  HC-29 — Without a cache time (or without APCu) the shared state is read on every lookup
+ *  HC-30 — The page stored for anonymous visitors goes out with the caching headers of the next answer from the cache
  *
  * No database, no kernel: the contract is pure PHP by design.
  *
@@ -894,5 +895,29 @@ class ezpHttpCacheContractTest extends PHPUnit\Framework\TestCase
             if ( $saved[3] !== null )
                 $GLOBALS['eZCurrentAccess'] = $saved[3];
         }
+    }
+
+    /** HC-30 */
+    public function testStoredAnonymousPageIsSentWithTheHeadersOfTheNextHit()
+    {
+        require_once __DIR__ . '/../../../../../kernel/private/classes/httpcache/ezphttpcachelistener.php';
+        $c = $this->contract();
+        list( , $meta ) = $this->storeAnonymous( $c, '/page', '<p>page</p>' );
+        $sent = ezpHttpCacheListener::sharedAnswerHeaders( $meta );
+        $hit = $c->serve( $this->request() );
+        $this->assertSame( 'HIT', $hit[1]['X-Exp-Cache'] );
+        $this->assertSame( 'public, max-age=' . ezpHttpCacheContract::HIT_MAX_AGE, $sent['Cache-Control'] );
+        $this->assertSame( $hit[1]['Cache-Control'], $sent['Cache-Control'], 'the same lifetime as the answer from the cache' );
+        $this->assertSame( $hit[1]['ETag'], $sent['ETag'], 'a revalidation of the first copy is answered 304 by the cache' );
+        $this->assertSame( $hit[1]['Vary'], $sent['Vary'] );
+
+        $request = $this->request();
+        $request['ifNoneMatch'] = $sent['ETag'];
+        $this->assertSame( 304, $c->serve( $request )[0] );
+
+        // A page that expires sooner ({cache_until()}) is kept no longer than that
+        $key = $c->entryKey( 'https', 'example.org', 'site', '/soon', $c->anonymousContext( 'site' ) );
+        $soon = $c->storeEntry( $key, 200, array(), '<p>soon</p>', array( 'ez-all' ), array(), null, time() + 40 );
+        $this->assertSame( 'public, max-age=40', ezpHttpCacheListener::sharedAnswerHeaders( $soon, time() )['Cache-Control'] );
     }
 }

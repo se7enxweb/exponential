@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Putanga %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Ka whakaaturia tēnei āpure i te tahora i roto i te rārangi anake.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Taha ki te taha</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Āpure</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Ka tohaina e ngā reo katoa</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Kāore i tēnei putanga</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Ōrite i ngā reo e rua</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Ka whakaaturia ngā reo e rua i tētahi taha i tētahi atu, me te kore e tohu i ngā kupu.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Kāore ō whakaaetanga ki te pānui i te reo %2 o te putanga %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Kāore he reo %2 i te putanga %1.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Reo o te putanga tawhito ake</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Reo o te putanga hou ake</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Ka taea te whakataurite i ngā whakamāoritanga e rua i te hoahoa admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Mōhiohio ahanoa</translation>
     </message>
@@ -44935,6 +44987,10 @@ Mēnā e hiahia ana koe ki te tuku kōrero ki te kaiwhakamana, ki te tiro rānei
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Ka taea te whakataurite i ngā whakamāoritanga e rua i te hoahoa admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Kāore i taea te waihanga putanga hou</translation>

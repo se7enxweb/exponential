@@ -71,6 +71,28 @@ one entry use the hash tag `{<prefix>:<entry key>}`; index sets are separate sin
 `RedisCluster` splits across slots by itself (prefetch keeps working). The generation counter (D5) and the expiry
 hash (D6) are single keys.
 
+### D2a Cluster mode after sevenx_valkey_cache 1.0.2.13 (added with #16917)
+
+`sevenx_valkey_cache` 1.0.2.13 (se7enxweb/sevenx_valkey_cache#1) changed what D2 assumed about the indexes and
+added multi-key operations. In cluster mode:
+
+- **Index take on purge:** a purge renames the index (`zidx:node:<id>`, `zidx:subtree:<id>`, sorted sets scored by
+  expiry) to `<index>:purge:<token>` before deleting its members. `RENAME` needs both names in one slot: the index
+  name carries its own hash tag, `{<prefix>zidx:node:<id>}`, and the taken name keeps it,
+  `{<prefix>zidx:node:<id>}:purge:<token>`. The sentence "index sets are separate single-key operations" in D2 no
+  longer holds for the purge.
+- **Member deletion:** members of one index are entry keys in different slots. The batched `UNLINK` (up to 500
+  keys per call) is grouped by slot (`RedisCluster` does not split a multi-key `UNLINK`), or sent per key.
+- **Pipelines:** `put()` writes entry, index (`ZADD`, `ZREMRANGEBYSCORE`, `EXPIRE … GT`) and lock release in one
+  pipeline. php-redis `RedisCluster` has no pipeline mode; in cluster mode these become single commands, the entry
+  first, so a failure leaves at most an index member without entry (harmless) and never an entry without index.
+- **Single-key scripts:** the lock compare-and-delete and the `EXPIRE … GT` fallback each touch one key and need
+  no hash tag. The `INFO server` probe for `EXPIRE … GT` asks one node; a mixed-version cluster is not supported.
+- **Key layout:** the prefix of 1.0.2.13 is `<KeyPrefix><installation hash>:<serializer marker>:`; the generation of
+  D5 follows it, so a generation switch never crosses installations or serializers.
+
+Tests for D9: the three-node cluster run covers a purge with members in at least three slots.
+
 ### D3 Cache cluster file handler
 
 `sevenxValkeyClusterFileHandler` implements `eZClusterFileHandlerInterface` for cache paths:

@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>ເວີຊັນ %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>ຊ່ອງຂໍ້ມູນນີ້ສະແດງໃນຮູບແບບໃນແຖວເທົ່ານັ້ນ.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>ຂ້າງກັນ</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>ຊ່ອງຂໍ້ມູນ</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>ໃຊ້ຮ່ວມກັນທຸກພາສາ</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>ບໍ່ມີໃນເວີຊັນນີ້</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>ຄືກັນທັງສອງພາສາ</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>ສະແດງສອງພາສາຂ້າງກັນ ໂດຍບໍ່ໄດ້ໝາຍຄຳ.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>ທ່ານບໍ່ມີສິດອ່ານພາສາ %2 ຂອງເວີຊັນ %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>ເວີຊັນ %1 ບໍ່ມີພາສາ %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>ພາສາຂອງເວີຊັນເກົ່າ</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>ພາສາຂອງເວີຊັນໃໝ່</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ການປຽບທຽບການແປສອງລາຍການມີໃຫ້ໃຊ້ໃນດີໄຊ admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>ຂໍ້ມູນອອບເຈັກ</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ການປຽບທຽບການແປສອງລາຍການມີໃຫ້ໃຊ້ໃນດີໄຊ admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>ບໍ່ສາມາດສ້າງເວີຊັນໃໝ່ໄດ້</translation>

@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Versi %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Kolom iki mung katon ing tata letak sebaris.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Jejer-jejer</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Kolom</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Dienggo bareng kabeh basa</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Ora ana ing versi iki</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Padha ing loro basa</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Loro basa iki ditampilake jejer-jejer, tanpa tandha tembung.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Panjenengan ora oleh maca basa %2 saka versi %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Versi %1 ora duwe basa %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Basa versi sing luwih lawas</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Basa versi sing luwih anyar</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Mbandhingake rong terjemahan kasedhiya ing desain admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Informasi objek</translation>
     </message>
@@ -44935,6 +44987,10 @@ Yen panjenengan arep ngirim komentar marang panyetuju utawa ndeleng statuse, gun
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Mbandhingake rong terjemahan kasedhiya ing desain admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Ora bisa nggawe versi anyar</translation>

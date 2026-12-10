@@ -19,7 +19,8 @@
 class eZCodePage
 {
     public $ReadExtraMap;
-    const CACHE_CODE_DATE = 1028204478;
+    // A cache file written with another value is built again from the table.
+    const CACHE_CODE_DATE = 1796009178;
     
     /**
      * Initializes the codepage with the charset code $charset_code, and then loads it.
@@ -417,16 +418,13 @@ class eZCodePage
         while ( ( $key = key( $this->UTF8Map ) ) !== null )
         {
             $item = $this->UTF8Map[$key];
-            if ( $item == 0 )
+            if ( $item === "\0" )
             {
-                $php->addCodePiece( "\$utf8map[0] = chr(0);\n" );
+                $php->addCodePiece( "\$utf8map[$key] = chr(0);\n" );
             }
             else
             {
-                $val = str_replace( array( "\\", "'" ),
-                                    array( "\\\\", "\\'" ),
-                                    $item );
-                $php->addVariable( "utf8map[$key]", $val );
+                $php->addVariable( "utf8map[$key]", $item );
             }
             next( $this->UTF8Map );
         }

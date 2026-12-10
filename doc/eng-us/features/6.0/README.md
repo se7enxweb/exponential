@@ -84,6 +84,8 @@ nginx with PHP-FPM keep working as before.
   every page under it opening into its own outline, loaded on demand; keyboard, no-JS, light and dark, OPML data
 - [Cronjobs console](cronjobs-console.md), [Pausing cronjob parts](cronjob-pause.md),
   [Leaving out a cronjob part](cronjob-part-filter.md)
+- [The event content/hide and the filters content/show and content/relocate](content-hide-event.md): react when a
+  node is hidden or shown, keep a hidden node hidden, or refuse a move
 - [Log rotation and pruning](log-rotation.md), [The log viewer](log-viewer.md),
   [Request logs: 404.log and security.log](request-logs.md)
 - [Per-site settings inside extensions (multi-site hosting)](multi-site-ini-overrides.md)

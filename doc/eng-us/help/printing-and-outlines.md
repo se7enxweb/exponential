@@ -4,7 +4,7 @@ audience: editor, admin, designer, user
 category: publishing
 order: 60
 summary: Every page of the site has a print version at /layout/set/print/ and an OPML outline at /layout/set/opml/: what they show, how to print or save them, how to keep something off paper, and what to check when a printout looks wrong.
-keywords: print, printing, print layout, printer friendly, paper, PDF, footnotes, links, OPML, outline, download, layout set, /layout/set/print, /layout/set/opml, exp-no-print, exp-no-outline, data-exp-print-href
+keywords: print, printing, Exponential Layouts, blocks, React, single page application, ClassicSiteAccess, print layout, printer friendly, paper, PDF, footnotes, links, OPML, outline, download, layout set, /layout/set/print, /layout/set/opml, exp-no-print, exp-no-outline, data-exp-print-href
 type: help
 ---
 # Printing a page and its outline
@@ -54,6 +54,21 @@ The outline lists the page's headings with what is under each: paragraphs, list 
 
 See the guide [Layout sets](../guides/layout-sets.md) for every setting.
 
+## Pages built from blocks (Exponential Layouts)
+
+The front page, a landing page or a section page is often built from blocks: lists of articles, teasers, titles. The
+print version and the outline show those blocks as the page shows them, in the same order. The site's own header,
+footer and the lists that stand at the bottom of every page (such as the most popular articles) are left out: they
+are not part of the page. An administrator can change that in `layout.ini [LayoutSetSettings]` (`LinkedZones`,
+`ExcludeZones[]`).
+
+## React pages
+
+On a part of the site drawn with React (an address that starts with `/react/`, for example), put the prefix after it:
+`/react/layout/set/print/<address of the page>`. The print version and the outline are drawn on the server with the
+same templates as the classic site, so they show the same content; the links in them lead to the React pages. The
+administrator sets this up once per siteaccess (`layout.ini [LayoutSetSettings] ClassicSiteAccess`).
+
 ## When something looks wrong
 
 | What you see | What to do |
@@ -61,6 +76,8 @@ See the guide [Layout sets](../guides/layout-sets.md) for every setting.
 | A menu or player still shows on the printout | Ask the administrator to add its class to `StripClasses[]` of the print layout, or give it the class `exp-no-print`. |
 | The print version still looks like the old one after a change | The page is cached: clear the content view cache of the page (publishing it again does it). |
 | The outline opens as a page of text, not as a file | That is normal in a browser; add `/(download)/1` to save the file. |
+| The print version of the front page or a landing page is almost empty | Ask the administrator to check that `layout.ini [LayoutSetSettings] PageLayouts` is `enabled`. |
+| The print version of a React page is empty | Ask the administrator to set `ClassicSiteAccess` for the React siteaccess. |
 | An old address in the print version leads to the normal page | The site needs Exponential 6.0.15 or later, where a moved address keeps the print layout. |
 
 Something else: [When something goes wrong](when-something-goes-wrong.md).

@@ -76,6 +76,27 @@ class eZURITest extends ezpTestCase
         $this->assertNotSame( $ezuri, $ezuri2, $docstring );
         $this->assertNotSame( $ezuri1, $ezuri2, $docstring );
     }
+
+    public function testSegmentWithTrailingTextIsNoUserParameter()
+    {
+        $uri = new eZURI( 'content/view/full/2/(offset)x/10' );
+
+        $this->assertSame( array(), $uri->userParameters() );
+        $this->assertSame( '(offset)x/10', implode( '/', array_slice( $uri->elements( false ), -2 ) ) );
+    }
+
+    public function testWholeSegmentInParenthesesIsAUserParameter()
+    {
+        $uri = new eZURI( 'content/view/full/2/(offset)/10' );
+
+        $this->assertSame( array( 'offset' => '10' ), $uri->userParameters() );
+    }
+
+    public function testEncodeIRIKeepsTextAfterParentheses()
+    {
+        $this->assertSame( 'a/%282019%29report/b', eZURI::encodeIRI( 'a/(2019)report/b' ) );
+        $this->assertSame( 'a/(offset)/b', eZURI::encodeIRI( 'a/(offset)/b' ) );
+    }
 }
 
 ?>

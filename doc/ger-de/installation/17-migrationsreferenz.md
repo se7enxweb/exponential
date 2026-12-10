@@ -632,7 +632,7 @@ hat keine 6.0-Datei: Führen Sie die Anweisungen für `password_hash` und `trash
 |---|---|---|
 | `cleanup.php` | Löscht Daten nach Namen: `session`, `expired_session`, `preferences`, `browse`, `tipafriend`, `shop`, `forgotpassword`, `workflow`, `collaboration`, `collectedinformation`, `notification`, `searchstats`, `all` | `--db-host`, `--db-user`, `--db-password`, `--db-database`, `--db-type`, `--sql`, Name |
 | `updatecontentobjectname.php` | Erzeugt jeden Objektnamen neu | `-h`, `-q` |
-| `updatenbxmlcontents.php` | Korrigiert die Kodierung geschützter Leerzeichen in XML-Text | `--dry-run`, `-n`, `-v`, `--iteration-sleep`, `--iteration-limit` |
+| `updatenbxmlcontents.php` | Korrigiert die Kodierung geschützter Leerzeichen in XML-Text; Code 1, wenn das Lesen der Zeilen fehlschlägt | `--dry-run`, `-n`, `-v`, `--iteration-sleep`, `--iteration-limit` |
 | `4.0/updatebinaryfile.php` | Ergänzt gespeicherte Binärdateien um die Dateiendung | keine |
 | `4.0/updatetipafriendpolicy.php` | Aktualisiert die Richtlinie für „Tip a friend“ | Siteaccess, Benutzer |
 | `4.0/updatevatcountries.php` | Aktualisiert die Mehrwertsteuerländer | keine |
@@ -653,7 +653,7 @@ hat keine 6.0-Datei: Führen Sie die Anweisungen für `password_hash` und `trash
 | `5.1/fiximagesoutsidevardir.php` | Korrigiert Bildverweise außerhalb von `VarDir` | `--dry-run` |
 | `5.2/cleanupdfscache.php` | Löscht Cache-Zeilen aus der DFS-Tabelle | `--iteration-sleep`, `--iteration-limit` |
 | `5.3/recreateimagesreferences.php` | Erzeugt die Zeilen von `ezimagefile` neu | `--dry-run` |
-| `5.3/updatenodeassignmentparentremoteids.php` | Füllt `eznode_assignment.parent_remote_id` | `-n`, `--iteration-sleep`, `--iteration-limit` |
+| `5.3/updatenodeassignmentparentremoteids.php` | Füllt `eznode_assignment.parent_remote_id`; Code 1, wenn das Lesen der Zeilen fehlschlägt | `-n`, `--iteration-sleep`, `--iteration-limit` |
 | `5.4/cleanuntranslatablerelations.php` | Entfernt veraltete Beziehungen nicht übersetzbarer Beziehungsattribute | `--dry-run`, `--iteration-sleep`, `--iteration-limit` |
 | `5.4/cleanupfieldvaluerelations.php` | Entfernt Beziehungen zu fehlenden Inhalten aus Feldwerten | `-n`, `-v`, `--iteration-sleep`, `--iteration-limit` |
 | `5.4/fixremovedezurlobjectlinks.php` | Entfernt verwaiste Zeilen aus `ezurl_object_link` | `--fix`, `--fetch-limit` |

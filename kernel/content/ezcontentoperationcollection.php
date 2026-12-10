@@ -930,14 +930,25 @@ class eZContentOperationCollection
         $insertPendingAction = false;
         $object = null;
 
-        switch ( $ini->variable( 'SearchSettings', 'DelayedIndexing' ) )
+        $delayedIndexing = $ini->variable( 'SearchSettings', 'DelayedIndexing' );
+        if ( $delayedIndexing !== 'enabled' )
+        {
+            // The object may be gone by now (removed after the request that registered it).
+            $object = eZContentObject::fetch( $objectID );
+            if ( !$object instanceof eZContentObject )
+            {
+                eZDebug::writeWarning( "Object ID $objectID does not exist; it is not indexed", __METHOD__ );
+                return;
+            }
+        }
+
+        switch ( $delayedIndexing )
         {
             case 'enabled':
                 $insertPendingAction = true;
                 break;
             case 'classbased':
                 $classList = $ini->variable( 'SearchSettings', 'DelayedIndexingClassList' );
-                $object = eZContentObject::fetch( $objectID );
                 if ( is_array( $classList ) && in_array( $object->attribute( 'class_identifier' ), $classList ) )
                 {
                     $insertPendingAction = true;
@@ -1373,6 +1384,9 @@ class eZContentOperationCollection
                         // A location of a user account (or group) in a group whose new accounts need approval: only for
                         // someone who would not wait for that approval (doc/eng-us/bc/6.0/user-account-approval.md)
                         if ( $canCreate && class_exists( 'expUserApproval' ) && !expUserApproval::placementAllowed( $object, $parentNode ) )
+                            $canCreate = false;
+                        // Listeners of the filter content/relocate may refuse the placement (a page in preparation keeps its content until its release)
+                        if ( $canCreate && !ezpEvent::getInstance()->filter( 'content/relocate', true, $node, $parentNode ) )
                             $canCreate = false;
 
                         if ( $canCreate )
@@ -1830,6 +1844,8 @@ class eZContentOperationCollection
     /**
      * Changes an contentobject's status
      *
+     * Raises the event content/hide with ( int node id, bool hidden ) when the node exists.
+     *
      * @param int $nodeID
      *
      * @return array An array with operation status, always true
@@ -1860,6 +1876,10 @@ class eZContentOperationCollection
 
         //call appropriate method from search engine
         eZSearch::updateNodeVisibility( $nodeID, $action );
+
+        // Listeners learn the node's new state (true: hidden), after the subtree and the search index changed
+        if ( is_object( $curNode ) )
+            ezpEvent::getInstance()->notify( 'content/hide', array( (int)$nodeID, $action === 'hide' ) );
 
         return array( 'status' => true );
     }

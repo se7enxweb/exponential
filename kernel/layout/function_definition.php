@@ -16,4 +16,26 @@ $FunctionList['sitedesign_list'] = array( 'name' => 'sitedesign_list',
                                           'parameter_type' => 'standard',
                                           'parameters' => array( ) );
 
+// The layout of Exponential Layouts a layout set (/layout/set/print|opml|outline/<path>) draws for a page, false for
+// the content view (expLayoutSetPage, design:layout_set/page_body.tpl)
+$FunctionList['page_layout'] = array( 'name' => 'page_layout',
+                                      'operation_types' => array( 'read' ),
+                                      'call_method' => array( 'class' => 'expLayoutSetPage',
+                                                              'method' => 'fetchPageLayout' ),
+                                      'parameter_type' => 'standard',
+                                      'parameters' => array( array( 'name' => 'node_id',
+                                                                    'type' => 'integer',
+                                                                    'required' => true ),
+                                                             array( 'name' => 'view_mode',
+                                                                    'type' => 'string',
+                                                                    'required' => false,
+                                                                    'default' => false ),
+                                                             array( 'name' => 'layout_set',
+                                                                    'type' => 'string',
+                                                                    'required' => false,
+                                                                    'default' => false ),
+                                                             array( 'name' => 'values',
+                                                                    'type' => 'boolean',
+                                                                    'required' => false,
+                                                                    'default' => true ) ) );
 ?>

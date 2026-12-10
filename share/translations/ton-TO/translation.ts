@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Vēsiona %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>ʻOku fakahā pē ʻa e funga tohi ni ʻi he fōtunga ʻi he laine.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Tafaʻaki ki he tafaʻaki</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Funga tohi</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Vahevahe ʻe he ngaahi lea kotoa</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>ʻIkai ʻi he vēsiona ni</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Tatau ʻi he lea ʻe ua</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>ʻOku fakahā ʻa e lea ʻe ua ʻi he tafaʻaki ki he tafaʻaki, taʻe fakamaʻu ʻa e ngaahi foʻi lea.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>ʻOku ʻikai haʻo ngofua ke lau ʻa e lea %2 ʻo e vēsiona %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>ʻOku ʻikai ha lea %2 ʻi he vēsiona %1.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Lea ʻo e vēsiona motuʻa ange</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Lea ʻo e vēsiona foʻou ange</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ʻOku lava ʻa e fakahoa ʻo e liliu lea ʻe ua ʻi he tisaini admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Fakamatala ʻo e ʻōpeki</translation>
     </message>
@@ -44935,6 +44987,10 @@ Kapau ʻokú ke loto ke fekau ha ngaahi fakakaukau ki he tokotaha fakangofua pe 
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ʻOku lava ʻa e fakahoa ʻo e liliu lea ʻe ua ʻi he tisaini admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>ʻOku ʻikai lava ke faʻu ha vēsiona foʻou</translation>

@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Bersyon %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Ipinapakita lamang ang field na ito sa inline na layout.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Magkatabi</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Field</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Pareho sa lahat ng wika</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Wala sa bersyong ito</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Magkapareho sa dalawang wika</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Magkatabing ipinapakita ang dalawang wika, nang walang pagmamarka ng mga salita.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Hindi mo maaaring basahin ang wikang %2 ng bersyon %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Walang wikang %2 ang bersyon %1.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Wika ng mas lumang bersyon</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Wika ng mas bagong bersyon</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Available ang pagkukumpara ng dalawang salin sa disenyong admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Impormasyon ng object</translation>
     </message>
@@ -44935,6 +44987,10 @@ Kung gusto mong magpadala ng mga komento sa tagapag-apruba o tingnan ang status,
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Available ang pagkukumpara ng dalawang salin sa disenyong admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Hindi makagawa ng bagong bersyon</translation>

@@ -266,6 +266,28 @@ class expPDODBTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array(), $db->arrayQuery( "SELECT id FROM item WHERE name = 'in a failed transaction'" ), 'rolled back' );
     }
 
+    /** PD-08 */
+    public function testFailedStatementIsLoggedWithoutValues()
+    {
+        if ( !method_exists( 'eZDebug', 'createAccumulatorGroup' ) )
+            $this->markTestSkipped( 'eZDebug is a stand-in declared by another test of this run' );
+        $GLOBALS['eZDebugEnabled'] = true;
+        $db = $this->filled();
+        $GLOBALS['eZDebugGlobalInstance']->DebugStrings = array();
+        $this->assertFalse( $db->query( "INSERT INTO missing_table ( path, email ) VALUES ( 'C:\\', 'jane@example.invalid' )" ) );
+        $this->assertFalse( $db->query( "UPDATE missing_table SET password_hash='\$2y\$10\$abc' WHERE id=14" ) );
+
+        $logged = '';
+        foreach ( $GLOBALS['eZDebugGlobalInstance']->DebugStrings as $entry )
+            $logged .= $entry['String'] . "\n";
+        $this->assertStringContainsString( 'VALUES ( ?, ? )', $logged );
+        $this->assertStringContainsString( 'SET password_hash=? WHERE id=?', $logged );
+        $this->assertStringNotContainsString( 'example.invalid', $logged );
+        $this->assertStringNotContainsString( 'C:', $logged );
+        $this->assertStringNotContainsString( '$2y$10$abc', $logged );
+        $this->assertStringNotContainsString( '14', $logged );
+    }
+
     /** PD-09 */
     public function testExpressionsPerDialect()
     {

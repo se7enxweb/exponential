@@ -3871,6 +3871,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Versioon %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>See väli kuvatakse ainult ridasisese paigutusega.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Kõrvuti</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Väli</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Ühine kõigile keeltele</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Pole selles versioonis</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Mõlemas keeles identne</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Kaks keelt kuvatakse kõrvuti, sõnu märkimata.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Teil pole õigust lugeda versiooni %1 keelt %2.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Versioonil %1 pole keelt %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Vanema versiooni keel</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Uuema versiooni keel</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Kahe tõlke võrdlemine on saadaval kujunduses admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Objekti teave</translation>
     </message>
@@ -44874,6 +44926,10 @@ Kui soovite kinnitajale kommentaare saata või olekut vaadata, kasutage allpool 
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Kahe tõlke võrdlemine on saadaval kujunduses admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Uut versiooni ei saa luua</translation>
