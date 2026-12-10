@@ -97,7 +97,7 @@ class ezpHttpCacheListener
         // contract alone and stores nothing for signed-in visitors: the early
         // exit could not find their sessions and would take them for anonymous.
         $existing = ezpHttpCacheContract::fromDir( $dir );
-        if ( $existing && $existing->config['sessionSavePath'] !== '' && $existing->config['sessionSavePath'] !== $config['sessionSavePath'] )
+        if ( $existing && self::storageDiffers( $existing->config, $config ) )
         {
             self::$sessionStorageDiffers = true;
             return self::$contract = $existing;
@@ -571,6 +571,29 @@ class ezpHttpCacheListener
             'ETag' => '"' . sha1( (string)$meta['etag'] ) . '"',
             'Vary' => 'Accept-Encoding, Cookie',
         );
+    }
+
+    /**
+     * Whether a server's session storage differs from the one the contract was written with: a files path, or a
+     * redis target (host, port, prefix, database). A contract written for redis sessions has an empty path, so
+     * comparing the paths alone let a server with files sessions write its own over it, and the next one with redis
+     * write it back: the early exit then looked for the sessions of signed-in visitors in the wrong place and took
+     * them for anonymous ones. A contract with neither (no session storage known) is never kept against a server.
+     *
+     * @param array $existing the configuration of the contract on disk
+     * @param array $config the configuration of this server
+     * @return bool
+     */
+    public static function storageDiffers( array $existing, array $config )
+    {
+        $storage = function ( array $c )
+        {
+            return array( (string)( $c['sessionSavePath'] ?? '' ), $c['sessionRedis'] ?? null );
+        };
+        $known = $storage( $existing );
+        if ( $known === array( '', null ) )
+            return false;
+        return $known !== $storage( $config );
     }
 
     /** Why this response may not be stored, or null when it may. */
