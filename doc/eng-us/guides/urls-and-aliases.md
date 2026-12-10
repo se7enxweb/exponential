@@ -330,7 +330,8 @@ already strip `!`, dots and separators at the end, so for them the setting chang
 The options of the administration views are view parameters, `/(name)/value` (a search, a filter, a sort order).
 Some characters cannot travel in such a value as they are: Apache refuses an encoded slash (`%2F`), the kernel
 decodes the whole address (twice unless `DecodeOnce` is enabled) before it splits it at every `/`, and a segment
-`(name)` starts the next view parameter. Every view writes its values in one reversible encoding, so a search for
+that is exactly `(name)` (letters, digits and `_`) starts the next view parameter; `(offset)x` is an ordinary
+segment. Every view writes its values in one reversible encoding, so a search for
 `example.com/a` keeps its slash:
 
 | Character | Written as |

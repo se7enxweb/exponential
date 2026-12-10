@@ -354,7 +354,8 @@ Trenner am Ende ohnehin, für sie ändert die Einstellung also nichts.
 Die Optionen der Administrationsansichten sind View-Parameter, `/(name)/wert` (eine Suche, ein Filter, eine
 Sortierung). Manche Zeichen können in einem solchen Wert nicht unverändert reisen: Apache lehnt einen kodierten
 Schrägstrich (`%2F`) ab, der Kernel dekodiert die ganze Adresse (zweimal, solange `DecodeOnce` nicht eingeschaltet
-ist), bevor er sie an jedem `/` teilt, und ein Segment `(name)` beginnt den nächsten View-Parameter. Jede Ansicht
+ist), bevor er sie an jedem `/` teilt, und ein Segment, das genau `(name)` ist (Buchstaben, Ziffern und `_`), beginnt den nächsten
+View-Parameter; `(offset)x` ist ein gewöhnliches Segment. Jede Ansicht
 schreibt ihre Werte deshalb in einer einzigen umkehrbaren Kodierung, sodass eine Suche nach `example.com/a` ihren
 Schrägstrich behält:
 
