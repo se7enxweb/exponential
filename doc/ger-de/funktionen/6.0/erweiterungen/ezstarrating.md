@@ -32,6 +32,7 @@ dieser Klasse mit 1 bis 5 Sternen bewerten.
 | 6.0.5 | 1. Oktober 2026 | Die Sternebewertung verwendet jQuery 4 (`.on()` und `.off()` statt der Kurzform für Klicks und `.unbind()`). |
 | 6.0.6 | 2. Oktober 2026 | Das Bewertungsskript für YUI 3 ist entfernt. `ezsrrating.tpl` lädt `ezstarrating_jquery.js` unabhängig davon, was `ezjscore.ini [...] PreferredLibrary` sagt, und `ezstarrating_yui3.js` ist weg. Siehe [Entfernung von YUI](../../../bc/6.0/yui-entfernung.md). |
 | 6.0.7, 6.0.8 | | Copyright-Hinweise; englische und deutsche Übersetzungen für jeden Text, den die Administrationsoberfläche unübersetzt zeigte. |
+| 6.0.24 | 10. Dezember 2026 | Sternebewertungen in Suchergebnissen: kein hReview-Aggregate-Mikroformat mehr, ein schema.org-`AggregateRating` in JSON-LD nur dort, wo es gültig ist. Siehe unten. |
 
 Zu 6.0.3:
 
@@ -42,6 +43,46 @@ Zu 6.0.3:
 - `ezsrRatingObject::stats()` hielt seinen Cache in einer statischen Funktionsvariablen, die ein dauerhafter Worker
   (Velocity) von einer Anfrage zur nächsten mitnimmt. Er liegt jetzt in einer statischen Klasseneigenschaft, sodass er
   begrenzt bleibt, neue Stimmen zeigt und nie Datenbanken überschreitet.
+
+## Sternebewertungen in Suchergebnissen (strukturierte Daten)
+
+Bis 6.0.23 hat die Bewertungsansicht (`content/datatype/view/ezsrrating.tpl`, und die Kopie im Simple-Theme bis 1.0.34)
+die Bewertung als hReview-Aggregate-Mikroformat ausgezeichnet (`hreview-aggregate`, `item`, `fn`, `rating`, `average`,
+`votes`). Google liest das als Rezensions-Snippet und meldet in der Search Console unter „Rezensions-Snippets":
+
+- **Element unterstützt keine Rezensionen** („Item does not support reviews"): Das Mikroformat nennt keinen Elementtyp;
+- **Fehlendes Feld „rating"**;
+- **Wert in Eigenschaft „votes" muss positiv sein**: jede Seite, deren Bewertung noch keine Stimme hat.
+
+Seit 6.0.24 (Simple-Theme 1.0.35) schreiben die Ansichten kein Mikroformat mehr. Die Bewertung wird Suchmaschinen nur
+noch als schema.org-`AggregateRating` in JSON-LD beschrieben (`ratingValue`, `ratingCount`, `bestRating` 5,
+`worstRating` 1), verschachtelt im bewerteten Element, und nur, wenn:
+
+1. `ezstarrating.ini [StructuredData] Enabled=true` (ausgeliefert: aus);
+2. die Klasse des Objekts in `ItemTypes[<Klassenbezeichner>]` einem schema.org-Typ zugeordnet ist;
+3. dieser Typ in `SupportedTypes[]` steht, den Typen, für die Google Rezensions-Snippets zeigt (Book, Course, Event,
+   Game, LocalBusiness, MediaObject mit seinen Audio-, Bild- und Video-Untertypen, Movie, MusicAlbum, MusicPlaylist,
+   MusicRecording, Organization, Product, Recipe, SoftwareApplication, Reihen und Staffeln kreativer Werke). WebPage,
+   Article und BlogPosting werden nicht unterstützt;
+4. die Bewertung mindestens eine Stimme hat.
+
+```ini
+# settings/override/ezstarrating.ini.append.php
+[StructuredData]
+Enabled=true
+ItemTypes[product]=Product
+ItemTypes[song]=MusicRecording
+```
+
+Ein Theme mit eigener Bewertungsansicht schreibt dasselbe mit
+`{def $ezsr_ld = ezsr_structured_data( $attribute )}{if $ezsr_ld}<script type="application/ld+json">{$ezsr_ld}</script>{/if}`.
+Die IDs der Skripte bleiben; die Klassen der Zusammenfassung heißen jetzt `ezsr-rating`, `ezsr-rating-summary`,
+`ezsr-average-rating` und `ezsr-rating-count`. Ordnen Sie keine Klasse zu, deren Bewertungen Ihr eigenes Unternehmen
+betreffen: Google behandelt sie als eigennützig. Nach der Änderung die INI-, Template- und Inhalts-Caches leeren und
+im Bericht der Search Console „Fehlerbehebung überprüfen" anklicken. Einzelheiten:
+`extension/ezstarrating/doc/structured-data.ger-DE.md`. Tests:
+`tests/tests/extension/ezstarrating/expStarRatingStructuredDataTest.php` (Testsuite `ezstarrating`) und die eigenen
+`tests/unit/StructuredDataTest.php` der Erweiterung.
 
 ## Verwandte Seiten
 
