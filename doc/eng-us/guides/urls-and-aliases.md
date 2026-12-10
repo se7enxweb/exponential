@@ -117,7 +117,10 @@ an address is on a private, loopback, link-local or otherwise reserved network (
 169.254.0.0/16, 192.168.0.0/16, `::1`, `fe80::/10` ...), the link is not decided and nothing is sent. Otherwise a
 link in content could make the server reach inside its own network. The request then goes to the address that was
 checked, so the name cannot point elsewhere a moment later. An intranet that should be tested is listed in
-`AllowedPrivateHosts[]`; the site's own `SiteURL[]` addresses are always allowed.
+`AllowedPrivateHosts[]`; of the site's own `SiteURL[]` addresses only the origin (scheme, host and port, for example
+`https://www.example.com:443`) may be private. A redirect to another port or another scheme of that host, for example
+`http://www.example.com:6379`, is resolved and checked like any other address. To test such an address on purpose, list
+its host in `AllowedPrivateHosts[]`; that allows the host on any port.
 
 **One host is not hammered.** Requests to the same host wait `HostDelay` milliseconds, and a link checked less than
 `RecheckInterval` seconds ago is skipped, so running the part twice in a row costs nothing.

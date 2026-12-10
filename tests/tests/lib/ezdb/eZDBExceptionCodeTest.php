@@ -228,7 +228,7 @@ class eZDBExceptionCodeTest extends PHPUnit\Framework\TestCase
         $db->query( 'INSERT INTO expw6_codes VALUES ( 1 )' );
         $e = $this->exceptionOf( function () use ( $db ) { $db->query( 'INSERT INTO expw6_codes VALUES ( 1 )' ); } );
         $this->assertCode( '23505', $e, $db, 'duplicate key' );
-        $this->assertStringContainsString( 'DETAIL:  Key (id)=(1) already exists.', $db->errorMessage() );
+        $this->assertStringContainsString( 'DETAIL:  Key (id)=(?) already exists.', $db->errorMessage() );
         $this->assertStringNotContainsString( 'CONSTRAINT NAME:', $db->errorMessage() );
         $db->query( 'DROP TABLE expw6_codes' );
     }
