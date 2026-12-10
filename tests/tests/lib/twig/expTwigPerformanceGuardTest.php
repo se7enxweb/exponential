@@ -30,6 +30,13 @@ class expTwigPerformanceGuardTest extends PHPUnit\Framework\TestCase
     const RENDERS = 20;
     const ROUNDS = 15;
 
+    /**
+     * Series a template over the budget is measured in at most; the lowest median counts. A real slowdown stays over
+     * the budget in every series; a loaded machine moves single series (2026-12-10: 2.04 to 2.06 on a node with a load
+     * of 40 and more, while the same commit measured 1.7 to 1.8 on an idle one).
+     */
+    const SERIES = 5;
+
     private static $dir;
 
     public static function setUpBeforeClass(): void
@@ -113,24 +120,28 @@ class expTwigPerformanceGuardTest extends PHPUnit\Framework\TestCase
         $converter = new expTwigConverter( eZTemplate::factory() );
         $variables = self::variables();
         $report = array();
+        $medians = array();
         foreach ( self::templates() as $name => $source )
         {
             $tplFile = self::$dir . "/$name.tpl";
             $twigFile = self::$dir . "/$name.twig";
             file_put_contents( $tplFile, $source );
             file_put_contents( $twigFile, $converter->convert( $source, "$name.tpl" ) );
-            // a template over the budget is measured once more and the lower median counts: a shared CI runner put a
-            // single series at 2.002 (2026-10-31), a real slowdown stays over the budget in both series
-            for ( $series = 0; $series < 2; ++$series )
+            // a template over the budget is measured again, up to SERIES series, and the lowest median counts: a shared
+            // CI runner put a single series at 2.002 (2026-10-31), a loaded node two in a row at 2.04 and 2.06
+            // (2026-12-10); a real slowdown stays over the budget in every series
+            for ( $series = 0; $series < self::SERIES; ++$series )
             {
                 list( $median, $line ) = $this->measure( $name, $tplFile, $twigFile, $variables );
                 if ( $series === 0 || $median < $best )
                     list( $best, $bestLine ) = array( $median, $line );
+                $medians[$name][] = sprintf( '%.2f', $median );
                 if ( $best <= self::BUDGET )
                     break;
             }
+            $bestLine .= ' (series: ' . implode( ', ', $medians[$name] ) . ')';
             $report[] = $bestLine;
-            $this->assertLessThanOrEqual( self::BUDGET, $best, "$name: a .twig render takes $best times its .tpl (median of the rounds, lower of two series; budget " . self::BUDGET . ")\n" . implode( "\n", $report ) );
+            $this->assertLessThanOrEqual( self::BUDGET, $best, "$name: a .twig render takes $best times its .tpl (median of the rounds, lowest of " . count( $medians[$name] ) . " series; budget " . self::BUDGET . ")\n" . implode( "\n", $report ) );
         }
         fwrite( STDERR, "\n" . implode( "\n", $report ) . "\n" );
     }
