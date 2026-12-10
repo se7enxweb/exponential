@@ -85,10 +85,10 @@
         }
         if (bottom > 0) {
             root.style.setProperty('--exp-anchor-measured', Math.round(bottom + GAP) + 'px');
-        } else if (fallback) {
-            root.style.setProperty('--exp-anchor-measured', fallback);
         } else {
-            root.style.removeProperty('--exp-anchor-measured');
+            // nothing covers the top of the window now: OffsetFallback, else just the gap (the design's
+            // --exp-anchor-offset is for pages without JavaScript, where nothing can be measured)
+            root.style.setProperty('--exp-anchor-measured', fallback || GAP + 'px');
         }
     }
 
