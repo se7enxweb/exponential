@@ -3,7 +3,8 @@
  * A quiet outliner: wedges, generous line height, thin indentation guides. Every colour, size and font is a custom
  * property: a design sets them on :root (or on .exp-outline-page) to restyle it, light and dark.
  * Class reference and examples: doc/eng-us/features/6.0/outline-browser.md
- * Copyright (C) 1998 - 2026 Exponential Foundation and 7x; GNU General Public License v2.0 (or any later version)
+ * Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * License: GNU General Public License v2.0 (or any later version)
  */
 :root {
     --exp-outline-bg: #ffffff;

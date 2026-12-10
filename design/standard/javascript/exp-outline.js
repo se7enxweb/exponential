@@ -13,7 +13,8 @@
  * - what is open is remembered per page in sessionStorage.
  *
  * Without JavaScript the <details> elements open and close on their own. No dependencies.
- * Copyright (C) 1998 - 2026 Exponential Foundation and 7x; GNU General Public License v2.0 (or any later version)
+ * Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * License: GNU General Public License v2.0 (or any later version)
  */
 (function () {
     'use strict';
