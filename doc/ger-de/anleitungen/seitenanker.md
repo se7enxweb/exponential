@@ -125,7 +125,7 @@ ignoriert.
 | `ExcludeLayouts[]` | `print`, `outline` | `pdf` | Layouts, aus denen der Filter sich heraushält (`/layout/set/<layout>/...`) |
 | `ExistingLinkClasses[]` | `exp-anchor`, `home-anchor` | `heading-link` | `#`-Links, die ein Template selbst schreibt: Die Überschrift behält ihren Link |
 | `ContentSelector` | `main` | `#content` | der eigene Inhalt der Seite; die Liste zählt seine Überschriften; leer: keine automatische Liste |
-| `Toc` | `enabled` | `disabled` | die Liste "On this page" |
+| `Toc` | `disabled` | `enabled` | die Liste "On this page" (nur auf Wunsch) |
 | `TocLevels[]` | `2`, `3` | `2` | die Ebenen, die die Liste zeigt |
 | `TocMinimum` | `4` | `6` | wie viele Überschriften aus `TocLevels` eine Seite für die Liste braucht |
 | `LinkText` | `#` | `¶` | der Text des Links hinter einer Überschrift |
@@ -254,7 +254,7 @@ Stylesheet des Designs: [Seitenanker gestalten](../hilfe/designer/theme-design/s
 
 ## Die Liste "On this page" (optional)
 
-Mit `Toc=enabled` (dem ausgelieferten Standard) bekommt eine Seite mit `TocMinimum` oder mehr Überschriften aus
+Mit `Toc=enabled` (nur auf Wunsch; der ausgelieferte Standard ist `disabled`) bekommt eine Seite mit `TocMinimum` oder mehr Überschriften aus
 `TocLevels` in ihrem Inhaltselement eine Liste ihrer Abschnitte direkt vor dem ersten. Auf Smartphones ist sie hinter
 einer Schaltfläche geschlossen.
 

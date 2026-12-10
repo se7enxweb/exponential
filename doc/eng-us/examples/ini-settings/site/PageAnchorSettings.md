@@ -157,7 +157,7 @@ ExcludeLayouts[]=outline
 
 > enabled: a page with TocMinimum or more headings of TocLevels in the content gets the "On this page" list  
 
-Default: `enabled`.
+Default: `disabled`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?

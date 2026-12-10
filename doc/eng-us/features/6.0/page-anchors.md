@@ -22,8 +22,8 @@ examples), [Testing and troubleshooting page anchors](../../guides/page-anchors-
 - Every **section and card** (`section`, `article`, `.card`, or any selector the site names) gets an id when it has
   none, the slug of its first heading, and that heading's `#` links to the section. A blog line or project list item
   can get a prefix: `#post-hello-world`.
-- A page with **four or more** `h2`/`h3` headings in its content gets an **"On this page"** list right before the
-  first of them. On phones it is a closed list behind a button.
+- On request (`Toc=enabled`, off by default), a page with **four or more** `h2`/`h3` headings in its content gets an
+  **"On this page"** list right before the first of them. On phones it is a closed list behind a button.
 - **Ids a template already wrote are never changed**, and a new id never takes one that is on the page anywhere: a
   second "Prices" becomes `prices-2`, a third `prices-3`.
 - It works on the **whole page at render time**: templates, Exponential Layouts blocks and rich text alike. No
@@ -137,7 +137,7 @@ All in `site.ini [PageAnchorSettings]`, per siteaccess. List settings take one v
 | `ExcludeLayouts[]` | `print`, `outline` | layouts the anchors stay out of (`/layout/set/print/...`) |
 | `ExistingLinkClasses[]` | `exp-anchor`, `home-anchor` | `#` links a template wrote itself |
 | `ContentSelector` | `main` | the page's own content: the list counts its headings; empty: no automatic list |
-| `Toc` | `enabled` | the "On this page" list (optional: `disabled` when it does not fit the design's page flow) |
+| `Toc` | `disabled` | the "On this page" list, opt-in: `enabled` switches it on |
 | `TocLevels[]` | `2`, `3` | the levels the list shows |
 | `TocMinimum` | `4` | the number of headings a page needs for the list |
 | `OffsetSelectors[]` | none | what covers the top of the window on this siteaccess (header, sub-navigation, notice bar, `#ezwt`): measured when fixed or sticky; none: any fixed or sticky bar across the top |

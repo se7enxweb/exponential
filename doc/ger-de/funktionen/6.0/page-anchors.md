@@ -24,8 +24,8 @@ Beispielen), [Seitenanker testen und Fehler suchen](../../anleitungen/seitenanke
 - Jeder **Abschnitt und jede Karte** (`section`, `article`, `.card` oder jeder Selektor, den die Website nennt)
   bekommt eine id, wenn er keine hat, den Slug seiner ersten Überschrift, und deren `#` verlinkt auf den Abschnitt.
   Eine Blog-Zeile oder ein Eintrag einer Projektliste kann ein Präfix bekommen: `#post-hallo-welt`.
-- Eine Seite mit **vier oder mehr** Überschriften `h2`/`h3` im Inhalt bekommt eine Liste **"On this page"** (Auf
-  dieser Seite) direkt vor der ersten davon. Auf Smartphones ist sie eine geschlossene Liste hinter einer Schaltfläche.
+- Auf Wunsch (`Toc=enabled`, standardmäßig aus) bekommt eine Seite mit **vier oder mehr** Überschriften `h2`/`h3` im
+  Inhalt eine Liste **"On this page"** (Auf dieser Seite) direkt vor der ersten davon. Auf Smartphones ist sie eine geschlossene Liste hinter einer Schaltfläche.
 - **Ids, die ein Template schon geschrieben hat, ändern sich nie**, und eine neue id nimmt nie eine, die irgendwo auf
   der Seite steht: ein zweites "Preise" wird `preise-2`, ein drittes `preise-3`.
 - Es arbeitet auf der **ganzen Seite zur Ausgabezeit**: Templates, Blöcke von Exponential Layouts und Rich Text
@@ -132,7 +132,7 @@ getrennt.
 | `ExcludeLayouts[]` | `print`, `outline` | Layouts ohne Anker (`/layout/set/print/...`) |
 | `ExistingLinkClasses[]` | `exp-anchor`, `home-anchor` | `#`-Links, die ein Template selbst schreibt |
 | `ContentSelector` | `main` | der eigene Inhalt der Seite: die Liste zählt seine Überschriften; leer: keine automatische Liste |
-| `Toc` | `enabled` | die Liste "On this page" (optional: `disabled`, wenn sie nicht zum Seitenfluss des Designs passt) |
+| `Toc` | `disabled` | die Liste "On this page", nur auf Wunsch: `enabled` schaltet sie ein |
 | `TocLevels[]` | `2`, `3` | die Ebenen, die die Liste zeigt |
 | `TocMinimum` | `4` | so viele Überschriften braucht eine Seite für die Liste |
 | `OffsetSelectors[]` | keine | was oben das Fenster verdeckt (Kopfzeile, Unternavigation, Hinweisleiste, `#ezwt`): gemessen, wenn fest oder mitlaufend; keine: jede feste oder mitlaufende Leiste oben |

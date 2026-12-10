@@ -57,7 +57,7 @@ class expPageAnchors
             'exclude' => array( 'nav', '.exp-toc', '.no-anchors', '[data-anchors=off]' ),
             'existing_link_classes' => array( 'exp-anchor', 'home-anchor' ),
             'content' => 'main',
-            'toc' => true,
+            'toc' => false,
             'toc_levels' => array( 2, 3 ),
             'toc_minimum' => 4,
             'link_text' => '#',
@@ -208,7 +208,7 @@ class expPageAnchors
         $options['exclude'] = $list( $read( 'ExcludeSelectors', $options['exclude'] ) );
         $options['existing_link_classes'] = $list( $read( 'ExistingLinkClasses', $options['existing_link_classes'] ) );
         $options['content'] = trim( (string)$read( 'ContentSelector', $options['content'] ) );
-        $options['toc'] = $read( 'Toc', 'enabled' ) === 'enabled';
+        $options['toc'] = $read( 'Toc', 'disabled' ) === 'enabled';
         $options['toc_levels'] = $levels( $read( 'TocLevels', array() ), $options['toc_levels'] );
         $options['toc_minimum'] = max( 1, (int)$read( 'TocMinimum', $options['toc_minimum'] ) );
         $options['link_text'] = (string)$read( 'LinkText', $options['link_text'] );

@@ -117,7 +117,7 @@ of them (`div.card`); descendant selectors (`main .card`) are not supported and 
 | `ExcludeLayouts[]` | `print`, `outline` | `pdf` | layouts the filter stays out of (`/layout/set/<layout>/...`) |
 | `ExistingLinkClasses[]` | `exp-anchor`, `home-anchor` | `heading-link` | `#` links a template writes itself: the heading keeps its link |
 | `ContentSelector` | `main` | `#content` | the page's own content; the list counts its headings; empty: no automatic list |
-| `Toc` | `enabled` | `disabled` | the "On this page" list |
+| `Toc` | `disabled` | `enabled` | the "On this page" list (opt-in) |
 | `TocLevels[]` | `2`, `3` | `2` | the levels the list shows |
 | `TocMinimum` | `4` | `6` | how many headings of `TocLevels` a page needs for the list |
 | `LinkText` | `#` | `¶` | the text of the link after a heading |
@@ -243,7 +243,7 @@ instant jump instead of smooth scrolling. The colors are set in the design's sty
 
 ## The "On this page" list (optional)
 
-With `Toc=enabled` (the shipped default), a page with `TocMinimum` or more headings of `TocLevels` in its content
+With `Toc=enabled` (opt-in; the shipped default is `disabled`), a page with `TocMinimum` or more headings of `TocLevels` in its content
 element gets a list of its sections right before the first of them. On phones it is closed behind a button.
 
 The list is optional. It changes the page flow (it is a new block above the first section), and on a design whose

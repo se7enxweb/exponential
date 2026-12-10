@@ -167,7 +167,7 @@ class expPageAnchorsTest extends PHPUnit\Framework\TestCase
     public function testTableOfContents()
     {
         $body = '<header><h1>Site</h1></header><main><h1>Guide</h1><p>Intro</p><h2>One</h2><h3>One a</h3><h2>Two</h2><h2>Three</h2><section><h2>Four</h2></section></main><footer><h2>Footer</h2></footer>';
-        $out = expPageAnchors::process( self::page( $body ) );
+        $out = expPageAnchors::process( self::page( $body ), array( 'toc' => true ) );
         $this->assertSame( 1, substr_count( $out, '<nav class="exp-toc"' ) );
         // right before the first heading it lists
         $this->assertStringContainsString( '<p>Intro</p><nav class="exp-toc" aria-label="On this page">', $out );
@@ -177,25 +177,33 @@ class expPageAnchorsTest extends PHPUnit\Framework\TestCase
         self::assertLinksResolve( $out );
     }
 
+    public function testTableOfContentsIsOffByDefault()
+    {
+        $body = '<main><h2>One</h2><h2>Two</h2><h2>Three</h2><h2>Four</h2></main>';
+        $this->assertStringNotContainsString( 'exp-toc', expPageAnchors::process( self::page( $body ) ) );
+        $this->assertFalse( expPageAnchors::optionsFromIni( eZINI::instance() )['toc'] );
+        $this->assertStringContainsString( '<nav class="exp-toc"', expPageAnchors::process( self::page( $body ), array( 'toc' => true ) ) );
+    }
+
     public function testTableOfContentsNeedsTheMinimum()
     {
-        $out = expPageAnchors::process( self::page( '<main><h2>One</h2><h2>Two</h2><h2>Three</h2></main>' ) );
+        $out = expPageAnchors::process( self::page( '<main><h2>One</h2><h2>Two</h2><h2>Three</h2></main>' ), array( 'toc' => true ) );
         $this->assertStringNotContainsString( 'exp-toc', $out );
-        $out = expPageAnchors::process( self::page( '<main><h2>One</h2><h2>Two</h2><h2>Three</h2></main>' ), array( 'toc_minimum' => 3 ) );
+        $out = expPageAnchors::process( self::page( '<main><h2>One</h2><h2>Two</h2><h2>Three</h2></main>' ), array( 'toc' => true, 'toc_minimum' => 3 ) );
         $this->assertStringContainsString( '<main><nav class="exp-toc"', $out );
         // before the section the first listed heading opens
-        $out = expPageAnchors::process( self::page( '<main><h1>T</h1><section class="s"><h2>One</h2></section><h2>Two</h2><h2>Three</h2></main>' ), array( 'toc_minimum' => 3 ) );
+        $out = expPageAnchors::process( self::page( '<main><h1>T</h1><section class="s"><h2>One</h2></section><h2>Two</h2><h2>Three</h2></main>' ), array( 'toc' => true, 'toc_minimum' => 3 ) );
         $this->assertMatchesRegularExpression( '#</h1><nav class="exp-toc".*</nav><section id="one" class="s">#', $out );
     }
 
     public function testMarkers()
     {
         $body = '<main><h2>One</h2><h2>Two</h2><div class="side"><!--exp-anchors:toc--></div><h2>Three</h2><h2>Four</h2></main>';
-        $out = expPageAnchors::process( self::page( $body ) );
+        $out = expPageAnchors::process( self::page( $body ), array( 'toc' => true ) );
         $this->assertStringContainsString( '<div class="side"><nav class="exp-toc"', $out );
         $this->assertStringNotContainsString( 'exp-anchors:toc', $out );
 
-        $out = expPageAnchors::process( self::page( '<!--exp-anchors:no-toc--><main><h2>1 a</h2><h2>2 b</h2><h2>3 c</h2><h2>4 d</h2></main>' ) );
+        $out = expPageAnchors::process( self::page( '<!--exp-anchors:no-toc--><main><h2>1 a</h2><h2>2 b</h2><h2>3 c</h2><h2>4 d</h2></main>' ), array( 'toc' => true ) );
         $this->assertStringNotContainsString( 'exp-toc', $out );
         $this->assertStringContainsString( 'id="1-a"', $out );
 
@@ -212,7 +220,7 @@ class expPageAnchorsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'main', $parsed[1]['id'] );
         $this->assertSame( array( 'data-x' => 'y' ), $parsed[2]['attrs'] );
 
-        $out = expPageAnchors::process( self::page( '<div id="content"><h2>A</h2><h2>B</h2><h2>C</h2><h2>D</h2></div>' ), array( 'content' => '#content' ) );
+        $out = expPageAnchors::process( self::page( '<div id="content"><h2>A</h2><h2>B</h2><h2>C</h2><h2>D</h2></div>' ), array( 'content' => '#content', 'toc' => true ) );
         $this->assertStringContainsString( '<div id="content"><nav class="exp-toc"', $out );
     }
 
