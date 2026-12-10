@@ -33,7 +33,7 @@ c8b2b843b0b1ddd6e7aad6248c54466f  CONTRIBUTING.md
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-273cb9d143b0c770a1e98b4abcf3d48a  autoload/ezp_kernel.php
+1fe7f215800bca963ba12dbd42eb4a26  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -3636,7 +3636,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-fe7a13c13e4de0193e0f67d5f481df95  doc/changelogs/6.0/6.0.15.md
+60a16da99128f5550e2a12fae470eb5d  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -7202,7 +7202,7 @@ e4b4e7334f64c71da61f92081d13e89e  doc/eng-us/features/6.0/file-consistency-check
 3f29ad01e9f5d278ca8af3fe2d21d253  doc/eng-us/features/6.0/form-expired-page.md
 c07093f263cd19afba94ebf074a3f885  doc/eng-us/features/6.0/front-design-switch.md
 116827cf0f48e6e069ac9c1f5619c8b0  doc/eng-us/features/6.0/graph-databases.md
-265858da90d2e638c96fccc12e250391  doc/eng-us/features/6.0/graphql.md
+0cc76425d718867e4bf81ba4508d284b  doc/eng-us/features/6.0/graphql.md
 d764ef1d7e05fc5071e8521fe1dbe843  doc/eng-us/features/6.0/help-content.md
 6f76040d22d45061631359cc18017aec  doc/eng-us/features/6.0/help-system.md
 1497f038f1fb68bf320b385032fe2e31  doc/eng-us/features/6.0/hidden-admin-tabs.md
@@ -17638,7 +17638,7 @@ c86b628979e2e65666467fe3f589272a  doc/ger-de/funktionen/6.0/geheimnisspeicher.md
 eb3d2bb16f19518e5d5f40301852dfa7  doc/ger-de/funktionen/6.0/generator-fuer-den-statischen-cache.md
 9b15b62646fdb48087e649b8c35c9009  doc/ger-de/funktionen/6.0/gliederungsbrowser.md
 9f144004af3e40c8a5a3be97243a21e8  doc/ger-de/funktionen/6.0/graph-datenbanken.md
-af7ca5af02af571c1b37199bd1e7b3f8  doc/ger-de/funktionen/6.0/graphql.md
+4c6633c88050919d37ab6a8ccf431798  doc/ger-de/funktionen/6.0/graphql.md
 e667b2bcfdc637b0ebf0d7ce755249e5  doc/ger-de/funktionen/6.0/handler-fuer-inhaltseinschraenkungen.md
 68d47347beaa485aeeced24a6f68bde7  doc/ger-de/funktionen/6.0/hilfeinhalte.md
 f0d8239e2e06e1134f092d3ac98bb1a1  doc/ger-de/funktionen/6.0/hilfesystem.md
@@ -26357,6 +26357,7 @@ fc3fcf059e5fdfcf5b462f61345e8128  kernel/classes/graphql/expgraphqlevents.php
 1ceccd60f8d2c4915a5657b04eff887e  kernel/classes/graphql/expgraphqlpreviewtoken.php
 506d3aa653de9785e6613274ba2d1005  kernel/classes/graphql/expgraphqlpublickey.php
 af3c660af301795afe2eab03a53daef1  kernel/classes/graphql/expgraphqlratelimiter.php
+fb7c7986ef965669d6e98cb9744b9557  kernel/classes/graphql/expgraphqlreplicarequest.php
 2d385ca588844901aceafe688821321c  kernel/classes/graphql/expgraphqlrepository.php
 4492d657a7318b37adbcfac3c2726010  kernel/classes/graphql/expgraphqlresponsecache.php
 490e2982f8243815075138402d539f5c  kernel/classes/graphql/expgraphqlrichtext.php
@@ -28411,7 +28412,7 @@ cf770a21f2421d6963c230bca65552e0  lib/ezdb/classes/exptursodb.php
 b0ec48eddd6650b3be7b84dd6ebd2e7b  lib/ezdb/classes/expxpanddb.php
 f43f382da35a63493ef1772e1f3fbe0e  lib/ezdb/classes/expyugabytedb.php
 cb00203f753364ef5deb1ab8fd4b90ec  lib/ezdb/classes/ezdb.php
-2bd3e8f470eacb87ce20a996f341f0f0  lib/ezdb/classes/ezdbinterface.php
+9b3d39426344c8243cd4ac4f2b0c4dd7  lib/ezdb/classes/ezdbinterface.php
 4709d6d15e3a893bf71c6a2dc9e0368c  lib/ezdb/classes/ezdbquerycache.php
 99c3359017655e38dd2900a8a09c982b  lib/ezdb/classes/ezdbtool.php
 f23bc6203fe8986719ddb0ba848d9cb6  lib/ezdb/classes/ezmysqlcharset.php
@@ -31315,6 +31316,7 @@ e62e3b5bdcbdca8fd01da7d7aaf9fa09  tests/tests/kernel/classes/graphql/expGraphQLM
 9b4c90466475e768854c7830697cd072  tests/tests/kernel/classes/graphql/expGraphQLQueryBudgetTest.php
 a449c93f8113c0766b621e201007b5d8  tests/tests/kernel/classes/graphql/expGraphQLRateLimiterTest.php
 8f7c924d58c9d71d2558ce369ff50168  tests/tests/kernel/classes/graphql/expGraphQLRealTimeTest.php
+4dfaca8483fbf87cd5c8ee8f9ace7495  tests/tests/kernel/classes/graphql/expGraphQLReplicaRequestTest.php
 c5a79d1dbc7bbcab3f15578e41931b50  tests/tests/kernel/classes/graphql/expGraphQLResponseCacheTest.php
 5b9810ab39de4662ce863c4f45a2ee3f  tests/tests/kernel/classes/graphql/expGraphQLRestTest.php
 7d9ce70279162f3c3b3525887e4945e7  tests/tests/kernel/classes/graphql/expGraphQLSchemaTest.php
@@ -32888,8 +32890,8 @@ df0a9f5046cb6496859e5d8a2769d085  update/database/postgresql/7.3/dbupdate-7.2.0-
 9190b88bd86581d43564860d5f16e7db  update/database/sqlite/6.0/dbupdate-6.0.0-6.0.15.sql
 b4fe2dd7efdfe60a2316187e32da18b9  webdav.php
 f12416f5c5e0a35618940582961bbd63  tests/tests/lib/ezdb/eZPostgreSQLDBReadReplicaTest.php
-b57b5d3994882cc18ae91c51b21ec4ba  doc/eng-us/bc/6.0/postgresql-read-replica.md
-f27f5e5268a2227d2cd37a56bf679636  doc/ger-de/bc/6.0/postgresql-lesereplikat.md
+d093c97709a7789b54328201380a755a  doc/eng-us/bc/6.0/postgresql-read-replica.md
+a51e1942e09da1d3ba89087bca54ae5e  doc/ger-de/bc/6.0/postgresql-lesereplikat.md
 38692945924c16381cba4c961e1ab87f  tests/tests/kernel/classes/upgrade/expUpgradeBackupPostgresqlToolTest.php
 070ba4dac2995decf236eb74f92932c6  tests/tests/lib/ezdb/eZMySQLiDBReadReplicaTest.php
 3d00b0a839bd26b7d085c56a1c9d5d66  tests/tests/lib/ezdb/eZSQLite3DBReadReplicaTest.php
