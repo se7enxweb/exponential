@@ -50,6 +50,11 @@ class Set extends \Exponential\Runnable\ModuleView
             if ( $layoutINI->hasVariable( $LayoutStyle, 'ContentType' ) )
                 header( 'Content-Type: ' . $layoutINI->variable( $LayoutStyle, 'ContentType' ) . '; charset=' . $i18nINI->variable( 'CharacterSettings', 'Charset' ) );
 
+            // A siteaccess whose pages a script draws in the browser draws this layout with the design of its classic
+            // siteaccess (layout.ini [LayoutSetSettings] ClassicSiteAccess), before any template of the page
+            if ( class_exists( 'expLayoutSetClassic' ) )
+                \expLayoutSetClassic::applyRequest( $LayoutStyle );
+
             $res = \eZTemplateDesignResource::instance();
             $res->setKeys( array( array( 'layout', $LayoutStyle ) ) );
 
