@@ -1542,6 +1542,9 @@ wird: in Gruppen, nicht ein Element nach dem anderen.
   der Datenbank.
 - **Listen mit einer Abfrage.** Eine Liste liest ihre Elemente samt Feldern mit einem Teilbaum-Abruf, und `totalCount`
   kostet nur dann eine Zählabfrage, wenn danach gefragt wird.
+- **Layouts in wenigen Abfragen.** Die eine Abfrage einer Zone bringt ihre Blöcke mit den Blöcken in ihren Containern
+  (wie der Seiten-Renderer sie aufbaut), und die Einträge aller Blöcke einer Ebene werden zusammen gelesen, nicht Block
+  für Block.
 - **Abfragen vom Lesereplikat, auch als `POST`.** Mit `[DatabaseSettings] UseSlaveServer=enabled` liest ein `POST` an
   `/api/graphql` wie ein anonymes `GET` vom Replikat, wenn er kein Sitzungs-Cookie und keine Anmeldedaten
   (`Authorization`, `X-Api-Key`, HTTP-Basic-Authentifizierung) mitbringt und sein Dokument nur Abfragen enthält (ein
