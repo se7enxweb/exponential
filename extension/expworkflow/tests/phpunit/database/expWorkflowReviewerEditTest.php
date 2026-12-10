@@ -43,17 +43,20 @@ class expWorkflowReviewerEditTest extends expWorkflowDatabaseTestCase
         return expWorkflowKernelReviewerEdit::logic();
     }
 
-    private function definitionId( bool $mayEdit ): int
+    private function definitionId( bool $mayEdit, ?string $edit = null, array $assignees = array( self::ADMIN ) ): int
     {
         $review = array( 'id' => 'approve', 'from' => 'review', 'to' => 'done', 'by' => 'person' );
         if ( $mayEdit )
             $review['reviewers_may_edit'] = true;
+        $reviewStage = array( 'id' => 'review', 'name' => 'Review', 'kind' => 'waiting', 'assignee' => array( 'users' => $assignees ) );
+        if ( $edit !== null )
+            $reviewStage['edit'] = $edit;
         $store = new expWorkflowDefinitionStore();
         $store->save( expWorkflowDefinition::fromJson( json_encode( array(
             'identifier' => 'rev_edit', 'name' => 'Edit', 'start' => 'draft',
             'stages' => array(
                 array( 'id' => 'draft', 'name' => 'Draft', 'kind' => 'draft' ),
-                array( 'id' => 'review', 'name' => 'Review', 'kind' => 'waiting', 'assignee' => array( 'users' => array( self::ADMIN ) ) ),
+                $reviewStage,
                 array( 'id' => 'done', 'name' => 'Done', 'kind' => 'published' ),
             ),
             'transitions' => array( array( 'id' => 'submit', 'from' => 'draft', 'to' => 'review', 'by' => 'person' ), $review ),
@@ -61,11 +64,11 @@ class expWorkflowReviewerEditTest extends expWorkflowDatabaseTestCase
         return (int) $store->fetch( 'rev_edit', 1 )['id'];
     }
 
-    private function instance( bool $mayEdit = true ): void
+    private function instance( bool $mayEdit = true, ?string $edit = null, array $assignees = array( self::ADMIN ) ): void
     {
         $db = eZDB::instance();
         $db->query( 'INSERT INTO expwf_instance ( uuid, definition_id, object_id, obj_version, stage, status, entered ) VALUES ( \'rev-1\', '
-            . $this->definitionId( $mayEdit ) . ', ' . (int) $this->object->attribute( 'id' ) . ', ' . (int) $this->object->attribute( 'current_version' )
+            . $this->definitionId( $mayEdit, $edit, $assignees ) . ', ' . (int) $this->object->attribute( 'id' ) . ', ' . (int) $this->object->attribute( 'current_version' )
             . ', \'review\', \'running\', ' . time() . ' )' );
     }
 
@@ -87,6 +90,56 @@ class expWorkflowReviewerEditTest extends expWorkflowDatabaseTestCase
         $answer = $this->logic()->start( 'rev-1', 10, true );
         self::assertSame( 'not_allowed', $answer['error'] );
         self::assertSame( 0, ( new expWorkflowDbInstanceRepository() )->loadByUuid( 'rev-1' )->editVersion );
+    }
+
+    /**
+     * Scenario: Reviewer corrects through the copy. The stage lets only its assignees edit and its leaving transition
+     * allows reviewer edits: an assignee still gets the copy, a user outside the assignees is still refused, and the
+     * edit access check admits the assignee on the copy and refuses everyone else.
+     */
+    public function testReviewerEditStillWorksWhenOnlyAssigneesMayEdit(): void
+    {
+        $this->instance( true, 'assignees' );
+        $answer = $this->logic()->start( 'rev-1', self::ADMIN, $this->object->canEdit() );
+        self::assertTrue( $answer['ok'], $answer['error'] );
+        $copy = $this->object->version( $answer['version'] );
+        self::assertNotFalse( $copy );
+        self::assertSame( (int) $answer['version'], ( new expWorkflowDbInstanceRepository() )->loadByUuid( 'rev-1' )->editVersion );
+        self::assertTrue( $this->object->editAccess( $copy, false, self::ADMIN ), 'the assignee edits the copy' );
+        self::assertSame( 'not_allowed', $this->logic()->start( 'rev-1', 10, true )['error'] );
+    }
+
+    /** A user who has the edit right but is not an assignee is refused on the copy by the lock. */
+    public function testReviewerCopyIsClosedToANonAssigneeUnderAssignees(): void
+    {
+        // The only assignee is another user, so the administrator is the one outside the assignees.
+        $this->instance( true, 'assignees', array( 10 ) );
+        $answer = $this->logic()->start( 'rev-1', 10, true );
+        self::assertTrue( $answer['ok'], $answer['error'] );
+        $copy = $this->object->version( $answer['version'] );
+        self::assertNotFalse( $copy );
+        self::assertFalse( $this->object->editAccess( $copy, false, self::ADMIN ) === true );
+        self::assertSame( 'not_allowed', $this->logic()->start( 'rev-1', self::ADMIN, true )['error'] );
+    }
+
+    /** A definition whose stage forbids editing but allows reviewer edits is refused before it can run. */
+    public function testNobodyEditWithReviewerEditsIsRefusedByTheValidator(): void
+    {
+        $data = array(
+            'identifier' => 'rev_edit', 'name' => 'Edit', 'start' => 'draft',
+            'stages' => array(
+                array( 'id' => 'draft', 'name' => 'Draft', 'kind' => 'draft' ),
+                array( 'id' => 'review', 'name' => 'Review', 'kind' => 'waiting', 'edit' => 'nobody', 'assignee' => array( 'users' => array( self::ADMIN ) ) ),
+                array( 'id' => 'done', 'name' => 'Done', 'kind' => 'published' ),
+            ),
+            'transitions' => array(
+                array( 'id' => 'submit', 'from' => 'draft', 'to' => 'review', 'by' => 'person' ),
+                array( 'id' => 'approve', 'from' => 'review', 'to' => 'done', 'by' => 'person', 'reviewers_may_edit' => true ),
+            ),
+        );
+        $findings = ( new expWorkflowValidator() )->validate( new expWorkflowDefinition( $data ), new expWorkflowArrayEnvironment( array( 'roles' => array( 4 ) ) ) );
+        $keys = array_map( static function ( $f ) { return $f->targetType . ':' . $f->targetId . ':' . $f->key; }, $findings );
+        self::assertContains( 'transition:approve:edit_conflicts_reviewer_edit', $keys );
     }
 
     public function testStageWithoutReviewersMayEditIsRefused(): void

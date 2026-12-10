@@ -259,6 +259,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>invalid_edit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>edit_assignees_empty</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>edit_conflicts_reviewer_edit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>condition_missing</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1238,6 +1250,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Not published: the stage "%stage" does not allow this user to edit or publish the content.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Not published: the workflow was in a state the publish gate did not expect.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1422,6 +1438,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Editing is locked in this stage.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Only the author may edit in this stage.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Only the stage's assignees may edit in this stage.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Current stage:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1531,6 +1559,38 @@
     </message>
     <message>
         <source>Kind</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Who may edit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Anyone</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Editing is not restricted by this stage.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Only the author of the version in the workflow may edit.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Only the assignees of the stage or the reviewers chosen for it may edit.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nobody</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nobody may edit while content is in this stage.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Locked</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

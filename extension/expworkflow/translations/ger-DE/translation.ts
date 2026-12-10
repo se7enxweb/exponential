@@ -259,6 +259,18 @@
         <translation>Der Übergang kann nicht auf einen Status der eigenen Stufengruppe „%group“ des Workflows warten.</translation>
     </message>
     <message>
+        <source>invalid_edit</source>
+        <translation>Die Bearbeitungsregel „%value“ ist ungültig. Erlaubt sind „anyone“, „author“, „assignees“ und „nobody“.</translation>
+    </message>
+    <message>
+        <source>edit_assignees_empty</source>
+        <translation>In dieser Stufe dürfen nur die Zuständigen bearbeiten, sie hat aber keine Zuständigen und kein Übergang lässt den Autor Prüfer wählen. Niemand könnte bearbeiten.</translation>
+    </message>
+    <message>
+        <source>edit_conflicts_reviewer_edit</source>
+        <translation>Prüfer können nicht über eine Kopie bearbeiten, solange die Stufe „%stage“ nur „%edit“ bearbeiten lässt. Wählen Sie „assignees“ oder „anyone“ für die Stufe oder schalten Sie „Prüfer dürfen bearbeiten“ aus.</translation>
+    </message>
+    <message>
         <source>condition_missing</source>
         <translation>Der Übergang wird durch eine Bedingung ausgelöst, hat aber keine Prüfungen in „when“.</translation>
     </message>
@@ -1238,6 +1250,10 @@
         <translation>Nicht veröffentlicht: Die nächste Stufe braucht mehr Prüfende, als ausgewählt sind.</translation>
     </message>
     <message>
+        <source>Not published: the stage "%stage" does not allow this user to edit or publish the content.</source>
+        <translation>Nicht veröffentlicht: Die Stufe „%stage“ erlaubt diesem Benutzer weder das Bearbeiten noch das Veröffentlichen des Inhalts.</translation>
+    </message>
+    <message>
         <source>Not published: the workflow was in a state the publish gate did not expect.</source>
         <translation>Nicht veröffentlicht: Der Workflow war in einem Zustand, den das Veröffentlichungs-Tor nicht erwartet hat.</translation>
     </message>
@@ -1422,6 +1438,18 @@
         <translation>Version %version</translation>
     </message>
     <message>
+        <source>Editing is locked in this stage.</source>
+        <translation>Das Bearbeiten ist in dieser Stufe gesperrt.</translation>
+    </message>
+    <message>
+        <source>Only the author may edit in this stage.</source>
+        <translation>In dieser Stufe darf nur der Autor bearbeiten.</translation>
+    </message>
+    <message>
+        <source>Only the stage's assignees may edit in this stage.</source>
+        <translation>In dieser Stufe dürfen nur die Zuständigen der Stufe bearbeiten.</translation>
+    </message>
+    <message>
         <source>Current stage:</source>
         <translation>Aktuelle Stufe:</translation>
     </message>
@@ -1532,6 +1560,38 @@
     <message>
         <source>Kind</source>
         <translation>Art</translation>
+    </message>
+    <message>
+        <source>Who may edit</source>
+        <translation>Wer darf bearbeiten</translation>
+    </message>
+    <message>
+        <source>Anyone</source>
+        <translation>Jeder</translation>
+    </message>
+    <message>
+        <source>Editing is not restricted by this stage.</source>
+        <translation>Diese Stufe schränkt das Bearbeiten nicht ein.</translation>
+    </message>
+    <message>
+        <source>Only the author of the version in the workflow may edit.</source>
+        <translation>Nur der Autor der Version im Workflow darf bearbeiten.</translation>
+    </message>
+    <message>
+        <source>Only the assignees of the stage or the reviewers chosen for it may edit.</source>
+        <translation>Nur die Zuständigen der Stufe oder die dafür gewählten Prüfer dürfen bearbeiten.</translation>
+    </message>
+    <message>
+        <source>Nobody</source>
+        <translation>Niemand</translation>
+    </message>
+    <message>
+        <source>Nobody may edit while content is in this stage.</source>
+        <translation>Solange sich der Inhalt in dieser Stufe befindet, darf niemand bearbeiten.</translation>
+    </message>
+    <message>
+        <source>Locked</source>
+        <translation>Gesperrt</translation>
     </message>
     <message>
         <source>Colour</source>

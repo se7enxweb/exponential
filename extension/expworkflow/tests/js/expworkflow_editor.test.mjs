@@ -3070,3 +3070,34 @@ test( 'switching a person transition to all translations finished: languages as 
     assert.equal( saved.by, 'join' );
     assert.deepEqual( saved.languages, [ 'eng-GB', 'fre-FR' ] );
 } );
+
+test( 'Scenario: Choose nobody - the edit radio writes the rule, the box gets a lock mark, anyone removes both', () => {
+    const labels = { field_edit: 'Who may edit', edit_anyone: 'Anyone', edit_author: 'Author', edit_assignees: 'Assignees', edit_nobody: 'Nobody', edit_lock_mark: 'Locked' };
+    const { res, host, log, els } = setup( true, null, labels );
+    log.handlers.nodeSelected( 1 );
+    assert.ok( !childWith( boxOf( host, 1 ), 'expwf-lock-mark' ) );
+    const field = findField( els['expwf-panel'], 'Who may edit' );
+    const rows = field.children[1].children;
+    assert.deepEqual( rows.map( ( r ) => r.children[1].textContent ), [ 'Anyone', 'Author', 'Assignees', 'Nobody' ] );
+    assert.ok( rows.every( ( r ) => r.children[0].attrs.type === 'radio' ) );
+    assert.equal( rows[0].children[0].checked, true, 'no key reads as anyone' );
+    rows[3].children[0].listeners.change();
+    assert.equal( res.model['1'].edit, 'nobody' );
+    assert.equal( res.currentDefinition().stages.find( ( s ) => s.id === res.model['1'].id ).edit, 'nobody' );
+    assert.equal( childWith( boxOf( host, 1 ), 'expwf-lock-mark' ).textContent, 'Locked' );
+    findField( els['expwf-panel'], 'Who may edit' ).children[1].children[0].children[0].listeners.change();
+    assert.ok( !( 'edit' in res.model['1'] ) );
+    assert.ok( !( 'edit' in res.currentDefinition().stages.find( ( s ) => s.id === res.model['1'].id ) ) );
+    assert.ok( !childWith( boxOf( host, 1 ), 'expwf-lock-mark' ) );
+    assert.ok( allNodes( boxOf( host, 1 ) ).every( ( n ) => n.tag !== 'select' && !( 'style' in n.attrs ) ) );
+} );
+
+test( 'a locked stage shows its mark on load, also in a read-only view', () => {
+    const locked = JSON.parse( JSON.stringify( definition ) );
+    locked.stages[0].edit = 'nobody';
+    for ( const readOnly of [ false, true ] ) {
+        const { res, host } = setup( true, null, { edit_lock_mark: 'Locked' }, { definition: locked, readOnly } );
+        const id = Object.keys( res.model ).find( ( k ) => res.model[k].id === locked.stages[0].id );
+        assert.ok( childWith( boxOf( host, id ), 'expwf-lock-mark' ) );
+    }
+} );

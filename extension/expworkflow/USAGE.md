@@ -144,6 +144,17 @@ gone, the content is hidden now, the new parent is gone), the request is cancell
 that operation does nothing. In the editor the rule form has a "Gates" choice (publishing is preselected); the rule
 summary names the operation when it is not publishing. Details and limits: `doc/index.md`, "Change gates".
 
+## Limiting a role to workflow stages
+
+In the role editor, the policies "Edit" and "Publish" of the module `content` offer the limitation "Workflow stage".
+Pick one or more stages (`<workflow>/<stage>`, from the published workflows); the policy then applies only to content
+whose running workflow instance sits in one of them. It can be combined with Class, Section and Subtree in the same
+policy, and a stage can be picked from several workflows at once.
+
+Content without a running instance is not matched by such a policy. Add a second policy without this limitation for
+that content (for example limited by Class or Subtree). Unlike the "State" limitation of the kernel, the stage limitation
+needs no role change when a workflow gets a new stage. Details: `doc/index.md`, "Workflow stage limitation".
+
 ## Holding account registrations
 
 A rule with the operation `register` (in the editor: "Registering an account") holds new accounts of the bound group

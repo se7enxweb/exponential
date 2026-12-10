@@ -706,4 +706,75 @@ class expWorkflowValidatorTest extends TestCase
     {
         self::assertSame( array(), $this->conditionClassKeys( array( array( 'test' => 'filled', 'attribute' => 'x', 'extra' => 1 ) ), array(), 'article' ) );
     }
+
+    public function testEveryEditValueIsAccepted(): void
+    {
+        foreach ( array( 'anyone', 'author', 'nobody' ) as $value )
+        {
+            $d = $this->minimal();
+            $d['stages'][0]['edit'] = $value;
+            self::assertSame( array(), $this->keys( $d ), $value );
+        }
+        $d = $this->withReview();
+        $d['stages'][2]['assignee'] = array( 'users' => array( 7 ) );
+        $d['stages'][2]['edit'] = 'assignees';
+        self::assertSame( array(), $this->keysWithRoles( $d ) );
+    }
+
+    public function testUnknownEditValueIsReportedAtTheStage(): void
+    {
+        foreach ( array( 'editors', '', 1, true, null, array( 'nobody' ) ) as $value )
+        {
+            $d = $this->minimal();
+            $d['stages'][0]['edit'] = $value;
+            self::assertSame( array( 'stage:draft:invalid_edit' ), $this->keys( $d ), var_export( $value, true ) );
+        }
+    }
+
+    public function testAssigneesWithoutAssigneesIsReported(): void
+    {
+        $d = $this->withReview();
+        $d['stages'][2]['edit'] = 'assignees';
+        self::assertSame( array( 'stage:review:edit_assignees_empty' ), $this->keysWithRoles( $d ) );
+
+        $selects = $d;
+        $selects['transitions'][1]['author_selects'] = array( 'from_groups' => array( 12 ), 'min' => 1, 'max' => 3 );
+        self::assertSame( array(), $this->keysWith( $selects, array( 'roles' => array( 4 ), 'groups' => array( 12 ) ) ) );
+
+        $groups = $d;
+        $groups['stages'][2]['assignee'] = array( 'groups' => array( 12 ) );
+        self::assertSame( array(), $this->keysWith( $groups, array( 'roles' => array( 4 ), 'groups' => array( 12 ) ) ) );
+    }
+
+    public function testEditThatForbidsReviewerEditsIsReported(): void
+    {
+        $d = $this->withReview();
+        $d['transitions'][1]['reviewers_may_edit'] = true;
+        foreach ( array( 'nobody', 'author' ) as $value )
+        {
+            $d['stages'][2]['edit'] = $value;
+            self::assertSame( array( 'transition:approve:edit_conflicts_reviewer_edit' ), $this->keysWithRoles( $d ), $value );
+        }
+        $d['stages'][2]['edit'] = 'assignees';
+        $d['stages'][2]['assignee'] = array( 'users' => array( 7 ) );
+        self::assertSame( array(), $this->keysWithRoles( $d ) );
+        $d['stages'][2]['edit'] = 'anyone';
+        self::assertSame( array(), $this->keysWithRoles( $d ) );
+        $d['stages'][2]['edit'] = 'nobody';
+        $d['transitions'][1]['reviewers_may_edit'] = false;
+        self::assertSame( array(), $this->keysWithRoles( $d ) );
+    }
+
+    public function testDefinitionsWithoutEditStayValid(): void
+    {
+        $definition = new expWorkflowDefinition( $this->withReview() );
+        foreach ( $definition->toArray()['stages'] as $stage )
+        {
+            self::assertArrayNotHasKey( 'edit', $stage );
+        }
+        self::assertSame( array(), $this->keysWithRoles( $this->withReview() ) );
+        self::assertSame( 'anyone', expWorkflowEditLockRule::ruleOf( array( 'id' => 'draft' ) ) );
+        self::assertSame( 'anyone', expWorkflowEditLockRule::ruleOf( array( 'edit' => 'editors' ) ) );
+        self::assertSame( 'nobody', expWorkflowEditLockRule::ruleOf( array( 'edit' => 'nobody' ) ) );
+    }
 }

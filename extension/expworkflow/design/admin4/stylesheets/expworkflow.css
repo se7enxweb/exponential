@@ -152,6 +152,9 @@ td.expwf-actions .a4-input { width: 11em; }
 .expwf-stage-desc { margin: var(--a4-space-1) 0 0; color: var(--a4-muted, #475569); }
 .expwf-stage-kind { display: inline-block; margin: var(--a4-space-1) 0 0; font-size: var(--a4-text-xs); color: var(--a4-muted, #475569); }
 .expwf-start-mark, .expwf-job-badge { display: inline-block; margin-left: var(--a4-space-1); padding: 0 6px; font-size: var(--a4-text-xs); line-height: 1.5; border-radius: 999px; }
+.expwf-lock-mark { display: inline-block; margin-left: var(--a4-space-1); padding: 0 6px; font-size: var(--a4-text-xs); line-height: 1.5; border: 1px solid currentColor; border-radius: 999px; color: var(--a4-muted, #475569); }
+.expwf-panel label.expwf-choice:has(.expwf-choice-hint) { flex-wrap: wrap; }
+.expwf-choice-hint { flex-basis: 100%; font-size: var(--a4-text-xs); color: var(--a4-muted, #475569); }
 .expwf-start-mark { color: var(--a4-accent-text, #9a3412); border: 1px solid currentColor; }
 .expwf-job-badge { color: var(--a4-surface, #fff); background: var(--expwf-job); }
 .expwf-dot-draft { background: var(--a4-disabled, #94a3b8); }

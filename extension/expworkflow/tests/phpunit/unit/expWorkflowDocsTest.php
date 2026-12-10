@@ -406,6 +406,16 @@ class expWorkflowDocsTest extends TestCase
         $this->assertStringContainsString( 'reviewers_missing', $this->read( 'USAGE.md' ) );
     }
 
+    public function testTheEditLockedGateRowIsDocumented()
+    {
+        $doc = $this->read( 'doc/index.md' );
+        $start = strpos( $doc, '## Runtime and gate' );
+        $this->assertNotFalse( $start );
+        $rest = substr( $doc, $start + 1 );
+        $section = substr( $rest, 0, strpos( $rest, "\n## " ) ?: strlen( $rest ) );
+        $this->assertStringContainsString( 'edit_locked', $section );
+    }
+
     public function testReviewerEditsAreDocumented()
     {
         $doc = $this->read( 'doc/index.md' );
@@ -624,5 +634,39 @@ class expWorkflowDocsTest extends TestCase
         $this->assertStringContainsString( '## Inbound callbacks', $agents );
         foreach ( array( 'Uniform refusals', 'No secret in the log', 'Order of the checks lives in `expWorkflowCallbackService` only' ) as $needle )
             $this->assertStringContainsString( $needle, $agents );
+    }
+
+    public function testEditFindingKeysAreDocumented()
+    {
+        $doc = $this->read( 'doc/index.md' );
+        foreach ( array( 'invalid_edit', 'edit_assignees_empty', 'edit_conflicts_reviewer_edit' ) as $key )
+            $this->assertStringContainsString( '| `' . $key . '` |', $doc );
+        $this->assertStringContainsString( '`edit`: `anyone`, `author`, `assignees` or `nobody`', $doc );
+    }
+
+    public function testEditLockSectionIsDocumented()
+    {
+        $doc = $this->read( 'doc/index.md' );
+        $start = strpos( $doc, "\n## Edit lock\n" );
+        $this->assertNotFalse( $start );
+        $section = substr( $doc, $start + 1 );
+        $end = strpos( $section, "\n## Timers\n" );
+        if ( $end !== false )
+            $section = substr( $section, 0, $end );
+        foreach ( array( '`edit: nobody`', '`content/edit/access`', 'edit_locked', 'Narrowing only', 'system user' ) as $needle )
+            $this->assertStringContainsString( $needle, $section );
+        $agents = $this->read( 'doc/invariants.md' );
+        $this->assertStringContainsString( '## Edit lock', $agents );
+        foreach ( array( 'never grants', 'system user is exempt', 'No kernel change' ) as $needle )
+            $this->assertStringContainsString( $needle, $agents );
+    }
+
+    public function testStageLimitationIsDocumented()
+    {
+        $doc = $this->read( 'doc/index.md' );
+        foreach ( array( 'Workflow stage', 'State limitation', 'unbound content' ) as $needle )
+            $this->assertStringContainsString( $needle, $doc );
+        $usage = $this->read( 'USAGE.md' );
+        $this->assertStringContainsString( 'Workflow stage', $usage );
     }
 }

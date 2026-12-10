@@ -48,7 +48,8 @@ class expWorkflowGateDecision
      * @param array $situation instance (null|stage,status,processId), stageKind, hasSubmit, movedOnAutomatically
      *        (a job, timer or fact transition leaves the stage), bound,
      *        processId, cancelledProcess, reviewersMissing (the submit's target stage lets the author choose and too few are stored),
-     *        rebaseOf (the version is the edit copy of a running instance), superseded (a reviewer's edit took the place of this version)
+     *        rebaseOf (the version is the edit copy of a running instance), superseded (a reviewer's edit took the place of this version),
+     *        editLocked (id of the stage of a running instance of the object that excludes the publishing user, '' if none)
      * @return array outcome (one of OUTCOMES) and note (history note, '' if none)
      */
     public static function decide( array $situation ): array
@@ -59,6 +60,10 @@ class expWorkflowGateDecision
 
         if ( !empty( $situation['cancelledProcess'] ) )
             return self::result( self::OUTCOME_CANCEL_TO_DRAFT );
+
+        // A stage of the object's running instance does not let this user edit or publish: the version stays a draft.
+        if ( (string)( $situation['editLocked'] ?? '' ) !== '' )
+            return self::result( self::OUTCOME_CANCEL_TO_DRAFT, 'edit_locked:' . $situation['editLocked'] );
 
         if ( $instance === null )
         {

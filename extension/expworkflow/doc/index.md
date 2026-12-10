@@ -10,7 +10,7 @@ Version 0.1.0: the extension skeleton.
 
 A definition is one JSON object (one version of a workflow):
 
-- `identifier`, `name`, `start` (id of the start stage), `stages[]` (`id`, `name`, `kind`: `draft`, `waiting`, `published` or `closed`), `transitions[]` (`id`, `from`, `to`, `by`, optional `submit`, `roles`, `comment`, `quorum`, `veto`, `reviewers_may_edit`, `author_selects`, `actions[]`, timer `at`, for `by: callback` `hook` and `expires`, for `by: join` `languages`, and for `by: state` the object `state`, for `by: condition` the object `when`), optional `layout` (editor positions; ignored for validity).
+- `identifier`, `name`, `start` (id of the start stage), `stages[]` (`id`, `name`, `kind`: `draft`, `waiting`, `published` or `closed`, optional `edit`: `anyone`, `author`, `assignees` or `nobody`; absent means `anyone`), `transitions[]` (`id`, `from`, `to`, `by`, optional `submit`, `roles`, `comment`, `quorum`, `veto`, `reviewers_may_edit`, `author_selects`, `actions[]`, timer `at`, for `by: callback` `hook` and `expires`, for `by: join` `languages`, and for `by: state` the object `state`, for `by: condition` the object `when`), optional `layout` (editor positions; ignored for validity).
 - Ids match `^[a-z][a-z0-9_]{0,29}\z`.
 - `by` is `person`, `job`, `timer`, `callback`, `join`, `state` or `condition`. A `join` transition carries `"languages": [ "eng-GB", "fre-FR" ]` (content language locales), at most one per stage, and takes no `roles` or `comment`. A `callback` transition carries `"hook": "<webhook name>"` and `"expires": "P7D"` (ISO 8601 duration, default `P7D`, at most `P90D`) and fires when the external system answers; it takes no `roles` or `comment`. The named webhook must also be subscribed (`events`) to the transitions that enter the callback's `from` stage, or the offer never goes out and the instance waits until it expires. A `state` transition carries `"state": { "group": "<group identifier>", "state": "<state identifier>" }` and fires by itself once the object holds that state; the stage group of the workflow itself is refused (`state_trigger_own_group`). Person options (`roles`, `comment`, `quorum` …) on a `state` transition are not used by the runtime, and a `state` transition needs a queue like a job or timer. When several transitions leaving a stage hold at once, the first in definition order wins.
 - A `by: condition` transition carries `"when": { "all": [ <test>, … ] }` and fires by itself once every test holds on the saved version (it needs a queue like a `state` transition). The list is a flat AND of at most `20` tests; `all` is the only combinator. Example:
@@ -85,6 +85,9 @@ A definition is one JSON object (one version of a workflow):
 | `unknown_state_group` | The state group "%group" does not exist. |
 | `unknown_state` | The state group "%group" has no state "%state". |
 | `state_trigger_own_group` | The transition cannot wait for a state of the workflow's own stage group "%group". |
+| `invalid_edit` | The edit rule "%value" is not valid. Use "anyone", "author", "assignees" or "nobody". |
+| `edit_assignees_empty` | Only the assignees may edit in this stage, but it has no assignees and no transition lets the author choose reviewers, so nobody could edit. |
+| `edit_conflicts_reviewer_edit` | Reviewers cannot edit through a copy while the stage "%stage" lets only "%edit" edit. Use "assignees" or "anyone" for the stage, or switch "Reviewers may edit" off. |
 | `condition_missing` | The transition is triggered by a condition but has no tests in "when". |
 | `condition_too_many` | The condition has %count tests; at most %max are allowed. |
 | `condition_unknown_test` | The condition test "%test" is unknown. |
@@ -598,6 +601,7 @@ the new state.
 | running, stage `draft` without a `submit` transition and without a job, timer, object state or condition transition | `cancel_to_draft`, history note `submit_not_available` |
 | no instance of its own, and the version is the `edit_version` copy of a running instance (a reviewer's edit) | `rebase`: the instance follows this version, every vote is cleared, history note `reviewer_edit v<old>→v<new>`, then decide again |
 | no instance of its own, and a reviewer's edit took the place of this version (the old pending version's cron re-run) | `cancel_superseded`: the old version is archived, the process is cancelled |
+| a running instance of the object, other than the one following this version or its `edit_version` copy, sits in a stage whose `edit` rule excludes the publishing user (never the workflow system user; also not the cron re-run of the version's own deferred process; other running instances, e.g. a parent or translation, are checked again; the lock covers the object in every language, so a translator is refused while a parent-language stage excludes them, as at `content/edit/access`) | `cancel_to_draft`, history note `edit_locked:<stage>` on that instance; checked first, only the cancelled-process row before it |
 | running, stage `waiting` or `job` | `defer` |
 | stage `published` or `closed` | `accept` |
 | the process belongs to a cancelled instance (its process id, or a cancelled instance of the same version cancelled after the process was created) | `cancel_to_draft` |
@@ -1070,6 +1074,76 @@ The resulting version statuses after the full round (copy published, author's ve
 `expWorkflowReviewerEditTest::testEndToEndReviewerEditThenQuorumPublishesTheReviewersVersion`, measured on a throwaway
 database on 01.12.2026: the reviewer's copy is published, the author's version is archived and stays readable in the
 version list.
+
+## Edit lock
+
+A stage can limit who may edit the content while an instance sits in it. The stage attribute `edit` takes:
+
+| Value | Who may edit |
+|---|---|
+| `anyone` | Everyone the kernel allows (the default; an absent key means the same) |
+| `author` | The creator of the version the instance follows |
+| `assignees` | The assignees of the stage and the reviewers the author chose (the same set as for tasks, votes and reviewer edits) |
+| `nobody` | No one, for example `edit: nobody` in a legal check |
+
+**Narrowing only.** The rule never grants. It narrows what the kernel and the roles already decide: a user whom the
+roles refuse stays refused, and a user whom the stage excludes is refused even if a role allows them. Content without a
+running instance is left as the kernel decided. An instance whose definition cannot be read is skipped and logged once
+per affected instance, so a broken definition cannot lock content out; the other running instances of the object still apply. With several running instances of
+one object (different versions) the most restrictive stage wins. The lock covers the object in every language.
+
+**Kernel hooks used.** The listener `content/edit/access` (`expWorkflowKernelEditLock::editAccess`, registered in
+`settings/site.ini.append.php`) filters the edit decision of the kernel; it is asked for the edit view, for a draft of
+published content and for every direct address; the kernel's `content/history` and `content/removeeditversion` views
+ask `editAccess()` too, so the same rule applies to them. The kernel has no filter on publish, so the gate decision has one more
+row (see "Runtime and gate"): a publish by a user whom the stage of a running instance excludes ends as
+`cancel_to_draft` with the history note `edit_locked:<stage>`; the draft stays. The workflow system user
+(`[Runtime] SystemUserID`) is never refused by this row, so an approved publish is not refused by the stage it just
+left, and neither are importers and the cron run that carries out a publish. The row looks only at other versions: the
+version the instance follows, its reviewer-edit copy and the cron re-run of its own deferred process are never refused.
+The history note is written on the instance that holds the lock, because the published version may have no instance of
+its own. As the lock covers every language, a translator publishing a translation draft is refused while a
+parent-language stage excludes them, and the translation join cannot start until that stage is left or the instance is
+cancelled. No kernel file is changed.
+
+**Web requests only.** The listener is registered under `[Event] Listeners[]`, which is attached for web requests only;
+`[RunnableSettings] Listeners[]` (cron parts, queue workers) is deliberately not used. Those processes are not an editor
+at the edit view, and a publish they carry out still passes the gate row (the workflow system user is exempt there). Code that calls `editAccess()` from such a process (for example a queue job that publishes for a
+user) therefore does not see the stage rule on the edit side; the publish row covers the publish.
+
+**Cost.** Each check makes one indexed query on `expwf_instance (object_id, status)` and nothing else for content
+without an instance. There is no cache, so a long-lived process never serves a stale stage.
+
+**Reviewer edits.** A reviewer edit opens a draft copy for the reviewer, so `author` and `nobody` would refuse it. The
+validator reports `edit_conflicts_reviewer_edit` for that combination; `anyone` and `assignees` work with reviewer
+edits unchanged. The validator also reports `edit_assignees_empty` and `invalid_edit` (see "Validation findings").
+
+### Workflow stage limitation
+
+The role editor offers the limitation "Workflow stage" (internal name `WorkflowStage`) on the policies `content/edit`
+and `content/publish`. Its values are the stages of the published workflow definitions, written
+`<identifier>/<stage id>`. A policy with the limitation applies only to content that has a running instance in one of
+the chosen stages; it combines with the other limitations of the policy (Class, Section, Subtree and so on), and the
+lists of editable content apply the same condition. The handler is `expWorkflowStageLimitation`, registered in
+`settings/site.ini.append.php` under `[RoleSettings] LimitationHandlers[WorkflowStage]`.
+
+- **Across workflows.** One role can name the stage "Draft" of two workflows: it then covers content sitting in that
+  stage of either workflow and no content in any other stage.
+- **Removed stages.** A stage that is no longer in the published definition matches nothing, not even an instance
+  that still runs on an older version of the definition.
+- **Content without an instance.** The kernel treats a policy whose limitation does not match as not granting, so a
+  policy with this limitation allows nothing for unbound content (content with no running instance). Combine it with a
+  second policy without this limitation for unbound content, for example one limited by Class, Section or Subtree;
+  another policy may grant what this one does not.
+
+**Relation to the State limitation.** The kernel's State limitation works on object states, and the workflow keeps a
+state group per workflow, so a role built on it needs one entry per workflow group and has to be edited whenever a stage
+is added. The Workflow stage limitation names the stage across workflows and needs no role change when a stage is
+added.
+
+**Relation to the edit lock.** The edit lock narrows only and never grants. The limitation works through roles: it is
+what a policy grants or restricts, and a user whom the roles refuse stays refused. Use the lock for a rule that belongs
+to the stage itself, and the limitation to give a role access only while content is in certain stages.
 
 ## Timers
 

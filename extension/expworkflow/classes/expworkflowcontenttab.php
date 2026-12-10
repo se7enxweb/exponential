@@ -85,7 +85,7 @@ class expWorkflowContentTab
      * @param array $user userId, access (expworkflow/transition), startAccess (expworkflow/start), userRoleIds,
      *                    canViewJobs (expqueue/view), cancelAccess (expworkflow/cancel)
      * @return array instances (newest version first: uuid, version, stage, stageName, workflow, workflowName,
-     *               defVersion, round (language, state, stageName per expected language; null without join), parent (version, stageName; null), transitions, history, timers, waitJob, jobUrl, waitsFor (kind state: group, state, groupName, stateName, text; kind condition: transition, text), definition, reviewerEdit, reviewerChoice,
+     *               defVersion, editLine (sentence naming the stage's edit rule, empty for anyone), round (language, state, stageName per expected language; null without join), parent (version, stageName; null), transitions, history, timers, waitJob, jobUrl, waitsFor (kind state: group, state, groupName, stateName, text; kind condition: transition, text), definition, reviewerEdit, reviewerChoice,
      *               canCancel: expworkflow/cancel or the author of the unpublished version), drafts (version, canStart),
      *               ended (finished and cancelled instances, the one that ended last first: uuid, version, workflow, workflowName, stage, stageName,
      *               outcome (finished|cancelled), ended, history)
@@ -325,6 +325,8 @@ class expWorkflowContentTab
             return ezpI18n::tr( 'extension/expworkflow/editor', 'The cron part gave up enabling the approved account after repeated failures; the account stays disabled until an administrator enables it.' );
         if ( preg_match( '/^sweep_gave_up (timer|job|check):\S+\z/', $note ) )
             return ezpI18n::tr( 'extension/expworkflow/editor', 'The cron sweep gave up on a timer or job step after repeated failures; the instance waits in its stage.' );
+        if ( preg_match( '/^edit_locked:([a-z][a-z0-9_]{0,29})\z/', (string) $note, $m ) )
+            return ezpI18n::tr( 'extension/expworkflow/editor', 'Not published: the stage "%stage" does not allow this user to edit or publish the content.', null, array( '%stage' => $m[1] ) );
         if ( strpos( (string) $note, 'suppressed by ' ) === 0 )
             return ezpI18n::tr( 'extension/expworkflow/editor', 'Not sent: suppressed (%reason).', null, array( '%reason' => substr( (string) $note, 14 ) ) );
         return $note;
@@ -481,6 +483,21 @@ class expWorkflowContentTab
                       'stageName' => $found ? self::stageLabel( $found['definition'], (string) $parent->stage ) : (string) $parent->stage );
     }
 
+    /** The sentence naming the edit rule of a stage; empty when anyone may edit. */
+    protected static function editLine( array $stage )
+    {
+        switch ( expWorkflowEditLockRule::ruleOf( $stage ) )
+        {
+            case 'nobody':
+                return ezpI18n::tr( 'extension/expworkflow/editor', 'Editing is locked in this stage.' );
+            case 'author':
+                return ezpI18n::tr( 'extension/expworkflow/editor', 'Only the author may edit in this stage.' );
+            case 'assignees':
+                return ezpI18n::tr( 'extension/expworkflow/editor', 'Only the stage\'s assignees may edit in this stage.' );
+        }
+        return '';
+    }
+
     /** @param array $version version, status, creator of the instance's version */
     protected function instanceRow( expWorkflowInstance $instance, array $found, array $timers, array $facts, array $user, array $version )
     {
@@ -535,6 +552,7 @@ class expWorkflowContentTab
             'operationText' => expWorkflowTaskLogic::operationText( $instance->operation, (array) $instance->operationArgs, $this->nodeName ),
             'stageDescription' => isset( $stage['description'] ) && is_string( $stage['description'] ) ? $stage['description'] : '',
             'stageName' => (string) ( ( $stage['name'] ?? '' ) !== '' ? $stage['name'] : $instance->stage ),
+            'editLine' => self::editLine( (array) $stage ),
             'workflow' => (string) $found['identifier'], 'workflowName' => $definition->name(), 'defVersion' => (int) $found['version'],
             'transitions' => $transitions, 'history' => $history, 'timers' => $own, 'waitsFor' => $waitsFor,
             'callbacks' => self::callbackRows( $instance, $definition ),

@@ -148,6 +148,41 @@ class expWorkflowContentTabRowsTest extends TestCase
         self::assertSame( array( 'draft' => 'Write it here', 'ai' => '' ), $byStage );
     }
 
+    /** @return string editLine of the one instance sitting in a stage with the given edit value (null: key absent) */
+    private function editLineFor( $edit ): string
+    {
+        $stage = array( 'id' => 'draft', 'name' => 'Draft', 'kind' => 'draft' );
+        if ( $edit !== null )
+            $stage['edit'] = $edit;
+        $def = new expWorkflowDefinition( array(
+            'identifier' => 'news', 'name' => 'News', 'start' => 'draft',
+            'stages' => array( $stage, array( 'id' => 'ai', 'name' => 'AI draft', 'kind' => 'waiting' ) ),
+            'transitions' => array( array( 'id' => 'submit', 'name' => 'Submit', 'from' => 'draft', 'to' => 'ai', 'by' => 'person' ) ),
+        ) );
+        $rules = array( new expWorkflowBinding( array( 'definition' => 'news', 'class' => 'article' ) ) );
+        $tab = new expWorkflowContentTab( $this->repo, new expWorkflowEngine( $this->repo, new expWorkflowRecordingStageEffects() ),
+            static function ( $id ) use ( $def ) { return array( 'identifier' => 'news', 'version' => 1, 'definition' => $def ); },
+            static function ( $identifier ) use ( $def ) { return array( 'id' => 1, 'definition' => $def ); },
+            static function () use ( $rules ) { return $rules; } );
+        $this->instance( 3, 'draft' );
+        return $tab->rows( 7, $this->versions(), array( 'class' => 'article' ), $this->user() )['instances'][0]['editLine'];
+    }
+
+    /** Scenario: Tab text */
+    public function testRowNamesTheEditRuleOfItsStage(): void
+    {
+        self::assertSame( 'Editing is locked in this stage.', $this->editLineFor( 'nobody' ) );
+        self::assertSame( 'Only the author may edit in this stage.', $this->editLineFor( 'author' ) );
+        self::assertSame( "Only the stage's assignees may edit in this stage.", $this->editLineFor( 'assignees' ) );
+    }
+
+    public function testRowEditLineIsEmptyForAnyoneMissingAndUnknownValues(): void
+    {
+        self::assertSame( '', $this->editLineFor( 'anyone' ) );
+        self::assertSame( '', $this->editLineFor( null ) );
+        self::assertSame( '', $this->editLineFor( 'everybody' ) );
+    }
+
     public function testAnEmptyTransitionOrStageNameFallsBackToTheIdentifier(): void
     {
         // The editor stores a transition without a name as "", not as a missing key: the button had no text.
@@ -181,6 +216,22 @@ class expWorkflowContentTabRowsTest extends TestCase
         self::assertStringStartsWith( 'Not published: no transition of this stage sends the version on', $history[0]['noteText'] );
         self::assertSame( array( 'Draft', 'AI draft', 'submit', 'Person' ), array( $history[1]['fromName'], $history[1]['toName'], $history[1]['transitionName'], $history[1]['byText'] ) );
         self::assertSame( '', $history[1]['noteText'] );
+    }
+
+    public function testTheEditLockedNoteNamesTheStage(): void
+    {
+        $instance = $this->instance( 3, 'ai' );
+        foreach ( array( 'edit_locked:ai', 'edit_locked:Bad Stage', 'edit_locked:', 'edit_locked:ai x' ) as $i => $note )
+        {
+            $e = new expWorkflowHistoryEntry();
+            $e->instanceId = $instance->id; $e->fromStage = 'ai'; $e->toStage = 'ai'; $e->firedBy = 'system'; $e->note = $note; $e->created = 1001 + $i;
+            $this->repo->appendHistory( $e );
+        }
+        $history = $this->tab->rows( 7, $this->versions(), array( 'class' => 'article' ), $this->user() )['instances'][0]['history'];
+        self::assertSame( 'Not published: the stage "ai" does not allow this user to edit or publish the content.', $history[0]['noteText'] );
+        // anything that is not a stage id stays as written
+        self::assertSame( array( 'edit_locked:Bad Stage', 'edit_locked:', 'edit_locked:ai x' ),
+            array( $history[1]['noteText'], $history[2]['noteText'], $history[3]['noteText'] ) );
     }
 
     /** Scenario: History after a mail decision. D:add-workflow-mail-approval-links/9 */

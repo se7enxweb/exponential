@@ -26,6 +26,30 @@ class expWorkflowGateDecisionTest extends TestCase
         $this->assertSame( '', $r['note'] );
     }
 
+    /** Scenario: Publish of an old draft */
+    public function testALockedStageCancelsToDraftWhateverTheOtherKeysSay(): void
+    {
+        $expected = array( 'outcome' => 'cancel_to_draft', 'note' => 'edit_locked:legal' );
+        $this->assertSame( $expected, $this->decide( array( 'editLocked' => 'legal' ) ) );
+        $this->assertSame( $expected, $this->decide( array( 'editLocked' => 'legal', 'bound' => true ) ) );
+        $this->assertSame( $expected, $this->decide( $this->running( 'published', array( 'editLocked' => 'legal' ) ) ) );
+        $this->assertSame( $expected, $this->decide( $this->running( 'waiting', array( 'editLocked' => 'legal' ) ) ) );
+        $this->assertSame( $expected, $this->decide( $this->running( 'draft', array( 'editLocked' => 'legal', 'rebaseOf' => true ) ) ) );
+    }
+
+    public function testACancelledProcessKeepsItsEmptyNoteOverTheLock(): void
+    {
+        $r = $this->decide( $this->running( 'draft', array( 'editLocked' => 'legal', 'cancelledProcess' => true ) ) );
+        $this->assertSame( array( 'outcome' => 'cancel_to_draft', 'note' => '' ), $r );
+    }
+
+    public function testAnEmptyLockChangesNothing(): void
+    {
+        $this->assertSame( 'accept', $this->decide( array( 'editLocked' => '' ) )['outcome'] );
+        $this->assertSame( 'start', $this->decide( array( 'editLocked' => '', 'bound' => true ) )['outcome'] );
+        $this->assertSame( 'defer', $this->decide( $this->running( 'waiting', array( 'editLocked' => '' ) ) )['outcome'] );
+    }
+
     public function testUnboundClassIsAccepted(): void
     {
         $this->assertSame( array( 'outcome' => 'accept', 'note' => '' ), $this->decide() );

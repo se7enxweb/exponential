@@ -36,9 +36,9 @@ class expWorkflowUiTextsTest extends TestCase
             elseif ( substr( $path, -4 ) === '.php' )
             {
                 $source = (string) file_get_contents( $path );
-                preg_match_all( "/ezpI18n::tr\\(\\s*'(extension\\/expworkflow[a-z\\/]*)',\\s*'((?:[^'\\\\\\\\]|\\\\\\\\.)*)'/", $source, $m, PREG_SET_ORDER );
+                preg_match_all( "/ezpI18n::tr\\(\\s*'(extension\\/expworkflow[a-z\\/]*)',\\s*'((?:[^'\\\\]|\\\\.)*)'/", $source, $m, PREG_SET_ORDER );
                 foreach ( $m as $x )
-                    $used[$x[1]][$x[2]] = true;
+                    $used[$x[1]][str_replace( "\\'", "'", $x[2] )] = true; // PHP source escapes the apostrophe
             }
         }
         // error texts are passed on as plain strings: sentences in the three action classes

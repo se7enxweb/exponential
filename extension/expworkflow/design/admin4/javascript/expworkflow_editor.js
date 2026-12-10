@@ -20,6 +20,16 @@
         id_hint: 'Technical name in the stored workflow and of the object state: lowercase letters, digits and underscores. A new entry takes it from the name until you change it here.',
         field_name: 'Name',
         field_kind: 'Kind',
+        field_edit: 'Who may edit',
+        edit_anyone: 'Anyone',
+        edit_author: 'Author',
+        edit_assignees: 'Assignees',
+        edit_nobody: 'Nobody',
+        edit_anyone_hint: 'Editing is not restricted by this stage.',
+        edit_author_hint: 'Only the author of the version in the workflow may edit.',
+        edit_assignees_hint: 'Only the assignees of the stage or the reviewers chosen for it may edit.',
+        edit_nobody_hint: 'Nobody may edit while content is in this stage.',
+        edit_lock_mark: 'Locked',
         field_color: 'Colour',
         field_description: 'Description',
         field_state_group: 'State group',
@@ -588,6 +598,7 @@
             box.appendChild( el( 'span', 'expwf-stage-kind', kindLabel( stage.kind ) ) );
             if ( head.start === stage.id ) { box.appendChild( el( 'span', 'expwf-start-mark', t( 'field_start' ) ) ); }
             if ( runsJob( stage ) ) { box.appendChild( el( 'span', 'expwf-job-badge', t( 'by_job' ) ) ); }
+            if ( stage.edit && stage.edit !== 'anyone' ) { box.appendChild( el( 'span', 'expwf-lock-mark', t( 'edit_lock_mark' ) ) ); }
             if ( outward.stages.indexOf( stage.id ) >= 0 ) { box.appendChild( outwardMark() ); }
             rows = el( 'ul', 'expwf-plain' );
             stage.transitions.forEach( function ( tr, index ) {
@@ -625,9 +636,14 @@
             if ( cv ) { cv.resize( id ); }
         }
 
+        /* One short sentence per edit rule, shown under its radio. */
+        function editHints() {
+            return { anyone: t( 'edit_anyone_hint' ), author: t( 'edit_author_hint' ), assignees: t( 'edit_assignees_hint' ), nobody: t( 'edit_nobody_hint' ) };
+        }
+
         function fieldLabel( name ) {
             var map = {
-                'id': t( 'field_id' ), 'name': t( 'field_name' ), 'kind': t( 'field_kind' ), 'color': t( 'field_color' ), 'description': t( 'field_description' ),
+                'id': t( 'field_id' ), 'name': t( 'field_name' ), 'kind': t( 'field_kind' ), 'edit': t( 'field_edit' ), 'color': t( 'field_color' ), 'description': t( 'field_description' ),
                 'assignee.groups': t( 'field_groups' ), 'on_enter': t( 'field_on_enter' ), 'roles': t( 'field_roles' ),
                 'comment': t( 'field_comment' ), 'submit': t( 'field_submit' ), 'on': t( 'field_on' ),
                 'at.attribute': t( 'field_attribute' ), 'at.after': t( 'field_after' ), 'at.fallback': t( 'field_fallback' ),
@@ -685,6 +701,10 @@
                 kind_waiting: t( 'kind_waiting' ),
                 kind_published: t( 'kind_published' ),
                 kind_closed: t( 'kind_closed' ),
+                edit_anyone: t( 'edit_anyone' ),
+                edit_author: t( 'edit_author' ),
+                edit_assignees: t( 'edit_assignees' ),
+                edit_nobody: t( 'edit_nobody' ),
                 comment_none: t( 'comment_none' ),
                 comment_optional: t( 'comment_optional' ),
                 comment_required: t( 'comment_required' ),
@@ -752,6 +772,8 @@
                 renderPanel();
                 return;
             }
+            /* "anyone" is the default; the key goes instead of being stored. */
+            if ( name === 'edit' && value === 'anyone' ) { value = undefined; }
             setPath( target, name, value );
             redraw( target );
             if ( after ) { after(); }
@@ -1022,6 +1044,7 @@
         function field( target, f, serial ) {
             if ( f.type === 'actions' ) { return actionsField( target, f.name, serial ); }
             var wrap = el( 'div', 'expwf-field' ), current = getPath( target, f.name ), input, list;
+            if ( f.name === 'edit' && current === undefined ) { current = 'anyone'; }
             if ( f.type === 'notice' ) {
                 wrap.appendChild( el( 'p', 'expwf-field-hint', f.text ) );
                 return wrap;
@@ -1180,6 +1203,7 @@
                 }
                 row.appendChild( box );
                 if ( c[0] !== true ) { row.appendChild( el( 'span', 'expwf-choice-text', c[1] ) ); }
+                if ( f.name === 'edit' ) { row.appendChild( el( 'span', 'expwf-choice-hint', editHints()[c[0]] ) ); }
                 list.appendChild( row );
             } );
             wrap.appendChild( list );

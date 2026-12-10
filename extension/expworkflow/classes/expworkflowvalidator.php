@@ -69,6 +69,9 @@ class expWorkflowValidator
         'unknown_state_group',
         'unknown_state',
         'state_trigger_own_group',
+        'invalid_edit',
+        'edit_assignees_empty',
+        'edit_conflicts_reviewer_edit',
         'condition_missing',
         'condition_too_many',
         'condition_unknown_test',
@@ -120,6 +123,7 @@ class expWorkflowValidator
         $this->checkTransitions( $definition, $environment, $findings );
         $this->checkWaitingDeadEnds( $definition, $findings );
         $this->checkReviewOptions( $definition, $environment, $findings );
+        $this->checkStageEdit( $definition, $findings );
         $this->checkJobs( $definition, $findings, $environment );
         $this->checkTimers( $definition, $findings );
         $this->checkCallbacks( $definition, $environment, $findings );
@@ -398,6 +402,45 @@ class expWorkflowValidator
             if ( ( $stage['kind'] ?? null ) === 'waiting' && !isset( $leaving[$id] ) )
             {
                 $findings[] = new expWorkflowFinding( expWorkflowFinding::TARGET_STAGE, $id, 'waiting_dead_end', array( 'id' => $id ) );
+            }
+        }
+    }
+
+    /**
+     * The `edit` rule of a stage: a known value, and one that does not leave nobody who could edit.
+     * @param expWorkflowFinding[] $findings
+     */
+    protected function checkStageEdit( expWorkflowDefinition $definition, array &$findings )
+    {
+        $options = new expWorkflowReviewOptions( $definition );
+        foreach ( $definition->stages() as $stage )
+        {
+            if ( !array_key_exists( 'edit', $stage ) )
+            {
+                continue;
+            }
+            $id = $this->stageId( $stage );
+            $edit = $stage['edit'];
+            if ( !is_string( $edit ) || !in_array( $edit, expWorkflowEditLockRule::VALUES, true ) )
+            {
+                $findings[] = new expWorkflowFinding( expWorkflowFinding::TARGET_STAGE, $id, 'invalid_edit',
+                    array( 'value' => $this->scalarString( $edit ), 'allowed' => expWorkflowEditLockRule::VALUES ) );
+                continue;
+            }
+            if ( $edit === 'assignees' && !expWorkflowTaskLogic::hasTask( $stage ) && $options->authorSelects( $id ) === null )
+            {
+                $findings[] = new expWorkflowFinding( expWorkflowFinding::TARGET_STAGE, $id, 'edit_assignees_empty' );
+            }
+            if ( $edit === 'author' || $edit === 'nobody' )
+            {
+                foreach ( $definition->transitions() as $transition )
+                {
+                    if ( ( $transition['from'] ?? null ) === $id && ( $transition['reviewers_may_edit'] ?? null ) === true )
+                    {
+                        $findings[] = new expWorkflowFinding( expWorkflowFinding::TARGET_TRANSITION, $this->transitionId( $transition ),
+                            'edit_conflicts_reviewer_edit', array( 'stage' => $id, 'edit' => $edit ) );
+                    }
+                }
             }
         }
     }
