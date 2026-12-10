@@ -142,6 +142,106 @@ class expPageOutlineTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'Image', expPageOutline::imageLabel( 'https://cdn.example/0123456789abcdef0123.png' ) );
     }
 
+    public function testACardIsOneOutline()
+    {
+        // image link, heading link, author and details: one node, not an image node, a title node and a meta node
+        $card = '<article><figure><a href="/a" title="Read more"><img src="/a.jpg" alt="A title"></a></figure>'
+              . '<header><h3><a href="/a">A title</a></h3><div class="info"><a class="author" href="/authors/x">Author X</a>'
+              . '<time datetime="2018-08-22">22 Aug 2018</time><span><span><i class="icon-clock"></i><span>40</span> min</span>'
+              . '<span><span>33</span> cal</span></span></div></header></article>';
+        $x = $this->outline( $card . $card );
+        $this->assertSame( 1, (int)$x->evaluate( 'count(//outline)' ), 'one node, and the repeated card is one too' );
+        $this->assertSame( 'A title', $x->evaluate( 'string(/opml/body/outline/@text)' ) );
+        $this->assertSame( 'link', $x->evaluate( 'string(/opml/body/outline/@type)' ) );
+        $this->assertSame( 'https://example.com/a', $x->evaluate( 'string(/opml/body/outline/@url)' ) );
+        $this->assertSame( 'https://example.com/a.jpg', $x->evaluate( 'string(/opml/body/outline/@image)' ) );
+        $this->assertSame( 'Author X · 40 min · 33 cal', $x->evaluate( 'string(/opml/body/outline/@_note)' ) );
+        $this->assertSame( 'Wed, 22 Aug 2018 00:00:00 GMT', $x->evaluate( 'string(/opml/body/outline/@created)' ) );
+    }
+
+    public function testCardImagesAndTheOldReadingAreSettings()
+    {
+        $card = '<article><a href="/a"><img src="/a.jpg" alt="A title"></a><h3><a href="/a">A title</a></h3><p>By B</p></article>';
+        $child = new DOMDocument();
+        $child->loadXML( expPageOutline::build( $card, array( 'url' => self::URL ), array(), array(), array( 'card_images' => 'child' ) ) );
+        $x = new DOMXPath( $child );
+        $this->assertSame( '', $x->evaluate( 'string(/opml/body/outline/@image)' ) );
+        $this->assertSame( 'https://example.com/a.jpg', $x->evaluate( 'string(/opml/body/outline[@text="A title"]/outline/@url)' ) );
+
+        $none = expPageOutline::build( $card, array( 'url' => self::URL ), array(), array(), array( 'card_images' => 'none' ) );
+        $this->assertStringNotContainsString( 'a.jpg', $none );
+
+        // OutlineCards=disabled: the card's parts are nodes of their own, as before
+        $old = new DOMDocument();
+        $old->loadXML( expPageOutline::build( $card, array( 'url' => self::URL ), array(), array(), array( 'cards' => false ) ) );
+        $x = new DOMXPath( $old );
+        $this->assertGreaterThan( 1, (int)$x->evaluate( 'count(//outline)' ) );
+        $this->assertSame( 0, (int)$x->evaluate( 'count(//outline[@_note])' ) );
+    }
+
+    public function testSettingsFromLayoutIni()
+    {
+        $settings = expPageOutline::settings( 'opml' );
+        $this->assertTrue( $settings['cards'] );
+        $this->assertSame( 'attribute', $settings['card_images'] );
+    }
+
+    public function testWhatIsNotACard()
+    {
+        // a block title alone (a heading with a link, nothing else) titles the cards after it
+        $x = $this->outline( '<div class="title"><h2><a href="/fitness">Get fit</a></h2></div>'
+            . '<article><h3><a href="/a">A</a></h3></article><article><h3><a href="/b">B</a></h3></article>' );
+        $this->assertSame( array( 'Get fit' ), $this->texts( $x, '/opml/body/outline' ) );
+        $this->assertSame( array( 'A', 'B' ), $this->texts( $x, '/opml/body/outline/outline' ) );
+        // a page of its own (a heading without a link) and a long text are content, read as before
+        $x = $this->outline( '<article><h1>Page</h1><p>One</p><p>Two</p></article>' );
+        $this->assertSame( array( 'One', 'Two' ), $this->texts( $x, '/opml/body/outline[@text="Page"]/outline' ) );
+        $x = $this->outline( '<article><h2><a href="/long">Long</a></h2><p>' . str_repeat( 'word ', 120 ) . '</p></article>' );
+        $this->assertSame( 0, (int)$x->evaluate( 'count(//outline[@_note])' ) );
+    }
+
+    public function testAFrontPageOfExponentialLayoutsBlocks()
+    {
+        // the zones and blocks of a front page of Exponential Layouts (fixtures/layouts-front-page.html, the media site's front page
+        // as the layout sets draw it): hero cards first, then each block title with its cards, one node per card
+        $x = $this->outline( (string)file_get_contents( __DIR__ . '/fixtures/layouts-front-page.html' ), array( 'url' => 'https://example.com/' ) );
+        $this->assertSame( 0, (int)$x->evaluate( 'count(//outline[starts-with(@text,"Image")])' ), 'no image nodes' );
+        $this->assertSame( 0, (int)$x->evaluate( 'count(//outline[(@_note or @image) and outline])' ), 'no card holds other nodes' );
+        $first = array();
+        foreach ( $x->query( '/opml/body//outline' ) as $node )
+        {
+            /** @var DOMElement $node */
+            $first[] = ( (int)$x->evaluate( 'count(ancestor::outline)', $node ) + 1 ) . ' ' . $node->getAttribute( 'text' )
+                     . ( $node->hasAttribute( '_note' ) ? ' [' . $node->getAttribute( '_note' ) . ']' : '' )
+                     . ( $node->hasAttribute( 'url' ) ? ' <' . $node->getAttribute( 'url' ) . '>' : '' )
+                     . ( $node->hasAttribute( 'image' ) ? ' +image' : '' );
+            if ( count( $first ) === 15 )
+                break;
+        }
+        $base = 'https://example.com';
+        $this->assertSame( array(
+            "1 Do Maximalist Running Shoes Reduce Impact Forces? [Tom Horvat] <$base/fitness/do-maximalist-running-shoes-reduce-impact-forces> +image",
+            "1 We Neglect this Factor when Choosing Healthy Food <$base/healthy-eating/we-neglect-this-factor-when-choosing-healthy-food> +image",
+            "1 How to Follow the Mediterranean Diet for Senior Health [Tom Horvat] <$base/healthy-eating/how-to-follow-the-mediterranean-diet-for-senior-health> +image",
+            '1 Most Popular this Week',
+            "2 Jump Rope Beginner Basics: HIIT Workout <$base/video/jump-rope-beginner-basics-hiit-workout>",
+            "2 10 Workout Terms You Need To Know <$base/fitness/10-workout-terms-you-need-to-know>",
+            "2 8 Healthy Avocado Recipes That Can Be Made In Just 10 Minutes <$base/video/8-healthy-avocado-recipes-that-can-be-made-in-just-10-minutes>",
+            "2 Low Carb Almond Breakfast Muffins [Jane Smith · 40 min · 33 cal] <$base/recipes/low-carb-almond-breakfast-muffins>",
+            "2 Avocado Kale Pesto Grilled Cheese [John Doe · 15 min · 390 cal] <$base/recipes/avocado-kale-pesto-grilled-cheese>",
+            "2 Not Ready for Keto? Try No Carbs Before Dinner [John Doe · I’ve been restricting carbohydrates to dinner-only (and usually a small dinner), and doing so has worked well for me.] <$base/healthy-eating/not-ready-for-keto-try-no-carbs-before-dinner> +image",
+            '2 Leaderboard Ad.',
+            '1 Editor’s Picks',
+            "2 Workouts <$base/bold/careers>",
+            "2 Eat, Fast and Refeed Mindfully: Mindful Eating May Boost Metabolic Health <$base/healthy-eating/eat-fast-and-refeed-mindfully-mindful-eating-may-boost-metabolic-health> +image",
+            "2 Home-made Hummus [John Doe · 10 min · 700 cal] <$base/recipes/home-made-hummus> +image",
+        ), $first );
+        // the block titles that follow group their cards too, in the order of the page
+        $this->assertSame( array( 'Do Maximalist Running Shoes Reduce Impact Forces?', 'We Neglect this Factor when Choosing Healthy Food',
+            'How to Follow the Mediterranean Diet for Senior Health', 'Most Popular this Week', 'Editor’s Picks', 'Get and Stay Fit',
+            'Recent Blog Posts', 'Eat Well', 'Recipes', 'Running', 'Latest videos' ), $this->texts( $x, '/opml/body/outline' ) );
+    }
+
     public function testRfc822()
     {
         $this->assertSame( '', expPageOutline::rfc822( 'not a date' ) );

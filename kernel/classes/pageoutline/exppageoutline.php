@@ -14,6 +14,14 @@
  * address of the image, and a node whose content carries a date (<time datetime="...">) gets created="..." in the
  * format of RFC 822. Nothing is cut short: the outline goes as deep as the page.
  *
+ * A card or teaser (an element with exactly one heading that links somewhere: an article in a list, a grid item) is
+ * one node, as the page shows it: the heading's text with the card's address (type="link", url="..."), its date as
+ * created="...", what else it says in a few words (author, duration, calories, a short summary) as _note="..." (the
+ * note attribute of outliners that read OPML 2.0), and its first image as image="..." (or as a child node, or not at
+ * all: layout.ini [LayoutSetSettings] OutlineCardImages). The heading of a card opens no section of the page, so the
+ * cards after it stay beside it under the block title (an h2 "Most popular") that groups them.
+ * layout.ini [LayoutSetSettings] OutlineCards=disabled reads cards as any other content, as before.
+ *
  *   echo expPageOutline::build( $html, array(
  *       'title' => 'About us', 'url' => 'https://example.com/about',
  *       'date_created' => 1700000000, 'date_modified' => 1710000000, 'owner_name' => 'Example',
@@ -58,14 +66,27 @@ class expPageOutline
     /** @var array<int, array{0: int, 1: DOMElement}> the open headings: level, node */
     private $stack = array();
 
-    /** @var array<string, true> spl_object_hash of nodes already used (a heading that titles a link card) */
-    private $used = array();
+    /** The attribute that marks an element already used (a heading that titles a link card): an attribute, not
+        spl_object_hash(), as PHP gives a DOM node a new object each time it is read and reuses freed hashes */
+    const USED = 'data-exp-outline-used';
 
     /** @var string the page's absolute address, for the links to its sections (page#anchor) */
     private $baseUrl = '';
 
     /** @var string while reading a link card: its own address, which its content does not repeat as a link node */
     private $linkChildOnly = '';
+
+    /** The longest note a card may have: an element that says more is content, not a card */
+    const CARD_NOTE_MAX = 500;
+
+    /** @var bool whether cards are read as one node each (layout.ini [LayoutSetSettings] OutlineCards) */
+    private $cards = true;
+
+    /** @var string what a card's image becomes: attribute (image="..."), child (a node under it) or none */
+    private $cardImages = 'attribute';
+
+    /** @var DOMXPath on the page */
+    private $xpath;
 
     /**
      * @param string $html  the rendered content (UTF-8)
@@ -74,12 +95,44 @@ class expPageOutline
      *                      heading (Unix time, default date_created)
      * @param string[] $stripTags    elements to leave out (with what they contain)
      * @param string[] $stripClasses classes whose elements are left out
+     * @param array    $options      cards (bool, default true): a card is one node; card_images ('attribute', 'child'
+     *                               or 'none', default 'attribute'): what the card's image becomes. settings() reads
+     *                               them from layout.ini.
      * @return string the OPML document
      */
-    public static function build( $html, array $head = array(), array $stripTags = array(), array $stripClasses = array() )
+    public static function build( $html, array $head = array(), array $stripTags = array(), array $stripClasses = array(), array $options = array() )
     {
         $builder = new self( $html, isset( $head['url'] ) ? (string)$head['url'] : '', $stripTags, $stripClasses );
+        if ( isset( $options['cards'] ) )
+            $builder->cards = (bool)$options['cards'];
+        if ( isset( $options['card_images'] ) && in_array( $options['card_images'], array( 'attribute', 'child', 'none' ), true ) )
+            $builder->cardImages = $options['card_images'];
         return $builder->toOpml( $head );
+    }
+
+    /**
+     * The options of build() for a layout set, from layout.ini: the set's own group ([opml], [outline]) first, then
+     * [LayoutSetSettings]. OutlineCards=enabled|disabled, OutlineCardImages=attribute|child|none.
+     *
+     * @param string     $layoutSet the layout set ('' for the defaults)
+     * @param eZINI|null $ini       layout.ini
+     * @return array{cards: bool, card_images: string}
+     */
+    public static function settings( $layoutSet = '', ?eZINI $ini = null )
+    {
+        $ini = $ini ?: eZINI::instance( 'layout.ini' );
+        $read = function ( $name, $default ) use ( $ini, $layoutSet ) {
+            if ( $layoutSet !== '' && $ini->hasVariable( $layoutSet, $name ) )
+                return (string)$ini->variable( $layoutSet, $name );
+            if ( $ini->hasVariable( 'LayoutSetSettings', $name ) )
+                return (string)$ini->variable( 'LayoutSetSettings', $name );
+            return $default;
+        };
+        $images = trim( $read( 'OutlineCardImages', 'attribute' ) );
+        return array(
+            'cards' => trim( $read( 'OutlineCards', 'enabled' ) ) !== 'disabled',
+            'card_images' => in_array( $images, array( 'attribute', 'child', 'none' ), true ) ? $images : 'attribute',
+        );
     }
 
     /**
@@ -104,6 +157,7 @@ class expPageOutline
         $this->page->strip( array_merge( array( 'script', 'style', 'noscript', 'template' ), $stripTags ), $stripClasses );
         $this->readAnchors( $this->page->root() );
         self::prepare( $this->page->root() );
+        $this->xpath = new DOMXPath( $this->page->root()->ownerDocument );
         $this->opml = new DOMDocument( '1.0', 'UTF-8' );
         $this->opml->formatOutput = true;
     }
@@ -209,7 +263,7 @@ class expPageOutline
      */
     private function block( DOMElement $element, $parent )
     {
-        if ( isset( $this->used[spl_object_hash( $element )] ) )
+        if ( $element->hasAttribute( self::USED ) )
             return;
         $tag = strtolower( $element->nodeName );
 
@@ -245,6 +299,10 @@ class expPageOutline
                 $this->target( $parent )->appendChild( $node );
             return;
         }
+
+        if ( $this->cards && !in_array( $tag, array( 'a', 'table', 'blockquote', 'iframe', 'video', 'audio', 'embed', 'object' ), true )
+             && $this->card( $element, $parent ) )
+            return;
 
         switch ( $tag )
         {
@@ -402,7 +460,7 @@ class expPageOutline
                 $title = expRenderedHtml::text( $heading );
                 if ( $title !== '' )
                 {
-                    $this->used[spl_object_hash( $heading )] = true;
+                    $heading->setAttribute( self::USED, '1' );
                     break 2;
                 }
             }
@@ -424,6 +482,182 @@ class expPageOutline
         $this->linkChildOnly = $url;
         $this->walk( $element, $node );
         $this->linkChildOnly = '';
+    }
+
+    /**
+     * A card or teaser as one node, when $element is one: it holds exactly one heading, that heading (or the card's
+     * image) links somewhere, and what else it says is short (a few words of metadata, a summary). The node is the
+     * heading's text with the link, its date (created), the rest as _note and the first image as the settings say.
+     *
+     * @param DOMElement      $element
+     * @param DOMElement|null $parent
+     * @return bool whether $element was a card (and is written)
+     */
+    private function card( DOMElement $element, $parent )
+    {
+        $headings = $this->xpath->query( './/h1|.//h2|.//h3|.//h4|.//h5|.//h6', $element );
+        if ( $headings === false || $headings->length !== 1 )
+            return false;
+        $heading = $headings->item( 0 );
+        if ( !$heading instanceof DOMElement || $heading->hasAttribute( self::USED ) )
+            return false;
+        $title = expRenderedHtml::text( $heading );
+        if ( $title === '' )
+            return false;
+        // tables, players and sections of their own are content, not a card
+        $inner = $this->xpath->query( './/table|.//iframe|.//video|.//audio|.//embed|.//object|.//section|.//article', $element );
+        if ( $inner !== false && $inner->length > 0 )
+            return false;
+
+        $href = '';
+        foreach ( $this->xpath->query( 'ancestor-or-self::a[@href]|.//a[@href]', $heading ) as $link )
+        {
+            /** @var DOMElement $link */
+            $candidate = trim( $link->getAttribute( 'href' ) );
+            if ( $candidate !== '' && $candidate[0] !== '#' )
+            {
+                $href = $candidate;
+                break;
+            }
+        }
+        if ( $href === '' )
+        {
+            // the link around the card's image
+            foreach ( $this->xpath->query( './/a[@href][.//img]', $element ) as $link )
+            {
+                /** @var DOMElement $link */
+                $candidate = trim( $link->getAttribute( 'href' ) );
+                if ( $candidate !== '' && $candidate[0] !== '#' )
+                {
+                    $href = $candidate;
+                    break;
+                }
+            }
+        }
+        $url = $href !== '' ? $this->page->absoluteUrl( $href ) : '';
+        if ( $url === '' )
+            return false;
+
+        $parts = array();
+        $this->noteParts( $element, $heading, $parts );
+        $note = array();
+        $key = function_exists( 'mb_strtolower' ) ? mb_strtolower( $title, 'UTF-8' ) : strtolower( $title );
+        foreach ( $parts as $part )
+        {
+            // what a removed date leaves: " · ", " - ", " | " at either end
+            $part = trim( (string)preg_replace( '/^[\s\x{00B7}|\x{2013}\x{2014}-]+|[\s\x{00B7}|\x{2013}\x{2014}-]+$/u', '', $part ) );
+            if ( $part === '' )
+                continue;
+            $partKey = function_exists( 'mb_strtolower' ) ? mb_strtolower( $part, 'UTF-8' ) : strtolower( $part );
+            if ( $partKey !== $key && !isset( $note[$partKey] ) )
+                $note[$partKey] = $part;
+        }
+        $note = implode( ' · ', $note );
+        if ( ( function_exists( 'mb_strlen' ) ? mb_strlen( $note, 'UTF-8' ) : strlen( $note ) ) > self::CARD_NOTE_MAX )
+            return false;
+        $links = array();
+        $images = array();
+        $this->collect( $element, $links, $images );
+        // a heading alone in a block is the title of what follows (a section), unless it is a list's item
+        if ( $note === '' && !$images && !in_array( strtolower( $element->nodeName ), array( 'article', 'li' ), true ) )
+            return false;
+
+        $node = $this->outline( $title, $url );
+        $this->setCreated( $node, array( $element ) );
+        if ( $note !== '' )
+            $node->setAttribute( '_note', expRenderedHtml::cleanUtf8( $note ) );
+        if ( $this->cardImages !== 'none' )
+        {
+            if ( $images )
+            {
+                if ( $this->cardImages === 'attribute' )
+                    $node->setAttribute( 'image', expRenderedHtml::cleanUtf8( $images[0]['url'] ) );
+                else
+                    $node->appendChild( $this->imageNode( $images[0] ) );
+            }
+        }
+        $heading->setAttribute( self::USED, '1' );
+        $this->target( $parent )->appendChild( $node );
+        return true;
+    }
+
+    /**
+     * The words of a card besides its heading, in the order of the page: each element that does not hold the
+     * heading gives one part (cardText()), text beside them is a part of its own.
+     *
+     * @param DOMNode    $node
+     * @param DOMElement $heading
+     * @param string[]   $parts
+     */
+    private function noteParts( DOMNode $node, DOMElement $heading, array &$parts )
+    {
+        foreach ( $node->childNodes as $child )
+        {
+            if ( $child instanceof DOMText )
+            {
+                $text = expRenderedHtml::normalize( $child->nodeValue );
+                if ( $text !== '' )
+                    $parts[] = $text;
+                continue;
+            }
+            if ( !$child instanceof DOMElement || $child === $heading || in_array( strtolower( $child->nodeName ), self::$ignoredTags, true ) )
+                continue;
+            if ( self::contains( $child, $heading ) )
+            {
+                $this->noteParts( $child, $heading, $parts );
+                continue;
+            }
+            $text = self::cardText( $child );
+            if ( $text !== '' )
+                $parts[] = $text;
+        }
+    }
+
+    /**
+     * The words of a part of a card: a paragraph (or an element with text of its own) as it reads, an element of
+     * elements (an author, a duration, calories) as its parts joined by " · ".
+     *
+     * @param DOMElement $element
+     * @return string
+     */
+    private static function cardText( DOMElement $element )
+    {
+        $tag = strtolower( $element->nodeName );
+        if ( in_array( $tag, self::$ignoredTags, true ) )
+            return '';
+        if ( in_array( $tag, array( 'p', 'pre', 'blockquote', 'li', 'dd', 'dt', 'td', 'th', 'figcaption', 'caption', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' ), true ) )
+            return expRenderedHtml::text( $element );
+        foreach ( $element->childNodes as $child )
+        {
+            if ( $child instanceof DOMText && expRenderedHtml::normalize( $child->nodeValue ) !== '' )
+                return expRenderedHtml::text( $element );
+        }
+        $parts = array();
+        foreach ( $element->childNodes as $child )
+        {
+            if ( $child instanceof DOMElement )
+            {
+                $text = self::cardText( $child );
+                if ( $text !== '' )
+                    $parts[] = $text;
+            }
+        }
+        return implode( ' · ', $parts );
+    }
+
+    /**
+     * @param DOMElement $ancestor
+     * @param DOMNode    $node
+     * @return bool whether $node is inside $ancestor
+     */
+    private static function contains( DOMElement $ancestor, DOMNode $node )
+    {
+        for ( $current = $node->parentNode; $current !== null; $current = $current->parentNode )
+        {
+            if ( $current === $ancestor )
+                return true;
+        }
+        return false;
     }
 
     /**

@@ -107,6 +107,17 @@
 .exp-outline__link { color: var( --exp-outline-link ); text-decoration: none; }
 .exp-outline__link:hover { text-decoration: underline; }
 .exp-outline__link--image::before { content: "\25A3\00A0"; color: var( --exp-outline-ink-soft ); }
+.exp-outline__image {
+    color: var( --exp-outline-ink-soft );
+    text-decoration: none;
+}
+.exp-outline__image::before { content: "\25A3"; }
+.exp-outline__image:hover,
+.exp-outline__image:focus-visible { color: var( --exp-outline-link ); }
+.exp-outline__note {
+    font: .8125rem / 1.4 var( --exp-outline-ui-font );
+    color: var( --exp-outline-ink-soft );
+}
 .exp-outline__date {
     font: .8125rem / 1 var( --exp-outline-ui-font );
     color: var( --exp-outline-ink-soft );

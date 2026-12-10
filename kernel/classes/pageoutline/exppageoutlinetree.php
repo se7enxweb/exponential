@@ -17,7 +17,9 @@
  * WAI-ARIA tree (role="tree", role="treeitem", aria-expanded, wedge buttons, arrow keys). A node without children is
  * an <li> with a <div class="exp-outline__row">. A link node (type="link") is an <a class="exp-outline__link">, an
  * image node an <a class="exp-outline__link exp-outline__link--image">, a node with created="..." ends with
- * <time class="exp-outline__date">.
+ * <time class="exp-outline__date">. A card (expPageOutline) shows its image as a small
+ * <a class="exp-outline__image"> after its link and its note (_note: author, duration, a summary) as
+ * <span class="exp-outline__note">, in the same row: they are no items of their own.
  *
  *   echo '<ul class="exp-outline">' . expPageOutlineTree::items( $opml, array( 'max_depth' => 8 ) ) . '</ul>';
  *
@@ -196,10 +198,20 @@ class expPageOutlineTree
         else
             $html .= '<span class="exp-outline__text">' . self::escape( $text ) . '</span>';
 
+        $image = self::safeUrl( (string)$outline->getAttribute( 'image' ) );
+        if ( $image !== '' )
+        {
+            $label = 'Image: ' . ( $text !== '' ? $text : $image );
+            $html .= ' <a class="exp-outline__image" href="' . self::escape( $image ) . '" title="' . self::escape( $label ) . '" aria-label="' . self::escape( $label ) . '"></a>';
+        }
+
         $created = (string)$outline->getAttribute( 'created' );
         $time = $created !== '' ? strtotime( $created ) : false;
         if ( $time !== false && $time > 0 )
             $html .= ' <time class="exp-outline__date" datetime="' . gmdate( 'c', $time ) . '">' . self::escape( date( $this->dateFormat, $time ) ) . '</time>';
+        $note = trim( (string)$outline->getAttribute( '_note' ) );
+        if ( $note !== '' )
+            $html .= ' <span class="exp-outline__note">' . self::escape( $note ) . '</span>';
         return $html;
     }
 
