@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>ܡܦܩܬܐ %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>ܗܢܐ ܚܩܠܐ ܡܬܚܘܐ ܒܣܕܝܪܘܬܐ ܒܣܛܪܐ ܒܠܚܘܕ.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>ܚܕ ܠܓܢܒ ܚܕ</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>ܚܩܠܐ</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>ܡܫܬܘܬܦ ܠܟܠ ܠܫ̈ܢܐ</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>ܠܝܬ ܒܗܕܐ ܡܦܩܬܐ</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>ܫܘܝܐ ܒܬܪ̈ܝܢ ܠܫ̈ܢܐ</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>ܬܪ̈ܝܢ ܠܫ̈ܢܐ ܡܬܚܘܝܢ ܚܕ ܠܓܢܒ ܚܕ ܕܠܐ ܣܝܡܐ ܕܡ̈ܠܐ.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>ܠܐ ܡܨܝܬܘܢ ܩܪܝܐ ܠܠܫܢܐ %2 ܓܘ ܡܦܩܬܐ %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>ܡܦܩܬܐ %1 ܠܝܬ ܠܗ ܠܫܢܐ %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>ܠܫܢܐ ܕܡܦܩܬܐ ܥܬܝܩܬܐ ܝܬܝܪ</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>ܠܫܢܐ ܕܡܦܩܬܐ ܚܕܬܬܐ ܝܬܝܪ</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ܦܘܚܡܐ ܕܬܪ̈ܝܢ ܬܘܪ̈ܓܡܐ ܐܝܬ ܒܬܨܒܝܬܐ ܕ admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>ܝܕ̈ܥܬܐ ܕܨܒܘܬܐ</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ܦܘܚܡܐ ܕܬܪ̈ܝܢ ܬܘܪ̈ܓܡܐ ܐܝܬ ܒܬܨܒܝܬܐ ܕ admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>ܠܐ ܡܨܐ ܕܡܬܒܪܝܐ ܡܦܩܬܐ ܚܕܬܐ</translation>

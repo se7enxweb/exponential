@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Ũrutwo %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Mũhianĩre ũyũ ũonekaga o thĩinĩ wa mũtaratara wa mũstari ũmwe.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Ũmwe hakuhĩ na ũrĩa ũngĩ</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Mũhianĩre wa data</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Nĩ wa Rũthiomi ruothe</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Ndũrĩ ũrutwo-inĩ ũyũ</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Nĩ ihaanaine thĩinĩ wa Rũthiomi ciĩrĩ ciothe</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Rũthiomi ciĩrĩ nĩ cioneka ũmwe hakuhĩ na ũrĩa ũngĩ, hatarĩ kũigwo ciugo.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Ndũngĩhota gũthoma Rũthiomi %2 rwa ũrutwo %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Ũrutwo %1 ndũrĩ na Rũthiomi %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Rũthiomi rwa ũrutwo wa tene</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Rũthiomi rwa ũrutwo mũerũ</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Kũhanirĩria ũtaũri ũgĩrĩ nĩ kũrĩ na mũtaratara wa admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Ũhoro wa kĩndũ</translation>
     </message>
@@ -44935,6 +44987,10 @@ Nĩ ũngĩenda gũtũma ũhoro kũrĩ mũtĩkĩria kana kũrora ũrĩa kĩrĩ, h
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Kũhanirĩria ũtaũri ũgĩrĩ nĩ kũrĩ na mũtaratara wa admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Ndũngĩhota kũumba ũrutwo mũerũ</translation>

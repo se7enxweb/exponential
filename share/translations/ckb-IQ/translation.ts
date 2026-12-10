@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>وەشان %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>ئەم خانەیە تەنیا لە داڕشتنی ناو ڕیزدا نیشان دەدرێت.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>تەنیشت یەک</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>خانە</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>هاوبەشە بۆ هەموو زمانەکان</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>لەم وەشانەدا نییە</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>لە هەردوو زمانەکەدا وەک یەکە</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>هەردوو زمانەکە لەتەنیشت یەک نیشان دەدرێن، بەبێ نیشانەکردنی وشەکان.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>مۆڵەتتان نییە زمانی %2 لە وەشانی %1 بخوێننەوە.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>زمانی %2 لە وەشانی %1 نییە.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>زمانی وەشانە کۆنەکە</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>زمانی وەشانە نوێیەکە</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>بەراووردکردنی دوو وەرگێڕان لە دیزاینی admin4 بەردەستە.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>زانیاری ئۆبجێکت</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>بەراووردکردنی دوو وەرگێڕان لە دیزاینی admin4 بەردەستە.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>ناتوانرێت وەشانی نوێ دروست بکرێت</translation>

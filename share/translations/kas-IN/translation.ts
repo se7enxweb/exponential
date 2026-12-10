@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>ؤرژَن %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>یہ فیلڈ چھُ صرف اِن لایِن لے آوُٹ منز ظاہر گژھان.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>ساتھ ساتھ</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>فیلڈ</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>سٲری زَبانن منز سانجھ</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>یَمہِ ؤرژَن منز چھُ نہ</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>دۅشونی زَبانن منز یَکساں</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>دۅشوِے زَبانہ چھِ لَفظ نِشان کٔرنہٕ بَغٲر ساتھ ساتھ ظاہر گژھان.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>توٚہہ ہیکِو نہ ؤرژَن %1 ہٕنٛد زَبان %2 پٔرِتھ.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>ؤرژَن %1 منز چھ نہ زَبان %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>پرٕن ؤرژَن ہٕنٛد زَبان</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>نوۍ ؤرژَن ہٕنٛد زَبان</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>دۅن ترجمن ہٕنٛد موازنہ چھُ admin4 ڈیزایِن منز دستیاب.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>آبجیکٹ معلومات</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>دۅن ترجمن ہٕنٛد موازنہ چھُ admin4 ڈیزایِن منز دستیاب.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>نو ؤرژَن بناوُن چھُ ناممکن</translation>

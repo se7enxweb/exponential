@@ -1843,7 +1843,8 @@
         "secret %name": "Setup > Image aliases: code, setting value, unit or product name kept",
         "Formats": "Setup > Image aliases: code, setting value, unit or product name kept",
         "%count notifications": "notifications is the French plural, spelled the same",
-        "SMS": "international acronym kept as written in this language"
+        "SMS": "international acronym kept as written in this language",
+        "Version %number (%language)": "Version is spelled the same in this language"
     },
     "ger-DE": {
         "Session": "German IT usage writes Session (the guide and the tab say Session)",
@@ -2126,7 +2127,8 @@
         "Commits": "German uses the English git term Commits",
         "Webhook": "German uses the English term Webhook",
         "Domain": "Domain is the German word as well",
-        "Import %id": "German word spelled the same"
+        "Import %id": "German word spelled the same",
+        "Version %number (%language)": "Version is spelled the same in this language"
     },
     "heb-IL": {
         "#level1 - #level2": "only PDF placeholder tokens and a separator; no words to translate",
@@ -15721,7 +15723,9 @@
         "Default: %value": "Setup > Image aliases: Nigerian Pidgin uses the English word as its catalogue does (or code word)",
         "inherited": "Setup > Image aliases: Nigerian Pidgin uses the English word as its catalogue does (or code word)",
         "Chat": "loanword in standard use",
-        "SMS": "internationally used acronym kept by the language"
+        "SMS": "internationally used acronym kept by the language",
+        "Side by side": "the English phrase is kept in Nigerian Pidgin",
+        "Version %number (%language)": "Version is spelled the same in this language"
     },
     "syr-IQ": {
         "ID %id": "abbreviation and placeholder only",
@@ -17892,7 +17896,8 @@
         "Mode": "Setup > Image aliases: code, setting value, unit or product name kept",
         "render": "Setup > Image aliases: code, setting value, unit or product name kept",
         "resync": "Setup > Image aliases: code, setting value, unit or product name kept",
-        "SMS": "international acronym kept as written in this language"
+        "SMS": "international acronym kept as written in this language",
+        "Version %number (%language)": "Version is spelled the same in this language"
     },
     "ful-SN": {
         "GitHub Actions workflow": "the name of the GitHub product, kept in English",
@@ -19447,7 +19452,8 @@
         "Alias": "Setup > Image aliases: technical term kept",
         "%ms ms": "Setup > Image aliases: unit format",
         "Default: %value": "Setup > Image aliases: default is the loanword",
-        "SMS": "internationally used acronym kept by the language"
+        "SMS": "internationally used acronym kept by the language",
+        "Field": "Field is the established word in this language"
     },
     "ckb-IQ": {
         "ID %id": "acronym ID with placeholder",
@@ -22905,7 +22911,8 @@
         "secret %name": "Setup > Image aliases: same word in Occitan",
         "Alias": "Setup > Image aliases: same word in Occitan",
         "Formats": "Setup > Image aliases: same word in Occitan",
-        "SMS": "international acronym kept as written in this language"
+        "SMS": "international acronym kept as written in this language",
+        "Version %number (%language)": "Version is spelled the same in this language"
     },
     "bam-ML": {
         "OK": "OK button label",

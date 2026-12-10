@@ -94,6 +94,10 @@
 
 {include uri='design:content/history_access_messages.tpl' can_read=$can_read refused=$refused}
 
+{if eq( first_set( $compare_layout, '' ), 'languages' )}
+<div class="a4-notice" role="status">{'Comparing two translations is available in the admin4 design.'|i18n( 'design/admin/content/history' )}</div>
+{/if}
+
 {if $feedback}
     {if eq( $feedback.type, 'removed' )}
 <div class="a4-notice is-ok" role="status">{'Removed: version %versions.'|i18n( 'design/admin/content/history',, hash( '%versions', $feedback.versions|implode( ', ' ) ) )|wash}</div>

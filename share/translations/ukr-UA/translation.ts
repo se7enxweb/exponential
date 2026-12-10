@@ -3871,6 +3871,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Версія %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Це поле показано лише в макеті «У рядку».</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Поруч</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Поле</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Спільне для всіх мов</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Немає в цій версії</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Однакове в обох мовах</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Дві мови показано поруч, слова не виділено.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Ви не маєте дозволу читати мову %2 версії %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>У версії %1 немає мови %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Мова старішої версії</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Мова новішої версії</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Порівняння двох перекладів доступне в дизайні admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Відомості про об&apos;єкт</translation>
     </message>
@@ -44874,6 +44926,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Порівняння двох перекладів доступне в дизайні admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Неможливо створити нову версію</translation>

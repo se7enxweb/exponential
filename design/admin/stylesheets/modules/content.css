@@ -46,6 +46,21 @@
 .a4-content-history #diffview.latest del { display: none; }
 .a4-content-history #diffview.previous del,
 .a4-content-history #diffview.latest ins { border-bottom: 0; background-color: var(--a4-warn-bg); color: var(--a4-ink); text-decoration: none; }
+/* side by side: the older version left, the newer one right, stacked on a phone */
+.a4-content-history .a4-content-history-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--a4-space-3); }
+.a4-content-history .a4-content-history-column { min-width: 0; padding: var(--a4-space-2) var(--a4-space-3); border: 1px solid var(--a4-line); border-radius: var(--a4-radius-s); overflow-wrap: anywhere; }
+.a4-content-history .a4-content-history-column[data-side="old"] { border-inline-start: .5em solid var(--a4-bad); }
+.a4-content-history .a4-content-history-column[data-side="new"] { border-inline-start: .5em solid var(--a4-ok); }
+.a4-content-history .a4-content-history-column .a4-meta { margin: 0 0 var(--a4-space-1); }
+@media (max-width: 600px) {
+  .a4-content-history .a4-content-history-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (forced-colors: active) {
+  .a4-content-history .a4-content-history-column { border-color: CanvasText; }
+}
+@media print {
+  .a4-content-history .a4-content-history-column { break-inside: avoid; }
+}
 @media (max-width: 600px) {
   .a4-content-history .a4-content-history-copy { flex-direction: column; align-items: stretch; }
   .a4-content-history .a4-content-history-copy .a4-btn { width: 100%; }

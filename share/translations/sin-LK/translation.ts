@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>අනුවාදය %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>මෙම ක්ෂේත්‍රය පෙන්වන්නේ පේළිගත සැලසුමේ පමණි.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>පැත්තෙන් පැත්ත</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>ක්ෂේත්‍රය</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>සියලු භාෂාවලට පොදුයි</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>මෙම අනුවාදයේ නැත</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>භාෂා දෙකෙහිම සර්වසමයි</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>භාෂා දෙක එකිනෙක අසල පෙන්වයි, වචන සලකුණු නොකර.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>ඔබට අනුවාදය %1 හි %2 භාෂාව කියවීමට අවසරය නැත.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>අනුවාදය %1 හි %2 භාෂාව නැත.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>පැරණි අනුවාදයේ භාෂාව</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>අලුත් අනුවාදයේ භාෂාව</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>පරිවර්තන දෙකක් සැසඳීම admin4 සැලසුමේ ලබාගත හැක.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>වස්තු තොරතුරු</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>පරිවර්තන දෙකක් සැසඳීම admin4 සැලසුමේ ලබාගත හැක.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>නව අනුවාදය සෑදීමට නොහැක</translation>

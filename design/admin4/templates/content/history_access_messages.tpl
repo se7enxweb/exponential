@@ -16,6 +16,14 @@
     <p><strong>{'The versions were not compared'|i18n( 'design/admin/content/history' )}</strong></p>
     <p>{'You may not read version %1.'|i18n( 'design/admin/content/history',, array( $refused_versions ) )|wash}</p>
     {/case}
+    {case match='diff-language'}
+    <p><strong>{'The versions were not compared'|i18n( 'design/admin/content/history' )}</strong></p>
+    {if eq( first_set( $refused.reason, '' ), 'language-denied' )}
+    <p>{'You may not read the language %2 of version %1.'|i18n( 'design/admin/content/history',, array( $refused_versions, $refused.language|implode( ', ' ) ) )|wash}</p>
+    {else}
+    <p>{'Version %1 does not have the language %2.'|i18n( 'design/admin/content/history',, array( $refused_versions, $refused.language|implode( ', ' ) ) )|wash}</p>
+    {/if}
+    {/case}
     {case match='copy'}
     <p><strong>{'Version %1 was not copied'|i18n( 'design/admin/content/history',, array( $refused_versions ) )|wash}</strong></p>
     <p>{'You may not read this version, so you cannot copy it.'|i18n( 'design/admin/content/history' )}</p>

@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>גרסה %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>שדה זה מוצג בפריסה בשורה בלבד.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>זה לצד זה</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>שדה</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>משותף לכל השפות</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>לא קיים בגרסה זו</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>זהה בשתי השפות</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>שתי השפות מוצגות זו לצד זו, ללא סימון מילים.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>אין לך הרשאה לקרוא את השפה %2 של גרסה %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>בגרסה %1 אין את השפה %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>שפת הגרסה הישנה יותר</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>שפת הגרסה החדשה יותר</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>השוואה בין שני תרגומים זמינה בעיצוב admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>מידע על האובייקט</translation>
     </message>
@@ -44876,6 +44928,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>השוואה בין שני תרגומים זמינה בעיצוב admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>לא ניתן ליצור גרסה חדשה</translation>

@@ -33,7 +33,7 @@ repository on 6 October 2026; the files are named in [References](#references).
 | Filters | **Status**, **Translation** and **Creator** (shown when there is more than one), and the **Order**: newest first, oldest first, last modified |
 | Versions | One card per version: number, status, *Current version*, *Yours*, its translations (the one changed in this version is marked), creator, created and modified, and the actions |
 | Paging | 10, 25 or 50 versions per page (`admininterface.ini [PaginationSettings]`, key `content/history`; your choice is a preference) |
-| Compare two versions | Two pickers (older, newer) and the translation |
+| Compare two versions | Two pickers (older, newer) and the language; in `admin4` each picker has its own language |
 | Bottom bar | **Back**, **Remove selected versions** (confirmed in place), and whether to stay on the page after making a new draft |
 
 ## 2. The actions of a version
@@ -49,6 +49,42 @@ repository on 6 October 2026; the files are named in [References](#references).
 **Compare** on a card compares that version with the current one (or, for the current one, with the newest other
 version you may read). The two pickers compare any two. The differences are shown above the list as inline changes,
 block changes, the old or the new version.
+
+### Comparing in one language or across languages
+
+The comparison form posts these fields to `content/history`:
+
+| Field | Meaning |
+| --- | --- |
+| `FromVersion`, `ToVersion` | The older and the newer version |
+| `FromLanguage`, `ToLanguage` | The language each side is read in. Each is strict: the side is read in exactly that language |
+| `Language` | One language for both sides. It keeps the earlier behaviour: a side whose version lacks the language falls back to the initial language of that version |
+
+When only one of `FromLanguage` and `ToLanguage` is sent, `Language` fills in the other side, and that side is then strict too.
+When a side gets no language at all, it is read in the initial language of its version. The **Compare** button on a card
+names no language, so each side is read in its own initial language. Only `admin4` has a language picker per side;
+`admin` and `admin3` post a single `Language`.
+
+**Same language on both sides.** With JavaScript, `admin4` lets you switch the layout above the result, among others between **Inline changes**
+(changed words marked in one text) and **Side by side** (the two sides in two columns).
+
+**Two different languages.** For example version 3 in English against version 3 in German. The two languages are shown
+next to each other in two columns, without marking words, because a translation differs from its source in every word.
+Each field of a text-like datatype (string, text, rich text and similar) is marked **Identical in both languages** when both sides hold the same text (a likely
+untranslated field), and a field that is not translatable is shown once and marked as shared by all languages.
+A field of another datatype is never marked identical. Comparing two languages does not call the `diff()` method of the datatypes.
+
+**When a comparison is refused.** A side whose language cannot be read is not replaced by another; the page names the
+version and the language and says why:
+
+| Reason | Cause |
+| --- | --- |
+| `language-missing` | The object has no such language, or that version has no translation in it |
+| `language-denied` | You may not read the object in that language |
+
+Nothing is compared when either side is refused. A language that is not available is never filled in from another
+one, and only a sanitized, shortened form of the requested language is logged or shown. When both sides are refused for
+different reasons, the page reports the first reason only.
 
 ## 3. A new draft from an old version
 
@@ -83,6 +119,7 @@ published](../bc/6.0/draft-edit-access.md#the-versions-of-such-an-object-content
 | Symptom | Cause and fix |
 | --- | --- |
 | No **Make a new draft** on a version | You may not read it (someone else's draft), may not edit any of its translations, or it is an untouched draft; the card says which |
+| "The versions were not compared" with a language named | A side asked for a language the object or that version does not have (`language-missing`), or you may not read it (`language-denied`); choose another language |
 | No **Remove selected versions** | No version on the page can be removed by you; the page says why above the list |
 | A version is gone after making a new draft | The version history limit was reached and the oldest archived version made room |
 | "No version was removed" | Nothing was ticked |
@@ -93,5 +130,10 @@ published](../bc/6.0/draft-edit-access.md#the-versions-of-such-an-object-content
   `originURI()`); list, filters and actions: `kernel/classes/expcontenthistorylist.php`
 - Templates: `design/admin4/templates/content/history.tpl` (the same in `design/admin` and `design/admin3`),
   `content/history_access_messages.tpl`; the look is in `stylesheets/modules/content.css`
-- Tests: `tests/tests/kernel/classes/expContentHistoryListTest.php`, `eZContentHistoryAccessTest.php` (no database),
+- Comparison per language: `History::sideLocales()`, `comparedSide()`, `compareLayout()` and `languageMarks()` in the view;
+  `design/admin4/templates/content/history.tpl` with `content/history_compare_side.tpl` and
+  `content/history_compare_languages.tpl` (in `design/standard`)
+- Tests: `tests/tests/kernel/private/views/ContentHistoryComparedSideTest.php`, `ContentHistoryCompareLanguagesTest.php`,
+  `tests/tests/design/AdminContentHistoryCompareTest.php`;
+  `tests/tests/kernel/classes/expContentHistoryListTest.php`, `eZContentHistoryAccessTest.php` (no database),
   `eZContentHistoryAccessLiveTest.php`
