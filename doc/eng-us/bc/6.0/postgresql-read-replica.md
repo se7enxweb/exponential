@@ -68,6 +68,9 @@ replica under rules 1 to 3 and 6 above when **all** of these hold (`expGraphQLRe
 A query that writes after all (the first statement that is not a plain `SELECT`) pins the rest of the request to the
 primary, as for a `GET`.
 
+This applies to PostgreSQL, MySQL and MariaDB, and SQL Server. ezoracle's `eZOracleDB` has its own request rule and
+keeps every `POST` on the primary.
+
 ## Settings for every engine
 
 ```ini

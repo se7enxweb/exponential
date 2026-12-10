@@ -77,6 +77,9 @@ nicht angemeldet sind. Ein `POST` an `/api/graphql` (nicht `/api/graphql/subscri
 Eine Abfrage, die doch schreibt (die erste Anweisung, die kein einfaches `SELECT` ist), bindet den Rest der Anfrage an
 den Primärserver, wie bei einem `GET`.
 
+Das gilt für PostgreSQL, MySQL und MariaDB sowie SQL Server. `eZOracleDB` aus ezoracle hat eine eigene Regel für
+Anfragen und lässt jedes `POST` beim Primärserver.
+
 ## Einstellungen für jede Datenbank
 
 ```ini

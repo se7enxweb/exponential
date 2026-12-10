@@ -77,23 +77,23 @@ class eZDBInterface
      *
      * A POST reads the primary, except a POST to the GraphQL end point /api/graphql without a session or credentials
      * whose document holds queries alone (expGraphQLReplicaRequest::mayReadReplica(); never a mutation or a
-     * subscription, and the primary whenever the body cannot be read with certainty).
+     * subscription, and the primary whenever the body cannot be read with certainty). The body is php://input, read
+     * only for a POST to /api/graphql. (The signature stays as it is: ezoracle's eZOracleDB overrides it.)
      *
      * @param array $server $_SERVER
      * @param array $cookies $_COOKIE
      * @param bool $isWebProcess
-     * @param string|null $body the body of a POST; null: php://input, read only for a POST to /api/graphql
      * @return bool
      * @since 6.0.15
      */
-    public static function requestMayReadReplica( array $server, array $cookies, $isWebProcess, $body = null )
+    public static function requestMayReadReplica( array $server, array $cookies, $isWebProcess )
     {
         if ( !$isWebProcess )
             return false;
         $method = isset( $server['REQUEST_METHOD'] ) ? strtoupper( (string)$server['REQUEST_METHOD'] ) : '';
         if ( $method === 'POST' )
             return empty( $cookies['is_logged_in'] ) && class_exists( 'expGraphQLReplicaRequest' )
-                   && expGraphQLReplicaRequest::mayReadReplica( $server, $cookies, $body );
+                   && expGraphQLReplicaRequest::mayReadReplica( $server, $cookies );
         if ( $method !== 'GET' && $method !== 'HEAD' )
             return false;
         return empty( $cookies['is_logged_in'] );

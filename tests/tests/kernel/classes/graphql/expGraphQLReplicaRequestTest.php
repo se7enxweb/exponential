@@ -216,18 +216,17 @@ class expGraphQLReplicaRequestTest extends PHPUnit\Framework\TestCase
 
     public function testTheDatabaseRuleForEveryMethod()
     {
-        $body = self::json( array( 'query' => '{ node(id: 2) { id } }' ) );
         $post = self::server();
-        $this->assertTrue( eZDBInterface::requestMayReadReplica( $post, array(), true, $body ) );
-        $this->assertTrue( eZPostgreSQLDB::requestMayReadReplica( $post, array(), true, $body ) );
-        $this->assertFalse( eZDBInterface::requestMayReadReplica( $post, array(), false, $body ) );
-        $this->assertFalse( eZDBInterface::requestMayReadReplica( $post, array( 'is_logged_in' => 'true' ), true, $body ) );
-        $this->assertFalse( eZDBInterface::requestMayReadReplica( $post, array(), true, self::json( array( 'query' => 'mutation { deleteContent(id: 1) { id } }' ) ) ) );
-        $this->assertFalse( eZDBInterface::requestMayReadReplica( array( 'REQUEST_URI' => '/content/action' ) + $post, array(), true, $body ) );
+        // no body in php://input here: the primary
+        $this->assertFalse( eZDBInterface::requestMayReadReplica( $post, array(), true ) );
+        $this->assertFalse( eZPostgreSQLDB::requestMayReadReplica( $post, array(), true ) );
+        $this->assertFalse( eZDBInterface::requestMayReadReplica( $post, array(), false ) );
+        $this->assertFalse( eZDBInterface::requestMayReadReplica( $post, array( 'is_logged_in' => 'true' ), true ) );
+        $this->assertFalse( eZDBInterface::requestMayReadReplica( array( 'REQUEST_URI' => '/content/action' ) + $post, array(), true ) );
         // GET and HEAD as before
         $this->assertTrue( eZDBInterface::requestMayReadReplica( array( 'REQUEST_METHOD' => 'GET' ), array(), true ) );
         $this->assertTrue( eZDBInterface::requestMayReadReplica( array( 'REQUEST_METHOD' => 'HEAD' ), array(), true ) );
-        $this->assertFalse( eZDBInterface::requestMayReadReplica( array( 'REQUEST_METHOD' => 'PATCH' ), array(), true, $body ) );
+        $this->assertFalse( eZDBInterface::requestMayReadReplica( array( 'REQUEST_METHOD' => 'PATCH' ), array(), true ) );
     }
 }
 
