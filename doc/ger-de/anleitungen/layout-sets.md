@@ -8,10 +8,11 @@ Layout-Sets statt mit dem der Site gezeichnet:
 https://example.com/about                     die Seite wie gewohnt
 https://example.com/layout/set/print/about    dieselbe Seite als sauberes Blatt Papier
 https://example.com/layout/set/opml/about     dieselbe Seite als OPML-Gliederung (XML)
+https://example.com/layout/set/outline/about  dieselbe Gliederung zum Auf- und Zuklappen im Browser
 ```
 
-Diese Anleitung erklärt, wie das heute funktioniert, jede Einstellung, die Sie ändern können, die beiden Layouts, die
-mit Exponential 6.0.15 und später kommen (**print** und **opml**), und was sich darauf aufbauen ließe.
+Diese Anleitung erklärt, wie das heute funktioniert, jede Einstellung, die Sie ändern können, die Layouts, die
+mit Exponential 6.0.15 und später kommen (**print**, **opml** und **outline**), und was sich darauf aufbauen ließe.
 
 Sie richtet sich an Site-Bauer, Designer und Entwickler. Alles unten wurde am 9. Dezember 2026 mit dem Code dieses
 Repositorys abgeglichen; die Dateien stehen unter [Quellen](#quellen).
@@ -111,6 +112,7 @@ Die mitgelieferten Gruppen (`settings/layout.ini`):
 | `popup` | `popup_pagelayout.tpl` | Die Seite in einem kleinen Fenster (Auswahlen, Vorschauen). |
 | `print` | `print_pagelayout.tpl` | Die Seite als Papier. Siehe [Das Drucklayout](#das-drucklayout). |
 | `opml` | `opml_pagelayout.tpl` | Die Seite als OPML-2.0-Gliederung. Siehe [Das OPML-Layout](#das-opml-layout). |
+| `outline` | `outline_pagelayout.tpl` | Dieselbe Gliederung im Browser, zum Auf- und Zuklappen, mit den Seiten unter der Seite. Siehe [Der Gliederungsbrowser](#der-gliederungsbrowser). |
 
 Weitere Layout-Sets gibt es in Extensions und Sites; die Administrationsdesigns haben ihre eigene
 `print_pagelayout.tpl`. Ein Layout-Set `json` oder `xml` wird nicht mitgeliefert: Eine Site, die eines möchte, legt
@@ -297,6 +299,21 @@ Der Operator für Ihre eigenen Templates:
 Geben Sie ihn aus, wie er ist, nie mit `|wash`. Lassen Sie `download` leer, außer der Besucher hat die Datei
 angefordert.
 
+## Der Gliederungsbrowser
+
+`/layout/set/outline/<Pfad>` zeigt die Gliederung des OPML-Layouts als Baum, den ein Leser auf- und zuklappt wie in
+einem Outliner: Jeder Punkt beginnt geschlossen, ein Keil öffnet ihn, Links führen zu den echten Seiten, Daten stehen
+neben den Punkten. Unter den eigenen Punkten der Seite listet *Seiten unter dieser Seite* die Seiten darunter; jede
+öffnet sich in ihre eigene Inhaltsgliederung und ihre eigenen Seiten, beim Öffnen geladen von
+`/layout/set/outline/<Pfad>/(fragment)/children` (dasselbe Layout, also dieselben Caches und Rechte). Tastatur (ein
+WAI-ARIA-Baum), ohne JS (`<details>`), hell und dunkel, Telefone und 200 % Zoom sind abgedeckt; die Einstellungen
+stehen in `layout.ini [outline]` (`MaxDepth`, `Subtree`, `ChildLimit`, `MaxSubtreeDepth`, Klassenfilter,
+Datumsformate, weitere Stylesheets und Kopfskripte, `Strip*`).
+
+Alles dazu, von der Bedienung bis zur Klassenreferenz, Design-Tokens, PHP-Schnittstelle und Erweiterungspunkten:
+[Der Gliederungsbrowser](../funktionen/6.0/gliederungsbrowser.md). Für Leser:
+[Eine Seite als Gliederung lesen](../hilfe/gliederungsbrowser.md).
+
 ## Was als Nächstes möglich wäre
 
 Ideen, die der heutige Aufbau erlaubt und von denen keine heute mitgeliefert wird:
@@ -312,7 +329,7 @@ Ideen, die der heutige Aufbau erlaubt und von denen keine heute mitgeliefert wir
 - **QR-Codes** für jede Fußnotenadresse im Drucklayout, damit sich die Links einer gedruckten Seite mit dem Telefon
   öffnen lassen.
 - **OPML für ganze Teilbäume**: die Gliederung einer Seite, gefolgt von den Gliederungen der Seiten darunter, nach
-  Tiefe begrenzt.
+  Tiefe begrenzt (der Gliederungsbrowser tut das im Browser schon, Seite für Seite).
 - **Eine Layout-Auswahl in der Website-Werkzeugleiste**, die die Layout-Sets der Site mit ihren Links auflistet.
 
 ## Quellen

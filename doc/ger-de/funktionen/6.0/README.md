@@ -81,6 +81,8 @@ nginx mit PHP-FPM funktionieren weiter wie bisher.
 - [cache_until: Seiten, die pünktlich ablaufen](cache-until.md): ein Template sagt, bis wann seine Ausgabe gilt
   (`{cache_until( 'tomorrow' )}`), und View-Cache, Cache-Blöcke, HTTP-Cache, Velocity, CDN und Browser halten die Seite
   höchstens bis dahin; `seconds_until`, die Zeitzone neuer Installationen
+- [Der Gliederungsbrowser: /layout/set/outline/](gliederungsbrowser.md): jede Seite als Gliederung zum Auf- und
+  Zuklappen, jede Seite darunter öffnet sich in ihre eigene Gliederung, nachgeladen bei Bedarf; Tastatur, ohne JS, hell und dunkel
 - [Generator für den statischen Cache](generator-fuer-den-statischen-cache.md)
 - [Statisches Veröffentlichen: eine statische Kopie einer Website für GitHub Pages und jeden statischen Host](statisches-veroeffentlichen.md)
 - [Request Shield: eine Web Application Firewall vor jeder Anfrage](request-shield.md)
