@@ -46,9 +46,23 @@ class expGraphQLTestLayoutsSource extends expGraphQLLayoutsSource
     {
         if ( $zoneId === 50 )
             return array( self::fixtureBlock( 500, 50, 'menu' ) );
-        return $zoneId === 2 ? array( self::fixtureBlock( 20, 2, 'list' ), self::fixtureBlock( 21, 2, 'title' ), self::fixtureBlock( 22, 2, 'column' ) ) : array();
+        $blocks = $zoneId === 2 ? array( self::fixtureBlock( 20, 2, 'list' ), self::fixtureBlock( 21, 2, 'title' ), self::fixtureBlock( 22, 2, 'column' ) ) : array();
+        if ( $this->withChildBlocks )
+        {
+            foreach ( $blocks as $i => $b )
+                $blocks[$i]['childBlocks'] = $b['id'] === 22 ? array( self::fixtureBlock( 24, 2, 'text', 22 ) + array( 'childBlocks' => array() ) ) : array();
+        }
+        return $blocks;
     }
-    public function children( $blockId, $status = self::PUBLISHED ) { return $blockId === 22 ? array( self::fixtureBlock( 23, 2, 'html', 22 ) ) : array(); }
+    /** @var bool the zone's blocks carry their children (childBlocks), as the source's blocks() gives them */
+    public $withChildBlocks = false;
+    /** @var int[] the blocks children() was asked for */
+    public $childrenAsked = array();
+    public function children( $blockId, $status = self::PUBLISHED )
+    {
+        $this->childrenAsked[] = $blockId;
+        return $blockId === 22 ? array( self::fixtureBlock( 23, 2, 'html', 22 ) ) : array();
+    }
     public function parametersOf( array $blockIds )
     {
         $this->batches[] = 'parameters:' . implode( ',', $blockIds );
@@ -116,6 +130,26 @@ class expGraphQLLayoutsExtensionTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( array( 'definition' => 'html' ) ), $blocks[2]['children'] );
         sort( $source->batches );
         $this->assertSame( array( 'collections:20,21,22', 'parameters:20,21,22' ), $source->batches, 'one batch of each for the blocks of a level' );
+    }
+
+    public function testTheBlocksOfAZoneCarryTheirChildrenFromTheSameQuery()
+    {
+        // every block of a zone in their order (as fetchByZone() reads them): the top ones, each with the blocks in it
+        $row = function ( $id, $parent ) { return array( 'id' => $id, 'parentId' => $parent, 'definition' => 'b' . $id ); };
+        $tree = expGraphQLLayoutsSource::blockTree( array( $row( 1, 0 ), $row( 3, 2 ), $row( 2, 0 ), $row( 4, 2 ), $row( 5, 4 ), $row( 6, 99 ) ) );
+        $this->assertSame( array( 1, 2 ), array_column( $tree, 'id' ) );
+        $this->assertSame( array(), $tree[0]['childBlocks'] );
+        $this->assertSame( array( 3, 4 ), array_column( $tree[1]['childBlocks'], 'id' ), 'in the order of the zone' );
+        $this->assertSame( array( 5 ), array_column( $tree[1]['childBlocks'][1]['childBlocks'], 'id' ) );
+        $this->assertSame( array(), expGraphQLLayoutsSource::blockTree( array() ) );
+
+        // LayoutBlock.children reads childBlocks when the zone brought them, and asks the source otherwise
+        $source = new expGraphQLTestLayoutsSource();
+        $source->withChildBlocks = true;
+        $answer = self::query( '{ layout(identifier: "home") { zone(identifier: "main") { blocks { id children { id definition } } } } }', $source );
+        $this->assertArrayNotHasKey( 'errors', $answer, json_encode( $answer ) );
+        $this->assertSame( array( array( 'id' => 24, 'definition' => 'text' ) ), $answer['data']['layout']['zone']['blocks'][2]['children'] );
+        $this->assertSame( array(), $source->childrenAsked, 'no question per container' );
     }
 
     public function testTheLayoutOfAPageAndOfALocation()
