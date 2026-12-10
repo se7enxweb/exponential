@@ -54,6 +54,7 @@ page layout around it (no header, menus or footer). From it:
 | `h1` to `h6` | An item; what follows it up to the next heading of the same or a higher level is inside it. |
 | A heading inside a `section`, `article`, `aside` or `header` | Moved to the front of its section first, so a kicker, a show name or a date that stands before it in the markup is read as part of it. |
 | `p`, `li`, `dt`, `dd`, `figcaption`, `blockquote`, table rows | An item each; a nested list is inside its list item. |
+| A card or teaser (one heading that links somewhere: an article in a list, a grid item) | **One** item: the heading as a link to the card's address, a small image link (`exp-outline__image`) when it has an image, its date, and the rest of the card in a few words (author, duration, calories, a short summary) as a note beside it (`exp-outline__note`). A block title alone in its block ("Most popular this week") holds the cards after it. `layout.ini [LayoutSetSettings] OutlineCards=disabled` reads cards as other content; `OutlineCardImages=attribute\|child\|none` (see [the OPML layout](../../guides/layout-sets.md#the-opml-layout)). |
 | A link (`a href`) | A link item; a paragraph with links has an item per link inside it. A link that only repeats the address of the item around it, or of a named link beside it, is left out. |
 | An image | An item named by its `alt` text, else by its file name ("Image: Blue sky 2"). A **decorative image** (`alt=""`, `role="presentation"` or `"none"`, `aria-hidden="true"`) is left out. |
 | `<time datetime="...">` | The date of the item it is in, shown beside the item (and `created="..."` in OPML). |
@@ -211,7 +212,9 @@ may not read answers as it does without the layout (the login page or "access de
         <div class="exp-outline__row">
           <button class="exp-outline__wedge" aria-label="Show"></button>
           <a class="exp-outline__link" href="...">Text</a>
+          <a class="exp-outline__image" href="....jpg" aria-label="Image: Text"></a>   <!-- a card with an image -->
           <time class="exp-outline__date" datetime="2026-12-09T21:00:12+00:00">Dec 9, 2026</time>
+          <span class="exp-outline__note">Jane Smith · 40 min · 33 cal</span>       <!-- a card's note -->
         </div>
         <ul class="exp-outline__group" role="group" hidden> ... </ul>
       </li>
@@ -238,6 +241,8 @@ may not read answers as it does without the layout (the login page or "access de
 | `exp-outline__text` | Text that is not a link |
 | `exp-outline__link`, `exp-outline__link--image` | A link; a link to an image |
 | `exp-outline__date` | The date |
+| `exp-outline__image` | The image of a card, a small link in its row (an icon drawn by `::before`, named by `aria-label`) |
+| `exp-outline__note` | The note of a card: author, duration, a short summary (OPML `_note`) |
 | `exp-outline__group` | The children of an item |
 | `exp-outline__details` | The `<details>` the server writes (replaced by the script) |
 

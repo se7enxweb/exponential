@@ -278,7 +278,28 @@ ausliefert:
   auf das, was sie zeigen.
 - Ein Knoten, dessen Inhalt ein Datum hat (`<time datetime="...">`), bekommt `created="..."`; der erste Knoten bekommt
   das Datum der Seite.
+- Eine **Karte** oder ein Teaser (ein Element mit genau einer Überschrift, die irgendwohin verlinkt, oder dessen Bild
+  irgendwohin verlinkt: ein Artikel in einer Liste, ein Element eines Rasters) ist **ein** Knoten, so wie die Seite
+  sie zeigt: `text` ist die Überschrift, `type="link"` und `url` die Adresse der Karte, `created` ihr Datum,
+  `_note="..."` das, was sie sonst in wenigen Worten sagt (Autor, Dauer, Kalorien, eine kurze Zusammenfassung, mit
+  ` · ` verbunden; `_note` ist das Notiz-Attribut, das Outliner aus OPML 2.0 lesen) und `image="..."` ihr erstes Bild.
+  Die Überschrift einer Karte öffnet keinen Abschnitt, daher bleiben die Karten danach neben ihr, und ein Blocktitel
+  (ein `h2` allein in seinem Block, „Most popular this week“) ist der Elternknoten der Karten, die ihm folgen, wie auf
+  der Seite. Ein Element mit mehr als 500 Zeichen neben seiner Überschrift, einer Überschrift ohne Link (eine eigene
+  Seite), einer Tabelle oder einem Player darin ist keine Karte und wird gelesen wie bisher.
 - Nichts wird gekürzt: Die Gliederung ist so tief wie die Seite.
+
+`layout.ini [LayoutSetSettings]` (oder die eigene Gruppe des Sets, `[opml]`, `[outline]`) legt fest, wie Karten
+gelesen werden:
+
+```ini
+[LayoutSetSettings]
+# enabled: Eine Karte ist ein Knoten (Titel, Link, Datum, _note, Bild); disabled: Bild, Titel, Autor ... sind
+# eigene Knoten, wie vor 6.0.15
+OutlineCards=enabled
+# attribute: image="..." am Knoten der Karte; child: ein Knoten „Image: ...“ darunter; none: entfällt
+OutlineCardImages=attribute
+```
 
 `/layout/set/opml/<Pfad>/(download)/1` ergänzt `Content-Disposition: attachment` mit einem Dateinamen aus dem
 URL-Alias der Seite, sodass der Browser `about.opml` speichert. Es ist ein View-Parameter, wird also getrennt
