@@ -346,6 +346,7 @@ CREATE TABLE ezcontentclass (
   url_alias_name varchar(255) default NULL,
   version int(11) NOT NULL default '0',
   PRIMARY KEY  (id,version),
+  KEY ezcontentclass_identifier (identifier,version),
   KEY ezcontentclass_version (version)
 ) ENGINE=InnoDB;
 
@@ -571,6 +572,7 @@ CREATE TABLE ezcontentobject_tree (
   KEY ezcontentobject_tree_p_node_id (parent_node_id),
   KEY ezcontentobject_tree_path (path_string),
   KEY ezcontentobject_tree_path_ident (path_identification_string(50)),
+  KEY ezcontentobject_tree_remote_id (remote_id),
   KEY modified_subnode (modified_subnode)
 ) ENGINE=InnoDB;
 
@@ -593,6 +595,7 @@ CREATE TABLE ezcontentobject_version (
   PRIMARY KEY  (id),
   KEY ezcobj_version_creator_id (creator_id),
   KEY ezcobj_version_status (status),
+  KEY ezcontobj_version_obj_status (contentobject_id,status),
   KEY idx_object_version_objver (contentobject_id,version)
 ) ENGINE=InnoDB;
 
@@ -1128,7 +1131,8 @@ CREATE TABLE ezpolicy (
   original_id int(11) NOT NULL default '0',
   role_id int(11) default NULL,
   PRIMARY KEY  (id),
-  KEY ezpolicy_original_id (original_id)
+  KEY ezpolicy_original_id (original_id),
+  KEY ezpolicy_role_id (role_id)
 ) ENGINE=InnoDB;
 
 
@@ -1152,6 +1156,7 @@ CREATE TABLE ezpolicy_limitation_value (
   limitation_id int(11) default NULL,
   value varchar(255) default NULL,
   PRIMARY KEY  (id),
+  KEY ezpolicy_limit_value_limit_id (limitation_id),
   KEY ezpolicy_limitation_value_val (value)
 ) ENGINE=InnoDB;
 

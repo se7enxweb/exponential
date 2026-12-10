@@ -3636,7 +3636,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-97e5f3a4d9da31eaf1776d170da1018d  doc/changelogs/6.0/6.0.15.md
+3dd3b04a9ddc13214845af5674053444  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -28262,12 +28262,12 @@ ecb61d81b5bf14b44112c2954a9bf629  kernel/sql/common/cleandata.sql
 b68f5306ae401ec3a8a2c007a3f2ed35  kernel/sql/mysql/cluster_db_schema.sql
 97ef2253452a05bf3e490680a0d385ce  kernel/sql/mysql/cluster_dfs_schema.sql
 fb2cd39e1b8a37668d9b45b51294da07  kernel/sql/mysql/cluster_schema.sql
-b418b4818efdc9f04ff00f769671ae0d  kernel/sql/mysql/kernel_schema.sql
+b8d3f216ac7fb19b1e1a239adb156132  kernel/sql/mysql/kernel_schema.sql
 f867022af48e3a4fd25cfe3e1dc0f332  kernel/sql/oracle/cluster_dfs_schema.sql
 29afd8df73eba555fd45c5094ddc396f  kernel/sql/oracle/cluster_dfs_schema_upgrade.sql
 1f160cf1375120d222db0f71f45ad2ea  kernel/sql/postgresql/cluster_dfs_schema.sql
 3476a249dab9f67fa94485ecf830ef20  kernel/sql/postgresql/cluster_dfs_schema_upgrade.sql
-3472279d003706bbd90a0c33901b926d  kernel/sql/postgresql/kernel_schema.sql
+e5d96610fb0befcd1e73d699d347a9cd  kernel/sql/postgresql/kernel_schema.sql
 fa16594ea5c3701eb27de5338356b766  kernel/sql/postgresql/sequence.sql.template
 3913cdc02f740c8df8425a332381f038  kernel/sql/postgresql/setval.sql
 5c9d5cac680c60494aeaf6a45c72979a  kernel/sql/sqlite/cleandata.sql
@@ -31795,7 +31795,7 @@ eefb436cccaf9cc200f8f516ac01e954  tests/tests/kernel/classes/uiswitch/expUISwitc
 a3c76d93104f3029db64d37470e30d9c  tests/tests/kernel/classes/uiswitch/expUISwitchTest.php
 dcf9f5f48075276b6b606c7f0b333719  tests/tests/kernel/classes/uiswitch/expUISwitchTestLanguageTest.php
 578f0c2da4dad48ad498d304d3bfab2b  tests/tests/kernel/classes/updatesql/CheckDbFilesVersionListTest.php
-c057599bd2e049a42b96f6fb0aca3ce1  tests/tests/kernel/classes/updatesql/KernelSchemaParityUpdateSqlTest.php
+aa564d223071883dcb07125c7b1133c4  tests/tests/kernel/classes/updatesql/KernelSchemaParityUpdateSqlTest.php
 b443457ea0c55aff9252b4c47b1614a1  tests/tests/kernel/classes/updatesql/PasswordHashWideningUpdateSqlTest.php
 b78f30c542438fe4894167ffd0e9e9ca  tests/tests/kernel/classes/updatesql/SixZeroPathSchemaUpdateSqlTest.php
 545bca455dbcd25517864554667cff29  tests/tests/kernel/classes/updatesql/UpdateSqlStorageEngineTest.php
