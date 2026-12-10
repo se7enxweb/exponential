@@ -28,11 +28,9 @@
     var observed = [];
     var lastJump = 0;
     // A bar that changes size during a jump (a header that shrinks once the page scrolls) moves the target with it
+    // (the jump's own scrolling is not restarted for it: settle() puts the target back once the scrolling stops)
     var resizeObserver = window.ResizeObserver ? new ResizeObserver(function () {
         measure();
-        if (Date.now() - lastJump < 2500) {
-            settle(true);
-        }
     }) : null;
     var reduced = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 
