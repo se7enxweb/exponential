@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Versiun %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Quest champ vegn mussà mo en la disposiziun en la lingia.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>In sper l'auter</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Champ</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Cuminaivel per tut las linguas</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Betg en questa versiun</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Identic en omadus linguas</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Omadus linguas vegnan mussadas ina sper l'autra, senza marcar pleds.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Vus n'avais betg la permissiun da leger la lingua %2 da la versiun %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>La versiun %1 n'ha betg la lingua %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Lingua da la versiun pli veglia</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Lingua da la versiun pli nova</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>La cumparegliaziun da duas translaziuns è disponibla en il design admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Infurmaziuns da l'object</translation>
     </message>
@@ -44935,6 +44987,10 @@ Sche Vus vulais trametter commentaris a l'approvader u guardar il status, duvrai
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>La cumparegliaziun da duas translaziuns è disponibla en il design admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Impussibel da crear ina nova versiun</translation>

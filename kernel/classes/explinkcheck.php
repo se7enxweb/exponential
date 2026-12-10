@@ -194,8 +194,7 @@ class expLinkCheck
             $siteURL = rtrim( trim( $siteURL ), '/' );
             if ( $siteURL === '' || self::kind( $siteURL ) !== 'web' )
                 continue;
-            $host = strtolower( (string)parse_url( $siteURL, PHP_URL_HOST ) );
-            $answer = $this->checkWeb( $siteURL . '/' . ltrim( $url, '/' ), $host );
+            $answer = $this->checkWeb( $siteURL . '/' . ltrim( $url, '/' ), self::origin( $siteURL ) );
             if ( $answer['result'] === self::VALID )
                 return self::result( self::VALID, 'answered by ' . $siteURL );
         }
@@ -208,10 +207,11 @@ class expLinkCheck
      * network (unless allowed), the connection pinned to the address that was checked, TLS verified.
      *
      * @param string $url
-     * @param string|null $allowedHost a host that may be private (the site's own address)
+     * @param string|null $allowedOrigin the origin (see origin()) of the site's own address, which may be private;
+     *        another port or scheme of the same host is not part of it
      * @return array see check()
      */
-    public function checkWeb( $url, $allowedHost = null )
+    public function checkWeb( $url, $allowedOrigin = null )
     {
         $redirects = 0;
         while ( true )
@@ -223,7 +223,8 @@ class expLinkCheck
                 return self::result( self::INVALID, 'not a web address: ' . $url );
 
             $ip = null;
-            if ( !$this->hostAllowed( $host, $allowedHost ) )
+            $ownOrigin = $allowedOrigin !== null && $allowedOrigin !== '' && self::origin( $url ) === $allowedOrigin;
+            if ( !$ownOrigin && !$this->hostAllowed( $host ) )
             {
                 $addresses = filter_var( $host, FILTER_VALIDATE_IP ) ? array( $host ) : (array)call_user_func( $this->resolver, $host );
                 if ( !$addresses )
@@ -268,6 +269,26 @@ class expLinkCheck
     }
 
     /**
+     * The origin of an address as scheme://host:port: scheme and host in lower case, the brackets of an IPv6 host
+     * kept, the default port of the scheme (http 80, https 443, ftp 21) when none is written. An address without
+     * scheme or host has none ('').
+     *
+     * @param string $url
+     * @return string
+     */
+    public static function origin( $url )
+    {
+        $parts = parse_url( (string)$url );
+        if ( !is_array( $parts ) || empty( $parts['scheme'] ) || empty( $parts['host'] ) )
+            return '';
+        $scheme = strtolower( $parts['scheme'] );
+        $host = strtolower( $parts['host'] );
+        $defaults = array( 'http' => 80, 'https' => 443, 'ftp' => 21 );
+        $port = isset( $parts['port'] ) ? (int)$parts['port'] : ( isset( $defaults[$scheme] ) ? $defaults[$scheme] : 0 );
+        return $scheme . '://' . $host . ( $port ? ':' . $port : '' );
+    }
+
+    /**
      * One request, after waiting HostDelay since the last request to the same host.
      */
     protected function request( $method, $url, $host, $ip )
@@ -288,8 +309,8 @@ class expLinkCheck
     }
 
     /**
-     * Whether a host may be tested whatever its addresses: the site's own address, or a host of
-     * AllowedPrivateHosts[].
+     * Whether a host may be tested whatever its addresses: a host of AllowedPrivateHosts[] (any port), or the
+     * optional $allowedHost.
      */
     public function hostAllowed( $host, $allowedHost = null )
     {

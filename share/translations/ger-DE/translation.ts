@@ -4832,6 +4832,46 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Version %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Dieses Feld wird nur im Inline-Layout angezeigt.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Nebeneinander</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Feld</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Für alle Sprachen gemeinsam</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Nicht in dieser Version</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>In beiden Sprachen identisch</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Die beiden Sprachen werden nebeneinander gezeigt, ohne Wörter zu markieren.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Sie dürfen die Sprache %2 der Version %1 nicht lesen.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Version %1 hat die Sprache %2 nicht.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Objekt Informationen</translation>
     </message>
@@ -5320,6 +5360,14 @@
         <translation>Neuere Version</translation>
     </message>
     <message>
+        <source>Language of the older version</source>
+        <translation>Sprache der älteren Version</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Sprache der neueren Version</translation>
+    </message>
+    <message>
         <source>Remove selected versions</source>
         <translation>Ausgewählte Versionen entfernen</translation>
     </message>
@@ -5354,6 +5402,10 @@
     <message>
         <source>No version was removed</source>
         <translation>Keine Version wurde entfernt</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Der Vergleich zweier Übersetzungen steht im Design admin4 zur Verfügung.</translation>
     </message>
 </context>
 <context>
@@ -50517,6 +50569,10 @@ Sie sollten entweder den Benutzer kontaktieren oder einen neuen Entwurf erstelle
     <message>
         <source>Toggle selection</source>
         <translation>Auswahl umkehren</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Der Vergleich zweier Übersetzungen steht im Design admin4 zur Verfügung.</translation>
     </message>
 </context>
 <context>

@@ -3871,6 +3871,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Leagan %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Ní thaispeántar an réimse seo ach sa leagan amach inlíne.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Taobh le taobh</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Réimse</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Comhroinnte ag gach teanga</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Níl sé sa leagan seo</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Mar a chéile sa dá theanga</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Taispeántar an dá theanga taobh le taobh, gan focail a mharcáil.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Níl cead agat an teanga %2 de leagan %1 a léamh.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Níl an teanga %2 ag leagan %1.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Teanga an leagain níos sine</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Teanga an leagain níos nuaí</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Tá comparáid idir dhá aistriúchán ar fáil sa dearadh admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Faisnéis na hoibiachta</translation>
     </message>
@@ -44874,6 +44926,10 @@ Más mian leat nótaí tráchta a sheoladh chuig an gceadaitheoir nó an stádas
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Tá comparáid idir dhá aistriúchán ar fáil sa dearadh admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Ní féidir leagan nua a chruthú</translation>

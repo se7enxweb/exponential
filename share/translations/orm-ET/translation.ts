@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Fooyya'iinsa %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Dirreen kun qindaa'ina sararaa keessaa qofa agarsiifama.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Cinaa cinaatti</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Dirree</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Afaanota hundaan qoodama</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Fooyya'iinsa kana keessa hin jiru</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Afaanota lamaanuu keessatti wal-fakkaata</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Afaanonni lamaan cinaa cinaatti agarsiifamu, jecha mallatteessuu malee.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Afaan %2 fooyya'iinsa %1 dubbisuuf hayyama hin qabdan.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Fooyya'iinsa %1 afaan %2 hin qabu.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Afaan fooyya'iinsa dulloomaa</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Afaan fooyya'iinsa haaraa</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Hiikkaawwan lamaan wal bira qabuun dizaayinii admin4 keessatti argama.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Odeeffannoo wanta</translation>
     </message>
@@ -44935,6 +44987,10 @@ Yaada nama mirkaneessuuf ergu yookiin sadarkaa ilaaluu yoo barbaaddan URL armaan
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Hiikkaawwan lamaan wal bira qabuun dizaayinii admin4 keessatti argama.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Fooyya'iinsa haaraa uumuu hin dandeenye</translation>

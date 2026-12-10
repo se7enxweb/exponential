@@ -53,6 +53,7 @@ ClearCacheMethod[]=relating
 With `SmartCacheClear` on, publishing an `article` also clears the caches of `frontpage` objects above it, and of its
 own object, parent and relating objects. The possible methods, from the comments of `settings/viewcache.ini`, are
 `object`, `parent`, `relating`, `keyword`, `siblings`, `children`, `all` and `none`.
+A single method may also be written as `ClearCacheMethod=<method>`; it acts like a list with that one method. A value that is not one of these names is ignored and logged as a warning.
 
 ## cache-block
 

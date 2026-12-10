@@ -6472,10 +6472,11 @@ class eZContentObjectTreeNode extends eZPersistentObject
      * @param string $functionName Function name ( edit, read, remove, etc. )
      * @param int|bool $originalClassID Used to check access for object creation
      * @param int|bool $parentClassID Used to check access for object creation
-     * @param bool $returnAccessList Not used; kept for the signature of eZContentObject::checkAccess()
+     * @param bool $returnAccessList If true, a denied check returns the access list (what was required and the
+     *        policies that did not match, where there are any) instead of 0, as eZContentObject::checkAccess() does; the early denials for a missing user or a remove/move check still return 0
      * @param string|bool $language
      * @param int|bool $userID The user to check the access for; false for the current user
-     * @return int 1 if has access, 0 if not
+     * @return array|int 1 if has access, 0 if not, the access list if not and $returnAccessList is true
      */
     function checkAccess( $functionName, $originalClassID = false, $parentClassID = false, $returnAccessList = false, $language = false, $userID = false )
     {
@@ -6615,11 +6616,17 @@ class eZContentObjectTreeNode extends eZPersistentObject
                 $object = $currentNode->object();
                 if ( $object instanceof eZContentObject )
                 {
-                    return (int)$object->draftCreateAccess( $originalLanguage, $userID );
+                    // When it is denied and the access list was asked for, the list is returned like for any
+                    // other function: the access denied page reads it as an array.
+                    $draftCreateAccess = (int)$object->draftCreateAccess( $originalLanguage, $userID );
+                    if ( $draftCreateAccess || $returnAccessList === false )
+                    {
+                        return $draftCreateAccess;
+                    }
                 }
             }
 
-            return 0;
+            return $returnAccessList === false ? 0 : $accessResult['accessList'];
         }
         else
         {
@@ -6790,7 +6797,8 @@ class eZContentObjectTreeNode extends eZPersistentObject
                             if ( $access != 'allowed' )
                             {
                                 $access = 'denied';
-                                $limitationList = array ( 'Limitation' => $key );
+                                $limitationList = array ( 'Limitation' => $key,
+                                                          'Required' => $valueList );
                             }
                         } break;
 
@@ -6956,7 +6964,7 @@ class eZContentObjectTreeNode extends eZPersistentObject
                                                                    'ClassID' => $classID,
                                                                    'MainNodeID' => $currentNode->attribute( 'main_node_id' ) ),
                                      'PolicyList' => $policyList );
-                return 0;
+                return $returnAccessList === false ? 0 : $accessList;
             }
             else
             {

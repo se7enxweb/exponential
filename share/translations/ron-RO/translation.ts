@@ -3871,6 +3871,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Versiunea %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Acest câmp este afișat doar în aspectul în linie.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Alăturat</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Câmp</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Comun tuturor limbilor</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Nu există în această versiune</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Identic în ambele limbi</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Cele două limbi sunt afișate una lângă alta, fără marcarea cuvintelor.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Nu aveți permisiunea de a citi limba %2 a versiunii %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Versiunea %1 nu are limba %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Limba versiunii mai vechi</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Limba versiunii mai noi</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Compararea a două traduceri este disponibilă în designul admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Informații despre obiect</translation>
     </message>
@@ -44874,6 +44926,10 @@ Dacă doriți să trimiteți comentarii aprobatorului sau să vizualizați stare
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Compararea a două traduceri este disponibilă în designul admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Nu se poate crea o versiune nouă</translation>

@@ -145,8 +145,18 @@ class eZRangeOption
             return false;
         if ( $stop < $start )
             return 0;
-        // A small allowance for binary fractions: ( 0.3 - 0 ) / 0.1 is 2.9999999999999996
-        $count = floor( ( $stop - $start ) / $step + 1e-9 ) + 1;
+        // The count is checked before any further arithmetic, so a huge range costs nothing
+        $last = floor( ( $stop - $start ) / $step );
+        if ( $last + 1 > self::MAX_OPTION_COUNT )
+            return false;
+        // Allow only for binary rounding (( 0.3 - 0 ) / 0.1 is 2.9999999999999996), relative to the
+        // operands: a fixed allowance would lift 0.9999999999 over 1 and be too small for large ranges
+        $tolerance = 4 * PHP_FLOAT_EPSILON * max( abs( $start ), abs( $stop ), abs( $step ) );
+        if ( $start + ( $last + 1 ) * $step <= $stop + $tolerance )
+            $last++;
+        elseif ( $last > 0 && $start + $last * $step > $stop + $tolerance )
+            $last--;
+        $count = $last + 1;
         if ( $count > self::MAX_OPTION_COUNT )
             return false;
         return (int)$count;
@@ -159,6 +169,22 @@ class eZRangeOption
     static function scalarString( $value )
     {
         return is_scalar( $value ) ? (string)$value : '';
+    }
+
+    /*!
+     \return the digits after the decimal point of \a $value without trailing zeros, less the
+     exponent of an e notation ('0.25' is 2, '1.50' is 1, '3e-11' is 11, '12' is 0), clamped to
+     0..340; 0 for anything that is not a plain or exponent number.
+    */
+    private static function decimalPlaces( $value )
+    {
+        $value = trim( self::scalarString( $value ) );
+        if ( !preg_match( '/^[+-]?(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/', $value, $m ) || !is_numeric( $value ) )
+            return 0;
+        $places = strlen( rtrim( isset( $m[2] ) ? $m[2] : '', '0' ) );
+        if ( isset( $m[3] ) )
+            $places -= (int)$m[3];
+        return max( 0, min( 340, $places ) );
     }
 
     function decodeXML( $xmlString )
@@ -205,10 +231,12 @@ class eZRangeOption
                     if ( (float)$value != floor( (float)$value ) )
                         $integral = false;
                 }
+                // Round at least to 10 digits, more when start or step are written with more
+                $precision = max( 10, self::decimalPlaces( $startValue ), self::decimalPlaces( $stepValue ) );
                 for ( $n = 0; $n < $count; $n++ )
                 {
                     $value = $integral ? (int)$startValue + $n * (int)$stepValue
-                                       : round( (float)$startValue + $n * (float)$stepValue, 10 );
+                                       : round( (float)$startValue + $n * (float)$stepValue, $precision );
                     $this->addOption( array( 'value' => $value,
                                              'additional_price' => 0 ) );
                 }

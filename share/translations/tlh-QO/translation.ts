@@ -3874,6 +3874,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>chovnatlh %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>tlheghvam mIch mIw tlheghDaq neH 'anglu'.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>wa' Sum wa'</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>tlhegh</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Hol Hoch rap</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>chovnatlhvamDaq tu'lu'be'</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Holmey cha' rap</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Holmey cha' Sum wa' wa' 'anglu'; mu'mey wIvlu'be'.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>chovnatlh %1 Hol %2 DaladmeH chaw' Daghajbe'.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>chovnatlh %1 Hol %2 ghajbe'.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>chovnatlh ngo'qu' Hol</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>chovnatlh chu'qu' Hol</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>admin4 mIllogh nabDaq mughghach cha' juvmeH lo'laH.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Doch De&apos;</translation>
     </message>
@@ -44877,6 +44929,10 @@ chaw&apos;wI&apos;vaD ja&apos;ghachmey DangeH DaneHchugh pagh Dotlh DaleghmeH, b
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>admin4 mIllogh nabDaq mughghach cha' juvmeH lo'laH.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Qagh! chovnatlh chu&apos; chenmoHlu&apos;be&apos;</translation>

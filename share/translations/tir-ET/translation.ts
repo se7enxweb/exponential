@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>ሕታም %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>እዚ ሜዳ ኣብ ኣቀማምጣ ኣብ መስመር ጥራይ ይርአ።</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>ጎኒ ንጎኒ</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>ሜዳ</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>ንኩሉ ቋንቋታት ሓደ</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>ኣብዚ ሕታም የለን</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>ኣብ ክልተ ቋንቋታት ማዕረ</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>እቶም ክልተ ቋንቋታት ብዘይ ምልክት ቃላት ጎኒ ንጎኒ ይርኣዩ።</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>ነቲ ቋንቋ %2 ናይ ሕታም %1 ክትንብቡ ፍቓድ የብልኩምን።</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>ሕታም %1 ቋንቋ %2 የብሉን።</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>ቋንቋ ናይ ኣረጊት ሕታም</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>ቋንቋ ናይ ሓድሽ ሕታም</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ምንጽጽር ክልተ ትርጉማት ኣብ ዲዛይን admin4 ይርከብ።</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>ሓበሬታ ኣቕሓ</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ምንጽጽር ክልተ ትርጉማት ኣብ ዲዛይን admin4 ይርከብ።</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>ሓድሽ ሕታም ምፍጣር ኣይተኻእለን</translation>

@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>པར་གཞི་ %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>ཡིག་ཚན་འདི་ནང་གི་བཀོད་སྒྲིག་ནང་ཁོ་ན་སྟོན།</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>གཡས་གཡོན་ཟུང་སྟོན།</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>ཡིག་ཚན།</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>སྐད་ཡིག་ཚང་མའི་མཉམ་སྤྱོད།</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>པར་གཞི་འདིའི་ནང་མེད།</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>སྐད་ཡིག་གཉིས་ཀའི་ནང་འད་པ།</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>སྐད་ཡིག་གཉིས་པོ་གཡས་གཡོན་དུ་སྟོན་པ་ཡིན་ཞིང་། ཚིག་ལ་རྟགས་འགོད་མི་བྱེད།</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>པར་གཞི་ %1 གི་སྐད་ཡིག་ %2 ཀློག་པའི་ཆོག་མཆན་མེད།</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>པར་གཞི་ %1 ལ་སྐད་ཡིག་ %2 མེད།</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>པར་གཞི་རྙིང་བའི་སྐད་ཡིག</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>པར་གཞི་གསར་བའི་སྐད་ཡིག</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ཡིག་སྒྱུར་གཉིས་བསྡུར་བ་འདི་ admin4 ཇུས་འགོད་ནང་བེད་སྤྱོད་ཐུབ།</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>དངོས་པོའི་ཆ་འཕྲིན།</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ཡིག་སྒྱུར་གཉིས་བསྡུར་བ་འདི་ admin4 ཇུས་འགོད་ནང་བེད་སྤྱོད་ཐུབ།</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>པར་གཞི་གསར་པ་གསར་བཟོ་བྱེད་མ་ཐུབ།</translation>

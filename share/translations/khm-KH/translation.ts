@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>កំណែ %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>វាលនេះបង្ហាញតែក្នុងប្លង់ក្នុងជួរប៉ុណ្ណោះ។</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>ទន្ទឹមគ្នា</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>វាល</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>ចែករំលែកដោយគ្រប់ភាសា</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>មិនមាននៅក្នុងកំណែនេះ</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>ដូចគ្នាក្នុងភាសាទាំងពីរ</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>ភាសាទាំងពីរត្រូវបានបង្ហាញទន្ទឹមគ្នា ដោយមិនសម្គាល់ពាក្យ។</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>អ្នកមិនមានសិទ្ធិអានភាសា %2 នៃកំណែ %1 ទេ។</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>កំណែ %1 មិនមានភាសា %2 ទេ។</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>ភាសានៃកំណែចាស់ជាង</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>ភាសានៃកំណែថ្មីជាង</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ការប្រៀបធៀបការបកប្រែពីរមានក្នុងរចនាបថ admin4។</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>ព័ត៌មានវត្ថុ</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ការប្រៀបធៀបការបកប្រែពីរមានក្នុងរចនាបថ admin4។</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>មិនអាចបង្កើតកំណែថ្មីបានទេ</translation>

@@ -55,6 +55,7 @@ Ist `SmartCacheClear` eingeschaltet, leert das Veröffentlichen eines `article` 
 `frontpage`-Objekte sowie seines eigenen Objekts, des Elternobjekts und der darauf verweisenden Objekte. Die möglichen
 Methoden laut den Kommentaren von `settings/viewcache.ini` sind `object`, `parent`, `relating`, `keyword`, `siblings`,
 `children`, `all` und `none`.
+Eine einzelne Methode kann auch als `ClearCacheMethod=<methode>` geschrieben werden; sie wirkt wie eine Liste mit dieser einen Methode. Ein Wert, der keiner dieser Namen ist, wird ignoriert und als Warnung protokolliert.
 
 ## cache-block
 

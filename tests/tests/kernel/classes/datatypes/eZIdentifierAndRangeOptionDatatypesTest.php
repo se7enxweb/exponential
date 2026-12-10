@@ -137,6 +137,10 @@ class eZIdentifierAndRangeOptionDatatypesTest extends eZDatatypeTestCase
             'array posted' => array( array(), array( 'Size' ), '1', '10', '1', eZInputValidator::STATE_INVALID ),
             'empty, optional' => array( array(), '', '', '', '', eZInputValidator::STATE_ACCEPTED ),
             'empty, required' => array( $required, 'Size', '', '10', '1', eZInputValidator::STATE_INVALID ),
+            'empty numbers with a name, optional' => array( array(), 'Size', '', '', '', eZInputValidator::STATE_ACCEPTED ),
+            'empty numbers with a name, required' => array( $required, 'Size', '', '', '', eZInputValidator::STATE_INVALID ),
+            'partly filled, optional' => array( array(), 'Size', '1', '', '', eZInputValidator::STATE_INVALID ),
+            'numbers without a name, optional' => array( array(), '', '1', '10', '1', eZInputValidator::STATE_INVALID ),
             'empty, required collector' => array( array( 'is_required' => 1, 'is_information_collector' => 1 ), '', '', '', '', eZInputValidator::STATE_ACCEPTED ),
         );
     }
@@ -146,6 +150,17 @@ class eZIdentifierAndRangeOptionDatatypesTest extends eZDatatypeTestCase
     {
         $attribute = $this->objectAttribute( 'ezrangeoption', $classFields );
         $this->assertSame( $expected, $this->dataType( 'ezrangeoption' )->validateObjectAttributeHTTPInput( $this->postRange( $name, $start, $stop, $step ), 'ContentObjectAttribute', $attribute ) );
+    }
+
+    public function testRangeOptionPartialInputNamesTheMissingInput()
+    {
+        $attribute = $this->objectAttribute( 'ezrangeoption' );
+        $type = $this->dataType( 'ezrangeoption' );
+        foreach ( array( array( 'Size', '1', '', '' ), array( '', '1', '10', '1' ) ) as $row )
+        {
+            $this->assertSame( eZInputValidator::STATE_INVALID, $type->validateObjectAttributeHTTPInput( $this->postRange( $row[0], $row[1], $row[2], $row[3] ), 'ContentObjectAttribute', $attribute ) );
+            $this->assertSame( ezpI18n::tr( 'kernel/classes/datatypes', 'Missing range option input.' ), $attribute->validationError() );
+        }
     }
 
     public function testRangeOptionNotPosted()

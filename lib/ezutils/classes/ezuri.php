@@ -148,9 +148,9 @@ class eZURI
         $out = explode( "/", $str ); // Don't encode the slashes
         foreach ( $out as $i => $o )
         {
-            if ( preg_match( "#^[\(]([a-zA-Z0-9_]+)[\)]#", $o, $m ) )
+            if ( preg_match( "#^\(([a-zA-Z0-9_]+)\)$#D", $o, $m ) )
             {
-                // Don't encode '(' and ')' in user parameters
+                // Don't encode '(' and ')' of a segment that is a whole user parameter
                 $out[$i] = '(' . urlencode( $m[1] ) . ')';
             }
             else
@@ -288,14 +288,14 @@ class eZURI
             if ( !isset( $this->URIArray[$key] ) )
                 continue;
 
-            if ( preg_match( "/^[\(][a-zA-Z0-9_]+[\)]/", $this->URIArray[$key] ) )
+            if ( preg_match( "/^\(([a-zA-Z0-9_]+)\)$/D", $this->URIArray[$key], $match ) )
             {
                 if ( isset( $paramName, $paramValue ) )
                 {
                     $this->UserArray[ $paramName ] = $paramValue;
                     unset( $paramName, $paramValue );
                 }
-                $paramName = substr( $this->URIArray[$key], 1, strlen( $this->URIArray[$key] ) - 2 );
+                $paramName = $match[1];
                 if ( isset( $this->URIArray[$key+1] ) )
                 {
                     $this->UserArray[ $paramName ] = $this->URIArray[$key+1];

@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Верси %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Хӏара арена инлайн макетехь бен гуш яц.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Юххе-юххе</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Арена</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Массо меттанашна цхьаъ ду</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Хӏокху версехь яц</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Шина маттахь а цхьатерра ду</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Шиъ мотт юххе-юххе гойту, дешнаш билгалдоккхуш доцуш.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Шун %1 версин %2 мотт ешийта бакъо яц.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>%1 версехь %2 мотт яц.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Хьалхарчу версин мотт</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Керлачу версин мотт</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Шина гочдар дустар admin4 дизайнехь йиш ю.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Объектах лаьцна хаамаш</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Шина гочдар дустар admin4 дизайнехь йиш ю.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Керла верси кхолла таро ца хилла</translation>

@@ -125,8 +125,11 @@ liegt eine Adresse in einem privaten, Loopback-, Link-Local- oder anderweitig re
 127.0.0.0/8, 169.254.0.0/16, 192.168.0.0/16, `::1`, `fe80::/10` ...), bleibt der Link unentschieden, und nichts wird
 gesendet. Andernfalls könnte ein Link in Inhalten den Server dazu bringen, in sein eigenes Netz hineinzugreifen. Die
 Anfrage geht dann an genau die geprüfte Adresse, sodass der Name einen Augenblick später nicht woandershin zeigen kann.
-Ein Intranet, das getestet werden soll, wird in `AllowedPrivateHosts[]` eingetragen; die eigenen Adressen der Site aus
-`SiteURL[]` sind immer erlaubt.
+Ein Intranet, das getestet werden soll, wird in `AllowedPrivateHosts[]` eingetragen; von den eigenen Adressen der
+Site aus `SiteURL[]` darf nur der Ursprung (Schema, Host und Port, zum Beispiel `https://www.example.com:443`) privat
+sein. Eine Weiterleitung auf einen anderen Port oder ein anderes Schema dieses Hosts, zum Beispiel
+`http://www.example.com:6379`, wird wie jede andere Adresse aufgelöst und geprüft. Um eine solche Adresse absichtlich
+zu testen, tragen Sie ihren Host in `AllowedPrivateHosts[]` ein; das erlaubt den Host auf jedem Port.
 
 **Ein Host wird nicht überlastet.** Anfragen an denselben Host warten `HostDelay` Millisekunden, und ein Link, der vor
 weniger als `RecheckInterval` Sekunden geprüft wurde, wird übersprungen; den Teil zweimal hintereinander auszuführen,
@@ -354,7 +357,8 @@ Trenner am Ende ohnehin, für sie ändert die Einstellung also nichts.
 Die Optionen der Administrationsansichten sind View-Parameter, `/(name)/wert` (eine Suche, ein Filter, eine
 Sortierung). Manche Zeichen können in einem solchen Wert nicht unverändert reisen: Apache lehnt einen kodierten
 Schrägstrich (`%2F`) ab, der Kernel dekodiert die ganze Adresse (zweimal, solange `DecodeOnce` nicht eingeschaltet
-ist), bevor er sie an jedem `/` teilt, und ein Segment `(name)` beginnt den nächsten View-Parameter. Jede Ansicht
+ist), bevor er sie an jedem `/` teilt, und ein Segment, das genau `(name)` ist (Buchstaben, Ziffern und `_`), beginnt den nächsten
+View-Parameter; `(offset)x` ist ein gewöhnliches Segment. Jede Ansicht
 schreibt ihre Werte deshalb in einer einzigen umkehrbaren Kodierung, sodass eine Suche nach `example.com/a` ihren
 Schrägstrich behält:
 

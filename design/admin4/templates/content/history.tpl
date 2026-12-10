@@ -29,6 +29,7 @@
      $base = concat( '/content/history/', $object.id, '/', $object.current_version )
      $seen = first_set( $content_versions, array() )
      $show_diff = and( is_set( $diff ), is_set( $oldVersion ), is_set( $newVersion ) )
+     $cross_language = and( is_set( $compare_layout ), eq( $compare_layout, 'languages' ) )
      $status_text = hash( 'draft', 'Draft'|i18n( 'design/admin/content/history' ),
                           'published', 'Published'|i18n( 'design/admin/content/history' ),
                           'pending', 'Pending'|i18n( 'design/admin/content/history' ),
@@ -107,13 +108,23 @@
 <div class="a4-section-head">
     <h2 class="a4-h2" id="history-diff-title">{'Differences between versions %oldVersion and %newVersion'|i18n( 'design/admin/content/history',, hash( '%oldVersion', $oldVersion, '%newVersion', $newVersion ) )|wash}</h2>
     <a class="a4-btn a4-btn-small" href={concat( $base, $suffix )|ezurl}>{'Close the comparison'|i18n( 'design/admin/content/history' )}</a>
+    {if $cross_language}
+    <p>{'The two languages are shown next to each other, without marking words.'|i18n( 'design/admin/content/history' )}</p>
+    {else}
     <p>{'Removed text is struck through, added text is underlined. Choose how the changes are shown:'|i18n( 'design/admin/content/history' )}</p>
+    {/if}
 </div>
+{if $cross_language}
+<div id="diffview" class="languages">
+{include uri='design:content/history_compare_languages.tpl' fields=$compare_fields old=$oldVersion new=$newVersion old_language=$oldLanguage new_language=$newLanguage}
+</div>
+{else}
 <ul class="a4-tabs a4-content-history-js-only" id="history-diff-modes" hidden>
     <li><button type="button" class="is-current" data-mode="inlinechanges" aria-pressed="true">{'Inline changes'|i18n( 'design/admin/content/history' )}</button></li>
     <li><button type="button" data-mode="blockchanges" aria-pressed="false">{'Block changes'|i18n( 'design/admin/content/history' )}</button></li>
     <li><button type="button" data-mode="previous" aria-pressed="false">{'Old version'|i18n( 'design/admin/content/history' )}</button></li>
     <li><button type="button" data-mode="latest" aria-pressed="false">{'New version'|i18n( 'design/admin/content/history' )}</button></li>
+    <li><button type="button" data-mode="sidebyside" aria-pressed="false">{'Side by side'|i18n( 'design/admin/content/history' )}</button></li>
 </ul>
 <div id="diffview" class="inlinechanges">
 <ul class="a4-cards">
@@ -123,10 +134,16 @@
         <div class="attribute-view-diff">
             {attribute_diff_gui view=diff attribute=$attr old=$oldVersion new=$newVersion diff=$diff[$attr.contentclassattribute_id]}
         </div>
+        {if is_set( $diff[$attr.contentclassattribute_id] )}
+        <div class="a4-content-history-sidebyside" hidden>
+            {include uri='design:content/history_compare_side.tpl' diff=$diff[$attr.contentclassattribute_id] old=$oldVersion new=$newVersion old_language=$oldLanguage new_language=$newLanguage}
+        </div>
+        {/if}
     </li>
 {/foreach}
 </ul>
 </div>
+{/if}
 </section>
 {/if}
 
@@ -331,30 +348,40 @@
     <h2 class="a4-h2" id="history-compare-title">{'Compare two versions'|i18n( 'design/admin/content/history' )}</h2>
     <p class="a4-help">{'Only the versions whose content you may read are offered.'|i18n( 'design/admin/content/history' )}</p>
     <div class="a4-content-history-compare">
+        {def $default_language = first_set( $diff_language, $object.initial_language_code )}
         <div class="a4-field">
             <label for="history-from">{'Older version'|i18n( 'design/admin/content/history' )}</label>
-            <select id="history-from" name="FromVersion">
+            <select id="history-from" name="FromVersion" data-language-select="history-from-language">
             {foreach $object.versions as $ver}{if $seen|contains( $ver.version )}
-                <option value="{$ver.version}"{if eq( $ver.version, $selectOldVersion )} selected="selected"{/if}>{'Version %number'|i18n( 'design/admin/content/history',, hash( '%number', $ver.version ) )} &ndash; {$status_text[first_set( $status_names[$ver.status], 'draft' )]|wash}</option>
+                <option value="{$ver.version}" data-languages="{foreach $ver.language_list as $translation}{$translation.language_code|wash}{delimiter} {/delimiter}{/foreach}"{if eq( $ver.version, $selectOldVersion )} selected="selected"{/if}>{'Version %number'|i18n( 'design/admin/content/history',, hash( '%number', $ver.version ) )} &ndash; {$status_text[first_set( $status_names[$ver.status], 'draft' )]|wash}</option>
             {/if}{/foreach}
+            </select>
+        </div>
+        <div class="a4-field">
+            <label for="history-from-language">{'Language of the older version'|i18n( 'design/admin/content/history' )}</label>
+            <select id="history-from-language" name="FromLanguage">
+            {foreach $object.languages as $lang}
+                <option value="{$lang.locale|wash}"{if eq( first_set( $oldLanguage, $default_language ), $lang.locale )} selected="selected"{/if}>{$lang.name|wash}</option>
+            {/foreach}
             </select>
         </div>
         <div class="a4-field">
             <label for="history-to">{'Newer version'|i18n( 'design/admin/content/history' )}</label>
-            <select id="history-to" name="ToVersion">
+            <select id="history-to" name="ToVersion" data-language-select="history-to-language">
             {foreach $object.versions as $ver}{if $seen|contains( $ver.version )}
-                <option value="{$ver.version}"{if eq( $ver.version, $selectNewVersion )} selected="selected"{/if}>{'Version %number'|i18n( 'design/admin/content/history',, hash( '%number', $ver.version ) )} &ndash; {$status_text[first_set( $status_names[$ver.status], 'draft' )]|wash}</option>
+                <option value="{$ver.version}" data-languages="{foreach $ver.language_list as $translation}{$translation.language_code|wash}{delimiter} {/delimiter}{/foreach}"{if eq( $ver.version, $selectNewVersion )} selected="selected"{/if}>{'Version %number'|i18n( 'design/admin/content/history',, hash( '%number', $ver.version ) )} &ndash; {$status_text[first_set( $status_names[$ver.status], 'draft' )]|wash}</option>
             {/if}{/foreach}
             </select>
         </div>
         <div class="a4-field">
-            <label for="history-diff-language">{'Translation'|i18n( 'design/admin/content/history' )}</label>
-            <select id="history-diff-language" name="Language">
+            <label for="history-to-language">{'Language of the newer version'|i18n( 'design/admin/content/history' )}</label>
+            <select id="history-to-language" name="ToLanguage">
             {foreach $object.languages as $lang}
-                <option value="{$lang.locale|wash}"{if and( is_set( $diff_language ), eq( $diff_language, $lang.locale ) )} selected="selected"{/if}>{$lang.name|wash}</option>
+                <option value="{$lang.locale|wash}"{if eq( first_set( $newLanguage, $default_language ), $lang.locale )} selected="selected"{/if}>{$lang.name|wash}</option>
             {/foreach}
             </select>
         </div>
+        <input type="hidden" name="Language" value="{$default_language|wash}" />
         <div class="a4-field">
             <button type="submit" class="a4-btn a4-btn-primary" name="DiffButton" value="1">{'Show differences'|i18n( 'design/admin/content/history' )}</button>
         </div>

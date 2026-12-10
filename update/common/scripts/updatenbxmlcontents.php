@@ -36,13 +36,11 @@ $optIterationSleep = $options['iteration-sleep'] ? (int)$options['iteration-slee
 $optIterationLimit = $options['iteration-limit'] ? (int)$options['iteration-limit'] : 100;
 $verboseLevel = $script->verboseOutputLevel();
 
-$limit = array(
-    "offset" => 0,
-    "limit" => $optIterationLimit,
-);
-
 $script->initialize();
 $db = eZDB::instance();
+$access = eZSiteAccess::current();
+$cli->output( "Siteaccess: {$access['name']}, database: {$db->DB}" );
+$cli->output();
 
 if ( $optDryRun )
 {
@@ -79,6 +77,69 @@ function updateEzxmlNonbreakSpaces( $attribute, $optDryRun, $verbose )
     }
 }
 
+/**
+ * Converts the "&amp;nbsp;" of the ezxmltext attributes in batches.
+ *
+ * Every batch continues behind the highest (id, version) of the batch before. A row whose entity is outside a
+ * paragraph or header keeps matching the selection, so an offset that grows by the batch size would read rows twice
+ * or skip them, and a selection that is read again from the start would never end.
+ *
+ * @param eZDBInterface $db
+ * @param eZCLI $cli
+ * @param int $batchSize
+ * @param int $sleep Seconds to wait between two batches
+ * @param bool $dryRun
+ * @param int $verbose
+ * @return int|false Number of rows handled, false if reading failed
+ */
+function updateEzxmlNonbreakSpaceBatches( $db, $cli, $batchSize, $sleep, $dryRun, $verbose )
+{
+    $count = 0;
+    $lastId = 0;
+    $lastVersion = 0;
+    while ( true )
+    {
+        $rows = $db->arrayQuery(
+            "SELECT id, contentobject_id, version, data_text " .
+            "FROM ezcontentobject_attribute attr " .
+            "WHERE data_type_string='ezxmltext' AND data_text LIKE '%&amp;nbsp;%' " .
+            "AND ( id > " . (int)$lastId . " OR ( id = " . (int)$lastId . " AND version > " . (int)$lastVersion . " ) ) " .
+            "ORDER BY id, version",
+            array( "limit" => $batchSize, "offset" => 0 )
+        );
+        if ( !is_array( $rows ) )
+        {
+            $cli->error( "Reading the xml attributes failed: " . $db->errorMessage() );
+            return false;
+        }
+        if ( count( $rows ) == 0 )
+        {
+            break;
+        }
+
+        $db->begin();
+        foreach ( $rows as $attribute )
+        {
+            updateEzxmlNonbreakSpaces( $attribute, $dryRun, $verbose );
+            $lastId = (int)$attribute['id'];
+            $lastVersion = (int)$attribute['version'];
+            $count += 1;
+        }
+        $db->commit();
+
+        $cli->output( "." );
+
+        if ( count( $rows ) < $batchSize )
+        {
+            // A short batch is the last one.
+            break;
+        }
+        sleep( $sleep );
+    }
+
+    return $count;
+}
+
 if ( !$options['n'] )
 {
     $cli->output();
@@ -96,27 +157,11 @@ $attributeCount = $attributeCount[0]['count'];
 
 $cli->output( "Number of xml attributes to update: " . $attributeCount );
 
-// main loop
-do {
-    $rows = $db->arrayQuery(
-        "SELECT id, contentobject_id, version, data_text " .
-        "FROM ezcontentobject_attribute attr " .
-        "WHERE data_type_string='ezxmltext' AND data_text LIKE '%&amp;nbsp;%' ",
-        $limit
-    );
-
-    $db->begin();
-    foreach ( $rows as $attribute )
-    {
-        updateEzxmlNonbreakSpaces( $attribute, $optDryRun, $verboseLevel );
-    }
-    $db->commit();
-
-    $cli->output(".");
-
-    $limit["offset"] += $optIterationLimit;
-    sleep( $optIterationSleep );
-} while ( count($rows) == $optIterationLimit );
+$handled = updateEzxmlNonbreakSpaceBatches( $db, $cli, $optIterationLimit, $optIterationSleep, $optDryRun, $verboseLevel );
+if ( $handled === false )
+{
+    $script->shutdown( 1 );
+}
 
 $cli->output( "Update has been completed." );
 

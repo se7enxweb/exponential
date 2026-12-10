@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Versioun %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Dëst Feld gëtt nëmmen an der Inline-Mise en page ugewisen.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Niewentenee</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Feld</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Vun alle Sproochen gedeelt</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Net an dëser Versioun</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Identesch an deenen zwou Sproochen</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Déi zwou Sproochen ginn niewentenee ugewisen, ouni Wierder ze markéieren.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Dir däerft d'Sprooch %2 vun der Versioun %1 net liesen.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>D'Versioun %1 huet d'Sprooch %2 net.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Sprooch vun der méi ale Versioun</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Sprooch vun der méi neier Versioun</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>De Verglach vun zwou Iwwersetzunge ass am Design admin4 verfügbar.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Objetsinformatioun</translation>
     </message>
@@ -44935,6 +44987,10 @@ Wann Dir dem Approbateur e Kommentar schécke wëllt oder de Status gesinn wëll
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>De Verglach vun zwou Iwwersetzunge ass am Design admin4 verfügbar.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Eng nei Versioun kann net erstallt ginn</translation>

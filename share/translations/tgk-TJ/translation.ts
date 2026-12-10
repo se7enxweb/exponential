@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Версия %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Ин майдон танҳо дар тарҳбандии дарунсатрӣ нишон дода мешавад.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Паҳлӯ ба паҳлӯ</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Майдон</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Барои ҳамаи забонҳо умумӣ</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Дар ин версия нест</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Дар ҳар ду забон якхела</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Ду забон паҳлӯ ба паҳлӯ нишон дода мешаванд, бе ишораи калимаҳо.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Шумо барои хондани забони %2 дар версияи %1 иҷозат надоред.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Забони %2 дар версияи %1 вуҷуд надорад.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Забони версияи кӯҳнатар</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Забони версияи навтар</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Муқоисаи ду тарҷума дар тарҳи admin4 дастрас аст.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Маълумот дар бораи объект</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Муқоисаи ду тарҷума дар тарҳи admin4 дастрас аст.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Версияи нав эҷод карда нашуд</translation>

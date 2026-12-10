@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Versi %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Medan ini hanya dipaparkan dalam susun atur sebaris.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Bersebelahan</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Medan</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Dikongsi oleh semua bahasa</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Tiada dalam versi ini</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Sama dalam kedua-dua bahasa</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Kedua-dua bahasa dipaparkan bersebelahan, tanpa penandaan perkataan.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Anda tidak dibenarkan membaca bahasa %2 bagi versi %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Versi %1 tidak mempunyai bahasa %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Bahasa versi yang lebih lama</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Bahasa versi yang lebih baharu</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Perbandingan dua terjemahan tersedia dalam reka bentuk admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Maklumat objek</translation>
     </message>
@@ -44935,6 +44987,10 @@ Jika anda mahu menghantar komen kepada pelulus atau melihat status, gunakan URL 
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Perbandingan dua terjemahan tersedia dalam reka bentuk admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Tidak dapat mencipta versi baharu</translation>

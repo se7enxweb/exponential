@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>ვერსია %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>ეს ველი მხოლოდ ერთსტრიქონიან განლაგებაშია ნაჩვენები.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>გვერდიგვერდ</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>ველი</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>საერთოა ყველა ენისთვის</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>ამ ვერსიაში არ არის</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>იდენტურია ორივე ენაზე</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>ორი ენა ნაჩვენებია ერთმანეთის გვერდით, სიტყვების მონიშვნის გარეშე.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>თქვენ არ გაქვთ უფლება, წაიკითხოთ ენა %2 (ვერსია %1).</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>ვერსიას %1 ენა %2 არ აქვს.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>ძველი ვერსიის ენა</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>ახალი ვერსიის ენა</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ორი თარგმანის შედარება ხელმისაწვდომია admin4 დიზაინში.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>ინფორმაცია ობიექტის შესახებ</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ორი თარგმანის შედარება ხელმისაწვდომია admin4 დიზაინში.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>ახალი ვერსიის შექმნა ვერ მოხერხდა</translation>

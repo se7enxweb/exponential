@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Yamre %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Fowru oo hollitee tan e tolno inline.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Gooto jooni gooto</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Fowru</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Ko ɗemɗe fuu kawri</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Alaa e yamre ndee</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Ko wootere e ɗemɗe ɗiɗi</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Ɗemɗe ɗiɗi ɗen cuɓɓitee gooto jooni gooto, kelle cumanaaka.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>A waawaa janngude ɗemngal %2 yamre %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Yamre %1 alaa ɗemngal %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Ɗemngal yamre ko ɓuri ɓooyde</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Ɗemngal yamre ko ɓuri kesum</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Fotde firooji ɗiɗi ena woodi e tolno admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Anndinol huunde</translation>
     </message>
@@ -44935,6 +44987,10 @@ So a yiɗi neldude tinndinooje e jaɓoowo walla yiyde ngonka, huutoy URL les.</t
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Fotde firooji ɗiɗi ena woodi e tolno admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Yamre kesum tagaaka</translation>
