@@ -31317,7 +31317,7 @@ e62e3b5bdcbdca8fd01da7d7aaf9fa09  tests/tests/kernel/classes/graphql/expGraphQLM
 a449c93f8113c0766b621e201007b5d8  tests/tests/kernel/classes/graphql/expGraphQLRateLimiterTest.php
 8f7c924d58c9d71d2558ce369ff50168  tests/tests/kernel/classes/graphql/expGraphQLRealTimeTest.php
 4dfaca8483fbf87cd5c8ee8f9ace7495  tests/tests/kernel/classes/graphql/expGraphQLReplicaRequestTest.php
-88d43a5bbb886847c18ea3cce79a7a15  tests/tests/kernel/classes/graphql/expGraphQLResponseCacheTest.php
+e962bf1f25ca62dc80556c7298749a31  tests/tests/kernel/classes/graphql/expGraphQLResponseCacheTest.php
 5b9810ab39de4662ce863c4f45a2ee3f  tests/tests/kernel/classes/graphql/expGraphQLRestTest.php
 7d9ce70279162f3c3b3525887e4945e7  tests/tests/kernel/classes/graphql/expGraphQLSchemaTest.php
 9577b4ba82f5096dfd7588c0983283a7  tests/tests/kernel/classes/graphql/expGraphQLSearchTest.php
