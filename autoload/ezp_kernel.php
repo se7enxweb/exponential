@@ -1526,6 +1526,7 @@ return array(
       'expGraphQLPreviewToken'                                       => 'kernel/classes/graphql/expgraphqlpreviewtoken.php',
       'expGraphQLPublicKey'                                          => 'kernel/classes/graphql/expgraphqlpublickey.php',
       'expGraphQLRateLimiter'                                        => 'kernel/classes/graphql/expgraphqlratelimiter.php',
+      'expGraphQLReplicaRequest'                                     => 'kernel/classes/graphql/expgraphqlreplicarequest.php',
       'expGraphQLRepository'                                         => 'kernel/classes/graphql/expgraphqlrepository.php',
       'expGraphQLResponseCache'                                      => 'kernel/classes/graphql/expgraphqlresponsecache.php',
       'expGraphQLRestController'                                     => 'kernel/classes/graphql/rest/expgraphqlrestcontroller.php',
