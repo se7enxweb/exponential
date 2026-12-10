@@ -313,6 +313,126 @@ filter, date formats, extra stylesheets and head scripts, `Strip*`).
 Everything about it, from usage to the class reference, design tokens, the PHP API and extension points:
 [The outline browser](../features/6.0/outline-browser.md). For readers: [Browsing a page as an outline](../help/outline-browser.md).
 
+## The content of a node
+
+The OPML layout and the outline browser show more than the rendered page: the **content of the page's node**, its
+attributes grouped as the class groups them in the editor (the class attribute categories of
+`content.ini [ClassAttributeSettings] CategoryList`: *Content*, *Meta* ...; an attribute without a category or with
+one that is not listed belongs to `DefaultCategory`). After the page come one outline node per category, in the
+order the class gives them and named with the category's name, and under each the attributes in class order, by
+their names. A rich text keeps its structure (headings with what follows them, paragraphs, list items, tables, links
+and embedded images), tags link to their tag pages, related objects to their pages, dates carry `created="..."`:
+
+```xml
+<outline text="Content">
+  <outline text="Title: Power-up Smoothie"/>
+  <outline text="Image: Power-up Smoothie" type="link" url="https://example.com/var/.../power-up-smoothie.jpg"/>
+  <outline text="Body text">
+    <outline text="INGREDIENTS">
+      <outline text="85g / 3 ounces organic baby spinach"/>
+      ...
+    </outline>
+  </outline>
+  <outline text="Preparation time: 10"/>
+  <outline text="Calories (per serving): 261"/>
+  <outline text="Tags">
+    <outline text="Health" type="link" url="https://example.com/tags/view/Topics/Health"/>
+  </outline>
+</outline>
+<outline text="Meta">
+  <outline text="Autoplay: No"/>
+</outline>
+```
+
+Every **card or item that is nothing but a link to a node of the site** (a teaser in a block, a list item that is a
+link) carries that node's groups too. The address is read through the URL alias system (with the siteaccess's path
+prefix and URI part), so `https://example.com/fitness/running-free` and `/react/fitness/running-free` lead to the
+same node. In OPML the groups are under the card, the first time a node is linked (a second card for the same node,
+and a card for the page itself, get no copy), with one level of values (`LinkedNodeDepth`). In the outline browser
+such a card opens: its content loads from `/layout/set/outline/<its path>/(fragment)/children` when it opens,
+and that fragment is the node's groups, its own page when it has a layout of its own (an Exponential Layouts page:
+its blocks are no attributes), then its *Sub items*, each of which opens the same way, level by level, down to
+`[outline] MaxSubtreeDepth` page levels. The fragment is cached per node, depth, language, roles and siteaccess and
+expires when content below the node is published (`subtree_expiry`). *Sub items* is shown only when there is a page
+the reader may see under the node.
+
+What the reader may not read stays out: a node without read access gives no groups, a related or embedded object the
+user may not read is left out, and the outline is written for the user who asks (the outline browser's caches are
+keyed by roles and limitations; an anonymous visitor gets an anonymous outline). Never in the outline: empty
+attributes, the attributes of information collectors (form fields), user accounts and the other datatypes in
+`SkipDatatypes[]`, and e-mail addresses unless `PublicEmailAttributes[]` names the class attribute. The attributes
+are the object's current version in the language the siteaccess shows. The print layout is unchanged: it prints the
+page.
+
+```ini
+# settings/override/layout.ini.append.php
+[LayoutSetSettings]
+# enabled or disabled: the content of nodes in the OPML layout and the outline browser
+NodeContent=enabled
+# inline (OPML: the groups under the card), lazy (the outline browser: loaded when opened) or none
+LinkedNodeContent=inline
+# levels of values an attribute keeps (0: all): the page's node, a linked node
+NodeDepth=0
+LinkedNodeDepth=1
+# the most items of node content in one outline, the most linked nodes read (0: no limit)
+MaxItems=2000
+MaxLinkedNodes=60
+
+[outline]
+LinkedNodeContent=lazy
+```
+
+### The datatype handlers
+
+What an attribute becomes is up to its datatype's **handler**, a class named in `layout.ini [OutlineDatatypes]`:
+
+| Datatype | Handler | In the outline |
+|---|---|---|
+| ezstring, eztext, ezisbn, ezidentifier | `expOutlineTextHandler` | "Name: text"; a text of several paragraphs: a node with one item per paragraph |
+| ezxmltext, ezrichtext | `expOutlineRichTextHandler` | its structure: headings as parents, paragraphs and list items as items, links (url, node, object, href) as links, tables as "a \| b" rows, embedded images as image links, other embeds as links to their pages |
+| ezurl | `expOutlineUrlHandler` | "Name: link text" linking to the address |
+| eztags | `expOutlineTagsHandler` | a link per tag to its tag page (`/tags/view/...`) |
+| ezkeyword | `expOutlineKeywordHandler` | an item per keyword |
+| ezdate, ezdatetime | `expOutlineDateHandler` | "Name: date" in the locale's format, `created="..."` |
+| ezimage | `expOutlineImageHandler` | "Name: alternative text (or file name)" linking to the `ImageAlias` (reference) |
+| ezobjectrelation, ezobjectrelationlist | `expOutlineRelationHandler` | a link per readable related object to its page |
+| ezauthor | `expOutlineAuthorHandler` | the names (never the e-mail addresses) |
+| ezinteger, ezfloat, ezprice, ezboolean, ezselection, ezcountry, eztime | `expOutlineValueHandler` | "Name: value" (numbers and prices in the locale's format, Yes/No, the names of the options) |
+| ezbinaryfile, ezmedia | `expOutlineFileHandler` | "Name: file name" linking to its download |
+| ezemail | `expOutlineEmailHandler` | left out, unless `PublicEmailAttributes[]` names it |
+| anything else | `expOutlineStringHandler` (`DefaultHandler`) | "Name: value" when the datatype's `toString()` is plain words; a document of fields (xrowmetadata) as "field: value" items; markup, serialized data and the like are left out |
+
+To add one (a datatype of an extension, or another way to show a kernel datatype), write a class that extends
+`expOutlineDatatypeHandler`, let the extension's autoload find it, and name it in the extension's
+`settings/layout.ini.append.php`:
+
+```php
+<?php
+class myRatingOutlineHandler extends expOutlineDatatypeHandler
+{
+    public function outline( $attribute, expNodeContentOutline $outline )
+    {
+        $rating = $attribute->content();
+        // "Rating: 4.5 of 5 (12 votes)"
+        return $outline->valueItem( $attribute, sprintf( '%.1f of 5 (%d votes)', $rating->attribute( 'rounded_average' ), $rating->attribute( 'rating_count' ) ) );
+    }
+}
+```
+
+```ini
+[OutlineDatatypes]
+Handler[ezsrrating]=myRatingOutlineHandler
+# Handler[ezmatrix]=none leaves a datatype out
+```
+
+`$outline` gives what a handler writes with: `element( $text, $url )`, `valueItem( $attribute, $value, $url )`
+("Name: value"), `listItem( $attribute, $children )` (a node named after the attribute), `name()`, `url()` (a path as a
+full address with the siteaccess), `nodeUrl()`, `readableNode()`, `readableObjectNode()`, `readableObject()` (null for
+what the user may not read), `urlById()`, `image( $attribute, $alias )`, `formatDate()`, `translate()`,
+`setting()`. Return `null` to leave the attribute out; an empty attribute never reaches a handler. Each handler is
+tested without a database in `tests/tests/kernel/classes/pageoutline/expNodeContentOutlineTest.php`: copy a test there
+for yours.
+
 ## Exponential Layouts pages
 
 On a site with Exponential Layouts, many pages are not drawn by their content view. The front page, a landing page or

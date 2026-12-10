@@ -24,7 +24,8 @@ A statement runs on the replica only when **all** of these hold. Anything else r
 3. The request has written nothing yet. The first `INSERT`, `UPDATE`, `DELETE`, `BEGIN`, `LOCK`, `SET` or any other
    statement that is not such a `SELECT` pins the rest of the request to the primary, so a request reads what it wrote.
 4. The request is a web request (PHP-FPM, Apache or a Velocity worker) with the method `GET` or `HEAD`. Cronjobs,
-   scripts and console commands always use the primary, and so does every `POST`.
+   scripts and console commands always use the primary, and so does every `POST`, with one exception: a `POST` to
+   the GraphQL end point `/api/graphql` whose document holds queries alone (below).
 5. The visitor is not signed in (no `is_logged_in` cookie). Editors always read the primary, so they see their own
    work at once.
 6. The replica is current. Each engine checks this differently (below), with the first statement of the request that
@@ -42,6 +43,33 @@ An explicit `eZDBInterface::SERVER_MASTER` always reads the primary; `SERVER_SLA
 permission checks with temporary tables) is only a wish, and the rule above decides.
 
 The DFS cluster backend (`file.ini`, `config.cluster.php`) has its own connection and keeps reading the primary.
+
+### GraphQL queries sent as POST
+
+A GraphQL client sends its queries as `POST`, so before this exception every query of a headless front end (the
+React and Next.js starters, server-side rendering) read the primary, even for visitors who are not signed in. A
+`POST` to `/api/graphql` (not `/api/graphql/subscribe`, not the session end point `graphql/query`) reads from the
+replica under rules 1 to 3 and 6 above when **all** of these hold (`expGraphQLReplicaRequest`):
+
+- No session: no `is_logged_in` cookie and no session cookie (`[Session] SessionNamePrefix`, `eZSESSID` by default,
+  or `PHPSESSID`).
+- No credentials: no `Authorization` (OAuth token), no `X-Api-Key`, no HTTP basic authentication. A client that
+  writes reads what it wrote.
+- The body is JSON (`application/json`, or no type and a body that starts with `{`) or `application/graphql`, at
+  most 100 000 bytes. A form, a multipart upload (always a mutation) and a JSON list (a batch) read the primary.
+- The document parses, holds at least one operation, and **every** operation in it is a `query`; besides
+  operations it defines only fragments. A document with a `mutation` or a `subscription` anywhere in it reads the
+  primary, whichever operation `operationName` picks. Comments and strings that contain these words do not count:
+  the document is parsed, not searched.
+- A persisted query (`id`, or `extensions.persistedQuery.sha256Hash` without the text) is read from the store of
+  persisted queries and judged by its stored text. An id the store does not know, or a text that is not the text of
+  its hash, reads the primary.
+
+A query that writes after all (the first statement that is not a plain `SELECT`) pins the rest of the request to the
+primary, as for a `GET`.
+
+This applies to PostgreSQL, MySQL and MariaDB, and SQL Server. ezoracle's `eZOracleDB` has its own request rule and
+keeps every `POST` on the primary.
 
 ## Settings for every engine
 
