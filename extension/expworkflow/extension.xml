@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<software>
+    <metadata>
+        <name>Exponential workflow designer (expworkflow)</name>
+        <version>0.1.0</version>
+        <copyright>Copyright CJW Network and Exponential Foundation. All rights reserved.</copyright>
+        <license>GNU General Public License v2.0 (or any later version)</license>
+        <info_url>https://github.com/se7enxweb/exponential</info_url>
+        <description>Editorial workflows for Exponential: stages, transitions and actions defined as data, validated before they are saved. Long-running work runs on expqueue.</description>
+    </metadata>
+
+</software>
