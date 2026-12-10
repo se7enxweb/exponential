@@ -58,6 +58,7 @@ ausgegraut oder gar nicht angezeigt.
 | [Systemseiten als Lesezeichen](systemseiten-als-lesezeichen.md) | Einrichtung, Hilfe, Audit-Protokoll oder eine gefilterte Liste in Ihren Lesezeichen behalten, in Ordnern neben Ihren Inhalten |
 | [Veröffentlichen, Versionen und der Papierkorb](veroeffentlichen-und-versionen.md) | Veröffentlichen, Entwürfe aufbewahren, zu einer älteren Version zurückkehren, verbergen, entfernen und wiederherstellen |
 | [Suchen](suchen.md) | Inhalte in der Administration und auf der Site finden |
+| [Eine Seite drucken und ihre Gliederung](drucken-und-gliederungen.md) | Jede Seite als sauberes Papier mit ihren Links am Ende drucken oder ihre Gliederung als OPML-Datei speichern |
 | [Sprachen](sprachen.md) | Inhalte übersetzen und die Sprache der Administration selbst wählen |
 | [Der Layout-Editor](layout-editor.md) | Die Blöcke einer Seite in Zonen anordnen und das Layout veröffentlichen |
 | [URLs migrieren](urls-migrieren.md) | Die alten Adressen einer Website nach einem Umzug erhalten: sammeln, zuordnen, mit Vorschau importieren, testen, rückgängig machen, exportieren |
