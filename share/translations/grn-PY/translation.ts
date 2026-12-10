@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Peteĩchagua %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Ko kora ojehecha ĩnline ñemohendápe añoite.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Ojoykere</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Kora</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Opa ñe'ẽme peteĩcha</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Ndaipóri ko peteĩchaguápe</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Peteĩcha mokõive ñe'ẽme</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Mokõive ñe'ẽ ojehecha ojoykere, ñe'ẽ ojehaipyre'ỹ.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Ndaikatúi remoñe'ẽ ñe'ẽ %2 peteĩchagua %1 pegua.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Peteĩchagua %1 ndorekói ñe'ẽ %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Peteĩchagua itujavéva ñe'ẽ</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Peteĩchagua ipyahuvéva ñe'ẽ</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Mokõi ñembohasa ñembojoja ikatu ojeporu admin4 ra'ãngápe.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Mba'e marandu</translation>
     </message>
@@ -44931,6 +44983,10 @@ Remondoséramo je'epy omoneĩvape térã rehechaséramo teko eipuru URL yvygua.<
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Mokõi ñembohasa ñembojoja ikatu ojeporu admin4 ra'ãngápe.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Ndaikatúi oñemoheñói peteĩchagua pyahu</translation>

@@ -20,6 +20,39 @@ namespace Exponential\View\Kernel\Content
 
 class Upload extends \Exponential\Runnable\ModuleView
 {
+    /**
+     * The address a cancelled upload goes back to: the cancel URI, else the result URI, else the result module's
+     * address, else the front page. Only computes the address; the caller redirects once.
+     *
+     * @param \eZContentUpload $upload
+     * @param \eZModule $module
+     * @return string|false
+     */
+    public static function cancelURI( \eZContentUpload $upload, \eZModule $module )
+    {
+        if ( $upload->attribute( 'cancel_uri' ) )
+        {
+            return $upload->attribute( 'cancel_uri' );
+        }
+        if ( $upload->attribute( 'result_uri' ) )
+        {
+            return $upload->attribute( 'result_uri' );
+        }
+        if ( $upload->attribute( 'result_module' ) )
+        {
+            $info = $upload->attribute( 'result_module' );
+            $moduleName = isset( $info[0] ) ? $info[0] : false;
+            $viewName = isset( $info[1] ) ? $info[1] : false;
+            $parameters = isset( $info[2] ) ? $info[2] : false;
+            $unorderedParameters = isset( $info[3] ) ? $info[3] : false;
+            $userParameters = isset( $info[4] ) ? $info[4] : false;
+            $anchor = isset( $info[5] ) ? $info[5] : false;
+            return $module->redirectionURI( $moduleName, $viewName, $parameters,
+                                            $unorderedParameters, $userParameters, $anchor );
+        }
+        return '/';
+    }
+
     public function run( array $scope )
     {
         // the including function's variables ($Params, $Module, $cli, ...)
@@ -38,31 +71,7 @@ class Upload extends \Exponential\Runnable\ModuleView
 
         if ( $module->isCurrentAction( 'CancelUpload' ) )
         {
-            $url = false;
-            if ( $upload->attribute( 'cancel_uri' ) )
-            {
-                $url = $upload->attribute( 'cancel_uri' );
-            }
-            else if ( $upload->attribute( 'result_uri' ) )
-            {
-                $url = $module->redirectTo( $upload->attribute( 'result_uri' ) );
-            }
-            else if ( $upload->attribute( 'result_module' ) )
-            {
-                $info = $upload->attribute( 'result_module' );
-                $moduleName = isset( $info[0] ) ? $info[0] : false;
-                $viewName = isset( $info[1] ) ? $info[1] : false;
-                $parameters = isset( $info[2] ) ? $info[2] : false;
-                $unorderedParameters = isset( $info[3] ) ? $info[3] : false;
-                $userParameters = isset( $info[4] ) ? $info[4] : false;
-                $anchor = isset( $info[5] ) ? $info[5] : false;
-                $url = $module->redirectionURI( $moduleName, $viewName, $parameters,
-                                                $unorderedParameters, $userParameters, $anchor );
-            }
-            else
-            {
-                $url = '/';
-            }
+            $url = self::cancelURI( $upload, $module );
             $http = \eZHTTPTool::instance();
             $http->removeSessionVariable( 'ContentUploadParameters' );
             return $this->viewResult( isset( $Result ) ? $Result : null,  $module->redirectTo( $url ) );

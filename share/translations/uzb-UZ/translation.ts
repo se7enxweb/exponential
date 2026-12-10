@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Versiya %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Bu maydon faqat «Qator ichida» maketida koʻrsatiladi.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Yonma-yon</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Maydon</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Barcha tillar uchun umumiy</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Bu versiyada yoʻq</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Ikkala tilda bir xil</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Ikki til yonma-yon koʻrsatiladi, soʻzlar belgilanmaydi.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Sizda %2 tilini oʻqish uchun ruxsat yoʻq (versiya %1).</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Versiya %1: %2 tili mavjud emas.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Eskiroq versiya tili</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Yangiroq versiya tili</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Ikki tarjimani solishtirish admin4 dizaynida mavjud.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Obyekt haqida maʼlumot</translation>
     </message>
@@ -44935,6 +44987,10 @@ Agar tasdiqlovchiga izoh yubormoqchi yoki maqomni koʻrmoqchi boʻlsangiz, quyid
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Ikki tarjimani solishtirish admin4 dizaynida mavjud.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Yangi versiya yaratib boʻlmadi</translation>

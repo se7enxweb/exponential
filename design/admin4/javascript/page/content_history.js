@@ -17,10 +17,37 @@
     var modes = document.getElementById( 'history-diff-modes' ), view = document.getElementById( 'diffview' );
     if ( modes && view ) modes.addEventListener( 'click', function ( e ) {
         var b = e.target.closest( 'button[data-mode]' ); if ( !b ) return;
-        view.className = b.getAttribute( 'data-mode' );
+        var mode = b.getAttribute( 'data-mode' );
+        view.className = mode;
+        // side by side: the two columns replace the inline markup of every field that has them
+        var sides = view.querySelectorAll( '.a4-content-history-sidebyside' ), k, inline;
+        for ( k = 0; k < sides.length; k++ ) {
+            inline = sides[k].parentNode.querySelector( '.attribute-view-diff' );
+            sides[k].hidden = mode !== 'sidebyside';
+            if ( inline ) inline.hidden = mode === 'sidebyside';
+        }
         var all = modes.querySelectorAll( 'button' ), j;
         for ( j = 0; j < all.length; j++ ) { all[j].classList.toggle( 'is-current', all[j] === b ); all[j].setAttribute( 'aria-pressed', all[j] === b ? 'true' : 'false' ); }
     } );
+    // each side offers the languages of the version chosen there; without this script every language of the object is offered
+    function filterLanguages( versionSelect ) {
+        var target = document.getElementById( versionSelect.getAttribute( 'data-language-select' ) );
+        var chosen = versionSelect.options[versionSelect.selectedIndex];
+        if ( !target || !chosen ) return;
+        var have = ( chosen.getAttribute( 'data-languages' ) || '' ).split( ' ' ), n, option, first = null;
+        var filter = chosen.hasAttribute( 'data-languages' );
+        for ( n = 0; n < target.options.length; n++ ) {
+            option = target.options[n];
+            option.hidden = option.disabled = filter && have.indexOf( option.value ) < 0;
+            if ( !option.disabled && first === null ) first = option;
+        }
+        if ( target.options[target.selectedIndex] && target.options[target.selectedIndex].disabled && first ) target.value = first.value;
+    }
+    var versionSelects = document.querySelectorAll( 'select[data-language-select]' ), v;
+    for ( v = 0; v < versionSelects.length; v++ ) {
+        filterLanguages( versionSelects[v] );
+        versionSelects[v].addEventListener( 'change', function ( e ) { filterLanguages( e.target ); } );
+    }
     var list = document.getElementById( 'history-list' );
     if ( !list ) return;
     var selectAll = document.getElementById( 'history-select-all' );

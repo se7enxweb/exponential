@@ -3871,6 +3871,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>%number. verzió (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Ez a mező csak a soron belüli elrendezésben jelenik meg.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Egymás mellett</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Mező</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Minden nyelvben közös</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Nincs ebben a verzióban</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Mindkét nyelven azonos</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>A két nyelv egymás mellett látható, a szavak megjelölése nélkül.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Nem olvashatja a(z) %1. verzió következő nyelvét: %2.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>A(z) %1. verzió nem rendelkezik a következő nyelvvel: %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>A régebbi verzió nyelve</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Az újabb verzió nyelve</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Két fordítás összehasonlítása az admin4 megjelenésben érhető el.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Objektuminformációk</translation>
     </message>
@@ -44874,6 +44926,10 @@ Ha megjegyzést szeretne küldeni a jóváhagyónak, vagy meg szeretné tekinten
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Két fordítás összehasonlítása az admin4 megjelenésben érhető el.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Nem sikerült új verziót létrehozni</translation>

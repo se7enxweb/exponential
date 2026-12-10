@@ -161,8 +161,6 @@ function expModuleViewContentCopySubtreeCopyPublishContentObject( $sourceObject,
         $newObject->setAttribute( 'section_id', 0 );
         $newObject->store();
 
-        $syncObjectIDListSrc[] = $sourceObjectID;
-
         $curVersion        = $newObject->attribute( 'current_version' );
         $curVersionObject  = $newObject->attribute( 'current' );
 
@@ -189,6 +187,8 @@ function expModuleViewContentCopySubtreeCopyPublishContentObject( $sourceObject,
             {
                 eZDebug::writeError( "Cannot publish contentobject (ID=$sourceObjectID). Parent is not published yet.",
                                      "Subtree Copy error: copyPublishContentObject()" );
+                // Nothing of this half-made copy is kept; a later pass copies the object again.
+                $db->rollback();
                 return 4;
             }
 
@@ -240,9 +240,15 @@ function expModuleViewContentCopySubtreeCopyPublishContentObject( $sourceObject,
         $notifications['Warnings'][] = ezpI18n::tr( 'kernel/content/copysubtree',
                                                "Cannot publish object (Name: %1, ID: %2).",
                                                null, array( $sourceObjectName, $sourceObjectID ) );
+        // Publishing again would run the same workflow again: drop every source node of the object from the work list
+        foreach ( $srcNodeList as $failedNode )
+        {
+            $nodeIDBlackList[] = $failedNode->attribute( 'node_id' );
+        }
         return -1;
     }
-    // Only if the object has been published successfully, the object id can be added into $syncObjectIDListNew
+    // Both lists are filled together, after the publish check, so that a position pairs a source ID with its copy
+    $syncObjectIDListSrc[] = $sourceObjectID;
     $syncObjectIDListNew[] = $newObject->attribute( 'id' );
 
     $objAssignments = $curVersionObject->attribute( 'node_assignments' );

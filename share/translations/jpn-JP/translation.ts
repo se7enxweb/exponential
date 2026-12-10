@@ -3871,6 +3871,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>バージョン %number（%language）</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>このフィールドはインライン表示でのみ表示されます。</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>並べて表示</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>フィールド</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>すべての言語で共通</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>このバージョンには存在しません</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>両方の言語で同一</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>2 つの言語を、単語のマークなしで並べて表示しています。</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>バージョン %1 の言語 %2 を読み取る権限がありません。</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>バージョン %1 には言語 %2 がありません。</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>古いバージョンの言語</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>新しいバージョンの言語</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>2 つの翻訳の比較は、admin4 デザインで利用できます。</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>オブジェクトの情報</translation>
     </message>
@@ -44874,6 +44926,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>2 つの翻訳の比較は、admin4 デザインで利用できます。</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>新しいバージョンを作成できません</translation>

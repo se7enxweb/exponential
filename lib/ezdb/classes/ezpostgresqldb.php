@@ -257,7 +257,16 @@ class eZPostgreSQLDB extends eZDBInterface
             }
             else if ( $result === false )
             {
-                $result = pg_query( $this->DBConnection, $sql );
+                // The warning would repeat the server's message, values included; the failure is logged once below, masked.
+                set_error_handler( static function () { return true; }, E_WARNING );
+                try
+                {
+                    $result = pg_query( $this->DBConnection, $sql );
+                }
+                finally
+                {
+                    restore_error_handler();
+                }
             }
 
             if ( $this->OutputSQL )
@@ -281,7 +290,8 @@ class eZPostgreSQLDB extends eZDBInterface
             }
             if ( !$result )
             {
-                eZDebug::writeError( self::failedQueryMessage( $this->ErrorMessage, $sql ), "eZPostgreSQLDB" );
+                $this->ErrorMessage = self::reasonWithoutValues( $this->ErrorMessage );
+                eZDebug::writeError( self::failedQueryMessage( $this->ErrorMessage, $sql, 2000, $this->readsBackslashEscapes() ), "eZPostgreSQLDB" );
                 if ( $this->errorHandling == eZDB::ERROR_HANDLING_EXCEPTIONS )
                 {
                     throw new eZDBException( $this->ErrorMessage, $this->ErrorNumber );
@@ -656,7 +666,7 @@ class eZPostgreSQLDB extends eZDBInterface
             $result = pg_query( $this->DBConnection, $sql );
             if ( !$result )
             {
-                eZDebug::writeError( self::failedQueryMessage( pg_last_error( $this->DBConnection ), $sql ), "eZPostgreSQLDB" );
+                eZDebug::writeError( self::failedQueryMessage( pg_last_error( $this->DBConnection ), $sql, 2000, $this->readsBackslashEscapes() ), "eZPostgreSQLDB" );
             }
 
             if ( $result )
@@ -926,7 +936,7 @@ class eZPostgreSQLDB extends eZDBInterface
             $result = pg_query( $this->DBConnection, $sql );
             if ( !$result )
             {
-                eZDebug::writeError( self::failedQueryMessage( pg_last_error( $this->DBConnection ), $sql ), "eZPostgreSQLDB" );
+                eZDebug::writeError( self::failedQueryMessage( pg_last_error( $this->DBConnection ), $sql, 2000, $this->readsBackslashEscapes() ), "eZPostgreSQLDB" );
             }
 
             if ( $result )

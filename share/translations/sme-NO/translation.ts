@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Veršuvdna %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Dát gieddi čájehuvvo dušše linnjáhámis.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Bálddalagaid</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Gieddi</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Oktasaš buot gielaide</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Ii leat dán veršuvnnas</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Seammá goappašat gielain</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Guovttas gielas čájehuvvojit bálddalagaid, almmá sániid merkekeahttá.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Don it oaččo lohkat veršuvnna %1 giela %2.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Veršuvnnas %1 ii leat giella %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Boarráseabbo veršuvnna giella</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Ođđasabbo veršuvnna giella</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Guovtti jorgalusa buohtastahttin lea olámuttos admin4-hámis.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Objeavtta dieđut</translation>
     </message>
@@ -44935,6 +44987,10 @@ Don sáhtát joatkit rievdadit ovtta iežat luonosiin dahje ráhkadit ođđa luo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Guovtti jorgalusa buohtastahttin lea olámuttos admin4-hámis.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Ii sáhte ráhkadit ođđa veršuvnna</translation>

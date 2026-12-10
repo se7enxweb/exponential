@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Enkyusa %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Ekifo ky'okuwandiika kino kiragibwa mu nteekateeka ya layini yokka.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Ku mabbali</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Ekifo ky'okuwandiika</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Kigabanyizibwa ennimi zonna</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Tekiri mu nkyusa eno</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Kye kimu mu nnimi zombi</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Ennimi zombi ziragibwa ku mabbali ga ndala, tewali bigambo bisaliddwako.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Tolina lukusa kusoma lulimi %2 olw'enkyusa %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Enkyusa %1 terina lulimi %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Olulimi lw'enkyusa enkadde</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Olulimi lw'enkyusa empya</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Okugeraageranya enzivuunula bbiri kuli mu dizayini ya admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Amawulire g'ekintu</translation>
     </message>
@@ -44935,6 +44987,10 @@ Bw'oyagala okutuma endowooza eri akkiriza oba okulaba omutendera kozesa URL eri 
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Okugeraageranya enzivuunula bbiri kuli mu dizayini ya admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Tekisobose kutonda nkyusa empya</translation>

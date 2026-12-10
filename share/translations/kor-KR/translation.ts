@@ -3871,6 +3871,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>버전 %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>이 필드는 인라인 레이아웃에서만 표시됩니다.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>나란히 보기</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>필드</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>모든 언어에서 공유</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>이 버전에 없음</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>두 언어에서 동일</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>두 언어를 단어 표시 없이 나란히 표시합니다.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>이 버전(%1)의 %2 언어를 읽을 권한이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>이 버전(%1)에는 %2 언어가 없습니다.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>이전 버전의 언어</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>최신 버전의 언어</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>두 번역의 비교는 admin4 디자인에서 사용할 수 있습니다.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>개체 정보</translation>
     </message>
@@ -44874,6 +44926,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>두 번역의 비교는 admin4 디자인에서 사용할 수 있습니다.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>새 버전을 만들 수 없습니다</translation>

@@ -3871,6 +3871,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Verzija %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Ovo polje se prikazuje samo u linijskom rasporedu.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Jedno pored drugog</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Polje</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Zajedničko za sve jezike</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Nije u ovoj verziji</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Identično na oba jezika</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Oba jezika su prikazana jedan pored drugog, bez označavanja reči.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Nemate dozvolu za čitanje jezika %2 verzije %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Verzija %1 nema jezik %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Jezik starije verzije</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Jezik novije verzije</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Poređenje dva prevoda dostupno je u dizajnu admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Informacije o objektu</translation>
     </message>
@@ -44874,6 +44926,10 @@ Ako želite da pošaljete komentare odobravaocu ili da pogledate status, koristi
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Poređenje dva prevoda dostupno je u dizajnu admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Nije moguće napraviti novu verziju</translation>

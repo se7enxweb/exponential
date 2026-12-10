@@ -619,7 +619,7 @@ where the database lacks it ([11.3](11-upgrading.md#the-612-72-and-73-directorie
 |---|---|---|
 | `cleanup.php` | Deletes data by name: `session`, `expired_session`, `preferences`, `browse`, `tipafriend`, `shop`, `forgotpassword`, `workflow`, `collaboration`, `collectedinformation`, `notification`, `searchstats`, `all` | `--db-host`, `--db-user`, `--db-password`, `--db-database`, `--db-type`, `--sql`, name |
 | `updatecontentobjectname.php` | Rebuilds every object name | `-h`, `-q` |
-| `updatenbxmlcontents.php` | Fixes non-breaking space encoding in XML text | `--dry-run`, `-n`, `-v`, `--iteration-sleep`, `--iteration-limit` |
+| `updatenbxmlcontents.php` | Fixes non-breaking space encoding in XML text; exit 1 when reading the rows fails | `--dry-run`, `-n`, `-v`, `--iteration-sleep`, `--iteration-limit` |
 | `4.0/updatebinaryfile.php` | Adds the file suffix to stored binary files | none |
 | `4.0/updatetipafriendpolicy.php` | Updates the tip a friend policy | siteaccess, user |
 | `4.0/updatevatcountries.php` | Updates VAT countries | none |
@@ -640,7 +640,7 @@ where the database lacks it ([11.3](11-upgrading.md#the-612-72-and-73-directorie
 | `5.1/fiximagesoutsidevardir.php` | Fixes image references outside `VarDir` | `--dry-run` |
 | `5.2/cleanupdfscache.php` | Deletes cache rows from the DFS table | `--iteration-sleep`, `--iteration-limit` |
 | `5.3/recreateimagesreferences.php` | Recreates `ezimagefile` rows | `--dry-run` |
-| `5.3/updatenodeassignmentparentremoteids.php` | Fills `eznode_assignment.parent_remote_id` | `-n`, `--iteration-sleep`, `--iteration-limit` |
+| `5.3/updatenodeassignmentparentremoteids.php` | Fills `eznode_assignment.parent_remote_id`; exit 1 when reading the rows fails | `-n`, `--iteration-sleep`, `--iteration-limit` |
 | `5.4/cleanuntranslatablerelations.php` | Removes stale relations of untranslatable relation attributes | `--dry-run`, `--iteration-sleep`, `--iteration-limit` |
 | `5.4/cleanupfieldvaluerelations.php` | Removes relations to missing content from field values | `-n`, `-v`, `--iteration-sleep`, `--iteration-limit` |
 | `5.4/fixremovedezurlobjectlinks.php` | Removes orphaned `ezurl_object_link` rows | `--fix`, `--fetch-limit` |

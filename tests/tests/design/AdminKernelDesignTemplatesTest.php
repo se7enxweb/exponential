@@ -31,7 +31,9 @@ class AdminKernelDesignTemplatesTest extends PHPUnit\Framework\TestCase
      * site's own design (an e-mail, a notification or a shop page a site styles itself) and that no admin design
      * ships on purpose. 'kernel/<file>.php:<template path>' => reason. Empty: every name resolves today.
      */
-    const EXCEPTIONS = array();
+    const EXCEPTIONS = array(
+        'kernel/classes/explayoutsetpage.php:explayouts/layout.tpl' => 'the page layout of an Exponential Layouts page in a layout set: the explayouts extension ships it (design/standard/templates/explayouts/layout.tpl), and the class asks for it only when that extension is active',
+    );
 
     private static function root()
     {

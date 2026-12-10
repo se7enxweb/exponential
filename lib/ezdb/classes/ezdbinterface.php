@@ -1557,22 +1557,121 @@ class eZDBInterface
     }
 
     /**
+     * The statement with every value (strings, numbers, hex and bit strings,
+     * dollar-quoted strings, comments) replaced by "?", so that a log line
+     * names the shape of a query but not what it carried. Backtick
+     * identifiers are kept. Text that cannot be masked reliably (the regular
+     * expression engine gave up) is not returned at all.
+     *
+     * @param string $sql
+     * @param bool $backslashEscapes whether a backslash escapes the next
+     *        character inside a quoted string (MySQL default, PostgreSQL
+     *        escape strings); false when the server reads it literally
+     * @return string
+     */
+    public static function statementWithoutValues( $sql, $backslashEscapes = true )
+    {
+        $single = $backslashEscapes ? '\'(?:[^\'\\\\]++|\\\\.|\'\')*+(?:\'|\\\\?\z)' : '\'(?:[^\']++|\'\')*+(?:\'|\z)';
+        $double = $backslashEscapes ? '"(?:[^"\\\\]++|\\\\.|"")*+(?:"|\\\\?\z)' : '"(?:[^"]++|"")*+(?:"|\z)';
+        $pattern = '/(?<id>`(?:[^`]++|``)*+(?:`|\z))'
+            . '|(?<!\w)[Ee]\'(?:[^\'\\\\]++|\\\\.|\'\')*+(?:\'|\\\\?\z)'
+            . '|(?<!\w)[XxBb]\'(?:[^\']++|\'\')*+(?:\'|\z)'
+            . '|\$(?<tag>(?:[A-Za-z_]\w*)?)\$(?:(?!\$\k<tag>\$).)*+(?:\$\k<tag>\$|\z)'
+            . '|' . $single
+            . '|' . $double
+            . '|(?<![\w$.])(?:0[xX][0-9a-fA-F]++|0[bB][01]++|(?:\d++(?:\.\d*+)?|\.\d++)(?:[eE][+-]?\d++)?)(?!\w)'
+            . '|\/\*(?:[^*]++|\*(?!\/))*+(?:\*\/|\z)'
+            . '|--[^\n]*+|#[^\n]*+/s';
+        $masked = preg_replace_callback(
+            $pattern,
+            function ( $match )
+            {
+                return isset( $match['id'] ) && $match['id'] !== '' ? $match[0] : '?';
+            },
+            (string)$sql
+        );
+        return $masked === null ? '[statement not logged]' : $masked;
+    }
+
+    /**
+     * The database's error message with the values it repeats (the duplicate
+     * entry, the offending literal, the statement excerpt, the failing row)
+     * replaced by "?". Names of keys, columns and tables stay.
+     *
+     * @param string $reason
+     * @return string
+     */
+    public static function reasonWithoutValues( $reason )
+    {
+        $failed = '[reason not logged]';
+        $reason = preg_replace( '/^(LINE \d++:)[^\n]*+(?:\n\h*+\^\h*+)?/m', '$1 ?', (string)$reason );
+        if ( $reason === null )
+            return $failed;
+        $reason = preg_replace( '/Key \(([^)\n]*+)\)=\((?:(?:(?!\n[A-Z][A-Z ]*:).)*\)|.*)/s', 'Key ($1)=(?)', $reason );
+        if ( $reason === null )
+            return $failed;
+        $reason = preg_replace( '/Failing row contains \((?:(?:(?!\n[A-Z][A-Z ]*:).)*\)|.*)/s', 'Failing row contains (?)', $reason );
+        if ( $reason === null )
+            return $failed;
+        $reason = preg_replace( '/(?<![\w\'"])0x[0-9a-fA-F]{2}(?: 0x[0-9a-fA-F]{2})*+/', '?', $reason );
+        if ( $reason === null )
+            return $failed;
+
+        $names = 'key|column|table|relation|constraint|index|database|schema|field|function|type|sequence|view|trigger|role|user|encoding';
+        $parts = preg_split( '/(\b(?:' . $names . ')\s++(?:\'[^\']*+\'|"[^"]*+"))/i', $reason, -1, PREG_SPLIT_DELIM_CAPTURE );
+        if ( $parts === false )
+            return $failed;
+        foreach ( $parts as $index => $part )
+        {
+            if ( $index % 2 === 1 )
+                continue;
+            $part = preg_replace( '/(?<!\w)[\'"](?:.*[\'"](?!\w)|.*)/s', '?', $part );
+            if ( $part === null )
+                return $failed;
+            $parts[$index] = $part;
+        }
+        return implode( '', $parts );
+    }
+
+    /**
+     * Whether this connection reads a backslash inside a string as an escape,
+     * judged by what escapeString() does to one. A connection that cannot
+     * answer (it may be the reason the query failed) counts as yes, the
+     * default of MySQL.
+     *
+     * @return bool
+     */
+    public function readsBackslashEscapes()
+    {
+        try
+        {
+            return $this->escapeString( '\\' ) !== '\\';
+        }
+        catch ( Throwable $e )
+        {
+            return true;
+        }
+    }
+
+    /**
      * The text a driver logs for a query that failed: the database's reason
      * first, then the statement on one line (a CREATE TABLE took a dozen lines
-     * of error.log), shortened past $max characters.
+     * of error.log), shortened past $max characters. Values of the statement
+     * and of the reason are not logged.
      *
      * @param string $reason
      * @param string $sql
      * @param int $max
+     * @param bool $backslashEscapes see statementWithoutValues()
      * @return string
      */
-    static function failedQueryMessage( $reason, $sql, $max = 2000 )
+    static function failedQueryMessage( $reason, $sql, $max = 2000, $backslashEscapes = true )
     {
-        $sql = trim( preg_replace( '/\s+/', ' ', (string)$sql ) );
+        $sql = trim( preg_replace( '/\s+/', ' ', self::statementWithoutValues( $sql, $backslashEscapes ) ) );
         $length = strlen( $sql );
         if ( $length > $max )
             $sql = substr( $sql, 0, $max ) . " ... ($length characters in all)";
-        $reason = trim( (string)$reason );
+        $reason = trim( self::reasonWithoutValues( trim( (string)$reason ) ) );
         return 'Query failed: ' . ( $reason !== '' ? $reason : 'no reason given by the database' ) . "\nQuery: " . $sql;
     }
 

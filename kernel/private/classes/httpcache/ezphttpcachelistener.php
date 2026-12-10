@@ -532,12 +532,45 @@ class ezpHttpCacheListener
         if ( $user->isRegistered() )
             $contract->storeRecord( $user->id(), $context );
 
+        // The page just stored for every anonymous visitor is sent as the next answer from the cache will be (public,
+        // max-age, ETag), not with the kernel's no-cache: a proxy or browser in front kept the first copy of each page
+        // with no-cache, and repeated it as such for as long as it kept it
+        if ( is_array( $meta ) && !$private && !$user->isRegistered() && $sessionID === '' && $debugBar === null
+             && !$placeholders )
+        {
+            foreach ( self::sharedAnswerHeaders( $meta ) as $name => $value )
+                self::header( $name, $value );
+            if ( !headers_sent() )
+            {
+                header_remove( 'Expires' );
+                header_remove( 'Pragma' );
+            }
+        }
+
         $lookup = $GLOBALS['EXP_HTTPCACHE_LOOKUP'] ?? '';
         self::header( 'X-Exp-Cache', 'MISS' . ( $lookup !== '' ? ' (' . $lookup . ')' : '' ) );
         // The purge tags, in one header and only when TagHeader names one: the
         // same method the answer from the cache (HIT) uses.
         foreach ( $contract->tagHeaders( $tags ) as $name => $value )
             self::header( $name, $value );
+    }
+
+    /**
+     * The caching headers of a page stored for the anonymous context, the same as ezpHttpCacheContract::lookup()
+     * sends with an answer from it to a visitor without a session: the ETag of the entry (no user record, no
+     * placeholder values) and a public max-age (HIT_MAX_AGE, or less when the page expires sooner).
+     *
+     * @param array $meta the entry ezpHttpCacheContract::storeEntry() returned
+     * @param int|null $now
+     * @return array header name => value
+     */
+    public static function sharedAnswerHeaders( array $meta, $now = null )
+    {
+        return array(
+            'Cache-Control' => 'public, max-age=' . ezpHttpCacheContract::hitMaxAge( $meta, $now ),
+            'ETag' => '"' . sha1( (string)$meta['etag'] ) . '"',
+            'Vary' => 'Accept-Encoding, Cookie',
+        );
     }
 
     /** Why this response may not be stored, or null when it may. */

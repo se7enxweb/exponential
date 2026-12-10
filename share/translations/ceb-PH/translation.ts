@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Bersyon %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Kini nga field makita lang sa inline nga layout.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Tupad-tupad</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Field</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Ipaambit sa tanang pinulongan</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Wala sa niini nga bersyon</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Parehas sa duha ka pinulongan</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Ang duha ka pinulongan gipakita nga magkatupad, nga walay marka sa mga pulong.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Wala kay pagtugot nga mabasa ang pinulongan %2 sa bersyon %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Ang bersyon %1 walay pinulongan nga %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Pinulongan sa mas karaang bersyon</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Pinulongan sa mas bag-ong bersyon</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Ang pagtandi sa duha ka hubad anaa sa admin4 nga disenyo.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Impormasyon sa butang</translation>
     </message>
@@ -44935,6 +44987,10 @@ Kon gusto nimong magpadala og mga komento sa tigpaluyo o tan-awon ang status gam
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Ang pagtandi sa duha ka hubad anaa sa admin4 nga disenyo.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Dili makahimo ug bag-ong bersyon</translation>

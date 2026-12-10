@@ -34,7 +34,8 @@ class eZPackage
     const VERSION = '3.5.2';
     const DEVELOPMENT = false;
     const USE_CACHE = true;
-    const CACHE_CODE_DATE = 1069339607;
+    // Raise this whenever the definition reader checks more, so caches written by older code are rebuilt once.
+    const CACHE_CODE_DATE = 1795824000;
 
     const STATUS_ALREADY_EXISTS = 1;
     const STATUS_INVALID_NAME = 2;
@@ -1719,6 +1720,15 @@ class eZPackage
                 if ( isset( $Parameters ) and
                      isset( $InstallData ) )
                 {
+                    // A cache written by code that skipped the definition reader must pass its token check too.
+                    foreach ( array( 'version-number', 'release-number', 'type' ) as $tokenKey )
+                    {
+                        if ( !eZPackage::isValidDefinitionToken( $Parameters[$tokenKey] ?? false ) )
+                        {
+                            $cacheExpired = true;
+                            return false;
+                        }
+                    }
                     $cacheExpired = false;
                     $package = new eZPackage( $Parameters, $RepositoryPath );
                     $package->InstallData = $InstallData;

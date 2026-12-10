@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Ferzje %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Dit fjild wurdt allinnich toand yn de inline-opmaak.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Njonken inoar</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Fjild</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Dield troch alle talen</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Net yn dizze ferzje</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Identyk yn beide talen</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>De twa talen wurde njonken inoar toand, sûnder dat wurden markearre wurde.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Jo meie de taal %2 fan ferzje %1 net lêze.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Ferzje %1 hat de taal %2 net.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Taal fan de âldere ferzje</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Taal fan de nijere ferzje</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Fergeliking fan twa oersettingen is beskikber yn it admin4-ûntwerp.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Objektynformaasje</translation>
     </message>
@@ -44935,6 +44987,10 @@ As jo opmerkings nei de goedkarder stjoere wolle of de status besjen wolle, brû
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Fergeliking fan twa oersettingen is beskikber yn it admin4-ûntwerp.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Nije ferzje oanmeitsje is net mooglik</translation>

@@ -360,7 +360,13 @@ if ( !function_exists( 'expContentEditCheckContentActions' ) )
                         if ( $futureNodeHiddenState == 'hidden' )
                             eZContentObjectTreeNode::hideSubTree( $node );
                         else if ( $futureNodeHiddenState == 'visible' )
-                            eZContentObjectTreeNode::unhideSubTree( $node );
+                        {
+                            // Shows without the hide operation: listeners of the filter content/show may keep the node hidden.
+                            if ( !$node->attribute( 'is_hidden' ) || ezpEvent::getInstance()->filter( 'content/show', true, $node ) )
+                                eZContentObjectTreeNode::unhideSubTree( $node );
+                            else
+                                $updateNodeVisibility = true;
+                        }
                         else if ( $futureNodeHiddenState == 'unchanged' )
                             $updateNodeVisibility = true;
                         else

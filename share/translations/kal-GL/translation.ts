@@ -3871,6 +3871,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Versioni %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Immersugassaq una nalunaarsuiffimmi ataatsimi kisiat takuneqarsinnaavoq.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Qanittumik</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Immersugassaq</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Oqaatsit tamaasa assigiimmik</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Versionimi una ilaanngilaq</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Oqaatsini marlunni assigiit</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Oqaatsit marluk qanittumik takutinneqarput, oqaatsit takussutissaqanngitsumik.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Versioni %1: oqaatsit %2 atuarsinnaanngilatit.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Versioni %1: oqaatsit %2 pigineqanngillat.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Versioni pisoqaanerusup oqaasii</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Versioni nutaanerusup oqaasii</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Nutserinerit marluk sanilliunneqarsinnaapput admin4 ilusilersuutaani.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Objektimut paasissutissat</translation>
     </message>
@@ -44874,6 +44926,10 @@ Akuersisumut oqaaseqaatinik nassiussiniaruit imaluunniit killiffia takuniarukku 
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Nutserinerit marluk sanilliunneqarsinnaapput admin4 ilusilersuutaani.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Versioni nutaaq pilersinneqarsinnaanngilaq</translation>

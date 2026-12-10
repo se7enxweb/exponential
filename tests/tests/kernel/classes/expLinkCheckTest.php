@@ -15,6 +15,8 @@
  *  LC-08 - Links to content are judged by their target: published and visible is valid, hidden or missing invalid
  *  LC-09 - mailto: is valid when the domain has a mail server; paths are looked up as aliases, then on SiteURL
  *  LC-10 - file: is never tested; settings come with their defaults; a recent check is not repeated
+ *  LC-11 - The site's own address is trusted as an origin (scheme, host, port), not as a host: a redirect to another
+ *          port or scheme of the site host is resolved and refused when private
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -197,6 +199,64 @@ class expLinkCheckTest extends PHPUnit\Framework\TestCase
         $this->answers = array( 'http://site.local/missing' => array( 'status' => 200 ) );
         $checker = $this->checker( array( 'SiteURL' => array( 'http://site.local' ) ), array( 'dns' => array( 'site.local' => array( '127.0.0.1' ) ) ) );
         $this->assertSame( expLinkCheck::VALID, $checker->check( '/missing' )['result'] );
+    }
+
+    /** LC-11 */
+    public function testOrigin()
+    {
+        $this->assertSame( 'http://site.example:80', expLinkCheck::origin( 'http://site.example' ) );
+        $this->assertSame( 'http://site.example:80', expLinkCheck::origin( 'http://site.example:80/x' ) );
+        $this->assertSame( 'https://site.example:443', expLinkCheck::origin( 'HTTPS://Site.Example/a?b=1' ) );
+        $this->assertSame( 'ftp://files.example:21', expLinkCheck::origin( 'ftp://files.example/x' ) );
+        $this->assertSame( 'http://site.example:6379', expLinkCheck::origin( 'http://site.example:6379/' ) );
+        $this->assertSame( 'http://[::1]:8080', expLinkCheck::origin( 'http://[::1]:8080/x' ) );
+        $this->assertSame( 'http://[::1]:80', expLinkCheck::origin( 'http://[::1]/x' ) );
+        $this->assertSame( '', expLinkCheck::origin( '/just/a/path' ) );
+        $this->assertSame( '', expLinkCheck::origin( 'site.example/page' ) );
+        $this->assertSame( '', expLinkCheck::origin( 'http:///page' ) );
+    }
+
+    /** LC-11 */
+    public function testRedirectToAnotherPortOfTheSiteHostIsNotRequested()
+    {
+        $this->answers = array( 'https://site.example/page' => array( 'status' => 302, 'location' => 'http://site.example:6379/' ),
+                                'http://site.example:6379/' => array( 'status' => 200 ) );
+        $checker = $this->checker( array( 'SiteURL' => array( 'https://site.example' ) ), array( 'dns' => array( 'site.example' => array( '10.0.0.5' ) ) ) );
+        $this->assertNotSame( expLinkCheck::VALID, $checker->check( '/page' )['result'] );
+        foreach ( $this->asked as $request )
+            $this->assertStringNotContainsString( ':6379', $request );
+    }
+
+    /** LC-11 */
+    public function testRedirectToAnotherSchemeOfTheSiteHostIsNotRequested()
+    {
+        $this->answers = array( 'https://site.example/page' => array( 'status' => 302, 'location' => 'http://site.example/' ),
+                                'http://site.example/' => array( 'status' => 200 ) );
+        $checker = $this->checker( array( 'SiteURL' => array( 'https://site.example' ) ), array( 'dns' => array( 'site.example' => array( '10.0.0.5' ) ) ) );
+        $this->assertNotSame( expLinkCheck::VALID, $checker->check( '/page' )['result'] );
+        $this->assertSame( array( 'HEAD https://site.example/page ' ), $this->asked );
+    }
+
+    /** LC-11 */
+    public function testRedirectWithinTheSiteOriginIsFollowed()
+    {
+        $this->answers = array( 'https://site.example/page' => array( 'status' => 302, 'location' => 'https://site.example:443/other' ),
+                                'https://site.example:443/other' => array( 'status' => 302, 'location' => '/third' ),
+                                'https://site.example:443/third' => array( 'status' => 200 ) );
+        $checker = $this->checker( array( 'SiteURL' => array( 'https://site.example' ) ), array( 'dns' => array( 'site.example' => array( '10.0.0.5' ) ) ) );
+        $this->assertSame( expLinkCheck::VALID, $checker->check( '/page' )['result'] );
+        $this->assertCount( 3, $this->asked );
+    }
+
+    /** LC-11 */
+    public function testAllowedPrivateHostIsTestedOnAnyPort()
+    {
+        $this->answers = array( 'https://site.example/page' => array( 'status' => 302, 'location' => 'http://site.example:8080/' ),
+                                'http://site.example:8080/' => array( 'status' => 200 ) );
+        $checker = $this->checker( array( 'SiteURL' => array( 'https://site.example' ), 'AllowedPrivateHosts' => array( 'site.example' ) ),
+                                   array( 'dns' => array( 'site.example' => array( '10.0.0.5' ) ) ) );
+        $this->assertSame( expLinkCheck::VALID, $checker->check( '/page' )['result'] );
+        $this->assertCount( 2, $this->asked );
     }
 
     /** LC-10 */

@@ -3871,6 +3871,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Verzia %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Toto pole sa zobrazuje iba v riadkovom rozložení.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Vedľa seba</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Pole</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Spoločné pre všetky jazyky</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Nie je v tejto verzii</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Rovnaké v oboch jazykoch</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Oba jazyky sa zobrazujú vedľa seba bez označenia slov.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Nemáte povolenie čítať jazyk %2 verzie %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Verzia %1 nemá jazyk %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Jazyk staršej verzie</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Jazyk novšej verzie</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Porovnanie dvoch prekladov je k dispozícii v dizajne admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Informácie o objekte</translation>
     </message>
@@ -44874,6 +44926,10 @@ Ak chcete schvaľovateľovi poslať komentáre alebo zobraziť stav, použite ad
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Porovnanie dvoch prekladov je k dispozícii v dizajne admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Novú verziu nie je možné vytvoriť</translation>

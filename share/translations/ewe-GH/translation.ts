@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Ʋɛsiɔn %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Wokpɔa nuŋɔŋlɔteƒe sia le inline ɖoɖonɔnɔme me ɖeka koe.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Ɖeka ɖe bubua gbɔ</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Nuŋɔŋlɔteƒe</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Nye ɖeka na gbewo katã</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Mele ʋɛsiɔn sia me o</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Ɖeka le gbe eveawo me</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Woɖe gbe eveawo ɖe ɖeka gbɔ, evɔ womede nyawo dzesi o.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Mɔɖeɖe mele asiwò be nàxlẽ gbe %2 le ʋɛsiɔn %1 me o.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Gbe %2 mele ʋɛsiɔn %1 me o.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Ʋɛsiɔn xoxo wu ƒe gbe</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Ʋɛsiɔn yeye wu ƒe gbe</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Gbegɔmeɖeɖe eveawo sɔsɔ li le admin4 dizain me.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Nu ƒe nyatakaka</translation>
     </message>
@@ -44935,6 +44987,10 @@ Ne èdi be yeaɖo nyaɖeɖewo ɖe lɔlɔ̃ɖeedzila ŋu alo yeakpɔ ɖoƒea la, 
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Gbegɔmeɖeɖe eveawo sɔsɔ li le admin4 dizain me.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Mete ŋu wɔ ʋɛsiɔn yeye o</translation>

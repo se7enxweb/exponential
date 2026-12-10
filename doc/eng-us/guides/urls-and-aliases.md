@@ -117,7 +117,10 @@ an address is on a private, loopback, link-local or otherwise reserved network (
 169.254.0.0/16, 192.168.0.0/16, `::1`, `fe80::/10` ...), the link is not decided and nothing is sent. Otherwise a
 link in content could make the server reach inside its own network. The request then goes to the address that was
 checked, so the name cannot point elsewhere a moment later. An intranet that should be tested is listed in
-`AllowedPrivateHosts[]`; the site's own `SiteURL[]` addresses are always allowed.
+`AllowedPrivateHosts[]`; of the site's own `SiteURL[]` addresses only the origin (scheme, host and port, for example
+`https://www.example.com:443`) may be private. A redirect to another port or another scheme of that host, for example
+`http://www.example.com:6379`, is resolved and checked like any other address. To test such an address on purpose, list
+its host in `AllowedPrivateHosts[]`; that allows the host on any port.
 
 **One host is not hammered.** Requests to the same host wait `HostDelay` milliseconds, and a link checked less than
 `RecheckInterval` seconds ago is skipped, so running the part twice in a row costs nothing.
@@ -330,7 +333,8 @@ already strip `!`, dots and separators at the end, so for them the setting chang
 The options of the administration views are view parameters, `/(name)/value` (a search, a filter, a sort order).
 Some characters cannot travel in such a value as they are: Apache refuses an encoded slash (`%2F`), the kernel
 decodes the whole address (twice unless `DecodeOnce` is enabled) before it splits it at every `/`, and a segment
-`(name)` starts the next view parameter. Every view writes its values in one reversible encoding, so a search for
+that is exactly `(name)` (letters, digits and `_`) starts the next view parameter; `(offset)x` is an ordinary
+segment. Every view writes its values in one reversible encoding, so a search for
 `example.com/a` keeps its slash:
 
 | Character | Written as |

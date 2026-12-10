@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Wersiyoŋ %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Tool bii dafay feeñ ci tëralin bi ci biir rëdd rekk.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Wet ak wet</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Tool</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Bokk na ci làkk yépp</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Amul ci wersiyoŋ bii</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Bokk ci ñaari làkk yi</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Ñaari làkk yi dañuy feeñ wet ak wet, te baat yi duñu leen màndargaal.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Amuloo sañ-sañ ngir jàng làkk %2 ci wersiyoŋ %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Wersiyoŋ %1 amul làkk %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Làkku wersiyoŋ bu gën a yàgg</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Làkku wersiyoŋ bu gën a bees</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Méngale ñaari tekki am na ci disayn admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Xibaaru objee bi</translation>
     </message>
@@ -44935,6 +44987,10 @@ Su nga bëggee yónni xalaat ci ki koy nangu walla xool xaalaatam, jëfandikoo U
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Méngale ñaari tekki am na ci disayn admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Mënuñu sos wersiyoŋ bu bees</translation>

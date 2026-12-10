@@ -598,7 +598,8 @@ class eZSQLite3DB extends eZDBInterface
             if ( !$result )
             {
                 // execWaitingForLock() has set the error, with the busy wait's own message when it ran out of time
-                eZDebug::writeError( self::failedQueryMessage( $this->ErrorMessage, $sql ), "eZSQLite3DB" );
+                $this->ErrorMessage = self::reasonWithoutValues( $this->ErrorMessage );
+                eZDebug::writeError( self::failedQueryMessage( $this->ErrorMessage, $sql, 2000, $this->readsBackslashEscapes() ), "eZSQLite3DB" );
                 $this->reportError();
             }
             else
@@ -839,10 +840,11 @@ class eZSQLite3DB extends eZDBInterface
         }
         if ( ( $code & 0xff ) == 5 || ( $code & 0xff ) == 6 )   // SQLITE_BUSY, SQLITE_LOCKED (and their extended codes)
         {
-            eZDebug::writeNotice( 'Left out, another write holds the database: ' . $sql, __METHOD__ );
+            eZDebug::writeNotice( 'Left out, another write holds the database: ' . self::statementWithoutValues( $sql, false ), __METHOD__ );
             return false;
         }
-        eZDebug::writeError( self::failedQueryMessage( $this->ErrorMessage, $sql ), "eZSQLite3DB" );
+        $this->ErrorMessage = self::reasonWithoutValues( $this->ErrorMessage );
+        eZDebug::writeError( self::failedQueryMessage( $this->ErrorMessage, $sql, 2000, $this->readsBackslashEscapes() ), "eZSQLite3DB" );
         $this->reportError();
         return false;
     }
@@ -952,7 +954,8 @@ class eZSQLite3DB extends eZDBInterface
                 $this->setError();
                 if ( self::isBusyCode( $this->ErrorNumber ) )
                     $this->ErrorMessage = $this->busyMessage( 'statement', microtime( true ) - $readStart );
-                eZDebug::writeError( self::failedQueryMessage( $this->ErrorMessage, $sql ), "eZSQLite3DB" );
+                $this->ErrorMessage = self::reasonWithoutValues( $this->ErrorMessage );
+                eZDebug::writeError( self::failedQueryMessage( $this->ErrorMessage, $sql, 2000, $this->readsBackslashEscapes() ), "eZSQLite3DB" );
                 $this->reportError();
 
                 return false;

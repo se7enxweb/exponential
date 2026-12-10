@@ -534,8 +534,64 @@ class eZTextCodec
         $GLOBALS['eZTextCodecMBStringExtension'] = $settings['mbstring-extension'];
         if ( function_exists( 'mb_internal_encoding' ) )
         {
-            @mb_internal_encoding( $settings['internal-charset'] );
+            // The codec converts charsets mbstring does not know through its own code pages, so mbstring
+            // keeps its encoding for them. Since PHP 8 mb_internal_encoding() throws for an unknown name.
+            $mbstringCharset = self::mbstringCharsetFor( $settings['internal-charset'] );
+            if ( $mbstringCharset !== false )
+            {
+                mb_internal_encoding( $mbstringCharset );
+            }
         }
+    }
+
+    /*!
+     \static
+     \return true if mbstring knows the charset \a $charset (by name or alias), false for anything else,
+             also for a value that is not a non-empty string.
+     \note Since PHP 8 mbstring throws a ValueError for an unknown name and the \c @ operator does not stop it;
+           the \c @ only keeps the deprecation notices of some names out of the log.
+    */
+    static function mbstringSupportsCharset( $charset )
+    {
+        static $results = array();
+        if ( !is_string( $charset ) || $charset === '' || !function_exists( 'mb_encoding_aliases' ) )
+        {
+            return false;
+        }
+        $key = strtolower( $charset );
+        if ( !isset( $results[$key] ) )
+        {
+            try
+            {
+                $results[$key] = @mb_encoding_aliases( $charset ) !== false;
+            }
+            catch ( ValueError $e )
+            {
+                $results[$key] = false;
+            }
+        }
+        return $results[$key];
+    }
+
+    /*!
+     \static
+     \return the first of \a $charset and its real charset code (see eZCharsetInfo::realCharsetCode()) that
+             mbstring supports, or false if there is none.
+    */
+    static function mbstringCharsetFor( $charset )
+    {
+        if ( !is_string( $charset ) || $charset === '' )
+        {
+            return false;
+        }
+        foreach ( array( $charset, eZCharsetInfo::realCharsetCode( $charset ) ) as $candidate )
+        {
+            if ( self::mbstringSupportsCharset( $candidate ) )
+            {
+                return $candidate;
+            }
+        }
+        return false;
     }
 
     /*!

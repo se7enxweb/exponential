@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>%number bertsioa (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Eremu hau lerro barruko diseinuan bakarrik erakusten da.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Alboz albo</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Eremua</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Hizkuntza guztien artean partekatua</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Ez dago bertsio honetan</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Berdina bi hizkuntzetan</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Bi hizkuntzak elkarren ondoan erakusten dira, hitzak markatu gabe.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Ez duzu baimenik %1 bertsioko %2 hizkuntza irakurtzeko.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>%1 bertsioak ez du %2 hizkuntzarik.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Bertsio zaharragoaren hizkuntza</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Bertsio berriagoaren hizkuntza</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Bi itzulpen alderatzea admin4 diseinuan dago erabilgarri.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Objektuaren informazioa</translation>
     </message>
@@ -44935,6 +44987,10 @@ Zure zirriborroetako bati editatzen jarrai diezaiokezu edo zirriborro berri bat 
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Bi itzulpen alderatzea admin4 diseinuan dago erabilgarri.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Ezin da bertsio berria sortu</translation>

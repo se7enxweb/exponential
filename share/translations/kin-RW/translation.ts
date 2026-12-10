@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Verisiyo %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Iki kiranga cyerekanwa gusa mu miterere y'umurongo.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Iruhande ku ruhande</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Ikiranga</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Gisangiwe n'indimi zose</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Ntikiri muri iyi verisiyo</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Kimwe mu ndimi zombi</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Indimi zombi zigaragazwa iruhande ku ruhande, nta magambo yagaragajwe.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Ntimushobora gusoma ururimi %2 rwa verisiyo %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Verisiyo %1 nta rurimi %2 ifite.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Ururimi rwa verisiyo ya kera</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Ururimi rwa verisiyo nshya</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Kugereranya ubusobanuro bubiri birashoboka mu gishushanyo cya admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Amakuru y'ikintu</translation>
     </message>
@@ -44935,6 +44987,10 @@ Niba mushaka kohereza ibitekerezo ku wemeza cyangwa kureba uko bihagaze, mukores
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Kugereranya ubusobanuro bubiri birashoboka mu gishushanyo cya admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Ntibishoboka kurema verisiyo nshya</translation>

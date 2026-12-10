@@ -4,7 +4,7 @@ audience: editor, admin, designer, user
 category: publishing
 order: 60
 summary: Jede Seite der Site hat eine Druckfassung unter /layout/set/print/ und eine OPML-Gliederung unter /layout/set/opml/: was sie zeigen, wie man sie druckt oder speichert, wie man etwas vom Papier fernhält und was zu prüfen ist, wenn ein Ausdruck falsch aussieht.
-keywords: drucken, Druckfassung, Drucklayout, druckfreundlich, Papier, PDF, Fußnoten, Links, OPML, Gliederung, herunterladen, Layout-Set, /layout/set/print, /layout/set/opml, exp-no-print, exp-no-outline, data-exp-print-href, print, printing, outline, download
+keywords: drucken, Druckfassung, Exponential Layouts, Blöcke, React, Single-Page-Anwendung, ClassicSiteAccess, Drucklayout, druckfreundlich, Papier, PDF, Fußnoten, Links, OPML, Gliederung, herunterladen, Layout-Set, /layout/set/print, /layout/set/opml, exp-no-print, exp-no-outline, data-exp-print-href, print, printing, outline, download
 type: help
 ---
 # Eine Seite drucken und ihre Gliederung
@@ -60,6 +60,21 @@ Bilder. Ein Outliner (Drummer, OmniOutliner und andere) oder jedes Programm, das
 
 Jede Einstellung erklärt die Anleitung [Layout-Sets](../anleitungen/layout-sets.md).
 
+## Seiten aus Blöcken (Exponential Layouts)
+
+Die Startseite, eine Landingpage oder eine Rubrikseite besteht oft aus Blöcken: Listen von Artikeln, Teasern, Titeln.
+Die Druckfassung und die Gliederung zeigen diese Blöcke so wie die Seite, in derselben Reihenfolge. Kopf und Fuß der
+Site und die Listen, die unten auf jeder Seite stehen (etwa die meistgelesenen Artikel), bleiben weg: Sie gehören nicht
+zur Seite. Ein Administrator kann das in `layout.ini [LayoutSetSettings]` ändern (`LinkedZones`, `ExcludeZones[]`).
+
+## React-Seiten
+
+In einem Teil der Site, den React zeichnet (eine Adresse, die zum Beispiel mit `/react/` beginnt), steht das Präfix
+dahinter: `/react/layout/set/print/<Adresse der Seite>`. Druckfassung und Gliederung entstehen auf dem Server mit
+denselben Templates wie die klassische Site und zeigen deshalb denselben Inhalt; ihre Links führen auf die
+React-Seiten. Der Administrator richtet das einmal je Siteaccess ein (`layout.ini [LayoutSetSettings]
+ClassicSiteAccess`).
+
 ## Wenn etwas falsch aussieht
 
 | Was Sie sehen | Was zu tun ist |
@@ -67,6 +82,8 @@ Jede Einstellung erklärt die Anleitung [Layout-Sets](../anleitungen/layout-sets
 | Ein Menü oder Player erscheint noch im Ausdruck | Bitten Sie den Administrator, seine Klasse in `StripClasses[]` des Drucklayouts einzutragen, oder geben Sie ihm die Klasse `exp-no-print`. |
 | Die Druckfassung sieht nach einer Änderung noch wie die alte aus | Die Seite liegt im Cache: Leeren Sie den View-Cache der Seite (erneutes Veröffentlichen tut das). |
 | Die Gliederung öffnet sich als Textseite, nicht als Datei | Das ist im Browser normal; ergänzen Sie `/(download)/1`, um die Datei zu speichern. |
+| Die Druckfassung der Startseite oder einer Landingpage ist fast leer | Bitten Sie den Administrator zu prüfen, ob `layout.ini [LayoutSetSettings] PageLayouts` auf `enabled` steht. |
+| Die Druckfassung einer React-Seite ist leer | Bitten Sie den Administrator, `ClassicSiteAccess` für den React-Siteaccess zu setzen. |
 | Eine alte Adresse in der Druckfassung führt zur normalen Seite | Die Site braucht Exponential 6.0.15 oder später, wo eine verschobene Adresse das Drucklayout behält. |
 
 Etwas anderes: [Wenn etwas schiefgeht](wenn-etwas-schiefgeht.md).

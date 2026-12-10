@@ -3874,6 +3874,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Versio %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Hic campus tantum in dispositione in serie ostenditur.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Iuxta</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Campus</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Omnibus linguis communis</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Non in hac versione</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Idem in utraque lingua</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Duae linguae iuxta se ostenduntur, sine verbis notatis.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Linguam %2 versionis %1 legere tibi non licet.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Versio %1 linguam %2 non habet.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Lingua versionis prioris</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Lingua versionis recentioris</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Comparatio duarum translationum in designatione admin4 praesto est.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Notitia de re</translation>
     </message>
@@ -44877,6 +44929,10 @@ Si commentaria approbatori mittere aut statum inspicere vis, URL infra adhibe.</
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Comparatio duarum translationum in designatione admin4 praesto est.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Nova versio creari non potuit</translation>

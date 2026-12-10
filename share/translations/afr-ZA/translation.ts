@@ -3871,6 +3871,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Weergawe %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Hierdie veld word slegs in die inlyn-uitleg gewys.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Langs mekaar</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Veld</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Gedeel deur alle tale</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Nie in hierdie weergawe nie</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Identies in albei tale</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Die twee tale word langs mekaar gewys, sonder om woorde te merk.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Die taal %2 van weergawe %1 mag nie gelees word nie.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Weergawe %1 het nie die taal %2 nie.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Taal van die ouer weergawe</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Taal van die nuwer weergawe</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Vergelyking van twee vertalings is beskikbaar in die admin4-ontwerp.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Objekinligting</translation>
     </message>
@@ -44874,6 +44926,10 @@ Gebruik die URL hieronder as u opmerkings aan die goedkeurder wil stuur of die s
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Vergelyking van twee vertalings is beskikbaar in die admin4-ontwerp.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Kan nie nuwe weergawe skep nie</translation>

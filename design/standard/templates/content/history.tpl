@@ -36,6 +36,10 @@
 
 {include uri='design:content/history_access_messages.tpl' can_read=$can_read refused=$refused}
 
+{if eq( first_set( $compare_layout, '' ), 'languages' )}
+<div class="message-warning"><p>{'Comparing two translations is available in the admin4 design.'|i18n( 'design/standard/content/history' )|wash}</p></div>
+{/if}
+
 
 
 {def $page_limit=30

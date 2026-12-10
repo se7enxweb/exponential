@@ -296,9 +296,40 @@ class eZImageAliasHandler
             }
         }
         $objectName = eZImageAliasHandler::normalizeImageName( $objectName );
+        $objectName = $this->dotFreeImageName( $objectName );
         $objectName = $this->trimToFileSystemFileName( $objectName ) . $this->imageSerialNumber();
 
         return $objectName;
+    }
+
+    /**
+     * Removes the dots from a normalized image name, so that the only dot in a stored file
+     * name is the one before the extension. A web server that hands every file with ".php."
+     * in its name to the PHP handler would otherwise run an image named after such an object.
+     *
+     * Each run of dots with adjacent hyphens becomes one hyphen, leading and trailing hyphens
+     * are removed. A name with nothing left takes the default image name, and "image" when
+     * even that is empty.
+     *
+     * @param string $normalizedName
+     * @return string
+     */
+    private function dotFreeImageName( $normalizedName )
+    {
+        $clean = static function ( $name )
+        {
+            return trim( preg_replace( '/-*\.[.-]*/', '-', $name ), '-' );
+        };
+
+        $name = $clean( $normalizedName );
+        if ( $name === '' )
+        {
+            $default = $this->normalizeImageName(
+                ezpI18n::tr( 'kernel/classes/datatypes', 'image', 'Default image name' )
+            );
+            $name = $clean( $default );
+        }
+        return $name === '' ? 'image' : $name;
     }
 
     /*!
@@ -331,6 +362,7 @@ class eZImageAliasHandler
             }
         }
         $objectName = eZImageAliasHandler::normalizeImageName( $objectName );
+        $objectName = $this->dotFreeImageName( $objectName );
         return $this->trimToFileSystemFileName( $objectName );
     }
 
@@ -1153,6 +1185,21 @@ class eZImageAliasHandler
                         eZDebug::writeError( "Image file {$oldURL} is not inside a storage directory, it is not moved", __METHOD__ );
                         continue;
                     }
+                    // A generated alias without a file is made again on request; an original
+                    // without a file keeps its name
+                    if ( $aliasName != 'original' )
+                    {
+                        if ( $this->forgetMissingAliasFile( $aliasName ) )
+                        {
+                            eZImageFile::removeFilepath( $this->ContentObjectAttributeData['id'], $oldURL );
+                            continue;
+                        }
+                    }
+                    elseif ( !eZClusterFileHandler::instance( $oldURL )->exists() )
+                    {
+                        eZDebug::writeError( "Image file {$oldURL} does not exist, it is not moved", __METHOD__ );
+                        continue;
+                    }
 
                     $fileHandler = eZClusterFileHandler::instance();
                     $fileHandler->fileMove( $oldURL, $alias['url'] );
@@ -1164,6 +1211,18 @@ class eZImageAliasHandler
                 }
                 else
                 {
+                    // Same as above: no link to a file that is not there
+                    if ( $aliasName != 'original' )
+                    {
+                        if ( $this->forgetMissingAliasFile( $aliasName ) )
+                            continue;
+                    }
+                    elseif ( $oldURL !== '' && !eZClusterFileHandler::instance( $oldURL )->exists() )
+                    {
+                        eZDebug::writeError( "Image file {$oldURL} does not exist, it is not linked", __METHOD__ );
+                        continue;
+                    }
+
                     $fileHandler = eZClusterFileHandler::instance();
                     $fileHandler->fileLinkCopy( $oldURL, $alias['url'], false );
 
@@ -1733,8 +1792,6 @@ class eZImageAliasHandler
             return false;
         }
 
-        $this->increaseImageSerialNumber();
-
         if ( !$originalFilename )
             $originalFilename = basename( $filename );
         $mimeData = eZMimeType::findByFileContents( $filename );
@@ -1749,6 +1806,24 @@ class eZImageAliasHandler
             eZDebug::writeError( "The file '$filename' would be stored as SVG without being recognised as one, it is not stored", __METHOD__ );
             return false;
         }
+
+        // The same name and content checks as an upload, before anything is changed.
+        if ( !$isSVG )
+        {
+            if ( !$mimeData['is_valid'] or strpos( (string)$mimeData['name'], 'image/' ) !== 0 )
+            {
+                eZDebug::writeError( "The file '$filename' would be stored as '" . $mimeData['name'] . "', which is not an image type; it is not stored", __METHOD__ );
+                return false;
+            }
+            $imageError = eZImageType::imageFileError( $filename, $originalFilename );
+            if ( $imageError !== false )
+            {
+                eZDebug::writeError( "The file '$filename' is not an image that can be stored: $imageError", __METHOD__ );
+                return false;
+            }
+        }
+
+        $this->increaseImageSerialNumber();
 
         $this->removeAliases();
         $this->setOriginalAttributeDataValues( $this->ContentObjectAttributeData['id'],
@@ -1776,7 +1851,12 @@ class eZImageAliasHandler
         }
         else
         {
-            eZFileHandler::copy( $filename, $mimeData['url'] );
+            // Without the file the stored path would point at nothing.
+            if ( !eZFileHandler::copy( $filename, $mimeData['url'] ) )
+            {
+                eZDebug::writeError( "The image '$filename' could not be copied to '{$mimeData['url']}', it is not stored", __METHOD__ );
+                return false;
+            }
         }
 
         return $this->initialize( $mimeData, $originalFilename, $imageAltText );

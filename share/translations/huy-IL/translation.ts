@@ -3874,6 +3874,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>מפקתא %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>הנא חקלא מתחזיא בלחוד בתרתיבא דבשורתא.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>גנב גנב</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>חקלא</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>שותפא לכל לשנא</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>לית בהדא מפקתא</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>שויא בתרתיהון לשנא</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>תרין לשנא מתחזין גנב גנב דלא סימתא דמלא.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>לא מציתון למקרא ללשנא %2 דמפקתא %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>מפקתא %1 לית לה לשנא %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>לשנא דמפקתא עתיקתא</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>לשנא דמפקתא חדתא</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>פוחמא דתרין תורגמא אית בצורתא admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>ידעתא דצבותא</translation>
     </message>
@@ -44936,6 +44988,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>פוחמא דתרין תורגמא אית בצורתא admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>לא מצא דמתבריא מפקתא חדתא</translation>

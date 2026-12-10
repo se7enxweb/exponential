@@ -94,6 +94,42 @@ class eZURLAliasMLTest extends ezpDatabaseTestCase
         self::assertEquals( count( $result ), 0 );
     }
 
+    public function testRemoveSingleEntryIgnoresAnUnknownLocale()
+    {
+        $action = "eznode:" . mt_rand();
+        $url = eZURLAliasML::create( __FUNCTION__, $action, 1, 2 );
+        $url->store();
+
+        $result = eZURLAliasML::removeSingleEntry( 1, md5( eZURLAliasML::strtolower( __FUNCTION__ ) ), 'xxx-XX' );
+
+        self::assertFalse( $result );
+        $rows = eZDB::instance()->arrayQuery( "SELECT id FROM ezurlalias_ml WHERE action = '$action'" );
+        self::assertCount( 1, $rows, 'The alias must still exist' );
+        eZURLAliasML::removeByAction( "eznode", (int)substr( $action, 7 ) );
+    }
+
+    public function testTranslateServesARedirectingAliasWithoutOriginal()
+    {
+        $nodeID = mt_rand( 100000000, 900000000 );
+        $action = "eznode:$nodeID";
+        $text = 'redirect-no-original-' . mt_rand();
+        $db = eZDB::instance();
+        $db->query( "INSERT INTO ezurlalias_ml ( id, link, parent, lang_mask, text, text_md5, action, action_type, is_original, is_alias, alias_redirects ) " .
+                    "VALUES ( 900000001, 900000001, 0, 1, '$text', '" . md5( $text ) . "', '$action', 'eznode', 0, 1, 1 )" );
+        try
+        {
+            $uri = $text;
+            $result = eZURLAliasML::translate( $uri );
+
+            self::assertTrue( $result );
+            self::assertSame( "content/view/full/$nodeID", $uri );
+        }
+        finally
+        {
+            $db->query( "DELETE FROM ezurlalias_ml WHERE id = 900000001 AND action = '$action'" );
+        }
+    }
+
     public function testGetChildren()
     {
         // Only the languages of SiteLanguageList count; with ShowUntranslatedObjects all languages would

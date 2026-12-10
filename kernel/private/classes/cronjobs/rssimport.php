@@ -114,13 +114,15 @@ function importRSSItem( $item, $rssImport, $cli, $channel )
     $link = $item->getElementsByTagName( 'link' )->item( 0 );
     $guid = $item->getElementsByTagName( 'guid' )->item( 0 );
     $rssId = '';
-    if ( $link->textContent )
+    $linkText = is_object( $link ) ? $link->textContent : '';
+    $guidText = is_object( $guid ) ? $guid->textContent : '';
+    if ( $linkText )
     {
-        $rssId = $link->textContent;
+        $rssId = $linkText;
     }
-    elseif ( $guid->textContent )
+    elseif ( $guidText )
     {
-        $rssId = $guid->textContent;
+        $rssId = $guidText;
     }
     else
     {
@@ -143,6 +145,11 @@ function importRSSItem( $item, $rssImport, $cli, $channel )
 
     // Fetch class, and create ezcontentobject from it.
     $contentClass = eZContentClass::fetch( $rssImport->attribute( 'class_id' )  );
+    if ( !is_object( $contentClass ) )
+    {
+        $cli->output( 'RSSImport '.$rssImport->attribute( 'name' ).': Content class does not exist. Please reconfigure import.' );
+        return 0;
+    }
 
     // Instantiate the object with user $rssOwnerID and use section id from parent. And store it.
     $contentObject = $contentClass->instantiate( $rssOwnerID, $parentContentObject->attribute( 'section_id' ) );
@@ -444,6 +451,12 @@ class Rssimport extends \Exponential\Runnable\CronjobPart
             $addCount = 0;
 
             $cli->output( 'RSSImport '.$rssImport->attribute( 'name' ).': Starting.' );
+
+            if ( !is_object( \eZContentClass::fetch( $rssImport->attribute( 'class_id' ) ) ) )
+            {
+                $cli->warning( 'RSSImport '.$rssImport->attribute( 'name' ).': content class '.$rssImport->attribute( 'class_id' ).' does not exist; import skipped. Please reconfigure import.' );
+                continue;
+            }
 
             $xmlData = \eZHTTPTool::getDataByURL( $rssSource, false, 'Exponential RSS Import' );
             if ( $xmlData === false )

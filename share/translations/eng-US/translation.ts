@@ -4130,6 +4130,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Version %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>This field is shown in the inline layout only.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Side by side</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Field</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Shared by all languages</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Not in this version</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Identical in both languages</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>The two languages are shown next to each other, without marking words.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>You may not read the language %2 of version %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Version %1 does not have the language %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Language of the older version</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Language of the newer version</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Comparing two translations is available in the admin4 design.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Object information</translation>
     </message>
@@ -45947,6 +45999,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Comparing two translations is available in the admin4 design.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Unable to create new version</translation>

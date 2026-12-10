@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Vhezheni %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Munda uyu unoratidzwa chete mumarongerwo ari mumutsetse.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Padivi napadivi</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Munda</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Unoshandiswa nemitauro yose</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Hauna muvhezheni iyi</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Zvakafanana mumitauro miviri yose</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Mitauro miviri inoratidzwa padivi napadivi, pasina mazwi akaratidzwa.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Hamuna mvumo yekuverenga mutauro %2 wevhezheni %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Vhezheni %1 haina mutauro %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Mutauro wevhezheni yekare</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Mutauro wevhezheni itsva</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Kuenzanisa shanduro mbiri kunowanikwa mudhizaini inonzi admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Ruzivo rwechinhu</translation>
     </message>
@@ -44935,6 +44987,10 @@ Kana muchida kutumira mhinduro kumunhu anobvumira kana kutarisa chimiro shandisa
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Kuenzanisa shanduro mbiri kunowanikwa mudhizaini inonzi admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Hazvigoni kugadzira vhezheni itsva</translation>

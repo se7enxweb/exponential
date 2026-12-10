@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Version %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Dem dey show dis field for inline layout only.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Side by side</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Field</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>All di languages dey share am</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>E no dey dis version</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Dem same for di two languages</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Di two languages dey show beside each oda, no mark for di words.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>You no get permission to read language %2 of version %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Version %1 no get language %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Language of di older version</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Language of di newer version</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>You fit compare two translations for di admin4 design.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Object information</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you wan send comments to di approver or see di status, use di URL wey dey bel
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>You fit compare two translations for di admin4 design.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>E no fit create new version</translation>
