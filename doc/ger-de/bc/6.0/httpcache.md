@@ -68,7 +68,10 @@ Dann:
    gecachten Siteaccess ausliefert, muss dasselbe Verzeichnis verwenden — der Pool von Apache und Velocity
    (`[PHPSettings] IniOptions[]=session.save_path=0;0660;<dir>` in `velocity.ini`). Ein Server, dessen
    Sitzungsspeicherung sich von der unterscheidet, die der Cache verzeichnet hat, speichert für angemeldete Besucher
-   nichts und sagt das in `X-Exp-Cache`.
+   nichts und sagt das in `X-Exp-Cache`. Das gilt für ein Redis-Ziel ebenso wie für einen Dateipfad (ab 2026-12-10):
+   Zuvor wurde ein für Redis-Sitzungen geschriebener Vertrag, dessen Pfad leer ist, von jedem Server mit
+   Dateisitzungen überschrieben, und angemeldete Besucher wurden für anonyme gehalten. Um die Speicherung absichtlich
+   zu ändern, verschieben Sie `contract.php` zur Seite; die nächste Anfrage schreibt einen neuen.
 
 3. **Starten Sie Velocity neu** (`exp:velocity restart`), damit es die Kernel-Klassen lädt und den Cache fragt.
 

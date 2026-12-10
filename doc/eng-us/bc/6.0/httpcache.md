@@ -71,7 +71,12 @@ Then:
    use the same directory — Apache's pool and Velocity (`[PHPSettings]
    IniOptions[]=session.save_path=0;0660;<dir>` in `velocity.ini`). A server
    whose session storage differs from the one the cache recorded stores
-   nothing for signed-in visitors, and says so in `X-Exp-Cache`.
+   nothing for signed-in visitors, and says so in `X-Exp-Cache`. That holds for
+   a redis target as well as a files path (from 2026-12-10): before, a contract
+   written for redis sessions, whose path is empty, was rewritten by any server
+   with files sessions, and signed-in visitors were taken for anonymous ones.
+   To change the storage on purpose, move `contract.php` aside; the next request
+   writes a new one.
 
 3. **Restart Velocity** (`exp:velocity restart`) so it loads the kernel classes
    and asks the cache.
