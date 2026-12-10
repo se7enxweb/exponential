@@ -228,6 +228,10 @@ class expNodeContentOutline
         {
             $nodeId = $this->nodeIdByUrl( (string)$target );
             $node = $nodeId ? $this->fetchNode( $nodeId ) : null;
+            // a page outside the siteaccess's content tree (content.ini [NodeSettings] RootNode) redirects away
+            // from its address: it is no page of this site
+            if ( $node && !$this->inSiteTree( $node ) )
+                return null;
         }
         if ( !$node || !$this->canRead( $node ) )
             return null;
@@ -586,6 +590,21 @@ class expNodeContentOutline
     protected function canRead( $node )
     {
         return (bool)$node->canRead() && !$node->attribute( 'is_invisible' );
+    }
+
+    /**
+     * Whether a node is in the content tree of the siteaccess (content.ini [NodeSettings] RootNode).
+     *
+     * @param eZContentObjectTreeNode $node
+     * @return bool
+     */
+    protected function inSiteTree( $node )
+    {
+        $ini = eZINI::instance( 'content.ini' );
+        $root = $ini->hasVariable( 'NodeSettings', 'RootNode' ) ? (int)$ini->variable( 'NodeSettings', 'RootNode' ) : 2;
+        if ( $root <= 1 )
+            return true;
+        return strpos( (string)$node->attribute( 'path_string' ), '/' . $root . '/' ) !== false;
     }
 
     /**

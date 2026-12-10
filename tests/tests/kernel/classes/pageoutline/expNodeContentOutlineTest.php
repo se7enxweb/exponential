@@ -223,6 +223,14 @@ class expNodeContentOutlineFixture extends expNodeContentOutline
         return $node->readable;
     }
 
+    /** @var int[] nodes outside the site's content tree */
+    public $outside = array();
+
+    protected function inSiteTree( $node )
+    {
+        return !in_array( $node->values['node_id'], $this->outside, true );
+    }
+
     protected function groupedDataMap( $object )
     {
         $groups = array();
@@ -572,6 +580,19 @@ class expNodeContentOutlineTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 2, substr_count( $html, 'data-exp-outline-src="/layout/set/outline/recipes/smoothie/(fragment)/children/(depth)/2"' ) );
         $this->assertStringContainsString( 'href="/layout/set/outline/news/article"', $html );
         $this->assertStringNotContainsString( 'expOutlineSrc', $html );
+    }
+
+    public function testLinksToPagesOutsideTheSiteTreeGetNothing()
+    {
+        $outline = new expNodeContentOutlineFixture();
+        $html = $this->page( $outline );
+        $outline->outside = array( 80 );
+        $xml = expPageOutline::build( $html, array( 'url' => 'https://example.com/' ), array(), array(), array( 'node_content' => $outline, 'node_id' => 2, 'linked' => 'lazy' ) );
+        $this->assertStringNotContainsString( 'recipes/smoothie/(fragment)', $xml );
+        $this->assertStringContainsString( 'news/article/(fragment)', $xml );
+        // the page's own node is no link: it is outlined wherever it is
+        $this->assertNull( $outline->resolve( 'https://example.com/recipes/smoothie' ) );
+        $this->assertNotNull( $outline->resolve( 80 ) );
     }
 
     public function testLazyItemIgnoresForeignSources()
