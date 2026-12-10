@@ -89,6 +89,7 @@ class expPageOutline
     {
         $this->page = new expRenderedHtml( $html, $baseUrl );
         $this->page->strip( array_merge( array( 'script', 'style', 'noscript', 'template' ), $stripTags ), $stripClasses );
+        self::prepare( $this->page->root() );
         $this->opml = new DOMDocument( '1.0', 'UTF-8' );
         $this->opml->formatOutput = true;
     }
@@ -121,6 +122,7 @@ class expPageOutline
         $opml->appendChild( $body );
         $this->stack = array( array( 0, $body ) );
         $this->walk( $this->page->root(), null );
+        self::tidy( $body );
 
         // The page's date on its first heading, where the heading has none of its own
         $created = isset( $head['created'] ) ? $head['created'] : ( isset( $head['date_created'] ) ? $head['date_created'] : 0 );
@@ -529,7 +531,165 @@ class expPageOutline
      */
     private function imageNode( array $image )
     {
-        return $this->outline( $image['alt'] !== '' ? 'Image: ' . $image['alt'] : 'Image', $image['url'] );
+        return $this->outline( $image['alt'] !== '' ? 'Image: ' . $image['alt'] : self::imageLabel( $image['url'] ), $image['url'] );
+    }
+
+    /**
+     * The rendered content made ready for an outline, the same for the OPML layout and the outline a reader browses
+     * (expPageOutlineTree): decorative images (alt="", role="presentation" or "none", aria-hidden="true") are taken
+     * out; a <time datetime="..."> loses its text, as the outline gives the date beside the item (created="...");
+     * and in every section, article, aside and header that has a heading of its own, the heading moves to the front,
+     * so what stands before it in the markup (a kicker, a show name, a date) is read as part of it instead of as loose
+     * items above it.
+     *
+     * @param string $html the rendered content (UTF-8)
+     * @return string HTML
+     */
+    public static function prepareHtml( $html )
+    {
+        $html = (string)$html;
+        if ( trim( $html ) === '' )
+            return $html;
+        $page = new expRenderedHtml( $html );
+        self::prepare( $page->root() );
+        return $page->html();
+    }
+
+    /**
+     * prepareHtml() on a loaded fragment.
+     *
+     * @param DOMElement $root
+     */
+    public static function prepare( DOMElement $root )
+    {
+        $xpath = new DOMXPath( $root->ownerDocument );
+
+        $decorative = array();
+        foreach ( $xpath->query( './/img', $root ) as $image )
+        {
+            /** @var DOMElement $image */
+            $role = strtolower( trim( $image->getAttribute( 'role' ) ) );
+            if ( ( $image->hasAttribute( 'alt' ) && trim( $image->getAttribute( 'alt' ) ) === '' )
+                 || $role === 'presentation' || $role === 'none'
+                 || strtolower( trim( $image->getAttribute( 'aria-hidden' ) ) ) === 'true' )
+                $decorative[] = $image;
+        }
+        foreach ( $decorative as $image )
+        {
+            if ( $image->parentNode !== null )
+                $image->parentNode->removeChild( $image );
+        }
+
+        foreach ( $xpath->query( './/time[@datetime]', $root ) as $time )
+        {
+            /** @var DOMElement $time */
+            if ( self::rfc822( $time->getAttribute( 'datetime' ) ) !== '' )
+            {
+                while ( $time->firstChild )
+                    $time->removeChild( $time->firstChild );
+            }
+        }
+
+        $sectioning = array( 'section', 'article', 'aside', 'header' );
+        foreach ( $xpath->query( './/section|.//article|.//aside|.//header', $root ) as $section )
+        {
+            /** @var DOMElement $section */
+            $heading = $xpath->query( './/h1|.//h2|.//h3|.//h4|.//h5|.//h6', $section )->item( 0 );
+            if ( !$heading instanceof DOMElement || ( $heading->parentNode === $section && $section->firstChild === $heading ) )
+                continue;
+            // only a heading of this section, not of a section inside it
+            $owner = $heading->parentNode;
+            while ( $owner !== null && $owner !== $section && !in_array( strtolower( $owner->nodeName ), $sectioning, true ) )
+                $owner = $owner->parentNode;
+            if ( $owner !== $section )
+                continue;
+            $section->insertBefore( $heading->parentNode->removeChild( $heading ), $section->firstChild );
+        }
+    }
+
+    /**
+     * The outline without what says nothing, the same for OPML and the outline a reader browses: a node with no text,
+     * no address and no children; a link whose text is only its address or "Image" when the node it is under or a node
+     * beside it links to the same address with words; a node that repeats the text and address of a node beside it.
+     * A node "Image" is named after the image's file name.
+     *
+     * @param DOMElement $parent the <body> or an <outline>
+     */
+    public static function tidy( DOMElement $parent )
+    {
+        $children = array();
+        foreach ( $parent->childNodes as $child )
+        {
+            if ( $child instanceof DOMElement && $child->nodeName === 'outline' )
+                $children[] = $child;
+        }
+        $parentUrl = $parent->getAttribute( 'type' ) === 'link' ? (string)$parent->getAttribute( 'url' ) : '';
+        $named = $parentUrl !== '' ? array( $parentUrl => true ) : array();
+        foreach ( $children as $node )
+        {
+            $url = $node->getAttribute( 'type' ) === 'link' ? (string)$node->getAttribute( 'url' ) : '';
+            if ( $url !== '' && !self::isBare( $node ) )
+                $named[$url] = true;
+        }
+        $seen = array();
+        foreach ( $children as $node )
+        {
+            self::tidy( $node );
+            $hasChildren = false;
+            foreach ( $node->childNodes as $grandchild )
+            {
+                if ( $grandchild instanceof DOMElement && $grandchild->nodeName === 'outline' )
+                {
+                    $hasChildren = true;
+                    break;
+                }
+            }
+            $text = trim( (string)$node->getAttribute( 'text' ) );
+            $url = $node->getAttribute( 'type' ) === 'link' ? (string)$node->getAttribute( 'url' ) : '';
+            $key = $text . "\n" . $url;
+            $drop = !$hasChildren && ( ( $text === '' && $url === '' )
+                                       || ( $url !== '' && self::isBare( $node ) && isset( $named[$url] ) )
+                                       || isset( $seen[$key] ) );
+            if ( $drop )
+            {
+                $parent->removeChild( $node );
+                continue;
+            }
+            $seen[$key] = true;
+            if ( ( $text === 'Image' || $text === 'Images' ) && $url !== '' )
+                $node->setAttribute( 'text', self::imageLabel( $url ) );
+        }
+    }
+
+    /**
+     * Whether a link node has no words of its own: its text is empty, its address, or only "Image"/"Images".
+     *
+     * @param DOMElement $node
+     * @return bool
+     */
+    public static function isBare( DOMElement $node )
+    {
+        $text = trim( (string)$node->getAttribute( 'text' ) );
+        return $text === '' || $text === trim( (string)$node->getAttribute( 'url' ) ) || $text === 'Image' || $text === 'Images';
+    }
+
+    /**
+     * The label of an image without alternative text: "Image: " and its file name in words ("Image: Band on stage"
+     * for band_on-stage.jpg), or "Image" when the name says nothing (a hash, YouTube's hqdefault).
+     *
+     * @param string $url
+     * @return string
+     */
+    public static function imageLabel( $url )
+    {
+        $name = urldecode( (string)pathinfo( (string)parse_url( (string)$url, PHP_URL_PATH ), PATHINFO_FILENAME ) );
+        if ( $name === '' || preg_match( '/^(hq|mq|sd|maxres)?default$|^[0-9a-f]{16,}$/i', $name ) )
+            return 'Image';
+        $words = trim( (string)preg_replace( '/[-_.]+/', ' ', $name ) );
+        if ( $words === '' )
+            return 'Image';
+        $first = function_exists( 'mb_substr' ) ? mb_strtoupper( mb_substr( $words, 0, 1 ) ) . mb_substr( $words, 1 ) : ucfirst( $words );
+        return 'Image: ' . $first;
     }
 
     /**

@@ -89,6 +89,46 @@ class expPageOutlineTest extends PHPUnit\Framework\TestCase
         $this->assertGreaterThan( 0, (int)$x->evaluate( 'count(/opml/body/outline)' ) );
     }
 
+    public function testDecorativeImagesAreLeftOutAndOthersNamedAfterTheirFile()
+    {
+        $x = $this->outline( '<p><img src="/deco.png" alt=""><img src="/i/x.png" role="presentation"></p>'
+                           . '<figure><img src="/media/band_on-stage.jpg"></figure><figure><img src="https://i.ytimg.com/vi/x/hqdefault.jpg"></figure>' );
+        $this->assertSame( array( 'Image: Band on stage', 'Image' ), $this->texts( $x, '/opml/body/outline' ) );
+    }
+
+    public function testASectionsHeadingComesFirst()
+    {
+        $x = $this->outline( '<section><p class="kicker">SkyWriter</p><h2>Newest</h2><p>Song</p></section>' );
+        $this->assertSame( array( 'Newest' ), $this->texts( $x, '/opml/body/outline' ) );
+        $this->assertSame( array( 'SkyWriter', 'Song' ), $this->texts( $x, '/opml/body/outline/outline' ) );
+    }
+
+    public function testADatesTextIsNotGluedToTheItem()
+    {
+        $x = $this->outline( '<p>Posted <time datetime="2024-05-06T07:08:09Z">May 6, 2024</time></p>' );
+        $this->assertSame( 'Posted', $x->evaluate( 'string(/opml/body/outline/@text)' ) );
+        $this->assertSame( 'Mon, 06 May 2024 07:08:09 GMT', $x->evaluate( 'string(/opml/body/outline/@created)' ) );
+    }
+
+    public function testBareAndRepeatedLinksAreLeftOut()
+    {
+        $x = $this->outline( '<ul><li><a href="/a">Alpha</a> <a href="/a"><img src="/0123456789abcdef0123.png"></a> <a href="/a">https://example.com/a</a></li></ul>'
+                           . '<p><a href="/b">Beta</a></p><p><a href="/b">Beta</a></p>' );
+        $this->assertSame( array( 'Alpha https://example.com/a', 'Beta' ), $this->texts( $x, '/opml/body/outline' ) );
+        // under the item: the named link once and the image itself; the link around the image and the address-only
+        // link to the same page say nothing more and are left out
+        $this->assertSame( array( 'Alpha', 'Image' ), $this->texts( $x, '/opml/body/outline[1]/outline' ) );
+        $this->assertSame( 0, (int)$x->evaluate( 'count(/opml/body/outline[1]/outline[@url="https://example.com/a"][@text!="Alpha"])' ) );
+    }
+
+    public function testPrepareHtmlIsTheSamePreparation()
+    {
+        $html = expPageOutline::prepareHtml( '<article><img src="/d.png" alt=""><p>Lead</p><h3>Title</h3></article>' );
+        $this->assertSame( '<article><h3>Title</h3><p>Lead</p></article>', $html );
+        $this->assertSame( '', expPageOutline::prepareHtml( '' ) );
+        $this->assertSame( 'Image', expPageOutline::imageLabel( 'https://cdn.example/0123456789abcdef0123.png' ) );
+    }
+
     public function testRfc822()
     {
         $this->assertSame( '', expPageOutline::rfc822( 'not a date' ) );
