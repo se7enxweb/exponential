@@ -2376,7 +2376,7 @@ The acceptance tests of the design (Z9), run at the end of the work on 2026-10-0
 | `expAuditHookTest` | 5 | every catalogue name has a hook point; off names build nothing; verbs; the bridge (live database) |
 | `eZAuditLocationTest` | 5 | a location added, chosen as main, removed (main and secondary) records add, main, remove and the promoted main node; off by default; the LoveStack location names; labels (live database, rolled back) |
 | `expAuditIndexTest` | 10 | schema, incremental index, crash between batch and cursor, rebuild = incremental, search, pseudonymisation, fetch functions (live database, test channels) |
-| `expAuditIndexFileKeyTest` | 5 | node file keys: two nodes' files of the same name never claim the same file line, an earlier release's cursor taken over only by the node whose file it follows, imported files keep their names, node names (no database; FK-01–FK-05) |
+| `expAuditIndexFileKeyTest` | 6 | node file keys: two nodes' files of the same name never claim the same file line, an earlier release's cursor taken over only by the node whose file it follows, imported files keep their names, node names, records not indexed yet carry their file key also when only the tail of the file is read (no database; FK-01–FK-06) |
 | `expAuditSinksTest` | 5 | RFC 5424 and journald, a webhook receiver verifying every signature, outage and retry, mail throttling (E1) |
 | `expAuditAlertsTest` | 9 | every built-in rule reached, not reached, repeated; INI rules; replay (E2) |
 | `expAuditArchiveTest` | 6 | each format handler, restore, retention, T9–T12, key rotation, the daily run (E3) |
