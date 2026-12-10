@@ -482,6 +482,16 @@ class expWorkflowDesignTest extends TestCase
         $this->assertSame( 0, preg_match( '/<details class="a4-card expwf-ended"/', $tpl ) );
     }
 
+    /** Scenario: Tab text */
+    public function testTabPrintsTheEditLineWashedAfterTheCurrentStage(): void
+    {
+        $root = dirname( __DIR__, 3 );
+        $tpl = (string) preg_replace( '/\{\*.*?\*\}/s', '', (string) file_get_contents( $root . '/design/admin4/templates/tabs/expworkflow.tpl' ) );
+        $this->assertMatchesRegularExpression( '/\{if \$instance\.editLine\}<p class="a4-meta expwf-edit-line">\{\$instance\.editLine\|wash\}<\/p>\{\/if\}/', $tpl );
+        $this->assertLessThan( strpos( $tpl, 'expwf-edit-line' ), strpos( $tpl, 'expwf-current' ), 'after the current-stage paragraph' );
+        $this->assertSame( 0, preg_match( '/expwf-edit-line[^>]*\sstyle\s*=/', $tpl ), 'no inline style' );
+    }
+
     /**
      * The tab diagram is styled by tokens only, so dark mode reaches stages, ports and arrows. The look itself is checked
      * in the browser. D:fix-workflow-browser-findings/11

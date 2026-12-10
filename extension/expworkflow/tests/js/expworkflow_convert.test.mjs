@@ -460,3 +460,26 @@ test( 'panelFields of a join transition: language checkboxes from the config, no
     assert.equal( l.type, 'checkbox' );
     assert.deepStrictEqual( l.options, [ { id: 'eng-GB', name: 'English' }, { id: 'fre-FR', name: 'French' } ] );
 } );
+
+test( 'panelFields of a stage offers the edit rule as radios after kind, texts from the edit_ labels', () => {
+    const labels = { edit_anyone: 'Anyone', edit_author: 'Author', edit_assignees: 'Assignees', edit_nobody: 'Nobody' };
+    const f = panelFields( { type: 'stage' }, { labels } );
+    const names = f.map( ( x ) => x.name );
+    const edit = f.find( ( x ) => x.name === 'edit' );
+    assert.equal( names.indexOf( 'edit' ), names.indexOf( 'kind' ) + 1 );
+    assert.equal( edit.type, 'radio' );
+    assert.deepStrictEqual( edit.options, [ { id: 'anyone', name: 'Anyone' }, { id: 'author', name: 'Author' }, { id: 'assignees', name: 'Assignees' }, { id: 'nobody', name: 'Nobody' } ] );
+    assert.deepStrictEqual( panelFields( { type: 'stage' }, {} ).find( ( x ) => x.name === 'edit' ).options[3], { id: 'nobody', name: 'nobody' } );
+} );
+
+test( 'a stage edit rule survives the round trip; anyone is dropped and the input is not changed', () => {
+    const def = { identifier: 'x', name: 'X', start: 'a', stages: [ { id: 'a', kind: 'waiting', edit: 'nobody' }, { id: 'b', kind: 'closed', edit: 'anyone' } ], transitions: [] };
+    const before = JSON.stringify( def );
+    const g = toGraph( def );
+    g.nodes[1].stage.edit = 'anyone';
+    const out = fromGraph( g.nodes, g.edges, def );
+    assert.equal( out.stages[0].edit, 'nobody' );
+    assert.ok( !( 'edit' in out.stages[1] ) );
+    assert.equal( JSON.stringify( def ), before );
+    assert.equal( g.nodes[1].stage.edit, 'anyone', 'the node passed in keeps its value' );
+} );

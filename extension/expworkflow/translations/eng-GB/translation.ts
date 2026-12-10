@@ -259,6 +259,18 @@
         <translation>The transition cannot wait for a state of the workflow's own stage group "%group".</translation>
     </message>
     <message>
+        <source>invalid_edit</source>
+        <translation>The edit rule "%value" is not valid. Use "anyone", "author", "assignees" or "nobody".</translation>
+    </message>
+    <message>
+        <source>edit_assignees_empty</source>
+        <translation>Only the assignees may edit in this stage, but it has no assignees and no transition lets the author choose reviewers, so nobody could edit.</translation>
+    </message>
+    <message>
+        <source>edit_conflicts_reviewer_edit</source>
+        <translation>Reviewers cannot edit through a copy while the stage "%stage" lets only "%edit" edit. Use "assignees" or "anyone" for the stage, or switch "Reviewers may edit" off.</translation>
+    </message>
+    <message>
         <source>condition_missing</source>
         <translation>The transition is triggered by a condition but has no tests in "when".</translation>
     </message>
@@ -1238,6 +1250,10 @@
         <translation>Not published: the next stage needs more reviewers than are chosen.</translation>
     </message>
     <message>
+        <source>Not published: the stage "%stage" does not allow this user to edit or publish the content.</source>
+        <translation>Not published: the stage "%stage" does not allow this user to edit or publish the content.</translation>
+    </message>
+    <message>
         <source>Not published: the workflow was in a state the publish gate did not expect.</source>
         <translation>Not published: the workflow was in a state the publish gate did not expect.</translation>
     </message>
@@ -1422,6 +1438,18 @@
         <translation>Version %version</translation>
     </message>
     <message>
+        <source>Editing is locked in this stage.</source>
+        <translation>Editing is locked in this stage.</translation>
+    </message>
+    <message>
+        <source>Only the author may edit in this stage.</source>
+        <translation>Only the author may edit in this stage.</translation>
+    </message>
+    <message>
+        <source>Only the stage's assignees may edit in this stage.</source>
+        <translation>Only the stage's assignees may edit in this stage.</translation>
+    </message>
+    <message>
         <source>Current stage:</source>
         <translation>Current stage:</translation>
     </message>
@@ -1532,6 +1560,38 @@
     <message>
         <source>Kind</source>
         <translation>Kind</translation>
+    </message>
+    <message>
+        <source>Who may edit</source>
+        <translation>Who may edit</translation>
+    </message>
+    <message>
+        <source>Anyone</source>
+        <translation>Anyone</translation>
+    </message>
+    <message>
+        <source>Editing is not restricted by this stage.</source>
+        <translation>Editing is not restricted by this stage.</translation>
+    </message>
+    <message>
+        <source>Only the author of the version in the workflow may edit.</source>
+        <translation>Only the author of the version in the workflow may edit.</translation>
+    </message>
+    <message>
+        <source>Only the assignees of the stage or the reviewers chosen for it may edit.</source>
+        <translation>Only the assignees of the stage or the reviewers chosen for it may edit.</translation>
+    </message>
+    <message>
+        <source>Nobody</source>
+        <translation>Nobody</translation>
+    </message>
+    <message>
+        <source>Nobody may edit while content is in this stage.</source>
+        <translation>Nobody may edit while content is in this stage.</translation>
+    </message>
+    <message>
+        <source>Locked</source>
+        <translation>Locked</translation>
     </message>
     <message>
         <source>Colour</source>

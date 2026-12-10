@@ -5,6 +5,10 @@
 # Notices states assigned by hand that differ from the stage of a running workflow. D:add-workflow-runtime/11
 [Event]
 Listeners[]=content/state/assign@expWorkflowDriftListener::onStateAssign
+# Narrows content/edit/access to the edit rule of the stage a running instance sits in.
+Listeners[]=content/edit/access@expWorkflowKernelEditLock::editAccess
+# Offers the limitation "Workflow stage" on content/edit and content/publish.
+Listeners[]=module/functionlist@expWorkflowStageLimitation::functionList
 # Queues the object check: state starts and state transitions. D:add-workflow-object-state-trigger/3
 Listeners[]=content/state/assign@expWorkflowStateTriggerListener::onStateAssign
 # Queues an instance check after a version is stored: condition transitions. D:add-workflow-condition-transitions/5
@@ -16,6 +20,8 @@ AnonymousAccessList[]=expworkflow/approve
 # The signed request stands in for the sign-in; the view answers 404 while [Callback] Enabled is not enabled. D:add-workflow-inbound-callbacks/12
 AnonymousAccessList[]=expworkflow/callback
 [RoleSettings]
+# Evaluates the limitation "Workflow stage"; a role that carries it needs this line or the policy denies.
+LimitationHandlers[WorkflowStage]=expWorkflowStageLimitation
 PolicyOmitList[]=expworkflow/approve
 # Same entry for the policy check; the view answers 404 while [Callback] Enabled is not enabled. D:add-workflow-inbound-callbacks/12
 PolicyOmitList[]=expworkflow/callback

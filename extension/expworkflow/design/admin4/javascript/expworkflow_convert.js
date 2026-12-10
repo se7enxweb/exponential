@@ -59,6 +59,8 @@
         nodes.forEach( function ( n ) {
             var stage = clone( n.stage ), outs = stage.transitions || [];
             delete stage.transitions;
+            /* "anyone" is the default and is not stored. */
+            if ( stage.edit === 'anyone' ) { delete stage.edit; }
             stages.push( stage );
             layout[stage.id] = [ n.x, n.y ];
             outs.forEach( function ( t, k ) {
@@ -204,6 +206,7 @@
     }
 
     var STAGE_KINDS = [ 'draft', 'waiting', 'published', 'closed' ];
+    var EDIT_RULES = [ 'anyone', 'author', 'assignees', 'nobody' ];
     var COMMENT_MODES = [ 'none', 'optional', 'required' ];
     var JOB_OUTCOMES = [ 'done', 'failed' ];
     var FALLBACKS = [ 'now', 'never' ];
@@ -277,6 +280,7 @@
                 { name: 'id', type: 'text' }, { name: 'name', type: 'text' },
                 { name: 'description', type: 'text' },
                 { name: 'kind', type: 'radio', options: enumOptions( STAGE_KINDS, 'kind_', context ) },
+                { name: 'edit', type: 'radio', options: enumOptions( EDIT_RULES, 'edit_', context ) },
                 { name: 'color', type: 'swatch' },
                 { name: 'assignee.groups', type: 'checkbox', options: ( context && context.groups ) || [] },
                 { name: 'on_enter', type: 'actions' }

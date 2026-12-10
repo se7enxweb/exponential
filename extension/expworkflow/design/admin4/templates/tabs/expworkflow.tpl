@@ -40,6 +40,7 @@
     </div>
     {if $instance.operationText}<p class="expwf-operation"><strong>{$instance.operationText|wash}</strong></p>{/if}
     <p>{'Current stage:'|i18n( 'extension/expworkflow/editor' )} <strong class="expwf-current">{$instance.stageName|wash}</strong></p>
+    {if $instance.editLine}<p class="a4-meta expwf-edit-line">{$instance.editLine|wash}</p>{/if}
     {if $instance.stageDescription}<p class="a4-meta expwf-stage-description">{$instance.stageDescription|wash}</p>{/if}
 
     <div class="expwf-minigraph-box"><div class="expwf-minigraph" data-definition="{json_encode( $instance.definition )|wash}"></div></div>

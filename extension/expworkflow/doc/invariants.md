@@ -467,6 +467,23 @@ erases the author and cuts their access to their own version. No kernel change i
 A recorded copy that is gone (no such version, or archived) is released by `start()` (`copyGone`, `clearEditVersion()`);
 a draft or pending copy (a publish under way) keeps blocking. D:fix-workflow-runtime-robustness/8a
 
+## Edit lock
+
+Invariants of the stage edit lock (`expWorkflowEditLockRule`, `expWorkflowEditLock`, `expWorkflowKernelEditLock`):
+
+- **The filter never grants.** `content/edit/access` returns `false` or the incoming value unchanged, never `true` for
+  an incoming `false`. The rule itself (`expWorkflowEditLockRule::allows()`) is kernel-free and works on arrays; the
+  listeners only gather facts.
+- **The system user is exempt** from the publish row of the gate, or an approved publish would be refused by
+  the stage it just left.
+- **Fail open on errors, one instance at a time.** An unreadable definition or an error in one instance logs and leaves
+  the decision as it was; it does not switch off the lock of another instance.
+- **No cache, no static state** in listener or handler: one indexed query per check.
+- **Web requests only.** The listener is under `[Event] Listeners[]`, not `[RunnableSettings] Listeners[]`: cron and
+  queue processes are not edit views, and their publishes still pass the gate row. See `doc/index.md`, "Edit lock".
+- **No kernel change.** The only hooks are the `content/edit/access` listener and the gate row; the kernel has no
+  publish filter and none is to be added. See also `doc/index.md`, "Edit lock".
+
 ## Editorial dashboard
 
 - A drop of a card fires only when exactly one transition the viewer may fire leads to the column and it needs no

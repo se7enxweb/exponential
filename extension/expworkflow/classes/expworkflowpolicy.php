@@ -33,6 +33,20 @@ class expWorkflowPolicy
         return self::transitionValues( $bodies );
     }
 
+    /** @return array[] id/name pairs, id is `<identifier>/<stage id>`, of the published definitions */
+    public function stages()
+    {
+        $store = new expWorkflowDefinitionStore();
+        $bodies = array();
+        foreach ( self::workflowValues( $store->listVersions() ) as $workflow )
+        {
+            $row = $store->fetch( $workflow['id'] );
+            if ( $row )
+                $bodies[$workflow['id']] = (string) $row['body'];
+        }
+        return self::stageValues( $bodies );
+    }
+
     /** @param array[] $rows listVersions() rows */
     public static function workflowValues( array $rows ): array
     {
@@ -66,6 +80,31 @@ class expWorkflowPolicy
                     continue;
                 $label = expWorkflowInboxLogic::label( $transition, $transition['id'] );
                 $out[] = array( 'id' => $identifier . '/' . $transition['id'], 'name' => $identifier . ': ' . $label );
+            }
+        }
+        return $out;
+    }
+
+    /** @param string[] $bodies definition JSON by identifier */
+    public static function stageValues( array $bodies ): array
+    {
+        $out = array();
+        foreach ( $bodies as $identifier => $json )
+        {
+            try
+            {
+                $definition = expWorkflowDefinition::fromJson( $json );
+            }
+            catch ( \Throwable $e )
+            {
+                continue;
+            }
+            foreach ( $definition->stages() as $stage )
+            {
+                if ( !isset( $stage['id'] ) || !is_string( $stage['id'] ) || $stage['id'] === '' )
+                    continue;
+                $name = isset( $stage['name'] ) && is_string( $stage['name'] ) && $stage['name'] !== '' ? $stage['name'] : $stage['id'];
+                $out[] = array( 'id' => $identifier . '/' . $stage['id'], 'name' => $identifier . ': ' . $name );
             }
         }
         return $out;

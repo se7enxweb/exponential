@@ -39,6 +39,10 @@ class expWorkflowGateType extends eZWorkflowEventType
         $repository = new expWorkflowDbInstanceRepository();
         $engine = new expWorkflowEngine( $repository, new expWorkflowKernelStageEffects() );
         $outcome = expWorkflowGateDecision::OUTCOME_ACCEPT;
+        // Once, for the first round: who the stages of other running instances of the object keep from publishing. The
+        // workflow system user (approved publish by the cron part) is exempt; so are the instance's own versions, which
+        // restrictedBy() skips.
+        $lock = $this->editLock( $objectId, $userId, $versionNo );
         $submittedHere = false; // only this run's start/submit earns a notice, never the cron re-run. D:fix-workflow-browser-findings/5
         for ( $round = 0; $round < self::MAX_ROUNDS; $round++ )
         {
@@ -59,14 +63,17 @@ class expWorkflowGateType extends eZWorkflowEventType
                 'cancelledProcess' => $this->isCancelledProcess( $processId, $objectId, $versionNo, (int) $process->attribute( 'created' ) ),
                 'rebaseOf' => !$instance && $repository->runningForEditVersion( $objectId, $versionNo ) !== null,
                 'superseded' => !$instance && $repository->supersededVersion( $objectId, $versionNo ),
+                'editLocked' => $round === 0 && $lock ? $lock['stage'] : '',
             ) );
             $outcome = $result['outcome'];
-            if ( $result['note'] !== '' && $instance )
+            // The version may have no instance, so a refusal by the lock is noted on the instance that holds it.
+            $noteOn = $round === 0 && $lock && strpos( $result['note'], 'edit_locked:' ) === 0 ? $lock['instance'] : $instance;
+            if ( $result['note'] !== '' && $noteOn )
             {
                 $entry = new expWorkflowHistoryEntry();
-                $entry->instanceId = $instance->id;
-                $entry->fromStage = $instance->stage;
-                $entry->toStage = $instance->stage;
+                $entry->instanceId = $noteOn->id;
+                $entry->fromStage = $noteOn->stage;
+                $entry->toStage = $noteOn->stage;
                 $entry->firedBy = 'system';
                 $entry->userId = (int) $userId;
                 $entry->note = $result['note'];
@@ -169,6 +176,25 @@ class expWorkflowGateType extends eZWorkflowEventType
                 return eZWorkflowType::STATUS_WORKFLOW_CANCELLED;
         }
         return eZWorkflowType::STATUS_ACCEPTED;
+    }
+
+    /**
+     * @return array|null the lock of expWorkflowEditLock::restrictedBy() that refuses this publisher, or null; a failing
+     *                    check leaves the publish alone (a broken definition must not lock content out)
+     */
+    protected function editLock( $objectId, $userId, $versionNo )
+    {
+        try
+        {
+            if ( (int) $userId === (int) eZINI::instance( 'expworkflow.ini' )->variable( 'Runtime', 'SystemUserID' ) )
+                return null;
+            return expWorkflowKernelEditLock::lock()->restrictedBy( $objectId, $userId, $versionNo );
+        }
+        catch ( Throwable $e )
+        {
+            eZDebug::writeError( 'expworkflow gate: edit lock check failed: ' . $e->getMessage(), __METHOD__ );
+            return null;
+        }
     }
 
     /** The collaboration item of the stage shows the version the instance follows now. D:add-workflow-review-options/6 */
