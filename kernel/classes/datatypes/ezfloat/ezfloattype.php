@@ -392,11 +392,13 @@ class eZFloatType extends eZDataType
             if ( $minValueValue === null or $maxValueValue === null )
                 return;
 
-            if ($minValueValue > $maxValueValue)
+            // The posted minimum text goes back, so the fetch converts it once,
+            // like the minimum. An empty limit stays empty.
+            if ( $minValueValue !== '' and $maxValueValue !== '' and
+                 is_numeric( $minValueValue ) and is_numeric( $maxValueValue ) and
+                 (float)$minValueValue > (float)$maxValueValue )
             {
-                $this->FloatValidator->setRange( $minValueValue, false );
-                $maxValueValue = $this->FloatValidator->fixup( $maxValueValue );
-                $http->setPostVariable( $maxValueName, $maxValueValue );
+                $http->setPostVariable( $maxValueName, $http->postVariable( $minValueName ) );
             }
         }
     }
