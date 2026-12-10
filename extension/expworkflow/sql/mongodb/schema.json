@@ -1,0 +1,378 @@
+{
+    "database": "expworkflow",
+    "comment": "expworkflow on MongoDB: the collections and indexes the kernel's MongoDB schema handler (expMongoSchema) creates from share/db_schema.dba; bin/php/install-schema.php --install does it in a running installation. ",
+    "collections": [
+        {
+            "name": "expwf_definition",
+            "indexes": [
+                {
+                    "keys": {
+                        "id": 1
+                    },
+                    "options": {
+                        "name": "PRIMARY",
+                        "unique": true
+                    }
+                },
+                {
+                    "keys": {
+                        "identifier": 1,
+                        "def_version": 1
+                    },
+                    "options": {
+                        "name": "expwf_definition_idver",
+                        "unique": true
+                    }
+                },
+                {
+                    "keys": {
+                        "identifier": 1,
+                        "status": 1
+                    },
+                    "options": {
+                        "name": "expwf_definition_idstat"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "expwf_binding",
+            "indexes": [
+                {
+                    "keys": {
+                        "id": 1
+                    },
+                    "options": {
+                        "name": "PRIMARY",
+                        "unique": true
+                    }
+                },
+                {
+                    "keys": {
+                        "class_identifier": 1,
+                        "enabled": 1
+                    },
+                    "options": {
+                        "name": "expwf_binding_class"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "expwf_instance",
+            "indexes": [
+                {
+                    "keys": {
+                        "id": 1
+                    },
+                    "options": {
+                        "name": "PRIMARY",
+                        "unique": true
+                    }
+                },
+                {
+                    "keys": {
+                        "uuid": 1
+                    },
+                    "options": {
+                        "name": "expwf_instance_uuid",
+                        "unique": true
+                    }
+                },
+                {
+                    "keys": {
+                        "object_id": 1,
+                        "obj_version": 1,
+                        "status": 1
+                    },
+                    "options": {
+                        "name": "expwf_instance_object"
+                    }
+                },
+                {
+                    "keys": {
+                        "status": 1,
+                        "stage": 1
+                    },
+                    "options": {
+                        "name": "expwf_instance_stage"
+                    }
+                },
+                {
+                    "keys": {
+                        "definition_id": 1
+                    },
+                    "options": {
+                        "name": "expwf_instance_def"
+                    }
+                },
+                {
+                    "keys": {
+                        "object_id": 1,
+                        "operation": 1,
+                        "status": 1
+                    },
+                    "options": {
+                        "name": "expwf_instance_op"
+                    }
+                },
+                {
+                    "keys": {
+                        "parent_id": 1,
+                        "parent_entered": 1
+                    },
+                    "options": {
+                        "name": "expwf_instance_parent"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "expwf_history",
+            "indexes": [
+                {
+                    "keys": {
+                        "id": 1
+                    },
+                    "options": {
+                        "name": "PRIMARY",
+                        "unique": true
+                    }
+                },
+                {
+                    "keys": {
+                        "instance_id": 1,
+                        "id": 1
+                    },
+                    "options": {
+                        "name": "expwf_history_inst"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "expwf_timer",
+            "indexes": [
+                {
+                    "keys": {
+                        "id": 1
+                    },
+                    "options": {
+                        "name": "PRIMARY",
+                        "unique": true
+                    }
+                },
+                {
+                    "keys": {
+                        "state": 1,
+                        "due": 1
+                    },
+                    "options": {
+                        "name": "expwf_timer_due"
+                    }
+                },
+                {
+                    "keys": {
+                        "instance_id": 1
+                    },
+                    "options": {
+                        "name": "expwf_timer_inst"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "expwf_vote",
+            "indexes": [
+                {
+                    "keys": {
+                        "id": 1
+                    },
+                    "options": {
+                        "name": "PRIMARY",
+                        "unique": true
+                    }
+                },
+                {
+                    "keys": {
+                        "instance_id": 1,
+                        "stage": 1,
+                        "user_id": 1
+                    },
+                    "options": {
+                        "name": "expwf_vote_once",
+                        "unique": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "expwf_reviewer",
+            "indexes": [
+                {
+                    "keys": {
+                        "id": 1
+                    },
+                    "options": {
+                        "name": "PRIMARY",
+                        "unique": true
+                    }
+                },
+                {
+                    "keys": {
+                        "instance_id": 1,
+                        "stage": 1
+                    },
+                    "options": {
+                        "name": "expwf_reviewer_inst"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "expwf_hook",
+            "indexes": [
+                {
+                    "keys": {
+                        "id": 1
+                    },
+                    "options": {
+                        "name": "PRIMARY",
+                        "unique": true
+                    }
+                },
+                {
+                    "keys": {
+                        "name": 1
+                    },
+                    "options": {
+                        "name": "expwf_hook_name",
+                        "unique": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "expwf_delivery",
+            "indexes": [
+                {
+                    "keys": {
+                        "id": 1
+                    },
+                    "options": {
+                        "name": "PRIMARY",
+                        "unique": true
+                    }
+                },
+                {
+                    "keys": {
+                        "hook_id": 1,
+                        "id": 1
+                    },
+                    "options": {
+                        "name": "expwf_delivery_hook"
+                    }
+                },
+                {
+                    "keys": {
+                        "instance_id": 1
+                    },
+                    "options": {
+                        "name": "expwf_delivery_inst"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "expwf_outward",
+            "indexes": [
+                {
+                    "keys": {
+                        "id": 1
+                    },
+                    "options": {
+                        "name": "PRIMARY",
+                        "unique": true
+                    }
+                },
+                {
+                    "keys": {
+                        "instance_id": 1,
+                        "action_ref": 1,
+                        "recipient_hash": 1
+                    },
+                    "options": {
+                        "name": "expwf_outward_once",
+                        "unique": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "expwf_mail_link",
+            "indexes": [
+                {
+                    "keys": {
+                        "id": 1
+                    },
+                    "options": {
+                        "name": "PRIMARY",
+                        "unique": true
+                    }
+                },
+                {
+                    "keys": {
+                        "instance_id": 1,
+                        "entered": 1,
+                        "user_id": 1
+                    },
+                    "options": {
+                        "name": "expwf_mail_link_once",
+                        "unique": true
+                    }
+                },
+                {
+                    "keys": {
+                        "created": 1
+                    },
+                    "options": {
+                        "name": "expwf_mail_link_created"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "expwf_callback",
+            "indexes": [
+                {
+                    "keys": {
+                        "id": 1
+                    },
+                    "options": {
+                        "name": "PRIMARY",
+                        "unique": true
+                    }
+                },
+                {
+                    "keys": {
+                        "instance_id": 1,
+                        "transition": 1,
+                        "entered": 1
+                    },
+                    "options": {
+                        "name": "expwf_callback_once",
+                        "unique": true
+                    }
+                },
+                {
+                    "keys": {
+                        "created": 1
+                    },
+                    "options": {
+                        "name": "expwf_callback_created"
+                    }
+                }
+            ]
+        }
+    ]
+}

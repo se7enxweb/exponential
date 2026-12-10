@@ -183,6 +183,15 @@ jobs:
           esac
           vendor/bin/phpunit --colors=always "${flags[@]}"
 
+      # expworkflow: its unit tests are kernel-free and load their own classes, so they run with their own bootstrap
+      # (they would fail under the root bootstrap while the extension is not active). expqueue comes with the Composer install.
+      - name: Run the expworkflow unit tests
+        if: matrix.shard == 'other'
+        run: |
+          vendor/bin/phpunit --no-coverage --no-extensions --fail-on-risky --fail-on-warning \
+            --bootstrap extension/expworkflow/tests/phpunit/bootstrap.php extension/expworkflow/tests/phpunit/unit/
+          node --test extension/expworkflow/tests/js/*.test.mjs
+
       # The Twig performance guard compares two engines in one process and skips itself while
       # Xdebug is active: "coverage: xdebug" above sets xdebug.mode=coverage, which costs every PHP function call
       # something, and a Twig render makes several times the calls of a compiled .tpl. Under it the twig/tpl ratio

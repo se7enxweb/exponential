@@ -1,0 +1,38 @@
+{
+  "identifier": "news_article",
+  "name": "News article",
+  "start": "ai_draft",
+  "stages": [
+    { "id": "ai_draft",  "name": "AI draft",       "kind": "draft",     "color": "#7a5af8",
+      "on_enter": [ { "action": "expai.draft", "params": { "alias": "default", "prompt_attribute": "intro" } } ] },
+    { "id": "manual",    "name": "Write manually", "kind": "draft",     "color": "#98a2b3" },
+    { "id": "draft",     "name": "Draft",          "kind": "draft",     "color": "#98a2b3" },
+    { "id": "review",    "name": "In review",      "kind": "waiting",   "color": "#2563eb",
+      "assignee": { "groups": [ 123 ] } },
+    { "id": "approved",  "name": "Approved",       "kind": "waiting",   "color": "#067647" },
+    { "id": "published", "name": "Published",      "kind": "published", "color": "#047857" },
+    { "id": "expired",   "name": "Expired",        "kind": "closed",    "color": "#b42318",
+      "on_enter": [ { "action": "hide" } ] }
+  ],
+  "transitions": [
+    { "id": "ai_ok",     "from": "ai_draft", "to": "draft",     "by": "job",    "on": "done" },
+    { "id": "ai_failed", "from": "ai_draft", "to": "manual",    "by": "job",    "on": "failed" },
+    { "id": "submit_m",  "from": "manual",   "to": "review",    "by": "person", "submit": true },
+    { "id": "submit",    "from": "draft",    "to": "review",    "by": "person", "submit": true },
+    { "id": "approve",   "from": "review",   "to": "approved",  "by": "person", "roles": [ 4, 2 ],
+      "comment": "optional",
+      "actions": [ { "action": "notify", "params": { "to": "author" } },
+                   { "action": "expai.translation.check" } ] },
+    { "id": "send_back", "from": "review",   "to": "draft",     "by": "person", "roles": [ 4, 2 ],
+      "comment": "required" },
+    { "id": "go_live",   "from": "approved", "to": "published", "by": "timer",
+      "at": { "attribute": "publish_date", "fallback": "now" } },
+    { "id": "expire",    "from": "published","to": "expired",   "by": "timer",
+      "at": { "attribute": "expiry_date" },
+      "remind": { "before": "P2D", "to": "owner" } }
+  ],
+  "layout": {
+    "ai_draft": [20, 150], "manual": [265, 270], "draft": [265, 30], "review": [510, 150],
+    "approved": [755, 150], "published": [1000, 150], "expired": [1245, 150]
+  }
+}
