@@ -28,10 +28,24 @@
     var observed = [];
     var lastJump = 0;
     // A bar that changes size during a jump (a header that shrinks once the page scrolls) moves the target with it
-    // (the jump's own scrolling is not restarted for it: settle() puts the target back once the scrolling stops)
+    // (the jump's own scrolling is not restarted for it: the target is put back once nothing moves any more)
     var resizeObserver = window.ResizeObserver ? new ResizeObserver(function () {
         measure();
+        later();
     }) : null;
+    // a bar that turns fixed, sticky or hidden by a class (its size may stay the same)
+    var classObserver = window.MutationObserver ? new MutationObserver(function () {
+        measure();
+        later();
+    }) : null;
+    var scrollTimer = 0;
+    function later() {
+        if (Date.now() - lastJump > 2500) {
+            return;
+        }
+        window.clearTimeout(scrollTimer);
+        scrollTimer = window.setTimeout(function () { settle(false); }, 120);
+    }
     var reduced = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 
     // The bars that cover the top of the window: the declared selectors, else any fixed or sticky bar across the top
@@ -86,6 +100,9 @@
             if (observed.indexOf(nodes[i]) === -1) {
                 observed.push(nodes[i]);
                 resizeObserver.observe(nodes[i]);
+                if (classObserver) {
+                    classObserver.observe(nodes[i], { attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+                }
             }
         }
     }
@@ -161,7 +178,7 @@
         el.classList.remove('exp-anchor-target');
         void el.offsetWidth;
         el.classList.add('exp-anchor-target');
-        window.setTimeout(function () { el.classList.remove('exp-anchor-target'); }, 2200);
+        window.setTimeout(function () { el.classList.remove('exp-anchor-target'); }, 4000);
     }
 
     // After a jump: put the target back when the layout above it moved, until the visitor takes over
@@ -235,14 +252,7 @@
 
     // A header that turns fixed or sticky (or changes size) once the page scrolls: when the jump's scrolling has
     // stopped, measure again and put the target back below it
-    var scrollTimer = 0;
-    window.addEventListener('scroll', function () {
-        if (Date.now() - lastJump > 2500) {
-            return;
-        }
-        window.clearTimeout(scrollTimer);
-        scrollTimer = window.setTimeout(function () { settle(false); }, 120);
-    }, { passive: true });
+    window.addEventListener('scroll', later, { passive: true });
 
     ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach(function (type) {
         window.addEventListener(type, function () { userMoved = true; }, { passive: true });
