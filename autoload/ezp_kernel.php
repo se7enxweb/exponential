@@ -1357,6 +1357,8 @@ return array(
       'expCacheManager'                                              => 'kernel/classes/expcachemanager.php',
       'expCacheUntil'                                                => 'kernel/classes/expcacheuntil.php',
       'expCacheUntilOperator'                                        => 'kernel/common/expcacheuntiloperator.php',
+      'expPageAnchors'                                               => 'kernel/classes/exppageanchors.php',
+      'expPageAnchorsOperator'                                       => 'kernel/common/exppageanchorsoperator.php',
       'expCacheWarm'                                                 => 'kernel/classes/expcachewarm.php',
       'expClassicMenuSettings'                                       => 'kernel/classes/classicmenu/expclassicmenusettings.php',
       'expClassicMenuSiteAccessInspector'                            => 'kernel/classes/classicmenu/expclassicmenusiteaccessinspector.php',

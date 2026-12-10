@@ -21,6 +21,8 @@ Jeder Operator, den der Kernel, seine Bibliotheken und die mitgelieferten Erweit
 | [addcslashes](addcslashes.md) | eZTemplateStringsOperator | ? |  |
 | [addslashes](addslashes.md) | eZTemplateStringsOperator | ? |  |
 | [alphabet](alphabet.md) | eZAlphabetOperator | ? |  |
+| [anchor_id](anchor_id.md) | expPageAnchorsOperator | 1 |  |
+| [anchors](anchors.md) | expPageAnchorsOperator | 1 |  |
 | [and](and.md) | eZTemplateLogicOperator | 0 | ja |
 | [append](append.md) | eZTemplateArrayOperator | 0 | ja |
 | [array](array.md) | eZTemplateArrayOperator | 0 | ja |

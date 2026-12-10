@@ -1,0 +1,87 @@
+/*
+ * Direct links to headings, sections and cards (site.ini [PageAnchorSettings]; doc/eng-us/features/6.0/page-anchors.md).
+ *
+ * The site's own stylesheet sets the look through these custom properties (light and dark alike):
+ *   --exp-anchor-color       the "#" link                     (default: currentColor)
+ *   --exp-anchor-highlight   the flash on the section a link lands on (default: a light tint of the link color)
+ *   --exp-anchor-offset      what covers the top of the window (a fixed or sticky header), per breakpoint: used without
+ *                            JavaScript; exp_anchors.js measures it (site.ini OffsetSelectors) into --exp-anchor-measured
+ *   --exp-toc-bg, --exp-toc-border, --exp-toc-color, --exp-toc-radius   the "On this page" list
+ */
+
+/* every anchor lands below the fixed header (scroll-padding of the page, not scroll-margin of the target: the two add up) */
+html { scroll-padding-top: var(--exp-anchor-measured, var(--exp-anchor-offset, 1rem)); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* the "#" after a heading: shown on hover and focus, always on touch screens */
+.exp-anchor {
+  margin-left: 0.35em;
+  color: var(--exp-anchor-color, currentColor);
+  font-weight: 700;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+:is(h1, h2, h3, h4, h5, h6):hover > .exp-anchor,
+:is(h1, h2, h3, h4, h5, h6):focus-within > .exp-anchor,
+.exp-anchor:focus-visible { opacity: 1; }
+.exp-anchor:hover { text-decoration: underline; }
+.exp-anchor:focus-visible { outline: 2px solid var(--exp-anchor-color, currentColor); outline-offset: 2px; border-radius: 4px; }
+@media (hover: none) { .exp-anchor { opacity: 0.55; } }
+
+/* the section a link lands on flashes once */
+@keyframes exp-anchor-flash {
+  from { background-color: var(--exp-anchor-highlight, color-mix(in srgb, var(--exp-anchor-color, #2563eb) 18%, transparent)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exp-anchor-target { outline: 2px solid var(--exp-anchor-color, currentColor); outline-offset: 4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :target, .exp-anchor-target { animation: exp-anchor-flash 1.6s ease-out 0.2s backwards; }
+}
+
+/* "On this page" */
+.exp-toc {
+  margin: 1rem 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--exp-toc-border, color-mix(in srgb, currentColor 18%, transparent));
+  border-radius: var(--exp-toc-radius, 8px);
+  background: var(--exp-toc-bg, transparent);
+  color: var(--exp-toc-color, inherit);
+  font-size: 0.95rem;
+}
+.exp-toc-title { margin: 0; font-weight: 700; }
+.exp-toc-toggle {
+  display: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.exp-toc-toggle::after { content: " \25BE"; }
+.exp-toc-toggle[aria-expanded="true"]::after { content: " \25B4"; }
+.exp-toc-list { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+.exp-toc-list ol { margin: 0.2rem 0; padding-left: 1.1rem; }
+.exp-toc-item { margin: 0.2rem 0; }
+.exp-toc a { color: inherit; }
+.exp-toc a:hover, .exp-toc a:focus-visible { color: var(--exp-anchor-color, inherit); }
+
+/* phones: a closed list behind a button (exp_anchors.js marks the page before it is drawn) */
+@media (max-width: 47.99em) {
+  .exp-anchors-js .exp-toc-toggle { display: block; }
+  .exp-anchors-js .exp-toc-heading { display: none; }
+  .exp-anchors-js .exp-toc:not(.is-open) .exp-toc-list { display: none; }
+}
+
+@media print {
+  .exp-anchor, .exp-toc { display: none !important; }
+  :target, .exp-anchor-target { animation: none; }
+  .exp-anchor-spacer { display: none; }
+}

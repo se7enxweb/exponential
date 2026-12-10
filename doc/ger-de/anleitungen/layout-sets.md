@@ -439,3 +439,5 @@ Ideen, die der heutige Aufbau erlaubt und von denen keine heute mitgeliefert wir
 ---
 
 Freie Dokumentation: [GFDL 1.3 oder später](../hilfe/freie-dokumentation.md).
+
+Seitenanker bleiben aus den Layouts print und outline heraus (`[PageAnchorSettings] ExcludeLayouts`), und das OPML-Layout verlinkt den Knoten jedes Abschnitts mit seinem Anker auf der Seite (`seite#anker`). Siehe [Seitenanker](seitenanker.md).
