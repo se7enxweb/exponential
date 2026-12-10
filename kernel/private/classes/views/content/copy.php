@@ -161,11 +161,9 @@ either all version or the current one.
 */
 function expModuleViewContentCopyChooseObjectVersions( $Module, &$Result, $object )
 {
-        $selectedNodeIDArray = eZContentBrowse::result( $Module->currentAction() );
-
         $tpl = eZTemplate::factory();
         $tpl->setVariable( 'object', $object );
-        $tpl->setVariable( 'selected_node_id', $selectedNodeIDArray[0] );
+        $tpl->setVariable( 'selected_node_id', \Exponential\View\Kernel\Content\Copy::selectedNodeID( eZContentBrowse::result( $Module->currentAction() ) ) );
         $Result['content'] = $tpl->fetch( 'design:content/copy.tpl' );
         $Result['path'] = array( array( 'url' => false,
                                         'text' => ezpI18n::tr( 'kernel/content', 'Content' ) ),
@@ -180,6 +178,21 @@ namespace Exponential\View\Kernel\Content
 
 class Copy extends \Exponential\Runnable\ModuleView
 {
+    /**
+     * The node ID chosen in the browse page, or false when the result is empty or not a positive integer
+     * (eZContentBrowse::result() is false when nothing was selected).
+     *
+     * @param mixed $browseResult
+     * @return int|false
+     */
+    public static function selectedNodeID( $browseResult )
+    {
+        if ( !is_array( $browseResult ) || !isset( $browseResult[0] ) || !is_numeric( $browseResult[0] ) )
+            return false;
+        $nodeID = (int)$browseResult[0];
+        return $nodeID > 0 ? $nodeID : false;
+    }
+
     public function run( array $scope )
     {
         // the including function's variables ($Params, $Module, $cli, ...)
@@ -257,7 +270,14 @@ class Copy extends \Exponential\Runnable\ModuleView
         }
         else if ( $Module->isCurrentAction( 'CopyNode' ) )
         {
-            // we get here after a user selects target node to place the source object under
+            // we get here after a user selects target node to place the source object under;
+            // the browse page can also return without a usable node, then there is nothing to copy to
+            $nodeID = self::selectedNodeID( \eZContentBrowse::result( $Module->currentAction() ) );
+            if ( $nodeID === false )
+            {
+                $mainParentNodeID = $object->attribute( 'main_parent_node_id' );
+                return $this->viewResult( isset( $Result ) ? $Result : null,  $Module->redirectToView( 'view', array( 'full', $mainParentNodeID ? $mainParentNodeID : 2 ) ) );
+            }
             if( $chooseVersions )
             {
                 // redirect to the page with choice of versions to copy
@@ -267,9 +287,7 @@ class Copy extends \Exponential\Runnable\ModuleView
             else
             {
                 // actually do copying of the pre-configured object version(s)
-                $selectedNodeIDArray = \eZContentBrowse::result( $Module->currentAction() );
-                $newParentNodeID = $selectedNodeIDArray[0];
-                return $this->viewResult( isset( $Result ) ? $Result : null,  expModuleViewContentCopyCopyObject( $Module, $object, $allVersions, $newParentNodeID ) );
+                return $this->viewResult( isset( $Result ) ? $Result : null,  expModuleViewContentCopyCopyObject( $Module, $object, $allVersions, $nodeID ) );
             }
         }
         else // default, initial action

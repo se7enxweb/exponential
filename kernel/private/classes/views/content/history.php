@@ -140,6 +140,39 @@ class History extends \Exponential\Runnable\ModuleView
         return $seen;
     }
 
+    /**
+     * The language to compare in: the posted value when it is a non-empty string, else false (a posted list is not a language)
+     * @param mixed $posted
+     * @return string|false
+     */
+    public static function comparisonLanguage( $posted )
+    {
+        return is_string( $posted ) && $posted !== '' ? $posted : false;
+    }
+
+    /**
+     * The attributes of a version to compare. Without a language those of the version itself; with one, those in
+     * that language, or, if the version has none, in the initial language of the version (the version's own
+     * attributes when that language has been removed).
+     * @param \eZContentObject $object
+     * @param int|string $versionNumber
+     * @param \eZContentObjectVersion $version
+     * @param string|false $language
+     * @return array
+     */
+    public static function comparedDataMap( \eZContentObject $object, $versionNumber, \eZContentObjectVersion $version, $language )
+    {
+        if ( !$language )
+            return $version->dataMap();
+        $attributes = $object->fetchDataMap( $versionNumber, $language );
+        if ( !$attributes )
+        {
+            $initialLanguage = $version->initialLanguageCode();
+            $attributes = $initialLanguage ? $object->fetchDataMap( $versionNumber, $initialLanguage ) : $version->dataMap();
+        }
+        return $attributes;
+    }
+
     /** The comparison of two versions (DiffButton, FromVersion, ToVersion, Language, ExtraOptions) */
     protected function compare()
     {
@@ -154,7 +187,7 @@ class History extends \Exponential\Runnable\ModuleView
         if ( !$object->attribute( 'can_diff' ) )
             return $this->module->handleError( \eZError::KERNEL_ACCESS_DENIED, 'kernel' );
 
-        $lang = $http->hasPostVariable( 'Language' ) ? $http->postVariable( 'Language' ) : false;
+        $lang = self::comparisonLanguage( $http->hasPostVariable( 'Language' ) ? $http->postVariable( 'Language' ) : false );
         if ( $compareWith )
         {
             list( $oldVersion, $newVersion ) = self::comparedPair( (int)$compareWith[0], (int)$object->attribute( 'current_version' ),
@@ -179,21 +212,8 @@ class History extends \Exponential\Runnable\ModuleView
             return null;
         }
 
-        if ( $lang )
-        {
-            $oldAttributes = $object->fetchDataMap( $oldVersion, $lang );
-            // Fallback, if the language asked for is not in the version
-            if ( !$oldAttributes )
-                $oldAttributes = $object->fetchDataMap( $oldVersion, $oldObject->attribute( 'initial_language' )->attribute( 'locale' ) );
-            $newAttributes = $object->fetchDataMap( $newVersion, $lang );
-            if ( !$newAttributes )
-                $newAttributes = $object->fetchDataMap( $newVersion, $newObject->attribute( 'initial_language' )->attribute( 'locale' ) );
-        }
-        else
-        {
-            $oldAttributes = $oldObject->dataMap();
-            $newAttributes = $newObject->dataMap();
-        }
+        $oldAttributes = self::comparedDataMap( $object, $oldVersion, $oldObject, $lang );
+        $newAttributes = self::comparedDataMap( $object, $newVersion, $newObject, $lang );
 
         // Extra options to open up for future extensions of the system.
         $extraOptions = $http->hasPostVariable( 'ExtraOptions' ) ? $http->postVariable( 'ExtraOptions' ) : false;
