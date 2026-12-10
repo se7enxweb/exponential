@@ -1944,6 +1944,10 @@ class ezpKernelWeb implements ezpWebBasedKernelHandler
 
         // A front siteaccess that lets every visitor switch designs (site.ini [DesignSettings] SwitchableDesigns[]):
         // after expUISwitch, so its design adds to the same cache variant key; before any template. No session needed.
+        // The classic design a layout set of the request before was drawn with (expLayoutSetClassic) is put back
+        // first: it was applied after the front design switch.
+        if ( class_exists( 'expLayoutSetClassic' ) )
+            expLayoutSetClassic::beginRequest();
         if ( class_exists( 'expFrontDesignSwitch' ) )
         {
             expFrontDesignSwitch::beginRequest();
