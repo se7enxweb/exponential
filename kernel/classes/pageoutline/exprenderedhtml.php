@@ -90,7 +90,7 @@ class expRenderedHtml
      * plays a video, a "listen" control this way, so that paper and outlines get the address of what it plays
      * instead of a button nobody can press:
      *
-     *   <button class="play" data-exp-print-href="https://www.youtube.com/watch?v=..." data-exp-print-text="Song">
+     *   <button class="play" data-exp-print-href="https://video.example/play/42" data-exp-print-text="Song">
      *
      * The link has the class exp-print-link. Called by strip() first, so a marked button survives the stripping of
      * buttons.
