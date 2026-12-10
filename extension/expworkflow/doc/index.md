@@ -642,6 +642,9 @@ preparation and is gated as any other. Settings in `expworkflow.ini [PublishGate
   history holds the reviewer's comment. A later show is reviewed again (the editor's next release submits the
   instance again); an instance finished by an earlier release does not count for a new one. Hiding, and showing any
   other node, pass.
+- A page counts as in preparation by its proof row alone, so changing its remote id changes nothing. A publication
+  passes only when every page in preparation above its locations is bound to a workflow (an unbound page is shown
+  without a review).
 - Nothing passes unless both are enabled, `content_hide` is in `workflow.ini [OperationSettings]
   AvailableOperationList[]` (set by this extension) and the gate is in the `content/hide/before` workflow
   (`install-gate`): otherwise the tree would go live unreviewed.
@@ -653,7 +656,9 @@ preparation and is gated as any other. Settings in `expworkflow.ini [PublishGate
   page in preparation hidden there while `ReviewRelease` is enabled; the workflow actions `hide`/`unhide` refuse in the
   same way. `[Event] Listeners[]` is attached to web requests only, and a command reads no extension settings: for the
   content job worker add `[RunnableSettings] Listeners[]=content/show@expWorkflowPreparation::mayShow` to
-  `settings/override/site.ini.append.php`. Not covered: the moderation and review-hold actions of the kernel
+  `settings/override/site.ini.append.php`. The same holds for the filter `content/relocate`
+  (`expWorkflowPreparation::mayRelocate()`), asked by moving a node and by adding a location: content that passed below a
+  page in preparation cannot leave the page before the release. Not covered: the moderation and review-hold actions of the kernel
   (`changeHideStatus()` without the operation; they raise `content/hide`) and a direct
   `eZContentObjectTreeNode::unhideSubTree()` in other code.
 

@@ -279,16 +279,40 @@ class expWorkflowReleaseGateTest extends expWorkflowDatabaseTestCase
         list( , $forged ) = $this->newObject( $this->site, 'Forged page', 'expai-page-' . bin2hex( random_bytes( 6 ) ), true, false );
         self::assertNotSame( eZContentObject::STATUS_PUBLISHED, (int) $forged->attribute( 'status' ), 'the page itself is gated' );
 
-        // published with the proof, then the proof names another remote id: neither counts
+        // published with the proof, then the proof holds no page remote id: neither counts
         $page = $this->page();
         $pageNode = (int) $page->attribute( 'main_node_id' );
         $proof = eZSiteData::fetchByName( expWorkflowPreparation::PROOF_PREFIX . (int) $page->attribute( 'id' ) );
-        $proof->setAttribute( 'value', 'expai-page-other' );
+        $proof->setAttribute( 'value', 'other' );
         $proof->store();
         self::assertFalse( expWorkflowPreparation::isHeldRelease( eZContentObjectTreeNode::fetch( $pageNode ) ) );
         list( , $child ) = $this->newObject( $pageNode, 'Below a page without its proof' );
         self::assertNotSame( eZContentObject::STATUS_PUBLISHED, (int) $child->attribute( 'status' ) );
         self::assertSame( 1, $this->instanceCount( $child ) );
+    }
+
+    /** Changing the remote id of a page in preparation does not free it from the review of its release. */
+    public function testChangingTheRemoteIdKeepsTheReleaseHeld(): void
+    {
+        $page = $this->page();
+        $pageNode = (int) $page->attribute( 'main_node_id' );
+        $page->setAttribute( 'remote_id', 'changed-' . bin2hex( random_bytes( 6 ) ) );
+        $page->store();
+        self::assertTrue( expWorkflowPreparation::isHeldRelease( eZContentObjectTreeNode::fetch( $pageNode ) ) );
+        list( , $child ) = $this->newObject( $pageNode, 'Below a changed page' );
+        self::assertSame( eZContentObject::STATUS_PUBLISHED, (int) $child->attribute( 'status' ), 'it still passes below the page' );
+        $child = eZContentObject::fetch( (int) $child->attribute( 'id' ) );
+        $other = $this->newObject( $this->site, 'Visible target' )[1];
+        $id = ezpEvent::getInstance()->attach( 'content/relocate', array( 'expWorkflowPreparation', 'mayRelocate' ) );
+        try
+        {
+            self::assertFalse( eZContentObjectTreeNodeOperations::move( (int) $child->attribute( 'main_node_id' ), (int) $other->attribute( 'main_node_id' ) ),
+                'content does not leave the page before its release' );
+        }
+        finally
+        {
+            ezpEvent::getInstance()->detach( 'content/relocate', $id );
+        }
     }
 
     /** The workflow action unhide does not go around the reviewed release; hide still works. */
