@@ -20,6 +20,9 @@ function eZDisplayDebug()
 
     if ( $ini->variable( 'DebugSettings', 'DebugOutput' ) != 'enabled' )
         return null;
+    // a layout whose output is not HTML (layout.ini [opml] DebugOutput=disabled) gets no report appended
+    if ( class_exists( 'expLayoutSet' ) && !expLayoutSet::allowsDebugOutput() )
+        return null;
 
     $scriptStopTime = microtime( true );
 
