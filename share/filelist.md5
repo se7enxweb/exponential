@@ -2476,7 +2476,7 @@ e32666edbca558c70e8bb73676314d61  design/standard/stylesheets/apikey.css
 1ff50dc48e456a76cee9f227d79c3e58  design/standard/stylesheets/content_queued.css
 bca28d129e420ebe0e8a332a15c24fd4  design/standard/stylesheets/core.css
 480210c74d385593961fa435116fa328  design/standard/stylesheets/debug.css
-21f4a6373df7b144c754cc0268b1bf96  design/standard/stylesheets/exp-outline.css
+6309b9f46fb985c0a0bfc4013fd2cca1  design/standard/stylesheets/exp-outline.css
 1f379af0711b2169c624eee0e3cc9d6b  design/standard/stylesheets/exp_anchors.css
 c46ad217a065dc148fedf226794fda26  design/standard/stylesheets/exp_bookmarks.css
 e893b624988aeccab0abef6a46d6e0fa  design/standard/stylesheets/exp_password_page.css
@@ -3636,7 +3636,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-8854aae00cd0993a4f0cd2494b9020cc  doc/changelogs/6.0/6.0.15.md
+fe7a13c13e4de0193e0f67d5f481df95  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -7245,7 +7245,7 @@ ca1803b4cad67834db19b24272bff69e  doc/eng-us/features/6.0/notifications.md
 e510905150884893d3af084b35ddf870  doc/eng-us/features/6.0/order-list-sorting.md
 28c90ba4d835d68a0013426971fcec5b  doc/eng-us/features/6.0/order-receipts.md
 33feba3558960bdaf6596ac1841d7075  doc/eng-us/features/6.0/order-siteaccess.md
-06db1a518b65c19c2edcd3d20bfd2c80  doc/eng-us/features/6.0/outline-browser.md
+f49bdbbe1981e16b8df9a42808e40b6a  doc/eng-us/features/6.0/outline-browser.md
 1658b1350b277d357beb534a6ba9dcc9  doc/eng-us/features/6.0/package-compare-and-import.md
 c4a200c5702d75559c297c3520f503f9  doc/eng-us/features/6.0/package-installer-batching.md
 a965ba169b72f314b100976debf1caf2  doc/eng-us/features/6.0/package-licenses-and-versions.md
@@ -7417,7 +7417,7 @@ a101a3bb9c015da9204c6718c2598563  doc/eng-us/guides/images/maintenance/installat
 8d19a39038e4b5fd8c9aa3bb1d006424  doc/eng-us/guides/images/workflows/controls.png
 2d0dfaacccd86266df5bfc75450bbcff  doc/eng-us/guides/images/workflows/process-card.png
 261f6c6b6a30183007fd97d521ca819d  doc/eng-us/guides/images/workflows/status-and-overview.png
-840e2a80047d4f1336cca9c023e1234d  doc/eng-us/guides/layout-sets.md
+a655329dfdd8bd6b1647443ca463464f  doc/eng-us/guides/layout-sets.md
 80cc04993f2642dadbc7986c74bc5c22  doc/eng-us/guides/litespeed-page-cache.md
 c684098728bc6ae22639c7d44fe74013  doc/eng-us/guides/mail-preferences-administrator.md
 d11111815c1efec3a438ecccd836072e  doc/eng-us/guides/mail-preferences-developer.md
@@ -14108,7 +14108,7 @@ aad417f21c213c37f4d8903aec1a9208  doc/ger-de/anleitungen/inhaltssprachen.md
 3778a11a08880e8b8a4f980c95692350  doc/ger-de/anleitungen/inhaltsverlauf.md
 f20f292d44b8cea7e9a3e921f376e99c  doc/ger-de/anleitungen/klassengruppen.md
 cdb807c8a883bb76e36aac6edc139c2e  doc/ger-de/anleitungen/klassische-menueeinstellungen.md
-9b8c35281ad8475ce6c86ff3c4fe920f  doc/ger-de/anleitungen/layout-sets.md
+66d666caa0dc59b0a8265d2c5fe62370  doc/ger-de/anleitungen/layout-sets.md
 9dc66e69779c4e6a073c88dfc0948efa  doc/ger-de/anleitungen/lesezeichen.md
 19ad3fdd043c1d4d4d203bb6dd95c158  doc/ger-de/anleitungen/mail-einstellungen-administrator.md
 60703bdde17fe14d72e5fab3560aaf0c  doc/ger-de/anleitungen/mail-einstellungen-entwickler.md
@@ -17636,7 +17636,7 @@ b1f10199d3eaa2ca42f0dc2506b7daaa  doc/ger-de/funktionen/6.0/freigabe-von-redakte
 8b55440838516d064377769df21ee89b  doc/ger-de/funktionen/6.0/front-design-umschalter.md
 c86b628979e2e65666467fe3f589272a  doc/ger-de/funktionen/6.0/geheimnisspeicher.md
 eb3d2bb16f19518e5d5f40301852dfa7  doc/ger-de/funktionen/6.0/generator-fuer-den-statischen-cache.md
-011ba468c9913fac58eab49cfb7d4467  doc/ger-de/funktionen/6.0/gliederungsbrowser.md
+9b15b62646fdb48087e649b8c35c9009  doc/ger-de/funktionen/6.0/gliederungsbrowser.md
 9f144004af3e40c8a5a3be97243a21e8  doc/ger-de/funktionen/6.0/graph-datenbanken.md
 af7ca5af02af571c1b37199bd1e7b3f8  doc/ger-de/funktionen/6.0/graphql.md
 e667b2bcfdc637b0ebf0d7ce755249e5  doc/ger-de/funktionen/6.0/handler-fuer-inhaltseinschraenkungen.md
@@ -26685,8 +26685,8 @@ a42714e5d9b868b65cc086dc6a469e57  kernel/classes/packagehandlers/ezextension/eze
 ec11f105687cd87c6950372501587d9b  kernel/classes/packagehandlers/ezinstallscript/ezinstallscriptpackagehandler.php
 36084bc088a2102981f90e2df91c0f20  kernel/classes/packageinstallers/ezcontentobject/ezcontentobjectpackageinstaller.php
 a6e39b4dfba3acb5a785158f637dae90  kernel/classes/packageinstallers/ezinstallscript/ezinstallscriptpackageinstaller.php
-2a2236fcd3727bfda6aad289d6e9bc29  kernel/classes/pageoutline/exppageoutline.php
-6f73b26b559703c2e6163bcc9b288e60  kernel/classes/pageoutline/exppageoutlinetree.php
+d4e3909b88104a71cd4946b20e80c50f  kernel/classes/pageoutline/exppageoutline.php
+ab075539b6d7e45a0555b819a5fc7075  kernel/classes/pageoutline/exppageoutlinetree.php
 02575838b94f917dc15d7a0c5e1be5e0  kernel/classes/pageoutline/expprintlinknotes.php
 037d061b7103ed6355b263ec584fe416  kernel/classes/pageoutline/exprenderedhtml.php
 cb58d29d3a1f8bc5953bafba592bd0b0  kernel/classes/passkey/exppasskey.php
@@ -27004,8 +27004,8 @@ edb91f7db4932c68aab10d78e4c719a6  kernel/common/expdemomodeoperator.php
 debc7bfa49a22f5695d05e2ca66331b8  kernel/common/expkerneltransferoperator.php
 8be8f6d34e3442cbd59fb9ae9dd36be4  kernel/common/expnodesiteurloperator.php
 2f1345439f9c1fdeb4279963489ed17b  kernel/common/exppageanchorsoperator.php
-bd58e3e71ce3ef5d20f08b1cabcd28bd  kernel/common/exppageoutlineoperator.php
-e61528736f7187265a1794c8094485d9  kernel/common/exppageoutlinetreeoperator.php
+d48e077af3918df7b19b180c7a29056e  kernel/common/exppageoutlineoperator.php
+fc252a1bacb39b4fc811b75dd493f2f3  kernel/common/exppageoutlinetreeoperator.php
 e3ea4f91072b6787a799a9a430f67be2  kernel/common/expviewparameteroperator.php
 e8992627db9052800a7ca8c745baccb7  kernel/common/ezalphabetoperator.php
 6877d16b55be5a026ce11c91953f81bc  kernel/common/ezautolinkoperator.php
@@ -29076,7 +29076,7 @@ dbf595563aaff6035bb474fb7b00247d  settings/httpcache.ini
 cb1b4696dd76b14348c3fb0717259e02  settings/image.ini
 4a4a4433b13da984646838763e782bad  settings/ini.ini
 84963915c9c37378e037c332dc8f57f3  settings/kernelservices.ini
-0bb53895d2f247364f0f891126e23e84  settings/layout.ini
+03f4f6924f40bb8f205fc9abe8c0d9e6  settings/layout.ini
 ba0c39f06c1735dda504b831ab1f89ef  settings/ldap.ini
 ba6e66cae9f5129ae41b55cec743f423  settings/logfile.ini
 473463c7f61e8acbcf8e30e022d70c59  settings/logviewer.ini
@@ -31605,10 +31605,11 @@ b9664ba344bd38f6b58a835d1e81c6a9  tests/tests/kernel/classes/packages/fixtures/l
 5a6bd7cfa5ccbc7316279d87a10b39dd  tests/tests/kernel/classes/pageoutline/expLayoutSetClassicTest.php
 434218948bb4f6e5e19797466b7b6e8a  tests/tests/kernel/classes/pageoutline/expLayoutSetPageTest.php
 1543e88fe58eacbb3aa9d726ee753321  tests/tests/kernel/classes/pageoutline/expLayoutSetTest.php
-ea80fb019ef21f7b8bbf6d27fba32e59  tests/tests/kernel/classes/pageoutline/expPageOutlineTest.php
-65bc6c5c4e8a48f126553354d2d0b0ad  tests/tests/kernel/classes/pageoutline/expPageOutlineTreeTest.php
+7be3d66b7d96e5f7540167397a369f4b  tests/tests/kernel/classes/pageoutline/expPageOutlineTest.php
+e7bd1f7add21c009f2e9fea3dd105961  tests/tests/kernel/classes/pageoutline/expPageOutlineTreeTest.php
 226dba810eae52a38e8fd8bf5be84e8f  tests/tests/kernel/classes/pageoutline/expPrintLinkNotesTest.php
 6a759af4c79968490fd31473d33352e3  tests/tests/kernel/classes/pageoutline/expRenderedHtmlTest.php
+c0e6cb0f4931da084899230b81769d10  tests/tests/kernel/classes/pageoutline/fixtures/layouts-front-page.html
 93abb40b7c52239e152413687f6bb13d  tests/tests/kernel/classes/passkey/PasskeySchemaSqlTest.php
 a4a426a5e65c3df348ca61d36b6c3caf  tests/tests/kernel/classes/passkey/expPasskeyPolicyTest.php
 868e11f43094f3b36e66adc71b1bbd25  tests/tests/kernel/classes/passkey/expPasskeyTest.php
