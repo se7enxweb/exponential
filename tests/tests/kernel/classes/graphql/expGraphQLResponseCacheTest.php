@@ -195,22 +195,27 @@ class expGraphQLResponseCacheTest extends PHPUnit\Framework\TestCase
         $b->useSharedDirectory( $this->dir . '/shared', '/elsewhere' );
         $this->assertSame( $this->dir . '/shared', $a->sharedDirectory() );
         $this->assertSame( $this->dir . "/shared\n", file_get_contents( $this->dir . '/b/' . expGraphQLResponseCache::SHARED_POINTER ) );
-        $then = microtime( true ) - 1;
-        $b->write( 'bb22', '{"data":{}}', array( 'etag' => '"e"', 'schemaHash' => 'h', 'ttl' => 0 ), $then );
+        // (made after the expiry the switch to the shared directory wrote)
+        usleep( 2000 );
+        $b->write( 'bb22', '{"data":{}}', array( 'etag' => '"e"', 'schemaHash' => 'h', 'ttl' => 0 ) );
         $this->assertNotNull( $b->read( 'bb22' ) );
+        usleep( 2000 );
         $a->expire();
         $this->assertNull( $b->read( 'bb22' ), 'node b: made before node a expired the cache' );
 
         // the paths that read no settings (the early answer, eZContentCacheManager) find the directory in the pointer
         $early = new expGraphQLResponseCache( $this->dir . '/b' );
         $this->assertSame( $this->dir . '/shared', $early->sharedDirectory() );
+        usleep( 2000 );
         $b->write( 'cc33', '{"data":{}}', array( 'etag' => '"e"', 'schemaHash' => 'h', 'ttl' => 0 ) );
         $this->assertNotNull( $early->read( 'cc33' ) );
+        usleep( 2000 );
         ( new expGraphQLResponseCache( $this->dir . '/a' ) )->expire();
         $this->assertNull( $early->read( 'cc33' ) );
 
         // the shared directory cannot be reached: no kept answer is used
         $b->useSharedDirectory( $this->dir . '/unmounted', '/' );
+        usleep( 2000 );
         $b->write( 'ee55', '{"data":{}}', array( 'etag' => '"e"', 'schemaHash' => 'h', 'ttl' => 0 ) );
         $this->assertNotNull( ( new expGraphQLResponseCache( $this->dir . '/b' ) )->read( 'ee55' ) );
         unlink( $this->dir . '/unmounted/expired' );
