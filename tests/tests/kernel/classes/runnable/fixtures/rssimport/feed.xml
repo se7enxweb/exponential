@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Fixture feed</title>
+    <link>http://127.0.0.1/</link>
+    <description>One item</description>
+    <item>
+      <title>RSS fixture item</title>
+      <link>http://127.0.0.1/fixture-item</link>
+      <description>Body</description>
+    </item>
+  </channel>
+</rss>
