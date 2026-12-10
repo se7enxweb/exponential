@@ -1,4 +1,4 @@
-# The event content/hide and the filter content/show
+# The event content/hide and the filters content/show and content/relocate
 
 Read this page if your extension has to react when a node is hidden or shown (publish something prepared below a
 hidden page, notify someone, warm a cache), or has to keep a hidden node hidden until something else is done. Before,

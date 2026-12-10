@@ -1,4 +1,4 @@
-# Das Ereignis content/hide und der Filter content/show
+# Das Ereignis content/hide und die Filter content/show und content/relocate
 
 Lesen Sie diese Seite, wenn Ihre Erweiterung darauf reagieren muss, dass ein Knoten verborgen oder angezeigt wird
 (etwas veröffentlichen, das unter einer verborgenen Seite vorbereitet wurde, jemanden benachrichtigen, einen Cache
@@ -11,6 +11,7 @@ den neuen Zustand, und eine Reaktion brauchte einen Workflow an den Triggern `pr
 | Name | Art | Argumente | Ausgelöst oder gefragt von |
 |---|---|---|---|
 | `content/hide` | Ereignis (`ezpEvent::notify()`) | `int $nodeId`, `bool $hidden`: der neue Zustand des Knotens, `false`, wenn er angezeigt wurde | der Operation Verbergen (`content/hide`, `eZContentOperationCollection::changeHideStatus()`) und den Inhaltsjobs Verbergen und Anzeigen (`expContentJobHideSubtree`) |
+| `content/relocate` | Filter (`ezpEvent::filter()`) | `true`, der Knoten, der neue Elternknoten | bevor ein Knoten verschoben wird (`eZContentObjectTreeNodeOperations::move()`) oder einen weiteren Ort bekommt (`eZContentOperationCollection::addAssignment()`) |
 | `content/show` | Filter (`ezpEvent::filter()`) | `true`, der Knoten (`eZContentObjectTreeNode`) | der Sichtbarkeitsauswahl des Bearbeitungsformulars und dem Inhaltsjob Anzeigen, wenn er angelegt wird und wenn er läuft |
 
 Ohne Listener ändert sich nichts.
@@ -36,6 +37,13 @@ Operation Verbergen selbst fragt den Filter nicht: Wer einen Knoten verbergen da
 Der Worker-Prozess der Inhaltsjobs hängt die Listener der Webanfragen nicht an; deshalb wird der Job Anzeigen auch beim
 Anlegen geprüft. Tragen Sie einen Listener für Cronjobs auch in `[RunnableSettings] Listeners[]` ein (siehe
 [Zugriffs- und Cache-Filter](zugriffs-und-cache-filter.md)).
+
+## content/relocate
+
+Ein Filter, der gefragt wird, bevor ein Knoten unter einen anderen Elternknoten verschoben wird oder dort einen
+weiteren Ort bekommt. Ein Listener, der `false` antwortet, lehnt die Platzierung ab (das Verschieben gibt `false`
+zurück, der Ort wird nicht hinzugefügt); ohne Listener ändert sich nichts. Geben Sie das erste Argument zurück, wenn der
+Listener keine Meinung hat.
 
 ## Einen Listener eintragen
 
@@ -67,7 +75,8 @@ class myExtVisibility
 
 ## Quellen
 
-- Code: `kernel/content/ezcontentoperationcollection.php` (`changeHideStatus()`),
+- Code: `kernel/content/ezcontentoperationcollection.php` (`changeHideStatus()`, `addAssignment()`),
+  `kernel/classes/ezcontentobjecttreenodeoperations.php` (`move()`),
   `kernel/classes/contentjob/expcontentjobhidesubtree.php`, `kernel/private/classes/views/content/edit.php`;
   `settings/site.ini [Event]` nennt die Ereignisse des Kernels.
 - Test: `tests/tests/kernel/content/eZContentHideEventTest.php` (Gruppe database).
