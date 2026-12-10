@@ -133,6 +133,9 @@ All in `site.ini [PageAnchorSettings]`, per siteaccess. List settings take one v
 | `Toc` | `enabled` | the "On this page" list |
 | `TocLevels[]` | `2`, `3` | the levels the list shows |
 | `TocMinimum` | `4` | the number of headings a page needs for the list |
+| `OffsetSelectors[]` | none | what covers the top of the window on this siteaccess (header, sub-navigation, notice bar, `#ezwt`): measured when fixed or sticky; none: any fixed or sticky bar across the top |
+| `OffsetFallback` | none | the offset (px, rem, em) when none of them is on screen, e.g. a header that becomes fixed only after scrolling |
+| `OffsetGap` | `8` | pixels between that bar and the target |
 | `LinkText` | `#` | the text of the link |
 | `LinkLabel` | `Link to this section` | its label for screen readers (translated, context `kernel/pageanchors`) |
 | `TocTitle` | `On this page` | the title of the list (translated) |
@@ -184,8 +187,12 @@ from custom properties. A site sets them in its own design extension stylesheet,
 html[data-theme="dark"] { --exp-anchor-highlight: rgba(147, 197, 253, 0.18); }
 ```
 
-When the site sets no `--exp-anchor-offset`, the script measures a fixed or sticky header at the top of the window
-on load and on resize. A site with a header of known height sets it itself, which also avoids the measuring.
+With JavaScript the script measures what covers the top of the window (`OffsetSelectors`, per siteaccess) right
+before every jump, on resize and whenever it changes size, follows links to anchors of the same page itself, gives a
+section near the end of a short page room to reach the top, and puts the target back when images or fonts above it
+change the layout. Without JavaScript `--exp-anchor-offset` applies: set it per breakpoint to the height of the
+header plus a gap. Per-element `scroll-margin-top` of the design adds to the offset; a design that has some sets
+`[id] { scroll-margin-top: 0 !important; }` in its anchors stylesheet.
 
 The classes to style further: `.exp-anchor`, `.exp-toc`, `.exp-toc-title`, `.exp-toc-toggle`, `.exp-toc-heading`,
 `.exp-toc-list`, `.exp-toc-item`, `.exp-toc-level-2`, `.exp-toc-level-3`. `html.exp-anchors-js` is set by the

@@ -204,6 +204,9 @@ class expPageAnchors
         $options['toc_toggle'] = ezpI18n::tr( 'kernel/pageanchors', $options['toc_toggle'] );
         $options['exclude_layouts'] = $list( $read( 'ExcludeLayouts', array( 'print', 'outline' ) ) );
         $options['inject_assets'] = $read( 'InjectAssets', 'enabled' ) === 'enabled';
+        $options['offset_selectors'] = $list( $read( 'OffsetSelectors', array() ) );
+        $options['offset_fallback'] = trim( (string)$read( 'OffsetFallback', '' ) );
+        $options['offset_gap'] = trim( (string)$read( 'OffsetGap', '8' ) );
         $options['stylesheet'] = (string)$read( 'Stylesheet', '/design/standard/stylesheets/exp_anchors.css' );
         $options['script'] = (string)$read( 'Script', '/design/standard/javascript/exp_anchors.js' );
         $options['www_dir'] = class_exists( 'eZSys' ) ? (string)eZSys::wwwDir() : '';
@@ -230,7 +233,17 @@ class expPageAnchors
         if ( $css !== '' && strpos( $html, $css ) === false )
             $tags .= '<link rel="stylesheet" href="' . self::escape( $css ) . '">';
         if ( $js !== '' && strpos( $html, $js ) === false )
-            $tags .= '<script src="' . self::escape( $js ) . '"></script>';
+        {
+            // what covers the top of the window, for the script to measure (site.ini OffsetSelectors, OffsetFallback, OffsetGap)
+            $data = '';
+            if ( !empty( $options['offset_selectors'] ) )
+                $data .= ' data-offset-selectors="' . self::escape( implode( ',', $options['offset_selectors'] ) ) . '"';
+            if ( isset( $options['offset_fallback'] ) && preg_match( '/^\d+(\.\d+)?(px|rem|em)$/', $options['offset_fallback'] ) )
+                $data .= ' data-offset-fallback="' . self::escape( $options['offset_fallback'] ) . '"';
+            if ( isset( $options['offset_gap'] ) && preg_match( '/^\d+$/', $options['offset_gap'] ) )
+                $data .= ' data-offset-gap="' . self::escape( $options['offset_gap'] ) . '"';
+            $tags .= '<script src="' . self::escape( $js ) . '"' . $data . '></script>';
+        }
         if ( $tags === '' )
             return $html;
         $pos = stripos( $html, '</head>' );

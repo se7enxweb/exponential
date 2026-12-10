@@ -263,6 +263,13 @@ class expPageAnchorsTest extends PHPUnit\Framework\TestCase
         $out = expPageAnchors::injectAssets( self::page( '' ), $options );
         $this->assertStringContainsString( '<link rel="stylesheet" href="/sub/design/standard/stylesheets/exp_anchors.css"><script src="/sub/design/standard/javascript/exp_anchors.js"></script></head>', $out );
         $this->assertSame( $out, expPageAnchors::injectAssets( $out, $options ), 'once only' );
+        $options['offset_selectors'] = array( '.site-header', '#ezwt' );
+        $options['offset_fallback'] = '5rem';
+        $options['offset_gap'] = '12';
+        $out = expPageAnchors::injectAssets( self::page( '' ), $options );
+        $this->assertStringContainsString( '<script src="/sub/design/standard/javascript/exp_anchors.js" data-offset-selectors=".site-header,#ezwt" data-offset-fallback="5rem" data-offset-gap="12"></script>', $out );
+        $options['offset_fallback'] = '5rem;}';
+        $this->assertStringNotContainsString( 'data-offset-fallback', expPageAnchors::injectAssets( self::page( '' ), $options ) );
     }
 
     public function testOperators()

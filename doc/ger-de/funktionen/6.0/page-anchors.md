@@ -127,6 +127,9 @@ getrennt.
 | `Toc` | `enabled` | die Liste "On this page" |
 | `TocLevels[]` | `2`, `3` | die Ebenen, die die Liste zeigt |
 | `TocMinimum` | `4` | so viele Überschriften braucht eine Seite für die Liste |
+| `OffsetSelectors[]` | keine | was oben das Fenster verdeckt (Kopfzeile, Unternavigation, Hinweisleiste, `#ezwt`): gemessen, wenn fest oder mitlaufend; keine: jede feste oder mitlaufende Leiste oben |
+| `OffsetFallback` | keiner | der Abstand (px, rem, em), wenn keine davon zu sehen ist, etwa eine Kopfzeile, die erst beim Scrollen fest wird |
+| `OffsetGap` | `8` | Pixel zwischen dieser Leiste und dem Ziel |
 | `LinkText` | `#` | der Text des Links |
 | `LinkLabel` | `Link to this section` | seine Beschriftung für Screenreader (übersetzt, Kontext `kernel/pageanchors`) |
 | `TocTitle` | `On this page` | der Titel der Liste (übersetzt) |
@@ -179,8 +182,12 @@ Design-Erweiterung, für hell und dunkel:
 html[data-theme="dark"] { --exp-anchor-highlight: rgba(147, 197, 253, 0.18); }
 ```
 
-Setzt die Website kein `--exp-anchor-offset`, misst das Skript beim Laden und bei jeder Größenänderung eine feste
-oder mitlaufende Kopfzeile oben im Fenster. Eine Website mit einer Kopfzeile bekannter Höhe setzt den Wert selbst.
+Mit JavaScript misst das Skript, was oben das Fenster verdeckt (`OffsetSelectors`, je Siteaccess), direkt vor jedem
+Sprung, bei Größenänderungen und wenn es seine Größe ändert, folgt Links auf Anker derselben Seite selbst, gibt einem
+Abschnitt am Ende einer kurzen Seite Platz bis nach oben und rückt das Ziel nach, wenn Bilder oder Schriften darüber
+das Layout verschieben. Ohne JavaScript gilt `--exp-anchor-offset`: je Breakpoint auf die Höhe der Kopfzeile plus
+Abstand setzen. Ein `scroll-margin-top` des Designs an einzelnen Elementen kommt hinzu; ein Design mit solchen setzt
+`[id] { scroll-margin-top: 0 !important; }` in sein Anker-Stylesheet.
 
 Weitere Klassen zum Gestalten: `.exp-anchor`, `.exp-toc`, `.exp-toc-title`, `.exp-toc-toggle`, `.exp-toc-heading`,
 `.exp-toc-list`, `.exp-toc-item`, `.exp-toc-level-2`, `.exp-toc-level-3`. `html.exp-anchors-js` setzt das Skript,

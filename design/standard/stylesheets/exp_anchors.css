@@ -4,12 +4,13 @@
  * The site's own stylesheet sets the look through these custom properties (light and dark alike):
  *   --exp-anchor-color       the "#" link                     (default: currentColor)
  *   --exp-anchor-highlight   the flash on the section a link lands on (default: a light tint of the link color)
- *   --exp-anchor-offset      the height of a fixed or sticky header (measured by exp_anchors.js when the site sets none)
+ *   --exp-anchor-offset      what covers the top of the window (a fixed or sticky header), per breakpoint: used without
+ *                            JavaScript; exp_anchors.js measures it (site.ini OffsetSelectors) into --exp-anchor-measured
  *   --exp-toc-bg, --exp-toc-border, --exp-toc-color, --exp-toc-radius   the "On this page" list
  */
 
 /* every anchor lands below the fixed header (scroll-padding of the page, not scroll-margin of the target: the two add up) */
-html { scroll-padding-top: var(--exp-anchor-offset, 1rem); }
+html { scroll-padding-top: var(--exp-anchor-measured, var(--exp-anchor-offset, 1rem)); }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
@@ -34,8 +35,11 @@ html { scroll-padding-top: var(--exp-anchor-offset, 1rem); }
 @keyframes exp-anchor-flash {
   from { background-color: var(--exp-anchor-highlight, color-mix(in srgb, var(--exp-anchor-color, #2563eb) 18%, transparent)); }
 }
+@media (prefers-reduced-motion: reduce) {
+  .exp-anchor-target { outline: 2px solid var(--exp-anchor-color, currentColor); outline-offset: 4px; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  :target { animation: exp-anchor-flash 1.6s ease-out 0.2s backwards; }
+  :target, .exp-anchor-target { animation: exp-anchor-flash 1.6s ease-out 0.2s backwards; }
 }
 
 /* "On this page" */
@@ -78,5 +82,6 @@ html { scroll-padding-top: var(--exp-anchor-offset, 1rem); }
 
 @media print {
   .exp-anchor, .exp-toc { display: none !important; }
-  :target { animation: none; }
+  :target, .exp-anchor-target { animation: none; }
+  .exp-anchor-spacer { display: none; }
 }
