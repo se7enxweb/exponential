@@ -58,6 +58,7 @@ allowed to use is shown grayed out or not at all.
 | [Searching](searching.md) | Find content in the administration and on the site |
 | [Printing a page and its outline](printing-and-outlines.md) | Print any page as clean paper with its links listed at the end, or save its outline as an OPML file |
 | [Browsing a page as an outline](outline-browser.md) | Read any page as an outline you open and close item by item, with the pages under it, each opening into its own outline |
+| [Linking to a section of a page](page-anchors.md) | Copy the link of a heading or section, link to it from rich text or another page, and keep the link from breaking when the heading changes |
 | [Languages](languages.md) | Translate content, and choose the language of the administration itself |
 | [The layouts editor](layouts-editor.md) | Arrange the blocks of a page in zones, and publish the layout |
 | [Migrating URLs](migrating-urls.md) | Keep the old addresses of a site working after a move: collect them, map them, import with a preview, test, undo, export |

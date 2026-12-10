@@ -122,3 +122,5 @@ und entwickeln die Produkte mit uns, und so wächst Exponential. Eine Partner-We
 2027 geplant: Werden Sie noch heute Partner, damit wir schneller wachsen und neue Funktionen früher liefern. Beginnen
 Sie mit [Partner: hier beginnen](../partner/partner-hier-beginnen.md) und [Wie Sie sich bewerben](../partner/wie-sie-sich-bewerben.md).
 <!-- exp-partner-block:end -->
+
+Seitenanker nutzen dieses Ereignis ebenfalls: Mit `site.ini [PageAnchorSettings] PageAnchors=enabled` hängt der Kernel `expPageAnchors::filter` an `response/preoutput`, nach den Listenern der site.ini und dem HTTP-Cache, einmal je Anfrage (auch unter Velocity). Eine Rückportierung für einen älteren Kernel registriert ihren Listener in den Einstellungen des Siteaccess, nie in denen einer geteilten Erweiterung. Siehe [Seitenanker](../../anleitungen/seitenanker.md).

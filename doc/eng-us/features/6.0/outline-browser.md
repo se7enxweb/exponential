@@ -464,3 +464,5 @@ no console errors, JavaScript off.
 - `design/standard/stylesheets/exp-outline.css`, `design/standard/javascript/exp-outline.js`
 - `kernel/classes/pageoutline/exppageoutlinetree.php`, `kernel/common/exppageoutlinetreeoperator.php`
 - `settings/layout.ini` `[outline]`
+
+With page anchors switched on, the OPML data of a page links each section to `page#anchor`; the outline layout itself gets no `#` links of its own (`[PageAnchorSettings] ExcludeLayouts`). See [Page anchors](page-anchors.md).

@@ -414,3 +414,5 @@ Ideas that the current design allows, none of which ships today:
 ---
 
 Free documentation: [GFDL 1.3 or later](../help/free-documentation.md).
+
+Page anchors stay out of the print and outline layouts (`[PageAnchorSettings] ExcludeLayouts`), and the OPML layout links each section's node to its anchor on the page (`page#anchor`). See [Page anchors](page-anchors.md).

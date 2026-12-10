@@ -182,6 +182,11 @@ role-aware HTTP cache now keeps such pages for the time that is left (clear it o
 `settings/override/site.ini.append.php` (the update does not change it). See
 [Pages that expire on time (BC)](bc/6.0/cache-until.md).
 
+**Updating to 6.0.15 or later: page anchors.** Headings and sections can get ids and `#` links, and a followed link
+stops below the site's header. It is off by default: nothing changes until a siteaccess sets `site.ini
+[PageAnchorSettings] PageAnchors=enabled`. A backport carried in a design extension steps aside by itself. See
+[Page anchors (BC)](bc/6.0/page-anchors.md) and the guide [Page anchors](guides/page-anchors.md).
+
 **Updating to 6.0.15 or later: the extension package type `exponential-extension`.** From
 `se7enxweb/exponential-legacy-installer` 2.2.6 on, extensions use the Composer type `exponential-extension` and name
 their folder with `extra.exponential-extension-name`; the se7enxweb extensions were republished that way and require

@@ -75,6 +75,7 @@ Registriert in `kernel/common/eztemplateautoload.php`:
 | `exp_environment`, `exp_environment_badge` | die Umgebung (Entwicklung, Staging, Produktion) und ihre Plakette |
 | `csp_nonce` | die Nonce der Content Security Policy der Anfrage ([CSP-sicheres Design](../theme-design/csp-sicheres-design.md)) |
 | `cache_until`, `seconds_until` | bis wann die Ausgabe der Seite gilt, für jeden Cache der Seite; die Sekunden bis zu einem Zeitpunkt (seit 6.0.15, [cache_until und seconds_until](cache-until.md)) |
+| `anchors`, `anchor_id` | ids und `#`-Links für die Überschriften eines Fragments; eine id aus einem Text, eindeutig in der Anfrage (seit 6.0.15, [anchors und anchor_id](anchors.md), [Seitenanker](../../../funktionen/6.0/page-anchors.md)) |
 
 `kernel/private/eztemplate/eztemplateautoload.php` fügt `language_switcher` hinzu.
 

@@ -166,3 +166,5 @@ develop the products with us, and that is how Exponential grows. A partner websi
 mid-2027: please become a partner today to speed up our growth rate and land new features faster. Start with
 [Partners: start here](../../partners/partners-start-here.md) and [How to apply](../../partners/how-to-apply.md).
 <!-- exp-partner-block:end -->
+
+After switching page anchors on (or installing a backport class) restart Velocity on every node that serves the site: its workers keep the autoload and settings of their warm-up. Clear the response and page caches afterwards, so no page cached before shows without anchors. See [Page anchors: testing and troubleshooting](../../../guides/page-anchors-testing-and-troubleshooting.md).

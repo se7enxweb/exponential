@@ -147,6 +147,11 @@ class ezpEvent
             // each request, so a persistent worker never records an event twice
             if ( class_exists( 'expAuditBridge' ) )
                 expAuditBridge::attach( $this );
+
+            // Direct links to headings and sections (site.ini [PageAnchorSettings] PageAnchors, disabled by default):
+            // filters the page on response/preoutput, replaced with the rest each request
+            if ( class_exists( 'expPageAnchors' ) )
+                expPageAnchors::attach( $this );
             $this->recordingGlobal = false;
         }
     }

@@ -28,6 +28,7 @@ This page is for site builders who let visitors rate content. `ezstarrating` add
 | 6.0.5 | 1 October 2026 | The star rating uses jQuery 4 (`.on()` and `.off()` instead of the click shorthand and `.unbind()`). |
 | 6.0.6 | 2 October 2026 | The YUI 3 rating script is removed. `ezsrrating.tpl` loads `ezstarrating_jquery.js` whatever `ezjscore.ini [...] PreferredLibrary` says, and `ezstarrating_yui3.js` is gone. See [YUI removal](../../../bc/6.0/yui-removal.md). |
 | 6.0.7, 6.0.8 | | Copyright notices; English and German translations for every string the admin showed untranslated. |
+| 6.0.24 | 10 December 2026 | Star ratings in search results: no hReview aggregate microformat any more, a schema.org `AggregateRating` in JSON-LD only where it is valid. See below. |
 
 About 6.0.3:
 
@@ -37,6 +38,45 @@ About 6.0.3:
 - `ezsrRatingObject::stats()` kept its cache in a function static, which a persistent worker (Velocity) carries from
   one request to the next. It now lives in a static class property, so it stays bounded, shows new votes and never
   crosses databases.
+
+## Star ratings in search results (structured data)
+
+Up to 6.0.23 the rating view (`content/datatype/view/ezsrrating.tpl`, and the simple theme's copy up to 1.0.34) marked
+the rating up as an hReview aggregate microformat (`hreview-aggregate`, `item`, `fn`, `rating`, `average`, `votes`).
+Google reads it as a review snippet and reports, in Search Console under "Review snippets":
+
+- **Item does not support reviews**: the microformat names no item type;
+- **Missing field "rating"**;
+- **Value in property "votes" must be positive**: every page whose rating has no votes yet.
+
+Since 6.0.24 (simple theme 1.0.35) the views write no microformat. The rating is described to search engines only as
+a schema.org `AggregateRating` in JSON-LD (`ratingValue`, `ratingCount`, `bestRating` 5, `worstRating` 1), nested in
+the rated item, and only when:
+
+1. `ezstarrating.ini [StructuredData] Enabled=true` (off as shipped);
+2. the object's class is mapped to a schema.org type in `ItemTypes[<class identifier>]`;
+3. that type is in `SupportedTypes[]`, the types Google shows review snippets for (Book, Course, Event, Game,
+   LocalBusiness, MediaObject with its audio, image and video subtypes, Movie, MusicAlbum, MusicPlaylist,
+   MusicRecording, Organization, Product, Recipe, SoftwareApplication, creative work series and seasons). WebPage,
+   Article and BlogPosting are not supported;
+4. the rating has at least one vote.
+
+```ini
+# settings/override/ezstarrating.ini.append.php
+[StructuredData]
+Enabled=true
+ItemTypes[product]=Product
+ItemTypes[song]=MusicRecording
+```
+
+A theme with its own rating view writes the same with
+`{def $ezsr_ld = ezsr_structured_data( $attribute )}{if $ezsr_ld}<script type="application/ld+json">{$ezsr_ld}</script>{/if}`.
+The scripts' ids are unchanged; the summary classes are now `ezsr-rating`, `ezsr-rating-summary`,
+`ezsr-average-rating` and `ezsr-rating-count`. Do not map a class whose ratings are about your own business: Google
+treats those as self-serving. After the change, clear the INI, template and content caches, then click "Validate
+fix" in the Search Console report. Details: `extension/ezstarrating/doc/structured-data.md`. Tests:
+`tests/tests/extension/ezstarrating/expStarRatingStructuredDataTest.php` (testsuite `ezstarrating`) and the
+extension's own `tests/unit/StructuredDataTest.php`.
 
 ## Related pages
 
