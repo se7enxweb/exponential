@@ -44,7 +44,7 @@ If only cron-sent mail is missing, start with [Cronjob monitoring](../monitoring
 | Transport | Means |
 |---|---|
 | `sendmail` (shipped) | handed to the local `sendmail` program; look at the server's mail log |
-| `SMTP` | sent to `TransportServer`; check the server, port, `TransportConnectionType` and login |
+| `SMTP` | sent to `TransportServer`; check the server, port, `TransportConnectionType` (`ssl` = implicit TLS, usually 465; `tls` = STARTTLS, usually 587) and login. "SMTP server does not accept the STARTTLS command" with `tls` and no `TransportUser` means a mail library older than `se7enxweb/expcomponents-mail` 1.10.6 |
 | `file` | written to `var/log/mail/`: **nothing is sent**; **Setup > System information** shows this as a note |
 
 `settings/override` outranks siteaccess settings, so a `Transport` set there wins everywhere. After a change, clear the

@@ -69,10 +69,10 @@ EmailSender=noreply@example.com
 | Schlüssel | Mitgeliefert | Bedeutung |
 |---|---|---|
 | `TransportServer`, `TransportPort` | leer, `25` | der SMTP-Server; sicheres SMTP ist meist 465 (`ssl`) oder 587 (`tls`) |
-| `TransportConnectionType` | leer | leer (keine Verschlüsselung), `ssl` oder `tls`; eine ohne Verschlüsselung an einen anderen Host als `localhost` gesendete Anmeldung schreibt eine Warnung |
+| `TransportConnectionType` | leer | leer (keine Verschlüsselung, meist Port 25), `ssl` (implizites TLS: vom ersten Byte an verschlüsselt, meist Port 465) oder `tls` (STARTTLS: eine unverschlüsselte Verbindung, die vor jeder Anmeldung auf TLS umgestellt wird, meist Port 587; der Server muss `STARTTLS` anbieten). `tls` funktioniert seit `se7enxweb/expcomponents-mail` 1.10.6 mit oder ohne `TransportUser`, etwa mit einem Relay, das den Server anhand seiner IP-Adresse zulässt; ältere Versionen der Mail-Bibliothek (und das ursprüngliche `zetacomponents/mail`) scheitern dort mit "SMTP server does not accept the STARTTLS command". Eine ohne Verschlüsselung an einen anderen Host als `localhost` gesendete Anmeldung schreibt eine Warnung |
 | `TransportUser`, `TransportPassword` | leer | die SMTP-Anmeldung |
 | `TransportAuthMethod` | leer | das SMTP-Anmeldeverfahren: `PLAIN`, `LOGIN`, `CRAM-MD5`, `DIGEST-MD5`, `NTLM` oder `XOAUTH2`; leer versucht das stärkste, das der Server anbietet. Setzen Sie `LOGIN` oder `PLAIN` für einen Server, der `NTLM` anbietet, das die Erweiterung mcrypt braucht, die PHP nicht mehr hat ([Härtung des Mailversands](../../../bc/6.0/mail-transport-haertung.md)) |
-| `SenderHost` | `localhost` | der in `EHLO` genannte Name; setzen Sie ihn auf den Hostnamen der Website |
+| `SenderHost` | `localhost` | der in `EHLO` genannte Name (und in `HELO`, das nur gesendet wird, wenn der Server `EHLO` ablehnt); setzen Sie ihn auf den Hostnamen der Website, viele Server misstrauen `localhost` |
 | `AdminEmail` | ein Platzhalter | die Adresse des Administrators und der Rückfall-Absender; **ändern Sie sie** |
 | `EmailSender`, `EmailReplyTo` | leer | `From` und `Reply-To`, sofern ein Template sie nicht setzt |
 | `UserAgent` | leer | der Header `User-Agent` jeder Mail, nur ASCII |

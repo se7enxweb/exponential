@@ -67,10 +67,10 @@ EmailSender=noreply@example.com
 | Key | Shipped | Meaning |
 |---|---|---|
 | `TransportServer`, `TransportPort` | empty, `25` | the SMTP server; secure SMTP is usually 465 (`ssl`) or 587 (`tls`) |
-| `TransportConnectionType` | empty | empty (no encryption), `ssl` or `tls`; a login sent without encryption to a host other than `localhost` logs a warning |
+| `TransportConnectionType` | empty | empty (no encryption, usually port 25), `ssl` (implicit TLS: encrypted from the first byte, usually port 465) or `tls` (STARTTLS: a plain connection switched to TLS before any login, usually port 587; the server must announce `STARTTLS`). `tls` works with or without `TransportUser`, for example with a relay that allows the server by its IP address, since `se7enxweb/expcomponents-mail` 1.10.6; older versions of the mail library (and the upstream `zetacomponents/mail`) fail there with "SMTP server does not accept the STARTTLS command". A login sent without encryption to a host other than `localhost` logs a warning |
 | `TransportUser`, `TransportPassword` | empty | the SMTP login |
 | `TransportAuthMethod` | empty | the SMTP authentication method: `PLAIN`, `LOGIN`, `CRAM-MD5`, `DIGEST-MD5`, `NTLM` or `XOAUTH2`; empty tries the strongest the server offers. Set `LOGIN` or `PLAIN` for a server that offers `NTLM`, which needs the mcrypt extension that PHP no longer has |
-| `SenderHost` | `localhost` | the name given in `EHLO`; set it to the site's host name |
+| `SenderHost` | `localhost` | the name given in `EHLO` (and in `HELO`, which is sent only when the server refuses `EHLO`); set it to the site's host name, many servers distrust `localhost` |
 | `AdminEmail` | a placeholder | the administrator's address and the fallback sender; **change it** |
 | `EmailSender`, `EmailReplyTo` | empty | `From` and `Reply-To` unless a template sets them |
 | `UserAgent` | empty | the `User-Agent` header of every mail, ASCII only |

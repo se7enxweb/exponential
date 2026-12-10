@@ -73,7 +73,14 @@ TransportServer=
 
 ## TransportConnectionType
 
-> Connection type in SMTP: <empty>(no encryption)|ssl|sslv2|sslv3|tls  
+> Connection type in SMTP: <empty>|ssl|tls (sslv2 and sslv3 are obsolete).  
+> Empty: no encryption, usually port 25.  
+> ssl: implicit TLS, the connection is encrypted from the start, usually port 465.  
+> tls: STARTTLS, a plain connection that is switched to TLS before any login,  
+> usually port 587; the server must announce STARTTLS. Since expcomponents-mail  
+> 1.10.6 this works with or without TransportUser (e.g. a relay that allows  
+> this server by its IP address and needs no login).  
+> The name this server gives in EHLO is SenderHost below.  
 
 Default: empty.
 
@@ -87,7 +94,8 @@ TransportConnectionType=
 
 ## TransportPort
 
-> Default SMTP port is 25, default Secure SMTP port(SSL,TLS) is 465  
+> SMTP port; set it to match TransportConnectionType: 25 (empty), usually 465  
+> for ssl and 587 for tls.  
 
 Default: `25`.
 
@@ -144,8 +152,8 @@ TransportAuthMethod=
 
 ## SenderHost
 
-> The FQDN, used by extended HELO  
-> See part "4.1.1.1  Extended HELLO (EHLO) or HELLO (HELO)" of http://www.faqs.org/rfcs/rfc2821.html  
+> The host name (FQDN) this server gives in SMTP EHLO, or HELO when the server  
+> refuses EHLO; many servers distrust "localhost". See RFC 5321, 4.1.1.1.  
 
 Default: `localhost`.
 
