@@ -32,15 +32,15 @@
     {ezscript_load( array( 'exp_print.js' ) )}
 </head>
 <body class="exp-print-body">
-<nav class="exp-print-bar" aria-label="{'Print'|i18n( 'design/standard/pagelayout' )}">
-    <button type="button" data-exp-print hidden>{'Print this page'|i18n( 'design/standard/pagelayout' )}</button>
-    <a href="{$print_url|wash}">{'Back to the page'|i18n( 'design/standard/pagelayout' )}</a>
+<nav class="exp-print-bar" aria-label="{'Print'|i18n( 'design/standard/shop/orderreceipt' )}">
+    <button type="button" data-exp-print hidden>{'Print this page'|i18n( 'kernel/exphelp' )}</button>
+    <a href="{$print_url|wash}">{'Back'|i18n( 'design/admin/content/history' )}</a>
 </nav>
 <div class="exp-print-sheet">
 <header class="exp-print-head">
     <p class="exp-print-site">{$site.title|wash}</p>
     <p class="exp-print-title">{$print_title|wash}</p>
-    {if $print_node}<p class="exp-print-date">{$print_node.object.published|l10n( 'date' )}{if $print_node.object.modified|gt( $print_node.object.published|sum( 86400 ) )} &middot; {'Updated'|i18n( 'design/standard/pagelayout' )} {$print_node.object.modified|l10n( 'date' )}{/if}</p>{/if}
+    {if $print_node}<p class="exp-print-date">{$print_node.object.published|l10n( 'date' )}{if $print_node.object.modified|gt( $print_node.object.published|sum( 86400 ) )} &middot; {'Updated'|i18n( 'kernel/exphelp' )} {$print_node.object.modified|l10n( 'date' )}{/if}</p>{/if}
 </header>
 
 <main class="exp-print-main">
@@ -49,7 +49,7 @@
 
 {if $print_notes.links|count}
 <section class="exp-print-links" aria-labelledby="exp-print-links-title">
-    <h2 id="exp-print-links-title">{'Links on this page'|i18n( 'design/standard/pagelayout' )}</h2>
+    <h2 id="exp-print-links-title">{'Links'|i18n( 'design/admin/url/list' )}</h2>
     <ol>
     {foreach $print_notes.links as $print_link}
         <li value="{$print_link.number}">{if $print_link.text|ne( '' )}<span class="exp-print-link-text">{$print_link.text|wash}</span> {/if}<span class="exp-print-link-url">{$print_link.url|wash}</span></li>
@@ -59,8 +59,8 @@
 {/if}
 
 <footer class="exp-print-foot">
-    <p class="exp-print-url">{'This page'|i18n( 'design/standard/pagelayout' )}: <span>{$print_url|wash}</span></p>
-    <p class="exp-print-stamp">{'Printed'|i18n( 'design/standard/pagelayout' )} {currentdate()|l10n( 'date' )}</p>
+    <p class="exp-print-url">{'Address'|i18n( 'design/admin/content/bookmark' )}: <span>{$print_url|wash}</span></p>
+    <p class="exp-print-stamp">{'Date'|i18n( 'design/admin/shop/orderview' )} {currentdate()|l10n( 'date' )}</p>
 </footer>
 </div>
 {undef $print_node $print_title $print_url $print_path $print_notes}

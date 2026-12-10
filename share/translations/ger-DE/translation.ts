@@ -53874,34 +53874,6 @@ Sie können das Paket auch entfernen ohne es von der Paketliste zu entfernen.</t
         <source>Set</source>
         <translation>Setzen</translation>
     </message>
-    <message>
-        <source>Print</source>
-        <translation>Drucken</translation>
-    </message>
-    <message>
-        <source>Print this page</source>
-        <translation>Diese Seite drucken</translation>
-    </message>
-    <message>
-        <source>Back to the page</source>
-        <translation>Zurück zur Seite</translation>
-    </message>
-    <message>
-        <source>Updated</source>
-        <translation>Aktualisiert</translation>
-    </message>
-    <message>
-        <source>Links on this page</source>
-        <translation>Links auf dieser Seite</translation>
-    </message>
-    <message>
-        <source>This page</source>
-        <translation>Diese Seite</translation>
-    </message>
-    <message>
-        <source>Printed</source>
-        <translation>Gedruckt</translation>
-    </message>
 </context>
 <context>
     <name>design/standard/pdf/list</name>

@@ -230,13 +230,13 @@ Was eine gedruckte Seite zeigt:
 - **Den Inhalt**, vom Operator `print_link_notes` für Papier vorbereitet: die Elemente aus `StripElements[]` und
   `StripClasses[]` entfernt, markierte Player in Links verwandelt, verzögert geladene Bilder sofort geladen, nach jedem
   Link seine Nummer in Klammern, `[3]`.
-- **Links auf dieser Seite**: die nummerierte Liste aller Links mit Text und voller Adresse, wie Fußnoten. Dieselbe
+- **Links**: die nummerierte Liste aller Links mit Text und voller Adresse, wie Fußnoten. Dieselbe
   Adresse, zweimal verlinkt, behält ihre erste Nummer; Links innerhalb der Seite (`#teil`) und Skript-Links bekommen
   keine.
 - **Einen Fuß** mit der eigenen Adresse der Seite und dem Datum des Drucks.
 
 Auf dem Bildschirm erscheint die Seite als Blatt Papier mit einer Leiste darüber: **Diese Seite drucken** (nur mit
-JavaScript sichtbar; ohne funktioniert der Druckbefehl des Browsers genauso) und **Zurück zur Seite**. Die Leiste wird
+JavaScript sichtbar; ohne funktioniert der Druckbefehl des Browsers genauso) und **Zurück**. Die Leiste wird
 nie gedruckt.
 
 Das Stylesheet schont die Tinte: schwarz auf weiß, gleich welches helle oder dunkle Thema der Besucher verwendet, eine

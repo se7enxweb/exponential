@@ -32,12 +32,12 @@ Was sich auf Papier ändert:
 
 - Menüs, Suchfelder, Formulare, Videoplayer und Knöpfe entfallen. Ein Video oder eine Playlist erscheint als Link
   darauf.
-- Nach jedem Link steht eine Nummer, etwa `[3]`. Unter **Links auf dieser Seite** am Ende steht jede Nummer mit dem
+- Nach jedem Link steht eine Nummer, etwa `[3]`. Unter **Links** am Ende steht jede Nummer mit dem
   Text des Links und seiner vollen Adresse, damit ein Leser des Papiers sie eintippen kann.
 - Der Text ist schwarz auf weiß, gleich welches Thema Sie auf dem Bildschirm verwenden, und Bilder passen in die
   Breite der Seite.
 
-**Zurück zur Seite** über dem Blatt führt zur normalen Seite zurück. Auch die Links der gedruckten Seite führen zu den
+**Zurück** über dem Blatt führt zur normalen Seite zurück. Auch die Links der gedruckten Seite führen zu den
 normalen Seiten.
 
 ## Die Gliederung einer Seite speichern

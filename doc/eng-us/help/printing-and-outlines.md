@@ -30,11 +30,11 @@ and an **Outline** link or icon on their pages; they lead to the same addresses.
 What changes on paper:
 
 - Menus, search boxes, forms, video players and buttons are left out. A video or a playlist appears as a link to it.
-- Every link is followed by a number, like `[3]`. Under **Links on this page** at the end, each number is listed with
+- Every link is followed by a number, like `[3]`. Under **Links** at the end, each number is listed with
   the link's text and its full address, so a reader of the paper can type it.
 - Text is black on white whatever theme you use on screen, and images fit the width of the page.
 
-**Back to the page** above the sheet returns to the normal page. Links on the printed page also go to the normal pages.
+**Back** above the sheet returns to the normal page. Links on the printed page also go to the normal pages.
 
 ## Save a page's outline
 

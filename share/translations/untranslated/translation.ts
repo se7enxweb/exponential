@@ -47593,34 +47593,6 @@ You can also remove the package without uninstalling it from the package list.</
         <source>Set</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <source>Print</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Print this page</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Back to the page</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Updated</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Links on this page</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>This page</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Printed</source>
-        <translation type="unfinished"></translation>
-    </message>
 </context>
 <context>
     <name>design/standard/pdf/list</name>
