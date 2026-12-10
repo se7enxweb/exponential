@@ -1374,6 +1374,9 @@ class eZContentOperationCollection
                         // someone who would not wait for that approval (doc/eng-us/bc/6.0/user-account-approval.md)
                         if ( $canCreate && class_exists( 'expUserApproval' ) && !expUserApproval::placementAllowed( $object, $parentNode ) )
                             $canCreate = false;
+                        // Listeners of the filter content/relocate may refuse the placement (a page in preparation keeps its content until its release)
+                        if ( $canCreate && !ezpEvent::getInstance()->filter( 'content/relocate', true, $node, $parentNode ) )
+                            $canCreate = false;
 
                         if ( $canCreate )
                         {

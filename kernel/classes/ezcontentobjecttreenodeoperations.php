@@ -66,6 +66,13 @@ class eZContentObjectTreeNodeOperations
         if ( class_exists( 'expUserApproval' ) && !expUserApproval::placementAllowed( $object, $newParentNode ) )
             return false;
 
+        // Listeners of the filter content/relocate may refuse the placement (a page in preparation keeps its content until its release)
+        if ( !ezpEvent::getInstance()->filter( 'content/relocate', true, $node, $newParentNode ) )
+        {
+            eZDebug::writeWarning( "Node $nodeID may not be moved below node $newParentNodeID", __METHOD__ );
+            return false;
+        }
+
         $objectID = $object->attribute( 'id' );
         $oldParentNode = $node->fetchParent();
         $oldParentObject = $oldParentNode->object();

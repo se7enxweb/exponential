@@ -10,6 +10,7 @@ state, and a reaction needed a workflow on the `pre_hide`/`post_hide` triggers o
 | Name | Kind | Arguments | Raised or asked by |
 |---|---|---|---|
 | `content/hide` | event (`ezpEvent::notify()`) | `int $nodeId`, `bool $hidden`: the node's new state, `false` when it was shown | the hide operation (`content/hide`, `eZContentOperationCollection::changeHideStatus()`), and the content jobs hide and reveal (`expContentJobHideSubtree`) |
+| `content/relocate` | filter (`ezpEvent::filter()`) | `true`, the node, the new parent node | before a node is moved (`eZContentObjectTreeNodeOperations::move()`) or gets another location (`eZContentOperationCollection::addAssignment()`) |
 | `content/show` | filter (`ezpEvent::filter()`) | `true`, the node (`eZContentObjectTreeNode`) | the edit form's visibility choice, and the reveal content job when it is created and when it runs |
 
 Without listeners nothing changes.
@@ -34,6 +35,12 @@ itself does not ask the filter: whoever may hide a node may show it there.
 The worker process of the content jobs does not attach the listeners of web requests, which is why the reveal job is
 also checked when it is created. Register a listener for cronjobs in `[RunnableSettings] Listeners[]` as well (see
 [Access and view cache filters](access-and-cache-filters.md#register-a-listener)).
+
+## content/relocate
+
+A filter asked before a node is moved below another parent or gets an additional location there. A listener that answers
+`false` refuses the placement (the move returns `false`, the location is not added); with no listener nothing changes.
+Return the first argument when the listener has no opinion.
 
 ## Register a listener
 
@@ -66,6 +73,6 @@ class myExtVisibility
 ## References
 
 - Code: `kernel/content/ezcontentoperationcollection.php` (`changeHideStatus()`),
-  `kernel/classes/contentjob/expcontentjobhidesubtree.php`, `kernel/private/classes/views/content/edit.php`;
+  `kernel/classes/ezcontentobjecttreenodeoperations.php` (`move()`), `kernel/classes/contentjob/expcontentjobhidesubtree.php`, `kernel/private/classes/views/content/edit.php`;
   `settings/site.ini [Event]` lists the kernel's events.
 - Test: `tests/tests/kernel/content/eZContentHideEventTest.php` (database group).
