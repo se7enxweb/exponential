@@ -47,6 +47,8 @@
 .a4-content-history #diffview.previous del,
 .a4-content-history #diffview.latest ins { border-bottom: 0; background-color: var(--a4-warn-bg); color: var(--a4-ink); text-decoration: none; }
 /* side by side: the older version left, the newer one right, stacked on a phone */
+/* the field card is a wrapping flex row: the columns take a line of their own below the field name, short fields too */
+.a4-content-history .a4-content-history-sidebyside { flex: 1 1 100%; min-width: 0; }
 .a4-content-history .a4-content-history-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--a4-space-3); }
 .a4-content-history .a4-content-history-column { min-width: 0; padding: var(--a4-space-2) var(--a4-space-3); border: 1px solid var(--a4-line); border-radius: var(--a4-radius-s); overflow-wrap: anywhere; }
 .a4-content-history .a4-content-history-column[data-side="old"] { border-inline-start: .5em solid var(--a4-bad); }

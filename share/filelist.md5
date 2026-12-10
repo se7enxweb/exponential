@@ -505,7 +505,7 @@ f2ca9f0ba6ba3907c6329fdf324f3b91  design/admin/override/templates/windows_user.t
 74c4546c22cf2c24230dfa64314f4740  design/admin/stylesheets/content.css
 57a6c6137002ae3eeaf1e05958ecb19a  design/admin/stylesheets/core.css
 e4286f3980c415c880cdb413793a0eea  design/admin/stylesheets/ezinfo.css
-a4b233cebba46cb4e767f2a63185a648  design/admin/stylesheets/modules/content.css
+1cd8e920055ad9befb850d5274973a52  design/admin/stylesheets/modules/content.css
 48e257b3057ab652644ca4a1f8dfd1dc  design/admin/stylesheets/modules/help.css
 6fd4e6a77dd09b5708f0f6ff42bd7439  design/admin/stylesheets/modules/people.css
 4b0b806cff537310ab65c8c874b5538d  design/admin/stylesheets/modules/setup.css
@@ -1342,7 +1342,7 @@ a4ecb2603609410551c57783ef6f3c47  design/admin4/stylesheets/base.css
 005d3f98e2671b2f9ea348032aaae860  design/admin4/stylesheets/core.css
 79bfd7f0041431e3d99f1f446678dbc0  design/admin4/stylesheets/editor_content.css
 e26094514c3dac416b5fb6be0a9d9e21  design/admin4/stylesheets/ezinfo.css
-a4b233cebba46cb4e767f2a63185a648  design/admin4/stylesheets/modules/content.css
+1cd8e920055ad9befb850d5274973a52  design/admin4/stylesheets/modules/content.css
 48e257b3057ab652644ca4a1f8dfd1dc  design/admin4/stylesheets/modules/help.css
 6fd4e6a77dd09b5708f0f6ff42bd7439  design/admin4/stylesheets/modules/people.css
 4b0b806cff537310ab65c8c874b5538d  design/admin4/stylesheets/modules/setup.css
@@ -3636,7 +3636,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-fe7a13c13e4de0193e0f67d5f481df95  doc/changelogs/6.0/6.0.15.md
+640bf40cd014e1a2ba6226a7088a9b34  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -28436,7 +28436,7 @@ f4f831493a77b25b7fe97288273e5966  lib/ezdiff/classes/ezdiffcontent.php
 c642ab8b02f80b004422d7cbbfee8091  lib/ezdiff/classes/ezdiffengine.php
 2a56f55bb6e7662b6ec4a7363f852d57  lib/ezdiff/classes/ezdiffmatrix.php
 768800626c63fe57e572779f0b0aff7c  lib/ezdiff/classes/ezdifftextengine.php
-afae18b970b94a58c25ef00786b566ce  lib/ezdiff/classes/ezdiffxmltextengine.php
+b230ba7ecab0fe82fefcb797c68ec7b3  lib/ezdiff/classes/ezdiffxmltextengine.php
 17d8f63c581122c976c1e4370122293a  lib/ezdiff/classes/eztextdiff.php
 bd67bbe9d36d9c60055049ad67f41ec7  lib/ezdiff/classes/ezxmltextdiff.php
 0c93c45d336e102d7703b61f4f1706d7  lib/ezfile/classes/explogrotator.php
@@ -32440,6 +32440,7 @@ bf56cd696b1c3561ffb9158f765ac630  tests/tests/lib/ezdbschema/expInsertSchemaData
 3e1d4f54db4770d41e67615b57d079f9  tests/tests/lib/ezdbschema/expSQLiteSchemaReaderTest.php
 e5529f72cb0fc966c3b8ace307c75a52  tests/tests/lib/ezdbschema/expSchemaFetchTableDataQuotingTest.php
 12b3233a1f4a17a2718f3cca0f76a6c8  tests/tests/lib/ezdiff/eZDiffTextEngineTest.php
+5b8d46c236107be09171b3f6c665119c  tests/tests/lib/ezdiff/eZDiffXMLTextEngineTest.php
 d7164fa46b1305da59937e31451a1888  tests/tests/lib/ezfile/data/file.txt
 9a13a876e0c028ac409d2462251d5997  tests/tests/lib/ezfile/eZDirAndFileHandlerTest.php
 5ecd3c80eb656c5b78e189fba02da196  tests/tests/lib/ezfile/eZDirDeletionGuardTest.php
