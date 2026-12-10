@@ -12,6 +12,9 @@
  *   'available'  => bool,   // workflow.ini AvailableEventTypes[] contains the gate event type of the function
  *   'operationAvailable' => bool,   // change functions only: workflow.ini AvailableOperationList[] has content_<function>
  *   'systemUser' => array( 'id' => int, 'exists' => bool, 'missing' => string[] ),   // publish only; missing: "group/state"
+ *   'releaseTrigger' => null | array( 'workflow_id' => int, 'events' => string[] ),   // publish only: content/hide/before
+ *   'reviewRelease'  => bool,   // publish only: [PublishGate] ReviewRelease (absent: false)
+ *   'hideOperation'  => bool,   // publish only: workflow.ini AvailableOperationList[] makes content_hide an operation with triggers
  * )
  * A change gate runs only with the trigger AND the AvailableOperationList[] entry: without it the kernel views never
  * call the operation through the handler. D:add-workflow-content-change-gates/8a
@@ -92,6 +95,16 @@ class expWorkflowGateInstallerLogic
         return self::gateCount( (array) $facts['trigger']['events'], $function ) === 0 ? self::ACTION_APPEND : self::ACTION_NONE;
     }
 
+    /** @return string What installRelease() has to do; nothing while ReviewRelease is disabled. */
+    public static function releaseAction( array $facts )
+    {
+        if ( empty( $facts['reviewRelease'] ) )
+            return self::ACTION_NONE;
+        if ( empty( $facts['releaseTrigger'] ) )
+            return self::ACTION_CREATE;
+        return self::gateCount( (array) $facts['releaseTrigger']['events'] ) === 0 ? self::ACTION_APPEND : self::ACTION_NONE;
+    }
+
     /** @return string[] The problems --check reports, code => message. Empty: all well. */
     public static function problems( array $facts, $function = 'publish' )
     {
@@ -121,6 +134,17 @@ class expWorkflowGateInstallerLogic
                 $problems['operation-unavailable'] = 'workflow.ini [OperationSettings] AvailableOperationList[] does not contain content_' . $function
                     . ': the kernel does not run the trigger, the gate has no effect';
             return $problems;
+        }
+        if ( !empty( $facts['reviewRelease'] ) )
+        {
+            // The publish gate in the content/hide/before trigger reviews the release of a page in preparation.
+            $release = empty( $facts['releaseTrigger'] ) ? 0 : self::gateCount( (array) $facts['releaseTrigger']['events'] );
+            if ( $release === 0 )
+                $problems['release-gate-missing'] = 'the gate event is not in the workflow of the content/hide/before trigger ([PublishGate] ReviewRelease=enabled)';
+            else if ( $release > 1 )
+                $problems['release-gate-twice'] = "the gate event is in the workflow of the content/hide/before trigger $release times";
+            if ( isset( $facts['hideOperation'] ) && !$facts['hideOperation'] )
+                $problems['release-operation-unavailable'] = 'workflow.ini [OperationSettings] AvailableOperationList[] does not contain content_hide';
         }
         return $problems + self::systemUserProblems( isset( $facts['systemUser'] ) ? $facts['systemUser'] : null );
     }

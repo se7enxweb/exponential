@@ -193,4 +193,33 @@ class expWorkflowGateInstallerLogicTest extends TestCase
         $installed = array( 'activation' => $this->facts( array( self::ACCOUNT ) ) );
         self::assertSame( array( 'register', 'activation' ), expWorkflowGateInstallerLogic::checkedFunctions( array(), array(), $installed, false ) );
     }
+
+    /** installRelease() acts only while ReviewRelease is enabled. */
+    public function testReleaseActionFollowsReviewRelease(): void
+    {
+        $gate = array( self::GATE );
+        self::assertSame( 'none', expWorkflowGateInstallerLogic::releaseAction( $this->facts( $gate ) ), 'absent counts as disabled' );
+        self::assertSame( 'none', expWorkflowGateInstallerLogic::releaseAction( $this->facts( $gate, array( 'reviewRelease' => false ) ) ) );
+        self::assertSame( 'create', expWorkflowGateInstallerLogic::releaseAction( $this->facts( $gate, array( 'reviewRelease' => true, 'releaseTrigger' => null ) ) ) );
+        self::assertSame( 'append', expWorkflowGateInstallerLogic::releaseAction( $this->facts( $gate, array( 'reviewRelease' => true,
+            'releaseTrigger' => array( 'workflow_id' => 7, 'events' => array( 'event_other' ) ) ) ) ) );
+        self::assertSame( 'none', expWorkflowGateInstallerLogic::releaseAction( $this->facts( $gate, array( 'reviewRelease' => true,
+            'releaseTrigger' => array( 'workflow_id' => 7, 'events' => $gate ) ) ) ) );
+    }
+
+    public function testReleaseProblems(): void
+    {
+        $gate = array( self::GATE );
+        self::assertSame( array( 'release-gate-missing' ), array_keys( expWorkflowGateInstallerLogic::problems(
+            $this->facts( $gate, array( 'reviewRelease' => true, 'releaseTrigger' => null, 'hideOperation' => true ) ) ) ) );
+        self::assertSame( array( 'release-gate-twice' ), array_keys( expWorkflowGateInstallerLogic::problems(
+            $this->facts( $gate, array( 'reviewRelease' => true, 'hideOperation' => true,
+                'releaseTrigger' => array( 'workflow_id' => 7, 'events' => array( self::GATE, self::GATE ) ) ) ) ) ) );
+        self::assertSame( array( 'release-operation-unavailable' ), array_keys( expWorkflowGateInstallerLogic::problems(
+            $this->facts( $gate, array( 'reviewRelease' => true, 'hideOperation' => false,
+                'releaseTrigger' => array( 'workflow_id' => 7, 'events' => $gate ) ) ) ) ) );
+        self::assertSame( array(), expWorkflowGateInstallerLogic::problems(
+            $this->facts( $gate, array( 'reviewRelease' => false, 'releaseTrigger' => null, 'hideOperation' => false ) ) ) );
+    }
 }
+

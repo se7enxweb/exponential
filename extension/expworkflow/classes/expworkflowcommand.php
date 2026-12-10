@@ -29,9 +29,9 @@ class expWorkflowCommand
                                           'check' => 'only report what is missing, change nothing',
                                           'print' => 'print the SQL of mysql, postgresql, sqlite or oracle',
                                           'write-files' => 'rewrite share/db_schema.dba and sql/*/schema*' ) ),
-        'install-gate' => array( 'Puts the publish gate event into the content/publish/before workflow, or with --operations the change gate into the delete, move, hide or removelocation workflow, and with register the account gate into the user/register and user/activation workflows (idempotent).',
+        'install-gate' => array( 'Puts the publish gate event into the content/publish/before workflow, or with --operations the change gate into the delete, move, hide or removelocation workflow, and with register the account gate into the user/register and user/activation workflows (idempotent). Without --operations and with [PublishGate] ReviewRelease it also puts the publish gate into the content/hide/before workflow.',
                                  '[check][operations:]',
-                                 array( 'check' => 'only report problems (gate missing or twice, system user, event type not available, change operation or user_activation not in AvailableOperationList[]), change nothing; also reports every operation that has a binding rule or an installed gate; with --operations the publish gate is left out, the system user is still checked',
+                                 array( 'check' => 'only report problems (gate missing or twice, system user, event type or hide operation (ReviewRelease) not available, change operation or user_activation not in AvailableOperationList[]), change nothing; also reports every operation that has a binding rule or an installed gate; with --operations the publish gate is left out, the system user is still checked',
                                         'operations' => 'comma list of delete, move, hide, removelocation, register: install the change gate for these instead of the publish gate (kernel views then call them through the operation handler); register installs the account gate on user/register and user/activation' ) ),
         'import-definition' => array( 'Stores a workflow definition (JSON file) as a new draft version, optionally publishes it.',
                                       '[file:][publish]',
@@ -197,9 +197,11 @@ class expWorkflowCommand
         if ( empty( $this->options['check'] ) )
         {
             $errors = array();
+            $release = expWorkflowGateInstallerLogic::ACTION_NONE;
             try
             {
                 $actions = $operations ? expWorkflowGateInstaller::installOperations( $operations, 0, $errors ) : array( 'publish' => expWorkflowGateInstaller::install() );
+                $release = $operations ? expWorkflowGateInstallerLogic::ACTION_NONE : expWorkflowGateInstaller::installRelease();
             }
             catch ( Exception $e )
             {
@@ -220,6 +222,8 @@ class expWorkflowCommand
                 $this->cli->error( "FAIL $function: $message" );
                 $failed = true;
             }
+            if ( $release !== expWorkflowGateInstallerLogic::ACTION_NONE )
+                $this->cli->output( "done: $release (content/hide/before, release of pages in preparation)" );
         }
         $problems = expWorkflowGateInstaller::check( $operations, !$operations );
         foreach ( $problems as $message )
