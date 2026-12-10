@@ -23,6 +23,17 @@ class eZAutoloadGeneratorTestGenerator extends eZAutoloadGenerator
     /** @var array|null extension roots used instead of the INI setting, when set */
     public $roots = null;
 
+    /**
+     * @var array|null active extensions used instead of the INI setting, when set; none by default, so a test never
+     * reads site.ini (which loads eZExecution and leaves its exception handler behind)
+     */
+    public $active = array();
+
+    protected function activeExtensionNames()
+    {
+        return $this->active !== null ? $this->active : parent::activeExtensionNames();
+    }
+
     protected function getExtensionRoots()
     {
         return $this->roots !== null ? $this->roots : parent::getExtensionRoots();
@@ -69,8 +80,21 @@ class eZAutoloadGeneratorTest extends PHPUnit\Framework\TestCase
 
     protected function tearDown(): void
     {
-        if ( is_dir( $this->dir ) )
-            eZDir::recursiveDelete( $this->dir );
+        if ( !is_dir( $this->dir ) )
+            return;
+        // the links a test made first: eZDir::recursiveDelete() follows a link to a folder, and whether it met the
+        // link or its target first depended on the order the directory was listed in (warnings, files left behind)
+        $links = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $this->dir, FilesystemIterator::SKIP_DOTS ),
+                                                RecursiveIteratorIterator::SELF_FIRST );
+        $found = array();
+        foreach ( $links as $path => $info )
+        {
+            if ( is_link( $path ) )
+                $found[] = $path;
+        }
+        foreach ( $found as $path )
+            unlink( $path );
+        eZDir::recursiveDelete( $this->dir );
     }
 
     private function file( $path, $code )
@@ -592,5 +616,93 @@ class eZAutoloadGeneratorTest extends PHPUnit\Framework\TestCase
         $this->expectException( Exception::class );
         $this->expectExceptionMessage( "Specified target: $this->dir/afile is not a directory." );
         $generator->buildAutoloadArrays();
+    }
+
+    // ---------------------------------------------------------------- duplicates across extensions
+
+    public function testExtensionPackagesAreOrderedActiveFirstThenByName()
+    {
+        $packages = array( 'zeta' => '/x/zeta', 'Beta' => '/x/Beta', 'alpha' => '/x/alpha', 'mid' => '/x/mid' );
+        $this->assertSame( array( 'Beta', 'alpha', 'mid', 'zeta' ), array_keys( eZAutoloadGenerator::orderExtensionPackages( $packages, array() ) ),
+                           'byte order: the same in every copy of the tree, whatever order the directory lists them in' );
+        $this->assertSame( array( 'zeta', 'mid', 'Beta', 'alpha' ),
+                           array_keys( eZAutoloadGenerator::orderExtensionPackages( $packages, array( 'zeta', 'notthere', 'mid', 'zeta' ) ) ),
+                           'active ones first in ActiveExtensions order; a name without a package and a repeated one are ignored' );
+    }
+
+    /**
+     * Two extensions declaring the same class: the arrays named whichever the file system listed first, so two
+     * copies of one tree could load different files. Now the active extension wins (in ActiveExtensions order),
+     * else the first by name, and one warning lists every duplicate with the file kept.
+     */
+    public function testADuplicateClassResolvesTheSameWayInEveryCopyAndIsListed()
+    {
+        $p = $this->name;
+        foreach ( array( 'zeta', 'alpha', 'mid' ) as $ext )
+            $this->file( "extension/$ext/classes/dup.php", "<?php\nclass {$p}Dup {}\nclass {$p}Own{$ext} {}\n" );
+        $this->file( 'extension/zeta/classes/kerneloverride/ezini.php', "<?php\nclass eZINI {}\n" );
+        $this->file( 'extension/alpha/classes/kerneloverride/ezini.php', "<?php\nclass eZINI {}\n" );
+        $cases = array(
+            array( array(), 'alpha' ),
+            array( array( 'zeta' ), 'zeta' ),
+            array( array( 'mid', 'zeta' ), 'mid' ),
+        );
+        $cwd = getcwd();
+        foreach ( $cases as $case )
+        {
+            list( $active, $winner ) = $case;
+            foreach ( array( eZAutoloadGenerator::MODE_EXTENSION, eZAutoloadGenerator::MODE_KERNEL_OVERRIDE ) as $mode )
+            {
+                // the kernel array is read from the installation root when the generator is made
+                $generator = $this->generator( array( 'basePath' => realpath( "$this->dir/$p" ) ) );
+                $generator->setMode( $mode );
+                $generator->roots = array( 'extension' );
+                $generator->active = $active;
+                chdir( "$this->dir/$p" );
+                try
+                {
+                    $files = $generator->files()[$mode];
+                    $classes = $generator->classes( $files, $mode );
+                }
+                finally
+                {
+                    chdir( $cwd );
+                }
+                $summary = $generator->duplicatesWarning( $mode );
+                if ( $mode === eZAutoloadGenerator::MODE_EXTENSION )
+                {
+                    $this->assertSame( "extension/$winner/classes/dup.php", $classes["{$p}Dup"], 'active: ' . implode( ',', $active ) );
+                    $this->assertArrayHasKey( "{$p}Ownmid", $classes );
+                    $others = array_values( array_diff( array( 'alpha', 'mid', 'zeta' ), array( $winner ) ) );
+                    if ( $active === array() )
+                    {
+                        $this->assertSame( array( 'extension/alpha/classes/dup.php', 'extension/mid/classes/dup.php', 'extension/zeta/classes/dup.php' ),
+                                           array_values( preg_grep( '#/dup\.php$#', $files ) ), 'packages walked by name' );
+                    }
+                    $this->assertStringContainsString( '1 class name(s) declared more than once in the ezp_extension.php array', (string)$summary );
+                    $this->assertStringContainsString( "  {$p}Dup: kept extension/$winner/classes/dup.php; left out ", (string)$summary );
+                    foreach ( $others as $other )
+                        $this->assertStringContainsString( "extension/$other/classes/dup.php", (string)$summary );
+                    $this->assertSame( $summary, $generator->getWarnings()[count( $generator->getWarnings() ) - 1], 'reported as the last warning' );
+                }
+                else
+                {
+                    $expected = $winner === 'mid' ? 'zeta' : $winner; // mid has no override: the next active one
+                    $this->assertSame( array( 'eZINI' => "extension/$expected/classes/kerneloverride/ezini.php" ), $classes );
+                    $this->assertStringContainsString( "  eZINI: kept extension/$expected/classes/kerneloverride/ezini.php; left out ", (string)$summary );
+                }
+            }
+        }
+    }
+
+    public function testNoDuplicateSummaryForASingleExtensionOrWithoutDuplicates()
+    {
+        $p = $this->name;
+        $this->file( 'classes/a.php', "<?php\nclass {$p}Twice {}\n" );
+        $this->file( 'classes/b.php', "<?php\nclass {$p}Twice {}\n" );
+        $generator = $this->generator();
+        $generator->buildAutoloadArrays();
+        $this->assertNull( $generator->duplicatesWarning( eZAutoloadGenerator::MODE_SINGLE_EXTENSION ), 'one extension: the per-class warning says it' );
+        $this->assertNull( $generator->duplicatesWarning( eZAutoloadGenerator::MODE_EXTENSION ) );
     }
 }
