@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Vérsi %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Widang ieu ngan ditingalikeun dina tata letak sabaris.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Sisi ka sisi</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Widang</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Dibagi ku sakabéh basa</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Teu aya dina vérsi ieu</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Sarua dina dua basa</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Dua basa ditingalikeun sisi ka sisi, tanpa nandaan kecap.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Anjeun teu tiasa maca basa %2 tina vérsi %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Vérsi %1 teu gaduh basa %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Basa vérsi anu langkung lami</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Basa vérsi anu langkung énggal</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Ngabandingkeun dua tarjamahan sayogi dina désain admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Émbaran objék</translation>
     </message>
@@ -44935,6 +44987,10 @@ Upami anjeun hoyong ngirim koméntar ka nu masihan persetujuan atanapi ningali s
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Ngabandingkeun dua tarjamahan sayogi dina désain admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Teu tiasa nyieun vérsi énggal</translation>

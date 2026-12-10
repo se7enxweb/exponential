@@ -3871,6 +3871,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Útgáfa %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Þessi reitur birtist aðeins í línulegri uppsetningu.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Hlið við hlið</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Reitur</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Sameiginlegt fyrir öll tungumál</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Ekki í þessari útgáfu</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Eins á báðum tungumálum</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Tungumálin tvö eru sýnd hlið við hlið, án þess að orð séu merkt.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Þú hefur ekki heimild til að lesa tungumálið %2 í útgáfu %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Útgáfa %1 er ekki með tungumálið %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Tungumál eldri útgáfunnar</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Tungumál nýrri útgáfunnar</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Samanburður á tveimur þýðingum er í boði í útlitinu admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Upplýsingar um hlut</translation>
     </message>
@@ -44874,6 +44926,10 @@ Ef þú vilt senda samþykkjandanum athugasemdir eða skoða stöðuna skaltu no
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Samanburður á tveimur þýðingum er í boði í útlitinu admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Ekki tókst að stofna nýja útgáfu</translation>

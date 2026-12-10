@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Wɛrisiyɔn %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Nin sɛbɛnyɔrɔ bɛ jira sɛbɛn kɔnɔ sigicogo la dɔrɔn.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Ɲɔgɔn kɛrɛ fɛ</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Sɛbɛnyɔrɔ</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>A ye kelen ye kanw bɛɛ la</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>A tɛ wɛrisiyɔn nin na</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>A bɛ ɲɔgɔn ɲɔ kan fila bɛɛ la</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Kan fila bɛɛ bɛ jira ɲɔgɔn kɛrɛ fɛ, daɲɛw ma taamasyɛn.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Yamaruya t'i bolo ka wɛrisiyɔn %1 ka kan %2 kalan.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Kan %2 tɛ wɛrisiyɔn %1 na.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Wɛrisiyɔn kɔrɔ ka kan</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Wɛrisiyɔn kura ka kan</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Bayɛlɛmali fila suma ɲɔgɔn na bɛ sɔrɔ admin4 desɛn la.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Objɛ kunnafoni</translation>
     </message>
@@ -44935,6 +44987,10 @@ I bɛ se ka i ka bruyɔn dɔ yɛlɛma tugu, walima ka bruyɔn kura dilan.</trans
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Bayɛlɛmali fila suma ɲɔgɔn na bɛ sɔrɔ admin4 desɛn la.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Wɛrisiyɔn kura dilan tɛ se ka kɛ</translation>

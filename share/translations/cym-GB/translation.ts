@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Fersiwn %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Dim ond yn y cynllun mewnlin y dangosir y maes hwn.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Ochr yn ochr</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Maes</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Wedi'i rannu gan bob iaith</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Ddim yn y fersiwn hon</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Yr un fath yn y ddwy iaith</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Dangosir y ddwy iaith ochr yn ochr, heb farcio geiriau.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Nid oes gennych ganiatâd i ddarllen iaith %2 fersiwn %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Nid oes gan fersiwn %1 yr iaith %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Iaith yr hen fersiwn</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Iaith y fersiwn newydd</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Mae cymharu dau gyfieithiad ar gael yn nyluniad admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Gwybodaeth am y gwrthrych</translation>
     </message>
@@ -44935,6 +44987,10 @@ Os ydych am anfon sylwadau at y cymeradwywr neu weld y statws defnyddiwch yr URL
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Mae cymharu dau gyfieithiad ar gael yn nyluniad admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Methu creu fersiwn newydd</translation>

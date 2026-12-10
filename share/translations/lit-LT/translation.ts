@@ -3871,6 +3871,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Versija %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Šis laukas rodomas tik eilutiniame išdėstyme.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Greta</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Laukas</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Bendras visoms kalboms</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Šioje versijoje nėra</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Vienodi abiem kalbomis</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Abi kalbos rodomos viena šalia kitos, nežymint žodžių.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Neturite teisės skaityti versijos %1 kalbos %2.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Versija %1 neturi kalbos %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Senesnės versijos kalba</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Naujesnės versijos kalba</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Dviejų vertimų palyginimas galimas dizaine admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Objekto informacija</translation>
     </message>
@@ -44874,6 +44926,10 @@ Jei norite išsiųsti komentarus patvirtintojui arba peržiūrėti būseną, nau
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Dviejų vertimų palyginimas galimas dizaine admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Nepavyko sukurti naujos versijos</translation>

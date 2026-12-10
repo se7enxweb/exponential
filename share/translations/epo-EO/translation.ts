@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Versio %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Ĉi tiu kampo estas montrata nur en la enlinia aranĝo.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Flanko ĉe flanko</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Kampo</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Komuna al ĉiuj lingvoj</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Ne en ĉi tiu versio</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Identa en ambaŭ lingvoj</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>La du lingvoj estas montrataj unu apud la alia, sen markado de vortoj.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Vi ne rajtas legi la lingvon %2 de la versio %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>La versio %1 ne havas la lingvon %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Lingvo de la pli malnova versio</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Lingvo de la pli nova versio</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Komparo de du tradukoj disponeblas en la dezajno admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Informo pri objekto</translation>
     </message>
@@ -44935,6 +44987,10 @@ Se vi volas sendi komentojn al la aprobanto aŭ vidi la staton, uzu la suban URL
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Komparo de du tradukoj disponeblas en la dezajno admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Ne eblas krei novan version</translation>

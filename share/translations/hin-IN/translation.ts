@@ -3871,6 +3871,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>संस्करण %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>यह फ़ील्ड केवल इनलाइन लेआउट में दिखाया जाता है।</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>साथ-साथ</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>फ़ील्ड</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>सभी भाषाओं में साझा</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>इस संस्करण में नहीं है</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>दोनों भाषाओं में समान</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>दोनों भाषाएँ शब्दों को चिह्नित किए बिना साथ-साथ दिखाई गई हैं।</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>आपको संस्करण %1 की भाषा %2 पढ़ने की अनुमति नहीं है।</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>संस्करण %1 में भाषा %2 नहीं है।</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>पुराने संस्करण की भाषा</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>नए संस्करण की भाषा</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>दो अनुवादों की तुलना admin4 डिज़ाइन में उपलब्ध है।</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>ऑब्जेक्ट जानकारी</translation>
     </message>
@@ -44874,6 +44926,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>दो अनुवादों की तुलना admin4 डिज़ाइन में उपलब्ध है।</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>नया संस्करण नहीं बनाया जा सका</translation>

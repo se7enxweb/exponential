@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>نەشر %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>بۇ مەيدان پەقەت قۇر ئىچىدىكى ئورۇنلاشتۇرۇشتىلا كۆرسىتىلىدۇ.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>يانمۇيان</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>مەيدان</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>بارلىق تىللار ئورتاق</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>بۇ نەشرىدە يوق</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>ھەر ئىككى تىلدا ئوخشاش</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>ئىككى تىل يانمۇيان كۆرسىتىلىدۇ، سۆزلەر بەلگە قىلىنمايدۇ.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>%2 تىلىنى ئوقۇش ھوقۇقىڭىز يوق (نەشر %1).</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>نەشر %1 ئۈچۈن %2 تىلى يوق.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>كونا نەشرنىڭ تىلى</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>يېڭى نەشرنىڭ تىلى</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ئىككى تەرجىمىنى سېلىشتۇرۇش admin4 لايىھىسىدە ئىشلەتكىلى بولىدۇ.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>ئوبيېكت ئۇچۇرى</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ئىككى تەرجىمىنى سېلىشتۇرۇش admin4 لايىھىسىدە ئىشلەتكىلى بولىدۇ.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>يېڭى نەشر قۇرغىلى بولمىدى</translation>

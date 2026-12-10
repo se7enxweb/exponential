@@ -3873,6 +3873,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>সংস্কৰণ %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>এই ক্ষেত্ৰটো কেৱল ইনলাইন বিন্যাসতহে দেখুওৱা হয়।</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>কাষে কাষে</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>ক্ষেত্ৰ</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>সকলো ভাষাৰ বাবে একে</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>এই সংস্কৰণত নাই</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>দুয়োটা ভাষাত একে</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>দুয়োটা ভাষা কাষে কাষে দেখুওৱা হৈছে, শব্দ চিহ্নিত নকৰাকৈ।</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>%1 নম্বৰ সংস্কৰণৰ %2 ভাষা পঢ়িবলৈ আপোনাৰ অনুমতি নাই।</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>%1 নম্বৰ সংস্কৰণত %2 ভাষা নাই।</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>পুৰণি সংস্কৰণৰ ভাষা</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>নতুন সংস্কৰণৰ ভাষা</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>admin4 ডিজাইনত দুটা অনুবাদৰ তুলনা উপলব্ধ।</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>বস্তুৰ তথ্য</translation>
     </message>
@@ -44935,6 +44987,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>admin4 ডিজাইনত দুটা অনুবাদৰ তুলনা উপলব্ধ।</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>নতুন সংস্কৰণ সৃষ্টি কৰিব পৰা নগ'ল</translation>

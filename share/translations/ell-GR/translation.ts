@@ -3871,6 +3871,58 @@
 <context>
     <name>design/admin/content/history</name>
     <message>
+        <source>Version %number (%language)</source>
+        <translation>Έκδοση %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Αυτό το πεδίο εμφανίζεται μόνο στην ενσωματωμένη διάταξη.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Δίπλα δίπλα</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Πεδίο</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Κοινό για όλες τις γλώσσες</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Δεν υπάρχει σε αυτήν την έκδοση</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Πανομοιότυπο και στις δύο γλώσσες</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Οι δύο γλώσσες εμφανίζονται η μία δίπλα στην άλλη, χωρίς επισήμανση λέξεων.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Δεν έχετε δικαίωμα ανάγνωσης της γλώσσας %2 της έκδοσης %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Η έκδοση %1 δεν διαθέτει τη γλώσσα %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Γλώσσα της παλαιότερης έκδοσης</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Γλώσσα της νεότερης έκδοσης</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Η σύγκριση δύο μεταφράσεων είναι διαθέσιμη στον σχεδιασμό admin4.</translation>
+    </message>
+    <message>
         <source>Object information</source>
         <translation>Πληροφορίες αντικειμένου</translation>
     </message>
@@ -44874,6 +44926,10 @@ If you want to send comments to the approver or view the status use the URL belo
 </context>
 <context>
     <name>design/standard/content/history</name>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Η σύγκριση δύο μεταφράσεων είναι διαθέσιμη στον σχεδιασμό admin4.</translation>
+    </message>
     <message>
         <source>Unable to create new version</source>
         <translation>Δεν ήταν δυνατή η δημιουργία νέας έκδοσης</translation>
