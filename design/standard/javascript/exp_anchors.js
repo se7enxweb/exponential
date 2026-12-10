@@ -26,7 +26,14 @@
     var GAP = config.offsetGap !== undefined && config.offsetGap !== '' ? parseInt(config.offsetGap, 10) || 0 : 8;
     var userMoved = false;
     var observed = [];
-    var resizeObserver = window.ResizeObserver ? new ResizeObserver(function () { measure(); }) : null;
+    var lastJump = 0;
+    // A bar that changes size during a jump (a header that shrinks once the page scrolls) moves the target with it
+    var resizeObserver = window.ResizeObserver ? new ResizeObserver(function () {
+        measure();
+        if (Date.now() - lastJump < 2500) {
+            settle(true);
+        }
+    }) : null;
     var reduced = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 
     // The bars that cover the top of the window: the declared selectors, else any fixed or sticky bar across the top
@@ -141,7 +148,7 @@
     }
 
     // After a jump: put the target back when the layout above it moved, until the visitor takes over
-    function settle() {
+    function settle(smooth) {
         var el = byHash(window.location.hash);
         if (!el || userMoved) {
             return;
@@ -149,20 +156,21 @@
         var want = offset();
         var now = el.getBoundingClientRect().top;
         if (Math.abs(now - want) > 2) {
-            place(el, false);
+            place(el, smooth === true);
         }
     }
 
     function go(el, hash, smooth, push) {
         userMoved = false;
+        lastJump = Date.now();
         reveal(el);
         if (push && window.location.hash !== hash) {
             history.pushState(null, '', hash);
         }
         place(el, smooth);
         flash(el);
-        window.setTimeout(settle, smooth && !reduced.matches ? 900 : 150);
-        window.setTimeout(settle, 1600);
+        window.setTimeout(function () { settle(false); }, smooth && !reduced.matches ? 900 : 150);
+        window.setTimeout(function () { settle(false); }, 1600);
     }
 
     document.addEventListener('click', function (event) {
@@ -216,7 +224,7 @@
     document.addEventListener('load', function (event) {
         var t = event.target;
         if (t && (t.tagName === 'IMG' || t.tagName === 'IFRAME' || t.tagName === 'VIDEO') && window.location.hash) {
-            settle();
+            settle(false);
         }
     }, true);
 
@@ -236,8 +244,13 @@
     function init() {
         measure();
         syncToggles();
+        // web fonts that arrive late change the height of the text above the target
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(function () { settle(false); });
+        }
         var el = byHash(window.location.hash);
         if (el) {
+            lastJump = Date.now();
             reveal(el);
             place(el, false);
         }
@@ -250,9 +263,9 @@
     }
     window.addEventListener('load', function () {
         measure();
-        settle();
-        window.setTimeout(settle, 600);
-        window.setTimeout(settle, 1500);
+        settle(false);
+        window.setTimeout(function () { settle(false); }, 600);
+        window.setTimeout(function () { settle(false); }, 1500);
     });
     window.addEventListener('resize', function () { measure(); syncToggles(); }, { passive: true });
 }());
