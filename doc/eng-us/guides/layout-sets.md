@@ -217,12 +217,12 @@ What a printed page shows:
 - **The content**, made ready for paper by the operator `print_link_notes`: the elements of `StripElements[]` and
   `StripClasses[]` taken out, marked players turned into links, lazy images made to load at once, every link
   followed by its number in brackets, `[3]`.
-- **Links on this page**: the numbered list of every link's text and full address, as footnotes are. The same address
+- **Links**: the numbered list of every link's text and full address, as footnotes are. The same address
   linked twice keeps its first number; links inside the page (`#part`) and script links get none.
 - **A footer** with the page's own address and the date it was printed.
 
 On screen, the page is shown as a sheet of paper with a bar above it: **Print this page** (shown only with JavaScript;
-without it, the browser's own print works the same) and **Back to the page**. The bar is never printed.
+without it, the browser's own print works the same) and **Back**. The bar is never printed.
 
 The stylesheet is ink-friendly: black on white whatever the visitor's light or dark theme, a serif body, the accent
 color only on headings, images at most the width of the page, no page break inside an image, a table or a heading and

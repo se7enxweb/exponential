@@ -48635,34 +48635,6 @@ You can also remove the package without uninstalling it from the package list.</
         <source>Set</source>
         <translation>Set</translation>
     </message>
-    <message>
-        <source>Print</source>
-        <translation>Print</translation>
-    </message>
-    <message>
-        <source>Print this page</source>
-        <translation>Print this page</translation>
-    </message>
-    <message>
-        <source>Back to the page</source>
-        <translation>Back to the page</translation>
-    </message>
-    <message>
-        <source>Updated</source>
-        <translation>Updated</translation>
-    </message>
-    <message>
-        <source>Links on this page</source>
-        <translation>Links on this page</translation>
-    </message>
-    <message>
-        <source>This page</source>
-        <translation>This page</translation>
-    </message>
-    <message>
-        <source>Printed</source>
-        <translation>Printed</translation>
-    </message>
 </context>
 <context>
     <name>design/standard/pdf/list</name>
