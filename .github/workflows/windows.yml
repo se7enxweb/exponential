@@ -255,8 +255,8 @@ jobs:
       # - the resource database, mssqlsystemresource.mdf/.ldf, which lives next to sqlservr.exe in LocalDB's Binn
       #   folder on C: (the instance-only VHDX still failed with "256 misaligned log IOs ... on file C:\Program Files\
       #   Microsoft SQL Server\150\LocalDB\Binn\mssqlsystemresource.ldf" and then the crash). The job copies LocalDB's
-      #   program folder to the VHDX and points the version's InstanceAPIPath at the copy, so sqlservr.exe and its
-      #   resource database run from there.
+      #   program folder to the VHDX and points every SQL Server registry value that names that folder at the copy, so
+      #   sqlservr.exe and its resource database run from there; the log says where sqlservr.exe runs from.
       # This runs on every VM, so the path is tested on every run. The job then starts the instance and waits until it
       # answers SELECT 1 through sqlcmd, in up to 4 attempts (stop, delete, create, start; 10, 20 and 40 s apart); if it
       # never answers, the sector sizes, the event log and the instance's error log say why.
@@ -304,23 +304,37 @@ jobs:
           }
           $folder = Join-Path $appData "Microsoft\Microsoft SQL Server Local DB\Instances\$name"
 
-          # LocalDB's program folder (sqlservr.exe and the resource database) on the VHDX: the newest installed version,
-          # the one sqllocaldb create uses, gets its InstanceAPIPath pointed at the copy
+          # LocalDB's program folder (sqlservr.exe and the resource database) on the VHDX: the newest installed version
+          # is the one sqllocaldb create uses. Its InstanceAPIPath alone is not enough (sqlservr.exe still started from
+          # C:), so every value below the SQL Server keys that names the program folder is pointed at the copy.
           $versions = 'HKLM:\SOFTWARE\Microsoft\Microsoft SQL Server Local DB\Installed Versions'
           $versionKey = Get-ChildItem $versions -ErrorAction SilentlyContinue | Sort-Object { [version]$_.PSChildName } | Select-Object -Last 1
           if (-not $versionKey) { Write-Output "::error::no LocalDB version registered below $versions"; exit 1 }
           $apiPath = $versionKey.GetValue('InstanceAPIPath')
           if (-not $apiPath -or -not (Test-Path $apiPath)) { Write-Output "::error::LocalDB $($versionKey.PSChildName) has no InstanceAPIPath: $apiPath"; exit 1 }
-          $binn = Split-Path -Parent $apiPath
-          $programFolder = Split-Path -Parent $binn
+          $programFolder = Split-Path -Parent (Split-Path -Parent $apiPath)
           $programCopy = "${letter}:\LocalDB"
           robocopy $programFolder $programCopy /E /R:2 /W:2 /NFL /NDL /NP | Write-Output
           if ($LASTEXITCODE -ge 8) { Write-Output "::error::could not copy $programFolder to $programCopy (robocopy $LASTEXITCODE)"; exit 1 }
           icacls $programCopy /grant "$($env:USERDOMAIN)\$($env:USERNAME):(OI)(CI)F" | Write-Output
           if ($LASTEXITCODE -ne 0) { Write-Output "::error::could not give $($env:USERNAME) full control of $programCopy"; exit 1 }
-          $apiCopy = Join-Path $programCopy (Join-Path (Split-Path -Leaf $binn) (Split-Path -Leaf $apiPath))
-          Set-ItemProperty -Path $versionKey.PSPath -Name 'InstanceAPIPath' -Value $apiCopy
-          Write-Output "LocalDB $($versionKey.PSChildName) runs from $apiCopy (was $apiPath)"
+          Write-Output "== registry values that name $programFolder, now on $programCopy"
+          $repointed = 0
+          $roots = 'HKLM:\SOFTWARE\Microsoft\Microsoft SQL Server', 'HKLM:\SOFTWARE\Microsoft\Microsoft SQL Server Local DB'
+          $keys = foreach ($root in $roots) { Get-Item $root -ErrorAction SilentlyContinue; Get-ChildItem $root -Recurse -ErrorAction SilentlyContinue }
+          foreach ($key in $keys) {
+            foreach ($valueName in $key.GetValueNames()) {
+              $value = $key.GetValue($valueName, $null, 'DoNotExpandEnvironmentNames')
+              if ($value -is [string] -and $value.StartsWith($programFolder, [StringComparison]::OrdinalIgnoreCase)) {
+                $newValue = $programCopy + $value.Substring($programFolder.Length)
+                $shownName = $valueName ? $valueName : '(default)'
+                Set-ItemProperty -Path $key.PSPath -Name $shownName -Value $newValue
+                Write-Output "  $($key.Name) $shownName -> $newValue"
+                $repointed++
+              }
+            }
+          }
+          if ($repointed -eq 0) { Write-Output "::error::no registry value names $programFolder"; exit 1 }
 
           function Test-LocalDB {
             $out = sqlcmd -S $server -E -l 5 -b -h -1 -Q 'SET NOCOUNT ON; SELECT 1' 2>&1
@@ -352,7 +366,12 @@ jobs:
             sqllocaldb start $name 2>&1 | Write-Output
             $startExit = $LASTEXITCODE
             sqllocaldb info $name 2>&1 | Write-Output
-            Get-Process sqlservr -ErrorAction SilentlyContinue | ForEach-Object { "sqlservr.exe (pid $($_.Id)) runs from $($_.Path)" }
+            Get-Process sqlservr -ErrorAction SilentlyContinue | ForEach-Object {
+              Write-Output "sqlservr.exe (pid $($_.Id)) runs from $($_.Path)"
+              if (-not $_.Path.StartsWith($programCopy, [StringComparison]::OrdinalIgnoreCase)) {
+                Write-Output "::warning::sqlservr.exe does not run from ${programCopy}; on a system disk with 8 KB sectors it will fail"
+              }
+            }
             if ($createExit -ne 0 -or $startExit -ne 0) {
               # sqlservr.exe has already stopped: polling it would only use up the attempt's time
               $global:lastAnswer = "sqllocaldb create exited $createExit, start exited $startExit"
