@@ -87,6 +87,81 @@ class KernelSchemaParityUpdateSqlTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array(), $missing, "columns of share/db_schema.dba missing from $file" );
     }
 
+    /**
+     * table => list of "col1,col2" of the indexes (not the primary key) of an engine's kernel schema file: the KEY lines
+     * of MySQL's CREATE TABLE, the CREATE INDEX statements of PostgreSQL and SQLite and the UNIQUE constraints of
+     * SQLite's CREATE TABLE. A prefix length (MySQL's
+     * path_identification_string(50)) and quotes are left out.
+     */
+    private static function engineIndexes( $file )
+    {
+        $sql = self::statements( $file );
+        $result = array();
+        if ( strpos( $file, '/mysql/' ) !== false )
+        {
+            preg_match_all( '/^CREATE TABLE\s+`?([a-z_0-9]+)`?\s*\((.*?)^\)/ms', $sql, $tables, PREG_SET_ORDER );
+            foreach ( $tables as $table )
+            {
+                preg_match_all( '/^\s*(?:UNIQUE\s+)?(?:KEY|INDEX)\s+`?[a-z_0-9]+`?\s*\((.*)\)\s*,?\s*$/mi', $table[2], $keys );
+                foreach ( $keys[1] as $columns )
+                    $result[$table[1]][] = self::columnList( $columns );
+            }
+            return $result;
+        }
+        preg_match_all( '/^CREATE\s+(?:UNIQUE\s+)?INDEX\s+(?:IF NOT EXISTS\s+)?"?[a-z_0-9]+"?\s+ON\s+"?([a-z_0-9]+)"?\s+(?:USING\s+btree\s+)?\((.*)\)\s*;/mi', $sql, $indexes, PREG_SET_ORDER );
+        foreach ( $indexes as $index )
+            $result[$index[1]][] = self::columnList( $index[2] );
+        // SQLite writes a unique index as a UNIQUE ( ... ) constraint of the CREATE TABLE
+        preg_match_all( '/^CREATE TABLE\s+[`"]?([a-z_0-9]+)[`"]?\s*\((.*?)^\)/ms', $sql, $tables, PREG_SET_ORDER );
+        foreach ( $tables as $table )
+        {
+            preg_match_all( '/^\s*,?\s*UNIQUE\s*\((.*)\)\s*$/mi', $table[2], $keys );
+            foreach ( $keys[1] as $columns )
+                $result[$table[1]][] = self::columnList( $columns );
+        }
+        return $result;
+    }
+
+    /**
+     * "a, `b`(50), \"c\"" as "a,b,c".
+     */
+    private static function columnList( $columns )
+    {
+        $names = array();
+        foreach ( explode( ',', $columns ) as $column )
+            $names[] = strtolower( trim( preg_replace( '/\(\d+\)/', '', $column ), " \t`\"" ) );
+        return implode( ',', $names );
+    }
+
+    /**
+     * Every index of the .dba is in each engine's file with the same columns, so a new installation has the indexes
+     * an upgraded one has: the update files of 5.1 created ezcontentclass_identifier, ezcontentobject_tree_remote_id,
+     * ezcontobj_version_obj_status, ezpolicy_role_id and ezpolicy_limit_value_limit_id, which the MySQL and PostgreSQL
+     * files lacked until 6.0.15. The name may differ (SQLite prefixes it with idx_<table>_); the columns may not.
+     */
+    #[DataProvider( 'engines' )]
+    public function testEveryIndexOfTheDbaIsInTheEngineSchema( $file )
+    {
+        $engine = self::engineIndexes( $file );
+        $missing = array();
+        foreach ( self::dba() as $table => $definition )
+        {
+            if ( !is_array( $definition ) || empty( $definition['indexes'] ) || !isset( $engine[$table] ) )
+                continue;
+            foreach ( $definition['indexes'] as $name => $index )
+            {
+                if ( isset( $index['type'] ) && $index['type'] === 'primary' )
+                    continue;
+                $columns = array();
+                foreach ( $index['fields'] as $field )
+                    $columns[] = strtolower( is_array( $field ) ? $field['name'] : $field );
+                if ( !in_array( implode( ',', $columns ), $engine[$table], true ) )
+                    $missing[] = "$table.$name (" . implode( ', ', $columns ) . ')';
+            }
+        }
+        $this->assertSame( array(), $missing, "indexes of share/db_schema.dba missing from $file" );
+    }
+
     public function testThePdfExportFooterColumns()
     {
         $fields = self::dba()['ezpdf_export']['fields'];
