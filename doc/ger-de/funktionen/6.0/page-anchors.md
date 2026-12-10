@@ -39,8 +39,9 @@ Verwandt: [Direct links to headings and sections](../../../eng-us/features/6.0/p
 5. [Templates und Rich Text](#templates-und-rich-text)
 6. [Beispiele](#beispiele)
 7. [Wie es funktioniert](#wie-es-funktioniert)
-8. [Was bleibt, wie es war](#was-bleibt-wie-es-war)
-9. [Kontrolle einer Website](#kontrolle-einer-website)
+8. [OPML-Gliederungen](#opml-gliederungen)
+9. [Was bleibt, wie es war](#was-bleibt-wie-es-war)
+10. [Kontrolle einer Website](#kontrolle-einer-website)
 
 ## Einschalten
 

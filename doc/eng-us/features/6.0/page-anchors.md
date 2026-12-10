@@ -37,8 +37,9 @@ Related: [Template operator reference](../../help/designers/templates/operator-r
 5. [Templates and rich text](#templates-and-rich-text)
 6. [Examples](#examples)
 7. [How it works](#how-it-works)
-8. [What stays as it was](#what-stays-as-it-was)
-9. [Checking a site](#checking-a-site)
+8. [OPML outlines](#opml-outlines)
+9. [What stays as it was](#what-stays-as-it-was)
+10. [Checking a site](#checking-a-site)
 
 ## Switching it on
 
