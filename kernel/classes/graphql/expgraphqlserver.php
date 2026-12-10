@@ -206,8 +206,13 @@ class expGraphQLServer
             unset( $answer['extensions']['requestId'] );
             $body = expGraphQLRestResponse::encode( $answer );
             $etag = expGraphQLResponseCache::etag( $body );
+            // an answer that can change without an expiry of the cache is kept a shorter while (limitCacheLifetime())
+            $ttl = (int)expGraphQL::setting( 'ResponseCacheTtl', 86400 );
+            $limit = $context->cacheLifetime();
+            if ( $limit !== null && ( $ttl <= 0 || $limit < $ttl ) )
+                $ttl = $limit;
             $cache->write( $key, $body, array( 'etag' => $etag, 'schemaHash' => $this->builder->schemaHash(),
-                                               'ttl' => (int)expGraphQL::setting( 'ResponseCacheTtl', 86400 ),
+                                               'ttl' => $ttl,
                                                'rateLimit' => $anonymous ? (int)expGraphQL::setting( 'RateLimitAnonymous', 120 ) : 0,
                                                'rateWindow' => expGraphQL::intSetting( 'RateLimitWindow', 60 ),
                                                'cors' => self::corsHeaders( $server ), 'tagHeaders' => $tagHeaders,
