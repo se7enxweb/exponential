@@ -24,6 +24,21 @@ class expApiOperationCatalogue
     /** The problem codes the catalogue answers itself for any operation (scope, input check, the answer check, statuses) */
     const OWN_PROBLEM_CODES = array( 'bad_request', 'conflict', 'contract_violation', 'insufficient_scope', 'invalid', 'unavailable' );
 
+    /**
+     * The codes the catalogue (run()) and the operation route answer for any operation, by status: the body is not
+     * JSON, sign in, the user may not, the API key lacks the scope, no such operation, the input check, the handler
+     * failed or answered outside its contract. An operation that names one of these statuses gets these codes added to
+     * its own, so the document never leaves out an answer the API really gives.
+     */
+    const OWN_STATUS_PROBLEM_CODES = array(
+        400 => array( 'bad_request' ),
+        401 => array( 'unauthorized' ),
+        403 => array( 'forbidden', 'insufficient_scope' ),
+        404 => array( 'not_found' ),
+        422 => array( 'invalid' ),
+        500 => array( 'internal', 'contract_violation' ),
+    );
+
     /** The prefix of a component schema reference. */
     const REF = '#/components/schemas/';
 
@@ -419,7 +434,7 @@ class expApiOperationCatalogue
         if ( isset( $document['components']['schemas']['Problem']['properties']['code']['enum'] ) )
         {
             $enum = array_values( array_unique( array_merge( $document['components']['schemas']['Problem']['properties']['code']['enum'],
-                                                             self::OWN_PROBLEM_CODES, $codes ) ) );
+                                                             self::OWN_PROBLEM_CODES, call_user_func_array( 'array_merge', array_values( self::OWN_STATUS_PROBLEM_CODES ) ), $codes ) ) );
             sort( $enum );
             $document['components']['schemas']['Problem']['properties']['code']['enum'] = $enum;
             // invalid answers the failed checks: the input check as sentences, a form or a profile as field and message
@@ -489,8 +504,9 @@ class expApiOperationCatalogue
         $responses['403'] = array( '$ref' => '#/components/responses/Forbidden' );
         $responses['404'] = array( '$ref' => '#/components/responses/NotFound' );
         $responses['429'] = array( '$ref' => '#/components/responses/TooManyRequests' );
-        // the problems the operation names: each status with its codes (code is one of them)
-        foreach ( isset( $operation['problems'] ) ? $operation['problems'] : array() as $status => $codes )
+        // the problems the operation names: each status with its codes (code is one of them), plus the codes the
+        // catalogue answers itself at that status for every operation (a key without the scope: 403 insufficient_scope)
+        foreach ( self::problemsOf( $operation ) as $status => $codes )
             $responses[(string)$status] = array( 'description' => 'A problem: ' . implode( ', ', $codes ) . '.',
                                                  'content' => array( 'application/problem+json' => array( 'schema' => array(
                                                      'allOf' => array( array( '$ref' => '#/components/schemas/Problem' ),
@@ -506,6 +522,22 @@ class expApiOperationCatalogue
         $object['x-graphql-field'] = ( $operation['kind'] === 'query' ? 'Query.' : 'Mutation.' ) . $operation['name'];
         $object['x-exponential-scope'] = $operation['scope'];
         return $object;
+    }
+
+    /**
+     * @param array $operation
+     * @return array status => the problem codes of the operation at that status: the ones it names, then the
+     *         catalogue's own codes of that status (OWN_STATUS_PROBLEM_CODES) it does not name
+     */
+    public static function problemsOf( array $operation )
+    {
+        $problems = array();
+        foreach ( isset( $operation['problems'] ) ? $operation['problems'] : array() as $status => $codes )
+        {
+            $own = isset( self::OWN_STATUS_PROBLEM_CODES[(int)$status] ) ? self::OWN_STATUS_PROBLEM_CODES[(int)$status] : array();
+            $problems[$status] = array_values( array_unique( array_merge( array_values( (array)$codes ), $own ) ) );
+        }
+        return $problems;
     }
 
     // ------------------------------------------------------------------ calls
