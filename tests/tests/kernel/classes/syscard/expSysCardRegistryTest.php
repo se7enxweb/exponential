@@ -168,7 +168,11 @@ class expSysCardRegistryTest extends PHPUnit\Framework\TestCase
         $this->assertTrue( $registry->isolates() );
         $start = microtime( true );
         $result = $registry->collect( expSysCardContext::real( 'card', sys_get_temp_dir() ) );
-        $this->assertLessThan( 2.0, microtime( true ) - $start, 'the hanging provider is killed when its budget is spent' );
+        // The outcome proves the kill: the hanging provider is reported as a timeout and the next one still runs.
+        // The wall-clock bound only has to stay below the hanging provider's own 5 s sleep (a child that was not
+        // killed would take at least that long); a tighter bound failed on a loaded CI host (2.26 s under nice,
+        // idle IO and a CPU quota) although the provider was killed on time.
+        $this->assertLessThan( 4.5, microtime( true ) - $start, 'the hanging provider is killed when its budget is spent, long before its 5 s sleep ends' );
         $this->assertSame( 'timeout', $result['runs'][0]['status'] );
         $this->assertSame( 'n/a (timeout)', $result['facts'][0]->value );
         $this->assertSame( 'ok', $result['runs'][1]['status'] );
