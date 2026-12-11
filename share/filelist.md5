@@ -17,7 +17,7 @@ e534ae39a7c9e971bf31ed8ca8313cf5  .github/PULL_REQUEST_TEMPLATE.md
 3ad227203cbaeb04fb419dd65705a914  .github/workflows/mysqlwire-engines.yml
 7b14c3fc679b38939404ba07c35fb46e  .github/workflows/odbc-platforms.yml
 f6d2e90fc321498d48898102e07b6c97  .github/workflows/performance.yml
-889d7876db4b3e620a6d38955f964a1f  .github/workflows/phpunit.yml
+9986e1f9af777e1541a5612a06eec690  .github/workflows/phpunit.yml
 2d231d1818d4d00c76ecebf5fefcb56f  .github/workflows/quality.yml
 6706717ee38497aebe61aaf5db470100  .github/workflows/windows.yml
 e0789eab0276845d6e161898fbc6aef7  .gitignore
@@ -3636,7 +3636,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-b0a1e4f3a07c6b3441de9b57c089ddd1  doc/changelogs/6.0/6.0.15.md
+15ab82c512af472f12232cd910b17a43  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -24800,7 +24800,7 @@ b9e6004664146343ba0b60be5a930bf2  extension/expworkflow/tests/phpunit/database/e
 2a30143bdd8b8a16f1beac3218c885b7  extension/expworkflow/tests/phpunit/database/expWorkflowContentTabTest.php
 8e1dde71ce1e751adf81bac86b9a1930  extension/expworkflow/tests/phpunit/database/expWorkflowDashboardFireTest.php
 4c9851b04794a1f227d08242dd88086e  extension/expworkflow/tests/phpunit/database/expWorkflowDashboardQueryTest.php
-65a1f397d39263b52b606da91245b2df  extension/expworkflow/tests/phpunit/database/expWorkflowDatabaseTestCase.php
+8e67066fe9d99853e1228832843c4436  extension/expworkflow/tests/phpunit/database/expWorkflowDatabaseTestCase.php
 f4a0d9307803735b3b97e82b6f69b054  extension/expworkflow/tests/phpunit/database/expWorkflowDbInstanceRepositoryTest.php
 cbdf019b97f73876b80074548db91611  extension/expworkflow/tests/phpunit/database/expWorkflowDefinitionStoreTest.php
 8524ed7e88f767db9f3425782e3532af  extension/expworkflow/tests/phpunit/database/expWorkflowDriftListenerTest.php
@@ -24808,10 +24808,10 @@ c10c603c15a05222e88b6f1602f1bb20  extension/expworkflow/tests/phpunit/database/e
 959568e28e214e963aadb101c360f3ac  extension/expworkflow/tests/phpunit/database/expWorkflowEditorConfigTest.php
 a31c09ce1ac183c0f595f613856cd9f6  extension/expworkflow/tests/phpunit/database/expWorkflowExpAiDraftApplierTest.php
 06c12dbb8f1c2ba80511b753bc28b804  extension/expworkflow/tests/phpunit/database/expWorkflowExpQueueTest.php
-faec1297091fb3fb375ff5946a462947  extension/expworkflow/tests/phpunit/database/expWorkflowFormTokenTest.php
+ebaf7f068c9fb7193acc0cd2497eda8e  extension/expworkflow/tests/phpunit/database/expWorkflowFormTokenTest.php
 32a9c1daa24b62c52efacfdcf346a9d2  extension/expworkflow/tests/phpunit/database/expWorkflowGateInstallerTest.php
 a6817052c7be90d3582de4393ec54d0c  extension/expworkflow/tests/phpunit/database/expWorkflowGateTypeTest.php
-1d2358abed35120961e313f0493555ff  extension/expworkflow/tests/phpunit/database/expWorkflowHideActionTest.php
+a87ac16b02511c8820ce1384b7539e9c  extension/expworkflow/tests/phpunit/database/expWorkflowHideActionTest.php
 7c4616976fee1f4d820e1f6d214381fe  extension/expworkflow/tests/phpunit/database/expWorkflowHookTest.php
 70c04b94ec63892476bd09964e56fac6  extension/expworkflow/tests/phpunit/database/expWorkflowHookTestButtonTest.php
 da1b3785724b80143a00530a2f5a8d10  extension/expworkflow/tests/phpunit/database/expWorkflowImportRunnerDatabaseTest.php
@@ -24834,7 +24834,7 @@ e35ee9a5f04a77883d1156d73f212e1b  extension/expworkflow/tests/phpunit/database/e
 e1f31c378db8496f6ff98ce1f8c81912  extension/expworkflow/tests/phpunit/database/expWorkflowReleaseGateTest.php
 8089d5490bf1caf9de0713e15443ca2e  extension/expworkflow/tests/phpunit/database/expWorkflowReviewOptionsEndToEndTest.php
 114f4f9753c74fbc0394e0eebb396e4a  extension/expworkflow/tests/phpunit/database/expWorkflowReviewerEditTest.php
-85b14fb457b1fc5963103cae279583d9  extension/expworkflow/tests/phpunit/database/expWorkflowSchemaDatabaseTest.php
+5c1df47b2bfc1737447d97a3a1e8fc4a  extension/expworkflow/tests/phpunit/database/expWorkflowSchemaDatabaseTest.php
 d8b6c47991be2afb33ff2d5e8ac0e2eb  extension/expworkflow/tests/phpunit/database/expWorkflowServerFunctionsTest.php
 e8ced82910a6ba3aa6817d7881bd159d  extension/expworkflow/tests/phpunit/database/expWorkflowSiteEventDeliveryTest.php
 abc60982db1ca17ccbaed15e16c89b4f  extension/expworkflow/tests/phpunit/database/expWorkflowStageLimitationTest.php
@@ -27012,13 +27012,13 @@ e8992627db9052800a7ca8c745baccb7  kernel/common/ezalphabetoperator.php
 6877d16b55be5a026ce11c91953f81bc  kernel/common/ezautolinkoperator.php
 520db08fde89bc01ce66fc0426c1994b  kernel/common/ezcontentstructuretreeoperator.php
 82ce202016fbc4f85497753b90bd859f  kernel/common/ezdateoperatorcollection.php
-79fa37cd977494602d61047c9a2d7506  kernel/common/ezi18noperator.php
+f26b52cbd43f503ed82f463138616f4a  kernel/common/ezi18noperator.php
 bdf4750c9a24bba144ed789c4fe67454  kernel/common/ezkerneloperator.php
 f7c937030d2d93ce7fd66b2beaedbd71  kernel/common/ezmoduleoperator.php
 b8a7a0c36a7089ac8b32ffeed500ef0a  kernel/common/ezmoduleparamsoperator.php
 2f5614d4fbf066565675bbab1e5487d8  kernel/common/ezobjectforwarder.php
 cc685aead8cb4855eac2315619942ceb  kernel/common/ezpackageoperator.php
-1f5b68ea3b0ee68d977ce31a87e39936  kernel/common/ezpi18n.php
+6664573a9ac3b22532d443ce016ff236  kernel/common/ezpi18n.php
 093f83ea21a740542add106d115b7541  kernel/common/ezpsiteaccessmenuoperator.php
 0962b380283b77d7e8d748fd0c4b64c1  kernel/common/ezpsiteaccessurloperator.php
 6bfdf87fcdba86ebd54462c1f88dae6c  kernel/common/ezsimpletagsoperator.php
@@ -29035,7 +29035,7 @@ cff22610bddd02e8cf7795f65a6e682f  openspec/specs/admin/search-suggestions/spec.m
 b30a45607707aac28b209398030287b4  phpcs.xml.dist
 2a1079ac00d3f13bf069c712d59e9fa8  phpstan-baseline.neon
 76e999f56db020c395b560bbca127e8f  phpstan.neon.dist
-86ffb8136b32a8f14036e20c8e124cff  phpunit.xml
+019a58fdc4b1c4bfd35598106d669a20  phpunit.xml
 c981f3e6ff32017cd87f4b02adc3dfa9  robots.txt
 d77deb2bcef50e3568c1cbee780869f6  runcronjobs.php
 17f0220e8e577b7bf95ffbea6f562fd2  schemas/translation/ts.rng
@@ -31910,6 +31910,7 @@ cb7f7c6ac1a4b4d5efcbc7df5b3d0168  tests/tests/kernel/common/eZTemplateRawURLEnco
 3472fb3f9cac758757e70f7ebf4863a6  tests/tests/kernel/common/eZWordToImageOperatorDesignThemeTest.php
 0e4292c9a688fe3c99b979a0723c9711  tests/tests/kernel/common/eZWordToImageOperatorIconRootDirectoryTest.php
 1971cefb3e2829f970b61414864e7c91  tests/tests/kernel/common/ezautolinkoperator_test.php
+cbf595a7d63953f5cf8a697681a92fc5  tests/tests/kernel/common/ezpI18nMessageKeyTest.php
 24cda5bafdbcac2ac8d56e1c9baa2c96  tests/tests/kernel/common/ezpI18nMissingTranslationLogTest.php
 7d4ad5ccd3c795ea2561143b0a4044be  tests/tests/kernel/common/ezurloperator_test.php
 d98c1235ecc1513352bc05deda059085  tests/tests/kernel/content/eZAdminFullViewCopyButtonTest.php

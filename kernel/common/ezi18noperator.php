@@ -124,7 +124,8 @@ class eZi18nOperator
         if ( $ini->variable( 'RegionalSettings', 'TextTranslation' ) != 'disabled' )
         {
             $language = eZLocale::instance()->localeFullCode();
-            if ( $language != "eng-GB" ) // eng-GB does not need translation
+            // eng-GB does not need translation, but for a message key (its English is in an eng-GB catalogue)
+            if ( $language != "eng-GB" || ezpI18n::isMessageKey( $value ) )
             {
                 $file = 'translation.ts';
                 $ini = eZINI::instance();

@@ -25,8 +25,14 @@ abstract class expWorkflowDatabaseTestCase extends ezpDatabaseTestCase
     {
         self::activateExtensions();
         parent::setUp();
+        // the language list of the previous class's database (memory and the cache file): its IDs need not be this
+        // database's, and a language it had would not be added here
+        eZContentLanguage::expireCache();
         self::ensureLanguages();
         expWorkflowStateSync::resetCache();
+        // the default states of the previous class's database (a wf_* group it created): a new object would get them,
+        // and the state this class creates with the same ID would then be linked to that object twice
+        eZContentObjectState::cleanDefaultsCache();
     }
 
     /**
