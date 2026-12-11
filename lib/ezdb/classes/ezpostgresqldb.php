@@ -800,6 +800,10 @@ class eZPostgreSQLDB extends eZDBInterface
                 $this->ReplicaConnection = $this->connectReplica();
             if ( !$this->ReplicaConnection )
                 return false;
+            // the primary's WAL position first: whatever it had committed before this request, the standby must have
+            // replayed (SlaveServerCatchUp), so a visitor right after an edit sees it, on any node
+            $catchUp = $this->replicaSetting( 'SlaveServerCatchUp', 'enabled' ) !== 'disabled' && $this->replicaCatchUpSupported();
+            $position = $catchUp ? $this->primaryWalPosition() : '';
             $status = $this->replicaQueryValue( $this->replicaStatusQuery() );
             if ( $status !== 'streaming' && $status !== 'primary' )
             {
@@ -807,9 +811,115 @@ class eZPostgreSQLDB extends eZDBInterface
                                      . var_export( $status, true ) . "), reading from the primary", __METHOD__ );
                 return false;
             }
+            if ( $status === 'streaming' && $position !== ''
+                 && !$this->replicaHasReplayed( $position, (int)$this->replicaSetting( 'SlaveServerCatchUpWait', 100 ) ) )
+            {
+                eZDebugSetting::writeDebug( 'kernel-db-postgresql', "The read replica {$this->SlaveServer}:{$this->SlavePort} has not replayed the primary's position $position yet, reading from the primary", __METHOD__ );
+                return false;
+            }
             $this->ReplicaState = 'on';
         }
         return $this->ReplicaConnection;
+    }
+
+    /**
+     * Whether the replica replays the primary's WAL, so SlaveServerCatchUp can wait for a position. A database on the
+     * PostgreSQL wire protocol whose readers replicate otherwise (expPostgreSQLWireDB, Aurora) answers false.
+     *
+     * @return bool
+     * @since 6.0.15
+     */
+    protected function replicaCatchUpSupported()
+    {
+        return true;
+    }
+
+    /**
+     * The primary's current WAL position (pg_current_wal_lsn()), read on the write connection without pinning the
+     * request; '' when it cannot be read (then only the stream status decides, as before).
+     *
+     * @return string
+     * @since 6.0.15
+     */
+    protected function primaryWalPosition()
+    {
+        if ( !$this->DBConnection )
+            return '';
+        $result = @pg_query( $this->DBConnection, 'SELECT pg_current_wal_lsn()' );
+        if ( !$result )
+            return '';
+        $row = pg_fetch_row( $result );
+        pg_free_result( $result );
+        $lsn = ( $row && $row[0] !== null ) ? (string)$row[0] : '';
+        return self::isWalPosition( $lsn ) ? $lsn : '';
+    }
+
+    /**
+     * Whether $lsn is a PostgreSQL WAL position (pg_lsn text: two hexadecimal numbers joined by a slash).
+     *
+     * @param string $lsn
+     * @return bool
+     * @since 6.0.15
+     */
+    public static function isWalPosition( $lsn )
+    {
+        return is_string( $lsn ) && (bool)preg_match( '#^[0-9A-Fa-f]{1,8}/[0-9A-Fa-f]{1,8}$#', $lsn );
+    }
+
+    /**
+     * The statement that asks a standby whether it has replayed $lsn: 't' once it has. Null for anything that is not
+     * a WAL position.
+     *
+     * @param string $lsn
+     * @return string|null
+     * @since 6.0.15
+     */
+    public static function catchUpStatement( $lsn )
+    {
+        if ( !self::isWalPosition( $lsn ) )
+            return null;
+        return "SELECT pg_last_wal_replay_lsn() >= '{$lsn}'::pg_lsn";
+    }
+
+    /**
+     * Whether the answer of catchUpStatement() says the standby has replayed the position ('t' from pg_query, true
+     * from a driver that converts booleans).
+     *
+     * @param mixed $value
+     * @return bool
+     * @since 6.0.15
+     */
+    public static function catchUpVerdict( $value )
+    {
+        return $value === true || $value === 't' || $value === 'true' || $value === '1';
+    }
+
+    /**
+     * Whether the standby has replayed $lsn, waiting up to $waitMs milliseconds for it (PostgreSQL has no wait
+     * function for a standby before 19, so the position is asked again every few milliseconds). A failed statement
+     * turns the replica off for the request (replicaQuery()).
+     *
+     * @param string $lsn
+     * @param int $waitMs
+     * @return bool
+     * @since 6.0.15
+     */
+    protected function replicaHasReplayed( $lsn, $waitMs )
+    {
+        $statement = self::catchUpStatement( $lsn );
+        if ( $statement === null )
+            return true;
+        $deadline = microtime( true ) + max( 0, (int)$waitMs ) / 1000;
+        do
+        {
+            $value = $this->replicaQueryValue( $statement );
+            if ( $value === null )
+                return false;
+            if ( self::catchUpVerdict( $value ) )
+                return true;
+            usleep( 5000 );
+        } while ( microtime( true ) < $deadline );
+        return false;
     }
 
     /**
