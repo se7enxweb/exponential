@@ -507,6 +507,19 @@
         </testsuite>
 
         <!--
+          expworkflow: the database tests of the workflow designer (tests/phpunit/database, group "database"): stages,
+          transitions, gates, the publish and release gates, the edit lock, notifications and the expqueue jobs, on a
+          throwaway database with expqueue and expworkflow loaded (expWorkflowDatabaseTestCase). Skipped without a
+          database server, as every test of the group; the tests of expai's actions skip themselves while expai is not
+          installed. CI runs them in the database job on MySQL. The kernel-free unit tests have a bootstrap of their own
+          (see the PHPUnit job).
+          Run: EXP_TEST_DB_HOST=127.0.0.1 EXP_TEST_DB_USER=root php vendor/bin/phpunit - -testsuite expworkflow - -group database
+        -->
+        <testsuite name="expworkflow">
+            <directory suffix="Test.php">extension/expworkflow/tests/phpunit/database</directory>
+        </testsuite>
+
+        <!--
           maps: how the map templates of ezgmaplocation, ezflow and cjw_themes_jumper escape a location's address,
           and the datatype's fromString(). No database; a test whose extension is not installed is skipped.
           Run: php vendor/bin/phpunit - -testsuite maps

@@ -216,8 +216,9 @@ jobs:
     # GitHub-hosted only. The runner on db shares db's network, so the service ports below and the 127.0.0.1
     # addresses would reach db's own MariaDB, PostgreSQL primary and MongoDB instead of the test containers.
     runs-on: ubuntu-latest
-    # A green run takes about 6 minutes; a hung test or install stops here, not at the 6 hour default
-    timeout-minutes: 30
+    # A green run takes about 6 minutes, the MySQL leg with expworkflow's database tests about 35 more; a hung test or
+    # install stops here, not at the 6 hour default
+    timeout-minutes: 75
 
     strategy:
       fail-fast: false
@@ -376,6 +377,26 @@ jobs:
               --testsuite mongodb-live --group mongodb-live --filter '^(expMigration|expMongoDBQueryTranslationLiveTest)'
           else
             php -d date.timezone="$TEST_TIMEZONE" tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test
+          fi
+
+      # expworkflow's database tests (testsuite expworkflow, group "database", which phpunit.xml leaves out of every
+      # other run) with expqueue and expworkflow loaded, a throwaway database per test class made from the kernel
+      # schema on the MySQL service (tests/toolkit/ezpthrowawaydatabase.php). One PHPUnit process per test file: the
+      # kernel keeps users, groups and languages of a class's database in memory and in cache files, which the next
+      # class's database does not have. The tests of expai's actions run with expai from the Composer install and skip
+      # without it. MySQL only: the throwaway databases are MySQL's, and the database-per-test mode of
+      # tests/runtests.php does not set up a PostgreSQL database for this group yet.
+      - name: Run the expworkflow database tests
+        if: matrix.db == 'mysql'
+        run: |
+          failed=()
+          for test in extension/expworkflow/tests/phpunit/database/*Test.php; do
+            EXP_TEST_DB_HOST=127.0.0.1 EXP_TEST_DB_USER=root EXP_TEST_DB_PASSWORD= php -d date.timezone=America/Los_Angeles \
+              vendor/bin/phpunit --colors=always --group database "$test" || failed+=("$test")
+          done
+          if [ ${#failed[@]} -gt 0 ]; then
+            printf '::error::failed: %s\n' "${failed[@]}"
+            exit 1
           fi
 
       - name: Clean CI Composer overlay
