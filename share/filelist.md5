@@ -1433,7 +1433,7 @@ afe296b9f61bc7df7010688feac4bb9a  design/admin4/templates/content/create_languag
 8b9a7b74d36d5b80929b387bb98e4c51  design/admin4/templates/content/datatype/edit/ezbinaryfile.tpl
 84bf3ccc2c3f488650c29eb4edd1e1d5  design/admin4/templates/content/datatype/edit/ezdate.tpl
 008f7e888580cfed2f8e8df5afbedbf2  design/admin4/templates/content/datatype/edit/ezdatetime.tpl
-dfe84f679479a3754c84667f6493fe27  design/admin4/templates/content/datatype/edit/ezimage.tpl
+0ab103c33ec5acee5e753d503c8f54ba  design/admin4/templates/content/datatype/edit/ezimage.tpl
 6d377bbd5a9d61aea579d8c2df921c27  design/admin4/templates/content/datatype/edit/ezimage_editor.tpl
 f6b269cf246754bc59940d067a896586  design/admin4/templates/content/datatype/edit/ezimage_new.tpl
 4f337b9400a05632a96103d0079e99b3  design/admin4/templates/content/datatype/edit/ezinisetting.tpl
@@ -2701,7 +2701,7 @@ a7dec648c018085f0c03d9050da2976d  design/standard/templates/content/datatype/edi
 73eb92fd6465695fd8b8585ecc8c3354  design/standard/templates/content/datatype/edit/ezenum.tpl
 a06a7f14b1eb9e3eaf92820df8d9a340  design/standard/templates/content/datatype/edit/ezfloat.tpl
 b17e58c480c3627f58dfae3c9462f828  design/standard/templates/content/datatype/edit/ezidentifier.tpl
-453c749f3008ab814e7027fcf8360b72  design/standard/templates/content/datatype/edit/ezimage.tpl
+79a5854ee66ee434be676b32af47b3e9  design/standard/templates/content/datatype/edit/ezimage.tpl
 38d15b06f177b8d3865b9c053cd8116f  design/standard/templates/content/datatype/edit/ezinisetting.tpl
 cb2a66e1b0662fa553bfb743671f299a  design/standard/templates/content/datatype/edit/ezinteger.tpl
 8dccc32d38b8a2f8563728ceb43e0b6e  design/standard/templates/content/datatype/edit/ezisbn.tpl
@@ -3636,7 +3636,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-b13dddd9a1e2474db16c53e355a6879f  doc/changelogs/6.0/6.0.15.md
+2beeb3e13ca663384699130471141306  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -30468,7 +30468,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-7a4926bdfcfdd10ecb77be578ef23bd9  tests/test-map.json
+ff98aeffc4ce582b50d4cb5b849e50e6  tests/test-map.json
 afd064bd1aec4edd6a967a1e00e11387  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -30491,7 +30491,7 @@ c623246137b588c61e92a6e41b81d058  tests/tests/design/AdminContentHistoryCompareT
 887a88789d75867145991352dee40dd2  tests/tests/design/AdminContentSecurityPolicyTest.php
 2a77b36b436e338e1b28b803dc84ed4c  tests/tests/design/AdminContextMenuNestedSubmenuTest.php
 7cf53e46d101bff7e21f9fc1ec081728  tests/tests/design/AdminContextMenuTest.php
-e93ad105e66bcdee1cd8cac7c982b959  tests/tests/design/AdminCopyQueuedLockedTemplatesTest.php
+3797df5a4352aff2e0391be14ab91af9  tests/tests/design/AdminCopyQueuedLockedTemplatesTest.php
 8cb671a56f28bc414f062244b34b2914  tests/tests/design/AdminCreateLanguagesTitleTest.php
 d22ea9cc17628bcfe6e1d026492239b5  tests/tests/design/AdminCreateMenuOwnGroupFirstTest.php
 4624e7fbb68f1668b477b52d8c4ff1e7  tests/tests/design/AdminCssReviewFixesTest.php
@@ -33484,3 +33484,4 @@ ca82f29038d880c6c5dab037413b9776  kernel/classes/pageoutline/datatypes/expoutlin
 2584968484b7a8c91cb83601c0101d46  kernel/classes/pageoutline/expnodecontentoutline.php
 2aa6da0e1e54580188fe3196a6ebef83  kernel/classes/pageoutline/expoutlinedatatypehandler.php
 8cba1e5b867e7201617c8de05cd60c6d  tests/tests/kernel/classes/pageoutline/expNodeContentOutlineTest.php
+c87f22924aa887b172d8a647d525e7e8  tests/tests/design/ImageEditUploadFirstTest.php

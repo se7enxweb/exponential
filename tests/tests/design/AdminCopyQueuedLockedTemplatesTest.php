@@ -237,8 +237,10 @@ class AdminCopyQueuedLockedTemplatesTest extends PHPUnit\Framework\TestCase
     {
         // admin4's image edit template includes the editor beside a stored image, and nothing else of it
         $image = self::template( 'content/datatype/edit/ezimage.tpl' );
-        $this->assertStringContainsString( '{if $attribute_content.original.is_valid} {include uri=\'design:content/datatype/edit/ezimage_editor.tpl\'} <input class="button" type="submit" name="CustomActionButton[{$attribute.id}_delete_image]"',
+        $this->assertStringContainsString( '</table> {include uri=\'design:content/datatype/edit/ezimage_editor.tpl\'} <input class="button" type="submit" name="CustomActionButton[{$attribute.id}_delete_image]"',
             self::flat( $image ) );
+        $this->assertSame( 1, substr_count( $image, 'ezimage_editor.tpl' ) );
+        $this->assertLessThan( strpos( $image, 'ezimage_editor.tpl' ), strpos( $image, '{if $attribute_content.original.is_valid}' ) );
         $this->assertStringNotContainsString( 'ezie', $image );
 
         $editor = trim( self::template( 'content/datatype/edit/ezimage_editor.tpl' ) );
