@@ -58,7 +58,12 @@ class expWorkflowHideActionTest extends expWorkflowDatabaseTestCase
         self::assertInstanceOf( eZContentObject::class, $object );
         self::assertNotEmpty( $object->versions() );
         self::assertNotEmpty( $this->events );
-        self::assertContains( $instance->objectId, $this->events[0][1] );
+        // the hide operation and the cache manager both notify; one of them names the object (the first may be the
+        // cache manager's, for the parent's nodes)
+        $objectIds = array();
+        foreach ( $this->events as $event )
+            $objectIds = array_merge( $objectIds, array_map( 'intval', (array) $event[1] ) );
+        self::assertContains( $instance->objectId, $objectIds );
 
         $count = count( $this->events );
         $action->run( $instance, array() ); // the retried job: no unhide

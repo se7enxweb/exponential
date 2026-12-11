@@ -43,6 +43,17 @@ class expWorkflowSchemaDatabaseTest extends expWorkflowDatabaseTestCase
         return $db;
     }
 
+    /**
+     * Drops a column to stand in for an earlier database. SQLite has ALTER TABLE ... DROP COLUMN from 3.35 (2021) on;
+     * with an older library (AlmaLinux 9 ships 3.34) the earlier database cannot be made, so the case is skipped.
+     */
+    private function dropColumn( eZDBInterface $db, $engine, $table, $column )
+    {
+        if ( $engine === 'sqlite' && version_compare( SQLite3::version()['versionString'], '3.35.0', '<' ) )
+            self::markTestSkipped( 'SQLite ' . SQLite3::version()['versionString'] . ' cannot drop a column (3.35 or later)' );
+        $db->query( "ALTER TABLE $table DROP COLUMN $column" );
+    }
+
     public static function engines(): array
     {
         return array( 'mysql' => array( 'mysql' ), 'sqlite' => array( 'sqlite' ) );
@@ -80,7 +91,7 @@ class expWorkflowSchemaDatabaseTest extends expWorkflowDatabaseTestCase
         $db->query( "INSERT INTO expwf_reviewer ( instance_id, stage, user_id ) VALUES ( 7, 'review', 42 )" );
         // the index goes first: SQLite refuses to drop a column an index uses
         $db->query( 'DROP INDEX expwf_reviewer_inst' . ( $engine === 'mysql' ? ' ON expwf_reviewer' : '' ) );
-        $db->query( 'ALTER TABLE expwf_reviewer DROP COLUMN stage' );
+        $this->dropColumn( $db, $engine, 'expwf_reviewer', 'stage' );
         self::assertContains( 'expwf_reviewer.stage', expWorkflowSchema::missingColumns( $db ) );
         list( , $errors ) = expWorkflowSchema::ensure( $db );
         self::assertSame( array(), $errors );
@@ -97,8 +108,8 @@ class expWorkflowSchemaDatabaseTest extends expWorkflowDatabaseTestCase
     {
         $db = $this->freshConnection( $engine );
         expWorkflowSchema::ensure( $db );
-        $db->query( 'ALTER TABLE expwf_instance DROP COLUMN fire_token' );
-        $db->query( 'ALTER TABLE expwf_instance DROP COLUMN drift_state' );
+        $this->dropColumn( $db, $engine, 'expwf_instance', 'fire_token' );
+        $this->dropColumn( $db, $engine, 'expwf_instance', 'drift_state' );
         self::assertContains( 'expwf_instance.fire_token', expWorkflowSchema::missingColumns( $db ) );
         self::assertContains( 'expwf_instance.drift_state', expWorkflowSchema::missingColumns( $db ) );
         list( , $errors ) = expWorkflowSchema::ensure( $db );
@@ -112,7 +123,7 @@ class expWorkflowSchemaDatabaseTest extends expWorkflowDatabaseTestCase
     {
         $db = $this->freshConnection( $engine );
         expWorkflowSchema::ensure( $db );
-        $db->query( 'ALTER TABLE expwf_timer DROP COLUMN kind' );
+        $this->dropColumn( $db, $engine, 'expwf_timer', 'kind' );
         self::assertContains( 'expwf_timer.kind', expWorkflowSchema::missingColumns( $db ) );
         list( , $errors ) = expWorkflowSchema::ensure( $db );
         self::assertSame( array(), $errors );
@@ -128,9 +139,9 @@ class expWorkflowSchemaDatabaseTest extends expWorkflowDatabaseTestCase
     {
         $db = $this->freshConnection( $engine );
         expWorkflowSchema::ensure( $db );
-        $db->query( 'ALTER TABLE expwf_history DROP COLUMN kind' );
-        $db->query( 'ALTER TABLE expwf_instance DROP COLUMN votes_reset' );
-        $db->query( 'ALTER TABLE expwf_instance DROP COLUMN edit_version' );
+        $this->dropColumn( $db, $engine, 'expwf_history', 'kind' );
+        $this->dropColumn( $db, $engine, 'expwf_instance', 'votes_reset' );
+        $this->dropColumn( $db, $engine, 'expwf_instance', 'edit_version' );
         self::assertEqualsCanonicalizing( array( 'expwf_history.kind', 'expwf_instance.votes_reset', 'expwf_instance.edit_version' ), array_values( array_intersect( expWorkflowSchema::missingColumns( $db ), array( 'expwf_history.kind', 'expwf_instance.votes_reset', 'expwf_instance.edit_version' ) ) ) );
         list( , $errors ) = expWorkflowSchema::ensure( $db );
         self::assertSame( array(), $errors );
@@ -145,8 +156,8 @@ class expWorkflowSchemaDatabaseTest extends expWorkflowDatabaseTestCase
         expWorkflowSchema::ensure( $db );
         $db->query( "INSERT INTO expwf_instance ( uuid, definition_id, object_id, obj_version, language_code, stage, status ) VALUES ( 'u-parent', 1, 7, 1, 'eng-GB', 'draft', 'running' )" );
         $db->query( $engine === 'sqlite' ? 'DROP INDEX expwf_instance_parent' : 'ALTER TABLE expwf_instance DROP INDEX expwf_instance_parent' );
-        $db->query( 'ALTER TABLE expwf_instance DROP COLUMN parent_id' );
-        $db->query( 'ALTER TABLE expwf_instance DROP COLUMN parent_entered' );
+        $this->dropColumn( $db, $engine, 'expwf_instance', 'parent_id' );
+        $this->dropColumn( $db, $engine, 'expwf_instance', 'parent_entered' );
         $missing = expWorkflowSchema::missingColumns( $db );
         self::assertContains( 'expwf_instance.parent_id', $missing );
         self::assertContains( 'expwf_instance.parent_entered', $missing );
@@ -167,7 +178,7 @@ class expWorkflowSchemaDatabaseTest extends expWorkflowDatabaseTestCase
         $db = $this->freshConnection( $engine );
         expWorkflowSchema::ensure( $db );
         $db->query( 'DROP TABLE expwf_outward' );
-        $db->query( 'ALTER TABLE expwf_delivery DROP COLUMN outcome' );
+        $this->dropColumn( $db, $engine, 'expwf_delivery', 'outcome' );
         self::assertContains( "UPDATE expwf_delivery SET outcome='failed' WHERE status_code IS NULL OR status_code<200 OR status_code>=300", expWorkflowSchema::upgradeStatements( $db ) );
         self::assertSame( array( 'expwf_outward' ), expWorkflowSchema::missingTables( $db ) );
         self::assertContains( 'expwf_delivery.outcome', expWorkflowSchema::missingColumns( $db ) );
@@ -252,9 +263,9 @@ class expWorkflowSchemaDatabaseTest extends expWorkflowDatabaseTestCase
         $db->query( "INSERT INTO expwf_instance ( uuid, object_id, obj_version ) VALUES ( 'u-1', 5, 2 )" );
         // the index goes first: SQLite refuses to drop a column an index uses
         $db->query( 'DROP INDEX expwf_instance_op' . ( $engine === 'mysql' ? ' ON expwf_instance' : '' ) );
-        $db->query( 'ALTER TABLE expwf_binding DROP COLUMN operation' );
-        $db->query( 'ALTER TABLE expwf_instance DROP COLUMN operation' );
-        $db->query( 'ALTER TABLE expwf_instance DROP COLUMN operation_args' );
+        $this->dropColumn( $db, $engine, 'expwf_binding', 'operation' );
+        $this->dropColumn( $db, $engine, 'expwf_instance', 'operation' );
+        $this->dropColumn( $db, $engine, 'expwf_instance', 'operation_args' );
         $expected = array( 'expwf_binding.operation', 'expwf_instance.operation', 'expwf_instance.operation_args', 'expwf_instance index expwf_instance_op' );
         self::assertEqualsCanonicalizing( $expected, expWorkflowSchema::missingColumns( $db ) );
         foreach ( expWorkflowSchema::upgradeStatements( $db ) as $statement )
@@ -275,7 +286,7 @@ class expWorkflowSchemaDatabaseTest extends expWorkflowDatabaseTestCase
         $db = $this->freshConnection( $engine );
         expWorkflowSchema::ensure( $db );
         $db->query( "INSERT INTO expwf_binding ( wf_identifier, class_identifier ) VALUES ( 'news', 'article' )" );
-        $db->query( 'ALTER TABLE expwf_binding DROP COLUMN start_state' );
+        $this->dropColumn( $db, $engine, 'expwf_binding', 'start_state' );
         self::assertSame( array( 'expwf_binding.start_state' ), expWorkflowSchema::missingColumns( $db ) );
         foreach ( expWorkflowSchema::upgradeStatements( $db ) as $statement )
             self::assertNotFalse( $db->query( $statement ), $statement );
