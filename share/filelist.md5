@@ -3636,7 +3636,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-15ab82c512af472f12232cd910b17a43  doc/changelogs/6.0/6.0.15.md
+433dc11abb8db952a2bf1690676e68fd  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -25808,7 +25808,7 @@ ca22b117445181dbbc99bab874c01079  kernel/classes/api/expapicoreoperations.php
 22228e1ce56ff488e1efaddf3f9db844  kernel/classes/api/expapimediauploads.php
 48a0d547cdc4616074c4fa94a93396c8  kernel/classes/api/expapioperation.php
 3cc150bdb127e4dec02bb625cc090707  kernel/classes/api/expapioperationcall.php
-2e8a5a5253708f293b9663a97b62ab72  kernel/classes/api/expapioperationcatalogue.php
+beb5dc1dc730bf9ab8855115be3ec12f  kernel/classes/api/expapioperationcatalogue.php
 b377db5b5ab19edd60b1559cec33b61b  kernel/classes/api/expapioperationeventprovider.php
 92576e73e0b7ae2df0a2b282914b437c  kernel/classes/api/expapioperationgraphqlextension.php
 41700b8aa041a0fd691ee711ed82c2fd  kernel/classes/api/expapioperationprovider.php
@@ -30843,7 +30843,7 @@ cde6a59563a9f25d7acedd60cb0fd644  tests/tests/kernel/classes/api/expApiBulkTrans
 bbc0a4a94640e5ebadf0817eef7005ef  tests/tests/kernel/classes/api/expApiCacheOperationsTest.php
 ef965ec9ceab6d62eea6634e5965bc32  tests/tests/kernel/classes/api/expApiCollaborationOperationsTest.php
 4a2448d4eed878b1a98e155df595484d  tests/tests/kernel/classes/api/expApiCommerceBasketTest.php
-629a2c9cfdd77e3867644cba8ab5e7fa  tests/tests/kernel/classes/api/expApiCommerceOperationsTest.php
+03218de9c5bc9ef28a08d0f863e868d4  tests/tests/kernel/classes/api/expApiCommerceOperationsTest.php
 3f866941940acb069a59b3986cea586b  tests/tests/kernel/classes/api/expApiCommunityOperationsTest.php
 2c4364cec92df9ac377f070048609904  tests/tests/kernel/classes/api/expApiContentClassOperationsTest.php
 5eb431ac9c7c5e97d02f2f434b93ec25  tests/tests/kernel/classes/api/expApiEventOperationsTest.php
@@ -30862,7 +30862,7 @@ d2230fae59df5c18ce1b9bb6cf72f5cf  tests/tests/kernel/classes/api/expApiMigration
 138b2beab9131fefb937428a3b215157  tests/tests/kernel/classes/api/expApiNavigationOperationsTest.php
 72198234980842aff418653abab36c91  tests/tests/kernel/classes/api/expApiNotificationOperationsTest.php
 cd1dafd41fec50927558bb570e054baf  tests/tests/kernel/classes/api/expApiObjectOperationsTest.php
-a65de98c3bd7197e2515c4ebb3bc6324  tests/tests/kernel/classes/api/expApiOperationTest.php
+a49c16ca39cc2ca7c0866799a41e8fa4  tests/tests/kernel/classes/api/expApiOperationTest.php
 217075596211703c1d8584494e878279  tests/tests/kernel/classes/api/expApiRoleOperationsTest.php
 b33ae7dc3ca279d7157806c0304b3cc2  tests/tests/kernel/classes/api/expApiSearchMoreTest.php
 77cc88cc08565de779ac007fe13383d2  tests/tests/kernel/classes/api/expApiSearchOperationsTest.php

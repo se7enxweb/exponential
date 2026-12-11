@@ -111,4 +111,35 @@ class expApiCommerceOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'not_found' ), $responses['404']['content']['application/problem+json']['schema']['allOf'][1]['properties']['code']['enum'] );
         $this->assertArrayHasKey( '422', $responses );
     }
+
+    /**
+     * The basket names 403 form_token; the catalogue answers 403 forbidden and insufficient_scope for it too (a read-only
+     * API key adding a line), so the document lists all three, and the 422 of a refusal keeps the input check's invalid.
+     */
+    public function testTheBasketKeepsTheCataloguesOwnCodesBesideItsOwn()
+    {
+        $catalogue = new expApiOperationCatalogue( array( new expApiCommerceOperations() ), expApiOperationCatalogue::reservedPaths(), expApiOperationCatalogue::reservedSchemas() );
+        $document = $catalogue->addToDocument( expContentApiOpenApi::core()->document() );
+        $responses = $document['paths']['/commerce/basket/lines']['post']['responses'];
+        $enum = function ( $status ) use ( $responses ) {
+            return $responses[$status]['content']['application/problem+json']['schema']['allOf'][1]['properties']['code']['enum'];
+        };
+        $this->assertSame( array( 'form_token', 'forbidden', 'insufficient_scope' ), $enum( '403' ) );
+        $this->assertContains( 'unauthorized', $enum( '401' ) );
+        $this->assertContains( 'invalid', $enum( '422' ) );
+        $this->assertSame( array( 'internal', 'contract_violation' ), $enum( '500' ) );
+        $this->assertSame( array( 'checkout_running' ), $enum( '409' ) );
+        foreach ( $document['paths'] as $path => $item )
+        {
+            foreach ( $item as $method => $operation )
+            {
+                if ( isset( $operation['responses']['403']['content'] ) )
+                {
+                    $codes = $operation['responses']['403']['content']['application/problem+json']['schema']['allOf'][1]['properties']['code']['enum'];
+                    $this->assertContains( 'insufficient_scope', $codes, "$method $path" );
+                    $this->assertContains( 'forbidden', $codes, "$method $path" );
+                }
+            }
+        }
+    }
 }

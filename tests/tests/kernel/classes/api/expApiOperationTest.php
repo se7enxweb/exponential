@@ -338,6 +338,85 @@ class expApiOperationTest extends PHPUnit\Framework\TestCase
             $this->assertArrayHasKey( $ref[2], $document['components'][$ref[1]], "#/components/{$ref[1]}/{$ref[2]} resolves" );
     }
 
+    public function testAStatusAnOperationNamesKeepsTheCataloguesOwnCodesOfThatStatus()
+    {
+        $provider = new class extends expApiOperationTestProvider {
+            public function operations()
+            {
+                return array(
+                    array( 'id' => 'fixture.lock', 'kind' => 'mutation', 'http' => array( 'POST', '/locks' ), 'summary' => 'Locks.',
+                           'input' => array( 'type' => 'object', 'properties' => array( 'id' => array( 'type' => 'integer' ) ) ),
+                           'output' => array( '$ref' => '#/components/schemas/FixtureItem' ),
+                           'policy' => array( 'content', 'create' ), 'handler' => array( 'expApiOperationTestProvider', 'create' ),
+                           'problems' => array( 400 => array( 'bad_lock' ), 401 => array( 'lock_token_invalid' ), 403 => array( 'form_token' ),
+                                                404 => array( 'lock_gone', 'not_found' ), 409 => array( 'locked' ), 422 => array( 'refused' ),
+                                                500 => array( 'internal' ), 503 => array( 'unavailable' ) ) ),
+                );
+            }
+        };
+        $catalogue = self::catalogue( array( new expApiOperationCoreForTest(), $provider ) );
+        $this->assertSame( array(), $catalogue->errors() );
+        $document = $catalogue->addToDocument( expContentApiOpenApi::core()->document() );
+        $responses = $document['paths']['/fixture/locks']['post']['responses'];
+        $enum = function ( $status ) use ( $responses ) {
+            return $responses[$status]['content']['application/problem+json']['schema']['allOf'][1]['properties']['code']['enum'];
+        };
+        // the operation's own codes first, then the catalogue's: a key without the scope really answers 403 insufficient_scope
+        $this->assertSame( array( 'form_token', 'forbidden', 'insufficient_scope' ), $enum( '403' ) );
+        $this->assertSame( array( 'bad_lock', 'bad_request' ), $enum( '400' ) );
+        $this->assertSame( array( 'lock_token_invalid', 'unauthorized' ), $enum( '401' ) );
+        $this->assertSame( array( 'lock_gone', 'not_found' ), $enum( '404' ), 'a code named twice is listed once' );
+        $this->assertSame( array( 'refused', 'invalid' ), $enum( '422' ) );
+        $this->assertSame( array( 'internal', 'contract_violation' ), $enum( '500' ) );
+        // a status the catalogue has no code of keeps the operation's codes only
+        $this->assertSame( array( 'locked' ), $enum( '409' ) );
+        $this->assertSame( array( 'unavailable' ), $enum( '503' ) );
+        $this->assertStringContainsString( 'form_token, forbidden, insufficient_scope', $responses['403']['description'] );
+        // every code of every status is one of Problem's
+        $codes = $document['components']['schemas']['Problem']['properties']['code']['enum'];
+        foreach ( array( '400', '401', '403', '404', '409', '422', '500', '503' ) as $status )
+        {
+            foreach ( $enum( $status ) as $code )
+                $this->assertContains( $code, $codes, "$status $code is a code of Problem" );
+        }
+        // an operation that names no problems keeps the shared responses, Forbidden among them
+        $plain = self::catalogue()->addToDocument( expContentApiOpenApi::core()->document() );
+        $this->assertSame( array( '$ref' => '#/components/responses/Forbidden' ), $plain['paths']['/fixture/items']['post']['responses']['403'] );
+    }
+
+    public function testEveryCodeTheCatalogueAnswersItselfIsListedAtItsStatus()
+    {
+        // run() refuses with these for any operation: the map has to list each, or the document leaves them out
+        $catalogue = self::catalogue();
+        $anonymous = new expApiOperationTestUser( array(), true );
+        $seen = array();
+        foreach ( array(
+            array( 'fixture.nope', array(), self::call( $anonymous, true ) ),
+            array( 'fixture.items.list', array(), self::call( $anonymous, true ) ),
+            array( 'fixture.items.create', array( 'title' => 'x' ), self::call( new expApiOperationTestUser( array( 'content/read' => 'yes' ) ) ) ),
+            array( 'fixture.items.create', array( 'title' => 'x' ), self::call( self::editor(), false, new expApiOperationTestKey( array( 'read' ) ) ) ),
+            array( 'fixture.items.create', array( 'title' => '' ), self::call( self::editor() ) ),
+            array( 'fixture.fail', array(), self::call( $anonymous, true ) ),
+        ) as $case )
+        {
+            try
+            {
+                $catalogue->run( $case[0], $case[1], $case[2] );
+                $this->fail( $case[0] . ' answers a problem' );
+            }
+            catch ( expApiProblem $problem )
+            {
+                $seen[] = $problem->status . ' ' . $problem->problemCode;
+                $this->assertArrayHasKey( $problem->status, expApiOperationCatalogue::OWN_STATUS_PROBLEM_CODES );
+                $this->assertContains( $problem->problemCode, expApiOperationCatalogue::OWN_STATUS_PROBLEM_CODES[$problem->status] );
+            }
+        }
+        $this->assertSame( array( '404 not_found', '401 unauthorized', '403 forbidden', '403 insufficient_scope', '422 invalid', '500 internal' ), $seen );
+        // the answer check and the body check of the REST route
+        $this->assertContains( 'contract_violation', expApiOperationCatalogue::OWN_STATUS_PROBLEM_CODES[500] );
+        $this->assertContains( 'bad_request', expApiOperationCatalogue::OWN_STATUS_PROBLEM_CODES[400] );
+    }
+
     public function testTheCoreDocumentAndItsHashStayWithoutOperations()
     {
         $before = expContentApiOpenApi::core()->hash();
