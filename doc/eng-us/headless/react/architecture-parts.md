@@ -84,7 +84,7 @@ See [The site package](site-package.md).
 |---|---|
 | The API operations (`viewResolve`, `searchPage`, `accountForms`, `formFields`) | the Exponential kernel |
 | The route to Node with the PHP fallback | vcc, Velocity's node module, or your nginx |
-| The SDK (`@exponentialcms/*`) | its own repositories, bundled into the build |
+| The SDK (`@exponentialcms/*`) | npm ([the released packages](../typescript-sdk.md#the-released-packages)), bundled into the build |
 | The stylesheets, images and PHP templates | `sevenx_themes_media` |
 
 ## See also

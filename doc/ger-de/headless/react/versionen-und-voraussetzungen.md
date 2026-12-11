@@ -30,7 +30,7 @@ Commit in `ssr/bundle.sha256` festgeschrieben:
 | Node.js | 22 oder neuer (`"engines": {"node": ">=22"}`); die CI der Erweiterung baut und testet mit 22 und 24 |
 | React | `react` und `react-dom` `^19.2.0` |
 | Build | Vite 7 (`vite.client.config.ts`, `vite.server.config.ts`), TypeScript 5.9 im strikten Modus |
-| SDK | `@exponentialcms/client`, `layouts`, `query`, `react`, `richtext`, `write` (aus den GitHub-Repositories von se7enxweb) |
+| SDK | [`@exponentialcms/client`](https://www.npmjs.com/package/@exponentialcms/client), [`layouts`](https://www.npmjs.com/package/@exponentialcms/layouts), [`query`](https://www.npmjs.com/package/@exponentialcms/query), [`react`](https://www.npmjs.com/package/@exponentialcms/react), [`richtext`](https://www.npmjs.com/package/@exponentialcms/richtext), [`write`](https://www.npmjs.com/package/@exponentialcms/write), von npm mit `^1.0.2`-Bereichen (1.0.2 bei Release 0.0.1.16); `ssr/package-lock.json` löst sie aus `registry.npmjs.org` auf |
 | Laufzeitdateien | `ssr/dist/server.js`, `ssr/dist/lib.js` und das Browser-Paket `ssr/dist/client/`; zur Laufzeit keine `node_modules` |
 
 vcc wählt die Node-Builds von Plesk (`/opt/plesk/node/<major>/bin/node`), bevorzugt 24, dann 22, und lehnt einen

@@ -11,8 +11,8 @@ service needs. This page shows how that build is made, what it contains, and how
 | Tool | Version | Why |
 |---|---|---|
 | Node.js | 22 or later (`"engines": {"node": ">=22"}` in `ssr/package.json`); 24 recommended | runs Vite, the tests and later the service |
-| npm | the one that comes with that Node.js | installs the dependencies; `ssr/.npmrc` holds `allow-git=all`, because the `@exponentialcms/*` SDK packages come from GitHub |
-| Network access to npm and GitHub | at build time only | the running service needs no `node_modules` |
+| npm | the one that comes with that Node.js | installs the dependencies, among them the `@exponentialcms/*` SDK packages from npm (`^1.0.2`, see [The TypeScript SDK](../typescript-sdk.md#site-packages-sevenx_themes_react)) |
+| Network access to npm | at build time only | the running service needs no `node_modules` |
 
 No PHP and no database are needed for the build itself.
 

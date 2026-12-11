@@ -84,7 +84,7 @@ aus, die ihn starten. Siehe [Das Site-Paket](site-paket.md).
 |---|---|
 | Die API-Operationen (`viewResolve`, `searchPage`, `accountForms`, `formFields`) | im Kernel von Exponential |
 | Die Route zu Node mit dem PHP-Rückfall | vcc, das node-Modul von Velocity oder Ihr nginx |
-| Das SDK (`@exponentialcms/*`) | eigene Repositories, in den Build eingebunden |
+| Das SDK (`@exponentialcms/*`) | npm ([die veröffentlichten Pakete](../typescript-sdk.md#die-veröffentlichten-pakete)), in den Build eingebunden |
 | Die Stylesheets, Bilder und PHP-Templates | `sevenx_themes_media` |
 
 ## Siehe auch

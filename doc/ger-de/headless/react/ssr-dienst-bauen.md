@@ -12,8 +12,8 @@ Auslieferung prüfen.
 | Werkzeug | Version | Wozu |
 |---|---|---|
 | Node.js | 22 oder neuer (`"engines": {"node": ">=22"}` in `ssr/package.json`); 24 empfohlen | führt Vite, die Tests und später den Dienst aus |
-| npm | das zu diesem Node.js gehörende | installiert die Abhängigkeiten; `ssr/.npmrc` enthält `allow-git=all`, weil die SDK-Pakete `@exponentialcms/*` von GitHub kommen |
-| Netzzugang zu npm und GitHub | nur beim Bauen | der laufende Dienst braucht kein `node_modules` |
+| npm | das zu diesem Node.js gehörende | installiert die Abhängigkeiten, darunter die SDK-Pakete `@exponentialcms/*` von npm (`^1.0.2`, siehe [Das TypeScript SDK](../typescript-sdk.md#seitenpakete-sevenx_themes_react)) |
+| Netzzugang zu npm | nur beim Bauen | der laufende Dienst braucht kein `node_modules` |
 
 Für den Build selbst sind weder PHP noch eine Datenbank nötig.
 
@@ -68,7 +68,7 @@ verhindert, dass sie die Kopien des laufenden Dienstes einliest. Beenden Sie sie
 | Situation | Verwenden Sie |
 |---|---|
 | Sie haben die Quellen geändert (ein Fork, eine neue Komponente) | `npm run build` |
-| Ein Server mit Node.js, aber ohne Weg zu npm oder GitHub | das [vorgebaute Paket](vorgebautes-paket.md) des installierten Release |
+| Ein Server mit Node.js, aber ohne Weg zu npm | das [vorgebaute Paket](vorgebautes-paket.md) des installierten Release |
 | Ein Update über Composer oder xne | der Upgrade-Schritt stellt das Paket des Release wieder her ([Upgrade-Schritt](upgrade-schritt-ssr-paket.md)) |
 | Eine neue Site aus dem Site-Paket | das Paket baut ihn bei der Installation ([Site-Paket](site-paket.md)) |
 

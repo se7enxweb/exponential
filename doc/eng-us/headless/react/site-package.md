@@ -43,8 +43,8 @@ The extension itself comes through Composer (`composer require se7enxweb/sevenx-
 2. **Site settings**: `exp:react:config --siteaccess=<public siteaccess>` writes `ssr/site.config.json`.
 3. **Build**: with an npm whose Node.js is 22 or later (the `PATH`, Plesk's `/opt/plesk/node/*/bin/npm`,
    `/usr/bin/npm`, `/usr/local/bin/npm`), `npm run deps && npm run build` in `ssr/`, logged to
-   `var/log/sevenx_themes_react-ssr-build.log`. `npm_config_allow_git=all` is set because the SDK packages come from
-   GitHub. `EXP_REACT_SSR_NO_NPM=1` in the installer's environment skips the build.
+   `var/log/sevenx_themes_react-ssr-build.log`. The SDK packages come from npm (`^1.0.2`); the build needs no access
+   to GitHub. `EXP_REACT_SSR_NO_NPM=1` in the installer's environment skips the build.
 4. **Prebuilt bundle**: when there is no build, the release asset `sevenx_themes_react-ssr-dist-<version>.tar.gz` of
    the installed version, accepted only when its SHA-256 matches.
 5. **Otherwise** the site serves the media design through PHP; the log says how to build later.

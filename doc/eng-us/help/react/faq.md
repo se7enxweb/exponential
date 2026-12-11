@@ -53,8 +53,9 @@ No. Valkey shares API answers between services and nodes when you have it.
 None ships; the service is one Node.js file tree (`ssr/dist`) and runs anywhere Node.js 22 runs.
 
 **Which version?**
-`sevenx_themes_react` counts on in its last position (0.0.1.x) until the release gate is passed; 1.0.0 follows, as for
-the TypeScript SDK.
+`sevenx_themes_react` counts on in its last position (0.0.1.x) until the release gate is passed; a 1.x release follows,
+as for the TypeScript SDK, whose packages are on npm at 1.0.2 (`@exponentialcms/api` and `@exponentialcms/mock` at
+1.0.3).
 
 **Under which license?**
 `MIT OR LGPL-2.1-or-later OR GPL-2.0-or-later`, at your choice, the same as the `@exponentialcms` SDK packages.
