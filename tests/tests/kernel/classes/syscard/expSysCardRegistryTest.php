@@ -160,19 +160,19 @@ class expSysCardRegistryTest extends PHPUnit\Framework\TestCase
 
         if ( !function_exists( 'pcntl_fork' ) || !function_exists( 'posix_kill' ) )
             $this->markTestSkipped( 'pcntl and posix are needed to isolate a provider' );
-        $registry = new expSysCardRegistry( array( 'Isolation' => 'enabled', 'Budget' => array( 'hang' => 0.3, 'fast' => 2 ) ) );
+        // budgets far above what the fast provider needs, so a loaded host never turns it into a timeout
+        $registry = new expSysCardRegistry( array( 'Isolation' => 'enabled', 'TotalBudget' => 20, 'Budget' => array( 'hang' => 0.3, 'fast' => 10 ) ) );
         $hang = new expSysCardRegistryTestProvider( 'hang' );
         $hang->sleep = 5.0;
         $registry->add( $hang );
         $registry->add( new expSysCardRegistryTestProvider( 'fast' ) );
         $this->assertTrue( $registry->isolates() );
-        $start = microtime( true );
         $result = $registry->collect( expSysCardContext::real( 'card', sys_get_temp_dir() ) );
         // The outcome proves the kill: the hanging provider is reported as a timeout and the next one still runs.
-        // The wall-clock bound only has to stay below the hanging provider's own 5 s sleep (a child that was not
-        // killed would take at least that long); a tighter bound failed on a loaded CI host (2.26 s under nice,
-        // idle IO and a CPU quota) although the provider was killed on time.
-        $this->assertLessThan( 4.5, microtime( true ) - $start, 'the hanging provider is killed when its budget is spent, long before its 5 s sleep ends' );
+        // Its own run time only has to stay below its 5 s sleep (a child that was not killed would take at least
+        // that long); a bound of 2 s on the whole collect failed on a loaded test host (2.26 s under nice, idle IO
+        // and a CPU quota) although the provider was killed on time.
+        $this->assertLessThan( 4.5, $result['runs'][0]['seconds'], 'the hanging provider is killed when its budget is spent, long before its 5 s sleep ends' );
         $this->assertSame( 'timeout', $result['runs'][0]['status'] );
         $this->assertSame( 'n/a (timeout)', $result['facts'][0]->value );
         $this->assertSame( 'ok', $result['runs'][1]['status'] );
