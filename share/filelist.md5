@@ -3636,7 +3636,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-3fd65f5f4d0396f0fce04d2e6ae77754  doc/changelogs/6.0/6.0.15.md
+5cf2ea85fdfa1e43a22e0adb07322828  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -31223,7 +31223,7 @@ ea968692026672607946f1ce2d953f0e  tests/tests/kernel/classes/expUserLoginIntegri
 334a34871a09a0457ae695cef9e7cc02  tests/tests/kernel/classes/expVelocityMarkersTest.php
 c608864f9972ecefc21bc26d3262d24f  tests/tests/kernel/classes/expVelocityNiceTest.php
 9feef53207b632e7c7cd88d59e00cb87  tests/tests/kernel/classes/expVelocityPhpRefusalTest.php
-d6e06091313bd6be57b331d82c22184d  tests/tests/kernel/classes/expVelocityStopRestartTest.php
+86f9f0325d18bdf7446f7e54ca5d711b  tests/tests/kernel/classes/expVelocityStopRestartTest.php
 6386d1ea4abd501349015e6bbdeeacc2  tests/tests/kernel/classes/expVelocityWatchdogTest.php
 d4f7e343e9dc8dc21e677f8ffc66f580  tests/tests/kernel/classes/expViewAccessTest.php
 bcdbd2184efca1755837e811539eba0f  tests/tests/kernel/classes/expViewParametersTest.php
@@ -31773,7 +31773,7 @@ ebb02353090c6f0a7ca3abe7c4a48439  tests/tests/kernel/classes/subitems/fixtures/e
 76ef7c50caba9c07204d2cc9d80b6fa0  tests/tests/kernel/classes/subitems/fixtures/subitemscolumns.ini
 e00092205ee5c7d510a11625d6eac9fe  tests/tests/kernel/classes/syscard/expSysCardCommandTest.php
 07fe1bdae3ba0a04f0b885eb88f902a1  tests/tests/kernel/classes/syscard/expSysCardProvidersTest.php
-251a414c6eb9a79ed9583e4cc7a4ca4f  tests/tests/kernel/classes/syscard/expSysCardRegistryTest.php
+b94addfd0d0e366321020780f3cd36ec  tests/tests/kernel/classes/syscard/expSysCardRegistryTest.php
 e68d82ad7b077f09a6a0b4423410d773  tests/tests/kernel/classes/syscard/expSysCardRendererTest.php
 f661f4fec7a134a449d90e47f8547f1e  tests/tests/kernel/classes/syscard/expsyscardtestini.php
 bdcdc7422eeaae4ec20b66984afdeef5  tests/tests/kernel/classes/templateside/eZKernelTemplateOperatorsTest.php
