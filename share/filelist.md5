@@ -28398,7 +28398,7 @@ bdab2f7297bb8bad2aeb09516eb5eed3  lib/ezdb/classes/expodbcnativeconnection.php
 e33f2a55ab114df5a4901624dff6bac0  lib/ezdb/classes/exppdodb.php
 2592aad9b6de7e06eb6ff83b9b4fec10  lib/ezdb/classes/expperconadb.php
 a364a9b0d499956b9abbc4fce52a94ae  lib/ezdb/classes/expperconaxtradbclusterdb.php
-2a7aa43a8b887c6dbf699276999d82fc  lib/ezdb/classes/exppostgresqlwiredb.php
+6e549989ecf9fd52c212498b059e1242  lib/ezdb/classes/exppostgresqlwiredb.php
 8067a3cdd0f520a4672e91b8257c2716  lib/ezdb/classes/exppostgresqlwireprofile.php
 fd1c8576538037dab8a7ca0a1f318394  lib/ezdb/classes/expsinglestoredb.php
 a91e4d1e4d31f8a94b68b386bd7500dc  lib/ezdb/classes/expspannerpgdb.php
@@ -28418,7 +28418,7 @@ cb00203f753364ef5deb1ab8fd4b90ec  lib/ezdb/classes/ezdb.php
 f23bc6203fe8986719ddb0ba848d9cb6  lib/ezdb/classes/ezmysqlcharset.php
 68435499902fca913c28700f8decf1cb  lib/ezdb/classes/ezmysqlidb.php
 1294af6ed556779b6624f3decf5476d4  lib/ezdb/classes/eznulldb.php
-8e31e1c51c78267116f7e8f53124167d  lib/ezdb/classes/ezpostgresqldb.php
+1175e15d52d68b4c1495cd793a8be6bc  lib/ezdb/classes/ezpostgresqldb.php
 2bd6a83efe655951f798c95312dec4bf  lib/ezdb/classes/ezsqlite3db.php
 8de2833250fe99e27233516b9af41c27  lib/ezdbschema/classes/expclickhouseschema.php
 a1148e1a871658c38a4db6cf518b76e8  lib/ezdbschema/classes/expmonetdbschema.php
@@ -29101,7 +29101,7 @@ f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
 b75d6cc4813cbfb205d287d31c50890a  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
 536ebb4ea06f8573c443632e889207d9  settings/shopaccount.ini
-6f32c5db985cd69fdfb01ae3b283c05f  settings/site.ini
+dc63d7f99048ba97b1cee5fca8efe310  settings/site.ini
 6ab42322e9bd79fffa4d3ff3e7876b61  settings/siteaccess/mysite/override.ini.append
 2f9737c378b44049bb74006cdbae6bb9  settings/siteaccess/mysite/site.ini.append
 459570c4f6e440a4f8fdc53cc37675b2  settings/siteaccess/plain/override.ini.append
@@ -32891,8 +32891,8 @@ b04c167e629d420d50b5c426b0bc7f45  update/database/postgresql/6.0/dbupdate-6.0.0-
 df0a9f5046cb6496859e5d8a2769d085  update/database/postgresql/7.3/dbupdate-7.2.0-to-7.3.0.sql
 9190b88bd86581d43564860d5f16e7db  update/database/sqlite/6.0/dbupdate-6.0.0-6.0.15.sql
 b4fe2dd7efdfe60a2316187e32da18b9  webdav.php
-f12416f5c5e0a35618940582961bbd63  tests/tests/lib/ezdb/eZPostgreSQLDBReadReplicaTest.php
-d093c97709a7789b54328201380a755a  doc/eng-us/bc/6.0/postgresql-read-replica.md
+b234b604549143ceff5c1e0ed10bc652  tests/tests/lib/ezdb/eZPostgreSQLDBReadReplicaTest.php
+bab7f502aa00df92aec40d9109174b11  doc/eng-us/bc/6.0/postgresql-read-replica.md
 a51e1942e09da1d3ba89087bca54ae5e  doc/ger-de/bc/6.0/postgresql-lesereplikat.md
 38692945924c16381cba4c961e1ab87f  tests/tests/kernel/classes/upgrade/expUpgradeBackupPostgresqlToolTest.php
 070ba4dac2995decf236eb74f92932c6  tests/tests/lib/ezdb/eZMySQLiDBReadReplicaTest.php

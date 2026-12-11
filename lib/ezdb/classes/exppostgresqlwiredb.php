@@ -736,6 +736,13 @@ class expPostgreSQLWireDB extends eZPostgreSQLDB
         return parent::replicaStatusQuery();
     }
 
+    protected function replicaCatchUpSupported()
+    {
+        // only a standby that streams WAL (replica_check wal_receiver) has a replay position to wait for; readers that
+        // replicate in the storage (in_recovery) and databases without replicas (none) have not
+        return $this->Profile['replica_check'] === 'wal_receiver' && parent::replicaCatchUpSupported();
+    }
+
     protected function connectReplica()
     {
         $connectString = expPostgreSQLWireProfile::connectString( $this->Profile, $this->SlaveServer, $this->SlavePort, $this->SlaveDB,

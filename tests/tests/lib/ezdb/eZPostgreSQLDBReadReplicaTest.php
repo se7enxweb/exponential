@@ -214,4 +214,30 @@ class eZPostgreSQLDBReadReplicaTest extends PHPUnit\Framework\TestCase
     {
         $this->assertSame( array( 'eZDBInterface', 'resetReplicaRequest' ), expKernelServiceScope::DEFAULT_RESET_HOOKS['dbreplica'] );
     }
+
+    /**
+     * SlaveServerCatchUp on PostgreSQL: a standby is read only once it has replayed the primary's WAL position of the
+     * start of the request. The statement it is asked, and what its answer means.
+     */
+    public function testTheCatchUpAsksTheStandbyForThePrimarysWalPosition()
+    {
+        $this->assertTrue( eZPostgreSQLDB::isWalPosition( '0/3000148' ) );
+        $this->assertTrue( eZPostgreSQLDB::isWalPosition( '6B/3F82D278' ) );
+        $this->assertFalse( eZPostgreSQLDB::isWalPosition( '' ) );
+        $this->assertFalse( eZPostgreSQLDB::isWalPosition( "0/1' OR 1=1 --" ) );
+        $this->assertFalse( eZPostgreSQLDB::isWalPosition( '0-3000148' ) );
+        $this->assertSame( "SELECT pg_last_wal_replay_lsn() >= '6B/3F82D278'::pg_lsn", eZPostgreSQLDB::catchUpStatement( '6B/3F82D278' ) );
+        $this->assertNull( eZPostgreSQLDB::catchUpStatement( "x'; DROP TABLE ezuser; --" ) );
+        $this->assertTrue( eZPostgreSQLDB::catchUpVerdict( 't' ) );
+        $this->assertTrue( eZPostgreSQLDB::catchUpVerdict( true ) );
+        $this->assertFalse( eZPostgreSQLDB::catchUpVerdict( 'f' ) );
+        $this->assertFalse( eZPostgreSQLDB::catchUpVerdict( null ), 'a primary answers NULL: never taken for a caught-up standby' );
+    }
+
+    public function testWithoutAWriteConnectionThereIsNoPositionToWaitFor()
+    {
+        $db = $this->driver();
+        $this->assertSame( '', $this->call( $db, 'primaryWalPosition', array() ) );
+        $this->assertTrue( $this->call( $db, 'replicaCatchUpSupported', array() ) );
+    }
 }
