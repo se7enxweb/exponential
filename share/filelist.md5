@@ -3636,7 +3636,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-433dc11abb8db952a2bf1690676e68fd  doc/changelogs/6.0/6.0.15.md
+b13dddd9a1e2474db16c53e355a6879f  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -7540,9 +7540,9 @@ bc032eca928e0b5492f347847b6265f9  doc/eng-us/headless/objects.md
 938f41dfac51a247eb592b749594ddec  doc/eng-us/headless/react/account-forms.md
 f0e18fe27c8697ff6183f50055d22b93  doc/eng-us/headless/react/api-answer-cache.md
 aec510bce7134eee7858c532bb5ce7e8  doc/eng-us/headless/react/api-overview.md
-ea0d704573f3036710b6a7b94f323fcc  doc/eng-us/headless/react/architecture-parts.md
+25f86195c28df5e098894e110f417b8a  doc/eng-us/headless/react/architecture-parts.md
 4bd5abf92815b20c984e20b327947409  doc/eng-us/headless/react/block-reference.md
-f1afa367bbafc4866ff98c3b37d0d553  doc/eng-us/headless/react/building-the-ssr-service.md
+70a5ec29fe898701a49565276923017a  doc/eng-us/headless/react/building-the-ssr-service.md
 f6d193100c1bec0d0bb04638653338ce  doc/eng-us/headless/react/contact-forms.md
 b42a06e62247c9cbe781e77c2abb8a94  doc/eng-us/headless/react/decline-and-fallback.md
 77f55a5436b8a599c197cb331312da86  doc/eng-us/headless/react/deploy-checklist.md
@@ -7593,7 +7593,7 @@ dd9a6081009dc0cd6d7228cf8a0a3f56  doc/eng-us/headless/react/reference-http-heade
 d7c3edefb1713c498d303db6506a4eec  doc/eng-us/headless/react/reference-log-events.md
 851088e048ef7ab49bad6b32294172df  doc/eng-us/headless/react/reference-service-endpoints.md
 7cb88723ebf7f0d9710674fc0fbbd019  doc/eng-us/headless/react/reference-site-config.md
-aa789e71d966d0d568313ebab828e42e  doc/eng-us/headless/react/reference-source-files.md
+d87b2b6205a9cd1119d8f46743877ff7  doc/eng-us/headless/react/reference-source-files.md
 4956b81c33551e0d10efa32678690a06  doc/eng-us/headless/react/render-wait-cap.md
 fbc40df06f6d1c9ec20cef16c51db2ef  doc/eng-us/headless/react/rendering-and-hydration.md
 ac28cff519d0d20b4d7c0315969af84d  doc/eng-us/headless/react/request-flow.md
@@ -7611,7 +7611,7 @@ f0746616d667edc2a43ce21a1287dabe  doc/eng-us/headless/react/security-model.md
 c045953c9f72d61c546942415d332a8d  doc/eng-us/headless/react/session-pages.md
 0951f21ee4cb514a082b3ec3cf2fd1fa  doc/eng-us/headless/react/several-web-nodes.md
 1ab36197f1ecb985e92824f320dbb181  doc/eng-us/headless/react/site-config-json.md
-4e9067d9bd3319ca2a37e49b1be1b21b  doc/eng-us/headless/react/site-package.md
+725b6ce61b0a7f4748d3c45ef48971f3  doc/eng-us/headless/react/site-package.md
 08d13bc6879785082ed7a41f18e72ef3  doc/eng-us/headless/react/stale-pages.md
 0fc0c362310cca9ea0f6d8239e14c82d  doc/eng-us/headless/react/switches.md
 628603eda3aa4d63983b6ef43b58b55b  doc/eng-us/headless/react/switching-a-siteaccess.md
@@ -7620,7 +7620,7 @@ c045953c9f72d61c546942415d332a8d  doc/eng-us/headless/react/session-pages.md
 d3c00ce76cbec1956ff48900236b7378  doc/eng-us/headless/react/troubleshooting.md
 9208f5d11cece629bb5d2277fb95d7e6  doc/eng-us/headless/react/upgrade-step-ssr-bundle.md
 fa735a97013c20e6e61e4448831c8daf  doc/eng-us/headless/react/velocity-deploy.md
-4108599641dbfe6d09b33a6f3f79d61c  doc/eng-us/headless/react/versions-and-requirements.md
+710c5ab2958b10f915dfd2f48f71548a  doc/eng-us/headless/react/versions-and-requirements.md
 46343fc72ad63f53dee47a2e39d212e8  doc/eng-us/headless/react/view-resolve-in-react.md
 663f3925fad0051c0d8456a0aeea1e72  doc/eng-us/headless/react/warm-up.md
 d7722b87f2e9f6f7949275425f8ba79c  doc/eng-us/headless/react/why-php-answered.md
@@ -12127,7 +12127,7 @@ a4cebddf329fd79323872eb054283d69  doc/eng-us/help/react/design-and-stylesheets.m
 a832f129751c2fd77f29b37dc34af3d5  doc/eng-us/help/react/editing-a-react-site.md
 afde3c6f02c8971b98494f584e4740a5  doc/eng-us/help/react/editing-in-place.md
 529a128cca03c0652e0a32c31fa6138c  doc/eng-us/help/react/editor-faq.md
-871bfb8d5f638b344fa71921da8e8c20  doc/eng-us/help/react/faq.md
+b0949a8c09bfcb28524cfc011b8f651e  doc/eng-us/help/react/faq.md
 fb8790cd18bcddd1afc371a86fd1a0b3  doc/eng-us/help/react/forms-and-the-contact-form.md
 dc6bfe4bd86edcb9b30a44df508c3309  doc/eng-us/help/react/glossary.md
 d78c699330553495bf59312f77c85185  doc/eng-us/help/react/graphql-api-for-the-siteaccess.md
@@ -13235,7 +13235,7 @@ ed6f6ea7e9de3f93d3b11edd6ea60076  doc/eng-us/help/web-framework-developers/expon
 26bc446bff9962c8e5706351211e351c  doc/eng-us/help/web-framework-developers/fetch-functions-and-template-data.md
 8c1fa4b485197c614357a794079ea0df  doc/eng-us/help/web-framework-developers/forms-and-csrf-protection.md
 d3dcfce11efd36d95adea796b5fbb1de  doc/eng-us/help/web-framework-developers/glossary-for-framework-developers.md
-3e8698f43340664e72a3c3029e1f184a  doc/eng-us/help/web-framework-developers/headless-and-decoupled-front-ends.md
+8d7b9c748d98de3a5d445865468e6e1d  doc/eng-us/help/web-framework-developers/headless-and-decoupled-front-ends.md
 c7ab9edee8551886d61a029fe1c090db  doc/eng-us/help/web-framework-developers/http-caching-and-reverse-proxies.md
 8c9ffd6e2f1f580afd0386bee03d782b  doc/eng-us/help/web-framework-developers/i18n-l10n-and-rtl.md
 2c0c76db189784f51a58d2ade3dda785  doc/eng-us/help/web-framework-developers/middleware-and-request-rules.md
@@ -18132,7 +18132,7 @@ b1c97fcc82f1bf31de8d5831d441bb70  doc/ger-de/headless/react/README.md
 1379937c33178b26786468f372444e2e  doc/ger-de/headless/react/ansicht-aufloesen-in-react.md
 798c7cd75424a622fdd9a5a195b25428  doc/ger-de/headless/react/api-antwortcache.md
 027a45f6208a4a364836f5a680890614  doc/ger-de/headless/react/api-ueberblick.md
-ce3a1c1adb774cc5ecae3a20911cbf62  doc/ger-de/headless/react/architektur-bestandteile.md
+74bb0dd8a3d714d028cc60ace6404394  doc/ger-de/headless/react/architektur-bestandteile.md
 9fca7220772d0b62c5c5cec0d38e5131  doc/ger-de/headless/react/aufwaermen.md
 aaf411bbed39a0178e84e8f6477a0313  doc/ger-de/headless/react/auslieferungs-checkliste.md
 72e8fed268e8661201b0c0ec692c3d79  doc/ger-de/headless/react/betrieb-mit-systemd-und-nginx.md
@@ -18183,7 +18183,7 @@ b1e51c90c9fdd9f5629201409a905c8d  doc/ger-de/headless/react/referenz-ablehnungsg
 6bbd31e60b31e3386419237cd82d8529  doc/ger-de/headless/react/referenz-ini-einstellungen.md
 de127227c21ab1a4ad551144882181fc  doc/ger-de/headless/react/referenz-konsolenbefehle.md
 435bc3f69a617e07606a8be4b7e3c94b  doc/ger-de/headless/react/referenz-protokollereignisse.md
-8ca0b1ef9f80d95af291b74c0b4ee72d  doc/ger-de/headless/react/referenz-quelldateien.md
+0d716f568c153b40e0a1d46524a6ee38  doc/ger-de/headless/react/referenz-quelldateien.md
 db1f68ace2d1b2273150bbea88664729  doc/ger-de/headless/react/referenz-site-config.md
 e195e41abfdf258c1bdd11719d3203b5  doc/ger-de/headless/react/referenz-umgebungsvariablen.md
 5b5c062940c729b89ec355128436bcf0  doc/ger-de/headless/react/rendern-und-hydration.md
@@ -18196,10 +18196,10 @@ c06681f9a53c45f5f0e75dd2384a08c5  doc/ger-de/headless/react/rich-text-und-links.
 76efc49c0c607f09108a454c6363002b  doc/ger-de/headless/react/service-worker-und-browser-caches.md
 deaf70d6336f76c5f0d29217ec0d4d1a  doc/ger-de/headless/react/sicherheitsmodell.md
 6fd414b9f9b2cfcdcf42890c5ee2f9ed  doc/ger-de/headless/react/site-konfiguration.md
-6f0150ebeffb096490d18b79bbaff955  doc/ger-de/headless/react/site-paket.md
+5e5575701ca1da67736ca3951a9288a3  doc/ger-de/headless/react/site-paket.md
 70089fc8fca107b23d3dd12de3353c78  doc/ger-de/headless/react/siteaccess-umschalten.md
 d4af05d0a637da9742227d788cf20d9e  doc/ger-de/headless/react/sitzungsseiten.md
-71782ae15413d95f18b7ee7c5930222d  doc/ger-de/headless/react/ssr-dienst-bauen.md
+fc8c98ab9c56b9f6be2db35e76c26bc6  doc/ger-de/headless/react/ssr-dienst-bauen.md
 7449956512e424c620f8dfa198e348c9  doc/ger-de/headless/react/suchseite-operation.md
 01ba8e997c0a086b1d4c239ee690c013  doc/ger-de/headless/react/suchseite.md
 f9e2c4d723734a763432189fcc319b92  doc/ger-de/headless/react/template-zu-komponente.md
@@ -18208,7 +18208,7 @@ cb22e1f434ef71df1344999ba47ac051  doc/ger-de/headless/react/testen.md
 2a46b2c46f39291a35d3d4a85dfde385  doc/ger-de/headless/react/upgrade-schritt-ssr-paket.md
 65aa1a91b97a840d3684c41cfa0e9c2c  doc/ger-de/headless/react/velocity-deploy.md
 079b6579bb97cd91dd13ad4bde916bc6  doc/ger-de/headless/react/veraltete-seiten.md
-d55cf0a9cd12b1f5d6d79b572ca6ce21  doc/ger-de/headless/react/versionen-und-voraussetzungen.md
+af9bd022793d61275e990591126ed1a6  doc/ger-de/headless/react/versionen-und-voraussetzungen.md
 752b6bb2e1596fe73cad1708db2184ff  doc/ger-de/headless/react/vollansichten.md
 ab5cec295474696a896a62fa7fb5e2f5  doc/ger-de/headless/react/vorgebautes-paket.md
 26edeb974693ee6e6712697a19a08f47  doc/ger-de/headless/react/warum-php-antwortete.md
@@ -21403,7 +21403,7 @@ b2f6b3b489edeaf9c07a649db4748ba9  doc/ger-de/hilfe/react/die-demo-site.md
 d1ac81f3dd9a1e85b1dd79bf83c43209  doc/ger-de/hilfe/react/eine-seite-zeigt-php-fallback.md
 682165c3cc6cb84aa7e06e7971ba4743  doc/ger-de/hilfe/react/einstellungen-des-ssr-dienstes.md
 c11de9830da798aaf1bfba1694e0d92d  doc/ger-de/hilfe/react/faq-fuer-redakteure.md
-dbd6e2d673ab129fc97ee87ab21505f8  doc/ger-de/hilfe/react/faq.md
+f94740d2244f175ca0b501f028624ff1  doc/ger-de/hilfe/react/faq.md
 bbfa53ead4bd52ef71255d53b49bb947  doc/ger-de/hilfe/react/fehlersuche.md
 d31f3e1d3e001f4a8242aefee554f1ba  doc/ger-de/hilfe/react/formulare-und-kontaktformular.md
 1758c1367047f6e57641a449fae93be5  doc/ger-de/hilfe/react/glossar.md
@@ -23456,7 +23456,7 @@ ab2e1ba5481c418f58a8b2e4a99ade3a  doc/ger-de/hilfe/web-framework-entwickler/fetc
 7a5f65d6168ce03dc067ab1fe95a4faf  doc/ger-de/hilfe/web-framework-entwickler/formulare-und-csrf-schutz.md
 232ffba819ff1f7874518622bef1866e  doc/ger-de/hilfe/web-framework-entwickler/geplante-aufgaben-und-cronjobs.md
 c83a388ffb91b9b42d691ada3de7f10c  doc/ger-de/hilfe/web-framework-entwickler/glossar-fuer-framework-entwickler.md
-0cd8b1a601534b65ba713097906732ec  doc/ger-de/hilfe/web-framework-entwickler/headless-und-entkoppelte-frontends.md
+908215d372d35c178d90dbc354985d45  doc/ger-de/hilfe/web-framework-entwickler/headless-und-entkoppelte-frontends.md
 15e74fcd2f2e4b3f971a2e676700a847  doc/ger-de/hilfe/web-framework-entwickler/http-caching-und-reverse-proxies.md
 c8899e2ab12d4ff929ba99b9ba5beaa0  doc/ger-de/hilfe/web-framework-entwickler/i18n-l10n-und-rtl.md
 75fdb3018530ba8b7257fda56baf4394  doc/ger-de/hilfe/web-framework-entwickler/ihr-erstes-modul-schritt-fuer-schritt.md
@@ -33283,7 +33283,7 @@ dd9f94fa956861a416027ecc3facbb60  openspec/specs/newsletter/queue-delivery/spec.
 84f3d884a7a9816625259e53b1162837  doc/eng-us/headless/README.md
 6b72f5d550b3883fb6d6ddf8eaf36324  doc/eng-us/headless/accounts.md
 3afdbd91b4320ffc08e4feedded2305b  doc/eng-us/headless/analytics-and-audit.md
-f5313a36fbf1eba571b92b38ce84e835  doc/eng-us/headless/overview.md
+8efd0ca216e57be3173ebb8dd778fde5  doc/eng-us/headless/overview.md
 8562f0a51bbe027cd7f35fb950f44141  doc/eng-us/headless/graphql-reference.md
 4c9d92b6368089f7e8bf6afdd3b7fd0e  doc/eng-us/headless/datatypes.md
 d91f169353628fd5aec254dc61f5c8af  doc/eng-us/headless/authentication.md
@@ -33315,7 +33315,7 @@ aa948bd9c810de631efa9e1e35c6a247  doc/ger-de/headless/analyse-und-audit.md
 7667c45dc184549427c2ac7d12cecd3d  doc/ger-de/headless/sprachen-i18n.md
 b4b4c7a12de8f1382cf8b0e8f183353c  doc/ger-de/headless/suche.md
 f81bb9f1cf07b0e236b204500bfb2e2e  doc/ger-de/headless/tron-werkzeuge.md
-aabf680cc524a327fc245cabda743c5e  doc/ger-de/headless/ueberblick.md
+54d28332d2bc4aea95d64e8d102548f1  doc/ger-de/headless/ueberblick.md
 01ba09d714a77ca3bb5469da3fcc2d4b  doc/ger-de/headless/webhooks-api.md
 4a82e921cadc8ddef4135729b93279c5  .github/workflows/api-contract.yml
 5edc726a64fb386dca3c3c63a7091ee6  bin/php/expapicontract.php
@@ -33410,8 +33410,8 @@ dd9cff852f7973c6484796c01db20395  tests/tests/kernel/classes/usernotification/ex
 c8942e2c62fd49411b84130d5d3d71e3  tests/tests/kernel/private/expShopPersonalPagesNoStoreTest.php
 bc281c736a46abce3e41ee5ff7f729dc  tests/tests/lib/usernotification/expUserNotificationSettingsGuardTest.php
 4c28ecf9c14659ae800aed6f29c04354  .github/scripts/msaccess-phpunit.ps1
-ab33c13e535de4545018ad290b9d14e7  doc/eng-us/headless/typescript-sdk.md
-9aae301716daa8b2d76987d7318ce827  doc/ger-de/headless/typescript-sdk.md
+8eb2f1e313837d8f5e6b552a4604a296  doc/eng-us/headless/typescript-sdk.md
+113ec32d1fc5bd2dcc1359bbe9f0d42b  doc/ger-de/headless/typescript-sdk.md
 b1d4afc78b8f4a406a1f7a7c9f1e5e28  kernel/classes/graphql/expgraphqlrichtextlinks.php
 0f71d41c22af6b0b3ae2e436555e720f  tests/tests/kernel/classes/graphql/expGraphQLRichTextLinksSqliteTest.php
 111ecd2ce12ffc3912ce8542f992b3f1  tests/tests/kernel/classes/graphql/expGraphQLRichTextLinksTest.php
