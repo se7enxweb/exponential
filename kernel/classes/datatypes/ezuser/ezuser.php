@@ -1138,6 +1138,34 @@ WHERE user_id = '" . $userID . "' AND
     }
 
     /**
+     * The SQL condition that matches a sign-in name or e-mail address in ezuser without regard to letter case, on
+     * every engine. MySQL and MariaDB compare without case already (the column's collation) and keep the plain
+     * comparison, which uses the index on login. Every other engine (PostgreSQL, SQLite, Oracle, ...) compares
+     * case-sensitively, so a member who typed his name with other capitals than he registered with could not sign
+     * in after a move from MySQL; there both sides go through LOWER(), as fetchByName() and fetchByEmail() always
+     * did. The database lowers both sides, so the two agree for any letters the database knows.
+     *
+     * The password hash is still checked against the stored login (_loginUser() passes $userRow['login']), and
+     * when two accounts differ only by case, each is tried with its own hash.
+     *
+     * @param string $column 'login' or 'email'
+     * @param string $escaped the typed value, already escaped for $db
+     * @param eZDBInterface|object|null $db the database (default: eZDB::instance())
+     * @return string
+     * @since 6.0.15
+     */
+    public static function loginMatchSQL( $column, $escaped, $db = null )
+    {
+        $column = $column === 'email' ? 'email' : 'login';
+        if ( $db === null )
+            $db = eZDB::instance();
+        $name = is_object( $db ) && method_exists( $db, 'databaseName' ) ? (string)$db->databaseName() : 'mysql';
+        if ( $name === 'mysql' )
+            return "$column='$escaped'";
+        return "LOWER( $column ) = LOWER( '$escaped' )";
+    }
+
+    /**
      * Logs in an user if applied login and password is valid.
      *
      * This method does not do any house keeping work anymore (writing audits, etc).
@@ -1171,16 +1199,16 @@ WHERE user_id = '" . $userID . "' AND
 
         $loginArray = array();
         if ( $authenticationMatch & self::AUTHENTICATE_LOGIN )
-            $loginArray[] = "login='$loginEscaped'";
+            $loginArray[] = self::loginMatchSQL( 'login', $loginEscaped, $db );
         if ( $authenticationMatch & self::AUTHENTICATE_EMAIL )
         {
             if ( eZMail::validate( $login ) )
             {
-                $loginArray[] = "email='$loginEscaped'";
+                $loginArray[] = self::loginMatchSQL( 'email', $loginEscaped, $db );
             }
         }
         if ( empty( $loginArray ) )
-            $loginArray[] = "login='$loginEscaped'";
+            $loginArray[] = self::loginMatchSQL( 'login', $loginEscaped, $db );
         $loginText = implode( ' OR ', $loginArray );
 
         $contentObjectStatus = eZContentObject::STATUS_PUBLISHED;

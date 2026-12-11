@@ -26056,7 +26056,7 @@ cd5d8de9fbc655c5cc3c4953c9bd8ec8  kernel/classes/datatypes/ezurl/ezurltype.php
 d9ab87d474ed1fe5af5f03fc772fd772  kernel/classes/datatypes/ezuser/ezforgotpassword.php
 f1c694a4ad6f5a8bf44df845b34f00d0  kernel/classes/datatypes/ezuser/ezldapuser.php
 91ba17e440f5f30ce8504c17c0f8e019  kernel/classes/datatypes/ezuser/eztextfileuser.php
-d3eaeb278d7c7cabe502e5cea01390f4  kernel/classes/datatypes/ezuser/ezuser.php
+4ab696836d1285679113006a6178a6d7  kernel/classes/datatypes/ezuser/ezuser.php
 35b90470a8d399197997c67a80804e93  kernel/classes/datatypes/ezuser/ezuseraccountkey.php
 7c3ef82fa174c9d8dc331efd95bbce96  kernel/classes/datatypes/ezuser/ezuserloginhandler.php
 2d6209a1e6e18e25ba12c90f82cb1fbd  kernel/classes/datatypes/ezuser/ezusersetting.php
@@ -31130,7 +31130,7 @@ f7f737175be3fed24a98d9ee43b0fcc9  tests/tests/kernel/classes/eZURLTest.php
 f02aa436f2f5221484cacb5dbd40821d  tests/tests/kernel/classes/eZURLWildcardTest.php
 d6d32ab7c5deb4b07a8ab2447412dea3  tests/tests/kernel/classes/eZUpdateScriptCleanupFieldValueRelationsTest.php
 df9e74021fd464500626a2361a3a694c  tests/tests/kernel/classes/eZUpdateScriptsKeysetPagingTest.php
-b077ead883a813e3fffba971f691c930  tests/tests/kernel/classes/eZUserAuthenticationTest.php
+3577af9f6d31925e9439c36e1d5b197e  tests/tests/kernel/classes/eZUserAuthenticationTest.php
 76166c48b010badc9e9321acc64899eb  tests/tests/kernel/classes/eZUserCacheRoleChangeTest.php
 b2634f946ffd3255da4ea9c64cd1542e  tests/tests/kernel/classes/eZUserDiscountRuleTest.php
 95bdd39574ba9f4500948630a8fd082d  tests/tests/kernel/classes/eZUserEditCancelTest.php
