@@ -40,7 +40,7 @@ jede Installation.
 
 | Pfad | Aufgabe |
 |---|---|
-| `ssr/package.json` | Skripte `deps`, `typecheck`, `build`, `test`, `start`; Node `>=22`; die Pakete `@exponentialcms/*` von GitHub |
+| `ssr/package.json` | Skripte `deps`, `typecheck`, `build`, `test`, `start`; Node `>=22`; die Pakete `@exponentialcms/*` von npm (`^1.0.2`) |
 | `ssr/vite.client.config.ts` | das Browser-Bundle nach `dist/client/` mit seinem Manifest |
 | `ssr/vite.server.config.ts` | `dist/server.js` und die Test-Einstiege `lib`, `apicache`, `webhook`, `selfsign`, `loadmore`, `render`, mit eingebautem React und SDK |
 | `ssr/bundle.sha256` | der SHA-256 des vorgebauten Release-Pakets, festgelegt im getaggten Release |

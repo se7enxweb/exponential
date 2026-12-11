@@ -45,8 +45,8 @@ des Kernels verlangt sie bereits.
    `ssr/site.config.json`.
 3. **Build**: Mit einem npm, dessen Node.js 22 oder neuer ist (aus dem `PATH`, `/opt/plesk/node/*/bin/npm` von
    Plesk, `/usr/bin/npm`, `/usr/local/bin/npm`), `npm run deps && npm run build` in `ssr/`, protokolliert in
-   `var/log/sevenx_themes_react-ssr-build.log`. `npm_config_allow_git=all` wird gesetzt, weil die SDK-Pakete von
-   GitHub kommen. `EXP_REACT_SSR_NO_NPM=1` in der Umgebung des Installers überspringt den Build.
+   `var/log/sevenx_themes_react-ssr-build.log`. Die SDK-Pakete kommen von npm (`^1.0.2`); der Build braucht keinen
+   Zugang zu GitHub. `EXP_REACT_SSR_NO_NPM=1` in der Umgebung des Installers überspringt den Build.
 4. **Vorgebautes Paket**: Gibt es keinen Build, die Release-Datei `sevenx_themes_react-ssr-dist-<version>.tar.gz`
    der installierten Version, angenommen nur bei passender SHA-256.
 5. **Sonst** liefert die Site das Design media über PHP aus; das Protokoll sagt, wie Sie später bauen.

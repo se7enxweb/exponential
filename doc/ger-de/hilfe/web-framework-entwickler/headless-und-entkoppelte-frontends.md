@@ -18,11 +18,12 @@ ist nicht ausschließlich headless: Es hat eigene Templates, daher entscheiden S
 ## Inhalt
 
 1. [Was Sie behalten und was Sie ersetzen](#was-sie-behalten-und-was-sie-ersetzen)
-2. [Inhalte lesen](#inhalte-lesen)
-3. [Rich Text, Bilder und Links](#rich-text-bilder-und-links)
-4. [Vorschau](#vorschau)
-5. [Caching und Purging](#caching-und-purging)
-6. [Zuerst hybrid](#zuerst-hybrid)
+2. [Ein Frontend in JavaScript oder TypeScript](#ein-frontend-in-javascript-oder-typescript)
+3. [Inhalte lesen](#inhalte-lesen)
+4. [Rich Text, Bilder und Links](#rich-text-bilder-und-links)
+5. [Vorschau](#vorschau)
+6. [Caching und Purging](#caching-und-purging)
+7. [Zuerst hybrid](#zuerst-hybrid)
 
 ## Was Sie behalten und was Sie ersetzen
 
@@ -32,6 +33,23 @@ ist nicht ausschließlich headless: Es hat eigene Templates, daher entscheiden S
 | Rollen und Richtlinien, bei jedem API-Aufruf geprüft | Routing, URL-Verarbeitung |
 | die Administrationsoberfläche und der Layout-Editor für Redakteure | Rendern von Layouts |
 | Suche, Medienspeicher, Bildaliase | clientseitiger Zustand und Caching |
+
+## Ein Frontend in JavaScript oder TypeScript
+
+Für Next.js, Nuxt, SvelteKit, Astro, React, Vue und die meisten anderen JavaScript-Frameworks lesen Sie über die
+GraphQL-API (`/api/graphql`) mit dem TypeScript SDK `@exponentialcms`: typisierte Abfragen aus den Klassen Ihrer
+Website, Cache-Tags an jeder Antwort, eine Webhook-Route, die genau das leert, was sich geändert hat, und
+Entwurfsvorschauen. Die Pakete sind auf npm (`npm install @exponentialcms/client`, dann der Adapter Ihres Frameworks,
+etwa [`@exponentialcms/next`](https://www.npmjs.com/package/@exponentialcms/next)). Ein Befehl schreibt ein
+lauffähiges Starterprojekt, dessen `@exponentialcms`-Pakete von npm kommen:
+
+```sh
+npx github:se7enxweb/create-exponentialcms my-site --framework next --url https://www.example.com --siteaccess site
+```
+
+Beginnen Sie mit [Das TypeScript SDK: erste Schritte](../../headless/typescript-sdk.md); die
+[Headless-Dokumentation](../../headless/README.md) ist die Referenz dahinter. Die REST-API unten bleibt für andere
+Sprachen und ältere Integrationen verfügbar.
 
 ## Inhalte lesen
 

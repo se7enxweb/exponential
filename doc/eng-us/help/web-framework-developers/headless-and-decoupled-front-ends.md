@@ -37,11 +37,13 @@ replace ([Headless Exponential](../creators/app-creators/headless-exponential.md
 
 For Next.js, Nuxt, SvelteKit, Astro, React, Vue and most other JavaScript frameworks, read through the GraphQL API
 (`/api/graphql`) with the `@exponentialcms` TypeScript SDK: typed queries generated from your site's classes, cache
-tags on every answer, a webhook route that purges exactly what changed, and draft previews. One command writes a
-working starter project:
+tags on every answer, a webhook route that purges exactly what changed, and draft previews. The packages are on npm
+(`npm install @exponentialcms/client`, then the adapter of your framework, such as
+[`@exponentialcms/next`](https://www.npmjs.com/package/@exponentialcms/next)). One command writes a working starter
+project whose `@exponentialcms` packages come from npm:
 
 ```sh
-npm create exponentialcms@latest my-site -- --framework next --url https://www.example.com --siteaccess site
+npx github:se7enxweb/create-exponentialcms my-site --framework next --url https://www.example.com --siteaccess site
 ```
 
 Start with [The TypeScript SDK: getting started](../../headless/typescript-sdk.md); the

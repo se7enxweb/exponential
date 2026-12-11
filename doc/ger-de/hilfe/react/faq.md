@@ -54,7 +54,8 @@ Es wird keines mitgeliefert; der Dienst ist ein Node.js-Dateibaum (`ssr/dist`) u
 
 **Welche Version?**
 `sevenx_themes_react` zählt in der letzten Stelle weiter (0.0.1.x), bis die Release-Prüfung bestanden ist; danach
-folgt 1.0.0, wie beim TypeScript-SDK.
+folgt ein Release 1.x, wie beim TypeScript-SDK, dessen Pakete auf npm in Version 1.0.2 vorliegen
+(`@exponentialcms/api` und `@exponentialcms/mock` in 1.0.3).
 
 **Unter welcher Lizenz?**
 `MIT OR LGPL-2.1-or-later OR GPL-2.0-or-later`, nach Ihrer Wahl, wie die SDK-Pakete `@exponentialcms`.

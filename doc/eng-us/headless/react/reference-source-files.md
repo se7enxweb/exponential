@@ -39,7 +39,7 @@ when you open it. The SSR service is TypeScript (strict), React 19, built with V
 
 | Path | Role |
 |---|---|
-| `ssr/package.json` | scripts `deps`, `typecheck`, `build`, `test`, `start`; Node `>=22`; the `@exponentialcms/*` packages from GitHub |
+| `ssr/package.json` | scripts `deps`, `typecheck`, `build`, `test`, `start`; Node `>=22`; the `@exponentialcms/*` packages from npm (`^1.0.2`) |
 | `ssr/vite.client.config.ts` | the browser bundle into `dist/client/` with its manifest |
 | `ssr/vite.server.config.ts` | `dist/server.js` and the test entries `lib`, `apicache`, `webhook`, `selfsign`, `loadmore`, `render`, with React and the SDK bundled in |
 | `ssr/bundle.sha256` | the SHA-256 of the release's prebuilt bundle, pinned in the tagged release |

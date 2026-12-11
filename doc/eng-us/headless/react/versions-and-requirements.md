@@ -30,7 +30,7 @@ The release numbers count on in the last position (0.0.1.4, 0.0.1.5, then 0.0.1.
 | Node.js | 22 or later (`"engines": {"node": ">=22"}`); the extension's CI builds and tests on 22 and 24 |
 | React | `react` and `react-dom` `^19.2.0` |
 | Build | Vite 7 (`vite.client.config.ts`, `vite.server.config.ts`), TypeScript 5.9 in strict mode |
-| SDK | `@exponentialcms/client`, `layouts`, `query`, `react`, `richtext`, `write` (from the se7enxweb GitHub repositories) |
+| SDK | [`@exponentialcms/client`](https://www.npmjs.com/package/@exponentialcms/client), [`layouts`](https://www.npmjs.com/package/@exponentialcms/layouts), [`query`](https://www.npmjs.com/package/@exponentialcms/query), [`react`](https://www.npmjs.com/package/@exponentialcms/react), [`richtext`](https://www.npmjs.com/package/@exponentialcms/richtext), [`write`](https://www.npmjs.com/package/@exponentialcms/write), from npm with `^1.0.2` ranges (1.0.2 at release 0.0.1.16); `ssr/package-lock.json` resolves them from `registry.npmjs.org` |
 | Runtime files | `ssr/dist/server.js`, `ssr/dist/lib.js` and the browser bundle `ssr/dist/client/`; no `node_modules` at run time |
 
 vcc picks Plesk's Node builds (`/opt/plesk/node/<major>/bin/node`), preferring 24, then 22, and refuses a node
