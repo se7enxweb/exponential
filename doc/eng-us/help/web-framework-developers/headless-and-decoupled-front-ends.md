@@ -43,7 +43,7 @@ tags on every answer, a webhook route that purges exactly what changed, and draf
 project whose `@exponentialcms` packages come from npm:
 
 ```sh
-npx github:se7enxweb/create-exponentialcms my-site --framework next --url https://www.example.com --siteaccess site
+npm create exponentialcms@latest -- my-site --framework next --url https://www.example.com --siteaccess site
 ```
 
 Start with [The TypeScript SDK: getting started](../../headless/typescript-sdk.md); the

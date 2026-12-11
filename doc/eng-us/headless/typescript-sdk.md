@@ -101,10 +101,10 @@ line. The 1.0.x versions on npm carry no npm provenance attestation; those publi
 from their tags and staged from a build host while GitHub-hosted CI was stalled, as their changelogs say. Every
 tarball carries the registry's signatures, which `npm audit signatures` checks.
 
-**The project generator.** `create-exponentialcms` is not on npm; run it straight from its repository,
-[se7enxweb/create-exponentialcms](https://github.com/se7enxweb/create-exponentialcms):
-`npx github:se7enxweb/create-exponentialcms <dir> ...`. The projects it writes take the `@exponentialcms` packages
-from npm (`^1.0.0`, which resolves to the versions above).
+**The project generator.** [`create-exponentialcms`](https://www.npmjs.com/package/create-exponentialcms) is on npm;
+`npm create exponentialcms@latest -- <dir> ...` fetches its newest version each time (source:
+[se7enxweb/create-exponentialcms](https://github.com/se7enxweb/create-exponentialcms)). The projects it writes take
+the `@exponentialcms` packages from npm (`^1.0.2`, which resolves to the versions above).
 
 ### A minimal example
 
@@ -140,10 +140,10 @@ You need Node 20.19 or later and Docker (or Podman).
 
 ```sh
 # 1. Exponential 6 with Velocity on http://localhost:8080, the GraphQL API switched on
-npx github:se7enxweb/create-exponentialcms server
+npm create exponentialcms@latest -- server
 
 # 2. A React app that reads it (or --framework vue); its @exponentialcms packages come from npm
-npx github:se7enxweb/create-exponentialcms my-site --framework react --url http://localhost:8080 --siteaccess site --yes
+npm create exponentialcms@latest -- my-site --framework react --url http://localhost:8080 --siteaccess site --yes
 
 # 3. Run it, then open http://localhost:5173
 cd my-site && npm install && npm run dev
@@ -207,7 +207,7 @@ Every package is installed from npm ([the released packages](#the-released-packa
 | [`@exponentialcms/expo`](https://github.com/se7enxweb/exponentialcms-expo#readme), [`electron`](https://github.com/se7enxweb/exponentialcms-electron#readme), [`tauri`](https://github.com/se7enxweb/exponentialcms-tauri#readme) | `npm install @exponentialcms/expo @exponentialcms/client` (likewise) | mobile and desktop apps |
 | [`@exponentialcms/ai-tools`](https://github.com/se7enxweb/exponentialcms-ai-tools#readme) | `npm install @exponentialcms/ai-tools @exponentialcms/client` | typed tools for AI agents, including the tron catalogue |
 | [`@exponentialcms/mock`](https://github.com/se7enxweb/exponentialcms-mock#readme), [`devtools`](https://github.com/se7enxweb/exponentialcms-devtools#readme) | `npm install -D @exponentialcms/mock @exponentialcms/devtools` | tests and debugging |
-| [`create-exponentialcms`](https://github.com/se7enxweb/create-exponentialcms) | `npx github:se7enxweb/create-exponentialcms <dir>` (not on npm) | the project generator and the local server |
+| [`create-exponentialcms`](https://github.com/se7enxweb/create-exponentialcms) | `npm create exponentialcms@latest -- <dir>` | the project generator and the local server |
 
 Each package's README names its peers and the kernel features it uses.
 
@@ -241,7 +241,7 @@ on 502, 503 and 504, mutations never unless you ask.
 `create-exponentialcms` also writes complete server-rendered projects:
 
 ```sh
-npx github:se7enxweb/create-exponentialcms my-site --framework next --url https://www.example.com --siteaccess site
+npm create exponentialcms@latest -- my-site --framework next --url https://www.example.com --siteaccess site
 ```
 
 | `--framework` | What you get |

@@ -44,7 +44,7 @@ etwa [`@exponentialcms/next`](https://www.npmjs.com/package/@exponentialcms/next
 lauffähiges Starterprojekt, dessen `@exponentialcms`-Pakete von npm kommen:
 
 ```sh
-npx github:se7enxweb/create-exponentialcms my-site --framework next --url https://www.example.com --siteaccess site
+npm create exponentialcms@latest -- my-site --framework next --url https://www.example.com --siteaccess site
 ```
 
 Beginnen Sie mit [Das TypeScript SDK: erste Schritte](../../headless/typescript-sdk.md); die
