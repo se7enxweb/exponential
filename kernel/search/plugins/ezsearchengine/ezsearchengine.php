@@ -580,6 +580,58 @@ class eZSearchEngine implements ezpSearchEngine
         return array_values( $nodeIDList );
     }
 
+    /**
+     * The path strings of the subtrees the site keeps out of search: site.ini [SearchSettings]
+     * ExcludedSubtreeNodeIDs[], node ids whose node and everything under it are never found (an object is left out
+     * when its main node lies in such a subtree). Ids that are not positive integers, and nodes that do not exist,
+     * are ignored.
+     *
+     * @return string[] path strings such as "/1/2/710/18892/"
+     */
+    public static function excludedSubTreePathStrings()
+    {
+        $ini = eZINI::instance();
+        if ( !$ini->hasVariable( 'SearchSettings', 'ExcludedSubtreeNodeIDs' ) )
+            return array();
+        $nodeIDList = self::subTreeNodeIDList( (array)$ini->variable( 'SearchSettings', 'ExcludedSubtreeNodeIDs' ) );
+        if ( !$nodeIDList )
+            return array();
+        $db = eZDB::instance();
+        $paths = array();
+        if ( $db->databaseName() === 'mongo' )
+        {
+            $rows = $db->aggregate( 'ezcontentobject_tree', [
+                [ '$match'   => [ 'node_id' => [ '$in' => $nodeIDList ] ] ],
+                [ '$project' => [ '_id' => 0, 'path_string' => 1 ] ],
+            ] );
+        }
+        else
+        {
+            $rows = $db->arrayQuery( 'SELECT path_string FROM ezcontentobject_tree WHERE node_id IN ( ' . implode( ', ', $nodeIDList ) . ' )' );
+        }
+        foreach ( (array)$rows as $row )
+        {
+            // a path string is digits between slashes; anything else is not used in a query
+            if ( isset( $row['path_string'] ) && preg_match( '#^(/\d+)+/$#', $row['path_string'] ) )
+                $paths[] = $row['path_string'];
+        }
+        return $paths;
+    }
+
+    /**
+     * The SQL condition that leaves the excluded subtrees out (see {@link excludedSubTreePathStrings()}), one
+     * "ezcontentobject_tree.path_string NOT LIKE '<path>%' AND " per subtree, or an empty string.
+     *
+     * @return string
+     */
+    public static function excludedSubTreeSQL()
+    {
+        $sql = '';
+        foreach ( self::excludedSubTreePathStrings() as $pathString )
+            $sql .= " ezcontentobject_tree.path_string NOT LIKE '$pathString%' AND ";
+        return $sql;
+    }
+
     /*!
      Runs a query to the search engine.
     */
@@ -754,6 +806,15 @@ class eZSearchEngine implements ezpSearchEngine
                         return '^' . preg_quote( $p, '/' );
                     }, $anchorPaths );
                     $treeMatch['path_string'] = [ '$regex' => implode( '|', $regexParts ) ];
+                }
+
+                // Subtrees the site keeps out of search (site.ini [SearchSettings] ExcludedSubtreeNodeIDs[])
+                $excludedPaths = self::excludedSubTreePathStrings();
+                if ( $excludedPaths )
+                {
+                    $treeMatch['$nor'] = array_map( function( $p ) {
+                        return [ 'path_string' => [ '$regex' => '^' . preg_quote( $p, '/' ) ] ];
+                    }, $excludedPaths );
                 }
 
                 $nodeRows = $db->aggregate( 'ezcontentobject_tree', [
@@ -1063,6 +1124,16 @@ class eZSearchEngine implements ezpSearchEngine
                 }
             }
 
+            // Subtrees the site keeps out of search (site.ini [SearchSettings] ExcludedSubtreeNodeIDs[]). Kept apart
+            // from $subTreeSQL until the empty search check below, so that a configured exclusion alone does not
+            // turn an empty search without conditions into a search of everything.
+            $excludedSubTreeSQL = self::excludedSubTreeSQL();
+            if ( $excludedSubTreeSQL !== '' )
+            {
+                $this->GeneralFilter['subTreeTable'] = $subTreeTable;
+                $this->GeneralFilter['subTreeSQL'] = $subTreeSQL . $excludedSubTreeSQL;
+            }
+
             $limitation = false;
             if ( isset( $params['Limitation'] ) )
             {
@@ -1115,6 +1186,8 @@ class eZSearchEngine implements ezpSearchEngine
                               "SearchCount" => 0,
                               "StopWordArray" => array() );
             }
+
+            $subTreeSQL .= $excludedSubTreeSQL;
 
             $i = $this->TempTablesCount;
 

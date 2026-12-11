@@ -3636,7 +3636,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-5cf2ea85fdfa1e43a22e0adb07322828  doc/changelogs/6.0/6.0.15.md
+880ce1d7d616d2f4103b20d5960fac21  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -5764,7 +5764,7 @@ f28588e05ec0e35f21c7961596721b67  doc/eng-us/examples/ini-settings/site/RequestL
 4703a90992c78039e764aa5688105b04  doc/eng-us/examples/ini-settings/site/RunnableSettings.md
 09de9df7c0e910eb860a91bd00a5a9d5  doc/eng-us/examples/ini-settings/site/SQLServerSettings.md
 234ffb8572b80d1ccf09da9d2cfffdd4  doc/eng-us/examples/ini-settings/site/SSLZoneSettings.md
-18308ceff84326f966bf76d2a0ac90a1  doc/eng-us/examples/ini-settings/site/SearchSettings.md
+a7ff0d6a8d723b8ce41192829a0973f3  doc/eng-us/examples/ini-settings/site/SearchSettings.md
 e48642eee4dbd6e70732b2362277b641  doc/eng-us/examples/ini-settings/site/Session.md
 5070c9d5ae4fdbe45aa19dbdf9cbefc8  doc/eng-us/examples/ini-settings/site/SettingsViewSettings.md
 35df811049236995d96168c45a3630e4  doc/eng-us/examples/ini-settings/site/SetupSettings.md
@@ -13945,7 +13945,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 d540df62aa49e479062d2e4c943f13b8  doc/eng-us/standards/web-platform.md
-eeaa4ef2b392563f6f372c2d8c9d5a27  doc/eng-us/translation-waves.md
+4321a6800841819038eeb37c349f3787  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 5326137e7fef823ead0a674a13e47dc1  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 0e81113b726d51b19af7e2cfe986c37e  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -24142,7 +24142,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 9e515575ffc50620e08b29cbb7a63894  doc/ger-de/standards/webplattform.md
-5778842c8e12dfd4f91a8daf1d65e3a8  doc/ger-de/uebersetzungswellen.md
+76eb08206d24fbb0545caa71deccb4b8  doc/ger-de/uebersetzungswellen.md
 d9e9ce839a81021a31411fb57ae96eba  doc/ger-de/wettbewerb/README.md
 fe69325110b28a3d4f93bea4c20e0564  doc/ger-de/wettbewerb/andere-sprachen.md
 6c44cb5435a6f2a5302356e0175921cb  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -28093,7 +28093,7 @@ f6b0b3a92d4461cfbdb88ec0ff299479  kernel/rss/feed.php
 08e974e38952a0c2571f8e84f81647fd  kernel/search/ezsearchfunctioncollection.php
 1d1b7fc2c6863cbcc37c17217a284a77  kernel/search/function_definition.php
 b3bebe83f954d8841549ef8745ab93c4  kernel/search/module.php
-b48c2167f530137291e22069861d11ce  kernel/search/plugins/ezsearchengine/ezsearchengine.php
+a06f04b6c064d814919f46db13738ed8  kernel/search/plugins/ezsearchengine/ezsearchengine.php
 9d8799d99f3b86402bc36e765bdb384a  kernel/search/stats.php
 378d8d232f4f1895fc29a23516caffa0  kernel/secrets/list.php
 229541228f465baa2a2e487d47ea1671  kernel/secrets/module.php
@@ -29101,7 +29101,7 @@ f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
 b75d6cc4813cbfb205d287d31c50890a  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
 536ebb4ea06f8573c443632e889207d9  settings/shopaccount.ini
-c4d60fe349140fe720df3dfe47ef8a4f  settings/site.ini
+dc63d7f99048ba97b1cee5fca8efe310  settings/site.ini
 6ab42322e9bd79fffa4d3ff3e7876b61  settings/siteaccess/mysite/override.ini.append
 2f9737c378b44049bb74006cdbae6bb9  settings/siteaccess/mysite/site.ini.append
 459570c4f6e440a4f8fdc53cc37675b2  settings/siteaccess/plain/override.ini.append
@@ -32327,7 +32327,7 @@ f0ced184cb37ebf6c27b4f00fab076b6  tests/tests/kernel/private/webdav/wrappers.php
 0a5244494a540458d6693ae864d30da4  tests/tests/kernel/requestlog/expRequestLogRequestEndTest.php
 5fa2c4b583fb8c02e11711ae6e6d9b13  tests/tests/kernel/requestlog/expRequestLogTest.php
 1760203b64bf4314e722110bfa2f66a2  tests/tests/kernel/requestlog/fixtures/request_ending_in_clean_exit.php
-53230a73be2fd5a6c409139e5bc8cae4  tests/tests/kernel/search/eZSearchEngineIdsTest.php
+bbcba8d65fd636850e535169640e1920  tests/tests/kernel/search/eZSearchEngineIdsTest.php
 030bc6f7a9db6b95a1a3d2d745799216  tests/tests/kernel/search/eZSearchEngineIntegerClampTest.php
 35e5e2ee0b86524fae0d3b65226fd058  tests/tests/kernel/search/ezsearchengine_regression.php
 ff2a4e1189124e667b8190171db73904  tests/tests/kernel/suite.php
@@ -33410,8 +33410,8 @@ dd9cff852f7973c6484796c01db20395  tests/tests/kernel/classes/usernotification/ex
 c8942e2c62fd49411b84130d5d3d71e3  tests/tests/kernel/private/expShopPersonalPagesNoStoreTest.php
 bc281c736a46abce3e41ee5ff7f729dc  tests/tests/lib/usernotification/expUserNotificationSettingsGuardTest.php
 4c28ecf9c14659ae800aed6f29c04354  .github/scripts/msaccess-phpunit.ps1
-a94a22ba6585d838891336a6e81fed48  doc/eng-us/headless/typescript-sdk.md
-e8fe82b679da045ed9b95f6c8b9bd008  doc/ger-de/headless/typescript-sdk.md
+f852d674ed117133b99b1af5cb9802bc  doc/eng-us/headless/typescript-sdk.md
+058972a012a52609a1f2bb6a5a740c0d  doc/ger-de/headless/typescript-sdk.md
 b1d4afc78b8f4a406a1f7a7c9f1e5e28  kernel/classes/graphql/expgraphqlrichtextlinks.php
 0f71d41c22af6b0b3ae2e436555e720f  tests/tests/kernel/classes/graphql/expGraphQLRichTextLinksSqliteTest.php
 111ecd2ce12ffc3912ce8542f992b3f1  tests/tests/kernel/classes/graphql/expGraphQLRichTextLinksTest.php
