@@ -63,6 +63,19 @@ class ezpI18n
     }
 
     /**
+     * Whether a source is a message key (approval_mail_subject, mail_link_expired) rather than a text: lower-case words
+     * joined by underscores. An extension that writes its texts as keys keeps their English in an eng-GB catalogue, so
+     * a key is looked up in eng-GB too, where a text is its own English and is not.
+     *
+     * @param string $source
+     * @return bool
+     */
+    public static function isMessageKey( $source )
+    {
+        return is_string( $source ) && preg_match( '/^[a-z][a-z0-9]*(?:_[a-z0-9]+)+$/', $source ) === 1;
+    }
+
+    /**
      * Resets the state ezpI18n class.
      */
     public static function reset()
@@ -111,9 +124,10 @@ class ezpI18n
     {
         $localeCode = eZLocale::instance()->localeFullCode();
         // eng-GB is the source locale and has no translation file, so its lookups are
-        // skipped (and with them the missing-translation debug noise). eng-US has its
+        // skipped (and with them the missing-translation debug noise), except for a message key, whose English is
+        // in the eng-GB catalogue of the extension that uses it (isMessageKey()). eng-US has its
         // own translation (US spelling and wording) and is looked up like any locale.
-        if ( $localeCode == 'eng-GB' )
+        if ( $localeCode == 'eng-GB' && !self::isMessageKey( $source ) )
         {
             return self::insertArguments( $source, $arguments );
         }
