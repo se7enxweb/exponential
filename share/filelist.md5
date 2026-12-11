@@ -3636,7 +3636,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-a51dd562324fdeea6aa90746778877cf  doc/changelogs/6.0/6.0.15.md
+3fd65f5f4d0396f0fce04d2e6ae77754  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -13235,7 +13235,7 @@ ed6f6ea7e9de3f93d3b11edd6ea60076  doc/eng-us/help/web-framework-developers/expon
 26bc446bff9962c8e5706351211e351c  doc/eng-us/help/web-framework-developers/fetch-functions-and-template-data.md
 8c1fa4b485197c614357a794079ea0df  doc/eng-us/help/web-framework-developers/forms-and-csrf-protection.md
 d3dcfce11efd36d95adea796b5fbb1de  doc/eng-us/help/web-framework-developers/glossary-for-framework-developers.md
-8d7b9c748d98de3a5d445865468e6e1d  doc/eng-us/help/web-framework-developers/headless-and-decoupled-front-ends.md
+26dc2f409f858709024e7c9e00d1c503  doc/eng-us/help/web-framework-developers/headless-and-decoupled-front-ends.md
 c7ab9edee8551886d61a029fe1c090db  doc/eng-us/help/web-framework-developers/http-caching-and-reverse-proxies.md
 8c9ffd6e2f1f580afd0386bee03d782b  doc/eng-us/help/web-framework-developers/i18n-l10n-and-rtl.md
 2c0c76db189784f51a58d2ade3dda785  doc/eng-us/help/web-framework-developers/middleware-and-request-rules.md
@@ -23456,7 +23456,7 @@ ab2e1ba5481c418f58a8b2e4a99ade3a  doc/ger-de/hilfe/web-framework-entwickler/fetc
 7a5f65d6168ce03dc067ab1fe95a4faf  doc/ger-de/hilfe/web-framework-entwickler/formulare-und-csrf-schutz.md
 232ffba819ff1f7874518622bef1866e  doc/ger-de/hilfe/web-framework-entwickler/geplante-aufgaben-und-cronjobs.md
 c83a388ffb91b9b42d691ada3de7f10c  doc/ger-de/hilfe/web-framework-entwickler/glossar-fuer-framework-entwickler.md
-908215d372d35c178d90dbc354985d45  doc/ger-de/hilfe/web-framework-entwickler/headless-und-entkoppelte-frontends.md
+8cb72bc38367d5d1d75b676114fc7c21  doc/ger-de/hilfe/web-framework-entwickler/headless-und-entkoppelte-frontends.md
 15e74fcd2f2e4b3f971a2e676700a847  doc/ger-de/hilfe/web-framework-entwickler/http-caching-und-reverse-proxies.md
 c8899e2ab12d4ff929ba99b9ba5beaa0  doc/ger-de/hilfe/web-framework-entwickler/i18n-l10n-und-rtl.md
 75fdb3018530ba8b7257fda56baf4394  doc/ger-de/hilfe/web-framework-entwickler/ihr-erstes-modul-schritt-fuer-schritt.md
@@ -33410,8 +33410,8 @@ dd9cff852f7973c6484796c01db20395  tests/tests/kernel/classes/usernotification/ex
 c8942e2c62fd49411b84130d5d3d71e3  tests/tests/kernel/private/expShopPersonalPagesNoStoreTest.php
 bc281c736a46abce3e41ee5ff7f729dc  tests/tests/lib/usernotification/expUserNotificationSettingsGuardTest.php
 4c28ecf9c14659ae800aed6f29c04354  .github/scripts/msaccess-phpunit.ps1
-8eb2f1e313837d8f5e6b552a4604a296  doc/eng-us/headless/typescript-sdk.md
-113ec32d1fc5bd2dcc1359bbe9f0d42b  doc/ger-de/headless/typescript-sdk.md
+a94a22ba6585d838891336a6e81fed48  doc/eng-us/headless/typescript-sdk.md
+e8fe82b679da045ed9b95f6c8b9bd008  doc/ger-de/headless/typescript-sdk.md
 b1d4afc78b8f4a406a1f7a7c9f1e5e28  kernel/classes/graphql/expgraphqlrichtextlinks.php
 0f71d41c22af6b0b3ae2e436555e720f  tests/tests/kernel/classes/graphql/expGraphQLRichTextLinksSqliteTest.php
 111ecd2ce12ffc3912ce8542f992b3f1  tests/tests/kernel/classes/graphql/expGraphQLRichTextLinksTest.php
