@@ -737,6 +737,8 @@ class eZContentCacheManager
     */
     static function clearObjectViewCache( $objectID, $versionNum = true, $additionalNodeList = false )
     {
+        // the object changed: the rows kept for the request are read again (expRequestObjectCache)
+        expRequestObjectCache::clear();
         eZDebug::accumulatorStart( 'node_cleanup_list', '', 'Node cleanup list' );
 
         $nodeList = eZContentCacheManager::nodeList( $objectID, $versionNum );

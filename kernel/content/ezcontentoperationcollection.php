@@ -234,6 +234,8 @@ class eZContentOperationCollection
 
     static public function setObjectStatusPublished( $objectID, $versionNum )
     {
+        // a write path: the rows kept for the request are read again (expRequestObjectCache)
+        expRequestObjectCache::clear();
         $object = eZContentObject::fetch( $objectID );
         $version = $object->version( $versionNum );
         // the GraphQL event journal tells a new object (publish) from a new version (update)
@@ -499,6 +501,8 @@ class eZContentOperationCollection
 
     static public function publishNode( $parentNodeID, $objectID, $versionNum, $mainNodeID )
     {
+        // a write path: the rows kept for the request are read again (expRequestObjectCache)
+        expRequestObjectCache::clear();
         $object         = eZContentObject::fetch( $objectID );
         $nodeAssignment = eZNodeAssignment::fetch( $objectID, $versionNum, $parentNodeID );
         $version = $object->version( $versionNum );
@@ -1274,6 +1278,8 @@ class eZContentOperationCollection
      */
     static public function moveNode( $nodeID, $objectID, $newParentNodeID )
     {
+        // a write path: the rows kept for the request are read again (expRequestObjectCache)
+        expRequestObjectCache::clear();
        if( !eZContentObjectTreeNodeOperations::move( $nodeID, $newParentNodeID ) )
        {
            eZDebug::writeError( "Failed to move node $nodeID as child of parent node $newParentNodeID",
@@ -1547,6 +1553,8 @@ class eZContentOperationCollection
      */
     static public function removeNodes( array $removeNodeIdList )
     {
+        // a write path: the rows kept for the request are read again (expRequestObjectCache)
+        expRequestObjectCache::clear();
         $mainNodeChanged      = array();
         $nodeAssignmentIdList = array();
         $objectIdList         = array();
@@ -1771,6 +1779,8 @@ class eZContentOperationCollection
      */
     static public function deleteObject( $deleteIDArray, $moveToTrash = false )
     {
+        // a write path: the rows kept for the request are read again (expRequestObjectCache)
+        expRequestObjectCache::clear();
         $ini = eZINI::instance();
         $aNodes = eZContentObjectTreeNode::fetch( $deleteIDArray );
         if( !is_array( $aNodes ) )
@@ -1852,6 +1862,8 @@ class eZContentOperationCollection
      */
     static public function changeHideStatus( $nodeID )
     {
+        // a write path: the rows kept for the request are read again (expRequestObjectCache)
+        expRequestObjectCache::clear();
         $action = 'hide';
 
         $curNode = eZContentObjectTreeNode::fetch( $nodeID );
@@ -1895,6 +1907,8 @@ class eZContentOperationCollection
      */
     static public function swapNode( $nodeID, $selectedNodeID, $nodeIdList = array() )
     {
+        // a write path: the rows kept for the request are read again (expRequestObjectCache)
+        expRequestObjectCache::clear();
         $userClassIDArray = eZUser::contentClassIDs();
 
         $node             = eZContentObjectTreeNode::fetch( $nodeID );
@@ -2052,6 +2066,8 @@ class eZContentOperationCollection
      */
     static public function updateSection( $nodeID, $selectedSectionID, $updateSearchIndexes = true, $scope = eZSection::SCOPE_SUBTREE, $oldSectionID = false, $checkAccess = false )
     {
+        // a write path: the rows kept for the request are read again (expRequestObjectCache)
+        expRequestObjectCache::clear();
         eZContentObjectTreeNode::assignSectionToSubTree( $nodeID, $selectedSectionID, $oldSectionID, $updateSearchIndexes, $scope, (bool)$checkAccess );
     }
 

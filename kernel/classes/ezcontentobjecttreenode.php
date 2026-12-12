@@ -4266,6 +4266,8 @@ class eZContentObjectTreeNode extends eZPersistentObject
     */
     static function updateMainNodeID( $mainNodeID, $objectID, $version, $parentMainNodeID, $updateSection = true )
     {
+        // a write path: the rows kept for the request are read again (expRequestObjectCache)
+        expRequestObjectCache::clear();
         $mainNodeID = (int)$mainNodeID;
         $parentMainNodeID = (int)$parentMainNodeID;
         $objectID = (int)$objectID;
@@ -4407,7 +4409,10 @@ class eZContentObjectTreeNode extends eZPersistentObject
                   FROM ezcontentobject_tree
                   WHERE contentobject_id=$objectID AND
                   main_node_id = node_id";
-        $nodeListArray = $db->arrayQuery( $query );
+        // kept for the request: the owner of every story line asks for the same main node
+        $nodeListArray = expRequestObjectCache::remember( 'mainnode', $objectID, function() use ( $db, $query ) {
+            return $db->arrayQuery( $query );
+        } );
         }
         if ( count( $nodeListArray ) == 1 )
         {
@@ -4574,7 +4579,14 @@ class eZContentObjectTreeNode extends eZPersistentObject
                     "$languageFilter " .
                     $versionNameJoins;
             }
-            $nodeListArray = $db->arrayQuery( $query );
+            // One node by id: its rows are kept for the request (expRequestObjectCache), keyed by the statement
+            // itself, so every language and condition variant is its own entry.
+            if ( is_numeric( $nodeID ) || ( is_array( $nodeID ) && count( $nodeID ) === 1 ) )
+                $nodeListArray = expRequestObjectCache::remember( 'node', md5( $query ), function() use ( $db, $query ) {
+                    return $db->arrayQuery( $query );
+                } );
+            else
+                $nodeListArray = $db->arrayQuery( $query );
             if ( is_array( $nodeListArray ) )
                 $nodeListArray = self::onePerNodeID( $nodeListArray, $lang );
 
@@ -4857,9 +4869,17 @@ class eZContentObjectTreeNode extends eZPersistentObject
     {
         // The virtual node of a draft that has no placement yet (content/versionview of a new object) has no
         // parent: null, without fetch()'s warning about an empty node id.
-        if ( !$this->attribute( 'parent_node_id' ) )
+        $parentNodeID = $this->attribute( 'parent_node_id' );
+        if ( !$parentNodeID )
             return null;
-        return $this->fetch( $this->attribute( 'parent_node_id' ) );
+        // A template reads $node.parent.<attribute> many times: the parent is fetched once for this node and given
+        // again, as long as its parent node id is the same and nothing was written since (expRequestObjectCache).
+        $parent = expRequestObjectCache::objectMemo( $this, 'parent', (int)$parentNodeID, $found );
+        if ( $found )
+            return $parent;
+        $parent = $this->fetch( $parentNodeID );
+        expRequestObjectCache::setObjectMemo( $this, 'parent', (int)$parentNodeID, $parent );
+        return $parent;
     }
 
     /**
@@ -5676,6 +5696,8 @@ class eZContentObjectTreeNode extends eZPersistentObject
     */
     static function removeSubtrees( $deleteIDArray, $moveToTrash = true, $infoOnly = false )
     {
+        // a write path: the rows kept for the request are read again (expRequestObjectCache)
+        expRequestObjectCache::clear();
         // A removal must find every child, whatever languages the siteaccess shows.
         $previousCronjobMode = !empty( $GLOBALS['eZContentLanguageCronjobMode'] );
         eZContentLanguage::setCronjobMode( true );
@@ -6096,6 +6118,8 @@ class eZContentObjectTreeNode extends eZPersistentObject
      */
     function removeNodeFromTreeUnaudited( $moveToTrash = true )
     {
+        // a write path: the rows kept for the request are read again (expRequestObjectCache)
+        expRequestObjectCache::clear();
         self::$FetchBatchEpoch++;
         $nodeID = (int)$this->attribute( 'node_id' );
         $object = $this->object();
@@ -6326,6 +6350,8 @@ class eZContentObjectTreeNode extends eZPersistentObject
     */
     function move( $newParentNodeID, $nodeID = 0 )
     {
+        // a write path: the rows kept for the request are read again (expRequestObjectCache)
+        expRequestObjectCache::clear();
         self::$FetchBatchEpoch++;
         if ( $nodeID == 0 )
         {
@@ -8378,6 +8404,8 @@ class eZContentObjectTreeNode extends eZPersistentObject
      */
     static function hideSubTree( eZContentObjectTreeNode $node, $modifyRootNode = true )
     {
+        // a write path: the rows kept for the request are read again (expRequestObjectCache)
+        expRequestObjectCache::clear();
         self::$FetchBatchEpoch++;
         $nodeID = $node->attribute( 'node_id' );
         $time = time();
@@ -8462,6 +8490,8 @@ class eZContentObjectTreeNode extends eZPersistentObject
      */
     static function unhideSubTree( eZContentObjectTreeNode $node, $modifyRootNode = true )
     {
+        // a write path: the rows kept for the request are read again (expRequestObjectCache)
+        expRequestObjectCache::clear();
         self::$FetchBatchEpoch++;
         $nodeID = $node->attribute( 'node_id' );
         $nodePath = $node->attribute( 'path_string' );

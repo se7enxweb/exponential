@@ -47,6 +47,9 @@ class expKernelServiceScope
     const DEFAULT_RESET_HOOKS = array(
         // the query cache's memo, settings and state view start empty, also in a persistent worker
         'querycache'  => array( 'eZDBQueryCache', 'resetRequest' ),
+        // the rows kept for the length of a request (nodes, main nodes, state links, URLs, users): none of the
+        // request before is answered again (expRequestObjectCache)
+        'objectcache' => array( 'expRequestObjectCache', 'resetRequest' ),
         'sqlprofile'  => array( 'eZDBInterface', 'resetSQLProfile' ),
         // the read replica (UseSlaveServer: PostgreSQL, MySQL/MariaDB, Oracle): the request decides again and starts unpinned
         'dbreplica'   => array( 'eZDBInterface', 'resetReplicaRequest' ),
