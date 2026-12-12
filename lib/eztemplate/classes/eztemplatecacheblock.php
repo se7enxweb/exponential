@@ -28,6 +28,9 @@ class eZTemplateCacheBlock
      * link below /site until the block expires (a static build of the root then found no page of the site behind
      * those links). The content view cache already keys on the access path (eZSys::indexFile()).
      *
+     * The same holds for the directory the index file was reached through and for a host other than SiteURL's
+     * (eZSys::linkScopeKey()): '#dir=/clone.example.com' and '#host=other.example.com' follow the access path.
+     *
      * @return string
      */
     public static function accessSuffix()
@@ -40,6 +43,11 @@ class eZTemplateCacheBlock
             $path = strpos( $withPath, $withoutPath ) === 0 ? substr( $withPath, strlen( $withoutPath ) ) : $withPath;
             if ( $path !== '' && $path !== '/' )
                 $suffix .= '@' . $path;
+            // The directory the index file was reached through and a host other than SiteURL's: ezurl writes both
+            // into the links as well (eZSys::linkScopeKey(); empty at the root of the siteaccess's own host)
+            $scope = method_exists( 'eZSys', 'linkScopeKey' ) ? eZSys::linkScopeKey() : '';
+            if ( $scope !== '' )
+                $suffix .= '#' . $scope;
         }
         if ( !empty( $GLOBALS['expUISwitchVariantKey'] ) )
             $suffix .= '-' . $GLOBALS['expUISwitchVariantKey'];
