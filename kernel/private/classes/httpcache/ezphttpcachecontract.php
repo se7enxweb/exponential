@@ -63,6 +63,9 @@ class ezpHttpCacheContract
             'enabled' => false, 'secret' => '', 'dir' => '', 'hosts' => array(),
             'sessionCookie' => array(), 'sessionSavePath' => '', 'formTokenSecret' => '',
             'formTokenIntention' => 'legacy', 'maxAge' => 3600, 'swr' => 60,
+            // stale-while-revalidate and stale-if-error added to the public Cache-Control of anonymous answers, for the
+            // browser and any cache in front (ClientStaleWhileRevalidate, ClientStaleIfError); 0 = not sent
+            'clientSwr' => 0, 'clientSie' => 0,
             'tagHeader' => '', 'apcu' => true, 'maxBodySize' => 2097152,
             'queryParameters' => array(), 'sslPort' => '', 'sslProxyServerName' => '',
             // A contract written before the setting existed trusts what the
@@ -871,6 +874,47 @@ class ezpHttpCacheContract
         return max( 0, min( self::HIT_MAX_AGE, (int)$meta['expires'] - ( $now === null ? time() : (int)$now ) ) );
     }
 
+    /**
+     * [stale-while-revalidate, stale-if-error] in seconds for the public answers of this installation
+     * (ClientStaleWhileRevalidate, ClientStaleIfError); 0 = not sent.
+     *
+     * @return int[]
+     */
+    public function clientStale()
+    {
+        return array( max( 0, (int)$this->config['clientSwr'] ), max( 0, (int)$this->config['clientSie'] ) );
+    }
+
+    /**
+     * The Cache-Control of a public answer from this cache: "public, max-age=" hitMaxAge(), and, when asked for,
+     * "stale-while-revalidate=" and "stale-if-error=": a browser or a cache in front (a CDN) may answer with its expired
+     * copy at once while it fetches the new one, or while this server fails. A page with an expiry of its own
+     * ({cache_until()}) is never allowed past it: each window ends at that expiry, and is left out when nothing is left.
+     * A purge here cannot reach a copy a browser or CDN already holds: the windows are for pages that may be a little
+     * old, as max-age already is.
+     *
+     * @param array $meta
+     * @param int|null $now
+     * @param int[] $stale [stale-while-revalidate, stale-if-error] (clientStale())
+     * @return string
+     */
+    public static function publicCacheControl( array $meta, $now = null, array $stale = array( 0, 0 ) )
+    {
+        $now = $now === null ? time() : (int)$now;
+        $maxAge = self::hitMaxAge( $meta, $now );
+        $value = 'public, max-age=' . $maxAge;
+        $left = isset( $meta['expires'] ) ? max( 0, (int)$meta['expires'] - $now - $maxAge ) : null;
+        foreach ( array( 'stale-while-revalidate' => $stale[0] ?? 0, 'stale-if-error' => $stale[1] ?? 0 ) as $name => $seconds )
+        {
+            $seconds = max( 0, (int)$seconds );
+            if ( $left !== null )
+                $seconds = min( $seconds, $left );
+            if ( $seconds > 0 )
+                $value .= ', ' . $name . '=' . $seconds;
+        }
+        return $value;
+    }
+
     private function bodyPath( $key, $etag )
     {
         return $this->entryPath( $key, substr( (string)$etag, 0, 16 ) . '.body' );
@@ -1518,7 +1562,7 @@ class ezpHttpCacheContract
         // A lookup answers an address no cache may keep: a proxy in front must not keep it either.
         // A page with an expiry of its own ({cache_until()}) is kept by the browser or a proxy no longer than that
         $headers['Cache-Control'] = $userID !== 0 ? 'private, no-cache, must-revalidate'
-            : ( $viaShield ? 'private' : 'public' ) . ', max-age=' . self::hitMaxAge( $meta );
+            : ( $viaShield ? 'private, max-age=' . self::hitMaxAge( $meta ) : self::publicCacheControl( $meta, null, $this->clientStale() ) );
         // Only the one TagHeader asks for, never one an older entry kept.
         unset( $headers['xkey'], $headers['Surrogate-Key'], $headers['Cache-Tag'] );
         $headers = $this->tagHeaders( $meta['tags'] ) + $headers;

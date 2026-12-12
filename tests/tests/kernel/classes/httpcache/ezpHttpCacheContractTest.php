@@ -942,4 +942,35 @@ class ezpHttpCacheContractTest extends PHPUnit\Framework\TestCase
         $this->assertFalse( ezpHttpCacheListener::storageDiffers( array( 'sessionSavePath' => '/var/lib/php/session' ), $files ),
                             'a contract written before sessionRedis existed' );
     }
+
+    /** HC-32 */
+    public function testClientStaleWindowsInThePublicCacheControl()
+    {
+        require_once __DIR__ . '/../../../../../kernel/private/classes/httpcache/ezphttpcachelistener.php';
+        // Off by default: the Cache-Control is exactly as before
+        $off = $this->contract();
+        $this->storeAnonymous( $off, '/page', '<p>page</p>' );
+        $this->assertSame( array( 0, 0 ), $off->clientStale() );
+        $this->assertSame( 'public, max-age=' . ezpHttpCacheContract::HIT_MAX_AGE, $off->serve( $this->request() )[1]['Cache-Control'] );
+
+        // Asked for: the answer from the cache and the render that stored the page say the same
+        $c = $this->contract( array( 'clientSwr' => 86400, 'clientSie' => 3600 ) );
+        list( , $meta ) = $this->storeAnonymous( $c, '/swr', '<p>swr</p>' );
+        $want = 'public, max-age=' . ezpHttpCacheContract::HIT_MAX_AGE . ', stale-while-revalidate=86400, stale-if-error=3600';
+        $hit = $c->serve( $this->request( '/swr' ) );
+        $this->assertSame( 'HIT', $hit[1]['X-Exp-Cache'] );
+        $this->assertSame( $want, $hit[1]['Cache-Control'] );
+        $this->assertSame( $want, ezpHttpCacheListener::sharedAnswerHeaders( $meta, null, $c->clientStale() )['Cache-Control'] );
+        $this->assertSame( 'public, max-age=' . ezpHttpCacheContract::HIT_MAX_AGE, ezpHttpCacheListener::sharedAnswerHeaders( $meta )['Cache-Control'],
+                           'callers that pass no windows send none' );
+
+        // A page with its own expiry ({cache_until()}) is never allowed past it
+        $now = time();
+        $this->assertSame( 'public, max-age=40', ezpHttpCacheContract::publicCacheControl( array( 'expires' => $now + 40 ), $now, array( 86400, 3600 ) ) );
+        $this->assertSame( 'public, max-age=300, stale-while-revalidate=100, stale-if-error=100',
+                           ezpHttpCacheContract::publicCacheControl( array( 'expires' => $now + 400 ), $now, array( 86400, 3600 ) ) );
+        $this->assertSame( 'public, max-age=300, stale-while-revalidate=60',
+                           ezpHttpCacheContract::publicCacheControl( array(), $now, array( 60, 0 ) ), 'a window of 0 is left out' );
+        $this->assertSame( 'public, max-age=300', ezpHttpCacheContract::publicCacheControl( array(), $now, array( -5, -1 ) ) );
+    }
 }

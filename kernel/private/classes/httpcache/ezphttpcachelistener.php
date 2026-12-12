@@ -125,9 +125,10 @@ class ezpHttpCacheListener
     }
 
     /**
-     * The configuration a server with other session storage keeps (pure): the one on disk with the scope of this
-     * server's settings, or null when the scope is the same already. Only the scope is taken over; the session
-     * storage, keys and everything else stay those of the server that wrote it.
+     * The configuration a server with other session storage keeps (pure): the one on disk with the scope and the
+     * client stale windows (ClientStaleWhileRevalidate, ClientStaleIfError) of this server's settings, or null when
+     * they are the same already. Only those settings of the installation are taken over; the session storage, keys
+     * and everything else stay those of the server that wrote it.
      *
      * @param array $existing the configuration of the contract on disk
      * @param array $config the configuration of this server (buildConfig())
@@ -135,11 +136,19 @@ class ezpHttpCacheListener
      */
     public static function withScopeOf( array $existing, array $config )
     {
-        $scope = ezpHttpCacheContract::scopeOf( $config['scope'] ?? '' );
-        if ( ezpHttpCacheContract::scopeOf( $existing['scope'] ?? '' ) === $scope )
-            return null;
-        $existing['scope'] = $scope;
-        return $existing;
+        $kept = $existing;
+        $kept['scope'] = ezpHttpCacheContract::scopeOf( $config['scope'] ?? '' );
+        $changed = ezpHttpCacheContract::scopeOf( $existing['scope'] ?? '' ) !== $kept['scope'];
+        foreach ( array( 'clientSwr', 'clientSie' ) as $name )
+        {
+            $value = (int)( $config[$name] ?? 0 );
+            if ( (int)( $existing[$name] ?? 0 ) !== $value )
+            {
+                $kept[$name] = $value;
+                $changed = true;
+            }
+        }
+        return $changed ? $kept : null;
     }
 
     /** The source of contract.php for a configuration (pure). */
@@ -232,6 +241,10 @@ class ezpHttpCacheListener
             'formTokenIntention' => 'legacy',
             'maxAge' => (int)$ini->variable( 'HttpCacheSettings', 'MaxAge' ),
             'swr' => (int)$ini->variable( 'HttpCacheSettings', 'StaleWhileRevalidate' ),
+            'clientSwr' => $ini->hasVariable( 'HttpCacheSettings', 'ClientStaleWhileRevalidate' )
+                ? (int)$ini->variable( 'HttpCacheSettings', 'ClientStaleWhileRevalidate' ) : 0,
+            'clientSie' => $ini->hasVariable( 'HttpCacheSettings', 'ClientStaleIfError' )
+                ? (int)$ini->variable( 'HttpCacheSettings', 'ClientStaleIfError' ) : 0,
             'tagHeader' => ezpHttpCacheContract::tagHeaderName(
                 $ini->hasVariable( 'HttpCacheSettings', 'TagHeader' ) ? $ini->variable( 'HttpCacheSettings', 'TagHeader' ) : '',
                 $ini->hasVariable( 'HttpCacheSettings', 'ProxyHeaders' ) ? $ini->variable( 'HttpCacheSettings', 'ProxyHeaders' ) : '' ),
@@ -626,7 +639,7 @@ class ezpHttpCacheListener
         if ( is_array( $meta ) && !$private && !$user->isRegistered() && $sessionID === '' && $debugBar === null
              && !$placeholders )
         {
-            foreach ( self::sharedAnswerHeaders( $meta ) as $name => $value )
+            foreach ( self::sharedAnswerHeaders( $meta, null, $contract->clientStale() ) as $name => $value )
                 self::header( $name, $value );
             if ( !headers_sent() )
             {
@@ -646,16 +659,18 @@ class ezpHttpCacheListener
     /**
      * The caching headers of a page stored for the anonymous context, the same as ezpHttpCacheContract::lookup()
      * sends with an answer from it to a visitor without a session: the ETag of the entry (no user record, no
-     * placeholder values) and a public max-age (HIT_MAX_AGE, or less when the page expires sooner).
+     * placeholder values) and a public max-age (HIT_MAX_AGE, or less when the page expires sooner), with the
+     * stale-while-revalidate and stale-if-error windows the installation asks for (ezpHttpCacheContract::publicCacheControl()).
      *
      * @param array $meta the entry ezpHttpCacheContract::storeEntry() returned
      * @param int|null $now
+     * @param int[] $stale [stale-while-revalidate, stale-if-error] (ezpHttpCacheContract::clientStale())
      * @return array header name => value
      */
-    public static function sharedAnswerHeaders( array $meta, $now = null )
+    public static function sharedAnswerHeaders( array $meta, $now = null, array $stale = array( 0, 0 ) )
     {
         return array(
-            'Cache-Control' => 'public, max-age=' . ezpHttpCacheContract::hitMaxAge( $meta, $now ),
+            'Cache-Control' => ezpHttpCacheContract::publicCacheControl( $meta, $now, $stale ),
             'ETag' => '"' . sha1( (string)$meta['etag'] ) . '"',
             'Vary' => 'Accept-Encoding, Cookie',
         );
