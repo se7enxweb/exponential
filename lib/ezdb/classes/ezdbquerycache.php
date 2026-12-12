@@ -1268,6 +1268,10 @@ class eZDBQueryCache
      */
     public static function noteWrite( $db, $sql )
     {
+        // The rows the kernel keeps for the length of a request (expRequestObjectCache) go stale with a write too,
+        // whatever this cache's own mode is.
+        if ( class_exists( 'expRequestObjectCache', false ) )
+            expRequestObjectCache::noteWrite( $sql );
         if ( !self::enabled() )
             return;
         // An anonymous PL/SQL block (Oracle) can write anything: DECLARE ..., or
@@ -1424,6 +1428,8 @@ class eZDBQueryCache
     /** From eZDBInterface::rollback(): nothing written was kept. */
     public static function afterRollback()
     {
+        if ( class_exists( 'expRequestObjectCache', false ) )
+            expRequestObjectCache::afterRollback();
         self::$pending = array();
     }
 

@@ -841,6 +841,8 @@ class eZTSTranslator extends eZTranslatorHandler
             $handler->setTimestamp( self::EXPIRY_KEY, $timestamp );
         $handler->store();
         self::resetGlobals();
+        // what this process kept of the cache files goes too (the files are checked on every use anyway)
+        eZTranslationCache::clearWorkerStore();
     }
 
     /**

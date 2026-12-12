@@ -2032,6 +2032,7 @@ return array(
       'expRequestClassifier'                                         => 'kernel/classes/requestclassifier/exprequestclassifier.php',
       'expRequestContext'                                            => 'kernel/classes/requestclassifier/exprequestcontext.php',
       'expRequestLog'                                                => 'kernel/classes/requestlog/exprequestlog.php',
+      'expRequestObjectCache'                                        => 'kernel/classes/exprequestobjectcache.php',
       'expRequestPatternRuleSet'                                     => 'kernel/classes/requestclassifier/exprequestpatternruleset.php',
       'expRequestRuleSetInjection'                                   => 'kernel/classes/requestclassifier/exprequestrulesetinjection.php',
       'expRequestRuleSetInterface'                                   => 'kernel/classes/requestclassifier/exprequestrulesetinterface.php',

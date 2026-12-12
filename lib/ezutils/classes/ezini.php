@@ -915,6 +915,11 @@ class eZINI
 
         if ( $data )// if we have cache data on this point, use it
         {
+            if ( !$placement )
+            {
+                $this->InputFiles = isset( $data['files'] ) ? $data['files'] : array();
+                $this->LoadedAt = time();
+            }
             $this->Charset = $data['charset'];
             $this->IncludedFiles = isset( $data['includes'] ) ? $data['includes'] : array();
             $this->ModifiedBlockValues = array();
@@ -1059,6 +1064,11 @@ class eZINI
             eZDebug::accumulatorStart( 'ini_parse_find_files', 'Ini load', 'Find INI Files2' );
             $this->findInputFiles( $inputFiles, $iniFile );
             eZDebug::accumulatorStop( 'ini_parse_find_files' );
+        }
+        if ( !$placement )
+        {
+            $this->InputFiles = (array)$inputFiles;
+            $this->LoadedAt = time();
         }
 
         if ( $reset )
@@ -3140,6 +3150,44 @@ class eZINI
     }
 
     /**
+     * Whether a settings file of an INI object kept in the worker-scoped store changed since that object was loaded
+     * (expKernelServices, WorkerScope=checked): one of its files, or a file or directory its [Include ...] lines
+     * depend on, is gone or has a modification time at or after the load.
+     *
+     * @since 6.0.15
+     * @param object $store the store (an object with a public array property "ini")
+     * @return bool
+     */
+    static function storedFilesChanged( $store )
+    {
+        if ( !is_object( $store ) || empty( $store->ini ) )
+            return false;
+        $times = array();
+        foreach ( $store->ini as $instances )
+        {
+            foreach ( (array)$instances as $ini )
+            {
+                if ( !$ini instanceof eZINI )
+                    continue;
+                $loadedAt = (int)$ini->LoadedAt;
+                foreach ( array_merge( (array)$ini->InputFiles, (array)$ini->IncludedFiles ) as $file )
+                {
+                    if ( !is_string( $file ) || $file === '' )
+                        continue;
+                    if ( !array_key_exists( $file, $times ) )
+                    {
+                        clearstatcache( true, $file );
+                        $times[$file] = file_exists( $file ) ? filemtime( $file ) : false;
+                    }
+                    if ( $times[$file] === false || $times[$file] >= $loadedAt )
+                        return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
      * Empties the worker-scoped store (every state) and detaches it: after a settings file was written or the INI
      * cache cleared, no stored instance may be handed out again.
      *
@@ -3422,6 +3470,12 @@ class eZINI
 
     /// Files and directories the [Include ...] lines of the last parse depend on (see includedFiles()).
     protected $IncludedFiles = array();
+
+    /// The settings files the values were read from, by the last load (from the INI cache or parsed); see storedFilesChanged().
+    public $InputFiles = array();
+
+    /// When the values were last loaded (time()), 0 before; see storedFilesChanged().
+    public $LoadedAt = 0;
 
     /// The chain of files whose [Include ...] lines are being read, real paths (recursion guard).
     protected $IncludeStack = array();

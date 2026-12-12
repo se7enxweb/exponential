@@ -86,6 +86,7 @@ class eZURL extends eZPersistentObject
     {
         eZPersistentObject::removeObject( eZURL::definition(),
                                           array( 'id' => $urlID ) );
+        expRequestObjectCache::clear();
     }
 
     /**
@@ -223,6 +224,7 @@ class eZURL extends eZPersistentObject
                                                      'update_fields' => array( 'is_valid' => $isValid,
                                                                                'modified' => $dateTime ),
                                                      'conditions' => array( 'id' => $id ) ) );
+        expRequestObjectCache::clear();
     }
 
     /*!
@@ -258,9 +260,68 @@ class eZURL extends eZPersistentObject
     */
     static function fetch( $id, $asObject = true )
     {
-        return eZPersistentObject::fetchObject( eZURL::definition(),
-                                                null, array( 'id' => $id ),
-                                                $asObject );
+        if ( !is_numeric( $id ) )
+            return eZPersistentObject::fetchObject( eZURL::definition(),
+                                                    null, array( 'id' => $id ),
+                                                    $asObject );
+        $rows = self::fetchRowsByIDList( array( (int)$id ) );
+        if ( !isset( $rows[(int)$id] ) )
+            return null;
+        return $asObject ? new eZURL( $rows[(int)$id] ) : $rows[(int)$id];
+    }
+
+    /**
+     * The rows of ezurl with the given ids, id => row, read once per request (expRequestObjectCache): a page with
+     * the same links in several places, or one link checked as an object, a URL and an XML text link, reads each row
+     * once. Ids without a row are missing from the result.
+     *
+     * @param int[] $idList
+     * @return array
+     */
+    static function fetchRowsByIDList( array $idList )
+    {
+        $result = array();
+        $missing = array();
+        $cache = expRequestObjectCache::enabledFor( eZURL::definition() );
+        foreach ( $idList as $id )
+        {
+            $id = (int)$id;
+            if ( $id <= 0 || isset( $result[$id] ) || isset( $missing[$id] ) )
+                continue;
+            $row = $cache ? expRequestObjectCache::get( 'url', $id, $found ) : null;
+            if ( !$cache )
+                $found = false;
+            if ( $found )
+            {
+                if ( is_array( $row ) )
+                    $result[$id] = $row;
+            }
+            else
+                $missing[$id] = $id;
+        }
+        if ( $missing )
+        {
+            $read = array();
+            foreach ( array_chunk( array_values( $missing ), 500 ) as $chunk )
+            {
+                $rows = eZPersistentObject::fetchObjectList( eZURL::definition(), null,
+                                                             array( 'id' => count( $chunk ) === 1 ? $chunk[0] : array( $chunk ) ),
+                                                             null, null, false );
+                if ( !is_array( $rows ) )
+                    return $result + $read;
+                foreach ( $rows as $row )
+                    $read[(int)$row['id']] = $row;
+            }
+            foreach ( $missing as $id )
+            {
+                // an id without a row is kept as null: it is not asked for again either
+                if ( $cache )
+                    expRequestObjectCache::set( 'url', $id, isset( $read[$id] ) ? $read[$id] : null );
+                if ( isset( $read[$id] ) )
+                    $result[$id] = $read[$id];
+            }
+        }
+        return $result;
     }
 
     /*!
@@ -606,9 +667,9 @@ class eZURL extends eZPersistentObject
         }
 
         $id = (int) $id;
-        $db = eZDB::instance();
-        $checkURLQuery = "SELECT url, is_valid FROM ezurl WHERE id='$id'";
-        $urlArray = $db->arrayQuery( $checkURLQuery );
+        // the row of the request cache (fetchRowsByIDList()), read with SELECT * once for every use of the id
+        $rows = self::fetchRowsByIDList( array( $id ) );
+        $urlArray = isset( $rows[$id] ) ? array( $rows[$id] ) : array();
 
         if ( count( $urlArray ) == 1 )
         {

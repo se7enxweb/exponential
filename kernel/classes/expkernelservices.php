@@ -55,6 +55,7 @@ class expKernelServices
         'CacheDir' => self::DEFAULT_CACHE_DIR,
         'AutoRebuild' => 'enabled',
         'WorkerScope' => 'auto',
+        'WorkerScopeCheckInterval' => '2',
     );
 
     /** @var bool whether the web kernel booted the container for this request */
@@ -241,21 +242,80 @@ class expKernelServices
     }
 
     /**
-     * Whether the INI objects of a siteaccess are kept for the worker: WorkerScope=enabled, or auto (the default)
-     * when the INI cache does not check file times either (EZP_INI_FILEMTIME_CHECK false in config.php). Then a
-     * kept object is exactly what loading the file again would give, and an INI change needs what it needs today:
-     * a cache clear or a deploy.
+     * Whether the INI objects of a siteaccess are kept for the worker (see workerScopeMode()).
      *
      * @return bool
      */
     public static function workerScopeEnabled()
     {
+        return self::workerScopeMode() !== 'disabled';
+    }
+
+    /**
+     * How the INI objects of a siteaccess are kept for the worker, from [ContainerSettings] WorkerScope:
+     *  - enabled: kept until a compile, an INI cache clear or a deploy (another generation);
+     *  - checked: kept as with enabled, and the files they were read from are looked at again at most once every
+     *    WorkerScopeCheckInterval seconds: a changed or removed file empties the store (checkWorkerStore());
+     *  - disabled: never kept.
+     * auto (the default) is enabled when the INI cache does not check file times either (EZP_INI_FILEMTIME_CHECK
+     * false in config.php), checked in a persistent Exponential Velocity worker otherwise, else disabled (a PHP-FPM
+     * process serves one request: there is nothing to keep).
+     *
+     * @return string enabled, checked or disabled
+     */
+    public static function workerScopeMode()
+    {
         $settings = self::settings();
-        if ( $settings['WorkerScope'] === 'enabled' )
-            return true;
-        if ( $settings['WorkerScope'] === 'auto' )
-            return defined( 'EZP_INI_FILEMTIME_CHECK' ) && EZP_INI_FILEMTIME_CHECK === false;
-        return false;
+        $mode = $settings['WorkerScope'];
+        if ( $mode === 'enabled' || $mode === 'checked' )
+            return $mode;
+        if ( $mode === 'auto' )
+        {
+            if ( defined( 'EZP_INI_FILEMTIME_CHECK' ) && EZP_INI_FILEMTIME_CHECK === false )
+                return 'enabled';
+            if ( self::persistentWorker() )
+                return 'checked';
+        }
+        return 'disabled';
+    }
+
+    /**
+     * Whether this process serves more than one request: an Exponential Velocity worker (the server's class is loaded
+     * in a command line process).
+     *
+     * @return bool
+     */
+    public static function persistentWorker()
+    {
+        return ( PHP_SAPI === 'cli' || PHP_SAPI === 'phpdbg' ) && class_exists( 'Q_WebServer', false );
+    }
+
+    /**
+     * WorkerScope=checked: looks at the files of the INI objects kept for the worker at most once every
+     * WorkerScopeCheckInterval seconds (default 2; 0 at every request) and empties the store, with what was worked
+     * out from the settings (expKernelServiceScope::memo()), when one changed or is gone. An edited settings file
+     * thus reaches a persistent worker within the interval, as the INI cache's own file time check makes it reach
+     * PHP-FPM at once.
+     *
+     * @param expKernelServiceScope $worker
+     * @param int|null $now the time (tests)
+     * @return bool true when the store was emptied
+     */
+    public static function checkWorkerStore( $worker, $now = null )
+    {
+        if ( self::workerScopeMode() !== 'checked' )
+            return false;
+        $settings = self::settings();
+        $interval = max( 0, (int)$settings['WorkerScopeCheckInterval'] );
+        $now = $now === null ? time() : (int)$now;
+        if ( $worker->iniCheckedAt !== 0 && $now - $worker->iniCheckedAt < $interval )
+            return false;
+        $worker->iniCheckedAt = $now;
+        if ( !eZINI::storedFilesChanged( $worker ) )
+            return false;
+        $worker->ini = array();
+        $worker->memo = array();
+        return true;
     }
 
     /**
@@ -373,6 +433,7 @@ class expKernelServices
         {
             $worker = expKernelServiceScope::worker();
             $worker->sync( self::$index['generation'] );
+            self::checkWorkerStore( $worker );
             eZINI::attachSharedStore( $worker, 'boot|' . self::$index['generation'] );
         }
         return true;
@@ -470,6 +531,7 @@ class expKernelServices
             return;
         $worker = expKernelServiceScope::worker();
         $worker->sync( self::$index['generation'] );
+        self::checkWorkerStore( $worker );
         eZINI::attachSharedStore( $worker, 'sa:' . self::$access['siteaccess'] . '|' . self::$access['stage']['after_hash']
                                            . '|' . self::$index['generation'] );
     }

@@ -21,6 +21,23 @@ class eZTranslationCache
     // texts, and restoreCache() refuses a file of another code date, so they are rebuilt on first use
     const CODE_DATE = 1794319185;
 
+    /** At most this many cache files are kept in the worker store; more empties it. */
+    const WORKER_STORE_MAX = 4000;
+
+    /**
+     * @var array the translations read from cache files, kept for the rest of the process: path => array( stamp,
+     * root ). On Exponential Velocity a persistent worker serves thousands of requests and read every context file
+     * again on each (the request's tables are globals, gone at the next request). An entry is answered only while the
+     * file has the same modification time, change time, size and inode it had when it was read, so a rebuilt or
+     * removed cache (ezcache.php --clear-tag=translation, a deploy, another process) is read again at once. The path
+     * names the site's cache directory, the translation sources and the locale, so sites and siteaccesses with other
+     * translations never share an entry. site.ini [RegionalSettings] TranslationWorkerCache.
+     */
+    protected static $workerStore = array();
+
+    /** @var array counters of the worker store for this process: hits, reads */
+    public static $workerStats = array( 'hits' => 0, 'reads' => 0 );
+
     /*!
      \static
      \return the locale the cache is kept for: \a $locale, or the RegionalSettings/Locale setting when it is not given.
@@ -45,7 +62,8 @@ class eZTranslationCache
 
     /*!
      \static
-     eturn true if \a $locale can name a cache directory: a string of letters, digits, "-", "_", "@" and ".",
+     
+eturn true if \a $locale can name a cache directory: a string of letters, digits, "-", "_", "@" and ".",
      starting with a letter or digit, at most 64 characters and without "..".
     */
     static function isLocaleCode( $locale )
@@ -197,12 +215,27 @@ class eZTranslationCache
         $cacheFileName = md5( $cacheFileKey ) . '.php';
 
         $php = new eZPHPCreator( eZTranslationCache::cacheDirectory( $locale ), $cacheFileName );
+        $path = $php->PHPDir . '/' . $php->PHPFile;
+        $stamp = self::workerStamp( $php, $path );
+        if ( $stamp !== null && isset( self::$workerStore[$path] ) && self::$workerStore[$path][0] === $stamp )
+        {
+            self::$workerStats['hits']++;
+            eZTranslationCache::setContextCache( $key, self::$workerStore[$path][1], $locale );
+            return true;
+        }
         $variables = $php->restore( array( 'info' => 'TranslationInfo',
                                            'root' => 'TranslationRoot',
                                            'cache-date' => 'eZTranslationCacheCodeDate' ) );
         if ( !isset($variables['cache-date']) || $variables['cache-date'] != self::CODE_DATE )
             return false;
         eZTranslationCache::setContextCache( $key, $variables['root'], $locale );
+        if ( $stamp !== null )
+        {
+            self::$workerStats['reads']++;
+            if ( count( self::$workerStore ) >= self::WORKER_STORE_MAX )
+                self::$workerStore = array();
+            self::$workerStore[$path] = array( $stamp, $variables['root'] );
+        }
         return true;
     }
 
@@ -244,6 +277,58 @@ class eZTranslationCache
      \static
      Reset values strored in $GLOABLS variable
     */
+    /**
+     * What identifies the cache file at $path as read now: its modification time, change time, size and inode; null
+     * when the worker store is not used (TranslationWorkerCache=disabled, the cluster file handler, no such file).
+     *
+     * @param eZPHPCreator $php
+     * @param string $path
+     * @return string|null
+     */
+    protected static function workerStamp( $php, $path )
+    {
+        if ( $php->ClusteringEnabled || !self::workerStoreEnabled() )
+            return null;
+        // the file may have been rebuilt by another process since this one last looked
+        clearstatcache( true, $path );
+        $stat = @stat( $path );
+        if ( !is_array( $stat ) )
+            return null;
+        return $stat['mtime'] . ':' . $stat['ctime'] . ':' . $stat['size'] . ':' . $stat['ino'];
+    }
+
+    /**
+     * Whether translations read from cache files are kept for the process: site.ini [RegionalSettings]
+     * TranslationWorkerCache (enabled by default).
+     *
+     * @return bool
+     */
+    static function workerStoreEnabled()
+    {
+        $ini = eZINI::instance();
+        return !$ini->hasVariable( 'RegionalSettings', 'TranslationWorkerCache' )
+               || $ini->variable( 'RegionalSettings', 'TranslationWorkerCache' ) !== 'disabled';
+    }
+
+    /**
+     * Forgets the translations kept for the process (eZTSTranslator::expireCache(), tests).
+     */
+    static function clearWorkerStore()
+    {
+        self::$workerStore = array();
+        self::$workerStats = array( 'hits' => 0, 'reads' => 0 );
+    }
+
+    /**
+     * The number of cache files kept for the process.
+     *
+     * @return int
+     */
+    static function workerStoreCount()
+    {
+        return count( self::$workerStore );
+    }
+
     static function resetGlobals()
     {
         unset( $GLOBALS['eZTranslationCacheDirectory'] );
