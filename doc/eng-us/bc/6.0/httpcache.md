@@ -13,6 +13,7 @@ per permission context and serves them before the kernel starts. It is off by de
 | Who is affected | Nobody until `Enabled=enabled`. Then: sites with session storage other than files, and templates that print personal data. |
 | How to check | `curl -sI https://your-host/ \| grep -i x-exp-cache` shows `HIT`, `STALE`, `MISS (reason)` or `BYPASS (reason)` once it is on. |
 | How to switch on | Follow the three steps of "Switching it on". |
+| Pages that show the member's own data | `Scope=anonymous` caches anonymous visitors only; see "Anonymous visitors only". |
 
 ## What it does
 
@@ -92,6 +93,7 @@ File `settings/httpcache.ini`, block `[HttpCacheSettings]`, scope: installation.
 | Setting | Default | |
 |---|---|---|
 | `Enabled` | `disabled` | Nothing is stored or served while disabled. Switching off takes effect on the next request that reaches the kernel. |
+| `Scope` | `all` | `all`: every visitor, in their permission context. `anonymous`: visitors who are not signed in only; see "Anonymous visitors only" below. |
 | `CachedSiteAccesses[]` | `site` | Siteaccesses matched by host (map), by URI (`element`, `map`) or by `host_uri`; see "Which siteaccess" below. |
 | `MaxAge` | `3600` | Longest life of a page even if nothing purges it. A template's `cache_ttl` shortens it; `cache_ttl=0` keeps the page out, as it does the view cache. |
 | `StaleWhileRevalidate` | `60` | An expired (not purged) page is served as `STALE` while one request renders it again. |
@@ -102,6 +104,40 @@ File `settings/httpcache.ini`, block `[HttpCacheSettings]`, scope: installation.
 | `MaxBodySize` | 2 MB | Larger pages are not stored. |
 | `SharedStateDir` | empty | Several web servers: where every purge is shared so it reaches the pages of all of them; empty = the shared disk of the DFS cluster handler, or nothing on one server; `disabled` = never. See "Several web servers" below. |
 | `SharedStateCacheTime` | `2` | Seconds each server keeps the shared state in APCu before it reads the file again; `0` reads it on every lookup. Needs `APCu=enabled` and APCu in PHP. |
+
+## Anonymous visitors only (`Scope=anonymous`)
+
+A role context is shared by every member with the same roles. That is right for pages that show the same thing to
+all of them, and wrong for pages that show the member's own data: a header with their name and their notifications,
+the vote buttons of a news site built on `diggClone`. With the default scope,
+members of one role would be answered with the page another member's render stored. Such a site can still serve
+its anonymous visitors from the cache (from 6.0.15, 2026-12-12):
+
+```ini
+# settings/override/httpcache.ini.append.php
+[HttpCacheSettings]
+Enabled=enabled
+Scope=anonymous
+```
+
+- **Who is answered.** Only a request without a signed-in session: no `is_logged_in` cookie (the cookie the kernel
+  sets for every signed-in visitor for HTTP caches, the one Velocity's response cache and the read replica skip),
+  and either no session cookie or a session of nobody signed in (a basket, a preference). A session the early exit
+  cannot read (another session handler than files or the PHP redis handler) is a miss, as before.
+- **Signed-in visitors always bypass.** The early exit and Velocity never answer them (`MISS (signed in,
+  Scope=anonymous)` in the statistics) and the kernel never stores a page it rendered for them, or for a request
+  with `is_logged_in`, whatever the page's `cache_ttl` says: `X-Exp-Cache: BYPASS (signed in, Scope=anonymous)` with
+  `Cache-Control: private, no-store`, so no proxy or browser cache in front keeps it either. No user records are
+  written, and module views that keep pages for one session (`noteModuleView()`) store nothing.
+- **Unchanged.** Keys, purges, expiry (`MaxAge`, `cache_ttl`, `{cache_until()}`), `StaleWhileRevalidate`, the
+  `public, max-age` and `ETag` of an answer to an anonymous visitor and its `Vary: Accept-Encoding, Cookie`, so
+  nginx and Velocity in front keep apart what they keep by cookie as before.
+- **Switching** between `all` and `anonymous` rewrites `contract.php` on the next request of a cached siteaccess; the
+  pages kept for role contexts are no longer answered and go with the next purge or garbage collection.
+- **Setup > System information** shows the scope in the settings of the HTTP cache box.
+
+To check it: an anonymous reload says `X-Exp-Cache: HIT`; signed in, every page says `BYPASS (signed in,
+Scope=anonymous)` and never `HIT`.
 
 ## Which siteaccess, scheme and host
 
@@ -236,7 +272,7 @@ SharedStateCacheTime=5
 
 ## What is never cached
 
-POST and other writes; responses other than 200; responses that set a cookie
+POST and other writes; under `Scope=anonymous`, anything for a signed-in visitor; responses other than 200; responses that set a cookie
 of their own; pages with a disallowed query string; pages whose template sets
 `cache_ttl=0`; siteaccesses not in `CachedSiteAccesses`, or found by a rule
 that cannot be known before the kernel; anything not a content view; a request

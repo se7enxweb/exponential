@@ -2544,9 +2544,11 @@
       "tests/tests/kernel/classes/httpcache/ezpHttpCacheDebugViewerTest.php"
     ],
     "kernel/private/classes/httpcache/ezphttpcachecontract.php": [
+      "tests/tests/kernel/classes/httpcache/ezpHttpCacheAnonymousScopeTest.php",
       "tests/tests/kernel/classes/httpcache/ezpHttpCacheDebugViewerTest.php"
     ],
     "kernel/private/classes/httpcache/ezphttpcachelistener.php": [
+      "tests/tests/kernel/classes/httpcache/ezpHttpCacheAnonymousScopeTest.php",
       "tests/tests/kernel/classes/httpcache/ezpHttpCacheDebugViewerTest.php"
     ],
     "kernel/private/classes/httpcache/ezphttpcacheworkerdebug.php": [
