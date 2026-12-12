@@ -126,6 +126,14 @@ class expKernelServiceScope
     public $generation = null;
 
     /**
+     * When the files of the INI objects were last looked at (expKernelServices::checkWorkerStore(), WorkerScope=checked);
+     * 0 before the first time.
+     *
+     * @var int
+     */
+    public $iniCheckedAt = 0;
+
+    /**
      * Requests this worker store has seen (resetRequest() calls).
      *
      * @var int
