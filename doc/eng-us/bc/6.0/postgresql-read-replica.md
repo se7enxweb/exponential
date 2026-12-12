@@ -95,8 +95,8 @@ settings say how current the replica must be (PostgreSQL uses synchronous apply 
 |---|---|---|
 | `SlaveServerStatusCheck` | `enabled` | Ask the replica for its replication status. `disabled` trusts the replica without asking (for a login that may not read the status). |
 | `SlaveServerMaxLag` | `0` | The most seconds the replica may be behind its primary to be read. |
-| `SlaveServerCatchUp` | `enabled` | MySQL/MariaDB: the replica must have applied the primary's GTID position of the start of the request. Oracle: `STANDBY_MAX_DATA_DELAY` on the standby session. |
-| `SlaveServerCatchUpWait` | `100` | MariaDB: how long (ms) the first statement waits for the replica to reach that position before the request reads the primary. |
+| `SlaveServerCatchUp` | `enabled` | MySQL/MariaDB: the replica must have applied the primary's GTID position of the start of the request. PostgreSQL: the standby must have replayed the primary's WAL position (`pg_current_wal_lsn()`) of the start of the request. Oracle: `STANDBY_MAX_DATA_DELAY` on the standby session. |
+| `SlaveServerCatchUpWait` | `100` | MariaDB and PostgreSQL: how long (ms) the first statement waits for the replica to reach that position before the request reads the primary. |
 
 Then:
 
@@ -116,6 +116,20 @@ primary) is accepted. The site's database login needs `pg_read_all_stats` to see
 replica is never used.
 
 A physical standby carries the primary's logins and passwords, so the site's own login works on it.
+
+### Visitors after an edit: catch-up (any standby, also asynchronous)
+
+With `SlaveServerCatchUp=enabled` (the default) the driver reads the primary's WAL position
+(`SELECT pg_current_wal_lsn()` on the write connection, which pins nothing) before the first statement of a request that
+may read the standby, and asks the standby `SELECT pg_last_wal_replay_lsn() >= '<position>'::pg_lsn` until it answers
+true, at most `SlaveServerCatchUpWait` ms (100), every 5 ms. Whatever the primary had committed when the request started
+(an editor's publish, a member's vote) is then on the standby, on any node, even when the standby is asynchronous. A
+standby that has not caught up in time is not read for that request: the request reads the primary. The cost is one
+round trip to the primary per request that reads the standby. Databases on the PostgreSQL wire protocol whose readers
+replicate in the storage (Aurora) or have no replicas skip the catch-up.
+
+The synchronous apply below is the alternative for a standby that is synchronous anyway: it moves the wait to the
+commit and saves the round trip per request.
 
 ### Visitors after an edit: synchronous apply
 

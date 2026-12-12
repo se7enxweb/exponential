@@ -174,14 +174,26 @@ class expVelocityStopRestartTest extends ezpTestCase
     {
         $velocity = $this->engine();
         $parents = $this->started( $velocity );
+
+        // The server answers before its zygote has always been forked and has renamed itself: on a loaded host
+        // that takes a moment. Ask again for up to 20 s; a family without a zygote still fails below.
+        $hasZygote = function ( array $pids )
+        {
+            foreach ( $pids as $pid )
+                if ( strpos( (string)@file_get_contents( '/proc/' . $pid . '/cmdline' ), 'qbixserver: zygote' ) === 0 )
+                    return true;
+            return false;
+        };
+        $deadline = microtime( true ) + 20;
         $pids = $velocity->processIDs();
+        while ( !$hasZygote( $pids ) && microtime( true ) < $deadline )
+        {
+            usleep( 250000 );
+            $pids = $velocity->processIDs();
+        }
 
         $this->assertContains( $parents[0], $pids );
-        $zygote = false;
-        foreach ( $pids as $pid )
-            if ( strpos( (string)@file_get_contents( '/proc/' . $pid . '/cmdline' ), 'qbixserver: zygote' ) === 0 )
-                $zygote = true;
-        $this->assertTrue( $zygote, 'the zygote is among them' );
+        $this->assertTrue( $hasZygote( $pids ), 'the zygote is among them' );
         $this->assertNotContains( getmypid(), $pids, 'never the caller' );
         $this->assertTrue( $velocity->stop()['ok'] );
     }

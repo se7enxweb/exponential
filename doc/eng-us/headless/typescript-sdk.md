@@ -11,11 +11,11 @@ package; this page puts them in order.
 answers, the stable error codes, cache tags and webhooks without writing the HTTP by hand. Everything the SDK does
 also works with plain `fetch`: the [GraphQL API reference](graphql-reference.md) is the contract behind it.
 
-> **Packages.** All 38 packages are released on npm as `@exponentialcms/<name>`: 1.0.2, and 1.0.3 for
-> `@exponentialcms/api` and `@exponentialcms/mock`. Install them with `npm install @exponentialcms/client` and so
-> on. [The released packages](#the-released-packages) lists every one with its purpose, version, npm page and GitHub
-> repository. They work with an Exponential 6.0.15 site, or Exponential main on GitHub, with the API switched on;
-> nothing on the server needs Node.js.
+> **Packages.** All 38 packages are released on npm as `@exponentialcms/<name>`: 1.0.3, and 1.0.4 for
+> `@exponentialcms/api` and `@exponentialcms/mock`, each published from GitHub Actions with npm provenance. Install them
+> with `npm install @exponentialcms/client` and so on. [The released packages](#the-released-packages) lists every one
+> with its purpose, version, npm page and GitHub repository. They work with an Exponential 6.0.15 site, or Exponential
+> main on GitHub, with the API switched on; nothing on the server needs Node.js.
 
 ## Contents
 
@@ -50,44 +50,44 @@ npm install @exponentialcms/react @exponentialcms/client # plus a UI binding or 
 
 | Package | Purpose | Version | npm | GitHub |
 |---|---|---|---|---|
-| `@exponentialcms/client` | the dependency-free GraphQL client: queries, mutations, keys and tokens, retries, errors, cache tags, webhooks, Server-Sent Events | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/client) | [exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client) |
-| `@exponentialcms/query` | a typed query builder: a node by id, remote id, path or URL alias, children, subtree, search | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/query) | [exponentialcms-query](https://github.com/se7enxweb/exponentialcms-query) |
-| `@exponentialcms/write` | typed mutations: create, update, translate, publish drafts, preview tokens, move, hide, delete | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/write) | [exponentialcms-write](https://github.com/se7enxweb/exponentialcms-write) |
-| `@exponentialcms/codegen` | TypeScript types per content class from the GraphQL schema, the SDL or the OpenAPI document | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/codegen) | [exponentialcms-codegen](https://github.com/se7enxweb/exponentialcms-codegen) |
-| `@exponentialcms/datatypes` | the field value types and write formats of every datatype | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/datatypes) | [exponentialcms-datatypes](https://github.com/se7enxweb/exponentialcms-datatypes) |
-| `@exponentialcms/richtext` | rich text (ezxmltext) as a typed tree; HTML, text or Markdown | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/richtext) | [exponentialcms-richtext](https://github.com/se7enxweb/exponentialcms-richtext) |
-| `@exponentialcms/api` | a typed client of every feature set, generated from the kernel's operations OpenAPI document | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/api) | [exponentialcms-api](https://github.com/se7enxweb/exponentialcms-api) |
-| `@exponentialcms/layouts` | pages of Exponential Layouts in React, Vue, Svelte and Astro; live editing | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/layouts) | [exponentialcms-layouts](https://github.com/se7enxweb/exponentialcms-layouts) |
-| `@exponentialcms/forms` | information collection forms: definitions, Zod and Valibot schemas, validation, submit | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/forms) | [exponentialcms-forms](https://github.com/se7enxweb/exponentialcms-forms) |
-| `@exponentialcms/commerce` | money, prices, basket, checkout, orders | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/commerce) | [exponentialcms-commerce](https://github.com/se7enxweb/exponentialcms-commerce) |
-| `@exponentialcms/auth` | sign-in through the site's web form (authorization code with PKCE), tokens | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/auth) | [exponentialcms-auth](https://github.com/se7enxweb/exponentialcms-auth) |
-| `@exponentialcms/realtime` | live updates over SSE or WebSocket, cache-tag invalidation, resumed with `Last-Event-ID` | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/realtime) | [exponentialcms-realtime](https://github.com/se7enxweb/exponentialcms-realtime) |
-| `@exponentialcms/react` | React: provider, query hooks, rich text and image components | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/react) | [exponentialcms-react](https://github.com/se7enxweb/exponentialcms-react) |
-| `@exponentialcms/vue` | Vue 3: plugin, query composable, rich text and image components | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/vue) | [exponentialcms-vue](https://github.com/se7enxweb/exponentialcms-vue) |
-| `@exponentialcms/angular` | Angular: provider, TransferState queries, purge tags | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/angular) | [exponentialcms-angular](https://github.com/se7enxweb/exponentialcms-angular) |
-| `@exponentialcms/solid` | SolidJS and SolidStart | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/solid) | [exponentialcms-solid](https://github.com/se7enxweb/exponentialcms-solid) |
-| `@exponentialcms/qwik` | Qwik City | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/qwik) | [exponentialcms-qwik](https://github.com/se7enxweb/exponentialcms-qwik) |
-| `@exponentialcms/lit` | Lit: a reactive query controller, rich text and image templates | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/lit) | [exponentialcms-lit](https://github.com/se7enxweb/exponentialcms-lit) |
-| `@exponentialcms/ember` | Ember: template helpers and a tag-invalidated store | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/ember) | [exponentialcms-ember](https://github.com/se7enxweb/exponentialcms-ember) |
-| `@exponentialcms/web-components` | `<exp-node>`, `<exp-richtext>`, `<exp-image>` without a framework | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/web-components) | [exponentialcms-web-components](https://github.com/se7enxweb/exponentialcms-web-components) |
-| `@exponentialcms/next` | Next.js App Router: revalidation by cache tag, previews, webhook route | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/next) | [exponentialcms-next](https://github.com/se7enxweb/exponentialcms-next) |
-| `@exponentialcms/nuxt` | Nuxt: query composable, Nitro cache tag index, webhook handler | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/nuxt) | [exponentialcms-nuxt](https://github.com/se7enxweb/exponentialcms-nuxt) |
-| `@exponentialcms/sveltekit` | SvelteKit: load functions with purge tags, webhook route, previews | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/sveltekit) | [exponentialcms-sveltekit](https://github.com/se7enxweb/exponentialcms-sveltekit) |
-| `@exponentialcms/astro` | Astro: content loader, webhook end point, components | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/astro) | [exponentialcms-astro](https://github.com/se7enxweb/exponentialcms-astro) |
-| `@exponentialcms/react-router` | React Router 7 and Remix: loaders with purge tags, webhook and preview routes | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/react-router) | [exponentialcms-react-router](https://github.com/se7enxweb/exponentialcms-react-router) |
-| `@exponentialcms/deno-fresh` | Fresh 2 (Deno) | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/deno-fresh) | [exponentialcms-deno-fresh](https://github.com/se7enxweb/exponentialcms-deno-fresh) |
-| `@exponentialcms/node` | Express, Fastify, Hono, NestJS: webhook route, previews, CDN tags | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/node) | [exponentialcms-node](https://github.com/se7enxweb/exponentialcms-node) |
-| `@exponentialcms/edge` | Cloudflare Workers, Vercel and Netlify edge, Deno Deploy | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/edge) | [exponentialcms-edge](https://github.com/se7enxweb/exponentialcms-edge) |
-| `@exponentialcms/gatsby` | a Gatsby 5 source plugin | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/gatsby) | [exponentialcms-gatsby](https://github.com/se7enxweb/exponentialcms-gatsby) |
-| `@exponentialcms/eleventy` | Eleventy 3 data, filters and collections | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/eleventy) | [exponentialcms-eleventy](https://github.com/se7enxweb/exponentialcms-eleventy) |
-| `@exponentialcms/docusaurus` | Docusaurus 3 plugin and Markdown exporter | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/docusaurus) | [exponentialcms-docusaurus](https://github.com/se7enxweb/exponentialcms-docusaurus) |
-| `@exponentialcms/vitepress` | VitePress data loaders | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/vitepress) | [exponentialcms-vitepress](https://github.com/se7enxweb/exponentialcms-vitepress) |
-| `@exponentialcms/expo` | Expo and React Native | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/expo) | [exponentialcms-expo](https://github.com/se7enxweb/exponentialcms-expo) |
-| `@exponentialcms/electron` | Electron, the key kept in the main process | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/electron) | [exponentialcms-electron](https://github.com/se7enxweb/exponentialcms-electron) |
-| `@exponentialcms/tauri` | Tauri, the key in the OS keyring | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/tauri) | [exponentialcms-tauri](https://github.com/se7enxweb/exponentialcms-tauri) |
-| `@exponentialcms/ai-tools` | typed tools for AI agents, including the tron catalogue (MCP) | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/ai-tools) | [exponentialcms-ai-tools](https://github.com/se7enxweb/exponentialcms-ai-tools) |
-| `@exponentialcms/mock` | an in-memory mock of the GraphQL API for tests | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/mock) | [exponentialcms-mock](https://github.com/se7enxweb/exponentialcms-mock) |
-| `@exponentialcms/devtools` | a request log and overlay for debugging | 1.0.2 | [npm](https://www.npmjs.com/package/@exponentialcms/devtools) | [exponentialcms-devtools](https://github.com/se7enxweb/exponentialcms-devtools) |
+| `@exponentialcms/client` | the dependency-free GraphQL client: queries, mutations, keys and tokens, retries, errors, cache tags, webhooks, Server-Sent Events | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/client) | [exponentialcms-client](https://github.com/se7enxweb/exponentialcms-client) |
+| `@exponentialcms/query` | a typed query builder: a node by id, remote id, path or URL alias, children, subtree, search | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/query) | [exponentialcms-query](https://github.com/se7enxweb/exponentialcms-query) |
+| `@exponentialcms/write` | typed mutations: create, update, translate, publish drafts, preview tokens, move, hide, delete | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/write) | [exponentialcms-write](https://github.com/se7enxweb/exponentialcms-write) |
+| `@exponentialcms/codegen` | TypeScript types per content class from the GraphQL schema, the SDL or the OpenAPI document | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/codegen) | [exponentialcms-codegen](https://github.com/se7enxweb/exponentialcms-codegen) |
+| `@exponentialcms/datatypes` | the field value types and write formats of every datatype | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/datatypes) | [exponentialcms-datatypes](https://github.com/se7enxweb/exponentialcms-datatypes) |
+| `@exponentialcms/richtext` | rich text (ezxmltext) as a typed tree; HTML, text or Markdown | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/richtext) | [exponentialcms-richtext](https://github.com/se7enxweb/exponentialcms-richtext) |
+| `@exponentialcms/api` | a typed client of every feature set, generated from the kernel's operations OpenAPI document | 1.0.4 | [npm](https://www.npmjs.com/package/@exponentialcms/api) | [exponentialcms-api](https://github.com/se7enxweb/exponentialcms-api) |
+| `@exponentialcms/layouts` | pages of Exponential Layouts in React, Vue, Svelte and Astro; live editing | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/layouts) | [exponentialcms-layouts](https://github.com/se7enxweb/exponentialcms-layouts) |
+| `@exponentialcms/forms` | information collection forms: definitions, Zod and Valibot schemas, validation, submit | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/forms) | [exponentialcms-forms](https://github.com/se7enxweb/exponentialcms-forms) |
+| `@exponentialcms/commerce` | money, prices, basket, checkout, orders | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/commerce) | [exponentialcms-commerce](https://github.com/se7enxweb/exponentialcms-commerce) |
+| `@exponentialcms/auth` | sign-in through the site's web form (authorization code with PKCE), tokens | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/auth) | [exponentialcms-auth](https://github.com/se7enxweb/exponentialcms-auth) |
+| `@exponentialcms/realtime` | live updates over SSE or WebSocket, cache-tag invalidation, resumed with `Last-Event-ID` | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/realtime) | [exponentialcms-realtime](https://github.com/se7enxweb/exponentialcms-realtime) |
+| `@exponentialcms/react` | React: provider, query hooks, rich text and image components | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/react) | [exponentialcms-react](https://github.com/se7enxweb/exponentialcms-react) |
+| `@exponentialcms/vue` | Vue 3: plugin, query composable, rich text and image components | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/vue) | [exponentialcms-vue](https://github.com/se7enxweb/exponentialcms-vue) |
+| `@exponentialcms/angular` | Angular: provider, TransferState queries, purge tags | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/angular) | [exponentialcms-angular](https://github.com/se7enxweb/exponentialcms-angular) |
+| `@exponentialcms/solid` | SolidJS and SolidStart | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/solid) | [exponentialcms-solid](https://github.com/se7enxweb/exponentialcms-solid) |
+| `@exponentialcms/qwik` | Qwik City | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/qwik) | [exponentialcms-qwik](https://github.com/se7enxweb/exponentialcms-qwik) |
+| `@exponentialcms/lit` | Lit: a reactive query controller, rich text and image templates | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/lit) | [exponentialcms-lit](https://github.com/se7enxweb/exponentialcms-lit) |
+| `@exponentialcms/ember` | Ember: template helpers and a tag-invalidated store | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/ember) | [exponentialcms-ember](https://github.com/se7enxweb/exponentialcms-ember) |
+| `@exponentialcms/web-components` | `<exp-node>`, `<exp-richtext>`, `<exp-image>` without a framework | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/web-components) | [exponentialcms-web-components](https://github.com/se7enxweb/exponentialcms-web-components) |
+| `@exponentialcms/next` | Next.js App Router: revalidation by cache tag, previews, webhook route | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/next) | [exponentialcms-next](https://github.com/se7enxweb/exponentialcms-next) |
+| `@exponentialcms/nuxt` | Nuxt: query composable, Nitro cache tag index, webhook handler | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/nuxt) | [exponentialcms-nuxt](https://github.com/se7enxweb/exponentialcms-nuxt) |
+| `@exponentialcms/sveltekit` | SvelteKit: load functions with purge tags, webhook route, previews | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/sveltekit) | [exponentialcms-sveltekit](https://github.com/se7enxweb/exponentialcms-sveltekit) |
+| `@exponentialcms/astro` | Astro: content loader, webhook end point, components | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/astro) | [exponentialcms-astro](https://github.com/se7enxweb/exponentialcms-astro) |
+| `@exponentialcms/react-router` | React Router 7 and Remix: loaders with purge tags, webhook and preview routes | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/react-router) | [exponentialcms-react-router](https://github.com/se7enxweb/exponentialcms-react-router) |
+| `@exponentialcms/deno-fresh` | Fresh 2 (Deno) | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/deno-fresh) | [exponentialcms-deno-fresh](https://github.com/se7enxweb/exponentialcms-deno-fresh) |
+| `@exponentialcms/node` | Express, Fastify, Hono, NestJS: webhook route, previews, CDN tags | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/node) | [exponentialcms-node](https://github.com/se7enxweb/exponentialcms-node) |
+| `@exponentialcms/edge` | Cloudflare Workers, Vercel and Netlify edge, Deno Deploy | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/edge) | [exponentialcms-edge](https://github.com/se7enxweb/exponentialcms-edge) |
+| `@exponentialcms/gatsby` | a Gatsby 5 source plugin | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/gatsby) | [exponentialcms-gatsby](https://github.com/se7enxweb/exponentialcms-gatsby) |
+| `@exponentialcms/eleventy` | Eleventy 3 data, filters and collections | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/eleventy) | [exponentialcms-eleventy](https://github.com/se7enxweb/exponentialcms-eleventy) |
+| `@exponentialcms/docusaurus` | Docusaurus 3 plugin and Markdown exporter | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/docusaurus) | [exponentialcms-docusaurus](https://github.com/se7enxweb/exponentialcms-docusaurus) |
+| `@exponentialcms/vitepress` | VitePress data loaders | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/vitepress) | [exponentialcms-vitepress](https://github.com/se7enxweb/exponentialcms-vitepress) |
+| `@exponentialcms/expo` | Expo and React Native | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/expo) | [exponentialcms-expo](https://github.com/se7enxweb/exponentialcms-expo) |
+| `@exponentialcms/electron` | Electron, the key kept in the main process | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/electron) | [exponentialcms-electron](https://github.com/se7enxweb/exponentialcms-electron) |
+| `@exponentialcms/tauri` | Tauri, the key in the OS keyring | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/tauri) | [exponentialcms-tauri](https://github.com/se7enxweb/exponentialcms-tauri) |
+| `@exponentialcms/ai-tools` | typed tools for AI agents, including the tron catalogue (MCP) | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/ai-tools) | [exponentialcms-ai-tools](https://github.com/se7enxweb/exponentialcms-ai-tools) |
+| `@exponentialcms/mock` | an in-memory mock of the GraphQL API for tests | 1.0.4 | [npm](https://www.npmjs.com/package/@exponentialcms/mock) | [exponentialcms-mock](https://github.com/se7enxweb/exponentialcms-mock) |
+| `@exponentialcms/devtools` | a request log and overlay for debugging | 1.0.3 | [npm](https://www.npmjs.com/package/@exponentialcms/devtools) | [exponentialcms-devtools](https://github.com/se7enxweb/exponentialcms-devtools) |
 
 The npm link opens the package page with its README; the GitHub link is the repository the package's
 `repository.url` names, with the source, the `CHANGELOG.md`, the issues and, where the package has one, the full API
@@ -96,15 +96,19 @@ patch and minor releases of the 1.x line reach you.
 
 **Release notes.** Every package records its changes in `CHANGELOG.md`, shipped in the npm tarball and kept in its
 repository. 1.0.2 is the first version on npm of every package; GitHub tags before it mark earlier states of the work
-and were never published to npm. `@exponentialcms/api` 1.0.3 and `@exponentialcms/mock` 1.0.3 follow on the same
-line. The 1.0.x versions on npm carry no npm provenance attestation; those published from 2026-12-10 on were built
-from their tags and staged from a build host while GitHub-hosted CI was stalled, as their changelogs say. Every
-tarball carries the registry's signatures, which `npm audit signatures` checks.
+and were never published to npm.
 
-**The project generator.** [`create-exponentialcms`](https://www.npmjs.com/package/create-exponentialcms) is on npm;
-`npm create exponentialcms@latest -- <dir> ...` fetches its newest version each time (source:
-[se7enxweb/create-exponentialcms](https://github.com/se7enxweb/create-exponentialcms)). The projects it writes take
-the `@exponentialcms` packages from npm (`^1.0.2`, which resolves to the versions above).
+**Provenance.** 1.0.3 of every package, 1.0.4 of `@exponentialcms/api` and `@exponentialcms/mock`, and 1.0.1 of
+`create-exponentialcms` are published from GitHub Actions on a GitHub-hosted runner through npm trusted publishing, and
+carry an npm provenance attestation: the package page on npmjs.com links the source commit and the workflow run that
+built the tarball, and `npm audit signatures` verifies it together with the registry's signatures. The earlier
+versions (1.0.2, and 1.0.3 of api and mock) were staged from a build host and carry no attestation; a range such as
+`^1.0.2` resolves to the attested versions.
+
+**The project generator.** `create-exponentialcms` is on npm (1.0.1, with provenance):
+`npm create exponentialcms@latest <dir> ...`, or `npx create-exponentialcms <dir> ...`. Its repository is
+[se7enxweb/create-exponentialcms](https://github.com/se7enxweb/create-exponentialcms). The projects it writes take the
+`@exponentialcms` packages from npm (`^1.0.0`, which resolves to the versions above).
 
 ### A minimal example
 

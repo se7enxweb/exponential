@@ -3,13 +3,13 @@ title: site.ini [SearchSettings]
 audience: developer, admin
 category: examples
 summary: "The settings of [SearchSettings] in site.ini: SearchEngine, SearchViewHandling, LogSearchStats, MaximumSearchLimit, MaximumSearchTextWords, MaximumSearchTextLength, AllowEmptySearch, EnableWildcard ..."
-keywords: site.ini, SearchSettings, INI, setting, SearchEngine, SearchViewHandling, LogSearchStats, MaximumSearchLimit, MaximumSearchTextWords, MaximumSearchTextLength, AllowEmptySearch, EnableWildcard, MinCharacterWildcard, StopWordThresholdValue, StopWordThresholdPercent, DelayedIndexing, DelayedIndexingClassList, ExtensionDirectories
+keywords: site.ini, SearchSettings, INI, setting, SearchEngine, SearchViewHandling, LogSearchStats, MaximumSearchLimit, MaximumSearchTextWords, MaximumSearchTextLength, AllowEmptySearch, EnableWildcard, MinCharacterWildcard, StopWordThresholdValue, StopWordThresholdPercent, ExcludedSubtreeNodeIDs, DelayedIndexing, DelayedIndexingClassList, ExtensionDirectories
 type: generated
 generated: exp:help:examples
 ---
 # site.ini [SearchSettings]
 
-The block `[SearchSettings]` of `settings/site.ini`, with 14 setting(s).
+The block `[SearchSettings]` of `settings/site.ini`, with 15 setting(s).
 
 > Settings for the search engine framework in Exponential  
 
@@ -182,6 +182,25 @@ Default: `60`.
 # settings/override/site.ini.append.php
 [SearchSettings]
 StopWordThresholdPercent=60
+*/ ?>
+```
+
+## ExcludedSubtreeNodeIDs
+
+> Subtrees kept out of search, one node id per line: the node and everything under it are never found by the  
+> built-in search engine (content/search, content/advancedsearch, fetch( 'content', 'search' ) and the search  
+> suggestions), whoever searches. An object is left out when its main node lies in such a subtree. Use it for a  
+> test or staging folder that has to stay readable but should not be found. The index itself is not changed: an  
+> id removed from the list is found again at once. Empty: nothing is left out.  
+
+Default: an empty list.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[SearchSettings]
+# an empty "ExcludedSubtreeNodeIDs[]" first replaces the shipped list; without it the items are added
+ExcludedSubtreeNodeIDs[]
 */ ?>
 ```
 

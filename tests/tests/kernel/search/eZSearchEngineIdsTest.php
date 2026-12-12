@@ -5,6 +5,9 @@
  *  SI-01 - subTreeNodeIDList(): each subtree cast to an integer, those above 0, no doubles; "1e3", " 5" and the
  *          like never reach the SQL as they were sent, and an id that is not above 0 leaves no stray comma
  *  SI-02 - The class attribute and the subtrees go into the query as integers
+ *  SI-03 - site.ini [SearchSettings] ExcludedSubtreeNodeIDs[]: shipped empty, and empty leaves nothing out (no query)
+ *  SI-04 - The excluded subtrees reach every query of the engine: the word queries and the "and" search types (through
+ *          the general filter), only after the empty search check, and the MongoDB branch
  *
  * No database. Run: php vendor/bin/phpunit tests/tests/kernel/search/eZSearchEngineIdsTest.php
  *
@@ -38,5 +41,30 @@ class eZSearchEngineIdsTest extends PHPUnit\Framework\TestCase
         $this->assertStringNotContainsString( "contentclass_attribute_id = '\$searchContentClassAttributeID'", $code );
         $this->assertStringContainsString( '$subTreeNodeIDList = self::subTreeNodeIDList( $subTreeArray );', $code );
         $this->assertStringNotContainsString( '$subTreeNodeSQL .= " $nodeID";', $code );
+    }
+
+    /** SI-03 */
+    public function testNoExcludedSubtreesByDefault()
+    {
+        $ini = eZINI::instance();
+        $this->assertTrue( $ini->hasVariable( 'SearchSettings', 'ExcludedSubtreeNodeIDs' ) );
+        $this->assertSame( array(), $ini->variable( 'SearchSettings', 'ExcludedSubtreeNodeIDs' ) );
+        $this->assertSame( array(), eZSearchEngine::excludedSubTreePathStrings() );
+        $this->assertSame( '', eZSearchEngine::excludedSubTreeSQL() );
+    }
+
+    /** SI-04 */
+    public function testExcludedSubtreesReachEveryQuery()
+    {
+        $code = (string)file_get_contents( 'kernel/search/plugins/ezsearchengine/ezsearchengine.php' );
+        $this->assertStringContainsString( "ezcontentobject_tree.path_string NOT LIKE '\$pathString%' AND ", $code );
+        $this->assertStringContainsString( '$this->GeneralFilter[\'subTreeSQL\'] = $subTreeSQL . $excludedSubTreeSQL;', $code );
+        $guard = strpos( $code, '!$subTreeSQL )' );
+        $append = strpos( $code, '$subTreeSQL .= $excludedSubTreeSQL;' );
+        $this->assertNotFalse( $guard );
+        $this->assertNotFalse( $append );
+        $this->assertGreaterThan( $guard, $append, 'an exclusion alone does not pass the empty search check' );
+        $this->assertStringContainsString( "\$treeMatch['\$nor']", $code );
+        $this->assertStringContainsString( "preg_match( '#^(/\\d+)+/\$#', \$row['path_string'] )", $code );
     }
 }
