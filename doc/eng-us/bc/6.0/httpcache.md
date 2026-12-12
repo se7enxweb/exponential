@@ -97,6 +97,8 @@ File `settings/httpcache.ini`, block `[HttpCacheSettings]`, scope: installation.
 | `CachedSiteAccesses[]` | `site` | Siteaccesses matched by host (map), by URI (`element`, `map`) or by `host_uri`; see "Which siteaccess" below. |
 | `MaxAge` | `3600` | Longest life of a page even if nothing purges it. A template's `cache_ttl` shortens it; `cache_ttl=0` keeps the page out, as it does the view cache. |
 | `StaleWhileRevalidate` | `60` | An expired (not purged) page is served as `STALE` while one request renders it again. |
+| `ClientStaleWhileRevalidate` | `0` | Seconds sent as `stale-while-revalidate=<n>` in the public `Cache-Control` of an answer to an anonymous visitor: a browser or a cache in front (a CDN) may answer with its expired copy at once while it fetches the new one. Never sent with a private answer, never past a page's own expiry (`{cache_until()}`). `0` sends nothing. |
+| `ClientStaleIfError` | `0` | The same as `stale-if-error=<n>`: the expired copy may be used while this server fails. |
 | `ContentChangePurges` | `all` | `all`: any content change purges every page. `tags`: only pages showing the changed objects, nodes, parents, and pages with query blocks. |
 | `QueryStringParameters[]` | none | Pages requested with any other query parameter are not cached. |
 | `TagHeader` | `disabled` | The purge tags of each page in one header, for a purging proxy in front or while debugging: `xkey` (Varnish xkey vmod), `Surrogate-Key` (Fastly), `Cache-Tag` (Cloudflare). Off by default: the tags name internal ids. `ProxyHeaders=enabled`, the setting before it, still means `xkey`. |
