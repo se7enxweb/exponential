@@ -506,7 +506,7 @@ f2ca9f0ba6ba3907c6329fdf324f3b91  design/admin/override/templates/windows_user.t
 57a6c6137002ae3eeaf1e05958ecb19a  design/admin/stylesheets/core.css
 e4286f3980c415c880cdb413793a0eea  design/admin/stylesheets/ezinfo.css
 1cd8e920055ad9befb850d5274973a52  design/admin/stylesheets/modules/content.css
-48e257b3057ab652644ca4a1f8dfd1dc  design/admin/stylesheets/modules/help.css
+ca62726bb45b47fc29c629e3be22fe01  design/admin/stylesheets/modules/help.css
 6fd4e6a77dd09b5708f0f6ff42bd7439  design/admin/stylesheets/modules/people.css
 4b0b806cff537310ab65c8c874b5538d  design/admin/stylesheets/modules/setup.css
 870f0f020eb45e6b5b306b731e3371bf  design/admin/stylesheets/modules/structure.css
@@ -1343,7 +1343,7 @@ a4ecb2603609410551c57783ef6f3c47  design/admin4/stylesheets/base.css
 79bfd7f0041431e3d99f1f446678dbc0  design/admin4/stylesheets/editor_content.css
 e26094514c3dac416b5fb6be0a9d9e21  design/admin4/stylesheets/ezinfo.css
 1cd8e920055ad9befb850d5274973a52  design/admin4/stylesheets/modules/content.css
-48e257b3057ab652644ca4a1f8dfd1dc  design/admin4/stylesheets/modules/help.css
+ca62726bb45b47fc29c629e3be22fe01  design/admin4/stylesheets/modules/help.css
 6fd4e6a77dd09b5708f0f6ff42bd7439  design/admin4/stylesheets/modules/people.css
 4b0b806cff537310ab65c8c874b5538d  design/admin4/stylesheets/modules/setup.css
 870f0f020eb45e6b5b306b731e3371bf  design/admin4/stylesheets/modules/structure.css
@@ -2448,7 +2448,7 @@ e6743fb91e31afb7d9ff3af21e2142af  design/standard/javascript/exp_passkey.js
 7f23da1cdf85dbe91fa4297eeaa51e87  design/standard/javascript/exp_print.js
 b8c91691f6f4c2a012fac6884a2523b7  design/standard/javascript/expdebugbar-head.js
 28ded16c3e8e8a1c6c1eab4b68f23558  design/standard/javascript/expdebugbar.js
-e999dfbc5213fda2c620cd165159f9d7  design/standard/javascript/exphelp.js
+dd8f19a6348b3f89ff5dac85017dbb4e  design/standard/javascript/exphelp.js
 603cddcdfbe3f90ca4c42bd0a0b2eca4  design/standard/javascript/expimagepick.js
 c9d4a91276689383a1be79bb68937c1d  design/standard/javascript/ezasynchronouspublishing.js
 c1f77f113c9e98c8d69676a294815077  design/standard/javascript/ezmedia_silverlight.js
@@ -3636,7 +3636,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-b9cbfbe4c4aafbfc766f44d1ddfd45c8  doc/changelogs/6.0/6.0.15.md
+921c3a3d80ceac07a27dbdbb28149c82  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -7204,7 +7204,7 @@ c07093f263cd19afba94ebf074a3f885  doc/eng-us/features/6.0/front-design-switch.md
 116827cf0f48e6e069ac9c1f5619c8b0  doc/eng-us/features/6.0/graph-databases.md
 568c5e89f55d04e0d286c7f676998799  doc/eng-us/features/6.0/graphql.md
 d764ef1d7e05fc5071e8521fe1dbe843  doc/eng-us/features/6.0/help-content.md
-6f76040d22d45061631359cc18017aec  doc/eng-us/features/6.0/help-system.md
+e7c856d0564f9d2c7e3adfc379b2fb65  doc/eng-us/features/6.0/help-system.md
 1497f038f1fb68bf320b385032fe2e31  doc/eng-us/features/6.0/hidden-admin-tabs.md
 67e2133c059b3294dd3d9275b167b820  doc/eng-us/features/6.0/icon-themes-in-extensions.md
 e890299f9120909171f1f5c8cdbf9fc7  doc/eng-us/features/6.0/image-aliases-on-demand.md
@@ -27721,7 +27721,7 @@ e3f742966fc3b02c3e53cc940a9b928d  kernel/private/classes/views/exphelp/pdf.php
 100e25bf958d11fc364e033253667865  kernel/private/classes/views/exphelp/search.php
 a11b4e93c69e3315884748755f941b90  kernel/private/classes/views/exphelp/state.php
 dcc3248a1741d952a221ca2ab63e864b  kernel/private/classes/views/exphelp/topic.php
-9c9e2ab059e67000db4342529b792658  kernel/private/classes/views/exphelp/viewer.php
+2835ea0af330f693cc3407d74f98d04f  kernel/private/classes/views/exphelp/viewer.php
 886607c33308d2af93e4ba68d2d5d194  kernel/private/classes/views/ezinfo/about.php
 585eaf351ac7e94f4cbeb309fabb5147  kernel/private/classes/views/ezinfo/copyright.php
 99c9a5f99353a75a569f65d8103db666  kernel/private/classes/views/ezinfo/isalive.php
@@ -29064,7 +29064,7 @@ db2bae948264a3a4af9be5be6760321b  settings/debugbar.ini
 b25da7c0f2550fe907c9d9c0e2cbbf2e  settings/design.ini
 b244336d7be89b1697f8232f4f0fe201  settings/editorpolicies.ini
 ab00f79238eebe7e595134867213df63  settings/error.ini
-340dd7e6e3ab0b7365e4555902f4b839  settings/exphelp.ini
+ad127112dcd49e09ac237446b40d4354  settings/exphelp.ini
 331bad2724bb4f402152f9736da436f7  settings/expqueue.ini
 4209ce0fc8d74237bef6f2415d450959  settings/extendedattributefilter.ini
 e87b6557bf97b4e7a43f052afcca7015  settings/ezxml.ini
@@ -30513,7 +30513,7 @@ f1ea84422ad0f3f99b671ef1b603f428  tests/tests/design/AdminFormErrorsTest.php
 c8d3e60caa160d5999861e051805ce47  tests/tests/design/AdminHelpFrameClassScopeTest.php
 5d2c42eebd2956c1525f286e4e067054  tests/tests/design/AdminHelpLanguageLineTest.php
 c3e6c6d20d8201f3eab228399108492a  tests/tests/design/AdminHelpLeftMenuTest.php
-4ae7e75c8fd948a67bfc7b01dc9127f2  tests/tests/design/AdminHelpScriptTest.php
+f01cf158104e3d760a0e48cd4efe970e  tests/tests/design/AdminHelpScriptTest.php
 9283688017ec1f10b67dc1e430a75f71  tests/tests/design/AdminHelpViewParametersOnlyTest.php
 239de08513b2b462e2303c69e0f6a4fb  tests/tests/design/AdminI18nStringTagsTest.php
 96a5b5b5969e46b81c71d79622bc1510  tests/tests/design/AdminIconsTest.php
@@ -30612,7 +30612,7 @@ e7f2cf5bab63f8efd977392d31350c7f  tests/tests/design/js/csp_popupmenu.js
 b24983c34e0ac1bf2b048fd6feb0a26a  tests/tests/design/js/csp_tinymce8.js
 98315311bc4ed172e4b5e80e6cf1c5ec  tests/tests/design/js/csp_tree.js
 ea2584f9208c35d5087694b08ebd88aa  tests/tests/design/js/editor_skin.js
-9a6ffacfd610b19aadef07320e8960ae  tests/tests/design/js/exphelp.js
+79a0f43af9143ed6fc83eb7cf35ae609  tests/tests/design/js/exphelp.js
 2cd02ee700265f54388571d31c52a9c3  tests/tests/design/js/first_paint.js
 3d6b833cb28bc11e5253fd161fc97006  tests/tests/design/js/language_states.js
 ea34845202a0b1a352b977d9366e4116  tests/tests/design/js/left_resize.js
@@ -33493,3 +33493,4 @@ e1a2df1b1a7f3c218dbbcbfc8e39f1a0  doc/eng-us/bc/6.0/velocity-worker-settings-and
 3381eaeb865fe3bf5655666a616e62d4  tests/tests/kernel/classes/expRequestObjectCacheDatabaseTest.php
 7c8e62f496222a33aafad7b8ed148e19  tests/tests/kernel/classes/expRequestObjectCacheTest.php
 46509c0180c91de9cab99c37907bf68f  tests/tests/kernel/classes/expVelocityWorkerSettingsTest.php
+d1690ad860c851fdb4dd34960d25c6c2  tests/tests/kernel/classes/help/expHelpViewerFoldedLongPageTest.php
