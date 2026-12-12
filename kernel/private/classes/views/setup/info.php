@@ -1416,6 +1416,8 @@ class Info extends \Exponential\Runnable\ModuleView
                     'hosts' => implode( ', ', array_keys( (array)$hcContract->config['hosts'] ) ),
                     'MaxAge' => (int)$hcContract->config['maxAge'] . ' s',
                     'ContentChangePurges' => (string)$hcIni->variable( 'HttpCacheSettings', 'ContentChangePurges' ),
+                    // who is stored and answered: every permission context, or anonymous visitors only
+                    'Scope' => $hcContract->scope(),
                     'sessions' => $hcContract->config['sessionSavePath'] !== ''
                         ? \ezpI18n::tr( 'design/admin/setup/info', 'files (signed-in visitors cached)' )
                         : \ezpI18n::tr( 'design/admin/setup/info', 'not readable before the kernel (signed-in visitors not served early)' ),
