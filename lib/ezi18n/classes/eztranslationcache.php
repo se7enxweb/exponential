@@ -24,16 +24,17 @@ class eZTranslationCache
     /** At most this many cache files are kept in the worker store; more empties it. */
     const WORKER_STORE_MAX = 4000;
 
-    /**
-     * @var array the translations read from cache files, kept for the rest of the process: path => array( stamp,
-     * root ). On Exponential Velocity a persistent worker serves thousands of requests and read every context file
-     * again on each (the request's tables are globals, gone at the next request). An entry is answered only while the
-     * file has the same modification time, change time, size and inode it had when it was read, so a rebuilt or
-     * removed cache (ezcache.php --clear-tag=translation, a deploy, another process) is read again at once. The path
-     * names the site's cache directory, the translation sources and the locale, so sites and siteaccesses with other
+    /*
+     * The translations read from cache files are kept for the rest of the process in the worker store of the kernel
+     * service container (expKernelServiceScope::$translations: path => array( stamp, root )), the one place that
+     * outlives a request on Exponential Velocity: the server puts every class static back to its warm-up value
+     * between two requests, so a static would forget them each time. A persistent worker serves thousands of
+     * requests and read every context file again on each. An entry is answered only while the file has the same
+     * modification time, change time, size and inode it had when it was read, so a rebuilt or removed cache
+     * (ezcache.php --clear-tag=translation, a deploy, another process) is read again at once. The path names the
+     * site's cache directory, the translation sources and the locale, so sites and siteaccesses with other
      * translations never share an entry. site.ini [RegionalSettings] TranslationWorkerCache.
      */
-    protected static $workerStore = array();
 
     /** @var array counters of the worker store for this process: hits, reads */
     public static $workerStats = array( 'hits' => 0, 'reads' => 0 );
@@ -217,10 +218,11 @@ eturn true if \a $locale can name a cache directory: a string of letters, digits
         $php = new eZPHPCreator( eZTranslationCache::cacheDirectory( $locale ), $cacheFileName );
         $path = $php->PHPDir . '/' . $php->PHPFile;
         $stamp = self::workerStamp( $php, $path );
-        if ( $stamp !== null && isset( self::$workerStore[$path] ) && self::$workerStore[$path][0] === $stamp )
+        $store = $stamp !== null ? expKernelServiceScope::worker() : null;
+        if ( $store !== null && isset( $store->translations[$path] ) && $store->translations[$path][0] === $stamp )
         {
             self::$workerStats['hits']++;
-            eZTranslationCache::setContextCache( $key, self::$workerStore[$path][1], $locale );
+            eZTranslationCache::setContextCache( $key, $store->translations[$path][1], $locale );
             return true;
         }
         $variables = $php->restore( array( 'info' => 'TranslationInfo',
@@ -229,12 +231,12 @@ eturn true if \a $locale can name a cache directory: a string of letters, digits
         if ( !isset($variables['cache-date']) || $variables['cache-date'] != self::CODE_DATE )
             return false;
         eZTranslationCache::setContextCache( $key, $variables['root'], $locale );
-        if ( $stamp !== null )
+        if ( $store !== null )
         {
             self::$workerStats['reads']++;
-            if ( count( self::$workerStore ) >= self::WORKER_STORE_MAX )
-                self::$workerStore = array();
-            self::$workerStore[$path] = array( $stamp, $variables['root'] );
+            if ( count( $store->translations ) >= self::WORKER_STORE_MAX )
+                $store->translations = array();
+            $store->translations[$path] = array( $stamp, $variables['root'] );
         }
         return true;
     }
@@ -287,7 +289,7 @@ eturn true if \a $locale can name a cache directory: a string of letters, digits
      */
     protected static function workerStamp( $php, $path )
     {
-        if ( $php->ClusteringEnabled || !self::workerStoreEnabled() )
+        if ( $php->ClusteringEnabled || !self::workerStoreEnabled() || !class_exists( 'expKernelServiceScope' ) )
             return null;
         // the file may have been rebuilt by another process since this one last looked
         clearstatcache( true, $path );
@@ -315,7 +317,8 @@ eturn true if \a $locale can name a cache directory: a string of letters, digits
      */
     static function clearWorkerStore()
     {
-        self::$workerStore = array();
+        if ( class_exists( 'expKernelServiceScope' ) && expKernelServiceScope::hasWorker() )
+            expKernelServiceScope::worker()->translations = array();
         self::$workerStats = array( 'hits' => 0, 'reads' => 0 );
     }
 
@@ -326,7 +329,8 @@ eturn true if \a $locale can name a cache directory: a string of letters, digits
      */
     static function workerStoreCount()
     {
-        return count( self::$workerStore );
+        return class_exists( 'expKernelServiceScope' ) && expKernelServiceScope::hasWorker()
+            ? count( expKernelServiceScope::worker()->translations ) : 0;
     }
 
     static function resetGlobals()

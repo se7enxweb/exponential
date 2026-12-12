@@ -3636,7 +3636,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-50c162ed54cc5af256341492a5348b99  doc/changelogs/6.0/6.0.15.md
+808414231d8bebc12a73c2ce6c74f6e0  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -26135,7 +26135,7 @@ f25c71773a0ecf45509a6d1c608bf545  kernel/classes/expjsonschemavalidator.php
 7260b77ba1d4ae2c0331d4929ddfec10  kernel/classes/expkernelservicecompiler.php
 60c04f07be339082218f1fbef2172539  kernel/classes/expkernelservicecontainer.php
 cdd3a2311c169a18185dc2ac4bcd3727  kernel/classes/expkernelservices.php
-3dee0bc600e596e82789e00b013480a6  kernel/classes/expkernelservicescope.php
+d6d51be8cb6bf7f66bf624366b7c4c6b  kernel/classes/expkernelservicescope.php
 54db65369ebf636106b8bce99d723936  kernel/classes/expkickstarter.php
 444b42e5222a4d611ce9c94d1d11df52  kernel/classes/expkickstarterini.php
 0f22d480c1cd0e47fc8f0f291ce597f9  kernel/classes/explayoutset.php
@@ -26303,7 +26303,7 @@ b9e9539994357e5af600405fdb5a31be  kernel/classes/ezsearch.php
 89718629cff51104be4687be5a7da2c4  kernel/classes/ezserializedobjectnamelist.php
 33e1c9c5d461edcc7dac79eb8df72615  kernel/classes/ezshippingmanager.php
 0e391dcc9919449db4862a6935e5b69f  kernel/classes/ezshopaccounthandler.php
-b29337729550eaa860fa86a378eec15a  kernel/classes/ezsiteaccess.php
+1d0417567a4548d1c8855cecf108e66a  kernel/classes/ezsiteaccess.php
 345d21a4c41ded0c56f1b83f1a422fa7  kernel/classes/ezsitedata.php
 154de98c81f7db5c53872a2e5808af58  kernel/classes/ezsiteinstaller.php
 2dfe608165d9d10247fb447d831c6ed9  kernel/classes/ezsslzone.php
@@ -28469,7 +28469,7 @@ ffe3611dc656890f3a466d2894712765  lib/ezi18n/classes/ezcodepage.php
 2fdb9fdb9d9b36db11377d07a690568b  lib/ezi18n/classes/ezrandomtranslator.php
 a190acbb44b288cc7fd1a63ea1525182  lib/ezi18n/classes/ezshuffletranslator.php
 2495665f29cfc3b2fa6b9a84e61ceca9  lib/ezi18n/classes/eztextcodec.php
-db32df9d83a019bd147cd05136e901bf  lib/ezi18n/classes/eztranslationcache.php
+5234866ded64679223dce2e5044396bc  lib/ezi18n/classes/eztranslationcache.php
 09e6c748ac4be0c141ea82c01f2bc363  lib/ezi18n/classes/eztranslatorgroup.php
 6011bdff95a38fdf4c047004ca86532a  lib/ezi18n/classes/eztranslatorhandler.php
 c0e2704cadc73daa1dc352611225f9f8  lib/ezi18n/classes/eztranslatormanager.php
@@ -28611,7 +28611,7 @@ b4970742c34f13ab1cdc4424eb9d377a  lib/ezutils/classes/ezfunctionhandler.php
 59062bf6da7cf4c909e3e06e79aa8fb8  lib/ezutils/classes/ezhttpfile.php
 ade8ed27f82b48d12a872236bc046e64  lib/ezutils/classes/ezhttppersistence.php
 f5a4eda6ea255ff017f34bec3f0ae2d4  lib/ezutils/classes/ezhttptool.php
-bb759a9afc1d8668da79c1d463d40878  lib/ezutils/classes/ezini.php
+75e6a21bcc750925fc124c5ef75b0039  lib/ezutils/classes/ezini.php
 6d5c6eca557126e6176f4f537017ea09  lib/ezutils/classes/ezinputvalidator.php
 5a862dffb5e227bcbdf8a6ed57c55a8c  lib/ezutils/classes/ezintegervalidator.php
 5829bb5f1dcdd7c4c2fa21dd1bf93add  lib/ezutils/classes/ezmail.php
@@ -33488,8 +33488,8 @@ c87f22924aa887b172d8a647d525e7e8  tests/tests/design/ImageEditUploadFirstTest.ph
 8a17bc8833d94d75489541d41207d4fb  tests/tests/kernel/classes/expVelocityCacheSessionCookiesTest.php
 c074d46fa2ebece4ba2999556a75ceb2  tests/tests/kernel/classes/httpcache/ezpHttpCacheAnonymousScopeTest.php
 6d116874b5715d57f8d8e85bf64102cf  doc/eng-us/bc/6.0/request-object-cache.md
-de5339fdd40215822af070f2a8f0dc33  doc/eng-us/bc/6.0/velocity-worker-settings-and-translations.md
+e1a2df1b1a7f3c218dbbcbfc8e39f1a0  doc/eng-us/bc/6.0/velocity-worker-settings-and-translations.md
 5b483bc8812617a7f29ca0419e6aed5a  kernel/classes/exprequestobjectcache.php
 3381eaeb865fe3bf5655666a616e62d4  tests/tests/kernel/classes/expRequestObjectCacheDatabaseTest.php
 7c8e62f496222a33aafad7b8ed148e19  tests/tests/kernel/classes/expRequestObjectCacheTest.php
-3b91c2a56a2c3576995e37f709a89e80  tests/tests/kernel/classes/expVelocityWorkerSettingsTest.php
+46509c0180c91de9cab99c37907bf68f  tests/tests/kernel/classes/expVelocityWorkerSettingsTest.php
