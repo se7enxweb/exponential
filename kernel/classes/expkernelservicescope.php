@@ -134,6 +134,14 @@ class expKernelServiceScope
     public $iniCheckedAt = 0;
 
     /**
+     * Translations read from the translation cache files: path => array( stamp, root ) (eZTranslationCache). Checked
+     * against the file at every use, so neither another generation nor flush() empties them.
+     *
+     * @var array
+     */
+    public $translations = array();
+
+    /**
      * Requests this worker store has seen (resetRequest() calls).
      *
      * @var int
