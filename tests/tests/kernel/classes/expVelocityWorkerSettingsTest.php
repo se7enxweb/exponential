@@ -9,6 +9,8 @@
  *        store (INI objects and memo) when a file changed, keeps it otherwise; other modes never look
  *  VW-03 WorkerScope=auto: enabled with EZP_INI_FILEMTIME_CHECK false, checked only in a persistent worker, else off;
  *        the shipped settings
+ *  VW-05 a settings file read directly (ezini() with a path) is kept in an attached worker store and handed out as a
+ *        copy; without a store every call builds its own object, as before
  *  VW-04 eZTranslationCache: a context read from a cache file is kept for the process and handed out again while
  *        the file is the same; a rebuilt file is read again; expireCache() forgets the store; with
  *        TranslationWorkerCache=disabled nothing is kept
@@ -173,6 +175,11 @@ class expVelocityWorkerSettingsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'hits' => 0, 'reads' => 1 ), eZTranslationCache::$workerStats );
         $this->assertSame( array( 'a' => 'one' ), $this->readContext( $locale, 'design/test' ) );
         $this->assertSame( array( 'hits' => 1, 'reads' => 1 ), eZTranslationCache::$workerStats, 'the second request reads no file' );
+        // kept in the worker store, the one place Exponential Velocity does not reset between requests (it puts every
+        // class static back to its warm-up value)
+        $this->assertSame( 1, count( expKernelServiceScope::worker()->translations ) );
+        $kept = expKernelServiceScope::worker()->translations;
+        $this->assertSame( array( 'a' => 'one' ), reset( $kept )[1] );
 
         // rebuilt (a cache clear and a new build, another process): read again at once
         $this->writeContext( $locale, 'design/test', array( 'a' => 'one', 'b' => 'two, rebuilt' ) );
@@ -190,6 +197,43 @@ class expVelocityWorkerSettingsTest extends PHPUnit\Framework\TestCase
         $method = new ReflectionMethod( 'eZTSTranslator', 'expireCache' );
         $source = implode( '', array_slice( file( $method->getFileName() ), $method->getStartLine() - 1, $method->getEndLine() - $method->getStartLine() + 1 ) );
         $this->assertStringContainsString( 'eZTranslationCache::clearWorkerStore()', $source, 'expireCache() forgets the store' );
+    }
+
+    // ---- VW-05 ----------------------------------------------------------------------------------
+
+    public function testDirectAccessKeptInAttachedStore()
+    {
+        $dir = 'var/tmp/' . basename( $this->tmp ) . '/sa';
+        mkdir( dirname( __DIR__, 4 ) . '/' . $dir, 0777, true );
+        file_put_contents( dirname( __DIR__, 4 ) . '/' . $dir . '/site.ini.append.php', "<?php /*\n[Test]\nA=1\n*/ ?>\n" );
+        $cwd = getcwd();
+        chdir( dirname( __DIR__, 4 ) );
+        $store = ( new ReflectionClass( 'expKernelServiceScope' ) )->newInstanceWithoutConstructor();
+        $store->ini = array();
+        $store->generation = 'g1';
+        try
+        {
+            $free = eZINI::instance( 'site.ini.append.php', $dir, null, null, null, true );
+            $this->assertSame( '1', $free->variable( 'Test', 'A' ) );
+            $this->assertSame( array(), $store->ini, 'no store attached: nothing kept' );
+
+            eZINI::attachSharedStore( $store, 'sa:test|g1' );
+            $first = eZINI::instance( 'site.ini.append.php', $dir, null, null, null, true );
+            $this->assertArrayHasKey( 'direct|g1', $store->ini );
+            $this->assertCount( 1, $store->ini['direct|g1'] );
+            $second = eZINI::instance( 'site.ini.append.php', $dir, null, null, null, true );
+            $this->assertNotSame( $first, $second, 'every caller gets a copy' );
+            $this->assertSame( '1', $second->variable( 'Test', 'A' ) );
+            $second->setVariable( 'Test', 'A', '2' );
+            $this->assertSame( '1', eZINI::instance( 'site.ini.append.php', $dir, null, null, null, true )->variable( 'Test', 'A' ),
+                               'a change to one copy stays in it' );
+            $this->assertCount( 1, $store->ini['direct|g1'] );
+        }
+        finally
+        {
+            eZINI::releaseSharedStore();
+            chdir( $cwd );
+        }
     }
 
     public function testTranslationWorkerCacheDisabled()
