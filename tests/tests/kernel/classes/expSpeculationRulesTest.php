@@ -154,10 +154,12 @@ class expSpeculationRulesTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( '[rel~=nofollow]' ), self::excludedSelectors( $rules ) );
     }
 
-    public function testPrerenderModeNamesOnlyPrerender()
+    public function testPrerenderModeFallsBackToPrefetchForTheSameLinks()
     {
-        $rules = expSpeculationRules::rules( self::on( array( 'mode' => 'prerender' ) ) );
-        $this->assertSame( array( 'prerender' ), array_keys( $rules ) );
+        $rules = expSpeculationRules::rules( self::on( array( 'mode' => 'prerender', 'exclude_paths' => array( '/user/*' ) ) ) );
+        $this->assertSame( array( 'prerender', 'prefetch' ), array_keys( $rules ) );
+        $this->assertSame( $rules['prerender'], $rules['prefetch'] );
+        $this->assertSame( array( 'prefetch' ), array_keys( expSpeculationRules::rules( self::on() ) ), 'prefetch names prefetch only' );
     }
 
     public function testNoExclusionsMeansOnlyTheSameOriginCondition()

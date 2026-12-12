@@ -96,6 +96,9 @@ The JSON escapes `<`, `>` and `&`, so no setting can close the `<script>` elemen
 
 ## Prefetch or prerender
 
+A `prerender` rule set names the same links for `prefetch` too: where the browser does not prerender (its limit of
+pages reached, prerendering switched off in its settings, developer tools open) it still has the HTML ahead.
+
 Choose `prerender` only after checking every page type of the siteaccess:
 
 - no counter, vote, "seen" marker or other write happens when a page **loads** (server side or in its scripts);

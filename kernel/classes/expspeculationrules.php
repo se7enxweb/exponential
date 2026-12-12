@@ -10,7 +10,8 @@
 /**
  * Hover preloading of a site's own links with the browser's Speculation Rules API: a page tells the browser, in a
  * <script type="speculationrules"> block, which of its links it may fetch (prefetch) or load and render (prerender)
- * ahead of the click. With the eagerness "moderate" the browser does so when the pointer rests on a link for about
+ * ahead of the click; a prerender rule set names the same links for prefetch too, the fallback where the browser
+ * does not prerender. With the eagerness "moderate" the browser does so when the pointer rests on a link for about
  * 200 ms, or when a finger touches it; the click then shows a page that is already there. Browsers without the API
  * ignore the block.
  *
@@ -152,15 +153,16 @@ class expSpeculationRules
             $conditions[] = array( 'not' => array( 'href_matches' => $paths ) );
         if ( $s['exclude_selectors'] !== array() )
             $conditions[] = array( 'not' => array( 'selector_matches' => $s['exclude_selectors'] ) );
-        return array(
-            $s['mode'] => array(
-                array(
-                    'source' => 'document',
-                    'where' => array( 'and' => $conditions ),
-                    'eagerness' => $s['eagerness'],
-                ),
+        $rule = array(
+            array(
+                'source' => 'document',
+                'where' => array( 'and' => $conditions ),
+                'eagerness' => $s['eagerness'],
             ),
         );
+        // prerender also names the same links for prefetch: where the browser does not prerender (its limit of
+        // pages reached, prerendering switched off, developer tools open) it still has the page's HTML ahead.
+        return $s['mode'] === 'prerender' ? array( 'prerender' => $rule, 'prefetch' => $rule ) : array( 'prefetch' => $rule );
     }
 
     /**
