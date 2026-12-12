@@ -12,6 +12,7 @@
  *          under Scope=anonymous, whatever the page's cache_ttl; POST, other methods and cache_ttl=0 never store
  *  AS-07 — The store decision changes nothing on a siteaccess that is not cached, and nothing under Scope=all
  *  AS-08 — An answer to an anonymous visitor keeps Vary: Accept-Encoding, Cookie
+ *  AS-09 — A server with other session storage writes its scope into the contract it keeps, nothing else
  *
  * No database, no kernel: the contract is pure PHP, the listener's decision a pure function.
  *
@@ -239,5 +240,36 @@ class ezpHttpCacheAnonymousScopeTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'Accept-Encoding, Cookie', $hit[1]['Vary'] );
         $meta = array( 'etag' => 'e', 'created' => time(), 'expires' => null, 'maxAge' => 3600 );
         $this->assertSame( 'Accept-Encoding, Cookie', ezpHttpCacheListener::sharedAnswerHeaders( $meta )['Vary'] );
+    }
+
+    /**
+     * AS-09: a contract on disk written by a server with other session storage (before Scope existed) gets the scope
+     * of this server's settings; its session storage and everything else stay. The early exit then never answers a
+     * signed-in visitor from it.
+     */
+    public function testAServerWithOtherSessionStorageWritesItsScopeIntoTheContract()
+    {
+        $existing = $this->contract()->config;
+        unset( $existing['scope'] );
+        $existing['sessionSavePath'] = '/elsewhere/sessions';
+        $mine = $this->contract( array( 'scope' => 'anonymous', 'sessionSavePath' => '',
+                                        'sessionRedis' => array( '127.0.0.1', 6379, 'PHPREDIS_SESSION:', 0 ) ) )->config;
+        $this->assertTrue( ezpHttpCacheListener::storageDiffers( $existing, $mine ) );
+
+        $kept = ezpHttpCacheListener::withScopeOf( $existing, $mine );
+        $this->assertSame( 'anonymous', $kept['scope'] );
+        $this->assertSame( '/elsewhere/sessions', $kept['sessionSavePath'], 'the session storage stays the writer\'s' );
+        $this->assertSame( array_diff_key( $existing, array( 'scope' => 1 ) ), array_diff_key( $kept, array( 'scope' => 1 ) ) );
+        $this->assertNull( ezpHttpCacheListener::withScopeOf( $kept, $mine ), 'nothing to write when the scope is the same' );
+        $back = ezpHttpCacheListener::withScopeOf( $kept, array( 'scope' => 'all' ) );
+        $this->assertSame( 'all', $back['scope'], 'switching back reaches the contract too' );
+
+        // the early exit reads the file
+        file_put_contents( $this->dir . '/contract.php', ezpHttpCacheListener::contractSource( $kept ) );
+        $c = ezpHttpCacheContract::fromDir( $this->dir );
+        $this->assertSame( 'anonymous', $c->scope() );
+        $this->storePages( $c );
+        $this->assertNull( $c->serve( $this->request( array( 'is_logged_in' => 'true', 'eZSESSID' => str_repeat( 'b', 26 ) ) ) ) );
+        $this->assertSame( ezpHttpCacheContract::SIGNED_IN_REASON, $c->lastReason );
     }
 }
