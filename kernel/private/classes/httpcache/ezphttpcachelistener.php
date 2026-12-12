@@ -100,26 +100,65 @@ class ezpHttpCacheListener
         if ( $existing && self::storageDiffers( $existing->config, $config ) )
         {
             self::$sessionStorageDiffers = true;
+            // Scope is a setting of the installation, the same for every server, unlike the session storage: this
+            // server still writes it into the contract it keeps. Otherwise a contract written before Scope=anonymous
+            // (by a server with other session storage) kept the early exit and Velocity answering signed-in visitors.
+            $kept = self::withScopeOf( $existing->config, $config );
+            if ( $kept !== null )
+            {
+                self::writeContract( $dir, $file, $kept );
+                $existing = new ezpHttpCacheContract( $kept );
+            }
             return self::$contract = $existing;
         }
-        $php = "<?php\n// Written by ezpHttpCacheListener from httpcache.ini; do not edit.\nreturn " . var_export( $config, true ) . ";\n";
+        $php = self::contractSource( $config );
         if ( @file_get_contents( $file ) !== $php )
         {
             // Switched back on: while it was off nothing listened for changes,
             // so nothing stored before can be trusted.
             $wasOff = is_file( $file ) && !$existing;
-            $c = new ezpHttpCacheContract( $config );
-            $c->ensureDir( $dir );
-            $c->atomicWrite( $file, $php );
-            @chmod( $file, eZFile::fileMode( 0640 ) );
-            // The early exit includes it; OPcache would keep the old one for
-            // up to opcache.revalidate_freq seconds.
-            if ( function_exists( 'opcache_invalidate' ) )
-                @opcache_invalidate( $file, true );
+            $c = self::writeContract( $dir, $file, $config );
             if ( $wasOff )
                 $c->bumpGeneration();
         }
         return self::$contract = new ezpHttpCacheContract( $config );
+    }
+
+    /**
+     * The configuration a server with other session storage keeps (pure): the one on disk with the scope of this
+     * server's settings, or null when the scope is the same already. Only the scope is taken over; the session
+     * storage, keys and everything else stay those of the server that wrote it.
+     *
+     * @param array $existing the configuration of the contract on disk
+     * @param array $config the configuration of this server (buildConfig())
+     * @return array|null
+     */
+    public static function withScopeOf( array $existing, array $config )
+    {
+        $scope = ezpHttpCacheContract::scopeOf( $config['scope'] ?? '' );
+        if ( ezpHttpCacheContract::scopeOf( $existing['scope'] ?? '' ) === $scope )
+            return null;
+        $existing['scope'] = $scope;
+        return $existing;
+    }
+
+    /** The source of contract.php for a configuration (pure). */
+    public static function contractSource( array $config )
+    {
+        return "<?php\n// Written by ezpHttpCacheListener from httpcache.ini; do not edit.\nreturn " . var_export( $config, true ) . ";\n";
+    }
+
+    private static function writeContract( $dir, $file, array $config )
+    {
+        $c = new ezpHttpCacheContract( $config );
+        $c->ensureDir( $dir );
+        $c->atomicWrite( $file, self::contractSource( $config ) );
+        @chmod( $file, eZFile::fileMode( 0640 ) );
+        // The early exit includes it; OPcache would keep the old one for
+        // up to opcache.revalidate_freq seconds.
+        if ( function_exists( 'opcache_invalidate' ) )
+            @opcache_invalidate( $file, true );
+        return $c;
     }
 
     private static function buildConfig( eZINI $ini, $dir )

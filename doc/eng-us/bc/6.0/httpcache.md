@@ -134,6 +134,9 @@ Scope=anonymous
   nginx and Velocity in front keep apart what they keep by cookie as before.
 - **Switching** between `all` and `anonymous` rewrites `contract.php` on the next request of a cached siteaccess; the
   pages kept for role contexts are no longer answered and go with the next purge or garbage collection.
+- **Several servers with other session storage** (an FPM pool with redis sessions beside one with files): the server
+  that keeps the contract another one wrote still writes the scope into it, and nothing else, so the early exit and
+  Velocity of every server follow the scope of the settings.
 - **Setup > System information** shows the scope in the settings of the HTTP cache box.
 
 To check it: an anonymous reload says `X-Exp-Cache: HIT`; signed in, every page says `BYPASS (signed in,
