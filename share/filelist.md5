@@ -3636,7 +3636,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-9b6e29431dd111dad7614a9d2d3e13a5  doc/changelogs/6.0/6.0.15.md
+b5ea3c9edc8772338a0a62308aa142c3  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -26134,8 +26134,8 @@ f25c71773a0ecf45509a6d1c608bf545  kernel/classes/expjsonschemavalidator.php
 5df8e2e123e81fe5860343829a3c4875  kernel/classes/expkernelextensionoverridelist.php
 7260b77ba1d4ae2c0331d4929ddfec10  kernel/classes/expkernelservicecompiler.php
 60c04f07be339082218f1fbef2172539  kernel/classes/expkernelservicecontainer.php
-ea2ac584c29921333e5bcd36e889d4d4  kernel/classes/expkernelservices.php
-228bf2f4d186549465f4670778f0dcc9  kernel/classes/expkernelservicescope.php
+cdd3a2311c169a18185dc2ac4bcd3727  kernel/classes/expkernelservices.php
+3dee0bc600e596e82789e00b013480a6  kernel/classes/expkernelservicescope.php
 54db65369ebf636106b8bce99d723936  kernel/classes/expkickstarter.php
 444b42e5222a4d611ce9c94d1d11df52  kernel/classes/expkickstarterini.php
 0f22d480c1cd0e47fc8f0f291ce597f9  kernel/classes/explayoutset.php
@@ -28469,11 +28469,11 @@ ffe3611dc656890f3a466d2894712765  lib/ezi18n/classes/ezcodepage.php
 2fdb9fdb9d9b36db11377d07a690568b  lib/ezi18n/classes/ezrandomtranslator.php
 a190acbb44b288cc7fd1a63ea1525182  lib/ezi18n/classes/ezshuffletranslator.php
 2495665f29cfc3b2fa6b9a84e61ceca9  lib/ezi18n/classes/eztextcodec.php
-6ce8071d457377aaf9a61d37b9da800b  lib/ezi18n/classes/eztranslationcache.php
+db32df9d83a019bd147cd05136e901bf  lib/ezi18n/classes/eztranslationcache.php
 09e6c748ac4be0c141ea82c01f2bc363  lib/ezi18n/classes/eztranslatorgroup.php
 6011bdff95a38fdf4c047004ca86532a  lib/ezi18n/classes/eztranslatorhandler.php
 c0e2704cadc73daa1dc352611225f9f8  lib/ezi18n/classes/eztranslatormanager.php
-0fe97a9f80639ddf5887ba3f4a277c57  lib/ezi18n/classes/eztstranslator.php
+4a6e40bc7d024ca8aa0a6da255d5fd52  lib/ezi18n/classes/eztstranslator.php
 3ea3f3b89c189775621fd18ed33f7721  lib/ezi18n/classes/ezutf8codec.php
 756ed3901d75d83de91982367614583e  lib/ezimage/classes/expimagefocalpoint.php
 645a1c20b9b5254c03dc858f8c751e8a  lib/ezimage/classes/expsvgsanitizer.php
@@ -28611,7 +28611,7 @@ b4970742c34f13ab1cdc4424eb9d377a  lib/ezutils/classes/ezfunctionhandler.php
 59062bf6da7cf4c909e3e06e79aa8fb8  lib/ezutils/classes/ezhttpfile.php
 ade8ed27f82b48d12a872236bc046e64  lib/ezutils/classes/ezhttppersistence.php
 f5a4eda6ea255ff017f34bec3f0ae2d4  lib/ezutils/classes/ezhttptool.php
-280ee9517d762c22b045b236c2d2aca6  lib/ezutils/classes/ezini.php
+bb759a9afc1d8668da79c1d463d40878  lib/ezutils/classes/ezini.php
 6d5c6eca557126e6176f4f537017ea09  lib/ezutils/classes/ezinputvalidator.php
 5a862dffb5e227bcbdf8a6ed57c55a8c  lib/ezutils/classes/ezintegervalidator.php
 5829bb5f1dcdd7c4c2fa21dd1bf93add  lib/ezutils/classes/ezmail.php
@@ -29076,7 +29076,7 @@ dbf595563aaff6035bb474fb7b00247d  settings/httpcache.ini
 23933bf2a339997bfa0b5571b5bcc123  settings/icon.ini
 cb1b4696dd76b14348c3fb0717259e02  settings/image.ini
 4a4a4433b13da984646838763e782bad  settings/ini.ini
-84963915c9c37378e037c332dc8f57f3  settings/kernelservices.ini
+b74660ada5f64549a73928f9c68f8286  settings/kernelservices.ini
 4094f4d8d8196671ae412f5b99cb3ede  settings/layout.ini
 ba0c39f06c1735dda504b831ab1f89ef  settings/ldap.ini
 ba6e66cae9f5129ae41b55cec743f423  settings/logfile.ini
@@ -29101,7 +29101,7 @@ f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
 b75d6cc4813cbfb205d287d31c50890a  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
 536ebb4ea06f8573c443632e889207d9  settings/shopaccount.ini
-c0abbc2c1b426e2f70279f7d7d458fa0  settings/site.ini
+d4ceec3c24ff86390df2b9ce828a2166  settings/site.ini
 6ab42322e9bd79fffa4d3ff3e7876b61  settings/siteaccess/mysite/override.ini.append
 2f9737c378b44049bb74006cdbae6bb9  settings/siteaccess/mysite/site.ini.append
 459570c4f6e440a4f8fdc53cc37675b2  settings/siteaccess/plain/override.ini.append
@@ -33490,3 +33490,5 @@ c87f22924aa887b172d8a647d525e7e8  tests/tests/design/ImageEditUploadFirstTest.ph
 5b483bc8812617a7f29ca0419e6aed5a  kernel/classes/exprequestobjectcache.php
 3381eaeb865fe3bf5655666a616e62d4  tests/tests/kernel/classes/expRequestObjectCacheDatabaseTest.php
 7c8e62f496222a33aafad7b8ed148e19  tests/tests/kernel/classes/expRequestObjectCacheTest.php
+de5339fdd40215822af070f2a8f0dc33  doc/eng-us/bc/6.0/velocity-worker-settings-and-translations.md
+3b91c2a56a2c3576995e37f709a89e80  tests/tests/kernel/classes/expVelocityWorkerSettingsTest.php
