@@ -3697,6 +3697,7 @@
     "funktionen/6.0/soap-client-tls.md": "features/6.0/soap-client-tls.md",
     "funktionen/6.0/sortierung-der-bestellliste.md": "features/6.0/order-list-sorting.md",
     "funktionen/6.0/spaltenorientierte-datenbanken.md": "features/6.0/columnar-databases.md",
+    "funktionen/6.0/speculation-rules.md": "features/6.0/speculation-rules.md",
     "funktionen/6.0/sqlite-datenbank.md": "features/6.0/sqlite-database.md",
     "funktionen/6.0/sqlite-dfs-cluster.md": "features/6.0/sqlite-dfs-cluster.md",
     "funktionen/6.0/sqlserver-datenbanktreiber.md": "features/6.0/sqlserver-database-driver.md",
