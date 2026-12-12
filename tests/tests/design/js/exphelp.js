@@ -272,6 +272,28 @@ const out = (name, data) => cases.push(Object.assign({ name }, data));
             controls: toggles.map((b) => b.getAttribute('aria-controls')) });
     }
     {
+        // a long page folded by the server (Viewer::folded()): section two arrives in div.a4-help-section hidden="until-found"
+        const folded = VIEWER.replace('<h3 id="deep">', '<div class="a4-help-section" id="two-section" hidden="until-found"><h3 id="deep">')
+            .replace('</details>', '</details></div>');
+        const h = setup(folded, { tops: { one: -200, two: 50, deep: 300 } });
+        const d = h.document;
+        const toggles = d.querySelectorAll('[data-exphelp-collapse]');
+        const sections = d.querySelectorAll('.a4-help-section');
+        const before = toggles.map((b) => b.getAttribute('aria-expanded'));
+        const label = toggles[1].getAttribute('aria-label');
+        const nested = d.querySelectorAll('.a4-help-section .a4-help-section').length;
+        const foldedHasDeep = !!d.getElementById('two-section').querySelector('#deep');
+        h.sandbox.location.hash = '#deep';
+        (h.winListeners.hashchange || []).forEach((fn) => fn());
+        const opened = { expanded: toggles[1].getAttribute('aria-expanded'), hidden: sections[1].hidden };
+        d.dispatch('click', toggles[1], {});
+        const closedAgain = { expanded: toggles[1].getAttribute('aria-expanded'), hidden: sections[1].hidden };
+        sections[1].hidden = false;   // what the browser does on a find-in-page match before beforematch
+        d.dispatch('beforematch', sections[1], {});
+        out('collapse folded', { toggles: toggles.length, sections: sections.length, before, label, nested, foldedHasDeep, opened, closedAgain,
+            afterMatch: toggles[1].getAttribute('aria-expanded'), controls: toggles[1].getAttribute('aria-controls') });
+    }
+    {
         const h = setup(VIEWER, { tops: { one: -200, two: 50, deep: 300 } });
         const d = h.document;
         const current = () => d.querySelectorAll('[data-exphelp-toc] a').filter((a) => a.getAttribute('aria-current') === 'location').map((a) => a.id);

@@ -13,7 +13,11 @@ if you write documentation (in `doc/` or in an extension) that should show up in
 - **Help pages** (`/exphelp/viewer/<page>`): every git-tracked Markdown and text file under `doc/`, rendered with
   headings, a table of contents, tables, callouts, highlighted code and images, with the navigation of its section,
   the previous and next page, and a link to the file on GitHub. `<page>` is the path below `doc/`
-  (`/exphelp/viewer/features/6.0/help-system.md`).
+  (`/exphelp/viewer/features/6.0/help-system.md`). A long page comes folded: with more h2 sections than
+  `exphelp.ini [ViewerSettings] FoldSectionsAbove` (40), the sections after the first `OpenSections` (2) are sent closed
+  (`hidden="until-found"`), so the browser lays out only the open ones, and "On this page" lists the h2 headings only.
+  Each section keeps its show/hide button; find in page and a link to a heading open a closed section. The 6.0.15
+  changelog (720 sections, 2.6 MB of HTML) needed 13 s of a phone's processor unfolded and under 2 s folded.
 - **Search** (`/exphelp/search/(q)/<words>`, see "Finding a page"): finds pages by title, headings and text, with filters for audience, category
   and type. The search field of the help pages shows results while you type; press `/` to focus it.
 - **User manual** (`/exphelp/viewer/help/manual/README.md`, the category **User manual**): one page per question about

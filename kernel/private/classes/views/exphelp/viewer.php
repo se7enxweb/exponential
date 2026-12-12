@@ -10,7 +10,8 @@
  * page: en-US, de-DE), help_page_dir (ltr, rtl), help_fallback (the page is not translated into the reader's language yet and is shown in
  * another), help_reader_language and help_page_language (their names, translated), help_reading (the "Reading in"
  * control, expHelp::reading()), help_original_url, help_original_language and help_original_view (readingVariables():
- * /(lang)/eng-us shows the English original of a page to a reader of another language). An address that names a file
+ * /(lang)/eng-us shows the English original of a page to a reader of another language). A long page comes folded
+ * (folded(): its later sections in the page but hidden="until-found"). An address that names a file
  * (doc/eng-us/<id>, ger-de/<translated path>, and the old doc/en/us/<id>, en/us/<id>, de/<translated path>) redirects to the page id.
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -60,6 +61,13 @@ class Viewer extends \Exponential\Runnable\ModuleView
             return $Module->handleError( \eZError::KERNEL_NOT_FOUND, 'kernel' );
 
         $rendered = self::rendered( $index, $document, $id, $source );
+        // a long page (the 6.0.15 changelog: 720 sections, 2.6 MB) folds its later sections, so a browser lays out only
+        // the open ones; find in page and links to a heading still reach the folded ones
+        $folded = self::folded( $rendered['html'], $rendered['toc'],
+                                (int)\expHelp::setting( 'ViewerSettings', 'FoldSectionsAbove', 40 ),
+                                (int)\expHelp::setting( 'ViewerSettings', 'OpenSections', 2 ) );
+        $rendered['html'] = $folded['html'];
+        $rendered['toc'] = $folded['toc'];
         $categories = \expHelp::translatedNames( $index->categories() );
         $neighbours = $index->neighbours( $id );
         $editBase = (string)\expHelp::setting( 'HelpSettings', 'EditBaseURL', '' );
@@ -300,6 +308,92 @@ class Viewer extends \Exponential\Runnable\ModuleView
             }
         }
         return $rendered;
+    }
+
+    /**
+     * A long page folded: with more h2 sections than $above (0: never), the content after each h2 heading of the page's
+     * top level, from the ($open + 1)th on, is wrapped in <div class="a4-help-section" id="<heading id>-section"
+     * hidden="until-found">, and the table of contents keeps its h2 entries only. The browser lays out and paints only
+     * the open sections; find in page and a link to a heading (#anchor) open a folded one by themselves (the
+     * beforematch event), exphelp.js gives each section its show/hide button and opens the section of a link in a
+     * browser without until-found. A page whose headings are not all on its top level (an h2 in a list or a quote) is
+     * left as it is. The PDF (expHelpPdf) renders the page itself and is not folded.
+     *
+     * @param string $html the rendered page (expHelpMarkdownRenderer: <div class="a4-help-body">...</div>)
+     * @param array $toc its headings (level, text, anchor)
+     * @param int $above fold a page with more h2 sections than this; 0: never
+     * @param int $open the sections left open at the top
+     * @return array html, toc, folded (bool)
+     */
+    public static function folded( $html, array $toc, $above, $open )
+    {
+        $same = array( 'html' => $html, 'toc' => $toc, 'folded' => false );
+        $above = (int)$above;
+        $open = max( 0, (int)$open );
+        if ( $above <= 0 || substr_count( $html, '<h2' ) <= $above )
+            return $same;
+        // the block elements that can hold an h2; an h2 inside one of them is not on the top level
+        if ( !preg_match_all( '#<(/?)(div|blockquote|details|section|ul|ol|li|table|aside|figure|nav|article|h2)\b[^>]*>#i', $html, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE ) )
+            return $same;
+        $depth = 0;
+        $base = null;   // the depth inside the page's own wrapper (a4-help-body), 0 without one
+        $heads = array();   // [offset of <h2, offset after its </h2>, id]
+        $end = strlen( $html );
+        $openHead = null;
+        foreach ( $m as $tag )
+        {
+            $name = strtolower( $tag[2][0] );
+            $closing = $tag[1][0] === '/';
+            $at = $tag[0][1];
+            if ( $name === 'h2' )
+            {
+                if ( !$closing )
+                {
+                    if ( $depth !== ( $base === null ? 0 : $base ) || !preg_match( '#\sid="([^"]+)"#', $tag[0][0], $id ) )
+                        return $same;
+                    $openHead = array( $at, null, $id[1] );
+                }
+                elseif ( $openHead !== null )
+                {
+                    $openHead[1] = $at + strlen( $tag[0][0] );
+                    $heads[] = $openHead;
+                    $openHead = null;
+                }
+                continue;
+            }
+            if ( $closing )
+            {
+                $depth--;
+                if ( $base !== null && $depth === $base - 1 )
+                {
+                    $end = $at;   // the wrapper's own end
+                    break;
+                }
+                continue;
+            }
+            if ( $base === null && $at === strspn( $html, " \t\r\n" ) && $name === 'div' && strpos( $tag[0][0], 'a4-help-body' ) !== false )
+                $base = 1;
+            $depth++;
+        }
+        if ( count( $heads ) <= $above )
+            return $same;
+        $out = substr( $html, 0, $heads[0][0] );
+        foreach ( $heads as $i => $head )
+        {
+            $next = isset( $heads[$i + 1] ) ? $heads[$i + 1][0] : $end;
+            $out .= substr( $html, $head[0], $head[1] - $head[0] );
+            $body = substr( $html, $head[1], $next - $head[1] );
+            $out .= $i < $open ? $body
+                  : '<div class="a4-help-section" id="' . htmlspecialchars( $head[2] . '-section', ENT_QUOTES, 'UTF-8' ) . '" hidden="until-found">' . $body . '</div>';
+        }
+        $out .= substr( $html, $end );
+        $short = array();
+        foreach ( $toc as $entry )
+        {
+            if ( !isset( $entry['level'] ) || (int)$entry['level'] <= 2 )
+                $short[] = $entry;
+        }
+        return array( 'html' => $out, 'toc' => $short, 'folded' => true );
     }
 
     /**
