@@ -242,10 +242,8 @@ class eZXMLOutputHandler
         $linkIDArray = array_values( array_unique( array_filter( array_map( 'intval', $this->getAttributeValueArray( 'link', 'url_id' ) ) ) ) );
         if ( count( $linkIDArray ) > 0 )
         {
-            $inIDSQL = implode( ', ', $linkIDArray );
-
-            $db = eZDB::instance();
-            $linkArray = $db->arrayQuery( "SELECT * FROM ezurl WHERE id IN ( $inIDSQL ) " );
+            // read once per request: the same text is often rendered in more than one view of a page
+            $linkArray = eZURL::fetchRowsByIDList( $linkIDArray );
 
             foreach ( $linkArray as $linkRow )
             {

@@ -491,11 +491,21 @@ class eZUser extends eZPersistentObject
     {
         if ( !$id )
             return null;
-        
-        return eZPersistentObject::fetchObject( eZUser::definition(),
-                                                null,
-                                                array( "contentobject_id" => $id ),
-                                                $asObject );
+        if ( !is_numeric( $id ) || !expRequestObjectCache::enabledFor( eZUser::definition() ) )
+            return eZPersistentObject::fetchObject( eZUser::definition(),
+                                                    null,
+                                                    array( "contentobject_id" => $id ),
+                                                    $asObject );
+
+        // The row is read once per request (expRequestObjectCache): the creator and the owner of every story line
+        // of a front page were asked for again and again. Every caller gets an object of its own.
+        $row = expRequestObjectCache::remember( 'user', (int)$id, function() use ( $id ) {
+            $row = eZPersistentObject::fetchObject( eZUser::definition(), null, array( "contentobject_id" => (int)$id ), false );
+            return is_array( $row ) ? $row : null;
+        } );
+        if ( !is_array( $row ) )
+            return null;
+        return $asObject ? new eZUser( $row ) : $row;
     }
 
     static function fetchByName( $login, $asObject = true )

@@ -333,6 +333,9 @@ class eZContentObject extends eZPersistentObject
         if ( is_numeric( $idArray ) )
             $idArray = array( $idArray );
 
+        // the rows kept for the request (nodes, main nodes, state links, URLs, users) are read again as well
+        expRequestObjectCache::clear();
+
         // clear in-memory cache for all objects
         if ( count( $idArray ) == 0 )
         {
@@ -8585,7 +8588,18 @@ class eZContentObject extends eZPersistentObject
             $sql = "SELECT contentobject_state_id, group_id FROM ezcobj_state_link, ezcobj_state
                     WHERE ezcobj_state.id=ezcobj_state_link.contentobject_state_id AND
                           contentobject_id=$contentObjectID";
-            $rows = $db->arrayQuery( $sql );
+            // kept for the request, except when asked to read again (assignState())
+            if ( $refreshCache )
+            {
+                $rows = $db->arrayQuery( $sql );
+                expRequestObjectCache::set( 'state', (int)$contentObjectID, $rows );
+            }
+            else
+                $rows = expRequestObjectCache::remember( 'state', (int)$contentObjectID, function() use ( $db, $sql ) {
+                    return $db->arrayQuery( $sql );
+                } );
+            if ( !is_array( $rows ) )
+                $rows = array();
             } // end mongo/sql branch
             foreach ( $rows as $row )
             {
@@ -8627,7 +8641,11 @@ class eZContentObject extends eZPersistentObject
                 WHERE l.contentobject_id={$this->ID} AND
                       s.id=l.contentobject_state_id AND
                       g.id=s.group_id";
-        $rows = $db->arrayQuery( $sql );
+        $rows = expRequestObjectCache::remember( 'stateidentifier', (int)$this->ID, function() use ( $db, $sql ) {
+            return $db->arrayQuery( $sql );
+        } );
+        if ( !is_array( $rows ) )
+            $rows = array();
         } // end mongo/sql branch
         foreach ( $rows as $row )
         {
@@ -8665,6 +8683,7 @@ class eZContentObject extends eZPersistentObject
                 WHERE contentobject_state_id=$currentStateID AND
                       contentobject_id=$contentObjectID";
         eZDB::instance()->query( $sql );
+        expRequestObjectCache::clear();
 
         $this->StateIDArray[$groupID] = $stateID;
 
