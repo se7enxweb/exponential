@@ -216,6 +216,10 @@ class ezpHttpCacheListener
             // ... read through APCu for this many seconds (ezpHttpCacheContract::sharedState())
             'sharedStateCacheTime' => $ini->hasVariable( 'HttpCacheSettings', 'SharedStateCacheTime' )
                 ? max( 0, (int)$ini->variable( 'HttpCacheSettings', 'SharedStateCacheTime' ) ) : 2,
+            // Who is stored and answered: every permission context ('all'), or visitors who are not signed in
+            // ('anonymous'; storeBypassReason(), ezpHttpCacheContract::lookup())
+            'scope' => ezpHttpCacheContract::scopeOf( $ini->hasVariable( 'HttpCacheSettings', 'Scope' )
+                ? $ini->variable( 'HttpCacheSettings', 'Scope' ) : ezpHttpCacheContract::SCOPE_ALL ),
         );
     }
 
@@ -396,9 +400,63 @@ class ezpHttpCacheListener
         return array( $start, $bar, $served );
     }
 
+    /**
+     * Why a page may not be stored, by the first checks storeOrSay() makes (pure), or null when these allow it; the
+     * checks after it (host, scheme, query string, session) still apply. On a siteaccess that is not cached it
+     * decides nothing: the later check says so, as before.
+     *
+     * Under Scope=anonymous a page rendered for a signed-in user, or for a request that carries the is_logged_in
+     * cookie, is never stored, whatever else the page says (a cache_ttl that asks to keep it included): that is
+     * checked first.
+     *
+     * @param array $in scope (ezpHttpCacheContract::SCOPE_*), cached (the siteaccess is cached), registered (the page
+     *                  was rendered for a signed-in user), cookies (the request's), method, post (the request had a
+     *                  POST body), result (the view's module result: cache_ttl, no_cache)
+     * @return string|null the reason
+     */
+    public static function storeBypassReason( array $in )
+    {
+        if ( empty( $in['cached'] ) )
+            return null;
+        if ( ezpHttpCacheContract::scopeOf( $in['scope'] ?? '' ) === ezpHttpCacheContract::SCOPE_ANONYMOUS
+             && ( !empty( $in['registered'] ) || ezpHttpCacheContract::signedInCookie( (array)( $in['cookies'] ?? array() ) ) ) )
+            return ezpHttpCacheContract::SIGNED_IN_REASON;
+        $method = $in['method'] ?? 'GET';
+        if ( $method !== 'GET' && $method !== 'HEAD' )
+            return 'method';
+        if ( !empty( $in['post'] ) )
+            return 'post';
+        // A template that keeps its page out of the view cache ({set-block
+        // scope=global variable=cache_ttl}0{/set-block}) keeps it out of this one.
+        $result = (array)( $in['result'] ?? array() );
+        if ( !empty( $result['no_cache'] ) || ( isset( $result['cache_ttl'] ) && (int)$result['cache_ttl'] === 0 ) )
+            return 'cache_ttl=0';
+        return null;
+    }
+
     private static function storeOrSay( $html )
     {
         $contract = self::contract();
+        $siteaccess = $GLOBALS['eZCurrentAccess']['name'] ?? '';
+        $user = eZUser::currentUser();
+        $reason = self::storeBypassReason( array(
+            'scope' => $contract ? $contract->scope() : ezpHttpCacheContract::SCOPE_ALL,
+            'cached' => $contract && $contract->cachesSiteAccess( $siteaccess ),
+            'registered' => $user instanceof eZUser && $user->isRegistered(),
+            'cookies' => $_COOKIE,
+            'method' => $_SERVER['REQUEST_METHOD'] ?? 'GET',
+            'post' => !empty( $_POST ),
+            'result' => self::$view['result'] ?? array(),
+        ) );
+        if ( $reason !== null )
+        {
+            self::header( 'X-Exp-Cache', 'BYPASS (' . $reason . ')' );
+            // Scope=anonymous: the page of a signed-in visitor is theirs alone; no proxy or browser cache in front
+            // may keep it either
+            if ( $reason === ezpHttpCacheContract::SIGNED_IN_REASON )
+                self::header( 'Cache-Control', 'private, no-store' );
+            return;
+        }
         // A page with the debug bar of a debug viewer: kept without the bar, the bar beside it (debugBarOf())
         $debugBar = $contract ? self::debugBarOf( $html, $contract ) : null;
         if ( $debugBar !== null )
@@ -409,7 +467,6 @@ class ezpHttpCacheListener
             self::header( 'X-Exp-Cache', 'BYPASS (' . $reason . ')' );
             return;
         }
-        $siteaccess = $GLOBALS['eZCurrentAccess']['name'] ?? '';
         if ( !$contract->cachesSiteAccess( $siteaccess ) )
         {
             self::header( 'X-Exp-Cache', 'BYPASS (siteaccess not cached)' );
@@ -437,14 +494,7 @@ class ezpHttpCacheListener
             self::header( 'X-Exp-Cache', 'BYPASS (query string)' );
             return;
         }
-        // A template that keeps its page out of the view cache ({set-block
-        // scope=global variable=cache_ttl}0{/set-block}) keeps it out of this one.
-        $result = self::$view['result'];
-        if ( !empty( $result['no_cache'] ) || ( isset( $result['cache_ttl'] ) && (int)$result['cache_ttl'] === 0 ) )
-        {
-            self::header( 'X-Exp-Cache', 'BYPASS (cache_ttl=0)' );
-            return;
-        }
+        // (cache_ttl=0 and no_cache were checked first, storeBypassReason())
         // The expiry of the page (expCacheUntil): every {cache_until()} of this request -- the view, the pagelayout,
         // its layout blocks and cache-blocks -- and the view cache's expiry when the view was replayed from it, as
         // an absolute time. The time that is left is the page's lifetime here, never the view's original cache_ttl.
@@ -462,7 +512,6 @@ class ezpHttpCacheListener
             return;
         }
 
-        $user = eZUser::currentUser();
         if ( self::$sessionStorageDiffers && session_id() !== '' )
         {
             self::header( 'X-Exp-Cache', 'BYPASS (session storage differs from contract)' );
@@ -680,7 +729,8 @@ class ezpHttpCacheListener
                 return;
             $contract = self::contract();
             $siteaccess = $GLOBALS['eZCurrentAccess']['name'] ?? '';
-            if ( !$contract || self::$sessionStorageDiffers || !$contract->cachesSiteAccess( $siteaccess ) )
+            if ( !$contract || self::$sessionStorageDiffers || !$contract->cachesSiteAccess( $siteaccess )
+                 || $contract->scope() === ezpHttpCacheContract::SCOPE_ANONYMOUS )
                 return;
             $contract->storeRecord( $user->id(), self::userContext( $contract, $user, $siteaccess ) );
         }

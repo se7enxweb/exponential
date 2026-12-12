@@ -79,7 +79,56 @@ class ezpHttpCacheContract
             // it on every lookup. A contract written before the setting existed (or one this server may not rewrite,
             // ezpHttpCacheListener::contract()) takes the default of httpcache.ini SharedStateCacheTime.
             'sharedStateCacheTime' => 2,
+            // Who is answered and stored (httpcache.ini Scope, 6.0.15): 'all' (every permission context) or
+            // 'anonymous' (visitors who are not signed in only). A contract written before the setting is 'all'.
+            'scope' => self::SCOPE_ALL,
         );
+    }
+
+    // ── Scope ────────────────────────────────────────────────────────────
+
+    /** Scope=all: every permission context is stored and answered (the behavior before the setting). */
+    const SCOPE_ALL = 'all';
+
+    /**
+     * Scope=anonymous: only visitors who are not signed in are stored and answered. For sites whose pages show the
+     * signed-in member's own data (a header with their name, vote buttons), which members of one role would otherwise
+     * share.
+     */
+    const SCOPE_ANONYMOUS = 'anonymous';
+
+    /** The reason of a miss, and of a bypass in the listener, for a signed-in visitor under Scope=anonymous. */
+    const SIGNED_IN_REASON = 'signed in, Scope=anonymous';
+
+    /**
+     * The scope a setting value names (pure): 'anonymous' for "anonymous" (any case, spaces around), 'all' for
+     * anything else, so an unknown or empty value keeps the behavior before the setting.
+     *
+     * @param mixed $value
+     * @return string self::SCOPE_ALL or self::SCOPE_ANONYMOUS
+     */
+    public static function scopeOf( $value )
+    {
+        return strtolower( trim( (string)$value ) ) === self::SCOPE_ANONYMOUS ? self::SCOPE_ANONYMOUS : self::SCOPE_ALL;
+    }
+
+    /** The scope of this contract: self::SCOPE_ALL or self::SCOPE_ANONYMOUS. */
+    public function scope()
+    {
+        return self::scopeOf( $this->config['scope'] ?? self::SCOPE_ALL );
+    }
+
+    /**
+     * Whether a request's cookies say a signed-in visitor (pure): the is_logged_in cookie the kernel sets for every
+     * signed-in visitor "for use by http cache solutions" (ezpKernelWeb), with any value but empty (the kernel
+     * empties it on sign-out). The same cookie Velocity's response cache and the read replica skip.
+     *
+     * @param array $cookies name => value
+     * @return bool
+     */
+    public static function signedInCookie( array $cookies )
+    {
+        return isset( $cookies['is_logged_in'] ) && (string)$cookies['is_logged_in'] !== '';
     }
 
     /**
@@ -1396,6 +1445,12 @@ class ezpHttpCacheContract
         if ( !is_string( $cookieName ) || $cookieName === '' )
             return $this->miss( 'session cookie name unknown' );
         $sessionID = $request['cookies'][$cookieName] ?? null;
+        // Scope=anonymous: a signed-in visitor is never answered, not even from a page of their own context. The
+        // is_logged_in cookie says so before any session is read; a session of a signed-in user without it (the
+        // cookie lost or refused) says so below.
+        $anonymousOnly = $this->scope() === self::SCOPE_ANONYMOUS;
+        if ( $anonymousOnly && self::signedInCookie( (array)( $request['cookies'] ?? array() ) ) )
+            return $this->miss( self::SIGNED_IN_REASON );
 
         if ( $sessionID === null || $sessionID === '' )
         {
@@ -1407,6 +1462,8 @@ class ezpHttpCacheContract
             $userID = $this->sessionUserID( $sessionID );
             if ( $userID === null )
                 return $this->miss( 'session unreadable' );
+            if ( $anonymousOnly && $userID !== 0 )
+                return $this->miss( self::SIGNED_IN_REASON );
         }
 
         if ( $userID === 0 )
