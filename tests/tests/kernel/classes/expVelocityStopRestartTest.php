@@ -96,6 +96,14 @@ class expVelocityStopRestartTest extends ezpTestCase
             array( 'ControlSettings', 'StopTimeout', (string)$stopTimeout ),
             array( 'ControlSettings', 'ShutdownTimeout', '5' ),
         );
+        // The servers run at the priority this test runs at. The default Nice=5 cannot be reached from a caller
+        // at a higher nice without CAP_SYS_NICE (a CI runner capped at nice 15): the start stays at the caller's
+        // value and status then reports it, which is right for a server but not what these cases test. With the
+        // test's own value as the target, status still checks that a start and a restart keep the priority.
+        // The setting itself is covered by expVelocityNiceTest.
+        $nice = expVelocity::niceOf( getmypid() );
+        if ( $nice !== null )
+            $settings[] = array( 'ServerSettings', 'Nice', (string)$nice );
         if ( getenv( 'EXP_VELOCITY_TEST_SCRIPT' ) )
             $settings[] = array( 'ServerSettings', 'ScriptPath', getenv( 'EXP_VELOCITY_TEST_SCRIPT' ) );
         foreach ( $settings as $s )
