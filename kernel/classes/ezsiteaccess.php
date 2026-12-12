@@ -1142,6 +1142,31 @@ class eZSiteAccess
             return eZINI::instance( $settingFile );
         }
 
+        // A persistent worker whose settings are kept (expKernelServiceScope::memo()) builds another siteaccess's
+        // settings once per settings state, not at every call: each one loads site.ini and activates the extensions
+        // of that siteaccess (the language switcher asks on every page). Every caller gets a copy.
+        if ( class_exists( 'expKernelServiceScope' ) && expKernelServiceScope::memoEnabled() )
+        {
+            $ini = expKernelServiceScope::memo( 'siteaccess-ini|' . $siteAccess . '|' . $settingFile . '|'
+                                                . md5( serialize( eZINI::globalOverrideDirs() ) ),
+                function () use ( $siteAccess, $settingFile )
+                {
+                    return self::buildIni( $siteAccess, $settingFile );
+                } );
+            return clone $ini;
+        }
+        return self::buildIni( $siteAccess, $settingFile );
+    }
+
+    /**
+     * The settings file $settingFile of the siteaccess $siteAccess, built from the files (see getIni()).
+     *
+     * @param string $siteAccess
+     * @param string $settingFile
+     * @return eZINI
+     */
+    protected static function buildIni( $siteAccess, $settingFile )
+    {
         // create a site ini instance using $useLocalOverrides = true
         $siteIni = new eZINI( 'site.ini', 'settings', null, null, true );
 

@@ -3059,6 +3059,21 @@ class eZINI
      */
     static function instance( $fileName = 'site.ini', $rootDir = 'settings', $useTextCodec = null, $useCache = null, $useLocalOverrides = null, $directAccess = false, $addArrayDefinition = false )
     {
+        // One file read directly ({ezini( ..., <file>, <path> )}, another siteaccess's site.ini.append.php): built from
+        // that file alone, the same for every request of this generation, so a worker with a settings store keeps it
+        // there too instead of reading the file again at every call (a page asked for the same files a dozen times).
+        // Every caller gets a copy; the WorkerScope rules (generation, the file check of "checked") cover it as well.
+        if ( $directAccess === true && $addArrayDefinition === false && $useTextCodec === null && $useCache === null
+             && self::$sharedState !== null && self::$sharedStore !== null )
+        {
+            $state = 'direct|' . ( isset( self::$sharedStore->generation ) ? self::$sharedStore->generation : '' );
+            $key = "$rootDir-$fileName-" . var_export( $useLocalOverrides, true );
+            if ( isset( self::$sharedStore->ini[$state][$key] ) )
+                return clone self::$sharedStore->ini[$state][$key];
+            $instance = new eZINI( $fileName, $rootDir, $useTextCodec, $useCache, $useLocalOverrides, $directAccess, $addArrayDefinition );
+            self::$sharedStore->ini[$state][$key] = clone $instance;
+            return $instance;
+        }
         if ( $addArrayDefinition !== false  || $directAccess !== false || $useTextCodec !== null || $useCache !== null )
         {
             // Could have trown strict error here but will cause issues if ini system has not been setup yet..
