@@ -43,6 +43,31 @@ class eZUserAuthenticationTest extends ezpTestCase
     }
 
     /**
+     * eZUser::loginMatchSQL(): MySQL and MariaDB keep the plain comparison (their collation ignores case and the
+     * index on login is used); every other engine compares LOWER() of both sides, so a sign-in with other capitals
+     * than the stored login or e-mail address finds the account after a move to PostgreSQL.
+     */
+    public function testLoginMatchSQLIgnoresCaseOnEveryEngine()
+    {
+        $db = static function ( $name )
+        {
+            return new class( $name ) {
+                private $name;
+                public function __construct( $name ) { $this->name = $name; }
+                public function databaseName() { return $this->name; }
+            };
+        };
+        $this->assertSame( "login='Admin'", eZUser::loginMatchSQL( 'login', 'Admin', $db( 'mysql' ) ) );
+        $this->assertSame( "email='A@B.example'", eZUser::loginMatchSQL( 'email', 'A@B.example', $db( 'mysql' ) ) );
+        $this->assertSame( "LOWER( login ) = LOWER( 'Admin' )", eZUser::loginMatchSQL( 'login', 'Admin', $db( 'postgresql' ) ) );
+        $this->assertSame( "LOWER( email ) = LOWER( 'A@B.example' )", eZUser::loginMatchSQL( 'email', 'A@B.example', $db( 'postgresql' ) ) );
+        $this->assertSame( "LOWER( login ) = LOWER( 'x' )", eZUser::loginMatchSQL( 'login', 'x', $db( 'sqlite' ) ) );
+        $this->assertSame( "LOWER( login ) = LOWER( 'x' )", eZUser::loginMatchSQL( 'login', 'x', $db( 'oracle' ) ) );
+        // only the two columns: anything else is the login column
+        $this->assertSame( "LOWER( login ) = LOWER( 'x' )", eZUser::loginMatchSQL( 'password_hash', 'x', $db( 'postgresql' ) ) );
+    }
+
+    /**
      * Data provider for successful hash creation/authentication
      * @see testCreateHash()
      * @see testAuthenticateHashSuccess()
