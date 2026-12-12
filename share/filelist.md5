@@ -3636,7 +3636,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-880ce1d7d616d2f4103b20d5960fac21  doc/changelogs/6.0/6.0.15.md
+b9bcff32492988305dcc059dcb9fb71c  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -10561,7 +10561,7 @@ bbc2e47e4c6eeda9e2a8032bcb88e3c5  doc/eng-us/help/hosting/performance/opcache.md
 d131e3ec9e0644c75316ae67fd369a9b  doc/eng-us/help/hosting/performance/static-cache.md
 2f734c46e521148219d206db23aa6126  doc/eng-us/help/hosting/performance/valkey-and-redis.md
 3905029b580d91ef8f5c296b878a7664  doc/eng-us/help/hosting/performance/varnish-and-reverse-proxies.md
-533f24cbbad8dee2190512ceaad6da62  doc/eng-us/help/hosting/performance/velocity-response-cache.md
+b215216de1dfa5c33c8ab2d8995d2076  doc/eng-us/help/hosting/performance/velocity-response-cache.md
 a3f4972707c3564d9f2b74477b4d0927  doc/eng-us/help/hosting/provisioning/README.md
 dd582453e1e6183e47880b25389b071a  doc/eng-us/help/hosting/provisioning/automating-provisioning.md
 32fd1d7ac53e83c94ad6338d19b48f3b  doc/eng-us/help/hosting/provisioning/exp-install.md
@@ -26182,7 +26182,7 @@ ac4bcb3f6921bc10b18acf877f90f495  kernel/classes/expsystemreport.php
 081263f3f5b5287aa06b317887315747  kernel/classes/expsystemreportmask.php
 934aaeadfec3042824997c2ba2340c61  kernel/classes/exptestlanguage.php
 a6b32c02eac02ad5e5f60eeebec0f065  kernel/classes/expuserloginintegrity.php
-40892bcb46262073266835f9a557984f  kernel/classes/expvelocity.php
+cb7ec9c78fa44c4f473d8d4b8ffee046  kernel/classes/expvelocity.php
 19e11caccded54f40d509fb860ec029e  kernel/classes/expvelocityconfig.php
 c6d0dd156c86b1fa03d195490e8603ba  kernel/classes/expvelocityconfiglayout.php
 516bb8bd91b14e6b3101665cfd8ba3ad  kernel/classes/expvelocitydeploy.php
@@ -29124,7 +29124,7 @@ c80250dec48448bcda0865588dfc740c  settings/twig.ini
 f23fe66b3019c3e623ade3854c3af1c5  settings/units.ini
 d93da80a7ffd359e83b4a5be8fe3ac59  settings/upgrade.ini
 a053b7b38c86a24626be0de5c4370c9c  settings/upload.ini
-57408e0e581cf61071d354afce3f0c5c  settings/velocity.ini
+afcfaf8a2c01707a9cd2d9376fbd85d0  settings/velocity.ini
 99ba14e3ae84b81321aa9670447764e8  settings/viewcache.ini
 6b0d7027cd5f03b0b476e7b52023db28  settings/webdav.ini
 38b904d75d6c87157a8e9d252efccab2  settings/wordmatch.ini
@@ -30468,7 +30468,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-ff98aeffc4ce582b50d4cb5b849e50e6  tests/test-map.json
+567185b1f40f56b1bf8072be90183c29  tests/test-map.json
 afd064bd1aec4edd6a967a1e00e11387  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -33485,3 +33485,4 @@ ca82f29038d880c6c5dab037413b9776  kernel/classes/pageoutline/datatypes/expoutlin
 2aa6da0e1e54580188fe3196a6ebef83  kernel/classes/pageoutline/expoutlinedatatypehandler.php
 8cba1e5b867e7201617c8de05cd60c6d  tests/tests/kernel/classes/pageoutline/expNodeContentOutlineTest.php
 c87f22924aa887b172d8a647d525e7e8  tests/tests/design/ImageEditUploadFirstTest.php
+8a17bc8833d94d75489541d41207d4fb  tests/tests/kernel/classes/expVelocityCacheSessionCookiesTest.php

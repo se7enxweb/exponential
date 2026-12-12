@@ -1406,6 +1406,47 @@ class expVelocity
     }
 
     /**
+     * The skip cookies of $skip that only say a session exists, not a sign-in (Q.web.cache.skip.sessionCookies):
+     * the session cookie (sessionCookies() without is_logged_in), when it is on the skip list. [CacheSettings]
+     * SessionCookiesServed=disabled gives none, so the session cookie bypasses the cache as before.
+     *
+     * @param array $skip the skip cookies
+     * @return array
+     */
+    public function cacheSessionCookies( array $skip )
+    {
+        $served = $this->setting( 'CacheSettings', 'SessionCookiesServed', 'enabled' );
+        if ( $served === 'disabled' || $served === 'false' )
+            return array();
+        $names = array();
+        foreach ( $this->sessionCookies() as $name )
+        {
+            if ( $name !== 'is_logged_in' && in_array( $name, $skip, true ) )
+                $names[] = $name;
+        }
+        return $names;
+    }
+
+    /**
+     * The path parts on which a request with only the session cookie still bypasses the cache
+     * (Q.web.cache.skip.sessionPaths): [CacheSettings] SessionPaths[], else the views that show a visitor's own
+     * session (the basket, the sign-in and the user's pages, content editing, notifications).
+     *
+     * @return array
+     */
+    public function cacheSessionPaths()
+    {
+        $paths = $this->setting( 'CacheSettings', 'SessionPaths', null );
+        if ( !is_array( $paths ) )
+            $paths = ( $paths === null || $paths === '' ) ? array() : array( $paths );
+        $paths = array_values( array_filter( array_map( 'trim', $paths ), 'strlen' ) );
+        if ( $paths )
+            return $paths;
+        return array( '/user/', '/shop/', '/basket', '/content/edit', '/content/action', '/content/collectedinfo',
+                      '/notification/', '/collaboration/', '/layout/set', '/ezjscore/', '/xmlexport' );
+    }
+
+    /**
      * The default siteaccess, reduced to what is safe in a file name.
      *
      * @return string empty when there is none
@@ -1776,7 +1817,21 @@ class expVelocity
             $skip = $this->sessionCookies();
         $cache = array();
         if ( $skip )
+        {
             $cache['skip'] = array( 'cookies' => array_values( $skip ) );
+            // A session cookie alone does not mean a sign-in: a browser keeps the anonymous one after a sign-out, or
+            // after a look at the sign-in form, and every page it asked for was rendered (3 to 10 s on se7enx.com,
+            // against 0.09 s from the cache). is_logged_in, which the kernel sets for a signed-in visitor, still
+            // bypasses the cache; a request with the session cookie alone is served from it, except on the session's
+            // own paths (SessionPaths), and nothing rendered for it is stored. A server that does not know
+            // sessionCookies ignores it and keeps skipping the session cookie.
+            $session = $this->cacheSessionCookies( $skip );
+            if ( $session )
+            {
+                $cache['skip']['sessionCookies'] = $session;
+                $cache['skip']['sessionPaths'] = $this->cacheSessionPaths();
+            }
+        }
 
         // How long an expired page may still be served while one request
         // renders the replacement.

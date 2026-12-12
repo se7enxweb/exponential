@@ -3975,6 +3975,7 @@
       "tests/tests/kernel/classes/expUserLoginIntegrityTest.php"
     ],
     "kernel/classes/expvelocity.php": [
+      "tests/tests/kernel/classes/expVelocityCacheSessionCookiesTest.php",
       "tests/tests/kernel/classes/expVelocityEnginesTest.php",
       "tests/tests/kernel/classes/expVelocityMarkersTest.php",
       "tests/tests/kernel/classes/expVelocityNiceTest.php"

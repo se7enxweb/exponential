@@ -47,7 +47,10 @@ From [Chapter 8](../../../install/08-serving-the-site.md#838-the-response-cache)
 
 - signed-in visitors are never served from it; a page carrying a form token is sent `private`;
 - a request with a cookie named in `SkipCookies` (empty means the session cookie and `is_logged_in`, which the kernel
-  sets for signed-in visitors for exactly this purpose) or an `Authorization` header;
+  sets for signed-in visitors for exactly this purpose) or an `Authorization` header. The session cookie alone is the
+  exception (`SessionCookiesServed=enabled`, shipped): a visitor who is not signed in but kept the anonymous session
+  cookie, after a sign-out or a look at the sign-in form, is served the cached anonymous pages, except on the paths of
+  `SessionPaths[]` (the basket, the user's pages, content editing); nothing rendered for such a request is stored;
 - a response that sets a cookie, or says `no-store` or `private`;
 - anything but `GET`, and the server's own `/Q/` and `/.well-known/` paths;
 - a status other than 200 (a 404 only when `NotFoundSeconds` is above 0).
@@ -68,6 +71,8 @@ From [Chapter 8](../../../install/08-serving-the-site.md#838-the-response-cache)
 | `Dir` | `var/cache/qbix-reverse` | disk tier for entries too large for shared memory |
 | `APCu`, `APCuMaxSize` | `enabled`, `0` | small entries in APCu; `0` leaves the server's 65536 bytes |
 | `SkipCookies` | empty | cookies that mean "personal, do not cache"; a list replaces the default |
+| `SessionCookiesServed` | `enabled` | a request with only the session cookie (no `is_logged_in`) is served from the cache, never stored; `disabled` skips it as before (needs Velocity after v0.0.4.93) |
+| `SessionPaths[]` | empty | path parts on which the session cookie alone still skips the cache; empty is the built-in list |
 | `StaleWhileRevalidate` | `60` | seconds an expired page is still served while one request renders its replacement |
 | `NotFoundSeconds` | `0` | seconds a 404 is remembered; `0` sends every 404 to PHP |
 | `HonorRequestNoCache` | `enabled` | a request with `Cache-Control: no-cache` reaches PHP and its answer is stored again |
