@@ -1,13 +1,14 @@
 <?php
 /**
  * Script and stylesheet links carry no version query (owner rule, AGENTS.md: no ?v= or other cache-busting query on
- * asset links; a browser that kept an old copy is reloaded by hand). The packed files carry their time in their
- * file name, which is the packer's own mechanism.
+ * asset links; a browser that kept an old copy is reloaded by hand). The packed files carry a hash of their sources'
+ * content in their file name, which is the packer's own mechanism.
  *
  *  PC-01 - packing off (DevelopmentMode, Packer=disabled): each file's URL is the file's own address, no ?v=
  *  PC-02 - a file URL is written as <script src> / <link href>; generated content is told from it (and written to a
  *          file of its own, ezjscPackerGeneratedContentTest)
- *  PC-03 - packed files carry the newest file time in their name (AppendLastModifiedTime is on by default)
+ *  PC-03 - packed files carry their sources' content hash in their name (AppendLastModifiedTime is on by default;
+ *          ezjscPackerContentHashNameTest)
  *  PC-04 - admin4 loads its scripts and stylesheets only through ezscript/ezcss, not as plain tags
  *  PC-05 - no template, script or class of the kernel, its designs or its extensions puts a ?v= query on a link
  *
@@ -76,11 +77,11 @@ class ezjscPackerNoVersionQueryTest extends PHPUnit\Framework\TestCase
     }
 
     /** PC-03 */
-    public function testPackedNamesCarryTheFileTime()
+    public function testPackedNamesCarryTheContentHash()
     {
         $this->assertMatchesRegularExpression( '/^\[Packer\][^\[]*^AppendLastModifiedTime=enabled$/ms',
                                                (string)file_get_contents( 'extension/ezjscore/settings/ezjscore.ini' ) );
-        $this->assertStringContainsString( "\$data['cache_hash'] = md5( \$data['cache_name'] . \$data['pack_level'] ) . '_' . \$data['last_modified']",
+        $this->assertStringContainsString( "\$data['cache_hash'] = self::cacheFileName( \$data['cache_name'], \$data['pack_level'], \$data['content_hash'],",
                                            (string)file_get_contents( 'extension/ezjscore/classes/ezjscpacker.php' ) );
     }
 

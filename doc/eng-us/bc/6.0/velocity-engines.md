@@ -188,12 +188,13 @@ as well. `--packer` therefore clears it in step 8, immediately before
 `template-block`, and never anywhere else. It is needed only when what a packer
 server function returns has changed (an `ezjscServer_*` class, or the settings
 it reads); an edited `.js` or `.css` file gets a new packed file by itself,
-since the packed file's name carries the source files' time.
+since the packed file's name carries a hash of the source files' content.
 
 Options: `--kernel`, `--no-autoload`, `--no-fpm`, `--fpm-reload` (reload PHP-FPM even when its OPcache revalidates), `--no-velocity`,
 `--rebuild-phar` (rebuild the engine archive even when it is current),
 `--packer` (clear the packed scripts and styles, together with the template
-blocks), `--engine=<name>` (the engine to restart), `--dry-run`, `--json`.
+blocks), `--assets-only` and `--purge-host=<host>` (style sheets, scripts, images
+and fonts only, see below), `--engine=<name>` (the engine to restart), `--dry-run`, `--json`.
 
 The archive build checks files 200 to a `php -n -l` call instead of one process per file. With 1,049 files that took nine minutes per build before; it now takes about two seconds for the checks and about 26 for the whole build. A build also writes `dist/engine.phar.index.json`, so `exp:phar build` and every start, restart and graceful rebuild only when something in the archive changed.
 
@@ -217,6 +218,69 @@ velocity deploy: PASS, 14 steps in 45.2s
 ```
 
 This run had `--packer` (step 12); without it there are 13 steps.
+
+### Deploying style sheets, scripts, images and fonts only (`--assets-only`)
+
+A change of design files only (a `.css`, `.js`, image or font below `design/`
+or `extension/<extension>/design/`, no template, setting or PHP class) needs
+none of the restarts and none of the caches of rendered pages:
+
+```
+./bin/php/console exp:velocity deploy --assets-only --dry-run --allow-root-user
+./bin/php/console exp:velocity deploy --assets-only --allow-root-user
+./bin/php/console exp:velocity deploy --assets-only --purge-host=www.example.com --allow-root-user
+```
+
+| # | Step | Command |
+|---|------|---------|
+| 1 | packed scripts and styles older than `ezjscore.ini [Packer] ClearGracePeriod`, without the caches that otherwise follow them | `ezcache.php --clear-id=ezjscore-packer --no-following` |
+| 2 | template blocks (the page heads that name the packed files) | `ezcache.php --clear-id=template-block` |
+| 3 | the edge: each changed design file purged by its address, never the whole site | `xsh network:cloudflare:purge --if-configured <host> <uri>...` |
+
+Nothing else runs: no autoloads, no INI, template, translation or design
+caches, no PHP-FPM reload or wait, no Velocity restart, and no clear of the
+content, `exphttpcache` or Velocity response caches, so no visitor waits for a
+page to be rendered again and a cache in front keeps its pages.
+
+- **Why the pages can stay.** Packed files are named by a hash of their
+  sources' content (below), so a changed source gets a new name, the template
+  blocks cleared in step 2 name it, and a page cached before the deploy still
+  finds the (younger than the grace period) file it names.
+- **Step 3** lists the files below `design/` and `extension/*/design/` with an
+  asset extension (`css`, `js`, images, fonts, `json`, `txt`, `xml` ...)
+  changed since the last deploy or `--assets-only` run, and purges them as
+  `/<path>` on the host of `--purge-host` (default: the host of `site.ini
+  [SiteSettings] SiteURL`). Packed files are never listed: their name changes
+  with their content. It is a SKIP when the server has no xsh (velocity.ini
+  `[DeploySettings] XshBinary`, else `/usr/local/bin/xsh` or `/usr/bin/xsh`),
+  when there is no record of an earlier deploy, when nothing changed, or when
+  more than 300 files changed (then purge by hand or let the edge expire them).
+  `--if-configured` makes a host that is not behind a configured edge a PASS
+  that does nothing.
+- A run that passes writes `var/cache/velocity-deploy/last-assets.json`, not
+  `last.json`: the next full deploy still compares against the last full one.
+- `--kernel`, `--packer`, `--rebuild-phar`, `--clear-content`, `--all-caches`,
+  `--caches`, `--migrate` and `--fpm-reload` do not go with it; a changed
+  template needs the full deploy.
+
+### How packed files are named
+
+With `ezjscore.ini [Packer] AppendLastModifiedTime=enabled` (the default) a
+packed file is named
+
+```
+<md5 of the source file list and pack level>_<first 16 hex digits of the md5 of the sources' content hashes><post name><extension>
+```
+
+(`ezjscPacker::cacheFileName()`). Each source file counts with the md5 of its
+content (kept per path, modification time and size for the life of a
+process); a packer server function counts with the content of its class file
+when its cache time is that file's modification time (as
+`ezjscServerFunctionsJs` has it), else with its cache time. Two nodes that
+serve the same files therefore give the same packed file the same name, even
+when a copy between them did not keep the modification times: a page cached
+on one node never names a file that only another node has. Before 6.0.15 the
+second part was the newest modification time of the sources.
 
 With no file in the engine archive changed, step 6 says `engine.phar is
 current, not rebuilt` and the whole run takes about 7 seconds.
