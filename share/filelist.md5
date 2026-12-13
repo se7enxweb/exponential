@@ -26670,7 +26670,7 @@ aff9b72fb6b474edede0a27b9303971a  kernel/classes/notification/event/ezcollaborat
 ddf552f2a7883b7e428d69337f0a0bcd  kernel/classes/notification/event/ezcurrenttime/ezcurrenttimetype.php
 39b61e5734ddbf6a9bea0d12f898a480  kernel/classes/notification/event/ezpublish/ezpublishtype.php
 e67281a1b6de2120621e486929b84936  kernel/classes/notification/expnotificationmailcategoryhandler.php
-60cedd26c06b22985e4c84c80ae430f3  kernel/classes/notification/ezmailnotificationtransport.php
+43ca3a6999e445499a01dc1cb739a6b1  kernel/classes/notification/ezmailnotificationtransport.php
 cc5d487930b1b5a3a139b04b21f7b37b  kernel/classes/notification/eznotificationcollection.php
 95da317386abd4050c04cf63adccf694  kernel/classes/notification/eznotificationcollectionitem.php
 214e7be12ef8d7a819780ccf15ccd57f  kernel/classes/notification/eznotificationevent.php
@@ -26683,7 +26683,7 @@ f44bb44e42fed20de274e2371d1f349f  kernel/classes/notification/eznotificationeven
 37587188afcbbc15b08169c68a13ec72  kernel/classes/notification/handler/ezcollaborationnotification/ezcollaborationnotificationrule.php
 e6043ef64aaa41350136d942a74949c6  kernel/classes/notification/handler/ezgeneraldigest/ezgeneraldigesthandler.php
 52e4d45721477665d2691e754de38a13  kernel/classes/notification/handler/ezgeneraldigest/ezgeneraldigestusersettings.php
-03f5bd5c81e7ec6802d90856ec113030  kernel/classes/notification/handler/ezsubtree/ezsubtreehandler.php
+ba7ad787904c73a28c9822bda55cb5c7  kernel/classes/notification/handler/ezsubtree/ezsubtreehandler.php
 ac9df755d50959e2b11fe609c78fdb6b  kernel/classes/notification/handler/ezsubtree/ezsubtreenotificationrule.php
 f2f5c339e139edcd99c734d4114a49f8  kernel/classes/packagecreators/ezcontentclass/ezcontentclasspackagecreator.php
 71ff5fe067b889266ea1d7b487e2cfa3  kernel/classes/packagecreators/ezcontentobject/ezcontentobjectpackagecreator.php
@@ -27663,7 +27663,7 @@ fe0842e16ad6106b1e8e1516096611b4  kernel/private/classes/views/content/dashboard
 b30bb841db39b647f384737f72259351  kernel/private/classes/views/content/draft.php
 0d65d470df622754f212a9f4d79dda0e  kernel/private/classes/views/content/edit.php
 744961ba5aeb97e886a0ad6c56290181  kernel/private/classes/views/content/hide.php
-b2cbb161ed4223a305350c2f1fd9a546  kernel/private/classes/views/content/history.php
+33a13c2accd0868484cb0ec113455241  kernel/private/classes/views/content/history.php
 a6fe6f518c89018d364c2e2113172da4  kernel/private/classes/views/content/hostpreview.php
 e7d5650e6ee81b3a365887e2534745a8  kernel/private/classes/views/content/image.php
 c39e39ac7e0001c9c766d2f6fe63d43b  kernel/private/classes/views/content/job.php
@@ -31591,7 +31591,7 @@ b50129071543223aa68ad109f15ceec6  tests/tests/kernel/classes/msaccess/expAccessI
 9116d1e72da43e6271fbe3c08b1ca265  tests/tests/kernel/classes/msaccess/live/expAccessImportLiveTest.php
 0ba5e77068844a645ce399e0ba9e8234  tests/tests/kernel/classes/namelists/eZSerializedObjectNameListMappingTest.php
 524a65be46df08f25cfe93561f73fb74  tests/tests/kernel/classes/notification/NotificationSystemTest.php
-165bbb576e848ae3f2acb64b595209dc  tests/tests/kernel/classes/notification/eZMailNotificationTransportRecipientHeaderTest.php
+59c43a4ab433a4e2b4583612583f0d81  tests/tests/kernel/classes/notification/eZMailNotificationTransportRecipientHeaderTest.php
 4c5c13662404ff237911d83d8a26d15b  tests/tests/kernel/classes/notification/eZNotificationScheduleTest.php
 b218ff0e5a020d381dcfb6c752336aca  tests/tests/kernel/classes/notification/handler/ezsubtree/ezsubtreenotificationrule_regression.php
 b1d3a5dc85197494ffde290e013a763c  tests/tests/kernel/classes/packagecomparison/eZPackageComparisonDiffTest.php
@@ -33521,3 +33521,4 @@ e1a2df1b1a7f3c218dbbcbfc8e39f1a0  doc/eng-us/bc/6.0/velocity-worker-settings-and
 7c8e62f496222a33aafad7b8ed148e19  tests/tests/kernel/classes/expRequestObjectCacheTest.php
 46509c0180c91de9cab99c37907bf68f  tests/tests/kernel/classes/expVelocityWorkerSettingsTest.php
 c98a9aedf31ee9c017a3fee0a89b4553  tests/tests/kernel/private/classes/commands/expSolrCommandModeTest.php
+7b311f4a6c1d8994dd400808531d6ee7  tests/tests/kernel/private/views/ContentHistoryCompareAddressTest.php

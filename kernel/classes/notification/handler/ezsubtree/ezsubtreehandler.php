@@ -176,6 +176,9 @@ class eZSubTreeHandler extends eZNotificationEventHandler
             $parameters['from'] = $tpl->variable( 'from' );
         if ( $tpl->hasVariable( 'content_type' ) )
             $parameters['content_type'] = $tpl->variable( 'content_type' );
+        // an HTML template may set its plain-text version too: the mail is then multipart/alternative
+        if ( $tpl->hasVariable( 'body_text' ) )
+            $parameters['body_text'] = (string)$tpl->variable( 'body_text' );
 
         $collection = eZNotificationCollection::create( $event->attribute( 'id' ),
                                                         self::NOTIFICATION_HANDLER_ID,

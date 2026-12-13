@@ -123,6 +123,12 @@ class eZMailNotificationTransport extends eZNotificationTransport
                 'title' => $subject,
                 'button' => ezpI18n::tr( 'design/standard/mail', 'Open the page' ) ) );
         }
+        else if ( self::alternativeText( $parameters ) !== '' )
+        {
+            // an HTML notification with its plain-text version (body_text, set by the template): both parts
+            expMailTemplateBody::setAlternative( $mail, self::alternativeText( $parameters ) . "\n", $body );
+            unset( $parameters['content_type'] );
+        }
         else
             $mail->setBody( $body );
         if ( isset( $parameters['message_id'] ) )
@@ -139,6 +145,22 @@ class eZMailNotificationTransport extends eZNotificationTransport
         // people who switched it on
         if ( isset( $parameters['mail_category'] ) && method_exists( $mail, 'setCategory' ) )
             $mail->setCategory( $parameters['mail_category'] );
+    }
+
+    /**
+     * The plain-text version of an HTML notification: parameters body_text, when content_type is an HTML type and
+     * multipart mails can be made; '' otherwise (the mail is sent as one part, as before).
+     *
+     * @param array $parameters
+     * @return string
+     */
+    public static function alternativeText( array $parameters )
+    {
+        if ( !isset( $parameters['content_type'], $parameters['body_text'] ) || !class_exists( 'expMailTemplateBody' ) )
+            return '';
+        if ( stripos( (string)$parameters['content_type'], 'html' ) === false )
+            return '';
+        return trim( (string)$parameters['body_text'] );
     }
 
     /**
