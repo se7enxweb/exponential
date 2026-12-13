@@ -20,7 +20,8 @@
  * an empty client address (Velocity writes none when the peer is not known). Quoted
  * fields may hold escaped quotes (\"), as Apache writes them; IPv6 addresses are taken as they are. A format of
  * its own is read with a regular expression of named groups (logfile.ini [ViewCountSettings] LineRegexp): ip,
- * time, request, status and, optional, host, agent, referer.
+ * time, request, status and, optional, host, agent, referer, purpose (the Sec-Purpose header: a request the
+ * browser made ahead of a click is not a view).
  */
 class expViewCountLogParser
 {
@@ -59,7 +60,8 @@ class expViewCountLogParser
      * @return array|null hash host ('' when the line names none; lower case, without the port), port (int|null),
      *                    ip, time (the text between the brackets), method (upper case; '' when the request is not
      *                    "METHOD target [protocol]"), target (as requested, still URL encoded), protocol, status
-     *                    (int, 0 for "-"), referer and agent ('' when the format has none; escapes removed)
+     *                    (int, 0 for "-"), referer and agent ('' when the format has none; escapes removed), purpose
+     *                    (the request's Sec-Purpose when the log has it, else '')
      */
     public function parse( $line )
     {
@@ -97,7 +99,36 @@ class expViewCountLogParser
             'status' => ctype_digit( $field( 'status' ) ) ? (int)$field( 'status' ) : 0,
             'referer' => self::unescape( $field( 'referer' ) ),
             'agent' => self::unescape( $field( 'agent' ) ),
+            'purpose' => self::purpose( $field( 'purpose' ), isset( $m['rest'] ) ? (string)$m['rest'] : '' ),
         );
+    }
+
+    /**
+     * The Sec-Purpose of a request when the log has it ('' when not): the group purpose of a LineRegexp, or, in the
+     * built-in formats, a quoted field after the user agent that holds a prefetch purpose ("prefetch",
+     * "prefetch;prerender"), as a LogFormat with "%{Sec-Purpose}i" at the end writes it. A request the browser made
+     * ahead of a click (expSpeculationRules::isSpeculative()) is then not counted as a view.
+     *
+     * @param string $group the group purpose ('' when there is none)
+     * @param string $rest what follows the user agent in a built-in format
+     * @return string
+     */
+    public static function purpose( $group, $rest )
+    {
+        if ( $group !== '' )
+            return self::unescape( $group );
+        if ( $rest === '' || stripos( $rest, 'pre' ) === false )
+            return '';
+        if ( preg_match_all( '~"((?:[^"\\\\]|\\\\.)*)"~', $rest, $q ) )
+        {
+            foreach ( $q[1] as $value )
+            {
+                $value = self::unescape( $value );
+                if ( preg_match( '/^\s*(?:prefetch|prerender|preview)\b/i', $value ) === 1 )
+                    return $value;
+            }
+        }
+        return '';
     }
 
     /**

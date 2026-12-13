@@ -34,7 +34,7 @@ class expViewCountUpdater
     const EXIT_LOCKED = 3;
 
     /** The reasons a line is not counted, in the order of the report. */
-    const REASONS = array( 'malformed', 'too-long', 'method', 'status', 'bot', 'asset', 'excluded', 'other-host',
+    const REASONS = array( 'malformed', 'too-long', 'method', 'status', 'bot', 'speculative', 'asset', 'excluded', 'other-host',
                            'other-siteaccess', 'before-resume', 'not-content', 'no-node' );
 
     /** @var expViewCountConfiguration */
