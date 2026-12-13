@@ -627,6 +627,9 @@ class ezpKernelWeb implements ezpWebBasedKernelHandler
         // that keeps a user on one server by the session id; such a response is kept out of shared caches
         eZSession::sendResponseCookie();
 
+        // A page of a signed-in visitor, or of a visitor with a session, is theirs alone (personalPageHeaders())
+        self::sendPersonalPageHeaders();
+
         if ( $this->module->exitStatus() == eZModule::STATUS_REDIRECT )
         {
             $this->shutdown();
@@ -1671,6 +1674,49 @@ class ezpKernelWeb implements ezpWebBasedKernelHandler
     /**
      * Performs a redirection
      */
+    /**
+     * The headers of a page rendered for a signed-in visitor or for a visitor with a session (pure): no browser,
+     * proxy or service worker keeps it (private, no-store), and it carries no validator (Last-Modified, ETag), or
+     * null for a page of an anonymous visitor without a session, which keeps the headers it has.
+     *
+     * Why: the default headers (no-cache, must-revalidate, and a Last-Modified of now) let the browser keep the
+     * signed-in page and ask for it again with If-Modified-Since. After a logout that request carries no session
+     * cookie, so a front cache (Cloudflare, enterngx, Velocity) answers it from its anonymous copy, whose
+     * Last-Modified is older, with 304 Not Modified, and the browser shows its stored signed-in page again: the
+     * logout seemed not to work. A page that was never stored is asked for again in full. It also keeps a signed-in
+     * page out of every shared cache that honours the origin's Cache-Control, whatever cookies it looks at.
+     *
+     * @param bool $registered the page was rendered for a signed-in user
+     * @param bool $session the visitor has a session
+     * @return array|null array( 'set' => array( name => value ), 'remove' => array( name ) )
+     */
+    public static function personalPageHeaders( $registered, $session )
+    {
+        if ( !$registered && !$session )
+            return null;
+        return array( 'set' => array( 'Cache-Control' => 'private, no-store',
+                                      'Pragma' => 'no-cache',
+                                      'Expires' => 'Mon, 26 Jul 1997 05:00:00 GMT' ),
+                      'remove' => array( 'Last-Modified', 'ETag' ) );
+    }
+
+    /**
+     * Sends personalPageHeaders() for the visitor of this request, after the module ran (a sign-in or a sign-out
+     * in it counts), as long as the headers have not gone out.
+     */
+    protected static function sendPersonalPageHeaders()
+    {
+        if ( headers_sent() )
+            return;
+        $headers = self::personalPageHeaders( eZUser::isCurrentUserRegistered(), eZSession::hasStarted() );
+        if ( $headers === null )
+            return;
+        foreach ( $headers['remove'] as $name )
+            header_remove( $name );
+        foreach ( $headers['set'] as $name => $value )
+            header( $name . ': ' . $value, true );
+    }
+
     protected function redirect()
     {
         $GLOBALS['eZRedirection'] = true;
