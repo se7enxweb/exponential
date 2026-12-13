@@ -2074,6 +2074,7 @@ return array(
       'expSetupLog'                                                  => 'kernel/classes/expsetuplog.php',
       'expSetupSecret'                                               => 'kernel/setup/expsetupsecret.php',
       'expSetupSharedState'                                          => 'kernel/classes/expsetupsharedstate.php',
+      'expSetupTelemetry'                                            => 'kernel/classes/expsetuptelemetry.php',
       'expSetupWizardGuard'                                          => 'kernel/classes/expsetupwizardguard.php',
       'expShopWebSteps'                                              => 'kernel/classes/expshopwebsteps.php',
       'expSignInSecondFactor'                                        => 'kernel/classes/user/expsigninsecondfactor.php',

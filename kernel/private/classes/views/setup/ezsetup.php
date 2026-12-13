@@ -190,6 +190,10 @@ class Ezsetup extends \Exponential\Runnable\ModuleView
             }
         }
         $setupRunId = (string)\expSetupLog::runId();
+        // expSetupTelemetry: read now, the last page finishes the run before the report is sent
+        \expSetupTelemetry::reset();
+        $telemetryId = $warmup ? null : \expSetupLog::telemetryId();
+        $telemetryReinstall = $confirmed || \expSetupLog::isReinstall();
         // The files earlier steps of this run wrote on another node
         if ( $sharedDir !== null && !$warmup && $setupRunId !== '' && $decision !== \expSetupWizardGuard::SHOW
              && \expSetupSharedState::pull( $root, $sharedDir, $setupRunId ) )
@@ -267,6 +271,8 @@ class Ezsetup extends \Exponential\Runnable\ModuleView
                 {
                     $step = $stepData->nextStep( $currentStep );
                 }
+                if ( $processPostDataResult !== false )
+                    \expSetupTelemetry::add( 'done', $currentStep['class'] );
             }
 
         }
@@ -317,6 +323,8 @@ class Ezsetup extends \Exponential\Runnable\ModuleView
                 if( $result === true )
                 {
                     \expSetupLog::stepEnd( 'ok' );
+                    // a step that needs no answer (the system check passed): completed without being shown
+                    \expSetupTelemetry::add( 'done', $step['class'] );
                     $step = $stepData->nextStep( $step );
                 }
                 else if( is_int( $result ) || is_string( $result ) )
@@ -327,9 +335,14 @@ class Ezsetup extends \Exponential\Runnable\ModuleView
                 else
                 {
                     \expSetupLog::stepEnd( 'shown' );
+                    \expSetupTelemetry::add( 'view', $step['class'] );
+                    // CreateSites is shown only when creating the site failed; it runs and moves on otherwise
+                    if ( $step['class'] === 'CreateSites' )
+                        \expSetupTelemetry::add( 'result', 'failure' );
                     // The last page of the wizard: the installation is done
                     if ( $step['class'] === 'Final' )
                     {
+                        \expSetupTelemetry::add( 'result', 'success' );
                         \expSetupLog::finish( 'installed', true );
                         \expMaintenance::endWizard( \eZSys::rootDir(), $setupRunId );
                         // From now on setup/init explains that the site is installed
@@ -371,6 +384,16 @@ class Ezsetup extends \Exponential\Runnable\ModuleView
             }
         }
         \expSetupLog::suspend();
+
+        // The anonymous usage report of this page (expSetupTelemetry): sent from here with a short timeout, and
+        // once more by the browser's beacon (setup_pagelayout.tpl); [SetupSettings] Telemetry=disabled turns it off
+        if ( $telemetryId !== null )
+        {
+            $telemetry = \expSetupTelemetry::finishRequest( $persistenceList, $telemetryId, $telemetryReinstall );
+            if ( $telemetry !== null && is_array( $result ) )
+                $result['telemetry'] = $telemetry;
+        }
+        \expSetupTelemetry::reset();
 
         return $this->viewResult( isset( $Result ) ? $Result : null,  $result );
 
