@@ -17,11 +17,7 @@ class Telemetry extends \Exponential\Runnable\ModuleView
 {
     public function run( array $scope )
     {
-        foreach ( array_keys( $scope ) as $__name )
-            if ( $__name !== 'this' && $__name !== 'scope' )
-                ${$__name} = &$scope[$__name];
-        unset( $__name );
-
+        $Params = $scope['Params'];
         $module = $Params['Module'];
         $feedback = false;
         $t = function ( $text, array $values = array() ) {
@@ -64,7 +60,7 @@ class Telemetry extends \Exponential\Runnable\ModuleView
         $Result = array();
         $Result['content'] = $tpl->fetch( 'design:setup/telemetry.tpl' );
         $Result['path'] = array( array( 'url' => false, 'text' => \ezpI18n::tr( 'kernel/setup', 'Telemetry' ) ) );
-        return $this->viewResult( isset( $Result ) ? $Result : null, null );
+        return $this->viewResult( $Result, null );
     }
 
     /** Writes [SetupSettings] Telemetry to settings/override/site.ini.append.php, as the settings editor does. */
