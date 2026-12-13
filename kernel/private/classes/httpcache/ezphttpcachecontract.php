@@ -1566,7 +1566,14 @@ class ezpHttpCacheContract
         // Only the one TagHeader asks for, never one an older entry kept.
         unset( $headers['xkey'], $headers['Surrogate-Key'], $headers['Cache-Tag'] );
         $headers = $this->tagHeaders( $meta['tags'] ) + $headers;
-        if ( isset( $request['ifNoneMatch'] ) && trim( $request['ifNoneMatch'] ) === $etag )
+        // The answer to a signed-in visitor or a visitor with a session is theirs alone: never kept by the browser or
+        // a cache in front, and without a validator, so it is never revalidated with 304 (as the kernel's own render,
+        // ezpKernelWeb::personalPageHeaders()). A browser that kept such a page asked again after a logout, and the
+        // anonymous answer of a cache in front said 304: the signed-in page was shown again.
+        $personal = $userID !== 0 || $sessionID !== null;
+        if ( $personal )
+            $headers = self::personalAnswerHeaders( $headers );
+        else if ( isset( $request['ifNoneMatch'] ) && trim( $request['ifNoneMatch'] ) === $etag )
             return array( 304, $headers, '' );
 
         $out = self::substitute( $body, $meta['placeholders'], $values );
@@ -1583,6 +1590,28 @@ class ezpHttpCacheContract
     }
 
     // ── The debug bar's visitors ─────────────────────────────────────────
+
+    /**
+     * The headers of an answer that belongs to one visitor (pure): Cache-Control: private, no-store and
+     * Pragma: no-cache, and no Last-Modified, ETag or Expires in any spelling, so no browser or cache in front keeps
+     * it and none asks for it again with If-Modified-Since or If-None-Match.
+     *
+     * @param array $headers name => value
+     * @return array
+     */
+    public static function personalAnswerHeaders( array $headers )
+    {
+        foreach ( array_keys( $headers ) as $name )
+        {
+            $lower = strtolower( (string)$name );
+            if ( $lower === 'last-modified' || $lower === 'etag' || $lower === 'cache-control' || $lower === 'pragma'
+                 || $lower === 'expires' )
+                unset( $headers[$name] );
+        }
+        $headers['Cache-Control'] = 'private, no-store';
+        $headers['Pragma'] = 'no-cache';
+        return $headers;
+    }
 
     /**
      * The address of the client, as the kernel takes it (eZSys::clientIP(): REMOTE_ADDR, or the header of
@@ -1742,7 +1771,7 @@ class ezpHttpCacheContract
         $headers['Age'] = (string)max( 0, (int)( microtime( true ) - $created ) );
         $headers['X-Exp-Cache'] = 'HIT (debug viewer, bar of the render at ' . date( 'H:i:s', (int)$created ) . ')';
         // the bar belongs to this viewer and this answer
-        $headers['Cache-Control'] = 'private, no-store';
+        $headers = self::personalAnswerHeaders( $headers );
         $headers['Vary'] = 'Accept-Encoding, Cookie';
         $headers['Content-Length'] = (string)strlen( $out );
         $this->lastReason = 'hit';
