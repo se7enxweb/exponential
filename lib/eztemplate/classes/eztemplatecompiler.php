@@ -48,7 +48,7 @@
 
 class eZTemplateCompiler
 {
-    const CODE_DATE = 1795980406;
+    const CODE_DATE = 1797096673;
 
     /*!
      \static
@@ -345,6 +345,13 @@ class eZTemplateCompiler
             $cacheFileKey = $codeDate . '-' . $key . '-' . $language;
         else
             $cacheFileKey = $codeDate . '-' . $key . '-' . $internalCharset . '-' . $language . '-' . $useFullUrlText . $accessText . "-" . $pageLayoutVariable . '-' . eZSys::indexFile();
+        // the directory the index file was reached through: ezurl, ezroot, ezdesign and ezimage with a constant
+        // input are worked out while compiling, with that directory in front, so a template compiled for
+        // https://example.com/clone.example.com/ must never be used at the root (only when there is one, so the
+        // other names stay as they were). The host is never compiled in, see eZURLOperator::urlTransformation().
+        $wwwDir = (string)eZSys::wwwDir();
+        if ( !$shareTemplates && $wwwDir !== '' && $wwwDir !== '/' )
+            $cacheFileKey .= '-dir=' . $wwwDir;
         // the signed-in user's interface choices (expUISwitch: another design, ...); only when one is applied
         if ( !empty( $GLOBALS['expUISwitchVariantKey'] ) )
             $cacheFileKey .= '-' . $GLOBALS['expUISwitchVariantKey'];
