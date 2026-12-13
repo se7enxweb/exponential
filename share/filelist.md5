@@ -33,7 +33,7 @@ e0789eab0276845d6e161898fbc6aef7  .gitignore
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-eecff8d808ebf010fac1752c3abe05d6  autoload/ezp_kernel.php
+7c40efed5d43d5da91bff447e728f80f  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -965,6 +965,7 @@ d656514d50f1ab6e50447772fbf460c7  design/admin/templates/setup/settingsextension
 a839e58218fe662fdd99c9888abaf329  design/admin/templates/setup/setupmenu_figure.tpl
 f38af634c038d19b2fd533865eb2cbbc  design/admin/templates/setup/sitedata.tpl
 4ec0e27a31888bc25e0f8d9998343935  design/admin/templates/setup/systemupgrade.tpl
+aa40117524fae068a8f99869c1689d12  design/admin/templates/setup/telemetry.tpl
 78ea36a4c6e452e31ab14e6d204dbae9  design/admin/templates/setup/templateoperator.tpl
 8e7f2cf9048dc061db064c6fc9d224db  design/admin/templates/setup/workflowevent.tpl
 756ef05f714febdd730b0411918b333b  design/admin/templates/shop/accounthandlers/html/ez.tpl
@@ -1851,6 +1852,7 @@ f5531f22c722420147e5ca79e2c153f0  design/admin4/templates/setup/session_no_db.tp
 a839e58218fe662fdd99c9888abaf329  design/admin4/templates/setup/setupmenu_figure.tpl
 f38af634c038d19b2fd533865eb2cbbc  design/admin4/templates/setup/sitedata.tpl
 162fb60e5622f12b8c48c417e3e3a4b6  design/admin4/templates/setup/systemupgrade.tpl
+aa40117524fae068a8f99869c1689d12  design/admin4/templates/setup/telemetry.tpl
 d9f6ebde34c3a9117900538cd5f8f6b8  design/admin4/templates/setup/templateoperator.tpl
 9a3fba5adb86f865341bdecb09b9a12a  design/admin4/templates/setup/workflowevent.tpl
 756ef05f714febdd730b0411918b333b  design/admin4/templates/shop/accounthandlers/html/ez.tpl
@@ -2447,6 +2449,7 @@ d08783f2daf83aa4a2db1ee9b6d12d3b  design/standard/javascript/exp_image_swap.js
 e6743fb91e31afb7d9ff3af21e2142af  design/standard/javascript/exp_passkey.js
 3e27389cb0e9b7fcbc78aa9f77b83e9f  design/standard/javascript/exp_password_field.js
 7f23da1cdf85dbe91fa4297eeaa51e87  design/standard/javascript/exp_print.js
+82c9482cc6bc40337837c8100b2265c3  design/standard/javascript/exp_setup_telemetry.js
 b8c91691f6f4c2a012fac6884a2523b7  design/standard/javascript/expdebugbar-head.js
 28ded16c3e8e8a1c6c1eab4b68f23558  design/standard/javascript/expdebugbar.js
 dd8f19a6348b3f89ff5dac85017dbb4e  design/standard/javascript/exphelp.js
@@ -2495,7 +2498,7 @@ d5de150d8a583b510f49f7c3021088cf  design/standard/stylesheets/manual.css
 e71a1fee22e721a3ce6b0ab9d327a0e1  design/standard/stylesheets/oauthadmin.css
 98719dedc66bde23d454467e88a81961  design/standard/stylesheets/setup.css
 bd05cb4fe2f6cce89d2e83c8f58298b2  design/standard/stylesheets/setup2.css
-d1425ca84a6cb4b23aee651bab3b73eb  design/standard/stylesheets/setup3.css
+552d00afd509a1514594b3803bf27c57  design/standard/stylesheets/setup3.css
 5a662d34e6ef5a7f2c147c6500ac33ac  design/standard/stylesheets/style.css
 0e348305d6c828290c39ab83639ca718  design/standard/stylesheets/treemenu.css
 0626e1e7a915368cdbd3a34f139ecc4d  design/standard/stylesheets/user_sessions.css
@@ -3333,7 +3336,7 @@ c93c1999c48da80cb56f8333b2733d7e  design/standard/templates/setup/tests/xsl_exte
 644e20eb6c041f0ff5d3706cffbac873  design/standard/templates/setup/tests/zlib_extension_error.tpl
 52b4d5b5645d77b7c47242b4c5d1c352  design/standard/templates/setup/toolbar.tpl
 3b5f2a34e848827a3c29afbdd42eb11e  design/standard/templates/setup/toolbarlist.tpl
-c631ff0e93d27367e821a798facb77a0  design/standard/templates/setup_pagelayout.tpl
+02231d9283a941aa529d77e089ce5499  design/standard/templates/setup_pagelayout.tpl
 a0e64c889521b49cd180791c16a54bf0  design/standard/templates/shop/accounthandlers/ascii/default.tpl
 f84d4c613216a087b4b7ff1d398a8318  design/standard/templates/shop/accounthandlers/ascii/ez.tpl
 3eaf2abe6ecee810fbf4d26d2c9bc18d  design/standard/templates/shop/accounthandlers/ascii/simple.tpl
@@ -3638,7 +3641,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-afd04502e413d0978bd2eeb8bcdbde5b  doc/changelogs/6.0/6.0.15.md
+509591a29915372814601aa1a553b4ea  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -3648,7 +3651,6 @@ a4048f8ac59e8dfa64b8412d8b751c1f  doc/changelogs/6.0/6.0.6.md
 47413b72481c822a7a6b621d984e9a62  doc/changelogs/6.0/6.0.8.md
 610b48c7a8a5bad574fbee57d4ec8ea0  doc/changelogs/6.0/6.0.9.md
 406db7d7822370489aedaea8e3e829d0  doc/changelogs/6.0/unreleased/README.md
-3bb3a37b34de3558a3cc7a8c360adb6e  doc/changelogs/6.0/unreleased/changelog-fragments.md
 16e70da72703957885d94fd2f97a0a25  doc/changelogs/README.md
 0c1895951409ad84bf2e63a6b5e9822c  doc/changelogs/extensions/AdminAid.md
 783edefb5d438cf48e79587a0e5de7d0  doc/changelogs/extensions/README.md
@@ -3876,6 +3878,7 @@ ce738886977278be943451e45fd98a94  doc/eng-us/bc/6.0/rad-extension-surface.md
 32fecff4dc4fca7d6cd3480e44f1b157  doc/eng-us/bc/6.0/rest-cors.md
 0785742cb6ad30c25657d8d3a4363ac9  doc/eng-us/bc/6.0/role-policy-paging.md
 c418d47a0244a80e9498e192d9572f52  doc/eng-us/bc/6.0/search-links-with-view-parameters.md
+c6e5fcfe267e3a11aab26f7ae036f5fb  doc/eng-us/bc/6.0/setup-wizard-telemetry.md
 981cb46d02cc504b4d483962e3e5f0ed  doc/eng-us/bc/6.0/shop-basket-view-name.md
 fb079d25e9f453e35fa16aba655bf77b  doc/eng-us/bc/6.0/site-packages-no-extension-packages.md
 5f1c9c3a6336ab26c4e689aded37ac4c  doc/eng-us/bc/6.0/siteaccess-switch-and-matching.md
@@ -26144,7 +26147,7 @@ f25c71773a0ecf45509a6d1c608bf545  kernel/classes/expjsonschemavalidator.php
 60c04f07be339082218f1fbef2172539  kernel/classes/expkernelservicecontainer.php
 cdd3a2311c169a18185dc2ac4bcd3727  kernel/classes/expkernelservices.php
 d6d51be8cb6bf7f66bf624366b7c4c6b  kernel/classes/expkernelservicescope.php
-54db65369ebf636106b8bce99d723936  kernel/classes/expkickstarter.php
+decdb82869bcf81d3bdbe8fc0c67607b  kernel/classes/expkickstarter.php
 444b42e5222a4d611ce9c94d1d11df52  kernel/classes/expkickstarterini.php
 0f22d480c1cd0e47fc8f0f291ce597f9  kernel/classes/explayoutset.php
 ed7b9b9e6711f1be6763da3a53a6be1a  kernel/classes/explayoutsetclassic.php
@@ -26181,7 +26184,8 @@ e2c41f36607bd2e2fb2067c9cab90bee  kernel/classes/expsearchalert.php
 96fd9b39e84a7734ae00ce7f05907025  kernel/classes/expsearchsuggest.php
 8009178667cce9418da66a4daa741878  kernel/classes/expsecretrule.php
 9f97a60176a20903e12d18fc338f76a8  kernel/classes/expsetupfilecopy.php
-dafd4286a313588255c4010ba5f24b94  kernel/classes/expsetuplog.php
+c653076f0872533225abd1ae39df39e6  kernel/classes/expsetuplog.php
+3f0ab535e62d96877f9c1b6f1647aeef  kernel/classes/expsetuptelemetry.php
 fa1354d6242e845e0ca309f25e209cff  kernel/classes/expsetupwizardguard.php
 8173703285e056644a1ea1ec706e2d6d  kernel/classes/expshopwebsteps.php
 db9f242bb5c064641868a67dd67c3064  kernel/classes/expsiteaccessfornode.php
@@ -27480,7 +27484,7 @@ ecd7d5a9408ccb6169bda6a183106e29  kernel/private/classes/commands/systeminfo.php
 fab18547bd4f60aaa72032c963660d61  kernel/private/classes/commands/updateisbn13.php
 b89ea4d218ccc426067d2da135da3ee0  kernel/private/classes/commands/updateniceurls.php
 8c7154c6618adccff5fa59bd719a0e9a  kernel/private/classes/commands/updatesearchindex.php
-df7cd73efdca69bb2e9633c3e1c5fd3d  kernel/private/classes/commands/upgrade.php
+980a50ad2003fe15090e87e71bdf25d9  kernel/private/classes/commands/upgrade.php
 4ceab1f6bb62f082195db3cf3d7ada67  kernel/private/classes/commands/upgradebackup.php
 248000021b89bc8118a1f7ebceafa5d8  kernel/private/classes/commands/upgradebase.php
 942fc763cc99df9a7df5e1fc1b4343a7  kernel/private/classes/commands/upgradecaptions.php
@@ -27813,7 +27817,7 @@ b3bdcdc24bb02063bdaa0029435ade1c  kernel/private/classes/views/setup/cachetoolba
 14b4b85b145bcf760912bb817150bbce  kernel/private/classes/views/setup/datatype.php
 52dd9789d560b405889c88f5bacd9a32  kernel/private/classes/views/setup/designextension.php
 00e81dd6654ca58068a8749a822ad504  kernel/private/classes/views/setup/extensions.php
-b23cb68609f54f5a9ed544efff032320  kernel/private/classes/views/setup/ezsetup.php
+508f3b67693fe326ad283ce37440dfc2  kernel/private/classes/views/setup/ezsetup.php
 ae11e7010436d30804244b58f892c156  kernel/private/classes/views/setup/handlerextension.php
 173c6b2e523487c5fe12068cbe95c023  kernel/private/classes/views/setup/info.php
 145b00435bed599bec736dee0133ebc6  kernel/private/classes/views/setup/kerneloverride.php
@@ -27841,6 +27845,7 @@ db18abc173d77dd7e08506a4840c0409  kernel/private/classes/views/setup/setupmenu.p
 0e3029f787cb85cdd7a32b52a04878a4  kernel/private/classes/views/setup/sitedata.php
 750cc4422359f4c680e33e0f910cbbbb  kernel/private/classes/views/setup/staticcachestream.php
 027c4f3e67f59dc618ef493c4d93d3a0  kernel/private/classes/views/setup/systemupgrade.php
+e1317bc2a7eb827bcbbd8459b5d244a7  kernel/private/classes/views/setup/telemetry.php
 15afe78e51968b008a4277c0afa8e6e6  kernel/private/classes/views/setup/templatecreate.php
 b26ebcf5e9180be701e73bc09aaa05ed  kernel/private/classes/views/setup/templateedit.php
 bc8ca0e8117ed74808aa1a0d30979744  kernel/private/classes/views/setup/templatelist.php
@@ -28168,7 +28173,7 @@ c13ed869fa2d74be3d8fa405cf579c97  kernel/setup/logsdigest.php
 de86a0e75cb75b75c0420149d0b7333e  kernel/setup/logsmanage.php
 382173f1e6b2635a8b3787a56a77b2e4  kernel/setup/maintenance.php
 c4712d4d7a642ce8313c3e6c2c69bbcc  kernel/setup/menuconfig.php
-dfdf0f44d0726d2c9f988a5e338a3df6  kernel/setup/module.php
+d3ac8f655fdf8114e8e8e2c6cca61036  kernel/setup/module.php
 2665a87c40d4e4b06e29819072899ce4  kernel/setup/moduleextension.php
 0a67c5303c28a9a10f75612580a6d684  kernel/setup/moduletable.php
 4fc38728f27eac1e119f9e2f1a15cffe  kernel/setup/modulewizard.php
@@ -28205,6 +28210,7 @@ bc601072e5a6a1c98d1c0df7a10d2011  kernel/setup/steps/ezstep_site_details.php
 9328b6177f501d7512e63448f5147596  kernel/setup/steps/ezstep_system_finetune.php
 2cffef753997d4ac6b28c53779676cb1  kernel/setup/steps/ezstep_welcome.php
 e79e71e48cc6a984896e27c650259531  kernel/setup/systemupgrade.php
+882e73300a98074feb057f1ad64ab4f7  kernel/setup/telemetry.php
 ca13e479e9a83507054cef97f57a5c33  kernel/setup/templatecreate.php
 15dcab7ad6ea3cad04fa6ff15c651e4b  kernel/setup/templateedit.php
 f4c204712b391e9f8ef0fc827d345718  kernel/setup/templatelist.php
@@ -29094,7 +29100,7 @@ ba6e66cae9f5129ae41b55cec743f423  settings/logfile.ini
 473463c7f61e8acbcf8e30e022d70c59  settings/logviewer.ini
 f38064dccc9974bbc272bd49a25b4a96  settings/mailpreferences.ini
 c1f0320332dab25bd13faf6ea46c6a74  settings/membermanagement.ini
-04e69a8bbb9d928ad8a3a14973fc3d0d  settings/menu.ini
+4258e8218aa6d6b9508373f16fffe51c  settings/menu.ini
 d10f5d6ed391b8a5e1285bc639953fdc  settings/migration.ini
 1ea7a5a7f850ed6ab09c189e4c9eaa40  settings/mime.ini
 7d12c1d6e3321dd77953a265abed6397  settings/module.ini
@@ -29112,7 +29118,7 @@ f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
 b75d6cc4813cbfb205d287d31c50890a  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
 536ebb4ea06f8573c443632e889207d9  settings/shopaccount.ini
-ef6444b8f40b9474c76f4ebdc1562e4c  settings/site.ini
+48c19aa45e72ce6a32e25327bcb590da  settings/site.ini
 6ab42322e9bd79fffa4d3ff3e7876b61  settings/siteaccess/mysite/override.ini.append
 2f9737c378b44049bb74006cdbae6bb9  settings/siteaccess/mysite/site.ini.append
 459570c4f6e440a4f8fdc53cc37675b2  settings/siteaccess/plain/override.ini.append
@@ -30172,7 +30178,7 @@ d1edfc6fda691f10cf3306642f0eb98f  share/translations/dut-NL/GUIDE.md
 27c0828353fe98bea13c97a1d808551c  share/translations/ell-GR/GUIDE.md
 ba3525dbe8928c206baa10e87c0f86ca  share/translations/ell-GR/translation.ts
 6ecf714ef36d13b44e796e233720f4a5  share/translations/eng-AU/translation.ts
-70568bd35a1672f71482e31346e75e20  share/translations/eng-US/translation.ts
+a260ed980f21a208e6963c67643ea35d  share/translations/eng-US/translation.ts
 c4aefd9911e5b7b7646f05df605f6902  share/translations/epo-EO/GUIDE.md
 68c1b04930faaf7ff2d8edac5e5a3f28  share/translations/epo-EO/translation.ts
 efca7798a9e1f1f216aa838154d35110  share/translations/esl-ES/GUIDE.md
@@ -30204,7 +30210,7 @@ ea16244f33a06a3609babc06caa65952  share/translations/fry-NL/translation.ts
 ccf8758ef6ea0b6f639323dd1573c204  share/translations/ger-DE/GUIDE.md
 109960e8e1491b81891da3dcce66c170  share/translations/ger-DE/phrasebook.qph
 f5931abbf601f1654073a3de6f2bbc0d  share/translations/ger-DE/readme.txt
-c636f8946d5c83611635edef62f310d2  share/translations/ger-DE/translation.ts
+f53e091fd6de117ce6d5ebbc52c3afe2  share/translations/ger-DE/translation.ts
 1663811be417a845709468b796268b8e  share/translations/gla-GB/GUIDE.md
 94510f17502f775ec1e79a609b0985ff  share/translations/gla-GB/translation.ts
 c9c96be6fea59b4e6e70919f636e2de8  share/translations/gle-IE/GUIDE.md
@@ -30401,7 +30407,7 @@ e16991267d3f844a3201f7aad413e45f  share/translations/ton-TO/GUIDE.md
 8b26a8d47d928d0b0bd5c6885bd87f3f  share/translations/ukr-UA/GUIDE.md
 7727f4042dc58442eedb66b18e23d89c  share/translations/ukr-UA/translation.ts
 0b1b76b5ad6b2f923afd6fd9a9937a8b  share/translations/untranslated/readme.txt
-31debf60e33bb92c7cc4109962b472fc  share/translations/untranslated/translation.ts
+b1be5ef500bc766a80ad04d587933998  share/translations/untranslated/translation.ts
 50c0423066d265dc70107a85555ec431  share/translations/urd-PK/GUIDE.md
 f725e5b44efe4c40026b7cfd2eaccab9  share/translations/urd-PK/translation.ts
 9e9e7eefce4bcdac8cdf37ea44206f6e  share/translations/uzb-UZ/GUIDE.md
@@ -31732,6 +31738,7 @@ cf8be805ae4c110abc4bbd547249a7e8  tests/tests/kernel/classes/setup/SetupContentF
 866007765df415bc0fa1c5ba884b19d5  tests/tests/kernel/classes/setup/SetupPhpVersionTest.php
 1a309404167d3bf08eab4bc81308bb16  tests/tests/kernel/classes/setup/SetupRemoteIndexSanitizingTest.php
 5dcf377fe99f8d8c6e6adcde9f3142bd  tests/tests/kernel/classes/setup/SetupRunCommandAuditTest.php
+201418f779f9d84a961549011021a38d  tests/tests/kernel/classes/setup/SetupTelemetryTest.php
 4c3b47e36328450f0c870c0e04f48c27  tests/tests/kernel/classes/setup/SetupWizardGuardTest.php
 ff16951947f561095e82a782732322f0  tests/tests/kernel/classes/setup/SiteInstallerContentRootLookupTest.php
 c9d7f04ca55c0d534e3521802d1dafdc  tests/tests/kernel/classes/setup/expComposerKernelRequirementsTest.php
