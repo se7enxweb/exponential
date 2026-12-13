@@ -7347,7 +7347,7 @@ a6804237b42b490f18b7266b7f276e2a  doc/eng-us/features/6.0/velocity-uwebserver.md
 26ddd0cf40cd46bd777c6a6cd595c001  doc/eng-us/features/6.0/velocity-websockets-and-events.md
 732b0806269c31cc1c081b166d7a7662  doc/eng-us/features/6.0/version-preview-view-modes.md
 a235207d4187ef3e8b41219d5b0dbb6c  doc/eng-us/features/6.0/view-count-across-nodes.md
-e8e271a078b41c7c877fad14d5156f2e  doc/eng-us/features/6.0/web-server-and-solr-commands.md
+1db196326807ff0a39cd53e895b1b496  doc/eng-us/features/6.0/web-server-and-solr-commands.md
 9a239d46246c4ca0e1d8f6ddd3bf6a24  doc/eng-us/features/6.0/website-sidebar.md
 b98ce1aca91689887d213203fbea6c97  doc/eng-us/glossary.md
 afb367a93b4c39b5a44174aa8dec73c2  doc/eng-us/goals.md
@@ -27477,7 +27477,7 @@ fbd90b652ba8c22a12ad6d61b11cd039  kernel/private/classes/commands/resetuserpassw
 2b79f99bd6a16d07b6c0680104667fce  kernel/private/classes/commands/runcronjobs.php
 20f4e9542ce6f45fd2444f122ba0cccb  kernel/private/classes/commands/services.php
 b62f8af71b17c9eb97385cbfcd0e2799  kernel/private/classes/commands/setupfiles.php
-faf84c0b2d2670884ddffbe68fbe449f  kernel/private/classes/commands/solr.php
+e4e905dd6a39dc07b00cedc0332feac2  kernel/private/classes/commands/solr.php
 6f323e770645261dfb083489544c2bac  kernel/private/classes/commands/syscard.php
 ecd7d5a9408ccb6169bda6a183106e29  kernel/private/classes/commands/systeminfo.php
 6d269e22925e5704860abaf48d8ea3bf  kernel/private/classes/commands/trashpurge.php
@@ -29125,7 +29125,7 @@ b75d6cc4813cbfb205d287d31c50890a  settings/setup.ini
 9ea2bef3e2c11f5b0848ad3f2ac7057f  settings/siteaccess/plain/site.ini.append
 52dd1a738a1a703bfd45ac4eae0fbcba  settings/smarty.ini
 16959b1c9cb408528496ee6aeabe3a64  settings/soap.ini
-6f619e35e9ab075d6bfac58736897d8a  settings/solr.ini
+cbb8acffd8af7b2e28b50eeb8de042a5  settings/solr.ini
 de2bfb26ee405c417a394b87ad5a1575  settings/staticcache.ini
 d4db8f52a92806d9486a1cd58e595a09  settings/subitems.ini
 977e56784d1ea230cb7bdb18665defdf  settings/subitemscolumns.ini
@@ -30485,7 +30485,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-363e34e852911b52bf489610f51cafef  tests/test-map.json
+c025dce51fc228d3b49aad8e27f4d6b3  tests/test-map.json
 afd064bd1aec4edd6a967a1e00e11387  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -33520,3 +33520,4 @@ e1a2df1b1a7f3c218dbbcbfc8e39f1a0  doc/eng-us/bc/6.0/velocity-worker-settings-and
 3381eaeb865fe3bf5655666a616e62d4  tests/tests/kernel/classes/expRequestObjectCacheDatabaseTest.php
 7c8e62f496222a33aafad7b8ed148e19  tests/tests/kernel/classes/expRequestObjectCacheTest.php
 46509c0180c91de9cab99c37907bf68f  tests/tests/kernel/classes/expVelocityWorkerSettingsTest.php
+c98a9aedf31ee9c017a3fee0a89b4553  tests/tests/kernel/private/classes/commands/expSolrCommandModeTest.php
