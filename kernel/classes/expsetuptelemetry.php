@@ -117,7 +117,7 @@ class expSetupTelemetry
     public static function notice()
     {
         return 'This installation reports anonymous usage (a random run id, the install path, the version, the steps, '
-             . 'PHP and database type) to exponential.earth. Turn it off with [SetupSettings] Telemetry=disabled, '
+             . 'PHP and database type) to install.exponential.earth. Turn it off with [SetupSettings] Telemetry=disabled, '
              . 'EXP_SETUP_TELEMETRY=0 or DO_NOT_TRACK=1.';
     }
 
