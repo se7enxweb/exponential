@@ -30179,7 +30179,7 @@ d1edfc6fda691f10cf3306642f0eb98f  share/translations/dut-NL/GUIDE.md
 27c0828353fe98bea13c97a1d808551c  share/translations/ell-GR/GUIDE.md
 ba3525dbe8928c206baa10e87c0f86ca  share/translations/ell-GR/translation.ts
 6ecf714ef36d13b44e796e233720f4a5  share/translations/eng-AU/translation.ts
-a260ed980f21a208e6963c67643ea35d  share/translations/eng-US/translation.ts
+09fef538546590dc351d9c0bd3b6d42e  share/translations/eng-US/translation.ts
 c4aefd9911e5b7b7646f05df605f6902  share/translations/epo-EO/GUIDE.md
 68c1b04930faaf7ff2d8edac5e5a3f28  share/translations/epo-EO/translation.ts
 efca7798a9e1f1f216aa838154d35110  share/translations/esl-ES/GUIDE.md
@@ -30211,7 +30211,7 @@ ea16244f33a06a3609babc06caa65952  share/translations/fry-NL/translation.ts
 ccf8758ef6ea0b6f639323dd1573c204  share/translations/ger-DE/GUIDE.md
 109960e8e1491b81891da3dcce66c170  share/translations/ger-DE/phrasebook.qph
 f5931abbf601f1654073a3de6f2bbc0d  share/translations/ger-DE/readme.txt
-f53e091fd6de117ce6d5ebbc52c3afe2  share/translations/ger-DE/translation.ts
+1f86d40287d91f84540038cb88b1fff3  share/translations/ger-DE/translation.ts
 1663811be417a845709468b796268b8e  share/translations/gla-GB/GUIDE.md
 94510f17502f775ec1e79a609b0985ff  share/translations/gla-GB/translation.ts
 c9c96be6fea59b4e6e70919f636e2de8  share/translations/gle-IE/GUIDE.md
@@ -30408,7 +30408,7 @@ e16991267d3f844a3201f7aad413e45f  share/translations/ton-TO/GUIDE.md
 8b26a8d47d928d0b0bd5c6885bd87f3f  share/translations/ukr-UA/GUIDE.md
 7727f4042dc58442eedb66b18e23d89c  share/translations/ukr-UA/translation.ts
 0b1b76b5ad6b2f923afd6fd9a9937a8b  share/translations/untranslated/readme.txt
-b1be5ef500bc766a80ad04d587933998  share/translations/untranslated/translation.ts
+541524e733aa7c0847afed38dee1e74e  share/translations/untranslated/translation.ts
 50c0423066d265dc70107a85555ec431  share/translations/urd-PK/GUIDE.md
 f725e5b44efe4c40026b7cfd2eaccab9  share/translations/urd-PK/translation.ts
 9e9e7eefce4bcdac8cdf37ea44206f6e  share/translations/uzb-UZ/GUIDE.md
