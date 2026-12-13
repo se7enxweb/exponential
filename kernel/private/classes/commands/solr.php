@@ -34,10 +34,74 @@ function solrSetting( $variable, $default = '' )
 }
 
 /**
+ * How a local Solr is launched, from [SolrSettings] BinaryPath and the ezfind
+ * extension's bundled Solr. No settings are read here, so a test can call it.
+ *
+ *  - script : a modern Solr's own control script (bin/solr start|stop|status);
+ *             BinaryPath names that script, or a Solr directory holding bin/solr
+ *  - jetty  : the Jetty start.jar layout of the Solr 4.10.1 bundled with ezfind
+ *             (extension/ezfind/java/start.jar, java/solr is the Solr home),
+ *             run with "java -jar start.jar"; BinaryPath names start.jar or a
+ *             directory holding it, or, with BinaryPath empty, the bundled copy
+ *             under $ezfindJavaDir is used
+ *  - none   : nothing to launch
+ *
+ * @param string $binary        [SolrSettings] BinaryPath, possibly empty
+ * @param string $ezfindJavaDir the java directory of the ezfind extension
+ * @return array kind, path (script or start.jar), home (the start.jar directory), source
+ */
+function solrLauncher( $binary, $ezfindJavaDir )
+{
+    $binary = rtrim( trim( (string)$binary ), '/' );
+    if ( $binary !== '' )
+    {
+        if ( strtolower( substr( $binary, -4 ) ) === '.jar' )
+            return array( 'kind' => 'jetty', 'path' => $binary, 'home' => dirname( $binary ), 'source' => 'BinaryPath' );
+        if ( is_dir( $binary ) )
+        {
+            if ( is_file( $binary . '/bin/solr' ) )
+                return array( 'kind' => 'script', 'path' => $binary . '/bin/solr', 'home' => $binary, 'source' => 'BinaryPath' );
+            if ( is_file( $binary . '/start.jar' ) )
+                return array( 'kind' => 'jetty', 'path' => $binary . '/start.jar', 'home' => $binary, 'source' => 'BinaryPath' );
+            return array( 'kind' => 'none', 'path' => $binary, 'home' => $binary, 'source' => 'BinaryPath' );
+        }
+        return array( 'kind' => 'script', 'path' => $binary, 'home' => dirname( dirname( $binary ) ), 'source' => 'BinaryPath' );
+    }
+    $ezfindJavaDir = rtrim( (string)$ezfindJavaDir, '/' );
+    if ( $ezfindJavaDir !== '' && is_file( $ezfindJavaDir . '/start.jar' ) )
+        return array( 'kind' => 'jetty', 'path' => $ezfindJavaDir . '/start.jar', 'home' => $ezfindJavaDir, 'source' => 'ezfind' );
+    return array( 'kind' => 'none', 'path' => '', 'home' => '', 'source' => '' );
+}
+
+/**
+ * The mode exp:solr works in. No settings are read here, so a test can call it.
+ *
+ *  - remote  : Url is set; status and ping reach it, start and stop refuse
+ *  - local   : a modern Solr's bin/solr script (BinaryPath)
+ *  - bundled : the Jetty start.jar Solr (ezfind's, or BinaryPath naming one)
+ *  - none    : nothing to talk to or start
+ *
+ * @return array mode, configured, launcher
+ */
+function solrResolveMode( $enabled, $url, $binary, $ezfindJavaDir )
+{
+    $launcher = solrLauncher( $binary, $ezfindJavaDir );
+    if ( trim( (string)$url ) !== '' )
+        $mode = 'remote';
+    elseif ( $launcher['kind'] === 'script' )
+        $mode = 'local';
+    elseif ( $launcher['kind'] === 'jetty' )
+        $mode = 'bundled';
+    else
+        $mode = 'none';
+    return array( 'mode' => $mode, 'configured' => (bool)$enabled && $mode !== 'none', 'launcher' => $launcher );
+}
+
+/**
  * The signals that Solr is meant to be used on this installation, so the
  * "not configured" message can say what is missing rather than just "no".
  *
- * @return array enabled, hasUrl, hasBinary, hasEzfind, configured, mode
+ * @return array enabled, hasUrl, hasBinary, hasEzfind, configured, mode, launcher
  */
 function solrDetect()
 {
@@ -45,17 +109,19 @@ function solrDetect()
     $enabled = in_array( $enabled, array( 'true', 'enabled', '1', 'yes' ), true );
     $url = trim( (string)solrSetting( 'Url', '' ) );
     $binary = trim( (string)solrSetting( 'BinaryPath', '' ) );
-    $hasEzfind = is_dir( eZSys::rootDir() . '/extension/ezfind' );
-    $mode = $url !== '' ? 'remote' : ( $binary !== '' ? 'local' : 'none' );
+    $ezfindDir = eZSys::rootDir() . '/extension/ezfind';
+    $hasEzfind = is_dir( $ezfindDir );
+    $resolved = solrResolveMode( $enabled, $url, $binary, $ezfindDir . '/java' );
     return array(
         'enabled'    => $enabled,
         'hasUrl'     => $url !== '',
         'url'        => $url,
         'hasBinary'  => $binary !== '',
-        'binary'     => $binary,
+        'binary'     => $resolved['launcher']['path'] !== '' ? $resolved['launcher']['path'] : $binary,
         'hasEzfind'  => $hasEzfind,
-        'configured' => $enabled && $mode !== 'none',
-        'mode'       => $mode,
+        'configured' => $resolved['configured'],
+        'mode'       => $resolved['mode'],
+        'launcher'   => $resolved['launcher'],
     );
 }
 
@@ -170,6 +236,102 @@ function solrLocalCommand( array $d, $action )
 }
 
 /**
+ * The java binary: [SolrSettings] JavaPath, else $JAVA_HOME/bin/java, else
+ * java on the PATH. Returns '' when none is found.
+ */
+function solrJavaBinary()
+{
+    $java = trim( (string)solrSetting( 'JavaPath', '' ) );
+    if ( $java !== '' )
+        return $java;
+    $home = getenv( 'JAVA_HOME' );
+    if ( $home && is_executable( rtrim( $home, '/' ) . '/bin/java' ) )
+        return rtrim( $home, '/' ) . '/bin/java';
+    foreach ( explode( PATH_SEPARATOR, (string)getenv( 'PATH' ) ) as $dir )
+        if ( $dir !== '' && is_executable( rtrim( $dir, '/' ) . '/java' ) )
+            return rtrim( $dir, '/' ) . '/java';
+    return '';
+}
+
+/**
+ * The run directory (pid file), absolute.
+ */
+function solrRunDir()
+{
+    $dir = trim( (string)solrSetting( 'RunDir', 'var/vc/solr/run' ) );
+    if ( $dir === '' ) $dir = 'var/vc/solr/run';
+    return \eZDir::isAbsolutePath( $dir ) ? $dir : rtrim( eZSys::rootDir(), '/' ) . '/' . $dir;
+}
+
+/**
+ * The command lines that start and stop the Jetty start.jar Solr. No settings
+ * are read here, so a test can call it.
+ *
+ * @param array $launcher solrLauncher() of kind jetty
+ * @param array $o java, host, port, stopPort, stopKey, solrHome, pidFile, logFile
+ * @return array start, stop (shell command lines)
+ */
+function solrJettyCommands( array $launcher, array $o )
+{
+    $props = array(
+        '-Djetty.port=' . (int)$o['port'],
+        '-DSTOP.PORT=' . (int)$o['stopPort'],
+        '-DSTOP.KEY=' . escapeshellarg( $o['stopKey'] ),
+        '-Dsolr.solr.home=' . escapeshellarg( $o['solrHome'] ),
+    );
+    if ( $o['host'] !== '' )
+        $props[] = '-Djetty.host=' . escapeshellarg( $o['host'] );
+    $java = escapeshellarg( $o['java'] );
+    $jar = escapeshellarg( basename( $launcher['path'] ) );
+    $cd = 'cd ' . escapeshellarg( $launcher['home'] ) . ' && ';
+    return array(
+        // in the background; the pid of java is kept for stop and status
+        'start' => $cd . 'nohup ' . $java . ' ' . implode( ' ', $props ) . ' -jar ' . $jar
+                   . ' >> ' . escapeshellarg( $o['logFile'] ) . ' 2>&1 < /dev/null & echo $! > ' . escapeshellarg( $o['pidFile'] ),
+        'stop'  => $cd . $java . ' -DSTOP.PORT=' . (int)$o['stopPort'] . ' -DSTOP.KEY=' . escapeshellarg( $o['stopKey'] )
+                   . ' -jar ' . $jar . ' --stop',
+    );
+}
+
+/**
+ * The options of the Jetty start.jar Solr, from [SolrSettings].
+ */
+function solrJettyOptions( array $d, $logDir )
+{
+    $host = trim( (string)solrSetting( 'Host', '127.0.0.1' ) );
+    $port = (int)solrSetting( 'Port', 8983 ) ?: 8983;
+    $stopKey = trim( (string)solrSetting( 'StopKey', '' ) );
+    if ( $stopKey === '' )
+        $stopKey = 'exp-solr-' . substr( sha1( eZSys::rootDir() ), 0, 12 );
+    $dataDir = trim( (string)solrSetting( 'DataDir', '' ) );
+    return array(
+        'java'     => solrJavaBinary(),
+        'host'     => $host,
+        'port'     => $port,
+        'stopPort' => (int)solrSetting( 'StopPort', 8079 ) ?: 8079,
+        'stopKey'  => $stopKey,
+        'solrHome' => $dataDir !== '' ? $dataDir : $d['launcher']['home'] . '/solr',
+        'pidFile'  => solrRunDir() . '/solr.pid',
+        'logFile'  => $logDir . '/solr.log',
+    );
+}
+
+/**
+ * The pid in the pid file, if that process is alive; else 0.
+ */
+function solrJettyPid( $pidFile )
+{
+    if ( !is_file( $pidFile ) )
+        return 0;
+    $pid = (int)trim( (string)@file_get_contents( $pidFile ) );
+    if ( $pid <= 0 )
+        return 0;
+    if ( function_exists( 'posix_kill' ) )
+        return @posix_kill( $pid, 0 ) ? $pid : 0;
+    return is_dir( '/proc/' . $pid ) ? $pid : 0;
+}
+
+/**
  * Report a result for a person or as JSON, and shut down with $exit.
  */
 function solrFinish( eZCLI $cli, eZScript $script, $ok, $message, array $data, $asJson, $exit )
@@ -206,8 +368,9 @@ class Solr extends \Exponential\Runnable\Command
             "running when none is.\n\n" .
             "Commands (same shape as exp:webserver):\n" .
             "  status      whether Solr is configured, and if so whether it answers\n" .
-            "  start       start the local Solr instance (BinaryPath), or report that a\n" .
-            "              remote Solr (Url) is managed externally\n" .
+            "  start       start the local Solr instance (bin/solr or the bundled Jetty\n" .
+            "              start.jar), or report that a remote Solr (Url) is managed\n" .
+            "              externally\n" .
             "  stop        stop the local Solr instance\n" .
             "  restart     stop, then start\n" .
             "  ping        ask Solr whether it is alive\n\n" .
@@ -216,12 +379,26 @@ class Solr extends \Exponential\Runnable\Command
             "  [SolrSettings]\n" .
             "  Enabled=true\n" .
             "  Url=http://127.0.0.1:8983          a running Solr to talk to, or\n" .
-            "  BinaryPath=/opt/solr/bin/solr      the Solr control binary on this box\n" .
-            "  Host=127.0.0.1  Port=8983  DataDir=/var/solr/data\n\n" .
-            "With Url set, Solr is treated as remote/managed elsewhere: status and ping\n" .
-            "reach it, start and stop do not. With BinaryPath set (and Url empty), this\n" .
-            "command runs Solr's own start/stop/status for a local instance, keeping its\n" .
-            "logs under var/vc/solr/ to match the Velocity layout.\n\n" .
+            "  BinaryPath=/opt/solr/bin/solr      a modern Solr's control script, or\n" .
+            "  BinaryPath=/path/to/java/start.jar a Jetty start.jar Solr (4.x), or\n" .
+            "  (both empty)                       the Solr bundled with ezfind,\n" .
+            "                                     extension/ezfind/java/start.jar\n" .
+            "  Host=127.0.0.1  Port=8983  DataDir=  StopPort=8079  StopKey=  JavaPath=\n\n" .
+            "Modes, as status reports them:\n" .
+            "  remote   Url is set. Solr runs elsewhere (another box, a service, a\n" .
+            "           container): status and ping reach Url, start and stop refuse\n" .
+            "           (exit 4), since that Solr is not this command's to run. Url wins\n" .
+            "           over BinaryPath. ezfind itself talks to [SolrBase]\n" .
+            "           SearchServerURI in its own solr.ini; point both at the same Solr.\n" .
+            "  local    BinaryPath names bin/solr (or a Solr directory holding it):\n" .
+            "           start/stop/restart run that script with -p Port (-s DataDir).\n" .
+            "  bundled  BinaryPath names a start.jar (or a directory holding one), or is\n" .
+            "           empty and ezfind ships java/start.jar: start runs\n" .
+            "           java -Djetty.port=Port -DSTOP.PORT=StopPort -DSTOP.KEY=StopKey\n" .
+            "                -Dsolr.solr.home=<java dir>/solr (or DataDir) -jar start.jar\n" .
+            "           in the background, pid in RunDir/solr.pid, log in LogDir/solr.log;\n" .
+            "           stop sends Jetty's stop key (then SIGTERM to the pid if needed).\n" .
+            "Logs and pid files live under var/vc/solr/ to match the Velocity layout.\n\n" .
             "Through the console:\n" .
             "  ./bin/php/console exp:solr status --allow-root-user\n" .
             "  ./bin/php/console exp:solr start --allow-root-user" ),
@@ -255,15 +432,16 @@ class Solr extends \Exponential\Runnable\Command
         {
             $why = !$d['enabled']
                 ? '[SolrSettings] Enabled is not true'
-                : 'neither [SolrSettings] Url nor BinaryPath is set';
+                : 'neither [SolrSettings] Url nor BinaryPath is set, and no bundled ezfind Solr (java/start.jar) was found';
             $lines = array(
                 'Solr is not installed or configured on this installation.',
                 '  reason      : ' . $why,
                 '  search now  : the built-in eZ index (bin/php/updatesearchindex.php)',
                 '  ezfind ext  : ' . ( $d['hasEzfind'] ? 'present' : 'not installed' ),
                 '  to enable   : set [SolrSettings] Enabled=true in settings/solr.ini and',
-                '                either Url=<running Solr base URL> or BinaryPath=<solr binary>',
-                '                (with Host, Port, DataDir for a local instance).',
+                '                either Url=<running Solr base URL> or BinaryPath=<bin/solr or start.jar>',
+                '                (with Host, Port, DataDir for a local instance); with ezfind',
+                '                installed, BinaryPath may stay empty: its bundled Solr is used.',
             );
             if ( $asJson )
                 solrFinish( $cli, $script, false, 'not configured',
@@ -294,6 +472,10 @@ class Solr extends \Exponential\Runnable\Command
                   . ' (use status/ping to check it)',
                 array( 'mode' => 'remote' ), $asJson, $EXIT_REMOTE );
         }
+
+        // ── configured: bundled (Jetty start.jar, ezfind's Solr 4.10.1) ────────────
+        if ( $d['mode'] === 'bundled' )
+            $this->runBundled( $cli, $script, $d, $verb, $asJson, $EXIT_OK, $EXIT_FAIL );
 
         // ── configured: local (BinaryPath) ──────────────────────────────────────────
         $binary = $d['binary'];
@@ -357,6 +539,88 @@ class Solr extends \Exponential\Runnable\Command
                 : "$action failed (exit $ret; see " . $logFile . ')',
             array( 'mode' => 'local', 'action' => $action, 'exit' => $ret, 'log' => $logFile ), $asJson,
             $ok ? $EXIT_OK : $EXIT_FAIL );
+    }
+
+    /**
+     * status, ping, start, stop and restart of the Jetty start.jar Solr. Ends the script.
+     */
+    private function runBundled( \eZCLI $cli, \eZScript $script, array $d, $verb, $asJson, $EXIT_OK, $EXIT_FAIL )
+    {
+        $launcher = $d['launcher'];
+        $where = 'bundled Solr (' . $launcher['path'] . ')';
+        if ( !is_file( $launcher['path'] ) )
+            solrFinish( $cli, $script, false, "the Jetty launcher {$launcher['path']} is missing",
+                array( 'mode' => 'bundled', 'launcher' => $launcher ), $asJson, $EXIT_FAIL );
+
+        $logDir = solrEnsureDirs();
+        $o = solrJettyOptions( $d, $logDir );
+        $data = array( 'mode' => 'bundled', 'launcher' => $launcher, 'port' => $o['port'], 'solrHome' => $o['solrHome'],
+                       'pidFile' => $o['pidFile'], 'log' => $o['logFile'], 'java' => $o['java'] );
+
+        if ( $verb === 'status' || $verb === 'ping' )
+        {
+            $portOpen = solrPortOpen();
+            $p = $portOpen ? solrPing( $d ) : array( 'reachable' => false, 'url' => solrBaseUrl( $d ), 'note' => 'port closed' );
+            $pid = solrJettyPid( $o['pidFile'] );
+            $running = $portOpen && $p['reachable'];
+            solrFinish( $cli, $script, $running,
+                $running ? "$where is running at " . $p['url'] . ( $pid ? " (pid $pid)" : '' )
+                         : "$where is stopped (" . $p['note'] . ')',
+                $data + array( 'running' => $running, 'pid' => $pid, 'ping' => $p ), $asJson, $running ? $EXIT_OK : $EXIT_FAIL );
+        }
+
+        if ( $o['java'] === '' )
+            solrFinish( $cli, $script, false, "no java found to run $where: set [SolrSettings] JavaPath or JAVA_HOME",
+                $data, $asJson, $EXIT_FAIL );
+
+        $commands = solrJettyCommands( $launcher, $o );
+
+        if ( $verb === 'stop' || $verb === 'restart' )
+        {
+            $pid = solrJettyPid( $o['pidFile'] );
+            if ( solrPortOpen() || $pid )
+            {
+                if ( !$asJson )
+                    $cli->output( $cli->stylize( 'emphasize', 'solr: stop -> ' . $commands['stop'] ) );
+                exec( $commands['stop'] . ' >> ' . escapeshellarg( $o['logFile'] ) . ' 2>&1' );
+                $deadline = time() + 15;
+                while ( time() < $deadline && solrPortOpen() )
+                    usleep( 500000 );
+                if ( solrPortOpen() && $pid && function_exists( 'posix_kill' ) )
+                {
+                    @posix_kill( $pid, 15 );
+                    $deadline = time() + 10;
+                    while ( time() < $deadline && solrPortOpen() )
+                        usleep( 500000 );
+                }
+            }
+            $stopped = !solrPortOpen();
+            if ( $stopped && is_file( $o['pidFile'] ) )
+                @unlink( $o['pidFile'] );
+            if ( $verb === 'stop' || !$stopped )
+                solrFinish( $cli, $script, $stopped,
+                    $stopped ? "stop ok (log: {$o['logFile']})" : "stop failed, port {$o['port']} still open (see {$o['logFile']})",
+                    $data + array( 'action' => 'stop' ), $asJson, $stopped ? $EXIT_OK : $EXIT_FAIL );
+        }
+
+        // start (and the second half of restart)
+        if ( solrPortOpen() )
+            solrFinish( $cli, $script, true, "$where is already running on port {$o['port']}",
+                $data + array( 'action' => 'start' ), $asJson, $EXIT_OK );
+        if ( !$asJson )
+            $cli->output( $cli->stylize( 'emphasize', 'solr: start -> ' . $commands['start'] ) );
+        exec( $commands['start'] );
+        $deadline = time() + max( 5, (int)solrSetting( 'StartTimeout', 60 ) );
+        $ok = false;
+        while ( time() < $deadline )
+        {
+            if ( solrPortOpen() ) { $ok = true; break; }
+            usleep( 500000 );
+        }
+        solrFinish( $cli, $script, $ok,
+            $ok ? "$verb ok (pid " . solrJettyPid( $o['pidFile'] ) . ", log: {$o['logFile']})"
+                : "$verb failed, port {$o['port']} did not open (see {$o['logFile']})",
+            $data + array( 'action' => $verb ), $asJson, $ok ? $EXIT_OK : $EXIT_FAIL );
     }
 }
 

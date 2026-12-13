@@ -95,8 +95,20 @@ search server is running. (A docblock alias `exp:search` exists but is not resol
 | Verb | What it does |
 |---|---|
 | `status` | Whether Solr is configured and, if so, whether it answers. |
-| `start`, `stop`, `restart` | Run Solr's own start and stop for a local instance (`BinaryPath`); with a remote `Url` they report that it is managed elsewhere. |
+| `start`, `stop`, `restart` | Start and stop a local Solr: its own `bin/solr` (local mode) or `java -jar start.jar` (bundled mode); with a remote `Url` they exit 4 and say it is managed elsewhere. |
 | `ping` | Ask Solr whether it is alive. |
+
+`exp:solr status` names one of three modes, chosen from `[SolrSettings]`:
+
+| Mode | Chosen when | What `exp:solr` does |
+|---|---|---|
+| `remote` | `Url` is set (it wins over `BinaryPath`) | `status` and `ping` ask `<Url>/solr/admin/info/system`; `start`, `stop` and `restart` exit 4, because a Solr that runs elsewhere (another box, a service, a container) is not this command's to start or stop. |
+| `local` | `BinaryPath` names a modern Solr's `bin/solr`, or the Solr directory holding it | Runs `bin/solr start -p <Port> [-s <DataDir>]`, `bin/solr stop -p <Port>`. |
+| `bundled` | `BinaryPath` names a `start.jar` or a directory holding one, or `Url` and `BinaryPath` are both empty and `extension/ezfind/java/start.jar` exists | The Jetty layout of the Solr 4.10.1 shipped with ezfind, which has no `bin/solr`. `start` runs `java -Djetty.port=<Port> -DSTOP.PORT=<StopPort> -DSTOP.KEY=<StopKey> -Dsolr.solr.home=<java dir>/solr -jar start.jar` from the `java` directory in the background, with the pid in `RunDir/solr.pid` and the output in `LogDir/solr.log`; `stop` sends the stop key (`java -jar start.jar --stop`), then SIGTERM to the pid if the port is still open. |
+
+ezfind itself reaches Solr through `[SolrBase] SearchServerURI` in its own
+`solr.ini` (for the bundled Solr: `http://127.0.0.1:8983/solr/ezp-default`);
+point it at the same Solr as `[SolrSettings]`.
 
 `settings/solr.ini` (override in `settings/override/solr.ini.append.php`),
 block `[SolrSettings]`, scope: the installation:
@@ -104,16 +116,24 @@ block `[SolrSettings]`, scope: the installation:
 | Key | Default | Meaning |
 |---|---|---|
 | `Enabled` | `false` | Solr takes over only when `true`. |
-| `Url` | empty | A running Solr to talk to; with it set Solr is treated as remote and `start`/`stop` do nothing. |
-| `BinaryPath` | empty | The Solr control binary, for a local instance (used when `Url` is empty). |
+| `Url` | empty | Remote mode: a running Solr to talk to, base URL with scheme and port (`http://127.0.0.1:8983`); `start`/`stop` refuse. |
+| `BinaryPath` | empty | Local mode: `bin/solr` or its Solr directory. Bundled mode: a `start.jar` or its directory. Empty: ezfind's bundled Solr when that extension is installed. Used only when `Url` is empty. |
 | `Host`, `Port` | `127.0.0.1`, `8983` | Where Solr listens. |
 | `DataDir` | empty | Solr's data directory. |
 | `RunDir`, `LogDir` | `var/vc/solr/run`, `var/vc/solr/log` | Pid and log files, kept in the Velocity layout. |
 | `StartTimeout` | `60` | Seconds `start` waits for Solr to answer. |
+| `StopPort`, `StopKey` | `8079`, empty | Bundled mode: Jetty's stop port and key; an empty key is derived from the installation's path. |
+| `JavaPath` | empty | Bundled mode: the java binary; empty means `$JAVA_HOME/bin/java`, else `java` on the `PATH`. |
 
 ```bash
 ./console exp:solr status --allow-root-user   # says how to enable it until [SolrSettings] Enabled=true
+./console exp:solr status --json --allow-root-user   # mode, launcher, pid, log for a script
+./console exp:solr start --allow-root-user    # bundled: java -jar start.jar in the background
 ```
+
+The about page and search results name the Solr version through ezfind's
+engine text ("powered by Apache Solr <version>"): ezfind 3.0.20 and later
+read it from the running Solr and fall back to the version it ships (4.10.1).
 
 ## Related pages
 
