@@ -51,6 +51,8 @@ class History extends \Exponential\Runnable\ModuleView
     private $editVersion;
     /** Where the Back button goes, see originURI() */
     private $origin = '/content/dashboard';
+    /** The view parameters of the address, e.g. (compare)/3-4 */
+    private $userParameters = array();
 
     public function run( array $scope )
     {
@@ -84,7 +86,8 @@ class History extends \Exponential\Runnable\ModuleView
         $this->userID = (int)\eZUser::currentUserID();
         $this->contentVersions = $this->seenVersions();
 
-        $filters = \expContentHistoryList::filters( isset( $scope['Params']['UserParameters'] ) ? (array)$scope['Params']['UserParameters'] : array() );
+        $this->userParameters = isset( $scope['Params']['UserParameters'] ) ? (array)$scope['Params']['UserParameters'] : array();
+        $filters = \expContentHistoryList::filters( $this->userParameters );
         $offset = \expAdminPagination::offset( $scope['Params'] );
 
         // The actions of the page, each with its own check; a step that ends the request returns its result
@@ -173,7 +176,24 @@ class History extends \Exponential\Runnable\ModuleView
         return $attributes;
     }
 
-    /** The comparison of two versions (DiffButton, FromVersion, ToVersion, Language, ExtraOptions) */
+    /**
+     * The two versions of the address /content/history/<object>/(compare)/<from>-<to> (a link in a notification mail,
+     * a bookmark): array( from, to ), or null when the view parameter is missing or is not two version numbers.
+     * The comparison then runs the checks of the form (can_diff, the versions the user may see).
+     *
+     * @param array $userParameters
+     * @return int[]|null
+     */
+    public static function compareAddress( array $userParameters )
+    {
+        if ( !isset( $userParameters['compare'] ) || !is_scalar( $userParameters['compare'] ) )
+            return null;
+        if ( !preg_match( '/^([1-9][0-9]{0,8})-([1-9][0-9]{0,8})$/', (string)$userParameters['compare'], $m ) )
+            return null;
+        return array( (int)$m[1], (int)$m[2] );
+    }
+
+    /** The comparison of two versions (DiffButton, FromVersion, ToVersion, Language, ExtraOptions, or the view parameter compare) */
     protected function compare()
     {
         $http = $this->http;
@@ -182,7 +202,10 @@ class History extends \Exponential\Runnable\ModuleView
         // CompareButton[n] on a version compares it with the current version (or the newest one the user may see)
         $compareWith = $http->hasPostVariable( 'CompareButton' ) && is_array( $http->postVariable( 'CompareButton' ) )
                        ? array_keys( $http->postVariable( 'CompareButton' ) ) : array();
-        if ( !$compareWith && ( !$http->hasPostVariable( 'DiffButton' ) || !$http->hasPostVariable( 'FromVersion' ) || !$http->hasPostVariable( 'ToVersion' ) ) )
+        // the address /content/history/<object>/(compare)/<from>-<to> compares like the form, with the same checks
+        $addressed = self::compareAddress( $this->userParameters );
+        $posted = $http->hasPostVariable( 'DiffButton' ) && $http->hasPostVariable( 'FromVersion' ) && $http->hasPostVariable( 'ToVersion' );
+        if ( !$compareWith && !$posted && $addressed === null )
             return null;
         if ( !$object->attribute( 'can_diff' ) )
             return $this->module->handleError( \eZError::KERNEL_ACCESS_DENIED, 'kernel' );
@@ -194,10 +217,15 @@ class History extends \Exponential\Runnable\ModuleView
                                                                    $this->contentVersions );
             $lang = false;
         }
-        else
+        else if ( $posted )
         {
             $oldVersion = $http->postVariable( 'FromVersion' );
             $newVersion = $http->postVariable( 'ToVersion' );
+        }
+        else
+        {
+            list( $oldVersion, $newVersion ) = $addressed;
+            $lang = false;
         }
         $oldObject = is_numeric( $oldVersion ) ? $object->version( (int)$oldVersion ) : null;
         $newObject = is_numeric( $newVersion ) ? $object->version( (int)$newVersion ) : null;
