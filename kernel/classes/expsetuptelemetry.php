@@ -63,6 +63,9 @@ class expSetupTelemetry
     /** @var string[] the events of this request, e.g. done.Welcome, view.SystemCheck */
     protected static $events = array();
 
+    /** @var string|null the kickstarter's run whose result is not sent yet (sent as a failure if the process ends) */
+    protected static $cliPending = null;
+
     /**
      * Whether reports are sent.
      *
@@ -438,6 +441,9 @@ class expSetupTelemetry
                 $cli->output( self::notice() );
             $runId = self::inheritedRunId() ?: self::newRunId();
             self::send( self::fields( $runId, null, '', 'server', array( 'start' ), self::channel( 'cli' ) ), self::url() );
+            // a run that dies before its result (a fatal error, an exit) still says that it failed
+            self::$cliPending = $runId;
+            register_shutdown_function( array( __CLASS__, 'cliShutdown' ) );
             return $runId;
         }
         catch ( Throwable $e )
@@ -459,6 +465,8 @@ class expSetupTelemetry
     {
         try
         {
+            if ( $runId === self::$cliPending )
+                self::$cliPending = null;
             if ( $runId === null || !self::enabled() )
                 return;
             $events = array();
@@ -471,6 +479,27 @@ class expSetupTelemetry
         }
         catch ( Throwable $e )
         {
+        }
+    }
+
+    /**
+     * At the end of the process: a kickstarter run that never sent its result is reported as failed.
+     *
+     * @return bool whether a failure was sent
+     */
+    public static function cliShutdown()
+    {
+        $runId = self::$cliPending;
+        if ( $runId === null )
+            return false;
+        self::$cliPending = null;
+        try
+        {
+            return self::enabled() && self::send( self::fields( $runId, null, '', 'server', array( 'result.failure' ), self::channel( 'cli' ) ), self::url() );
+        }
+        catch ( Throwable $e )
+        {
+            return false;
         }
     }
 

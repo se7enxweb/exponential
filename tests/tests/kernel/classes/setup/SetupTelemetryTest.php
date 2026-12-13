@@ -121,6 +121,14 @@ class SetupTelemetryTest extends PHPUnit\Framework\TestCase
         $this->assertMatchesRegularExpression( '/^[0-9a-f]{32}$/', expSetupTelemetry::newRunId() );
     }
 
+    public function testAKickstarterRunWithoutResultIsNotLeftPending()
+    {
+        putenv( 'EXP_SETUP_TELEMETRY=0' );
+        $this->assertNull( expSetupTelemetry::cliStart(), 'off: no run, nothing pending' );
+        $this->assertFalse( expSetupTelemetry::cliShutdown() );
+        putenv( 'EXP_SETUP_TELEMETRY' );
+    }
+
     public function testVersionOnDiskReadsLibVersion()
     {
         $this->assertSame( expSetupTelemetry::version(), expSetupTelemetry::versionOnDisk( getcwd() ) );
