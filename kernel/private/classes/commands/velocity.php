@@ -325,6 +325,8 @@ class Velocity extends \Exponential\Runnable\Command
             "             --dry-run says for each cache why it is cleared or kept.\n" .
             "             --kernel (kernel autoloads too)  --no-autoload  --no-fpm  --fpm-reload  --no-velocity\n" .
             "             --rebuild-phar  --packer (packed scripts + styles, with template-block)\n" .
+            "             --assets-only [--purge-host=<host>]: style sheets, scripts, images, fonts only: packed files\n" .
+            "             and template-block, then an edge purge of the changed design files; nothing else\n" .
             "             --clear-content (the caches of rendered output anyway)  --all-caches (every cache)\n" .
             "             --caches=content,template-block (these caches too: the list of a migration run)\n" .
             "             --migrate (run the pending migrations after the caches of settings and templates,\n" .
@@ -428,12 +430,12 @@ class Velocity extends \Exponential\Runnable\Command
         // that take a value: this script's and eZScript's standard ones.
         list( $velocityArgs, $velocityTail ) = \expVelocity::normalizeCliArguments(
             $velocityArgv,
-            array( 'keep-global', 'siteaccess', 'login', 'password', 'engine', 'from' ),
+            array( 'keep-global', 'siteaccess', 'login', 'password', 'engine', 'from', 'purge-host' ),
             array( 'json', 'help', 'quiet', 'verbose', 'colors', 'no-colors', 'logfiles', 'no-logfiles',
                    'allow-root-user', 'debug', 'force', 'check', 'trust-github-digest', 'all',
-                   'rebuild-phar', 'kernel', 'apply', 'dry-run', 'no-fpm', 'fpm-reload', 'no-velocity', 'no-autoload', 'packer' ) );
+                   'rebuild-phar', 'kernel', 'apply', 'dry-run', 'no-fpm', 'fpm-reload', 'no-velocity', 'no-autoload', 'packer', 'assets-only' ) );
 
-        $options = $this->options( '[json][keep-global:][engine:][from:][force][check][trust-github-digest][all][https][no-https][rebuild-phar][kernel][apply][dry-run][no-fpm][fpm-reload][no-velocity][no-autoload][packer][clear-content][all-caches][caches:][migrate][no-migrate]', '[command]',
+        $options = $this->options( '[json][keep-global:][engine:][from:][force][check][trust-github-digest][all][https][no-https][rebuild-phar][kernel][apply][dry-run][no-fpm][fpm-reload][no-velocity][no-autoload][packer][assets-only][purge-host:][clear-content][all-caches][caches:][migrate][no-migrate]', '[command]',
             array( 'json' => 'Report as JSON, for a caller that is not a person',
                    'keep-global' => 'More globals to keep between requests (comma-separated), appended to the '
                                   . 'built-in defaults and velocity.ini KeepGlobals[]; for start, restart and command',
@@ -456,6 +458,8 @@ class Velocity extends \Exponential\Runnable\Command
                    'no-velocity' => 'deploy: do not restart Velocity',
                    'no-autoload' => 'deploy: do not regenerate autoload arrays',
                    'packer' => 'deploy: clear the packed scripts and styles too (ezjscore-packer, first, before the caches that name them)',
+                   'assets-only' => 'deploy: style sheets, scripts, images or fonts only: the packed files (older than the grace period) and template-block caches, and an edge purge of the changed design files; no restart and no clear of the content, exphttpcache or response caches',
+                   'purge-host' => 'deploy --assets-only: the host whose changed design files are purged at the edge (default: the host of SiteURL)',
                    'clear-content' => 'deploy: clear the content, exphttpcache, template-block and response caches even when no template, design file, setting or translation changed',
                    'all-caches' => 'deploy: clear every cache, whatever changed since the last deploy',
                    'caches' => 'deploy: clear these caches too, whatever changed (ids or tags of ezcache, comma-separated: the list a migration run reports)',
@@ -557,13 +561,30 @@ class Velocity extends \Exponential\Runnable\Command
             $cli->error( 'velocity: --dry-run goes with deploy and the commands that write (' . implode( ', ', $writers ) . ')' );
             $script->shutdown( 1 );
         }
-        foreach ( array( 'kernel', 'no-fpm', 'fpm-reload', 'no-velocity', 'no-autoload', 'clear-content', 'all-caches', 'caches', 'migrate', 'no-migrate' ) as $deployOnly )
+        foreach ( array( 'kernel', 'no-fpm', 'fpm-reload', 'no-velocity', 'no-autoload', 'clear-content', 'all-caches', 'caches', 'migrate', 'no-migrate', 'assets-only', 'purge-host' ) as $deployOnly )
         {
             if ( !empty( $options[$deployOnly] ) && $verb !== 'deploy' )
             {
                 $cli->error( 'velocity: --' . $deployOnly . ' goes with deploy' );
                 $script->shutdown( 1 );
             }
+        }
+        // --assets-only is its own, short run: the options of a full deploy have no meaning with it
+        if ( !empty( $options['assets-only'] ) )
+        {
+            foreach ( array( 'kernel', 'packer', 'rebuild-phar', 'clear-content', 'all-caches', 'caches', 'migrate', 'fpm-reload' ) as $full )
+            {
+                if ( !empty( $options[$full] ) )
+                {
+                    $cli->error( 'velocity: --' . $full . ' does not go with --assets-only (run a full deploy)' );
+                    $script->shutdown( 1 );
+                }
+            }
+        }
+        elseif ( !empty( $options['purge-host'] ) )
+        {
+            $cli->error( 'velocity: --purge-host goes with deploy --assets-only' );
+            $script->shutdown( 1 );
         }
 
         // restart runs as one detached unit (expVelocityRestartUnit): the stop
@@ -1085,6 +1106,8 @@ class Velocity extends \Exponential\Runnable\Command
                     'caches'       => isset( $options['caches'] ) ? (string)$options['caches'] : '',
                     'migrate'      => !empty( $options['migrate'] ) ? true : ( !empty( $options['no-migrate'] ) ? false : null ),
                     'engine'       => count( $engineList ) === 1 ? $engineList[0] : '',
+                    'assets-only'  => !empty( $options['assets-only'] ),
+                    'purge-host'   => isset( $options['purge-host'] ) ? (string)$options['purge-host'] : '',
                 ), $printer );
                 if ( !$asJson )
                     $cli->output( 'velocity deploy' . ( !empty( $options['dry-run'] ) ? ' --dry-run (nothing is done)' : '' )
