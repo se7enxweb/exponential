@@ -64,6 +64,44 @@ class expLogoutNoStoreTest extends PHPUnit\Framework\TestCase
         $this->assertLessThan( $redirect, $send, 'before the redirect, which returns early' );
     }
 
+    public function testOnlyHeadersTheResponseCarriesAreRemoved()
+    {
+        // PHP-FPM: headers_list() names what was sent
+        $this->assertSame( array( 'Last-Modified' ),
+                           ezpKernelWeb::headersToRemove( array( 'Last-Modified', 'ETag' ),
+                                                          array( 'Content-Type: text/html', 'last-modified: Sat, 12 Dec 2026 22:00:00 GMT' ) ) );
+        // Velocity: its header_remove() keeps the name with an empty value; neither that nor a header never sent is
+        // removed (again), which would send "last-modified:" with an empty value
+        $this->assertSame( array(), ezpKernelWeb::headersToRemove( array( 'Last-Modified', 'ETag' ),
+                                                                   array( 'Content-Type: text/html', 'Last-Modified: ', 'ETag:' ) ) );
+        $this->assertSame( array(), ezpKernelWeb::headersToRemove( array( 'Last-Modified' ), array() ) );
+    }
+
+    public function testARequestWithASessionOrIsLoggedInIsPersonalBeforeTheModuleRuns()
+    {
+        $this->assertTrue( ezpKernelWeb::personalRequest( true, array() ) );
+        $this->assertTrue( ezpKernelWeb::personalRequest( false, array( 'is_logged_in' => 'true' ) ) );
+        $this->assertFalse( ezpKernelWeb::personalRequest( false, array( 'is_logged_in' => '' ) ) );
+        $this->assertFalse( ezpKernelWeb::personalRequest( null, array() ) );
+    }
+
+    public function testAPersonalRequestIsNeverSentALastModified()
+    {
+        $source = file_get_contents( self::root() . '/kernel/private/classes/ezpkernelweb.php' );
+        $defaults = strpos( $source, '$headerDefaults = array(' );
+        $guard = strpos( $source, 'if ( self::personalRequest( eZSession::userHasSessionCookie(), $_COOKIE ) )' );
+        $emit = strpos( $source, 'foreach ( $headerOverrides + $headerDefaults as $key => $value )' );
+        $this->assertNotFalse( $guard, 'the defaults leave out Last-Modified for a personal request' );
+        $this->assertGreaterThan( $defaults, $guard );
+        $this->assertLessThan( $emit, $guard, 'before any header is sent' );
+        $block = substr( $source, $guard, $emit - $guard );
+        $this->assertStringContainsString( "unset( \$headerDefaults['Last-Modified'] );", $block );
+        $this->assertStringContainsString( "\$headerDefaults['Cache-Control'] = 'private, no-store';", $block );
+        $send = new ReflectionMethod( 'ezpKernelWeb', 'sendPersonalPageHeaders' );
+        $code = implode( '', array_slice( file( $send->getFileName() ), $send->getStartLine() - 1, $send->getEndLine() - $send->getStartLine() + 1 ) );
+        $this->assertStringContainsString( 'self::headersToRemove( $headers[\'remove\'], headers_list() )', $code );
+    }
+
     public function testTheLogoutClearsTheBrowsersCacheAndIsNotStored()
     {
         $headers = eZUser::logoutResponseHeaders();

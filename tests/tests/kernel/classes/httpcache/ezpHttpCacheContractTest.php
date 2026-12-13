@@ -538,8 +538,9 @@ class ezpHttpCacheContractTest extends PHPUnit\Framework\TestCase
             $c = $this->contract( array( 'tagHeader' => $header ) );
             $hit = $c->serve( $this->request( '/tags' ) );
             $this->assertSame( array( strtolower( $header ) ), $names( $hit ), "exactly one header: $header" );
-            $this->assertSame( implode( ' ', $tags ), $hit[1][$header] );
-            $this->assertSame( array( $header => implode( ' ', $tags ) ), $c->tagHeaders( $tags ), 'MISS uses the same' );
+            $value = implode( $header === 'Cache-Tag' ? ',' : ' ', $tags );
+            $this->assertSame( $value, $hit[1][$header], "$header: commas for Cloudflare, spaces otherwise" );
+            $this->assertSame( array( $header => $value ), $c->tagHeaders( $tags ), 'MISS uses the same' );
         }
 
         $this->assertSame( '', ezpHttpCacheContract::tagHeaderName( 'disabled' ) );

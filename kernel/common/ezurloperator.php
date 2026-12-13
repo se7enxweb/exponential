@@ -228,6 +228,31 @@ class eZURLOperator
             return false;
     }
 
+    /**
+     * Whether ezurl or ezroot with these parameters would write the host into the link: the third parameter is
+     * 'full' or not a constant (worked out at run time), or there is none and the transform mode is 'full' while
+     * compiling. Such a link is never worked out while compiling: the compiled template would keep the host of the
+     * request that compiled it (a wildcard host, a second name of the site) for every later visitor, as
+     * ezsys( 'hostname' ) already is not (EZP-20874).
+     *
+     * @param array $parameters the operator's parameters as the template compiler gives them
+     * @return bool
+     */
+    static function foldsHost( $parameters )
+    {
+        if ( isset( $parameters[2] ) )
+        {
+            if ( !eZTemplateNodeTool::isConstantElement( $parameters[2] ) )
+                return true;
+            $serverURL = eZTemplateNodeTool::elementConstantValue( $parameters[2] );
+        }
+        else
+        {
+            $serverURL = eZURI::getTransformURIMode();
+        }
+        return $serverURL === 'full';
+    }
+
     function urlTransformation( $operatorName, &$node, $tpl, &$resourceData,
                                 $element, $lastElement, $elementList, $elementTree, &$parameters )
     {
@@ -249,7 +274,8 @@ class eZURLOperator
         {
             case $this->URLName:
             {
-                if ( !$shareTemplates && eZTemplateNodeTool::isConstantElement( $parameters[0] ) )
+                if ( !$shareTemplates && eZTemplateNodeTool::isConstantElement( $parameters[0] ) &&
+                     !self::foldsHost( $parameters ) )
                 {
                     $url = eZTemplateNodeTool::elementConstantValue( $parameters[0] );
 
@@ -262,7 +288,7 @@ class eZURLOperator
                     $url = $this->applyQuotes( $url, $parameters[1] );
                     return array( eZTemplateNodeTool::createStringElement( $url ) );
                 }
-                else if ( $shareTemplates && eZTemplateNodeTool::isConstantElement( $parameters[0] ) )
+                else if ( eZTemplateNodeTool::isConstantElement( $parameters[0] ) )
                 {
                     $url = eZTemplateNodeTool::elementConstantValue( $parameters[0] );
 
@@ -319,7 +345,8 @@ CODEPIECE;
 
             case $this->URLRootName:
             {
-                if ( !$shareTemplates && eZTemplateNodeTool::isConstantElement( $parameters[0] ) )
+                if ( !$shareTemplates && eZTemplateNodeTool::isConstantElement( $parameters[0] ) &&
+                     !self::foldsHost( $parameters ) )
                 {
                     $url = eZTemplateNodeTool::elementConstantValue( $parameters[0] );
 
@@ -338,7 +365,7 @@ CODEPIECE;
                     $url = $this->applyQuotes( $url, $parameters[1] );
                     return array( eZTemplateNodeTool::createStringElement( $url ) );
                 }
-                else if ( $shareTemplates && eZTemplateNodeTool::isConstantElement( $parameters[0] ) )
+                else if ( eZTemplateNodeTool::isConstantElement( $parameters[0] ) )
                 {
                     $url = eZTemplateNodeTool::elementConstantValue( $parameters[0] );
 

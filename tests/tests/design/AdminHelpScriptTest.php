@@ -21,7 +21,9 @@
  *   one; it copies the code's text through the clipboard, says so in a live region and turns back after a while;
  *   without a clipboard it tells the user to press Ctrl+C.
  * - HELPJS-05: with data-exphelp-collapsible="h2" each h2 gets a show/hide button (aria-expanded, aria-controls) over
- *   its section; a link to a heading inside a closed section, or inside a closed <details>, opens it.
+ *   its section; a link to a heading inside a closed section, or inside a closed <details>, opens it. A section folded
+ *   by the server (a long page, div.a4-help-section hidden="until-found") is taken as it is, its button starts closed,
+ *   and a find-in-page match (beforematch) opens the button with it.
  * - HELPJS-06: the table of contents marks the heading being read (aria-current="location", is-current); j/k go to
  *   the next/previous heading, [ and ] to the previous/next page, never to a javascript: link.
  * - HELPJS-07: pages without [data-exphelp] are left alone. The file has no eval, no new Function, no innerHTML or
@@ -199,6 +201,22 @@ class AdminHelpScriptTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'expanded' => 'true', 'hidden' => false ), $c['reopened'], 'a link into a closed section opens it' );
         $this->assertTrue( $c['detailsOpen'], 'a link into a closed <details> opens it' );
         $this->assertCount( 2, array_unique( $c['controls'] ) );
+    }
+
+    /** HELPJS-05: a long page folded by the server */
+    public function testFoldedSectionsFromTheServer()
+    {
+        $c = $this->cases()['collapse folded'];
+        $this->assertSame( 2, $c['toggles'] );
+        $this->assertSame( 2, $c['sections'], 'the folded section is taken as it is' );
+        $this->assertSame( 0, $c['nested'], 'not wrapped again' );
+        $this->assertTrue( $c['foldedHasDeep'] );
+        $this->assertSame( array( 'true', 'false' ), $c['before'], 'the folded section starts closed' );
+        $this->assertSame( 'Show section: Two', $c['label'] );
+        $this->assertSame( 'two-section', $c['controls'] );
+        $this->assertSame( array( 'expanded' => 'true', 'hidden' => false ), $c['opened'], 'a link into it opens it' );
+        $this->assertSame( array( 'expanded' => 'false', 'hidden' => true ), $c['closedAgain'] );
+        $this->assertSame( 'true', $c['afterMatch'], 'find in page (beforematch) opens its button too' );
     }
 
     /** HELPJS-06 */

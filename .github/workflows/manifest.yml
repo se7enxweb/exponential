@@ -48,6 +48,11 @@ concurrency:
   group: manifest-refresh-main
   cancel-in-progress: false
 
+env:
+  # Installs and upgrades in CI are our own test runs: their reports to install.exponential.earth
+  # are counted as internal, never in the public figures.
+  EXP_TELEMETRY_CHANNEL_INTERNAL: "1"
+
 jobs:
   refresh:
     name: Refresh share/filelist.md5 on main

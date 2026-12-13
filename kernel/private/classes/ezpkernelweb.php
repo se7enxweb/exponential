@@ -526,6 +526,15 @@ class ezpKernelWeb implements ezpWebBasedKernelHandler
         if ( class_exists( 'expAudit' ) && ( $auditHeader = expAudit::responseHeader() ) !== null )
             $headerDefaults[$auditHeader[0]] = $auditHeader[1];
 
+        // A visitor with a session or the is_logged_in cookie: the page is theirs, so it never carries the
+        // Last-Modified a browser revalidates with (personalRequest()); removing it later leaves an empty header on
+        // Velocity
+        if ( self::personalRequest( eZSession::userHasSessionCookie(), $_COOKIE ) )
+        {
+            unset( $headerDefaults['Last-Modified'] );
+            $headerDefaults['Cache-Control'] = 'private, no-store';
+        }
+
         foreach ( $headerOverrides + $headerDefaults as $key => $value )
         {
             header( $key . ': ' . $value );
@@ -1711,10 +1720,53 @@ class ezpKernelWeb implements ezpWebBasedKernelHandler
         $headers = self::personalPageHeaders( eZUser::isCurrentUserRegistered(), eZSession::hasStarted() );
         if ( $headers === null )
             return;
-        foreach ( $headers['remove'] as $name )
+        foreach ( self::headersToRemove( $headers['remove'], headers_list() ) as $name )
             header_remove( $name );
         foreach ( $headers['set'] as $name => $value )
             header( $name . ': ' . $value, true );
+    }
+
+    /**
+     * Of the headers $names, those the response really carries (pure): a name in $sent (headers_list()) with a value.
+     * header_remove() is called for those only. Velocity's header_remove() keeps the name with an empty value
+     * ("last-modified:" in the answer), so a header that was never sent is never named there, and one that was is
+     * not sent in the first place where the request already says the page is personal (personalRequest()).
+     *
+     * @param string[] $names
+     * @param string[] $sent "Name: value" lines
+     * @return string[]
+     */
+    public static function headersToRemove( array $names, array $sent )
+    {
+        $present = array();
+        foreach ( $sent as $line )
+        {
+            $parts = explode( ':', (string)$line, 2 );
+            if ( count( $parts ) === 2 && trim( $parts[1] ) !== '' )
+                $present[strtolower( trim( $parts[0] ) )] = true;
+        }
+        $out = array();
+        foreach ( $names as $name )
+        {
+            if ( isset( $present[strtolower( $name )] ) )
+                $out[] = $name;
+        }
+        return $out;
+    }
+
+    /**
+     * Whether the request already says, before the module runs, that the page will be a visitor's own (pure): it
+     * carries the session cookie (eZSession::userHasSessionCookie()) or the is_logged_in cookie. Such a page is sent
+     * without Last-Modified and with Cache-Control: private, no-store from the start, so nothing has to be taken
+     * back after the module ran (personalPageHeaders()).
+     *
+     * @param bool|null $hasSessionCookie
+     * @param array $cookies $_COOKIE
+     * @return bool
+     */
+    public static function personalRequest( $hasSessionCookie, array $cookies )
+    {
+        return (bool)$hasSessionCookie || ( isset( $cookies['is_logged_in'] ) && (string)$cookies['is_logged_in'] !== '' );
     }
 
     protected function redirect()

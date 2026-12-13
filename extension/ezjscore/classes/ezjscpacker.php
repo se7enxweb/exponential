@@ -63,6 +63,15 @@ class ezjscPacker
     protected static $cachedIndexDir = null;
 
     /**
+     * md5 of a source file's content, keyed by path, modification time and size (fileContentHash()). Kept across
+     * the requests of a persistent worker: a changed file has another key, so it is read again.
+     */
+    protected static $contentHashes = array();
+
+    /** Entries of $contentHashes at most; the cache starts over when it is full */
+    const CONTENT_HASH_CACHE_SIZE = 4096;
+
+    /**
      * Constructor
      */
     protected function __construct()
@@ -295,6 +304,7 @@ class ezjscPacker
             'cache_hash'     => '',
             'cache_path'     => '',
             'last_modified'  => 0,
+            'content_hash'   => '',
             'file_extension' => $fileExtension,
             'file_post_name' => $filePostName,
             'pack_level'     => $packLevel,
@@ -369,6 +379,7 @@ class ezjscPacker
                 {
                     $data['locale'][]    = $server;
                     $data['cache_name'] .= $file . '_';
+                    $data['content_hash'] .= self::generatorHash( $server, $fileTime ) . '_';
                 }
                 $data['last_modified'] = max( $data['last_modified'], $fileTime );
                 continue;
@@ -436,6 +447,9 @@ class ezjscPacker
             // query (owner rule: no version query on script and stylesheet links; an old copy is reloaded by hand)
             $data['www'][]         = $wwwFile;
             $data['cache_name']   .= $file . '_';
+            // what the file holds, not when it was written: nodes that serve the same files name the packed file alike
+            $hash = self::fileContentHash( $file );
+            $data['content_hash'] .= ( $hash !== false ? $hash : 't' . $fileTime ) . '_';
         }
 
         if ( $data['pack_level'] === 0 )
@@ -459,8 +473,11 @@ class ezjscPacker
         // See if cahe file exists and if it has expired (only if time is not part of name)
         if ( $ezjscINI->variable( 'Packer', 'AppendLastModifiedTime' ) === 'enabled' )
         {
-            $data['cache_hash'] = md5( $data['cache_name'] . $data['pack_level'] ) . '_' . $data['last_modified'] .
-                $data['file_post_name'] . $data['file_extension'];
+            // The content of the sources, not their newest modification time: two nodes that serve the same files
+            // (a cluster and its web node, after a copy that did not keep the times) give a page the same name, so
+            // a page cached on one never names a file that only the other has.
+            $data['cache_hash'] = self::cacheFileName( $data['cache_name'], $data['pack_level'], $data['content_hash'],
+                $data['file_post_name'] . $data['file_extension'] );
             $data['cache_path'] = $data['cache_dir'] . $subPath . $data['cache_hash'];
             $clusterFileHandler = eZClusterFileHandler::instance( $data['cache_path'] );
             if ( $clusterFileHandler->fileExists( $data['cache_path'] ) )
@@ -541,6 +558,72 @@ class ezjscPacker
 
         self::$log[] = $data;
         return $data['http'];
+    }
+
+    /**
+     * The name of a packed file with ezjscore.ini [Packer] AppendLastModifiedTime=enabled:
+     * <md5 of the source list and pack level>_<first 16 hex digits of the md5 of the sources' content hashes><suffix>.
+     * Pure.
+     *
+     * @param string $cacheName the source list as packFiles() builds it
+     * @param int $packLevel
+     * @param string $contentHash the content hashes of the sources, in order (fileContentHash(), generatorHash())
+     * @param string $suffix post name and extension, e.g. _all.css
+     * @return string
+     */
+    static function cacheFileName( $cacheName, $packLevel, $contentHash, $suffix )
+    {
+        return md5( $cacheName . $packLevel ) . '_' . substr( md5( $contentHash ), 0, 16 ) . $suffix;
+    }
+
+    /**
+     * md5 of a file's content, read once per path, modification time and size (a persistent worker keeps it
+     * between requests).
+     *
+     * @param string $file
+     * @return string|false false when the file cannot be read
+     */
+    static function fileContentHash( $file )
+    {
+        $stat = @stat( $file );
+        if ( $stat === false )
+            return false;
+        $key = $file . '|' . $stat['mtime'] . '|' . $stat['size'];
+        if ( isset( self::$contentHashes[$key] ) )
+            return self::$contentHashes[$key];
+        $hash = @md5_file( $file );
+        if ( $hash === false )
+            return false;
+        if ( count( self::$contentHashes ) >= self::CONTENT_HASH_CACHE_SIZE )
+            self::$contentHashes = array();
+        return self::$contentHashes[$key] = $hash;
+    }
+
+    /**
+     * The part a generator (a server function such as ezjsc::jquery) adds to the content hash. Its cache time is
+     * most often the modification time of its own class file (ezjscServerFunctionsJs::getCacheTime()), which
+     * differs from node to node: then the content of that file stands in for it. Any other cache time is used
+     * as it is.
+     *
+     * @param ezjscServerRouter $server
+     * @param int $cacheTime what $server->getCacheTime() returned
+     * @return string
+     */
+    static function generatorHash( ezjscServerRouter $server, $cacheTime )
+    {
+        $class = strstr( $server->getName(), '::', true );
+        if ( $class !== false && $class !== '' && class_exists( $class ) )
+        {
+            $reflection = new ReflectionClass( $class );
+            $classFile = $reflection->getFileName();
+            if ( $classFile && @filemtime( $classFile ) === $cacheTime )
+            {
+                $hash = self::fileContentHash( $classFile );
+                if ( $hash !== false )
+                    return 'c' . $hash;
+            }
+        }
+        return 't' . $cacheTime;
     }
 
     /**
