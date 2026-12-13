@@ -687,6 +687,65 @@ class eZSys
     }
 
     /**
+     * What the links of a page depend on besides the siteaccess and its access path, for the keys of every cache
+     * that keeps rendered links (content view cache, cache-blocks, compiled templates):
+     *   - the directory the index file was reached through (wwwDir), when there is one: ezurl, ezroot, ezdesign and
+     *     ezimage write it in front of every link;
+     *   - the host, when it is not the one [SiteSettings] SiteURL names: ezurl and ezroot with 'full' write it into
+     *     every absolute link.
+     *
+     * Empty for a request at the root of the siteaccess's own host, so no existing key changes there.
+     *
+     * Why: one installation is often reachable through more than one directory and host. A second site whose
+     * document root is a directory inside the first one's (Plesk: clone.example.com in example.com/clone.example.com)
+     * also answers as https://example.com/clone.example.com/..., with the siteaccess of example.com and wwwDir
+     * "/clone.example.com"; a wildcard host (*.example.com) answers on any name. Keyed on the siteaccess and the
+     * access path only, the page rendered first through such an address gave its directory and host to every
+     * visitor of the real one, and crawlers that followed those links kept rendering more of them.
+     *
+     * @return string '' or e.g. 'dir=/clone.example.com;host=other.example.com'
+     */
+    public static function linkScopeKey()
+    {
+        $parts = array();
+        $wwwDir = (string)self::wwwDir();
+        if ( $wwwDir !== '' && $wwwDir !== '/' )
+            $parts[] = 'dir=' . $wwwDir;
+        $host = self::linkScopeHost();
+        if ( $host !== '' )
+            $parts[] = 'host=' . $host;
+        return implode( ';', $parts );
+    }
+
+    /**
+     * The host of the current request when it is not the one [SiteSettings] SiteURL names (lower case, with its
+     * port when it has one), '' when it is that host or there is no request host (command line).
+     *
+     * @return string
+     */
+    public static function linkScopeHost()
+    {
+        if ( !self::serverVariable( 'HTTP_HOST', true ) && !self::serverVariable( 'HTTP_X_FORWARDED_HOST', true ) )
+            return '';
+        $host = strtolower( trim( (string)self::hostname() ) );
+        if ( $host === '' )
+            return '';
+        $siteURL = class_exists( 'eZINI' ) ? (string)eZINI::instance()->variable( 'SiteSettings', 'SiteURL' ) : '';
+        $siteHost = '';
+        if ( $siteURL !== '' )
+        {
+            $parsed = parse_url( preg_match( '#^[a-z][a-z0-9+.-]*://#i', $siteURL ) ? $siteURL : 'http://' . $siteURL );
+            if ( isset( $parsed['host'] ) )
+                $siteHost = strtolower( $parsed['host'] ) . ( isset( $parsed['port'] ) ? ':' . $parsed['port'] : '' );
+        }
+        // the default ports name the same host
+        $plain = preg_replace( '/:(80|443)$/', '', $host );
+        if ( $siteHost !== '' && ( $plain === $siteHost || $host === $siteHost ) )
+            return '';
+        return $plain;
+    }
+
+    /**
      * Returns the filepath for the index file.
      *
      * @param bool $withAccessList
