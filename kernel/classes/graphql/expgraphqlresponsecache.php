@@ -751,7 +751,8 @@ class expGraphQLResponseCache
      * The purge-tag headers of an answer: X-Exponential-Cache-Tags while graphql.ini [GraphQLSettings] CacheTags is
      * enabled (the default), and the header httpcache.ini [HttpCacheSettings] TagHeader names for a purging proxy in
      * front (xkey, Surrogate-Key, Cache-Tag; none by default). The tags are those of the kernel's HTTP cache (ez-all,
-     * c<object>, ct<class>, s<section>, l<location>, pl<parent>, p<node of the path>, dq), separated by spaces.
+     * c<object>, ct<class>, s<section>, l<location>, pl<parent>, p<node of the path>, dq), separated by spaces
+     * (by commas in Cache-Tag, as Cloudflare reads it).
      *
      * @param string[] $tags
      * @param string|null $proxyHeader the TagHeader name ('' for none; null: read from httpcache.ini)
@@ -777,7 +778,7 @@ class expGraphQLResponseCache
             }
         }
         if ( $proxyHeader !== '' && strcasecmp( $proxyHeader, self::TAG_HEADER ) !== 0 )
-            $headers[$proxyHeader] = $value;
+            $headers[$proxyHeader] = strcasecmp( $proxyHeader, 'Cache-Tag' ) === 0 ? implode( ',', $tags ) : $value;
         return $headers;
     }
 
