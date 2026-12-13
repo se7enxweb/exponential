@@ -268,7 +268,8 @@ class eZNodeviewfunctions
         if ( !$node->isMain() )
         {
             $mainNode = $object->mainNode();
-            if ( $mainNode->canRead() )
+            // an object whose main location is gone (a removed or not yet published main node) has no main node
+            if ( $mainNode instanceof eZContentObjectTreeNode && $mainNode->canRead() )
             {
                 $contentInfoArray['main_node_url_alias'] = $mainNode->attribute( 'url_alias' );
             }
