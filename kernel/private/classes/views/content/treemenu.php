@@ -95,7 +95,7 @@ class Treemenu extends \Exponential\Runnable\ModuleView
                 $showHidden,
                 $user->roleIDList(),
                 $user->limitValueList(),
-                $accessName ), $nodeID, -1 );
+                \eZTemplateCacheBlock::accessKey() ), $nodeID, -1 );
 
             if ( !( $cacheFileContent  instanceof \eZClusterFileFailure ) )
             {

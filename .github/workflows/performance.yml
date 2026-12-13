@@ -52,7 +52,8 @@ permissions:
 # satisfies no such constraint, and every install stopped with "could not be resolved". A pull
 # request targets main, so it is resolved as main.
 env:
-  # our own CI: install reports are counted on the internal line, never in the public figures (expSetupTelemetry)
+  # Installs and upgrades in CI are our own test runs: their reports to install.exponential.earth
+  # are counted as internal, never in the public figures.
   EXP_TELEMETRY_CHANNEL_INTERNAL: "1"
   COMPOSER_ROOT_VERSION: dev-main
 

@@ -558,6 +558,14 @@ class eZNodeviewfunctions
 
         $cacheHashArray['access_path'] = eZSys::indexFile();
 
+        // The directory the index file was reached through and a host other than SiteURL's: ezurl writes both into
+        // the links of the page, so a page rendered at https://example.com/clone.example.com/about or on another
+        // host of a wildcard never reaches https://example.com/about. Only added when not empty, so the file names
+        // at the root of the siteaccess's own host stay as they were
+        $linkScope = eZSys::linkScopeKey();
+        if ( $linkScope !== '' )
+            $cacheHashArray['link_scope'] = $linkScope;
+
         if ( array_key_exists( 'uiswitch', $userKeys ) )
             $cacheHashArray['uiswitch'] = $userKeys['uiswitch'];
 

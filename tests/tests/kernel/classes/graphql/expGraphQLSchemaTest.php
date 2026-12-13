@@ -527,6 +527,8 @@ class expGraphQLSchemaTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'X-Exponential-Cache-Tags' => 'ez-all c1 l2' ), expGraphQLResponseCache::cacheTagHeaders( array( 'ez-all', 'c1', 'l2' ), '', 'enabled' ) );
         $this->assertSame( array( 'X-Exponential-Cache-Tags' => 'ez-all c1', 'xkey' => 'ez-all c1' ),
                            expGraphQLResponseCache::cacheTagHeaders( array( 'ez-all', 'c1' ), 'xkey', 'enabled' ), 'TagHeader of httpcache.ini for a proxy' );
+        $this->assertSame( array( 'X-Exponential-Cache-Tags' => 'ez-all c1', 'Cache-Tag' => 'ez-all,c1' ),
+                           expGraphQLResponseCache::cacheTagHeaders( array( 'ez-all', 'c1' ), 'Cache-Tag', 'enabled' ), 'Cloudflare reads commas' );
         $this->assertSame( array(), expGraphQLResponseCache::cacheTagHeaders( array( 'ez-all', 'c1' ), 'xkey', 'disabled' ) );
         $headers = expGraphQLResponseCache::headers( array( 'etag' => '"e"', 'schemaHash' => 'h',
             'tagHeaders' => array( 'X-Exponential-Cache-Tags' => 'ez-all c1', 'Bad Name' => 'c1', 'xkey' => "c1\r\nX: y", 'ETag' => 'c1' ) ), 'HIT', true );
