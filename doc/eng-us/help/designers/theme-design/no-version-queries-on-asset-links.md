@@ -26,8 +26,8 @@ propose it in reviews. This is a project rule for every design.
 
 ## How new files reach browsers
 
-Stylesheets and scripts go through the packer, which names each packed file after the list of its sources and the
-**newest modification time** of those sources (`ezjscore.ini [Packer] AppendLastModifiedTime=enabled`). Edit a file
+Stylesheets and scripts go through the packer, which names each packed file after the list of its sources and a
+**hash of their content** (`ezjscore.ini [Packer] AppendLastModifiedTime=enabled`). Edit a file
 and the next page links a file with a different name. Browsers have never seen it, so they fetch it. See
 [The packer](the-packer.md).
 
