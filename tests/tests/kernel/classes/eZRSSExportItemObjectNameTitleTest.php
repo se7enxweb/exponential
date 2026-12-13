@@ -56,4 +56,11 @@ class eZRSSExportItemObjectNameTitleTest extends PHPUnit\Framework\TestCase
         $code = file_get_contents( "$root/kernel/rss/edit_functions.php" );
         $this->assertStringContainsString( '!== eZRSSExportItem::TITLE_OBJECT_NAME', $code );
     }
+
+    public function testAtomFeedIsSentAsAtomMediaType()
+    {
+        $root = dirname( __DIR__, 4 );
+        $code = file_get_contents( "$root/kernel/private/classes/views/rss/feed.php" );
+        $this->assertStringContainsString( "header( 'Content-Type: application/atom+xml; charset='", $code );
+    }
 }

@@ -12,3 +12,9 @@
   `kernel/classes/ezrssexportitem.php`, `kernel/classes/ezrssexport.php`, `kernel/rss/edit_functions.php`,
   `design/admin4/templates/rss/edit_export.tpl`, `design/admin/templates/rss/edit_export.tpl`,
   `design/standard/templates/rss/edit_export.tpl`. Tested in `eZRSSExportItemObjectNameTitleTest` (no database).
+
+### Fixed
+
+- Fixed: Atom exports are sent as `application/atom+xml` (RFC 4287 section 7) instead of `application/xml`, the
+  media type feed readers and validators look for. File: `kernel/private/classes/views/rss/feed.php`; the web
+  platform standards page no longer lists it as a gap. Tested in `eZRSSExportItemObjectNameTitleTest`.

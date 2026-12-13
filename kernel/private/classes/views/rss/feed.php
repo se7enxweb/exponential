@@ -137,8 +137,9 @@ class Feed extends \Exponential\Runnable\ModuleView
                 header( 'Content-Type: text/x-opml; charset=' . $httpCharset );
                 break;
 
+            // RFC 4287 section 7 registers application/atom+xml; feed readers and validators look for it
             case 'ATOM':
-                header( 'Content-Type: application/xml; charset=' . $httpCharset );
+                header( 'Content-Type: application/atom+xml; charset=' . $httpCharset );
                 break;
 
             default:
