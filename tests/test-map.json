@@ -17,6 +17,9 @@
     "kernel/private/classes/commands/ezcache.php": [
       "tests/tests/kernel/classes/expVelocityDeployAssetsOnlyTest.php"
     ],
+    "kernel/private/classes/commands/solr.php": [
+      "tests/tests/kernel/private/classes/commands/expSolrCommandModeTest.php"
+    ],
     "share/translations/*/translation.ts": [
       "tests/tests/lib/ezi18n/eZTSTranslatorTest.php",
       "tests/tests/design/TranslationFilesValidTest.php",
