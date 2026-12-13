@@ -81,7 +81,7 @@ class expGraphQLResponseCache
     public function useSharedDirectory( $shared, $root )
     {
         $shared = rtrim( trim( (string)$shared ), '/' );
-        if ( $shared !== '' && $shared[0] !== '/' )
+        if ( $shared !== '' && !self::isAbsolutePath( $shared ) )
             $shared = rtrim( (string)$root, '/' ) . '/' . $shared;
         $pointer = $this->dir . '/' . self::SHARED_POINTER;
         $recorded = @file_get_contents( $pointer );
@@ -94,6 +94,19 @@ class expGraphQLResponseCache
         else
             self::writeFile( $pointer, $shared . "\n" );
         $this->expire();
+    }
+
+    /**
+     * Whether $path is absolute: it starts with '/', or on Windows also with '\' or a drive letter ('D:\', 'D:/').
+     * eZDir::isAbsolutePath() written out: the early answer runs this class before the autoloader.
+     */
+    private static function isAbsolutePath( $path )
+    {
+        if ( $path === '' )
+            return false;
+        if ( $path[0] === '/' )
+            return true;
+        return DIRECTORY_SEPARATOR === '\\' && ( $path[0] === '\\' || preg_match( '#^[A-Za-z]:[\\\\/]#', $path ) === 1 );
     }
 
     /**
