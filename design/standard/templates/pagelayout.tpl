@@ -21,6 +21,8 @@
 
 {include uri='design:page_head_displaystyles.tpl'}
 
+{include uri='design:page_head_speculation_rules.tpl'}
+
 </head>
 
 <body style="background: url({"images/grid-background.gif"|ezdesign});">
