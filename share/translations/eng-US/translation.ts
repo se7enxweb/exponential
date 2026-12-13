@@ -15856,6 +15856,14 @@ Note: The packages will not be uninstalled.</translation>
         <source>See how image aliases are made, run bulk jobs, test images and sources, and change their settings.</source>
         <translation>See how image aliases are made, run bulk jobs, test images and sources, and change their settings.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetry</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>What the installation reports to install.exponential.earth, the last report, and the switch.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -59369,6 +59377,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>Interface languages</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetry</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -72808,6 +72820,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>%count users signed in</source>
         <translation>%count users signed in</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetry</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Reports are on</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Reports are off</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>On</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Off</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Setting</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Turned off by the environment</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Address</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>none (TelemetryURL is not an https:// address)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Schema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Public totals</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Turn reports off</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Turn reports on</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>The last report from this installation</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>answer</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>none (not reached)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>No report has been sent from this installation yet.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Exactly what a report holds</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>An installation from the command line, as an example (the run id is made new for each run):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Reports are on.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Reports are off: nothing is sent from this installation.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>The setting could not be written to %file.</translation>
     </message>
 </context>
 <context>
