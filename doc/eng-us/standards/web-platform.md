@@ -28,11 +28,11 @@ with Exponential.
 | CSS | W3C CSS snapshot 2024 (custom properties, media queries level 5) | **Complies** (admin4) | tokens as custom properties, `prefers-color-scheme`, `forced-colors`, `prefers-reduced-motion`; no inline CSS |
 | ECMAScript | ECMA-262 (ES5.1 style, runs on current engines) | **Complies** | admin scripts in plain ES5-style JavaScript with jQuery 4.0.0; syntax checked by Node.js in CI |
 | URI / URL | RFC 3986, WHATWG URL Standard | **Partly complies** | URL aliases transformed to safe characters; IRI mode optional |
-| Media types | RFC 6838, IANA registry | **Partly complies** | `settings/mime.ini`, content sniffing for images, `nosniff`; Atom served as `application/xml` |
+| Media types | RFC 6838, IANA registry | **Partly complies** | `settings/mime.ini`, content sniffing for images, `nosniff` |
 | HTTP cookies | RFC 6265 (+ `SameSite` from RFC 6265bis draft) | **Complies** | `HttpOnly`, `Secure`, `SameSite=Lax` for the session cookie |
 | Robots exclusion | RFC 9309 (2022) | **Complies** | shipped `robots.txt` at the web root |
 | Sitemaps | sitemaps.org protocol 0.9 | **Complies** (with `bcgooglesitemaps`) | `xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"` |
-| RSS / Atom | RSS 2.0, RSS 1.0 (RDF), Atom 1.0 (RFC 4287) | **Partly complies** | `kernel/classes/ezrssexport.php` writes all three; media type for Atom not `application/atom+xml` |
+| RSS / Atom | RSS 2.0, RSS 1.0 (RDF), Atom 1.0 (RFC 4287) | **Complies** | `kernel/classes/ezrssexport.php` writes all three; Atom is sent as `application/atom+xml` |
 | Open Graph | The Open Graph protocol (ogp.me) | **Partly complies** | `xrowmetadata` prints `og:image` and its properties; `og:title`, `og:type`, `og:url` left to the design |
 
 ## HTTP semantics (RFC 9110) and message syntax (RFC 9112)
@@ -198,12 +198,11 @@ no test checks generated URLs against RFC 3986 as such: **Unverified** beyond th
 - Uploaded images are typed by content with PHP's fileinfo and checked against `settings/image.ini
   [ImageUploadSettings] AllowedMIMETypes[]` (JPEG, PNG, GIF, WebP, AVIF, TIFF, BMP, SVG).
 - `X-Content-Type-Options: nosniff` on every page.
-- Feeds: RSS as `application/rss+xml`, OPML as `text/x-opml`.
+- Feeds: RSS as `application/rss+xml`, Atom as `application/atom+xml`, OPML as `text/x-opml`.
 
 **Status.** **Partly complies.**
 
-**Known gaps.** Atom feeds are sent as `application/xml` instead of `application/atom+xml` (RFC 4287 section 7);
-`settings/mime.ini` has no entries for `avif`, `json` or `woff2`.
+**Known gaps.** `settings/mime.ini` has no entries for `avif`, `json` or `woff2`.
 
 ## HTTP cookies (RFC 6265)
 

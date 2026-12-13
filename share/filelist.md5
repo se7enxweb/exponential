@@ -908,7 +908,7 @@ a98311f3edcbb61e4f55daae86199bd3  design/admin/templates/rss/browse_destination.
 805639c3dd7cc8ea82348db1726a77de  design/admin/templates/rss/browse_source.tpl
 dc96f5fac93571db45f108e8f5a82161  design/admin/templates/rss/browse_user.tpl
 e8957d98d02ed11a1602202767ad673b  design/admin/templates/rss/confirmremove.tpl
-0a4b01f61c3a72454cc64f71ee9a7370  design/admin/templates/rss/edit_export.tpl
+aa6920b4104d4061d3d3a67fed7a6b92  design/admin/templates/rss/edit_export.tpl
 4c157096b2a952b2931c3e665f8ff1aa  design/admin/templates/rss/edit_export_denied.tpl
 08a3a2e3d096cab6d8bf53dcd14d83bc  design/admin/templates/rss/edit_export_opml.tpl
 03fd311c7627cc1893088ff21a78a757  design/admin/templates/rss/edit_import.tpl
@@ -1795,7 +1795,7 @@ a98311f3edcbb61e4f55daae86199bd3  design/admin4/templates/rss/browse_destination
 805639c3dd7cc8ea82348db1726a77de  design/admin4/templates/rss/browse_source.tpl
 dc96f5fac93571db45f108e8f5a82161  design/admin4/templates/rss/browse_user.tpl
 e8957d98d02ed11a1602202767ad673b  design/admin4/templates/rss/confirmremove.tpl
-f75bc9474618a9c0532c426899429b04  design/admin4/templates/rss/edit_export.tpl
+fb608cc0152f4845d7023bfdbfd87b10  design/admin4/templates/rss/edit_export.tpl
 4c157096b2a952b2931c3e665f8ff1aa  design/admin4/templates/rss/edit_export_denied.tpl
 9e87419bc6f40e0fb51da034b0512749  design/admin4/templates/rss/edit_export_opml.tpl
 5fbad5ef39e0a3e4dc1e30362d34bf8b  design/admin4/templates/rss/edit_import.tpl
@@ -3193,7 +3193,7 @@ c3a201f6c1f2b17e8003bbe2fd1f87b2  design/standard/templates/role/view.tpl
 ad8f0b347fa10aa1a8430c989d94f56e  design/standard/templates/rss/browse_image.tpl
 dddc12885dedf9a5cda56304d49fafff  design/standard/templates/rss/browse_source.tpl
 47eaa96a4a8273f1d317ea3b76cf855a  design/standard/templates/rss/browse_user.tpl
-e45c6a668bb553021249e52b13f61651  design/standard/templates/rss/edit_export.tpl
+0919e9a92668894fbea4df12454893df  design/standard/templates/rss/edit_export.tpl
 9de9252bfd94850828a3706e73f9de52  design/standard/templates/rss/edit_export_denied.tpl
 d077eadcbd33f9b6c0b5338f101f483d  design/standard/templates/rss/edit_import.tpl
 afb2970e090cae855ddb7334a9ea81fb  design/standard/templates/rss/edit_import_denied.tpl
@@ -3651,6 +3651,7 @@ a4048f8ac59e8dfa64b8412d8b751c1f  doc/changelogs/6.0/6.0.6.md
 47413b72481c822a7a6b621d984e9a62  doc/changelogs/6.0/6.0.8.md
 610b48c7a8a5bad574fbee57d4ec8ea0  doc/changelogs/6.0/6.0.9.md
 406db7d7822370489aedaea8e3e829d0  doc/changelogs/6.0/unreleased/README.md
+b8727e388f02264562edcddf4bc892ab  doc/changelogs/6.0/unreleased/rss-export-title-object-name.md
 16e70da72703957885d94fd2f97a0a25  doc/changelogs/README.md
 0c1895951409ad84bf2e63a6b5e9822c  doc/changelogs/extensions/AdminAid.md
 783edefb5d438cf48e79587a0e5de7d0  doc/changelogs/extensions/README.md
@@ -13953,7 +13954,7 @@ e62f87ec27149a3e1d719d5c47dfc1ed  doc/eng-us/standards/planned-changes-with-open
 fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
-d540df62aa49e479062d2e4c943f13b8  doc/eng-us/standards/web-platform.md
+da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
 ffb6c586509a4b793456a268c3bddf1c  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 5326137e7fef823ead0a674a13e47dc1  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
@@ -26304,8 +26305,8 @@ b6fe84dd4da9c5307bec78f47844b484  kernel/classes/ezproductcollectionitem.php
 377137623c81c7c63a5adc6dfcfd3dd2  kernel/classes/ezproductcollectionitemoption.php
 feed9e17f0e8655d9fa1ae9ad54e4037  kernel/classes/ezredirectmanager.php
 1a702cd2b7865def3d0adfc5eb9fa638  kernel/classes/ezrole.php
-87fd920cdfc9b08dfd7340038e4aa303  kernel/classes/ezrssexport.php
-df8b1ada63fc852bcf49696f23e5b56a  kernel/classes/ezrssexportitem.php
+7729b917b647536eb0d57b516e9cbd22  kernel/classes/ezrssexport.php
+36d7fe31d8b5d06f56c54e8c1cc2a382  kernel/classes/ezrssexportitem.php
 36136551dc8ea9eb619c467e837e7c61  kernel/classes/ezrssexportopmlitem.php
 42deb8284e60f06dd844ea97bf460318  kernel/classes/ezrssimport.php
 d7534a7428cf22b00769f65ac9c1cfd6  kernel/classes/ezruncronjobs.php
@@ -27797,7 +27798,7 @@ c6b6a4eb3ecc7c6b952f02a3bde1959e  kernel/private/classes/views/role/policyedit.p
 262a998a98c6111bb330d7aacb07e172  kernel/private/classes/views/role/view.php
 b527e7e4257c9e92f6475b62ab904663  kernel/private/classes/views/rss/edit_export.php
 8e506755f8473ada559a5b167e8e0833  kernel/private/classes/views/rss/edit_import.php
-8f47f0e747c75468736a6b4ea76f3981  kernel/private/classes/views/rss/feed.php
+2630765c05a8c618ffc2fe57d57acfdf  kernel/private/classes/views/rss/feed.php
 4197ae3573c4056b0ece5e28b27a8cd0  kernel/private/classes/views/rss/list.php
 d6eecebf1c39c58bd8cff7d8b28e2265  kernel/private/classes/views/search/stats.php
 14e145e8a862abbb82da66d6d5501bab  kernel/private/classes/views/secrets/list.php
@@ -28098,7 +28099,7 @@ d803b7f1dc79c316b3bbeb78100902bb  kernel/role/list.php
 50c4218deb4a06d8686471460184a5ad  kernel/role/policyedit.php
 aa2975ddb26892af597c0e921b94f4a9  kernel/role/view.php
 4d8b767df2265a8f1e7806c609f1f883  kernel/rss/edit_export.php
-b47016b0f970f763dc28ac5359fe0753  kernel/rss/edit_functions.php
+43fbf83c78b7ad4acc81b4f2a584fedf  kernel/rss/edit_functions.php
 bdba755186bd3ef44d9e4221b2e10a96  kernel/rss/edit_import.php
 b7416f165cb34e63eec2a7237f9ca775  kernel/rss/ezrssfunctioncollection.php
 f43c377205b21255d666c864e73bf010  kernel/rss/ezrsslistpager.php
@@ -30178,7 +30179,7 @@ d1edfc6fda691f10cf3306642f0eb98f  share/translations/dut-NL/GUIDE.md
 27c0828353fe98bea13c97a1d808551c  share/translations/ell-GR/GUIDE.md
 ba3525dbe8928c206baa10e87c0f86ca  share/translations/ell-GR/translation.ts
 6ecf714ef36d13b44e796e233720f4a5  share/translations/eng-AU/translation.ts
-a260ed980f21a208e6963c67643ea35d  share/translations/eng-US/translation.ts
+09fef538546590dc351d9c0bd3b6d42e  share/translations/eng-US/translation.ts
 c4aefd9911e5b7b7646f05df605f6902  share/translations/epo-EO/GUIDE.md
 68c1b04930faaf7ff2d8edac5e5a3f28  share/translations/epo-EO/translation.ts
 efca7798a9e1f1f216aa838154d35110  share/translations/esl-ES/GUIDE.md
@@ -30210,7 +30211,7 @@ ea16244f33a06a3609babc06caa65952  share/translations/fry-NL/translation.ts
 ccf8758ef6ea0b6f639323dd1573c204  share/translations/ger-DE/GUIDE.md
 109960e8e1491b81891da3dcce66c170  share/translations/ger-DE/phrasebook.qph
 f5931abbf601f1654073a3de6f2bbc0d  share/translations/ger-DE/readme.txt
-f53e091fd6de117ce6d5ebbc52c3afe2  share/translations/ger-DE/translation.ts
+1f86d40287d91f84540038cb88b1fff3  share/translations/ger-DE/translation.ts
 1663811be417a845709468b796268b8e  share/translations/gla-GB/GUIDE.md
 94510f17502f775ec1e79a609b0985ff  share/translations/gla-GB/translation.ts
 c9c96be6fea59b4e6e70919f636e2de8  share/translations/gle-IE/GUIDE.md
@@ -30407,7 +30408,7 @@ e16991267d3f844a3201f7aad413e45f  share/translations/ton-TO/GUIDE.md
 8b26a8d47d928d0b0bd5c6885bd87f3f  share/translations/ukr-UA/GUIDE.md
 7727f4042dc58442eedb66b18e23d89c  share/translations/ukr-UA/translation.ts
 0b1b76b5ad6b2f923afd6fd9a9937a8b  share/translations/untranslated/readme.txt
-b1be5ef500bc766a80ad04d587933998  share/translations/untranslated/translation.ts
+541524e733aa7c0847afed38dee1e74e  share/translations/untranslated/translation.ts
 50c0423066d265dc70107a85555ec431  share/translations/urd-PK/GUIDE.md
 f725e5b44efe4c40026b7cfd2eaccab9  share/translations/urd-PK/translation.ts
 9e9e7eefce4bcdac8cdf37ea44206f6e  share/translations/uzb-UZ/GUIDE.md
@@ -31118,6 +31119,7 @@ c1eb42b947c56880b3663d03b5169818  tests/tests/kernel/classes/eZPersistentObjectM
 1a2f04409e98810644b2933af35bc031  tests/tests/kernel/classes/eZProductCollectionItemTest.php
 1c933723f038f2ab8ebe3e74278423b3  tests/tests/kernel/classes/eZProductCollectionTest.php
 8956d9d8bbfe3496c2af409dd84f0675  tests/tests/kernel/classes/eZRSSExportFeedEscapingTest.php
+ef12f9286f51732da02e2cf9a285b0b0  tests/tests/kernel/classes/eZRSSExportItemObjectNameTitleTest.php
 e4b477e57991357aa219cc238fd312a5  tests/tests/kernel/classes/eZRSSExportOPMLItemCopyStatusTest.php
 d9093bf61cefd05cc47c5b8b474043e9  tests/tests/kernel/classes/eZRSSExportOPMLItemTest.php
 1c41bc26d912adea7beb423dd4953286  tests/tests/kernel/classes/eZRSSExportTest.php

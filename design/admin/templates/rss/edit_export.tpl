@@ -176,11 +176,12 @@
         <div class="a4-field">
             <label for="rssExporClass_{$Source:index}_title">{'Title'|i18n( 'design/admin/rss/edit_export' )}</label>
             <select id="rssExporClass_{$Source:index}_title" name="Item_Class_Attribute_Title_{$Source:index}" data-a4-reset-field="Ignore_Values_On_Browse_{$Source:index}">
+                <option value="-object-name-"{if eq( $Source:item.title, '-object-name-' )} selected="selected"{/if}>[{'Object name'|i18n( 'design/admin/rss/edit_export' )}]</option>
             {section name=ClassAttribute loop=$rss_export.item_list[$Source:index].class_attributes}
                 <option value="{$:item.identifier|wash}"{if eq( $Source:item.title, $:item.identifier )} selected="selected"{/if}>{$:item.name|wash}</option>
             {/section}
             </select>
-            <span class="a4-help">{'Use this drop-down to select the attribute that should be exported as the title of the RSS export entry.'|i18n( 'design/admin/rss/edit_export' )}</span>
+            <span class="a4-help">{'Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).'|i18n( 'design/admin/rss/edit_export' )}</span>
         </div>
         <div class="a4-field">
             <label for="rssExporClass_{$Source:index}_desc">{'Description'|i18n( 'design/admin/rss/edit_export' )} ({'optional'|i18n( 'design/admin/rss/edit_export' )})</label>

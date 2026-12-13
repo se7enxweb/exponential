@@ -93,7 +93,8 @@ class eZRSSEditFunction
                 else
                 {
                     $dataMap = $class->attribute( 'data_map' );
-                    if ( !isset( $dataMap[$titleClassAttributeIdentifier] ) )
+                    if ( $titleClassAttributeIdentifier !== eZRSSExportItem::TITLE_OBJECT_NAME &&
+                         !isset( $dataMap[$titleClassAttributeIdentifier] ) )
                     {
                         $valid = false;
                         $validationErrors[] = ezpI18n::tr( 'kernel/rss/edit_export',

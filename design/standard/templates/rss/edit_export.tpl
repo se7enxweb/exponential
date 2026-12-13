@@ -140,6 +140,7 @@
 
          <label>{"Title"|i18n("design/standard/rss/edit")}:</label><div class="labelbreak"></div>
          <select name="Item_Class_Attribute_Title_{$Source:index}">
+         <option value="-object-name-"{if eq( $Source:item.title, '-object-name-' )} selected="selected"{/if}>[{"Object name"|i18n("design/standard/rss/edit")}]</option>
          {section name=ClassAttribute loop=$rss_export.item_list[$Source:index].class_attributes}
          <option value="{$:item.identifier}"
              {section name=ShowSelected show=eq($Source:item.title,$:item.identifier)}
