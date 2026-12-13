@@ -78,6 +78,24 @@ permissions" for `GITHUB_TOKEN` (Settings, Actions, General) and no branch prote
 Before a release, a maintainer runs `make manifest-refresh` (the same refresh as a dry run) or
 `sh bin/shell/refreshmanifest.sh --commit` on `main`; Quality checks a release tag (`v*`) strictly.
 
+## Changelog fragments
+
+**A pull request does not edit the release's changelog** (`doc/changelogs/6.0/6.0.15.md`). It adds its section as a
+file of its own: `doc/changelogs/6.0/unreleased/<branch-name>.md`, holding exactly the section it would have appended
+(`## <date>: <title>`, then `### Fixed` / `### Added` / `### Updated` and the entries). Every pull request used to
+append to the same last line, so each merge left all the others in conflict; a new file never conflicts. A
+`.gitattributes` `merge=union` would not help: GitHub's pull request merge ignores merge drivers.
+
+The Manifest workflow folds them on `main` after the merge, before the translation waves and the manifest
+(`CHANGELOG=1` in `bin/shell/refreshmanifest.sh`): `./console exp:changelog fold` appends every fragment to the
+changelog of the highest version in the series directory, in the order `main` received them (the first-parent commit
+that added each one), one blank line apart, removes the fragments and commits the result on its own as
+`Updated: changelog fragments folded for the changes in <short sha>`. `./console exp:changelog list` shows the
+fragments waiting; `fold --dry-run` shows what would be folded. The class is `expChangelogFragments`
+(`kernel/classes/changelog/`), tested in `expChangelogFragmentsTest`. The help viewer leaves the directory out
+(`exphelp.ini [IndexSettings] ExcludePatterns[]`), and Quality adds a notice to a pull request that edits the
+changelog directly.
+
 ## Code style
 
 `phpcs.xml.dist` describes the Exponential 6.0.15 style: `array( ... )` instead of `[ ... ]`, one space inside the

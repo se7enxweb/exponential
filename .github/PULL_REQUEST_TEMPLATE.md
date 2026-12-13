@@ -19,6 +19,9 @@
       to this branch only; see [Code reviews](../CONTRIBUTING.md#code-reviews)).
 - [ ] Commit subjects start with `Added: `, `Updated: `, `Fixed: `, `Removed: ` or `Renamed: `.
 - [ ] `share/filelist.md5` is left alone: the Manifest workflow refreshes it on `main` after the merge.
+- [ ] The changelog section is a file of its own, `doc/changelogs/6.0/unreleased/<branch-name>.md`; the release's
+      changelog (`doc/changelogs/6.0/6.0.15.md`) is left alone: the Manifest workflow folds the file into it on `main`
+      after the merge ([Changelog fragments](../doc/eng-us/features/6.0/quality-checks.md#changelog-fragments)).
 - [ ] The tests pass, and the documentation is updated where the behavior changed.
 - [ ] Administration templates carry no `<style>` block or `style=""` attribute
       ([Styling the administration](../doc/eng-us/bc/6.0/admin4-styling.md)).

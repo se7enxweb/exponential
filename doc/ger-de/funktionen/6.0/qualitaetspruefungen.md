@@ -76,6 +76,25 @@ der Lauf beim Push.
 Vor einem Release führt ein Maintainer auf `main` `make manifest-refresh` (dieselbe Aktualisierung als Probelauf) oder
 `sh bin/shell/refreshmanifest.sh --commit` aus; Quality prüft ein Release-Tag (`v*`) streng.
 
+## Changelog-Fragmente
+
+**Ein Pull Request ändert das Changelog des Releases nicht** (`doc/changelogs/6.0/6.0.15.md`). Er legt seinen
+Abschnitt als eigene Datei an: `doc/changelogs/6.0/unreleased/<branch-name>.md`, mit genau dem Abschnitt, den er
+sonst angehängt hätte (`## <Datum>: <Titel>`, dann `### Fixed` / `### Added` / `### Updated` und die Einträge). Früher
+hängte jeder Pull Request an dieselbe letzte Zeile an, sodass jeder Merge alle anderen in Konflikt brachte; eine neue
+Datei kommt nie in Konflikt. Ein `merge=union` in `.gitattributes` hilft nicht: der Merge von Pull Requests auf
+GitHub beachtet keine Merge-Treiber.
+
+Der Manifest-Workflow fügt sie nach dem Merge auf `main` ein, vor den Übersetzungswellen und dem Manifest
+(`CHANGELOG=1` in `bin/shell/refreshmanifest.sh`): `./console exp:changelog fold` hängt jedes Fragment an das
+Changelog der höchsten Version des Serienverzeichnisses an, in der Reihenfolge, in der `main` sie erhalten hat (der
+First-Parent-Commit, der sie hinzufügte), durch eine Leerzeile getrennt, entfernt die Fragmente und committet das
+Ergebnis für sich als `Updated: changelog fragments folded for the changes in <short sha>`.
+`./console exp:changelog list` zeigt die wartenden Fragmente; `fold --dry-run` zeigt, was eingefügt würde. Die Klasse
+ist `expChangelogFragments` (`kernel/classes/changelog/`), getestet in `expChangelogFragmentsTest`. Der Hilfe-Viewer
+lässt das Verzeichnis aus (`exphelp.ini [IndexSettings] ExcludePatterns[]`), und Quality vermerkt einen Hinweis an
+einem Pull Request, der das Changelog direkt ändert.
+
 ## Code-Stil
 
 `phpcs.xml.dist` beschreibt den Stil von Exponential 6.0.15: `array( ... )` statt `[ ... ]`, ein Leerzeichen innerhalb
