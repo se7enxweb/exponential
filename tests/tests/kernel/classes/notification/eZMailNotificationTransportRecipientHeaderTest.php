@@ -6,6 +6,8 @@
  *  RH-02 - to: one mail per recipient with that recipient alone in To and no Bcc; the same subject and body in each
  *  RH-03 - to: each copy gets its own Message-ID (the shared one with a tag of the address), References kept
  *  RH-04 - to: the transport answers false when one of the copies was not taken
+ *  RH-05 - an HTML notification with body_text is multipart/alternative (text part and HTML part), with either header
+ *  RH-06 - without body_text, or with a type that is not HTML, the mail stays one part as before
  *
  * DB-less: the mails go to a transport that keeps them; nothing is sent. Fake addresses use the .invalid domain.
  *
@@ -157,5 +159,35 @@ class eZMailNotificationTransportRecipientHeaderTest extends PHPUnit\Framework\T
         eZMailNotificationTransportRecipientHeaderTestTransport::$refuse = array( self::A );
         $this->assertFalse( (bool)$this->send( 'to' ) );
         $this->assertCount( 2, eZMailNotificationTransportRecipientHeaderTestTransport::$sent, 'the others are still sent' );
+    }
+    /** RH-05 */
+    public function testHtmlWithBodyTextIsMultipartAlternative()
+    {
+        foreach ( array( 'bcc', 'to' ) as $header )
+        {
+            eZMailNotificationTransportRecipientHeaderTestTransport::$sent = array();
+            $this->assertTrue( (bool)$this->send( $header, array( 'content_type' => 'text/html; charset=utf-8',
+                                                                  'body_text' => "  A new item, as text.\n" ) ), $header );
+            $this->assertNotEmpty( eZMailNotificationTransportRecipientHeaderTestTransport::$sent, $header );
+            foreach ( eZMailNotificationTransportRecipientHeaderTestTransport::$sent as $mail )
+            {
+                $this->assertSame( array( 'text' => "A new item, as text.\n", 'html' => "A new item.\n" ), $mail->AlternativeParts, $header );
+                $this->assertStringContainsString( 'multipart/alternative', $mail->contentType(), $header );
+            }
+        }
+    }
+
+    /** RH-06 */
+    public function testWithoutBodyTextTheMailStaysOnePart()
+    {
+        foreach ( array( array( 'content_type' => 'text/html' ),
+                         array( 'content_type' => 'text/plain', 'body_text' => 'text' ),
+                         array( 'content_type' => 'text/html', 'body_text' => "  \n" ) ) as $parameters )
+        {
+            eZMailNotificationTransportRecipientHeaderTestTransport::$sent = array();
+            $this->assertTrue( (bool)$this->send( 'bcc', $parameters ) );
+            $this->assertNull( eZMailNotificationTransportRecipientHeaderTestTransport::$sent[0]->AlternativeParts, var_export( $parameters, true ) );
+        }
+        $this->assertSame( '', eZMailNotificationTransport::alternativeText( array( 'body_text' => 'text' ) ) );
     }
 }
