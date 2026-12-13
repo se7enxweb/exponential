@@ -19588,6 +19588,14 @@ Note: The packages will not be uninstalled.</translation>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</translation>
     </message>
+    <message>
+        <source>Object name</source>
+        <translation>Object name</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/rss/edit_import</name>
