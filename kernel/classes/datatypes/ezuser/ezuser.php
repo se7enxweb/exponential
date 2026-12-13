@@ -1650,8 +1650,46 @@ WHERE user_id = '" . $userID . "' AND
         // id the browser sent no longer signs anyone in. A new id only would have kept the session's data.
         eZSession::remove();
 
+        // The browser forgets what it kept of the signed-in visit, and the is_logged_in cookie of HTTP caches ends
+        // with the session (logoutResponseHeaders())
+        self::endBrowserState();
+
         // set the property used to prevent SSO from running again
         self::$userHasLoggedOut = true;
+    }
+
+    /**
+     * The headers of the response that ends a sign-in (pure): the browser drops what it keeps of this site
+     * (Clear-Site-Data: "cache"), so no page it stored while signed in is shown again after the logout (a front
+     * cache answers the browser's If-Modified-Since for it with 304 from its anonymous copy), and the response itself
+     * is never stored.
+     *
+     * @return array name => value
+     */
+    public static function logoutResponseHeaders()
+    {
+        return array( 'Clear-Site-Data' => '"cache"',
+                      'Cache-Control' => 'private, no-store' );
+    }
+
+    /**
+     * Sends logoutResponseHeaders() and removes the is_logged_in cookie (with the path and domain it was set with,
+     * eZSession::siteCookieOptions()): the redirect that follows a logout never reaches the code that removes it
+     * for other pages. Nothing happens once the headers have gone out.
+     */
+    protected static function endBrowserState()
+    {
+        if ( headers_sent() )
+            return;
+        foreach ( self::logoutResponseHeaders() as $name => $value )
+            header( $name . ': ' . $value, true );
+        header_remove( 'Last-Modified' );
+        header_remove( 'ETag' );
+        if ( isset( $_COOKIE['is_logged_in'] ) )
+        {
+            setcookie( 'is_logged_in', '', array( 'expires' => 1 ) + eZSession::siteCookieOptions() );
+            unset( $_COOKIE['is_logged_in'] );
+        }
     }
 
     /**
