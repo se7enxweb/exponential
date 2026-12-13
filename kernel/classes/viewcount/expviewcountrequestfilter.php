@@ -89,7 +89,8 @@ class expViewCountRequestFilter
      * Why a parsed request (expViewCountLogParser::parse()) is not a page view, or null when it is one.
      *
      * @param array $record
-     * @return string|null method, status, bot, asset or excluded
+     * @return string|null method, status, bot, speculative (fetched ahead of a click: Sec-Purpose prefetch, when
+     *                     the log has it), asset or excluded
      */
     public function classify( array $record )
     {
@@ -101,6 +102,9 @@ class expViewCountRequestFilter
             return 'status';
         if ( $this->isBot( $record['agent'] ) )
             return 'bot';
+        if ( isset( $record['purpose'] ) && $record['purpose'] !== ''
+             && expSpeculationRules::isSpeculative( array( 'HTTP_SEC_PURPOSE' => $record['purpose'] ) ) )
+            return 'speculative';
         $path = expViewCountLogParser::path( $record['target'] );
         if ( $path === '' )
             return 'malformed';
