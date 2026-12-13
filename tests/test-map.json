@@ -322,6 +322,15 @@
     "kernel/common/ezpi18n.php": [
       "tests/tests/kernel/common/ezpI18nMissingTranslationLogTest.php"
     ],
+    "kernel/classes/changelog/expchangelogfragments.php": [
+      "tests/tests/kernel/classes/changelog/expChangelogFragmentsTest.php"
+    ],
+    "kernel/private/classes/commands/changelog.php": [
+      "tests/tests/kernel/classes/changelog/expChangelogFragmentsTest.php"
+    ],
+    "bin/php/changelog.php": [
+      "tests/tests/kernel/classes/changelog/expChangelogFragmentsTest.php"
+    ],
     "kernel/private/classes/commands/explogs.php": [
       "tests/tests/kernel/logviewer/expLogManagerTest.php"
     ],

@@ -184,15 +184,21 @@ git checkout -b feature/your-feature
    the pre-commit hook checks the PHP syntax and the code style for every commit; see
    [Pull requests](doc/eng-us/features/6.0/quality-checks.md#pull-requests).
 
-4. Push your changes to your fork.
+4. Do not edit the release's changelog (`doc/changelogs/6.0/6.0.15.md`). Add your section as a file of its own,
+   `doc/changelogs/6.0/unreleased/<branch-name>.md`, with exactly the section you would have appended
+   (`## <date>: <title>`, then `### Fixed`, `### Added` or `### Updated` and the entries). After the merge the Manifest
+   workflow folds it into the changelog (`./console exp:changelog fold`); a separate file never conflicts with other
+   pull requests. See [Changelog fragments](doc/eng-us/features/6.0/quality-checks.md#changelog-fragments).
+
+5. Push your changes to your fork.
 
 ```bash
 git push origin feature/your-feature
 ```
 
-5. Make sure your signed CLA is on file with 7x ([Copyright assignment (CLA)](#copyright-assignment-cla)).
+6. Make sure your signed CLA is on file with 7x ([Copyright assignment (CLA)](#copyright-assignment-cla)).
 
-6. Submit a pull request to the main repository and tick the CLA checkbox of the pull request template.
+7. Submit a pull request to the main repository and tick the CLA checkbox of the pull request template.
 
 ## Code Reviews
 
