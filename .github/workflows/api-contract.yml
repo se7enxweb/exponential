@@ -15,6 +15,9 @@ permissions:
   contents: read
 
 env:
+  # Installs and upgrades in CI are our own test runs: their reports to install.exponential.earth
+  # are counted as internal, never in the public figures.
+  EXP_TELEMETRY_CHANNEL_INTERNAL: "1"
   CODEGEN_COMMIT: 95266765ab7a4942ba81e4bb318ddd3399465af0
 
 jobs:
