@@ -1609,7 +1609,9 @@ a.a4-help-reading-option { display: inline-flex; align-items: center; text-decor
 }
 .a4-help-collapse[aria-expanded="false"]::before { rotate: -90deg; }
 :where([dir="rtl"]) .a4-help-collapse[aria-expanded="false"]::before { rotate: 90deg; }
-.a4-help-section[hidden] { display: none; }
+/* a closed section; one folded by the server or closed in a browser with until-found stays searchable (find in page
+   opens it), so it keeps the user agent's content-visibility: hidden instead of display: none */
+.a4-help-section[hidden]:not([hidden="until-found"]) { display: none; }
 
 /* Copy buttons of code blocks (exphelp.js), at the top end corner of .a4-help-code */
 .a4-help-code { position: relative; }
@@ -1877,7 +1879,7 @@ a.a4-help-reading-option { display: inline-flex; align-items: center; text-decor
   .a4-help-viewer-grid { display: block; }
   .a4-help-article,
   .a4-help-summary { max-width: none; }
-  .a4-help-section[hidden] { display: block; }
+  .a4-help-section[hidden] { display: block; content-visibility: visible; }
   .a4-help-article a.a4-help-ext[href]::after { content: " (" attr(href) ")"; color: var(--a4-muted); font-size: var(--a4-text-xs); overflow-wrap: anywhere; }
   .a4-help-article :is(pre, .a4-help-code, .a4-help-callout, figure, table, img) { break-inside: avoid; }
   .a4-help-article :is(h2, h3, h4) { break-after: avoid; }

@@ -405,8 +405,25 @@
         }
     }
 
+    // hidden="until-found": a closed section the browser still searches (find in page) and opens for a link to a
+    // heading in it, firing beforematch; without it (older browsers) the section is plain hidden
+    function untilFound() {
+        return !!document.documentElement && 'onbeforematch' in document.documentElement;
+    }
+    function hide(section) {
+        if (untilFound()) { section.setAttribute('hidden', 'until-found'); } else { section.hidden = true; }
+    }
+    // the element after a heading, past white space and comments
+    function nextElement(node) {
+        var n = node.nextSibling;
+        while (n && n.nodeType !== 1) { n = n.nextSibling; }
+        return n;
+    }
+
     // A show/hide button on each h2 of a page marked data-exphelp-collapsible; the section is everything up to the
-    // next h1/h2. Sections start open; a link to a heading inside a closed one opens it.
+    // next h1/h2. Sections start open; a link to a heading inside a closed one opens it. A long page comes folded from
+    // the server (Viewer::folded(): its later sections already in div.a4-help-section hidden="until-found"): those
+    // sections are taken as they are and their buttons start closed.
     function setupCollapse(content, t) {
         var level = String(content.getAttribute('data-exphelp-collapsible') || '').toLowerCase();
         if (level !== 'h2') { return; }
@@ -415,21 +432,28 @@
         var box = first && first.parentNode && content.contains(first.parentNode) ? first.parentNode : content;
         arr(box.children).forEach(function (h) {
             if (h.tagName !== 'H2' || h.querySelector('[data-exphelp-collapse]')) { return; }
-            var section = el('div', 'a4-help-section');
-            var next = h.nextSibling;
-            while (next && !(next.nodeType === 1 && /^H[12]$/.test(next.tagName))) {
-                var move = next;
-                next = next.nextSibling;
-                section.appendChild(move);
+            var section = nextElement(h);
+            if (!section || !section.classList || !section.classList.contains('a4-help-section')) {
+                section = el('div', 'a4-help-section');
+                var next = h.nextSibling;
+                while (next && !(next.nodeType === 1 && /^H[12]$/.test(next.tagName))) {
+                    var move = next;
+                    next = next.nextSibling;
+                    section.appendChild(move);
+                }
+                if (next) { box.insertBefore(section, next); } else { box.appendChild(section); }
+            } else if (section.hidden && !untilFound()) {
+                // folded by the server, in a browser that would not find its text: plain hidden, opened by a link
+                section.hidden = true;
             }
-            if (next) { box.insertBefore(section, next); } else { box.appendChild(section); }
+            var open = !section.hidden;
             var title = headingText(h);
             var button = el('button', 'a4-help-collapse');
             button.setAttribute('type', 'button');
             button.setAttribute('data-exphelp-collapse', '');
-            button.setAttribute('aria-expanded', 'true');
+            button.setAttribute('aria-expanded', open ? 'true' : 'false');
             button.setAttribute('aria-controls', ensureId(section, (h.id || 'exphelp') + '-section'));
-            button.setAttribute('aria-label', label(t.collapse, title));
+            button.setAttribute('aria-label', label(open ? t.collapse : t.expand, title));
             button.setAttribute('data-exphelp-title', title);
             h.appendChild(button);
         });
@@ -550,7 +574,7 @@
         var section = document.getElementById(button.getAttribute('aria-controls'));
         if (!section) { return; }
         if (open === undefined) { open = button.getAttribute('aria-expanded') !== 'true'; }
-        section.hidden = !open;
+        if (open) { section.hidden = false; } else { hide(section); }
         button.setAttribute('aria-expanded', open ? 'true' : 'false');
         button.setAttribute('aria-label', label(open ? t.collapse : t.expand, button.getAttribute('data-exphelp-title') || ''));
     }
@@ -981,6 +1005,14 @@
             }
         }
         window.addEventListener('hashchange', revealHash);
+        // find in page or a link opened a folded section by itself: its button follows
+        document.addEventListener('beforematch', function (event) {
+            var section = event.target;
+            if (!section || !section.classList || !section.classList.contains('a4-help-section') || !section.id) { return; }
+            var b = document.querySelector('[aria-controls="' + section.id + '"][data-exphelp-collapse]');
+            if (b) { toggle(b, true); }
+            if (spy) { spy.schedule(); }
+        }, true);
         // "Print this page": shown only where it can work (it stays hidden without JavaScript)
         if (typeof window.print === 'function') {
             arr(document.querySelectorAll('[data-exphelp-print]')).forEach(function (b) { b.hidden = false; });
