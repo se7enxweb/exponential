@@ -25,6 +25,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/') }}
 
 env:
+  # our own CI: install reports are counted on the internal line, never in the public figures (expSetupTelemetry)
+  EXP_TELEMETRY_CHANNEL_INTERNAL: "1"
   CI_COMPOSER_FILE: composer-ci.json
 
 jobs:

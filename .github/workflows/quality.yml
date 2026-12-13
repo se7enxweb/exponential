@@ -33,6 +33,8 @@ permissions:
 # satisfies no such constraint, and every install stopped with "could not be resolved". A pull
 # request targets main, so it is resolved as main.
 env:
+  # our own CI: install reports are counted on the internal line, never in the public figures (expSetupTelemetry)
+  EXP_TELEMETRY_CHANNEL_INTERNAL: "1"
   COMPOSER_ROOT_VERSION: dev-main
 
 # One group per branch, pull request or tag: a newer push cancels the run it supersedes, so only the newest commit

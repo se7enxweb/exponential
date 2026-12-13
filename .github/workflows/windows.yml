@@ -39,6 +39,8 @@ concurrency:
 
 # See phpunit.yml: the root package resolves as main, and the overlay keeps composer.json untouched.
 env:
+  # our own CI: install reports are counted on the internal line, never in the public figures (expSetupTelemetry)
+  EXP_TELEMETRY_CHANNEL_INTERNAL: "1"
   COMPOSER_ROOT_VERSION: dev-main
   CI_COMPOSER_FILE: composer.ci-windows.json
   COMPOSER_NO_INTERACTION: '1'

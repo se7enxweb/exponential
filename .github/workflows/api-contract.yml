@@ -15,6 +15,8 @@ permissions:
   contents: read
 
 env:
+  # our own CI: install reports are counted on the internal line, never in the public figures (expSetupTelemetry)
+  EXP_TELEMETRY_CHANNEL_INTERNAL: "1"
   CODEGEN_COMMIT: 95266765ab7a4942ba81e4bb318ddd3399465af0
 
 jobs:
