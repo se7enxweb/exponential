@@ -6,26 +6,26 @@ d3c3da531de3f903a6857f522f3ba0db  .gitattributes
 1520e01a10b3c93e9182e38975f772ea  .githooks/pre-commit
 e399d1ae8564340ae3012f346d90bfa0  .githooks/pre-push
 a65c763ef0340e232cfe8c274f56fca0  .github/FUNDING.yml
-e534ae39a7c9e971bf31ed8ca8313cf5  .github/PULL_REQUEST_TEMPLATE.md
+bc0e813ae82b679a29bca8f2e79cfd2b  .github/PULL_REQUEST_TEMPLATE.md
 79b69ec6b35b2e67c7d09d42140a517b  .github/codeql/codeql-config.yml
 8fe2fdb4518283799c82843714155961  .github/dependabot.yml
 615b46b2d4c1115974bae173147c099f  .github/scripts/ci_health_report.py
 97744f968bee29d5f51e33e0ee6d081f  .github/workflows/ci-health.yml
 6939870a9055746ac54aedffe938e3e3  .github/workflows/codeql.yml
-0a9b4ffb403b89cc38cd0b6e4e4e12cd  .github/workflows/manifest.yml
+b01aeb0e279572ac4b23ece36022f3fc  .github/workflows/manifest.yml
 51ae8f740dc11c4166d24a6677c69db0  .github/workflows/mongowire.yml
 2fa815b812abd46859d537511c1312a4  .github/workflows/mysqlwire-engines.yml
 171fad0bda9a2ef0321bf123e94ef66d  .github/workflows/odbc-platforms.yml
 d76ba99d9c1a41a04bfbae131d3daf2a  .github/workflows/performance.yml
 2fb70c33eacfe27c6e2fad5c8e6bc1c6  .github/workflows/phpunit.yml
-9e0dcf2836e8acdb057cf449097ab5f4  .github/workflows/quality.yml
+7fa9599a693d10dd2645b8b394e43706  .github/workflows/quality.yml
 58543f4c5d72d867a574643f95fd81e3  .github/workflows/windows.yml
 e0789eab0276845d6e161898fbc6aef7  .gitignore
 1942bd02f05e39a47b6f0c82d826f841  .htaccess_root
 611220d94480211641f3087b69ad7c11  .htaccess_root_static
 6f1b96d8c290abdef88145a2d5c34a83  .travis.yml
 0885554911d27ce3062e28ef667da050  CODE_OF_CONDUCT.md
-c8b2b843b0b1ddd6e7aad6248c54466f  CONTRIBUTING.md
+86788fb27117fbd71bab53112e36a405  CONTRIBUTING.md
 24af198bb17531ebf18368df086312e1  COPYRIGHT.md
 761c87979ac8e92df40378abdecee23c  LICENSE
 70a6fb77793402ca3a6cb15cb42d56f2  LICENSE.md
@@ -33,7 +33,7 @@ c8b2b843b0b1ddd6e7aad6248c54466f  CONTRIBUTING.md
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-f9faf717728250fe19b2cf1dbfc602c2  autoload/ezp_kernel.php
+eecff8d808ebf010fac1752c3abe05d6  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -67,6 +67,7 @@ d6d4b40589caa2926de7f8456c0c8fa1  bin/php/addeditorpolicies.php
 28df62701a94710287cc6481a4207152  bin/php/audit.php
 2c4ef558153a1c7e6a633a82cfc27ee8  bin/php/benchmark.php
 493eeca6e195d4ab890f0902bac5ef61  bin/php/cache.php
+3246c9aae73a39021ba38ced42b77f12  bin/php/changelog.php
 7d03efe7480c9f669c9d37115de7b976  bin/php/changelog2xmltext.php
 35d6a3768892dcd7eac7eeca88df2541  bin/php/checkclasses.php
 953741ffb10df1f3929a86edc6e3d7ec  bin/php/checkcodestyle.php
@@ -317,7 +318,7 @@ a70ecda6b7c5cedb698a81581012b9eb  bin/shell/makei18ndist.sh
 af8032341dec0b78d98d309d8da7f875  bin/shell/packext.sh
 a1c3fe685d5a12d91496ea7d56d437d8  bin/shell/phpcheck.sh
 2f657a29792636717f3fab92361ca76d  bin/shell/redumpall.sh
-1147f2c6cce882b9f701a9514cba8355  bin/shell/refreshmanifest.sh
+f646573a8a11022d0f53cb13da3e8c0b  bin/shell/refreshmanifest.sh
 b1b5d8e8178b849e417d5d4c7560072b  bin/shell/setdistribution.sh
 7720fe2f1b75c5668cf9662603ec1d89  bin/shell/setupdist.sh
 8c896795b0d80496cff2b97d181b9b42  bin/shell/sqlcommon.sh
@@ -3646,6 +3647,8 @@ a4048f8ac59e8dfa64b8412d8b751c1f  doc/changelogs/6.0/6.0.6.md
 404222e9a3bd8b6614dbfc981f590899  doc/changelogs/6.0/6.0.7.md
 47413b72481c822a7a6b621d984e9a62  doc/changelogs/6.0/6.0.8.md
 610b48c7a8a5bad574fbee57d4ec8ea0  doc/changelogs/6.0/6.0.9.md
+406db7d7822370489aedaea8e3e829d0  doc/changelogs/6.0/unreleased/README.md
+3bb3a37b34de3558a3cc7a8c360adb6e  doc/changelogs/6.0/unreleased/changelog-fragments.md
 16e70da72703957885d94fd2f97a0a25  doc/changelogs/README.md
 0c1895951409ad84bf2e63a6b5e9822c  doc/changelogs/extensions/AdminAid.md
 783edefb5d438cf48e79587a0e5de7d0  doc/changelogs/extensions/README.md
@@ -7271,7 +7274,7 @@ cb0153220c0728b0df4f98f3577ff7cf  doc/eng-us/features/6.0/platform-site-bundles.
 c07c4366ceda3d30c77c453388701333  doc/eng-us/features/6.0/preview-in-owning-siteaccess.md
 ae08ede3efea95365e6dbc15478de7cf  doc/eng-us/features/6.0/preview-links.md
 79030ca296afed184958364e53456507  doc/eng-us/features/6.0/publish-without-notification.md
-088e5006b1c1b07e2b5093d67a0e9f93  doc/eng-us/features/6.0/quality-checks.md
+0bccb9d71003e16534d9cd13297f8915  doc/eng-us/features/6.0/quality-checks.md
 0abce1968ade7c7a1806b822ac4e7f28  doc/eng-us/features/6.0/quick-location-buttons.md
 ed0aaba04814f4c4a95783747d008baf  doc/eng-us/features/6.0/rad-tools.md
 f7a865c242f17225cb98ff1463606013  doc/eng-us/features/6.0/rebranding-to-exponential.md
@@ -13948,7 +13951,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 d540df62aa49e479062d2e4c943f13b8  doc/eng-us/standards/web-platform.md
-5ecb4b137a31f7c2b03edaea7c7230cd  doc/eng-us/translation-waves.md
+3d26917b42490f2c0f6a8fdd336c1712  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 5326137e7fef823ead0a674a13e47dc1  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 0e81113b726d51b19af7e2cfe986c37e  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -17707,7 +17710,7 @@ fe5869bd6e0ab614f9de91892d6c9895  doc/ger-de/funktionen/6.0/plattform-nexus-star
 5b68f55671f329a0f64d855dc1ccd56e  doc/ger-de/funktionen/6.0/postgresql-wire-datenbanken.md
 566dbc8ab28ae074d810044f0c1b0bc8  doc/ger-de/funktionen/6.0/pruefprotokoll.md
 1b7d415eb35e75914386eae1e439cd70  doc/ger-de/funktionen/6.0/pruefung-umgekehrter-beziehungen.md
-2efbedb15e177e72cc84cd8bf088f10b  doc/ger-de/funktionen/6.0/qualitaetspruefungen.md
+dd07f0f44eaad91b00a238d72a33d8b7  doc/ger-de/funktionen/6.0/qualitaetspruefungen.md
 949e080995a2e635e45f5b14ada02f81  doc/ger-de/funktionen/6.0/rad-werkzeuge.md
 d6dce0754b23a5d686de2f906e7e3477  doc/ger-de/funktionen/6.0/rechts-nach-links.md
 5bfc5fe179d133dd360031bc27435eb4  doc/ger-de/funktionen/6.0/reihenfolge-der-richtlinien-einer-rolle.md
@@ -24146,7 +24149,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 9e515575ffc50620e08b29cbb7a63894  doc/ger-de/standards/webplattform.md
-165018a6ebae77be74b6c8ea63759861  doc/ger-de/uebersetzungswellen.md
+2d06f268482b4c521d985c4eb2436677  doc/ger-de/uebersetzungswellen.md
 d9e9ce839a81021a31411fb57ae96eba  doc/ger-de/wettbewerb/README.md
 fe69325110b28a3d4f93bea4c20e0564  doc/ger-de/wettbewerb/andere-sprachen.md
 6c44cb5435a6f2a5302356e0175921cb  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -25915,6 +25918,7 @@ f27c372eb4abc66a598ac15ec6e2e2d1  kernel/classes/audit/sinks/expaudituserauditsi
 67dd181da36a087ae65d006471686bbb  kernel/classes/audit/sinks/expauditwebhooksink.php
 c90a0a4b3444186a32c7634389daf006  kernel/classes/basketinfohandlers/ezdefaultbasketinfohandler.php
 190fdf1da4357869e65996e68b7370e4  kernel/classes/binaryhandlers/ezfilepassthrough/ezfilepassthroughhandler.php
+d0f25bad6230ed140f91af2628cbc562  kernel/classes/changelog/expchangelogfragments.php
 11186f7ff3f33766aea2b302f535e1dd  kernel/classes/classicmenu/examples/design_extension.txt
 f8cf4921de860cc17aa6677d6a4b6cc5  kernel/classes/classicmenu/examples/menu_my_section_left.tpl
 b5d0553aec2e5951a9bc51419c102aa2  kernel/classes/classicmenu/examples/menu_my_top.tpl
@@ -27271,6 +27275,7 @@ a41ba7acea88bb8c2e809b2df3b4be2a  kernel/private/classes/commands/addexphelpread
 f39c04b58a44d84b4a7a3a36d874ff9e  kernel/private/classes/commands/audit.php
 f772eaa96158ad7509f5965812dc4667  kernel/private/classes/commands/benchmark.php
 276bb8ec0ae84cf88bcf6d0b6f41e43b  kernel/private/classes/commands/cache.php
+9dfc08f5f37397c77d41fd6dfa72c798  kernel/private/classes/commands/changelog.php
 60c2b1853ed9ca00ff9a837c799860a1  kernel/private/classes/commands/changelog2xmltext.php
 dfaae08f33403266f7403a9a051aa223  kernel/private/classes/commands/checkclasses.php
 8a33f9e8ef55c40e230fe7ea58cdb6b5  kernel/private/classes/commands/checkdbfiles.php
@@ -29070,7 +29075,7 @@ db2bae948264a3a4af9be5be6760321b  settings/debugbar.ini
 b25da7c0f2550fe907c9d9c0e2cbbf2e  settings/design.ini
 b244336d7be89b1697f8232f4f0fe201  settings/editorpolicies.ini
 ab00f79238eebe7e595134867213df63  settings/error.ini
-ad127112dcd49e09ac237446b40d4354  settings/exphelp.ini
+87f6750d55ec3e23713870182ea1405a  settings/exphelp.ini
 331bad2724bb4f402152f9736da436f7  settings/expqueue.ini
 4209ce0fc8d74237bef6f2415d450959  settings/extendedattributefilter.ini
 e87b6557bf97b4e7a43f052afcca7015  settings/ezxml.ini
@@ -30474,7 +30479,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-ac04416420803a6909332e7da37f7007  tests/test-map.json
+363e34e852911b52bf489610f51cafef  tests/test-map.json
 afd064bd1aec4edd6a967a1e00e11387  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -30924,6 +30929,7 @@ fc583fcc499f9c4a9fe1915b043a682b  tests/tests/kernel/classes/bookmarks/expBookma
 07b5b13cdee60c1c22faef3b1c164206  tests/tests/kernel/classes/cachesmore/expPreloadRunnerLinksTest.php
 749030e6e25d76c7858858e14c862b97  tests/tests/kernel/classes/cachesmore/expPreloadRunnerSitePathTest.php
 89a4d84cf90433287afc8977a6bd3ecb  tests/tests/kernel/classes/cachesmore/fixtures/preload-demo-site-front-page-uri-matching.html
+6d8f2d7373e551424cdb2048cec9f4e2  tests/tests/kernel/classes/changelog/expChangelogFragmentsTest.php
 180aaa4e8f6d2515d11d504bac3e02eb  tests/tests/kernel/classes/classicmenu/expClassicMenuSettingsTest.php
 24ad318095bc78aa031320defc672a5a  tests/tests/kernel/classes/cloudnosql/expCloudNoSQLReadersTest.php
 b4ebff5a6df2dd96ae6eea8ba337d736  tests/tests/kernel/classes/cloudnosql/live/expCloudNoSQLImportLiveTest.php
