@@ -3,7 +3,7 @@
  * The role-aware HTTP cache for anonymous visitors only (httpcache.ini [HttpCacheSettings] Scope=anonymous, 6.0.15).
  *
  *  AS-01 — Scope is "all" unless the setting says "anonymous"; a contract written before the setting is "all"
- *  AS-02 — Scope=all: a signed-in visitor is answered from the pages of their context, as before
+ *  AS-02 — Scope=all: a signed-in visitor is answered from the pages of their context, as before (private, no-store)
  *  AS-03 — Scope=anonymous: a visitor without a session, or with a session of nobody signed in, gets HIT
  *  AS-04 — Scope=anonymous: the is_logged_in cookie (any value) or a session of a signed-in user is never answered,
  *          not even from a page stored for the anonymous context or for the user's own role context
@@ -112,7 +112,8 @@ class ezpHttpCacheAnonymousScopeTest extends PHPUnit\Framework\TestCase
         $hit = $c->serve( $this->request( array( 'eZSESSID' => $sid, 'is_logged_in' => 'true' ) ) );
         $this->assertNotNull( $hit, (string)$c->lastReason );
         $this->assertSame( '<p>member page of user 14</p>', $hit[2] );
-        $this->assertSame( 'private, no-cache, must-revalidate', $hit[1]['Cache-Control'] );
+        // the member's own page: never kept by the browser, no validator (ezpHttpCacheContract::personalAnswerHeaders())
+        $this->assertSame( 'private, no-store', $hit[1]['Cache-Control'] );
         $hit = $c->serve( $this->request() );
         $this->assertSame( '<p>anonymous page</p>', $hit[2] );
     }
