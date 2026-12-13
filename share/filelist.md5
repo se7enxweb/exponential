@@ -3636,7 +3636,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-f7b059a5f28bfebf1e4dd0eaf157e891  doc/changelogs/6.0/6.0.15.md
+b424167f25a6e826aa70dec4c7c48a70  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -26056,7 +26056,7 @@ cd5d8de9fbc655c5cc3c4953c9bd8ec8  kernel/classes/datatypes/ezurl/ezurltype.php
 d9ab87d474ed1fe5af5f03fc772fd772  kernel/classes/datatypes/ezuser/ezforgotpassword.php
 f1c694a4ad6f5a8bf44df845b34f00d0  kernel/classes/datatypes/ezuser/ezldapuser.php
 91ba17e440f5f30ce8504c17c0f8e019  kernel/classes/datatypes/ezuser/eztextfileuser.php
-42796d92e8ac0e8d92937ab8ab723855  kernel/classes/datatypes/ezuser/ezuser.php
+fa1f986959e8231e2484474619c2698d  kernel/classes/datatypes/ezuser/ezuser.php
 35b90470a8d399197997c67a80804e93  kernel/classes/datatypes/ezuser/ezuseraccountkey.php
 7c3ef82fa174c9d8dc331efd95bbce96  kernel/classes/datatypes/ezuser/ezuserloginhandler.php
 2d6209a1e6e18e25ba12c90f82cb1fbd  kernel/classes/datatypes/ezuser/ezusersetting.php
@@ -27567,7 +27567,7 @@ e6144e472a2c4552d0be9718564e8b4c  kernel/private/classes/ezpkernel.php
 be8cdbb5b8fe8e504850e689e21def82  kernel/private/classes/ezpkernelredirect.php
 cae1daaf1de53266d1073fd3a76faa21  kernel/private/classes/ezpkernelresult.php
 cfb368b88c619b389425dee03f10b9c0  kernel/private/classes/ezpkerneltreemenu.php
-d6a113fcd658bebd4047f73f724545de  kernel/private/classes/ezpkernelweb.php
+afb848e72ccd293498139e228a7a8e04  kernel/private/classes/ezpkernelweb.php
 5c244f8105822a81124a48dcf75f657f  kernel/private/classes/ezplanguageswitcher.php
 69d8850cc8d71b9a27d3ddc558d04268  kernel/private/classes/ezpmail.php
 8dcd128ae32ce6b90bb3bd055edaaeda  kernel/private/classes/ezpmobiledevicedetect.php
@@ -30468,7 +30468,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-c956fdbf37554a1f8504377acac8a7dc  tests/test-map.json
+07a7fdb94c155bd4da3f0f0c88e9d7a9  tests/test-map.json
 afd064bd1aec4edd6a967a1e00e11387  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -32079,6 +32079,7 @@ c1b789d603612fae2b080c7b0d999d1c  tests/tests/kernel/private/classes/ezpTopologi
 c7e04ea68c2225bc9878300b2bfe3620  tests/tests/kernel/private/contentapi/ezpContentCriteriaTest.php
 bd61e4d9b9e546dd6f27bde718441c83  tests/tests/kernel/private/expAdminViewsDebugCleanTest.php
 738c1c7221dcab5e01fb45218d40ecad  tests/tests/kernel/private/expGlobalFunctionCollisionTest.php
+39564bb2e78564a97cf3ae87567acf9a  tests/tests/kernel/private/expLogoutNoStoreTest.php
 7c03a9a9052d31c075c9f5e723f1e6e5  tests/tests/kernel/private/expRenamedClassViewNamespaceTest.php
 4ade14bada7b1b0dc9b8242dedc10c1f  tests/tests/kernel/private/expTreeMenuErrorStatusTest.php
 98952f08790c06d80e66e22e6e006bb2  tests/tests/kernel/private/expWebDAVEntryScriptTest.php
