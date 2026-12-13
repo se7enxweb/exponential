@@ -272,4 +272,25 @@ class ezpHttpCacheAnonymousScopeTest extends PHPUnit\Framework\TestCase
         $this->assertNull( $c->serve( $this->request( array( 'is_logged_in' => 'true', 'eZSESSID' => str_repeat( 'b', 26 ) ) ) ) );
         $this->assertSame( ezpHttpCacheContract::SIGNED_IN_REASON, $c->lastReason );
     }
+
+    /**
+     * AS-10: the client stale windows (ClientStaleWhileRevalidate, ClientStaleIfError) are settings of the
+     * installation like the scope: a server with other session storage writes them into the contract it keeps, so
+     * the early exit and Velocity send what the settings say.
+     */
+    public function testAServerWithOtherSessionStorageWritesTheClientStaleWindows()
+    {
+        $existing = $this->contract()->config;
+        $existing['sessionSavePath'] = '/elsewhere/sessions';
+        $mine = $this->contract( array( 'sessionSavePath' => '', 'clientSwr' => 86400, 'clientSie' => 86400,
+                                        'sessionRedis' => array( '127.0.0.1', 6379, 'PHPREDIS_SESSION:', 0 ) ) )->config;
+        $kept = ezpHttpCacheListener::withScopeOf( $existing, $mine );
+        $this->assertSame( 86400, $kept['clientSwr'] );
+        $this->assertSame( 86400, $kept['clientSie'] );
+        $this->assertSame( '/elsewhere/sessions', $kept['sessionSavePath'], 'the session storage stays the writer\'s' );
+        $this->assertNull( ezpHttpCacheListener::withScopeOf( $kept, $mine ), 'nothing to write when they are the same' );
+        $this->assertSame( array( 86400, 86400 ), ( new ezpHttpCacheContract( $kept ) )->clientStale() );
+        $off = ezpHttpCacheListener::withScopeOf( $kept, array( 'scope' => $kept['scope'] ) );
+        $this->assertSame( array( 0, 0 ), array( $off['clientSwr'], $off['clientSie'] ), 'switching them off reaches the contract too' );
+    }
 }
