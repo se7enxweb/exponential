@@ -133,6 +133,20 @@ jobs:
           fi
           exit 1
 
+      # A pull request adds its changelog section as doc/changelogs/<series>/unreleased/<branch-name>.md instead of
+      # appending it to the release's changelog: every pull request appended to the same last line, so each merge left
+      # the others in conflict. The Manifest workflow folds the fragments on main after the merge
+      # (./console exp:changelog fold). A notice only, never a failure (quality-checks.md, "Changelog fragments").
+      - name: Changelog fragments
+        if: github.event_name == 'pull_request'
+        run: |
+          for file in $(git diff --name-only --diff-filter=M ${{ steps.range.outputs.base }} ${{ steps.range.outputs.head }} -- 'doc/changelogs/*/*.md'); do
+            case "$(basename "$file" .md)" in
+              *[!0-9.]*) ;;
+              *) echo "::notice file=$file::This change edits $file. Add the section as doc/changelogs/$(basename "$(dirname "$file")")/unreleased/<branch-name>.md instead: the Manifest workflow folds it into the changelog after the merge, and a separate file never conflicts with other pull requests (doc/eng-us/features/6.0/quality-checks.md#changelog-fragments)." ;;
+            esac
+          done
+
       # A commit by a project author (.githooks/commit-msg-authors) must start with Added:, Updated:,
       # Fixed:, Removed: or Renamed:. A contributor's commit is merged and kept as written, so its
       # subject is only a warning: a merged pull request never turns main red (quality-checks.md).

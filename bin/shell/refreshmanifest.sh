@@ -12,6 +12,9 @@
 #
 # Environment: BASE=<rev> lists the files added in <rev>..HEAD instead of those added since the last commit that
 # changed the manifest; PHP (default php), REMOTE (default origin), BRANCH (default main).
+# CHANGELOG=1 first folds the changelog fragments of merged pull requests (doc/changelogs/<series>/unreleased/*.md) into
+# the release's changelog (php bin/php/console exp:changelog fold, no database) and, unless dry, commits that on its
+# own as "Updated: changelog fragments folded for the changes in <short sha>"; a dry run only lists them.
 # WAVES=1 first regenerates the translation waves pages (php bin/php/console exp:i18n waves, no database; needs the
 # Composer dependencies) and, unless dry, commits them on their own as "Updated: translation waves for the changes in
 # <short sha>", so the manifest refreshed after it carries their new checksums. The Manifest workflow sets it.
@@ -28,6 +31,7 @@ REMOTE=${REMOTE:-origin}
 BRANCH=${BRANCH:-main}
 MANIFEST=share/filelist.md5
 WAVES_PAGES='doc/eng-us/translation-waves.md doc/ger-de/uebersetzungswellen.md'
+CHANGELOGS=doc/changelogs
 
 mode=dry
 case "${1:-}" in
@@ -51,6 +55,11 @@ if [ "${WAVES:-}" = 1 ] && [ "$mode" != dry ] && ! git diff --quiet -- $WAVES_PA
     exit 1
 fi
 
+if [ "${CHANGELOG:-}" = 1 ] && [ "$mode" != dry ] && [ -n "$(git status --porcelain -- "$CHANGELOGS")" ]; then
+    echo "refreshmanifest: $CHANGELOGS has uncommitted changes; commit or drop them first" >&2
+    exit 1
+fi
+
 if [ "$mode" = push ]; then
     git config user.name 'github-actions[bot]'
     git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -60,6 +69,22 @@ attempt=1
 while :; do
     # the commit both messages name: the newest main, before this run commits anything on top of it
     short=$(git rev-parse --short HEAD)
+
+    # The changelog fragments first: the waves pages and the manifest below must see the folded changelog
+    if [ "${CHANGELOG:-}" = 1 ]; then
+        if [ "$mode" = dry ]; then
+            "$PHP" bin/php/console exp:changelog fold --dry-run --allow-root-user || exit 1
+        else
+            "$PHP" bin/php/console exp:changelog fold --allow-root-user || exit 1
+            if [ -n "$(git status --porcelain -- "$CHANGELOGS")" ]; then
+                git add -A -- "$CHANGELOGS" || exit 1
+                git commit -q -m "Updated: changelog fragments folded for the changes in $short" -- "$CHANGELOGS" || exit 1
+                git --no-pager log -1 --format='refreshmanifest: committed %h %s'
+            else
+                echo "refreshmanifest: no changelog fragments to fold"
+            fi
+        fi
+    fi
 
     # The translation waves first: the manifest refreshed below must carry the checksums of the regenerated pages
     if [ "${WAVES:-}" = 1 ]; then
