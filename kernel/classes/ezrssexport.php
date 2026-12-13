@@ -951,7 +951,7 @@ class eZRSSExport extends eZPersistentObject
                 'enclosureType'   => '' );
 
             if ( $episode['title'] === '' )
-                $episode['title'] = $object->attribute( 'name' );
+                $episode['title'] = trim( (string) $object->attribute( 'name' ) );
 
             $creator = $node->attribute( 'creator' );
             if ( $creator instanceof eZContentObject )
@@ -1921,23 +1921,28 @@ class eZRSSExport extends eZPersistentObject
                                            . $node->attribute( 'node_id' ) . '; the item is left out', __METHOD__ );
                     continue;
                 }
-                if ( !$title instanceof eZContentObjectAttribute )
+                // the title is the object's own name (eZRSSExportItem::TITLE_OBJECT_NAME), or one class attribute
+                $itemTitleText = eZRSSExportItem::objectNameTitle( $titleAttributeIdentifier, $node->attribute( 'name' ) );
+                if ( $itemTitleText === null )
                 {
-                    eZDebug::writeWarning( 'RSS export ' . $this->attribute( 'access_url' ) . ': the class of node ' . $node->attribute( 'node_id' )
-                                           . " has no attribute '$titleAttributeIdentifier' for the title; the item is left out", __METHOD__ );
-                    continue;
-                }
+                    if ( !$title instanceof eZContentObjectAttribute )
+                    {
+                        eZDebug::writeWarning( 'RSS export ' . $this->attribute( 'access_url' ) . ': the class of node ' . $node->attribute( 'node_id' )
+                                               . " has no attribute '$titleAttributeIdentifier' for the title; the item is left out", __METHOD__ );
+                        continue;
+                    }
 
-                // title RSS element with respective class attribute content
-                $titleContent =  $title->attribute( 'content' );
-                if ( $titleContent instanceof eZXMLText )
-                {
-                    $outputHandler = $titleContent->attribute( 'output' );
-                    $itemTitleText = $outputHandler->attribute( 'output_text' );
-                }
-                else
-                {
-                    $itemTitleText = $titleContent;
+                    // title RSS element with respective class attribute content
+                    $titleContent =  $title->attribute( 'content' );
+                    if ( $titleContent instanceof eZXMLText )
+                    {
+                        $outputHandler = $titleContent->attribute( 'output' );
+                        $itemTitleText = $outputHandler->attribute( 'output_text' );
+                    }
+                    else
+                    {
+                        $itemTitleText = $titleContent;
+                    }
                 }
 
                 $item = $feed->add( 'item' );
