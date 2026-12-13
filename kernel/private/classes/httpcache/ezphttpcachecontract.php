@@ -569,7 +569,22 @@ class ezpHttpCacheContract
         $name = (string)( $this->config['tagHeader'] ?? '' );
         if ( $name === '' || !$tags )
             return array();
-        return array( $name => implode( ' ', $tags ) );
+        return array( $name => self::tagHeaderValue( $name, $tags ) );
+    }
+
+    /**
+     * The value of a purge-tag header: the tags separated by commas for
+     * Cache-Tag, which Cloudflare reads as a comma list (it drops the spaces,
+     * so "l2 pl1" would be the one tag "l2pl1" and no purge would match it),
+     * and by spaces for every other name (xkey, Surrogate-Key).
+     *
+     * @param string $name the header name
+     * @param string[] $tags
+     * @return string
+     */
+    public static function tagHeaderValue( $name, array $tags )
+    {
+        return implode( strcasecmp( (string)$name, 'Cache-Tag' ) === 0 ? ',' : ' ', $tags );
     }
 
     /**
