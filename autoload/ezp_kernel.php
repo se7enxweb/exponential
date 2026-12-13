@@ -514,6 +514,7 @@ return array(
       'Exponential\\View\\Kernel\\Setup\\Logshealth'                 => 'kernel/private/classes/views/setup/logshealth.php',
       'Exponential\\View\\Kernel\\Setup\\Logsmanage'                 => 'kernel/private/classes/views/setup/logsmanage.php',
       'Exponential\\View\\Kernel\\Setup\\Maintenance'                => 'kernel/private/classes/views/setup/maintenance.php',
+      'Exponential\\View\\Kernel\\Setup\\Telemetry'                  => 'kernel/private/classes/views/setup/telemetry.php',
       'Exponential\\View\\Kernel\\Setup\\Menuconfig'                 => 'kernel/private/classes/views/setup/menuconfig.php',
       'Exponential\\View\\Kernel\\Setup\\Moduleextension'            => 'kernel/private/classes/views/setup/moduleextension.php',
       'Exponential\\View\\Kernel\\Setup\\Moduletable'                => 'kernel/private/classes/views/setup/moduletable.php',

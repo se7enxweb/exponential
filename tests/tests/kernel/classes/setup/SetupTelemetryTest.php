@@ -23,7 +23,7 @@ class SetupTelemetryTest extends PHPUnit\Framework\TestCase
 
     protected function setUp(): void
     {
-        foreach ( array( 'EXP_SETUP_TELEMETRY', 'DO_NOT_TRACK' ) as $name )
+        foreach ( array( 'EXP_SETUP_TELEMETRY', 'DO_NOT_TRACK', 'EXP_TELEMETRY_CHANNEL', 'EXP_TELEMETRY_RUN', 'EXP_TELEMETRY_CHANNEL_INTERNAL' ) as $name )
         {
             $this->env[$name] = getenv( $name );
             putenv( $name );
@@ -58,7 +58,7 @@ class SetupTelemetryTest extends PHPUnit\Framework\TestCase
         foreach ( array( 'http://stats.example.org/in', 'ftp://x', 'https://x/?a=b', "https://x/\nHost: y", 'javascript:alert(1)' ) as $url )
             $this->assertSame( '', expSetupTelemetry::url( new SetupTelemetryTestIni( array( 'TelemetryURL' => $url ) ) ), $url );
         $this->assertFalse( expSetupTelemetry::enabled( new SetupTelemetryTestIni( array( 'TelemetryURL' => 'http://stats.example.org/in' ) ) ) );
-        $this->assertFalse( expSetupTelemetry::send( array( 'r' => str_repeat( 'a', 32 ), 'v' => '6.0.15', 'e' => 'view.Welcome' ), 'http://127.0.0.1/' ) );
+        $this->assertFalse( expSetupTelemetry::send( array( 'run_id' => str_repeat( 'a', 32 ), 'exponential' => '6.0.15', 'events' => array( 'view.Welcome' ) ), 'http://127.0.0.1/' ) );
     }
 
     public function testEventsAreCheckedDeduplicatedAndBounded()
@@ -70,24 +70,61 @@ class SetupTelemetryTest extends PHPUnit\Framework\TestCase
         expSetupTelemetry::add( 'result', 'maybe' );
         expSetupTelemetry::add( 'result', 'success' );
         $this->assertSame( array( 'done.Welcome', 'view.SystemCheck', 'result.success' ), expSetupTelemetry::events() );
+        expSetupTelemetry::add( 'start' );
+        expSetupTelemetry::add( 'auto', 'CreateSites' );
+        $this->assertSame( array( 'done.Welcome', 'view.SystemCheck', 'result.success', 'start', 'auto.CreateSites' ), expSetupTelemetry::events() );
         foreach ( range( 'A', 'Z' ) as $c )
-            expSetupTelemetry::add( 'view', 'Step' . $c );
+            expSetupTelemetry::add( 'view', 'Step' . $c . $c );
         $this->assertCount( expSetupTelemetry::MAX_EVENTS, expSetupTelemetry::events() );
     }
 
-    public function testFieldsCarryNothingElse()
+    public function testFieldsAreARunOfSchemaTwoAndNothingElse()
     {
+        expSetupTelemetry::add( 'start' );
         expSetupTelemetry::add( 'view', 'DatabaseInit' );
         $persistence = array( 'database_info' => array( 'type' => 'mysqli', 'server' => 'db.internal.example', 'user' => 'root', 'password' => 'secret', 'dbname' => 'site' ),
                               'site_info' => array( 'title' => 'My site', 'email' => 'admin@example.org' ) );
-        $fields = expSetupTelemetry::fields( str_repeat( 'f', 32 ), $persistence, 'new', 'server' );
-        $this->assertSame( array( 'r', 'v', 'php', 'db', 'k', 'via', 'e' ), array_keys( $fields ) );
+        $fields = expSetupTelemetry::fields( str_repeat( 'f', 32 ), $persistence, 'new', 'server', null, 'kickstart' );
+        $this->assertSame( array( 'kind', 'schema', 'run_id', 'type', 'channel', 'internal', 'exponential', 'php', 'via', 'events', 'db', 'reinstall' ), array_keys( $fields ) );
+        $this->assertSame( 'run', $fields['kind'] );
+        $this->assertSame( 2, $fields['schema'] );
+        $this->assertSame( 'kickstart', $fields['channel'] );
+        $this->assertFalse( $fields['internal'] );
+        $this->assertFalse( $fields['reinstall'] );
         $this->assertSame( 'mysqli', $fields['db'] );
         $this->assertSame( PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION, $fields['php'] );
-        $this->assertSame( 'view.DatabaseInit', $fields['e'] );
-        $body = http_build_query( $fields );
-        foreach ( array( 'db.internal.example', 'root', 'secret', 'My site', 'admin@example.org', 'site' . '&' ) as $private )
-            $this->assertStringNotContainsString( urlencode( $private ), $body, $private );
+        $this->assertSame( array( 'start', 'view.DatabaseInit' ), $fields['events'] );
+        $body = json_encode( $fields );
+        foreach ( array( 'db.internal.example', 'root', 'secret', 'My site', 'admin@example.org' ) as $private )
+            $this->assertStringNotContainsString( $private, $body, $private );
+        $odd = expSetupTelemetry::fields( str_repeat( 'f', 32 ), array( 'database_info' => array( 'type' => 'somethingnew' ) ), '', 'browser' );
+        $this->assertSame( 'other', $odd['db'] );
+        $this->assertArrayNotHasKey( 'reinstall', $odd );
+    }
+
+    public function testInstallersHandTheirChannelAndRunToTheKernel()
+    {
+        $this->assertSame( 'cli', expSetupTelemetry::channel( 'cli' ) );
+        putenv( 'EXP_TELEMETRY_CHANNEL=installer' );
+        $this->assertSame( 'installer', expSetupTelemetry::channel( 'cli' ) );
+        putenv( 'EXP_TELEMETRY_CHANNEL=ftp' );
+        $this->assertSame( 'cli', expSetupTelemetry::channel( 'cli' ), 'an unknown channel is ignored' );
+        $this->assertNull( expSetupTelemetry::inheritedRunId() );
+        putenv( 'EXP_TELEMETRY_RUN=' . str_repeat( 'b', 32 ) );
+        $this->assertSame( str_repeat( 'b', 32 ), expSetupTelemetry::inheritedRunId() );
+        putenv( 'EXP_TELEMETRY_RUN=not-an-id' );
+        $this->assertNull( expSetupTelemetry::inheritedRunId() );
+        $this->assertFalse( expSetupTelemetry::internal() );
+        putenv( 'EXP_TELEMETRY_CHANNEL_INTERNAL=1' );
+        $this->assertTrue( expSetupTelemetry::internal() );
+        $this->assertTrue( expSetupTelemetry::fields( str_repeat( 'f', 32 ), null, '', 'server', array( 'start' ) )['internal'] );
+        $this->assertMatchesRegularExpression( '/^[0-9a-f]{32}$/', expSetupTelemetry::newRunId() );
+    }
+
+    public function testVersionOnDiskReadsLibVersion()
+    {
+        $this->assertSame( expSetupTelemetry::version(), expSetupTelemetry::versionOnDisk( getcwd() ) );
+        $this->assertSame( '', expSetupTelemetry::versionOnDisk( '/nonexistent' ) );
     }
 
     public function testVersionComesFromLibVersion()

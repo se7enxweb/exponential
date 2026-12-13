@@ -194,6 +194,11 @@ class Ezsetup extends \Exponential\Runnable\ModuleView
         \expSetupTelemetry::reset();
         $telemetryId = $warmup ? null : \expSetupLog::telemetryId();
         $telemetryReinstall = $confirmed || \expSetupLog::isReinstall();
+        // the wizard driven by kickstart.ini is an install path of its own; its steps without a page are "auto"
+        $telemetryChannel = file_exists( $root . '/kickstart.ini' ) ? 'kickstart' : 'wizard';
+        // a run starts with the first page of a fresh installation, or with the confirmed reinstall
+        if ( $decision === \expSetupWizardGuard::SHOW || ( $decision === \expSetupWizardGuard::BEGIN && $confirmed ) )
+            \expSetupTelemetry::add( 'start' );
         // The files earlier steps of this run wrote on another node
         if ( $sharedDir !== null && !$warmup && $setupRunId !== '' && $decision !== \expSetupWizardGuard::SHOW
              && \expSetupSharedState::pull( $root, $sharedDir, $setupRunId ) )
@@ -323,8 +328,8 @@ class Ezsetup extends \Exponential\Runnable\ModuleView
                 if( $result === true )
                 {
                     \expSetupLog::stepEnd( 'ok' );
-                    // a step that needs no answer (the system check passed): completed without being shown
-                    \expSetupTelemetry::add( 'done', $step['class'] );
+                    // a step that needs no answer (the system check passed, kickstart.ini answered it): passed without a page
+                    \expSetupTelemetry::add( 'auto', $step['class'] );
                     $step = $stepData->nextStep( $step );
                 }
                 else if( is_int( $result ) || is_string( $result ) )
@@ -389,7 +394,7 @@ class Ezsetup extends \Exponential\Runnable\ModuleView
         // once more by the browser's beacon (setup_pagelayout.tpl); [SetupSettings] Telemetry=disabled turns it off
         if ( $telemetryId !== null )
         {
-            $telemetry = \expSetupTelemetry::finishRequest( $persistenceList, $telemetryId, $telemetryReinstall );
+            $telemetry = \expSetupTelemetry::finishRequest( $persistenceList, $telemetryId, $telemetryReinstall, $telemetryChannel );
             if ( $telemetry !== null && is_array( $result ) )
                 $result['telemetry'] = $telemetry;
         }
