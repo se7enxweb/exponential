@@ -3637,7 +3637,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-19a4bdae967b89d7123ba329cdaeb6da  doc/changelogs/6.0/6.0.15.md
+afd04502e413d0978bd2eeb8bcdbde5b  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -26261,7 +26261,7 @@ c177b1187c67f562007719743cafbb27  kernel/classes/ezdiscountsubrulevalue.php
 e30a7ef167021bdff442cf3638f53a0a  kernel/classes/eznamepatternresolver.php
 38d4654a32facadae6e482e52f67f9d3  kernel/classes/eznavigationpart.php
 0456af9cb3776943727e133078d57a57  kernel/classes/eznodeassignment.php
-baacea1e4a3407756445838966bbcfd6  kernel/classes/eznodeviewfunctions.php
+60c8a7af07f0a60d459e8c6dc030ff3c  kernel/classes/eznodeviewfunctions.php
 e1d1026af196a7d2f39251eeb8c5c175  kernel/classes/ezorder.php
 003c52d73b1fe83286b216ff1931cb81  kernel/classes/ezorderitem.php
 2f83f9c2e4865f0edd8161a17aed4a61  kernel/classes/ezorderstatus.php
@@ -26364,7 +26364,7 @@ fc3fcf059e5fdfcf5b462f61345e8128  kernel/classes/graphql/expgraphqlevents.php
 af3c660af301795afe2eab03a53daef1  kernel/classes/graphql/expgraphqlratelimiter.php
 fb7c7986ef965669d6e98cb9744b9557  kernel/classes/graphql/expgraphqlreplicarequest.php
 2d385ca588844901aceafe688821321c  kernel/classes/graphql/expgraphqlrepository.php
-761a9721fb6f5e25db8cdf16c846fe0c  kernel/classes/graphql/expgraphqlresponsecache.php
+d19ef47650dcd199eff9766ef6aa558d  kernel/classes/graphql/expgraphqlresponsecache.php
 490e2982f8243815075138402d539f5c  kernel/classes/graphql/expgraphqlrichtext.php
 b50b65a5b434df9fa513df5a66fa3daa  kernel/classes/graphql/expgraphqlschemabuilder.php
 42db494a22543a1288701269edf5dcc5  kernel/classes/graphql/expgraphqlschemaextension.php
@@ -27034,7 +27034,7 @@ ac7e3938ab7259fdf202ac413202294f  kernel/common/eztemplatesstatisticsreporter.ph
 1aa32dd9cfb3ea04f18ddc493fe13d9b  kernel/common/eztocoperator.php
 cb36361739426650a047ff6ae2fff3d1  kernel/common/eztopmenuoperator.php
 2ffca29cf163c364e6031566085e0008  kernel/common/eztreemenuoperator.php
-61928506aed368e70241a2620ac73506  kernel/common/ezurloperator.php
+91f206698873eba5ef219519d973092e  kernel/common/ezurloperator.php
 87fbf7ddfa84596585ef52d0e3b3e1c5  kernel/common/ezwordtoimageoperator.php
 14e9e5e91efaa20a91bd44868987dbfc  kernel/common/i18n.php
 f7adf6a2fac1bddb13182dd46e26b516  kernel/common/template.php
@@ -27592,7 +27592,7 @@ bb22146ba89ac105febf760ff22ccecf  kernel/private/classes/ezscriptclusterpurge.ph
 46bad331fd7475453a1156decf7167a6  kernel/private/classes/ezscripttrashpurge.php
 d9e6ec4058836415bdbe003c424fd159  kernel/private/classes/global_functions.php
 bd72c374868a1e4b37e6b5b3595e8c73  kernel/private/classes/httpcache/exprenderswitch.php
-96b569b41e1c219ca194388fe84fb163  kernel/private/classes/httpcache/ezphttpcachecontract.php
+c0b12c7c4266f46fea8cf3568e3aa70c  kernel/private/classes/httpcache/ezphttpcachecontract.php
 92e8779fda4f87fd8fb93638822e96b1  kernel/private/classes/httpcache/ezphttpcacheearlyexit.php
 271517b780233af3a0c47695988f222f  kernel/private/classes/httpcache/ezphttpcachelistener.php
 fd4a2dbdf56f759504388d14823bd41f  kernel/private/classes/httpcache/ezphttpcacheworkerdebug.php
@@ -27681,7 +27681,7 @@ f4848bf934b5aedbffa6710f019ca20f  kernel/private/classes/views/content/search.ph
 48d687d76241788355838fdf97372314  kernel/private/classes/views/content/translation.php
 7b2222b3e3962db5dc2e98421b0067ea  kernel/private/classes/views/content/translations.php
 9e3205aed541f8cd2cc5539932bfb6cc  kernel/private/classes/views/content/trash.php
-2f682e96d66f0ba965cd6622f0d91ad5  kernel/private/classes/views/content/treemenu.php
+d4d14a594c532f3878023326dd396823  kernel/private/classes/views/content/treemenu.php
 eb0ac8750551fae3d8c4d52d628af76d  kernel/private/classes/views/content/upload.php
 f2c6930d00ffcc179d9ac392728f309f  kernel/private/classes/views/content/urlalias.php
 7915deb844749881588af4553cf272d0  kernel/private/classes/views/content/urlalias_global.php
@@ -28550,10 +28550,10 @@ cb662a42fd5af75408a959289674629e  lib/ezsoap/classes/ezsoapparameter.php
 7bc76c069e32c75bfb28cf253797b413  lib/eztemplate/classes/eztemplateattributeoperator.php
 7a920a662d0cd238a8d32b7b7ec41b54  lib/eztemplate/classes/eztemplateautoload.php
 27a6652f272755386d5e80d83aa885a9  lib/eztemplate/classes/eztemplateblockfunction.php
-6c91cc44575dc8d97e2ee084bedc393e  lib/eztemplate/classes/eztemplatecacheblock.php
+12bbbf76d41ded0157182d4fe1672e24  lib/eztemplate/classes/eztemplatecacheblock.php
 d3e083d653a702ba56fd112537680a63  lib/eztemplate/classes/eztemplatecachefunction.php
 5382aa3431183614cc51ca9ae5ae110a  lib/eztemplate/classes/eztemplatecompiledloop.php
-af445dc0233f25ab88e8c42f1a7137d3  lib/eztemplate/classes/eztemplatecompiler.php
+e0318379ad31303adb168684a53db0c0  lib/eztemplate/classes/eztemplatecompiler.php
 3b221f26dcc3da702bcc6d5f8b766f27  lib/eztemplate/classes/eztemplatecontroloperator.php
 13cdcf4576371e1bb6129a7d2f617472  lib/eztemplate/classes/eztemplatedebugfunction.php
 7a9a7d76fb7a625ec34a9b2586ff920a  lib/eztemplate/classes/eztemplatedeffunction.php
@@ -28638,7 +28638,7 @@ f5ad4ce15f1917e127b31d8e14b3b376  lib/ezutils/classes/ezremoteidutility.php
 2a1629294412b8348f221e5adcfc6292  lib/ezutils/classes/ezsendmailtransport.php
 a5b6a83903770342a3c9edc211ce448f  lib/ezutils/classes/ezsmtptransport.php
 0c57f062c193b7767bddd868773f528e  lib/ezutils/classes/ezstringutils.php
-48a07aa79c6c331c25a097c8521692bd  lib/ezutils/classes/ezsys.php
+2a672909fec32b695208d5e93e44048f  lib/ezutils/classes/ezsys.php
 8bee8d4f3eabaa8ef3729621329fb7d5  lib/ezutils/classes/ezsysinfo.php
 44a51b46bba39b195bd722100f089552  lib/ezutils/classes/eztexttool.php
 6edf52a008994fd3a9524ca5043b01c1  lib/ezutils/classes/eztimestamp.php
@@ -29077,7 +29077,7 @@ e87b6557bf97b4e7a43f052afcca7015  settings/ezxml.ini
 fb2495206b5c7b42cdef926446b6f7c0  settings/fetchalias.ini
 5d07de6f4954ad62af07d0cbeb5b9660  settings/file.ini
 fdd41b91e2a76d8ccbcd50ad1dfb66e9  settings/graphql.ini
-83c3cda0cfcabe3ebb80170e13261044  settings/httpcache.ini
+486c2d06651b665aff60ec395eab8785  settings/httpcache.ini
 7950720aa3badcf77219100657347b45  settings/i18n.ini
 23933bf2a339997bfa0b5571b5bcc123  settings/icon.ini
 cb1b4696dd76b14348c3fb0717259e02  settings/image.ini
@@ -31328,7 +31328,7 @@ a449c93f8113c0766b621e201007b5d8  tests/tests/kernel/classes/graphql/expGraphQLR
 4dfaca8483fbf87cd5c8ee8f9ace7495  tests/tests/kernel/classes/graphql/expGraphQLReplicaRequestTest.php
 e962bf1f25ca62dc80556c7298749a31  tests/tests/kernel/classes/graphql/expGraphQLResponseCacheTest.php
 5b9810ab39de4662ce863c4f45a2ee3f  tests/tests/kernel/classes/graphql/expGraphQLRestTest.php
-7d9ce70279162f3c3b3525887e4945e7  tests/tests/kernel/classes/graphql/expGraphQLSchemaTest.php
+15e1420a261bf1c5dd40fbb50134d867  tests/tests/kernel/classes/graphql/expGraphQLSchemaTest.php
 9577b4ba82f5096dfd7588c0983283a7  tests/tests/kernel/classes/graphql/expGraphQLSearchTest.php
 1332d7fbe07e380ecbdde0c6f344d03c  tests/tests/kernel/classes/graphql/expGraphQLSetupTest.php
 7df218d6b071b73587cd597d88ce1a2d  tests/tests/kernel/classes/graphql/expGraphQLStarterTest.php
@@ -31391,7 +31391,7 @@ c400a4746cf4d52ce9587ca3eb8a2c2c  tests/tests/kernel/classes/help/expHelpSearchH
 90347c35f56a99772336f8767c7b39b9  tests/tests/kernel/classes/help/expHelpTranslatedDocumentationTest.php
 d1690ad860c851fdb4dd34960d25c6c2  tests/tests/kernel/classes/help/expHelpViewerFoldedLongPageTest.php
 adac5192811bf518d52266dd4a6b0e72  tests/tests/kernel/classes/help/fixtures/branch-overview-svn.txt
-008ac5a6956e675d29c16fa286ddc1c7  tests/tests/kernel/classes/httpcache/ezpHttpCacheContractTest.php
+e4331dc5605664529e16c58d2a7ab606  tests/tests/kernel/classes/httpcache/ezpHttpCacheContractTest.php
 1f191f294be69795ae419cdf939b7b17  tests/tests/kernel/classes/httpcache/ezpHttpCacheDebugViewerTest.php
 8e0808580e979d519cc0c9347676a7c1  tests/tests/kernel/classes/httpcache/ezpHttpCacheModulePagesTest.php
 abaa50eab07c41af927a8d5470468bf1  tests/tests/kernel/classes/httpcache/ezpHttpCachePersonalAnswerTest.php
@@ -32604,6 +32604,7 @@ a85a1c9685c9787a7c22d92c049cf97f  tests/tests/lib/ezutils/eZSMTPTransportTest.ph
 7c41eb8d4b2a88f624ebd7b5a05718dc  tests/tests/lib/ezutils/eZSendmailEnvelopeSenderTest.php
 44343335845677917a5d485fe45be230  tests/tests/lib/ezutils/eZSiteLogAndExpiryPathsTest.php
 841b947b2e9c8a3c48a66776968b40e8  tests/tests/lib/ezutils/eZSysInfoTest.php
+281e473da702acf54f61e04d367ca215  tests/tests/lib/ezutils/eZSysLinkScopeKeyTest.php
 95efd84e8a5de41416f857033023ad92  tests/tests/lib/ezutils/eZSysRequestURIDecodeOnceTest.php
 e0c0bc901c4bc22468824d586487b9b3  tests/tests/lib/ezutils/eZSysTest.php
 fdc6971b48e0012a25c21cd7b539b67c  tests/tests/lib/ezutils/eZSysTrustedProxyTest.php
