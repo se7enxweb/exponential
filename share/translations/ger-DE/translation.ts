@@ -18266,6 +18266,14 @@ Hinweis: Die Pakete werden nicht deinstalliert.</translation>
         <source>See how image aliases are made, run bulk jobs, test images and sources, and change their settings.</source>
         <translation>Sehen, wie Bild-Aliase erzeugt werden, Massenjobs starten, Bilder und Quellen testen und ihre Einstellungen ändern.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrie</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Was die Installation an install.exponential.earth meldet, die letzte Meldung und der Schalter.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -68196,6 +68204,10 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <source>Interface languages</source>
         <translation>Oberflächensprachen</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrie</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -79929,6 +79941,109 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
     <message>
         <source>%count users signed in</source>
         <translation>%count Benutzer angemeldet</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrie</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Wenn Exponential installiert oder aktualisiert wird, meldet es das anonym an install.exponential.earth, wo die Summen öffentlich sind. Eine Meldung enthält eine zufällige ID für den Lauf, den Installationsweg, die Version, die Schritte, das Ergebnis, die PHP-Version und den Datenbanktyp: keine Adresse, keinen Hostnamen, keinen Pfad, keinen Site-Namen, keinen Benutzernamen, keine E-Mail-Adresse und kein Passwort.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Meldungen sind an</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Meldungen sind aus</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>An</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Aus</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Intern (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Einstellung</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Durch die Umgebung abgeschaltet</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adresse</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>keine (TelemetryURL ist keine https://-Adresse)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Schema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Öffentliche Summen</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Meldungen abschalten</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Meldungen einschalten</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Die letzte Meldung dieser Installation</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>Antwort</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>keine (nicht erreicht)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Von dieser Installation wurde noch keine Meldung gesendet.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Genau das enthält eine Meldung</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Eine Installation über die Kommandozeile als Beispiel (die Lauf-ID wird für jeden Lauf neu erzeugt):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Der Setup-Assistent meldet jede Seite vom Server und noch einmal vom Browser; die Kommandozeile und die Installer melden ihren Start und ihr Ergebnis; ein Upgrade meldet die Version davor und danach. Jeder Lauf zählt einmal.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Meldungen sind an.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Meldungen sind aus: von dieser Installation wird nichts gesendet.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Die Einstellung konnte nicht in %file geschrieben werden.</translation>
     </message>
 </context>
 <context>

@@ -117,6 +117,16 @@ class expKickstarter
         $runId = (string)expSetupLog::start( !empty( $this->options['dry-run'] ) ? 'kickstarter dry run' : 'kickstarter', array(
             'steps' => $this->startStep . ' .. ' . $this->stopStep,
         ) );
+        // expSetupTelemetry, channel cli (or the installer's that runs this, EXP_TELEMETRY_CHANNEL): the start now and
+        // the result at the end, two calls with one run id; a dry run changes nothing and reports nothing
+        $telemetryRun = null;
+        $telemetrySteps = array();
+        $telemetryReinstall = false;
+        if ( empty( $this->options['dry-run'] ) )
+        {
+            $telemetryReinstall = expSetupWizardGuard::isInstalled( $this->rootDir, true, function () { return false; } );
+            $telemetryRun = expSetupTelemetry::cliStart( $this->cli );
+        }
         // The site answers with the maintenance page while it is rebuilt: a
         // request meeting a half-built database logged errors that were not
         // the installation's, and could leave a broken page in the caches
@@ -149,12 +159,15 @@ class expKickstarter
 
             expSetupLog::stepBegin( $className );
             $status = $this->executeStep( $step );
+            if ( $status !== false )
+                $telemetrySteps[] = $className;
             // What the steps chose from kickstart.ini, recorded once it is known
             expSetupLog::noteContext( $this->persistenceList );
             expSetupLog::stepEnd( $status === false ? 'FAILED' : 'ok' );
             if ( $status === false )
             {
                 expSetupLog::finish( 'FAILED at ' . $className );
+                expSetupTelemetry::cliResult( $telemetryRun, $telemetrySteps, false, $this->persistenceList, $telemetryReinstall );
                 expScriptStatus::instance()->fail();
                 $this->cli->output( '' );
                 $this->cli->output( 'Setup failed on step: ' . $className );
@@ -175,6 +188,7 @@ class expKickstarter
         elseif ( $createSitesIndex !== false && $startIndex <= $createSitesIndex && $stopIndex >= $createSitesIndex )
         {
             expSetupLog::finish( 'installed', true );
+            expSetupTelemetry::cliResult( $telemetryRun, $telemetrySteps, true, $this->persistenceList, $telemetryReinstall );
             // DuckDB lets one process write at a time, and the manuals are built by a worker in the background for 20
             // to 30 minutes: there the migrations and the cluster go first, the manuals last
             // (MonetDB too: one writer at a time through its driver's write lock)

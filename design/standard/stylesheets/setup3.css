@@ -325,6 +325,10 @@ footer a, footer a:visited {
   color: var(--wz-muted);
   text-decoration: underline;
 }
+footer .setup-telemetry-notice {
+  margin: 6px 0 0;
+  font-size: 12px;
+}
 
 /* Narrow screens: the side panel goes under the step */
 @media (max-width: 900px) {

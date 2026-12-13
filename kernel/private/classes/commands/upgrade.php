@@ -76,7 +76,47 @@ class Upgrade extends UpgradeBase
         $stages = $this->stageOption( $options );
         $run = $this->runOptions( $options );
         $started = time();
-        $this->finish( $this->complete( $this->runAll( $stages, $run, $options ), $options, $started ), $format );
+        // only a run with the code stage can change the version (the stages after a moved code run in a child process)
+        $telemetry = $run !== null && $stages !== null && in_array( 'code', $stages, true ) && self::applyRequested( $options )
+                   ? $this->telemetryStart( $options, $format ) : null;
+        $report = $this->complete( $this->runAll( $stages, $run, $options ), $options, $started );
+        if ( $telemetry !== null )
+            $this->telemetryResult( $telemetry, $report, $options );
+        $this->finish( $report, $format );
+    }
+
+    /**
+     * An applied upgrade is reported as an upgrade (expSetupTelemetry, t=upgrade), never as an installation: the start
+     * with the version before, and at the end the version after when it changed. Off like every report
+     * ([SetupSettings] Telemetry=disabled, EXP_SETUP_TELEMETRY=0, DO_NOT_TRACK=1); under xne the run is xne's.
+     *
+     * @return array|null run, from
+     */
+    protected function telemetryStart( array $options, $format )
+    {
+        if ( !\expSetupTelemetry::enabled() )
+            return null;
+        $root = rtrim( \eZSys::rootDir(), '/' );
+        $from = \expSetupTelemetry::versionOnDisk( $root );
+        if ( $from === '' )
+            return null;
+        if ( $format === 'text' )
+            $this->cli()->output( \expSetupTelemetry::notice() );
+        $run = \expSetupTelemetry::inheritedRunId() ?: \expSetupTelemetry::newRunId();
+        $target = !empty( $options['to'] ) ? ltrim( (string)$options['to'], 'v' ) : $from;
+        \expSetupTelemetry::upgrade( $run, $from, preg_match( '/^\d+\.\d+\.\d+/', $target ) ? $target : $from, null, 'cli' );
+        return array( 'run' => $run, 'from' => $from, 'target' => $target );
+    }
+
+    /** The end of an applied upgrade: success with the new version, or failure with the version aimed at. */
+    protected function telemetryResult( array $telemetry, array $report, array $options )
+    {
+        $to = \expSetupTelemetry::versionOnDisk( rtrim( \eZSys::rootDir(), '/' ) );
+        $ok = isset( $report['exit'] ) && (int)$report['exit'] === \expUpgrade::EXIT_OK;
+        if ( $ok && $to !== '' && $to !== $telemetry['from'] )
+            \expSetupTelemetry::upgrade( $telemetry['run'], $telemetry['from'], $to, 'success', 'cli' );
+        else if ( !$ok && preg_match( '/^\d+\.\d+\.\d+/', $telemetry['target'] ) && $telemetry['target'] !== $telemetry['from'] )
+            \expSetupTelemetry::upgrade( $telemetry['run'], $telemetry['from'], $telemetry['target'], 'failure', 'cli' );
     }
 
     /**

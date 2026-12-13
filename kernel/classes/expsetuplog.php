@@ -72,7 +72,10 @@ class expSetupLog
         $id = date( 'Ymd-His' ) . '-' . substr( md5( uniqid( '', true ) ), 0, 6 );
         self::$run = array( 'id' => $id, 'mode' => $mode, 'started' => microtime( true ),
                             'steps' => array(), 'current' => null, 'problems' => array(),
-                            'checks' => array(), 'php' => 0, 'finished' => false );
+                            'checks' => array(), 'php' => 0, 'finished' => false,
+                            // expSetupTelemetry: a random id of its own, never written to the log
+                            'telemetry_id' => self::newTelemetryId(),
+                            'reinstall' => !empty( $context['confirmed'] ) );
 
         self::line( str_repeat( '=', 78 ) );
         self::line( 'BEGIN setup run ' . $id . ' (' . $mode . ')' );
@@ -278,6 +281,38 @@ class expSetupLog
     public static function runId()
     {
         return self::$run && !empty( self::$run['id'] ) ? (string)self::$run['id'] : null;
+    }
+
+    /**
+     * The random id expSetupTelemetry reports this run with (32 hex characters), made
+     * when the run starts; null without a run. Unrelated to runId(), so a report can
+     * never be matched with a setup log.
+     */
+    public static function telemetryId()
+    {
+        if ( !self::$run )
+            return null;
+        if ( empty( self::$run['telemetry_id'] ) )
+            self::$run['telemetry_id'] = self::newTelemetryId();
+        return (string)self::$run['telemetry_id'];
+    }
+
+    /** Whether this run re-installs a site that was installed before (confirmed on the installed site). */
+    public static function isReinstall()
+    {
+        return self::$run && !empty( self::$run['reinstall'] );
+    }
+
+    protected static function newTelemetryId()
+    {
+        try
+        {
+            return bin2hex( random_bytes( 16 ) );
+        }
+        catch ( Throwable $e )
+        {
+            return md5( uniqid( '', true ) . mt_rand() );
+        }
     }
 
     /** What the setup chose so far, from the wizard's persistence list: never a password. */

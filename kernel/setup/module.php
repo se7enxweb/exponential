@@ -94,6 +94,16 @@ $ViewList['maintenance'] = array(
                                     'SwitchOffButton' => 'SwitchOff' ),
     'params' => array() );
 
+// What the installation reports to install.exponential.earth, the last report, and the switch (expSetupTelemetry)
+$ViewList['telemetry'] = array(
+    'script' => 'telemetry.php',
+    'functions' => array( 'administrate' ),
+    'ui_context' => 'administration',
+    'default_navigation_part' => 'ezsetupnavigationpart',
+    'single_post_actions' => array( 'SwitchOnButton' => 'SwitchOn',
+                                    'SwitchOffButton' => 'SwitchOff' ),
+    'params' => array() );
+
 $ViewList['cachetoolbar'] = array(
     'script' => 'cachetoolbar.php',
     'functions' => array( 'managecache' ),
