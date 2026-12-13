@@ -34,6 +34,7 @@ The shipped settings of `settings/site.ini`: 85 blocks, 718 settings.
 | [SiteSearchSuggestSettings](SiteSearchSuggestSettings.md) | 10 |
 | [DatabaseSettings](DatabaseSettings.md) | 32 |
 | [PageAnchorSettings](PageAnchorSettings.md) | 20 |
+| [SpeculationSettings](SpeculationSettings.md) | 7 |
 | [Event](Event.md) | 1 |
 | [RunnableSettings](RunnableSettings.md) | 2 |
 | [ExtensionSettings](ExtensionSettings.md) | 6 |

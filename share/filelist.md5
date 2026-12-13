@@ -33,7 +33,7 @@ c8b2b843b0b1ddd6e7aad6248c54466f  CONTRIBUTING.md
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-69f13b3a507b0730f735955d182095a2  autoload/ezp_kernel.php
+f9faf717728250fe19b2cf1dbfc602c2  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -3159,7 +3159,7 @@ f061d1ccc56b10ebe5653c5e011329e1  design/standard/templates/page_mainarea.tpl
 7d82ae198f747f325945a9fe2acb8623  design/standard/templates/page_toppath.tpl
 6fc57af45a8986acee8b4514462fab15  design/standard/templates/page_toptoolbar.tpl
 4ebfe5c829563edc25060b55305538d1  design/standard/templates/page_warning.tpl
-cf0962351ff74ebfe70fbd7feeedd1b6  design/standard/templates/pagelayout.tpl
+b5dd6273a213ef97e9808e678422d40c  design/standard/templates/pagelayout.tpl
 3a6b816ea7602744a8e6a69a9a2147af  design/standard/templates/pagelayout/hooks/body_end.tpl
 61fb91bd0de24052c8877f0e8732b825  design/standard/templates/parts/exp_content_direction.tpl
 188524ce1a094f353021078bf0e98996  design/standard/templates/parts/front_search_suggest.tpl
@@ -3636,7 +3636,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-383a54612d2641ff361d07df0fb82b57  doc/changelogs/6.0/6.0.15.md
+43a9628f27b2c961a6646e70c44f8dc3  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -5749,7 +5749,7 @@ d98157d9fa323471a1d85edbd71dadbb  doc/eng-us/examples/ini-settings/site/PasskeyS
 db568a7c6a790ae47b375a22aff291ab  doc/eng-us/examples/ini-settings/site/PortAccessSettings.md
 2baf39c6e6c0f5b973fbdf55827951b7  doc/eng-us/examples/ini-settings/site/PostgreSQLWireSettings.md
 3714ba86f9deca30858e35271af055af  doc/eng-us/examples/ini-settings/site/ProxySettings.md
-f9f1003495f817404ea6f73bfe923e95  doc/eng-us/examples/ini-settings/site/README.md
+d319ac211ad3543a26b2e377265199a8  doc/eng-us/examples/ini-settings/site/README.md
 08b294507b813f03bbb995305d430031  doc/eng-us/examples/ini-settings/site/RSSSettings.md
 4d12fc781fc7be917617fa4f3d165142  doc/eng-us/examples/ini-settings/site/ReauthGroup_account.md
 abc8f5ba626146a4e03e45d2cd0a21c8  doc/eng-us/examples/ini-settings/site/ReauthGroup_content.md
@@ -7091,7 +7091,7 @@ f5132156a14ca2bfc828685864f93610  doc/eng-us/features/5.4/configurable_dfs_clust
 c1e6f7140df76368c9e37c8e9cd04636  doc/eng-us/features/5.4/event.txt
 f419d28c3a4373456e07228fe7a92255  doc/eng-us/features/5.90/README.md
 79726a141ab55b1f07b48c692d681dd3  doc/eng-us/features/5.90/event.md
-18f85e07677a23fc2894de39c46a83b3  doc/eng-us/features/6.0/README.md
+628566e86f9ef47a5f76d3577ee13eb7  doc/eng-us/features/6.0/README.md
 f55de11d14ed02bbc6737bf957afba48  doc/eng-us/features/6.0/about-and-package-pages.md
 36a71395fa49ed9a5d57c795b275c841  doc/eng-us/features/6.0/access-and-cache-filters.md
 c8c82226e2ad84aaddb04a5964a53c40  doc/eng-us/features/6.0/access-array-prefetch.md
@@ -14017,7 +14017,7 @@ c5116995edb98ed58f67c2614bdb25a3  doc/ger-de/.examples/descriptions/48-notificat
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-1a5304f59705b1f7b3bb629754d913fb  doc/ger-de/.paths.json
+a1e3fb0d3fbc33a8bb071e7e82af675f  doc/ger-de/.paths.json
 b1da09a83d9f617f5d2af8b8a5db2ac1  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 25d910b62226fc69ff96814718b5979d  doc/ger-de/DISTRIBUTIONS.md
@@ -17526,7 +17526,7 @@ acc487d9c36faff1bcb4a95e881e5d84  doc/ger-de/funktionen/5.3/shop_product_datatyp
 81a06529aa5a114c917bea48b5ff371a  doc/ger-de/funktionen/5.4/konfigurierbares-dfs-cluster-backend.md
 9b3af7c6cb2607f23f4c8b1838cc9833  doc/ger-de/funktionen/5.90/README.md
 7ca840569dd5972d84638922dc92a457  doc/ger-de/funktionen/5.90/ereignis.md
-01e16807b42a5c5b202cf4c7fbbba060  doc/ger-de/funktionen/6.0/README.md
+ea6db3620f922d5d694d112662759580  doc/ger-de/funktionen/6.0/README.md
 2d9cc7c3abc590659a8e6237312d408e  doc/ger-de/funktionen/6.0/admin-links-der-registrierung.md
 c42f6063193b16db2d02b1241393196b  doc/ger-de/funktionen/6.0/admin-links-folgen-den-berechtigungen.md
 bb1cb6cf268ab524e4a3ea1fd0eef9f6  doc/ger-de/funktionen/6.0/admin3-responsives-admin.md
@@ -26962,13 +26962,13 @@ ff4dd5a60fb9d7eb8ea68c72b9f00b11  kernel/classes/usernotification/expusernotific
 f17507a4e894ca634ddcb230121b0c46  kernel/classes/vathandlers/ezdefaultvathandler.php
 1f7bd3ec04ba1a43cc0bf7fe19145a62  kernel/classes/viewcount/expviewcountcollector.php
 61e7818f808ba8ba3da92a850b4099d7  kernel/classes/viewcount/expviewcountconfiguration.php
-74fc423a4b74037fa22b815bb597a656  kernel/classes/viewcount/expviewcountlogparser.php
+b960cc99fe270358c7a35e369cb85bb9  kernel/classes/viewcount/expviewcountlogparser.php
 657063b1c16132b97289b777e1631d9f  kernel/classes/viewcount/expviewcountlogreader.php
 74686fb43b5c5bfc90407b042ab0463c  kernel/classes/viewcount/expviewcountpathresolver.php
-309b0e6c028ad3a297923368247feae3  kernel/classes/viewcount/expviewcountrequestfilter.php
+a1b9d7864e1c9fa5010dec3b0a69a1a8  kernel/classes/viewcount/expviewcountrequestfilter.php
 e472a14427e7bd1223b20ce51f6553e9  kernel/classes/viewcount/expviewcountsite.php
 2a3231524e1a2598131efeef9bd480aa  kernel/classes/viewcount/expviewcountstate.php
-47c401a557768c59bcbbdc394f42563d  kernel/classes/viewcount/expviewcountupdater.php
+e5d31e080067ccbde9ca15944b034b2e  kernel/classes/viewcount/expviewcountupdater.php
 590f1ba62f1f5b684e448e81c08c1822  kernel/classes/webauthn/expwebauthn.php
 a7992e031ac1bf3940879e4d896897b9  kernel/classes/webauthn/expwebauthncbor.php
 998c421b5555539a714636a2cea726fd  kernel/classes/webauthn/expwebauthnchallenge.php
@@ -27022,7 +27022,7 @@ cc685aead8cb4855eac2315619942ceb  kernel/common/ezpackageoperator.php
 093f83ea21a740542add106d115b7541  kernel/common/ezpsiteaccessmenuoperator.php
 0962b380283b77d7e8d748fd0c4b64c1  kernel/common/ezpsiteaccessurloperator.php
 6bfdf87fcdba86ebd54462c1f88dae6c  kernel/common/ezsimpletagsoperator.php
-d79512bf11c3ebf6e646a253fcc7f18b  kernel/common/eztemplateautoload.php
+730161903070f6411560d9c5d0bc8ac2  kernel/common/eztemplateautoload.php
 15938dcd6161e38f4139194f96a2194e  kernel/common/eztemplatedesignresource.php
 ac7e3938ab7259fdf202ac413202294f  kernel/common/eztemplatesstatisticsreporter.php
 1aa32dd9cfb3ea04f18ddc493fe13d9b  kernel/common/eztocoperator.php
@@ -29101,7 +29101,7 @@ f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
 b75d6cc4813cbfb205d287d31c50890a  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
 536ebb4ea06f8573c443632e889207d9  settings/shopaccount.ini
-d4ceec3c24ff86390df2b9ce828a2166  settings/site.ini
+ef6444b8f40b9474c76f4ebdc1562e4c  settings/site.ini
 6ab42322e9bd79fffa4d3ff3e7876b61  settings/siteaccess/mysite/override.ini.append
 2f9737c378b44049bb74006cdbae6bb9  settings/siteaccess/mysite/site.ini.append
 459570c4f6e440a4f8fdc53cc37675b2  settings/siteaccess/plain/override.ini.append
@@ -32687,7 +32687,7 @@ e7a16ed76a9a07e94c84d901f9ed710c  tests/tests/lib/ezutils/server/vh/view/winvist
 ecba496b84cc725e8644f5e6be11d0d2  tests/tests/lib/ezversion/ExponentialSDKPackageServerPathTest.php
 63f99e424ca44eb992757f04298ae506  tests/tests/lib/smarty/expSmartyDebugBarTest.php
 7dab1c65abc966371f5fc77fcd16581e  tests/tests/lib/smarty/expSmartyOperatorParityTest.php
-bf69a837de4f1c1232dac10f2a34e1ab  tests/tests/lib/smarty/expSmartyParameterOperatorTest.php
+caa02610dd77ced6f1081c7f9298c181  tests/tests/lib/smarty/expSmartyParameterOperatorTest.php
 2ed39971c7a5905e86f9dbc7a69f63bd  tests/tests/lib/smarty/expSmartyReverseConverterTest.php
 ed30e24484598d33e4c35e13eecda1a0  tests/tests/lib/smarty/expSmartySecurityTest.php
 7bbe1cd69fd587c2ca18ba8b49dc9872  tests/tests/lib/smarty/expSmartyTemplateRenderTest.php

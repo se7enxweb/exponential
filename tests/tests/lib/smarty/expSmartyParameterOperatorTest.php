@@ -38,6 +38,7 @@ class expSmartyParameterOperatorTest extends PHPUnit\Framework\TestCase
         'module_params' => 'param', 'pdf' => 'param', 'topmenu' => 'param', 'transfer_actions' => 'param',
         'transfer_related' => 'param', 'transfer_tool' => 'param', 'transfer_tools' => 'param', 'treemenu' => 'param',
         'exp_smarty_render' => 'param', 'exp_twig_render' => 'param',
+        'speculation_rules' => 'input',
         'action_icon' => 'input', 'class_icon' => 'input', 'classgroup_icon' => 'input', 'flag_icon' => 'input',
         'icon' => 'input', 'mimetype_icon' => 'input', 'wordtoimage' => 'input', 'audit_label' => 'input',
         'autolink' => 'input', 'ezpackage' => 'input', 'month_overview' => 'input', 'simpletags' => 'input',

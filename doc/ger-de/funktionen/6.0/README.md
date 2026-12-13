@@ -86,6 +86,9 @@ nginx mit PHP-FPM funktionieren weiter wie bisher.
 - [Direkte Links zu Überschriften und Abschnitten: Seitenanker](page-anchors.md): ids und `#`-Links für jede
   Überschrift, jeden Abschnitt und jede Karte, eine Liste "On this page", Scrollen unter die Kopfzeile; eine
   Einstellung je Siteaccess
+- [Vorladen beim Überfahren: Speculation Rules](speculation-rules.md): der Browser lädt einen Link der Website,
+  während der Zeiger darauf ruht, der Klick zeigt eine Seite, die schon da ist; nur anonyme Besucher, nie Anmelde-,
+  Bearbeitungs-, Aktions- und Download-Links; eine Einstellung je Siteaccess
 - [Generator für den statischen Cache](generator-fuer-den-statischen-cache.md)
 - [Statisches Veröffentlichen: eine statische Kopie einer Website für GitHub Pages und jeden statischen Host](statisches-veroeffentlichen.md)
 - [Request Shield: eine Web Application Firewall vor jeder Anfrage](request-shield.md)
