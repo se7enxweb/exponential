@@ -85,7 +85,8 @@ class expVelocityDeploy
      *        kernel false, the others true), dry-run, rebuild-phar, packer,
      *        fpm-reload (bool: reload PHP-FPM even when its OPcache revalidates),
      *        engine (string, passed on to the restart), migrate (bool, or null for
-     *        [DeploySettings] Migrate)
+     *        [DeploySettings] Migrate), assets-only (bool: see assetsOnlySteps()), purge-host (string: the host
+     *        whose changed design files --assets-only purges at the edge; default the host of SiteURL)
      * @param callable|null $printer function( array $step, int $number, int $count )
      */
     public function __construct( expVelocity $velocity, array $options = array(), $printer = null )
@@ -95,7 +96,7 @@ class expVelocityDeploy
             'kernel' => false, 'autoload' => true, 'fpm' => true, 'velocity' => true,
             'dry-run' => false, 'rebuild-phar' => false, 'packer' => false, 'engine' => '',
             'fpm-reload' => false, 'clear-content' => false, 'all-caches' => false,
-            'migrate' => null,
+            'migrate' => null, 'assets-only' => false, 'purge-host' => '',
         );
         $this->printer = $printer;
         $this->root = rtrim( eZSys::rootDir(), '/' );
@@ -111,6 +112,9 @@ class expVelocityDeploy
      */
     public function steps()
     {
+        if ( !empty( $this->options['assets-only'] ) )
+            return $this->assetsOnlySteps();
+
         $steps = array();
         $php = array( PHP_BINARY );
         $noAutoload = empty( $this->options['autoload'] ) ? 'skipped (--no-autoload)' : '';
@@ -180,6 +184,171 @@ class expVelocityDeploy
         $steps[] = $this->warmUpStep();
 
         return $steps;
+    }
+
+    /** File types served as they are from a design directory, under an address that does not change with them */
+    const ASSET_EXTENSIONS = array( 'css', 'js', 'mjs', 'map', 'png', 'jpg', 'jpeg', 'gif', 'webp', 'avif', 'svg', 'ico',
+                                    'woff', 'woff2', 'ttf', 'otf', 'eot', 'json', 'txt', 'xml', 'webmanifest' );
+
+    /** The most changed design files --assets-only purges by address; with more it purges none and says so */
+    const ASSET_PURGE_LIMIT = 300;
+
+    /**
+     * exp:velocity deploy --assets-only, for a change of style sheets, scripts, images or fonts only: no autoloads,
+     * no INI, template or translation caches, no PHP-FPM or Velocity restart, and none of the caches of rendered
+     * pages (content, exphttpcache, Velocity's response cache), so no visitor waits for a page to be rendered again
+     * and the edge cache keeps its pages.
+     *
+     *   1  ezjscore-packer, without the caches that follow it (ezcache.php --no-following): the packed files older
+     *      than ezjscore.ini [Packer] ClearGracePeriod. Packed files are named by their sources' content
+     *      (ezjscPacker::cacheFileName()), so a changed source gets a new name anyway and the pages cached before
+     *      still find the files they name.
+     *   2  template-block: the cached page layouts that name the packed files, so new pages name the new ones
+     *   3  the edge: each changed design file (ASSET_EXTENSIONS, below design/ or extension/<x>/design/, changed
+     *      since the last deploy or --assets-only run) purged by its address through
+     *      xsh network:cloudflare:purge --if-configured <host> <uri>..., never the whole site. SKIP without xsh,
+     *      without a record of an earlier deploy, or with more than ASSET_PURGE_LIMIT files.
+     *
+     * Templates are not deployed this way: a changed .tpl needs the full deploy.
+     *
+     * @return array
+     */
+    public function assetsOnlySteps()
+    {
+        $steps = array();
+        $packer = $this->commandStep( 'cache-ezjscore-packer', 'ezjscore-packer cache (older than the grace period, no following caches)',
+            array( 'bin/php/ezcache.php', '--clear-id=ezjscore-packer', '--no-following', '--allow-root-user' ) );
+        $packer['dry'] = function () { return 'packed files are named by content; the pages that name them are kept'; };
+        $steps[] = $packer;
+        $steps[] = $this->cacheStep( 'template-block' );
+        $steps[] = $this->assetPurgeStep();
+        return $steps;
+    }
+
+    /**
+     * The start of the last deploy or --assets-only run that passed, or null when there is none on record.
+     *
+     * @return int|null
+     */
+    public function assetsSince()
+    {
+        $since = null;
+        foreach ( array( 'last', 'last-assets' ) as $name )
+        {
+            $record = $this->markers()->read( $name );
+            if ( is_array( $record ) && isset( $record['started'] ) && is_numeric( $record['started'] ) )
+                $since = max( (int)$since, (int)$record['started'] );
+        }
+        return $since;
+    }
+
+    /**
+     * The addresses to purge for changed files below the root: design files of ASSET_EXTENSIONS only, each once,
+     * as /<path>. Packed files (var/.../cache/public) carry their content in the name and are never listed. Pure.
+     *
+     * @param string[] $files paths below the root
+     * @return string[]
+     */
+    public static function assetPurgeURIs( array $files )
+    {
+        $uris = array();
+        foreach ( $files as $file )
+        {
+            $file = ltrim( str_replace( '\\', '/', (string)$file ), '/' );
+            if ( !preg_match( '#^(extension/[^/]+/)?design/[^/]+/#', $file ) )
+                continue;
+            $extension = strtolower( pathinfo( $file, PATHINFO_EXTENSION ) );
+            if ( !in_array( $extension, self::ASSET_EXTENSIONS, true ) )
+                continue;
+            $uri = '/' . implode( '/', array_map( 'rawurlencode', explode( '/', $file ) ) );
+            if ( !in_array( $uri, $uris, true ) )
+                $uris[] = $uri;
+        }
+        return $uris;
+    }
+
+    /**
+     * The host --assets-only purges: purge-host, else the host of site.ini [SiteSettings] SiteURL.
+     *
+     * @return string '' when none is known
+     */
+    public function purgeHost()
+    {
+        $host = trim( (string)$this->options['purge-host'] );
+        if ( $host === '' && class_exists( 'eZINI' ) )
+        {
+            $url = trim( (string)eZINI::instance()->variable( 'SiteSettings', 'SiteURL' ) );
+            $host = (string)parse_url( ( strpos( $url, '://' ) === false ? 'http://' : '' ) . $url, PHP_URL_HOST );
+        }
+        return strtolower( $host );
+    }
+
+    /**
+     * The xsh program, when this server has it: velocity.ini [DeploySettings] XshBinary, else /usr/local/bin/xsh or
+     * /usr/bin/xsh.
+     *
+     * @return string '' without one
+     */
+    public function xshBinary()
+    {
+        $candidates = array();
+        if ( class_exists( 'eZINI' ) )
+        {
+            $ini = eZINI::instance( 'velocity.ini' );
+            if ( $ini->hasVariable( 'DeploySettings', 'XshBinary' ) )
+                $candidates[] = trim( (string)$ini->variable( 'DeploySettings', 'XshBinary' ) );
+        }
+        $candidates[] = '/usr/local/bin/xsh';
+        $candidates[] = '/usr/bin/xsh';
+        foreach ( $candidates as $candidate )
+            if ( $candidate !== '' && @is_executable( $candidate ) )
+                return $candidate;
+        return '';
+    }
+
+    /**
+     * The edge step of --assets-only (assetsOnlySteps(), step 3).
+     *
+     * @return array
+     */
+    protected function assetPurgeStep()
+    {
+        $step = array( 'id' => 'edge-purge', 'label' => 'edge purge of the changed design files', 'skip' => '',
+                       'command' => 'xsh network:cloudflare:purge --if-configured <host> <uri>...' );
+        $since = $this->assetsSince();
+        $host = $this->purgeHost();
+        $xsh = $this->xshBinary();
+        if ( $xsh === '' )
+            $step['skip'] = 'skipped: no xsh on this server';
+        elseif ( $host === '' )
+            $step['skip'] = 'skipped: no host (--purge-host, or site.ini [SiteSettings] SiteURL)';
+        elseif ( $since === null )
+            $step['skip'] = 'skipped: no record of an earlier deploy, so what changed is not known';
+        if ( $step['skip'] !== '' )
+            return $step;
+
+        $uris = self::assetPurgeURIs( self::changedFiles( $this->root, self::WATCHED['templates'], $since, self::ASSET_PURGE_LIMIT + 1000 ) );
+        if ( !$uris )
+        {
+            $step['skip'] = 'nothing to purge: no design file changed since ' . date( 'Y-m-d H:i:s', $since );
+            return $step;
+        }
+        if ( count( $uris ) > self::ASSET_PURGE_LIMIT )
+        {
+            $step['skip'] = 'skipped: ' . count( $uris ) . ' changed design files, more than ' . self::ASSET_PURGE_LIMIT
+                          . '; purge by hand if they must reach the edge before it expires them';
+            return $step;
+        }
+        $command = array_merge( array( $xsh, 'network:cloudflare:purge', '--if-configured', '--from=exp:velocity-deploy', $host ), $uris );
+        $step['command'] = 'xsh network:cloudflare:purge --if-configured ' . $host . ' (' . count( $uris ) . ' addresses)';
+        $step['dry'] = function () use ( $uris ) { return implode( ' ', array_slice( $uris, 0, 10 ) ) . ( count( $uris ) > 10 ? ' ...' : '' ); };
+        $self = $this;
+        $step['run'] = function () use ( $self, $command, $uris ) {
+            list( $code, $output ) = $self->runCommand( $command );
+            $tail = trim( implode( ' ', array_slice( $output, -2 ) ) );
+            return array( $code === 0, count( $uris ) . ' addresses' . ( $tail !== '' ? ': ' . $tail : '' ) );
+        };
+        return $step;
     }
 
     /** The kinds of files a deploy looks at, and the paths below the root they are found in. */
@@ -598,7 +767,10 @@ class expVelocityDeploy
 
         // the record the next deploy compares against: the start of this one, so a file changed while it ran counts
         // as changed next time
-        if ( !$failed && empty( $this->options['dry-run'] ) )
+        // --assets-only keeps its own record: it clears none of the caches a full deploy compares against
+        if ( !$failed && empty( $this->options['dry-run'] ) && !empty( $this->options['assets-only'] ) )
+            $this->markers()->write( 'last-assets', array( 'started' => (int)floor( $start ), 'finished' => time() ) );
+        elseif ( !$failed && empty( $this->options['dry-run'] ) )
             $this->markers()->write( 'last', array( 'started' => (int)floor( $start ), 'finished' => time(),
                                                     'changed' => array_keys( $this->changes()['changed'] ) ) );
 

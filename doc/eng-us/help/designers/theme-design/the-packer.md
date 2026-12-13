@@ -60,14 +60,16 @@ serve `var/<site>/cache/public/` directly (`.htaccess_root`), so packed files ne
 With `ezjscore.ini [Packer] AppendLastModifiedTime=enabled` (the default in this release) a packed file is named
 
 ```text
-<md5 of the source file list and pack level>_<newest modification time of the sources>_<media>.css
+<md5 of the source file list and pack level>_<16 hex digits of a hash of the sources' content>_<media>.css
 ```
 
-for example `82b3f6472765825fde39b69dc69ebd0a_1792109816_all.css`. Consequences:
+for example `82b3f6472765825fde39b69dc69ebd0a_5d41402abc4b2a76_all.css`. Consequences:
 
-- **Change a source file and its time changes**, so the packed file gets a new name and browsers fetch it; no manual
-  version query is needed ([No version queries on asset links](no-version-queries-on-asset-links.md)).
+- **Change a source file and its content hash changes**, so the packed file gets a new name and browsers fetch it; no
+  manual version query is needed ([No version queries on asset links](no-version-queries-on-asset-links.md)).
 - Packed files can be cached by browsers for a long time.
+- Servers that hold the same files give them the same name, whatever the files' modification times, so a page cached
+  on one node of a cluster never names a packed file that only another node has.
 - Old packed files stay on disk until the `ezjscore-packer` cache is cleared.
 
 ## Settings
