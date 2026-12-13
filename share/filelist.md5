@@ -3651,6 +3651,7 @@ a4048f8ac59e8dfa64b8412d8b751c1f  doc/changelogs/6.0/6.0.6.md
 47413b72481c822a7a6b621d984e9a62  doc/changelogs/6.0/6.0.8.md
 610b48c7a8a5bad574fbee57d4ec8ea0  doc/changelogs/6.0/6.0.9.md
 406db7d7822370489aedaea8e3e829d0  doc/changelogs/6.0/unreleased/README.md
+9dd9b61ac34d1ddb2b48b4891d004f68  doc/changelogs/6.0/unreleased/graphql-cache-windows-shared-dir.md
 b8727e388f02264562edcddf4bc892ab  doc/changelogs/6.0/unreleased/rss-export-title-object-name.md
 16e70da72703957885d94fd2f97a0a25  doc/changelogs/README.md
 0c1895951409ad84bf2e63a6b5e9822c  doc/changelogs/extensions/AdminAid.md
@@ -26373,7 +26374,7 @@ fc3fcf059e5fdfcf5b462f61345e8128  kernel/classes/graphql/expgraphqlevents.php
 af3c660af301795afe2eab03a53daef1  kernel/classes/graphql/expgraphqlratelimiter.php
 fb7c7986ef965669d6e98cb9744b9557  kernel/classes/graphql/expgraphqlreplicarequest.php
 2d385ca588844901aceafe688821321c  kernel/classes/graphql/expgraphqlrepository.php
-d19ef47650dcd199eff9766ef6aa558d  kernel/classes/graphql/expgraphqlresponsecache.php
+3f74f051b787bd2757cf5b601951042a  kernel/classes/graphql/expgraphqlresponsecache.php
 490e2982f8243815075138402d539f5c  kernel/classes/graphql/expgraphqlrichtext.php
 b50b65a5b434df9fa513df5a66fa3daa  kernel/classes/graphql/expgraphqlschemabuilder.php
 42db494a22543a1288701269edf5dcc5  kernel/classes/graphql/expgraphqlschemaextension.php
