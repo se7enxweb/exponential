@@ -390,31 +390,49 @@ class expApiSearchOperations implements expApiOperationEventProvider
     // ------------------------------------------------------------------ saved searches
 
     /**
-     * The address of a saved search (pure): content/search with the query keys of bookmark.ini.
+     * The address of a saved search (pure): content/search with the search as view parameters, the form the search
+     * page takes (content/search/(text)/cookie%20policy/(section)/1/(subtree)/2).
      */
     public static function savedUri( $q, $sectionId = null, $subtreeId = null )
     {
-        $query = array( 'SearchText' => (string)$q );
+        $options = array( 'text' => (string)$q );
         if ( $sectionId )
-            $query['SectionID'] = (string)(int)$sectionId;
+            $options['section'] = (string)(int)$sectionId;
         if ( $subtreeId )
-            $query['SubTreeArray'] = (string)(int)$subtreeId;
-        ksort( $query, SORT_STRING );
-        return 'content/search?' . http_build_query( $query, '', '&', PHP_QUERY_RFC3986 );
+            $options['subtree'] = (string)(int)$subtreeId;
+        return 'content/search' . expViewParameters::suffix( $options );
     }
 
     /**
-     * A saved search from its address (pure): null when it is not a search.
+     * A saved search from its address (pure): null when it is not a search. Reads both forms: the view parameters
+     * (savedUri(), a bookmark of the search page) and the query string of the saved searches kept before 6.0.15
+     * (content/search?SearchText=...&SectionID=...&SubTreeArray=...).
      */
     public static function savedShape( $id, $name, $uri, $folderId )
     {
         $parts = explode( '?', (string)$uri, 2 );
-        if ( trim( $parts[0], '/' ) !== 'content/search' )
+        $path = trim( $parts[0], '/' );
+        if ( $path !== 'content/search' && strpos( $path, 'content/search/' ) !== 0 )
             return null;
         $query = array();
         parse_str( isset( $parts[1] ) ? $parts[1] : '', $query );
-        $int = function ( $key ) use ( $query ) { return isset( $query[$key] ) && ctype_digit( (string)$query[$key] ) && (int)$query[$key] > 0 ? (int)$query[$key] : null; };
-        return array( 'id' => (int)$id, 'name' => (string)$name, 'q' => isset( $query['SearchText'] ) ? (string)$query['SearchText'] : '',
+        // the view parameters, /(name)/value, as the address carries them (rawurldecode) and as they were written
+        // (expViewParameters::decode()); they come before the query string
+        $segments = explode( '/', substr( $path, strlen( 'content/search' ) ) );
+        $names = array( 'text' => 'SearchText', 'section' => 'SectionID', 'subtree' => 'SubTreeArray' );
+        for ( $i = 0; $i < count( $segments ) - 1; $i++ )
+        {
+            if ( preg_match( '/^\(([a-z_]+)\)$/', $segments[$i], $m ) && isset( $names[$m[1]] ) )
+                $query[$names[$m[1]]] = expViewParameters::decode( rawurldecode( $segments[$i + 1] ) );
+        }
+        $int = function ( $key ) use ( $query ) {
+            if ( !isset( $query[$key] ) || !is_scalar( $query[$key] ) )
+                return null;
+            // a list (/(section)/1,3): the first one, the shape has one
+            $first = trim( explode( ',', (string)$query[$key] )[0] );
+            return ctype_digit( $first ) && (int)$first > 0 ? (int)$first : null;
+        };
+        return array( 'id' => (int)$id, 'name' => (string)$name, 'q' => isset( $query['SearchText'] ) && is_scalar( $query['SearchText'] ) ? (string)$query['SearchText'] : '',
                       'sectionId' => $int( 'SectionID' ), 'subtreeId' => $int( 'SubTreeArray' ), 'folderId' => (int)$folderId );
     }
 

@@ -11,13 +11,18 @@ its own `content/search.tpl` is not affected.
 |---|---|
 | What changed | The administration's search page takes its search as view parameters (`content/search/(text)/news`), never from the query string. |
 | Who is affected | Links, bookmarks, scripts and templates that open the administration's search with `?SearchText=...` or an advanced search query string. |
-| How to check | Open `content/search?SearchText=news` in the administration: the page shows an empty search. |
-| How to fix | Write the search as view parameters: `content/search/(text)/news`. |
+| How to check | Open `content/search?SearchText=news` in the administration: since 2026-12-14 it is redirected to `content/search/(text)/news`. |
+| How to fix | Write the search as view parameters: `content/search/(text)/news`. Old `content/search` links keep working through the redirect. |
 
 ## What changed
 
-- **`content/search?SearchText=...` opens an empty search.** The query string is not read, so the page opens with an
-  empty search field and no results, instead of the results for the words.
+- **`content/search?SearchText=...` is redirected to the view parameters (since 2026-12-14).** From 2026-11-02 such a
+  link opened an empty search field and no results. Now a GET of `content/search` with the query string names of the
+  search (`SearchText`, `SectionID`, `SubTreeArray`, `ClassID` and the others of the list below) and no view
+  parameters is answered with a 303 to the same search as view parameters, so old links, bookmarks, alert mails of
+  saved searches and the "Search now" links of the search statistics run the search again. The query string is read
+  for that redirect only. Saved searches made through the API and the links of their alerts use the view parameters
+  themselves.
 - **An old `content/advancedsearch?...` address leads to the search page, also empty.** Its query string
   (`SearchText`, `PhraseSearchText`, `SearchContentClassID`, `SearchSectionID`, `SearchDate` ...) is not read either.
   A posted advanced search form still works: the search page takes it in and answers with the address of the same
@@ -32,8 +37,9 @@ its own `content/search.tpl` is not affected.
 
 ## How to check
 
-1. In the administration, open `content/search?SearchText=news`. The page shows an empty search field.
-2. Open `content/search/(text)/news`. The page shows the results for "news".
+1. In the administration, open `content/search?SearchText=news`. The browser is sent on to
+   `content/search/(text)/news`.
+2. That page shows the results for "news".
 
 ## How to fix
 
@@ -45,8 +51,8 @@ Rewrite each link in the new form:
 | `content/search?SearchText=news&SectionID=1` | `content/search/(text)/news/(section)/1` |
 | `content/advancedsearch?SearchText=news&SearchContentClassID=2` | `content/search/(text)/news/(class)/2` |
 
-Bookmarks of a search made before the change keep their old address. Open the search again and bookmark it once
-more; the new bookmark stores the address with view parameters. PHP code builds the address with
+Bookmarks of a search made before the change keep their old address, which the redirect still opens. To store the
+new address, open the search again and bookmark it once more. PHP code builds the address with
 `expContentSearchFilters::viewSuffix()`, which also escapes a slash or other special character in the words.
 
 ## See also

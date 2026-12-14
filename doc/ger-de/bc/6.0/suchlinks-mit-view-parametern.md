@@ -11,13 +11,18 @@ dessen Design ein eigenes `content/search.tpl` mitbringt, ist nicht betroffen.
 |---|---|
 | Was sich geändert hat | Die Suchseite der Administration nimmt ihre Suche als View-Parameter (`content/search/(text)/news`), nie aus dem Query-String. |
 | Wer betroffen ist | Links, Lesezeichen, Skripte und Templates, die die Suche der Administration mit `?SearchText=...` oder dem Query-String einer erweiterten Suche öffnen. |
-| Wie Sie es prüfen | Öffnen Sie `content/search?SearchText=news` in der Administration: Die Seite zeigt eine leere Suche. |
-| Wie Sie es beheben | Schreiben Sie die Suche als View-Parameter: `content/search/(text)/news`. |
+| Wie Sie es prüfen | Öffnen Sie `content/search?SearchText=news` in der Administration: Seit dem 2026-12-14 wird auf `content/search/(text)/news` weitergeleitet. |
+| Wie Sie es beheben | Schreiben Sie die Suche als View-Parameter: `content/search/(text)/news`. Alte Links auf `content/search` funktionieren über die Weiterleitung weiter. |
 
 ## Was sich geändert hat
 
-- **`content/search?SearchText=...` öffnet eine leere Suche.** Der Query-String wird nicht gelesen; die Seite öffnet
-  sich mit leerem Suchfeld und ohne Ergebnisse statt mit den Ergebnissen für die Wörter.
+- **`content/search?SearchText=...` wird auf die View-Parameter weitergeleitet (seit dem 2026-12-14).** Ab dem
+  2026-11-02 öffnete ein solcher Link ein leeres Suchfeld ohne Ergebnisse. Jetzt wird ein GET auf `content/search` mit
+  den Query-String-Namen der Suche (`SearchText`, `SectionID`, `SubTreeArray`, `ClassID` und die übrigen der Liste
+  unten) und ohne View-Parameter mit einer 303 auf dieselbe Suche als View-Parameter beantwortet. So führen alte Links,
+  Lesezeichen, Benachrichtigungsmails gespeicherter Suchen und die Links „Jetzt suchen“ der Suchstatistik die Suche
+  wieder aus. Der Query-String wird nur für diese Weiterleitung gelesen. Über die API gespeicherte Suchen und die Links
+  ihrer Benachrichtigungen verwenden selbst die View-Parameter.
 - **Eine alte Adresse `content/advancedsearch?...` führt zur Suchseite, ebenfalls leer.** Auch ihr Query-String
   (`SearchText`, `PhraseSearchText`, `SearchContentClassID`, `SearchSectionID`, `SearchDate` ...) wird nicht gelesen.
   Ein abgeschicktes Formular der erweiterten Suche funktioniert weiter: Die Suchseite übernimmt es und antwortet mit
@@ -32,8 +37,9 @@ dessen Design ein eigenes `content/search.tpl` mitbringt, ist nicht betroffen.
 
 ## So prüfen Sie es
 
-1. Öffnen Sie in der Administration `content/search?SearchText=news`. Die Seite zeigt ein leeres Suchfeld.
-2. Öffnen Sie `content/search/(text)/news`. Die Seite zeigt die Ergebnisse für „news“.
+1. Öffnen Sie in der Administration `content/search?SearchText=news`. Der Browser wird auf
+   `content/search/(text)/news` weitergeleitet.
+2. Diese Seite zeigt die Ergebnisse für „news“.
 
 ## So beheben Sie es
 
@@ -45,8 +51,8 @@ Schreiben Sie jeden Link in die neue Form um:
 | `content/search?SearchText=news&SectionID=1` | `content/search/(text)/news/(section)/1` |
 | `content/advancedsearch?SearchText=news&SearchContentClassID=2` | `content/search/(text)/news/(class)/2` |
 
-Lesezeichen einer Suche von vor der Änderung behalten ihre alte Adresse. Öffnen Sie die Suche erneut und legen Sie das
-Lesezeichen noch einmal an; das neue Lesezeichen speichert die Adresse mit View-Parametern. PHP-Code bildet die Adresse
+Lesezeichen einer Suche von vor der Änderung behalten ihre alte Adresse, die die Weiterleitung weiterhin öffnet. Um die
+neue Adresse zu speichern, öffnen Sie die Suche erneut und legen Sie das Lesezeichen noch einmal an. PHP-Code bildet die Adresse
 mit `expContentSearchFilters::viewSuffix()`, das auch einen Schrägstrich oder ein anderes Sonderzeichen in den Wörtern
 maskiert.
 

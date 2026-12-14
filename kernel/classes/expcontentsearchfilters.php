@@ -469,6 +469,56 @@ class expContentSearchFilters
     }
 
     /**
+     * The view parameters of a search addressed the way it was before 6.0.15, as a query string
+     * (content/search?SearchText=easter&SectionID=1): the request names of VIEW_PARAMETERS, lists as arrays or joined
+     * by commas, everything else left out. For the 303 that keeps such links working (saved searches, alert mails,
+     * the search statistics) and for the links of saved searches kept in that form.
+     *
+     * @param array $query a parsed query string (parse_str(), $_GET)
+     * @return string viewSuffix() form, "/(text)/easter/(section)/1"; '' when none of the names is given
+     */
+    public static function legacyQuerySuffix( array $query )
+    {
+        $options = array();
+        foreach ( self::VIEW_PARAMETERS as $name => $parameter )
+        {
+            if ( !isset( $query[$name] ) )
+                continue;
+            $value = $query[$name];
+            if ( is_array( $value ) )
+            {
+                $items = array();
+                foreach ( $value as $item )
+                {
+                    if ( is_scalar( $item ) && trim( (string)$item ) !== '' )
+                        $items[] = trim( (string)$item );
+                }
+                $value = implode( ',', $items );
+            }
+            if ( is_scalar( $value ) && trim( (string)$value ) !== '' )
+                $options[$parameter] = (string)$value;
+        }
+        return expViewParameters::suffix( $options );
+    }
+
+    /**
+     * The address of a search in the form content/search takes: a module address in the form before 6.0.15
+     * (content/search?SearchText=...) as view parameters (legacyQuerySuffix()); any other address as it is.
+     *
+     * @param string $uri a module address, with or without the leading slash
+     * @return string
+     */
+    public static function viewAddress( $uri )
+    {
+        $parts = explode( '?', (string)$uri, 2 );
+        if ( !isset( $parts[1] ) || trim( $parts[0], '/' ) !== 'content/search' )
+            return (string)$uri;
+        $query = array();
+        parse_str( $parts[1], $query );
+        return rtrim( $parts[0], '/' ) . self::legacyQuerySuffix( $query );
+    }
+
+    /**
      * The view parameters of the current content/search or content/advancedsearch request, which the template
      * fetch reads (fromCurrentRequest()). Set by the view before it renders the page.
      *

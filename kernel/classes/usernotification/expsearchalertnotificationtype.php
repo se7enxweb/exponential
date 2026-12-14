@@ -40,7 +40,9 @@ class expSearchAlertNotificationType extends expUserNotificationBaseType
             return null;
         $uris = expBookmarkView::urisForUser( $view->viewerId() );
         $id = (int)$bookmark->attribute( 'id' );
-        return isset( $uris[$id] ) ? '/' . ltrim( $uris[$id], '/' ) : null;
+        // a saved search kept in the form before 6.0.15 (?SearchText=) is linked as view parameters, the form the
+        // search page takes
+        return isset( $uris[$id] ) ? '/' . ltrim( expContentSearchFilters::viewAddress( $uris[$id] ), '/' ) : null;
     }
 
     public function outwardText( array $event )

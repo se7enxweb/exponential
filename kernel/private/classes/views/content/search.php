@@ -82,6 +82,15 @@ class Search extends \Exponential\Runnable\ModuleView
             if ( \expViewParameters::posted( $_POST, 'Mode' ) !== 'browse'
                  && \expViewParameters::redirectsPost( $_POST, \expContentSearchFilters::FORM_FIELDS ) )
                 \expViewParameters::redirect( 'content/search' . \expContentSearchFilters::fromRequest( $_POST )->viewSuffix() );
+            // A link in the form before 6.0.15 (content/search?SearchText=...: saved searches, alert mails, the search
+            // statistics, bookmarks) is answered with a 303 to the same search as view parameters; the query string
+            // is read for that redirect only, and an address that has view parameters is never redirected
+            if ( !\expViewParameters::isPost() && empty( $scope['Params']['UserParameters'] ) && !isset( $_GET['Mode'] ) )
+            {
+                $legacySuffix = \expContentSearchFilters::legacyQuerySuffix( $_GET );
+                if ( $legacySuffix !== '' )
+                    \expViewParameters::redirect( 'content/search' . $legacySuffix );
+            }
             \expContentSearchFilters::useViewParameters( $scope['Params'] );
         }
         $useSearchCode = $ini->variable( 'SearchSettings', 'SearchViewHandling' ) == 'default'
