@@ -90,7 +90,12 @@ If you have compiled templates from before the change, clear the template cache 
 | CI, `phpunit.yml` | the DB-less PHPUnit suites on PHP 8.6 in every run (pull requests too), with `--display-deprecations --fail-on-deprecation`; allowed to fail until green |
 | CI, `quality.yml` (`php86`) | every PHP file linted with PHP 8.6, a production `composer install`, the boot smoke test with `error_reporting=E_ALL`; any deprecation or warning fails; allowed to fail until green |
 | CI, `quality.yml` (`php74`, `php80`) | unchanged: the same files on PHP 7.4 and 8.0 |
-| nas, nightly | the full matrix: every minor from 7.4 to 8.6 without a database, MySQL and PostgreSQL on 7.4 and 8.6, then all five databases |
+| CI, `phpunit.yml` (Database tests) | MySQL and PostgreSQL 18 on PHP 8.6 next to the PHP 8.3 legs; allowed to fail until green |
+| nas, nightly | every minor from 7.4 to 8.6 without a database: PHPUnit on 8.1 to 8.6 (PHPUnit 10 and later need 8.1), syntax, production install and boot smoke test on 7.4 and 8.0 |
+
+PHPUnit itself needs PHP 8.1, so on PHP 7.4 and 8.0 the code is checked by the syntax check, the production install
+and the boot smoke test (every class of the kernel and the extensions loaded, a template rendered), not by the
+suites.
 
 ## Not changed (yet)
 
