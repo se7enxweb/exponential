@@ -31154,7 +31154,7 @@ df9e74021fd464500626a2361a3a694c  tests/tests/kernel/classes/eZUpdateScriptsKeys
 76166c48b010badc9e9321acc64899eb  tests/tests/kernel/classes/eZUserCacheRoleChangeTest.php
 b2634f946ffd3255da4ea9c64cd1542e  tests/tests/kernel/classes/eZUserDiscountRuleTest.php
 95bdd39574ba9f4500948630a8fd082d  tests/tests/kernel/classes/eZUserEditCancelTest.php
-e3656f8c2c2f6b679b5caef1d957de6c  tests/tests/kernel/classes/eZUserLogoutTest.php
+2d55bae633581c9b35c8754b5bcfe290  tests/tests/kernel/classes/eZUserLogoutTest.php
 1c00eef9b9679a5c3ab9158803712cee  tests/tests/kernel/classes/eZWishListRemoveItemTest.php
 ede25c3745423822ad73ef03b3a81f5e  tests/tests/kernel/classes/eZWorkflowProcessGroupingTest.php
 1d25b4c4a9fb075dea7ad90aa703bff5  tests/tests/kernel/classes/eZWorkflowProcessListLiveTest.php
