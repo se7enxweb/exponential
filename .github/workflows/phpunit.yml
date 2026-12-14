@@ -6,10 +6,10 @@ name: PHPUnit
 # it caused appeared on the next unrelated push.
 #
 # Two sizes of run, so pull requests do not queue some 64 jobs each behind the free plan's ~20 concurrent ones:
-# - lite (a pull request, 29 jobs): PHPUnit on PHP 8.1, 8.5 and 8.6 without a database (three shards each), the database
+# - lite (a pull request, 31 jobs): PHPUnit on PHP 8.1, 8.5 and 8.6 without a database (three shards each), the database
 #   suites on MySQL, PostgreSQL 18 and MongoDB, and one leg of every other job: one per database engine family,
 #   mostly on the newest PHP. The matrices below shrink to their first leg.
-# - full (a push to main, master or integration/**, a release tag, the nightly schedule, a manual dispatch; 67
+# - full (a push to main, master or integration/**, a release tag, the nightly schedule, a manual dispatch; 69
 #   jobs): every job, every leg. A batch of pull requests is merged into an integration/** branch and tested in
 #   full there before it reaches main.
 # Nothing loses coverage: each leg that a pull request skips runs on main, on the integration branch, every night
@@ -228,6 +228,8 @@ jobs:
     # GitHub-hosted only. The runner on db shares db's network, so the service ports below and the 127.0.0.1
     # addresses would reach db's own MariaDB, PostgreSQL primary and MongoDB instead of the test containers.
     runs-on: ubuntu-latest
+    # The PHP 8.6 legs (MySQL and PostgreSQL 18) may fail until they are green, then they become required.
+    continue-on-error: ${{ matrix.php == '8.6' }}
     # A green run takes about 6 minutes, the MySQL leg with expworkflow's database tests about 35 more; a hung test or
     # install stops here, not at the 6 hour default
     timeout-minutes: 75
@@ -240,7 +242,8 @@ jobs:
         # Full run: MySQL, PostgreSQL 13, 15, 18 and 19, and MongoDB (the migration engine's checks of every step
         # family, the expMigration* classes of the testsuite mongodb-live, and the adapter's SQL translation,
         # expMongoDBQueryTranslationLiveTest). Core run: MySQL and PostgreSQL 18.
-        include: '${{ fromJSON((github.event_name != ''pull_request'') && ''[{"php": "8.3", "db": "mysql", "pg": "18", "dsn": "mysql://root@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "13", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "15", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "18", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "19", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "mongodb", "pg": "18", "dsn": "mongodb://127.0.0.1:27017"}]'' || ''[{"php": "8.3", "db": "mysql", "pg": "18", "dsn": "mysql://root@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "18", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "mongodb", "pg": "18", "dsn": "mongodb://127.0.0.1:27017"}]'') }}'
+        # Both runs add MySQL and PostgreSQL 18 on PHP 8.6 (PHP 7.4, the other end of the range, cannot run PHPUnit 10+).
+        include: '${{ fromJSON((github.event_name != ''pull_request'') && ''[{"php": "8.3", "db": "mysql", "pg": "18", "dsn": "mysql://root@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "13", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "15", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "18", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "19", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "mongodb", "pg": "18", "dsn": "mongodb://127.0.0.1:27017"}, {"php": "8.6", "db": "mysql", "pg": "18", "dsn": "mysql://root@127.0.0.1/testdb"}, {"php": "8.6", "db": "postgresql", "pg": "18", "dsn": "postgresql://postgres@127.0.0.1/testdb"}]'' || ''[{"php": "8.3", "db": "mysql", "pg": "18", "dsn": "mysql://root@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "18", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "mongodb", "pg": "18", "dsn": "mongodb://127.0.0.1:27017"}, {"php": "8.6", "db": "mysql", "pg": "18", "dsn": "mysql://root@127.0.0.1/testdb"}, {"php": "8.6", "db": "postgresql", "pg": "18", "dsn": "postgresql://postgres@127.0.0.1/testdb"}]'') }}'
 
     services:
       mysql:
