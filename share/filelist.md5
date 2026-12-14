@@ -33530,4 +33530,4 @@ c98a9aedf31ee9c017a3fee0a89b4553  tests/tests/kernel/private/classes/commands/ex
 7dabcbb5ce4c8603adb122c3119fce4b  doc/changelogs/6.0/unreleased/php86-compat.md
 5b0bee98a0f2ee0161aff125a51ea47d  doc/eng-us/bc/6.0/php-8.6-support.md
 f98bed890516001870984bd7508d00fc  lib/ezutils/classes/expphpcompat.php
-5c968cc53d70f47ae05d566d2063ef15  tests/tests/lib/ezutils/expPhpCompatTest.php
+fd3d5aeec352c5eb9281ed37daf78d2c  tests/tests/lib/ezutils/expPhpCompatTest.php
