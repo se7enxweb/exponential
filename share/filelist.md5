@@ -3883,7 +3883,7 @@ c6e5fcfe267e3a11aab26f7ae036f5fb  doc/eng-us/bc/6.0/setup-wizard-telemetry.md
 fb079d25e9f453e35fa16aba655bf77b  doc/eng-us/bc/6.0/site-packages-no-extension-packages.md
 5f1c9c3a6336ab26c4e689aded37ac4c  doc/eng-us/bc/6.0/siteaccess-switch-and-matching.md
 1bb2ec9b10e67e5c692f4140f388681a  doc/eng-us/bc/6.0/soap-entry-script-index-soap.md
-65e0c5953e092320e59000533931c8a7  doc/eng-us/bc/6.0/sql-query-cache.md
+ff2104b4a14e6dc3f78268ea078dd798  doc/eng-us/bc/6.0/sql-query-cache.md
 5104cdda217ab0a6590d9f2dda233730  doc/eng-us/bc/6.0/sqlite-transactions.md
 04e2b3effc91ccae524c980b807607a9  doc/eng-us/bc/6.0/static-cache-defaults.md
 6a059f73dc479c2c0b901465f5930e48  doc/eng-us/bc/6.0/static-publishing.md
@@ -28430,7 +28430,7 @@ b0ec48eddd6650b3be7b84dd6ebd2e7b  lib/ezdb/classes/expxpanddb.php
 f43f382da35a63493ef1772e1f3fbe0e  lib/ezdb/classes/expyugabytedb.php
 cb00203f753364ef5deb1ab8fd4b90ec  lib/ezdb/classes/ezdb.php
 9b3d39426344c8243cd4ac4f2b0c4dd7  lib/ezdb/classes/ezdbinterface.php
-bd382daeeee9d9eb50b034af7cd3f09c  lib/ezdb/classes/ezdbquerycache.php
+b049d743765da36d20bc366807a9ead2  lib/ezdb/classes/ezdbquerycache.php
 99c3359017655e38dd2900a8a09c982b  lib/ezdb/classes/ezdbtool.php
 f23bc6203fe8986719ddb0ba848d9cb6  lib/ezdb/classes/ezmysqlcharset.php
 68435499902fca913c28700f8decf1cb  lib/ezdb/classes/ezmysqlidb.php
@@ -30485,7 +30485,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-c025dce51fc228d3b49aad8e27f4d6b3  tests/test-map.json
+236d8305a27f95826515b0fd4830160e  tests/test-map.json
 afd064bd1aec4edd6a967a1e00e11387  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -32371,7 +32371,7 @@ d01ee9288e0d3308514766d9f4f54f56  tests/tests/lib/ezdb/columnar/expMonetDBMapiTe
 300be83b0130f7204036b2f1b54f6e22  tests/tests/lib/ezdb/eZDBExceptionCodeTest.php
 21c2bb2553193dcd8b830599d2e874a2  tests/tests/lib/ezdb/eZDBInterfaceHelpersTest.php
 c9f8655269a6d767e56cc39b7544f715  tests/tests/lib/ezdb/eZDBInterfaceTest.php
-a23ecf940eb6b5bdb0765861045953c2  tests/tests/lib/ezdb/eZDBQueryCacheTest.php
+e5778683e27e4b94d836fa3e237dd3e7  tests/tests/lib/ezdb/eZDBQueryCacheTest.php
 3a48dfef6529cf072358f1eeda84be30  tests/tests/lib/ezdb/eZDBTransactionExceptionTest.php
 98c06b0a5373486e77e41251e556f725  tests/tests/lib/ezdb/eZMySQLiDBEscapeStringWithoutConnectionTest.php
 dfcaea93fe1264998b71e46cee9923a1  tests/tests/lib/ezdb/eZMySQLiDBFKTest.php
@@ -33522,3 +33522,4 @@ e1a2df1b1a7f3c218dbbcbfc8e39f1a0  doc/eng-us/bc/6.0/velocity-worker-settings-and
 46509c0180c91de9cab99c37907bf68f  tests/tests/kernel/classes/expVelocityWorkerSettingsTest.php
 c98a9aedf31ee9c017a3fee0a89b4553  tests/tests/kernel/private/classes/commands/expSolrCommandModeTest.php
 7b311f4a6c1d8994dd400808531d6ee7  tests/tests/kernel/private/views/ContentHistoryCompareAddressTest.php
+38d8773adf4f87705194efcd8a5e9a7e  tests/tests/lib/ezdb/eZSQLite3QueryCacheSchemaChangeTest.php
