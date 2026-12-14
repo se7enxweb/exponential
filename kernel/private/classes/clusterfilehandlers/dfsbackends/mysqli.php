@@ -1572,7 +1572,7 @@ class eZDFSFileHandlerMySQLiBackend implements eZClusterEventNotifier, expDFSFil
         {
             return 'NULL';
         }
-        elseif ( is_integer( $value ) )
+        elseif ( is_int( $value ) )
         {
             return (string)$value;
         }

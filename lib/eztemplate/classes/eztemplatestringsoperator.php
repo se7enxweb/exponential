@@ -552,11 +552,11 @@ class eZTemplateStringsOperator
                 // metaphone( string [, max_phonemes] )
                 if ( $paramCount >= 1 )
                 {
-                    $operatorValue = metaphone( $str, (int) $params[0] );
+                    $operatorValue = expPhpCompat::metaphone( $str, (int) $params[0] );
                 }
                 else
                 {
-                    $operatorValue = metaphone( $str );
+                    $operatorValue = expPhpCompat::metaphone( $str );
                 }
                 break;
 
@@ -754,7 +754,7 @@ class eZTemplateStringsOperator
                 // strcoll( str1, str2 ) — locale-based comparison; str2 required
                 if ( $paramCount >= 1 )
                 {
-                    $operatorValue = strcoll( $str, (string) $params[0] );
+                    $operatorValue = expPhpCompat::strcoll( $str, (string) $params[0] );
                 }
                 else
                 {

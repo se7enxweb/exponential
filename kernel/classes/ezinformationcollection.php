@@ -424,7 +424,7 @@ class eZInformationCollection extends eZPersistentObject
         $valueSQL = "";
         if ( $value !== false )
         {
-            if ( is_integer( $value ) )
+            if ( is_int( $value ) )
             {
                 $valueSQL = " AND data_int='" . $db->escapeString( $value ) . "'";
             }
@@ -434,7 +434,7 @@ class eZInformationCollection extends eZPersistentObject
         if ( $db->databaseName() === 'mongo' )
         {
             $match = [ 'contentobject_attribute_id' => $objectAttributeID ];
-            if ( $value !== false && is_integer( $value ) )
+            if ( $value !== false && is_int( $value ) )
                 $match['data_int'] = (int)$value;
             $rows = $db->aggregate( 'ezinfocollection_attribute', [
                 [ '$match' => $match ],

@@ -76,7 +76,7 @@ class eZCountryType extends eZDataType
      */
     protected static function compareCountryNames( $a, $b )
     {
-        return strcoll( $a["Name"], $b["Name"] );
+        return expPhpCompat::strcoll( $a["Name"], $b["Name"] );
     }
 
     /*!

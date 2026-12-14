@@ -1645,6 +1645,7 @@ return array(
       'expImagePlaceholder'                                          => 'kernel/classes/imagealias/expimageplaceholder.php',
       'expImageUploadValidator'                                      => 'kernel/classes/expimageuploadvalidator.php',
       'expInfo'                                                      => 'lib/ezutils/classes/expinfo.php',
+      'expPhpCompat'                                                 => 'lib/ezutils/classes/expphpcompat.php',
       'expIniAction'                                                 => 'kernel/classes/ini/actions/expiniaction.php',
       'expIniActionActions'                                          => 'kernel/classes/ini/actions/expiniactionactions.php',
       'expIniActionAdd'                                              => 'kernel/classes/ini/actions/expiniactionadd.php',

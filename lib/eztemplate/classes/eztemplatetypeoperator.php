@@ -95,7 +95,7 @@ class eZTemplateTypeOperator
         $this->GetClassName = $getClassName;
         $this->PHPNameMap = array( $isArrayName => 'is_array',
                                    $isBooleanName => 'is_bool',
-                                   $isIntegerName => 'is_integer',
+                                   $isIntegerName => 'is_int',
                                    $isFloatName => 'is_float',
                                    $isNumericName => 'is_numeric',
                                    $isStringName => 'is_string',

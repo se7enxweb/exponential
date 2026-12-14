@@ -244,7 +244,7 @@ class expApiMigrationOperations implements expApiOperationProvider
         $service = self::service();
         if ( !$service->mayRead( $call->user ) )
             return null;
-        $request = $call->context instanceof expGraphQLContext ? (string)$call->context->requestId : spl_object_hash( $call );
+        $request = $call->context instanceof expGraphQLContext ? (string)$call->context->requestId : 'call-' . spl_object_id( $call );
         if ( !isset( self::$status[$request] ) )
             self::$status = array( $request => $service->status() );
         return self::$status[$request];
