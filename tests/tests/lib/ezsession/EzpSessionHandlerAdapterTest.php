@@ -98,4 +98,33 @@ class EzpSessionHandlerAdapterTest extends \PHPUnit\Framework\TestCase
         $this->assertSame( array(), $notices );
         $this->assertSame( 'user', session_module_name() );
     }
+
+    /**
+     * PHP 8.6 deprecates a SessionHandlerInterface class without create_sid() and validateId(); the adapter has both.
+     * validateId() accepts every ID (as PHP 8.5 and older did for the adapter), create_sid() makes an ID as PHP does.
+     */
+    public function testCreateSidAndValidateIdKeepTheBehaviourOfBefore()
+    {
+        $adapter = new ezpSessionHandlerAdapter( new ezpSessionHandlerAdapterTestHandler() );
+        $this->assertTrue( method_exists( $adapter, 'create_sid' ) );
+        $this->assertTrue( method_exists( $adapter, 'validateId' ) );
+        $this->assertTrue( $adapter->validateId( 'an-id-nobody-stored' ) );
+
+        $length = (int)ini_get( 'session.sid_length' );
+        $length = $length >= 22 && $length <= 256 ? $length : 32;
+        $id = $adapter->create_sid();
+        $this->assertSame( $length, strlen( $id ) );
+        $this->assertMatchesRegularExpression( '/^[0-9a-zA-Z,-]+$/', $id );
+        $this->assertNotSame( $id, $adapter->create_sid() );
+    }
+
+    /**
+     * Creating the adapter on PHP 8.6 raises no "missing the create_sid() / validateId() method" warning.
+     */
+    public function testTheAdapterClassRaisesNoMissingMethodWarning()
+    {
+        $reflection = new ReflectionClass( 'ezpSessionHandlerAdapter' );
+        $this->assertTrue( $reflection->hasMethod( 'create_sid' ) );
+        $this->assertTrue( $reflection->hasMethod( 'validateId' ) );
+    }
 }
