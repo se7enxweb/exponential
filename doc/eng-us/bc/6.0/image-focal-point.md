@@ -23,9 +23,9 @@ change, no new setting: an image without them is converted exactly as before.
   ```
 
   keep the face or the product in the picture instead of always the top left corner. To know where the window
-  lies, the size of the image is followed through the alias's filters: the `geometry/scale*` filters, `geometry/crop`
-  and `border`, and the filters that keep the size (`colorspace*`, `luminance/*`, `color/monochrome`, `filter/*`,
-  `border/color`, `border/width`, `flatten`). A filter whose result size is not known (`resize`, a filter of an
+  lies, the size of the image is followed through the alias's filters: the `geometry/scale*` filters, `geometry/crop`,
+  `border` and `border/width`, and the filters that keep the size (`colorspace*`, `luminance/*`, `color/monochrome`,
+  `filter/*`, `border/color`, `flatten`). A filter whose result size is not known (`resize`, a filter of an
   extension's own handler) stops it: the crop filters after it keep their own `x;y`.
 - **Without a focal point** a crop filter keeps its own `x;y` (inside the crop rectangle, when there is one).
 - **ImageMagick's crop now resets the page offset** (`image.ini [ImageMagick] Filters[]=geometry/crop=-crop
