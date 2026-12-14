@@ -403,3 +403,51 @@ jobs:
 
       - name: Boot smoke test without a database (every kernel and extension class, compat functions, a template)
         run: php bin/php/ezexec.php tests/bin/bootsmoke.php
+
+  php86:
+    name: PHP 8.6 (newest) syntax, install and boot with every deprecation shown
+    # Allowed to fail until PHP 8.6 is green (see doc/eng-us/bc/6.0/php-8.6-support.md), then required.
+    continue-on-error: true
+    runs-on: ${{ (vars.EXP_CI_NAS == 'on' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","linux","exp-ci"]') || 'ubuntu-latest' }}
+    timeout-minutes: ${{ vars.EXP_CI_NAS == 'on' && 40 || 20 }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: ${{ (vars.EXP_CI_NAS == 'on' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && '0' || '1' }}
+
+      - name: Setup PHP 8.6
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.6'
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, mysqli, pdo_sqlite, sqlite3, zip
+          ini-values: error_reporting=-1, display_errors=stderr
+          coverage: none
+          tools: composer:v2
+
+      - name: PHP 8.6 syntax of every PHP file (a deprecated name such as a function called readonly is reported too)
+        run: |
+          git ls-files -z '*.php' | xargs -0 -n 1 -P 8 php -l > "$RUNNER_TEMP/lint.log" 2>&1 || true
+          if grep -vE '^No syntax errors' "$RUNNER_TEMP/lint.log" | grep -q .; then
+            grep -vE '^No syntax errors' "$RUNNER_TEMP/lint.log"
+            exit 1
+          fi
+
+      # --ignore-platform-req=php: se7enxweb/tron 0.0.0.18 (the MCP server layer) still declares php <8.6, so a plain
+      # install on PHP 8.6 is refused until tron is released with PHP 8.6 in its range.
+      - name: Install the production dependencies with PHP 8.6
+        run: |
+          for attempt in 1 2 3; do
+            composer install --no-dev --prefer-dist --no-progress --no-interaction --ignore-platform-req=php && exit 0
+            echo "::warning::composer install failed (attempt $attempt of 3)"
+            sleep $((attempt * 15))
+          done
+          exit 1
+
+      - name: Boot smoke test without a database; any deprecation or warning fails
+        run: |
+          php -d error_reporting=-1 -d display_errors=stderr bin/php/ezexec.php tests/bin/bootsmoke.php 2> "$RUNNER_TEMP/boot.err"; status=$?
+          cat "$RUNNER_TEMP/boot.err"
+          if grep -qE '(Deprecated|Warning|Notice):' "$RUNNER_TEMP/boot.err"; then echo "::error::the boot smoke test raised PHP deprecations or warnings on PHP 8.6"; exit 1; fi
+          exit $status

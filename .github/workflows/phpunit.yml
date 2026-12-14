@@ -6,10 +6,10 @@ name: PHPUnit
 # it caused appeared on the next unrelated push.
 #
 # Two sizes of run, so pull requests do not queue some 64 jobs each behind the free plan's ~20 concurrent ones:
-# - lite (a pull request, 26 jobs): PHPUnit on PHP 8.1 and 8.5 without a database (three shards each), the database
+# - lite (a pull request, 29 jobs): PHPUnit on PHP 8.1, 8.5 and 8.6 without a database (three shards each), the database
 #   suites on MySQL, PostgreSQL 18 and MongoDB, and one leg of every other job: one per database engine family,
 #   mostly on the newest PHP. The matrices below shrink to their first leg.
-# - full (a push to main, master or integration/**, a release tag, the nightly schedule, a manual dispatch; 64
+# - full (a push to main, master or integration/**, a release tag, the nightly schedule, a manual dispatch; 67
 #   jobs): every job, every leg. A batch of pull requests is merged into an integration/** branch and tested in
 #   full there before it reaches main.
 # Nothing loses coverage: each leg that a pull request skips runs on main, on the integration branch, every night
@@ -63,6 +63,8 @@ env:
 jobs:
   phpunit:
     name: PHPUnit (PHP ${{ matrix.php }}, ${{ matrix.shard }})
+    # The PHP 8.6 legs are allowed to fail until they are green, then they become required (this line goes).
+    continue-on-error: ${{ matrix.php == '8.6' }}
     runs-on: ${{ (vars.EXP_CI_NAS == 'on' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","linux","exp-ci"]') || 'ubuntu-latest' }}
     # A shard takes well under 15 minutes; a hung test or install stops here, not at the 6 hour default
     timeout-minutes: ${{ vars.EXP_CI_NAS == 'on' && 60 || 30 }}
@@ -71,7 +73,9 @@ jobs:
       fail-fast: false
       matrix:
         # PHPUnit 10+ needs 8.1; PHP 8.0 is checked by quality.yml (php80). Core run: the oldest and the newest only.
-        php: ${{ fromJSON((github.event_name != 'pull_request') && '["8.1", "8.2", "8.3", "8.4", "8.5"]' || '["8.1", "8.5"]') }}
+        # PHP 8.6 (released 2026-11) runs in both and may fail until it is green (continue-on-error below); its
+        # deprecations fail the leg (--fail-on-deprecation). See doc/eng-us/bc/6.0/php-8.6-support.md.
+        php: ${{ fromJSON((github.event_name != 'pull_request') && '["8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]' || '["8.1", "8.5", "8.6"]') }}
         # The suites of phpunit.xml in three parallel parts: the two largest on their own, every other suite in the
         # third (--exclude-testsuite), so a suite added to phpunit.xml is run without a change here.
         shard: [kernel-classes, lib, other]
@@ -186,6 +190,11 @@ jobs:
           for flag in --display-warnings --display-phpunit-notices; do
             grep -q -- "$flag" <<< "$help" && flags+=("$flag")
           done
+          # PHP 8.6: every deprecation is named and fails the leg (E_ALL), so a function PHP 8.6 deprecates is
+          # found before PHP 9 removes it.
+          if [[ "${{ matrix.php }}" == "8.6" ]]; then
+            flags+=(--display-deprecations --fail-on-deprecation)
+          fi
           case "${{ matrix.shard }}" in
             other) flags+=(--exclude-testsuite kernel-classes,lib) ;;
             *)     flags+=(--testsuite "${{ matrix.shard }}") ;;
