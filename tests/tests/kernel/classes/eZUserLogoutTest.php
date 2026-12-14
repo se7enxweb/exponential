@@ -54,6 +54,9 @@ class eZUserLogoutTest extends PHPUnit\Framework\TestCase
             $this->savedIni[$key] = ini_get( $key );
         ini_set( 'session.save_handler', 'files' );
         ini_set( 'session.save_path', $this->dir );
+        // The tests start sessions under ids of their own (lo03session...). PHP 8.6 turns session.use_strict_mode on by
+        // default, and PHP's files handler then replaces an id it has not stored yet; the logout is tested, not that.
+        ini_set( 'session.use_strict_mode', '0' );
         $this->savedName = session_name();
         $this->savedCookieParams = session_get_cookie_params();
         $this->savedCookie = $_COOKIE;
