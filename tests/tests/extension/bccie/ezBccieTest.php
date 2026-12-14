@@ -46,7 +46,7 @@ class ezBccieTest extends TestCase
     private function storeSiteData( $name, $value )
     {
         $method = new ReflectionMethod( 'bccieRunner', 'storeSiteData' );
-        $method->setAccessible( true );
+        if ( PHP_VERSION_ID < 80100 ) $method->setAccessible( true );
         $method->invoke( null, $name, $value );
     }
 

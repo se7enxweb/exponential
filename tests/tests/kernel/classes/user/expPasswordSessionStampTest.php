@@ -130,7 +130,7 @@ class expPasswordSessionStampTest extends PHPUnit\Framework\TestCase
         if ( $this->sessionBackup === null )
             $this->sessionBackup = array( 'session' => isset( $_SESSION ) ? $_SESSION : null );
         $p = new ReflectionProperty( 'eZSession', 'hasStarted' );
-        $p->setAccessible( true );
+        if ( PHP_VERSION_ID < 80100 ) $p->setAccessible( true );
         $p->setValue( null, true );
         $_SESSION = $data;
     }
@@ -138,7 +138,7 @@ class expPasswordSessionStampTest extends PHPUnit\Framework\TestCase
     private function endSession()
     {
         $p = new ReflectionProperty( 'eZSession', 'hasStarted' );
-        $p->setAccessible( true );
+        if ( PHP_VERSION_ID < 80100 ) $p->setAccessible( true );
         $p->setValue( null, false );
         if ( $this->sessionBackup !== null )
         {

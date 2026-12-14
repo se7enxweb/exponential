@@ -26,7 +26,7 @@ if ( is_file( $in . 'lib/ezdb/classes/ezdbinterface.php' ) )
 {
     require $in . 'lib/ezdb/classes/ezdbinterface.php';
     $m = new ReflectionMethod( 'eZDBInterface', 'sqlProfilePath' );
-    $m->setAccessible( true );
+    if ( PHP_VERSION_ID < 80100 ) $m->setAccessible( true );
     $out['db.sqlprofile'] = $m->invoke( null, 'x.log' );
     if ( is_file( $in . 'lib/ezdb/classes/expmongodb.php' ) )
     {

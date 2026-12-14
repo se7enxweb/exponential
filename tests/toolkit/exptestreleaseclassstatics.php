@@ -41,7 +41,7 @@ class expTestReleaseClassStatics implements PHPUnit\Runner\Extension\Extension
         {
             if ( $property->getDeclaringClass()->getName() !== $class->getName() || !$property->hasDefaultValue() )
                 continue;
-            $property->setAccessible( true );
+            if ( PHP_VERSION_ID < 80100 ) $property->setAccessible( true );
             if ( !$property->isInitialized() )
                 continue;
             $default = $property->getDefaultValue();

@@ -575,7 +575,7 @@ class expDebugBarSettingsTest extends PHPUnit\Framework\TestCase
     public function testEZDebugIPCheckUsesTheEngine()
     {
         $check = new ReflectionMethod( 'eZDebug', 'isAllowedByCurrentIP' );
-        $check->setAccessible( true );
+        if ( PHP_VERSION_ID < 80100 ) $check->setAccessible( true );
         $saved = isset( $_SERVER['REMOTE_ADDR'] ) ? $_SERVER['REMOTE_ADDR'] : null;
         $savedMatch = isset( $GLOBALS['eZDebugIPMatch'] ) ? $GLOBALS['eZDebugIPMatch'] : null;
         try
@@ -593,7 +593,7 @@ class expDebugBarSettingsTest extends PHPUnit\Framework\TestCase
 
             // the fallback for a process that has no expDebugBarIPList: the address part, expired entries left out
             $fallback = new ReflectionMethod( 'eZDebug', 'ipListEntryAddress' );
-            $fallback->setAccessible( true );
+            if ( PHP_VERSION_ID < 80100 ) $fallback->setAccessible( true );
             $this->assertSame( '10.0.0.0/8', $fallback->invoke( null, '10.0.0.0/8' ) );
             $this->assertSame( '10.0.0.0/8', $fallback->invoke( null, '10.0.0.0/8 ; LAN ; expires=2099-01-01T00:00' ) );
             $this->assertSame( '', $fallback->invoke( null, '10.0.0.0/8 ; LAN ; expires=2020-01-01T00:00' ) );
