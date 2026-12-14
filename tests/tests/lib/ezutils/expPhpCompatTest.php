@@ -60,12 +60,19 @@ class expPhpCompatTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Neither method raises a deprecation or another error, also on PHP 8.6.
+     * Neither method raises a deprecation or another error that error_reporting lets through, also on PHP 8.6 (an
+     * error handler is still called for a call silenced with @, with the reporting level lowered, and every
+     * handler of the kernel and of PHPUnit leaves such a call alone, as this one does).
      */
     public function testNoDeprecation()
     {
         $raised = array();
-        set_error_handler( function ( $errno, $errstr ) use ( &$raised ) { $raised[] = $errstr; return true; } );
+        set_error_handler( function ( $errno, $errstr ) use ( &$raised )
+        {
+            if ( error_reporting() & $errno )
+                $raised[] = $errstr;
+            return true;
+        } );
         try
         {
             expPhpCompat::strcoll( 'a', 'b' );
