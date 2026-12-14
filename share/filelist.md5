@@ -25899,7 +25899,7 @@ cbf91daaaacfb20cf011ddd67ffc1481  kernel/classes/audit/expaudittaxonomybranch.ph
 0b4abf4eafe7a7dbf7aeef782fa9d5dd  kernel/classes/audit/expauditverifier.php
 6fd70b4407561cfdbbd4e7223d11247e  kernel/classes/audit/expauditwriter.php
 cc4247ef99bb29b5c38655b482303203  kernel/classes/audit/format/expauditbzip2format.php
-4e3b174c33a86bdd49cf5d99296652ed  kernel/classes/audit/format/expauditformatbase.php
+0b607fca4235073e859d58fe97823483  kernel/classes/audit/format/expauditformatbase.php
 db6c4d46f10a2d9e840502defd2ff5dd  kernel/classes/audit/format/expauditformatregistry.php
 e5283ed7e55717fe396c27b86ac94b39  kernel/classes/audit/format/expauditgzipformat.php
 1937f24ccb340149188d12202e4ea570  kernel/classes/audit/format/expauditxzformat.php
@@ -33523,7 +33523,7 @@ e1a2df1b1a7f3c218dbbcbfc8e39f1a0  doc/eng-us/bc/6.0/velocity-worker-settings-and
 c98a9aedf31ee9c017a3fee0a89b4553  tests/tests/kernel/private/classes/commands/expSolrCommandModeTest.php
 7b311f4a6c1d8994dd400808531d6ee7  tests/tests/kernel/private/views/ContentHistoryCompareAddressTest.php
 38d8773adf4f87705194efcd8a5e9a7e  tests/tests/lib/ezdb/eZSQLite3QueryCacheSchemaChangeTest.php
-4a2a24ef0a677331524103c4d0bac1c1  doc/changelogs/6.0/unreleased/php86-compat.md
-5233f362c8fe81bc6d32ce62fc4c4ea7  doc/eng-us/bc/6.0/php-8.6-support.md
+7dabcbb5ce4c8603adb122c3119fce4b  doc/changelogs/6.0/unreleased/php86-compat.md
+5b0bee98a0f2ee0161aff125a51ea47d  doc/eng-us/bc/6.0/php-8.6-support.md
 f98bed890516001870984bd7508d00fc  lib/ezutils/classes/expphpcompat.php
 5c968cc53d70f47ae05d566d2063ef15  tests/tests/lib/ezutils/expPhpCompatTest.php
