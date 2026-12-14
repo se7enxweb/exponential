@@ -93,7 +93,7 @@ Warteschlange feststeckt.
 
 | Skript | Wann |
 |---|---|
-| `bin/php/cleanupversions.php` | archivierte Versionen jenseits der Grenzen von `VersionManagement` entfernen |
+| `bin/php/cleanupversions.php` | archivierte Versionen jenseits der Grenzen von `VersionManagement` entfernen (`--apply`; `--class=<Bezeichner,...>` und `--subtree=<Knoten-ID,...>` beschränken ihn) |
 | `bin/php/ezsessiongc.php` | abgelaufene Sessions von Hand entfernen |
 | `bin/php/updatesearchindex.php --clean` | den Suchindex neu aufbauen |
 

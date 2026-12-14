@@ -93,7 +93,7 @@ Scripts[]=session_gc.php
 
 | Script | When |
 |---|---|
-| `bin/php/cleanupversions.php` | remove archived versions beyond the `VersionManagement` limits |
+| `bin/php/cleanupversions.php` | remove archived versions beyond the `VersionManagement` limits (`--apply`; `--class=<identifier,...>` and `--subtree=<node id,...>` limit it) |
 | `bin/php/ezsessiongc.php` | remove expired sessions by hand |
 | `bin/php/updatesearchindex.php --clean` | rebuild the search index |
 

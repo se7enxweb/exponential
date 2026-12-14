@@ -75,11 +75,19 @@ Deshalb muss Code über den Kernel veröffentlichen und darf nie selbst Versions
 | `DraftsDuration[]`, `DraftsCleanUpLimit` | 90 Tage, 100 | das Alter und die Anzahl je Lauf alter Entwürfe, die der Cronjob `old_drafts_cleanup.php` entfernt; dieser Cronjob gehört im Auslieferungszustand zu keinem Teil |
 | `InternalDraftsDuration[]`, `InternalDraftsCleanUpLimit` | 1 Tag, 100 | Entfernen unberührter interner Entwürfe durch den Cronjob `internal_drafts_cleanup.php` |
 
-Um alte Versionen sofort zu entfernen, lesen Sie zuerst die Hilfe; ohne `--help` entfernt der Befehl Versionen:
+Um alte Versionen sofort zu entfernen, verwenden Sie `exp:cleanupversions`. Ohne `--apply` listet der Befehl nur auf,
+was er entfernen würde. `--class` und `--subtree` beschränken ihn auf Objekte bestimmter Inhaltsklassen und auf
+Objekte, deren Hauptplatzierung in bestimmten Teilbäumen liegt (der Knoten des Teilbaums eingeschlossen), zum Beispiel
+nachdem die Grenze einer Klasse gesenkt wurde:
 
 ```bash
 ./console exp:cleanupversions --help --allow-root-user
+./console exp:cleanupversions --class=article,blog_post --subtree=2 --allow-root-user          # was entfernt würde
+./console exp:cleanupversions --class=article,blog_post --subtree=2 --apply -n --allow-root-user
 ```
+
+Klassenbezeichner und Knoten-IDs werden durch Kommas getrennt; ein unbekannter Wert beendet den Befehl mit dem
+Exit-Code 2, bevor etwas entfernt wird. Alle Optionen: [exp:cleanupversions](../../beispiele/befehle/cleanupversions.md).
 
 ## Entwürfe, automatisches Speichern und verwaiste Entwürfe
 
