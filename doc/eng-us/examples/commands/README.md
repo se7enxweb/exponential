@@ -32,7 +32,7 @@ Every command of `./console` (`bin/php/console`): each `bin/php/<name>.php` is `
 | [exp:checkmanifest](checkmanifest.md) |  |  |
 | [exp:cleanuppolicies](cleanuppolicies.md) |  | Remove policies of modules that no longer exist (dry run unless --apply) |
 | [exp:cleanuprss](cleanuprss.md) |  | Trim RSS-imported content, keeping the newest items of each active import (dry run unless --apply) |
-| [exp:cleanupversions](cleanupversions.md) |  | Remove archived content versions beyond the VersionManagement limits (dry run unless --apply; -n: do not wait) |
+| [exp:cleanupversions](cleanupversions.md) |  | Remove archived content versions beyond the VersionManagement limits (dry run unless --apply; -n: do not wait; --class, --subtree: only those) |
 | [exp:clusterize](clusterize.md) |  | Move var files into the database cluster storage (-u moves them back) |
 | [exp:clusterpurge](clusterpurge.md) |  | Physically purge the cluster files of the given scopes (--scopes=scope1,scope2; dry run unless --apply) |
 | [exp:collaborationsampledata](collaborationsampledata.md) | exp:collaboration:sample-data | Build sample content for the collaboration tool (approvals, comments, groups), or remove it again (dry run unless --apply) |

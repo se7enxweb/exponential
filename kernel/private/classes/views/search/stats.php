@@ -119,13 +119,14 @@ class Stats extends \Exponential\Runnable\ModuleView
         $tpl->setVariable( "search_stats_search", $search );
         $tpl->setVariable( "search_stats_suffix", \expViewParameters::suffix( array( 'q' => $search ) ) );
         $tpl->setVariable( "search_stats_reset", $wasReset );
-        // the query string of a search for each phrase, so the page can offer to run it again
+        // the address of a search for each phrase (after content/search, as view parameters, the form the search
+        // page takes), so the page can offer to run it again
         $searchQueries = array();
         $pageMax = 0;
         foreach ( (array)$mostFrequentPhraseArray as $row )
         {
             if ( isset( $row['id'] ) )
-                $searchQueries[$row['id']] = '?SearchText=' . rawurlencode( (string)$row['phrase'] );
+                $searchQueries[$row['id']] = \expViewParameters::suffix( array( 'text' => (string)$row['phrase'] ) );
             if ( isset( $row['phrase_count'] ) )
                 $pageMax = max( $pageMax, (int)$row['phrase_count'] );
         }

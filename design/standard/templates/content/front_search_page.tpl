@@ -3,8 +3,9 @@
    (fetch content/filtered_search, expContentSearchFilters): the search as view parameters (/(text)/easter/(class)/16,
    never a query string), the form posted and answered with a 303 to that address, a filter bar (content type, sort
    order), the active filters as chips that each link to the search without them, "Did you mean" (eZ Find), the
-   results as the design's line views and the pages. An old ?SearchText= link opens the empty page, as in the
-   administration. The look is stylesheets/front_search.css (--exps-* tokens); a design restyles it with those tokens.
+   results as the design's line views and the pages. A link in the form before 6.0.15 (?SearchText=) is answered with
+   a 303 to the same search as view parameters, as in the administration.
+   The look is stylesheets/front_search.css (--exps-* tokens); a design restyles it with those tokens.
    Parameters (optional): result_view (the node view of a result, default line), result_template (instead: a template
    included for each result with $node, for a design that draws results its own way), title (the heading).
    Guide: doc/eng-us/help/searching.md ("Searching on the site"). *}

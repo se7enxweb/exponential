@@ -89,7 +89,7 @@ class eZImageGDHandler extends eZImageHandler
                                           'luminance/gray' => 'setImageLuminanceNamed',
                                           'luminance/sepia' => 'setImageLuminanceNamed',
                                           'color/monochrome' => 'setImageColorThresholdName',
-                                          'border' => 'createImageBorder',
+                                          'border' => 'setImageBorder',
                                           'border/color' => 'setImageBorderColor',
                                           'border/width' => 'setImageBorderWidth' );
         $this->LuminanceColorScales = array( 'luminance/gray' => array( 1.0, 1.0, 1.0 ),
@@ -156,7 +156,8 @@ class eZImageGDHandler extends eZImageHandler
             return false;
         }
 
-        $filterVariables = array( 'border-color' => array( 127, 127, 127 ),
+        // ImageMagick's default border colour (#DFDFDF), so an alias without border/color looks the same with both handlers
+        $filterVariables = array( 'border-color' => array( 223, 223, 223 ),
                                   'border-size' => array( 0, 0 ) );
 
         if ( $filters !== false )
@@ -221,43 +222,76 @@ class eZImageGDHandler extends eZImageHandler
         }
     }
 
+    /*!
+     border/color=R;G;B: the colour of the borders drawn after it, as ImageMagick's -bordercolor.
+    */
     static function setImageBorderColor( &$imageObject, $filterData, &$filterVariables, $sourceMimeData, $destinationMimeData )
     {
-        $filterVariables['border-color'] = $filterData['data'];
+        $data = isset( $filterData['data'] ) && is_array( $filterData['data'] ) ? array_values( $filterData['data'] ) : array();
+        $color = array();
+        for ( $i = 0; $i < 3; ++$i )
+            $color[] = isset( $data[$i] ) && is_numeric( $data[$i] ) ? max( 0, min( 255, (int)$data[$i] ) ) : 0;
+        $filterVariables['border-color'] = $color;
         return false;
     }
 
+    /*!
+     border/width=N: a border N pixels wide on every side, as border=N;N.
+    */
     function setImageBorderWidth( $imageObject, $filterData, &$filterVariables, $sourceMimeData, $destinationMimeData )
     {
-        $filterVariables['border-size'] = array( $filterData['data'][0], $filterData['data'][0] );
+        $data = isset( $filterData['data'] ) && is_array( $filterData['data'] ) ? array_values( $filterData['data'] ) : array();
+        $size = isset( $data[0] ) && is_numeric( $data[0] ) ? max( 0, (int)$data[0] ) : 0;
+        $filterVariables['border-size'] = array( $size, $size );
         return $this->createImageBorder( $imageObject, $filterData, $filterVariables, $sourceMimeData, $destinationMimeData );
     }
 
+    /*!
+     border=W;H: a border W pixels wide left and right and H pixels high at the top and bottom, as ImageMagick's
+     -border WxH. The image grows by twice the border.
+    */
     function setImageBorder( $imageObject, $filterData, &$filterVariables, $sourceMimeData, $destinationMimeData )
     {
-        $filterVariables['border-size'] = array( $filterData['data'][0], $filterData['data'][1] );
+        $data = isset( $filterData['data'] ) && is_array( $filterData['data'] ) ? array_values( $filterData['data'] ) : array();
+        $width = isset( $data[0] ) && is_numeric( $data[0] ) ? max( 0, (int)$data[0] ) : 0;
+        // ImageMagick reads -border 4 as 4x4
+        $height = isset( $data[1] ) && is_numeric( $data[1] ) ? max( 0, (int)$data[1] ) : $width;
+        $filterVariables['border-size'] = array( $width, $height );
         return $this->createImageBorder( $imageObject, $filterData, $filterVariables, $sourceMimeData, $destinationMimeData );
     }
 
+    /*!
+     Draws the border of $filterVariables['border-size'] in $filterVariables['border-color'] around the image.
+     Returns false (the image as it is) for a border of no size.
+    */
     function createImageBorder( $imageObject, $filterData, &$filterVariables, $sourceMimeData, $destinationMimeData )
     {
         $width = ImageSX( $imageObject );
         $height = ImageSY( $imageObject );
-        $borderWidth = $filterVariables['border-size'][0];
-        $borderHeight = $filterVariables['border-size'][1];
+        $borderWidth = max( 0, (int)$filterVariables['border-size'][0] );
+        $borderHeight = max( 0, (int)$filterVariables['border-size'][1] );
+        if ( $borderWidth == 0 && $borderHeight == 0 )
+            return false;
         $borderColor = $filterVariables['border-color'];
-        $newWidth = $width + $borderWidth*2;
-        $newHeight = $height + $borderHeight*2;
+        $newWidth = $width + $borderWidth * 2;
+        $newHeight = $height + $borderHeight * 2;
 
         $temporaryImageObject = $this->imageCopy( $imageObject,
                                                   $this->createGeometry( $newWidth, $newHeight, $borderWidth, $borderHeight ),
                                                   $this->createGeometry( $width, $height, 0, 0 ),
                                                   $sourceMimeData, $destinationMimeData );
-        $color = ImageColorAllocate( $temporaryImageObject, $borderColor[0], $borderColor[1], $borderColor[2] );
-        ImageFilledRectangle( $temporaryImageObject, 0, 0, $newWidth, $borderHeight, $color );
-        ImageFilledRectangle( $temporaryImageObject, $newWidth - $borderWidth, 0, $newWidth, $newHeight, $color );
-        ImageFilledRectangle( $temporaryImageObject, 0, $newHeight - $borderHeight, $newWidth, $newHeight, $color );
-        ImageFilledRectangle( $temporaryImageObject, 0, 0, $borderWidth, $newHeight, $color );
+        $color = ImageColorAllocate( $temporaryImageObject, (int)$borderColor[0], (int)$borderColor[1], (int)$borderColor[2] );
+        // The corners are inclusive: each band is exactly the border, never a pixel of the image
+        if ( $borderHeight > 0 )
+        {
+            ImageFilledRectangle( $temporaryImageObject, 0, 0, $newWidth - 1, $borderHeight - 1, $color );
+            ImageFilledRectangle( $temporaryImageObject, 0, $newHeight - $borderHeight, $newWidth - 1, $newHeight - 1, $color );
+        }
+        if ( $borderWidth > 0 )
+        {
+            ImageFilledRectangle( $temporaryImageObject, 0, 0, $borderWidth - 1, $newHeight - 1, $color );
+            ImageFilledRectangle( $temporaryImageObject, $newWidth - $borderWidth, 0, $newWidth - 1, $newHeight - 1, $color );
+        }
         return $temporaryImageObject;
     }
 
@@ -467,8 +501,14 @@ class eZImageGDHandler extends eZImageHandler
             case 'luminance/sepia':
             case 'color/monochrome':
             case 'border/color':
-            case 'border/width':
                 return array( (int)$width, (int)$height );
+            case 'border':
+                $a = $a === null ? 0 : max( 0, (int)$a );
+                $b = $b === null ? $a : max( 0, (int)$b );
+                return array( (int)$width + 2 * $a, (int)$height + 2 * $b );
+            case 'border/width':
+                $a = $a === null ? 0 : max( 0, (int)$a );
+                return array( (int)$width + 2 * $a, (int)$height + 2 * $a );
             default:
                 return null;
         }

@@ -73,11 +73,18 @@ That is why code must publish through the kernel and never write version rows it
 | `DraftsDuration[]`, `DraftsCleanUpLimit` | 90 days, 100 | the age and number per run of old drafts that the `old_drafts_cleanup.php` cronjob removes; that cronjob is in no part when shipped |
 | `InternalDraftsDuration[]`, `InternalDraftsCleanUpLimit` | 1 day, 100 | removal of untouched internal drafts by the `internal_drafts_cleanup.php` cronjob |
 
-To remove old versions now, read the help first; without `--help` the command removes versions:
+To remove old versions now, use `exp:cleanupversions`. Without `--apply` it only lists what it would remove.
+`--class` and `--subtree` limit it to objects of some content classes and to objects whose main location is in
+some subtrees (the subtree's own node included), for example after lowering the limit of one class:
 
 ```bash
 ./console exp:cleanupversions --help --allow-root-user
+./console exp:cleanupversions --class=article,blog_post --subtree=2 --allow-root-user          # what would go
+./console exp:cleanupversions --class=article,blog_post --subtree=2 --apply -n --allow-root-user
 ```
+
+Class identifiers and node ids are separated by commas; an unknown one stops the command with exit code 2 before
+anything is removed. The full option list: [exp:cleanupversions](../../examples/commands/cleanupversions.md).
 
 ## Drafts, autosave and abandoned drafts
 

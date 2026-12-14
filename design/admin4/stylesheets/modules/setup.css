@@ -1018,6 +1018,18 @@ details.a4-setup-more[open] > summary { margin-bottom: var(--a4-space-1); }
 .a4-setup-info .a4-toolbar > .a4-meta,
 .a4-setup-cache .a4-toolbar > .a4-meta { flex-basis: 100%; }
 
+/* Caches: the selection bar stays at the window's bottom while the lists scroll. It is one line (select all, what
+   is selected, Clear selected), not three: at 960px with 200% zoom (540px of height, below the sticky header) the
+   three lines took 131px, a quarter of the window, and covered the list. The selection text is cut with an ellipsis
+   (it is a status region: a screen reader reads all of it); on a narrow phone the bar wraps again. */
+.a4-setup-cache #exp-cache-selected { flex-wrap: nowrap; gap: var(--a4-space-2) var(--a4-space-3); padding: var(--a4-space-2) var(--a4-space-3); }
+.a4-setup-cache #exp-cache-selected > .a4-meta { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.a4-setup-cache #exp-cache-selected > .a4-btn { flex: 0 0 auto; }
+@media (max-width: 600px) {
+  .a4-setup-cache #exp-cache-selected { flex-wrap: wrap; }
+  .a4-setup-cache #exp-cache-selected > .a4-meta { flex-basis: 100%; white-space: normal; }
+}
+
 /* Forced colors (Windows high contrast) drop backgrounds and box-shadows and repaint borders in one colour: a state
    that differs only by them (current, selected, moved, pressed, changed) gets a Highlight outline. */
 @media (forced-colors: active) {

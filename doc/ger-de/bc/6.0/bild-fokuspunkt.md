@@ -25,9 +25,9 @@ bisher umgerechnet.
   ```
 
   das Gesicht oder das Produkt im Bild statt immer der linken oberen Ecke. Um zu wissen, wo das Fenster liegt, wird
-  die Größe des Bildes durch die Filter der Variante verfolgt: die Filter `geometry/scale*`, `geometry/crop` und
-  `border` sowie die Filter, die die Größe nicht ändern (`colorspace*`, `luminance/*`, `color/monochrome`, `filter/*`,
-  `border/color`, `border/width`, `flatten`). Ein Filter, dessen Ergebnisgröße nicht bekannt ist (`resize`, ein Filter
+  die Größe des Bildes durch die Filter der Variante verfolgt: die Filter `geometry/scale*`, `geometry/crop`, `border`
+  und `border/width` sowie die Filter, die die Größe nicht ändern (`colorspace*`, `luminance/*`, `color/monochrome`,
+  `filter/*`, `border/color`, `flatten`). Ein Filter, dessen Ergebnisgröße nicht bekannt ist (`resize`, ein Filter
   eines eigenen Handlers einer Erweiterung), beendet das: Die Zuschnittfilter danach behalten ihr eigenes `x;y`.
 - **Ohne Fokuspunkt** behält ein Zuschnittfilter sein eigenes `x;y` (innerhalb des Zuschnittsrechtecks, wenn es eines
   gibt).

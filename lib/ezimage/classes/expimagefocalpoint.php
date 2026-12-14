@@ -44,7 +44,7 @@ class expImageFocalPoint
     /** Filters that leave the size of the image as it is */
     protected static $sizeKeepingFilters = array(
         'colorspace', 'colorspace/gray', 'colorspace/transparent', 'luminance/gray', 'luminance/sepia',
-        'color/monochrome', 'filter/noise', 'filter/swirl', 'border/color', 'border/width', 'flatten',
+        'color/monochrome', 'filter/noise', 'filter/swirl', 'border/color', 'flatten',
     );
 
     /**
@@ -344,13 +344,16 @@ class expImageFocalPoint
                     $known = false;
                 continue;
             }
-            if ( $name === 'border' && count( $data ) >= 2 && is_numeric( $data[0] ) && is_numeric( $data[1] ) )
+            if ( ( $name === 'border' || $name === 'border/width' ) && count( $data ) >= 1 && is_numeric( $data[0] ) )
             {
-                // The border is drawn around the image: the source window is the same, the focal point moves with it
-                $fx += (int)$data[0];
-                $fy += (int)$data[1];
-                $w += 2 * (int)$data[0];
-                $h += 2 * (int)$data[1];
+                // The border is drawn around the image: the source window is the same, the focal point moves with it.
+                // border/width=N is border=N;N, and so is border=N (ImageMagick's -border N)
+                $bw = max( 0, (int)$data[0] );
+                $bh = $name === 'border' && isset( $data[1] ) && is_numeric( $data[1] ) ? max( 0, (int)$data[1] ) : $bw;
+                $fx += $bw;
+                $fy += $bh;
+                $w += 2 * $bw;
+                $h += 2 * $bh;
                 $out[] = $filter;
                 continue;
             }

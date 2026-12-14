@@ -576,8 +576,8 @@
         "de": "So viele Einträge pro Feed behalten statt der konfigurierten Anzahl"
     },
     "command:cleanupversions": {
-        "en": "Remove archived content versions beyond the VersionManagement limits (dry run unless --apply; -n: do not wait)",
-        "de": "Entfernt archivierte Inhaltsversionen jenseits der Grenzen von VersionManagement (Probelauf, außer mit --apply; -n: nicht warten)"
+        "en": "Remove archived content versions beyond the VersionManagement limits (dry run unless --apply; -n: do not wait; --class, --subtree: only those)",
+        "de": "Entfernt archivierte Inhaltsversionen jenseits der Grenzen von VersionManagement (Probelauf, außer mit --apply; -n: nicht warten; --class, --subtree: nur diese)"
     },
     "command:cleanupversions --apply": {
         "en": "Remove the versions (the default is a dry run that lists them and removes nothing)",
@@ -590,6 +590,14 @@
     "command:cleanupversions -n": {
         "en": "With --apply: do not wait 10 seconds",
         "de": "Mit --apply: nicht 10 Sekunden warten"
+    },
+    "command:cleanupversions --class": {
+        "en": "Only objects of these content classes: identifiers separated by commas (--class=article,blog_post)",
+        "de": "Nur Objekte dieser Inhaltsklassen: Bezeichner, durch Kommas getrennt (--class=article,blog_post)"
+    },
+    "command:cleanupversions --subtree": {
+        "en": "Only objects whose main location is in these subtrees, the node itself included: node ids separated by commas (--subtree=2,43)",
+        "de": "Nur Objekte, deren Hauptplatzierung in diesen Teilbäumen liegt, der Knoten selbst eingeschlossen: Knoten-IDs, durch Kommas getrennt (--subtree=2,43)"
     },
     "command:clusterize": {
         "en": "Move var files into the database cluster storage (-u moves them back)",

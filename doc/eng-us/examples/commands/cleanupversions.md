@@ -2,14 +2,14 @@
 title: exp:cleanupversions
 audience: developer, admin
 category: examples
-summary: "Remove archived content versions beyond the VersionManagement limits (dry run unless --apply; -n: do not wait)."
+summary: "Remove archived content versions beyond the VersionManagement limits (dry run unless --apply; -n: do not wait; --class, --subtree: only those)."
 keywords: exp:cleanupversions, cleanupversions, console, command, CLI, cleanupversions.php
 type: generated
 generated: exp:help:examples
 ---
 # exp:cleanupversions
 
-Remove archived content versions beyond the VersionManagement limits (dry run unless --apply; -n: do not wait).
+Remove archived content versions beyond the VersionManagement limits (dry run unless --apply; -n: do not wait; --class, --subtree: only those).
 
 Script `bin/php/cleanupversions.php`, code in `kernel/private/classes/commands/cleanupversions.php`. Run it from the installation root, as the user the web server runs as:
 
@@ -24,9 +24,14 @@ php bin/php/cleanupversions.php --help
 Remove archived content object versions according to [VersionManagement]/DefaultVersionHistoryLimit and [VersionManagement]/VersionHistoryClass settings
 Without --apply nothing is removed: the script lists per object how many archived versions it would
 remove. --dry-run means the same as no flag; --apply together with --dry-run is a usage error (exit 2).
+--class and --subtree limit the cleanup to objects of those content classes and to objects whose main
+location is in those subtrees (the subtree's own node included); both together: objects that match both.
+An unknown class identifier or node id is a usage error (exit 2).
 
 Example: ./bin/php/cleanupversions.php
          ./bin/php/cleanupversions.php --apply -n
+         ./bin/php/cleanupversions.php --class=article,blog_post --subtree=2
+         ./console exp:cleanupversions --subtree=43,58 --apply -n
 ```
 
 ## Options
@@ -36,6 +41,8 @@ Example: ./bin/php/cleanupversions.php
 | `--apply` |  | Remove the versions (the default is a dry run that lists them and removes nothing) |
 | `--dry-run` |  | The default: list how many archived versions of each object would be removed |
 | `-n` |  | With --apply: do not wait 10 seconds |
+| `--class` | required | Only objects of these content classes: identifiers separated by commas (--class=article,blog_post) |
+| `--subtree` | required | Only objects whose main location is in these subtrees, the node itself included: node ids separated by commas (--subtree=2,43) |
 
 Read from the option definitions in the code (`startup()`, `getOptions()`, `options()` or `ezcConsoleOption`). Every script also takes the standard options of the script framework (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 
