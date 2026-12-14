@@ -62,6 +62,11 @@
  *  QC-49 — A cluster: the results stay each server's own; only the state is in the shared directory
  *  QC-50 — One server (no shared directory), or request mode: the state stays in the server's own directory
  *  QC-51 — A clear on one server of a cluster makes every server's results stale
+ *  QC-52 — A catalogue table named with its schema (information_schema.columns, pg_catalog.pg_attribute, mysql.user,
+ *           sys.tables, SYS.ALL_TAB_COLUMNS, temp.x ...) is never cached on any engine: a schema check after an
+ *           ALTER TABLE reads the new column types
+ *  QC-53 — A change to the schema (CREATE, ALTER, DROP, RENAME, COMMENT ON, GRANT, REVOKE) makes everything stale,
+ *           inside a transaction at COMMIT; TRUNCATE stays a write of its tables
  *
  * No database: the driver is a stand-in object with the properties the cache
  * reads, and the state lives in a directory of its own under var/tmp.
@@ -1680,5 +1685,121 @@ class eZDBQueryCacheTest extends PHPUnit\Framework\TestCase
         eZDBQueryCache::clearAll();
         $this->onServer( 'b' );
         $this->assertNull( $this->select( $read ) );
+    }
+
+    /** QC-52 */
+    public function testCatalogueTablesNamedWithTheirSchemaAreNeverCached()
+    {
+        $cases = array(
+            // PostgreSQL
+            "SELECT column_name, data_type FROM information_schema.columns WHERE table_name = 'ezsso_x'" => 'information_schema.columns',
+            'SELECT c.column_name FROM "information_schema"."columns" c WHERE c.table_schema = current_schema()' => 'information_schema.columns',
+            "SELECT attname FROM pg_catalog.pg_attribute a JOIN pg_catalog.pg_class c ON c.oid = a.attrelid WHERE c.relname = 'x'" => 'pg_catalog.pg_attribute',
+            // MySQL / MariaDB
+            "SELECT COLUMN_TYPE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'ezuser'" => 'information_schema.columns',
+            'SELECT `DATA_TYPE` FROM `information_schema`.`COLUMNS` WHERE 1' => 'information_schema.columns',
+            'SELECT user FROM mysql.user' => 'mysql.user',
+            'SELECT * FROM performance_schema.threads' => 'performance_schema.threads',
+            'SELECT * FROM sys.schema_table_statistics' => 'sys.schema_table_statistics',
+            // SQL Server: database.schema.table
+            'SELECT name FROM site.sys.tables' => 'sys.tables',
+            'SELECT COLUMN_NAME FROM site.INFORMATION_SCHEMA.COLUMNS' => 'information_schema.columns',
+            // Oracle
+            "SELECT data_type FROM SYS.ALL_TAB_COLUMNS WHERE table_name = 'EZUSER'" => 'sys.all_tab_columns',
+            "SELECT column_name FROM user_tab_columns WHERE table_name = 'EZUSER'" => 'user_tab_columns',
+            // SQLite: the connection's own temporary schema
+            'SELECT * FROM temp.scratch' => 'temp.scratch',
+            "SELECT sql FROM main.sqlite_master WHERE name = 'ezuser'" => 'sqlite_master',
+        );
+        foreach ( $cases as $sql => $catalogue )
+        {
+            $tables = eZDBQueryCache::readTables( $sql, false );
+            $this->assertContains( $catalogue, (array)$tables, $sql );
+            $this->select( $sql );
+            $this->assertNull( $this->select( $sql ), 'not cached: ' . $sql );
+        }
+        // A catalogue read in a subquery or after JOIN keeps the whole statement out
+        $sql = "SELECT * FROM ezcontentobject WHERE id IN ( SELECT 1 FROM information_schema.tables WHERE table_name = 'x' )";
+        $this->assertContains( 'information_schema.tables', eZDBQueryCache::readTables( $sql, false ) );
+        $this->select( $sql );
+        $this->assertNull( $this->select( $sql ), 'not cached: ' . $sql );
+        $sql = 'SELECT * FROM ezcontentobject o JOIN information_schema.columns c ON c.table_name = o.remote_id';
+        $this->assertContains( 'information_schema.columns', eZDBQueryCache::readTables( $sql, false ) );
+        $this->select( $sql );
+        $this->assertNull( $this->select( $sql ), 'not cached: ' . $sql );
+
+        // The schema of an ordinary table still falls away, and it is still cached
+        $this->assertSame( array( 'ezcontentobject' ), eZDBQueryCache::readTables( 'SELECT * FROM public.ezcontentobject', false ) );
+        $this->assertSame( array( 'ezuser' ), eZDBQueryCache::readTables( 'SELECT * FROM "site"."ezuser"', false ) );
+        $this->select( 'SELECT * FROM public.ezcontentobject' );
+        $this->assertNotNull( $this->select( 'SELECT * FROM public.ezcontentobject' ) );
+
+        foreach ( array( 'information_schema', 'INFORMATION_SCHEMA', 'pg_catalog', 'pg_toast', 'pg_temp_3', 'mysql', 'performance_schema', 'sys', 'SYS', 'system', 'syscat', 'sysibm', 'temp' ) as $schema )
+            $this->assertTrue( eZDBQueryCache::isSystemSchema( $schema ), $schema );
+        foreach ( array( 'public', 'site', 'ezpublish', 'dbo', 'mysql_site', 'system_x', '' ) as $schema )
+            $this->assertFalse( eZDBQueryCache::isSystemSchema( $schema ), $schema );
+        $this->assertTrue( eZDBQueryCache::isSystemTable( 'information_schema.columns' ) );
+        $this->assertTrue( eZDBQueryCache::isSystemTable( 'mysql.user' ) );
+        $this->assertTrue( eZDBQueryCache::isSystemTable( 'sys.tables' ) );
+        $this->assertFalse( eZDBQueryCache::isSystemTable( 'columns' ) );
+        $this->assertFalse( eZDBQueryCache::isSystemTable( 'tables' ) );
+
+        // The case that was found: a schema check, an ALTER TABLE, the schema check again
+        $check = "SELECT column_name, data_type FROM information_schema.columns WHERE table_name = 'exp_sso_identity'";
+        $this->existingState();
+        $this->assertNull( $this->select( $check, array( array( 'column_name' => 'subject', 'data_type' => 'character varying' ) ) ) );
+        $this->write( 'ALTER TABLE exp_sso_identity ALTER COLUMN subject TYPE text' );
+        $this->assertNull( $this->select( $check, array( array( 'column_name' => 'subject', 'data_type' => 'text' ) ) ), 'the check reads the new type' );
+    }
+
+    /** QC-53 */
+    public function testASchemaChangeMakesEverythingStale()
+    {
+        $read = 'SELECT * FROM ezcontentobject';
+        foreach ( array(
+            'CREATE TABLE exp_new ( id int )',
+            'CREATE INDEX exp_new_i ON exp_new ( id )',
+            'CREATE VIEW exp_v AS SELECT * FROM ezcontentobject',
+            'ALTER TABLE exp_other ADD COLUMN x int',
+            'ALTER TABLE exp_other ALTER COLUMN x TYPE text',
+            'DROP TABLE IF EXISTS exp_other',
+            'DROP VIEW exp_v',
+            'DROP INDEX exp_new_i',
+            'RENAME TABLE exp_a TO exp_b',
+            "COMMENT ON COLUMN exp_new.id IS 'x'",
+            'GRANT SELECT ON exp_new TO someone',
+            'REVOKE SELECT ON exp_new FROM someone',
+            "  create global temporary table exp_g ( id int ) ON COMMIT PRESERVE ROWS",
+        ) as $ddl )
+        {
+            $this->assertTrue( eZDBQueryCache::isSchemaChange( $ddl ), $ddl );
+            $this->existingState();
+            $this->select( $read );
+            $this->assertNotNull( $this->select( $read ), 'cached before: ' . $ddl );
+            $this->write( $ddl );
+            $this->assertNull( $this->select( $read ), 'stale after: ' . $ddl );
+        }
+        foreach ( array( 'TRUNCATE TABLE exp_other', 'INSERT INTO exp_other (id) VALUES (1)', 'UPDATE exp_other SET x = 1', 'DELETE FROM exp_other', 'SELECT 1 FROM exp_other' ) as $sql )
+            $this->assertFalse( eZDBQueryCache::isSchemaChange( $sql ), $sql );
+
+        // TRUNCATE stays a write of its own tables
+        $this->existingState();
+        $this->select( $read );
+        $this->write( 'TRUNCATE TABLE exp_other' );
+        $this->assertNotNull( $this->select( $read ), 'TRUNCATE of another table leaves it current' );
+
+        // Temporary tables still write nothing
+        $this->write( 'CREATE TEMPORARY TABLE ezsearch_tmp_9 ( id int )' );
+        $this->write( 'DROP TEMPORARY TABLE IF EXISTS ezsearch_tmp_9' );
+        $this->assertNotNull( $this->select( $read ), 'a temporary table leaves it current' );
+
+        // In a transaction the change counts at COMMIT
+        $this->db->TransactionCounter = 1;
+        $this->write( 'ALTER TABLE exp_other ADD COLUMN y int' );
+        $this->db->TransactionCounter = 0;
+        $this->assertNotNull( $this->select( $read ), 'not before COMMIT' );
+        eZDBQueryCache::afterCommit();
+        usleep( 5 );
+        $this->assertNull( $this->select( $read ), 'at COMMIT' );
     }
 }

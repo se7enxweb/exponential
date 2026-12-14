@@ -379,16 +379,32 @@ A read that raced a write is therefore always stale, never trusted.
   A temporary table belongs to one connection and its name is reused, so
   another request's rows must never answer for it. Writes to temporary tables
   invalidate nothing and stay out of the state file;
+- reads of the database's own catalogue (QC-14, QC-52): `sqlite_master`,
+  `sqlite_stat1`, every `pg_*` table, Oracle's `USER_*`, `ALL_*`, `DBA_*`,
+  `V$*`, and every table named with a catalogue schema, on every engine:
+  `information_schema` (MySQL/MariaDB, PostgreSQL, SQL Server), `pg_catalog`,
+  `pg_toast`, `pg_temp*`, `mysql`, `performance_schema`, `sys`, `SYSTEM`,
+  Db2's `SYSCAT`/`SYSIBM`, and SQLite's `temp`, also as `db.schema.table`.
+  The catalogue changes without a write this cache could name, so a schema
+  check (`information_schema.columns` after an `ALTER TABLE`) always reads the
+  database. The schema of any other table still falls away (`public.ezuser` is
+  `ezuser`);
 - results with more than `MaxRows` rows;
 - reads of the `ExcludeTables`.
 
 ### Writes
 
-`INSERT`, `REPLACE`, `UPDATE` (multi-table too), `DELETE` (with `JOIN`s),
-`TRUNCATE`, `CREATE`/`ALTER`/`DROP TABLE`, `CREATE`/`DROP INDEX` and
-`RENAME TABLE` mark the tables they name as written now. A write whose tables
+`INSERT`, `REPLACE`, `UPDATE` (multi-table too), `DELETE` (with `JOIN`s) and
+`TRUNCATE` mark the tables they name as written now. A write whose tables
 cannot be read from the text marks **everything** stale (a generation bump),
-which is always safe. Inside a transaction the tables are collected and
+which is always safe. So does every change to the schema (QC-53,
+`eZDBQueryCache::isSchemaChange()`): `CREATE`, `ALTER`, `DROP`, `RENAME`,
+`COMMENT ON`, `GRANT` and `REVOKE`, whatever they name, because views, foreign
+keys and triggers over the tables change with them and the text does not say
+which. Schema changes are rare (installs, upgrades, migrations), so this costs
+the cache nothing in normal use. `CREATE`/`DROP TEMPORARY TABLE` and Oracle's
+`ALTER SESSION SET` of a [session setting](#session-settings-oracle-alter-session)
+are not schema changes and still invalidate nothing. Inside a transaction the tables are collected and
 marked at the outermost `COMMIT`; on `ROLLBACK` they are dropped.
 
 The forms of PostgreSQL and SQLite (QC-44): `INSERT OR REPLACE`/`OR IGNORE`,

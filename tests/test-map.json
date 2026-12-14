@@ -382,7 +382,8 @@
       "tests/tests/lib/ezutils/expDebugBarReportPanelHeightTest.php"
     ],
     "lib/ezdb/classes/ezdbquerycache.php": [
-      "tests/tests/lib/ezutils/expDebugReportNoInlineCssTest.php"
+      "tests/tests/lib/ezutils/expDebugReportNoInlineCssTest.php",
+      "tests/tests/lib/ezdb/eZSQLite3QueryCacheSchemaChangeTest.php"
     ],
     "kernel/common/eztemplatesstatisticsreporter.php": [
       "tests/tests/lib/ezutils/expDebugReportNoInlineCssTest.php"

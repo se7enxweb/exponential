@@ -25,9 +25,11 @@
  * raced a write is always stale, never trusted.
  *
  * Never cached: reads inside a transaction, statements whose tables cannot be
- * read from the text, and anything that is not the same every time (NOW(),
- * RAND(), locks, FOUND_ROWS(), ...). A write whose tables cannot be read
- * makes everything stale. Writes inside a transaction count at COMMIT.
+ * read from the text, the database's own catalogue (information_schema,
+ * pg_catalog, sqlite_master, Oracle's USER_/ALL_ views ...), and anything
+ * that is not the same every time (NOW(), RAND(), locks, FOUND_ROWS(), ...). A write whose tables cannot be read
+ * makes everything stale, and so does every change to the schema (CREATE,
+ * ALTER, DROP, RENAME ...). Writes inside a transaction count at COMMIT.
  *
  * Storage, under var/<site>/cache/querycache/: state.ser
  *   { generation, genTime, tables: { table => last write }, id, lockFailed }
@@ -717,12 +719,52 @@ class eZDBQueryCache
         return $xxh ? hash( 'xxh128', $raw ) : md5( $raw );
     }
 
-    /** A table of the database's own catalogue: sqlite_master, sqlite_stat1, pg_class, information_schema.tables ... */
+    /**
+     * A table of the database's own catalogue: sqlite_master, sqlite_stat1, pg_class, and every table named with a
+     * catalogue schema as readTables() gives it ("information_schema.columns", "pg_catalog.pg_attribute",
+     * "mysql.user", "sys.tables" ...).
+     */
     public static function isSystemTable( $table )
     {
+        $table = (string)$table;
+        if ( ( $dot = strpos( $table, '.' ) ) !== false && self::isSystemSchema( substr( $table, 0, $dot ) ) )
+            return true;
         // ... and Oracle's: USER_TABLES, ALL_TAB_COLUMNS, DBA_SEQUENCES, V$SESSION ...
-        return preg_match( '/^(sqlite_|pg_|information_schema)/', (string)$table ) === 1
-            || preg_match( '/^(?:(?:user|all|dba|cdb)_[a-z0-9_$#]+|g?v\$[a-z0-9_$#]*)$/i', (string)$table ) === 1;
+        return preg_match( '/^(sqlite_|pg_|information_schema)/i', $table ) === 1
+            || preg_match( '/^(?:(?:user|all|dba|cdb)_[a-z0-9_$#]+|g?v\$[a-z0-9_$#]*)$/i', $table ) === 1;
+    }
+
+    /**
+     * A schema that holds the database's own catalogue: information_schema (MySQL/MariaDB, PostgreSQL, SQL Server),
+     * pg_catalog and pg_toast (PostgreSQL), mysql, performance_schema and sys (MySQL/MariaDB), sys (SQL Server,
+     * Oracle's SYS) and SYSTEM (Oracle), SYSCAT/SYSIBM (Db2), and temp (SQLite: one connection's own tables).
+     */
+    public static function isSystemSchema( $schema )
+    {
+        return preg_match( '/^(?:information_schema|pg_catalog|pg_toast|pg_temp\w*|mysql|performance_schema|sys|system|syscat|sysibm|sysibmadm|temp)$/i', (string)$schema ) === 1;
+    }
+
+    /**
+     * The table a SELECT reads from an item of its FROM list or after JOIN: tableName(), except that a name in a
+     * catalogue schema keeps the schema ("information_schema.columns"), so lookup() sees it is the catalogue.
+     * Without the schema "information_schema.columns" read as a table "columns" that no write ever makes stale: a
+     * schema check run after an ALTER TABLE was answered the column types from before it.
+     */
+    protected static function readName( $item )
+    {
+        $name = self::tableName( $item );
+        if ( $name === null )
+            return null;
+        $first = str_replace( array( '`', '"', '[', ']' ), '', preg_split( '/\s+/', trim( $item ) )[0] );
+        $parts = explode( '.', $first );
+        // schema.table, or database.schema.table (SQL Server): any catalogue schema in front of the name
+        array_pop( $parts );
+        foreach ( $parts as $schema )
+        {
+            if ( self::isSystemSchema( $schema ) )
+                return strtolower( $schema ) . '.' . $name;
+        }
+        return $name;
     }
 
     /** Whether a stored entry's tables may still be answered: none excluded, none temporary, none of the catalogue. */
@@ -1311,7 +1353,9 @@ class eZDBQueryCache
         if ( preg_match( '/^\s*DROP\s+TEMPORARY\s+TABLE\b/i', $sql ) )
             return;
         self::$stats['writes']++;
-        $tables = self::writtenTables( $sql, self::backslashEscapes( $db ) );
+        // A change to the schema makes everything stale, not only the tables it names: views, foreign keys and
+        // triggers on them change with it, and so does what a schema check reads.
+        $tables = self::isSchemaChange( $sql ) ? null : self::writtenTables( $sql, self::backslashEscapes( $db ) );
         self::debugWrite( $sql, $tables === null );
         if ( $tables !== null )
         {
@@ -1328,6 +1372,19 @@ class eZDBQueryCache
             return;
         }
         self::bump( $tables );
+    }
+
+    /**
+     * Whether $sql changes the schema (DDL): CREATE, ALTER, DROP, RENAME, COMMENT ON, GRANT or REVOKE. TRUNCATE
+     * empties the tables it names and changes nothing else, so it stays a write of those tables. noteWrite() has
+     * taken out ALTER SESSION and the temporary tables before.
+     *
+     * @param string $sql
+     * @return bool
+     */
+    public static function isSchemaChange( $sql )
+    {
+        return preg_match( '/^\s*(?:CREATE|ALTER|DROP|RENAME|COMMENT|GRANT|REVOKE)\b/i', (string)$sql ) === 1;
     }
 
     /**
@@ -1860,7 +1917,7 @@ class eZDBQueryCache
                 // PARTITION (p), TABLE( ... ) or LATERAL ( ... ). Not readable, so not cached.
                 if ( strpos( $item, '(' ) !== false || preg_match( '/^\s*(?:ONLY|LATERAL|TABLE)\b/i', $item ) )
                     return null;
-                $name = self::tableName( $item );
+                $name = self::readName( $item );
                 if ( $name === null )
                     return null;
                 $tables[$name] = true;
@@ -1872,7 +1929,7 @@ class eZDBQueryCache
         {
             if ( preg_match( '/^(?:ONLY|LATERAL|TABLE)$/i', $item ) )
                 return null;
-            $name = self::tableName( $item );
+            $name = self::readName( $item );
             if ( $name === null )
                 return null;
             $tables[$name] = true;
