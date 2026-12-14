@@ -33528,6 +33528,6 @@ c98a9aedf31ee9c017a3fee0a89b4553  tests/tests/kernel/private/classes/commands/ex
 18fe34e249c55ee5cfacc06ca4efe339  tests/tests/kernel/private/classes/commands/expCleanupVersionsScopeTest.php
 8d79c0e1678ba13a20309cbc9296dc3d  tests/tests/lib/ezimage/expImageBorderFilterTest.php
 7dabcbb5ce4c8603adb122c3119fce4b  doc/changelogs/6.0/unreleased/php86-compat.md
-5b0bee98a0f2ee0161aff125a51ea47d  doc/eng-us/bc/6.0/php-8.6-support.md
+b07033927385ec652c83175964bbff9c  doc/eng-us/bc/6.0/php-8.6-support.md
 f98bed890516001870984bd7508d00fc  lib/ezutils/classes/expphpcompat.php
 fd3d5aeec352c5eb9281ed37daf78d2c  tests/tests/lib/ezutils/expPhpCompatTest.php
