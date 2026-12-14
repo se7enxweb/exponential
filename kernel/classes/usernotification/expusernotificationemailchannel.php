@@ -272,12 +272,24 @@ class expUserNotificationEmailChannel implements ChannelInterface
 
     protected function absoluteUrl( $path )
     {
+        return self::mailURL( $path );
+    }
+
+    /**
+     * The address of a link in a notification mail: a path of this site after the configured site address
+     * (expMailToken::baseURL(): mailpreferences.ini [LinkSettings] BaseURL, else the SiteURL of the default
+     * siteaccess, https:// when it names no scheme); a full address as it is. Plain text for both parts of the mail:
+     * never HTML-escaped ("&", not "&amp;", which the text part printed), and never the host of the current request,
+     * which a cronjob does not have (it gave http:// and the host name of the server).
+     *
+     * @param string $path
+     * @return string
+     */
+    public static function mailURL( $path )
+    {
+        $path = (string)$path;
         if ( preg_match( '#^https?://#i', $path ) )
             return $path;
-        $href = $path;
-        eZURI::transformURI( $href, false, 'full' );
-        if ( preg_match( '#^https?://[^/]#i', $href ) )
-            return $href;
         return expMailToken::baseURL() . '/' . ltrim( $path, '/' );
     }
 
