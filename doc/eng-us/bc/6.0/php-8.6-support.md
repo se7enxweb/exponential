@@ -32,6 +32,7 @@ PHP 8.6.0 with every deprecation shown.
 | A `SessionHandlerInterface` class without `create_sid()` and `validateId()` warned about; `session_set_save_handler()` with such an object deprecated | `ezpSessionHandlerAdapter` | both methods added; see below |
 | `session.use_strict_mode`, `session.cookie_httponly` and `session.cookie_samesite` on by default | the session | nothing to change: the kernel sets the cookie parameters itself (`site.ini [Session] CookieHttponly`, `CookieSameSite`, Lax by default), and the session handler accepts the IDs it accepted before |
 | `trim()`, `ltrim()` and `rtrim()` also strip a form feed (`\f`) by default | about 4 400 calls (PHPCompatibility reports each one) | none: a form feed at the edge of a value is never wanted; no test depends on keeping one |
+| `fclose()`, `copy()` and `file_put_contents()` return `false` when a flush or close fails; PHP 8.6.0's bz2 wrapper returns `false` for every `compress.bzip2://` stream it wrote, although the file is complete | the audit archiver (bzip2 format: every archived day was dropped); the package export (`copy()` into a `.tar.bz2`, return value not used, not affected) | a close reported as failed counts only when the archive does not read back to the size of its source |
 | `ReflectionProperty::setAccessible()` (deprecated since 8.5, no effect since 8.1) | the Velocity warm-up command, the test toolkit, tests | called only on PHP older than 8.1, as the kernel already did |
 
 Not found anywhere in the kernel or the bundled extensions: `define()` with a third argument, `is_a()` /

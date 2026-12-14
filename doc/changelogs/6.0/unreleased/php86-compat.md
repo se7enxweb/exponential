@@ -21,3 +21,9 @@
   one) on every PHP version, also with `session.use_strict_mode`, on by default since PHP 8.6.
 - Updated: `ReflectionProperty::setAccessible()` (deprecated since PHP 8.5) is called only on PHP older than 8.1 in
   the Velocity warm-up command, the test toolkit and the tests.
+
+### Fixed
+
+- Fixed: on PHP 8.6 the audit archiver dropped every day archived in the bzip2 format: PHP 8.6.0's `fclose()` returns
+  `false` for a `compress.bzip2://` stream it wrote completely. A close reported as failed now counts only when the
+  archive does not read back to the size of its source.
