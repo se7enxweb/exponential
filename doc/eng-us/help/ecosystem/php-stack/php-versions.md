@@ -25,7 +25,8 @@ type: help
 | 7.4 | Up to 6.0.7; usable without support from 6.0.15 | `README.md` |
 | 8.0 | Supported, so the stock PHP of Red Hat Enterprise Linux 9 runs it, under Velocity too from 0.0.4.54 | `README.md`, [PHP 8.0 support](../../../bc/6.0/php-8.0-support.md) |
 | 8.1 to 8.5 | Supported, Velocity included | `README.md` |
-| 8.6 and later | Allowed by `composer.json` (up to 8.8); the project aims at "PHP 8.2, 8.3, 8.4, 8.5, 8.6 and beyond php9" | `composer.json`, `README.md` |
+| 8.6 | Being finished: the same code as on 7.4 to 8.5, tested in CI (allowed to fail until green) | [PHP 8.6 support](../../../bc/6.0/php-8.6-support.md) |
+| 8.7 and later | Allowed by `composer.json` (up to 8.8); the project aims at "PHP 8.2, 8.3, 8.4, 8.5, 8.6 and beyond php9" | `composer.json`, `README.md` |
 
 Source table: [PHP versions](../../who-is-the-exponential-foundation.md#php-versions).
 
