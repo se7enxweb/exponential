@@ -823,7 +823,7 @@ complete reference; this section is the operator's path through them.
 - **Oracle Database 19c or later** (the wizard checks 19.0). The driver uses features of 12.1 (`STANDARD_HASH`,
   `OFFSET`/`FETCH`); 11g and older are not supported. Tested with Oracle AI Database 26ai Free (23.26).
 - Database character set **AL32UTF8**. The driver connects in AL32UTF8; `NLS_LANG` is not needed.
-- PHP 8.0 to 8.5 with **oci8** (PECL oci8 3.4 for PHP 8.4 and 8.5, 3.2 for 8.1 to 8.3), built against an Oracle
+- PHP 8.0 to 8.6 with **oci8** (PECL oci8 3.4 for PHP 8.4 and 8.5, 3.2 for 8.1 to 8.3), built against an Oracle
   client; the Instant Client is enough. `ORACLE_HOME` is not needed with the Instant Client; set `LD_LIBRARY_PATH`
   (and `TNS_ADMIN` for TNS aliases) only when the client is outside the system library path, and then in the
   PHP-FPM pool (`env[...]`) and in Velocity's environment as well.

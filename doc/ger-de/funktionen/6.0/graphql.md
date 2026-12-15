@@ -1969,7 +1969,7 @@ neben `webonyx/graphql-php` 15 installieren lässt. Eine feste Voraussetzung lie
 
 | Installation | GraphQL-Bibliothek, die sie installiert | Die GraphQL-API des Kernels |
 |---|---|---|
-| Der Kernel allein (`composer create-project`, oder ein Checkout und `composer install`), PHP 7.4 bis 8.5 | `webonyx/graphql-php` 15 (über `require-dev`) | verfügbar |
+| Der Kernel allein (`composer create-project`, oder ein Checkout und `composer install`), PHP 7.4 bis 8.6 | `webonyx/graphql-php` 15 (über `require-dev`) | verfügbar |
 | Der Kernel, installiert mit `--no-dev` | keine | nicht verfügbar, bis `composer require webonyx/graphql-php:^15.32.3` |
 | Exponential Platform Legacy 4.6.x ab PHP 8.0, Platform Legacy 5.x | `webonyx/graphql-php` 15 (die der Plattform) | verfügbar |
 | Exponential Platform Legacy 4.6.x auf PHP 7.4 | `se7enxweb/graphql-php` 14.11 (die der Plattform) | nicht verfügbar: eine andere Hauptversion |

@@ -29,7 +29,7 @@ kaputtmacht; behandeln Sie es mit einem Runbook.
 | 8.1 bis 8.4 | unterstützt, einschließlich Velocity | Kapitel 2 |
 | 8.5 | unterstützt | Kapitel 2 |
 
-Die CI des Projekts führt die Testsuite auf PHP 8.1 bis 8.5 aus und prüft, dass 8.0 noch startet
+Die CI des Projekts führt die Testsuite auf PHP 8.1 bis 8.6 aus und prüft, dass 8.0 noch startet
 ([Wer ist die Exponential Foundation?](../../wer-ist-die-exponential-foundation.md#php-versionen)). Aktualisieren Sie Exponential vor
 einem PHP-Upgrade auf das neueste 6.0.x, damit bereits gemachte Korrekturen für PHP vorhanden sind.
 

@@ -37,7 +37,7 @@ Yes: a pilot first, then more sites, languages and features ([Adopting in stages
 ## Technical
 
 **What does it run on?**
-PHP 8.0 to 8.5, almost any operating system, SQLite or one of five database servers, Velocity or a traditional web
+PHP 8.0 to 8.6, almost any operating system, SQLite or one of five database servers, Velocity or a traditional web
 server ([Hosting and database choices](planning/hosting-and-database-choices.md)).
 
 **Do we need a database server?**

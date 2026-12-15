@@ -1,7 +1,7 @@
 # PHP-8-Prüfung der Korrekturen von LoveStack
 
 LoveStack enthält etwa vierzig Korrekturen für PHP 7.2 bis 8.3, die Mugo Web zwischen 2017 und 2026 vorgenommen hat.
-Exponential, das unter PHP 8.1 bis 8.5 läuft, hatte dieselben Bereiche auf seine eigene Weise korrigiert (zum Beispiel
+Exponential, das unter PHP 8.1 bis 8.6 läuft, hatte dieselben Bereiche auf seine eigene Weise korrigiert (zum Beispiel
 `#[AllowDynamicProperties]` an `eZPersistentObject` statt deklarierter Eigenschaften, null-sichere Behandlung von
 Zeichenketten, Absicherungen für `count()`). Um sicherzugehen, dass nichts übersehen wurde, wurde jede Stelle, die eine
 Korrektur von LoveStack nennt, in Exponential als PHPUnit-Test nachgestellt, unter PHP 8.5 und 8.1, und der Code wurde
@@ -54,7 +54,7 @@ Testpfade sind relativ zu `tests/tests/`.
 | `72009a7f46` | eine Änderung eines Klassennamens im selben Commit | in Exponential nicht nötig |
 | `3fa3796297` | Konstruktoren im alten Stil in den XML-Handlern | Exponential hat nur `__construct()` |
 | `630ccdbada` | der Datentyp `ezenum` in `legacy_2018` | die Erweiterung wird nicht übernommen |
-| `6c5b892829`, `e546bf30d4`, `18caa668a4`, `30c1260b84`, `eaf72c6ef3` | Composer-Einschränkungen, Travis | Exponential hat seine eigene `composer.json` (PHP 8.1 bis 8.5) und CI |
+| `6c5b892829`, `e546bf30d4`, `18caa668a4`, `30c1260b84`, `eaf72c6ef3` | Composer-Einschränkungen, Travis | Exponential hat seine eigene `composer.json` (PHP 8.1 bis 8.6) und CI |
 
 Außerdem für Designs außerhalb des Kernels gemeldet: Die Designs ezwebin und ezdemo verlinken weiterhin auf
 `shop/customerorderview` ohne `|rawurlencode`; die Änderung an der View lässt „+“ auch für sie funktionieren.

@@ -56,7 +56,7 @@ diesem Hilfecenter dokumentiert.
 - **Die Datenbank Ihrer Wahl.** MySQL und MariaDB, PostgreSQL, SQLite ([SQLite](../funktionen/6.0/sqlite-datenbank.md)),
   MongoDB ([MongoDB](../funktionen/6.0/mongodb-datenbankunterstuetzung.md)) und Oracle; siehe
   [Datenbankunterstützung](../hilfe/datenbankunterstuetzung.md).
-- **Gewöhnliches Hosting.** PHP von 8.0 bis 8.5 wird unterstützt, und 7.4 führt es weiterhin aus. Ein Shared Host mit
+- **Gewöhnliches Hosting.** PHP von 8.0 bis 8.6 wird unterstützt, und 7.4 führt es weiterhin aus. Ein Shared Host mit
   PHP und SQLite genügt für den Anfang; der optionale Velocity-Server
   ([Velocity](../funktionen/6.0/velocity-webserver.md)) betreibt dieselbe Website als dauerhaft laufenden
   Anwendungsserver.

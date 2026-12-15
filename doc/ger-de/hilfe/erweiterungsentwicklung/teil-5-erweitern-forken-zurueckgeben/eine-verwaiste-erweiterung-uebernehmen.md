@@ -36,7 +36,7 @@ Eröffnen Sie ein Issue im ursprünglichen Repository, und wenn der Autor einen 
 ```text
 Title: Is this extension still maintained? Offer to help
 
-Hello, we use this extension with Exponential 6 on PHP 8 and have fixes for PHP 8.0 to 8.5 and for the Content
+Hello, we use this extension with Exponential 6 on PHP 8 and have fixes for PHP 8.0 to 8.6 and for the Content
 Security Policy. We would like to send them as pull requests.
 
 If you no longer have time for the extension, we would also be glad to maintain it: as a co-maintainer here, by

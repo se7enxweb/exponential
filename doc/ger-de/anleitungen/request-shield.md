@@ -37,7 +37,7 @@ Hilfe: [Request Shield: hier beginnen](../hilfe/request-shield/README.md) · Jed
 
 ## 1. Auf einer bestehenden Website installieren
 
-Voraussetzungen: Exponential 6.0 und PHP 7.4 bis 8.5. Unter Exponential Velocity braucht die Website das `index.php`
+Voraussetzungen: Exponential 6.0 und PHP 7.4 bis 8.6. Unter Exponential Velocity braucht die Website das `index.php`
 der Linie 6.0.15, das die in `EXP_REQUEST_PREPEND_FILE` genannte Datei ausführt; mit einem älteren `index.php` schützt
 der Shield nur die Anfragen über PHP-FPM. APCu ist optional.
 

@@ -99,7 +99,7 @@ halten kann, sodass sich mehrere Webserver eine Website teilen.
 
 | Datenbank | Status | `DatabaseImplementation` | PHP-Erweiterung | CI | `exp:install --db=` | DFS |
 |---|---|---|---|---|---|---|
-| [SQLite 3](funktionen/6.0/sqlite-datenbank.md) | Voreinstellung | `sqlite3` | `sqlite3` | die Bibliothek der CI-Images, PHP 8.1 bis 8.5; eine Website auf Windows Server 2022 und 2025 | `sqlite` (Voreinstellung) | nur eine Maschine |
+| [SQLite 3](funktionen/6.0/sqlite-datenbank.md) | Voreinstellung | `sqlite3` | `sqlite3` | die Bibliothek der CI-Images, PHP 8.1 bis 8.6; eine Website auf Windows Server 2022 und 2025 | `sqlite` (Voreinstellung) | nur eine Maschine |
 | [PostgreSQL](funktionen/6.0/postgresql-datenbank.md) | empfohlen | `ezpostgresql` (`pgsql`, `postgresql`) | `pgsql` | 13, 15, 18 und 19 (Datenbanktests); 13 bis 19 (DFS-Backend); 17 (Website über ODBC, Container-Image) | `pgsql` | ja |
 | [MongoDB](funktionen/6.0/mongodb-datenbankunterstuetzung.md) | unterstützt | `mongodb` | `mongodb` und die Bibliothek `mongodb/mongodb` | 7 (Migrationstests), 8.0 (DFS-Backend), 5.0 (eine ganze Website, wenn sich der Code des MongoDB-Protokolls ändert) | `mongodb` | ja |
 | [MariaDB](funktionen/6.0/mariadb-und-mysql-datenbank.md) | unterstützt | `ezmysqli` (`mysqli`) | `mysqli` | 11.4 (eine ganze Website über ODBC), 11.8 (Container-Image, nächtlich); die eigene `mysqli`-Testreihe läuft auf MySQL 8.0 | `mariadb` | ja |
@@ -528,7 +528,7 @@ auf main; die mit „wenn sich der Treiber ändert“ markierten Workflows laufe
 
 | Datenbank | Job | Was läuft |
 |---|---|---|
-| SQLite 3 | PHPUnit (PHP 8.1 bis 8.5); Windows | Treibertests; auf Windows Server 2022 und 2025 eine mit `exp:install` installierte Website mit abgerufenen Seiten, und xne, das eine SQLite-Website von 6.0.14 auf main aktualisiert und zurückrollt |
+| SQLite 3 | PHPUnit (PHP 8.1 bis 8.6); Windows | Treibertests; auf Windows Server 2022 und 2025 eine mit `exp:install` installierte Website mit abgerufenen Seiten, und xne, das eine SQLite-Website von 6.0.14 auf main aktualisiert und zurückrollt |
 | PostgreSQL | Database tests; DFS cluster backends | die Testreihen auf PostgreSQL 13, 15, 18 und 19 mit einer Datenbank je Test; das DFS-Backend auf 13 bis 19 |
 | MySQL | Database tests; DFS cluster backends | die Testreihen und das DFS-Backend auf MySQL 8.0 |
 | MariaDB | ODBC; Container-Image (nächtlich) | eine ganze Website über ODBC auf MariaDB 11.4; eine Website im Container-Image auf MariaDB 11.8 |

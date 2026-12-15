@@ -45,7 +45,7 @@ the core product provides even greater features out of the box, by default.
 |---|---|
 | Exponential was a PHP application that needed a web server of someone else's choosing in front of it. | Exponential ships its own Internet and web application server, and still runs behind any other one. |
 | Velocity was a separate package, listed in `composer.json` under `suggest`, to be added by hand. | `composer.json` requires `se7enxweb/exponential-velocity ~0.0.4.57` (through `se7enxweb/exponential-php-floor`, on PHP 8.0 and later); `composer install` installs it. |
-| Velocity needed PHP 8.1, so installations on PHP 8.0 (Red Hat Enterprise Linux 9) had to leave it out. | Velocity 0.0.4.54 runs on PHP 8.0 to 8.5, the same range as the Exponential kernel. |
+| Velocity needed PHP 8.1, so installations on PHP 8.0 (Red Hat Enterprise Linux 9) had to leave it out. | Velocity 0.0.4.54 runs on PHP 8.0 to 8.6, the same range as the Exponential kernel. |
 | Serving, caching and deploying were separate jobs with separate tools. | `./console exp:velocity deploy` refreshes autoloads, settings, caches, the PHP processes and the server in one ordered run. |
 
 Nothing an existing site does stops working. A site served by Apache with PHP-FPM, by nginx or by FrankenPHP keeps
@@ -64,7 +64,7 @@ Exponential 6.0.15 closes that gap:
 - **A cornerstone.** The server is now part of the foundation the rest of the product is built on. Kernel features
   are written and tested against it: persistent workers that boot once, a response cache that answers before a worker
   is chosen, a deploy command that knows which caches and processes a change touches.
-- **A capstone.** It completes what the 6.0 line built up: current PHP from 8.0 to 8.5, SQLite as the default database
+- **A capstone.** It completes what the 6.0 line built up: current PHP from 8.0 to 8.6, SQLite as the default database
   so no database server is needed, six database engines on one kernel, a one-command installer, the console, the
   audit trail and the help center. With the server included, the whole path from a request to a rendered page belongs
   to one product, documented in one place.
@@ -172,7 +172,7 @@ No. It is installed with every copy, and it is the recommended engine, but Expon
 LiteSpeed and the others exactly as before.
 
 **Does it work on Red Hat Enterprise Linux 9 with its stock PHP 8.0?**
-Yes. Velocity 0.0.4.54 runs on PHP 8.0 to 8.5. It needs the `sockets` extension; `pcntl` and `openssl` are
+Yes. Velocity 0.0.4.54 runs on PHP 8.0 to 8.6. It needs the `sockets` extension; `pcntl` and `openssl` are
 recommended for the worker pool and HTTPS.
 
 **Is Velocity or FrankenPHP experimental?**

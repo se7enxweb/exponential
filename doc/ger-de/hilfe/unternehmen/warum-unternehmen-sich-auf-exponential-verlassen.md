@@ -62,7 +62,7 @@ Upgrades.
 | „Exponential 6.0 ist die gepflegte Linie. Sicherheitskorrekturen werden auf dem Branch `main` vorgenommen ... und mit dem nächsten 6.0.x-Release veröffentlicht“ | `SECURITY.md` |
 | Vertrauliche Meldungen von Schwachstellen gehen an security@se7enx.com, mit „einer ersten Antwort innerhalb eines Werktags“ | `SECURITY.md` |
 | „Ein veröffentlichter Tag wird nie geändert“: Eine Korrektur erreicht Sie als nächstes Release, nicht als berichtigte Kopie | `SECURITY.md` |
-| Die Continuous Integration führt die Testsuite bei jedem Push und Pull Request auf PHP 8.1 bis 8.5 aus und prüft, dass PHP 8.0 noch startet | [Die Support-Zusage](../wer-ist-die-exponential-foundation.md#die-zusage-zur-unterstützung) |
+| Die Continuous Integration führt die Testsuite bei jedem Push und Pull Request auf PHP 8.1 bis 8.6 aus und prüft, dass PHP 8.0 noch startet | [Die Support-Zusage](../wer-ist-die-exponential-foundation.md#die-zusage-zur-unterstützung) |
 | Vor einem Upgrade prüft die Administration die Datenbank und die Dateien gegen das Release (**Setup > Upgrade-Prüfung**) | [Die Upgrade-Prüfung: Dateien und Datenbank vor einem Upgrade](../../anleitungen/upgrade-pruefung.md), [Prüfung der Dateikonsistenz](../../funktionen/6.0/dateikonsistenzpruefung.md) |
 
 **Was das für ein Unternehmen bedeutet:** Sie wissen, welche Version Sie betreiben, Sie wissen, dass sich eine Version

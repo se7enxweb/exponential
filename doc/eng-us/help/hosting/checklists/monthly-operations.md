@@ -23,7 +23,7 @@ Site/server: <name>        Month: <yyyy-mm>        Checked by: <name>
       [Upgrading customer sites](../operations/upgrading-customer-sites.md)).
 - [ ] Extension updates checked where you manage them ([Automated updates with ezupdate](../operations/automated-updates-with-ezupdate.md)).
 - [ ] Operating system and PHP security updates applied.
-- [ ] PHP version still supported by its maintainers and by Exponential (8.0 to 8.5).
+- [ ] PHP version still supported by its maintainers and by Exponential (8.0 to 8.6).
 
 ## Backups
 

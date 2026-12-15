@@ -868,7 +868,7 @@ Die Oracle-Unterstützung stammt aus der Extension **`ezoracle`** (`composer.jso
   (`STANDARD_HASH`, `OFFSET`/`FETCH`); 11g und älter werden nicht unterstützt. Getestet mit Oracle AI Database 26ai
   Free (23.26).
 - Datenbankzeichensatz **AL32UTF8**. Der Treiber verbindet sich in AL32UTF8; `NLS_LANG` wird nicht benötigt.
-- PHP 8.0 bis 8.5 mit **oci8** (PECL oci8 3.4 für PHP 8.4 und 8.5, 3.2 für 8.1 bis 8.3), gebaut gegen einen
+- PHP 8.0 bis 8.6 mit **oci8** (PECL oci8 3.4 für PHP 8.4 und 8.5, 3.2 für 8.1 bis 8.3), gebaut gegen einen
   Oracle-Client; der Instant Client genügt. `ORACLE_HOME` wird mit dem Instant Client nicht benötigt; setzen Sie
   `LD_LIBRARY_PATH` (und `TNS_ADMIN` für TNS-Aliase) nur, wenn der Client außerhalb des Bibliothekspfads des Systems
   liegt, und dann auch im PHP-FPM-Pool (`env[...]`) und in der Umgebung von Velocity.

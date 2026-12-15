@@ -35,7 +35,7 @@ Einzelheit einer Installation [Exponential 6.0 installieren](INSTALL.md).
   Experience Platform und E-Commerce-System in einer Installation, mit einem Inhaltsmodell, das Sie selbst festlegen.
 - **Woher es kommt.** Exponential setzt den Legacy-Kernel von eZ Publish fort, dessen Code bis 1999 zurückreicht. 7x
   hat das Projekt 2023 übernommen; seit August 2025 heißt das Produkt Exponential.
-- **Wo es läuft.** Linux, macOS und Windows; PHP 8.0 bis 8.5 (7.4 ohne Unterstützung nutzbar); SQLite, PostgreSQL,
+- **Wo es läuft.** Linux, macOS und Windows; PHP 8.0 bis 8.6 (7.4 ohne Unterstützung nutzbar); SQLite, PostgreSQL,
   MongoDB, MariaDB, Oracle, MySQL und Microsoft SQL Server; hinter jedem Webserver oder auf seinem eigenen
   Anwendungsserver, Exponential Velocity.
 - **Was dazugehört.** Exponential Intelligence (ein Schreibassistent, der nur Entwürfe schreibt), Exponential Layouts
@@ -97,7 +97,7 @@ Die Linie 6.0.15 bringt unter vielem anderen (die vollständige Liste steht im
 - **Velocity unter Windows**: Ein portabler Worker-Pool (Velocity 0.0.4.63 und später) betreibt dauerhafte
   PHP-Worker, wo es kein `fork()` gibt, getestet mit Windows Server 2022 und 2025
   ([Exponential unter Windows](hilfe/exponential-unter-windows.md)).
-- **MariaDB, MySQL, PostgreSQL, SQLite, Oracle, MongoDB und SQL Server** auf einem Kernel, PHP 8.0 bis 8.5 (PHP 7.4
+- **MariaDB, MySQL, PostgreSQL, SQLite, Oracle, MongoDB und SQL Server** auf einem Kernel, PHP 8.0 bis 8.6 (PHP 7.4
   ohne Unterstützung nutzbar), und den mitgelieferten Anwendungsserver Exponential Velocity, seit 6.0.15 Teil von
   Exponential (verlangt in `~0.0.4.57`; er läuft auch unter PHP 8.0, beantwortet HEAD über HTTP/2 nur mit seinen
   Headern und lässt beim Beenden seine Verbindungen auslaufen).
@@ -124,7 +124,7 @@ Exponential ist ein modernes Content-Management-System, das dort läuft, wo Ihre
 - **Linux, macOS und Windows.** Windows ist eine vollwertige Plattform: das offizielle PHP für Windows mit IIS, Apache
   oder Exponential Velocity, auf Windows Server 2022 und 2025 und auf Windows 10 und 11
   ([Exponential unter Windows](hilfe/exponential-unter-windows.md)).
-- **Aktuelles PHP**: PHP 8.0 bis 8.5 unterstützt, PHP 7.4 ohne Unterstützung nutzbar
+- **Aktuelles PHP**: PHP 8.0 bis 8.6 unterstützt, PHP 7.4 ohne Unterstützung nutzbar
   ([warum 7.4](hilfe/warum-exponential-php-7-4-unterstuetzt.md)).
 - **Sieben Datenbanken auf einem Kernel**: SQLite (ganz ohne Server), PostgreSQL 13 bis 19, MongoDB, MariaDB, Oracle,
   MySQL und, neu in 6.0.15, **Microsoft SQL Server 2017 bis 2025 und Azure SQL** ([Datenbanken](#datenbanken)).
@@ -627,13 +627,13 @@ schon hält. Dasselbe gilt, wenn die Engine aus ihrem Archiv geladen wird: Bauen
 
 ### Welche PHP-Version nötig ist
 
-Unterstützt: PHP 8.0 bis 8.5. Ohne Unterstützung nutzbar: PHP 7.4 (Exponential 6.0.15 und später).
+Unterstützt: PHP 8.0 bis 8.6. Ohne Unterstützung nutzbar: PHP 7.4 (Exponential 6.0.15 und später).
 
 Nehmen Sie bitte die neueste PHP-Version, die Ihr Betriebssystem anbietet.
 
 PHP 8.0 wird unterstützt, damit das mitgelieferte PHP von Red Hat Enterprise Linux 9 (und AlmaLinux / Rocky Linux 9)
 Exponential unter Apache oder PHP-FPM und unter Exponential Velocity betreibt, dem eingebauten Anwendungsserver, der ab
-seiner Version 0.0.4.54 auf PHP 8.0 bis 8.5 läuft (bis dahin brauchte er 8.1). Siehe
+seiner Version 0.0.4.54 auf PHP 8.0 bis 8.6 läuft (bis dahin brauchte er 8.1). Siehe
 [Unterstützung für PHP 8.0](bc/6.0/php-8.0-unterstuetzung.md) und die Seite der Engine
 [PHP 8.0 and Red Hat Enterprise Linux](https://github.com/se7enxweb/exponential-velocity/blob/main/docs/rhel.md).
 
@@ -675,7 +675,7 @@ Betriebssystem.
 | **Windows** (Windows Server 2022 und 2025, Windows 10 und 11) | das offizielle PHP für Windows hinter IIS (FastCGI und URL Rewrite, eine fertige `web.config`), Apache oder Velocity mit seinem portablen Worker-Pool; SQL Server und jede andere Engine | [Exponential unter Windows](hilfe/exponential-unter-windows.md) |
 | **Container** | Offizielle Images unter `ghcr.io/se7enxweb/exponential` (Apache mit PHP-FPM oder Velocity, PHP 8.0 bis 8.5) und Velocitys eigene unter `ghcr.io/se7enxweb/exponential-velocity`, für amd64 und arm64 | [Container](#container) |
 
-**Was die CI belegt.** Die Testsuiten des Kernels laufen bei jedem Push auf PHP 8.1 bis 8.5, mit Syntax- und
+**Was die CI belegt.** Die Testsuiten des Kernels laufen bei jedem Push auf PHP 8.1 bis 8.6, mit Syntax- und
 Startprüfungen auf PHP 8.0 und 7.4, gegen MySQL, PostgreSQL 13 bis 19, MongoDB, Oracle und SQL Server 2017 bis 2025;
 der SQL-Server-Treiber läuft außerdem unter Windows gegen LocalDB. Velocitys eigene CI testet bei jedem Push seinen
 portablen Pool auf Windows Server 2022 und 2025 (x64 und x86).
@@ -812,7 +812,7 @@ enthält wertvolle Verbesserungen, die Mugo Web über viele Jahre gebaut hat. Zu
 die Zukunft der Distribution und ihrer besonderen Funktionen rätseln ließ. Diese Funktionen wurden sorgfältig
 dokumentiert und in der Distribution Exponential 6.0.15 (diesem Haupt-Repository auf GitHub) neu gebaut, sodass alle
 die modernen Funktionen von Exponential und die Verbesserungen von LoveStack zusammen nutzen können, als ein Stack,
-auf PHP 8.1 bis 8.5. Sie in Exponential aufzunehmen hält sie für alle verfügbar und gepflegt, mit vollem Dank an Mugo
+auf PHP 8.1 bis 8.6. Sie in Exponential aufzunehmen hält sie für alle verfügbar und gepflegt, mit vollem Dank an Mugo
 Web.
 
 #### Was Sie gewinnen

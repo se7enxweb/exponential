@@ -63,7 +63,7 @@ Der Server lauscht auf 8080, bis `/etc/qbix/ports.conf` etwas anderes festlegt.
 
 ### PHP 8.0 und Red Hat Enterprise Linux
 
-Ab Release 0.0.4.54 (20. Oktober 2026) läuft die Engine auf PHP 8.0 bis 8.5 (`"php": ">=8.0"`, vorher `>=8.1`), auf
+Ab Release 0.0.4.54 (20. Oktober 2026) läuft die Engine auf PHP 8.0 bis 8.6 (`"php": ">=8.0"`, vorher `>=8.1`), auf
 8.0 ohne jede Zugabe: kein Polyfill-Paket, keine Extension.
 
 - **RHEL 9 und seine Nachbauten**: Das el9-rpm hängt von `php-cli >= 8.0` ab und installiert sich auf dem

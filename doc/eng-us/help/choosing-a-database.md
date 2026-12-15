@@ -121,7 +121,7 @@ real 6.0.14 site, upgrades it to the current code and rolls it back.
 
 | Database | PHP extension | Data table engine | Import source | Operating systems | Tested in CI | xne upgrade tested |
 |---|---|---|---|---|---|---|
-| SQLite 3 | `sqlite3` | `sqlite` | SQLI Import's SQL source (`pdo_sqlite`) | Linux, Windows (CI), macOS | driver tests, PHP 8.1 to 8.5; a whole site on Windows | **yes**: 6.0.14 to main and back, on Linux and in the Windows job |
+| SQLite 3 | `sqlite3` | `sqlite` | SQLI Import's SQL source (`pdo_sqlite`) | Linux, Windows (CI), macOS | driver tests, PHP 8.1 to 8.6; a whole site on Windows | **yes**: 6.0.14 to main and back, on Linux and in the Windows job |
 | PostgreSQL | `pgsql` | `postgresql` | SQL source (`pdo_pgsql`), named connection | Linux, Windows | database tests on 13, 15, 18, 19; DFS on 13 to 19 | **yes**: 6.0.14 to main and back, and a failure rolled back |
 | MongoDB | `mongodb` and the library `mongodb/mongodb`; PHP 8.2 and later | `mongodb` | SQLI Import's MongoDB source | Linux, Windows | adapter tests; MongoDB 8.0 in the DFS job | **yes**, one proof run: a full upgrade of a kickstarted site and an exact `xne rollback` ([Upgrading with xne](../guides/upgrading-with-xne.md#databases)) |
 | MariaDB | `mysqli` | `mysql` | SQL source (`pdo_mysql`), named connection | Linux, Windows | through the MySQL jobs (the same driver) | **yes**: 6.0.14 to main and back, and a failure rolled back (xne's integration suite runs on MariaDB) |

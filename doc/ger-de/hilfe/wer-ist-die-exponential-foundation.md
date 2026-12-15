@@ -200,7 +200,7 @@ die Symfony daneben stellen und Schritt für Schritt weitergehen wollen ([Legacy
 ### Exponential Platform Nexus
 
 **Was es ist.** „Platform v2/v3/v4/v5 + Exponential v6.x (Legacy) + Netgen Media Site + NG Layouts + Symfony
-7.4/5.4/3.4 PHP 8.0-8.5 Compatibility“ (Beschreibung des Repositorys `se7enxweb/exponential-platform-nexus`). Seine
+7.4/5.4/3.4 PHP 8.0-8.6 Compatibility“ (Beschreibung des Repositorys `se7enxweb/exponential-platform-nexus`). Seine
 `composer.json` setzt `se7enxweb/exponential`, `netgen/layouts-core`, `netgen/layouts-standard` und
 `netgen/layouts-ui` voraus und liefert damit den Layout-Editor mit. Das README nennt Nexus 1.0.0.x bis 1.3.0.x für
 Platform v2.5 bis v5. Es gibt eine CJW-Variante (`se7enxweb/cjw-exponential-platform-nexus`) und einen sofort
@@ -325,10 +325,10 @@ genannten Stelle schriftlich festgehalten; zusammen beschreiben sie, wie sich da
 |---|---|---|
 | 7.4 | Bis 6.0.7 und wieder ab 6.0.15 („PHP 7.4 is usable again from 6.0.15, without support, as a bridge for organizations that cannot change the PHP of their servers yet“); siehe [Warum Exponential PHP 7.4 unterstützt](warum-exponential-php-7-4-unterstuetzt.md) | README |
 | 8.0 | Unterstützt, sodass das mitgelieferte PHP von Red Hat Enterprise Linux 9 es ausführt, ab dem Velocity-Release 0.0.4.54 auch unter Velocity (bis dahin brauchte Velocity 8.1) | README, [Unterstützung für PHP 8.0](../bc/6.0/php-8.0-unterstuetzung.md) |
-| 8.1 bis 8.5 | Unterstützt, auch für Velocity | README |
+| 8.1 bis 8.6 | Unterstützt, auch für Velocity | README |
 | 8.6 und neuer | Durch die `php`-Anforderung in `composer.json` zugelassen (bis 8.8); das Projekt zielt auf „PHP 8.2, 8.3, 8.4, 8.5, 8.6 and beyond php9“ | composer.json, README |
 
-Die kontinuierliche Integration führt die Testsuite auf PHP 8.1 bis 8.5 aus und prüft, dass PHP 8.0 noch startet, bei
+Die kontinuierliche Integration führt die Testsuite auf PHP 8.1 bis 8.6 aus und prüft, dass PHP 8.0 noch startet, bei
 jedem Push auf `main` und bei jedem Pull-Request ([CI](../bc/6.0/ci.md)).
 
 ### Sicherheitskorrekturen

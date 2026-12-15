@@ -37,7 +37,7 @@ shapes every later page of your bundle.
 | Exponential 6 kernel inside | yes | yes (`se7enxweb/exponential` and `se7enxweb/legacy-bridge`) | 1.0.0.x to 1.2.0.x and 2.5: yes; 1.3.0.x and the v5 starter: no |
 | Symfony stack | no | yes | yes |
 | Installer | setup wizard, kickstarter, `exp:install` | the distribution's own; see its README | `exponential:install` (types such as `exponential-media`) |
-| PHP | 8.0 to 8.5 for 6.0.15 (`composer.json`) | per line, see its README | per line: 1.3.0.x needs PHP 8.4 or newer |
+| PHP | 8.0 to 8.6 for 6.0.15 (`composer.json`) | per line, see its README | per line: 1.3.0.x needs PHP 8.4 or newer |
 | Databases | SQLite 3 (default), PostgreSQL, MongoDB, MariaDB, Oracle, MySQL | per line | the v5 starter: SQLite, MySQL, MariaDB, PostgreSQL |
 | Layouts page builder | Exponential Layouts (required since 6.0.15) | per line | Exponential Layouts |
 | Demo content | site packages with or without demo content | per line | the Nexus demo (`exponential-media`) |

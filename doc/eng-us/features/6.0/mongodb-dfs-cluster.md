@@ -39,7 +39,7 @@ the same license (GNU General Public License version 2, or any later version).
 MongoDB 5.0 or later is needed (the backend marks files deleted with an update pipeline), with the PHP extension
 `mongodb` (`pecl install mongodb`). The backend uses the extension's driver classes (`MongoDB\Driver\Manager`) only: the
 library `mongodb/mongodb`, which the site's own database driver uses, is not needed for the cluster. PHP 7.4 is usable;
-PHP 8.0 to 8.5 are clean. Tested on MongoDB 7.0 and 8.0 with extension 2.3.
+PHP 8.0 to 8.6 are clean. Tested on MongoDB 7.0 and 8.0 with extension 2.3.
 
 Each clustered file is one document. Its `_id` is `name_hash`, the md5 of the path, as on every engine, so a path has
 one document whatever happens; `size` and `mtime` are 64 bit integers (no 2038 limit). A deleted file keeps its
@@ -169,7 +169,7 @@ and on MongoDB 7.0, the unit test 10 of 10, all on PHP 8.5 with extension 2.3.3;
 the backend, end to end: a 2 MB file stored, fetched, copied, moved, deleted and purged, a view cache generated once by
 `processCache()` and read by the next request, expired by its name trunk, and the collections step of
 `exp:cluster:enable` (created, counted, documents of another origin refused, our own emptied). The backend and the
-gateway pass `php -l` on PHP 7.4 to 8.5.
+gateway pass `php -l` on PHP 7.4 to 8.6.
 
 ## Limits
 

@@ -32,7 +32,7 @@ works with.
 
 | Layer | Exponential 6.0.15 | Source |
 |---|---|---|
-| Language | PHP 8.0 to 8.5 (PHP 7.4 usable without support) | `README.md` |
+| Language | PHP 8.0 to 8.6 (PHP 7.4 usable without support) | `README.md` |
 | Package manager | Composer, Packagist | `README.md` |
 | Kernel libraries | Exponential Components (`se7enxweb/expcomponents-*`), the fork of the Zeta Components, since 6.0.15 | `composer.json`, [Exponential Components](../../../features/6.0/expcomponents.md) |
 | Database | SQLite 3 (default), PostgreSQL, MongoDB, MariaDB, Oracle, MySQL | [Database support](../../database-support.md) |

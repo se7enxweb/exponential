@@ -56,7 +56,7 @@ year, or the five years of your [total cost of ownership](total-cost-of-ownershi
 | Predictable upgrades | 6.0 is the maintained line; security fixes "published with the next 6.0.x release" | `SECURITY.md` |
 | No surprises in a version | "A published tag is never changed" | `SECURITY.md` |
 | Long life | "Exponential has made it beyond it's end of life in 2021 and survived" | `README.md`, "Exponential Project Status" |
-| Current PHP | PHP 8.0 to 8.5 supported; the test suite runs on PHP 8.1 to 8.5 on every push | `README.md`, [Who is the Exponential Foundation?](../../who-is-the-exponential-foundation.md#the-support-commitment) |
+| Current PHP | PHP 8.0 to 8.6 supported; the test suite runs on PHP 8.1 to 8.6 on every push | `README.md`, [Who is the Exponential Foundation?](../../who-is-the-exponential-foundation.md#the-support-commitment) |
 | Fewer outages | Velocity can be guarded by a watchdog that restarts it after a crash | [SLA options](../../hosting/business/sla-options.md) |
 | Planned work without errors | Maintenance mode shows visitors a friendly page and answers 503 | [Maintenance mode](../../../features/6.0/maintenance-mode.md) |
 | Faster diagnosis | The log viewer and error references find a fault quickly | [Finding an error by its reference](../../../guides/finding-an-error-by-its-reference.md) |

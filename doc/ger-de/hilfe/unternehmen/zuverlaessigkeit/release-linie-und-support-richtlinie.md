@@ -87,11 +87,11 @@ Aus der [README, „What version of PHP is required“](https://github.com/se7en
 |---|---|
 | 7.4 | Ab 6.0.15 ohne Support nutzbar, als Brücke (6.0.8 bis 6.0.14: nein) |
 | 8.0 | Unterstützt, sodass das Standard-PHP von Red Hat Enterprise Linux 9 es unter Apache, PHP-FPM oder Exponential Velocity (ab dessen Release 0.0.4.54) ausführt |
-| 8.1 bis 8.5 | Unterstützt, Exponential Velocity eingeschlossen |
+| 8.1 bis 8.6 | Unterstützt, Exponential Velocity eingeschlossen |
 | 8.6 und neuer | Durch die Anforderung `php` in `composer.json` zugelassen; die README nennt „PHP 8.2, 8.3, 8.4, 8.5, 8.6 and beyond php9“ als Ziel |
 
 Der Rat der README: „Bitte verwenden Sie die neueste PHP-Version, die Ihr Betriebssystem bietet.“ Die Continuous
-Integration führt die Testsuite unter PHP 8.1 bis 8.5 aus und prüft, dass PHP 8.0 weiterhin startet
+Integration führt die Testsuite unter PHP 8.1 bis 8.6 aus und prüft, dass PHP 8.0 weiterhin startet
 ([PHP-Versionen](../../wer-ist-die-exponential-foundation.md#php-versionen)).
 
 > **Tipp**

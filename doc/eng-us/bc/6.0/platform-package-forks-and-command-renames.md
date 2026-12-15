@@ -69,7 +69,7 @@ release, or `dev-main` knowingly.
 | Line | PHP | Node.js (asset builds) |
 |---|---|---|
 | Platform v5 (`exponential-platform-dxp`, skeleton) | 8.3 or newer; the Nexus v5 starter 8.4 or newer | 20 (DXP skeleton guide), 22 (Nexus v5 starter) |
-| Platform 4.6.x skeleton | 7.4 to 8.5 | 20 |
+| Platform 4.6.x skeleton | 7.4 to 8.6 | 20 |
 | Platform 3.x forks (`ezplatform-*`) | 7.3 to 8.5 (constraint extended to `^8.5` on 2026-03-25) | per project |
 | Nexus 1.0.0.x (Platform 2.5) | 7.1 to 8.5 | 20 (the `cjw` Nexus moved from 14 to 20 on 2026-02-12) |
 

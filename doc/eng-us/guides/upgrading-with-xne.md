@@ -64,7 +64,7 @@ applied, and xne reads that record (`exp:upgrade:status`) in its health check.
 
 ## Requirements
 
-- **PHP 7.4 to 8.5** on the command line, with `zlib` (archives and backups) and `json`; `curl` or `openssl` for
+- **PHP 7.4 to 8.6** on the command line, with `zlib` (archives and backups) and `json`; `curl` or `openssl` for
   HTTPS downloads.
 - **The PDO driver of the installation's database** in the PHP that runs xne: `pdo_mysql`, `pdo_pgsql` or
   `pdo_sqlite`; for MongoDB the `mongodb` extension, for Oracle `oci8`. When the PHP on `PATH` lacks it, name one that

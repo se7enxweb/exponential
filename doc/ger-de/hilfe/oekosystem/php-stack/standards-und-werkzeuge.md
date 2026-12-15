@@ -40,7 +40,7 @@ Versionsverwaltung und Releases: [Versionsverwaltung und Releases](../../../stan
 
 ## Prüfungen
 
-Die CI lässt die Testsuite auf PHP 8.1 bis 8.5 laufen, prüft, ob PHP 8.0 startet, und führt statische Analyse und
+Die CI lässt die Testsuite auf PHP 8.1 bis 8.6 laufen, prüft, ob PHP 8.0 startet, und führt statische Analyse und
 Stilprüfungen aus ([Qualitätsprüfungen](../../../funktionen/6.0/qualitaetspruefungen.md), [CI](../../../bc/6.0/ci.md),
 [Tests und CI](../../../standards/tests-und-ci.md)).
 

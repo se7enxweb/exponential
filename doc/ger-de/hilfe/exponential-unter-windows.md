@@ -37,7 +37,7 @@ Websites auf einem Windows-Desktop bauen. Die anderen Systeme stehen unter
 | Bedarf | Unter Windows |
 |---|---|
 | Windows | eine Windows-Version, die Microsoft noch unterstützt: Windows Server 2022 oder 2025, Windows 10 oder 11 |
-| PHP | PHP 8.0 bis 8.5 von [windows.php.net](https://windows.php.net/download/), x64 (für Velocity auch x86). Der nicht threadsichere Build (NTS) für IIS und FastCGI. PHP 7.4 ist wie überall ohne Support nutzbar ([warum](warum-exponential-php-7-4-unterstuetzt.md)) |
+| PHP | PHP 8.0 bis 8.6 von [windows.php.net](https://windows.php.net/download/), x64 (für Velocity auch x86). Der nicht threadsichere Build (NTS) für IIS und FastCGI. PHP 7.4 ist wie überall ohne Support nutzbar ([warum](warum-exponential-php-7-4-unterstuetzt.md)) |
 | PHP-Erweiterungen | die offiziellen Builds bringen sie alle als DLLs mit; schalten Sie sie in der `php.ini` ein: `intl`, `mbstring`, `curl`, `gd`, `fileinfo`, `openssl`, `sockets` und die Erweiterung der Datenbank (`sqlite3`, `sqlsrv` oder `pdo_sqlsrv`, `pgsql`, `mysqli`, `oci8`, `mongodb`) |
 | Composer | das [Composer-Setup für Windows](https://getcomposer.org/download/) |
 | Webserver | IIS, Apache für Windows oder Exponential Velocity (kommt mit Exponential) |
@@ -151,7 +151,7 @@ Jede Engine, ihre Versionen und ihre Installer: [Unterstützte Datenbanken](date
   6.0.14 -> main on Windows“ führt das SQLite-Szenario des Aktualisierungswerkzeugs xne aus (Plan, Probelauf,
   Aktualisierung, Zurücknahme). Der Job `msaccess-windows` aus `phpunit.yml` testet MS Access auf windows-2022 und
   windows-2025 mit der Access Database Engine.
-- Die gesamte PHPUnit-Suite des Kernels läuft unter Linux auf PHP 8.1 bis 8.5; der Code, den sie testet, ist dasselbe
+- Die gesamte PHPUnit-Suite des Kernels läuft unter Linux auf PHP 8.1 bis 8.6; der Code, den sie testet, ist dasselbe
   PHP, das unter Windows läuft.
 
 ## Was sich von Linux unterscheidet

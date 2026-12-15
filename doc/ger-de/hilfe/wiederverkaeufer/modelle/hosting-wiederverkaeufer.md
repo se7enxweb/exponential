@@ -38,7 +38,7 @@ Der Hosting-Bereich nennt die Bausteine jedes Tarifs ([Hosting-Tarife gestalten]
 | Baustein | Entscheiden Sie |
 |---|---|
 | Engine | Exponential Velocity oder Apache bzw. nginx mit PHP-FPM |
-| PHP | Welche Versionen im unterstützten Bereich 8.0 bis 8.5, und wer wählt |
+| PHP | Welche Versionen im unterstützten Bereich 8.0 bis 8.6, und wer wählt |
 | Datenbank | SQLite 3, PostgreSQL, MongoDB, MariaDB, Oracle oder MySQL (die offizielle Reihenfolge) |
 | Speicher | Ein Kontingent für `var/storage`, Caches und Logs |
 | Isolation | Ein Systembenutzer und ein PHP-FPM-Pool je Website, ein VPS, ein Container oder eine dedizierte Maschine |

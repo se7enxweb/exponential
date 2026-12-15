@@ -10,7 +10,7 @@
 /**
  * The PHP support policy of Exponential, in one place for the installers, the setup wizard and the system report.
  *
- * Supported: PHP 8.0 to 8.5. Usable without support: PHP 7.4 (Exponential 6.0.15 and later). Older PHP is refused.
+ * Supported: PHP 8.0 to 8.6. Usable without support: PHP 7.4 (Exponential 6.0.15 and later). Older PHP is refused.
  *
  * "Usable without support" means: the software is designed to run on PHP 7.4, Composer installs the packages that
  * run there, but there is no bug-fix or security commitment specific to PHP 7.4, and the features that need PHP 8
@@ -26,7 +26,7 @@ class expPhpSupport
     const USABLE_MINIMUM = '7.4.0';
 
     /** The standard sentence, the same everywhere it is shown */
-    const STATEMENT = 'Supported: PHP 8.0 to 8.5. Usable without support: PHP 7.4 (Exponential 6.0.15 and later).';
+    const STATEMENT = 'Supported: PHP 8.0 to 8.6. Usable without support: PHP 7.4 (Exponential 6.0.15 and later).';
 
     /**
      * 'supported', 'unsupported' (usable without support) or 'refused'.

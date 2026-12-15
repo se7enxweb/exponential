@@ -19,7 +19,7 @@ type: help
 
 | Entscheidung | Möglichkeiten | Leitlinie |
 |---|---|---|
-| PHP | 8.0 bis 8.5 | "please use the latest version of PHP available on your OS", also die neueste PHP-Version, die Ihr Betriebssystem bietet (`README.md`) |
+| PHP | 8.0 bis 8.6 | "please use the latest version of PHP available on your OS", also die neueste PHP-Version, die Ihr Betriebssystem bietet (`README.md`) |
 | Datenbank | SQLite 3 (Standard), PostgreSQL, MongoDB, MariaDB, Oracle, MySQL, in der vom Projekt bevorzugten Reihenfolge | [Datenbankunterstützung](../../datenbankunterstuetzung.md) |
 | Auslieferung | Velocity (Qbix empfohlen, FrankenPHP die Alternative) oder Apache, Nginx und andere | [Webserver und Engines](../../oekosystem/php-stack/webserver-und-engines.md) |
 | Betriebssystem | Fast jedes mit PHP 8.0 oder neuer; siehe die Stufen | [Unterstützte Betriebssysteme](../../betriebssystemunterstuetzung.md) |

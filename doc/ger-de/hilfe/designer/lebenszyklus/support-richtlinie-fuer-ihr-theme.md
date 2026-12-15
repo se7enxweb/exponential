@@ -22,7 +22,7 @@ Eine Korrektur kommt als nächstes Release.
 
 | Theme-Version | Exponential | PHP | Status |
 |---|---|---|---|
-| 1.0.x (neueste) | 6.0 | 8.0 bis 8.5 | Gepflegt |
+| 1.0.x (neueste) | 6.0 | 8.0 bis 8.6 | Gepflegt |
 | 0.9.x | 6.0 | 8.0 bis 8.4 | Behoben durch ein Upgrade auf 1.0.x |
 | älter | - | - | Nicht unterstützt |
 

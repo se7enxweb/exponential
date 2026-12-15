@@ -53,7 +53,7 @@ answers are not legal advice.
 | Is there an official deb or rpm of the CMS? | No; Velocity has deb and rpm packages ([Linux distribution packaging](linux-distribution-packaging.md)). |
 | Which version do we build on? | A published release tag, found with a version sort, not a name sort ([Versions, tags and pinning](versions-tags-and-pinning.md)). |
 | Why is there no `composer.lock`? | The lock file "is not part of the repository"; your bundle keeps its own ([Lock files](lock-files-and-reproducible-builds.md)). |
-| Which PHP? | 8.0 to 8.5 for the 6.0.15 line; published tags `v6.0.8` to `v6.0.14` need 8.1 ([Getting the code](getting-the-code-for-a-bundle.md)). |
+| Which PHP? | 8.0 to 8.6 for the 6.0.15 line; published tags `v6.0.8` to `v6.0.14` need 8.1 ([Getting the code](getting-the-code-for-a-bundle.md)). |
 | Which database? | SQLite 3 by default, then PostgreSQL, MongoDB, MariaDB, Oracle, MySQL ([Database choices](database-choices-for-bundles.md)). |
 
 ## Installing

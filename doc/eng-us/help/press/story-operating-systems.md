@@ -32,7 +32,7 @@ Debian, Ubuntu, Alpine, FreeBSD, macOS, Windows and containers.
 | Fact | Source |
 |---|---|
 | Four tiers, with definitions | [The four tiers](../os-support.md#the-four-tiers) |
-| Tier 1: AlmaLinux 9 (the development server) and Ubuntu on GitHub Actions (CI on PHP 8.1 to 8.5) | [Tier 1: tested here](../os-support.md#tier-1-tested-here) |
+| Tier 1: AlmaLinux 9 (the development server) and Ubuntu on GitHub Actions (CI on PHP 8.1 to 8.6) | [Tier 1: tested here](../os-support.md#tier-1-tested-here) |
 | Tier 2: RHEL 9 and 10 and relatives, Debian 12 and 13, Ubuntu 22.04 and 24.04, Alpine, Plesk hosts, FreeBSD 14, DragonFly BSD, macOS, Windows, Docker and Podman | [Tier 2: known to work](../os-support.md#tier-2-known-to-work) |
 | Velocity ships `.deb` packages for Debian and Ubuntu, a macOS arm64 binary and container images for amd64 and arm64 | same |
 | Users who run it on a tier 3 system are asked to report it so the row can move up | [The four tiers](../os-support.md#the-four-tiers) |

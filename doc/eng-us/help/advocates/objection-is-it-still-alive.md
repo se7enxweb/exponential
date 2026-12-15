@@ -36,7 +36,7 @@ every reason to ask.
 |---|---|
 | 6.0.0 on 1 January 2024 to 6.0.14 on 7 June 2026: fifteen releases, followed by the current 6.0.15 line | [Who is 7x?, The 6.0.x releases](../who-is-7x.md#the-60x-releases) |
 | "6556 ledger changes in 53 repositories since December 2023" | [Handling objections, Is it maintained?](../business/objection-handling.md#is-it-maintained) |
-| Tests run on every push and pull request, on PHP 8.1 to 8.5 | [CI](../../bc/6.0/ci.md), [PHP versions](../who-is-the-exponential-foundation.md#php-versions) |
+| Tests run on every push and pull request, on PHP 8.1 to 8.6 | [CI](../../bc/6.0/ci.md), [PHP versions](../who-is-the-exponential-foundation.md#php-versions) |
 | What the current line adds: Velocity, admin4, audit trail, layouts, Exponential Intelligence, the help | [6.0.15 changelog](../../../changelogs/6.0/6.0.15.md) |
 | Every month of work is told in the history | [The history](../../history/README.md) |
 | A company leads it (7x) and a nonprofit operates it (the Exponential Foundation, founded 2026) | [The Foundation and 7x](../who-is-the-exponential-foundation.md#the-foundation-and-7x) |

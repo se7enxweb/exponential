@@ -193,7 +193,7 @@ step ([Legacy bridge](../features/6.0/legacy-bridge.md)).
 ### Exponential Platform Nexus
 
 **What it is.** "Platform v2/v3/v4/v5 + Exponential v6.x (Legacy) + Netgen Media Site + NG Layouts + Symfony
-7.4/5.4/3.4 PHP 8.0-8.5 Compatibility" (repository description of `se7enxweb/exponential-platform-nexus`). Its
+7.4/5.4/3.4 PHP 8.0-8.6 Compatibility" (repository description of `se7enxweb/exponential-platform-nexus`). Its
 `composer.json` requires `se7enxweb/exponential`, `netgen/layouts-core`, `netgen/layouts-standard` and
 `netgen/layouts-ui`, so it ships the layouts editor. The README lists Nexus 1.0.0.x to 1.3.0.x, for Platform v2.5 to
 v5. A CJW flavor exists (`se7enxweb/cjw-exponential-platform-nexus`) and a ready-to-run starter
@@ -314,10 +314,10 @@ named; together they describe how the project looks after its users.
 |---|---|---|
 | 7.4 | Up to 6.0.7, and again from 6.0.15 ("PHP 7.4 is usable again from 6.0.15, without support, as a bridge for organizations that cannot change the PHP of their servers yet"); see [Why Exponential supports PHP 7.4](why-exponential-supports-php-7-4.md) | README |
 | 8.0 | Supported, so the stock PHP of Red Hat Enterprise Linux 9 runs it, under Velocity too from its release 0.0.4.54 (until then Velocity needed 8.1) | README, [PHP 8.0 support](../bc/6.0/php-8.0-support.md) |
-| 8.1 to 8.5 | Supported, Velocity included | README |
+| 8.1 to 8.6 | Supported, Velocity included | README |
 | 8.6 and later | Allowed by the `php` requirement of `composer.json` (up to 8.8); the project aims at "PHP 8.2, 8.3, 8.4, 8.5, 8.6 and beyond php9" | composer.json, README |
 
-The continuous integration runs the test suite on PHP 8.1 to 8.5 and checks that PHP 8.0 still boots, on every push
+The continuous integration runs the test suite on PHP 8.1 to 8.6 and checks that PHP 8.0 still boots, on every push
 to `main` and every pull request ([CI](../bc/6.0/ci.md)).
 
 ### Security fixes

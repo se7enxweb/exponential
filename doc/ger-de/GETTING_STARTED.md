@@ -28,7 +28,7 @@ Was Exponential ist, woher es kommt und wie es aufgebaut ist, steht in [Einführ
 
 | Sie brauchen | Einzelheiten |
 |---|---|
-| **PHP 8.0 bis 8.5** | PHP 7.4 ist ohne Unterstützung nutzbar ([warum](hilfe/warum-exponential-php-7-4-unterstuetzt.md)). Nehmen Sie das neueste PHP, das Ihr System anbietet. `memory_limit` mindestens `64M`, `max_execution_time` mindestens 30 Sekunden, `date.timezone` gesetzt. |
+| **PHP 8.0 bis 8.6** | PHP 7.4 ist ohne Unterstützung nutzbar ([warum](hilfe/warum-exponential-php-7-4-unterstuetzt.md)). Nehmen Sie das neueste PHP, das Ihr System anbietet. `memory_limit` mindestens `64M`, `max_execution_time` mindestens 30 Sekunden, `date.timezone` gesetzt. |
 | **PHP-Erweiterungen** | `dom`, `libxml`, `mbstring`, `pcre`, `json`, `iconv`, `reflection`, `session`, `spl`, `simplexml`; für den Einrichtungsassistenten außerdem `zlib`, `intl`, `xsl`, eine Datenbankerweiterung und `gd` oder ImageMagick. Empfohlen sind `curl`, `openssl` und `pcntl`. |
 | **Composer 2.x** | Installiert die Bibliotheken des Kernels (die [Exponential Components](funktionen/6.0/expcomponents.md)) und die Erweiterungen aus `composer.json`. Ohne `composer install` läuft Exponential nicht. |
 | **Eine Datenbank** | Optional: SQLite 3 ist voreingestellt und braucht keinen Server. PostgreSQL 13 bis 19, MongoDB, MariaDB, Oracle, MySQL und Microsoft SQL Server werden ebenfalls unterstützt ([Eine Datenbank wählen](hilfe/datenbank-waehlen.md), [Datenbankunterstützung](hilfe/datenbankunterstuetzung.md)). |

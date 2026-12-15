@@ -36,7 +36,7 @@ of them is [Continuous integration](../../bc/6.0/ci.md); the checks are describe
 | Workflow | Runs on | What it checks | Blocks a change |
 |---|---|---|---|
 | **Quality** (`quality.yml`) | Every push to `main`, every pull request to it, and by hand | PHP syntax of changed files (PHP 8.3), JavaScript syntax of changed scripts (Node.js 22), the file manifest `share/filelist.md5`, commit messages, code style of changed files, PHPStan, the tests of the code style sniffs (PHP 8.4), and PHP 8.0 syntax and boot | Yes. Code style is a warning; the manifest is a warning on a pull request and blocking on `main` |
-| **PHPUnit** (`phpunit.yml`) | Every push to `main` and every pull request, with no paths filter | The test suite on PHP 8.1 to 8.5 without a database, and database tests on MySQL 8.0 and PostgreSQL 15 | Yes |
+| **PHPUnit** (`phpunit.yml`) | Every push to `main` and every pull request, with no paths filter | The test suite on PHP 8.1 to 8.6 without a database, and database tests on MySQL 8.0 and PostgreSQL 15 | Yes |
 | **Performance** (`performance.yml`) | A change to PHP, templates, `settings/`, the German translation or `tests/benchmark/` | A micro benchmark on PHP 8.5 against `tests/benchmark/baseline.json` | No, a warning only |
 | **CI health** (`ci-health.yml`) | Mondays 06:17 UTC, and by hand | A report of pass rates, the steps and tests that fail most, and flaky runs | No, it only reports |
 

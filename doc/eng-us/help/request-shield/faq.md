@@ -51,7 +51,7 @@ is filtered, even with the extension active.
 
 **Does it work on shared hosting?** Yes. It needs PHP and a writable `var/request-shield/`; APCu is optional.
 
-**Which PHP versions?** PHP 7.4 to 8.5. On PHP 7.4 a build of the same library files with older syntax is loaded.
+**Which PHP versions?** PHP 7.4 to 8.6. On PHP 7.4 a build of the same library files with older syntax is loaded.
 
 **Does it work with Exponential Velocity?** Yes, with identical answers, from the 6.0.15 `index.php` on.
 [Under Velocity](under-velocity.md).

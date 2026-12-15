@@ -30,7 +30,7 @@ melden Sie, was Sie finden.
 |---|---|---|
 | ASE 16.0, 15.7 | dafür geschrieben, ungetestet | `MERGE`, `int`-Identity-Spalten und `hash()` brauchen 15.7 |
 | ASE 15.5 und älter | nein | kein `MERGE`; der Treiber meldet sie als nicht unterstützt |
-| PHP 8.0 bis 8.5 mit `pdo_dblib` (FreeTDS) | dafür geschrieben | TDS 5.0, UTF-8 |
+| PHP 8.0 bis 8.6 mit `pdo_dblib` (FreeTDS) | dafür geschrieben | TDS 5.0, UTF-8 |
 | PHP mit `PDO_ODBC` und dem ODBC-Treiber von FreeTDS oder dem ASE-ODBC-Treiber von SAP | dafür geschrieben | `[ASESettings] Layer=pdo_odbc` |
 
 ASE und Microsoft SQL Server haben denselben Ursprung und das TDS-Protokoll, deshalb erweitert `expASEDB` den

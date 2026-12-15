@@ -109,7 +109,7 @@ Your code generator (`@exponentialcms/codegen`, graphql-codegen) shows deprecate
 | Component | Supported |
 |---|---|
 | Exponential | 6.0.15 and later on the 6.0 line (the headless features do not exist before 6.0.15) |
-| PHP | the kernel's `composer.json` accepts PHP 7.4 and every 8.x; the continuous integration runs the test suites on PHP 8.1 to 8.5 and checks the syntax of every file with PHP 8.0 and 7.4. Recommended for production: PHP 8.3 or later |
+| PHP | the kernel's `composer.json` accepts PHP 7.4 and every 8.x; the continuous integration runs the test suites on PHP 8.1 to 8.6 and checks the syntax of every file with PHP 8.0 and 7.4. Recommended for production: PHP 8.3 or later |
 | GraphQL library | `webonyx/graphql-php` 15 (`^15.32.3`); version 14 and older are refused (`exp:graphql:status` says so) |
 | Databases | every database the kernel supports (MySQL/MariaDB, PostgreSQL, SQLite, Oracle, MongoDB); the API's own tables are the keys (`expapikey`) and the webhook end points (`exp_webhook_endpoint`); several feature sets use kernel tables that also came with 6.0.15 (notifications, mail preferences, bookmark folders) |
 | Web servers | Apache or nginx with PHP-FPM, LiteSpeed, Velocity; WebSocket subscriptions need Velocity |

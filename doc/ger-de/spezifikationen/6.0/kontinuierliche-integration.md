@@ -16,7 +16,7 @@ zwischen dem 11. Juli und dem 18. August 2026 hinzugefügt.
 | Datum | Commit | Was |
 |---|---|---|
 | 11. Juli | `8798108324` | PHPUnit 13 und Aufräumarbeiten für PHP 8.4: neue `phpunit.xml`, `tests/bootstrap.php`, `tests/xdebug.ini`, 132 geänderte Dateien unter `tests/` und daneben, 72 davon neu (Cluster-Datei-Handler, Inhaltsklassen, Rollen, RSS-Export, Siteaccess ...; zählen mit `git show --name-status 8798108324`). |
-| 18. August | `ea4b1dbbb7`, `ea350a1cd1`, `fd67c78a2f` | Der Workflow `.github/workflows/phpunit.yml`: PHPUnit auf PHP 8.1 bis 8.5; Pfadfilter; ein manueller Trigger. |
+| 18. August | `ea4b1dbbb7`, `ea350a1cd1`, `fd67c78a2f` | Der Workflow `.github/workflows/phpunit.yml`: PHPUnit auf PHP 8.1 bis 8.6; Pfadfilter; ein manueller Trigger. |
 | 18. August | `1ba705708d` und folgende | Ein zweiter Job führt die Datenbanktests auf MySQL und PostgreSQL aus. |
 | 18. August | `d07edf3297`, `4de4ebbbe5`, `3cad135744` | MongoDB-Unterstützung im Workflow. |
 | 18. August | `8ec58ea189`, `a1effad49a`, `fcd79af6b8` | Eine Kompatibilitätsschicht für PHPUnit, damit das alte Test-Toolkit (geschrieben für PHPUnit 3.7) auf aktuellem PHPUnit läuft. |

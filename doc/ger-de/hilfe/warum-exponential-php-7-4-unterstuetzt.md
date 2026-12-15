@@ -3,7 +3,7 @@ title: Warum Exponential PHP 7.4 unterstützt
 audience: admin, developer, user, press, business
 category: getting-started
 order: 3
-summary: Unterstützt - PHP 8.0 bis 8.5; ohne Support nutzbar - PHP 7.4 (Exponential 6.0.15 und neuer). Für wen das gedacht ist, was unter PHP 7.4 funktioniert und was PHP 8 braucht (eine Tabelle pro Funktion), wie ein einziges Composer-Metapaket für jede PHP-Version die passenden Pakete wählt, wie die Sicherheit gewahrt bleibt, die ehrlichen Kompromisse und die Haltung zum Lebensende - und warum es zu den Werten des Projekts gehört, Brücken zu älteren PHP-Versionen zu bauen.
+summary: Unterstützt - PHP 8.0 bis 8.6; ohne Support nutzbar - PHP 7.4 (Exponential 6.0.15 und neuer). Für wen das gedacht ist, was unter PHP 7.4 funktioniert und was PHP 8 braucht (eine Tabelle pro Funktion), wie ein einziges Composer-Metapaket für jede PHP-Version die passenden Pakete wählt, wie die Sicherheit gewahrt bleibt, die ehrlichen Kompromisse und die Haltung zum Lebensende - und warum es zu den Werten des Projekts gehört, Brücken zu älteren PHP-Versionen zu bauen.
 keywords: PHP 7.4, PHP 8.0, PHP 8.5, unterstützte PHP-Versionen, altes PHP, altes Hosting, gesperrtes Hosting, se7enxweb/exponential-php-floor, Metapaket, Composer, Polyfills, symfony/polyfill-php80, symfony/polyfill-php81, Lebensende, Sicherheit, Velocity, Layouts, Upgrade-Pfad, 6.0.15, supported PHP versions, legacy PHP, metapackage, end of life, security
 type: help
 ---
@@ -13,11 +13,11 @@ Diese Seite ist für Website-Betreiber, Administratoren, Hosting-Unternehmen und
 PHP 7.4 betreiben oder betreiben müssen, und für alle, die sich fragen, warum ein Projekt, das PHP 8.5 vom ersten Tag
 an unterstützt, auch zu einer PHP-Version zurückgeht, die ihre Entwickler 2022 aufgegeben haben.
 
-> **Unterstützt: PHP 8.0 bis 8.5. Ohne Support nutzbar: PHP 7.4 (Exponential 6.0.15 und neuer).**
+> **Unterstützt: PHP 8.0 bis 8.6. Ohne Support nutzbar: PHP 7.4 (Exponential 6.0.15 und neuer).**
 >
 > „Ohne Support“ heißt: Die Software ist so gebaut, dass sie unter PHP 7.4 nutzbar ist, aber das Projekt gibt keine Zusage für Fehler- oder Sicherheitskorrekturen, die nur PHP 7.4 betreffen; Sie nutzen es auf eigenes Risiko, und die Funktionen, die PHP 8 brauchen, gibt es dort nicht.
 
-Die unterstützten Versionen bleiben PHP 8.0 bis 8.5, und das neueste PHP bleibt voll unterstützt; die Nutzbarkeit unter
+Die unterstützten Versionen bleiben PHP 8.0 bis 8.6, und das neueste PHP bleibt voll unterstützt; die Nutzbarkeit unter
 PHP 7.4 kommt darunter hinzu und ersetzt nichts.
 
 ## Inhalt
@@ -38,7 +38,7 @@ PHP 7.4 kommt darunter hinzu und ersetzt nichts.
 
 | Frage | Antwort |
 |---|---|
-| Welche PHP-Versionen? | Unterstützt: 8.0 bis 8.5. Ohne Support nutzbar: 7.4. `composer.json` deklariert `"php": "^7.4 \|\| ^8.0 \|\| ... \|\| ^8.8"`; Versionen nach 8.5 gibt es noch nicht, sie sind nicht getestet. |
+| Welche PHP-Versionen? | Unterstützt: 8.0 bis 8.6. Ohne Support nutzbar: 7.4. `composer.json` deklariert `"php": "^7.4 \|\| ^8.0 \|\| ... \|\| ^8.8"`; Versionen nach 8.5 gibt es noch nicht, sie sind nicht getestet. |
 | Was ist unter 7.4 ohne Support nutzbar? | Der ganze Kernel: Inhalte, die Administrations- und Redaktionsoberfläche, Templates, die REST-API, SOAP, WebDAV, Cronjobs, die Suche, der Setup-Assistent und `exp:install` sowie die mit dem Kernel ausgelieferten Erweiterungen. |
 | Was braucht PHP 8? | Exponential Velocity, Exponential Layouts und die Mediensite (8.0) sowie einige Erweiterungen, deren Releases 8.0 brauchen. Die [Tabelle](#was-unter-php-74-funktioniert-und-was-php-8-braucht) nennt jede einzeln. |
 | Muss ich Pakete von Hand wählen? | Nein. Der Kernel verlangt das Metapaket `se7enxweb/exponential-php-floor`; Composer installiert die Version, die zu Ihrem PHP passt, und mit ihr die richtigen Pakete. |
@@ -223,7 +223,7 @@ gepflegt. Sie fügen nur Funktionen hinzu und ändern nichts auf PHP-Versionen, 
   unter PHP 7.4 nicht verfügbar. Für viele kleine und mittlere Websites ist das annehmbar; für andere ist es der Grund,
   zuerst auf PHP 8 umzuziehen.
 - **Ältere Releases von Erweiterungen.** Einige Erweiterungen liegen unter PHP 7.4 ein oder wenige Releases zurück.
-- **Weniger Tests.** Die vollständige Testsuite läuft unter PHP 8.1 bis 8.5. Unter PHP 7.4 prüft die kontinuierliche
+- **Weniger Tests.** Die vollständige Testsuite läuft unter PHP 8.1 bis 8.6. Unter PHP 7.4 prüft die kontinuierliche
   Integration die Syntax jeder Datei, eine Produktionsinstallation und das Laden jeder Klasse. Die eigenen Testläufe
   des Projekts unter PHP 7.4 verwenden PHPUnit 9.6, das letzte PHPUnit für PHP 7.4, das die PHP-8-Attribute einiger
   Tests nicht liest.

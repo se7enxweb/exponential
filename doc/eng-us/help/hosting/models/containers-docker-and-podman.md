@@ -65,7 +65,7 @@ images (Debian), with every PHP extension Exponential and Velocity use, and the 
 | `edge-php<php>-apache`, `edge-php<php>-velocity` | the main branch, rebuilt nightly | always |
 | `edge`, `main`, `edge-velocity` | the main branch on the default PHP | always |
 
-`<version>` is the release without its `v` (`6.0.14`). `<php>` is 8.0 to 8.5 for 6.0.15 and later, and 8.4 or 8.5 for
+`<version>` is the release without its `v` (`6.0.14`). `<php>` is 8.0 to 8.6 for 6.0.15 and later, and 8.4 or 8.5 for
 6.0.14: its `composer.json` requires PHPUnit 13.0.0, which needs PHP 8.4.1, so `composer install` of that release
 does not resolve on older PHP. PHP 8.5 is the default because it is the newest; pick an older one only when an
 extension of yours needs it. Every tag is multi-architecture. The PHP 8.0 images are built on Debian 11, the only base
@@ -163,7 +163,7 @@ docker build -f docker/Dockerfile --build-arg PHP_VERSION=8.3 -t exponential:php
 docker/test-image.sh exponential:local sqlite mysql pgsql                       # install, front page, login page
 ```
 
-`PHP_VERSION` is 8.0 to 8.5 and `DEBIAN` the base release (`bookworm`; `bullseye` for 8.0). The build never reads
+`PHP_VERSION` is 8.0 to 8.6 and `DEBIAN` the base release (`bookworm`; `bullseye` for 8.0). The build never reads
 `settings/override` or `vendor/` from your tree, so a working copy with credentials can be built safely. The workflow
 `.github/workflows/docker.yml` builds the same way on native amd64 and arm64 runners, runs `docker/test-image.sh`, and
 publishes.

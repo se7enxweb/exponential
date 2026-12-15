@@ -33,7 +33,7 @@ own platform is the same: its support level is the support level of the distribu
 
 | Distribution in the image | Tier | PHP 8 from (per the sources) |
 |---|---|---|
-| AlmaLinux 9 | 1 (the project's development server) | AppStream (8.0 stock; module streams `php:8.1` to `php:8.3`), Remi (8.0 to 8.5), or Plesk's PHP |
+| AlmaLinux 9 | 1 (the project's development server) | AppStream (8.0 stock; module streams `php:8.1` to `php:8.3`), Remi (8.0 to 8.6), or Plesk's PHP |
 | Red Hat Enterprise Linux 9 and 10, Rocky Linux, Oracle Linux, CentOS Stream 9 and 10 | 2 | AppStream, Remi |
 | Debian 12 and 13 | 2 | the distribution (8.2, 8.4) or Ondřej Surý's repository |
 | Ubuntu 22.04 and 24.04 | 2 | the distribution (8.1, 8.3) or the `ondrej/php` PPA |

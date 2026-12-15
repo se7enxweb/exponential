@@ -32,7 +32,7 @@ Seit Exponential 6.0.15 ist es Teil der Standardinstallation und schützt eine n
   <https://github.com/cjw-network/request-shield>. Sie bleibt ein Projekt des CJW Network.
 - **Seit 6.0.15 Teil der Standardinstallation**: Die `composer.json` im Wurzelverzeichnis verlangt die Erweiterung
   `exp_request_shield` (`se7enxweb/exp_request_shield` 0.0.1.1, GPL-2.0-or-later). Sie enthält die Bibliothek (und
-  einen Build für PHP 7.4; PHP 7.4 bis 8.5) und führt sie über eine Hook-Zeile in `config.php` aus. Eine neue
+  einen Build für PHP 7.4; PHP 7.4 bis 8.6) und führt sie über eine Hook-Zeile in `config.php` aus. Eine neue
   Installation erhält diese Zeile aus `config.php-RECOMMENDED`; eine aktualisierte Installation ergänzt sie selbst,
   denn `config.php` wird nie überschrieben ([Umstieg auf Request Shield](../../../bc/6.0/request-shield.md)).
 - Es **setzt durch, wie installiert**: Scanner, Fluten, verirrte Formularsendungen und System-URLs werden abgewiesen,

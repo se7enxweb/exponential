@@ -37,7 +37,7 @@ Update-Weg, daher prägt die Wahl jede spätere Seite Ihres Bundles.
 | Kernel von Exponential 6 enthalten | ja | ja (`se7enxweb/exponential` und `se7enxweb/legacy-bridge`) | 1.0.0.x bis 1.2.0.x und 2.5: ja; 1.3.0.x und der v5-Starter: nein |
 | Symfony-Stack | nein | ja | ja |
 | Installer | Einrichtungsassistent, Kickstarter, `exp:install` | der eigene der Distribution; siehe deren README | `exponential:install` (Typen wie `exponential-media`) |
-| PHP | 8.0 bis 8.5 für 6.0.15 (`composer.json`) | je Linie, siehe deren README | je Linie: 1.3.0.x braucht PHP 8.4 oder neuer |
+| PHP | 8.0 bis 8.6 für 6.0.15 (`composer.json`) | je Linie, siehe deren README | je Linie: 1.3.0.x braucht PHP 8.4 oder neuer |
 | Datenbanken | SQLite 3 (Standard), PostgreSQL, MongoDB, MariaDB, Oracle, MySQL | je Linie | der v5-Starter: SQLite, MySQL, MariaDB, PostgreSQL |
 | Seitenbaukasten für Layouts | Exponential Layouts (seit 6.0.15 erforderlich) | je Linie | Exponential Layouts |
 | Demo-Inhalte | Seitenpakete mit oder ohne Demo-Inhalte | je Linie | die Nexus-Demo (`exponential-media`) |

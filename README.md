@@ -3,7 +3,7 @@
 ![Exponential - Project Logo](https://github.com/user-attachments/assets/c2f9e973-0b4f-4e58-ac76-f0308775e3c1)
 
 **Exponential is an open source content management system and PHP application platform: a CMS, a digital experience
-platform and an e-commerce system in one installation.** It runs on Linux, macOS and Windows, on PHP 8.0 to 8.5, on
+platform and an e-commerce system in one installation.** It runs on Linux, macOS and Windows, on PHP 8.0 to 8.6, on
 seven databases, and it ships its own application server, Exponential Velocity. It is free software under the GNU
 GPL, version 2 or any later version.
 
@@ -70,7 +70,7 @@ kickstarter, `exp:install`, containers), the web server and the steps after inst
 
 | | |
 |---|---|
-| **PHP** | 8.0 to 8.5 supported; 7.4 usable without support ([why 7.4](doc/eng-us/help/why-exponential-supports-php-7-4.md), [PHP 8.0 support](doc/eng-us/bc/6.0/php-8.0-support.md)) |
+| **PHP** | 8.0 to 8.6 supported, PHP 8.6 out of the box in every installation; 7.4 usable without support ([why 7.4](doc/eng-us/help/why-exponential-supports-php-7-4.md), [PHP 8.0 support](doc/eng-us/bc/6.0/php-8.0-support.md), [PHP 8.6 support](doc/eng-us/bc/6.0/php-8.6-support.md)) |
 | **Operating systems** | Linux (the reference platform), macOS, Windows Server 2022 and 2025, Windows 10 and 11 ([Operating system support](doc/eng-us/help/os-support.md), [Exponential on Windows](doc/eng-us/help/exponential-on-windows.md)) |
 | **Databases**, in order of preference | SQLite 3 (the default, no server), PostgreSQL 13 to 19, MongoDB, MariaDB, Oracle, MySQL, Microsoft SQL Server 2017 to 2025 and Azure SQL ([Database support](doc/eng-us/help/database-support.md), [Moving off an old database](doc/eng-us/help/moving-off-an-old-database.md)) |
 | **Web servers** | Exponential Velocity (built in, recommended), Apache, nginx, LiteSpeed, Caddy, IIS and any server that rewrites URLs to `index.php` ([web server examples](doc/eng-us/INTRODUCING.md#web-servers)) |

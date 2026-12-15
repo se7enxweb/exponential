@@ -91,7 +91,7 @@ composer why-not php 8.2
 | Line | PHP | Symfony | Node.js |
 |---|---|---|---|
 | DXP v5 (this section) | 8.3 or newer | 7.4 | 20 |
-| [4.6.x skeleton](the-v4x-skeleton.md) | 7.4 to 8.5 | 5.4 | 20 |
+| [4.6.x skeleton](the-v4x-skeleton.md) | 7.4 to 8.6 | 5.4 | 20 |
 | Nexus 1.3 and the v5 starter | 8.4 or newer | 7.4 | 22 |
 
 Source: [Platform package forks, Step 3](../../bc/6.0/platform-package-forks-and-command-renames.md#step-3-check-php-and-node-versions).

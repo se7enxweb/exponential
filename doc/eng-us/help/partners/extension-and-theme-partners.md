@@ -52,7 +52,7 @@ The repository to fork, the folder layout, the checklist and the pull request st
 
 Customers rely on extensions for years. Publish only what you will maintain, or say clearly that you will not.
 
-- Keep it working on supported PHP versions (8.0 to 8.5 for 6.0.15).
+- Keep it working on supported PHP versions (8.0 to 8.6 for 6.0.15).
 - Follow the release rules: version in `ezinfo.php` and `extension.xml`, never move a published tag
   ([Extensions, "Release it"](../../guides/extensions.md#7-release-it)).
 - Keep a changelog and answer issues.

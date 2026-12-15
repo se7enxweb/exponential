@@ -70,10 +70,10 @@ Wahl ist.
 | Selbst-Hosting | Läuft auf „fast jedem [Betriebssystem], auf dem PHP 8.0 oder später (PHP 7.4 ohne Support nutzbar) läuft“, in vier dokumentierten Stufen | [Unterstützte Betriebssysteme](../betriebssystemunterstuetzung.md) |
 | Datenbanken | „1. SQLite 3 (Standard) · 2. PostgreSQL · 3. MongoDB · 4. MariaDB · 5. Oracle · 6. MySQL · 7. Microsoft SQL Server und Azure SQL“ | [Unterstützte Datenbanken](../datenbankunterstuetzung.md) |
 | Webserver | Exponential Velocity (empfohlen), Apache, nginx, FrankenPHP, LiteSpeed, Caddy, IIS, lighttpd und weitere | [Unterstützte Betriebssysteme, Webserver](../betriebssystemunterstuetzung.md#webserver), `README.md` |
-| PHP-Versionen | PHP 8.0 bis 8.5, einschließlich Velocity (ab seinem Release 0.0.4.54); PHP 7.4 ab 6.0.15 ohne Support nutzbar | [Wer ist die Exponential Foundation?, PHP-Versionen](../wer-ist-die-exponential-foundation.md#php-versionen) |
+| PHP-Versionen | PHP 8.0 bis 8.6, einschließlich Velocity (ab seinem Release 0.0.4.54); PHP 7.4 ab 6.0.15 ohne Support nutzbar | [Wer ist die Exponential Foundation?, PHP-Versionen](../wer-ist-die-exponential-foundation.md#php-versionen) |
 | Unveränderliche Releases | „Ein veröffentlichter Tag wird nie geändert“: Eine Korrektur kommt mit dem nächsten Release | `SECURITY.md` |
 | Sicherheitsprozess | Vertrauliche Meldung, eine erste Antwort „innerhalb eines Werktags“, Korrekturen auf `main` und im nächsten 6.0.x-Release | `SECURITY.md` |
-| Continuous Integration | Qualitätsprüfungen und PHPUnit bei jedem Push und jedem Pull-Request; PHPUnit unter PHP 8.1 bis 8.5; Datenbanktests mit MySQL 8.0 und PostgreSQL 15; Startprüfung unter PHP 8.0 | [Continuous Integration](../../bc/6.0/ci.md) |
+| Continuous Integration | Qualitätsprüfungen und PHPUnit bei jedem Push und jedem Pull-Request; PHPUnit unter PHP 8.1 bis 8.6; Datenbanktests mit MySQL 8.0 und PostgreSQL 15; Startprüfung unter PHP 8.0 | [Continuous Integration](../../bc/6.0/ci.md) |
 | Vertrieb | Composer-Pakete auf Packagist und Git-Repositories auf GitHub unter `se7enxweb` | [Den Code beziehen](../../installation/03-den-code-beschaffen.md), [Mit Git entwickeln](../mit-git-entwickeln.md) |
 | Verantwortung | Ein Unternehmen (7x) und eine gemeinnützige Organisation (die Exponential Foundation) stehen hinter dem Projekt | [Wer ist 7x?](../wer-ist-7x.md), [Wer ist die Exponential Foundation?](../wer-ist-die-exponential-foundation.md) |
 
@@ -154,7 +154,7 @@ ausgefüllt; die anderen Spalten überlassen Sie dem Käufer.
 | Self-hosting                      | Yes, any OS with PHP 8.0+ (7.4 ohne Support nutzbar) (tiers)                   |          |          | os-support   |
 | Databases                         | SQLite, PostgreSQL, MongoDB, MariaDB, Oracle, MySQL, SQL Server |          |          | database-support |
 | Web servers                       | Velocity, Apache, nginx, FrankenPHP and others      |          |          | os-support   |
-| PHP versions                      | 8.0 to 8.5                                          |          |          | composer.json |
+| PHP versions                      | 8.0 to 8.6                                          |          |          | composer.json |
 | Published releases immutable      | Yes                                                 |          |          | SECURITY.md  |
 | Security reporting                | Private, first answer within one business day       |          |          | SECURITY.md  |
 | Multisite from one installation   | Yes (siteaccesses)                                  |          |          | README.md    |

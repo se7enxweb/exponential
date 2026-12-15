@@ -244,7 +244,7 @@ second step where an installation guards them) exactly as before.
 
 ## 10. How a passkey is checked
 
-The kernel checks WebAuthn itself (`kernel/classes/webauthn`), without a library, on PHP 8.0 to 8.5:
+The kernel checks WebAuthn itself (`kernel/classes/webauthn`), without a library, on PHP 8.0 to 8.6:
 
 - Each options request gets a new random challenge, kept in the session with its purpose (register, login, reauth),
   the user and an end time; the first answer that names it uses it up, so no answer can be replayed.

@@ -3,14 +3,14 @@ title: PHPUnit without a database
 audience: php-developer, developer
 category: php-development
 order: 130
-summary: How Exponential's PHPUnit setup works for PHP developers - phpunit.xml, tests/bootstrap.php, the test suites and excluded groups, PHPUnit 10 to 13 across PHP 8.1 to 8.5, writing a DB-less test for kernel or extension code, INI values in tests, and the test map.
+summary: How Exponential's PHPUnit setup works for PHP developers - phpunit.xml, tests/bootstrap.php, the test suites and excluded groups, PHPUnit 10 to 13 across PHP 8.1 to 8.6, writing a DB-less test for kernel or extension code, INI values in tests, and the test map.
 keywords: PHPUnit, DB-less tests, phpunit.xml, tests/bootstrap.php, test suites, groups, database group, PHPUnit 10, PHPUnit 11, PHPUnit 13, ezpINIHelper, test-map.json, ezp_tests.php, setUp void, unit tests
 type: help
 ---
 # PHPUnit without a database
 
 This page is for PHP developers who write unit tests for kernel code or extensions. Most of Exponential's tests run
-without a database, an installed site or a web server, in seconds, on any machine and in CI on PHP 8.1 to 8.5. The
+without a database, an installed site or a web server, in seconds, on any machine and in CI on PHP 8.1 to 8.6. The
 application creators' page shows a first test ([DB-less PHPUnit tests](../creators/app-creators/db-less-phpunit-tests.md));
 this page explains the setup underneath.
 

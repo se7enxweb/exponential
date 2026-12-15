@@ -48,7 +48,7 @@ still use it keep working (see [Moving from the extension](#moving-from-the-ezpo
 | `kernel/clustering/dfspostgresql.php` | the gateway `index_cluster.php` loads for `CLUSTER_STORAGE_BACKEND` `dfspostgresql` (`dfspostgres` is the same) |
 
 PostgreSQL 13 or later is needed; everything the backend uses (`ON CONFLICT`, `SKIP LOCKED`, `lock_timeout`,
-`text_pattern_ops`) is there from 13 on. PHP 7.4 is usable; PHP 8.0 to 8.5 are clean. The PHP extension `pdo_pgsql` is
+`text_pattern_ops`) is there from 13 on. PHP 7.4 is usable; PHP 8.0 to 8.6 are clean. The PHP extension `pdo_pgsql` is
 needed on every web server.
 
 ## What was refactored, fixed and extended

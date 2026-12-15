@@ -58,7 +58,7 @@ beiden Seiten denselben Zeitraum (meist ein Jahr oder die fünf Jahre Ihrer
 | Berechenbare Aktualisierungen | 6.0 ist die gepflegte Linie; Sicherheitskorrekturen werden „published with the next 6.0.x release“ (mit dem nächsten Release 6.0.x veröffentlicht) | `SECURITY.md` |
 | Keine Überraschungen in einer Version | „A published tag is never changed“ (ein veröffentlichter Tag wird nie geändert) | `SECURITY.md` |
 | Langes Leben | „Exponential has made it beyond it's end of life in 2021 and survived“ (Exponential hat sein Lebensende 2021 überdauert und überlebt) | `README.md`, „Exponential Project Status“ |
-| Aktuelles PHP | PHP 8.0 bis 8.5 werden unterstützt; die Testsuite läuft bei jedem Push auf PHP 8.1 bis 8.5 | `README.md`, [Wer ist die Exponential Foundation?](../../wer-ist-die-exponential-foundation.md#die-zusage-zur-unterstützung) |
+| Aktuelles PHP | PHP 8.0 bis 8.6 werden unterstützt; die Testsuite läuft bei jedem Push auf PHP 8.1 bis 8.6 | `README.md`, [Wer ist die Exponential Foundation?](../../wer-ist-die-exponential-foundation.md#die-zusage-zur-unterstützung) |
 | Weniger Ausfälle | Velocity kann von einem Watchdog bewacht werden, der ihn nach einem Absturz neu startet | [SLA-Optionen](../../hosting/geschaeft/sla-optionen-fuer-exponential-hosting.md) |
 | Geplante Arbeit ohne Fehler | Der Wartungsmodus zeigt Besuchern eine freundliche Seite und antwortet mit 503 | [Wartungsmodus](../../../funktionen/6.0/wartungsmodus.md) |
 | Schnellere Diagnose | Der Log-Viewer und Fehlerreferenzen finden einen Fehler schnell | [Einen Fehler über seine Referenz finden](../../../anleitungen/fehler-anhand-der-referenz-finden.md) |

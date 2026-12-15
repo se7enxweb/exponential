@@ -35,7 +35,7 @@ install, [Installing Exponential 6.0](INSTALL.md).
   experience platform and an e-commerce system in one installation, with a content model you define yourself.
 - **Where it comes from.** Exponential continues the eZ Publish legacy kernel, whose code goes back to 1999. 7x took
   over the project in 2023, and the product has been called Exponential since August 2025.
-- **Where it runs.** Linux, macOS and Windows; PHP 8.0 to 8.5 (7.4 usable without support); SQLite, PostgreSQL,
+- **Where it runs.** Linux, macOS and Windows; PHP 8.0 to 8.6 (7.4 usable without support); SQLite, PostgreSQL,
   MongoDB, MariaDB, Oracle, MySQL and Microsoft SQL Server; behind any web server, or on its own application server,
   Exponential Velocity.
 - **What comes with it.** Exponential Intelligence (a writing assistant that writes drafts only), Exponential Layouts
@@ -94,7 +94,7 @@ The 6.0.15 line also brings, among much else (the full list is in the
   ([SQL Server driver](features/6.0/sqlserver-database-driver.md)).
 - **Velocity on Windows**: a portable worker pool (Velocity 0.0.4.63 and later) runs persistent PHP workers where
   there is no `fork()`, tested on Windows Server 2022 and 2025 ([Exponential on Windows](help/exponential-on-windows.md)).
-- **MariaDB, MySQL, PostgreSQL, SQLite, Oracle, MongoDB and SQL Server** on one kernel, PHP 8.0 to 8.5 (PHP 7.4 usable without support), and the bundled
+- **MariaDB, MySQL, PostgreSQL, SQLite, Oracle, MongoDB and SQL Server** on one kernel, PHP 8.0 to 8.6 (PHP 7.4 usable without support), and the bundled
   application server Exponential Velocity, part of Exponential as of 6.0.15 (required at `~0.0.4.57`, which runs on PHP 8.0 as well, answers HEAD over HTTP/2 with its
   headers only and drains its connections when it stops).
 
@@ -122,7 +122,7 @@ Exponential is a modern content management system that runs where your organizat
 - **Linux, macOS and Windows.** Windows is a first-class platform: the official PHP for Windows with IIS, Apache or
   Exponential Velocity, on Windows Server 2022 and 2025 and on Windows 10 and 11
   ([Exponential on Windows](help/exponential-on-windows.md)).
-- **Current PHP**: PHP 8.0 to 8.5 supported, PHP 7.4 usable without support
+- **Current PHP**: PHP 8.0 to 8.6 supported, PHP 7.4 usable without support
   ([why 7.4](help/why-exponential-supports-php-7-4.md)).
 - **Seven databases on one kernel**: SQLite (no server at all), PostgreSQL 13 to 19, MongoDB, MariaDB, Oracle, MySQL,
   and **Microsoft SQL Server 2017 to 2025 and Azure SQL**, new in 6.0.15 ([Databases](#databases)).
@@ -610,11 +610,11 @@ being loaded from its archive: rebuild it first.
 
 ### What version of PHP is required
 
-Supported: PHP 8.0 to 8.5. Usable without support: PHP 7.4 (Exponential 6.0.15 and later).
+Supported: PHP 8.0 to 8.6. Usable without support: PHP 7.4 (Exponential 6.0.15 and later).
 
 Please use the latest version of PHP available on your OS.
 
-PHP 8.0 is supported so that the stock PHP of Red Hat Enterprise Linux 9 (and AlmaLinux / Rocky Linux 9) runs Exponential under Apache or PHP-FPM and under Exponential Velocity, the built-in application server, which runs on PHP 8.0 to 8.5 from its release 0.0.4.54 (until then it needed 8.1). See [PHP 8.0 support](bc/6.0/php-8.0-support.md) and the engine's [PHP 8.0 and Red Hat Enterprise Linux](https://github.com/se7enxweb/exponential-velocity/blob/main/docs/rhel.md) page.
+PHP 8.0 is supported so that the stock PHP of Red Hat Enterprise Linux 9 (and AlmaLinux / Rocky Linux 9) runs Exponential under Apache or PHP-FPM and under Exponential Velocity, the built-in application server, which runs on PHP 8.0 to 8.6 from its release 0.0.4.54 (until then it needed 8.1). See [PHP 8.0 support](bc/6.0/php-8.0-support.md) and the engine's [PHP 8.0 and Red Hat Enterprise Linux](https://github.com/se7enxweb/exponential-velocity/blob/main/docs/rhel.md) page.
 
 PHP 7.4 is usable again from 6.0.15, without support, as a bridge for organizations that cannot change the PHP of their servers yet. The kernel and the bundled extensions run on it; Velocity, Exponential Layouts and a few extensions that need PHP 8 are left out. Composer chooses the right packages for each PHP version through the metapackage [se7enxweb/exponential-php-floor](https://github.com/se7enxweb/exponential-php-floor). Why the project does this, what works on PHP 7.4, how security is kept and the end-of-life stance: [Why Exponential supports PHP 7.4](help/why-exponential-supports-php-7-4.md). PHP 7.4 itself has had no security fixes from the PHP project since November 2022, so run it only where your operating system vendor or host still patches it, and plan the move to PHP 8.
 
@@ -644,7 +644,7 @@ Exponential is plain PHP and a database: no compiled code of its own and no tie 
 | **Windows** (Windows Server 2022 and 2025, Windows 10 and 11) | the official PHP for Windows behind IIS (FastCGI and URL Rewrite, a ready `web.config`), Apache, or Velocity with its portable worker pool; SQL Server and every other engine | [Exponential on Windows](help/exponential-on-windows.md) |
 | **Containers** | Official images on `ghcr.io/se7enxweb/exponential` (Apache with PHP-FPM or Velocity, PHP 8.0 to 8.5) and Velocity's own on `ghcr.io/se7enxweb/exponential-velocity`, for amd64 and arm64 | [Containers](#containers) |
 
-**What the CI proves.** The kernel's test suites run on every push on PHP 8.1 to 8.5, with syntax and boot checks on
+**What the CI proves.** The kernel's test suites run on every push on PHP 8.1 to 8.6, with syntax and boot checks on
 PHP 8.0 and 7.4, against MySQL, PostgreSQL 13 to 19, MongoDB, Oracle and SQL Server 2017 to 2025; the SQL Server
 driver also runs on Windows against LocalDB. Velocity's own CI runs its portable pool on Windows Server 2022 and 2025
 (x64 and x86) on every push.
@@ -775,7 +775,7 @@ LoveStack repository had not been updated in over seven months (last commit 23 F
 v2025.03.1 on 1 March 2025, supporting PHP up to 8.3), which has left many users wondering about the future of the
 distribution and its unique features. Those features have been carefully documented and rebuilt in the Exponential
 6.0.15 distribution (this GitHub main repository), so everyone can use the modern Exponential features and the
-LoveStack improvements together, as one stack, on PHP 8.1 to 8.5. Bringing them into Exponential keeps them
+LoveStack improvements together, as one stack, on PHP 8.1 to 8.6. Bringing them into Exponential keeps them
 available and maintained for everyone, with full credit to Mugo Web.
 
 #### What you gain

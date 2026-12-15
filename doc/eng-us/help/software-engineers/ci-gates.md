@@ -26,7 +26,7 @@ summarizes [Continuous integration](../../bc/6.0/ci.md), which has the full tabl
 | Workflow | Runs on | What | Blocks |
 |---|---|---|---|
 | Quality (`quality.yml`) | every push to `main` and every pull request to it | syntax of changed PHP and JavaScript, file manifest, commit messages, code style, PHPStan, sniff tests, PHP 8.0 syntax, install and boot | yes; code style warns, the manifest warns on a pull request |
-| PHPUnit (`phpunit.yml`) | every push and pull request, no paths filter | DB-less PHPUnit on PHP 8.1 to 8.5; database tests on MySQL 8.0 and PostgreSQL 15 (PHP 8.3) | yes |
+| PHPUnit (`phpunit.yml`) | every push and pull request, no paths filter | DB-less PHPUnit on PHP 8.1 to 8.6; database tests on MySQL 8.0 and PostgreSQL 15 (PHP 8.3) | yes |
 | Performance (`performance.yml`) | changes to PHP, templates, settings, the German translation or the benchmark | the micro benchmark against `tests/benchmark/baseline.json` | no |
 | CI health (`ci-health.yml`) | Mondays, and by hand | a report of pass rates, failing steps, failing and flaky tests | no |
 

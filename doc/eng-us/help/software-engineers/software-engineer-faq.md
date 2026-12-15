@@ -21,8 +21,8 @@ Short answers, each with the page that has the details.
 
 ## Platform
 
-**Which PHP versions?** PHP 8.0 to 8.5. CI checks every file with PHP 8.0 and boots the kernel on it; PHPUnit runs on
-8.1 to 8.5 ([CI gates](ci-gates.md)).
+**Which PHP versions?** PHP 8.0 to 8.6. CI checks every file with PHP 8.0 and boots the kernel on it; PHPUnit runs on
+8.1 to 8.6 ([CI gates](ci-gates.md)).
 
 **Is it built on Symfony or Laravel?** No. The kernel is its own framework. The Symfony platform products embed it
 through the legacy bridge ([Symfony and the legacy bridge](../creators/app-creators/symfony-and-the-legacy-bridge.md)).

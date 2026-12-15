@@ -59,7 +59,7 @@ und `SECURITY.md`:
 - **Veröffentlichte Versionen ändern sich nie**: Eine Korrektur kommt als nächste Version, nicht als korrigierte Kopie
   einer alten ([Quellcodeverwaltung und Releases](../../../../standards/versionsverwaltung-und-releases.md)).
 - **Vertrauliche Meldungen von Schwachstellen**: eine erste Antwort innerhalb eines Werktags.
-- **PHP**: 8.0 bis 8.5 unterstützt; die CI führt die Tests unter 8.1 bis 8.5 aus und prüft, dass 8.0 startet.
+- **PHP**: 8.0 bis 8.6 unterstützt; die CI führt die Tests unter 8.1 bis 8.6 aus und prüft, dass 8.0 startet.
 - **Kein SLA** wird vom Projekt für den allgemeinen Support veröffentlicht ([SLA-Optionen](../../../hosting/geschaeft/sla-optionen-fuer-exponential-hosting.md)).
 
 SUP-03 ist also eine Zusage, die der Lieferant machen kann (Zeit bis zum Einspielen eines Release); eine Zusage zur Zeit

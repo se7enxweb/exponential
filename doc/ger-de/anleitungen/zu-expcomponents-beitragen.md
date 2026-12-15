@@ -95,7 +95,7 @@ Sie gibt nichts aus, wenn jede Datei sauber ist.
 
 ## Die Tests auf jeder unterstützten PHP-Version ausführen
 
-Der Kernel unterstützt PHP 8.0 bis 8.5 und läuft auf 7.4; seine Bibliotheken müssen das auch. Das CI eines Forks führt
+Der Kernel unterstützt PHP 8.0 bis 8.6 und läuft auf 7.4; seine Bibliotheken müssen das auch. Das CI eines Forks führt
 die Suite auf jeder Version (7.4, 8.0, 8.1, 8.2, 8.3, 8.4 und 8.5) bei jedem Push und Pull-Request aus. Lokal führen
 Sie mindestens die älteste und die neueste Version aus, die Sie haben:
 

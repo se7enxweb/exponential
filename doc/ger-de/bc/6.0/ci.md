@@ -21,7 +21,7 @@ ist die Karte drumherum.
 | Workflow | Läuft bei | Jobs | Blockiert |
 |---|---|---|---|
 | `quality.yml` (Quality) | jedem Push auf `main` und jedem Pull Request dorthin, und von Hand | **Syntax, manifest, commit messages, code style** (PHP 8.3, Node.js 22), **PHPStan** (PHP 8.3), **Code style sniff tests** (PHP 8.4), **PHP 8.0 (oldest supported) syntax and boot** | ja; der Code-Stil ist eine Warnung, und das Dateimanifest ist bei einem Pull Request eine Warnung (blockierend bei einem Push auf `main`) |
-| `phpunit.yml` (PHPUnit) | jedem Push auf `main` und jedem Pull Request dorthin (kein Pfadfilter: Die Tests lesen auch Templates, Stylesheets, Skripte, Übersetzungen, Einstellungen und Dokumentation), und von Hand | **PHPUnit (PHP 8.1 to 8.5)**, eine Matrix ohne Datenbank; **Database tests** auf MySQL 8.0 und PostgreSQL 15 (PHP 8.3) | ja |
+| `phpunit.yml` (PHPUnit) | jedem Push auf `main` und jedem Pull Request dorthin (kein Pfadfilter: Die Tests lesen auch Templates, Stylesheets, Skripte, Übersetzungen, Einstellungen und Dokumentation), und von Hand | **PHPUnit (PHP 8.1 to 8.6)**, eine Matrix ohne Datenbank; **Database tests** auf MySQL 8.0 und PostgreSQL 15 (PHP 8.3) | ja |
 | `performance.yml` (Performance) | einem Push oder Pull Request, der PHP, Templates, `settings/`, die deutsche Übersetzung oder `tests/benchmark/` ändert | **Micro benchmark (PHP 8.5)** gegen `tests/benchmark/baseline.json`; ein Messpunkt über der Schwelle wird noch einmal gemessen, und nur der zweite Lauf zählt | nein (`continue-on-error`) |
 | `ci-health.yml` (CI health) | montags 06:17 UTC, und von Hand | **CI health report** | nein; er berichtet nur |
 
@@ -126,7 +126,7 @@ Wie es der CI entspricht:
 
 Verbleibende Unterschiede, und warum:
 
-- **Eine PHP-Version für PHPUnit.** Die CI führt PHPUnit unter PHP 8.1 bis 8.5 aus, mit PHPUnit 10.5 (8.1), 11.5 (8.2,
+- **Eine PHP-Version für PHPUnit.** Die CI führt PHPUnit unter PHP 8.1 bis 8.6 aus, mit PHPUnit 10.5 (8.1), 11.5 (8.2,
   8.3) und 13 (8.4, 8.5), bei jedem Lauf neu aufgelöst. Das lokale Gate führt PHP 8.5 gegen das `vendor/` der
   Installation aus (PHPUnit 13, das PHP 8.4 braucht). Ein Test, der nur an der API eines alten PHPUnit oder am
   Verhalten von PHP 8.1 bis 8.3 scheitert, wird nur in der CI gefunden. Die Syntax wird lokal mit 8.0 und 8.3 geprüft,

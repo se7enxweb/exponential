@@ -126,7 +126,7 @@ nimmt die Aktualisierung wieder zurück.
 
 | Datenbank | PHP-Erweiterung | Datentabellen-Engine | Importquelle | Betriebssysteme | In der CI getestet | xne-Aktualisierung getestet |
 |---|---|---|---|---|---|---|
-| SQLite 3 | `sqlite3` | `sqlite` | die SQL-Quelle von SQLI Import (`pdo_sqlite`) | Linux, Windows (CI), macOS | Treibertests, PHP 8.1 bis 8.5; eine ganze Site unter Windows | **ja**: 6.0.14 auf main und zurück, unter Linux und im Windows-Job |
+| SQLite 3 | `sqlite3` | `sqlite` | die SQL-Quelle von SQLI Import (`pdo_sqlite`) | Linux, Windows (CI), macOS | Treibertests, PHP 8.1 bis 8.6; eine ganze Site unter Windows | **ja**: 6.0.14 auf main und zurück, unter Linux und im Windows-Job |
 | PostgreSQL | `pgsql` | `postgresql` | SQL-Quelle (`pdo_pgsql`), benannte Verbindung | Linux, Windows | Datenbanktests auf 13, 15, 18, 19; DFS auf 13 bis 19 | **ja**: 6.0.14 auf main und zurück, und ein Fehler zurückgerollt |
 | MongoDB | `mongodb` und die Bibliothek `mongodb/mongodb`; PHP 8.2 und neuer | `mongodb` | die MongoDB-Quelle von SQLI Import | Linux, Windows | Adaptertests; MongoDB 8.0 im DFS-Job | **ja**, ein Beweislauf: ein vollständiges Upgrade einer Kickstarter-Site und ein exaktes `xne rollback` ([Upgrade mit xne](../anleitungen/aktualisieren-mit-xne.md#datenbanken)) |
 | MariaDB | `mysqli` | `mysql` | SQL-Quelle (`pdo_mysql`), benannte Verbindung | Linux, Windows | über die MySQL-Jobs (derselbe Treiber) | **ja**: 6.0.14 auf main und zurück, und ein Fehler zurückgerollt (die Integrationssuite von xne läuft auf MariaDB) |

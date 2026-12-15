@@ -57,7 +57,7 @@ Kerntabelle in `ibexa_*` um (Abschnitte [16.5.6](#1656-die-datenbank-generation-
 Site-Distribution, die von 7x gepflegt wird: Exponential Layouts, das Design der Netgen Media Site, Netgen Tags, die Netgen
 Site API und eine Administrationsoberfläche auf einer Ibexa-kompatiblen Symfony-Plattform, deren Pakete se7enxweb-Forks
 sind. Ihre GitHub-Beschreibung nennt sie „Platform v2/v3/v4/v5 + Exponential v6.x (Legacy) + Netgen Media Site + NG Layouts + Symfony
-7.4/5.4/3.4 PHP 8.0-8.5“. Sie ist nicht ein Stack, sondern eine Linie je Plattformgeneration, jede auf einem eigenen
+7.4/5.4/3.4 PHP 8.0-8.6“. Sie ist nicht ein Stack, sondern eine Linie je Plattformgeneration, jede auf einem eigenen
 Branch mit einer eigenen Tag-Serie; abgelesen aus der `composer.json` jedes Release-Tags:
 
 | Nexus-Linie (Tags) | Plattformgeneration | Symfony | PHP (`composer.json`) | Legacy-Kernel enthalten |
@@ -80,7 +80,7 @@ Referenzinstallation hinter diesem Handbuch (SQLite, Symfony 7.4, `se7enxweb/exp
 Neben Nexus gibt es schlichte Distributionen ohne die Demo-Site: `se7enxweb/exponential-platform` (3.2.9, „runs the
 Exponential Platform kernel on Symfony 5.1/5.4 LTS (full-stack, single kernel — no LegacyBridge)“),
 `se7enxweb/oss` (das 3.3-Metapaket, `replace: ibexa/oss`), `se7enxweb/exponential-platform-v4x-dxp-skeleton`
-(4.6.x, PHP 8.0 bis 8.5 (PHP 7.4 ohne Support nutzbar), Symfony 5.4) und `se7enxweb/exponential-platform-dxp-skeleton` mit dem Metapaket
+(4.6.x, PHP 8.0 bis 8.6 (PHP 7.4 ohne Support nutzbar), Symfony 5.4) und `se7enxweb/exponential-platform-dxp-skeleton` mit dem Metapaket
 `se7enxweb/exponential-platform-dxp` (Platform v5, PHP 8.3 oder neuer, Symfony 7.4). Die vollständige Paketliste steht in
 der [Paketübersicht der Plattform](../spezifikationen/6.0/platform-paketzuordnung.md); die Nexus-Linien werden in
 [Exponential Platform Nexus](../funktionen/6.0/plattform-nexus-starter.md) vorgestellt und die Skeletons auf der Seite
@@ -108,7 +108,7 @@ Drei Tatsachen entscheiden, wie eine Migration zu diesen Zielen funktioniert:
 ### Ziel B: Exponential 6.0, allein oder als Exponential Platform Legacy
 
 **Exponential 6.0** ist der Legacy-Kernel in diesem Repository: Composer-Paket `se7enxweb/exponential`, Typ
-`ezpublish-legacy`, `lib/version.php` 6.0.15, PHP 8.0 bis 8.5 (PHP 7.4 ohne Support nutzbar), fünf Datenbank-Engines, INI-Einstellungen, TPL-Templates,
+`ezpublish-legacy`, `lib/version.php` 6.0.15, PHP 8.0 bis 8.6 (PHP 7.4 ohne Support nutzbar), fünf Datenbank-Engines, INI-Einstellungen, TPL-Templates,
 die Legacy-Administrationsoberfläche und Exponential Velocity als eigener Webserver ([Kapitel 1](01-einfuehrung.md)).
 
 **Exponential Platform Legacy** (`se7enxweb/exponential-platform-legacy`) ist die Hybridlösung: Die README ihrer
@@ -371,7 +371,7 @@ Die Reihenfolge der Arbeit, auf einer Kopie des Projekts:
    Build-Skript des Projekts, dann `php bin/console assets:install --symlink --relative public`).
 
 Versionsbedingungen: PHP ist die erste Hürde. Nexus `1.3.0.x` verweigert PHP unter 8.4; das v5-Skeleton unter 8.3; das
-4.6-Skeleton akzeptiert 7.4 bis 8.5; die 3.x-Forks 7.3 bis 8.5. Unter PHP 8.4 oder 8.5 brauchen die älteren Stacks die
+4.6-Skeleton akzeptiert 7.4 bis 8.6; die 3.x-Forks 7.3 bis 8.5. Unter PHP 8.4 oder 8.5 brauchen die älteren Stacks die
 [Framework-Forks](../funktionen/6.0/plattform-php85-framework-forks.md), und der Layouts-2.0-Stack braucht den
 [Fork von layouts-core](../funktionen/6.0/plattform-layouts-core-fork.md). Die PHP-Migrationsanleitungen des Herstellers
 ([8.0](https://www.php.net/manual/en/migration80.php) bis [8.5](https://www.php.net/manual/en/migration85.php)) gelten

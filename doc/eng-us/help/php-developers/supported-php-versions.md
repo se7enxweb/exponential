@@ -1,5 +1,5 @@
 ---
-title: "Supported PHP versions: 7.4 to 8.5"
+title: "Supported PHP versions: 7.4 to 8.6"
 audience: php-developer, developer
 category: php-development
 order: 50
@@ -7,12 +7,12 @@ summary: Which PHP versions Exponential 6 supports and how each is tested - PHP 
 keywords: PHP 8.0, PHP 8.1, PHP 8.2, PHP 8.3, PHP 8.4, PHP 8.5, supported PHP versions, composer.json, php constraint, RHEL 9, CI matrix, PHPUnit versions, Velocity 0.0.4.54, PHP 7.4
 type: help
 ---
-# Supported PHP versions: 7.4 to 8.5
+# Supported PHP versions: 7.4 to 8.6
 
-> **Supported: PHP 8.0 to 8.5. Usable without support: PHP 7.4 (Exponential 6.0.15 and later).** [Why Exponential supports PHP 7.4](../why-exponential-supports-php-7-4.md)
+> **Supported: PHP 8.0 to 8.6. Usable without support: PHP 7.4 (Exponential 6.0.15 and later).** [Why Exponential supports PHP 7.4](../why-exponential-supports-php-7-4.md)
 
 This page is for PHP developers who need to know which PHP versions their code must run on. Exponential 6 runs on
-PHP 8.0 to 8.5 (PHP 7.4 usable without support). The oldest version decides what syntax and functions you may use; the newest decides which
+PHP 8.0 to 8.6 (PHP 7.4 usable without support). The oldest version decides what syntax and functions you may use; the newest decides which
 deprecations you must avoid.
 
 ## Contents
@@ -37,7 +37,7 @@ The ranges for 8.6 to 8.8 look forward; those versions do not exist yet and are 
 extensions are `dom`, `libxml`, `mbstring`, `pcre`, `json`, `iconv`, `reflection`, `session`, `spl` and `simplexml`;
 database and image extensions are in `suggest`.
 
-Exponential Velocity, the application server, runs on PHP 8.0 to 8.5 from its release 0.0.4.54
+Exponential Velocity, the application server, runs on PHP 8.0 to 8.6 from its release 0.0.4.54
 ([Velocity is part of Exponential 6.0.15](../velocity-is-part-of-exponential-6-0-15.md)). The kernel requires it,
 together with the other packages that need PHP 8, through the metapackage `se7enxweb/exponential-php-floor`, whose
 version for PHP 7.4 leaves them out ([Why Exponential supports PHP 7.4](../why-exponential-supports-php-7-4.md)).

@@ -67,7 +67,7 @@ answer "within one business day". Older lines (5.x and before) are not supported
 
 ## Tests and continuous integration
 
-- The test suites run on PHP 8.1 to 8.5 on every push and pull request, and PHP 8.0 is checked to boot
+- The test suites run on PHP 8.1 to 8.6 on every push and pull request, and PHP 8.0 is checked to boot
   ([Who is the Exponential Foundation?](../../../who-is-the-exponential-foundation.md#the-support-commitment),
   [Testing and CI](../../../../standards/testing-and-ci.md)).
 - Design tests hold accessibility rules of the admin4 design ([Accessibility standards](../../../../standards/accessibility.md)).

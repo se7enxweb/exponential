@@ -38,7 +38,7 @@ Ja: zuerst ein Pilot, dann weitere Websites, Sprachen und Funktionen ([Einführu
 ## Technik
 
 **Worauf läuft es?**
-PHP 8.0 bis 8.5, fast jedes Betriebssystem, SQLite oder einer von fünf Datenbankservern, Velocity oder ein klassischer
+PHP 8.0 bis 8.6, fast jedes Betriebssystem, SQLite oder einer von fünf Datenbankservern, Velocity oder ein klassischer
 Webserver ([Hosting und Datenbank auswählen](planung/hosting-und-datenbank-auswaehlen.md)).
 
 **Brauchen wir einen Datenbankserver?**

@@ -3,13 +3,13 @@ title: PHP-Versionen im Ökosystem
 audience: ecosystem, developer, admin, hosting
 category: ecosystem
 order: 31
-summary: Welche PHP-Versionen das Ökosystem von Exponential unterstützt - PHP 8.0 bis 8.5 für Exponential 6 und Velocity, was die CI testet, PHP 7 nur in alten Releases, das Ziel 8.6 und darüber hinaus und die eigenen PHP-Anforderungen der Platform-Linie.
+summary: Welche PHP-Versionen das Ökosystem von Exponential unterstützt - PHP 8.0 bis 8.6 für Exponential 6 und Velocity, was die CI testet, PHP 7 nur in alten Releases, das Ziel 8.6 und darüber hinaus und die eigenen PHP-Anforderungen der Platform-Linie.
 keywords: PHP-Versionen, PHP 8.0, PHP 8.5, PHP 8.6, PHP 7, RHEL 9, CI, Velocity, Platform-Linie, PHP-Anforderung in composer.json, PHP versions, platform line, composer.json php requirement
 type: help
 ---
 # PHP-Versionen im Ökosystem
 
-> **Unterstützt: PHP 8.0 bis 8.5. Ohne Support nutzbar: PHP 7.4 (Exponential 6.0.15 und neuer).** [Warum Exponential PHP 7.4 unterstützt](../../warum-exponential-php-7-4-unterstuetzt.md)
+> **Unterstützt: PHP 8.0 bis 8.6. Ohne Support nutzbar: PHP 7.4 (Exponential 6.0.15 und neuer).** [Warum Exponential PHP 7.4 unterstützt](../../warum-exponential-php-7-4-unterstuetzt.md)
 
 ## Inhalt
 
@@ -24,21 +24,21 @@ type: help
 |---|---|---|
 | 7.4 | Bis 6.0.7; ab 6.0.15 ohne Support nutzbar | `README.md` |
 | 8.0 | Unterstützt, sodass das mitgelieferte PHP von Red Hat Enterprise Linux 9 es betreibt, ab 0.0.4.54 auch unter Velocity | `README.md`, [Unterstützung für PHP 8.0](../../../bc/6.0/php-8.0-unterstuetzung.md) |
-| 8.1 bis 8.5 | Unterstützt, einschließlich Velocity | `README.md` |
+| 8.1 bis 8.6 | Unterstützt, einschließlich Velocity | `README.md` |
 | 8.6 und neuer | Von `composer.json` erlaubt (bis 8.8); das Projekt zielt auf "PHP 8.2, 8.3, 8.4, 8.5, 8.6 and beyond php9" | `composer.json`, `README.md` |
 
 Quelltabelle: [PHP-Versionen](../../wer-ist-die-exponential-foundation.md#php-versionen).
 
 ## Was die CI testet
 
-"The continuous integration runs the test suite on PHP 8.1 to 8.5 and checks that PHP 8.0 still boots, on every push
-to `main` and every pull request", die CI lässt also die Testsuite auf PHP 8.1 bis 8.5 laufen und prüft bei jedem Push
+"The continuous integration runs the test suite on PHP 8.1 to 8.6 and checks that PHP 8.0 still boots, on every push
+to `main` and every pull request", die CI lässt also die Testsuite auf PHP 8.1 bis 8.6 laufen und prüft bei jedem Push
 auf `main` und jedem Pull-Request, ob PHP 8.0 noch startet ([PHP-Versionen](../../wer-ist-die-exponential-foundation.md#php-versionen);
 [CI](../../../bc/6.0/ci.md)).
 
 ## Die Platform-Linie
 
-Die Symfony-Distributionen haben eigene PHP-Bereiche, zum Beispiel Nexus "Symfony 7.4/5.4/3.4 PHP 8.0-8.5
+Die Symfony-Distributionen haben eigene PHP-Bereiche, zum Beispiel Nexus "Symfony 7.4/5.4/3.4 PHP 8.0-8.6
 Compatibility", die DXP "PHP 8.3 and later" und Platform Legacy 2.5 "on PHP 8.1 and 8.2"
 ([Die Produkte im Einzelnen](../../wer-ist-die-exponential-foundation.md#die-produkte-im-einzelnen),
 [Das Ökosystem der Exponential-Plattform](../../../geschichte/oekosystem.md)). Prüfen Sie die `composer.json` der

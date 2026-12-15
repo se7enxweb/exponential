@@ -174,7 +174,7 @@ Exit codes: `0` success, `1` failure (bad option, unresolvable class or node),
 
 The check script `bin/check.sh` is the release gate (lint, translations, duplicate
 sources, PHPStan level 8, unit tests, requirements, CLI, view and POST tests);
-`.github/workflows/check.yml` runs it on PHP 8.1 to 8.5. It needs
+`.github/workflows/check.yml` runs it on PHP 8.1 to 8.6. It needs
 `EXPONENTIAL_ROOT` to point at an Exponential root.
 
 ## Related pages

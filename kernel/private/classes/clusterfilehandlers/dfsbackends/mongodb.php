@@ -32,7 +32,7 @@
  *    DBExecuteRetries tries, with a short bounded pause; the server selection waits DBLockTimeout seconds at most;
  *  - 64 bit integers for sizes and times, no 2038 limit.
  *
- * Usable on PHP 7.4 with ext-mongodb 1.11 or later, clean on PHP 8.0 to 8.5.
+ * Usable on PHP 7.4 with ext-mongodb 1.11 or later, clean on PHP 8.0 to 8.6.
  *
  * Settings: file.ini [eZDFSClusteringSettings] DBBackend=expDFSFileHandlerMongoDBBackend, DBHost (a host name, or a
  * whole mongodb:// or mongodb+srv:// connection string for a replica set), DBPort (default 27017), DBSocket (a Unix

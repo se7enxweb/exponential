@@ -31,7 +31,7 @@ Exponential 6.0.15 it is part of the default installation and protects a new sit
   <https://github.com/cjw-network/request-shield>. It stays a CJW Network project.
 - **Part of the default installation since 6.0.15**: the root `composer.json` requires the extension
   `exp_request_shield` (`se7enxweb/exp_request_shield` 0.0.1.1, GPL-2.0-or-later), which bundles the library (and a
-  PHP 7.4 build of it; PHP 7.4 to 8.5) and runs it from one hook line in `config.php`. A new installation gets that
+  PHP 7.4 build of it; PHP 7.4 to 8.6) and runs it from one hook line in `config.php`. A new installation gets that
   line from `config.php-RECOMMENDED`; an upgraded installation adds it itself, because `config.php` is never
   overwritten ([Upgrading to the request shield](../../../bc/6.0/request-shield.md)).
 - It **enforces as installed**: scanners, floods, stray form posts and system URLs are refused, and the sign-in and

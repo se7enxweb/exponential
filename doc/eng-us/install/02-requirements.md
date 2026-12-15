@@ -1,7 +1,7 @@
 # 2. Requirements
 
 This chapter lists what a machine needs before Exponential can be installed on it, and why each item is needed: the
-PHP version (7.4 to 8.5; 8.0 for Velocity and Layouts), every PHP extension with the place in the code that asks for
+PHP version (7.4 to 8.6; 8.0 for Velocity and Layouts), every PHP extension with the place in the code that asks for
 it, the `php.ini` settings the setup wizard checks, the database servers and their minimum versions, Composer, a web
 server, and notes for Red Hat Enterprise Linux 9 and its rebuilds, Debian and Ubuntu, and Plesk. It ends with what
 the documentation says about memory and disk. Everything here is taken from `composer.json`, `settings/setup.ini`,
@@ -49,7 +49,7 @@ good check (for the command line PHP).
 
 ### Versions
 
-> **Supported: PHP 8.0 to 8.5. Usable without support: PHP 7.4 (Exponential 6.0.15 and later).**
+> **Supported: PHP 8.0 to 8.6. Usable without support: PHP 7.4 (Exponential 6.0.15 and later).**
 > "Without support" means: the software is designed to be usable on PHP 7.4, but the project gives no bug-fix or security commitment specific to PHP 7.4, you use it at your own risk, and the features that need PHP 8 are not available there.
 
 | PHP | Status |
@@ -411,13 +411,13 @@ prints.
   another AppStream module stream: `dnf module list php`, then `dnf module reset php`, `dnf module enable php:8.3`
   and `dnf distro-sync`. The streams `php:8.1`, `php:8.2` and `php:8.3` run both Exponential and Velocity.
 - The Remi repository (`php:remi-8.x` module streams, or the parallel `php<XY>` packages under `/opt/remi`) provides
-  every version from 8.0 to 8.5. PECL extensions (`php-pecl-redis`, `php-pecl-apcu`, `php-pecl-mongodb`) and `oci8`
+  every version from 8.0 to 8.6. PECL extensions (`php-pecl-redis`, `php-pecl-apcu`, `php-pecl-mongodb`) and `oci8`
   come from EPEL, Remi or the vendor.
 - The service of the stock PHP-FPM is `php-fpm`; a Remi parallel install is `php<XY>-php-fpm`.
 
 ### PHP 8.0 and Red Hat Enterprise Linux
 
-From release 0.0.4.54 (20 October 2026) Exponential Velocity runs on PHP 8.0 to 8.5: the engine's `composer.json`
+From release 0.0.4.54 (20 October 2026) Exponential Velocity runs on PHP 8.0 to 8.6: the engine's `composer.json`
 requires `"php": ">=8.0"` (it was `>=8.1`), and nothing extra is needed on 8.0, no polyfill package and no
 extension. Exponential's `composer.json` requires the engine at `~0.0.4.57`, so `composer install` on PHP 8.0
 installs it too.

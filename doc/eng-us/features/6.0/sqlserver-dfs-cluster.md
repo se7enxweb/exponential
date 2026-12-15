@@ -39,7 +39,7 @@ the old xrowmssql extension is in it.
 | `kernel/clustering/dfssqlserver.php` | the gateway `index_cluster.php` loads for `CLUSTER_STORAGE_BACKEND` `dfssqlserver` |
 
 SQL Server 2017 or later, or Azure SQL Database or Managed Instance, is needed, with one of the PHP layers of the
-driver (on Linux over Microsoft's ODBC Driver 17 or 18). PHP 7.4 is usable; PHP 8.0 to 8.5 are clean. Tested on SQL
+driver (on Linux over Microsoft's ODBC Driver 17 or 18). PHP 7.4 is usable; PHP 8.0 to 8.6 are clean. Tested on SQL
 Server 2022 (Linux container), and in CI on 2017, 2019, 2022 and 2025.
 
 What SQL Server changes in the tables:

@@ -34,7 +34,7 @@
  *    alternatives becomes several LIKE patterns; OFFSET ... FETCH NEXT for the limits (hence 12.1);
  *  - NUMBER(19) sizes and times (kernel/sql/oracle/cluster_dfs_schema.sql), no 2038 limit.
  *
- * Usable on PHP 7.4, clean on PHP 8.0 to 8.5.
+ * Usable on PHP 7.4, clean on PHP 8.0 to 8.6.
  *
  * Settings: file.ini [eZDFSClusteringSettings] DBBackend=expDFSFileHandlerOracleBackend, DBName (the connect string:
  * Easy Connect host:port/service, a TNS alias or a full descriptor), DBUser, DBPassword, DBConnectRetries,

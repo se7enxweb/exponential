@@ -29,7 +29,7 @@ the git hooks and a PHP 8.0 binary for compatibility checks.
 
 | Tool | Why |
 |---|---|
-| PHP 8.0 or newer on the command line | the kernel supports 8.0 to 8.5; PHPUnit 13 in the installed `vendor/` needs 8.4 |
+| PHP 8.0 or newer on the command line | the kernel supports 8.0 to 8.6; PHPUnit 13 in the installed `vendor/` needs 8.4 |
 | Composer 2 | the dependencies and the development tools |
 | Git | the hooks and the change-based checks compare against `origin/main` |
 | Node.js (optional) | `node --check` of changed JavaScript in the pre-commit hook |

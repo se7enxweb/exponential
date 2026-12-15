@@ -59,7 +59,7 @@ and `SECURITY.md`:
 - **Published versions never change**: a fix arrives as the next version, not as a corrected copy of an old one
   ([Source control and releases](../../../../standards/source-control-and-releases.md)).
 - **Private vulnerability reports**: a first answer within one business day.
-- **PHP**: 8.0 to 8.5 supported; CI runs the tests on 8.1 to 8.5 and checks that 8.0 boots.
+- **PHP**: 8.0 to 8.6 supported; CI runs the tests on 8.1 to 8.6 and checks that 8.0 boots.
 - **No SLA** is published by the project for general support ([SLA options](../../../hosting/business/sla-options.md)).
 
 So SUP-03 is a promise the supplier can make (time to apply a release); a promise of time to *fix* a vulnerability

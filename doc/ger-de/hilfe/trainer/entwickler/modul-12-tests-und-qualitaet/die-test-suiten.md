@@ -49,7 +49,7 @@ Quelle: [Tests und Continuous Integration](../../../../standards/tests-und-ci.md
 3. **Ohne Datenbank** (3 Minuten). `vendor/bin/phpunit` führt jede Suite aus, wobei die Gruppe `database`
    ausgeschlossen ist. `tests/runtests.php --dsn <dsn> --db-per-test` läuft gegen eine Wegwerf-Datenbank, wie es der
    Datenbank-Job von CI tut.
-4. **CI** (3 Minuten). GitHub Actions führt die Suites unter PHP 8.1 bis 8.5 für jeden Push und jeden Pull Request
+4. **CI** (3 Minuten). GitHub Actions führt die Suites unter PHP 8.1 bis 8.6 für jeden Push und jeden Pull Request
    auf `main` aus; ein roter Lauf blockiert.
 5. **Nur die Tests einer Änderung** (2 Minuten). `tests/test-map.json` ordnet Quelldateien den Tests zu, die sie
    abdecken; der vollständige Lauf bleibt die Prüfung vor einem Release.

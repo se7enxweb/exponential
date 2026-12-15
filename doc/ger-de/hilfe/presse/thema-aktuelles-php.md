@@ -3,7 +3,7 @@ title: "Thema: aktuelles PHP"
 audience: press
 category: press-media
 order: 72
-summary: Ein Themenbeitrag darüber, wie eine alte PHP-Codebasis auf aktuellem PHP gehalten wird - PHP 8.0 bis 8.5 unterstützt, PHP 7.4 ab 6.0.15 ohne Support nutzbar, die CI-Matrix, die Ziele über PHP 9 hinaus und die unterwegs gepatchten Forks von Bibliotheken - mit Daten, Quellen und den Aussagen, die Sie vermeiden sollten.
+summary: Ein Themenbeitrag darüber, wie eine alte PHP-Codebasis auf aktuellem PHP gehalten wird - PHP 8.0 bis 8.6 unterstützt, PHP 7.4 ab 6.0.15 ohne Support nutzbar, die CI-Matrix, die Ziele über PHP 9 hinaus und die unterwegs gepatchten Forks von Bibliotheken - mit Daten, Quellen und den Aussagen, die Sie vermeiden sollten.
 keywords: Thema, PHP, PHP 8, PHP 8.4, PHP 8.5, PHP 7.4, Kompatibilität, Modernisierung, CI, Zeta Components, Upgrades, technische Schulden, story, compatibility, modernization, upgrades, technical debt
 type: help
 ---
@@ -22,11 +22,11 @@ eine Geschichte über beständige, sichtbare Pflege.
 
 ## Das Thema in einem Absatz
 
-Exponential 6 unterstützt PHP 8.0 bis 8.5 (PHP 7.4 ohne Support nutzbar); PHP 8.0 wird beibehalten, damit das mitgelieferte PHP von Red Hat Enterprise
+Exponential 6 unterstützt PHP 8.0 bis 8.6 (PHP 7.4 ohne Support nutzbar); PHP 8.0 wird beibehalten, damit das mitgelieferte PHP von Red Hat Enterprise
 Linux 9 es ausführen kann, und PHP 7.4 ist ab 6.0.15 ohne Support für Websites nutzbar, die noch nicht umziehen können. „Current releases are primarily aimed at
 easing the requirements to support current versions of the PHP language like PHP 8.2, 8.3, 8.4, 8.5, 8.6 and beyond
 php9“ (README) – aktuelle Releases sollen vor allem die Unterstützung aktueller PHP-Versionen bis über PHP 9 hinaus
-erleichtern. Die kontinuierliche Integration führt die Testsuite auf PHP 8.1 bis 8.5 aus und prüft bei jedem Push und
+erleichtern. Die kontinuierliche Integration führt die Testsuite auf PHP 8.1 bis 8.6 aus und prüft bei jedem Push und
 Pull Request, dass PHP 8.0 noch startet ([PHP-Versionen](../wer-ist-die-exponential-foundation.md#php-versionen)).
 
 ## Was neu ist, und seit wann
@@ -41,9 +41,9 @@ Pull Request, dass PHP 8.0 noch startet ([PHP-Versionen](../wer-ist-die-exponent
 
 | Fakt | Quelle |
 |---|---|
-| PHP 8.0 bis 8.5 unterstützt, Velocity eingeschlossen (ab seinem Release 0.0.4.54) | [PHP-Versionen](../wer-ist-die-exponential-foundation.md#php-versionen) |
+| PHP 8.0 bis 8.6 unterstützt, Velocity eingeschlossen (ab seinem Release 0.0.4.54) | [PHP-Versionen](../wer-ist-die-exponential-foundation.md#php-versionen) |
 | `composer.json` erlaubt bis zu PHP 8.8 | ebenda |
-| CI auf PHP 8.1 bis 8.5, Startprüfung mit PHP 8.0 | [CI](../../bc/6.0/ci.md) |
+| CI auf PHP 8.1 bis 8.6, Startprüfung mit PHP 8.0 | [CI](../../bc/6.0/ci.md) |
 | 7x pflegt gepatchte Forks der Zeta Components und hat Sicherheits-Pull-Requests an das Ursprungsprojekt geschickt | [Der PHP-Stack, auf dem es steht](../wer-ist-die-exponential-foundation.md#der-php-stack-auf-dem-es-steht-und-dem-es-etwas-zurückgibt) |
 
 ## Was Sie nicht behaupten sollten

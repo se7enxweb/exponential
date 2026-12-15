@@ -45,7 +45,7 @@ Quellen: [Qualitätsprüfungen](../../../../funktionen/6.0/qualitaetspruefungen.
 
 1. **Was CI prüft** (4 Minuten). Der Quality-Workflow: PHP-Syntax geänderter Dateien, JavaScript-Syntax, das
    Dateimanifest, Commit-Nachrichten, PHPStan (blockierend), Codestil (Warnung). Der PHPUnit-Workflow: die Suites
-   unter PHP 8.1 bis 8.5 und ein Datenbank-Job.
+   unter PHP 8.1 bis 8.6 und ein Datenbank-Job.
 2. **Das Manifest** (3 Minuten). `share/filelist.md5` führt eine Prüfsumme pro Datei der Distribution; die
    Upgrade-Prüfung vergleicht Installationen damit. Eine Kernel-Änderung lässt es unverändert: Nach jedem Merge führt ein
    Workflow `php bin/php/checkmanifest.php --refresh` auf main aus und committet das Ergebnis (`make manifest-refresh`

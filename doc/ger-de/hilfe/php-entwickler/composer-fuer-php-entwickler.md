@@ -3,7 +3,7 @@ title: Composer für PHP-Entwickler
 audience: php-developer, developer
 category: php-development
 order: 460
-summary: Wie Exponential Composer verwendet - die Wurzel-composer.json mit PHP 8.0 bis 8.5 (PHP 7.4 ohne Support nutzbar), benötigte Erweiterungen und Pakete, der Hook legacy-scripts, der Autoloads neu generiert, das Installer-Plugin, das Erweiterungen nach extension/ legt, composer.dev.json für die Entwicklungswerkzeuge, die eigene composer.json einer Erweiterung, Versionseinschränkungen und was Sie mit vendor/ nicht tun sollten.
+summary: Wie Exponential Composer verwendet - die Wurzel-composer.json mit PHP 8.0 bis 8.6 (PHP 7.4 ohne Support nutzbar), benötigte Erweiterungen und Pakete, der Hook legacy-scripts, der Autoloads neu generiert, das Installer-Plugin, das Erweiterungen nach extension/ legt, composer.dev.json für die Entwicklungswerkzeuge, die eigene composer.json einer Erweiterung, Versionseinschränkungen und was Sie mit vendor/ nicht tun sollten.
 keywords: Composer, Versionseinschränkung, Tilde, PHP-Einschränkung, Entwicklungswerkzeuge, Erweiterung paketieren, composer.json, Packagist, se7enxweb, exponential-legacy-installer, ezpublish-legacy-extension, require, require-dev, suggest, post-install-cmd, legacy-scripts, composer.dev.json, .devtools, version constraint, tilde, PHP constraint, vendor
 type: help
 ---
@@ -68,7 +68,7 @@ PHP_CodeSniffer, PHPCompatibility und PHPStan stehen **nicht** im `require-dev` 
 
 - `type` sorgt dafür, dass der Installer sie nach `extension/` legt; der Verzeichnisname ist der Teil des Paketnamens
   nach dem `/`, sofern `extra.ezpublish-legacy-extension-name` keinen anderen nennt (`LegacyExtensionInstaller::getInstallPath()`).
-- Geben Sie `php` `^8.0` an, sofern Sie nicht mehr brauchen ([Unterstützte PHP-Versionen: 8.0 bis 8.5](unterstuetzte-php-versionen.md)).
+- Geben Sie `php` `^8.0` an, sofern Sie nicht mehr brauchen ([Unterstützte PHP-Versionen: 8.0 bis 8.6](unterstuetzte-php-versionen.md)).
 - Geben Sie die Bibliotheken an, die Ihr Code verwendet; liefern Sie kein `vendor/` innerhalb der Erweiterung aus.
 - Halten Sie die Versionen in `ezinfo.php` und `extension.xml` gleich dem Release
   ([composer.json für Erweiterungen](../erweiterungsentwicklung/teil-3-erweiterungsentwickler/composer-json-fuer-erweiterungen.md),

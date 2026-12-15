@@ -25,7 +25,7 @@ eigenen Workflows des Kernels in `.github/workflows/` sind ein erprobtes Vorbild
 | Workflow | Prüft |
 |---|---|
 | `quality.yml` | PHP- und JavaScript-Syntax geänderter Dateien, das Dateimanifest, Commit-Nachrichten, Code-Stil (Warnung), PHPStan |
-| `phpunit.yml` | PHPUnit auf PHP 8.1 bis 8.5 und einen Job mit MySQL und PostgreSQL |
+| `phpunit.yml` | PHPUnit auf PHP 8.1 bis 8.6 und einen Job mit MySQL und PostgreSQL |
 | `performance.yml` | einen Mikro-Benchmark gegen eine Baseline (nur Warnung) |
 | `ci-health.yml` | einen wöchentlichen Bericht über Erfolgsquoten und instabile Tests |
 
@@ -60,7 +60,7 @@ jobs:
       - run: vendor/bin/phpunit tests/
 ```
 
-Prüfen Sie die Syntax auf jeder PHP-Version, die der Kernel unterstützt (8.0 bis 8.5,
+Prüfen Sie die Syntax auf jeder PHP-Version, die der Kernel unterstützt (8.0 bis 8.6,
 [Anforderungen](../../../installation/02-voraussetzungen.md)), denn Installationen laufen auf allen davon.
 
 ## Tests gegen den Kernel

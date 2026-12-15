@@ -13,7 +13,7 @@ A clean Symfony project for Exponential Platform with no demo design. `composer 
 | Skeleton | Platform | Symfony | PHP | Node.js |
 |---|---|---|---|---|
 | `exponential-platform-dxp-skeleton` | v5 | 7.4 LTS | 8.3+ (8.3 or 8.5 recommended) | 20 LTS (guide states only 20 is tested) |
-| `exponential-platform-v4x-dxp-skeleton` | 4.6.x | 5.4 (`extra.symfony.require` is pinned to `5.4.*` so Flex cannot pick a mismatching version) | 7.4 to 8.5 | 20 LTS |
+| `exponential-platform-v4x-dxp-skeleton` | 4.6.x | 5.4 (`extra.symfony.require` is pinned to `5.4.*` so Flex cannot pick a mismatching version) | 7.4 to 8.6 | 20 LTS |
 
 The metapackage `se7enxweb/exponential-platform-dxp` was created on 2026-03-12 and, on 2026-03-21, its core and admin packages were switched to the se7enxweb forks (core tagged `v5.0.1.0`). In April 2026 it also replaced `ibexa/system-info`, `ibexa/admin-ui-assets` and `ibexa/fieldtype-richtext` with the se7enxweb packages and required the layouts-core fork. See the [package map](../../specifications/6.0/platform-package-map.md).
 
@@ -112,7 +112,7 @@ The guide (section 21) describes moving between engines: any database to SQLite 
 
 ## Limits
 
-- The v5 skeleton refuses PHP older than 8.3. The 4.6.x skeleton keeps PHP 8.0 to 8.5 (PHP 7.4 usable without support) and Symfony 5.4.
+- The v5 skeleton refuses PHP older than 8.3. The 4.6.x skeleton keeps PHP 8.0 to 8.6 (PHP 7.4 usable without support) and Symfony 5.4.
 - Node.js: the v5 skeleton guide says use Node 20 LTS only; the Nexus v5 starter requires Node 22. Follow the guide of the project you install.
 - A clone of the skeleton with `git clone` instead of `create-project` needs `composer install --keep-vcs` and the same steps in order.
 

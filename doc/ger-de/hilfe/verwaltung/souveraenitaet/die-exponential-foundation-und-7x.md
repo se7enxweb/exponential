@@ -41,7 +41,7 @@ Aus den Quellen, die auf der Seite der Foundation zitiert werden
   mit dem nächsten Release 6.0.x veröffentlicht; vertrauliche Meldungen erhalten innerhalb eines Werktags eine erste
   Antwort (SECURITY.md).
 - Veröffentlichte Versionen ändern sich nie.
-- Die unterstützten PHP-Versionen stehen in der README; die Testsuite läuft unter PHP 8.1 bis 8.5.
+- Die unterstützten PHP-Versionen stehen in der README; die Testsuite läuft unter PHP 8.1 bis 8.6.
 - Die Dokumentation ist freie Dokumentation im Repository.
 
 ## Was die Quellen nicht sagen

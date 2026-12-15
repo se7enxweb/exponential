@@ -54,7 +54,7 @@ this help center.
 - **Your choice of database.** MySQL and MariaDB, PostgreSQL, SQLite ([SQLite](../features/6.0/sqlite-database.md)),
   MongoDB ([MongoDB](../features/6.0/mongodb-database-support.md)) and Oracle; see
   [Database support](../help/database-support.md).
-- **Ordinary hosting.** PHP from 8.0 to 8.5 is supported, and 7.4 still runs it. A shared host with PHP and SQLite is
+- **Ordinary hosting.** PHP from 8.0 to 8.6 is supported, and 7.4 still runs it. A shared host with PHP and SQLite is
   enough to start; the optional Velocity server ([Velocity](../features/6.0/velocity-web-server.md)) runs the same
   site as a persistent application server.
 - **A static copy when you want one.** [Static publishing](../features/6.0/static-publishing.md) turns a site into

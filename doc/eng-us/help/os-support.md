@@ -11,7 +11,7 @@ type: help
 ---
 # Operating system support
 
-> **Supported: PHP 8.0 to 8.5. Usable without support: PHP 7.4 (Exponential 6.0.15 and later).** [Why Exponential supports PHP 7.4](why-exponential-supports-php-7-4.md)
+> **Supported: PHP 8.0 to 8.6. Usable without support: PHP 7.4 (Exponential 6.0.15 and later).** [Why Exponential supports PHP 7.4](why-exponential-supports-php-7-4.md)
 
 This page is for administrators choosing a machine for Exponential and for developers who want to know whether their
 own computer can run it. The short answer: **Exponential 6.0.x runs on almost any operating system that has PHP 7.4
@@ -94,7 +94,7 @@ If you run Exponential on a tier 3 system, please tell the project on the
 
 | Distribution | PHP 8 from | Notes |
 |---|---|---|
-| **Red Hat Enterprise Linux 9 and 10**, **Rocky Linux**, **AlmaLinux**, **Oracle Linux**, **CentOS Stream 9 and 10** | AppStream (PHP 8.0 stock in EL 9; module streams `php:8.1` to `php:8.3`), Remi (8.0 to 8.5) | the documented reference platform ([chapter 2](../install/02-requirements.md#29-operating-system-notes)); Velocity ships `.rpm` packages for EL 9 and EL 10; the EL 9 package installs on the stock PHP 8.0 |
+| **Red Hat Enterprise Linux 9 and 10**, **Rocky Linux**, **AlmaLinux**, **Oracle Linux**, **CentOS Stream 9 and 10** | AppStream (PHP 8.0 stock in EL 9; module streams `php:8.1` to `php:8.3`), Remi (8.0 to 8.6) | the documented reference platform ([chapter 2](../install/02-requirements.md#29-operating-system-notes)); Velocity ships `.rpm` packages for EL 9 and EL 10; the EL 9 package installs on the stock PHP 8.0 |
 | **Debian 12 and 13** | the distribution (8.2, 8.4), or Ondřej Surý's repository | Velocity ships `.deb` packages for both |
 | **Ubuntu 22.04 and 24.04** | the distribution (8.1, 8.3), or the `ondrej/php` PPA | Velocity ships `.deb` packages for both; the CI runs on Ubuntu |
 | **Alpine Linux** (musl) | `apk` (`php83-*` and others) | Velocity's CI proves the server on Alpine x86_64, aarch64 and i386; Velocity's extension manifest knows its packages |
@@ -229,7 +229,7 @@ The reference platform. Package names per family are in
 
 ### PHP 8.0 and Red Hat Enterprise Linux
 
-Exponential Velocity runs on PHP 8.0 to 8.5 from its release 0.0.4.54 (20 October 2026), with nothing extra on 8.0.
+Exponential Velocity runs on PHP 8.0 to 8.6 from its release 0.0.4.54 (20 October 2026), with nothing extra on 8.0.
 On RHEL 9 and its rebuilds the default AppStream PHP 8.0 works, with the el9 rpm (it depends on `php-cli >= 8.0`, no
 module stream to enable) or with Composer. On RHEL 8, whose default PHP is 7.2, enable the 8.0 stream
 (`dnf module enable php:8.0`) and use the phar or Composer; there is no el8 rpm. On PHP 8.0, AVIF image output (needs

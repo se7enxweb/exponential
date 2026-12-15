@@ -36,7 +36,7 @@ to the installation.
 
 ## 1. Install it on an existing site
 
-Requirements: Exponential 6.0 and PHP 7.4 to 8.5. Under Exponential Velocity the site needs the 6.0.15 line of
+Requirements: Exponential 6.0 and PHP 7.4 to 8.6. Under Exponential Velocity the site needs the 6.0.15 line of
 `index.php`, which runs the file named in `EXP_REQUEST_PREPEND_FILE`; on an older `index.php` the shield protects
 the PHP-FPM requests only. APCu is optional.
 

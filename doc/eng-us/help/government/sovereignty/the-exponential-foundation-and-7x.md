@@ -38,7 +38,7 @@ From the sources quoted on the Foundation's page ([The support commitment](../..
 - Exponential 6.0 is the maintained line; security fixes are made on the main branch and published with the next
   6.0.x release; private reports get a first answer within one business day (SECURITY.md).
 - Published versions never change.
-- Supported PHP versions are stated in the README; the test suite runs on PHP 8.1 to 8.5.
+- Supported PHP versions are stated in the README; the test suite runs on PHP 8.1 to 8.6.
 - The documentation is free documentation in the repository.
 
 ## What the sources do not say

@@ -58,7 +58,7 @@ model, the URLs and the editors' habits survive upgrades.
 | "Exponential 6.0 is the maintained line. Security fixes are made on the `main` branch ... and published with the next 6.0.x release" | `SECURITY.md` |
 | Private vulnerability reports go to security@se7enx.com, with "a first answer within one business day" | `SECURITY.md` |
 | "A published tag is never changed": a fix reaches you as the next release, not as a corrected copy | `SECURITY.md` |
-| The continuous integration runs the test suite on PHP 8.1 to 8.5 and checks that PHP 8.0 still boots, on every push and pull request | [The support commitment](../who-is-the-exponential-foundation.md#the-support-commitment) |
+| The continuous integration runs the test suite on PHP 8.1 to 8.6 and checks that PHP 8.0 still boots, on every push and pull request | [The support commitment](../who-is-the-exponential-foundation.md#the-support-commitment) |
 | Before an upgrade, the administration checks the database and the files against the release (**Setup > Upgrade check**) | [Upgrade check](../../guides/upgrade-check.md), [File consistency check](../../features/6.0/file-consistency-check.md) |
 
 **What it means for a business:** you know which version you run, you know a version never changes under you, and

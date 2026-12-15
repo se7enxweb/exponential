@@ -1,5 +1,5 @@
 ---
-title: "Unterstützte PHP-Versionen: 7.4 bis 8.5"
+title: "Unterstützte PHP-Versionen: 7.4 bis 8.6"
 audience: php-developer, developer
 category: php-development
 order: 50
@@ -7,12 +7,12 @@ summary: Welche PHP-Versionen Exponential 6 unterstützt und wie jede getestet w
 keywords: unterstützte PHP-Versionen, PHP-Einschränkung, CI-Matrix, PHPUnit-Versionen, PHP 8.0, PHP 8.1, PHP 8.2, PHP 8.3, PHP 8.4, PHP 8.5, supported PHP versions, composer.json, php constraint, RHEL 9, CI matrix, PHPUnit versions, Velocity 0.0.4.54, PHP 7.4
 type: help
 ---
-# Unterstützte PHP-Versionen: 7.4 bis 8.5
+# Unterstützte PHP-Versionen: 7.4 bis 8.6
 
-> **Unterstützt: PHP 8.0 bis 8.5. Ohne Support nutzbar: PHP 7.4 (Exponential 6.0.15 und neuer).** [Warum Exponential PHP 7.4 unterstützt](../warum-exponential-php-7-4-unterstuetzt.md)
+> **Unterstützt: PHP 8.0 bis 8.6. Ohne Support nutzbar: PHP 7.4 (Exponential 6.0.15 und neuer).** [Warum Exponential PHP 7.4 unterstützt](../warum-exponential-php-7-4-unterstuetzt.md)
 
 Diese Seite richtet sich an PHP-Entwickler, die wissen müssen, unter welchen PHP-Versionen ihr Code laufen muss.
-Exponential 6 läuft unter PHP 8.0 bis 8.5 (PHP 7.4 ohne Support nutzbar). Die älteste Version bestimmt, welche Syntax und welche Funktionen Sie
+Exponential 6 läuft unter PHP 8.0 bis 8.6 (PHP 7.4 ohne Support nutzbar). Die älteste Version bestimmt, welche Syntax und welche Funktionen Sie
 verwenden dürfen; die neueste bestimmt, welche Deprecations Sie vermeiden müssen.
 
 ## Inhalt
@@ -37,7 +37,7 @@ Die Bereiche für 8.6 bis 8.8 sind vorausschauend; diese Versionen gibt es noch 
 PHP-Erweiterungen sind `dom`, `libxml`, `mbstring`, `pcre`, `json`, `iconv`, `reflection`, `session`, `spl` und
 `simplexml`; Datenbank- und Bilderweiterungen stehen unter `suggest`.
 
-Exponential Velocity, der Anwendungsserver, läuft ab seinem Release 0.0.4.54 unter PHP 8.0 bis 8.5
+Exponential Velocity, der Anwendungsserver, läuft ab seinem Release 0.0.4.54 unter PHP 8.0 bis 8.6
 ([Velocity ist Teil von Exponential 6.0.15](../velocity-ist-teil-von-exponential-6-0-15.md)). Der Kernel verlangt ihn
 zusammen mit den anderen Paketen, die PHP 8 brauchen, über das Metapaket `se7enxweb/exponential-php-floor`, dessen
 Version für PHP 7.4 sie auslässt ([Warum Exponential PHP 7.4 unterstützt](../warum-exponential-php-7-4-unterstuetzt.md)).

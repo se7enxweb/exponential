@@ -11,7 +11,7 @@ type: help
 ---
 # Unterstützte Betriebssysteme
 
-> **Unterstützt: PHP 8.0 bis 8.5. Ohne Support nutzbar: PHP 7.4 (Exponential 6.0.15 und neuer).** [Warum Exponential PHP 7.4 unterstützt](warum-exponential-php-7-4-unterstuetzt.md)
+> **Unterstützt: PHP 8.0 bis 8.6. Ohne Support nutzbar: PHP 7.4 (Exponential 6.0.15 und neuer).** [Warum Exponential PHP 7.4 unterstützt](warum-exponential-php-7-4-unterstuetzt.md)
 
 Diese Seite richtet sich an Administratoren, die einen Rechner für Exponential auswählen, und an Entwickler, die wissen
 möchten, ob ihr eigener Computer es ausführen kann. Die kurze Antwort: **Exponential 6.0.x läuft auf fast jedem
@@ -99,7 +99,7 @@ eine Stufe auf.
 
 | Distribution | PHP 8 aus | Hinweise |
 |---|---|---|
-| **Red Hat Enterprise Linux 9 und 10**, **Rocky Linux**, **AlmaLinux**, **Oracle Linux**, **CentOS Stream 9 und 10** | AppStream (PHP 8.0 als Standard in EL 9; Modul-Streams `php:8.1` bis `php:8.3`), Remi (8.0 bis 8.5) | die dokumentierte Referenzplattform ([Kapitel 2](../installation/02-voraussetzungen.md#29-hinweise-zu-betriebssystemen)); Velocity liefert `.rpm`-Pakete für EL 9 und EL 10; das Paket für EL 9 lässt sich auf dem Standard-PHP 8.0 installieren |
+| **Red Hat Enterprise Linux 9 und 10**, **Rocky Linux**, **AlmaLinux**, **Oracle Linux**, **CentOS Stream 9 und 10** | AppStream (PHP 8.0 als Standard in EL 9; Modul-Streams `php:8.1` bis `php:8.3`), Remi (8.0 bis 8.6) | die dokumentierte Referenzplattform ([Kapitel 2](../installation/02-voraussetzungen.md#29-hinweise-zu-betriebssystemen)); Velocity liefert `.rpm`-Pakete für EL 9 und EL 10; das Paket für EL 9 lässt sich auf dem Standard-PHP 8.0 installieren |
 | **Debian 12 und 13** | die Distribution (8.2, 8.4) oder das Repository von Ondřej Surý | Velocity liefert `.deb`-Pakete für beide |
 | **Ubuntu 22.04 und 24.04** | die Distribution (8.1, 8.3) oder das PPA `ondrej/php` | Velocity liefert `.deb`-Pakete für beide; die CI läuft auf Ubuntu |
 | **Alpine Linux** (musl) | `apk` (`php83-*` und andere) | Velocitys CI weist den Server auf Alpine x86_64, aarch64 und i386 nach; Velocitys Erweiterungsmanifest kennt seine Pakete |
@@ -239,7 +239,7 @@ es läuft.
 
 ### PHP 8.0 und Red Hat Enterprise Linux
 
-Exponential Velocity läuft ab seinem Release 0.0.4.54 (20. Oktober 2026) unter PHP 8.0 bis 8.5, ohne Zusätze auf 8.0.
+Exponential Velocity läuft ab seinem Release 0.0.4.54 (20. Oktober 2026) unter PHP 8.0 bis 8.6, ohne Zusätze auf 8.0.
 Auf RHEL 9 und seinen Nachbauten funktioniert das Standard-PHP 8.0 aus AppStream, mit dem el9-RPM (es hängt von
 `php-cli >= 8.0` ab, kein Modul-Stream ist zu aktivieren) oder mit Composer. Auf RHEL 8, dessen Standard-PHP 7.2 ist,
 aktivieren Sie den Stream 8.0 (`dnf module enable php:8.0`) und verwenden das Phar oder Composer; ein el8-RPM gibt es

@@ -10,7 +10,7 @@ type: help
 ---
 # Requirements at a glance
 
-> **Supported: PHP 8.0 to 8.5. Usable without support: PHP 7.4 (Exponential 6.0.15 and later).** [Why Exponential supports PHP 7.4](../../why-exponential-supports-php-7-4.md)
+> **Supported: PHP 8.0 to 8.6. Usable without support: PHP 7.4 (Exponential 6.0.15 and later).** [Why Exponential supports PHP 7.4](../../why-exponential-supports-php-7-4.md)
 
 This page is for system administrators and support staff at a hosting company who need the requirements of
 Exponential 6.0.x in one place, and for product managers who must check that a plan can run it. It answers: what must

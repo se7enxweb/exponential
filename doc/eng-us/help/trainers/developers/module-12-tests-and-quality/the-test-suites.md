@@ -48,7 +48,7 @@ Source: [Testing and continuous integration](../../../../standards/testing-and-c
    `mongodb-live` (running servers).
 3. **Without a database** (3 minutes). `vendor/bin/phpunit` runs every suite with the `database` group excluded.
    `tests/runtests.php --dsn <dsn> --db-per-test` runs against a throwaway database, as CI's database job does.
-4. **CI** (3 minutes). GitHub Actions runs the suites on PHP 8.1 to 8.5 for every push and pull request to `main`;
+4. **CI** (3 minutes). GitHub Actions runs the suites on PHP 8.1 to 8.6 for every push and pull request to `main`;
    a red run blocks.
 5. **Only the tests of a change** (2 minutes). `tests/test-map.json` maps source files to the tests that cover them;
    the full run stays the check before a release.

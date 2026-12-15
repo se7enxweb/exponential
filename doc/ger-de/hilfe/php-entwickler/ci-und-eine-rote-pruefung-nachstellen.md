@@ -26,7 +26,7 @@ Maschine nachstellt. Die vollständige Referenz ist [Continuous Integration: die
 | Workflow | Läuft | Jobs | Blockiert |
 |---|---|---|---|
 | Quality (`quality.yml`) | bei jedem Push auf `main` und jedem Pull Request | Syntax, Manifest, Commit-Nachrichten, Code-Stil (PHP 8.3); PHPStan (8.3); Tests der Code-Stil-Sniffs (8.4); PHP-8.0-Syntax und Boot | ja; der Code-Stil ist eine Warnung, das Manifest bei Pull Requests eine Warnung |
-| PHPUnit (`phpunit.yml`) | bei jedem Push und Pull Request | PHPUnit ohne Datenbank unter PHP 8.1 bis 8.5; Datenbanktests auf MySQL 8.0 und PostgreSQL 15 (PHP 8.3) | ja |
+| PHPUnit (`phpunit.yml`) | bei jedem Push und Pull Request | PHPUnit ohne Datenbank unter PHP 8.1 bis 8.6; Datenbanktests auf MySQL 8.0 und PostgreSQL 15 (PHP 8.3) | ja |
 | Performance (`performance.yml`) | Änderungen an PHP, Templates, Einstellungen oder dem Benchmark | Mikro-Benchmark (PHP 8.5) gegen `tests/benchmark/baseline.json` | nein |
 | CI health (`ci-health.yml`) | montags und von Hand | ein Bericht über Erfolgsquoten und instabile Tests | nein |
 

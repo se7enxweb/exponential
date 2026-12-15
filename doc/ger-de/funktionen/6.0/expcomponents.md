@@ -106,7 +106,7 @@ Was das für die Produktlinie bedeutete:
   2026), andere hatten seit vielen Jahren kein Release: `configuration`, `debug`, `event-log`, `image-analysis` und
   `signal-slot` haben ihr letztes Tag im Original aus dem Jahr 2015. Ein Kernel, der ein Supportfenster verspricht,
   kann nicht auf Releases warten, die vielleicht nicht kommen.
-- **PHP 8.x.** Exponential unterstützt PHP 8.0 bis 8.5 und läuft auf PHP 7.4. Jede neue PHP-Version erklärt etwas für
+- **PHP 8.x.** Exponential unterstützt PHP 8.0 bis 8.6 und läuft auf PHP 7.4. Jede neue PHP-Version erklärt etwas für
   veraltet, das diese Bibliotheken tun (implizit nullbare Parameter, fehlende vorläufige Rückgabetypen, `null` an
   String-Funktionen). Eine Deprecation in einer Bibliothek wird zu einer Warnung in jedem Log jeder Site. Die Forks
   beheben sie dort, wo der Code ist, und ihre Tests laufen auf jeder PHP-Version, die der Kernel unterstützt.

@@ -69,7 +69,7 @@ Härtungsdurchgänge und nennt ihre Lücken.
 
 ## Tests und kontinuierliche Integration
 
-- Die Testsuiten laufen bei jedem Push und Pull Request auf PHP 8.1 bis 8.5, und für PHP 8.0 wird geprüft, dass es
+- Die Testsuiten laufen bei jedem Push und Pull Request auf PHP 8.1 bis 8.6, und für PHP 8.0 wird geprüft, dass es
   startet ([Wer ist die Exponential Foundation?](../../../wer-ist-die-exponential-foundation.md#die-zusage-zur-unterstützung),
   [Tests und CI](../../../../standards/tests-und-ci.md)).
 - Designtests sichern Regeln zur Barrierefreiheit des Designs admin4 ab

@@ -38,7 +38,7 @@ The hosting section names the building blocks of every plan ([Designing hosting 
 | Block | Decide |
 |---|---|
 | Engine | Exponential Velocity, or Apache or nginx with PHP-FPM |
-| PHP | Which versions in the supported range 8.0 to 8.5, and who chooses |
+| PHP | Which versions in the supported range 8.0 to 8.6, and who chooses |
 | Database | SQLite 3, PostgreSQL, MongoDB, MariaDB, Oracle or MySQL (the official order) |
 | Storage | A quota for `var/storage`, caches and logs |
 | Isolation | A system user and PHP-FPM pool per site, a VPS, a container or a dedicated machine |

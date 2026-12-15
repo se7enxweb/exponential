@@ -36,7 +36,7 @@ Verhaltensweisen von Oracle wichtig sind. Quellen:
   ([Datenbankunterstützung](../datenbankunterstuetzung.md#5-oracle)); das `README.md` der Erweiterung beschreibt einen
   Ausweichweg für 11.2 und 12.1, der nur durch ihre Unit-Tests abgedeckt ist. Planen Sie mit 19c.
 - Datenbankzeichensatz **AL32UTF8**. Der Treiber verbindet sich in AL32UTF8; `NLS_LANG` wird nicht gebraucht.
-- PHP 8.0 bis 8.5 mit **oci8** (PECL oci8 3.4 für PHP 8.4 und 8.5, 3.2 für 8.1 bis 8.3), gegen einen Oracle-Client gebaut;
+- PHP 8.0 bis 8.6 mit **oci8** (PECL oci8 3.4 für PHP 8.4 und 8.5, 3.2 für 8.1 bis 8.3), gegen einen Oracle-Client gebaut;
   der Instant Client genügt ([PHP-Erweiterungen je Engine](php-erweiterungen-je-engine.md#oracle-oci8-und-der-client)).
 - Oracle ist nicht in der CI des Projekts; reine Oracle-Kernel-Tests werden auf anderen Engines übersprungen. Testen Sie
   Upgrades auf einer Staging-Kopie.

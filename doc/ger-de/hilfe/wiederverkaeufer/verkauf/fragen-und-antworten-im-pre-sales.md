@@ -51,7 +51,7 @@ Budget and timeline
 | Was kostet die Lizenz? | Nichts: „Using Exponential under the terms of the GNU GPL is free of charge“; Sie bezahlen für Dienstleistungen | `README.md`; [Lizenzen für Käufer erklärt](../../geschaeft/lizenzen-fuer-kaeufer.md) |
 | Können wir Sie später verlassen? | Ja: Der Code steht unter der GPL, Ihre Inhalte liegen in einer Standarddatenbank, und wir übergeben alles | [Übergabe](../kunden/uebergabe.md), [Exponential sachlich vergleichen](../../geschaeft/exponential-sachlich-vergleichen.md#keine-herstellerbindung-punkt-für-punkt) |
 | Welche Datenbanken? | SQLite 3 (die Voreinstellung), PostgreSQL, MongoDB, MariaDB, Oracle, MySQL, in dieser Reihenfolge der Präferenz | [Datenbankunterstützung](../../datenbankunterstuetzung.md) |
-| Welche PHP-Versionen? | 8.0 bis 8.5 | [Anforderungen auf einen Blick](../../hosting/grundlagen/anforderungen-auf-einen-blick.md) |
+| Welche PHP-Versionen? | 8.0 bis 8.6 | [Anforderungen auf einen Blick](../../hosting/grundlagen/anforderungen-auf-einen-blick.md) |
 | Können wir mehrere Websites haben? | Ja, als Siteaccesses auf einer Installation, die sich Inhalte und Benutzer teilen, wo gewünscht | [Multisite-Angebote](../angebote/multisite-angebote.md) |
 | Welche Sprachen? | 368 Locale-Dateien für Inhalte; Übersetzungen der Administration in drei Unterstützungsstufen; Schreibrichtung von rechts nach links unterstützt | [Mehrsprachige Angebote](../angebote/mehrsprachige-angebote.md) |
 | Können wir online verkaufen? | Ja, ein Shop ist eingebaut; einiges (Lagerbestand, Gutscheine, Versandetiketten) ist nicht enthalten | [E-Commerce-Angebote](../angebote/e-commerce-angebote.md) |

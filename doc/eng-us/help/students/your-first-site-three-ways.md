@@ -61,7 +61,7 @@ With `exp:install` on its defaults, the database is **SQLite** in a file, so you
 
 | Need | Detail | Source |
 |---|---|---|
-| PHP | 8.0 to 8.5; check with `php -v` | [Requirements](../../INSTALL.md#2-requirements) |
+| PHP | 8.0 to 8.6; check with `php -v` | [Requirements](../../INSTALL.md#2-requirements) |
 | PHP settings | `memory_limit` at least `64M`, `date.timezone` set | [Requirements](../../INSTALL.md#2-requirements) |
 | Composer | version 2 | [Getting started](../../guides/getting-started.md#1-what-you-need) |
 | Git | 2.28 or later, only for Git clones | [Develop with Git](../develop-with-git.md#what-you-need) |

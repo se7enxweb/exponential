@@ -94,7 +94,7 @@ It prints nothing when every file is clean.
 
 ## Run the tests on every supported PHP version
 
-The kernel supports PHP 8.0 to 8.5 and runs on 7.4; its libraries must too. The CI of a fork runs the suite on each
+The kernel supports PHP 8.0 to 8.6 and runs on 7.4; its libraries must too. The CI of a fork runs the suite on each
 version (7.4, 8.0, 8.1, 8.2, 8.3, 8.4 and 8.5) for every push and pull request. Locally, run at least the oldest and
 the newest version you have:
 

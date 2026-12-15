@@ -56,7 +56,7 @@ See [Finding an extension](packages/finding-an-extension.md).
 ## Stack
 
 **Which PHP versions?**
-PHP 8.0 to 8.5 (PHP 7.4 usable without support) for Exponential 6.0.15 ([PHP versions](php-stack/php-versions.md)).
+PHP 8.0 to 8.6 (PHP 7.4 usable without support) for Exponential 6.0.15 ([PHP versions](php-stack/php-versions.md)).
 
 **Which databases?**
 SQLite 3 (default), PostgreSQL, MongoDB, MariaDB, Oracle and MySQL, in that order of preference

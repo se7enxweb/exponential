@@ -96,7 +96,7 @@ zusammengetragen. Kurz gesagt:
 | Ältere Linien | 5.x, 4.x, 3.x und ältere werden nicht unterstützt | SECURITY.md |
 | Veröffentlichte 6.0.x-Tags | Behoben durch ein Upgrade auf die neueste 6.0.x | SECURITY.md |
 | Sicherheitsmeldungen | Vertraulich; „Eine erste Antwort können Sie innerhalb eines Werktags erwarten“ | SECURITY.md |
-| PHP | 8.0 bis 8.5 werden unterstützt; 7.4 ist ab 6.0.15 ohne Support nutzbar; die CI testet 8.1 bis 8.5 und prüft, dass 8.0 startet | [PHP-Versionen](../wer-ist-die-exponential-foundation.md#php-versionen) |
+| PHP | 8.0 bis 8.6 werden unterstützt; 7.4 ist ab 6.0.15 ohne Support nutzbar; die CI testet 8.1 bis 8.6 und prüft, dass 8.0 startet | [PHP-Versionen](../wer-ist-die-exponential-foundation.md#php-versionen) |
 
 Zwei Folgen für die Planung:
 

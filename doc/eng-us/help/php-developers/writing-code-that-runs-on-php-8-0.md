@@ -134,7 +134,7 @@ The 6.0.15 work found these, and the same mistakes are common in extensions
 
 ## Related pages
 
-- [Supported PHP versions: 8.0 to 8.5](supported-php-versions.md)
+- [Supported PHP versions: 8.0 to 8.6](supported-php-versions.md)
 - [PHP 8 migration notes for your code](php-8-migration-notes-for-your-code.md)
 - [Removed PHP functions](../extension-development/part-4-upgrading/removed-php-functions.md)
 - [Free documentation](../free-documentation.md): this page is free to copy, translate and improve under the GNU FDL 1.3.

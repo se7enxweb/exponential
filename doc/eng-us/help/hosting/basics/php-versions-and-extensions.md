@@ -120,7 +120,7 @@ dnf install php php-fpm php-mysqlnd php-gd php-intl php-mbstring php-xml php-pdo
 stock 8.0 (from release 0.0.4.54; the el9 rpm installs without a module stream). For a newer PHP switch to another
 module stream (`dnf module reset php`, `dnf module enable php:8.3`, `dnf distro-sync`). On RHEL 8 (default PHP 7.2)
 enable `php:8.0` first. The Remi repository
-provides 8.0 to 8.5; PECL extensions and `oci8` come from EPEL, Remi or the vendor.
+provides 8.0 to 8.6; PECL extensions and `oci8` come from EPEL, Remi or the vendor.
 
 **Debian and Ubuntu.** Packages are named `php<version>-<extension>`: `php8.3-xml`, `php8.3-mbstring`,
 `php8.3-intl`, `php8.3-common`, `php8.3-sqlite3`, `php8.3-mysql`, `php8.3-pgsql`, `php8.3-gd`, `php8.3-curl`,

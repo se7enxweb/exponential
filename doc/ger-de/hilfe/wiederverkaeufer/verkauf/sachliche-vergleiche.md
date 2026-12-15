@@ -39,7 +39,7 @@ derselben Software. Beide müssen sachlich sein. Die vollständige Methode steht
 | Lizenz der Dokumentation | GNU FDL 1.3 oder später | [Freie Dokumentation](../../freie-dokumentation.md) |
 | Selbst-Hosting | Läuft auf fast jedem Betriebssystem, auf dem PHP 8.0 oder neuer (PHP 7.4 ohne Support nutzbar) läuft | [Betriebssystemunterstützung](../../betriebssystemunterstuetzung.md) |
 | Datenbanken | SQLite 3 (die Voreinstellung), PostgreSQL, MongoDB, MariaDB, Oracle, MySQL | [Datenbankunterstützung](../../datenbankunterstuetzung.md) |
-| PHP-Versionen | 8.0 bis 8.5 | [Anforderungen auf einen Blick](../../hosting/grundlagen/anforderungen-auf-einen-blick.md) |
+| PHP-Versionen | 8.0 bis 8.6 | [Anforderungen auf einen Blick](../../hosting/grundlagen/anforderungen-auf-einen-blick.md) |
 | Integrität der Releases | „A published tag is never changed“: Eine Fehlerbehebung kommt als nächstes Release | `SECURITY.md` |
 | Sicherheitsprozess | Vertrauliche Meldung, eine erste Antwort innerhalb eines Werktags | `SECURITY.md` |
 | Trägerschaft | Ein Unternehmen (7x) und eine gemeinnützige Organisation (die Exponential Foundation) | [Wer ist 7x?](../../wer-ist-7x.md), [Wer ist die Exponential Foundation?](../../wer-ist-die-exponential-foundation.md) |

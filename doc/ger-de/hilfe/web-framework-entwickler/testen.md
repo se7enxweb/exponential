@@ -87,7 +87,7 @@ Prüfen Sie die Browserkonsole und `var/log/csp.log` auf blockierten Inline-Code
 
 ## Die CI des Kernels als Vorbild
 
-Die `phpunit.xml` des Kernels hat 23 Suites; GitHub Actions führt sie auf PHP 8.1 bis 8.5 ohne Datenbank und auf MySQL
+Die `phpunit.xml` des Kernels hat 23 Suites; GitHub Actions führt sie auf PHP 8.1 bis 8.6 ohne Datenbank und auf MySQL
 und PostgreSQL mit Datenbank aus, dazu Syntax, PHPStan, Codestil und einen Starttest unter PHP 8.0.
 `tests/test-map.json` ordnet Quelldateien ihren Tests zu, sodass eine Änderung vor einem Push nur ihre eigenen Tests
 ausführt ([Standard für Tests und CI](../../standards/tests-und-ci.md),

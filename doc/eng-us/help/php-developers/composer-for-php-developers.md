@@ -3,7 +3,7 @@ title: Composer for PHP developers
 audience: php-developer, developer
 category: php-development
 order: 460
-summary: How Exponential uses Composer - the root composer.json with PHP 8.0 to 8.5 (PHP 7.4 usable without support), required extensions and packages, the legacy-scripts hook that regenerates autoloads, the installer plugin that puts extensions into extension/, composer.dev.json for the development tools, an extension's own composer.json, version constraints, and what not to do with vendor/.
+summary: How Exponential uses Composer - the root composer.json with PHP 8.0 to 8.6 (PHP 7.4 usable without support), required extensions and packages, the legacy-scripts hook that regenerates autoloads, the installer plugin that puts extensions into extension/, composer.dev.json for the development tools, an extension's own composer.json, version constraints, and what not to do with vendor/.
 keywords: Composer, composer.json, Packagist, se7enxweb, exponential-legacy-installer, exponential-extension, ezpublish-legacy-extension, require, require-dev, suggest, post-install-cmd, legacy-scripts, composer.dev.json, .devtools, version constraint, tilde, PHP constraint, vendor
 type: help
 ---
@@ -70,7 +70,7 @@ resolved for PHP 8.0.30 and installed into `.devtools/vendor` by `make devtools`
   another one (`ExponentialExtensionInstaller::getInstallPath()`). The type needs the installer 2.2.6 or later; the
   original type `ezpublish-legacy-extension` is still accepted
   ([composer.json for an extension](../extension-development/part-3-extension-developer/composer-json-for-extensions.md#the-type-exponential-extension-and-the-older-ezpublish-legacy-extension)).
-- Declare `php` `^8.0` unless you need more ([Supported PHP versions: 8.0 to 8.5](supported-php-versions.md)).
+- Declare `php` `^8.0` unless you need more ([Supported PHP versions: 8.0 to 8.6](supported-php-versions.md)).
 - Declare the libraries your code uses; do not ship `vendor/` inside the extension.
 - Keep `ezinfo.php` and `extension.xml` versions equal to the release
   ([composer.json for extensions](../extension-development/part-3-extension-developer/composer-json-for-extensions.md),

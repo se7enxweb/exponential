@@ -50,7 +50,7 @@ about 30 µs instead of a rendered page.
 
 Since Exponential 6.0.15 a new installation has it. The root `composer.json` requires the extension
 `exp_request_shield` (`se7enxweb/exp_request_shield`, GPL-2.0-or-later), which bundles the library (request-shield
-0.4.0, plus a build of the same files for PHP 7.4; PHP 7.4 to 8.5) and the Exponential rules. One hook line in
+0.4.0, plus a build of the same files for PHP 7.4; PHP 7.4 to 8.6) and the Exponential rules. One hook line in
 `config.php` runs it before the kernel and before the HTTP cache's early exit, so cached pages are protected too:
 
 ```php

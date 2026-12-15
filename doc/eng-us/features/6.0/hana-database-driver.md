@@ -27,7 +27,7 @@ cluster backend and read replicas.
 | SAP HANA 2.0 SPS 05 to SPS 08, the express edition included | yes | measured on HANA, express edition 2.00.088 (SPS 08) |
 | SAP HANA Cloud | written for, untested | same SQL; connect with `Encrypt=enabled` on port 443 |
 | SAP HANA 2.0 before SPS 05, HANA 1.0 | no | the driver reports them as unsupported |
-| PHP 8.0 to 8.5 with the `odbc` extension | yes | the default layer (`Layer=auto` takes it first) |
+| PHP 8.0 to 8.6 with the `odbc` extension | yes | the default layer (`Layer=auto` takes it first) |
 | PHP with `PDO_ODBC` only | yes, for everything but the schema | PDO reads `:name` as a parameter, and the triggers of `auto_increment` columns read their row as `:new_row.id`: a statement with a `:` goes over the `odbc` extension, so PDO_ODBC alone cannot make the kernel schema |
 
 PHP has no HANA extension of its own; the driver speaks to SAP's HANA ODBC driver (`libodbcHDB.so` of the SAP HANA

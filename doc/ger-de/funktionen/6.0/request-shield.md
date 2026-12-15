@@ -21,7 +21,7 @@ Verwandt: [Den Request Shield einrichten](../../anleitungen/request-shield.md) (
   Network), MIT-Lizenz. Die Extension liefert **request-shield 0.4.0** als einzelne PHP-Dateien mit, dazu einen Build
   derselben Dateien für PHP 7.4. Sonst ist nichts zu installieren, ein Composer-Autoloader ist nicht nötig.
 - Paket: [`se7enxweb/exp_request_shield`](https://packagist.org/packages/se7enxweb/exp_request_shield) auf
-  Packagist, Version **0.0.1.6**. Unterstützt **PHP 7.4 bis 8.5**. Die Extension steht unter der
+  Packagist, Version **0.0.1.6**. Unterstützt **PHP 7.4 bis 8.6**. Die Extension steht unter der
   **GPL-2.0-or-later**; die mitgelieferte Bibliothek und die drei daraus kopierten Exponential-Regeldateien behalten
   ihre **MIT**-Lizenz.
 - **Eine Zeile in `config.php`** schaltet ihn ein, oberhalb des frühen Ausstiegs des HTTP-Caches, sodass auch

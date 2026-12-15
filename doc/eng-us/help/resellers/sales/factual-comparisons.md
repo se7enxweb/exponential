@@ -38,7 +38,7 @@ The full method is on [Comparing Exponential factually](../../business/comparing
 | Documentation license | GNU FDL 1.3 or later | [Free documentation](../../free-documentation.md) |
 | Self-hosting | Runs on almost any operating system that runs PHP 8.0 or later (PHP 7.4 usable without support) | [Operating system support](../../os-support.md) |
 | Databases | SQLite 3 (the default), PostgreSQL, MongoDB, MariaDB, Oracle, MySQL | [Database support](../../database-support.md) |
-| PHP versions | 8.0 to 8.5 | [Requirements at a glance](../../hosting/basics/requirements-at-a-glance.md) |
+| PHP versions | 8.0 to 8.6 | [Requirements at a glance](../../hosting/basics/requirements-at-a-glance.md) |
 | Release integrity | "A published tag is never changed": a fix arrives as the next release | `SECURITY.md` |
 | Security process | Private reporting, a first answer within one business day | `SECURITY.md` |
 | Stewardship | A company (7x) and a nonprofit (the Exponential Foundation) | [Who is 7x?](../../who-is-7x.md), [Who is the Exponential Foundation?](../../who-is-the-exponential-foundation.md) |

@@ -48,7 +48,7 @@ die sie noch nutzen, laufen weiter.
 | `kernel/clustering/dfspostgresql.php` | das Gateway, das `index_cluster.php` für `CLUSTER_STORAGE_BACKEND` `dfspostgresql` lädt (`dfspostgres` ebenso) |
 
 Nötig ist PostgreSQL 13 oder neuer; alles, was das Backend nutzt (`ON CONFLICT`, `SKIP LOCKED`, `lock_timeout`,
-`text_pattern_ops`), gibt es ab 13. PHP 7.4 ist nutzbar, PHP 8.0 bis 8.5 laufen sauber. Jeder Webserver braucht die
+`text_pattern_ops`), gibt es ab 13. PHP 7.4 ist nutzbar, PHP 8.0 bis 8.6 laufen sauber. Jeder Webserver braucht die
 PHP-Erweiterung `pdo_pgsql`.
 
 ## Was überarbeitet, behoben und erweitert wurde

@@ -1,15 +1,15 @@
 # PHP 8.6 support
 
-PHP 8.6.0 was released in November 2026. Exponential 6 is made to run on it from the same code that runs on PHP 7.4
-to 8.5: there is no separate branch or package for PHP 8.6. Read this page if you plan to move a site to PHP 8.6,
+PHP 8.6.0 was released in November 2026. Exponential 6.0.15 supports it out of the box, by default, in every installation. Exponential 6 is made to run on it from the same code that runs on PHP 7.4
+to 8.5: there is no separate branch or package for PHP 8.6. Read this page if you move a site to PHP 8.6,
 if you write kernel or extension code, or if you wonder why a call goes through `expPhpCompat`.
 
 ## In short
 
 | | |
 |---|---|
-| Status | In progress. PHP 8.6 runs in CI (allowed to fail until it is green); the support statement (`expPhpSupport`, "Supported: PHP 8.0 to 8.5") changes once the full test matrix is green on 8.6 and a site has been served on it without new errors. |
-| One code base | PHP 7.4 (usable without support), 8.0 to 8.5 (supported) and 8.6 run the same files. No syntax newer than PHP 7.4 is used. |
+| Status | Supported. Exponential 6.0.15 is PHP 8.6 compatible out of the box, in every installation: Supported: PHP 8.0 to 8.6. Usable without support: PHP 7.4 (Exponential 6.0.15 and later). |
+| One code base | PHP 7.4 (usable without support) and 8.0 to 8.6 (supported) run the same files. No syntax newer than PHP 7.4 is used. |
 | Behaviour on 8.5 and older | Unchanged. Every replacement gives the result the old call gave. |
 | Deprecations | On PHP 8.6 a deprecation fails the tests (`error_reporting=E_ALL`, `--fail-on-deprecation`), so a function PHP 8.6 deprecates is found before PHP 9 removes it. |
 | Composer | `composer.json` allows `^8.6`, and so does every required package (`se7enxweb/tron` from 0.0.0.19): a plain `composer install` works on PHP 8.6. |
@@ -91,10 +91,10 @@ If you have compiled templates from before the change, clear the template cache 
 
 | Where | What |
 |---|---|
-| CI, `phpunit.yml` | the DB-less PHPUnit suites on PHP 8.6 in every run (pull requests too), with `--display-deprecations --fail-on-deprecation`; allowed to fail until green |
-| CI, `quality.yml` (`php86`) | every PHP file linted with PHP 8.6, a production `composer install`, the boot smoke test with `error_reporting=E_ALL`; any deprecation or warning fails; allowed to fail until green |
+| CI, `phpunit.yml` | the DB-less PHPUnit suites on PHP 8.6 in every run (pull requests too), with `--display-deprecations --fail-on-deprecation` |
+| CI, `quality.yml` (`php86`) | every PHP file linted with PHP 8.6, a production `composer install`, the boot smoke test with `error_reporting=E_ALL`; any deprecation or warning fails |
 | CI, `quality.yml` (`php74`, `php80`) | unchanged: the same files on PHP 7.4 and 8.0 |
-| CI, `phpunit.yml` (Database tests) | MySQL and PostgreSQL 18 on PHP 8.6 next to the PHP 8.3 legs; allowed to fail until green |
+| CI, `phpunit.yml` (Database tests) | MySQL and PostgreSQL 18 on PHP 8.6 next to the PHP 8.3 legs |
 | nas, nightly | every minor from 7.4 to 8.6 without a database: PHPUnit on 8.1 to 8.6 (PHPUnit 10 and later need 8.1), syntax, production install and boot smoke test on 7.4 and 8.0 |
 
 PHPUnit itself needs PHP 8.1, so on PHP 7.4 and 8.0 the code is checked by the syntax check, the production install

@@ -61,7 +61,7 @@ Datenbankserver ([Erste Schritte](../../anleitungen/erste-schritte.md#1-was-sie-
 
 | Bedarf | Einzelheiten | Quelle |
 |---|---|---|
-| PHP | 8.0 bis 8.5; prüfen Sie mit `php -v` | [Anforderungen](../../INSTALL.md#2-voraussetzungen) |
+| PHP | 8.0 bis 8.6; prüfen Sie mit `php -v` | [Anforderungen](../../INSTALL.md#2-voraussetzungen) |
 | PHP-Einstellungen | `memory_limit` mindestens `64M`, `date.timezone` gesetzt | [Anforderungen](../../INSTALL.md#2-voraussetzungen) |
 | Composer | Version 2 | [Erste Schritte](../../anleitungen/erste-schritte.md#1-was-sie-brauchen) |
 | Git | 2.28 oder neuer, nur für Git-Klone | [Mit Git entwickeln](../mit-git-entwickeln.md#was-sie-brauchen) |

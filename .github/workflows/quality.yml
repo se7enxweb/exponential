@@ -406,8 +406,6 @@ jobs:
 
   php86:
     name: PHP 8.6 (newest) syntax, install and boot with every deprecation shown
-    # Allowed to fail until PHP 8.6 is green (see doc/eng-us/bc/6.0/php-8.6-support.md), then required.
-    continue-on-error: true
     runs-on: ${{ (vars.EXP_CI_NAS == 'on' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","linux","exp-ci"]') || 'ubuntu-latest' }}
     timeout-minutes: ${{ vars.EXP_CI_NAS == 'on' && 40 || 20 }}
 

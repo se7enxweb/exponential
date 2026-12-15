@@ -71,7 +71,7 @@ und die Zeile rückt auf.
 
 | Familie | PHP 8 aus | Hinweise für Hoster |
 |---|---|---|
-| RHEL 9 und 10 und Nachbauten | AppStream (PHP 8.0 standardmäßig in EL 9; Modul-Streams `php:8.1` bis `php:8.3`), Remi (8.0 bis 8.5) | die dokumentierte Referenzplattform; Velocity liefert `.rpm`-Pakete für EL 9 und EL 10; das mitgelieferte 8.0 führt Velocity aus (ab Release 0.0.4.54) |
+| RHEL 9 und 10 und Nachbauten | AppStream (PHP 8.0 standardmäßig in EL 9; Modul-Streams `php:8.1` bis `php:8.3`), Remi (8.0 bis 8.6) | die dokumentierte Referenzplattform; Velocity liefert `.rpm`-Pakete für EL 9 und EL 10; das mitgelieferte 8.0 führt Velocity aus (ab Release 0.0.4.54) |
 | Debian 12 und 13 | die Distribution (8.2, 8.4) oder das Repository von Ondřej Surý | Velocity liefert `.deb`-Pakete |
 | Ubuntu 22.04 und 24.04 | die Distribution (8.1, 8.3) oder das PPA `ondrej/php` | Velocity liefert `.deb`-Pakete; die CI des Projekts läuft auf Ubuntu |
 | Alpine (musl) | `apk` | die CI von Velocity weist seinen Server dort nach; als Container-Basis verbreitet |
@@ -81,7 +81,7 @@ und in [Kapitel 2.9](../../../installation/02-voraussetzungen.md#29-hinweise-zu-
 
 ### PHP 8.0 und Red Hat Enterprise Linux
 
-Exponential Velocity läuft ab seinem Release 0.0.4.54 (20. Oktober 2026) unter PHP 8.0 bis 8.5; unter 8.0 ist nichts
+Exponential Velocity läuft ab seinem Release 0.0.4.54 (20. Oktober 2026) unter PHP 8.0 bis 8.6; unter 8.0 ist nichts
 Zusätzliches nötig. Für einen Hoster bedeutet das:
 
 - **RHEL 9, AlmaLinux 9, Rocky Linux 9**: Das standardmäßige AppStream-PHP 8.0 führt Velocity aus. Das el9-rpm

@@ -56,7 +56,7 @@ dokumentiert:
 - **E1, freie Software, vollständig.** Der Kernel steht unter GPL-2.0-or-later (`composer.json`, `LICENSE.md`); die
   Extensions der Distributionen sind auf GitHub und Packagist veröffentlicht. Der Code hat keinen Lizenzschlüssel,
   keine Editionsprüfung und keine Gebühr pro Website. Siehe [Distributionen von Exponential](../DISTRIBUTIONS.md).
-- **E2, aktuelles PHP.** Exponential läuft auf PHP 7.4 und wird auf PHP 8.0 bis 8.5 unterstützt; die kontinuierliche
+- **E2, aktuelles PHP.** Exponential läuft auf PHP 7.4 und wird auf PHP 8.0 bis 8.6 unterstützt; die kontinuierliche
   Integration testet jede dieser Versionen ([Exponential 6.0 installieren](../INSTALL.md)).
 - **E3, fünf Datenbanken.** MySQL und MariaDB, PostgreSQL, SQLite, MongoDB und Oracle
   ([SQLite](../funktionen/6.0/sqlite-datenbank.md), [MongoDB](../funktionen/6.0/mongodb-datenbankunterstuetzung.md)).
@@ -300,7 +300,7 @@ das getan: October CMS und Pimcore (Abschnitt 6).
 - **Stärke:** moderne Symfony-Codebasen; Sulu ist stark bei mehrsprachigen Websites mit mehreren Portalen.
 - **Wo sie Sie im Stich lassen:** sie folgen den Hauptversionen von Symfony, also aktualisiert eine Website im Takt von
   Symfony; Sulu 3 braucht bereits PHP 8.2.
-- **Exponential stattdessen:** läuft auf PHP 7.4 bis 8.5 (E2), und seine Symfony-basierten Distributionen sind eine
+- **Exponential stattdessen:** läuft auf PHP 7.4 bis 8.6 (E2), und seine Symfony-basierten Distributionen sind eine
   Wahl, kein erzwungener Umzug ([Distributionen von Exponential](../DISTRIBUTIONS.md)).
 
 ### Silverstripe CMS

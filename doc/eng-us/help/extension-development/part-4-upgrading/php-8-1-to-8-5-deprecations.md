@@ -11,7 +11,7 @@ type: help
 
 Part 4, chapter 5. A deprecation does not stop your code. It is PHP telling you that a later version will. This
 chapter lists, version by version, the deprecations old extension code meets most often, and a fix for each that
-works on every PHP Exponential 6 supports, from 8.0 to 8.5.
+works on every PHP Exponential 6 supports, from 8.0 to 8.6.
 
 ## Why fix something that still works
 

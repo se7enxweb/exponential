@@ -96,7 +96,7 @@ These searches find the patterns PHP 8 removed or changed. Each hit is a line to
 # removed functions
 grep -rnE '\b(each|create_function|split|spliti|ereg|eregi|ereg_replace|eregi_replace|mysql_[a-z_]+|money_format|get_magic_quotes_gpc|get_magic_quotes_runtime)\s*\(' --include='*.php' .
 
-# deprecated in 8.1 to 8.5
+# deprecated in 8.1 to 8.6
 grep -rnE '\b(utf8_encode|utf8_decode|strftime|gmstrftime|curl_close|imagedestroy|finfo_close|xml_parser_free)\s*\(' --include='*.php' .
 grep -rn 'FILTER_SANITIZE_STRING\|\$http_response_header' --include='*.php' .
 
