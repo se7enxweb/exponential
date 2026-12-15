@@ -3641,7 +3641,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-b1c5d80e9d41c6b34efb06b25b7e84ec  doc/changelogs/6.0/6.0.15.md
+63f3639fb984afc7274717afe10dc00c  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -13954,7 +13954,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-e1f8c1d777e491bc053e6aafaf5a830d  doc/eng-us/translation-waves.md
+1a3273556b3b8fa83bc070303229d6a9  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 3c976b142fa219cb538ea2bf1760ba53  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 0e81113b726d51b19af7e2cfe986c37e  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -24152,7 +24152,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 9e515575ffc50620e08b29cbb7a63894  doc/ger-de/standards/webplattform.md
-c2d62c952810600f16a5d900aff30a60  doc/ger-de/uebersetzungswellen.md
+7a109efe1b9acd315a8c10941b978656  doc/ger-de/uebersetzungswellen.md
 d9e9ce839a81021a31411fb57ae96eba  doc/ger-de/wettbewerb/README.md
 fe69325110b28a3d4f93bea4c20e0564  doc/ger-de/wettbewerb/andere-sprachen.md
 6c44cb5435a6f2a5302356e0175921cb  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -33530,7 +33530,6 @@ c98a9aedf31ee9c017a3fee0a89b4553  tests/tests/kernel/private/classes/commands/ex
 5be2496059e9724527a5af7bc728b150  doc/eng-us/bc/6.0/signed-in-replica-reads.md
 f072845b09d0e80aafaa5c0de72f135b  doc/ger-de/bc/6.0/lesereplikat-angemeldete-benutzer.md
 b616093d2b48584de8b73be8a7b52583  tests/tests/lib/ezdb/eZDBSignedInReplicaReadTest.php
-7dabcbb5ce4c8603adb122c3119fce4b  doc/changelogs/6.0/unreleased/php86-compat.md
 188f1768c55e60a00edefc1fdfcc9751  doc/eng-us/bc/6.0/php-8.6-support.md
 f98bed890516001870984bd7508d00fc  lib/ezutils/classes/expphpcompat.php
 fd3d5aeec352c5eb9281ed37daf78d2c  tests/tests/lib/ezutils/expPhpCompatTest.php
