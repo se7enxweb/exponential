@@ -29,7 +29,7 @@ e0789eab0276845d6e161898fbc6aef7  .gitignore
 24af198bb17531ebf18368df086312e1  COPYRIGHT.md
 761c87979ac8e92df40378abdecee23c  LICENSE
 70a6fb77793402ca3a6cb15cb42d56f2  LICENSE.md
-3d3ebb958deec1165585b963f3fdb0e7  Makefile
+b7540fdcef018ec86a7185ccc734ac2f  Makefile
 b67b045d3ca88732fa20de9a4b17eec7  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
@@ -12237,7 +12237,7 @@ ff96ad5384df1cae13ae9c0e1d333690  doc/eng-us/help/resellers/models/support-contr
 f57f40496a224692da4dfd9c7df83b01  doc/eng-us/help/resellers/models/white-label-reseller.md
 2049bd58bc5bef4269fb417d744fdb32  doc/eng-us/help/resellers/offers/demo-sites.md
 abdb871776f2e6f820b70fd0b2cea2ec  doc/eng-us/help/resellers/offers/e-commerce-offers.md
-7feebd569bb379778d9fdaeeda5a4b6d  doc/eng-us/help/resellers/offers/hosting-requirements-for-offers.md
+9e63e710820d8f6f3f69ecb7be92b1d5  doc/eng-us/help/resellers/offers/hosting-requirements-for-offers.md
 0bb25e78726da41c93df6418b7d00b0d  doc/eng-us/help/resellers/offers/margin-and-cost-worksheet.md
 06e89c6bb850a3798784d9bb051915bf  doc/eng-us/help/resellers/offers/multi-site-offers.md
 f3dd10a4e326cffdf621415a8537de99  doc/eng-us/help/resellers/offers/multilingual-offers.md
@@ -14010,7 +14010,7 @@ f3b5d80ee09ab898084c12c09f95ac08  doc/ger-de/.examples/descriptions/32-static-pu
 f56beaea3e5d700ac7442b6a68d85cc2  doc/ger-de/.examples/descriptions/35-user-management-console-2026-11-02.json
 5b57924308d0cf60b8d7c50c8028fb91  doc/ger-de/.examples/descriptions/36-view-count-multi-site-2026-11-03.json
 d5481e7bd597218cdc491e7d905b9f58  doc/ger-de/.examples/descriptions/37-help-left-menu-2026-11-04.json
-256c6b859dbca568b3220f878de55ac7  doc/ger-de/.examples/descriptions/38-help-examples-catch-up-2026-11-05.json
+9a5d57b35ebc9c808b7ff738cf436f0c  doc/ger-de/.examples/descriptions/38-help-examples-catch-up-2026-11-05.json
 b77698c6eee8d107b3fef578dca0ea27  doc/ger-de/.examples/descriptions/39-url-map-import-2026-11-05.json
 74241955ebdd7e35369eaee561298f4a  doc/ger-de/.examples/descriptions/40-url-map-helpers-2026-11-06.json
 6d17ce10aad16af20731c4703b7d2409  doc/ger-de/.examples/descriptions/41-image-aliases-on-demand-2026-11-14.json
