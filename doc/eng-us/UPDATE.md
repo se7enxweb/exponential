@@ -51,9 +51,9 @@ Every command is run from the installation root (the directory that holds `index
   once and the changes of behavior to check. The checklist per period is in
   [Upgrading, part C3](guides/upgrading.md).
 - **Moving to PHP 8.6?** Update Exponential first, on the PHP you run now, then change the PHP version. PHP 8.6
-  support is being finished: read [PHP 8.6 support](bc/6.0/php-8.6-support.md) for its state, the changes of
-  behavior (sessions, the template operators `strcoll`, `metaphone` and `is_integer`) and why `composer install` on
-  PHP 8.6 needs `--ignore-platform-req=php` for now. Clear the template cache after the switch.
+  support is being finished: read [PHP 8.6 support](bc/6.0/php-8.6-support.md) for its state and the changes of
+  behavior (sessions, the template operators `strcoll`, `metaphone` and `is_integer`). Clear the template cache
+  after the switch.
 - **Try it on a copy first.** Restore the backup of step 2 on a staging machine, update there, and only then update
   the live site.
 - **Plan a window.** Maintenance mode answers every visitor with a 503 page while you work:

@@ -12,7 +12,7 @@ if you write kernel or extension code, or if you wonder why a call goes through 
 | One code base | PHP 7.4 (usable without support), 8.0 to 8.5 (supported) and 8.6 run the same files. No syntax newer than PHP 7.4 is used. |
 | Behaviour on 8.5 and older | Unchanged. Every replacement gives the result the old call gave. |
 | Deprecations | On PHP 8.6 a deprecation fails the tests (`error_reporting=E_ALL`, `--fail-on-deprecation`), so a function PHP 8.6 deprecates is found before PHP 9 removes it. |
-| Composer | `composer.json` already allows `^8.6`. One required package, `se7enxweb/tron` 0.0.0.18, still declares `php <8.6`; until a tron release widens its range, `composer install` on PHP 8.6 needs `--ignore-platform-req=php`. |
+| Composer | `composer.json` allows `^8.6`, and so does every required package (`se7enxweb/tron` from 0.0.0.19): a plain `composer install` works on PHP 8.6. |
 | Runtime | Tested with the PHP 8.6.0 build of Plesk (`plesk-php86`, AlmaLinux 9 and 10). |
 
 ## What PHP 8.6 changes that matters here
@@ -103,7 +103,5 @@ suites.
 
 ## Not changed (yet)
 
-- `se7enxweb/tron` declares `php <8.6`. A tron release with PHP 8.6 in its range removes the need for
-  `--ignore-platform-req=php`.
 - `expPhpCompat::metaphone()` silences PHP 8.6's deprecation. When PHP 9 removes `metaphone()`, it returns an
   empty key until a PHP port of the algorithm replaces it.
