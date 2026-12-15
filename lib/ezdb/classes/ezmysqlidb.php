@@ -1367,6 +1367,7 @@ class eZMySQLiDB extends eZDBInterface
         {
             $maxLag = (int)$this->replicaSetting( 'SlaveServerMaxLag', 0 );
             $name = trim( (string)$this->replicaSetting( 'SlaveServerConnectionName', '' ) );
+            $errno = 0;
             $row = $name === '' ? $this->replicaRawRow( 'SHOW REPLICA STATUS', $errno ) : array();
             if ( $row === false && $errno == 1064 )
                 $row = $this->replicaRawRow( 'SHOW SLAVE STATUS', $errno );   // MySQL before 8.0.22, MariaDB before 10.5.1
