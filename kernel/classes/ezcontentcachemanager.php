@@ -1148,8 +1148,15 @@ class eZContentCacheManager
 
             eZContentCacheManager::nodeListForObject( $object, true, self::CLEAR_DEFAULT, $nodes, $handledObjectList );
 
+            // A handler that stores no pages by URL (needsCacheURLs() false, e.g. a cache keyed by node) gets no
+            // cacheURL() calls: working out the URL alias of every node to clear costs some queries per node, which
+            // over a remote database made a forum post's publish exceed two minutes, for calls that did nothing.
+            if ( count( $nodes ) && method_exists( $staticCacheHandler, 'needsCacheURLs' ) && !$staticCacheHandler->needsCacheURLs() )
+            {
+                $staticCacheHandler->generateAlwaysUpdatedCache();
+            }
             // If no nodes returns it means that ClearCacheMethod = self::CLEAR_NO_CACHE
-            if ( count( $nodes ) )
+            else if ( count( $nodes ) )
             {
                 foreach ( $nodes as $nodeID )
                 {
