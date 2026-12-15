@@ -334,7 +334,7 @@ bbaf8a3648252c445900da0976d68858  bin/startup/rhel/ezasynchronouspublisher
 48b0a8f89e5095abc1f6a0e056fd3108  bin/startup/rhel/ezasynchronouspublisher.defaults
 b974dde24700fd18ba9d30714509893a  composer.dev.json
 7e531407fc8efd6cf497d4260dd8897c  composer.dev.lock
-1d78f27d0305a4d53cd4cb2ff51a0711  composer.json
+8c63a5be5b4e1a715e10b148b089eb44  composer.json
 c6a8ab130bde48b99099f2ddac0c1720  composer.json.dist
 493b236b88d569268b7381a695b9b22a  config.env.php.example
 41291f5ed06ef9f1031d746a24f7c112  config.php-RECOMMENDED
@@ -7149,7 +7149,7 @@ cdaa2bb3d18adb65c7aa5f5cbc16b001  doc/eng-us/features/6.0/exponential-tron-mcp-s
 ac55ec9c4caa5425b7c20230440f9026  doc/eng-us/features/6.0/extension-list-and-downloads.md
 b35cf8140a2f26d5e3488661f148506d  doc/eng-us/features/6.0/extension-loading-order.md
 9ba1fccc9070cac52fac658d50975120  doc/eng-us/features/6.0/extension-module-override.md
-8ecff96a8041048030d4d5e6c37365e7  doc/eng-us/features/6.0/extensions-of-a-new-installation.md
+2c23c227da8f2bea2b4004b70db3e5d1  doc/eng-us/features/6.0/extensions-of-a-new-installation.md
 cb7b4a785e49764ddfc2a91a2295decb  doc/eng-us/features/6.0/extensions/AdminAid.md
 870377380b54957cac5fc947915c2f13  doc/eng-us/features/6.0/extensions/README.md
 5409537e822b55c82dc6953a412d57d6  doc/eng-us/features/6.0/extensions/bccie.md
@@ -17577,7 +17577,7 @@ c2b63dfcd38fd4be5143414587677110  doc/ger-de/funktionen/6.0/e-mail-layout.md
 236706d8d28dba7a4d469e4f69ed7006  doc/ger-de/funktionen/6.0/eigene-anzahl-eintraege-pro-seite.md
 85bf2a1860cb433a0ed427aa63fd4825  doc/ger-de/funktionen/6.0/einrichtungsassistent-und-editor-siteaccess.md
 2675712f2345f80d0f2996d3c039b540  doc/ger-de/funktionen/6.0/entfernte-dienste-expservices.md
-82bde8dd9e67bdd0b529bd1f8534d233  doc/ger-de/funktionen/6.0/erweiterungen-einer-neuen-installation.md
+27340968478e742f48592cae0ddbcece  doc/ger-de/funktionen/6.0/erweiterungen-einer-neuen-installation.md
 4f69b3c9d369ee42cb3acf9581717079  doc/ger-de/funktionen/6.0/erweiterungen/AdminAid.md
 60e8cc8041d73cc4eb7051eee35c60d2  doc/ger-de/funktionen/6.0/erweiterungen/README.md
 0b0d140f0db3abe3573d5b41c0d2782b  doc/ger-de/funktionen/6.0/erweiterungen/bccie.md
@@ -28190,7 +28190,7 @@ a456b6cd95469b00072d6d6008005d78  kernel/setup/settingsextension.php
 e1f1e3367eaa39f82acad5c70b42286e  kernel/setup/setupmenu.php
 fe14b77184ccbafe5fdbd76a0bea9428  kernel/setup/sitedata.php
 72be9314636b1a293c5be6efa675cd04  kernel/setup/staticcachestream.php
-92c83403b9d7f2004dff3e399f963c10  kernel/setup/steps/ezstep_create_sites.php
+25e243a9980856d5e5fc9de9d2be89f8  kernel/setup/steps/ezstep_create_sites.php
 df68e5e07841432d9e6e51b23e5ae234  kernel/setup/steps/ezstep_data.php
 e8b7dc36bcb54bcc32a3e483c4e1ecdc  kernel/setup/steps/ezstep_database_choice.php
 b8dc42a702c3dba1f852d8706fa5ae14  kernel/setup/steps/ezstep_database_init.php
@@ -33536,3 +33536,9 @@ f98bed890516001870984bd7508d00fc  lib/ezutils/classes/expphpcompat.php
 fd3d5aeec352c5eb9281ed37daf78d2c  tests/tests/lib/ezutils/expPhpCompatTest.php
 a8b43a9ab4c8434581186b19e5540ca1  lib/ezutils/classes/expmailmultipartbody.php
 ed6e685a291cd53905dcd894d87edb37  tests/tests/lib/ezutils/eZMailMultipartSmtpTest.php
+773034ba94b5ff5ef9d2089b0fcadbdd  doc/eng-us/guides/varnish/README.md
+abfc936b4f55daaa13fa82ec09ba8ba9  doc/eng-us/guides/varnish/exp-proxy-purge-settings.md
+37b85963ab9b7347ddd77bb5f446d652  doc/eng-us/guides/varnish/setup-step-by-step.md
+14e3cac6a125c78efbf3fd57fe0dea67  doc/ger-de/anleitungen/varnish/README.md
+b5081b8e658915b7f7bd3fa539831a36  doc/ger-de/anleitungen/varnish/einrichtung-schritt-fuer-schritt.md
+34fbe11384ddd9d7912e709585322b85  doc/ger-de/anleitungen/varnish/einstellungen-von-exp-proxy-purge.md
