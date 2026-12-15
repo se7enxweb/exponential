@@ -3641,7 +3641,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-63f3639fb984afc7274717afe10dc00c  doc/changelogs/6.0/6.0.15.md
+35f3f4b54756103625dff0282c993c61  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -10518,7 +10518,7 @@ e5501b00b1625b9383eee45c841771c1  doc/eng-us/help/hosting/migrations/from-older-
 9c56018dfcf3aa2d7af8d09c44db7bf9  doc/eng-us/help/hosting/migrations/moving-a-site-between-hosts.md
 fe7e3fb77e9faf1ed37a1cb53c8a9a31  doc/eng-us/help/hosting/models/README.md
 4a8f026049aa6b1777d15bc3146609b6  doc/eng-us/help/hosting/models/choosing-a-hosting-model.md
-ab78942d86fa3218f648f7fc011a6c77  doc/eng-us/help/hosting/models/containers-docker-and-podman.md
+4b03cd5691e9cf43e3d28c27f44f6519  doc/eng-us/help/hosting/models/containers-docker-and-podman.md
 e437b399b439d4b4baa57888ad5774f5  doc/eng-us/help/hosting/models/dedicated-servers.md
 421834ce7777703b27a5921ea3d64445  doc/eng-us/help/hosting/models/kubernetes.md
 a75f7d3a4b28ce23cdcd16ea07154ab0  doc/eng-us/help/hosting/models/managed-hosting.md
@@ -20257,7 +20257,7 @@ e85ace593b9e2a9bb90f394583e30233  doc/ger-de/hilfe/hosting/migrationen/kunden-vo
 63ddcefe305d5a359d374c4f65a4d55f  doc/ger-de/hilfe/hosting/migrationen/kunden-von-ez-platform-und-ibexa-migrieren.md
 c422173cb5479ecc319b264824fa7f33  doc/ger-de/hilfe/hosting/migrationen/kunden-zu-ihrem-hosting-migrieren.md
 d40ba466c1474e301989fa03e7099fee  doc/ger-de/hilfe/hosting/modelle/README.md
-a1adc3c47b2fd379307cd911916dbb6e  doc/ger-de/hilfe/hosting/modelle/container-docker-und-podman.md
+e877b8e5f126c8d495a175b2bd422d1b  doc/ger-de/hilfe/hosting/modelle/container-docker-und-podman.md
 8f018befafcb2cabcb1352d62ddac291  doc/ger-de/hilfe/hosting/modelle/dedizierte-server.md
 f7ef8471c7f586698faf89225fcc6dca  doc/ger-de/hilfe/hosting/modelle/ein-hosting-modell-waehlen.md
 b057aab15519de02e4a27d66aa25461f  doc/ger-de/hilfe/hosting/modelle/kubernetes.md
@@ -32991,8 +32991,8 @@ ca2edd7518efd920fad847af48fee7c7  tests/tests/lib/ezdb/duckdb/expDuckDBDBTest.ph
 524c42491a5e181555e0f54749156549  tests/tests/lib/ezdb/duckdb/expDuckDBSchemaTest.php
 ee4a8315e7992d3485225e286e4527ab  tests/tests/lib/ezdb/duckdb/expDuckDBTestKit.php
 dad18aef64bd8021f413046018d795a0  tests/tests/lib/ezdb/duckdb/live/expDuckDBLiveTest.php
-e165c6953322ac4ea938f935bc946a56  .github/workflows/docker.yml
-34a94be3d8f0e4b16a2d42d669721435  docker/Dockerfile
+997bc18ecb23ff4e782fb54ed84b8d5f  .github/workflows/docker.yml
+8a31ba227472c5844e7c00d3136b03ad  docker/Dockerfile
 ab51a8bca81f10abe0d938af084c72af  docker/Dockerfile.dockerignore
 e6a641a56867bcf04088a064d5b12abf  docker/apache/exponential.conf
 254806f13923641d549da94da6597d8d  docker/apache/ports.conf
@@ -33181,12 +33181,12 @@ dbe9015b30b1a2f27fc9d66631e04d12  tests/tests/kernel/classes/httpcache/ezpHttpCa
 f6c98ab779332003d6a80c94bac42c2f  kernel/classes/passkey/exppasskeyprompts.php
 a52b9bebf4f6b8c24d90ba294c78192a  tests/tests/kernel/classes/passkey/expPasskeyPromptsTest.php
 6d1050d02ec0a4f02423fa5dc87d1cbb  tests/tests/kernel/classes/help/expHelpLinkCheckTest.php
-d0616e02a968954aaa3bdab9226f1405  doc/eng-us/GETTING_STARTED.md
-eba9d86754389b994b64c663d2a4258f  doc/eng-us/INTRODUCING.md
+5b59973b12203f8bd58c6823946a93d3  doc/eng-us/GETTING_STARTED.md
+2c30a4f7350f49ffda8d442efe0bdab7  doc/eng-us/INTRODUCING.md
 d0540d96ba6f0c40ce0622cc08bff6d3  doc/eng-us/images/readme/admin-content-tree.webp
 884e90d3cc66db03ffb528ec7031a347  doc/eng-us/images/readme/admin-folder-edit.webp
-c02ac3a899d2a936ea63ec20769bbc68  doc/ger-de/GETTING_STARTED.md
-f390b30953cbf7112a965205481da08c  doc/ger-de/INTRODUCING.md
+00bad89994b49f747cd6aeb01fb50f51  doc/ger-de/GETTING_STARTED.md
+6dd0b509ef0da8760ebf198becd08cd7  doc/ger-de/INTRODUCING.md
 0c2526d5fe10a7b99ab47b556cd4ad10  tests/toolkit/exptestreleaseclassstatics.php
 3996417b583a22bae24d4dbc73adb16a  doc/eng-us/DATABASES.md
 ad9824fb8b651e1a8cd6a3fdfc9fe2c3  doc/ger-de/DATABASES.md
