@@ -36,12 +36,12 @@ wave is done and checked. The languages, their locales and their administration 
 |---|---:|
 | Administration: strings of `share/translations/untranslated/translation.ts`, in 11 parts | **21,459** (144,539 words) |
 | Shipped extensions (`expimageeditor`, `expworkflow`, `ezjscore`, `ezoe`) | **1,223** strings |
-| Help: pages below `doc/eng-us/` (the generated example pages left out) | **6,314** pages, 5,814,850 words |
+| Help: pages below `doc/eng-us/` (the generated example pages left out) | **6,315** pages, 5,816,413 words |
 | Help: tables of the generated example pages (`.examples/`) | **4,495** entries, 126,360 words |
 | Administration translations, complete of them | **156**, 3 |
 | of them in daily use (administration, extensions and daily-use help ≥ 97 %) | **2** |
 | Languages without an administration translation ([list](#languages-without-a-translation)), being translated on a branch | **41**, 0 |
-| Waves to 100 % in every language | **37,297** |
+| Waves to 100 % in every language | **37,298** |
 
 ### Where each language stands
 
@@ -96,7 +96,7 @@ Percent of the strings (administration, extensions) and of the words (help), rou
 | Galician | `glg-ES` | 2 | 2 | 99 | **46** | **0** | **0** | 240 | #1251 `A02` |
 | Ganda | `lug-UG` | 11 | 4 | 99 | **46** | **0** | **0** | 240 | #1153 `A02` |
 | Georgian | `kat-GE` | 4 | 4 | 99 | **46** | **0** | **0** | 240 | #1281 `A02` |
-| German | `ger-DE` | 135 | 2 | 100 | **89** | 99 | 99 | 6 | #1 `E` |
+| German | `ger-DE` | 135 | 2 | 100 | **89** | 99 | 99 | 7 | #1 `E` |
 | Greek | `ell-GR` | 13 | 3 | 99 | **46** | **0** | **0** | 240 | #1083 `A02` |
 | Greenlandic | `kal-GL` | < 1 | 4 | 99 | **46** | **0** | **0** | 240 | #1436 `A02` |
 | Guarani | `grn-PY` | 7 | 4 | 99 | **37** | **0** | **0** | 240 | #1211 `A02` |
@@ -211,8 +211,8 @@ Percent of the strings (administration, extensions) and of the words (help), rou
 | Tier | Sections | Pages | Words | Parts |
 |---|---|---:|---:|---:|
 | Daily use: editors, users, administrators’ how-tos | `help`, `help/manual`, `help/non-technical-people`, `guides`, `help/book-learning`, `help/book-building-a-site` | 366 | 508,657 | 20 |
-| Product and audience guides | `install`, `features`, `competition`, `headless`, `help/adopters`, `help/advocates`, `help/business`, `help/businesses` and 30 more | 4,103 | 3,393,039 | 135 |
-| Developer reference | `help/extension-development`, `help/template-language`, `help/template-operators`, `help/build-two-ways`, `help/php-developers`, `help/cms-developers`, `help/dxp-developers`, `help/software-engineers` and 12 more | 1,845 | 1,913,154 | 74 |
+| Product and audience guides | `install`, `features`, `competition`, `headless`, `help/adopters`, `help/advocates`, `help/business`, `help/businesses` and 30 more | 4,103 | 3,393,144 | 135 |
+| Developer reference | `help/extension-development`, `help/template-language`, `help/template-operators`, `help/build-two-ways`, `help/php-developers`, `help/cms-developers`, `help/dxp-developers`, `help/software-engineers` and 12 more | 1,846 | 1,914,612 | 74 |
 | Tables of the generated examples | `examples` | 4,495 entries | 126,360 | 5 |
 
 <details><summary>The 234 parts of the help</summary>
@@ -293,7 +293,7 @@ Percent of the strings (administration, extensions) and of the words (help), rou
 | `H-help-designers-05` | guides | 65 | 39,286 | `help/designers/theme-design/csp-safe-design.md` … `help/designers/theme-design/what-a-design-is.md` |
 | `H-help-e-commerce-01` | guides | 26 | 17,960 | `help/e-commerce/catalog/README.md` … `help/e-commerce/operations/analytics-for-stores.md` |
 | `H-help-e-commerce-02` | guides | 27 | 18,329 | `help/e-commerce/operations/commerce-audit-trail.md` … `help/e-commerce/settings/workflow-ini-for-the-shop.md` |
-| `H-help-ecosystem` | guides | 45 | 19,285 | `help/ecosystem/a-short-history-of-the-ecosystem.md` … `help/ecosystem/what-the-ecosystem-is.md` |
+| `H-help-ecosystem` | guides | 45 | 19,317 | `help/ecosystem/a-short-history-of-the-ecosystem.md` … `help/ecosystem/what-the-ecosystem-is.md` |
 | `H-help-government-01` | guides | 53 | 32,975 | `help/government/accessibility/README.md` … `help/government/building/documents-and-publications/pdf-export.md` |
 | `H-help-government-02` | guides | 53 | 24,753 | `help/government/building/documents-and-publications/versions-of-documents.md` … `help/government/building/news-and-alerts/README.md` |
 | `H-help-government-03` | guides | 53 | 28,389 | `help/government/building/news-and-alerts/archive-and-expiry.md` … `help/government/checklists/quarterly-access-review.md` |
@@ -373,7 +373,7 @@ Percent of the strings (administration, extensions) and of the words (help), rou
 | `H-root-01` | guides | 4 | 17,606 | `COMMUNITY.md` … `DISTRIBUTIONS.md` |
 | `H-root-02` | guides | 5 | 21,107 | `EXTENDING.md` … `INTEGRATING.md` |
 | `H-root-03` | guides | 5 | 18,351 | `INTRODUCING.md` … `UNINSTALL.md` |
-| `H-root-04` | guides | 5 | 38,868 | `UPDATE.md` … `languages.md` |
+| `H-root-04` | guides | 5 | 38,941 | `UPDATE.md` … `languages.md` |
 | `H-help-extension-development-01` | reference | 43 | 36,609 | `help/extension-development/README.md` … `help/extension-development/part-2-builder/the-exp-ini-command.md` |
 | `H-help-extension-development-02` | reference | 43 | 25,707 | `help/extension-development/part-2-builder/view-modes-for-builders.md` … `help/extension-development/part-3-extension-developer/tutorials/by-hand-custom-tag.md` |
 | `H-help-extension-development-03` | reference | 43 | 28,812 | `help/extension-development/part-3-extension-developer/tutorials/by-hand-datatype.md` … `help/extension-development/part-4-upgrading/old-jquery-to-jquery-4.md` |
@@ -422,15 +422,15 @@ Percent of the strings (administration, extensions) and of the words (help), rou
 | `H-standards-11` | reference | 19 | 58,387 | `standards/patterns/observer.md` … `standards/web-platform.md` |
 | `H-bc-01` | reference | 11 | 43,488 | `bc/5.90/README.md` … `bc/6.0/admin4-styling.md` |
 | `H-bc-02` | reference | 12 | 68,355 | `bc/6.0/admin4l.md` … `bc/6.0/cache-until.md` |
-| `H-bc-03` | reference | 11 | 20,232 | `bc/6.0/ci.md` … `bc/6.0/content-writer-and-rest-writes.md` |
-| `H-bc-04` | reference | 12 | 28,147 | `bc/6.0/debug-bar.md` … `bc/6.0/ezoe-tinymce8.md` |
+| `H-bc-03` | reference | 12 | 30,614 | `bc/6.0/ci.md` … `bc/6.0/debug-bar.md` |
+| `H-bc-04` | reference | 11 | 17,765 | `bc/6.0/demo-mode.md` … `bc/6.0/ezoe-tinymce8.md` |
 | `H-bc-05` | reference | 12 | 30,244 | `bc/6.0/ezpsessionhandlerdb-php8-bugfix-and-tests.md` … `bc/6.0/image-aliases-on-demand.md` |
-| `H-bc-06` | reference | 11 | 16,168 | `bc/6.0/image-focal-point.md` … `bc/6.0/love/CHANGELOG.md` |
-| `H-bc-07` | reference | 12 | 17,868 | `bc/6.0/love/FAQ.md` … `bc/6.0/mail-preferences.md` |
-| `H-bc-08` | reference | 11 | 14,035 | `bc/6.0/mail-transport-hardening.md` … `bc/6.0/package-install-keeps-newer-extensions.md` |
-| `H-bc-09` | reference | 12 | 17,628 | `bc/6.0/package-json-format.md` … `bc/6.0/phpunitv13forPHP841.md` |
-| `H-bc-10` | reference | 12 | 34,540 | `bc/6.0/platform-package-forks-and-command-renames.md` … `bc/6.0/rest-cors.md` |
-| `H-bc-11` | reference | 11 | 18,982 | `bc/6.0/role-policy-paging.md` … `bc/6.0/sqlite-transactions.md` |
+| `H-bc-06` | reference | 12 | 16,768 | `bc/6.0/image-focal-point.md` … `bc/6.0/love/FAQ.md` |
+| `H-bc-07` | reference | 11 | 17,268 | `bc/6.0/love/FEATURES.md` … `bc/6.0/mail-preferences.md` |
+| `H-bc-08` | reference | 12 | 15,976 | `bc/6.0/mail-transport-hardening.md` … `bc/6.0/package-json-format.md` |
+| `H-bc-09` | reference | 12 | 17,145 | `bc/6.0/page-anchors.md` … `bc/6.0/phpunitv13forPHP841.md` |
+| `H-bc-10` | reference | 11 | 34,036 | `bc/6.0/platform-package-forks-and-command-renames.md` … `bc/6.0/response-cache-and-navigation.md` |
+| `H-bc-11` | reference | 12 | 19,486 | `bc/6.0/rest-cors.md` … `bc/6.0/sqlite-transactions.md` |
 | `H-bc-12` | reference | 12 | 27,576 | `bc/6.0/static-cache-defaults.md` … `bc/6.0/user-password-change.md` |
 | `H-bc-13` | reference | 12 | 26,113 | `bc/6.0/velocity-engine-upgrade-notes.md` … `bc/6.0/yui-removal.md` |
 | `H-history-01` | reference | 23 | 9,704 | `history/2023/2023-12.md` … `history/2025/2025-09.md` |
@@ -532,7 +532,7 @@ The languages of the shipped locales that the administration shows in English, t
 | 4. New translations | 472 |
 | 5. Extensions of the other languages | 817 |
 | 6. Daily-use help of the other languages | 3,066 |
-| 7. Rest of the help of the priority group | 1,502 |
+| 7. Rest of the help of the priority group | 1,503 |
 | 8. Rest of the help of the other languages | 31,244 |
 
 | # | Wave | Language | Work set | Size (left) | Difficulty | Prerequisites |
@@ -601,7 +601,7 @@ The languages of the shipped locales that the administration shows in English, t
 The whole queue and the pages of a wave: `./console exp:i18n waves --list`, `./console exp:i18n waves --wave=<wave>`.
 
 Made by `./console exp:i18n waves`; `./console exp:i18n waves --check` and the test `expI18nTranslationWavesTest` fail when a percentage changed or a size is more than 3 % off.
-<!-- exp:i18n waves data {"status":{"afr-ZA":[99,46,0,0],"aka-GH":[99,46,0,0],"amh-ET":[99,46,0,0],"ara-SA":[99,46,0,0],"arc-IQ":[99,46,0,0],"asm-IN":[99,46,0,0],"ast-ES":[99,46,0,0],"aze-AZ":[99,46,0,0],"bam-ML":[99,46,0,0],"bel-BY":[99,46,0,0],"ben-BD":[99,46,0,0],"bho-IN":[99,46,0,0],"bod-CN":[99,46,0,0],"bos-BA":[99,46,0,0],"bre-FR":[99,46,0,0],"brx-IN":[99,46,0,0],"bul-BG":[99,46,0,0],"cat-ES":[99,46,0,0],"ceb-PH":[99,46,0,0],"che-RU":[99,46,0,0],"chi-CN":[99,46,0,0],"chi-TW":[99,46,0,0],"ckb-IQ":[99,46,0,0],"cro-HR":[99,46,0,0],"cym-GB":[99,46,0,0],"cze-CZ":[99,46,0,0],"dan-DK":[99,46,0,0],"div-MV":[99,46,0,0],"doi-IN":[99,46,0,0],"dsb-DE":[99,46,0,0],"dut-NL":[99,46,0,0],"dzo-BT":[99,46,0,0],"ell-GR":[99,46,0,0],"eng-AU":[100,100,100,100],"eng-US":[100,100,100,100],"epo-EO":[99,46,0,0],"esl-ES":[99,46,0,0],"esl-MX":[99,46,0,0],"est-EE":[99,46,0,0],"eus-ES":[99,46,0,0],"ewe-GH":[99,46,0,0],"fao-FO":[99,46,0,0],"fas-AF":[99,46,0,0],"fas-IR":[99,46,0,0],"fil-PH":[99,46,0,0],"fin-FI":[99,46,0,0],"fre-FR":[99,46,0,0],"fry-NL":[99,46,0,0],"ful-SN":[99,46,0,0],"ger-DE":[100,89,99,99],"gla-GB":[99,46,0,0],"gle-IE":[99,46,0,0],"glg-ES":[99,46,0,0],"grn-PY":[99,37,0,0],"guj-IN":[99,46,0,0],"hau-NG":[99,46,0,0],"haw-US":[99,46,0,0],"heb-IL":[99,46,0,0],"hin-IN":[99,46,0,0],"hsb-DE":[99,46,0,0],"hun-HU":[99,46,0,0],"huy-IL":[99,46,0,0],"hye-AM":[99,46,0,0],"ibo-NG":[99,46,0,0],"ind-ID":[99,46,0,0],"isl-IS":[99,46,0,0],"ita-IT":[99,46,0,0],"jav-ID":[99,46,0,0],"jpn-JP":[99,46,0,0],"kab-DZ":[99,46,0,0],"kal-GL":[99,46,0,0],"kan-IN":[99,46,0,0],"kas-IN":[99,46,0,0],"kat-GE":[99,46,0,0],"kaz-KZ":[99,46,0,0],"khm-KH":[99,46,0,0],"kik-KE":[99,46,0,0],"kin-RW":[99,46,0,0],"kir-KG":[99,46,0,0],"kok-IN":[99,46,0,0],"kor-KP":[99,46,0,0],"kor-KR":[99,46,0,0],"kur-TR":[99,46,0,0],"lao-LA":[99,46,0,0],"lat-VA":[99,46,0,0],"lav-LV":[99,46,0,0],"lin-CD":[99,46,0,0],"lit-LT":[99,46,0,0],"ltz-LU":[99,46,0,0],"lug-UG":[99,46,0,0],"mai-IN":[99,46,0,0],"mal-IN":[99,46,0,0],"mar-IN":[99,46,0,0],"mkd-MK":[99,46,0,0],"mlg-MG":[99,46,0,0],"mlt-MT":[99,46,0,0],"mni-IN":[99,46,0,0],"mon-MN":[99,46,0,0],"mri-NZ":[99,46,0,0],"msa-MY":[99,46,0,0],"mya-MM":[99,46,0,0],"nep-NP":[99,46,0,0],"nor-NO":[99,46,0,0],"nqo-GN":[99,46,0,0],"oci-FR":[99,46,0,0],"ori-IN":[99,46,0,0],"orm-ET":[99,46,0,0],"pan-IN":[99,46,0,0],"pcm-NG":[99,46,0,0],"pnb-PK":[99,46,0,0],"pol-PL":[99,46,0,0],"por-BR":[99,46,0,0],"por-PT":[99,46,0,0],"pus-AF":[99,46,0,0],"que-PE":[99,46,0,0],"roh-CH":[99,46,0,0],"ron-RO":[99,46,0,0],"run-BI":[99,46,0,0],"rus-RU":[99,46,0,0],"san-IN":[99,46,0,0],"sat-IN":[99,46,0,0],"ser-SR":[99,46,0,0],"sin-LK":[99,46,0,0],"slk-SK":[99,46,0,0],"slv-SI":[99,46,0,0],"sme-NO":[99,46,0,0],"sna-ZW":[99,46,0,0],"snd-PK":[99,46,0,0],"som-SO":[99,46,0,0],"sqi-AL":[99,46,0,0],"srp-RS":[99,46,0,0],"sun-ID":[99,46,0,0],"swa-KE":[99,46,0,0],"swe-SE":[99,46,0,0],"syr-IQ":[99,46,0,0],"tam-IN":[99,46,0,0],"tat-RU":[99,46,0,0],"tel-IN":[99,46,0,0],"tgk-TJ":[99,46,0,0],"tha-TH":[99,46,0,0],"tir-ET":[99,46,0,0],"tlh-QO":[99,46,0,0],"ton-TO":[99,46,0,0],"tuk-TM":[99,46,0,0],"tur-TR":[99,46,0,0],"uig-CN":[99,46,0,0],"ukr-UA":[99,46,0,0],"urd-PK":[99,46,0,0],"uzb-UZ":[99,46,0,0],"vie-VN":[99,46,0,0],"wol-SN":[99,46,0,0],"xho-ZA":[99,46,0,0],"yid-US":[99,46,0,0],"yor-NG":[99,46,0,0],"zgh-MA":[99,46,0,0],"zul-ZA":[99,46,0,0]},"sizes":{"messages":21459,"extensions":1223,"parts":234,"daily_pages":366,"daily_words":508657,"guides_pages":4103,"guides_words":3393039,"reference_pages":1845,"reference_words":1913154,"tables_pages":0,"tables_words":126360},"waves":37297,"untranslated":["hat-HT","skr-PK","tsn-ZA","dyu-CI","nya-MW","nso-ZA","sot-ZA","mos-BF","azb-IR","kau-NG","vmw-MZ","kon-CD","luy-KE","tso-ZA","umb-AO","luo-KE","sag-CF","bal-PK","kln-KE","lua-CD","suk-TZ","ale-US","arn-CL","aym-BO","chr-US","cre-CA","ems-US","esu-US","gwi-US","hai-US","iku-CA","ipk-US","lkt-US","moh-CA","nah-MX","nav-US","oji-CA","quc-GT","tli-US","tsi-US","yua-MX"]} -->
+<!-- exp:i18n waves data {"status":{"afr-ZA":[99,46,0,0],"aka-GH":[99,46,0,0],"amh-ET":[99,46,0,0],"ara-SA":[99,46,0,0],"arc-IQ":[99,46,0,0],"asm-IN":[99,46,0,0],"ast-ES":[99,46,0,0],"aze-AZ":[99,46,0,0],"bam-ML":[99,46,0,0],"bel-BY":[99,46,0,0],"ben-BD":[99,46,0,0],"bho-IN":[99,46,0,0],"bod-CN":[99,46,0,0],"bos-BA":[99,46,0,0],"bre-FR":[99,46,0,0],"brx-IN":[99,46,0,0],"bul-BG":[99,46,0,0],"cat-ES":[99,46,0,0],"ceb-PH":[99,46,0,0],"che-RU":[99,46,0,0],"chi-CN":[99,46,0,0],"chi-TW":[99,46,0,0],"ckb-IQ":[99,46,0,0],"cro-HR":[99,46,0,0],"cym-GB":[99,46,0,0],"cze-CZ":[99,46,0,0],"dan-DK":[99,46,0,0],"div-MV":[99,46,0,0],"doi-IN":[99,46,0,0],"dsb-DE":[99,46,0,0],"dut-NL":[99,46,0,0],"dzo-BT":[99,46,0,0],"ell-GR":[99,46,0,0],"eng-AU":[100,100,100,100],"eng-US":[100,100,100,100],"epo-EO":[99,46,0,0],"esl-ES":[99,46,0,0],"esl-MX":[99,46,0,0],"est-EE":[99,46,0,0],"eus-ES":[99,46,0,0],"ewe-GH":[99,46,0,0],"fao-FO":[99,46,0,0],"fas-AF":[99,46,0,0],"fas-IR":[99,46,0,0],"fil-PH":[99,46,0,0],"fin-FI":[99,46,0,0],"fre-FR":[99,46,0,0],"fry-NL":[99,46,0,0],"ful-SN":[99,46,0,0],"ger-DE":[100,89,99,99],"gla-GB":[99,46,0,0],"gle-IE":[99,46,0,0],"glg-ES":[99,46,0,0],"grn-PY":[99,37,0,0],"guj-IN":[99,46,0,0],"hau-NG":[99,46,0,0],"haw-US":[99,46,0,0],"heb-IL":[99,46,0,0],"hin-IN":[99,46,0,0],"hsb-DE":[99,46,0,0],"hun-HU":[99,46,0,0],"huy-IL":[99,46,0,0],"hye-AM":[99,46,0,0],"ibo-NG":[99,46,0,0],"ind-ID":[99,46,0,0],"isl-IS":[99,46,0,0],"ita-IT":[99,46,0,0],"jav-ID":[99,46,0,0],"jpn-JP":[99,46,0,0],"kab-DZ":[99,46,0,0],"kal-GL":[99,46,0,0],"kan-IN":[99,46,0,0],"kas-IN":[99,46,0,0],"kat-GE":[99,46,0,0],"kaz-KZ":[99,46,0,0],"khm-KH":[99,46,0,0],"kik-KE":[99,46,0,0],"kin-RW":[99,46,0,0],"kir-KG":[99,46,0,0],"kok-IN":[99,46,0,0],"kor-KP":[99,46,0,0],"kor-KR":[99,46,0,0],"kur-TR":[99,46,0,0],"lao-LA":[99,46,0,0],"lat-VA":[99,46,0,0],"lav-LV":[99,46,0,0],"lin-CD":[99,46,0,0],"lit-LT":[99,46,0,0],"ltz-LU":[99,46,0,0],"lug-UG":[99,46,0,0],"mai-IN":[99,46,0,0],"mal-IN":[99,46,0,0],"mar-IN":[99,46,0,0],"mkd-MK":[99,46,0,0],"mlg-MG":[99,46,0,0],"mlt-MT":[99,46,0,0],"mni-IN":[99,46,0,0],"mon-MN":[99,46,0,0],"mri-NZ":[99,46,0,0],"msa-MY":[99,46,0,0],"mya-MM":[99,46,0,0],"nep-NP":[99,46,0,0],"nor-NO":[99,46,0,0],"nqo-GN":[99,46,0,0],"oci-FR":[99,46,0,0],"ori-IN":[99,46,0,0],"orm-ET":[99,46,0,0],"pan-IN":[99,46,0,0],"pcm-NG":[99,46,0,0],"pnb-PK":[99,46,0,0],"pol-PL":[99,46,0,0],"por-BR":[99,46,0,0],"por-PT":[99,46,0,0],"pus-AF":[99,46,0,0],"que-PE":[99,46,0,0],"roh-CH":[99,46,0,0],"ron-RO":[99,46,0,0],"run-BI":[99,46,0,0],"rus-RU":[99,46,0,0],"san-IN":[99,46,0,0],"sat-IN":[99,46,0,0],"ser-SR":[99,46,0,0],"sin-LK":[99,46,0,0],"slk-SK":[99,46,0,0],"slv-SI":[99,46,0,0],"sme-NO":[99,46,0,0],"sna-ZW":[99,46,0,0],"snd-PK":[99,46,0,0],"som-SO":[99,46,0,0],"sqi-AL":[99,46,0,0],"srp-RS":[99,46,0,0],"sun-ID":[99,46,0,0],"swa-KE":[99,46,0,0],"swe-SE":[99,46,0,0],"syr-IQ":[99,46,0,0],"tam-IN":[99,46,0,0],"tat-RU":[99,46,0,0],"tel-IN":[99,46,0,0],"tgk-TJ":[99,46,0,0],"tha-TH":[99,46,0,0],"tir-ET":[99,46,0,0],"tlh-QO":[99,46,0,0],"ton-TO":[99,46,0,0],"tuk-TM":[99,46,0,0],"tur-TR":[99,46,0,0],"uig-CN":[99,46,0,0],"ukr-UA":[99,46,0,0],"urd-PK":[99,46,0,0],"uzb-UZ":[99,46,0,0],"vie-VN":[99,46,0,0],"wol-SN":[99,46,0,0],"xho-ZA":[99,46,0,0],"yid-US":[99,46,0,0],"yor-NG":[99,46,0,0],"zgh-MA":[99,46,0,0],"zul-ZA":[99,46,0,0]},"sizes":{"messages":21459,"extensions":1223,"parts":234,"daily_pages":366,"daily_words":508657,"guides_pages":4103,"guides_words":3393144,"reference_pages":1846,"reference_words":1914612,"tables_pages":0,"tables_words":126360},"waves":37298,"untranslated":["hat-HT","skr-PK","tsn-ZA","dyu-CI","nya-MW","nso-ZA","sot-ZA","mos-BF","azb-IR","kau-NG","vmw-MZ","kon-CD","luy-KE","tso-ZA","umb-AO","luo-KE","sag-CF","bal-PK","kln-KE","lua-CD","suk-TZ","ale-US","arn-CL","aym-BO","chr-US","cre-CA","ems-US","esu-US","gwi-US","hai-US","iku-CA","ipk-US","lkt-US","moh-CA","nah-MX","nav-US","oji-CA","quc-GT","tli-US","tsi-US","yua-MX"]} -->
 <!-- generated: exp:i18n waves (end) -->
 
 ## What the waves are
