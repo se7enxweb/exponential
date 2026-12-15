@@ -232,8 +232,8 @@
         "de": "Eine niedrigere Priorität für Läufe auf der Kommandozeile (und die Hintergrundläufe der Administration), 1 bis 19 wie nice(1).\nLeer: unverändert. --nice=<n> eines Laufs gewinnt."
     },
     "ini:settings/setup.ini [phpversion] MinimumVersion": {
-        "en": "Supported: PHP 8.0 to 8.5. Usable without support: PHP 7.4 (Exponential 6.0.15 and later).\nMinimumVersion: older PHP is refused. SupportedVersion: below it the check passes with an\n\"unsupported\" notice (no bug-fix or security commitment; the features that need PHP 8 are missing).\ndoc/eng-us/help/why-exponential-supports-php-7-4.md",
-        "de": "Unterstützt: PHP 8.0 bis 8.5. Ohne Unterstützung nutzbar: PHP 7.4 (Exponential 6.0.15 und später).\nMinimumVersion: Älteres PHP wird abgelehnt. SupportedVersion: darunter besteht die Prüfung mit einem\nHinweis „nicht unterstützt“ (keine Zusage für Fehler- oder Sicherheitskorrekturen; die Funktionen, die PHP 8 brauchen, fehlen).\ndoc/eng-us/help/why-exponential-supports-php-7-4.md"
+        "en": "Supported: PHP 8.0 to 8.6. Usable without support: PHP 7.4 (Exponential 6.0.15 and later).\nMinimumVersion: older PHP is refused. SupportedVersion: below it the check passes with an\n\"unsupported\" notice (no bug-fix or security commitment; the features that need PHP 8 are missing).\ndoc/eng-us/help/why-exponential-supports-php-7-4.md",
+        "de": "Unterstützt: PHP 8.0 bis 8.6. Ohne Unterstützung nutzbar: PHP 7.4 (Exponential 6.0.15 und später).\nMinimumVersion: Älteres PHP wird abgelehnt. SupportedVersion: darunter besteht die Prüfung mit einem\nHinweis „nicht unterstützt“ (keine Zusage für Fehler- oder Sicherheitskorrekturen; die Funktionen, die PHP 8 brauchen, fehlen).\ndoc/eng-us/help/why-exponential-supports-php-7-4.md"
     },
     "ini:settings/site.ini [Cache_searchsuggest]": {
         "en": "The administration's pages per user and rights that the header search suggests (expSearchSuggest,\nadmininterface.ini [SearchSuggestSettings] AdminPagesCacheTTL), in <cache directory>/searchsuggest/.\nCleared with the template caches and the user caches.",
