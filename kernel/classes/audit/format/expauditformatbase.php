@@ -68,8 +68,42 @@ abstract class expAuditFormatBase implements expAuditFormatHandler
         if ( !$out )
             return false;
         $ok = self::copyInto( $source, $out );
-        $ok = fclose( $out ) && $ok;
-        return $ok && is_file( $target );
+        $closed = fclose( $out );
+        // PHP 8.6 makes fclose() report a failed flush or close, and its bz2 wrapper (8.6.0) answers false for a
+        // compress.bzip2:// stream it wrote completely. A close reported as failed therefore counts only when the
+        // archive does not read back to the size of the source.
+        if ( !$closed && $ok )
+            $closed = is_file( $target ) && self::readsBackTo( $wrapper . $target, @filesize( $source ) );
+        return $ok && $closed && is_file( $target );
+    }
+
+    /**
+     * Whether $path reads (decompresses) to exactly $size bytes, read in chunks.
+     *
+     * @param string $path
+     * @param int|false $size
+     * @return bool
+     */
+    protected static function readsBackTo( $path, $size )
+    {
+        if ( $size === false )
+            return false;
+        $in = @fopen( $path, 'rb' );
+        if ( !$in )
+            return false;
+        $read = 0;
+        while ( !feof( $in ) )
+        {
+            $chunk = fread( $in, 1048576 );
+            if ( $chunk === false )
+            {
+                fclose( $in );
+                return false;
+            }
+            $read += strlen( $chunk );
+        }
+        fclose( $in );
+        return $read === (int)$size;
     }
 
     /**

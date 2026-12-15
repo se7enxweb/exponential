@@ -32,7 +32,8 @@ class ezpLanguageSwitcher implements ezpLanguageSwitcherCapable
     {
         if ( $params === null )
         {
-            return $this;
+            // no "return $this": a value returned from a constructor is deprecated since PHP 8.6 (new gives the object anyway)
+            return;
         }
 
         // Removing the first part, which is the SA param.

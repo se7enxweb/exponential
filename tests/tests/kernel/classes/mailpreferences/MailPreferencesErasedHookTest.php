@@ -62,7 +62,7 @@ class MailPreferencesErasedHookTest extends PHPUnit\Framework\TestCase
         // the categories registered for this test leave the process's registry again
         $registry = expMailCategoryRegistry::instance();
         $property = new ReflectionProperty( 'expMailCategoryRegistry', 'registered' );
-        $property->setAccessible( true );
+        if ( PHP_VERSION_ID < 80100 ) $property->setAccessible( true );
         $registered = $property->getValue( $registry );
         foreach ( array( 'mpe_one', 'mpe_two', 'mpe_fail', 'mpe_plain' ) as $id )
             unset( $registered[$id] );

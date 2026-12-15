@@ -403,7 +403,7 @@ class VelocityWarmup extends \Exponential\Runnable\Command
                             continue;
                         }
                         if (PHP_VERSION_ID < 80100) {
-                            $__prop->setAccessible(true);
+                            if ( PHP_VERSION_ID < 80100 ) $__prop->setAccessible(true);
                         }
                         if (!$__prop->isInitialized()) {
                             continue;

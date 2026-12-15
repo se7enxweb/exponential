@@ -43,7 +43,7 @@ class eZCountryTypeTest extends ezpDatabaseTestCase
                 continue;
             }
 
-            if ( strcoll( $previousCountry['Name'], $country['Name'] ) > 0 )
+            if ( expPhpCompat::strcoll( $previousCountry['Name'], $country['Name'] ) > 0 )
             {
                 $countryListIsSorted = false;
                 break;

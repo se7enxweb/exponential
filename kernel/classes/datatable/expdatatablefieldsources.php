@@ -100,12 +100,19 @@ class expDataTableFieldSources
     public static function columnName( $text )
     {
         $text = strtolower( (string)$text );
-        if ( function_exists( 'iconv' ) )
+        // intl's transliteration first: iconv's //TRANSLIT depends on the C library and the locale (on the PHP 8.6
+        // CI runner it turned "Über" into "ber"); iconv where intl is missing
+        $ascii = false;
+        if ( class_exists( 'Transliterator', false ) )
         {
-            $ascii = @iconv( 'UTF-8', 'ASCII//TRANSLIT', $text );
-            if ( $ascii !== false )
-                $text = strtolower( $ascii );
+            $transliterator = Transliterator::create( 'Any-Latin; Latin-ASCII' );
+            if ( $transliterator )
+                $ascii = $transliterator->transliterate( $text );
         }
+        if ( $ascii === false && function_exists( 'iconv' ) )
+            $ascii = @iconv( 'UTF-8', 'ASCII//TRANSLIT', $text );
+        if ( $ascii !== false )
+            $text = strtolower( $ascii );
         $text = trim( preg_replace( '/[^a-z0-9]+/', '_', $text ), '_' );
         if ( $text !== '' && !preg_match( '/^[a-z]/', $text ) )
             $text = 'f_' . $text;

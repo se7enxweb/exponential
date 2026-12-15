@@ -227,7 +227,7 @@ t('preg', 'eZNamePatternResolver::extractTokens — pattern with tokens', functi
     $resolver = new eZNamePatternResolver('<name>-<id>', $obj);
     $r = new ReflectionClass($resolver);
     $m = $r->getMethod('extractTokens');
-    $m->setAccessible(true);
+    if ( PHP_VERSION_ID < 80100 ) $m->setAccessible(true);
     $tokens = $m->invoke($resolver, '<name>-<id>');
     return is_array($tokens) && in_array('<name>', $tokens) && in_array('<id>', $tokens);
 });
@@ -237,7 +237,7 @@ t('preg', 'eZNamePatternResolver::extractTokens — empty pattern returns []', f
     $resolver = new eZNamePatternResolver('no tokens here', $obj);
     $r = new ReflectionClass($resolver);
     $m = $r->getMethod('extractTokens');
-    $m->setAccessible(true);
+    if ( PHP_VERSION_ID < 80100 ) $m->setAccessible(true);
     $tokens = $m->invoke($resolver, 'no tokens here');
     return is_array($tokens) && count($tokens) === 0;  // before fix: null crash
 });
@@ -247,7 +247,7 @@ t('preg', 'eZNamePatternResolver::getIdentifiers — returns array for valid pat
     $resolver = new eZNamePatternResolver('<name>', $obj);
     $r = new ReflectionClass($resolver);
     $m = $r->getMethod('getIdentifiers');
-    $m->setAccessible(true);
+    if ( PHP_VERSION_ID < 80100 ) $m->setAccessible(true);
     $ids = $m->invoke($resolver, '<first|last>');
     return is_array($ids) && in_array('first', $ids) && in_array('last', $ids);
 });
@@ -257,7 +257,7 @@ t('preg', 'eZNamePatternResolver::getIdentifiers — empty pattern returns []', 
     $resolver = new eZNamePatternResolver('', $obj);
     $r = new ReflectionClass($resolver);
     $m = $r->getMethod('getIdentifiers');
-    $m->setAccessible(true);
+    if ( PHP_VERSION_ID < 80100 ) $m->setAccessible(true);
     $ids = $m->invoke($resolver, '');
     return is_array($ids) && count($ids) === 0;
 });
