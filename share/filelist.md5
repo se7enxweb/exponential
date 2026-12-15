@@ -33,7 +33,7 @@ e0789eab0276845d6e161898fbc6aef7  .gitignore
 0a61d20037c405a122ff19d5a116a3b6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-d9d6d3470172b80bbcb40a33ddebcd9b  autoload/ezp_kernel.php
+e8033f7eafae8ca552d63289c94dbd0c  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -28631,7 +28631,7 @@ f5a4eda6ea255ff017f34bec3f0ae2d4  lib/ezutils/classes/ezhttptool.php
 75e6a21bcc750925fc124c5ef75b0039  lib/ezutils/classes/ezini.php
 6d5c6eca557126e6176f4f537017ea09  lib/ezutils/classes/ezinputvalidator.php
 5a862dffb5e227bcbdf8a6ed57c55a8c  lib/ezutils/classes/ezintegervalidator.php
-5829bb5f1dcdd7c4c2fa21dd1bf93add  lib/ezutils/classes/ezmail.php
+f450d429e12f325a1860ee87b4822df0  lib/ezutils/classes/ezmail.php
 1a02f6d466d564622ea94fc3fd6f7155  lib/ezutils/classes/ezmailtransport.php
 fbf4f79df9f267a89ce462780823b1b4  lib/ezutils/classes/ezmath.php
 11856a106a3152325af431095278755c  lib/ezutils/classes/ezmimetype.php
@@ -33533,3 +33533,5 @@ b616093d2b48584de8b73be8a7b52583  tests/tests/lib/ezdb/eZDBSignedInReplicaReadTe
 0d5606c7e23ea184a64b9d7891df591c  doc/eng-us/bc/6.0/php-8.6-support.md
 f98bed890516001870984bd7508d00fc  lib/ezutils/classes/expphpcompat.php
 fd3d5aeec352c5eb9281ed37daf78d2c  tests/tests/lib/ezutils/expPhpCompatTest.php
+a8b43a9ab4c8434581186b19e5540ca1  lib/ezutils/classes/expmailmultipartbody.php
+ed6e685a291cd53905dcd894d87edb37  tests/tests/lib/ezutils/eZMailMultipartSmtpTest.php
