@@ -60,14 +60,14 @@ images (Debian), with every PHP extension Exponential and Velocity use, and the 
 |---|---|---|
 | `<version>-php<php>-apache` | a release on PHP `<php>`, served by Apache with PHP-FPM | fixed |
 | `<version>-php<php>-velocity` | a release on PHP `<php>`, served by Velocity (6.0.15 and later) | fixed |
-| `<version>`, `<version>-velocity` | a release on the default PHP (8.5) | fixed |
+| `<version>`, `<version>-velocity` | a release on the default PHP (8.6) | fixed |
 | `latest`, `latest-velocity` | the newest release on the default PHP | with each release |
 | `edge-php<php>-apache`, `edge-php<php>-velocity` | the main branch, rebuilt nightly | always |
 | `edge`, `main`, `edge-velocity` | the main branch on the default PHP | always |
 
 `<version>` is the release without its `v` (`6.0.14`). `<php>` is 8.0 to 8.6 for 6.0.15 and later, and 8.4 or 8.5 for
 6.0.14: its `composer.json` requires PHPUnit 13.0.0, which needs PHP 8.4.1, so `composer install` of that release
-does not resolve on older PHP. PHP 8.5 is the default because it is the newest; pick an older one only when an
+does not resolve on older PHP. PHP 8.6 is the default because it is the newest; pick an older one only when an
 extension of yours needs it. Every tag is multi-architecture. The PHP 8.0 images are built on Debian 11, the only base
 the official PHP 8.0 image has; Debian 11 has reached its end of life and its packages come from archive.debian.org, so
 neither PHP 8.0 nor the system gets security updates. Use them to test compatibility, not to serve a public site.
@@ -157,7 +157,7 @@ The 6.0.14 images serve the release as it was published: it has no `exp:install`
 From a clone of the kernel repository:
 
 ```bash
-docker build -f docker/Dockerfile -t exponential:local .                       # Apache with PHP-FPM, PHP 8.5
+docker build -f docker/Dockerfile -t exponential:local .                       # Apache with PHP-FPM, PHP 8.6
 docker build -f docker/Dockerfile --target velocity -t exponential:velocity .  # Velocity
 docker build -f docker/Dockerfile --build-arg PHP_VERSION=8.3 -t exponential:php8.3 .
 docker/test-image.sh exponential:local sqlite mysql pgsql                       # install, front page, login page

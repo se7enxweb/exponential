@@ -7,13 +7,13 @@
 #   docker build -f docker/Dockerfile --target velocity -t exponential:local-velocity .
 #   docker build -f docker/Dockerfile --build-arg PHP_VERSION=8.3 -t exponential:php8.3 .
 #
-# PHP_VERSION is 8.0 to 8.5 (8.5 by default); DEBIAN is the base release of
+# PHP_VERSION is 8.0 to 8.6 (8.6 by default); DEBIAN is the base release of
 # the official PHP image (bookworm; bullseye for PHP 8.0, which has no newer
 # one). Nothing secret is built in: the database settings are written at the
 # first start, from the environment (docker/entrypoint.sh). Guide:
 # doc/eng-us/help/hosting/models/containers-docker-and-podman.md.
 
-ARG PHP_VERSION=8.5
+ARG PHP_VERSION=8.6
 ARG DEBIAN=bookworm
 
 FROM composer:2.11.2 AS composer
@@ -39,9 +39,24 @@ RUN set -eux; \
     fi; \
     apt-get update; \
     apt-get install -y --no-install-recommends apache2 tini curl ca-certificates unzip; \
-    install-php-extensions \
-        apcu bcmath exif gd intl mysqli opcache pcntl pdo_mysql pdo_pgsql pgsql \
-        redis sockets soap xsl zip; \
+    # APCu and phpredis have no PECL release that builds on PHP 8.6 yet (5.1.28 and 6.3.0 stop at its changed
+    # php_verror() and removed macros): on 8.6 both are built from pinned upstream commits that do, until a release
+    # does (APCu 5.1.29-dev, phpredis 6.3.0RC1 develop; checked 2026-12-15). The PHP 8.6 image has no mbstring of its
+    # own (mbregex, which it builds on, is deprecated in 8.6): it is installed like the other extensions.
+    if php -r 'exit(PHP_VERSION_ID >= 80600 ? 0 : 1);'; then \
+        install-php-extensions bcmath exif gd intl mbstring mysqli opcache pcntl pdo_mysql pdo_pgsql pgsql sockets soap xsl zip; \
+        for src in krakjoe/apcu:5f76aa6322da038885e4eeb2b59f9708a4266206 phpredis/phpredis:4b2f460a81916fcca2323c10296f73eaff7e90e3; do \
+            repo=${src%%:*}; ref=${src#*:}; dir=/tmp/ext-${repo#*/}; mkdir -p "$dir"; \
+            curl -fsSL "https://codeload.github.com/$repo/tar.gz/$ref" | tar -xz -C "$dir" --strip-components=1; \
+            (cd "$dir" && phpize && ./configure && make -j"$(nproc)" && make install); rm -rf "$dir"; \
+        done; \
+        docker-php-ext-enable apcu redis; \
+    else \
+        install-php-extensions \
+            apcu bcmath exif gd intl mysqli opcache pcntl pdo_mysql pdo_pgsql pgsql \
+            redis sockets soap xsl zip; \
+    fi; \
+    php -m | grep -qi '^apcu$'; php -m | grep -qi '^redis$'; php -m | grep -qi '^mbstring$'; \
     php -m | grep -qi '^xsl$'; \
     apt-get clean; \
     rm -rf /var/lib/apt/lists/* /tmp/* /usr/src/php*; \

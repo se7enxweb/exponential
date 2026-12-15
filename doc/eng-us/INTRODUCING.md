@@ -642,7 +642,7 @@ Exponential is plain PHP and a database: no compiled code of its own and no tie 
 | **Linux** (Red Hat Enterprise Linux 9 and 10 and their rebuilds, Debian 12 and 13, Ubuntu 22.04 and 24.04, Alpine, Plesk hosts) | the reference platform; PHP from the distribution or its usual repositories; Velocity ships `.deb` and `.rpm` packages | [Operating system support](help/os-support.md) |
 | **macOS** (Apple Silicon and Intel) | PHP from Homebrew; Velocity forks its workers as on Linux and publishes `macos-arm64` binaries | [macOS notes](help/os-support.md#macos) |
 | **Windows** (Windows Server 2022 and 2025, Windows 10 and 11) | the official PHP for Windows behind IIS (FastCGI and URL Rewrite, a ready `web.config`), Apache, or Velocity with its portable worker pool; SQL Server and every other engine | [Exponential on Windows](help/exponential-on-windows.md) |
-| **Containers** | Official images on `ghcr.io/se7enxweb/exponential` (Apache with PHP-FPM or Velocity, PHP 8.0 to 8.5) and Velocity's own on `ghcr.io/se7enxweb/exponential-velocity`, for amd64 and arm64 | [Containers](#containers) |
+| **Containers** | Official images on `ghcr.io/se7enxweb/exponential` (Apache with PHP-FPM or Velocity, PHP 8.0 to 8.6) and Velocity's own on `ghcr.io/se7enxweb/exponential-velocity`, for amd64 and arm64 | [Containers](#containers) |
 
 **What the CI proves.** The kernel's test suites run on every push on PHP 8.1 to 8.6, with syntax and boot checks on
 PHP 8.0 and 7.4, against MySQL, PostgreSQL 13 to 19, MongoDB, Oracle and SQL Server 2017 to 2025; the SQL Server
@@ -740,8 +740,8 @@ queue, are switched on afterwards; [doc/eng-us/INSTALL.md](INSTALL.md#10-after-i
 ### Containers
 
 Official images for amd64 and arm64 are published on the GitHub Container Registry as
-`ghcr.io/se7enxweb/exponential`, built from [`docker/`](../../docker/Dockerfile) on the official PHP images (PHP 8.0 to 8.5,
-8.5 by default). Each image runs as `www-data`, listens on port 8080, installs a site on its first start and keeps
+`ghcr.io/se7enxweb/exponential`, built from [`docker/`](../../docker/Dockerfile) on the official PHP images (PHP 8.0 to 8.6,
+8.6 by default). Each image runs as `www-data`, listens on port 8080, installs a site on its first start and keeps
 nothing secret inside:
 
 ```bash
