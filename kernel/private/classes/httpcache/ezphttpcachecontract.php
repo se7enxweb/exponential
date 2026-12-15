@@ -29,6 +29,9 @@
  */
 if ( !class_exists( 'eZTrustedProxy', false ) )
     require_once dirname( __DIR__, 4 ) . '/lib/ezutils/classes/eztrustedproxy.php';
+// LiteSpeed's headers on the answers of this cache (liteSpeedAnswerHeaders()): the early exit runs before the autoloader
+if ( !class_exists( 'ezpLiteSpeedCache', false ) )
+    require_once __DIR__ . '/ezplitespeedcache.php';
 // eZFile and eZDir are not loaded here, although the modes come from them: Velocity's parent process loads this file
 // before its source transform is in place, and every worker inherits the classes it compiled. eZFile compiled there
 // kept PHP's own header(), which does nothing under the CLI SAPI, so every content/download on Velocity went out as
@@ -569,7 +572,7 @@ class ezpHttpCacheContract
         $name = (string)( $this->config['tagHeader'] ?? '' );
         if ( $name === '' || !$tags )
             return array();
-        return array( $name => self::tagHeaderValue( $name, $tags ) );
+        return array( $name => self::tagHeaderValue( $name, $tags, (string)( $this->config['liteSpeed']['prefix'] ?? '' ) ) );
     }
 
     /**
@@ -582,9 +585,42 @@ class ezpHttpCacheContract
      * @param string[] $tags
      * @return string
      */
-    public static function tagHeaderValue( $name, array $tags )
+    public static function tagHeaderValue( $name, array $tags, $prefix = '' )
     {
+        // LiteSpeed's X-LiteSpeed-Tag: comma-separated as LiteSpeed requires, with the installation's prefix and ez-all
+        if ( strcasecmp( (string)$name, 'X-LiteSpeed-Tag' ) === 0 )
+            return ezpLiteSpeedCache::tagValue( $tags, (string)$prefix );
         return implode( strcasecmp( (string)$name, 'Cache-Tag' ) === 0 ? ',' : ' ', $tags );
+    }
+
+    /**
+     * LiteSpeed's headers on an answer of this cache (pure), so LSCache in front keeps an answer from here as it keeps
+     * a rendered page (ezpLiteSpeedCache::decide()): public for the max-age of the answer (never past the page's own
+     * expiry) with the page's tags, for an answer to a visitor without a session; no-cache for every other answer,
+     * and for every answer while the kill switch is on. None when LiteSpeed is not active here.
+     *
+     * @param array $ls the contract's liteSpeed configuration (ezpLiteSpeedCache::contractConfig())
+     * @param array $meta the entry
+     * @param bool $personal the answer is for a signed-in visitor or a visitor with a session
+     * @param array $server $_SERVER (Enabled=auto: the answer goes through LiteSpeed)
+     * @param int|null $now
+     * @return array header name => value
+     */
+    public static function liteSpeedAnswerHeaders( array $ls, array $meta, $personal, array $server, $now = null )
+    {
+        $enabled = (string)( $ls['enabled'] ?? 'disabled' );
+        if ( $enabled !== 'enabled' && !( $enabled === 'auto' && ezpLiteSpeedCache::detected( $server ) ) )
+            return array();
+        if ( $personal || ( !empty( $ls['killFile'] ) && is_file( $ls['killFile'] ) ) )
+            return array( 'X-LiteSpeed-Cache-Control' => 'no-cache' );
+        $age = min( (int)( $ls['publicMaxAge'] ?? self::HIT_MAX_AGE ), self::hitMaxAge( $meta, $now ) );
+        if ( $age <= 0 )
+            return array( 'X-LiteSpeed-Cache-Control' => 'no-cache' );
+        $headers = array( 'X-LiteSpeed-Cache-Control' => 'public,max-age=' . $age,
+                          'X-LiteSpeed-Tag' => ezpLiteSpeedCache::tagValue( (array)( $meta['tags'] ?? array() ), (string)( $ls['prefix'] ?? '' ) ) );
+        if ( ( $ls['signedIn'] ?? '' ) === 'vary' )
+            $headers['X-LiteSpeed-Vary'] = 'cookie=' . ezpLiteSpeedCache::VARY_COOKIE;
+        return $headers;
     }
 
     /**
@@ -1579,8 +1615,11 @@ class ezpHttpCacheContract
         $headers['Cache-Control'] = $userID !== 0 ? 'private, no-cache, must-revalidate'
             : ( $viaShield ? 'private, max-age=' . self::hitMaxAge( $meta ) : self::publicCacheControl( $meta, null, $this->clientStale() ) );
         // Only the one TagHeader asks for, never one an older entry kept.
-        unset( $headers['xkey'], $headers['Surrogate-Key'], $headers['Cache-Tag'] );
+        unset( $headers['xkey'], $headers['Surrogate-Key'], $headers['Cache-Tag'], $headers['X-LiteSpeed-Tag'] );
         $headers = $this->tagHeaders( $meta['tags'] ) + $headers;
+        // LiteSpeed in front: the same LSCache headers as the rendered page (ezpLiteSpeedCache)
+        if ( !empty( $this->config['liteSpeed'] ) && class_exists( 'ezpLiteSpeedCache' ) )
+            $headers = self::liteSpeedAnswerHeaders( $this->config['liteSpeed'], $meta, $userID !== 0 || $sessionID !== null, $_SERVER ) + $headers;
         // The answer to a signed-in visitor or a visitor with a session is theirs alone: never kept by the browser or
         // a cache in front, and without a validator, so it is never revalidated with 304 (as the kernel's own render,
         // ezpKernelWeb::personalPageHeaders()). A browser that kept such a page asked again after a logout, and the

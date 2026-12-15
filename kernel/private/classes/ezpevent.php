@@ -143,6 +143,11 @@ class ezpEvent
                     ezpHttpCacheListener::contract();
             }
 
+            // LiteSpeed Cache in front (httpcache.ini [LiteSpeedSettings], disabled by default; auto under LiteSpeed):
+            // its headers on every answer, whether the kernel's own HTTP cache is on or off
+            if ( class_exists( 'ezpLiteSpeedCache' ) )
+                ezpLiteSpeedCache::registerListeners( $this );
+
             // The audit's ezpEvent bridge ([AuditBridgeSettings] Bridge[] of audit.ini): replaced with the rest
             // each request, so a persistent worker never records an event twice
             if ( class_exists( 'expAuditBridge' ) )

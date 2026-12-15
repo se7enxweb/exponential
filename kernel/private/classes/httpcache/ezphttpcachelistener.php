@@ -248,6 +248,8 @@ class ezpHttpCacheListener
             'tagHeader' => ezpHttpCacheContract::tagHeaderName(
                 $ini->hasVariable( 'HttpCacheSettings', 'TagHeader' ) ? $ini->variable( 'HttpCacheSettings', 'TagHeader' ) : '',
                 $ini->hasVariable( 'HttpCacheSettings', 'ProxyHeaders' ) ? $ini->variable( 'HttpCacheSettings', 'ProxyHeaders' ) : '' ),
+            // LiteSpeed's headers on the answers of this cache too (ezpHttpCacheContract::liteSpeedAnswerHeaders())
+            'liteSpeed' => class_exists( 'ezpLiteSpeedCache' ) ? ezpLiteSpeedCache::contractConfig( $ini ) : array(),
             'apcu' => $ini->variable( 'HttpCacheSettings', 'APCu' ) === 'enabled',
             'maxBodySize' => (int)$ini->variable( 'HttpCacheSettings', 'MaxBodySize' ),
             'queryParameters' => array_values( array_filter( (array)$ini->variable( 'HttpCacheSettings', 'QueryStringParameters' ), 'strlen' ) ),
@@ -336,6 +338,36 @@ class ezpHttpCacheListener
                 self::$extraTags[] = $tag;
         }
         return $result;
+    }
+
+    /**
+     * The view noted for this request (noteContentView(), noteModuleView()), or null: for LiteSpeed's headers
+     * (ezpLiteSpeedCache), which follow the same rules as this cache.
+     *
+     * @return array|null
+     */
+    public static function currentView()
+    {
+        return self::$view;
+    }
+
+    /** The purge tags of the page of this request: its view's and those the page added (addTags(), noteListing()). */
+    public static function pageTags()
+    {
+        $tags = self::tags( self::$view['result'] ?? array() );
+        return array_values( array_unique( array_merge( $tags, self::$extraTags ) ) );
+    }
+
+    /** Why the page of this request may not be kept by any shared cache, or null (uncacheableReason()). */
+    public static function uncacheableReasonOf( $html )
+    {
+        return self::uncacheableReason( $html );
+    }
+
+    /** Whether a policy of the user depends on who they are (their pages are theirs alone). */
+    public static function hasPerUserLimitationOf( eZUser $user )
+    {
+        return self::hasPerUserLimitation( $user );
     }
 
     /** Called from kernel/content/view.php with the view's $Result. */
@@ -777,6 +809,8 @@ class ezpHttpCacheListener
      */
     public static function noteLogin( $user )
     {
+        if ( class_exists( 'ezpLiteSpeedCache' ) )
+            ezpLiteSpeedCache::noteLogin( $user );
         try
         {
             if ( !( $user instanceof eZUser ) || !$user->isRegistered() )
@@ -858,6 +892,8 @@ class ezpHttpCacheListener
         self::$sessionStorageDiffers = false;
         self::$extraTags = array();
         self::$active = false;
+        if ( class_exists( 'ezpLiteSpeedCache' ) )
+            ezpLiteSpeedCache::resetRequest();
         if ( self::$storeListenerId !== null && class_exists( 'ezpEvent', false ) )
             ezpEvent::getInstance()->detach( 'response/output', self::$storeListenerId );
         self::$storeListenerId = null;

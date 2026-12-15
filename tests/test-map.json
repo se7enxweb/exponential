@@ -2564,11 +2564,13 @@
     "kernel/private/classes/httpcache/ezphttpcachecontract.php": [
       "tests/tests/kernel/classes/httpcache/ezpHttpCacheAnonymousScopeTest.php",
       "tests/tests/kernel/classes/httpcache/ezpHttpCacheDebugViewerTest.php",
-      "tests/tests/kernel/classes/httpcache/ezpHttpCachePersonalAnswerTest.php"
+      "tests/tests/kernel/classes/httpcache/ezpHttpCachePersonalAnswerTest.php",
+      "tests/tests/kernel/classes/httpcache/ezpLiteSpeedCacheTest.php"
     ],
     "kernel/private/classes/httpcache/ezphttpcachelistener.php": [
       "tests/tests/kernel/classes/httpcache/ezpHttpCacheAnonymousScopeTest.php",
-      "tests/tests/kernel/classes/httpcache/ezpHttpCacheDebugViewerTest.php"
+      "tests/tests/kernel/classes/httpcache/ezpHttpCacheDebugViewerTest.php",
+      "tests/tests/kernel/classes/httpcache/ezpLiteSpeedCacheTest.php"
     ],
     "kernel/private/classes/httpcache/ezphttpcacheworkerdebug.php": [
       "tests/tests/kernel/classes/httpcache/ezpHttpCacheDebugViewerTest.php"
@@ -3659,6 +3661,9 @@
     ],
     "docker/Dockerfile": [
       "tests/tests/kernel/NoNodeInDefaultInstallTest.php"
+    ],
+    "kernel/private/classes/httpcache/ezplitespeedcache.php": [
+      "tests/tests/kernel/classes/httpcache/ezpLiteSpeedCacheTest.php"
     ]
   },
   "generated": {

@@ -2522,6 +2522,7 @@ return array(
       'ezpLanguageSwitcherCapable'                                   => 'kernel/private/interfaces/ezplanguageswitchercapable.php',
       'ezpLanguageSwitcherFunctionCollection'                        => 'kernel/private/modules/switchlanguage/ezpLanguageSwitcherFunctionCollection.php',
       'ezpLanguageSwitcherOperator'                                  => 'kernel/private/eztemplate/ezplanguageswitcheroperator.php',
+      'ezpLiteSpeedCache'                                            => 'kernel/private/classes/httpcache/ezplitespeedcache.php',
       'ezpLocation'                                                  => 'kernel/private/api/location.php',
       'ezpMail'                                                      => 'kernel/private/classes/ezpmail.php',
       'ezpMobileDeviceDetect'                                        => 'kernel/private/classes/ezpmobiledevicedetect.php',
