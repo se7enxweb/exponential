@@ -39,9 +39,23 @@ RUN set -eux; \
     fi; \
     apt-get update; \
     apt-get install -y --no-install-recommends apache2 tini curl ca-certificates unzip; \
-    install-php-extensions \
-        apcu bcmath exif gd intl mysqli opcache pcntl pdo_mysql pdo_pgsql pgsql \
-        redis sockets soap xsl zip; \
+    # APCu and phpredis have no PECL release that builds on PHP 8.6 yet (5.1.28 and 6.3.0 stop at its changed
+    # php_verror() and removed macros): on 8.6 both are built from pinned upstream commits that do, until a release
+    # does (APCu 5.1.29-dev, phpredis 6.3.0RC1 develop; checked 2026-12-15).
+    if php -r 'exit(PHP_VERSION_ID >= 80600 ? 0 : 1);'; then \
+        install-php-extensions bcmath exif gd intl mysqli opcache pcntl pdo_mysql pdo_pgsql pgsql sockets soap xsl zip; \
+        for src in krakjoe/apcu:5f76aa6322da038885e4eeb2b59f9708a4266206 phpredis/phpredis:4b2f460a81916fcca2323c10296f73eaff7e90e3; do \
+            repo=${src%%:*}; ref=${src#*:}; dir=/tmp/ext-${repo#*/}; mkdir -p "$dir"; \
+            curl -fsSL "https://codeload.github.com/$repo/tar.gz/$ref" | tar -xz -C "$dir" --strip-components=1; \
+            (cd "$dir" && phpize && ./configure && make -j"$(nproc)" && make install); rm -rf "$dir"; \
+        done; \
+        docker-php-ext-enable apcu redis; \
+    else \
+        install-php-extensions \
+            apcu bcmath exif gd intl mysqli opcache pcntl pdo_mysql pdo_pgsql pgsql \
+            redis sockets soap xsl zip; \
+    fi; \
+    php -m | grep -qi '^apcu$'; php -m | grep -qi '^redis$'; \
     php -m | grep -qi '^xsl$'; \
     apt-get clean; \
     rm -rf /var/lib/apt/lists/* /tmp/* /usr/src/php*; \
