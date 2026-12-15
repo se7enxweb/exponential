@@ -11,11 +11,12 @@ package; this page is the overview. What the components are is described in
 1. [In short](#in-short)
 2. [What was checked](#what-was-checked)
 3. [The packages](#the-packages)
-4. [The PHP 8.5 and 8.6 changes that matter for these libraries](#the-php-85-and-86-changes-that-matter-for-these-libraries)
-5. [Where problems could still appear](#where-problems-could-still-appear)
-6. [How to find a problem in your installation](#how-to-find-a-problem-in-your-installation)
-7. [How to report a problem](#how-to-report-a-problem)
-8. [Related pages](#related-pages)
+4. [Databases, services and platforms](#databases-services-and-platforms)
+5. [The PHP 8.5 and 8.6 changes that matter for these libraries](#the-php-85-and-86-changes-that-matter-for-these-libraries)
+6. [Where problems could still appear](#where-problems-could-still-appear)
+7. [How to find a problem in your installation](#how-to-find-a-problem-in-your-installation)
+8. [How to report a problem](#how-to-report-a-problem)
+9. [Related pages](#related-pages)
 
 ## In short
 
@@ -46,35 +47,83 @@ For each of the 21 packages:
 ## The packages
 
 Every package was tested on PHP 8.6 and released on 2026-12-15. "Tests on 8.6" counts the tests run with deprecations
-as failures. Failures marked *as root* happen only when the suite runs as the root user, which can read and write files
-whose permissions a test removes; they happen identically on PHP 8.5 and earlier and pass as an ordinary user.
+as failures. The twelve packages whose release number is higher than the first PHP 8.6 release got a second release
+the same day for [databases, services and platforms](#databases-services-and-platforms).
 
 | Package | Release | Tests on 8.6 | What changed for PHP 8.6 |
 |---|---|---|---|
-| [expcomponents-base](https://github.com/se7enxweb/expcomponents-base) | 1.9.7 | 123, pass (7 file-permission tests fail as root) | Nothing needed changing |
+| [expcomponents-base](https://github.com/se7enxweb/expcomponents-base) | 1.9.8 | 123, pass | Nothing needed changing |
 | [expcomponents-archive](https://github.com/se7enxweb/expcomponents-archive) | 1.5.6 | 366, pass | Nothing needed changing |
-| [expcomponents-authentication](https://github.com/se7enxweb/expcomponents-authentication) | 1.4.4 | 252, pass (4 file-permission tests fail as root; LDAP tests skipped without a server) | Nothing needed changing |
-| [expcomponents-authentication-database-tiein](https://github.com/se7enxweb/expcomponents-authentication-database-tiein) | 1.2.2 | 35, pass | Optional object parameters declared nullable (implicit nullable is deprecated since 8.4); test properties declared |
-| [expcomponents-cache](https://github.com/se7enxweb/expcomponents-cache) | 1.6.6 | 462, pass (3 file-permission tests fail as root; memcache skipped without a server) | No `null` array offset for a null cache ID; no `unserialize()` of an empty meta data file; `setAccessible()` in tests only before 8.1 |
+| [expcomponents-authentication](https://github.com/se7enxweb/expcomponents-authentication) | 1.4.5 | 252, pass; the 31 LDAP tests also run against OpenLDAP | Nothing needed changing |
+| [expcomponents-authentication-database-tiein](https://github.com/se7enxweb/expcomponents-authentication-database-tiein) | 1.2.3 | 35, pass on SQLite, MySQL, MariaDB, PostgreSQL and Oracle | Optional object parameters declared nullable (implicit nullable is deprecated since 8.4); test properties declared |
+| [expcomponents-cache](https://github.com/se7enxweb/expcomponents-cache) | 1.6.7 | 462, pass; the Memcache and APCu tests also run against memcached | No `null` array offset for a null cache ID; no `unserialize()` of an empty meta data file; `setAccessible()` in tests only before 8.1 |
 | [expcomponents-configuration](https://github.com/se7enxweb/expcomponents-configuration) | 1.4.2 | 168, pass | Nullable constructor parameter; `#[ReturnTypeWillChange]` on the INI parser's iterator methods |
 | [expcomponents-console-tools](https://github.com/se7enxweb/expcomponents-console-tools) | 1.7.7 | 789, pass | Nothing needed changing |
-| [expcomponents-database](https://github.com/se7enxweb/expcomponents-database) | 1.5.7 | 339, pass (1 SQLite DSN test fails as root) | Nothing needed changing; `PDO::sqliteCreateFunction()` (deprecated in 8.5) is already called with deprecations masked |
+| [expcomponents-database](https://github.com/se7enxweb/expcomponents-database) | 1.5.8 | 339, pass on SQLite, MySQL, MariaDB, PostgreSQL and Oracle | Nothing needed changing; `PDO::sqliteCreateFunction()` (deprecated in 8.5) is already called with deprecations masked |
 | [expcomponents-debug](https://github.com/se7enxweb/expcomponents-debug) | 1.3.2 | 66, pass | Optional parameter before a required one removed; `#[ReturnTypeWillChange]` on the stack trace iterator |
-| [expcomponents-event-log](https://github.com/se7enxweb/expcomponents-event-log) | 1.5.2 | 80, pass (2 file-permission tests fail as root) | `#[ReturnTypeWillChange]` on the writer stack's `getIterator()` |
+| [expcomponents-event-log](https://github.com/se7enxweb/expcomponents-event-log) | 1.5.3 | 80, pass | `#[ReturnTypeWillChange]` on the writer stack's `getIterator()` |
 | [expcomponents-feed](https://github.com/se7enxweb/expcomponents-feed) | 1.4.9 | 848, pass | Nothing needed changing |
-| [expcomponents-graph](https://github.com/se7enxweb/expcomponents-graph) | 1.7.4 | 1195, pass | Constructor no longer returns a value (deprecated in 8.6); no `null` array offset; `imagedestroy()` only before 8.0; nullable rotation parameter |
-| [expcomponents-image-analysis](https://github.com/se7enxweb/expcomponents-image-analysis) | 1.2.2 | 42, pass (1 unreadable-file test fails as root) | Nothing needed changing |
+| [expcomponents-graph](https://github.com/se7enxweb/expcomponents-graph) | 1.7.5 | 1239, pass | Constructor no longer returns a value (deprecated in 8.6); no `null` array offset; `imagedestroy()` only before 8.0; nullable rotation parameter |
+| [expcomponents-image-analysis](https://github.com/se7enxweb/expcomponents-image-analysis) | 1.2.3 | 42, pass | Nothing needed changing |
 | [expcomponents-image-conversion](https://github.com/se7enxweb/expcomponents-image-conversion) | 1.5.3 | 252, pass (1 corrupt-JPEG test depends on the ImageMagick version) | Nothing needed changing; PHP 8.5 was handled in 1.5.2 |
-| [expcomponents-mail](https://github.com/se7enxweb/expcomponents-mail) | 1.10.7 | 533, pass (2 unreadable-attachment tests fail as root; IMAP and POP3 need live servers) | A test helper used `__autoload()`; the component code needed no change |
+| [expcomponents-mail](https://github.com/se7enxweb/expcomponents-mail) | 1.10.8 | 534, pass; the 351 transport tests also run against live IMAP, POP3 and SMTP servers | A test helper used `__autoload()`; the component code needed no change |
 | [expcomponents-mvc-tools](https://github.com/se7enxweb/expcomponents-mvc-tools) | 1.2.6 | 186, pass | Nothing needed changing |
-| [expcomponents-persistent-object](https://github.com/se7enxweb/expcomponents-persistent-object) | 1.8.4 | 539, pass | `SplObjectStorage::attach()` (deprecated in 8.5) replaced by `offsetSet()` in the identity map |
+| [expcomponents-persistent-object](https://github.com/se7enxweb/expcomponents-persistent-object) | 1.8.5 | 539, pass on SQLite, MySQL, MariaDB and PostgreSQL | `SplObjectStorage::attach()` (deprecated in 8.5) replaced by `offsetSet()` in the identity map |
 | [expcomponents-signal-slot](https://github.com/se7enxweb/expcomponents-signal-slot) | 1.2.2 | 52, pass | Nothing needed changing |
-| [expcomponents-system-information](https://github.com/se7enxweb/expcomponents-system-information) | 1.1.4 | 13, pass | Nothing needed changing (the CPU type test depends on the CPU of the machine that runs it) |
-| [expcomponents-webdav](https://github.com/se7enxweb/expcomponents-webdav) | 1.2.4 | 3318, pass (4 file-backend permission tests fail as root) | No `null` passed to `strlen()` in the memory backend and transport; lock plugin property declared; tests updated |
+| [expcomponents-system-information](https://github.com/se7enxweb/expcomponents-system-information) | 1.1.5 | 23, pass on x86 and ARM Linux and on macOS | Nothing needed changing for PHP 8.6 |
+| [expcomponents-webdav](https://github.com/se7enxweb/expcomponents-webdav) | 1.2.5 | 3318, pass | No `null` passed to `strlen()` in the memory backend and transport; lock plugin property declared; tests updated |
 | [expcomponents-workflow](https://github.com/se7enxweb/expcomponents-workflow) | 1.5.3 | 283, pass | `SplObjectStorage::contains()`/`attach()` (deprecated in 8.5) replaced; optional object parameters declared nullable; no `null` passed to `setAttribute()` |
 
 The kernel's constraints (`~` and `^`) already accept these releases; `composer update "se7enxweb/expcomponents-*"`
 installs them.
+
+## Databases, services and platforms
+
+Each package's GitHub Actions workflow keeps its PHP 7.4 to 8.6 matrix and now adds jobs on PHP 8.0 and 8.6 for the
+setups the matrix does not reach:
+
+| Package | Extra jobs | Setting a local run uses |
+|---|---|---|
+| database, authentication-database-tiein | MySQL 8.4, MariaDB LTS, PostgreSQL 18, Oracle 23 Free | `ZETA_TESTSUITE_DSN` (default: SQLite in memory) |
+| persistent-object | MySQL 8.4, MariaDB LTS, PostgreSQL 18 | `ZETA_TESTSUITE_DSN` |
+| authentication | OpenLDAP with the directory the LDAP tests expect | `AUTHENTICATION_LDAP_HOST`, `_PORT`, `_BASE` |
+| mail | Dovecot (IMAP, POP3, SMTP submission, with and without TLS) and Mailpit | `MAIL_TEST_HOST` and the `MAIL_TEST_*` settings in `tests/transports/server/README` |
+| cache | memcached and APCu | `CACHE_TEST_MEMCACHE_HOST`, `CACHE_TEST_MEMCACHE_PORT`, `CACHE_TEST_REQUIRE_APCU` |
+| system-information | ARM Linux (`ubuntu-24.04-arm`) and macOS on Apple silicon | none |
+
+Without these settings each suite runs as before and skips the tests that need a server. With a setting given, an
+unreachable server fails the run instead of skipping it.
+
+Running against real servers found faults the SQLite and skipped runs had hidden, fixed in these releases:
+
+- **Database 1.5.8:** `commit()` and `rollback()` no longer throw on PHP 8 when MySQL or MariaDB already ended the
+  transaction on a schema change; PostgreSQL 10 and later are recognised by their full version, so `md5()` no longer
+  needs pgcrypto; `md5()` works on Oracle 12c and later with `STANDARD_HASH()`.
+- **PersistentObject 1.8.5:** a failing ID generator no longer leaves a transaction open; relation tables are quoted,
+  so PostgreSQL finds them.
+- **Mail 1.10.8:** IMAP `fetchSizes()` by UID reads Dovecot's reply; SMTP DIGEST-MD5 sends no realm when the server
+  offers none (RFC 2831), so Dovecot and Cyrus accept the login; several `null` arguments deprecated since PHP 8.1 were
+  removed from IMAP and SMTP paths.
+- **SystemInformation 1.1.5:** on ARM Linux the CPU count, type (for example "ARM Neoverse-N2") and speed are read;
+  on macOS 11 and later the reader works again (it read only macOS 10) and names Apple silicon chips. The CPU type
+  test accepts any vendor and still checks that the value is a trimmed, non-empty name.
+- **Graph 1.7.5:** without the iconv extension the SVG driver converts text with `mb_convert_encoding()`, and without
+  mbstring with its own UTF-8 to ISO-8859-1 conversion; `utf8_decode()` is no longer used. The driver's
+  `create_function()` call, removed in PHP 8.0, became a closure.
+
+Tests that change file permissions (base, authentication, cache, database, event-log, image-analysis, mail, webdav)
+skip with the message "Running as root: file permissions are not enforced for root." when the suite runs as root,
+because root can read and write such files anyway. They run as an ordinary user, as in CI.
+
+What these jobs do not cover:
+
+- PersistentObject on Oracle: the schema writer of `zetacomponents/database-schema` (not forked) reads the result of a
+  count query under a lower-case key that Oracle returns in upper case, so the test tables cannot be created.
+- Mail: two tests need the upstream project's Gmail account, the SSLv2 and SSLv3 tests need protocols current
+  OpenSSL no longer provides, and the NTLM tests need the `mcrypt` extension and a server offering NTLM.
+- Authentication: the OpenID and TypeKey tests need services on the internet.
+- SystemInformation: the FreeBSD and Windows readers; GitHub's ARM and macOS runners report no CPU speed, so the
+  speed test skips there.
 
 ## The PHP 8.5 and 8.6 changes that matter for these libraries
 
@@ -110,12 +159,11 @@ The checks above cover what the tests reach. Problems could still appear in thes
   `iconv`, `mbstring` and `intl` (character set conversion in Mail and Feed), `gd` and `imagick` or the ImageMagick
   binary (ImageConversion, ImageAnalysis, Graph), `pdo_mysql`, `pdo_pgsql`, `pdo_sqlite` and `oci8` (Database,
   PersistentObject), `memcache` and `apcu` (Cache), `zlib` and `bz2` (Archive), `openssl` (Mail over TLS). The
-  tests run with the extensions present on the test host; database tests run on SQLite, so the MySQL, PostgreSQL and
-  Oracle paths are covered less.
-- **Services the tests cannot reach.** Mail's IMAP and POP3 transports and the memcache backend need live servers;
-  tests that need them are skipped where none is available.
-- **Platform differences.** SystemInformation reads operating-system data, and file system behaviour (permissions,
-  locking, case) differs between Linux, macOS and Windows; the tests run on Linux.
+  tests run with the extensions present on the test host. Database versions and server software other than those
+  listed in [Databases, services and platforms](#databases-services-and-platforms) are not tested.
+- **Platform differences.** File system behaviour (permissions, locking, case) differs between Linux, macOS and
+  Windows; most suites run on Linux only. SystemInformation also runs on ARM Linux and macOS, not on FreeBSD or
+  Windows.
 - **Third-party code.** Extensions and custom code that call the components, or that extend their classes, are not
   covered by the packages' tests.
 
