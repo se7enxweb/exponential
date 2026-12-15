@@ -1166,7 +1166,7 @@ jobs:
             --db-name=EXPSITE --db-user=db2inst1 --apply --password=Ci-Db2-Admin-2026 --no-crontab
           php -S 127.0.0.1:8080 -t . index.php >var/log/php-server.log 2>&1 &
           sleep 2
-          for page in / /admin/user/login '/content/search?SearchText=exponential'; do
+          for page in / /admin/user/login '/content/search/(text)/exponential'; do
             code=$(curl -s -o page.html -w '%{http_code}' "http://127.0.0.1:8080$page")
             echo "$page: $code"
             test "$code" = 200
@@ -1332,7 +1332,7 @@ jobs:
             php -S 127.0.0.1:8080 -t . index.php >var/log/php-server.log 2>&1 &
             server=$!
             sleep 2
-            for page in / /admin/user/login '/content/search?SearchText=exponential'; do
+            for page in / /admin/user/login '/content/search/(text)/exponential'; do
               code=$(curl -s -o page.html -w '%{http_code}' "http://127.0.0.1:8080$page")
               echo "$dialect $page: $code"
               test "$code" = 200
