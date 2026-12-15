@@ -30,8 +30,9 @@ Primärserver.
 4. Die Anfrage ist eine Webanfrage (PHP-FPM, Apache oder ein Velocity-Worker) mit der Methode `GET` oder `HEAD`.
    Cronjobs, Skripte und Konsolenbefehle nutzen immer den Primärserver, ebenso jedes `POST`, mit einer Ausnahme: ein
    `POST` an den GraphQL-Endpunkt `/api/graphql`, dessen Dokument nur Abfragen enthält (unten).
-5. Der Besucher ist nicht angemeldet (kein Cookie `is_logged_in`). Redakteure lesen immer vom Primärserver und sehen
-   ihre eigene Arbeit sofort.
+5. Der Besucher ist nicht angemeldet (kein Cookie `is_logged_in`). Redakteure lesen vom Primärserver und sehen ihre
+   eigene Arbeit sofort, außer mit `SignedInReadsReplica=enabled` (MySQL, MariaDB, PostgreSQL): siehe
+   [Angemeldete Benutzer auf dem Lesereplikat](lesereplikat-angemeldete-benutzer.md).
 6. Das Replikat ist aktuell. Jede Datenbank prüft das auf ihre Weise (unten), mit der ersten Anweisung der Anfrage,
    die das Replikat nutzen könnte. Antwortet das Replikat nicht oder hängt es zurück, liest die ganze Anfrage vom
    Primärserver.
@@ -164,8 +165,12 @@ dem Server, von dem die Anfrage liest.
 1. **Status** (`SlaveServerStatusCheck`): `SHOW REPLICA STATUS` (`SHOW SLAVE STATUS` bei MySQL vor 8.0.22 und MariaDB
    vor 10.5.1). Beide Replikations-Threads müssen laufen, und `Seconds_Behind_Master` (`Seconds_Behind_Source`) muss
    bekannt und höchstens `SlaveServerMaxLag` sein. Ein Server ganz ohne Replikationsstatus (ein Primärserver) wird
-   gelesen, wie er ist. Die Anmeldung für das Replikat braucht `REPLICATION CLIENT` (MySQL) oder `REPLICA MONITOR`
-   (MariaDB ab 10.5.9); ohne sie wird das Replikat nicht gelesen, außer mit `SlaveServerStatusCheck=disabled`.
+   gelesen, wie er ist. MariaDB-Replikate, die über benannte Verbindungen replizieren (Multi-Source,
+   `CHANGE MASTER 'name' TO`), haben keine Standardzeile: dann wird `SHOW ALL REPLICAS STATUS` (`SHOW ALL SLAVES STATUS`
+   vor 10.5.1) gelesen, und `SlaveServerConnectionName` wählt die Verbindung (leer: jede Verbindung muss lesbar sein).
+   Die Anmeldung für das Replikat braucht `REPLICATION CLIENT` (MySQL) oder `REPLICA MONITOR` (MariaDB ab 10.5.9); ohne
+   sie wird das Replikat nicht gelesen, und die Debug-Ausgabe nennt das fehlende Recht, außer mit
+   `SlaveServerStatusCheck=disabled`.
 2. **Aufholen** (`SlaveServerCatchUp`): Bevor der Treiber das Replikat fragt, liest er die GTID-Position des
    Primärservers (`@@gtid_binlog_pos` bei MariaDB, `@@gtid_executed` bei MySQL). Das Replikat muss sie angewendet haben:
    MariaDB wartet bis zu `SlaveServerCatchUpWait` ms (`MASTER_GTID_WAIT()`), MySQL vergleicht sofort
@@ -244,6 +249,7 @@ MongoDB (`expMongoDB`) liest `UseSlaveServer` ebenfalls nicht; ein MongoDB-Repli
 
 ## Verwandte Seiten
 
+- [Angemeldete Benutzer auf dem Lesereplikat](lesereplikat-angemeldete-benutzer.md)
 - [Clustering in Exponential 6.0](../../funktionen/6.0/clustering-ueberblick.md)
 - [PostgreSQL 18 und 19](../../funktionen/6.0/postgresql-18-und-19.md)
 - [Der Kernel-Dienstcontainer](kernel-dienste.md) (die Reset-Hooks)

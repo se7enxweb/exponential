@@ -26,8 +26,9 @@ A statement runs on the replica only when **all** of these hold. Anything else r
 4. The request is a web request (PHP-FPM, Apache or a Velocity worker) with the method `GET` or `HEAD`. Cronjobs,
    scripts and console commands always use the primary, and so does every `POST`, with one exception: a `POST` to
    the GraphQL end point `/api/graphql` whose document holds queries alone (below).
-5. The visitor is not signed in (no `is_logged_in` cookie). Editors always read the primary, so they see their own
-   work at once.
+5. The visitor is not signed in (no `is_logged_in` cookie). Editors read the primary, so they see their own work at
+   once, unless `SignedInReadsReplica=enabled` (MySQL, MariaDB, PostgreSQL): see
+   [Signed-in users on the read replica](signed-in-replica-reads.md).
 6. The replica is current. Each engine checks this differently (below), with the first statement of the request that
    could use the replica. If the replica does not answer, or is behind, the whole request reads the primary.
 
@@ -164,8 +165,11 @@ reads.
 1. **Status** (`SlaveServerStatusCheck`): `SHOW REPLICA STATUS` (`SHOW SLAVE STATUS` on MySQL before 8.0.22 and
    MariaDB before 10.5.1). Both replication threads must run, and `Seconds_Behind_Master` (`Seconds_Behind_Source`)
    must be known and at most `SlaveServerMaxLag`. A server with no replication status at all (a primary) is read as it
-   is. The replica login needs `REPLICATION CLIENT` (MySQL) or `REPLICA MONITOR` (MariaDB 10.5.9 and later); without
-   it the replica is not read, unless `SlaveServerStatusCheck=disabled`.
+   is. MariaDB replicas that replicate through named connections (multi-source, `CHANGE MASTER 'name' TO`) have no
+   default row: then `SHOW ALL REPLICAS STATUS` (`SHOW ALL SLAVES STATUS` before 10.5.1) is read, and
+   `SlaveServerConnectionName` picks the connection (empty: every connection must be readable). The replica login
+   needs `REPLICATION CLIENT` (MySQL) or `REPLICA MONITOR` (MariaDB 10.5.9 and later); without it the replica is not
+   read and the debug output names the missing privilege, unless `SlaveServerStatusCheck=disabled`.
 2. **Catch-up** (`SlaveServerCatchUp`): before it asks the replica, the driver reads the primary's GTID position
    (`@@gtid_binlog_pos` on MariaDB, `@@gtid_executed` on MySQL). The replica must have applied it: MariaDB waits up to
    `SlaveServerCatchUpWait` ms (`MASTER_GTID_WAIT()`), MySQL compares at once (`GTID_SUBSET()`). Whatever the primary
@@ -239,6 +243,7 @@ MongoDB (`expMongoDB`) does not read `UseSlaveServer` either; a MongoDB replica 
 
 ## Related pages
 
+- [Signed-in users on the read replica](signed-in-replica-reads.md)
 - [Clustering in Exponential 6.0](../../features/6.0/clustering-overview.md)
 - [PostgreSQL 18 and 19](../../features/6.0/postgresql-18-and-19.md)
 - [The kernel service container](kernel-services.md) (the reset hooks)
