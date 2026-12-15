@@ -62,14 +62,14 @@ PHP-Images (Debian) gebaut, mit jeder PHP-Erweiterung, die Exponential und Veloc
 |---|---|---|
 | `<version>-php<php>-apache` | ein Release auf PHP `<php>`, ausgeliefert von Apache mit PHP-FPM | fest |
 | `<version>-php<php>-velocity` | ein Release auf PHP `<php>`, ausgeliefert von Velocity (ab 6.0.15) | fest |
-| `<version>`, `<version>-velocity` | ein Release auf dem Standard-PHP (8.5) | fest |
+| `<version>`, `<version>-velocity` | ein Release auf dem Standard-PHP (8.6) | fest |
 | `latest`, `latest-velocity` | das neueste Release auf dem Standard-PHP | mit jedem Release |
 | `edge-php<php>-apache`, `edge-php<php>-velocity` | der Branch main, jede Nacht neu gebaut | immer |
 | `edge`, `main`, `edge-velocity` | der Branch main auf dem Standard-PHP | immer |
 
 `<version>` ist das Release ohne sein `v` (`6.0.14`). `<php>` ist 8.0 bis 8.6 ab 6.0.15 und 8.4 oder 8.5 für 6.0.14:
 dessen `composer.json` verlangt PHPUnit 13.0.0, das PHP 8.4.1 braucht, daher lässt sich `composer install` dieses
-Releases auf älterem PHP nicht auflösen. PHP 8.5 ist der Standard, weil es das neueste ist; wählen Sie ein älteres nur, wenn eine Ihrer
+Releases auf älterem PHP nicht auflösen. PHP 8.6 ist der Standard, weil es das neueste ist; wählen Sie ein älteres nur, wenn eine Ihrer
 Erweiterungen es braucht. Jeder Tag ist für mehrere Architekturen. Die Images mit PHP 8.0 werden auf Debian 11 gebaut,
 der einzigen Basis des offiziellen PHP-8.0-Images; Debian 11 hat sein Lebensende erreicht, seine Pakete kommen von
 archive.debian.org, daher erhalten weder PHP 8.0 noch das System Sicherheitsupdates. Nutzen Sie sie für
@@ -164,7 +164,7 @@ in dieselben Volumes schreibt.
 Aus einem Klon des Kernel-Repositorys:
 
 ```bash
-docker build -f docker/Dockerfile -t exponential:local .                       # Apache mit PHP-FPM, PHP 8.5
+docker build -f docker/Dockerfile -t exponential:local .                       # Apache mit PHP-FPM, PHP 8.6
 docker build -f docker/Dockerfile --target velocity -t exponential:velocity .  # Velocity
 docker build -f docker/Dockerfile --build-arg PHP_VERSION=8.3 -t exponential:php8.3 .
 docker/test-image.sh exponential:local sqlite mysql pgsql                       # Installation, Startseite, Anmeldeseite

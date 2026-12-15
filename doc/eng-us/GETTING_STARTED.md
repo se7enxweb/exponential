@@ -90,7 +90,7 @@ web servers, Microsoft SQL Server and the services.
 
 ## 5. Install with containers
 
-Official images for amd64 and arm64 are published as `ghcr.io/se7enxweb/exponential` (PHP 8.0 to 8.5, 8.5 by
+Official images for amd64 and arm64 are published as `ghcr.io/se7enxweb/exponential` (PHP 8.0 to 8.6, 8.6 by
 default). An image runs as `www-data`, listens on port 8080 and installs a site on its first start:
 
 ```bash

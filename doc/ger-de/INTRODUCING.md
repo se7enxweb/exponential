@@ -673,7 +673,7 @@ Betriebssystem.
 | **Linux** (Red Hat Enterprise Linux 9 und 10 und ihre Nachbauten, Debian 12 und 13, Ubuntu 22.04 und 24.04, Alpine, Plesk-Hosts) | die Referenzplattform; PHP aus der Distribution oder ihren üblichen Repositorys; Velocity liefert `.deb`- und `.rpm`-Pakete | [Betriebssystemunterstützung](hilfe/betriebssystemunterstuetzung.md) |
 | **macOS** (Apple Silicon und Intel) | PHP aus Homebrew; Velocity forkt seine Worker wie unter Linux und veröffentlicht Binärdateien für `macos-arm64` | [Hinweise zu macOS](hilfe/betriebssystemunterstuetzung.md#macos) |
 | **Windows** (Windows Server 2022 und 2025, Windows 10 und 11) | das offizielle PHP für Windows hinter IIS (FastCGI und URL Rewrite, eine fertige `web.config`), Apache oder Velocity mit seinem portablen Worker-Pool; SQL Server und jede andere Engine | [Exponential unter Windows](hilfe/exponential-unter-windows.md) |
-| **Container** | Offizielle Images unter `ghcr.io/se7enxweb/exponential` (Apache mit PHP-FPM oder Velocity, PHP 8.0 bis 8.5) und Velocitys eigene unter `ghcr.io/se7enxweb/exponential-velocity`, für amd64 und arm64 | [Container](#container) |
+| **Container** | Offizielle Images unter `ghcr.io/se7enxweb/exponential` (Apache mit PHP-FPM oder Velocity, PHP 8.0 bis 8.6) und Velocitys eigene unter `ghcr.io/se7enxweb/exponential-velocity`, für amd64 und arm64 | [Container](#container) |
 
 **Was die CI belegt.** Die Testsuiten des Kernels laufen bei jedem Push auf PHP 8.1 bis 8.6, mit Syntax- und
 Startprüfungen auf PHP 8.0 und 7.4, gegen MySQL, PostgreSQL 13 bis 19, MongoDB, Oracle und SQL Server 2017 bis 2025;
@@ -775,7 +775,7 @@ Job-Warteschlange, werden danach eingeschaltet; wie, steht in [doc/eng-us/INSTAL
 
 Offizielle Images für amd64 und arm64 erscheinen in der GitHub Container Registry als
 `ghcr.io/se7enxweb/exponential`, gebaut aus [`docker/`](../../docker/Dockerfile) auf den offiziellen PHP-Images
-(PHP 8.0 bis 8.5, voreingestellt 8.5). Jedes Image läuft als `www-data`, lauscht auf Port 8080, installiert beim
+(PHP 8.0 bis 8.6, voreingestellt 8.6). Jedes Image läuft als `www-data`, lauscht auf Port 8080, installiert beim
 ersten Start eine Website und enthält keine Geheimnisse:
 
 ```bash

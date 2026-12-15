@@ -54,7 +54,7 @@ env:
   # are counted as internal, never in the public figures.
   EXP_TELEMETRY_CHANNEL_INTERNAL: "1"
   IMAGE: ghcr.io/se7enxweb/exponential
-  NEWEST_PHP: '8.5'
+  NEWEST_PHP: '8.6'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.inputs.ref || github.ref }}
@@ -104,11 +104,11 @@ jobs:
             workflow_dispatch) [ "${INPUT_PUSH:-false}" = true ] && push=true ;;
           esac
           [ "$GITHUB_EVENT_NAME" = pull_request ] && push=false
-          # The PHP versions of the release: 8.0 to 8.5, as far as its
+          # The PHP versions of the release: 8.0 to 8.6, as far as its
           # composer.json allows
           constraint=$(gh api "repos/$GITHUB_REPOSITORY/contents/composer.json?ref=$source" -H 'Accept: application/vnd.github.raw' | jq -r '.require.php')
           php=""
-          for v in 8.0 8.1 8.2 8.3 8.4 8.5; do
+          for v in 8.0 8.1 8.2 8.3 8.4 8.5 8.6; do
             if echo "$constraint" | grep -qE "\^${v//./\\.}( |\||$)"; then php="$php,$v"; fi
           done
           php="${php#,}"

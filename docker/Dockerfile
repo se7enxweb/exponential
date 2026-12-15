@@ -7,13 +7,13 @@
 #   docker build -f docker/Dockerfile --target velocity -t exponential:local-velocity .
 #   docker build -f docker/Dockerfile --build-arg PHP_VERSION=8.3 -t exponential:php8.3 .
 #
-# PHP_VERSION is 8.0 to 8.5 (8.5 by default); DEBIAN is the base release of
+# PHP_VERSION is 8.0 to 8.6 (8.6 by default); DEBIAN is the base release of
 # the official PHP image (bookworm; bullseye for PHP 8.0, which has no newer
 # one). Nothing secret is built in: the database settings are written at the
 # first start, from the environment (docker/entrypoint.sh). Guide:
 # doc/eng-us/help/hosting/models/containers-docker-and-podman.md.
 
-ARG PHP_VERSION=8.5
+ARG PHP_VERSION=8.6
 ARG DEBIAN=bookworm
 
 FROM composer:2.11.2 AS composer

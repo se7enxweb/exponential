@@ -90,8 +90,8 @@ den Diensten lesen Sie [Exponential unter Windows](hilfe/exponential-unter-windo
 
 ## 5. Installation mit Containern
 
-Offizielle Images für amd64 und arm64 erscheinen als `ghcr.io/se7enxweb/exponential` (PHP 8.0 bis 8.5, voreingestellt
-8.5). Ein Image läuft als `www-data`, lauscht auf Port 8080 und installiert beim ersten Start eine Website:
+Offizielle Images für amd64 und arm64 erscheinen als `ghcr.io/se7enxweb/exponential` (PHP 8.0 bis 8.6, voreingestellt
+8.6). Ein Image läuft als `www-data`, lauscht auf Port 8080 und installiert beim ersten Start eine Website:
 
 ```bash
 docker run -d --name exponential -p 8080:8080 \
