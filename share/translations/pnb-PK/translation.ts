@@ -15521,6 +15521,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>کرنل تے ایکسٹینشناں دی ہر ڈیٹا دی قسم، تے کلاساں تے مواد اوہنوں کیویں ورتدے نیں۔</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ٹیلی میٹری</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>انسٹالیشن install.exponential.earth نوں کیہ رپورٹ کردی اے، آخری رپورٹ، تے سوئچ۔</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>ٹھیک اے برآمد نوں محفوظ کردا اے تے RSS لسٹ تے پچھے جاندا اے۔ رد کرو برآمد کھولݨ توں بعد کیتیاں ساریاں تبدیلیاں، جوڑے یا ہٹائے ماخذاں سمیت، سُٹ دیندا اے تے لسٹ تے پچھے جاندا اے۔</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>آبجیکٹ دا ناں</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>ایس ڈراپ ڈاؤن نال اوہ خاصیت چݨو جیہڑی RSS ایکسپورٹ اندراج دے سرناویں وجوں ایکسپورٹ ہونی چاہیدی اے، یا آبجیکٹ دا ناں (پورا ناں، کلاس دے ناں دے نمونے توں بݨیا ہویا)۔</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>انٹرفیس دیاں بولیاں</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ٹیلی میٹری</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>چینل</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>ٹیلی میٹری</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>جدوں Exponential انسٹال یا اپ گریڈ ہوندا اے، ایہہ ایس گل دی رپورٹ بنا ناں دے install.exponential.earth نوں کردا اے، جتھے کُل گنتی سب لئی کھلی اے۔ اک رپورٹ وچ رن لئی اک بے ترتیب id، انسٹال راہ، ورژن، قدم، نتیجہ، PHP ورژن تے ڈیٹابیس دی قسم ہوندی اے: کوئی پتہ، ہوسٹ دا ناں، راہ، سائٹ دا ناں، یوزر دا ناں، ای میل یا پاس ورڈ نئیں۔</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>رپورٹاں چالو نیں</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>رپورٹاں بند نیں</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>چالو</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>بند</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>اندرونی (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>سیٹنگ</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>ماحول ولوں بند</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>پتہ</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>کوئی نئیں (TelemetryURL اک https:// پتہ نئیں)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>سکیما</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>عام کُل گنتی</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>رپورٹاں بند کرو</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>رپورٹاں چالو کرو</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>ایس انسٹالیشن دی آخری رپورٹ</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>جواب</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>کوئی نئیں (اپڑ نئیں سکیا)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>ایس انسٹالیشن توں ہلے تیکر کوئی رپورٹ نئیں گھلی گئی۔</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>اک رپورٹ وچ ٹھیک ٹھیک کیہ ہوندا اے</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>کمانڈ لائن توں اک انسٹالیشن، مثال وجوں (ہر رن لئی رن id نویں بݨائی جاندی اے):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>سیٹ اپ وزرڈ ہر صفحے دی رپورٹ سرور توں تے اک وار ہور براؤزر توں کردا اے؛ کمانڈ لائن تے انسٹالر اپݨے شروع تے نتیجے دی رپورٹ کردے نیں؛ اپ گریڈ پہلاں تے بعد دے ورژن دی رپورٹ کردا اے۔ ہر رن اک واری گنیا جاندا اے۔</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>رپورٹاں چالو نیں۔</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>رپورٹاں بند نیں: ایس انسٹالیشن توں کجھ وی نئیں گھلیا جاندا۔</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>سیٹنگ %file وچ نئیں لکھی جا سکی۔</translation>
     </message>
 </context>
 </TS>

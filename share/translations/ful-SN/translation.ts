@@ -15521,6 +15521,14 @@ Maandu: Paketji ɗin ittaaka aafugo maɓɓe.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Kala sifaa keɓe e ɓernde ndee e ɓeydaaji ɗii, e no sifaaji e loowdi huutortoo mo.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetiri</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Ko aafgol ngol habrata install.exponential.earth, ciimtol cakkitiingol, e taƴtorde nde.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Maandu: Paketji ɗin ittaaka aafugo maɓɓe.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK mooftay yaltingol ngol e ruttoo ka doggol RSS. Haaytu werlay wayle fof ɗe waɗaama za yaltingol ngol uddaama, e sumpo ɓeydaaɗo walla ittaaɗo, e ruttoo ka doggol.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Innde huunde</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Huutoro ndee doggol ngam suɓaade jikku ki yaltinte no tiitoonde winndannde yaltinol RSS, walla innde huunde (innde timmunde, mahaande e mbaadi innde klaas).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ A haani waylude sifaa nokkuure ndee bee golle lomtugol.</translation>
         <source>Interface languages</source>
         <translation>Ɗemɗe interface</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetiri</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ A haani waylude sifaa nokkuure ndee bee golle lomtugol.</translation>
     <message>
         <source>Channels</source>
         <translation>Kanaaluuji</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetiri</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>So Exponential aafaama walla hesɗitinaama, ina habra ɗum tawa innde alaa e install.exponential.earth, ɗo kalfe ɗee ngoni e jamaanu. Ciimtol ina waɗi limoore jeyaaka huunde ngam yahdu ndu, laawol aafgol, yamre, taƴe, njeñtudi, yamre PHP e fannu dowdi keɓe: alaa ñiiɓirde, innde hoɗorde, laawol, innde lowre, innde kuutoro, iimeel walla finnde.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Ciimte ina huɓɓi</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Ciimte ina ñifi</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Huɓɓi</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Ñifi</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Nder (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Teelte</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Ñifaama e taariindi</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Ñiiɓirde</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>alaa (TelemetryURL wonaa ñiiɓirde https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Mbaadi</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Kalfe jamaanu</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Ñif ciimte</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Huɓɓin ciimte</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Ciimtol cakkitiingol ummoraade e ngol aafgol</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>jaabawol</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>alaa (yottaaka)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Alaa ciimtol neldaa ummoraade e ngol aafgol tawo.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Ko ciimtol waɗi kam e kam</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Aafgol ummoraade e loowdi yamiroore, no yeru (limoore yahdu ina heɓtina e yahdu kala):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Balloowo aafgol ina habra hello kala ummoraade e sarworde e laabi goo ummoraade e wanngorde; loowdi yamiroore e aafooji ina kabra fuɗɗorde maɓɓe e njeñtudi maɓɓe; hesɗitinol ina habra yamre adinoore e nde caggal. Yahdu kala ina limee laabi gooto.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Ciimte ina huɓɓi.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Ciimte ina ñifi: hay huunde neldataake ummoraade e ngol aafgol.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Teelte nde waawaa winndeede e %file.</translation>
     </message>
 </context>
 </TS>

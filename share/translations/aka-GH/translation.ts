@@ -15521,6 +15521,14 @@ Makyerɛ: Wɔrenyi boa no afi mu a wɔde ahyɛ mu.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Data su biara a ɛfiri mfitiaseɛ ne ntrɛmu mu, ne sɛdeɛ kuo ne nsɛm de di dwuma.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Tɛlemɛtri</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Nea nhyehyɛe yi bɔ ho amanneɛ kɔma install.exponential.earth, amanneɛbɔ a etwa to, ne bue ne to no.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Makyerɛ: Wɔrenyi boa no afi mu a wɔde ahyɛ mu.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Yoo sie deɛ wɔayi akɔ abɔnten no na ɛsan kɔ RSS din krataa no mu. Gyae to nsakraeɛ a wɔayɛ firi bere a wɔbuee deɛ wɔayi akɔ abɔnten no nyinaa gu, deɛ wɔde ka ho anaa wɔayi afi mu ka ho, na ɛsan kɔ din krataa no mu.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Adeɛ no din</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Fa saa nhyehyɛe a ɛtwe sian yi paw su a ɛsɛ sɛ wɔde kɔ sɛ RSS export no ahyɛnsode din, anaa adeɛ no din (din no nyinaa, a wɔde class din nhwɛsoɔ no ayɛ).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Esɛ sɛ wosesa nkɔmmɔbea no kuo de swap dwumadie no di dwuma.</translation>
         <source>Interface languages</source>
         <translation>Kasa a wɔde yɛ ɔhwɛsoɔ</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Tɛlemɛtri</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Esɛ sɛ wosesa nkɔmmɔbea no kuo de swap dwumadie no di dwuma.</translation>
     <message>
         <source>Channels</source>
         <translation>Akwan</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Tɛlemɛtri</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Sɛ wɔde Exponential hyɛ mu anaa wɔma no kɔ soro a, ɛbɔ ho amanneɛ a wɔnnim obi kɔma install.exponential.earth, faako a nkontaabu no nyinaa da adi ma obiara. Amanneɛbɔ kura id a wɔayi no kwa ama adwumayɛ no, nhyehyɛe kwan no, version no, anammɔn no, nea efi mu ba, PHP version ne database su: address biara nni mu, host din, kwan, site din, user din, e-mail anaa password nni mu.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Amanneɛbɔ abue</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Amanneɛbɔ ato mu</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Abue</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Ato mu</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Emu deɛ (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Nhyehyɛe</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Atenaeɛ no na ato mu</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Address</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>biara nni hɔ (TelemetryURL nyɛ https:// address)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Nhwɛsoɔ</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Nkontaabu a ɛda adi</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>To amanneɛbɔ mu</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Bue amanneɛbɔ</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Amanneɛbɔ a etwa to a efi nhyehyɛe yi mu</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>mmuaeɛ</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>biara nni hɔ (ennuruu hɔ)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Wɔmmfaa amanneɛbɔ biara mfiri nhyehyɛe yi mu mmaeɛ.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Nea amanneɛbɔ kura pɛpɛɛpɛ</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Nhyehyɛe a efi command line so, sɛ nhwɛsoɔ (wɔyɛ run id foforɔ ma adwumayɛ biara):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Setup wizard no bɔ krataafa biara ho amanneɛ fi server no so na ɛsan bɔ bio fi browser no so; command line ne installers no bɔ wɔn mfiaseɛ ne nea efi mu ba ho amanneɛ; upgrade bɔ version a edi kan ne nea ɛdi akyi ho amanneɛ. Adwumayɛ biara kan baako pɛ.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Amanneɛbɔ abue.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Amanneɛbɔ ato mu: wɔmfa hwee mfiri nhyehyɛe yi mu.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Wɔantumi ankyerɛw nhyehyɛe no angu %file mu.</translation>
     </message>
 </context>
 </TS>

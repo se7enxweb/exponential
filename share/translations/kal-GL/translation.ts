@@ -15460,6 +15460,14 @@ Malugiuk: Poortukkat ikkussinerat piiarneqassanngilaq.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Qitiusup ilassutillu paasissutissat suussusii tamarmik, klassillu imarisallu qanoq atortarneraat.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Ikkussinerup install.exponential.earth-imut nalunaarutigisartagai, nalunaarut kingulleq aamma ikitsissut.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19175,6 +19183,14 @@ Malugiuk: Poortukkat ikkussinerat piiarneqassanngilaq.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK anitsineq toqqortarpaa RSS-illu allattorsimaffianut uterluni. »Taamaatiguk« anitsinerup ammarneqarneraniit allannguutit tamaasa, aallaavinnik ilanngussat piiakkalluunniit ilanngullugit, igittarpai allattorsimaffimmullu uterluni.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Objektip taaguutaa</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Allattorsimaffik ammut ammasartoq una atoruk attributip RSS-imut anisitami allagap qulequtaatut anisitassap toqqarnissaanut, imaluunniit objektip taaguutaa (taaguut tamakkerluni, klassip taaguutaata ilusaanit sanaaq).</translation>
     </message>
 </context>
 <context>
@@ -58304,6 +58320,10 @@ Inissisimaffiup klassia taarseraanermik atortussaq atorlugu allanngortittariaqas
         <source>Interface languages</source>
         <translation>Atuisup saqqaata oqaasii</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87832,6 +87852,109 @@ Inissisimaffiup klassia taarseraanermik atortussaq atorlugu allanngortittariaqas
     <message>
         <source>Channels</source>
         <translation>Kanaalit</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential ikkunneqaraangat nutarterneqaraangalluunniit, tamanna install.exponential.earth-imut aqqeqanngitsumik nalunaarutigineqartarpoq, tassanilu katitigaanerit tamanut takusassiaapput. Nalunaarut imaqarpoq ingerlatsinermut id-mik nalaatsornikkut pilersitamik, ikkussinerup aqqutaanik, versionimik, alloriarnernik, inernermik, PHP-p versionianik aamma databasip suussusianik: najugaqanngilaq, hostip aqqanik, aqqutinik, nittartakkap aqqanik, atuisup aqqanik, e-mailimik imaluunniit isissutissamik.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Nalunaarutit ikitsinneqarput</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Nalunaarutit qamitsinneqarput</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ikitsinneqarpoq</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Qamitsinneqarpoq</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Iluani (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Aaqqiineq</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Avatangiisinit qamitsinneqarpoq</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Najugaq</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>soqanngilaq (TelemetryURL https:// najugaanngilaq)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Aaqqissuussaaneq</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Katitigaanerit tamanut</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Nalunaarutit qamikkit</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Nalunaarutit ikikkit</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Ikkussinermit matumannga nalunaarut kingulleq</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>akissut</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>soqanngilaq (anguneqanngilaq)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Ikkussinermit matumannga suli nalunaarummik nassiussisoqanngilaq.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Nalunaarummi sut eqqortumik imaqarnersut</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Inissiinermit (command line) ikkussineq, assersuutitut (ingerlatsinerup id-ia ingerlatsinerit tamaasa nutaamik pilersinneqartarpoq):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Ikkussinermi ikiortaasoq quppernerit tamaasa serverimit nalunaarutigisarpai, aammalu ataasiarluni browserimit; command line aamma ikkussiniutit aallartinnertik inernertillu nalunaarutigisarpaat; nutarterineq versionip siornatigut kingornalu nalunaarutigisarpaa. Ingerlatsineq ataaseq ataasiarluni kisinneqartarpoq.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Nalunaarutit ikitsinneqarput.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Nalunaarutit qamitsinneqarput: ikkussinermit matumannga nassiussisoqanngilaq.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Aaqqiineq una allanneqarsinnaanngilaq: %file.</translation>
     </message>
 </context>
 </TS>

@@ -15521,6 +15521,14 @@ Yuyay: q'ipikunaqa manam churasqata hurqusqa kanqachu.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Sunqup yapakuqkunap llapan willay layankuna, t'aqakuna ukhunpas imaynatam llamk'achinku.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetría</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Instalacionqa imatachus install.exponential.earth nisqaman willan, qhipa willakuy, hinallataq tikrachiq.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Yuyay: q'ipikunaqa manam churasqata hurqusqa kanqachu.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK nisqaqa apachiyta waqaychan hinaspa RSS sinruman kutin. Qhisachayqa apachiy kichasqa kaymanta ruwasqa llapa hukchaykunata, yapasqa utaq hurqusqa ñawpaqkunatapas, wikch'un hinaspa sinruman kutin.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Objetopa sutin</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Kay urmaq listata llamk'achiy, RSS exportacionpa yaykunanpa sutinta hina exportanapaq atributota akllanaykipaq, otaq objetopa sutinta (llapan suti, clasepa suti patronninmanta ruwasqa).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Khipup t'aqanta t'ikrachiy rurayta llamk'achispa hukchanayki.</translation>
         <source>Interface languages</source>
         <translation>Kamachiy simikuna</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetría</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Khipup t'aqanta t'ikrachiy rurayta llamk'achispa hukchanayki.</translation>
     <message>
         <source>Channels</source>
         <translation>Ñankuna</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetría</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential instalakuptin otaq musuqyachikuptin, sutinnaqlla install.exponential.earth nisqaman willan; chaypim llapan yupaykuna tukuypaq rikunapaq kanku. Huk willakuyqa kaykunata hap'in: ruwaypaq azar id, instalacionpa ñannin, versión, puriykuna, tukukuynin, PHP versión, base de datospa layan: mana dirección, mana host suti, mana ñan, mana sitio suti, mana usuario suti, mana e-mail, mana contraseñapas.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Willakuykuna hap'ichisqa</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Willakuykuna wañuchisqa</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Hap'ichisqa</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Wañuchisqa</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Ukhu (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Churapay</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Muyuriqwan wañuchisqa</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Dirección</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>mana kanchu (TelemetryURL manam https:// direcciónchu)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Esquema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Tukuypaq yupaykuna</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Willakuykunata wañuchiy</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Willakuykunata hap'ichiy</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Kay instalacionmanta qhipa willakuy</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>kutichiy</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>mana kanchu (mana chayasqachu)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Kay instalacionmantaqa manaraqmi ima willakuypas apachisqachu.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Huk willakuy imatachus chiqapta hap'in</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Kamachiy siq'imanta huk instalación, rikch'anachiy hina (sapa ruwaypaqmi ruwaypa id-nin musuqmanta ruwakun):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Churapay yanapaqqa sapa p'anqatam servidormanta willan, hinaspa huk kutitaq navegadormanta; kamachiy siq'i, instaladorkunapas qallariyninta tukukuyninta ima willanku; musuqyachiyqa ñawpaq versiónta qhipa versiónta ima willan. Sapa ruwayqa huk kutillam yupakun.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Willakuykuna hap'ichisqam.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Willakuykuna wañuchisqam: kay instalacionmantaqa manam imapas apachikunchu.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Churapayqa manam %file nisqaman qillqakuyta atirqanchu.</translation>
     </message>
 </context>
 </TS>

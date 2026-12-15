@@ -15521,6 +15521,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>कर्नेल आनी विस्तारांचो दर एक डेटा प्रकार, आनी वर्ग आनी आशय ताचो कसो वापर करतात.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>टेलिमेट्री</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>हें इन्स्टॉलेशन install.exponential.earth क कितें कळयता, निमाणो अहवाल आनी चालू/बंद स्विच.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>ओके निर्यात जतन करता आनी RSS यादीक फाटीं वता. रद्द करात निर्यात उगडिल्ल्यापसून केल्ले सगळे बदल, जोडिल्ले वा काडिल्ले स्रोत सयत, सोडून दिता आनी यादीक फाटीं वता.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>वस्तूचें नांव</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>RSS निर्यात नोंदीचें शीर्षक म्हूण निर्यात करपाचो गुणधर्म वा वस्तूचें नांव (वर्गाच्या नांव नमुन्यांतल्यान तयार जाल्लें पुराय नांव) वेंचपाक हो ड्रॉप-डाउन वापरात.</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>इंटरफेस भासो</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>टेलिमेट्री</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>चॅनेलां</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>टेलिमेट्री</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential इन्स्टॉल वा अपग्रेड जाता तेन्ना, ताची खबर नांव नासतना install.exponential.earth क धाडटात, थंय एकूण आंकडे सार्वजनीक आसात. अहवालांत चालीखातीर एक यादृच्छिक id, इन्स्टॉल वाट, आवृत्ती, पावलां, परिणाम, PHP आवृत्ती आनी डेटाबेसाचो प्रकार आसता: पत्तो, होस्ट नांव, वाट, सायटीचें नांव, वापरप्याचें नांव, ई-मेल वा पासवर्ड ना.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>अहवाल चालू</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>अहवाल बंद</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>चालू</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>बंद</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>अंतर्गत (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>सेटिंग</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>वातावरणान बंद केलां</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>पत्तो</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>ना (TelemetryURL हो https:// पत्तो न्हय)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>स्कीमा</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>सार्वजनीक एकूण</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>अहवाल बंद करात</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>अहवाल चालू करात</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>ह्या इन्स्टॉलेशनाचो निमाणो अहवाल</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>जाप</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>ना (पावूंक ना)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>ह्या इन्स्टॉलेशनांतल्यान अजून मेरेन खंयचोच अहवाल धाडूंक ना.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>अहवालांत नेमकें कितें आसता</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>उदाहरण म्हूण, कमांड लायनीवयल्यान इन्स्टॉलेशन (दर चालीक run id नवो तयार जाता):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>सेटअप विझार्ड दर पानाचो अहवाल सर्वराचेर आनी परत एक फावट ब्राउझराचेर धाडटा; कमांड लायन आनी इन्स्टॉलर तांची सुरवात आनी परिणाम कळयतात; अपग्रेड आदली आनी उपरांतची आवृत्ती कळयता. दर चाल एकूच फावट मेजतात.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>अहवाल चालू आसात.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>अहवाल बंद आसात: ह्या इन्स्टॉलेशनांतल्यान कांयच धाडनात.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>सेटिंग %file हांगा बरोवंक जालें ना.</translation>
     </message>
 </context>
 </TS>

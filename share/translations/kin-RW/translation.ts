@@ -15521,6 +15521,14 @@ Icyitonderwa: Amapaki ntazakurwa muri sisitemu.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Ubwoko bwose bw'amakuru bw'intangiriro n'imigereka, n'uko ubwoko n'ibikubiyemo bibukoresha.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetiri</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Ibyo iyinjizwa ryohereza kuri install.exponential.earth, raporo iheruka, n'akabuto ko gufungura no gufunga.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Icyitonderwa: Amapaki ntazakurwa muri sisitemu.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Yego ibika uko kohereza igasubira ku rutonde rwa RSS. Kureka bikuraho impinduka zose zakozwe kuva kohereza gufungurwa, harimo inkomoko ziyongereyeho cyangwa zakuweho, bigasubira ku rutonde.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Izina ry'ikintu</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Koresha uru rutonde rumanuka uhitemo ikiranga kigomba koherezwa nk'umutwe w'icyinjijwe cyo kohereza RSS, cyangwa izina ry'ikintu (izina ryose, ryubatswe hakurikijwe icyitegererezo cy'izina ry'ubwoko).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Muzakenera guhindura ubwoko bw'ingingo mukoresheje imikorere yo guhinduranya.</t
         <source>Interface languages</source>
         <translation>Indimi z'imbonerahamwe</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetiri</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Muzakenera guhindura ubwoko bw'ingingo mukoresheje imikorere yo guhinduranya.</t
     <message>
         <source>Channels</source>
         <translation>Imiyoboro</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetiri</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Iyo Exponential yinjijwe cyangwa ivuguruwe, ibimenyesha nta mazina kuri install.exponential.earth, aho imibare rusange ari iya bose. Raporo ikubiyemo ikiranga cy'impanuka cy'igikorwa, uburyo bwo kwinjiza, verisiyo, intambwe, ibyavuyemo, verisiyo ya PHP n'ubwoko bw'ububikoshingiro: nta aderesi, izina rya host, inzira, izina ry'urubuga, izina ry'ukoresha, imeri cyangwa ijambobanga.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Raporo zirafunguye</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Raporo zirafunze</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Bifunguye</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Bifunze</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Imbere (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Igenamiterere</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Byafunzwe n'ibidukikije</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Aderesi</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>nta na kimwe (TelemetryURL si aderesi ya https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Igishushanyo</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Imibare rusange</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Funga raporo</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Fungura raporo</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Raporo iheruka y'iri yinjizwa</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>igisubizo</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>nta na kimwe (ntibyagezweho)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Nta raporo iroherezwa kuva kuri iri yinjizwa.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Ibyo raporo ikubiyemo neza neza</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Kwinjiza uhereye ku murongo w'amabwiriza, nk'urugero (ikiranga cy'igikorwa gikorwa gishya kuri buri gikorwa):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Umufasha wo gutegura amenyesha buri paji avuye kuri seriveri hanyuma rimwe na none avuye muri mushakisha; umurongo w'amabwiriza n'abinjiza bamenyesha intangiriro yabo n'ibyavuyemo; ivugurura rimenyesha verisiyo mbere na nyuma. Buri gikorwa kibarwa rimwe.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Raporo zirafunguye.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Raporo zirafunze: nta kintu cyoherezwa kuva kuri iri yinjizwa.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Igenamiterere ntiryashoboye kwandikwa muri %file.</translation>
     </message>
 </context>
 </TS>

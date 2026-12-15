@@ -15460,6 +15460,14 @@ Shënim: paketat nuk do të çinstalohen.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Çdo tip të dhënash i kernelit dhe i zgjerimeve, dhe si e përdorin klasat dhe përmbajtja.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetria</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Çfarë raporton instalimi te install.exponential.earth, raporti i fundit dhe çelësi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19175,6 +19183,14 @@ Shënim: paketat nuk do të çinstalohen.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>„OK“ e ruan eksportin dhe kthehet te lista RSS. „Anulo“ i hedh poshtë të gjitha ndryshimet e bëra që kur u hap eksporti, përfshirë burimet e shtuara ose të hequra, dhe kthehet te lista.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Emri i objektit</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Përdorni këtë listë rënëse për të zgjedhur atributin që duhet eksportuar si titull i zërit të eksportit RSS, ose emrin e objektit (emri i plotë, i ndërtuar nga modeli i emrit të klasës).</translation>
     </message>
 </context>
 <context>
@@ -58304,6 +58320,10 @@ Duhet ta ndryshoni klasën e nyjes duke përdorur funksionin e shkëmbimit.</tra
         <source>Interface languages</source>
         <translation>Gjuhët e ndërfaqes</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetria</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87832,6 +87852,109 @@ Duhet ta ndryshoni klasën e nyjes duke përdorur funksionin e shkëmbimit.</tra
     <message>
         <source>Channels</source>
         <translation>Kanalet</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetria</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Kur Exponential instalohet ose përditësohet, e raporton këtë në mënyrë anonime te install.exponential.earth, ku totalet janë publike. Një raport përmban një ID të rastësishme për ekzekutimin, mënyrën e instalimit, versionin, hapat, rezultatin, versionin e PHP-së dhe llojin e bazës së të dhënave: asnjë adresë, emër hosti, shteg, emër faqeje, emër përdoruesi, e-mail apo fjalëkalim.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Raportet janë aktive</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Raportet janë joaktive</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Aktiv</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Joaktiv</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>I brendshëm (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Cilësimi</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Çaktivizuar nga mjedisi</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adresa</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>asnjë (TelemetryURL nuk është adresë https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Skema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Totalet publike</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Çaktivizo raportet</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Aktivizo raportet</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Raporti i fundit nga ky instalim</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>përgjigje</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>asnjë (nuk u arrit)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Nga ky instalim nuk është dërguar ende asnjë raport.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Çfarë përmban saktësisht një raport</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Një instalim nga rreshti i komandave, si shembull (ID-ja e ekzekutimit krijohet e re për çdo ekzekutim):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Magjistari i konfigurimit raporton çdo faqe nga serveri dhe edhe një herë nga shfletuesi; rreshti i komandave dhe instaluesit raportojnë fillimin dhe rezultatin e tyre; një përditësim raporton versionin para dhe pas. Çdo ekzekutim numërohet një herë.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Raportet janë aktive.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Raportet janë joaktive: nga ky instalim nuk dërgohet asgjë.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Cilësimi nuk mund të shkruhej në %file.</translation>
     </message>
 </context>
 </TS>

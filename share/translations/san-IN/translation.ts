@@ -15521,6 +15521,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>अन्तःसारस्य विस्ताराणां च प्रत्येकः दत्तांशप्रकारः, वर्गाः विषयवस्तु च तं कथम् उपयुञ्जते।</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>दूरमापनम्</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>स्थापना install.exponential.earth प्रति यत् निवेदयति, अन्तिमं प्रतिवेदनं, परिवर्तकः च।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>"सम्मतम्" निर्यातं संरक्षति RSS सूचीं प्रति पुनः गच्छति च। "रद्दीकरणम्" निर्यातस्य उद्घाटनात् आरभ्य कृतानि सर्वाणि परिवर्तनानि, योजितान् अपसारितान् वा स्रोतान् अपि, परित्यजति सूचीं प्रति पुनः गच्छति च।</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>वस्तुनाम</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>RSS-निर्यात-प्रविष्टेः शीर्षकरूपेण निर्यातव्यं गुणम्, अथवा वस्तुनाम (वर्गनाम-प्रतिरूपात् निर्मितं सम्पूर्णं नाम) चेतुम् इमां अधःपातसूचीम् उपयुङ्क्ष्व।</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>अन्तरापृष्ठभाषाः</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>दूरमापनम्</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>वाहिन्यः</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>दूरमापनम्</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>यदा Exponential स्थाप्यते उन्नीयते वा, तदा तत् अनामतया install.exponential.earth प्रति निवेदयति, यत्र सङ्कलनानि सार्वजनिकानि सन्ति। प्रतिवेदने धावनस्य यादृच्छिकः परिचायकः, स्थापनाविधिः, संस्करणं, सोपानानि, परिणामः, PHP-संस्करणं, दत्तांशकोशप्रकारः च सन्ति: न कोऽपि सङ्केतः, आतिथेयनाम, मार्गः, जालस्थलनाम, उपयोक्तृनाम, ई-पत्रं गूढशब्दः वा।</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>प्रतिवेदनानि सक्रियाणि</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>प्रतिवेदनानि निष्क्रियाणि</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>सक्रियम्</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>निष्क्रियम्</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>आन्तरिकम् (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>विन्यासः</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>परिवेशेन निष्क्रियीकृतम्</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>सङ्केतः</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>नास्ति (TelemetryURL https:// सङ्केतः नास्ति)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>रूपरेखा</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>सार्वजनिकसङ्कलनानि</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>प्रतिवेदनानि निष्क्रियाणि कुरु</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>प्रतिवेदनानि सक्रियाणि कुरु</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>अस्याः स्थापनायाः अन्तिमं प्रतिवेदनम्</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>उत्तरम्</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>नास्ति (न प्राप्तम्)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>अस्याः स्थापनायाः अद्यापि किमपि प्रतिवेदनं न प्रेषितम्।</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>प्रतिवेदने यथार्थतः किम् अस्ति</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>उदाहरणरूपेण आदेशपङ्क्तेः स्थापना (धावनपरिचायकः प्रत्येकधावनाय नूतनः क्रियते):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>स्थापनासहायकः प्रत्येकं पृष्ठं सेवकात् पुनः एकवारं विचरकात् च निवेदयति; आदेशपङ्क्तिः स्थापकाः च स्वस्य आरम्भं परिणामं च निवेदयन्ति; उन्नयनं पूर्वं पश्चात् च संस्करणं निवेदयति। प्रत्येकं धावनम् एकवारं गण्यते।</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>प्रतिवेदनानि सक्रियाणि।</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>प्रतिवेदनानि निष्क्रियाणि: अस्याः स्थापनायाः किमपि न प्रेष्यते।</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>विन्यासः %file मध्ये लेखितुं न शक्तः।</translation>
     </message>
 </context>
 </TS>

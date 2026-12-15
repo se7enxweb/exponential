@@ -4350,6 +4350,58 @@
         <source>No version was removed</source>
         <translation>ഒരു പതിപ്പും നീക്കം ചെയ്തിട്ടില്ല</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>പതിപ്പ് %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>ഈ ഫീൽഡ് ഇൻലൈൻ ലേഔട്ടിൽ മാത്രമേ കാണിക്കൂ.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>അടുത്തടുത്ത്</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>ഫീൽഡ്</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>എല്ലാ ഭാഷകൾക്കും പൊതുവായത്</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>ഈ പതിപ്പിൽ ഇല്ല</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>രണ്ട് ഭാഷകളിലും ഒരുപോലെ</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>വാക്കുകൾ അടയാളപ്പെടുത്താതെ രണ്ട് ഭാഷകളും അടുത്തടുത്തായി കാണിക്കുന്നു.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>പതിപ്പ് %1-ന്റെ %2 ഭാഷ വായിക്കാൻ നിങ്ങൾക്ക് അനുമതിയില്ല.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>പതിപ്പ് %1-ൽ %2 ഭാഷ ഇല്ല.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>പഴയ പതിപ്പിന്റെ ഭാഷ</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>പുതിയ പതിപ്പിന്റെ ഭാഷ</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>രണ്ട് വിവർത്തനങ്ങൾ താരതമ്യം ചെയ്യുന്നത് admin4 ഡിസൈനിൽ ലഭ്യമാണ്.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/multiedit</name>
@@ -14962,6 +15014,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>ഏറ്റവും പുതിയ ഉള്ളടക്കം, അവലോകനത്തിനായി തടഞ്ഞുവച്ചത്, ഒരു തിരഞ്ഞെടുപ്പിലെ പ്രവർത്തനങ്ങൾ.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>എന്റെ അറിയിപ്പ് ചാനലുകൾ</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>ഓരോ തരം അറിയിപ്പും നിങ്ങൾക്ക് എവിടെ ലഭിക്കുന്നു: ഇ-മെയിലും മറ്റും.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -15458,6 +15518,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>കേർണലിന്റെയും എക്സ്റ്റൻഷനുകളുടെയും എല്ലാ ഡാറ്റാടൈപ്പുകളും, ക്ലാസുകളും ഉള്ളടക്കവും അവ എങ്ങനെ ഉപയോഗിക്കുന്നു എന്നും.</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ടെലിമെട്രി</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>ഇൻസ്റ്റലേഷൻ install.exponential.earth-ലേക്ക് എന്ത് റിപ്പോർട്ട് ചെയ്യുന്നു, അവസാന റിപ്പോർട്ട്, സ്വിച്ച്.</translation>
     </message>
 </context>
 <context>
@@ -19174,6 +19242,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>ശരി കയറ്റുമതി സംരക്ഷിച്ച് RSS ലിസ്റ്റിലേക്ക് തിരികെ പോകുന്നു. റദ്ദാക്കുക എന്നത് കയറ്റുമതി തുറന്നതിന് ശേഷം വരുത്തിയ, ചേർത്തതോ നീക്കം ചെയ്തതോ ആയ ഉറവിടങ്ങൾ ഉൾപ്പെടെയുള്ള എല്ലാ മാറ്റങ്ങളും ഉപേക്ഷിച്ച് ലിസ്റ്റിലേക്ക് തിരികെ പോകുന്നു.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>ഒബ്ജക്റ്റിന്റെ പേര്</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>RSS എക്സ്പോർട്ട് എൻട്രിയുടെ തലക്കെട്ടായി എക്സ്പോർട്ട് ചെയ്യേണ്ട ആട്രിബ്യൂട്ട്, അല്ലെങ്കിൽ ഒബ്ജക്റ്റിന്റെ പേര് (ക്ലാസിന്റെ പേര് പാറ്റേണിൽ നിന്ന് നിർമ്മിച്ച മുഴുവൻ പേര്) തിരഞ്ഞെടുക്കാൻ ഈ ഡ്രോപ്പ്-ഡൗൺ ഉപയോഗിക്കുക.</translation>
     </message>
 </context>
 <context>
@@ -45094,6 +45170,10 @@ If you want to send comments to the approver or view the status use the URL belo
         <source>Toggle selection</source>
         <translation>തിരഞ്ഞെടുക്കൽ ടോഗിൾ ചെയ്യുക</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>രണ്ട് വിവർത്തനങ്ങൾ താരതമ്യം ചെയ്യുന്നത് admin4 ഡിസൈനിൽ ലഭ്യമാണ്.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -58279,6 +58359,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Interface languages</source>
         <translation>ഇന്റർഫേസ് ഭാഷകൾ</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ടെലിമെട്രി</translation>
     </message>
 </context>
 <context>
@@ -87491,6 +87575,354 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>പ്രസിദ്ധീകരണത്തിനു ശേഷം WebP, AVIF വകഭേദങ്ങളും നിർമ്മിക്കുക.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>അറിയിപ്പുകൾ</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>അറിയിപ്പുകൾ: %count പുതിയത്</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>ഉള്ളടക്കം ഇനി നിലവിലില്ല.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>ഈ ഉള്ളടക്കം വായിക്കാൻ നിങ്ങൾക്ക് ഇനി അനുമതിയില്ല.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>അജ്ഞാത അറിയിപ്പ്</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>അജ്ഞാത തരത്തിലുള്ള അറിയിപ്പ്</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>തുറക്കുക</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>ചാനലുകൾ</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>അറിയിപ്പുകൾ</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>എല്ലാ അറിയിപ്പുകളും</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>പുതിയ അറിയിപ്പുകളൊന്നുമില്ല</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>ഒഴിവാക്കുക</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>തരം</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>എല്ലാ തരങ്ങളും</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>അവസ്ഥ</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>എല്ലാം</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>വായിക്കാത്തത്</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>വായിച്ചത്</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>മുതൽ</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>വരെ</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>ഫിൽട്ടർ പ്രയോഗിക്കുക</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count അറിയിപ്പുകൾ</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>എല്ലാം വായിച്ചതായി അടയാളപ്പെടുത്തുക</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>നില</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>തലക്കെട്ട്</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>വാചകം</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>തീയതി</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>പ്രവർത്തനങ്ങൾ</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>പുതിയത്</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>വായിക്കാത്തതായി അടയാളപ്പെടുത്തുക</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>വായിച്ചതായി അടയാളപ്പെടുത്തുക</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>ഇല്ലാതാക്കുക</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>ഈ അറിയിപ്പ് ഇല്ലാതാക്കണോ?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>അറിയിപ്പുകളൊന്നും കണ്ടെത്തിയില്ല</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>ഫിൽട്ടറുമായി ഒന്നും പൊരുത്തപ്പെടുന്നില്ല, അല്ലെങ്കിൽ ഇതുവരെ നിങ്ങൾക്ക് ഒന്നും അയച്ചിട്ടില്ല.</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>അറിയിപ്പ് ചാനലുകൾ</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>ഓരോ തരം അറിയിപ്പും എവിടേക്ക് അയയ്ക്കണമെന്ന് ഈ സൈറ്റ് തീരുമാനിക്കുന്നു. നിങ്ങളുടെ അക്കൗണ്ടിന് വേണ്ടാത്ത ചാനലുകൾ ഇവിടെ ഓഫാക്കാം. അഡ്മിനിസ്ട്രേഷനിലെ അറിയിപ്പുകളുടെ ലിസ്റ്റ് എപ്പോഴും ഓണായിരിക്കും.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>അഡ്മിനിസ്ട്രേഷനിലെ ലിസ്റ്റ്</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>ഇ-മെയിൽ</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>ബ്രൗസർ അറിയിപ്പ്</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>ലോഗ്</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>ചാറ്റ്</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>പുഷ്</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>നിങ്ങളുടെ തിരഞ്ഞെടുപ്പുകൾ സംരക്ഷിച്ചു.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>നിങ്ങളുടെ ചില തിരഞ്ഞെടുപ്പുകൾ സംരക്ഷിക്കാൻ കഴിഞ്ഞില്ല. ഇപ്പോൾ സംഭരിച്ചിരിക്കുന്നത് പേജ് കാണിക്കുന്നു.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>അറിയിപ്പ് തരങ്ങളൊന്നുമില്ല</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>ഈ സൈറ്റ് ഇപ്പോൾ അറിയിപ്പുകളൊന്നും അയയ്ക്കുന്നില്ല.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>ഇപ്പോൾ മാറ്റാൻ ഒന്നുമില്ല: ഈ സൈറ്റ് എല്ലാ തരം അറിയിപ്പുകളും ലിസ്റ്റിലേക്ക് മാത്രമേ അയയ്ക്കൂ.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>അറിയിപ്പിന്റെ തരം</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>ചാനലുകൾ</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind-നുള്ള ചാനലുകൾ</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>എപ്പോഴും ഓൺ</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>ഈ സൈറ്റിൽ സജ്ജീകരിച്ചിട്ടില്ല</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>എന്റെ തിരഞ്ഞെടുപ്പുകൾ സംരക്ഷിക്കുക</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>ടെലിമെട്രി</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential ഇൻസ്റ്റാൾ ചെയ്യുകയോ അപ്ഗ്രേഡ് ചെയ്യുകയോ ചെയ്യുമ്പോൾ, അത് അജ്ഞാതമായി install.exponential.earth-ലേക്ക് റിപ്പോർട്ട് ചെയ്യുന്നു, അവിടെ ആകെ കണക്കുകൾ പൊതുവായി ലഭ്യമാണ്. ഒരു റിപ്പോർട്ടിൽ റണ്ണിനായുള്ള ക്രമരഹിതമായ ഐഡി, ഇൻസ്റ്റലേഷൻ മാർഗ്ഗം, പതിപ്പ്, ഘട്ടങ്ങൾ, ഫലം, PHP പതിപ്പ്, ഡാറ്റാബേസ് തരം എന്നിവ അടങ്ങിയിരിക്കുന്നു: വിലാസം, ഹോസ്റ്റ് നാമം, പാത്ത്, സൈറ്റിന്റെ പേര്, ഉപയോക്തൃനാമം, ഇ-മെയിൽ, പാസ്‌വേഡ് എന്നിവയൊന്നുമില്ല.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>റിപ്പോർട്ടുകൾ ഓണാണ്</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>റിപ്പോർട്ടുകൾ ഓഫാണ്</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>ഓൺ</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ഓഫ്</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>ആന്തരികം (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>ക്രമീകരണം</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>എൻവയോൺമെന്റ് ഓഫാക്കി</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>വിലാസം</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>ഒന്നുമില്ല (TelemetryURL ഒരു https:// വിലാസമല്ല)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>സ്കീമ</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>പൊതു ആകെ കണക്കുകൾ</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>റിപ്പോർട്ടുകൾ ഓഫാക്കുക</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>റിപ്പോർട്ടുകൾ ഓണാക്കുക</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>ഈ ഇൻസ്റ്റലേഷനിൽ നിന്നുള്ള അവസാന റിപ്പോർട്ട്</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>മറുപടി</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>ഒന്നുമില്ല (എത്തിയില്ല)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>ഈ ഇൻസ്റ്റലേഷനിൽ നിന്ന് ഇതുവരെ റിപ്പോർട്ടുകളൊന്നും അയച്ചിട്ടില്ല.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>ഒരു റിപ്പോർട്ടിൽ കൃത്യമായി എന്താണുള്ളത്</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>ഉദാഹരണമായി, കമാൻഡ് ലൈനിൽ നിന്നുള്ള ഒരു ഇൻസ്റ്റലേഷൻ (ഓരോ റണ്ണിനും റൺ ഐഡി പുതുതായി സൃഷ്ടിക്കുന്നു):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>സജ്ജീകരണ വിസാർഡ് ഓരോ പേജും സെർവറിൽ നിന്നും ഒരിക്കൽ കൂടി ബ്രൗസറിൽ നിന്നും റിപ്പോർട്ട് ചെയ്യുന്നു; കമാൻഡ് ലൈനും ഇൻസ്റ്റാളറുകളും അവയുടെ തുടക്കവും ഫലവും റിപ്പോർട്ട് ചെയ്യുന്നു; ഒരു അപ്ഗ്രേഡ് മുമ്പും ശേഷവുമുള്ള പതിപ്പ് റിപ്പോർട്ട് ചെയ്യുന്നു. ഓരോ റണ്ണും ഒരിക്കൽ മാത്രം എണ്ണുന്നു.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>റിപ്പോർട്ടുകൾ ഓണാണ്.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>റിപ്പോർട്ടുകൾ ഓഫാണ്: ഈ ഇൻസ്റ്റലേഷനിൽ നിന്ന് ഒന്നും അയയ്ക്കുന്നില്ല.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>ക്രമീകരണം %file-ലേക്ക് എഴുതാൻ കഴിഞ്ഞില്ല.</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name %since മുതൽ ഇത് എഡിറ്റ് ചെയ്യുന്നു. ലോക്ക് %expires-ന് അവസാനിക്കും.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>ലോക്ക് തകർത്ത് എഡിറ്റ് ചെയ്യുക</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>നിങ്ങളുടെ എഡിറ്റ് ലോക്ക് ഒരു അഡ്മിനിസ്ട്രേറ്റർ തകർത്തു. പ്രസിദ്ധീകരിക്കുന്നതിന് മുമ്പ് ഒബ്ജക്റ്റ് പരിശോധിക്കുക.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name-ന് %expires വരെ എഡിറ്റ് ലോക്ക് ഉണ്ട്. നിങ്ങളുടെ മാറ്റങ്ങൾ നിങ്ങളുടെ ഡ്രാഫ്റ്റിൽ തുടരും.</translation>
     </message>
 </context>
 </TS>

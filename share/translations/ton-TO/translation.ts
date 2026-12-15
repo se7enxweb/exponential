@@ -15521,6 +15521,14 @@ Fakatokanga: ʻE ʻikai toʻo ʻa e fokotuʻu ʻo e ngaahi pēkeisi.</translatio
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Ko e faʻahinga fakamatala kotoa pē ʻo e uho mo e ngaahi fakalahi, mo e founga ʻoku ngāueʻaki ai ia ʻe he ngaahi kalasi mo e ngaahi fakamatala.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetili</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Ko e me'a 'oku līpooti 'e he fokotu'u ki he install.exponential.earth, ko e līpooti faka'osi, mo e sīuiti.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Fakatokanga: ʻE ʻikai toʻo ʻa e fokotuʻu ʻo e ngaahi pēkeisi.</translatio
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Ko e Sai ʻoku ne tauhi ʻa e ʻave atu pea foki ki he lisi RSS. Ko e Kaniseli ʻoku ne liʻaki ʻa e liliu kotoa naʻe fai talu mei he fakaava ʻo e ʻave atu, kau ai ʻa e ngaahi tupuʻanga kuo tānaki pe toʻo, pea foki ki he lisi.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Hingoa 'o e me'a</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Ngāue'aki 'a e lisi tō-hifo ko 'eni ke fili 'a e 'ātilipiuti 'oku totonu ke hū atu ko e kaveinga 'o e hū'anga RSS, pe ko e hingoa 'o e me'a (ko e hingoa kakato, na'e fa'u mei he sīpinga hingoa 'o e kalasi).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>Ngaahi lea ʻo e fakafeʻiloaki</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetili</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>Ngaahi ala</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetili</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>'I he taimi 'oku fokotu'u ai pe fakalelei'i 'a Exponential, 'oku ne līpooti ta'ehingoa ia ki he install.exponential.earth, 'a ia 'oku fakahā ai ki he kakai 'a e ngaahi fika fakakātoa. 'Oku 'i ha līpooti ha fika fakafokifā ki he lele, ko e founga fokotu'u, ko e vēsiona, ko e ngaahi sitepu, ko e ola, ko e vēsiona PHP mo e fa'ahinga tauhi'anga fakamatala: 'oku 'ikai ha tu'asila, hingoa 'o e 'ōsite, hala, hingoa 'o e uepisaiti, hingoa 'o e tokotaha ngāue'aki, 'īmeili pe lea fufū.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Kuo fakaava 'a e ngaahi līpooti</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Kuo tāmate'i 'a e ngaahi līpooti</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>'Ava</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Tāmate'i</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Fakalotofale (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Fokotu'utu'u</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Tāmate'i 'e he 'ātakai</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Tu'asila</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>'ikai (ko e TelemetryURL 'oku 'ikai ko ha tu'asila https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Sīpinga</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Fika fakakātoa ki he kakai</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Tāmate'i 'a e ngaahi līpooti</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Fakaava 'a e ngaahi līpooti</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Ko e līpooti faka'osi mei he fokotu'u ko 'eni</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>tali</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>'ikai (na'e 'ikai a'u)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>'Oku te'eki ai ke 'oatu ha līpooti mei he fokotu'u ko 'eni.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Ko e me'a tonu 'oku 'i ha līpooti</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Ko ha fokotu'u mei he laine fekau, ko ha sīpinga (ko e fika 'o e lele 'oku fakafo'ou ki he lele kotoa pē):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>'Oku līpooti 'e he tokoni fokotu'u 'a e peesi kotoa mei he sēvā pea toe tu'o taha mei he palausa; 'oku līpooti 'e he laine fekau mo e ngaahi polokalama fokotu'u honau kamata'anga mo honau ola; 'oku līpooti 'e ha fakalelei'i 'a e vēsiona ki mu'a mo e hili. 'Oku lau tu'o taha pē 'a e lele taki taha.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Kuo fakaava 'a e ngaahi līpooti.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Kuo tāmate'i 'a e ngaahi līpooti: 'oku 'ikai ha me'a 'e 'oatu mei he fokotu'u ko 'eni.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Na'e 'ikai lava ke tohi 'a e fokotu'utu'u ki he %file.</translation>
     </message>
 </context>
 </TS>

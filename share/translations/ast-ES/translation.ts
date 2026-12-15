@@ -15521,6 +15521,14 @@ Nota: los paquetes nun se desinstalarán.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Cada tipu de datos del nucleu y de les estensiones, y cómo lu usen les clases y el conteníu.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetría</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Lo que la instalación informa a install.exponential.earth, l'últimu informe y el conmutador.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Nota: los paquetes nun se desinstalarán.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Aceutar guarda la esportación y vuelve a la llista RSS. Encaboxar descarta tolos cambeos fechos dende que s'abrió la esportación, incluyíos los orixes amestaos o quitaos, y vuelve a la llista.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Nome del oxetu</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Usa esta llista desplegable pa esbillar l'atributu que tendría d'esportase como títulu de la entrada d'esportación RSS, o'l nome del oxetu (el nome enteru, construyíu a partir del patrón de nome de la clase).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Tendrás de camudar la clas del nodu cola función d'intercambiu.</translation>
         <source>Interface languages</source>
         <translation>Llingües de la interfaz</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetría</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Tendrás de camudar la clas del nodu cola función d'intercambiu.</translation>
     <message>
         <source>Channels</source>
         <translation>Canales</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetría</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Cuando s'instala o s'anueva Exponential, infórmase d'ello de forma anónima a install.exponential.earth, onde los totales son públicos. Un informe contién un id aleatoriu pa la execución, el camín d'instalación, la versión, los pasos, el resultáu, la versión de PHP y el tipu de base de datos: nenguna direición, nome d'agospiu, camín, nome de sitiu, nome d'usuariu, corréu electrónicu nin contraseña.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Los informes tán activaos</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Los informes tán desactivaos</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Activáu</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Desactiváu</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Internu (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Configuración</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Desactiváu pol entornu</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Direición</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>nenguna (TelemetryURL nun ye una direición https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Esquema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Totales públicos</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Desactivar informes</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Activar informes</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>L'últimu informe d'esta instalación</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>rempuesta</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>nenguna (nun s'algamó)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Inda nun s'unvió nengún informe dende esta instalación.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Lo que contién exactamente un informe</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Una instalación dende la llinia de comandos, como exemplu (l'id d'execución créase de nuevo en cada execución):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>L'asistente d'instalación informa de cada páxina dende'l sirvidor y otra vegada dende'l restolador; la llinia de comandos y los instaladores informen del so aniciu y del so resultáu; un anovamientu informa de la versión d'enantes y de dempués. Cada execución cuenta una vegada.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Los informes tán activaos.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Los informes tán desactivaos: nun s'unvia nada dende esta instalación.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Nun pudo escribise la configuración en %file.</translation>
     </message>
 </context>
 </TS>

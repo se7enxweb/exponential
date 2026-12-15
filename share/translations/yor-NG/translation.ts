@@ -4350,6 +4350,58 @@
         <source>No version was removed</source>
         <translation>Kò sí ẹ̀dà kankan tí a yọ kúrò</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>Ẹ̀dà %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Pápá yìí ń hàn nínú ìtò inú-ìlà nìkan.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Ẹ̀gbẹ́ sí ẹ̀gbẹ́</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Pápá</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Gbogbo èdè ló ń pín in</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Kò sí nínú ẹ̀dà yìí</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Bákan náà ní èdè méjèèjì</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Àwọn èdè méjèèjì ń hàn lẹ́gbẹ̀ẹ́ ara wọn, láìsí sísàmì sí àwọn ọ̀rọ̀.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>O kò lè ka èdè %2 ti ẹ̀dà %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Ẹ̀dà %1 kò ní èdè %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Èdè ẹ̀dà àtijọ́</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Èdè ẹ̀dà tuntun</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Ìfiwéra ìtumọ̀ méjì wà nínú àpẹrẹ admin4.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/multiedit</name>
@@ -14962,6 +15014,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Àkóónú tuntun jùlọ, ohun tí a dá dúró fún àyẹ̀wò, àti àwọn iṣẹ́ lórí àwọn ohun tí a yàn.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Àwọn ọ̀nà ìfitónilétí mi</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Ibi tí o ti ń gba irú ìfitónilétí kọ̀ọ̀kan: ímeèlì àti àwọn mìíràn.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -15458,6 +15518,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Gbogbo irú dátà ti kẹ̀rnẹ́ẹ̀lì àti àwọn àfikún, àti bí àwọn kíláàsì àti àkóónú ṣe ń lò ó.</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Tẹlimẹ́trì</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Ohun tí ìfisílẹ̀ náà ń jábọ̀ sí install.exponential.earth, ìjábọ̀ tó kẹ́yìn, àti ìyípadà títàn/pípa.</translation>
     </message>
 </context>
 <context>
@@ -19174,6 +19242,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>O DÁA ń fi ìgbéjáde pamọ́, ó sì ń padà sí àtòjọ RSS. Fagilé ń ju gbogbo àyípadà tí a ṣe láti ìgbà tí a ti ṣí ìgbéjáde nù, pẹ̀lú àwọn orísun tí a fikún tàbí yọ kúrò, ó sì ń padà sí àtòjọ.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Orúkọ nǹkan</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Lo àtòkọ ìjásílẹ̀ yìí láti yan àbùdá tí a ó gbé jáde gẹ́gẹ́ bí àkọlé ìwọlé ìgbéjáde RSS, tàbí orúkọ nǹkan náà (orúkọ kíkún, tí a kọ́ láti inú àpẹẹrẹ orúkọ kíláàsì).</translation>
     </message>
 </context>
 <context>
@@ -45094,6 +45170,10 @@ Bí ẹ bá fẹ́ fi àwọn àsọyé ránṣẹ́ sí olùfọwọ́sí tàb�
         <source>Toggle selection</source>
         <translation>Yí yíyàn padà</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Ìfiwéra ìtumọ̀ méjì wà nínú àpẹrẹ admin4.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -58279,6 +58359,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Interface languages</source>
         <translation>Àwọn èdè ojúùwò</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Tẹlimẹ́trì</translation>
     </message>
 </context>
 <context>
@@ -87491,6 +87575,354 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>Ṣe àwọn oríṣi WebP àti AVIF pẹ̀lú lẹ́yìn títẹ̀jáde.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Àwọn ìfitónilétí</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Ìfitónilétí: %count tuntun</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Àkóónú náà kò sí mọ́.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>O kò lè ka àkóónú yìí mọ́.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Ìfitónilétí àìmọ̀</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Ìfitónilétí irú àìmọ̀</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Ṣí</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Àwọn ọ̀nà</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Àwọn ìfitónilétí</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Gbogbo ìfitónilétí</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Kò sí ìfitónilétí tuntun</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Mú kúrò</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Irú</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Gbogbo irú</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Ipò</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Gbogbo</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Àìkà</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Kíkà</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Láti</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Títí di</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Lo àlẹ̀mọ́</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Ìfitónilétí %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Sàmì sí gbogbo rẹ̀ bí kíkà</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Ipò</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Àkọlé</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Ọ̀rọ̀</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Ọjọ́</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Àwọn ìṣe</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Tuntun</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Sàmì sí bí àìkà</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Sàmì sí bí kíkà</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Pa rẹ́</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Pa ìfitónilétí yìí rẹ́?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>A kò rí ìfitónilétí kankan</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Kò sí ohun tó bá àlẹ̀mọ́ náà mu, tàbí a kò tíì fi nǹkankan ránṣẹ́ sí ọ.</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Àwọn ọ̀nà ìfitónilétí</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Ojú-òpó yìí ló ń pinnu ibi tí a ń fi irú ìfitónilétí kọ̀ọ̀kan ránṣẹ́ sí. Níbí o lè pa àwọn ọ̀nà tí o kò fẹ́ fún àkáǹtì rẹ. Àtòkọ ìfitónilétí nínú ìṣàkóso máa ń wà ní títàn nígbà gbogbo.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Àtòkọ nínú ìṣàkóso</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Ímeèlì</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Ìfitónilétí aṣàwákiri</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Àkọsílẹ̀</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Ìjíròrò</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>A ti fi àwọn yíyàn rẹ pamọ́.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>A kò lè fi díẹ̀ lára àwọn yíyàn rẹ pamọ́. Ojú-ewé náà ń fi ohun tí a tọ́jú báyìí hàn.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Kò sí irú ìfitónilétí kankan</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Ojú-òpó yìí kò fi ìfitónilétí kankan ránṣẹ́ lọ́wọ́lọ́wọ́.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Kò sí nǹkan láti yí padà lọ́wọ́lọ́wọ́: ojú-òpó yìí ń fi gbogbo irú ìfitónilétí ránṣẹ́ sí àtòkọ nìkan.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Irú ìfitónilétí</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Àwọn ọ̀nà</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Àwọn ọ̀nà fún %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Títàn nígbà gbogbo</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>A kò ṣètò rẹ̀ lórí ojú-òpó yìí</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Fi àwọn yíyàn mi pamọ́</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Tẹlimẹ́trì</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Nígbà tí a bá fi Exponential sílẹ̀ tàbí ṣàgbéga rẹ̀, ó máa ń jábọ̀ rẹ̀ láìdárúkọ sí install.exponential.earth, níbi tí àpapọ̀ wà ní gbangba. Ìjábọ̀ kan ní ìdánimọ̀ àìròtẹ́lẹ̀ fún ìṣiṣẹ́ náà, ipa ọ̀nà ìfisílẹ̀, ẹ̀dà, àwọn ìgbésẹ̀, àbájáde, ẹ̀dà PHP àti irú ibi ìpamọ́ dátà: kò sí àdírẹ́sì, orúkọ olùgbàlejò, ipa ọ̀nà, orúkọ ojú-òpó, orúkọ oníṣe, ímeèlì tàbí ọ̀rọ̀ aṣínà.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Ìjábọ̀ wà ní títàn</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Ìjábọ̀ wà ní pípa</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Títàn</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Pípa</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Ti inú (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Ètò</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Àyíká iṣẹ́ ló pa á</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Àdírẹ́sì</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>kò sí (TelemetryURL kì í ṣe àdírẹ́sì https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Ìlànà</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Àpapọ̀ gbangba</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Pa ìjábọ̀</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Tan ìjábọ̀</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Ìjábọ̀ tó kẹ́yìn láti ìfisílẹ̀ yìí</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>ìdáhùn</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>kò sí (kò dé ibẹ̀)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>A kò tíì fi ìjábọ̀ kankan ránṣẹ́ láti ìfisílẹ̀ yìí.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Ohun tí ìjábọ̀ kan ní gangan</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Ìfisílẹ̀ láti ìlà àṣẹ, gẹ́gẹ́ bí àpẹẹrẹ (a ń ṣe ìdánimọ̀ ìṣiṣẹ́ tuntun fún ìṣiṣẹ́ kọ̀ọ̀kan):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Olùrànlọ́wọ́ ìṣètò ń jábọ̀ ojú-ewé kọ̀ọ̀kan láti ọ̀dọ̀ olupin àti lẹ́ẹ̀kan sí i láti ọ̀dọ̀ aṣàwákiri; ìlà àṣẹ àti àwọn afisílẹ̀ ń jábọ̀ ìbẹ̀rẹ̀ àti àbájáde wọn; àgbéga ń jábọ̀ ẹ̀dà ṣáájú àti lẹ́yìn. Ìṣiṣẹ́ kọ̀ọ̀kan ni a ń kà lẹ́ẹ̀kan.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Ìjábọ̀ wà ní títàn.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Ìjábọ̀ wà ní pípa: a kò fi nǹkankan ránṣẹ́ láti ìfisílẹ̀ yìí.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>A kò lè kọ ètò náà sí %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name ti ń ṣàtúnṣe èyí láti %since. Títì náà yóò parí ní %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Já títì náà kí o sì ṣàtúnṣe</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Alábòójútó kan ti já títì àtúnṣe rẹ. Ṣàyẹ̀wò nǹkan náà kí o tó tẹ̀ ẹ́ jáde.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name ló di títì àtúnṣe mú títí di %expires. Àwọn àyípadà rẹ wà nínú àkọpamọ́ rẹ.</translation>
     </message>
 </context>
 </TS>

@@ -15521,6 +15521,14 @@ Qeyd: Paketlərin quraşdırılması silinməyəcək.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Nüvənin və genişlənmələrin hər verilən tipi, siniflərin və məzmunun ondan necə istifadə etdiyi.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetriya</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Quraşdırmanın install.exponential.earth saytına nə bildirdiyi, son hesabat və açar.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Qeyd: Paketlərin quraşdırılması silinməyəcək.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK ixracı yadda saxlayır və RSS siyahısına qayıdır. Ləğv et ixrac açıldığından bəri edilən bütün dəyişiklikləri, o cümlədən əlavə edilmiş və ya çıxarılmış mənbələri atır və siyahıya qayıdır.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Obyektin adı</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>RSS ixrac qeydinin başlığı kimi ixrac ediləcək atributu və ya obyektin adını (sinif adı şablonundan qurulan tam ad) seçmək üçün bu açılan siyahıdan istifadə edin.</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Düyünün sinfini dəyişdirmə funksiyasından istifadə edərək dəyişməli
         <source>Interface languages</source>
         <translation>İnterfeys dilləri</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetriya</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Düyünün sinfini dəyişdirmə funksiyasından istifadə edərək dəyişməli
     <message>
         <source>Channels</source>
         <translation>Kanallar</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetriya</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential quraşdırıldıqda və ya yeniləndikdə, bunu anonim şəkildə install.exponential.earth saytına bildirir; orada cəmlər hamıya açıqdır. Hesabatda işə salma üçün təsadüfi id, quraşdırma yolu, versiya, addımlar, nəticə, PHP versiyası və verilənlər bazasının növü olur: heç bir ünvan, host adı, yol, sayt adı, istifadəçi adı, e-poçt və ya parol olmur.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Hesabatlar aktivdir</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Hesabatlar söndürülüb</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Açıq</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Bağlı</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Daxili (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Parametr</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Mühit tərəfindən söndürülüb</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Ünvan</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>yoxdur (TelemetryURL https:// ünvanı deyil)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Sxem</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Açıq cəmlər</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Hesabatları söndür</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Hesabatları aktivləşdir</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Bu quraşdırmadan son hesabat</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>cavab</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>yoxdur (çatılmadı)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Bu quraşdırmadan hələ heç bir hesabat göndərilməyib.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Hesabatda dəqiq nələr olur</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Əmr sətrindən quraşdırma, nümunə kimi (işə salma id-si hər işə salma üçün yenidən yaradılır):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Quraşdırma sehrbazı hər səhifəni serverdən və bir dəfə də brauzerdən bildirir; əmr sətri və quraşdırıcılar başlanğıclarını və nəticələrini bildirir; yeniləmə əvvəlki və sonrakı versiyanı bildirir. Hər işə salma bir dəfə sayılır.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Hesabatlar aktivdir.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Hesabatlar söndürülüb: bu quraşdırmadan heç nə göndərilmir.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Parametr %file faylına yazıla bilmədi.</translation>
     </message>
 </context>
 </TS>

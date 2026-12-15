@@ -15460,6 +15460,14 @@ Opomba: namestitev paketov ne bo odstranjena.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Vsak podatkovni tip jedra in razširitev ter kako ga uporabljajo razredi in vsebina.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrija</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Kaj namestitev poroča na install.exponential.earth, zadnje poročilo in stikalo.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19175,6 +19183,14 @@ Opomba: namestitev paketov ne bo odstranjena.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>„V redu“ shrani izvoz in vas vrne na seznam RSS. „Prekliči“ zavrže vse spremembe od odprtja izvoza, vključno z dodanimi ali odstranjenimi viri, in vas vrne na seznam.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Ime objekta</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>S tem spustnim seznamom izberite atribut, ki naj se izvozi kot naslov vnosa izvoza RSS, ali ime objekta (celotno ime, sestavljeno po vzorcu imena razreda).</translation>
     </message>
 </context>
 <context>
@@ -58304,6 +58320,10 @@ Razred vozlišča boste morali spremeniti s funkcijo zamenjave.</translation>
         <source>Interface languages</source>
         <translation>Jeziki vmesnika</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrija</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87832,6 +87852,109 @@ Razred vozlišča boste morali spremeniti s funkcijo zamenjave.</translation>
     <message>
         <source>Channels</source>
         <translation>Kanali</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrija</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Ko je Exponential nameščen ali nadgrajen, to anonimno sporoči na install.exponential.earth, kjer so skupni seštevki javni. Poročilo vsebuje naključni ID zagona, način namestitve, različico, korake, izid, različico PHP in vrsto podatkovne zbirke: nobenega naslova, imena gostitelja, poti, imena spletnega mesta, uporabniškega imena, e-pošte ali gesla.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Poročila so vklopljena</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Poročila so izklopljena</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Vklopljeno</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Izklopljeno</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Notranji (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Nastavitev</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Izklopljeno v okolju</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Naslov</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>brez (TelemetryURL ni naslov https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Shema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Javni seštevki</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Izklopi poročila</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Vklopi poročila</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Zadnje poročilo te namestitve</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>odgovor</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>brez (ni dosegljivo)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Ta namestitev še ni poslala nobenega poročila.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Kaj točno vsebuje poročilo</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Namestitev iz ukazne vrstice kot primer (ID zagona se ustvari na novo za vsak zagon):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Čarovnik za namestitev poroča vsako stran s strežnika in še enkrat iz brskalnika; ukazna vrstica in namestitveni programi poročajo svoj začetek in rezultat; nadgradnja poroča različico pred in po. Vsak zagon se šteje enkrat.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Poročila so vklopljena.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Poročila so izklopljena: ta namestitev ne pošilja ničesar.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Nastavitve ni bilo mogoče zapisati v %file.</translation>
     </message>
 </context>
 </TS>

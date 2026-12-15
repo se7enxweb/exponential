@@ -15521,6 +15521,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>همه انواع داده هسته و افزونه‌ها، و اینکه کلاس‌ها و محتوا چگونه از آن‌ها استفاده می‌کنند.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>تله‌متری</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>آنچه این نصب به install.exponential.earth گزارش می‌دهد، آخرین گزارش و کلید روشن و خاموش.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>«تأیید» برون‌بری را ذخیره می‌کند و به فهرست RSS بازمی‌گردد. «لغو» همهٔ تغییراتی را که از زمان باز کردن برون‌بری انجام شده‌اند، از جمله منابع افزوده‌شده یا برداشته‌شده، دور می‌اندازد و به فهرست بازمی‌گردد.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>نام شیء</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>از این فهرست کشویی برای انتخاب ویژگی‌ای استفاده کنید که باید به عنوان عنوان مدخل صادرات RSS صادر شود، یا نام شیء (نام کامل، ساخته‌شده از الگوی نام کلاس).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>زبان‌های رابط کاربری</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>تله‌متری</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>کانال‌ها</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>تله‌متری</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>وقتی Exponential نصب یا ارتقا داده می‌شود، این را به طور ناشناس به install.exponential.earth گزارش می‌دهد، جایی که مجموع‌ها عمومی است. هر گزارش شامل یک شناسهٔ تصادفی برای اجرا، روش نصب، نسخه، مراحل، نتیجه، نسخهٔ PHP و نوع پایگاه داده است: هیچ آدرس، نام میزبان، مسیر، نام سایت، نام کاربری، ایمیل یا رمز عبوری در آن نیست.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>گزارش‌ها روشن است</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>گزارش‌ها خاموش است</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>روشن</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>خاموش</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>داخلی (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>تنظیم</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>توسط محیط خاموش شده</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>آدرس</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>هیچ (TelemetryURL یک آدرس https:// نیست)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>طرح‌واره</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>مجموع‌های عمومی</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>خاموش کردن گزارش‌ها</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>روشن کردن گزارش‌ها</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>آخرین گزارش از این نصب</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>پاسخ</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>هیچ (دسترسی نشد)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>هنوز هیچ گزارشی از این نصب فرستاده نشده است.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>دقیقاً آنچه یک گزارش در بر دارد</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>یک نصب از خط فرمان، به عنوان نمونه (شناسهٔ اجرا برای هر اجرا تازه ساخته می‌شود):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>جادوگر نصب هر صفحه را از سرور و یک بار دیگر از مرورگر گزارش می‌دهد؛ خط فرمان و نصب‌کننده‌ها آغاز و نتیجهٔ خود را گزارش می‌دهند؛ ارتقا نسخهٔ پیش و پس از خود را گزارش می‌دهد. هر اجرا یک بار شمرده می‌شود.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>گزارش‌ها روشن است.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>گزارش‌ها خاموش است: هیچ چیزی از این نصب فرستاده نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>تنظیم در %file نوشته نشد.</translation>
     </message>
 </context>
 </TS>

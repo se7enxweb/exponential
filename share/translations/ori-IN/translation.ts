@@ -4350,6 +4350,58 @@
         <source>No version was removed</source>
         <translation>କୌଣସି ସଂସ୍କରଣ ହଟାଯାଇ ନାହିଁ</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>ସଂସ୍କରଣ %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>ଏହି ଫିଲ୍ଡ କେବଳ ଇନଲାଇନ ଲେଆଉଟରେ ଦେଖାଯାଏ।</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>ପାଖାପାଖି</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>ଫିଲ୍ଡ</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>ସମସ୍ତ ଭାଷା ପାଇଁ ସାଧାରଣ</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>ଏହି ସଂସ୍କରଣରେ ନାହିଁ</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>ଉଭୟ ଭାଷାରେ ସମାନ</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>ଶବ୍ଦଗୁଡ଼ିକୁ ଚିହ୍ନିତ ନକରି ଦୁଇଟି ଭାଷା ପାଖାପାଖି ଦେଖାଯାଏ।</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>ଆପଣ ସଂସ୍କରଣ %1 ର ଭାଷା %2 ପଢ଼ିପାରିବେ ନାହିଁ।</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>ସଂସ୍କରଣ %1 ରେ ଭାଷା %2 ନାହିଁ।</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>ପୁରୁଣା ସଂସ୍କରଣର ଭାଷା</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>ନୂଆ ସଂସ୍କରଣର ଭାଷା</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ଦୁଇଟି ଅନୁବାଦର ତୁଳନା admin4 ଡିଜାଇନରେ ଉପଲବ୍ଧ।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/multiedit</name>
@@ -14962,6 +15014,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>ନୂଆ ବିଷୟବସ୍ତୁ, ସମୀକ୍ଷା ପାଇଁ ଯାହା ଅଟକାଯାଇଛି, ଏବଂ ଏକ ଚୟନ ଉପରେ କାର୍ଯ୍ୟ।</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>ମୋର ବିଜ୍ଞପ୍ତି ଚ୍ୟାନେଲ</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>ପ୍ରତ୍ୟେକ ପ୍ରକାରର ବିଜ୍ଞପ୍ତି ଆପଣ କେଉଁଠି ପାଆନ୍ତି: ଇ-ମେଲ ଏବଂ ଅଧିକ।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -15458,6 +15518,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>କର୍ନେଲ୍ ଏବଂ ଏକ୍ସଟେନ୍ସନ୍‌ର ସମସ୍ତ ଡାଟା ପ୍ରକାର, ଏବଂ କ୍ଲାସ୍ ଓ ବିଷୟବସ୍ତୁ ସେଗୁଡ଼ିକୁ କିପରି ବ୍ୟବହାର କରେ।</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ଟେଲିମେଟ୍ରି</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>ଇନଷ୍ଟଲେସନ install.exponential.earth କୁ କ'ଣ ରିପୋର୍ଟ କରେ, ଶେଷ ରିପୋର୍ଟ ଏବଂ ସୁଇଚ।</translation>
     </message>
 </context>
 <context>
@@ -19174,6 +19242,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>ଠିକ୍ ଅଛି ରପ୍ତାନିକୁ ସଞ୍ଚୟ କରି RSS ତାଲିକାକୁ ଫେରାଏ। ବାତିଲ କରନ୍ତୁ ରପ୍ତାନି ଖୋଲାଯିବା ପରଠାରୁ କରାଯାଇଥିବା ସମସ୍ତ ପରିବର୍ତ୍ତନକୁ, ଯୋଡ଼ାଯାଇଥିବା କିମ୍ବା ହଟାଯାଇଥିବା ଉତ୍ସ ସମେତ, ପରିତ୍ୟାଗ କରି ତାଲିକାକୁ ଫେରାଏ।</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>ଅବଜେକ୍ଟ ନାମ</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>RSS ରପ୍ତାନି ଏଣ୍ଟ୍ରିର ଶୀର୍ଷକ ଭାବେ ରପ୍ତାନି ହେବାକୁ ଥିବା ଆଟ୍ରିବ୍ୟୁଟ, କିମ୍ବା ଅବଜେକ୍ଟ ନାମ (କ୍ଲାସ ନାମ ଢାଞ୍ଚାରୁ ତିଆରି ସମ୍ପୂର୍ଣ୍ଣ ନାମ) ବାଛିବା ପାଇଁ ଏହି ଡ୍ରପ-ଡାଉନ ବ୍ୟବହାର କରନ୍ତୁ।</translation>
     </message>
 </context>
 <context>
@@ -45094,6 +45170,10 @@ If you want to send comments to the approver or view the status use the URL belo
         <source>Toggle selection</source>
         <translation>ଚୟନ ଟୋଗଲ୍ କରନ୍ତୁ</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ଦୁଇଟି ଅନୁବାଦର ତୁଳନା admin4 ଡିଜାଇନରେ ଉପଲବ୍ଧ।</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -58279,6 +58359,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Interface languages</source>
         <translation>ଇଣ୍ଟରଫେସ୍ ଭାଷାଗୁଡ଼ିକ</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ଟେଲିମେଟ୍ରି</translation>
     </message>
 </context>
 <context>
@@ -87491,6 +87575,354 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>ପ୍ରକାଶନ ପରେ WebP ଓ AVIF ପ୍ରକାର ମଧ୍ୟ ତିଆରି କରନ୍ତୁ।</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ବିଜ୍ଞପ୍ତି</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>ବିଜ୍ଞପ୍ତି: %count ନୂଆ</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>ବିଷୟବସ୍ତୁ ଆଉ ନାହିଁ।</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>ଆପଣ ଆଉ ଏହି ବିଷୟବସ୍ତୁ ପଢ଼ିପାରିବେ ନାହିଁ।</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>ଅଜ୍ଞାତ ବିଜ୍ଞପ୍ତି</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>ଅଜ୍ଞାତ ପ୍ରକାରର ବିଜ୍ଞପ୍ତି</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>ଖୋଲନ୍ତୁ</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>ଚ୍ୟାନେଲ</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ବିଜ୍ଞପ୍ତି</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>ସମସ୍ତ ବିଜ୍ଞପ୍ତି</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>କୌଣସି ନୂଆ ବିଜ୍ଞପ୍ତି ନାହିଁ</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>ଖାରଜ କରନ୍ତୁ</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>ପ୍ରକାର</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>ସମସ୍ତ ପ୍ରକାର</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ଅବସ୍ଥା</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ସମସ୍ତ</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>ପଢ଼ାଯାଇନଥିବା</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>ପଢ଼ାଯାଇଥିବା</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>ଠାରୁ</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>ପର୍ଯ୍ୟନ୍ତ</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>ଫିଲ୍ଟର ପ୍ରୟୋଗ କରନ୍ତୁ</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count ବିଜ୍ଞପ୍ତି</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>ସବୁକୁ ପଢ଼ାଯାଇଛି ବୋଲି ଚିହ୍ନିତ କରନ୍ତୁ</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>ସ୍ଥିତି</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>ଶୀର୍ଷକ</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>ପାଠ୍ୟ</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>ତାରିଖ</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>କାର୍ଯ୍ୟ</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>ନୂଆ</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>ପଢ଼ାଯାଇନାହିଁ ବୋଲି ଚିହ୍ନିତ କରନ୍ତୁ</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>ପଢ଼ାଯାଇଛି ବୋଲି ଚିହ୍ନିତ କରନ୍ତୁ</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>ବିଲୋପ କରନ୍ତୁ</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>ଏହି ବିଜ୍ଞପ୍ତି ବିଲୋପ କରିବେ?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>କୌଣସି ବିଜ୍ଞପ୍ତି ମିଳିଲା ନାହିଁ</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>ଫିଲ୍ଟର ସହ କିଛି ମେଳ ଖାଉନାହିଁ, କିମ୍ବା ଆପଣଙ୍କୁ ଏପର୍ଯ୍ୟନ୍ତ କିଛି ପଠାଯାଇନାହିଁ।</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>ବିଜ୍ଞପ୍ତି ଚ୍ୟାନେଲ</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>ପ୍ରତ୍ୟେକ ପ୍ରକାରର ବିଜ୍ଞପ୍ତି କେଉଁଠିକୁ ପଠାଯିବ ତାହା ଏହି ସାଇଟ ସ୍ଥିର କରେ। ଏଠାରେ ଆପଣ ନିଜ ଆକାଉଣ୍ଟ ପାଇଁ ଚାହୁଁନଥିବା ଚ୍ୟାନେଲଗୁଡ଼ିକୁ ବନ୍ଦ କରିପାରିବେ। ପ୍ରଶାସନରେ ବିଜ୍ଞପ୍ତି ତାଲିକା ସର୍ବଦା ଚାଲୁ ରହେ।</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>ପ୍ରଶାସନରେ ତାଲିକା</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>ଇ-ମେଲ</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>ବ୍ରାଉଜର ସୂଚନା</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>ଲଗ</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>ଚାଟ</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>ପୁସ</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>ଆପଣଙ୍କ ପସନ୍ଦ ସେଭ ହୋଇଛି।</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>ଆପଣଙ୍କ କିଛି ପସନ୍ଦ ସେଭ ହୋଇପାରିଲା ନାହିଁ। ବର୍ତ୍ତମାନ କ'ଣ ସଂରକ୍ଷିତ ଅଛି ପୃଷ୍ଠା ଦେଖାଉଛି।</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>କୌଣସି ବିଜ୍ଞପ୍ତି ପ୍ରକାର ନାହିଁ</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>ଏହି ସାଇଟ ବର୍ତ୍ତମାନ କୌଣସି ବିଜ୍ଞପ୍ତି ପଠାଉନାହିଁ।</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>ବର୍ତ୍ତମାନ ବଦଳାଇବାକୁ କିଛି ନାହିଁ: ଏହି ସାଇଟ ପ୍ରତ୍ୟେକ ପ୍ରକାରର ବିଜ୍ଞପ୍ତି କେବଳ ତାଲିକାକୁ ପଠାଏ।</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>ବିଜ୍ଞପ୍ତିର ପ୍ରକାର</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>ଚ୍ୟାନେଲ</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind ପାଇଁ ଚ୍ୟାନେଲ</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>ସର୍ବଦା ଚାଲୁ</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>ଏହି ସାଇଟରେ ସେଟ ଅପ ହୋଇନାହିଁ</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>ମୋ ପସନ୍ଦ ସେଭ କରନ୍ତୁ</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>ଟେଲିମେଟ୍ରି</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential ଇନଷ୍ଟଲ କିମ୍ବା ଅପଗ୍ରେଡ ହେଲେ, ଏହା ଅଜ୍ଞାତ ଭାବେ install.exponential.earth କୁ ରିପୋର୍ଟ କରେ, ଯେଉଁଠି ମୋଟ ସଂଖ୍ୟା ସାର୍ବଜନୀନ। ଏକ ରିପୋର୍ଟରେ ରନ ପାଇଁ ଏକ ଅନିୟମିତ ID, ଇନଷ୍ଟଲେସନ ପଦ୍ଧତି, ସଂସ୍କରଣ, ପଦକ୍ଷେପ, ଫଳାଫଳ, PHP ସଂସ୍କରଣ ଏବଂ ଡାଟାବେସ ପ୍ରକାର ରହେ: କୌଣସି ଠିକଣା, ହୋଷ୍ଟ ନାମ, ପାଥ, ସାଇଟ ନାମ, ଉପଯୋଗକର୍ତ୍ତା ନାମ, ଇ-ମେଲ କିମ୍ବା ପାସୱାର୍ଡ ନାହିଁ।</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>ରିପୋର୍ଟ ଚାଲୁ ଅଛି</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>ରିପୋର୍ଟ ବନ୍ଦ ଅଛି</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>ଚାଲୁ</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ବନ୍ଦ</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>ଆଭ୍ୟନ୍ତରୀଣ (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>ସେଟିଂ</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>ପରିବେଶ ଦ୍ୱାରା ବନ୍ଦ କରାଯାଇଛି</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>ଠିକଣା</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>କିଛି ନାହିଁ (TelemetryURL ଏକ https:// ଠିକଣା ନୁହେଁ)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>ସ୍କିମା</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>ସାର୍ବଜନୀନ ମୋଟ ସଂଖ୍ୟା</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>ରିପୋର୍ଟ ବନ୍ଦ କରନ୍ତୁ</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>ରିପୋର୍ଟ ଚାଲୁ କରନ୍ତୁ</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>ଏହି ଇନଷ୍ଟଲେସନରୁ ଶେଷ ରିପୋର୍ଟ</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>ଉତ୍ତର</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>କିଛି ନାହିଁ (ପହଞ୍ଚିଲା ନାହିଁ)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>ଏହି ଇନଷ୍ଟଲେସନରୁ ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ରିପୋର୍ଟ ପଠାଯାଇନାହିଁ।</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>ଏକ ରିପୋର୍ଟରେ ଠିକ୍ କ'ଣ ରହେ</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>ଉଦାହରଣ ସ୍ୱରୂପ, କମାଣ୍ଡ ଲାଇନରୁ ଏକ ଇନଷ୍ଟଲେସନ (ପ୍ରତ୍ୟେକ ରନ ପାଇଁ ରନ ID ନୂଆ କରି ତିଆରି ହୁଏ):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>ସେଟଅପ ୱିଜାର୍ଡ ପ୍ରତ୍ୟେକ ପୃଷ୍ଠା ସର୍ଭରରୁ ଏବଂ ଆଉ ଥରେ ବ୍ରାଉଜରରୁ ରିପୋର୍ଟ କରେ; କମାଣ୍ଡ ଲାଇନ ଏବଂ ଇନଷ୍ଟଲରଗୁଡ଼ିକ ସେମାନଙ୍କ ଆରମ୍ଭ ଏବଂ ଫଳାଫଳ ରିପୋର୍ଟ କରନ୍ତି; ଏକ ଅପଗ୍ରେଡ ପୂର୍ବ ଏବଂ ପରର ସଂସ୍କରଣ ରିପୋର୍ଟ କରେ। ପ୍ରତ୍ୟେକ ରନ ଥରେ ଗଣାଯାଏ।</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>ରିପୋର୍ଟ ଚାଲୁ ଅଛି।</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>ରିପୋର୍ଟ ବନ୍ଦ ଅଛି: ଏହି ଇନଷ୍ଟଲେସନରୁ କିଛି ପଠାଯାଏ ନାହିଁ।</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>ସେଟିଂ %file ରେ ଲେଖାଯାଇପାରିଲା ନାହିଁ।</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name %since ଠାରୁ ଏହାକୁ ସମ୍ପାଦନ କରୁଛନ୍ତି। ଲକ %expires ରେ ଶେଷ ହେବ।</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>ଲକ ଭାଙ୍ଗି ସମ୍ପାଦନ କରନ୍ତୁ</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>ଆପଣଙ୍କ ସମ୍ପାଦନ ଲକ ଜଣେ ପ୍ରଶାସକ ଭାଙ୍ଗିଛନ୍ତି। ପ୍ରକାଶ କରିବା ପୂର୍ବରୁ ଅବଜେକ୍ଟ ଯାଞ୍ଚ କରନ୍ତୁ।</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name ଙ୍କ ପାଖରେ %expires ପର୍ଯ୍ୟନ୍ତ ସମ୍ପାଦନ ଲକ ଅଛି। ଆପଣଙ୍କ ପରିବର୍ତ୍ତନ ଆପଣଙ୍କ ଡ୍ରାଫ୍ଟରେ ରହିବ।</translation>
     </message>
 </context>
 </TS>

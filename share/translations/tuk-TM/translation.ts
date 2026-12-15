@@ -15521,6 +15521,14 @@ bellik: Paketler gurnamadan aýrylmaz.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Ýadronyň we giňeltmeleriň her maglumat görnüşi, we klaslaryň hem-de mazmunyň ony nähili ulanýandygy.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetriýa</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Gurnamanyň install.exponential.earth salgysyna näme habar berýändigi, iň soňky hasabat we açyp-ýapyjy.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ bellik: Paketler gurnamadan aýrylmaz.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>«OK» eksporty ýatda saklaýar we RSS sanawyna gaýdýar. «Ýatyr» eksport açylaly bäri edilen ähli üýtgetmeleri, goşulan ýa-da aýrylan çeşmeleri goşmak bilen, taşlaýar we sanawa gaýdýar.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Obýektiň ady</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>RSS eksport ýazgysynyň sözbaşysy hökmünde eksport edilmeli atributy ýa-da obýektiň adyny (klas adynyň nusgasyndan düzülen doly ady) saýlamak üçin bu açylýan sanawy ulanyň.</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Düwüniň klasyny çalyşmak funksiýasy bilen üýtgetmeli bolarsyňyz.</trans
         <source>Interface languages</source>
         <translation>Interfeýs dilleri</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetriýa</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Düwüniň klasyny çalyşmak funksiýasy bilen üýtgetmeli bolarsyňyz.</trans
     <message>
         <source>Channels</source>
         <translation>Kanallar</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetriýa</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential gurnalanda ýa-da täzelenende, ol muny anonim görnüşde install.exponential.earth salgysyna habar berýär, ol ýerde jemler açykdyr. Hasabatda işledişiň tötänleýin belgisi, gurnama usuly, wersiýa, ädimler, netije, PHP wersiýasy we maglumat bazasynyň görnüşi bar: salgy, host ady, ýol, saýt ady, ulanyjy ady, e-poçta ýa-da açar sözi ýok.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Hasabatlar açyk</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Hasabatlar ýapyk</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Açyk</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Ýapyk</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Içki (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Sazlama</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Gurşaw tarapyndan öçürildi</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Salgy</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>ýok (TelemetryURL https:// salgysy däl)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Shema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Açyk jemler</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Hasabatlary öçür</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Hasabatlary işjeňleşdir</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Bu gurnamadan iň soňky hasabat</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>jogap</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>ýok (ýetilmedi)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Bu gurnamadan entek hiç hili hasabat iberilmedi.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Hasabatda takyk näme bar</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Mysal hökmünde buýruk setirinden gurnama (işlediş belgisi her işledişde täzeden döredilýär):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Gurnama ussady her sahypany serwerden we ýene bir gezek brauzerden habar berýär; buýruk setiri we gurnaýjylar özleriniň başlangyjyny we netijesini habar berýärler; täzelenme öňki we soňky wersiýany habar berýär. Her işlediş bir gezek hasaplanýar.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Hasabatlar açyk.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Hasabatlar ýapyk: bu gurnamadan hiç zat iberilmeýär.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Sazlamany %file faýlyna ýazyp bolmady.</translation>
     </message>
 </context>
 </TS>

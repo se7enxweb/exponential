@@ -4390,6 +4390,58 @@
         <source>New drafts [%newerDraftCount]</source>
         <translation type="obsolete">Ny kladde [%newerDraftCount]</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>Version %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Dette felt vises kun i det indlejrede layout.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Side om side</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Felt</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Fælles for alle sprog</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Ikke i denne version</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Ens på begge sprog</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>De to sprog vises ved siden af hinanden, uden markering af ord.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Du må ikke læse sproget %2 i version %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Version %1 har ikke sproget %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Sprog i den ældre version</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Sprog i den nyere version</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Sammenligning af to oversættelser er tilgængelig i admin4-designet.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/multiedit</name>
@@ -15172,6 +15224,14 @@ Navigeringsdel</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Det nyeste indhold, hvad der er tilbageholdt til gennemsyn, og handlinger på et udvalg.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Mine notifikationskanaler</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Hvor du modtager hver type notifikation: e-mail og mere.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -15668,6 +15728,14 @@ Navigeringsdel</translation>
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Alle datatyper i kernen og udvidelserne, og hvordan klasserne og indholdet bruger dem.</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Hvad installationen rapporterer til install.exponential.earth, den seneste rapport og kontakten.</translation>
     </message>
 </context>
 <context>
@@ -19388,6 +19456,14 @@ Navigeringsdel</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK gemmer eksporten og går tilbage til RSS-listen. Annuller smider alle ændringer væk, der er foretaget, siden eksporten blev åbnet, inklusive tilføjede eller fjernede kilder, og går tilbage til listen.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Objektnavn</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Brug denne rulleliste til at vælge den attribut, der skal eksporteres som titel på RSS-eksportens indlæg, eller objektnavnet (hele navnet, dannet ud fra klassens navnemønster).</translation>
     </message>
 </context>
 <context>
@@ -45336,6 +45412,10 @@ Hvis du vil sende kommentarer til godkenderen eller se status, kan du bruge URL'
         <source>Toggle selection</source>
         <translation>Skift markering</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Sammenligning af to oversættelser er tilgængelig i admin4-designet.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -58676,6 +58756,10 @@ Du skal ændre knudens klasse med ombytningsfunktionen.</translation>
     <message>
         <source>Interface languages</source>
         <translation>Brugerfladesprog</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
     </message>
 </context>
 <context>
@@ -88173,6 +88257,354 @@ Du skal ændre knudens klasse med ombytningsfunktionen.</translation>
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>Lav også WebP- og AVIF-varianterne efter publicering.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notifikationer</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Notifikationer: %count nye</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Indholdet findes ikke længere.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Du må ikke længere læse dette indhold.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Ukendt notifikation</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Notifikation af ukendt type</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Åbn</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanaler</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notifikationer</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Alle notifikationer</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Ingen nye notifikationer</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Afvis</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Alle typer</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tilstand</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Ulæst</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Læst</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Fra</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Til</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Anvend filter</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count notifikationer</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Markér alle som læst</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Titel</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Tekst</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Dato</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Handlinger</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Ny</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Markér som ulæst</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Markér som læst</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Slet</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Slet denne notifikation?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Ingen notifikationer fundet</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Intet matcher filteret, eller der er endnu ikke sendt noget til dig.</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Notifikationskanaler</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Dette websted bestemmer, hvor hver type notifikation sendes. Her kan du slå de kanaler fra, du ikke ønsker for din konto. Listen over notifikationer i administrationen er altid slået til.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Liste i administrationen</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Browsermeddelelse</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Log</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Dine valg er gemt.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Nogle af dine valg kunne ikke gemmes. Siden viser, hvad der er gemt nu.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Ingen notifikationstyper</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Dette websted sender ingen notifikationer i øjeblikket.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Intet at slå til eller fra i øjeblikket: dette websted sender alle typer notifikationer kun til listen.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Notifikationstype</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanaler</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanaler for %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Altid slået til</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Ikke sat op på dette websted</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Gem mine valg</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Når Exponential installeres eller opgraderes, rapporterer den det anonymt til install.exponential.earth, hvor totalerne er offentlige. En rapport indeholder et tilfældigt id for kørslen, installationsvejen, versionen, trinene, resultatet, PHP-versionen og databasetypen: ingen adresse, værtsnavn, sti, webstedsnavn, brugernavn, e-mail eller adgangskode.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Rapporter er slået til</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Rapporter er slået fra</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Til</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Fra</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Intern (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Indstilling</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Slået fra af miljøet</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adresse</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>ingen (TelemetryURL er ikke en https://-adresse)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Skema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Offentlige totaler</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Slå rapporter fra</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Slå rapporter til</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Den seneste rapport fra denne installation</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>svar</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>ingen (ikke nået)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Der er endnu ikke sendt nogen rapport fra denne installation.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Præcis hvad en rapport indeholder</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>En installation fra kommandolinjen som eksempel (kørsels-id'et dannes på ny for hver kørsel):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Opsætningsguiden rapporterer hver side fra serveren og en gang til fra browseren; kommandolinjen og installationsprogrammerne rapporterer deres start og deres resultat; en opgradering rapporterer versionen før og efter. Hver kørsel tælles én gang.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Rapporter er slået til.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Rapporter er slået fra: intet sendes fra denne installation.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Indstillingen kunne ikke skrives til %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name har redigeret dette siden %since. Låsen udløber %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Bryd låsen og rediger</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Din redigeringslås blev brudt af en administrator. Kontrollér objektet før publicering.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name har redigeringslåsen indtil %expires. Dine ændringer forbliver i din kladde.</translation>
     </message>
 </context>
 </TS>

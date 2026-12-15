@@ -4516,6 +4516,58 @@
         <source>No version was removed</source>
         <translation>Er is geen versie verwijderd</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>Versie %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Dit veld wordt alleen in de inline-weergave getoond.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Naast elkaar</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Veld</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Gedeeld door alle talen</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Niet in deze versie</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Gelijk in beide talen</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>De twee talen worden naast elkaar getoond, zonder woorden te markeren.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>U mag de taal %2 van versie %1 niet lezen.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Versie %1 heeft de taal %2 niet.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Taal van de oudere versie</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Taal van de nieuwere versie</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Twee vertalingen vergelijken is beschikbaar in het admin4-design.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/pendinglist</name>
@@ -15398,6 +15450,14 @@ Let op: de pakketten worden niet gedeïnstalleerd.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>De nieuwste inhoud, wat voor controle is tegengehouden, en acties op een selectie.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Mijn meldingskanalen</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Waar u elk soort melding ontvangt: e-mail en meer.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -15894,6 +15954,14 @@ Let op: de pakketten worden niet gedeïnstalleerd.</translation>
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Elk datatype van de kernel en de extensies, en hoe de klassen en content het gebruiken.</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrie</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Wat de installatie aan install.exponential.earth meldt, het laatste rapport en de schakelaar.</translation>
     </message>
 </context>
 <context>
@@ -19160,6 +19228,14 @@ Let op: de pakketten worden niet gedeïnstalleerd.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK slaat de export op en gaat terug naar de RSS-lijst. Annuleren gooit elke wijziging sinds het openen van de export weg, ook toegevoegde of verwijderde bronnen, en gaat terug naar de lijst.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Objectnaam</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Kies in deze keuzelijst het attribuut dat als titel van het RSS-exportitem moet worden geëxporteerd, of de objectnaam (de volledige naam, opgebouwd uit het naampatroon van de klasse).</translation>
     </message>
 </context>
 <context>
@@ -37939,6 +38015,10 @@ Als je opmerkingen naar de goedkeurder wilt sturen of de status wilt bekijken, g
         <source>Toggle selection</source>
         <translation>Selectie omkeren</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Twee vertalingen vergelijken is beschikbaar in het admin4-design.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -51143,6 +51223,10 @@ Je moet de klasse van de node wijzigen met de wisselfunctie.</translation>
     <message>
         <source>Interface languages</source>
         <translation>Interfacetalen</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrie</translation>
     </message>
 </context>
 <context>
@@ -88718,6 +88802,354 @@ Je moet de klasse van de node wijzigen met de wisselfunctie.</translation>
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>Maak na publicatie ook de WebP- en AVIF-varianten.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Meldingen</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Meldingen: %count nieuw</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>De inhoud bestaat niet meer.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>U mag deze inhoud niet meer lezen.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Onbekende melding</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Melding van een onbekend type</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Openen</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanalen</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Meldingen</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Alle meldingen</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Geen nieuwe meldingen</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Sluiten</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Alle typen</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Staat</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Ongelezen</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Gelezen</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Van</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Tot</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Filter toepassen</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count meldingen</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Alles als gelezen markeren</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Titel</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Tekst</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Datum</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Acties</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Nieuw</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Als ongelezen markeren</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Als gelezen markeren</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Verwijderen</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Deze melding verwijderen?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Geen meldingen gevonden</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Niets komt overeen met het filter, of er is u nog niets gestuurd.</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Meldingskanalen</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Deze site bepaalt waarheen elk soort melding wordt gestuurd. Hier kunt u de kanalen uitschakelen die u voor uw account niet wilt. De lijst met meldingen in de beheeromgeving blijft altijd aan.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Lijst in de beheeromgeving</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Browsermelding</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Logboek</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>Sms</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Uw keuzes zijn opgeslagen.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Sommige van uw keuzes konden niet worden opgeslagen. De pagina toont wat nu is opgeslagen.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Geen soorten meldingen</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Deze site verstuurt momenteel geen meldingen.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Momenteel niets om te schakelen: deze site stuurt elk soort melding alleen naar de lijst.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Soort melding</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanalen</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanalen voor %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Altijd aan</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Niet ingesteld op deze site</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Mijn keuzes opslaan</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrie</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Wanneer Exponential wordt geïnstalleerd of bijgewerkt, meldt het dat anoniem aan install.exponential.earth, waar de totalen openbaar zijn. Een rapport bevat een willekeurige id voor de run, de installatiemethode, de versie, de stappen, het resultaat, de PHP-versie en het databasetype: geen adres, hostnaam, pad, sitenaam, gebruikersnaam, e-mail of wachtwoord.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Rapporten staan aan</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Rapporten staan uit</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Aan</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Uit</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Intern (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Instelling</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Uitgeschakeld door de omgeving</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adres</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>geen (TelemetryURL is geen https://-adres)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Schema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Openbare totalen</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Rapporten uitschakelen</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Rapporten inschakelen</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Het laatste rapport van deze installatie</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>antwoord</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>geen (niet bereikt)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Er is nog geen rapport vanuit deze installatie verzonden.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Precies wat een rapport bevat</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Een installatie vanaf de opdrachtregel, als voorbeeld (de run-id wordt voor elke run nieuw aangemaakt):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>De installatiewizard meldt elke pagina vanaf de server en nogmaals vanuit de browser; de opdrachtregel en de installatieprogramma's melden hun start en hun resultaat; een upgrade meldt de versie ervoor en erna. Elke run telt één keer.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Rapporten staan aan.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Rapporten staan uit: er wordt niets vanuit deze installatie verzonden.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>De instelling kon niet naar %file worden geschreven.</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name bewerkt dit sinds %since. De vergrendeling eindigt om %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Vergrendeling opheffen en bewerken</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Uw bewerkingsvergrendeling is door een beheerder opgeheven. Controleer het object voordat u publiceert.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name heeft de bewerkingsvergrendeling tot %expires. Uw wijzigingen blijven in uw concept.</translation>
     </message>
 </context>
 </TS>

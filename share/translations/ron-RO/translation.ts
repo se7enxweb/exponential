@@ -15460,6 +15460,14 @@ Notă: pachetele nu vor fi dezinstalate.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Fiecare tip de date al nucleului și al extensiilor și cum îl folosesc clasele și conținutul.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrie</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Ce raportează instalarea către install.exponential.earth, ultimul raport și comutatorul.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19175,6 +19183,14 @@ Notă: pachetele nu vor fi dezinstalate.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>„OK” salvează exportul și revine la lista RSS. „Anulare” renunță la toate modificările făcute de la deschiderea exportului, inclusiv la sursele adăugate sau eliminate, și revine la listă.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Numele obiectului</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Folosiți această listă derulantă pentru a selecta atributul care trebuie exportat ca titlu al intrării din exportul RSS, sau numele obiectului (numele complet, construit din modelul de nume al clasei).</translation>
     </message>
 </context>
 <context>
@@ -58304,6 +58320,10 @@ Va trebui să schimbați clasa nodului folosind funcția de interschimbare.</tra
         <source>Interface languages</source>
         <translation>Limbi ale interfeței</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrie</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87832,6 +87852,109 @@ Va trebui să schimbați clasa nodului folosind funcția de interschimbare.</tra
     <message>
         <source>Channels</source>
         <translation>Canale</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrie</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Când Exponential este instalat sau actualizat, raportează acest lucru anonim către install.exponential.earth, unde totalurile sunt publice. Un raport conține un id aleatoriu al rulării, calea de instalare, versiunea, pașii, rezultatul, versiunea PHP și tipul bazei de date: nicio adresă, nume de gazdă, cale, nume de site, nume de utilizator, e-mail sau parolă.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Rapoartele sunt activate</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Rapoartele sunt dezactivate</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Activat</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Dezactivat</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Intern (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Setare</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Dezactivat de mediu</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adresă</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>niciuna (TelemetryURL nu este o adresă https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Schemă</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Totaluri publice</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Dezactivează rapoartele</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Activează rapoartele</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Ultimul raport al acestei instalări</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>răspuns</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>niciunul (neatins)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Nu a fost trimis încă niciun raport de la această instalare.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Ce conține exact un raport</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>O instalare din linia de comandă, ca exemplu (id-ul rulării este generat din nou la fiecare rulare):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Asistentul de configurare raportează fiecare pagină de pe server și încă o dată din browser; linia de comandă și programele de instalare raportează pornirea și rezultatul; o actualizare raportează versiunea dinainte și de după. Fiecare rulare contează o singură dată.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Rapoartele sunt activate.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Rapoartele sunt dezactivate: nu se trimite nimic de la această instalare.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Setarea nu a putut fi scrisă în %file.</translation>
     </message>
 </context>
 </TS>

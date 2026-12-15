@@ -15460,6 +15460,14 @@ Märkus: pakette ei desinstallita.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Kõik kerneli ja laienduste andmetüübid ning see, kuidas klassid ja sisu neid kasutavad.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemeetria</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Mida paigaldus saidile install.exponential.earth teatab, viimane aruanne ja lüliti.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19175,6 +19183,14 @@ Märkus: pakette ei desinstallita.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>„OK“ salvestab ekspordi ja viib tagasi RSS-i loendisse. „Loobu“ hülgab kõik pärast ekspordi avamist tehtud muudatused, sealhulgas lisatud või eemaldatud allikad, ja viib tagasi loendisse.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Objekti nimi</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Kasutage seda rippmenüüd, et valida atribuut, mis eksporditakse RSS-ekspordi kirje pealkirjana, või objekti nimi (terve nimi, mis on koostatud klassi nimemustri järgi).</translation>
     </message>
 </context>
 <context>
@@ -58304,6 +58320,10 @@ Peate sõlme klassi vahetamisfunktsiooniga muutma.</translation>
         <source>Interface languages</source>
         <translation>Liidese keeled</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemeetria</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87832,6 +87852,109 @@ Peate sõlme klassi vahetamisfunktsiooniga muutma.</translation>
     <message>
         <source>Channels</source>
         <translation>Kanalid</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemeetria</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Kui Exponential paigaldatakse või seda uuendatakse, teatab see sellest anonüümselt saidile install.exponential.earth, kus kogusummad on avalikud. Aruanne sisaldab käivituse juhuslikku ID-d, paigaldusteed, versiooni, samme, tulemust, PHP versiooni ja andmebaasi tüüpi: mitte ühtegi aadressi, hostinime, teed, saidi nime, kasutajanime, e-posti ega parooli.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Aruanded on sisse lülitatud</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Aruanded on välja lülitatud</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Sees</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Väljas</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Sisemine (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Seade</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Keskkonna poolt välja lülitatud</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Aadress</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>puudub (TelemetryURL ei ole https:// aadress)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Skeem</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Avalikud kogusummad</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Lülita aruanded välja</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Lülita aruanded sisse</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Selle paigalduse viimane aruanne</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>vastus</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>puudub (ei jõutud kohale)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Sellest paigaldusest pole veel ühtegi aruannet saadetud.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Mida aruanne täpselt sisaldab</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Paigaldus käsurealt, näitena (käivituse ID luuakse iga käivituse jaoks uuesti):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Seadistusviisard teatab igast lehest serverist ja veel kord brauserist; käsurida ja paigaldajad teatavad oma algusest ja tulemusest; uuendus teatab versiooni enne ja pärast. Iga käivitus loetakse üks kord.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Aruanded on sisse lülitatud.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Aruanded on välja lülitatud: sellest paigaldusest ei saadeta midagi.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Seadet ei õnnestunud faili %file kirjutada.</translation>
     </message>
 </context>
 </TS>

@@ -15521,6 +15521,14 @@ Yaadannoo: Paakeejiiwwan diriirsi isaanii hin haqamu.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Gosoota deetaa handhuuraa fi dabalataalee hunda, akkasumas gitootaa fi qabiyyeen akkamitti akka itti fayyadaman.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Teelemeetirii</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Wanta dhaabbiin kun install.exponential.earth tti gabaasu, gabaasa dhumaa fi furtuu banuu fi cufuu.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Yaadannoo: Paakeejiiwwan diriirsi isaanii hin haqamu.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>"OK" al ergicha olkaa'ee gara tarree RSS deebisa. "Dhiisi" jijjiirama al ergichi banamee as ga'e hunda, madda ida'ame ykn baafame dabalatee, gatee gara tarree deebisa.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Maqaa wantichaa</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Amala mata-duree galmee erga RSS ta'ee ergamuu qabu filachuuf tarree gadi bu'u kana fayyadami, yookaan maqaa wantichaa (maqaa guutuu, akkaataa maqaa kutaa irraa ijaarame).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Gita noodii hojii jijjiiruu fayyadamuun jijjiiruu qabdu.</translation>
         <source>Interface languages</source>
         <translation>Afaanota qunnamtii</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Teelemeetirii</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Gita noodii hojii jijjiiruu fayyadamuun jijjiiruu qabdu.</translation>
     <message>
         <source>Channels</source>
         <translation>Kallattiiwwan</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Teelemeetirii</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Yeroo Exponential dhaabamu yookaan fooyya'u, kana maqaa malee install.exponential.earth tti gabaasa; achitti ida'amni hundi ummataaf ifa. Gabaasni tokko id carraa hojii sanaa, karaa dhaabbii, version, tarkaanfiiwwan, bu'aa, version PHP fi gosa kuusa daataa qaba: teessoo, maqaa host, karaa, maqaa marsariitii, maqaa fayyadamaa, e-mail yookaan jecha icciitii hin qabu.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Gabaasni banaa dha</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Gabaasni cufaa dha</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Banaa</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Cufaa</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Keessoo (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Qindaa'ina</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Naannoodhaan cufame</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Teessoo</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>homaa (TelemetryURL teessoo https:// miti)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Caasaa</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Ida'ama ummataa</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Gabaasa cufi</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Gabaasa bani</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Gabaasa dhumaa dhaabbii kana irraa</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>deebii</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>homaa (hin geenye)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Dhaabbii kana irraa gabaasni tokkollee hanga ammaatti hin ergamne.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Wanta gabaasni tokko sirriitti qabu</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Dhaabbii sarara ajajaa irraa, fakkeenyaaf (id hojii yeroo hojii hundaa haaraatti uumama):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Gargaaraan qindeessaa fuula hunda sarvara irraa, deebisee immoo yeroo tokko browser irraa gabaasa; sararri ajajaa fi dhaabdonni jalqabaa fi bu'aa isaanii gabaasu; fooyya'iinsi version duraa fi boodaa gabaasa. Hojiin hundi yeroo tokko qofa lakkaa'ama.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Gabaasni banaa dha.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Gabaasni cufaa dha: dhaabbii kana irraa homtuu hin ergamu.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Qindaa'inni %file keessatti barreeffamuu hin dandeenye.</translation>
     </message>
 </context>
 </TS>

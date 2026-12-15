@@ -4350,6 +4350,58 @@
         <source>No version was removed</source>
         <translation>কোনো সংস্করণ অপসারণ করা হয়নি</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>সংস্করণ %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>এই ফিল্ডটি শুধু ইনলাইন লেআউটে দেখানো হয়।</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>পাশাপাশি</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>ফিল্ড</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>সব ভাষায় একই</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>এই সংস্করণে নেই</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>দুই ভাষায় একই রকম</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>দুটি ভাষা পাশাপাশি দেখানো হয়, শব্দ চিহ্নিত না করে।</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>আপনি সংস্করণ %1-এর ভাষা %2 পড়তে পারবেন না।</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>সংস্করণ %1-এ ভাষা %2 নেই।</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>পুরোনো সংস্করণের ভাষা</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>নতুন সংস্করণের ভাষা</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>দুটি অনুবাদের তুলনা admin4 ডিজাইনে পাওয়া যায়।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/multiedit</name>
@@ -14962,6 +15014,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>নতুন কনটেন্ট, পর্যালোচনার জন্য যা আটকে রাখা আছে, এবং একটি নির্বাচনের উপর কার্যক্রম।</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>আমার বিজ্ঞপ্তি চ্যানেল</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>আপনি প্রতিটি ধরনের বিজ্ঞপ্তি কোথায় পান: ই-মেইল ও আরও।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -15458,6 +15518,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>কার্নেল ও এক্সটেনশনের প্রতিটি ডেটা টাইপ, এবং ক্লাস ও কনটেন্ট কীভাবে এটি ব্যবহার করে।</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>টেলিমেট্রি</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>ইনস্টলেশনটি install.exponential.earth-এ কী জানায়, সর্বশেষ রিপোর্ট এবং সুইচ।</translation>
     </message>
 </context>
 <context>
@@ -19174,6 +19242,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>ঠিক আছে এক্সপোর্ট সংরক্ষণ করে RSS তালিকায় ফিরে যায়। বাতিল করুন এক্সপোর্ট খোলার পর থেকে করা সব পরিবর্তন, যোগ করা বা সরানো সোর্সসহ, বাতিল করে তালিকায় ফিরে যায়।</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>অবজেক্টের নাম</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>RSS এক্সপোর্ট এন্ট্রির শিরোনাম হিসেবে কোন অ্যাট্রিবিউট এক্সপোর্ট হবে, অথবা অবজেক্টের নাম (ক্লাসের নামের প্যাটার্ন থেকে তৈরি পূর্ণ নাম), তা এই ড্রপ-ডাউন থেকে বেছে নিন।</translation>
     </message>
 </context>
 <context>
@@ -45094,6 +45170,10 @@ If you want to send comments to the approver or view the status use the URL belo
         <source>Toggle selection</source>
         <translation>নির্বাচন টগল করুন</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>দুটি অনুবাদের তুলনা admin4 ডিজাইনে পাওয়া যায়।</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -58279,6 +58359,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Interface languages</source>
         <translation>ইন্টারফেসের ভাষা</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>টেলিমেট্রি</translation>
     </message>
 </context>
 <context>
@@ -87491,6 +87575,354 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>প্রকাশের পর WebP ও AVIF ভ্যারিয়েন্টও তৈরি করুন।</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>বিজ্ঞপ্তি</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>বিজ্ঞপ্তি: %count টি নতুন</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>বিষয়বস্তুটি আর নেই।</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>আপনি আর এই বিষয়বস্তু পড়তে পারবেন না।</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>অজানা বিজ্ঞপ্তি</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>অজানা ধরনের বিজ্ঞপ্তি</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>খুলুন</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>চ্যানেল</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>বিজ্ঞপ্তি</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>সব বিজ্ঞপ্তি</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>নতুন কোনো বিজ্ঞপ্তি নেই</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>বাতিল</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>ধরন</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>সব ধরন</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>অবস্থা</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>সব</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>অপঠিত</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>পঠিত</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>থেকে</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>পর্যন্ত</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>ফিল্টার প্রয়োগ করুন</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count টি বিজ্ঞপ্তি</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>সব পঠিত হিসেবে চিহ্নিত করুন</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>স্ট্যাটাস</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>শিরোনাম</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>লেখা</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>তারিখ</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>কাজ</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>নতুন</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>অপঠিত হিসেবে চিহ্নিত করুন</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>পঠিত হিসেবে চিহ্নিত করুন</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>মুছুন</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>এই বিজ্ঞপ্তিটি মুছবেন?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>কোনো বিজ্ঞপ্তি পাওয়া যায়নি</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>ফিল্টারের সাথে কিছু মেলে না, অথবা আপনাকে এখনো কিছু পাঠানো হয়নি।</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>বিজ্ঞপ্তি চ্যানেল</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>প্রতিটি ধরনের বিজ্ঞপ্তি কোথায় পাঠানো হবে তা এই সাইট ঠিক করে। এখানে আপনি আপনার অ্যাকাউন্টের জন্য অপ্রয়োজনীয় চ্যানেলগুলো বন্ধ করতে পারেন। অ্যাডমিনিস্ট্রেশনে বিজ্ঞপ্তির তালিকা সবসময় চালু থাকে।</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>অ্যাডমিনিস্ট্রেশনে তালিকা</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>ই-মেইল</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>ব্রাউজার নোটিশ</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>লগ</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>চ্যাট</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>এসএমএস</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>পুশ</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>আপনার পছন্দগুলো সংরক্ষিত হয়েছে।</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>আপনার কিছু পছন্দ সংরক্ষণ করা যায়নি। পৃষ্ঠাটি এখন যা সংরক্ষিত আছে তা দেখাচ্ছে।</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>কোনো ধরনের বিজ্ঞপ্তি নেই</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>এই সাইট এই মুহূর্তে কোনো বিজ্ঞপ্তি পাঠায় না।</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>এই মুহূর্তে পরিবর্তন করার কিছু নেই: এই সাইট প্রতিটি ধরনের বিজ্ঞপ্তি শুধু তালিকায় পাঠায়।</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>বিজ্ঞপ্তির ধরন</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>চ্যানেল</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind-এর চ্যানেল</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>সবসময় চালু</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>এই সাইটে সেট আপ করা নেই</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>আমার পছন্দ সংরক্ষণ করুন</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>টেলিমেট্রি</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential ইনস্টল বা আপগ্রেড করা হলে এটি বেনামে install.exponential.earth-এ তা জানায়, যেখানে মোট হিসাব প্রকাশ্য। একটি রিপোর্টে থাকে রানের একটি এলোমেলো আইডি, ইনস্টলের পদ্ধতি, সংস্করণ, ধাপগুলো, ফলাফল, PHP সংস্করণ এবং ডেটাবেসের ধরন: কোনো ঠিকানা, হোস্টের নাম, পাথ, সাইটের নাম, ব্যবহারকারীর নাম, ই-মেইল বা পাসওয়ার্ড নয়।</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>রিপোর্ট চালু আছে</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>রিপোর্ট বন্ধ আছে</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>চালু</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>বন্ধ</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>অভ্যন্তরীণ (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>সেটিং</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>পরিবেশ দ্বারা বন্ধ</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>ঠিকানা</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>নেই (TelemetryURL কোনো https:// ঠিকানা নয়)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>স্কিমা</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>প্রকাশ্য মোট হিসাব</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>রিপোর্ট বন্ধ করুন</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>রিপোর্ট চালু করুন</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>এই ইনস্টলেশনের সর্বশেষ রিপোর্ট</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>উত্তর</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>নেই (পৌঁছায়নি)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>এই ইনস্টলেশন থেকে এখনো কোনো রিপোর্ট পাঠানো হয়নি।</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>একটি রিপোর্টে ঠিক কী থাকে</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>উদাহরণ হিসেবে কমান্ড লাইন থেকে একটি ইনস্টলেশন (প্রতিটি রানের জন্য রান আইডি নতুন করে তৈরি হয়):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>সেটআপ উইজার্ড প্রতিটি পৃষ্ঠা সার্ভার থেকে এবং আরেকবার ব্রাউজার থেকে জানায়; কমান্ড লাইন ও ইনস্টলারগুলো তাদের শুরু ও ফলাফল জানায়; একটি আপগ্রেড আগের ও পরের সংস্করণ জানায়। প্রতিটি রান একবারই গণনা হয়।</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>রিপোর্ট চালু আছে।</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>রিপোর্ট বন্ধ আছে: এই ইনস্টলেশন থেকে কিছুই পাঠানো হয় না।</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>সেটিংটি %file-এ লেখা যায়নি।</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name %since থেকে এটি সম্পাদনা করছেন। লক শেষ হবে %expires-এ।</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>লক ভেঙে সম্পাদনা করুন</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>একজন অ্যাডমিনিস্ট্রেটর আপনার সম্পাদনা লক ভেঙে দিয়েছেন। প্রকাশের আগে অবজেক্টটি যাচাই করুন।</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%expires পর্যন্ত সম্পাদনা লক %name-এর কাছে আছে। আপনার পরিবর্তন আপনার খসড়ায় থাকবে।</translation>
     </message>
 </context>
 </TS>

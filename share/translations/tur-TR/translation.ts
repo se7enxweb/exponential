@@ -4350,6 +4350,58 @@
         <source>No version was removed</source>
         <translation>Hiçbir sürüm kaldırılmadı</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>Sürüm %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Bu alan yalnızca satır içi düzende gösterilir.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Yan yana</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Alan</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Tüm dillerde ortak</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Bu sürümde yok</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Her iki dilde aynı</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>İki dil, sözcükler işaretlenmeden yan yana gösterilir.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>%1 sürümünün %2 dilini okuma izniniz yok.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>%1 sürümünde %2 dili yok.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Eski sürümün dili</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Yeni sürümün dili</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>İki çevirinin karşılaştırılması admin4 tasarımında kullanılabilir.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/multiedit</name>
@@ -14962,6 +15014,14 @@ Not: Paketler sistemden kaldırılmayacak (yüklemeleri geri alınmayacak).</tra
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>En yeni içerikler, inceleme için bekletilenler ve bir seçim üzerindeki eylemler.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Bildirim kanallarım</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Her bildirim türünü nereden aldığınız: e-posta ve daha fazlası.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -15458,6 +15518,14 @@ Not: Paketler sistemden kaldırılmayacak (yüklemeleri geri alınmayacak).</tra
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Çekirdeğin ve uzantıların her veri türü ve sınıfların ile içeriğin onu nasıl kullandığı.</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Kurulumun install.exponential.earth adresine bildirdikleri, son rapor ve açma/kapama anahtarı.</translation>
     </message>
 </context>
 <context>
@@ -19174,6 +19242,14 @@ Not: Paketler sistemden kaldırılmayacak (yüklemeleri geri alınmayacak).</tra
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Tamam dışa aktarmayı kaydeder ve RSS listesine döner. İptal, dışa aktarma açıldığından beri yapılan, eklenen veya kaldırılan kaynaklar dahil tüm değişiklikleri atar ve listeye döner.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Nesne adı</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>RSS dışa aktarım girdisinin başlığı olarak dışa aktarılacak özniteliği ya da nesne adını (sınıf adı kalıbından oluşturulan tam ad) seçmek için bu açılır listeyi kullanın.</translation>
     </message>
 </context>
 <context>
@@ -45094,6 +45170,10 @@ Onaylayana yorum göndermek veya durumu görüntülemek istiyorsanız aşağıda
         <source>Toggle selection</source>
         <translation>Seçimi değiştir</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>İki çevirinin karşılaştırılması admin4 tasarımında kullanılabilir.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -58279,6 +58359,10 @@ Düğümün sınıfını değiştirme işlevini kullanarak değiştirmeniz gerek
     <message>
         <source>Interface languages</source>
         <translation>Arayüz dilleri</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
     </message>
 </context>
 <context>
@@ -87498,6 +87582,354 @@ Düğümün sınıfını değiştirme işlevini kullanarak değiştirmeniz gerek
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>Yayımlamadan sonra WebP ve AVIF varyantlarını da üret.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Bildirimler</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Bildirimler: %count yeni</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>İçerik artık mevcut değil.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Bu içeriği artık okuma izniniz yok.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Bilinmeyen bildirim</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Bilinmeyen türde bildirim</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Aç</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanallar</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Bildirimler</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Tüm bildirimler</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Yeni bildirim yok</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Kapat</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tür</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Tüm türler</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Durum</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tümü</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Okunmamış</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Okunmuş</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Başlangıç</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Bitiş</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Filtreyi uygula</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count bildirim</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Tümünü okundu olarak işaretle</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Durum</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Başlık</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Metin</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Tarih</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>İşlemler</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Yeni</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Okunmadı olarak işaretle</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Okundu olarak işaretle</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Sil</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Bu bildirim silinsin mi?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Bildirim bulunamadı</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Filtreyle eşleşen bir şey yok ya da size henüz bir şey gönderilmedi.</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Bildirim kanalları</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Her bildirim türünün nereye gönderileceğine bu site karar verir. Burada hesabınız için istemediğiniz kanalları kapatabilirsiniz. Yönetim panelindeki bildirim listesi her zaman açık kalır.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Yönetim panelinde liste</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-posta</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Tarayıcı bildirimi</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Günlük</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Sohbet</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Anlık bildirim</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Seçimleriniz kaydedildi.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Seçimlerinizin bazıları kaydedilemedi. Sayfa şu anda kayıtlı olanı gösteriyor.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Bildirim türü yok</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Bu site şu anda bildirim göndermiyor.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Şu anda değiştirilecek bir şey yok: bu site her bildirim türünü yalnızca listeye gönderiyor.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Bildirim türü</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanallar</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind için kanallar</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Her zaman açık</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Bu sitede ayarlanmamış</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Seçimlerimi kaydet</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential kurulduğunda veya yükseltildiğinde bunu anonim olarak install.exponential.earth adresine bildirir; toplamlar orada herkese açıktır. Bir rapor; çalıştırma için rastgele bir kimlik, kurulum yolu, sürüm, adımlar, sonuç, PHP sürümü ve veritabanı türünü içerir: adres, sunucu adı, dosya yolu, site adı, kullanıcı adı, e-posta veya parola içermez.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Raporlar açık</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Raporlar kapalı</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Açık</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Kapalı</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Dahili (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Ayar</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Ortam tarafından kapatıldı</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adres</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>yok (TelemetryURL bir https:// adresi değil)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Şema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Herkese açık toplamlar</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Raporları kapat</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Raporları aç</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Bu kurulumdan gönderilen son rapor</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>yanıt</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>yok (ulaşılamadı)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Bu kurulumdan henüz rapor gönderilmedi.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Bir raporun tam olarak içerdikleri</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Örnek olarak komut satırından bir kurulum (çalıştırma kimliği her çalıştırmada yeniden oluşturulur):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Kurulum sihirbazı her sayfayı sunucudan ve bir kez de tarayıcıdan bildirir; komut satırı ve kurulum programları başlangıçlarını ve sonuçlarını bildirir; bir yükseltme önceki ve sonraki sürümü bildirir. Her çalıştırma bir kez sayılır.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Raporlar açık.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Raporlar kapalı: bu kurulumdan hiçbir şey gönderilmez.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Ayar %file dosyasına yazılamadı.</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name bunu %since tarihinden beri düzenliyor. Kilit %expires tarihinde sona erer.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Kilidi kır ve düzenle</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Düzenleme kilidiniz bir yönetici tarafından kırıldı. Yayımlamadan önce nesneyi kontrol edin.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name düzenleme kilidini %expires tarihine kadar tutuyor. Değişiklikleriniz taslağınızda kalır.</translation>
     </message>
 </context>
 </TS>

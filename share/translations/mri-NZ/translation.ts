@@ -15521,6 +15521,14 @@ Kia mōhio: kāore e tangohia te tāutanga o ngā mōkihi.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Ia momo raraunga o te iho me ngā toronga, me te āhua o te whakamahi a ngā karaehe me te ihirangi.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Ine mamao</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Ngā mea e pūrongotia ana e te tāutanga ki install.exponential.earth, te pūrongo whakamutunga, me te pana.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Kia mōhio: kāore e tangohia te tāutanga o ngā mōkihi.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Mā “Āe” ka tiakina te kaweake, ka hoki ai ki te rārangi RSS. Mā “Whakakore” ka whakarērea ia panonitanga mai i te huakitanga o te kaweake, tae atu ki ngā pūtake kua tāpirihia, kua tangohia rānei, ka hoki ai ki te rārangi.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Ingoa ahanoa</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Whakamahia tēnei rārangi taka-iho hei tīpako i te āhuatanga me kaweake hei taitara mō te tāurunga kaweake RSS, i te ingoa ahanoa rānei (te ingoa katoa, i hangaia mai i te tauira ingoa o te karaehe).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Me whakarerekē koe i te karaehe o te pona mā te whakamahi i te āhei whakawhit
         <source>Interface languages</source>
         <translation>Ngā reo atanga</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Ine mamao</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Me whakarerekē koe i te karaehe o te pona mā te whakamahi i te āhei whakawhit
     <message>
         <source>Channels</source>
         <translation>Ngā hongere</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Ine mamao</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Ina tāutahia, ina whakahōutia rānei a Exponential, ka pūrongo ingoa-kore atu ki install.exponential.earth, kei reira ngā tapeke e tūmatanui ana. Kei roto i tētahi pūrongo he id matapōkere mō te whakahaere, te ara tāuta, te putanga, ngā hipanga, te otinga, te putanga PHP me te momo pātengi raraunga: kāore he wāhitau, he ingoa kaihautū, he ara, he ingoa pae, he ingoa kaiwhakamahi, he īmēra, he kupuhipa rānei.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Kua kā ngā pūrongo</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Kua weto ngā pūrongo</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Kā</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Weto</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Ā-roto (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Tautuhinga</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>I whakawetohia e te taiao</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Wāhitau</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>kore (ehara a TelemetryURL i te wāhitau https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Hanganga</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Ngā tapeke tūmatanui</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Whakawetohia ngā pūrongo</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Whakakāngia ngā pūrongo</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Te pūrongo whakamutunga i tēnei tāutanga</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>whakautu</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>kore (kāore i tae)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Kāore anō kia tukuna he pūrongo i tēnei tāutanga.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Ngā mea tika kei roto i tētahi pūrongo</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>He tāutanga mai i te rārangi tono, hei tauira (ka hangaia he id hou mō ia whakahaere):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Ka pūrongo te ruānuku tatūnga i ia whārangi mai i te tūmau, ā, kotahi anō mai i te pūtirotiro; ka pūrongo te rārangi tono me ngā kaitāuta i tō rātou tīmatanga me tō rātou otinga; ka pūrongo te whakahōunga i te putanga o mua, o muri hoki. Kotahi noa te tatau o ia whakahaere.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Kua kā ngā pūrongo.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Kua weto ngā pūrongo: kāore he mea e tukuna ana i tēnei tāutanga.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Kāore i taea te tuhi i te tautuhinga ki %file.</translation>
     </message>
 </context>
 </TS>

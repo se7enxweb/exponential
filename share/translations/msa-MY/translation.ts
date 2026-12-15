@@ -15521,6 +15521,14 @@ Nota: Pakej tersebut tidak akan dinyahpasang.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Setiap jenis data teras dan sambungan, dan cara kelas serta kandungan menggunakannya.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Perkara yang dilaporkan oleh pemasangan kepada install.exponential.earth, laporan terakhir dan suis.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Nota: Pakej tersebut tidak akan dinyahpasang.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK menyimpan eksport dan kembali ke senarai RSS. Batal membuang setiap perubahan yang dibuat sejak eksport dibuka, termasuk sumber yang ditambah atau dialih keluar, dan kembali ke senarai.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Nama objek</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Gunakan senarai juntai bawah ini untuk memilih atribut yang patut dieksport sebagai tajuk entri eksport RSS, atau nama objek (nama penuh, dibina daripada corak nama kelas).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Anda perlu menukar kelas nod tersebut dengan menggunakan fungsi tukar ganti.</tr
         <source>Interface languages</source>
         <translation>Bahasa antara muka</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Anda perlu menukar kelas nod tersebut dengan menggunakan fungsi tukar ganti.</tr
     <message>
         <source>Channels</source>
         <translation>Saluran</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Apabila Exponential dipasang atau dinaik taraf, ia melaporkannya secara tanpa nama kepada install.exponential.earth, tempat jumlahnya terbuka kepada umum. Laporan mengandungi id rawak bagi larian, laluan pemasangan, versi, langkah, hasil, versi PHP dan jenis pangkalan data: tiada alamat, nama hos, laluan, nama laman, nama pengguna, e-mel atau kata laluan.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Laporan dihidupkan</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Laporan dimatikan</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Hidup</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Mati</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Dalaman (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Tetapan</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Dimatikan oleh persekitaran</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Alamat</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>tiada (TelemetryURL bukan alamat https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Skema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Jumlah awam</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Matikan laporan</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Hidupkan laporan</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Laporan terakhir daripada pemasangan ini</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>jawapan</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>tiada (tidak dicapai)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Belum ada laporan dihantar daripada pemasangan ini.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Kandungan tepat sesebuah laporan</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Pemasangan daripada baris perintah, sebagai contoh (id larian dijana baharu bagi setiap larian):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Wizard persediaan melaporkan setiap halaman daripada pelayan dan sekali lagi daripada pelayar; baris perintah dan pemasang melaporkan permulaan dan hasilnya; naik taraf melaporkan versi sebelum dan selepas. Setiap larian dikira sekali.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Laporan dihidupkan.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Laporan dimatikan: tiada apa-apa dihantar daripada pemasangan ini.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Tetapan tidak dapat ditulis ke %file.</translation>
     </message>
 </context>
 </TS>

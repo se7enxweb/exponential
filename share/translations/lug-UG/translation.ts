@@ -15521,6 +15521,14 @@ Jjukira: Pakeeji tezijja kusimbulwa.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Buli kika kya data eky'omusingi n'eky'ebyongerezo, n'engeri kiraasi n'ebirimu gye bikikozesaamu.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetry</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Ebyo enteekebwa eno by'etegeeza install.exponential.earth, alipoota esembayo, n'eky'okukoleeza/okuzikiza.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Jjukira: Pakeeji tezijja kusimbulwa.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK kutereka okusindika ne kuddayo ku lukalala lwa RSS. Sazaamu esuula buli nkyukakyuka eyakolebwa okuva okusindika we kwaggulwa, nga mw'otwalidde ensibuko ezongeddwako oba ezaggiddwamu, n'edda ku lukalala.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Erinnya ly'ekintu</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Kozesa olukalala luno okulonda ekintu ekigenda okufulumizibwa ng'omutwe gw'ekiwandiiko kya RSS, oba erinnya ly'ekintu (erinnya lyonna, erizimbibwa okuva ku nkola y'erinnya ly'ekika).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Olina okukyusa kiraasi ya nodi ng'okozesa fankisoni y'okuwanyisiganya.</translat
         <source>Interface languages</source>
         <translation>Ennimi z'ekitundu ky'okukozesa</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetry</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Olina okukyusa kiraasi ya nodi ng'okozesa fankisoni y'okuwanyisiganya.</translat
     <message>
         <source>Channels</source>
         <translation>Enkuŋŋaanya</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetry</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential bw'eteekebwamu oba bw'ezzibwa obuggya, kitegeezebwa install.exponential.earth awatali linnya, era omugatte gulagibwa eri bonna. Alipoota erimu id ey'akalulu ey'okudduka okwo, ekkubo ly'enteekebwa, enkyusa, emitendera, ekivudde mu, enkyusa ya PHP n'ekika kya database: tewali ndagiriro, linnya lya host, kkubo, linnya lya site, linnya lya mukozesa, e-mail wadde ekigambo eky'ekyama.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Alipoota zikola</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Alipoota tezikola</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Kikola</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Kizikiddwa</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Munda (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Entegeka</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Kizikiddwa embeera</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Endagiriro</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>tewali (TelemetryURL si ndagiriro ya https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Schema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Omugatte gwa bonna</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Zikiza alipoota</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Koleeza alipoota</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Alipoota esembayo okuva mu nteekebwa eno</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>eky'okuddamu</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>tewali (tekituuse)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Tewannaba kuweerezebwa alipoota yonna okuva mu nteekebwa eno.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Ebyo alipoota by'erimu ddala</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Ekyokulabirako: okuteekamu okuva ku command line (run id ekolebwa empya buli kudduka):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Setup wizard etegeeza buli lupapula okuva ku server ate omulundi omulala okuva ku browser; command line n'ebiteekamu bitegeeza entandikwa yaabyo n'ekivuddemu; okuzza obuggya kutegeeza enkyusa ey'olubereberye n'eyo oluvannyuma. Buli kudduka kubalibwa omulundi gumu.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Alipoota zikola.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Alipoota tezikola: tewali kiweerezebwa okuva mu nteekebwa eno.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Entegeka teyasobodde kuwandiikibwa mu %file.</translation>
     </message>
 </context>
 </TS>

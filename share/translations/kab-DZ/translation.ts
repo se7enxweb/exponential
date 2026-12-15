@@ -15521,6 +15521,14 @@ Azen: ikemmusen ur ttwakksen ara asebded-nsen.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Yal anaw n yisefka n uẓar d yisiɣzaf, d wamek i t-seqdacen yismilen d ugbur.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Tilimitrit</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Ayen i yettazen usebded ɣer install.exponential.earth, aneqqis aneggaru d tqeffalt n usermed d usensi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Azen: ikemmusen ur ttwakksen ara asebded-nsen.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>IH yesekles asifeḍ syin yuɣal ɣer tebdart RSS. Sefsex ittu akk ibeddilen seg mi yeldi usifeḍ, ula d yiɣbula yettwarnan neɣ yettwakksen, syin yuɣal ɣer tebdart.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Isem n tɣawsa</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Seqdec tabdart-a i ufran n tmeẓlit ara yettusifḍen am uzwel n unekcum n usifeḍ RSS, neɣ isem n tɣawsa (isem ummid, yettwabnan seg tneɣruft n yisem n tsmilt).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Yessefk ad tbeddleḍ asmil n tkerrist s useqdec n tawuri n ubeddel.</translatio
         <source>Interface languages</source>
         <translation>Tutlayin n ugrudem</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Tilimitrit</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Yessefk ad tbeddleḍ asmil n tkerrist s useqdec n tawuri n ubeddel.</translatio
     <message>
         <source>Channels</source>
         <translation>Ibuda</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Tilimitrit</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Mi ara yettwasbedd neɣ yettwaleqqem Exponential, yettazen aya s war isem ɣer install.exponential.earth, anida igmaḍ ttwaskanen i yal yiwen. Aneqqis yegber asulay agacuran n uselkem, tarrayt n usebded, lqem, isurifen, agmuḍ, lqem n PHP d wanaw n taffa n yisefka: ulac tansa, isem n usenneftaɣ, abrid, isem n usmel, isem n useqdac, imayl neɣ awal uffir.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Ineqqisen ttwaremden</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Ineqqisen nsan</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Yermed</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Yensa</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Agensan (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Aɣewwar</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Yensa s twennaḍt</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Tansa</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>ulac (TelemetryURL mačči d tansa https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Azenziɣ</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Igmaḍ n medden</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Sens ineqqisen</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Rmed ineqqisen</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Aneqqis aneggaru n usebded-a</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>tiririt</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>ulac (ur yettwaweḍ ara)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Ar tura ulac aneqqis i yettwaznen seg usebded-a.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Ayen yegber s tidet yiwen n uneqqis</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Asebded seg yizirig n tladna, am umedya (asulay n uselkem yettwaxleq d amaynut i yal aselkem):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Amarag n usebded yettazen yal asebter seg uqeddac, syin tikkelt nniḍen seg iminig; izirig n tladna d yimsebdaden ttazen tazwara d ugmuḍ-nsen; aleqqem yettazen lqem uqbel d win n deffir. Yal aselkem yettwaḥsab yiwet n tikkelt.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Ineqqisen ttwaremden.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Ineqqisen nsan: ulac ayen i yettwaznen seg usebded-a.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Aɣewwar ur yezmir ara ad yettwaru deg %file.</translation>
     </message>
 </context>
 </TS>

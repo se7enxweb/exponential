@@ -4350,6 +4350,58 @@
         <source>No version was removed</source>
         <translation>ਕੋਈ ਵਰਜ਼ਨ ਨਹੀਂ ਹਟਾਇਆ ਗਿਆ</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>ਸੰਸਕਰਣ %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>ਇਹ ਖੇਤਰ ਸਿਰਫ਼ ਇਨਲਾਈਨ ਲੇਆਉਟ ਵਿੱਚ ਦਿਖਾਇਆ ਜਾਂਦਾ ਹੈ।</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>ਨਾਲ-ਨਾਲ</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>ਖੇਤਰ</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ ਲਈ ਸਾਂਝਾ</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>ਇਸ ਸੰਸਕਰਣ ਵਿੱਚ ਨਹੀਂ</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>ਦੋਵਾਂ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਇੱਕੋ ਜਿਹਾ</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>ਦੋਵੇਂ ਭਾਸ਼ਾਵਾਂ ਸ਼ਬਦਾਂ ਨੂੰ ਚਿੰਨ੍ਹਿਤ ਕੀਤੇ ਬਿਨਾਂ ਨਾਲ-ਨਾਲ ਦਿਖਾਈਆਂ ਜਾਂਦੀਆਂ ਹਨ।</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>ਤੁਸੀਂ ਸੰਸਕਰਣ %1 ਦੀ ਭਾਸ਼ਾ %2 ਨਹੀਂ ਪੜ੍ਹ ਸਕਦੇ।</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>ਸੰਸਕਰਣ %1 ਵਿੱਚ ਭਾਸ਼ਾ %2 ਨਹੀਂ ਹੈ।</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>ਪੁਰਾਣੇ ਸੰਸਕਰਣ ਦੀ ਭਾਸ਼ਾ</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>ਨਵੇਂ ਸੰਸਕਰਣ ਦੀ ਭਾਸ਼ਾ</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ਦੋ ਅਨੁਵਾਦਾਂ ਦੀ ਤੁਲਨਾ admin4 ਡਿਜ਼ਾਈਨ ਵਿੱਚ ਉਪਲਬਧ ਹੈ।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/multiedit</name>
@@ -14962,6 +15014,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>ਸਭ ਤੋਂ ਨਵੀਂ ਸਮੱਗਰੀ, ਜੋ ਸਮੀਖਿਆ ਲਈ ਰੋਕੀ ਗਈ ਹੈ, ਅਤੇ ਚੋਣ ਉੱਤੇ ਕਾਰਵਾਈਆਂ।</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>ਮੇਰੇ ਸੂਚਨਾ ਚੈਨਲ</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>ਤੁਹਾਨੂੰ ਹਰ ਕਿਸਮ ਦੀ ਸੂਚਨਾ ਕਿੱਥੇ ਮਿਲਦੀ ਹੈ: ਈ-ਮੇਲ ਅਤੇ ਹੋਰ।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -15458,6 +15518,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>ਕਰਨਲ ਅਤੇ ਐਕਸਟੈਨਸ਼ਨਾਂ ਦੀ ਹਰ ਡਾਟਾ ਕਿਸਮ, ਅਤੇ ਕਲਾਸਾਂ ਅਤੇ ਸਮੱਗਰੀ ਇਸਨੂੰ ਕਿਵੇਂ ਵਰਤਦੇ ਹਨ।</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ਟੈਲੀਮੈਟਰੀ</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>ਇੰਸਟਾਲੇਸ਼ਨ install.exponential.earth ਨੂੰ ਕੀ ਰਿਪੋਰਟ ਕਰਦੀ ਹੈ, ਆਖਰੀ ਰਿਪੋਰਟ ਅਤੇ ਸਵਿੱਚ।</translation>
     </message>
 </context>
 <context>
@@ -19174,6 +19242,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>“ਠੀਕ ਹੈ” ਐਕਸਪੋਰਟ ਨੂੰ ਸੰਭਾਲਦਾ ਹੈ ਅਤੇ RSS ਸੂਚੀ ਉੱਤੇ ਵਾਪਸ ਜਾਂਦਾ ਹੈ। “ਰੱਦ ਕਰੋ” ਐਕਸਪੋਰਟ ਖੋਲ੍ਹਣ ਤੋਂ ਬਾਅਦ ਕੀਤੀਆਂ ਸਾਰੀਆਂ ਤਬਦੀਲੀਆਂ, ਸ਼ਾਮਲ ਕੀਤੇ ਜਾਂ ਹਟਾਏ ਗਏ ਸਰੋਤਾਂ ਸਮੇਤ, ਰੱਦ ਕਰ ਦਿੰਦਾ ਹੈ ਅਤੇ ਸੂਚੀ ਉੱਤੇ ਵਾਪਸ ਜਾਂਦਾ ਹੈ।</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>ਆਬਜੈਕਟ ਦਾ ਨਾਮ</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>RSS ਨਿਰਯਾਤ ਐਂਟਰੀ ਦੇ ਸਿਰਲੇਖ ਵਜੋਂ ਨਿਰਯਾਤ ਕੀਤੀ ਜਾਣ ਵਾਲੀ ਵਿਸ਼ੇਸ਼ਤਾ, ਜਾਂ ਆਬਜੈਕਟ ਦਾ ਨਾਮ (ਕਲਾਸ ਨਾਮ ਪੈਟਰਨ ਤੋਂ ਬਣਿਆ ਪੂਰਾ ਨਾਮ) ਚੁਣਨ ਲਈ ਇਸ ਡ੍ਰੌਪ-ਡਾਊਨ ਦੀ ਵਰਤੋਂ ਕਰੋ।</translation>
     </message>
 </context>
 <context>
@@ -45094,6 +45170,10 @@ If you want to send comments to the approver or view the status use the URL belo
         <source>Toggle selection</source>
         <translation>ਚੋਣ ਬਦਲੋ</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ਦੋ ਅਨੁਵਾਦਾਂ ਦੀ ਤੁਲਨਾ admin4 ਡਿਜ਼ਾਈਨ ਵਿੱਚ ਉਪਲਬਧ ਹੈ।</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -58279,6 +58359,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Interface languages</source>
         <translation>ਇੰਟਰਫੇਸ ਭਾਸ਼ਾਵਾਂ</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ਟੈਲੀਮੈਟਰੀ</translation>
     </message>
 </context>
 <context>
@@ -87491,6 +87575,354 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>ਪ੍ਰਕਾਸ਼ਨ ਤੋਂ ਬਾਅਦ WebP ਅਤੇ AVIF ਰੂਪ ਵੀ ਬਣਾਓ।</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ਸੂਚਨਾਵਾਂ</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>ਸੂਚਨਾਵਾਂ: %count ਨਵੀਆਂ</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>ਸਮੱਗਰੀ ਹੁਣ ਮੌਜੂਦ ਨਹੀਂ ਹੈ।</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>ਤੁਸੀਂ ਹੁਣ ਇਹ ਸਮੱਗਰੀ ਨਹੀਂ ਪੜ੍ਹ ਸਕਦੇ।</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>ਅਗਿਆਤ ਸੂਚਨਾ</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>ਅਗਿਆਤ ਕਿਸਮ ਦੀ ਸੂਚਨਾ</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>ਖੋਲ੍ਹੋ</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>ਚੈਨਲ</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ਸੂਚਨਾਵਾਂ</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>ਸਾਰੀਆਂ ਸੂਚਨਾਵਾਂ</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>ਕੋਈ ਨਵੀਂ ਸੂਚਨਾ ਨਹੀਂ</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>ਖਾਰਜ ਕਰੋ</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>ਕਿਸਮ</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>ਸਾਰੀਆਂ ਕਿਸਮਾਂ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ਸਥਿਤੀ</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ਸਾਰੇ</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>ਨਾ-ਪੜ੍ਹੇ</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>ਪੜ੍ਹੇ</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>ਤੋਂ</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>ਤੱਕ</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>ਫਿਲਟਰ ਲਾਗੂ ਕਰੋ</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count ਸੂਚਨਾਵਾਂ</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>ਸਭ ਨੂੰ ਪੜ੍ਹਿਆ ਵਜੋਂ ਚਿੰਨ੍ਹਿਤ ਕਰੋ</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>ਸਥਿਤੀ</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>ਸਿਰਲੇਖ</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>ਲਿਖਤ</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>ਮਿਤੀ</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>ਕਾਰਵਾਈਆਂ</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>ਨਵੀਂ</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>ਨਾ-ਪੜ੍ਹਿਆ ਵਜੋਂ ਚਿੰਨ੍ਹਿਤ ਕਰੋ</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>ਪੜ੍ਹਿਆ ਵਜੋਂ ਚਿੰਨ੍ਹਿਤ ਕਰੋ</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>ਮਿਟਾਓ</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>ਕੀ ਇਹ ਸੂਚਨਾ ਮਿਟਾਉਣੀ ਹੈ?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>ਕੋਈ ਸੂਚਨਾ ਨਹੀਂ ਮਿਲੀ</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>ਫਿਲਟਰ ਨਾਲ ਕੁਝ ਵੀ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ, ਜਾਂ ਤੁਹਾਨੂੰ ਹਾਲੇ ਤੱਕ ਕੁਝ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ।</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>ਸੂਚਨਾ ਚੈਨਲ</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>ਇਹ ਸਾਈਟ ਫੈਸਲਾ ਕਰਦੀ ਹੈ ਕਿ ਹਰ ਕਿਸਮ ਦੀ ਸੂਚਨਾ ਕਿੱਥੇ ਭੇਜੀ ਜਾਵੇ। ਇੱਥੇ ਤੁਸੀਂ ਆਪਣੇ ਖਾਤੇ ਲਈ ਅਣਚਾਹੇ ਚੈਨਲ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ। ਪ੍ਰਸ਼ਾਸਨ ਵਿੱਚ ਸੂਚਨਾਵਾਂ ਦੀ ਸੂਚੀ ਹਮੇਸ਼ਾ ਚਾਲੂ ਰਹਿੰਦੀ ਹੈ।</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>ਪ੍ਰਸ਼ਾਸਨ ਵਿੱਚ ਸੂਚੀ</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>ਈ-ਮੇਲ</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>ਬ੍ਰਾਊਜ਼ਰ ਸੂਚਨਾ</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>ਲੌਗ</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>ਚੈਟ</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>ਪੁਸ਼</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>ਤੁਹਾਡੀਆਂ ਚੋਣਾਂ ਸੁਰੱਖਿਅਤ ਕਰ ਲਈਆਂ ਗਈਆਂ ਹਨ।</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>ਤੁਹਾਡੀਆਂ ਕੁਝ ਚੋਣਾਂ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀਆਂ ਜਾ ਸਕੀਆਂ। ਪੰਨਾ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ ਹੁਣ ਕੀ ਸਟੋਰ ਕੀਤਾ ਗਿਆ ਹੈ।</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>ਸੂਚਨਾਵਾਂ ਦੀਆਂ ਕੋਈ ਕਿਸਮਾਂ ਨਹੀਂ</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>ਇਹ ਸਾਈਟ ਇਸ ਵੇਲੇ ਕੋਈ ਸੂਚਨਾ ਨਹੀਂ ਭੇਜਦੀ।</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>ਇਸ ਵੇਲੇ ਬਦਲਣ ਲਈ ਕੁਝ ਨਹੀਂ: ਇਹ ਸਾਈਟ ਹਰ ਕਿਸਮ ਦੀ ਸੂਚਨਾ ਸਿਰਫ਼ ਸੂਚੀ ਵਿੱਚ ਭੇਜਦੀ ਹੈ।</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>ਸੂਚਨਾ ਦੀ ਕਿਸਮ</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>ਚੈਨਲ</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind ਲਈ ਚੈਨਲ</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>ਹਮੇਸ਼ਾ ਚਾਲੂ</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>ਇਸ ਸਾਈਟ 'ਤੇ ਸੈੱਟ ਨਹੀਂ ਕੀਤਾ ਗਿਆ</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>ਮੇਰੀਆਂ ਚੋਣਾਂ ਸੁਰੱਖਿਅਤ ਕਰੋ</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>ਟੈਲੀਮੈਟਰੀ</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>ਜਦੋਂ Exponential ਇੰਸਟਾਲ ਜਾਂ ਅੱਪਗ੍ਰੇਡ ਕੀਤਾ ਜਾਂਦਾ ਹੈ, ਤਾਂ ਇਹ ਇਸਦੀ ਗੁਮਨਾਮ ਰਿਪੋਰਟ install.exponential.earth ਨੂੰ ਭੇਜਦਾ ਹੈ, ਜਿੱਥੇ ਕੁੱਲ ਅੰਕੜੇ ਜਨਤਕ ਹਨ। ਇੱਕ ਰਿਪੋਰਟ ਵਿੱਚ ਰਨ ਲਈ ਇੱਕ ਬੇਤਰਤੀਬ ID, ਇੰਸਟਾਲੇਸ਼ਨ ਦਾ ਤਰੀਕਾ, ਸੰਸਕਰਣ, ਕਦਮ, ਨਤੀਜਾ, PHP ਸੰਸਕਰਣ ਅਤੇ ਡਾਟਾਬੇਸ ਕਿਸਮ ਹੁੰਦੀ ਹੈ: ਕੋਈ ਪਤਾ, ਹੋਸਟ ਨਾਮ, ਪਾਥ, ਸਾਈਟ ਨਾਮ, ਵਰਤੋਂਕਾਰ ਨਾਮ, ਈ-ਮੇਲ ਜਾਂ ਪਾਸਵਰਡ ਨਹੀਂ।</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>ਰਿਪੋਰਟਾਂ ਚਾਲੂ ਹਨ</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>ਰਿਪੋਰਟਾਂ ਬੰਦ ਹਨ</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>ਚਾਲੂ</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ਬੰਦ</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>ਅੰਦਰੂਨੀ (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>ਸੈਟਿੰਗ</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>ਵਾਤਾਵਰਣ ਦੁਆਰਾ ਬੰਦ ਕੀਤਾ ਗਿਆ</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>ਪਤਾ</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>ਕੋਈ ਨਹੀਂ (TelemetryURL ਇੱਕ https:// ਪਤਾ ਨਹੀਂ ਹੈ)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>ਸਕੀਮਾ</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>ਜਨਤਕ ਕੁੱਲ ਅੰਕੜੇ</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>ਰਿਪੋਰਟਾਂ ਬੰਦ ਕਰੋ</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>ਰਿਪੋਰਟਾਂ ਚਾਲੂ ਕਰੋ</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>ਇਸ ਇੰਸਟਾਲੇਸ਼ਨ ਦੀ ਆਖਰੀ ਰਿਪੋਰਟ</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>ਜਵਾਬ</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>ਕੋਈ ਨਹੀਂ (ਨਹੀਂ ਪਹੁੰਚਿਆ)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>ਇਸ ਇੰਸਟਾਲੇਸ਼ਨ ਤੋਂ ਹਾਲੇ ਤੱਕ ਕੋਈ ਰਿਪੋਰਟ ਨਹੀਂ ਭੇਜੀ ਗਈ।</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>ਇੱਕ ਰਿਪੋਰਟ ਵਿੱਚ ਬਿਲਕੁਲ ਕੀ ਹੁੰਦਾ ਹੈ</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>ਉਦਾਹਰਣ ਵਜੋਂ, ਕਮਾਂਡ ਲਾਈਨ ਤੋਂ ਇੱਕ ਇੰਸਟਾਲੇਸ਼ਨ (ਹਰ ਰਨ ਲਈ ਰਨ ID ਨਵੀਂ ਬਣਾਈ ਜਾਂਦੀ ਹੈ):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>ਸੈੱਟਅੱਪ ਵਿਜ਼ਾਰਡ ਹਰ ਪੰਨੇ ਦੀ ਰਿਪੋਰਟ ਸਰਵਰ ਤੋਂ ਅਤੇ ਇੱਕ ਵਾਰ ਹੋਰ ਬ੍ਰਾਊਜ਼ਰ ਤੋਂ ਕਰਦਾ ਹੈ; ਕਮਾਂਡ ਲਾਈਨ ਅਤੇ ਇੰਸਟਾਲਰ ਆਪਣੀ ਸ਼ੁਰੂਆਤ ਅਤੇ ਨਤੀਜੇ ਦੀ ਰਿਪੋਰਟ ਕਰਦੇ ਹਨ; ਇੱਕ ਅੱਪਗ੍ਰੇਡ ਪਹਿਲਾਂ ਅਤੇ ਬਾਅਦ ਦੇ ਸੰਸਕਰਣ ਦੀ ਰਿਪੋਰਟ ਕਰਦਾ ਹੈ। ਹਰ ਰਨ ਇੱਕ ਵਾਰ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ।</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>ਰਿਪੋਰਟਾਂ ਚਾਲੂ ਹਨ।</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>ਰਿਪੋਰਟਾਂ ਬੰਦ ਹਨ: ਇਸ ਇੰਸਟਾਲੇਸ਼ਨ ਤੋਂ ਕੁਝ ਵੀ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>ਸੈਟਿੰਗ %file ਵਿੱਚ ਨਹੀਂ ਲਿਖੀ ਜਾ ਸਕੀ।</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name %since ਤੋਂ ਇਸਨੂੰ ਸੰਪਾਦਿਤ ਕਰ ਰਹੇ ਹਨ। ਲੌਕ %expires ਨੂੰ ਖਤਮ ਹੋਵੇਗਾ।</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>ਲੌਕ ਤੋੜੋ ਅਤੇ ਸੰਪਾਦਿਤ ਕਰੋ</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>ਤੁਹਾਡਾ ਸੰਪਾਦਨ ਲੌਕ ਇੱਕ ਪ੍ਰਸ਼ਾਸਕ ਦੁਆਰਾ ਤੋੜਿਆ ਗਿਆ। ਪ੍ਰਕਾਸ਼ਿਤ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਆਬਜੈਕਟ ਦੀ ਜਾਂਚ ਕਰੋ।</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name ਕੋਲ %expires ਤੱਕ ਸੰਪਾਦਨ ਲੌਕ ਹੈ। ਤੁਹਾਡੀਆਂ ਤਬਦੀਲੀਆਂ ਤੁਹਾਡੇ ਡਰਾਫਟ ਵਿੱਚ ਰਹਿੰਦੀਆਂ ਹਨ।</translation>
     </message>
 </context>
 </TS>

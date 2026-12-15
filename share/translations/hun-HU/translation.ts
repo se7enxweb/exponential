@@ -15460,6 +15460,14 @@ Megjegyzés: a csomagok telepítése nem lesz visszavonva.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>A kernel és a bővítmények minden adattípusa, és hogyan használják az osztályok és a tartalom.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetria</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Amit a telepítés jelent az install.exponential.earth felé, az utolsó jelentés és a kapcsoló.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19175,6 +19183,14 @@ Megjegyzés: a csomagok telepítése nem lesz visszavonva.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Az OK menti az exportot, és visszatér az RSS-listához. A „Mégse” elvet minden módosítást, amely az export megnyitása óta történt, a hozzáadott vagy eltávolított forrásokat is, és visszatér a listához.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Objektum neve</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Ezzel a legördülő listával válassza ki azt az attribútumot, amelyet az RSS-export bejegyzésének címeként kell exportálni, vagy az objektum nevét (a teljes nevet, amely az osztály névmintájából épül fel).</translation>
     </message>
 </context>
 <context>
@@ -58304,6 +58320,10 @@ A csomópont osztályát a csere funkcióval kell módosítania.</translation>
         <source>Interface languages</source>
         <translation>Felületnyelvek</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetria</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87832,6 +87852,109 @@ A csomópont osztályát a csere funkcióval kell módosítania.</translation>
     <message>
         <source>Channels</source>
         <translation>Csatornák</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetria</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Az Exponential telepítésekor vagy frissítésekor a rendszer ezt névtelenül jelenti az install.exponential.earth felé, ahol az összesítések nyilvánosak. Egy jelentés tartalmazza a futás véletlenszerű azonosítóját, a telepítés módját, a verziót, a lépéseket, az eredményt, a PHP verzióját és az adatbázis típusát: címet, gépnevet, útvonalat, webhelynevet, felhasználónevet, e-mail-címet vagy jelszót nem.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>A jelentések be vannak kapcsolva</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>A jelentések ki vannak kapcsolva</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Be</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Ki</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Belső (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Beállítás</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>A környezet kikapcsolta</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Cím</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>nincs (a TelemetryURL nem https:// cím)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Séma</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Nyilvános összesítések</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Jelentések kikapcsolása</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Jelentések bekapcsolása</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>A telepítés utolsó jelentése</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>válasz</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>nincs (nem érhető el)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Erről a telepítésről még nem ment el jelentés.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Pontosan mit tartalmaz egy jelentés</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Példaként egy parancssori telepítés (a futás azonosítója minden futáskor újonnan készül):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>A telepítővarázsló minden oldalt jelent a szerverről, majd még egyszer a böngészőből; a parancssor és a telepítők jelentik az indulásukat és az eredményüket; a frissítés jelenti az előtte és utána lévő verziót. Minden futás egyszer számít.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>A jelentések be vannak kapcsolva.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>A jelentések ki vannak kapcsolva: erről a telepítésről semmi sem kerül elküldésre.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>A beállítást nem sikerült a(z) %file fájlba írni.</translation>
     </message>
 </context>
 </TS>

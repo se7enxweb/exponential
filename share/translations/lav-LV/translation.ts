@@ -15460,6 +15460,14 @@ Piezīme: pakotnes netiks atinstalētas.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Visi kodola un paplašinājumu datu tipi, un kā klases un saturs tos izmanto.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrija</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Ko šī instalācija ziņo vietnei install.exponential.earth, pēdējā atskaite un slēdzis.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19175,6 +19183,14 @@ Piezīme: pakotnes netiks atinstalētas.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Poga „Labi“ saglabā eksportu un atgriežas RSS sarakstā. Poga „Atcelt“ atmet visas izmaiņas, kas veiktas kopš eksporta atvēršanas, arī pievienotos vai noņemtos avotus, un atgriežas sarakstā.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Objekta nosaukums</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Izmantojiet šo nolaižamo sarakstu, lai izvēlētos atribūtu, kas jāeksportē kā RSS eksporta ieraksta virsraksts, vai objekta nosaukumu (pilno nosaukumu, kas veidots pēc klases nosaukuma šablona).</translation>
     </message>
 </context>
 <context>
@@ -58304,6 +58320,10 @@ Mezgla klase jāmaina, izmantojot apmaiņas funkciju.</translation>
         <source>Interface languages</source>
         <translation>Saskarnes valodas</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrija</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87832,6 +87852,109 @@ Mezgla klase jāmaina, izmantojot apmaiņas funkciju.</translation>
     <message>
         <source>Channels</source>
         <translation>Kanāli</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrija</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Kad Exponential tiek instalēts vai jaunināts, tas par to anonīmi ziņo vietnei install.exponential.earth, kur kopsummas ir publiskas. Atskaitē ir nejaušs palaišanas ID, instalācijas ceļš, versija, soļi, rezultāts, PHP versija un datubāzes tips: nav adreses, resursdatora nosaukuma, ceļa, vietnes nosaukuma, lietotājvārda, e-pasta vai paroles.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Atskaites ieslēgtas</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Atskaites izslēgtas</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ieslēgts</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Izslēgts</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Iekšējs (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Iestatījums</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Izslēgts ar vides mainīgo</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adrese</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>nav (TelemetryURL nav https:// adrese)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Shēma</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Publiskās kopsummas</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Izslēgt atskaites</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Ieslēgt atskaites</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Pēdējā šīs instalācijas atskaite</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>atbilde</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>nav (nav sasniegts)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>No šīs instalācijas vēl nav nosūtīta neviena atskaite.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Ko tieši satur atskaite</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Piemērs: instalācija no komandrindas (palaišanas ID katrai palaišanai tiek izveidots no jauna):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Iestatīšanas vednis ziņo par katru lapu no servera un vēlreiz no pārlūka; komandrinda un instalētāji ziņo par savu sākumu un rezultātu; jaunināšana ziņo versiju pirms un pēc. Katra palaišana tiek skaitīta vienu reizi.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Atskaites ir ieslēgtas.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Atskaites ir izslēgtas: no šīs instalācijas nekas netiek sūtīts.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Iestatījumu nevarēja ierakstīt failā %file.</translation>
     </message>
 </context>
 </TS>

@@ -15521,6 +15521,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Секој тип на податоци од јадрото и проширувањата и како класите и содржината го користат.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Телеметрија</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Што оваа инсталација пријавува до install.exponential.earth, последниот извештај и прекинувачот.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Во ред го зачувува извозот и се враќа на листата на RSS. Откажи ги отфрла сите промени направени од отворањето на извозот, вклучително додадени или отстранети извори, и се враќа на листата.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Име на објект</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Користете ја оваа паѓачка листа за да го изберете атрибутот што треба да се извезе како наслов на ставката од RSS извозот, или името на објектот (целото име, составено според шаблонот за име на класата).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>Јазици на интерфејсот</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Телеметрија</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>Канали</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Телеметрија</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Кога Exponential ќе се инсталира или надгради, тоа анонимно се пријавува до install.exponential.earth, каде што збировите се јавни. Извештајот содржи случаен ID за извршувањето, патеката на инсталацијата, верзијата, чекорите, исходот, верзијата на PHP и типот на базата на податоци: без адреса, име на хост, патека, име на сајт, корисничко име, е-пошта или лозинка.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Извештаите се вклучени</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Извештаите се исклучени</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Вклучено</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Исклучено</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Внатрешно (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Поставка</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Исклучено од околината</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Адреса</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>нема (TelemetryURL не е https:// адреса)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Шема</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Јавни збирови</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Исклучи ги извештаите</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Вклучи ги извештаите</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Последниот извештај од оваа инсталација</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>одговор</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>нема (не е достигнато)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Од оваа инсталација сè уште не е испратен ниеден извештај.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Што точно содржи извештајот</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Пример: инсталација од командна линија (ID на извршувањето се создава нов при секое извршување):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Волшебникот за поставување ја пријавува секоја страница од серверот и уште еднаш од прелистувачот; командната линија и инсталерите го пријавуваат својот почеток и резултат; надградбата ја пријавува верзијата пред и потоа. Секое извршување се брои еднаш.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Извештаите се вклучени.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Извештаите се исклучени: ништо не се испраќа од оваа инсталација.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Поставката не можеше да се запише во %file.</translation>
     </message>
 </context>
 </TS>

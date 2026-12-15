@@ -15460,6 +15460,14 @@ Athugaðu: uppsetning pakkanna verður ekki fjarlægð.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Allar gagnagerðir kerfiskjarnans og viðbótanna, og hvernig klasarnir og efnið nota þær.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Fjarmælingar</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Það sem uppsetningin tilkynnir til install.exponential.earth, síðasta skýrslan og rofinn.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19175,6 +19183,14 @@ Athugaðu: uppsetning pakkanna verður ekki fjarlægð.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>„Í lagi“ vistar útflutninginn og fer aftur í RSS-listann. „Hætta við“ hendir öllum breytingum sem gerðar hafa verið síðan útflutningurinn var opnaður, þar á meðal uppruna sem var bætt við eða fjarlægður, og fer aftur í listann.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Heiti hlutar</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Notaðu þennan fellilista til að velja eigindið sem á að flytja út sem titil færslunnar í RSS-útflutningnum, eða heiti hlutarins (allt heitið, myndað úr nafnamynstri klasans).</translation>
     </message>
 </context>
 <context>
@@ -58304,6 +58320,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>Tungumál viðmóts</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Fjarmælingar</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87832,6 +87852,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>Rásir</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Fjarmælingar</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Þegar Exponential er sett upp eða uppfært er það tilkynnt nafnlaust til install.exponential.earth, þar sem samtölurnar eru opinberar. Skýrsla inniheldur slembiauðkenni keyrslunnar, uppsetningarleiðina, útgáfuna, skrefin, niðurstöðuna, PHP-útgáfuna og gerð gagnagrunns: ekkert vistfang, hýsilheiti, slóð, vefsvæðisheiti, notandanafn, netfang eða lykilorð.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Kveikt er á skýrslum</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Slökkt er á skýrslum</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Kveikt</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Slökkt</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Innra (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Stilling</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Slökkt af umhverfinu</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Vistfang</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>ekkert (TelemetryURL er ekki https:// vistfang)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Skema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Opinberar samtölur</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Slökkva á skýrslum</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Kveikja á skýrslum</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Síðasta skýrsla frá þessari uppsetningu</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>svar</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>ekkert (náðist ekki)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Engin skýrsla hefur enn verið send frá þessari uppsetningu.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Nákvæmlega hvað skýrsla inniheldur</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Uppsetning af skipanalínu, sem dæmi (keyrsluauðkennið er búið til nýtt fyrir hverja keyrslu):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Uppsetningarhjálpin tilkynnir hverja síðu frá þjóninum og einu sinni enn frá vafranum; skipanalínan og uppsetningarforritin tilkynna upphaf sitt og niðurstöðu; uppfærsla tilkynnir útgáfuna fyrir og eftir. Hver keyrsla telst einu sinni.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Kveikt er á skýrslum.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Slökkt er á skýrslum: ekkert er sent frá þessari uppsetningu.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Ekki tókst að skrifa stillinguna í %file.</translation>
     </message>
 </context>
 </TS>

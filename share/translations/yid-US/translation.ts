@@ -15521,6 +15521,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>יעדער דאַטן־טיפּ פֿונעם קערן און די פֿאַרברייטערונגען, און ווי די קלאַסן און דער אינהאַלט נוצן אים.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>טעלעמעטריע</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>וואָס די אינסטאַלאַציע מעלדט צו install.exponential.earth, דער לעצטער באַריכט, און דער שאַלטער.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>„גוט“ היט אויף דעם עקספּאָרט און גייט צוריק צו דער RSS־רשימה. „אַנולירן“ וואַרפֿט אָפּ יעדע ענדערונג זינט דער עקספּאָרט איז געעפֿנט געוואָרן, אַרייַנגערעכנט צוגעגעבענע אָדער אַוועקגענומענע מקורים, און גייט צוריק צו דער רשימה.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>אָביעקט־נאָמען</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>ניצט די אַראָפּפֿאַל־רשימה צו קלײַבן דעם אַטריבוט וואָס זאָל עקספּאָרטירט ווערן ווי דער טיטל פֿונעם RSS עקספּאָרט־אַרײַנטראָג, אָדער דעם אָביעקט־נאָמען (דער גאַנצער נאָמען, געבויט פֿונעם קלאַס־נאָמען־מוסטער).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>אינטערפֿייס־שפּראַכן</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>טעלעמעטריע</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>קאַנאַלן</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>טעלעמעטריע</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>ווען Exponential ווערט אינסטאַלירט אָדער דערהײַנטיקט, מעלדט עס דאָס אַנאָנים צו install.exponential.earth, וווּ די סך־הכּלען זענען עפֿנטלעך. אַ באַריכט האַלט אַ צופֿעליקן אידענטיפֿיקאַטאָר פֿאַרן לויף, דעם אופֿן פֿון אינסטאַלירן, די ווערסיע, די טריט, דעם רעזולטאַט, די PHP ווערסיע און דעם דאַטנבאַזע־טיפּ: קיין אַדרעס, האָסט־נאָמען, וועג, זײַטל־נאָמען, באַניצער־נאָמען, בליצפּאָסט אָדער פּאַראָל.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>באַריכטן זענען אײַנגעשאַלטן</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>באַריכטן זענען אויסגעשאַלטן</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>אײַן</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>אויס</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>אינערלעך (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>באַשטעלונג</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>אויסגעשאַלטן דורך דער סבֿיבֿה</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>אַדרעס</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>נישטאָ (TelemetryURL איז נישט קיין https:// אַדרעס)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>סכעמע</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>עפֿנטלעכע סך־הכּלען</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>אויסשאַלטן באַריכטן</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>אײַנשאַלטן באַריכטן</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>דער לעצטער באַריכט פֿון דער אינסטאַלאַציע</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>ענטפֿער</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>נישטאָ (נישט דערגרייכט)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>פֿון דער אינסטאַלאַציע איז נאָך קיין באַריכט נישט געשיקט געוואָרן.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>וואָס פּונקט אַ באַריכט האַלט</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>אַן אינסטאַלאַציע פֿון דער באַפֿעלשורה, ווי אַ בײַשפּיל (דער לויף־אידענטיפֿיקאַטאָר ווערט נײַ געמאַכט פֿאַר יעדן לויף):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>דער אינסטאַלאַציע־וויזאַרד מעלדט יעדעס זײַטל פֿונעם סערווער און נאָך אַ מאָל פֿונעם בלעטערער; די באַפֿעלשורה און די אינסטאַלירערס מעלדן זייער אָנהייב און זייער רעזולטאַט; אַ דערהײַנטיקונג מעלדט די ווערסיע פֿאַר און נאָך. יעדער לויף ווערט גערעכנט איין מאָל.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>באַריכטן זענען אײַנגעשאַלטן.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>באַריכטן זענען אויסגעשאַלטן: גאָרנישט ווערט געשיקט פֿון דער אינסטאַלאַציע.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>מען האָט נישט געקענט שרײַבן די באַשטעלונג אין %file.</translation>
     </message>
 </context>
 </TS>

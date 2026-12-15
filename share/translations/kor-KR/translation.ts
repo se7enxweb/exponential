@@ -15460,6 +15460,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>커널과 확장의 모든 데이터 형식, 그리고 클래스와 콘텐츠가 이를 사용하는 방식.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>원격 측정</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>이 설치본이 install.exponential.earth에 보고하는 내용, 마지막 보고 및 켜기/끄기 스위치.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19175,6 +19183,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>“확인”을 누르면 내보내기가 저장되고 RSS 목록으로 돌아갑니다. “취소”를 누르면 내보내기를 연 후의 모든 변경 내용(추가하거나 제거한 원본 포함)이 폐기되고 목록으로 돌아갑니다.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>객체 이름</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>이 드롭다운에서 RSS 내보내기 항목의 제목으로 내보낼 속성 또는 객체 이름(클래스 이름 패턴으로 만들어진 전체 이름)을 선택하십시오.</translation>
     </message>
 </context>
 <context>
@@ -58304,6 +58320,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>인터페이스 언어</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>원격 측정</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87832,6 +87852,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>채널</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>원격 측정</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential을 설치하거나 업그레이드하면 그 사실이 install.exponential.earth에 익명으로 보고되며, 그곳에서 합계가 공개됩니다. 보고에는 실행별 임의 ID, 설치 경로, 버전, 단계, 결과, PHP 버전 및 데이터베이스 유형이 포함됩니다. 주소, 호스트 이름, 경로, 사이트 이름, 사용자 이름, 이메일 또는 비밀번호는 포함되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>보고 켜짐</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>보고 꺼짐</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>켜짐</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>꺼짐</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>내부 (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>설정</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>환경 변수에 의해 꺼짐</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>주소</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>없음 (TelemetryURL이 https:// 주소가 아님)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>스키마</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>공개 합계</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>보고 끄기</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>보고 켜기</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>이 설치본의 마지막 보고</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>응답</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>없음 (연결되지 않음)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>이 설치본에서 아직 보고가 전송되지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>보고에 포함되는 정확한 내용</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>예: 명령줄에서의 설치 (실행 ID는 실행할 때마다 새로 생성됨):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>설치 마법사는 각 페이지를 서버에서 보고하고 브라우저에서 한 번 더 보고합니다. 명령줄과 설치 프로그램은 시작과 결과를 보고하고, 업그레이드는 이전 버전과 이후 버전을 보고합니다. 각 실행은 한 번만 집계됩니다.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>보고가 켜져 있습니다.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>보고가 꺼져 있습니다. 이 설치본에서는 아무것도 전송되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>설정을 %file에 쓸 수 없습니다.</translation>
     </message>
 </context>
 </TS>

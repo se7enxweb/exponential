@@ -16140,6 +16140,14 @@ Nota: los paquetes no serán desinstalados.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Todos los tipos de datos del núcleo y de las extensiones, y cómo los usan las clases y el contenido.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetría</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Lo que la instalación comunica a install.exponential.earth, el último informe y el interruptor.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19911,6 +19919,14 @@ Nota: los paquetes no serán desinstalados.</translation>
     <message>
         <source>Leave this field emty if you want system automaticaly detect the URL of your site from the URL you access feed with</source>
         <translation type="obsolete">Deja este campo vacío si quieres que el sistema detecte automáticamente la URL de tu sitio desde la URL con la cual estás accediendo al suministro RSS </translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Nombre del objeto</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Use esta lista desplegable para seleccionar el atributo que se exportará como título de la entrada de la exportación RSS, o el nombre del objeto (el nombre completo, construido a partir del patrón de nombre de la clase).</translation>
     </message>
 </context>
 <context>
@@ -59461,6 +59477,10 @@ Tendrás que cambiar la clase del nudo mediante la función de intercambio.</tra
         <source>Interface languages</source>
         <translation>Idiomas de la interfaz</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetría</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -89284,6 +89304,109 @@ Gracias por tu feedback</translation>
     <message>
         <source>Channels</source>
         <translation>Canales</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetría</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Cuando Exponential se instala o se actualiza, lo comunica de forma anónima a install.exponential.earth, donde los totales son públicos. Un informe contiene un identificador aleatorio de la ejecución, la vía de instalación, la versión, los pasos, el resultado, la versión de PHP y el tipo de base de datos: ninguna dirección, nombre de host, ruta, nombre del sitio, nombre de usuario, correo electrónico ni contraseña.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Los informes están activados</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Los informes están desactivados</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Activado</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Desactivado</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Interno (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Ajuste</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Desactivado por el entorno</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Dirección</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>ninguna (TelemetryURL no es una dirección https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Esquema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Totales públicos</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Desactivar los informes</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Activar los informes</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>El último informe de esta instalación</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>respuesta</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>ninguna (no se pudo contactar)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Esta instalación aún no ha enviado ningún informe.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Exactamente lo que contiene un informe</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Una instalación desde la línea de comandos, como ejemplo (el identificador de ejecución es nuevo en cada ejecución):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>El asistente de instalación comunica cada página desde el servidor y otra vez desde el navegador; la línea de comandos y los instaladores comunican su inicio y su resultado; una actualización comunica la versión anterior y la posterior. Cada ejecución cuenta una sola vez.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Los informes están activados.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Los informes están desactivados: esta instalación no envía nada.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>No se pudo escribir el ajuste en %file.</translation>
     </message>
 </context>
 </TS>

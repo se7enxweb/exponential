@@ -15521,6 +15521,14 @@ Pokazka: pakety so njewotinstaluja.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Kóždy datowy typ jadra a rozšěrjenjow, a kak klasy a wobsah jón wužiwaja.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrija</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Štož instalacija na install.exponential.earth zdźěla, poslednja rozprawa a šaltowak.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Pokazka: pakety so njewotinstaluja.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>„W porjadku“ eksport składuje a wjedźe wróćo k lisćinje RSS. „Přetorhnyć“ zaćiska kóžde změny wot wotewrjenja eksporta, tež přidate abo wotstronjene žórła, a wjedźe wróćo k lisćinje.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Mjeno objekta</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Wužiwajće tutu wuběransku lisćinu, zo byšće atribut wubrał, kotryž ma so jako titul zapiska RSS-eksporta eksportować, abo mjeno objekta (cyłe mjeno, wutworjene z mjenoweho mustra klasy).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Musyće klasu suka z funkciju wuměny změnić.</translation>
         <source>Interface languages</source>
         <translation>Rěče powjercha</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrija</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Musyće klasu suka z funkciju wuměny změnić.</translation>
     <message>
         <source>Channels</source>
         <translation>Kanale</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrija</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Hdyž so Exponential instaluje abo aktualizuje, zdźěli to anonymnje na install.exponential.earth, hdźež su sumy zjawne. Rozprawa wobsahuje připadny id za běh, wašnje instalacije, wersiju, kroki, wuslědk, wersiju PHP a typ datoweje banki: žana adresa, mjeno hosta, šćežka, mjeno sydła, wužiwarske mjeno, e-mejl abo hesło.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Rozprawy su zapinjene</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Rozprawy su wupinjene</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Zapinjene</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Wupinjene</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Interny (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Nastajenje</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Přez wokolinu wupinjene</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adresa</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>žana (TelemetryURL njeje adresa https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Šema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Zjawne sumy</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Rozprawy wupinyć</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Rozprawy zapinyć</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Poslednja rozprawa z tuteje instalacije</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>wotmołwa</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>žana (njedocpěte)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Z tuteje instalacije hišće žana rozprawa pósłana njebě.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Što rozprawa dokładnje wobsahuje</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Instalacija z přikazoweje linki jako přikład (id běha so za kóždy běh znowa wutwori):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Instalaciski asistent zdźěli kóždu stronu ze serwera a hišće raz z wobhladowaka; přikazowa linka a instalatory zdźěla swój start a swój wuslědk; aktualizacija zdźěli wersiju před a po. Kóždy běh so jedyn raz liči.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Rozprawy su zapinjene.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Rozprawy su wupinjene: z tuteje instalacije so ničo njesćele.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Nastajenje njeda so do %file zapisać.</translation>
     </message>
 </context>
 </TS>

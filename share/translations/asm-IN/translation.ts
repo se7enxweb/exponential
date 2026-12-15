@@ -15521,6 +15521,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>কেন্দ্ৰ আৰু এক্সটেনচনবোৰৰ প্ৰতিটো ডাটাৰ প্ৰকাৰ, আৰু শ্ৰেণী আৰু বিষয়বস্তুৱে ইয়াক কেনেকৈ ব্যৱহাৰ কৰে।</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>টেলিমেট্ৰি</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>ইনষ্টলেচনে install.exponential.earth লৈ কি জনায়, শেষৰ প্ৰতিবেদন, আৰু চুইচ।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>"ঠিক আছে"ই ৰপ্তানি সঞ্চয় কৰি RSS তালিকালৈ উভতি যায়। বাতিল কৰকে ৰপ্তানি মেলাৰ পিছৰ প্ৰতিটো পৰিৱৰ্তন, যোগ বা আঁতৰোৱা উৎসকে ধৰি, বাদ দিয়ে আৰু তালিকালৈ উভতি যায়।</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>বস্তুৰ নাম</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>RSS ৰপ্তানি এণ্ট্ৰিৰ শিৰোনাম হিচাপে ৰপ্তানি কৰিবলগীয়া বৈশিষ্ট্য, বা বস্তুৰ নাম (শ্ৰেণীৰ নামৰ আৰ্হিৰ পৰা গঠিত সম্পূৰ্ণ নাম) বাছনি কৰিবলৈ এই ড্ৰপ-ডাউন ব্যৱহাৰ কৰক।</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>ইণ্টাৰফেচৰ ভাষা</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>টেলিমেট্ৰি</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>চেনেল</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>টেলিমেট্ৰি</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential ইনষ্টল বা আপগ্ৰেড কৰিলে, ই সেই কথা বেনামীভাৱে install.exponential.earth লৈ জনায়, য'ত মুঠ সংখ্যাবোৰ ৰাজহুৱা। এটা প্ৰতিবেদনত চলনৰ বাবে এটা যাদৃচ্ছিক id, ইনষ্টল পথ, সংস্কৰণ, পদক্ষেপসমূহ, ফলাফল, PHP সংস্কৰণ আৰু ডাটাবেছৰ প্ৰকাৰ থাকে: কোনো ঠিকনা, হ'ষ্টৰ নাম, পথ, ছাইটৰ নাম, ব্যৱহাৰকাৰীৰ নাম, ই-মেইল বা পাছৱৰ্ড নাথাকে।</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>প্ৰতিবেদন অন আছে</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>প্ৰতিবেদন অফ আছে</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>অন</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>অফ</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>আভ্যন্তৰীণ (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>ছেটিং</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>পৰিৱেশে অফ কৰিছে</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>ঠিকনা</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>নাই (TelemetryURL এটা https:// ঠিকনা নহয়)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>স্কিমা</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>ৰাজহুৱা মুঠ</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>প্ৰতিবেদন অফ কৰক</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>প্ৰতিবেদন অন কৰক</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>এই ইনষ্টলেচনৰ শেষৰ প্ৰতিবেদন</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>উত্তৰ</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>নাই (উপনীত হোৱা নাই)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>এই ইনষ্টলেচনৰ পৰা এতিয়ালৈকে কোনো প্ৰতিবেদন পঠিওৱা হোৱা নাই।</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>এটা প্ৰতিবেদনত ঠিক কি থাকে</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>কমাণ্ড লাইনৰ পৰা এটা ইনষ্টলেচন, উদাহৰণ হিচাপে (প্ৰতিটো চলনৰ বাবে চলন id নতুনকৈ সৃষ্টি কৰা হয়):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>ছেটআপ উইজাৰ্ডে প্ৰতিখন পৃষ্ঠা চাৰ্ভাৰৰ পৰা আৰু আকৌ এবাৰ ব্ৰাউজাৰৰ পৰা জনায়; কমাণ্ড লাইন আৰু ইনষ্টলাৰসমূহে সিহঁতৰ আৰম্ভণি আৰু ফলাফল জনায়; এটা আপগ্ৰেডে আগৰ আৰু পিছৰ সংস্কৰণ জনায়। প্ৰতিটো চলন এবাৰহে গণনা কৰা হয়।</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>প্ৰতিবেদন অন আছে।</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>প্ৰতিবেদন অফ আছে: এই ইনষ্টলেচনৰ পৰা একো পঠিওৱা নহয়।</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>ছেটিংটো %file ত লিখিব পৰা নগ'ল।</translation>
     </message>
 </context>
 </TS>

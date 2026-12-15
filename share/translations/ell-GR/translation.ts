@@ -15460,6 +15460,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Κάθε τύπος δεδομένων του πυρήνα και των επεκτάσεων, και πώς τον χρησιμοποιούν οι κλάσεις και το περιεχόμενο.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Τηλεμετρία</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Τι αναφέρει η εγκατάσταση στο install.exponential.earth, η τελευταία αναφορά και ο διακόπτης.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19175,6 +19183,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Το OK αποθηκεύει την εξαγωγή και επιστρέφει στη λίστα RSS. Το «Άκυρο» απορρίπτει κάθε αλλαγή από το άνοιγμα της εξαγωγής, μαζί με τις προελεύσεις που προστέθηκαν ή αφαιρέθηκαν, και επιστρέφει στη λίστα.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Όνομα αντικειμένου</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Χρησιμοποιήστε αυτή την αναπτυσσόμενη λίστα για να επιλέξετε το χαρακτηριστικό που θα εξαχθεί ως τίτλος της καταχώρισης της εξαγωγής RSS ή το όνομα του αντικειμένου (ολόκληρο το όνομα, που σχηματίζεται από το μοτίβο ονόματος της κλάσης).</translation>
     </message>
 </context>
 <context>
@@ -58304,6 +58320,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>Γλώσσες περιβάλλοντος εργασίας</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Τηλεμετρία</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87832,6 +87852,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>Κανάλια</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Τηλεμετρία</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Όταν το Exponential εγκαθίσταται ή αναβαθμίζεται, το αναφέρει ανώνυμα στο install.exponential.earth, όπου τα σύνολα είναι δημόσια. Μια αναφορά περιέχει ένα τυχαίο αναγνωριστικό για την εκτέλεση, τη διαδρομή εγκατάστασης, την έκδοση, τα βήματα, το αποτέλεσμα, την έκδοση της PHP και τον τύπο της βάσης δεδομένων: καμία διεύθυνση, όνομα κεντρικού υπολογιστή, διαδρομή, όνομα ιστότοπου, όνομα χρήστη, e-mail ή κωδικό πρόσβασης.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Οι αναφορές είναι ενεργές</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Οι αναφορές είναι ανενεργές</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ενεργό</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Ανενεργό</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Εσωτερικό (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Ρύθμιση</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Απενεργοποιήθηκε από το περιβάλλον</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Διεύθυνση</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>καμία (το TelemetryURL δεν είναι διεύθυνση https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Σχήμα</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Δημόσια σύνολα</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Απενεργοποίηση αναφορών</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Ενεργοποίηση αναφορών</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Η τελευταία αναφορά από αυτή την εγκατάσταση</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>απάντηση</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>καμία (δεν έφτασε)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Δεν έχει σταλεί ακόμη καμία αναφορά από αυτή την εγκατάσταση.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Τι ακριβώς περιέχει μια αναφορά</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Μια εγκατάσταση από τη γραμμή εντολών, ως παράδειγμα (το αναγνωριστικό εκτέλεσης δημιουργείται εκ νέου για κάθε εκτέλεση):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Ο οδηγός εγκατάστασης αναφέρει κάθε σελίδα από τον διακομιστή και άλλη μία φορά από το πρόγραμμα περιήγησης· η γραμμή εντολών και τα προγράμματα εγκατάστασης αναφέρουν την έναρξη και το αποτέλεσμά τους· μια αναβάθμιση αναφέρει την έκδοση πριν και μετά. Κάθε εκτέλεση μετράει μία φορά.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Οι αναφορές είναι ενεργές.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Οι αναφορές είναι ανενεργές: τίποτα δεν αποστέλλεται από αυτή την εγκατάσταση.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Δεν ήταν δυνατή η εγγραφή της ρύθμισης στο %file.</translation>
     </message>
 </context>
 </TS>

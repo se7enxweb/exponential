@@ -15521,6 +15521,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>ནང་སྙིང་དང་རྒྱ་བསྐྱེད་ཀྱི་གཞི་གྲངས་རིགས་རེ་རེ་དང་། རིགས་དང་ནང་དོན་གྱིས་དེ་ཇི་ལྟར་བེད་སྤྱོད་བྱེད་པ།</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>རྒྱང་ཚད།</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>སྒྲིག་འཇུག་གིས་ install.exponential.earth ལ་སྙན་ཞུ་གང་བྱེད་པ། སྙན་ཞུ་མཐའ་མ། དེ་བཞིན་ཁ་ཕྱེ་བཀག་གི་གློག་སྒོ།</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>"ཆོག" གིས་ཕྱིར་འདྲེན་ཉར་ཚགས་བྱས་ནས་ RSS ཐོ་གཞུང་དུ་ཕྱིར་ལོག "ཕྱིར་འཐེན།" གྱིས་ཕྱིར་འདྲེན་ཁ་ཕྱེས་ནས་བཟོ་བཅོས་ཚང་མ་འབྱུང་ཁུངས་ཁ་སྣོན་དང་ཕྱིར་འདོན་ཚུད་དོར་ནས་ཐོ་གཞུང་དུ་ཕྱིར་ལོག།</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>དངོས་པོའི་མིང་།</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>RSS ཕྱིར་འདྲེན་ཚན་པའི་ཁ་བྱང་དུ་ཕྱིར་འདྲེན་བྱ་དགོས་པའི་ཁྱད་ཆོས་སམ། དངོས་པོའི་མིང་ (རིགས་ཀྱི་མིང་གི་དཔེ་དབྱིབས་ལས་བཟོས་པའི་མིང་ཆ་ཚང་) འདེམས་པར་འཐེན་ཐོ་འདི་བེད་སྤྱོད་གནང་།</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>ངོས་འཛིན་སྐད་ཡིག</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>རྒྱང་ཚད།</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>རྒྱུ་ལམ།</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>རྒྱང་ཚད།</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential སྒྲིག་འཇུག་གམ་རིམ་སྤོར་བྱས་སྐབས། དེས་དེ་མིང་མེད་ཐོག་ install.exponential.earth ལ་སྙན་ཞུ་བྱེད། དེར་བསྡོམས་གྲངས་ཡོངས་ཁྱབ་ཡིན། སྙན་ཞུ་ཞིག་ལ་འཁོར་སྐྱོད་ཀྱི་ id གང་བྱུང་ཞིག སྒྲིག་འཇུག་ལམ་ཐིག པར་གཞི། གོམ་རིམ། མཇུག་འབྲས། PHP པར་གཞི་དང་གཞི་གྲངས་མཛོད་ཀྱི་རིགས་ཡོད: ཁ་བྱང་། host མིང་། ལམ་ཐིག དྲ་ཚིགས་མིང་། སྤྱོད་མཁན་མིང་། གློག་འཕྲིན་ཡང་ན་གསང་ཚིག་གང་ཡང་མེད།</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>སྙན་ཞུ་ཁ་ཕྱེ་ཡོད།</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>སྙན་ཞུ་བཀག་ཡོད།</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>ཁ་ཕྱེ།</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>བཀག</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>ནང་ཁུལ། (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>སྒྲིག་འགོད།</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>ཁོར་ཡུག་གིས་བཀག་ཡོད།</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>ཁ་བྱང་།</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>མེད། (TelemetryURL ནི་ https:// ཁ་བྱང་མིན།)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>འཆར་འགོད།</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>ཡོངས་ཁྱབ་བསྡོམས་གྲངས།</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>སྙན་ཞུ་བཀག</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>སྙན་ཞུ་ཁ་ཕྱེ།</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>སྒྲིག་འཇུག་འདི་ནས་སྙན་ཞུ་མཐའ་མ།</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>ལན།</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>མེད། (སླེབས་མེད།)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>སྒྲིག་འཇུག་འདི་ནས་ད་བར་སྙན་ཞུ་གང་ཡང་བསྐུར་མེད།</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>སྙན་ཞུ་ཞིག་ལ་ཡོད་པ་ཏག་ཏག</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>དཔེར་ན། བཀའ་ཕྲེང་ནས་སྒྲིག་འཇུག་ཅིག (འཁོར་སྐྱོད་རེ་རེར་འཁོར་སྐྱོད་ id གསར་དུ་བཟོ།):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>སྒྲིག་བཀོད་ལམ་སྟོན་གྱིས་ཤོག་ངོས་རེ་རེ་ཞབས་ཞུ་འཕྲུལ་ཆས་ནས་དང་ཡང་བསྐྱར་བཤར་ཆས་ནས་སྙན་ཞུ་བྱེད། བཀའ་ཕྲེང་དང་སྒྲིག་འཇུག་ཆས་ཀྱིས་རང་གི་འགོ་འཛུགས་དང་མཇུག་འབྲས་སྙན་ཞུ་བྱེད། རིམ་སྤོར་གྱིས་སྔོན་དང་རྗེས་ཀྱི་པར་གཞི་སྙན་ཞུ་བྱེད། འཁོར་སྐྱོད་རེ་རེ་ཐེངས་གཅིག་རྩི།</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>སྙན་ཞུ་ཁ་ཕྱེ་ཡོད།</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>སྙན་ཞུ་བཀག་ཡོད། སྒྲིག་འཇུག་འདི་ནས་ཅི་ཡང་མི་གཏོང་།</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>སྒྲིག་འགོད་ %file ནང་འབྲི་མ་ཐུབ།</translation>
     </message>
 </context>
 </TS>

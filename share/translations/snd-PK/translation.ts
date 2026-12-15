@@ -15521,6 +15521,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>ڪرنل ۽ ايڪسٽينشنن جو هر ڊيٽا جو قسم، ۽ ڪلاس ۽ مواد ان کي ڪيئن استعمال ڪن ٿا.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ٽيليميٽري</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>تنصيب install.exponential.earth ڏانهن ڇا رپورٽ ڪري ٿي، آخري رپورٽ، ۽ سوئچ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>"ٺيڪ" برآمد کي محفوظ ڪري ٿو ۽ RSS جي فهرست ڏانهن واپس وٺي وڃي ٿو. "رد ڪريو" برآمد کولڻ کان پوءِ ڪيل سڀ تبديليون، شامل ڪيل يا هٽايل ماخذن سميت، ختم ڪري ٿو ۽ فهرست ڏانهن واپس وٺي وڃي ٿو.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>شيءِ جو نالو</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>هن ڊراپ ڊائون مان اها خاصيت چونڊيو جيڪا RSS ايڪسپورٽ داخلا جي عنوان طور ايڪسپورٽ ٿيڻ گهرجي، يا شيءِ جو نالو (پورو نالو، ڪلاس نالي جي نموني مان ٺهيل).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>انٽرفيس جون ٻوليون</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ٽيليميٽري</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>چينل</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>ٽيليميٽري</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>جڏهن Exponential انسٽال يا اپگريڊ ٿئي ٿو، اهو گمنام طور install.exponential.earth کي رپورٽ ڪري ٿو، جتي مجموعا عوامي آهن. هڪ رپورٽ ۾ هلت لاءِ هڪ بي ترتيب ID، تنصيب جو طريقو، ورزن، قدم، نتيجو، PHP ورزن ۽ ڊيٽابيس جو قسم هوندو آهي: ڪا به ايڊريس، هوسٽ نالو، رستو، سائيٽ جو نالو، يوزر نالو، اي ميل يا پاسورڊ نه.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>رپورٽون آن آهن</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>رپورٽون بند آهن</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>آن</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>بند</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>اندروني (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>سيٽنگ</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>ماحول طرفان بند ٿيل</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>ايڊريس</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>ڪوبه نه (TelemetryURL ڪا https:// ايڊريس ناهي)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>اسڪيما</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>عوامي مجموعا</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>رپورٽون بند ڪريو</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>رپورٽون آن ڪريو</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>هن تنصيب مان آخري رپورٽ</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>جواب</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>ڪوبه نه (پهچ نه ٿي)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>هن تنصيب مان اڃا ڪا به رپورٽ نه موڪلي وئي آهي.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>رپورٽ ۾ بلڪل ڇا هوندو آهي</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>ڪمانڊ لائين مان هڪ تنصيب، مثال طور (هلت جي ID هر هلت لاءِ نئين ٺاهي ويندي آهي):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>سيٽ اپ وزرڊ هر صفحو سرور مان ۽ هڪ ڀيرو ٻيهر برائوزر مان رپورٽ ڪري ٿو؛ ڪمانڊ لائين ۽ انسٽالر پنهنجي شروعات ۽ نتيجو رپورٽ ڪن ٿا؛ اپگريڊ اڳ ۽ پوءِ جو ورزن رپورٽ ڪري ٿو. هر هلت هڪ ڀيرو ڳڻي ويندي آهي.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>رپورٽون آن آهن.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>رپورٽون بند آهن: هن تنصيب مان ڪجهه به نه موڪليو ويندو.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>سيٽنگ %file ۾ لکي نه سگهي.</translation>
     </message>
 </context>
 </TS>

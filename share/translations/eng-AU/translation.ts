@@ -4350,6 +4350,58 @@
         <source>No version was removed</source>
         <translation>No version was removed</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>Version %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>This field is shown in the inline layout only.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Side by side</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Field</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Shared by all languages</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Not in this version</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Identical in both languages</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>The two languages are shown next to each other, without marking words.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>You may not read the language %2 of version %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Version %1 does not have the language %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Language of the older version</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Language of the newer version</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Comparing two translations is available in the admin4 design.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/multiedit</name>
@@ -14903,6 +14955,14 @@ Note: The packages will not be uninstalled.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>The newest content, what is held for review, and actions on a selection.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>My notification channels</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Where you get each kind of notification: e-mail and more.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -15399,6 +15459,14 @@ Note: The packages will not be uninstalled.</translation>
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Every datatype of the kernel and the extensions, and how the classes and content use it.</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetry</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>What the installation reports to install.exponential.earth, the last report, and the switch.</translation>
     </message>
 </context>
 <context>
@@ -19115,6 +19183,14 @@ Note: The packages will not be uninstalled.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Object name</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</translation>
     </message>
 </context>
 <context>
@@ -45035,6 +45111,10 @@ If you want to send comments to the approver or view the status use the URL belo
         <source>Toggle selection</source>
         <translation>Toggle selection</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Comparing two translations is available in the admin4 design.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -58220,6 +58300,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Interface languages</source>
         <translation>Interface languages</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetry</translation>
     </message>
 </context>
 <context>
@@ -87523,6 +87607,354 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>Make the WebP and AVIF variants after publishing too.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notifications</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Notifications: %count new</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>The content no longer exists.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>You may no longer read this content.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Unknown notification</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Notification of an unknown type</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Open</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Channels</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notifications</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>All notifications</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>No new notifications</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Dismiss</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>All types</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>State</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>All</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Unread</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Read</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>From</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>To</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Apply filter</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count notifications</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Mark all as read</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Title</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Text</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Date</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Actions</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>New</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Mark as unread</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Mark as read</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Delete</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Delete this notification?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>No notifications found</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Nothing matches the filter, or nothing has been sent to you yet.</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Notification channels</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>List in the administration</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Browser notice</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Log</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Your choices have been saved.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Some of your choices could not be saved. The page shows what is stored now.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>No kinds of notification</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>This site sends no notifications at the moment.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Nothing to switch at the moment: this site sends every kind of notification only to the list.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Kind of notification</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Channels</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Channels for %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Always on</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Not set up on this site</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Save my choices</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetry</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Reports are on</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Reports are off</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>On</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Off</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Setting</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Turned off by the environment</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Address</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>none (TelemetryURL is not an https:// address)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Schema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Public totals</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Turn reports off</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Turn reports on</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>The last report from this installation</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>answer</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>none (not reached)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>No report has been sent from this installation yet.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Exactly what a report holds</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>An installation from the command line, as an example (the run id is made new for each run):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Reports are on.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Reports are off: nothing is sent from this installation.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>The setting could not be written to %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name has been editing this since %since. The lock ends at %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Break the lock and edit</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Your edit lock was broken by an administrator. Check the object before publishing.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name holds the edit lock until %expires. Your changes stay in your draft.</translation>
     </message>
 </context>
 </TS>

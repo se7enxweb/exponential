@@ -4350,6 +4350,58 @@
         <source>No version was removed</source>
         <translation>ಯಾವುದೇ ಆವೃತ್ತಿಯನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿಲ್ಲ</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>ಆವೃತ್ತಿ %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>ಈ ಕ್ಷೇತ್ರವನ್ನು ಇನ್‌ಲೈನ್ ವಿನ್ಯಾಸದಲ್ಲಿ ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತದೆ.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>ಅಕ್ಕಪಕ್ಕ</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>ಕ್ಷೇತ್ರ</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>ಎಲ್ಲಾ ಭಾಷೆಗಳಿಗೆ ಸಾಮಾನ್ಯ</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>ಈ ಆವೃತ್ತಿಯಲ್ಲಿ ಇಲ್ಲ</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>ಎರಡೂ ಭಾಷೆಗಳಲ್ಲಿ ಒಂದೇ</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>ಎರಡು ಭಾಷೆಗಳನ್ನು ಪದಗಳನ್ನು ಗುರುತಿಸದೆ ಅಕ್ಕಪಕ್ಕದಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>ಆವೃತ್ತಿ %1 ರ %2 ಭಾಷೆಯನ್ನು ಓದಲು ನಿಮಗೆ ಅನುಮತಿ ಇಲ್ಲ.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>ಆವೃತ್ತಿ %1 ರಲ್ಲಿ %2 ಭಾಷೆ ಇಲ್ಲ.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>ಹಳೆಯ ಆವೃತ್ತಿಯ ಭಾಷೆ</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>ಹೊಸ ಆವೃತ್ತಿಯ ಭಾಷೆ</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ಎರಡು ಅನುವಾದಗಳ ಹೋಲಿಕೆ admin4 ವಿನ್ಯಾಸದಲ್ಲಿ ಲಭ್ಯವಿದೆ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/multiedit</name>
@@ -14962,6 +15014,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>ಅತ್ಯಂತ ಹೊಸ ವಿಷಯ, ಪರಿಶೀಲನೆಗಾಗಿ ತಡೆಹಿಡಿಯಲಾದದ್ದು, ಮತ್ತು ಆಯ್ಕೆಯ ಮೇಲಿನ ಕ್ರಿಯೆಗಳು.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>ನನ್ನ ಅಧಿಸೂಚನೆ ಚಾನೆಲ್‌ಗಳು</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>ಪ್ರತಿಯೊಂದು ರೀತಿಯ ಅಧಿಸೂಚನೆಯನ್ನು ನೀವು ಎಲ್ಲಿ ಪಡೆಯುತ್ತೀರಿ: ಇ-ಮೇಲ್ ಮತ್ತು ಇನ್ನಷ್ಟು.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -15458,6 +15518,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>ಕರ್ನಲ್ ಮತ್ತು ವಿಸ್ತರಣೆಗಳ ಪ್ರತಿಯೊಂದು ಡೇಟಾ ಪ್ರಕಾರ, ಮತ್ತು ವರ್ಗಗಳು ಹಾಗೂ ವಿಷಯ ಅದನ್ನು ಹೇಗೆ ಬಳಸುತ್ತವೆ.</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ಟೆಲಿಮೆಟ್ರಿ</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>ಸ್ಥಾಪನೆಯು install.exponential.earth ಗೆ ಏನನ್ನು ವರದಿ ಮಾಡುತ್ತದೆ, ಕೊನೆಯ ವರದಿ ಮತ್ತು ಸ್ವಿಚ್.</translation>
     </message>
 </context>
 <context>
@@ -19174,6 +19242,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>ಸರಿ ರಫ್ತನ್ನು ಉಳಿಸಿ RSS ಪಟ್ಟಿಗೆ ಹಿಂತಿರುಗುತ್ತದೆ. ರದ್ದುಮಾಡು ರಫ್ತನ್ನು ತೆರೆದ ನಂತರ ಮಾಡಿದ ಎಲ್ಲ ಬದಲಾವಣೆಗಳನ್ನು, ಸೇರಿಸಿದ ಅಥವಾ ತೆಗೆದ ಮೂಲಗಳನ್ನೂ ಒಳಗೊಂಡಂತೆ, ತ್ಯಜಿಸಿ ಪಟ್ಟಿಗೆ ಹಿಂತಿರುಗುತ್ತದೆ.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>ಆಬ್ಜೆಕ್ಟ್ ಹೆಸರು</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>RSS ರಫ್ತು ನಮೂದಿನ ಶೀರ್ಷಿಕೆಯಾಗಿ ರಫ್ತು ಮಾಡಬೇಕಾದ ಗುಣಲಕ್ಷಣವನ್ನು ಅಥವಾ ಆಬ್ಜೆಕ್ಟ್ ಹೆಸರನ್ನು (ಕ್ಲಾಸ್ ಹೆಸರಿನ ಮಾದರಿಯಿಂದ ನಿರ್ಮಿಸಲಾದ ಪೂರ್ಣ ಹೆಸರು) ಆಯ್ಕೆ ಮಾಡಲು ಈ ಡ್ರಾಪ್-ಡೌನ್ ಬಳಸಿ.</translation>
     </message>
 </context>
 <context>
@@ -45094,6 +45170,10 @@ If you want to send comments to the approver or view the status use the URL belo
         <source>Toggle selection</source>
         <translation>ಆಯ್ಕೆಯನ್ನು ಟಾಗಲ್ ಮಾಡು</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>ಎರಡು ಅನುವಾದಗಳ ಹೋಲಿಕೆ admin4 ವಿನ್ಯಾಸದಲ್ಲಿ ಲಭ್ಯವಿದೆ.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -58279,6 +58359,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Interface languages</source>
         <translation>ಇಂಟರ್‌ಫೇಸ್ ಭಾಷೆಗಳು</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ಟೆಲಿಮೆಟ್ರಿ</translation>
     </message>
 </context>
 <context>
@@ -87491,6 +87575,354 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>ಪ್ರಕಟಣೆಯ ನಂತರ WebP ಮತ್ತು AVIF ಪ್ರಕಾರಗಳನ್ನೂ ಮಾಡಿ.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ಅಧಿಸೂಚನೆಗಳು</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>ಅಧಿಸೂಚನೆಗಳು: %count ಹೊಸವು</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>ವಿಷಯ ಇನ್ನು ಮುಂದೆ ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>ಈ ವಿಷಯವನ್ನು ಓದಲು ನಿಮಗೆ ಇನ್ನು ಮುಂದೆ ಅನುಮತಿ ಇಲ್ಲ.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>ಅಜ್ಞಾತ ಅಧಿಸೂಚನೆ</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>ಅಜ್ಞಾತ ಪ್ರಕಾರದ ಅಧಿಸೂಚನೆ</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>ತೆರೆಯಿರಿ</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>ಚಾನೆಲ್‌ಗಳು</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>ಅಧಿಸೂಚನೆಗಳು</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>ಎಲ್ಲಾ ಅಧಿಸೂಚನೆಗಳು</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>ಹೊಸ ಅಧಿಸೂಚನೆಗಳಿಲ್ಲ</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>ವಜಾಗೊಳಿಸಿ</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>ಪ್ರಕಾರ</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>ಎಲ್ಲಾ ಪ್ರಕಾರಗಳು</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ಸ್ಥಿತಿ</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ಎಲ್ಲಾ</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>ಓದದಿರುವುದು</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>ಓದಿದ್ದು</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>ಇಂದ</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>ವರೆಗೆ</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>ಫಿಲ್ಟರ್ ಅನ್ವಯಿಸಿ</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count ಅಧಿಸೂಚನೆಗಳು</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>ಎಲ್ಲವನ್ನೂ ಓದಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>ಸ್ಥಿತಿ</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>ಶೀರ್ಷಿಕೆ</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>ಪಠ್ಯ</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>ದಿನಾಂಕ</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>ಕ್ರಿಯೆಗಳು</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>ಹೊಸದು</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>ಓದಿಲ್ಲ ಎಂದು ಗುರುತಿಸಿ</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>ಓದಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>ಅಳಿಸಿ</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>ಈ ಅಧಿಸೂಚನೆಯನ್ನು ಅಳಿಸಬೇಕೆ?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>ಯಾವುದೇ ಅಧಿಸೂಚನೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>ಫಿಲ್ಟರ್‌ಗೆ ಯಾವುದೂ ಹೊಂದಿಕೆಯಾಗುವುದಿಲ್ಲ, ಅಥವಾ ನಿಮಗೆ ಇನ್ನೂ ಏನನ್ನೂ ಕಳುಹಿಸಲಾಗಿಲ್ಲ.</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>ಅಧಿಸೂಚನೆ ಚಾನೆಲ್‌ಗಳು</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>ಪ್ರತಿಯೊಂದು ರೀತಿಯ ಅಧಿಸೂಚನೆಯನ್ನು ಎಲ್ಲಿಗೆ ಕಳುಹಿಸಬೇಕೆಂದು ಈ ಸೈಟ್ ನಿರ್ಧರಿಸುತ್ತದೆ. ನಿಮ್ಮ ಖಾತೆಗೆ ಬೇಡವಾದ ಚಾನೆಲ್‌ಗಳನ್ನು ಇಲ್ಲಿ ಆಫ್ ಮಾಡಬಹುದು. ಆಡಳಿತದಲ್ಲಿನ ಅಧಿಸೂಚನೆಗಳ ಪಟ್ಟಿ ಯಾವಾಗಲೂ ಆನ್ ಆಗಿರುತ್ತದೆ.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>ಆಡಳಿತದಲ್ಲಿನ ಪಟ್ಟಿ</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>ಇ-ಮೇಲ್</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>ಬ್ರೌಸರ್ ಸೂಚನೆ</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>ಲಾಗ್</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>ಚಾಟ್</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>ಪುಶ್</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>ನಿಮ್ಮ ಆಯ್ಕೆಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>ನಿಮ್ಮ ಕೆಲವು ಆಯ್ಕೆಗಳನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಈಗ ಏನು ಸಂಗ್ರಹವಾಗಿದೆ ಎಂಬುದನ್ನು ಪುಟ ತೋರಿಸುತ್ತದೆ.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>ಯಾವುದೇ ಅಧಿಸೂಚನೆ ಪ್ರಕಾರಗಳಿಲ್ಲ</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>ಈ ಸೈಟ್ ಸದ್ಯಕ್ಕೆ ಯಾವುದೇ ಅಧಿಸೂಚನೆಗಳನ್ನು ಕಳುಹಿಸುವುದಿಲ್ಲ.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>ಸದ್ಯಕ್ಕೆ ಬದಲಾಯಿಸಲು ಏನೂ ಇಲ್ಲ: ಈ ಸೈಟ್ ಪ್ರತಿಯೊಂದು ರೀತಿಯ ಅಧಿಸೂಚನೆಯನ್ನು ಪಟ್ಟಿಗೆ ಮಾತ್ರ ಕಳುಹಿಸುತ್ತದೆ.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>ಅಧಿಸೂಚನೆಯ ಪ್ರಕಾರ</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>ಚಾನೆಲ್‌ಗಳು</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind ಗಾಗಿ ಚಾನೆಲ್‌ಗಳು</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>ಯಾವಾಗಲೂ ಆನ್</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>ಈ ಸೈಟ್‌ನಲ್ಲಿ ಹೊಂದಿಸಲಾಗಿಲ್ಲ</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>ನನ್ನ ಆಯ್ಕೆಗಳನ್ನು ಉಳಿಸಿ</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>ಟೆಲಿಮೆಟ್ರಿ</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential ಅನ್ನು ಸ್ಥಾಪಿಸಿದಾಗ ಅಥವಾ ಅಪ್‌ಗ್ರೇಡ್ ಮಾಡಿದಾಗ, ಅದು ಅದನ್ನು install.exponential.earth ಗೆ ಅನಾಮಧೇಯವಾಗಿ ವರದಿ ಮಾಡುತ್ತದೆ, ಅಲ್ಲಿ ಒಟ್ಟು ಮೊತ್ತಗಳು ಸಾರ್ವಜನಿಕವಾಗಿವೆ. ವರದಿಯು ರನ್‌ಗಾಗಿ ಯಾದೃಚ್ಛಿಕ ಐಡಿ, ಸ್ಥಾಪನೆಯ ಮಾರ್ಗ, ಆವೃತ್ತಿ, ಹಂತಗಳು, ಫಲಿತಾಂಶ, PHP ಆವೃತ್ತಿ ಮತ್ತು ಡೇಟಾಬೇಸ್ ಪ್ರಕಾರವನ್ನು ಒಳಗೊಂಡಿರುತ್ತದೆ: ಯಾವುದೇ ವಿಳಾಸ, ಹೋಸ್ಟ್ ಹೆಸರು, ಪಾತ್, ಸೈಟ್ ಹೆಸರು, ಬಳಕೆದಾರ ಹೆಸರು, ಇ-ಮೇಲ್ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಇಲ್ಲ.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>ವರದಿಗಳು ಆನ್ ಆಗಿವೆ</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>ವರದಿಗಳು ಆಫ್ ಆಗಿವೆ</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>ಆನ್</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ಆಫ್</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>ಆಂತರಿಕ (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>ಸೆಟ್ಟಿಂಗ್</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>ಪರಿಸರದಿಂದ ಆಫ್ ಮಾಡಲಾಗಿದೆ</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>ವಿಳಾಸ</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>ಯಾವುದೂ ಇಲ್ಲ (TelemetryURL ಒಂದು https:// ವಿಳಾಸವಲ್ಲ)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>ಸ್ಕೀಮಾ</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>ಸಾರ್ವಜನಿಕ ಒಟ್ಟು ಮೊತ್ತಗಳು</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>ವರದಿಗಳನ್ನು ಆಫ್ ಮಾಡಿ</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>ವರದಿಗಳನ್ನು ಆನ್ ಮಾಡಿ</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>ಈ ಸ್ಥಾಪನೆಯ ಕೊನೆಯ ವರದಿ</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>ಉತ್ತರ</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>ಯಾವುದೂ ಇಲ್ಲ (ತಲುಪಲಿಲ್ಲ)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>ಈ ಸ್ಥಾಪನೆಯಿಂದ ಇನ್ನೂ ಯಾವುದೇ ವರದಿ ಕಳುಹಿಸಲಾಗಿಲ್ಲ.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>ವರದಿಯಲ್ಲಿ ನಿಖರವಾಗಿ ಏನಿದೆ</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>ಉದಾಹರಣೆಯಾಗಿ, ಕಮಾಂಡ್ ಲೈನ್‌ನಿಂದ ಒಂದು ಸ್ಥಾಪನೆ (ಪ್ರತಿ ರನ್‌ಗೆ ರನ್ ಐಡಿಯನ್ನು ಹೊಸದಾಗಿ ರಚಿಸಲಾಗುತ್ತದೆ):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>ಸೆಟಪ್ ವಿಝಾರ್ಡ್ ಪ್ರತಿ ಪುಟವನ್ನು ಸರ್ವರ್‌ನಿಂದ ಮತ್ತು ಮತ್ತೊಮ್ಮೆ ಬ್ರೌಸರ್‌ನಿಂದ ವರದಿ ಮಾಡುತ್ತದೆ; ಕಮಾಂಡ್ ಲೈನ್ ಮತ್ತು ಇನ್‌ಸ್ಟಾಲರ್‌ಗಳು ತಮ್ಮ ಆರಂಭ ಮತ್ತು ಫಲಿತಾಂಶವನ್ನು ವರದಿ ಮಾಡುತ್ತವೆ; ಅಪ್‌ಗ್ರೇಡ್ ಮೊದಲಿನ ಮತ್ತು ನಂತರದ ಆವೃತ್ತಿಯನ್ನು ವರದಿ ಮಾಡುತ್ತದೆ. ಪ್ರತಿ ರನ್ ಅನ್ನು ಒಮ್ಮೆ ಮಾತ್ರ ಎಣಿಸಲಾಗುತ್ತದೆ.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>ವರದಿಗಳು ಆನ್ ಆಗಿವೆ.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>ವರದಿಗಳು ಆಫ್ ಆಗಿವೆ: ಈ ಸ್ಥಾಪನೆಯಿಂದ ಏನನ್ನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>ಸೆಟ್ಟಿಂಗ್ ಅನ್ನು %file ಗೆ ಬರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name ಅವರು %since ರಿಂದ ಇದನ್ನು ಸಂಪಾದಿಸುತ್ತಿದ್ದಾರೆ. ಲಾಕ್ %expires ಕ್ಕೆ ಕೊನೆಗೊಳ್ಳುತ್ತದೆ.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>ಲಾಕ್ ಮುರಿದು ಸಂಪಾದಿಸಿ</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>ನಿಮ್ಮ ಸಂಪಾದನೆ ಲಾಕ್ ಅನ್ನು ನಿರ್ವಾಹಕರು ಮುರಿದಿದ್ದಾರೆ. ಪ್ರಕಟಿಸುವ ಮೊದಲು ಆಬ್ಜೆಕ್ಟ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name ಅವರು %expires ವರೆಗೆ ಸಂಪಾದನೆ ಲಾಕ್ ಹೊಂದಿದ್ದಾರೆ. ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ನಿಮ್ಮ ಕರಡಿನಲ್ಲಿ ಉಳಿಯುತ್ತವೆ.</translation>
     </message>
 </context>
 </TS>

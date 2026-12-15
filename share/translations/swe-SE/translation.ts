@@ -4508,6 +4508,58 @@
         <source>No version was removed</source>
         <translation>Ingen version togs bort</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>Version %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Det här fältet visas bara i den löpande layouten.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Sida vid sida</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Fält</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Gemensamt för alla språk</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Finns inte i den här versionen</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Identiskt på båda språken</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>De två språken visas bredvid varandra, utan att ord markeras.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Du får inte läsa språket %2 i version %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Version %1 har inte språket %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Den äldre versionens språk</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Den nyare versionens språk</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Jämförelse av två översättningar finns i designen admin4.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/pendinglist</name>
@@ -15406,6 +15458,14 @@ Obs: Paketen avinstalleras inte.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Det nyaste innehållet, det som hålls kvar för granskning, och åtgärder för ett urval.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Mina aviseringskanaler</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Var du får varje typ av avisering: e-post med mera.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -15906,6 +15966,14 @@ Obs: Paketen avinstalleras inte.</translation>
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Varje datatyp i kärnan och tilläggen, och hur klasserna och innehållet använder den.</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Vad installationen rapporterar till install.exponential.earth, den senaste rapporten och reglaget.</translation>
     </message>
 </context>
 <context>
@@ -19180,6 +19248,14 @@ Obs: Paketen avinstalleras inte.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK sparar exporten och går tillbaka till RSS-listan. Avbryt kastar alla ändringar sedan exporten öppnades, även tillagda eller borttagna källor, och går tillbaka till listan.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Objektnamn</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Använd den här listrutan för att välja attributet som ska exporteras som titel på posten i RSS-exporten, eller objektnamnet (hela namnet, byggt från klassens namnmönster).</translation>
     </message>
 </context>
 <context>
@@ -38023,6 +38099,10 @@ Om du vill skicka kommentarer till personen som godkänner eller visa statusen, 
         <source>Toggle selection</source>
         <translation>Växla markering</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Jämförelse av två översättningar finns i designen admin4.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -51221,6 +51301,10 @@ Du måste ändra nodens klass med hjälp av bytesfunktionen.</translation>
     <message>
         <source>Interface languages</source>
         <translation>Gränssnittsspråk</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
     </message>
 </context>
 <context>
@@ -88796,6 +88880,354 @@ Du måste ändra nodens klass med hjälp av bytesfunktionen.</translation>
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>Skapa även WebP- och AVIF-varianterna efter publicering.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Aviseringar</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Aviseringar: %count nya</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Innehållet finns inte längre.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Du får inte längre läsa det här innehållet.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Okänd avisering</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Avisering av okänd typ</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Öppna</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanaler</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Aviseringar</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Alla aviseringar</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Inga nya aviseringar</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Avfärda</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Typ</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Alla typer</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tillstånd</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Alla</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Olästa</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Lästa</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Från</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Till</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Använd filter</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count aviseringar</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Markera alla som lästa</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Titel</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Text</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Datum</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Åtgärder</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Ny</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Markera som oläst</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Markera som läst</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Ta bort</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Ta bort den här aviseringen?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Inga aviseringar hittades</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Inget matchar filtret, eller så har inget skickats till dig ännu.</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Aviseringskanaler</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Den här webbplatsen bestämmer vart varje typ av avisering skickas. Här kan du stänga av de kanaler du inte vill ha för ditt konto. Listan med aviseringar i administrationen är alltid på.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Lista i administrationen</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-post</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Webbläsarnotis</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Logg</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chatt</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Dina val har sparats.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Några av dina val kunde inte sparas. Sidan visar vad som är lagrat nu.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Inga aviseringstyper</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Den här webbplatsen skickar inga aviseringar just nu.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Inget att ändra just nu: den här webbplatsen skickar varje typ av avisering bara till listan.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Typ av avisering</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanaler</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanaler för %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Alltid på</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Inte konfigurerat på den här webbplatsen</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Spara mina val</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>När Exponential installeras eller uppgraderas rapporteras det anonymt till install.exponential.earth, där summorna är offentliga. En rapport innehåller ett slumpmässigt id för körningen, installationsvägen, versionen, stegen, resultatet, PHP-versionen och databastypen: ingen adress, inget värdnamn, ingen sökväg, inget webbplatsnamn, användarnamn, e-post eller lösenord.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Rapporterna är på</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Rapporterna är av</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>På</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Av</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Intern (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Inställning</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Avstängt av miljön</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adress</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>ingen (TelemetryURL är inte en https://-adress)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Schema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Offentliga summor</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Stäng av rapporter</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Slå på rapporter</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Den senaste rapporten från den här installationen</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>svar</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>inget (nåddes inte)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Ingen rapport har skickats från den här installationen ännu.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Exakt vad en rapport innehåller</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>En installation från kommandoraden, som exempel (körnings-id:t skapas på nytt för varje körning):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Installationsguiden rapporterar varje sida från servern och en gång till från webbläsaren; kommandoraden och installationsprogrammen rapporterar sin start och sitt resultat; en uppgradering rapporterar versionen före och efter. Varje körning räknas en gång.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Rapporterna är på.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Rapporterna är av: ingenting skickas från den här installationen.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Inställningen kunde inte skrivas till %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name har redigerat detta sedan %since. Låset upphör %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Bryt låset och redigera</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Ditt redigeringslås bröts av en administratör. Kontrollera objektet innan du publicerar.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name har redigeringslåset till %expires. Dina ändringar finns kvar i ditt utkast.</translation>
     </message>
 </context>
 </TS>
