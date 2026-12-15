@@ -70,6 +70,8 @@ nginx with PHP-FPM keep working as before.
 - [Quality checks: git hooks, file manifest, code style and PHPStan](quality-checks.md)
 - [Exponential Components: the kernel's libraries, forked from Zeta Components](expcomponents.md):
   `se7enxweb/expcomponents-*` under Apache 2.0, the same `ezc` classes, the package map and the history
+- [Exponential Components on PHP 8.6](expcomponents-php86.md): what was tested, what changed in each package,
+  where problems could still appear and how to find and report them
 - [Cache clears that move directories aside](cache-clear-rename-aside.md)
 - [Keep the content and INI caches in Redis or Valkey](valkey-cache-hooks.md)
 - [Static cache generator](static-cache-generator.md)

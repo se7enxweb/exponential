@@ -297,6 +297,8 @@ This is not legal advice; ask counsel about your own distribution.
   be moved.
 - **Code:** a pull request to the fork, with a test. How to clone, run the tests on several PHP versions and write the
   commit message: [Contributing to Exponential Components](../../guides/contributing-to-expcomponents.md).
+- **PHP 8.6:** every package is tested on PHP 8.6 since its release of 2026-12-15. What was checked, what changed
+  and where problems could still appear: [Exponential Components on PHP 8.6](expcomponents-php86.md).
 
 ## Modernization: the intent
 
@@ -342,6 +344,7 @@ project's. The prefix `exp` is the one Exponential uses for its own code.
 - [Upgrade notes: the switch to Exponential Components](../../bc/6.0/expcomponents.md)
 - [Specification: the Exponential Components packages and what the kernel uses them for](../../specifications/6.0/expcomponents-packages.md)
 - [Contributing to Exponential Components](../../guides/contributing-to-expcomponents.md)
+- [Exponential Components on PHP 8.6](expcomponents-php86.md)
 - [Upstream projects and forks](../../help/ecosystem/php-stack/upstream-projects-and-forks.md)
 - [Third-party components and their licenses](../../help/bundlers/third-party-components-and-their-licenses.md)
 - [Copyright and copyleft](../../help/copyright-and-copyleft.md)

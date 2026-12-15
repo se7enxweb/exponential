@@ -7099,7 +7099,7 @@ f5132156a14ca2bfc828685864f93610  doc/eng-us/features/5.4/configurable_dfs_clust
 c1e6f7140df76368c9e37c8e9cd04636  doc/eng-us/features/5.4/event.txt
 f419d28c3a4373456e07228fe7a92255  doc/eng-us/features/5.90/README.md
 79726a141ab55b1f07b48c692d681dd3  doc/eng-us/features/5.90/event.md
-628566e86f9ef47a5f76d3577ee13eb7  doc/eng-us/features/6.0/README.md
+586936d8857961d457e44fa10693ba5f  doc/eng-us/features/6.0/README.md
 f55de11d14ed02bbc6737bf957afba48  doc/eng-us/features/6.0/about-and-package-pages.md
 36a71395fa49ed9a5d57c795b275c841  doc/eng-us/features/6.0/access-and-cache-filters.md
 c8c82226e2ad84aaddb04a5964a53c40  doc/eng-us/features/6.0/access-array-prefetch.md
@@ -7143,7 +7143,8 @@ fe706ad129c921a5ec4d194fa6745051  doc/eng-us/features/6.0/editor-account-approva
 c5efbdd362ad6370abdcf053a6f5cd9d  doc/eng-us/features/6.0/exp-adminui.md
 d5595ab6ae6776be882417841beb8fb8  doc/eng-us/features/6.0/exp-debug-bar.md
 d9177e42ef957029c160b94a0b7e6363  doc/eng-us/features/6.0/exp-ini-command.md
-e0b0803484e15668d7715aafa173b748  doc/eng-us/features/6.0/expcomponents.md
+748b51f766ba6c574586ce6824785442  doc/eng-us/features/6.0/expcomponents.md
+eb9491438fbf16eeeac9cd6c3abda4b7  doc/eng-us/features/6.0/expcomponents-php86.md
 cdaa2bb3d18adb65c7aa5f5cbc16b001  doc/eng-us/features/6.0/exponential-tron-mcp-server.md
 ac55ec9c4caa5425b7c20230440f9026  doc/eng-us/features/6.0/extension-list-and-downloads.md
 b35cf8140a2f26d5e3488661f148506d  doc/eng-us/features/6.0/extension-loading-order.md
