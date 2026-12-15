@@ -374,7 +374,7 @@ class ezpLiteSpeedCache
             'scope' => ezpHttpCacheContract::SCOPE_ALL, 'cached' => true, 'registered' => $registered, 'cookies' => $_COOKIE,
             'method' => $_SERVER['REQUEST_METHOD'] ?? 'GET', 'post' => !empty( $_POST ), 'result' => $view['result'] ?? array() ) );
         if ( $bypass === null )
-            $bypass = ezpHttpCacheListener::uncacheableReasonOf( $html, true );
+            $bypass = ezpHttpCacheListener::uncacheableReasonOf( $html );
         $setCookie = false;
         foreach ( headers_list() as $h )
         {
