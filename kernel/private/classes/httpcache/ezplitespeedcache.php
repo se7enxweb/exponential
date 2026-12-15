@@ -170,7 +170,7 @@ class ezpLiteSpeedCache
         {
             if ( @file_put_contents( $tokenFile, bin2hex( random_bytes( 32 ) ) . "\n" ) === false )
                 return false;
-            @chmod( $tokenFile, 0600 );
+            @chmod( $tokenFile, eZFile::fileMode( 0600 ) );
         }
         foreach ( self::installSettings( $siteURL, $siteaccess, realpath( $tokenFile ) ?: $tokenFile ) as $file => $groups )
         {
