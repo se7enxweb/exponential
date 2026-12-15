@@ -434,12 +434,11 @@ jobs:
             exit 1
           fi
 
-      # --ignore-platform-req=php: se7enxweb/tron 0.0.0.18 (the MCP server layer) still declares php <8.6, so a plain
-      # install on PHP 8.6 is refused until tron is released with PHP 8.6 in its range.
+      # A plain production install, as a site runs it: every required package allows PHP 8.6 (tron from 0.0.0.19).
       - name: Install the production dependencies with PHP 8.6
         run: |
           for attempt in 1 2 3; do
-            composer install --no-dev --prefer-dist --no-progress --no-interaction --ignore-platform-req=php && exit 0
+            composer install --no-dev --prefer-dist --no-progress --no-interaction && exit 0
             echo "::warning::composer install failed (attempt $attempt of 3)"
             sleep $((attempt * 15))
           done
