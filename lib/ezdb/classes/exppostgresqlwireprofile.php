@@ -76,8 +76,9 @@ class expPostgreSQLWireProfile
      * nextval('...'), bit_reversed: Spanner's); sequence_cache (the CACHE of a new sequence); currval (whether the
      * session's currval() gives a new id); returning (INSERT ... RETURNING); pgcrypto (digest() is there by
      * default); md5 (md5() is there); transactional_ddl; for_update (outside an explicit transaction);
-     * limit_all (LIMIT ALL); serializable_default; session (statements sent after every connect); retries (single
-     * statements sent again after 40001); connect_attempts; connect_wait_ms (doubled per attempt); connect_timeout
+     * limit_all (LIMIT ALL); limit_max (the LIMIT that stands for none where LIMIT ALL is missing);
+     * serializable_default; session (statements sent after every connect); retries (single statements sent again
+     * after 40001); connect_attempts; connect_wait_ms (doubled per attempt); connect_timeout
      * (seconds); pooler (none, or the mode the host or port says); replica_check (wal_receiver: the replica must be
      * streaming; in_recovery: a replica in recovery is enough); version_pattern (finds the version in version());
      * types (standard type => this database's type, where it differs); notes; extension (the extension that tells
@@ -116,6 +117,7 @@ class expPostgreSQLWireProfile
             'transactional_ddl' => true,
             'for_update' => true,
             'limit_all' => true,
+            'limit_max' => '9223372036854775807',
             'serializable_default' => false,
             'session' => array(),
             'retries' => 0,
@@ -304,7 +306,7 @@ class expPostgreSQLWireProfile
                 'inline_primary_key' => true, 'named_primary_key' => false, 'secondary_indexes' => false, 'alter_table_only' => false,
                 'index_method' => '', 'catalog' => 'information_schema', 'table_schema' => 'doc',
                 'sequences' => 'none', 'currval' => false, 'returning' => true, 'md5' => false, 'transactional_ddl' => false,
-                'transactions' => false, 'for_update' => false, 'limit_all' => false, 'replica_check' => 'none',
+                'transactions' => false, 'for_update' => false, 'limit_all' => false, 'limit_max' => '2147483647', 'replica_check' => 'none',
                 'version_pattern' => '/^CrateDB ([0-9][0-9.]*)/',
                 'notes' => array( 'No sequences or transactions: ids come from the writer, BEGIN and COMMIT are accepted and do nothing',
                                   'Every column is indexed; CREATE INDEX does not exist',

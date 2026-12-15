@@ -646,9 +646,13 @@ class expPostgreSQLWireDB extends eZPostgreSQLDB
         if ( $this->Profile['limit_syntax'] === 'questdb' )
             return $this->questLimit( $sql, ( $limit === false || $limit === null ) ? -1 : (int)$limit, (int)$offset );
         $sql = parent::sqlLimit( $sql, $limit, $offset );
-        // Spanner has no LIMIT ALL: an offset without a limit takes the largest number
+        // Spanner and CrateDB have no LIMIT ALL: an offset without a limit takes the largest number the engine
+        // takes (CrateDB's LIMIT is an integer: 2147483647)
         if ( $sql !== null && !$this->Profile['limit_all'] )
-            $sql = preg_replace( '/\nLIMIT ALL( OFFSET \d+)$/', "\nLIMIT 9223372036854775807\$1", $sql );
+        {
+            $max = isset( $this->Profile['limit_max'] ) ? (string)$this->Profile['limit_max'] : '9223372036854775807';
+            $sql = preg_replace( '/\nLIMIT ALL( OFFSET \d+)$/', "\nLIMIT $max\$1", $sql );
+        }
         return $sql;
     }
 
