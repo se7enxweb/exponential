@@ -30114,7 +30114,7 @@ bb55605f0c73bddb522d4d64444dc239  share/transformations/basic.tr
 d5c334f14c87b83b0c6a47157af83efa  share/translations/afr-ZA/GUIDE.md
 094cd64355491589590b66714be137e6  share/translations/afr-ZA/translation.ts
 0c5bb520db5c1bd36f19b48c18c5bd6b  share/translations/aka-GH/GUIDE.md
-206dab60f1e7ffd459603b653ac90604  share/translations/aka-GH/translation.ts
+793df254f2d3771074a607a52aaced6c  share/translations/aka-GH/translation.ts
 701e0af278ff9312f52270cb908a2b2b  share/translations/amh-ET/GUIDE.md
 ca8c8661a5c7f46c9e2504ece4b12610  share/translations/amh-ET/translation.ts
 f4dedb91b5a4947a924f83af7d6d02bc  share/translations/ara-SA/GUIDE.md
@@ -30148,7 +30148,7 @@ a5db3f8553a880bc345ebfef352afe04  share/translations/bul-BG/translation.ts
 0bf0b442683dfc6d5a3bea03d607e630  share/translations/cat-ES/GUIDE.md
 600879acca4ad116c6aca592bd324ed3  share/translations/cat-ES/translation.ts
 c232b8c83d581aff716177600b380384  share/translations/ceb-PH/GUIDE.md
-daa5e4e2a32057d05a9fb1fb634d757d  share/translations/ceb-PH/translation.ts
+c56f14fe58d043a9ddc128f7c0b05f18  share/translations/ceb-PH/translation.ts
 b62c57dae8e8d30fa4f64a0f217a409e  share/translations/che-RU/GUIDE.md
 bc47fb77b59eac40d0f3381d9e29dbb1  share/translations/che-RU/translation.ts
 64e8cac9cd0dca1ea0e06beef09ce0cb  share/translations/chi-CN/GUIDE.md
@@ -30190,7 +30190,7 @@ ca78de690b6c422e72e4fca5259cd563  share/translations/esl-MX/translation.ts
 65fc645302a48ed19f68a38ad63e0d57  share/translations/eus-ES/GUIDE.md
 383e56f5393547f27431353ece769beb  share/translations/eus-ES/translation.ts
 ab1c8c1af9dff81f1edb89d534e39e11  share/translations/ewe-GH/GUIDE.md
-6a0e8b5dffd5fabc872cfb1a011b3dcb  share/translations/ewe-GH/translation.ts
+1f6caafa087dc012f34aa17c28c4a9a0  share/translations/ewe-GH/translation.ts
 fb9df128402f50013f6923f599ec096e  share/translations/fao-FO/GUIDE.md
 eb02b997afa926fcbe3d10c9893d939e  share/translations/fao-FO/translation.ts
 ff3e4f191d3249ca89f013f8a38a1a01  share/translations/fas-AF/GUIDE.md
@@ -30198,13 +30198,13 @@ bb0831fd7fda1a6b8aa22786452a29cb  share/translations/fas-AF/translation.ts
 0997403771a794ade5ecf62ffffa65e1  share/translations/fas-IR/GUIDE.md
 29f144e2122a123a132db8e30ab56fcd  share/translations/fas-IR/translation.ts
 ba4802ede896dca0eae7c32e2b887aa0  share/translations/fil-PH/GUIDE.md
-186547cd0c9a3631ce1d5352b1082c17  share/translations/fil-PH/translation.ts
+32dd7d05b5d79b75306c28ef16f74e18  share/translations/fil-PH/translation.ts
 be720659423cf9321d6f006e66e11bdf  share/translations/fin-FI/GUIDE.md
 8b4b0d8aa656db8ca5dd0ef737ae3a0b  share/translations/fin-FI/translation.ts
 dbb7dfec95cf245248c9ac4be9d891b1  share/translations/fre-FR/GUIDE.md
 7130ecf2edda62c9947798730b021eca  share/translations/fre-FR/translation.ts
 26a4d5ebaee399e4988daf6ee5215c6a  share/translations/fry-NL/GUIDE.md
-863ddaee8fc47e402686f41f59d6e954  share/translations/fry-NL/translation.ts
+8198d64ab78164aaa976a9fd13b0ed60  share/translations/fry-NL/translation.ts
 509cfd28e6d7f98c30dfb3c79aa1edf9  share/translations/ful-SN/GUIDE.md
 b5be6105b54feb08b90d811fd653f70d  share/translations/ful-SN/translation.ts
 ccf8758ef6ea0b6f639323dd1573c204  share/translations/ger-DE/GUIDE.md
@@ -30222,7 +30222,7 @@ e9f01d19ac0fa7f5624d52d8ee232274  share/translations/grn-PY/GUIDE.md
 2747639e72f5c03164012c50c5a4ea7f  share/translations/guj-IN/GUIDE.md
 9a24746715c3234a1c405d1bdf11e2b0  share/translations/guj-IN/translation.ts
 ba822caad5c7bee70de2e947a7892621  share/translations/hau-NG/GUIDE.md
-be6086bc5f34984889848aae4ed61b51  share/translations/hau-NG/translation.ts
+5b010ef59bc804e06870e46d0bdf3e0b  share/translations/hau-NG/translation.ts
 2c061cf76a1da8db35e1c244f70ef8d5  share/translations/haw-US/GUIDE.md
 989907b4efac60d064d8809594c2717c  share/translations/haw-US/translation.ts
 87b4a180361f777494fa3264688096e5  share/translations/heb-IL/GUIDE.md
@@ -30264,7 +30264,7 @@ f02c927eb946083fafa0a180811a8537  share/translations/kaz-KZ/translation.ts
 8cd1e7b3bff589fa62b5108b84baaad3  share/translations/khm-KH/GUIDE.md
 89514762a27b01c57b27f0b8a599e862  share/translations/khm-KH/translation.ts
 ab8b0b0b58851fc6640f124d905df75d  share/translations/kik-KE/GUIDE.md
-60c6458522878674a49cb6aa1b9c4a9e  share/translations/kik-KE/translation.ts
+34f1c3194809a4914db7abe0371e7895  share/translations/kik-KE/translation.ts
 6b38b3553cceec97f12ba185d05800c1  share/translations/kin-RW/GUIDE.md
 1fa71ec5c453af1bdd22e97b307a04d2  share/translations/kin-RW/translation.ts
 b7f543be5cde1e223ee9e17ab0e1b098  share/translations/kir-KG/GUIDE.md
@@ -30290,7 +30290,7 @@ d816ca75f3f4c4afcad048d4aaee7244  share/translations/lat-VA/GUIDE.md
 59275a25f5852c9653cf578bba7fa5d3  share/translations/ltz-LU/GUIDE.md
 a3bf7b82b4d7faa5330234c8b490c4a7  share/translations/ltz-LU/translation.ts
 6b6448a50fc97558c3f36f7055fecf92  share/translations/lug-UG/GUIDE.md
-3a2343ef058a461f51ede9fe5be8903c  share/translations/lug-UG/translation.ts
+d13623d28ae53732d176d46ee7182a7e  share/translations/lug-UG/translation.ts
 a1e4e21417ec3c9792cc6cf9e2b99a6a  share/translations/mai-IN/GUIDE.md
 46d6558a307fff722d46dd379ff589f2  share/translations/mai-IN/translation.ts
 92a4cf7f5fa06b69906781058c5d05cf  share/translations/mal-IN/GUIDE.md
@@ -30329,7 +30329,7 @@ ec796980088d009d4fb25f942a7e4bff  share/translations/orm-ET/translation.ts
 26867a6032e744df9605eb5d1a081c84  share/translations/pan-IN/GUIDE.md
 a27c973e8a2ead2de01299609d101cd0  share/translations/pan-IN/translation.ts
 3ae6dd158772b659d45b6da1da8c83f2  share/translations/pcm-NG/GUIDE.md
-f62bf8dc829dbf0648641b1785e55171  share/translations/pcm-NG/translation.ts
+1a75cc8e6bf948f15cb07e36314cd568  share/translations/pcm-NG/translation.ts
 2473b2c49ae8889186f8abca9e6ad043  share/translations/pnb-PK/GUIDE.md
 85d1f25d05d675fcceeac370be6fb651  share/translations/pnb-PK/translation.ts
 225599684aa7710cda5a49538102f164  share/translations/pol-PL/GUIDE.md
@@ -32507,7 +32507,7 @@ bb57993b1d110100fe1526d2b9a985de  tests/tests/lib/ezi18n/expChineseHongKongFallb
 497722a5fd5f8624049db3bea0d408b7  tests/tests/lib/ezi18n/expSpanishTuFormTest.php
 14eed42a0ea619cad59fa62d1fba8146  tests/tests/lib/ezi18n/expTranslationMeaningTest.php
 7141a8a790cca80a49d609168a123b40  tests/tests/lib/ezi18n/expTranslationQualityTest.php
-88040904b31a5b4511ab47eaad93740c  tests/tests/lib/ezi18n/translation-identical-allowlist.json
+8a18b7602e059f0fa124b17163bdf962  tests/tests/lib/ezi18n/translation-identical-allowlist.json
 99d562ea5691945a73f1649c6b7cc76b  tests/tests/lib/ezimage/data/andernach.jpg
 e20e34d1b6a2efc798e50ebbabee680d  tests/tests/lib/ezimage/data/svg/badge.svg
 b8c98ff2af8dc8e9def7bfe094faeb8b  tests/tests/lib/ezimage/data/svg/chart.svg
