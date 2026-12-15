@@ -87864,7 +87864,7 @@ Nĩũgũkĩrĩrwo nĩ gũcenjia kĩrathi kĩa nodi ũhũthĩrĩte wĩra wa gũti
     </message>
     <message>
         <source>Address</source>
-        <translation>Address</translation>
+        <translation>Anwani</translation>
     </message>
     <message>
         <source>none (TelemetryURL is not an https:// address)</source>
@@ -87872,7 +87872,7 @@ Nĩũgũkĩrĩrwo nĩ gũcenjia kĩrathi kĩa nodi ũhũthĩrĩte wĩra wa gũti
     </message>
     <message>
         <source>Schema</source>
-        <translation>Schema</translation>
+        <translation>Sikima</translation>
     </message>
     <message>
         <source>Public totals</source>

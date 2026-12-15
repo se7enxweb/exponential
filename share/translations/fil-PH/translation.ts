@@ -15523,7 +15523,7 @@ Paalala: Hindi ia-uninstall ang mga package.</translation>
     </message>
     <message>
         <source>Telemetry</source>
-        <translation>Telemetry</translation>
+        <translation>Telemetriya</translation>
     </message>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
@@ -58383,7 +58383,7 @@ Kailangan mong palitan ang class ng node gamit ang swap functionality.</translat
     </message>
     <message>
         <source>Telemetry</source>
-        <translation>Telemetry</translation>
+        <translation>Telemetriya</translation>
     </message>
 </context>
 <context>
@@ -87828,7 +87828,7 @@ Kailangan mong palitan ang class ng node gamit ang swap functionality.</translat
     <name>design/admin/setup/telemetry</name>
     <message>
         <source>Telemetry</source>
-        <translation>Telemetry</translation>
+        <translation>Telemetriya</translation>
     </message>
     <message>
         <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
@@ -87844,11 +87844,11 @@ Kailangan mong palitan ang class ng node gamit ang swap functionality.</translat
     </message>
     <message>
         <source>On</source>
-        <translation>On</translation>
+        <translation>Nakabukas</translation>
     </message>
     <message>
         <source>Off</source>
-        <translation>Off</translation>
+        <translation>Nakasara</translation>
     </message>
     <message>
         <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>

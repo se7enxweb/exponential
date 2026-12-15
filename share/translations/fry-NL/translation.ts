@@ -15523,7 +15523,7 @@ Let op: de pakketten wurde net de-ynstallearre.</translation>
     </message>
     <message>
         <source>Telemetry</source>
-        <translation>Telemetry</translation>
+        <translation>Telemetry-gegevens</translation>
     </message>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
@@ -58383,7 +58383,7 @@ Jo moatte de klasse fan it knooppunt wizigje mei de wikselfunksje.</translation>
     </message>
     <message>
         <source>Telemetry</source>
-        <translation>Telemetry</translation>
+        <translation>Telemetry-gegevens</translation>
     </message>
 </context>
 <context>
@@ -87828,7 +87828,7 @@ Jo moatte de klasse fan it knooppunt wizigje mei de wikselfunksje.</translation>
     <name>design/admin/setup/telemetry</name>
     <message>
         <source>Telemetry</source>
-        <translation>Telemetry</translation>
+        <translation>Telemetry-gegevens</translation>
     </message>
     <message>
         <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>

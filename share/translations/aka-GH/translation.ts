@@ -87864,7 +87864,7 @@ Esɛ sɛ wosesa nkɔmmɔbea no kuo de swap dwumadie no di dwuma.</translation>
     </message>
     <message>
         <source>Address</source>
-        <translation>Address</translation>
+        <translation>Adrɛse</translation>
     </message>
     <message>
         <source>none (TelemetryURL is not an https:// address)</source>

@@ -15523,7 +15523,7 @@ Note: Dem no go uninstall di packages.</translation>
     </message>
     <message>
         <source>Telemetry</source>
-        <translation>Telemetry</translation>
+        <translation>Telemetri</translation>
     </message>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
@@ -58391,7 +58391,7 @@ You go need change di class of di node wit di swap functionality.</translation>
     </message>
     <message>
         <source>Telemetry</source>
-        <translation>Telemetry</translation>
+        <translation>Telemetri</translation>
     </message>
 </context>
 <context>
@@ -87836,7 +87836,7 @@ You go need change di class of di node wit di swap functionality.</translation>
     <name>design/admin/setup/telemetry</name>
     <message>
         <source>Telemetry</source>
-        <translation>Telemetry</translation>
+        <translation>Telemetri</translation>
     </message>
     <message>
         <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
@@ -87860,7 +87860,7 @@ You go need change di class of di node wit di swap functionality.</translation>
     </message>
     <message>
         <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
-        <translation>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+        <translation>Inside (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
     </message>
     <message>
         <source>Setting</source>
@@ -87884,7 +87884,7 @@ You go need change di class of di node wit di swap functionality.</translation>
     </message>
     <message>
         <source>Public totals</source>
-        <translation>Public totals</translation>
+        <translation>Total wey everybody fit see</translation>
     </message>
     <message>
         <source>Turn reports off</source>
@@ -87900,7 +87900,7 @@ You go need change di class of di node wit di swap functionality.</translation>
     </message>
     <message>
         <source>answer</source>
-        <translation>answer</translation>
+        <translation>ansa</translation>
     </message>
     <message>
         <source>none (not reached)</source>

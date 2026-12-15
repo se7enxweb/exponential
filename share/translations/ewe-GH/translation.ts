@@ -15523,7 +15523,7 @@ Nyabiala: Womaɖe agbawo ɖa le ɖoɖoɖi me o.</translation>
     </message>
     <message>
         <source>Telemetry</source>
-        <translation>Telemetry</translation>
+        <translation>Telemetri</translation>
     </message>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
@@ -58383,7 +58383,7 @@ Ele be nàtrɔ kadodoƒe la ƒe hatsotso to trɔtrɔ dɔwɔnu zãzã me.</transl
     </message>
     <message>
         <source>Telemetry</source>
-        <translation>Telemetry</translation>
+        <translation>Telemetri</translation>
     </message>
 </context>
 <context>
@@ -87828,7 +87828,7 @@ Ele be nàtrɔ kadodoƒe la ƒe hatsotso to trɔtrɔ dɔwɔnu zãzã me.</transl
     <name>design/admin/setup/telemetry</name>
     <message>
         <source>Telemetry</source>
-        <translation>Telemetry</translation>
+        <translation>Telemetri</translation>
     </message>
     <message>
         <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
@@ -87872,7 +87872,7 @@ Ele be nàtrɔ kadodoƒe la ƒe hatsotso to trɔtrɔ dɔwɔnu zãzã me.</transl
     </message>
     <message>
         <source>Schema</source>
-        <translation>Schema</translation>
+        <translation>Skema</translation>
     </message>
     <message>
         <source>Public totals</source>

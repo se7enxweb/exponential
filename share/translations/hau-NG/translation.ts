@@ -15521,7 +15521,7 @@ Lura: Ba za a cire shigarwar fakitin ba.</translation>
     </message>
     <message>
         <source>Telemetry</source>
-        <translation>Telemetry</translation>
+        <translation>Telemetiri</translation>
     </message>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
@@ -58362,7 +58362,7 @@ Za a buƙaci a canza rukunin kumburin ta amfani da aikin musanya.</translation>
     </message>
     <message>
         <source>Telemetry</source>
-        <translation>Telemetry</translation>
+        <translation>Telemetiri</translation>
     </message>
 </context>
 <context>
@@ -87807,7 +87807,7 @@ Za a buƙaci a canza rukunin kumburin ta amfani da aikin musanya.</translation>
     <name>design/admin/setup/telemetry</name>
     <message>
         <source>Telemetry</source>
-        <translation>Telemetry</translation>
+        <translation>Telemetiri</translation>
     </message>
     <message>
         <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>

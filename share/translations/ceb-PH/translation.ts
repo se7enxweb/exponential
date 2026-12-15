@@ -15523,7 +15523,7 @@ Hinumdomi: Dili i-uninstall ang mga pakete.</translation>
     </message>
     <message>
         <source>Telemetry</source>
-        <translation>Telemetry</translation>
+        <translation>Telemetriya</translation>
     </message>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
@@ -58383,7 +58383,7 @@ Kinahanglan nimong usbon ang klase sa node gamit ang swap functionality.</transl
     </message>
     <message>
         <source>Telemetry</source>
-        <translation>Telemetry</translation>
+        <translation>Telemetriya</translation>
     </message>
 </context>
 <context>
@@ -87828,7 +87828,7 @@ Kinahanglan nimong usbon ang klase sa node gamit ang swap functionality.</transl
     <name>design/admin/setup/telemetry</name>
     <message>
         <source>Telemetry</source>
-        <translation>Telemetry</translation>
+        <translation>Telemetriya</translation>
     </message>
     <message>
         <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
@@ -87844,15 +87844,15 @@ Kinahanglan nimong usbon ang klase sa node gamit ang swap functionality.</transl
     </message>
     <message>
         <source>On</source>
-        <translation>On</translation>
+        <translation>Buhi</translation>
     </message>
     <message>
         <source>Off</source>
-        <translation>Off</translation>
+        <translation>Patay</translation>
     </message>
     <message>
         <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
-        <translation>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+        <translation>Sulod (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
     </message>
     <message>
         <source>Setting</source>
@@ -87864,7 +87864,7 @@ Kinahanglan nimong usbon ang klase sa node gamit ang swap functionality.</transl
     </message>
     <message>
         <source>Address</source>
-        <translation>Address</translation>
+        <translation>Adres</translation>
     </message>
     <message>
         <source>none (TelemetryURL is not an https:// address)</source>
@@ -87872,7 +87872,7 @@ Kinahanglan nimong usbon ang klase sa node gamit ang swap functionality.</transl
     </message>
     <message>
         <source>Schema</source>
-        <translation>Schema</translation>
+        <translation>Eskema</translation>
     </message>
     <message>
         <source>Public totals</source>
