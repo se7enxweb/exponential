@@ -58,8 +58,8 @@ env:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.inputs.ref || github.ref }}
-# A newer push to a branch cancels the run it supersedes; a release, a tag and the nightly build never are.
-  cancel-in-progress: ${{ github.event_name != 'release' && github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/') && github.event.inputs.ref == '' }}
+# A newer push to a branch cancels the run it supersedes; main, a release, a tag and the nightly build never are.
+  cancel-in-progress: ${{ github.event_name != 'release' && github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/') && github.ref != 'refs/heads/main' && github.event.inputs.ref == '' }}
 
 jobs:
   plan:

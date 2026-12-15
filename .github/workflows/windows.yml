@@ -35,7 +35,7 @@ permissions:
 # nightly schedule are never cancelled.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/') }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/') && github.ref != 'refs/heads/main' }}
 
 # See phpunit.yml: the root package resolves as main, and the overlay keeps composer.json untouched.
 env:
