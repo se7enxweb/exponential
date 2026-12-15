@@ -1,0 +1,22 @@
+varnishtest "purge token and ACL"
+# The purge-token test also needs /etc/varnish/purge.token holding s3cret.
+# Run against share/varnish/default.vcl with its probe removed (a test backend
+# answers no health checks), Varnish 7.x with varnish-modules (xkey):
+#   sed '/\.probe = {/,/^    }/d' share/varnish/default.vcl > var/tmp/test.vcl
+#   varnishtest -Dvcl=$PWD/var/tmp/test.vcl share/varnish/tests/*.vtc
+server s1 -listen 127.0.0.1:8080 { } -start
+varnish v1 -vcl { include "${vcl}"; } -start
+client c1 {
+    txreq -req PURGE -url "/" -hdr "xkey-purge: c1"
+    rxresp
+    expect resp.status == 403
+    txreq -req PURGE -url "/" -hdr "xkey-purge: c1" -hdr "X-Purge-Token: wrong"
+    rxresp
+    expect resp.status == 403
+    txreq -req PURGE -url "/" -hdr "xkey-purge: c1" -hdr "X-Purge-Token: s3cret"
+    rxresp
+    expect resp.status == 200
+    txreq -req BAN -url "/" -hdr "X-Ban-Url: ^/" -hdr "X-Ban-Host: www.example.com" -hdr "X-Purge-Token: s3cret"
+    rxresp
+    expect resp.status == 200
+} -run

@@ -1,0 +1,135 @@
+varnishtest "Exponential reference VCL"
+# Purges carry X-Purge-Token: s3cret, so it passes with or without the token file.
+# Run against share/varnish/default.vcl with its probe removed (a test backend
+# answers no health checks), Varnish 7.x with varnish-modules (xkey):
+#   sed '/\.probe = {/,/^    }/d' share/varnish/default.vcl > var/tmp/test.vcl
+#   varnishtest -Dvcl=$PWD/var/tmp/test.vcl share/varnish/tests/*.vtc
+
+server s1 -listen 127.0.0.1:8080 {
+    # 1 anonymous page, tagged
+    rxreq
+    expect req.url == "/news"
+    expect req.http.Cookie == <undef>
+    txresp -hdr "Cache-Control: public, max-age=300" -hdr "xkey: ez-all c57 l2 pl1" -hdr "Vary: Accept-Encoding, Cookie" -body "news v1"
+    # 2 signed-in visitor: passed
+    rxreq
+    expect req.url == "/news"
+    expect req.http.Cookie ~ "is_logged_in"
+    txresp -hdr "Cache-Control: private, no-store" -body "news for member"
+    # 3 after xkey purge
+    rxreq
+    expect req.url == "/news"
+    txresp -hdr "Cache-Control: public, max-age=300" -hdr "xkey: ez-all c57 l2 pl1" -body "news v2"
+    # 4 after URL purge
+    rxreq
+    expect req.url == "/news"
+    txresp -hdr "Cache-Control: public, max-age=300" -hdr "xkey: ez-all c57 l2 pl1" -body "news v3"
+    # 5 after ban by tag
+    rxreq
+    txresp -hdr "Cache-Control: public, max-age=300" -hdr "xkey: ez-all c57 l2 pl1" -body "news v4"
+    # 6 no-cache page from the kernel default
+    rxreq
+    expect req.url == "/plain"
+    txresp -hdr "Cache-Control: no-cache, must-revalidate" -body "plain"
+    rxreq
+    expect req.url == "/plain"
+    txresp -hdr "Cache-Control: no-cache, must-revalidate" -body "plain"
+    # 7 eZSESSID session passed
+    rxreq
+    expect req.http.Cookie ~ "eZSESSID"
+    txresp -hdr "Cache-Control: private, no-store" -body "session"
+    # 8 user/login passed
+    rxreq
+    expect req.url == "/eng/user/login"
+    txresp -body "login"
+    # 9 after prefix ban
+    rxreq
+    expect req.url == "/news"
+    txresp -hdr "Cache-Control: public, max-age=300" -hdr "xkey: ez-all c57 l2 pl1" -body "news v5"
+    # 10 https copy, then again after a URL purge that names no scheme
+    rxreq
+    expect req.url == "/about"
+    expect req.http.X-Forwarded-Proto == "https"
+    txresp -hdr "Cache-Control: public, max-age=300" -body "about v1"
+    rxreq
+    expect req.url == "/about"
+    txresp -hdr "Cache-Control: public, max-age=300" -body "about v2"
+} -start
+
+varnish v1 -vcl { include "${vcl}"; } -start
+
+client c1 {
+    txreq -url "/news" -hdr "Host: www.example.com" -hdr "Cookie: _ga=1"
+    rxresp
+    expect resp.body == "news v1"
+    expect resp.http.X-Cache == "MISS"
+    expect resp.http.xkey == "ez-all c57 l2 pl1"
+    txreq -url "/news?utm_source=x" -hdr "Host: www.example.com"
+    rxresp
+    expect resp.body == "news v1"
+    expect resp.http.X-Cache == "HIT"
+    txreq -url "/news" -hdr "Host: www.example.com" -hdr "Cookie: is_logged_in=true"
+    rxresp
+    expect resp.body == "news for member"
+    # tag purge
+    txreq -req PURGE -url "/" -hdr "Host: www.example.com" -hdr "xkey-purge: c57 c99" -hdr "X-Purge-Token: s3cret"
+    rxresp
+    expect resp.status == 200
+    expect resp.reason == "Purged 1 objects"
+    txreq -url "/news" -hdr "Host: www.example.com"
+    rxresp
+    expect resp.body == "news v2"
+    # URL purge
+    txreq -req PURGE -url "/news" -hdr "Host: www.example.com" -hdr "X-Purge-Token: s3cret"
+    rxresp
+    expect resp.status == 200
+    txreq -url "/news" -hdr "Host: www.example.com"
+    rxresp
+    expect resp.body == "news v3"
+    # ban by tags
+    txreq -req BAN -url "/" -hdr "X-Ban-Tags: (^|[ ,])(l2|l9)([ ,]|$)" -hdr "X-Ban-Header: xkey" -hdr "X-Purge-Token: s3cret"
+    rxresp
+    expect resp.status == 200
+    txreq -url "/news" -hdr "Host: www.example.com"
+    rxresp
+    expect resp.body == "news v4"
+    txreq -req BAN -url "/" -hdr "X-Ban-Tags: x" -hdr "X-Ban-Header: Set-Cookie" -hdr "X-Purge-Token: s3cret"
+    rxresp
+    expect resp.status == 400
+    # no-cache pages are not stored
+    txreq -url "/plain" -hdr "Host: www.example.com"
+    rxresp
+    txreq -url "/plain" -hdr "Host: www.example.com"
+    rxresp
+    expect resp.body == "plain"
+    txreq -url "/" -hdr "Host: www.example.com" -hdr "Cookie: eZSESSID21232f297a57a5a743894a0e4a801fc3=abc"
+    rxresp
+    expect resp.body == "session"
+    txreq -url "/eng/user/login" -hdr "Host: www.example.com"
+    rxresp
+    txreq -url "/news" -hdr "Host: www.example.com"
+    rxresp
+    expect resp.http.X-Cache == "HIT"
+    # prefix ban
+    txreq -req BAN -url "/" -hdr "X-Ban-Url: ^/ne" -hdr "X-Ban-Host: www.example.com" -hdr "X-Purge-Token: s3cret"
+    rxresp
+    expect resp.status == 200
+    txreq -url "/news" -hdr "Host: www.example.com"
+    rxresp
+    expect resp.body == "news v5"
+    txreq -url "/about" -hdr "Host: www.example.com" -hdr "X-Forwarded-Proto: https"
+    rxresp
+    expect resp.body == "about v1"
+    txreq -url "/about" -hdr "Host: www.example.com" -hdr "X-Forwarded-Proto: https"
+    rxresp
+    expect resp.http.X-Cache == "HIT"
+    txreq -req PURGE -url "/about" -hdr "Host: www.example.com" -hdr "X-Purge-Token: s3cret"
+    rxresp
+    expect resp.status == 200
+    txreq -url "/about" -hdr "Host: www.example.com" -hdr "X-Forwarded-Proto: https"
+    rxresp
+    expect resp.body == "about v2"
+    txreq -req DEBUG -url "/"
+    rxresp
+    expect resp.status == 405
+} -run
