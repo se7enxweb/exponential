@@ -49,6 +49,7 @@ copy used to be written over the Composer copy.
 | ezownerchange | change the owner of content | php-floor | kernel | |
 | sevenx_authentication_2fa | two-step sign-in | php-floor | kernel | |
 | exp_request_shield | request-shield in front of the site, and **Setup** > **Request shield** (see below) | root composer.json | MS, CJW; its filter runs on every installation whose `config.php` loads the hook | |
+| exp_proxy_purge | purges Varnish, nginx and CDNs when content changes ([Varnish guide](../../guides/varnish/README.md)); switched off by its own `Enabled=disabled`, with no driver, until configured | root composer.json | kernel | |
 | ezoracle | the Oracle database driver | root composer.json | kernel, only on Oracle; MS, CJW, SITE | |
 | sqliimport | content imports | php-floor | kernel: admin (access) | yes |
 | expui | the jQuery 4 interface API of the designs | root composer.json | MS, CJW, SITE; kernel: admin (access) where it is not global | |

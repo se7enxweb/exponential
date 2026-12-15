@@ -1,7 +1,7 @@
 ---
 title: Varnish für Exponential einrichten, Schritt für Schritt
 audience: admin, hosting
-summary: Varnish 7 und das xkey-vmod installieren, die mitgelieferte share/varnish/default.vcl einsetzen, den Webserver dahinter verlegen, den HTTP-Cache des Kernels mit TagHeader=xkey einschalten, exp_proxy_purge installieren und konfigurieren und den ersten Treffer und das erste Leeren sehen - jeder Schritt mit seiner Prüfung.
+summary: Varnish 7 und das xkey-vmod installieren, die mitgelieferte share/varnish/default.vcl einsetzen, den Webserver dahinter verlegen, den HTTP-Cache des Kernels mit TagHeader=xkey einschalten, exp_proxy_purge konfigurieren (ausgeliefert und aktiviert, bis zur Konfiguration ausgeschaltet) und den ersten Treffer und das erste Leeren sehen - jeder Schritt mit seiner Prüfung.
 keywords: Varnish installieren, Varnish 7, varnish-modules, xkey, default.vcl, share/varnish, varnishd -C, varnishreload, systemctl edit varnish, -a, -s malloc, Backend-Port 8080, httpcache.ini, Enabled, TagHeader, exp_proxy_purge, ActiveExtensions, Drivers[], Servers[], purge.token, Schritt für Schritt, Einrichtung, install Varnish, backend port, step by step, setup
 type: guide
 ---
@@ -21,7 +21,7 @@ fehlschlägt. Befehle, die den Server ändern, brauchen root.
 4. [Varnish auf dem öffentlichen Port starten](#4-varnish-auf-dem-öffentlichen-port-starten)
 5. [Varnish in Exponential vertrauen](#5-varnish-in-exponential-vertrauen)
 6. [Den HTTP-Cache und seine Tags einschalten](#6-den-http-cache-und-seine-tags-einschalten)
-7. [exp_proxy_purge installieren und konfigurieren](#7-exp_proxy_purge-installieren-und-konfigurieren)
+7. [exp_proxy_purge konfigurieren](#7-exp_proxy_purge-konfigurieren)
 8. [Einen Treffer und eine Leerung sehen](#8-einen-treffer-und-eine-leerung-sehen)
 9. [Danach](#9-danach)
 
@@ -142,17 +142,25 @@ php bin/php/ezcache.php --clear-tag=ini --allow-root-user
 Prüfung: `curl -sI -H 'Host: www.example.com' http://127.0.0.1:8080/` (direkt am Backend) zeigt bei der zweiten Anfrage
 `xkey:` und `Cache-Control: public, max-age=300`.
 
-## 7. exp_proxy_purge installieren und konfigurieren
+## 7. exp_proxy_purge konfigurieren
 
-```bash
-composer require se7enxweb/exp_proxy_purge
-```
+`exp_proxy_purge` wird mit Exponential ausgeliefert: Die `composer.json` im Wurzelverzeichnis verlangt
+`se7enxweb/exp_proxy_purge`, und eine neue Installation (Setup-Assistent, Kickstarter oder jedes Site-Paket) trägt sie
+in `ActiveExtensions[]` ein. Sie ist installiert und aktiv, tut aber noch nichts: Ihre eigene Voreinstellung ist
+`Enabled=disabled` ohne `Drivers[]`, also verlässt kein Purge die Site, nichts wird gesammelt und nichts in die
+Warteschlange gestellt, bis Sie einen Treiber konfigurieren. Warum ausgeschaltet und nicht eingeschaltet ohne Treiber:
+Eingeschaltet würde sie jede Änderung sammeln und die großen in `var/exp_proxy_purge/` einreihen, ohne Ziel.
+
+Eine Installation, die angelegt wurde, bevor die Erweiterung zu den Voreinstellungen gehörte, erhält das Paket mit dem
+nächsten `composer update` (oder `xne upgrade`); aktivieren Sie sie dort selbst:
 
 ```ini
 # settings/override/site.ini.append.php
 [ExtensionSettings]
 ActiveExtensions[]=exp_proxy_purge
 ```
+
+Dann tragen Sie Ihren Varnish-Server ein und schalten sie ein:
 
 ```ini
 # settings/override/exp_proxy_purge.ini.append.php

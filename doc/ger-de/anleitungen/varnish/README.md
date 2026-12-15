@@ -21,6 +21,11 @@ einer Sekunde erreicht.
 - **Die Teile:** Varnish 7.x mit dem vmod `xkey` (aus varnish-modules) davor; der rollenbewusste HTTP-Cache des Kernels
   (`settings/httpcache.ini`) mit `TagHeader=xkey`, damit jede Seite ihre Purge-Tags nennt; die Erweiterung
   `exp_proxy_purge`, die bei einer Inhaltsänderung ein `PURGE` an Varnish sendet.
+- **Schon dabei:** `exp_proxy_purge` wird mit jeder Exponential-Installation ausgeliefert (die `composer.json` im
+  Wurzelverzeichnis verlangt `se7enxweb/exp_proxy_purge`), und eine neue Installation aktiviert sie. Sie bleibt
+  ausgeschaltet (`Enabled=disabled`, kein Treiber), bis Sie Ihre Varnish-Server in
+  `settings/override/exp_proxy_purge.ini.append.php` eintragen und sie einschalten
+  ([Schritt 7](einrichtung-schritt-fuer-schritt.md#7-exp_proxy_purge-konfigurieren)).
 - **Wer aus dem Cache bedient wird:** anonyme Besucher (kein Sitzungs-Cookie, kein Cookie `is_logged_in`) und statische
   Dateien. Angemeldete Besucher und jeder Besucher mit einer Sitzung gehen ans Backend, wo der eigene Cache des Kernels
   sie pro Rolle bedient.

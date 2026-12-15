@@ -20,6 +20,10 @@ how a publish reaches Varnish within a second.
 - **The pieces:** Varnish 7.x with the `xkey` vmod (from varnish-modules) in front; the kernel's role-aware HTTP cache
   (`settings/httpcache.ini`) with `TagHeader=xkey`, so every page names its purge tags; the extension
   `exp_proxy_purge`, which sends a `PURGE` to Varnish when content changes.
+- **Already there:** `exp_proxy_purge` ships with every Exponential installation (the root `composer.json` requires
+  `se7enxweb/exp_proxy_purge`) and a new installation activates it. It stays switched off (`Enabled=disabled`, no
+  driver) until you name your Varnish servers in `settings/override/exp_proxy_purge.ini.append.php` and switch it on
+  ([step 7](setup-step-by-step.md#7-configure-exp_proxy_purge)).
 - **Who is cached:** anonymous visitors (no session cookie, no `is_logged_in` cookie) and static files. Signed-in
   visitors and every visitor with a session go to the backend, where the kernel's own cache serves them per role.
 - **What it costs to set up:** about 30 minutes with [Setting up Varnish, step by step](setup-step-by-step.md).

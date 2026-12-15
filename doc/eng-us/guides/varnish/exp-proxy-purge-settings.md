@@ -13,6 +13,13 @@ type: guide
 Its settings live in `extension/exp_proxy_purge/settings/exp_proxy_purge.ini.append.php`; put your values in
 `settings/override/exp_proxy_purge.ini.append.php` (or a siteaccess), never in the extension's file.
 
+It ships with every Exponential installation and a new installation activates it, switched off: `Enabled=disabled`
+and no `Drivers[]` until you set them. That is the safe default: nothing is sent, collected or queued, and the
+extension's status page and console commands are there to prepare the configuration. Switch it on with
+`Enabled=enabled` once `Drivers[]` names a `[Driver_<name>]` group with its `Servers[]`. Leave it switched off on a
+site with no proxy in front: switched on without a driver it would still collect changes and queue large batches with
+nowhere to send them.
+
 ## Contents
 
 1. [GeneralSettings](#generalsettings)

@@ -14,6 +14,13 @@ geändert hat. Seine Einstellungen stehen in `extension/exp_proxy_purge/settings
 Sie Ihre Werte in `settings/override/exp_proxy_purge.ini.append.php` (oder einen Siteaccess) ein, nie in die Datei der
 Erweiterung.
 
+Sie wird mit jeder Exponential-Installation ausgeliefert, und eine neue Installation aktiviert sie, ausgeschaltet:
+`Enabled=disabled` und keine `Drivers[]`, bis Sie sie setzen. Das ist die sichere Voreinstellung: Nichts wird gesendet,
+gesammelt oder eingereiht, und die Statusseite und die Konsolenbefehle der Erweiterung stehen bereit, um die
+Konfiguration vorzubereiten. Schalten Sie sie mit `Enabled=enabled` ein, sobald `Drivers[]` eine Gruppe
+`[Driver_<name>]` mit ihren `Servers[]` nennt. Lassen Sie sie auf einer Site ohne Proxy davor ausgeschaltet:
+Eingeschaltet ohne Treiber würde sie trotzdem Änderungen sammeln und große Stapel ohne Ziel einreihen.
+
 ## Inhalt
 
 1. [GeneralSettings](#generalsettings)
