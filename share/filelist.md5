@@ -33,7 +33,7 @@ b7540fdcef018ec86a7185ccc734ac2f  Makefile
 b67b045d3ca88732fa20de9a4b17eec7  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 e47588123e94f7a00f4641be32cfb7ac  autoload.php
-e8033f7eafae8ca552d63289c94dbd0c  autoload/ezp_kernel.php
+e319fa0cafb5166cb280b5772076b805  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -7352,7 +7352,7 @@ a235207d4187ef3e8b41219d5b0dbb6c  doc/eng-us/features/6.0/view-count-across-node
 9a239d46246c4ca0e1d8f6ddd3bf6a24  doc/eng-us/features/6.0/website-sidebar.md
 d402589ef88c8816aa7ed29ee68112a1  doc/eng-us/glossary.md
 f753db68ddb71a186a195a96bd705b9d  doc/eng-us/goals.md
-696e7c076662a34a65a5b9999373d212  doc/eng-us/guides/README.md
+8e06d253f3e757fa662b0aa4354ed870  doc/eng-us/guides/README.md
 c3cd4759e8cbd9569458f6ad5c01021a  doc/eng-us/guides/a-static-blog-with-exponential.md
 cb328df2d889368b2297e4864f4c9c19  doc/eng-us/guides/a-static-documentation-site.md
 f3821be18d7d1deb97ea9ddfec7b7065  doc/eng-us/guides/api-keys.md
@@ -13955,7 +13955,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-a3af85d643e0a582e06359a26e1dad89  doc/eng-us/translation-waves.md
+9ccef452ae9f926757b743fcbcb15f13  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 3c976b142fa219cb538ea2bf1760ba53  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 0e81113b726d51b19af7e2cfe986c37e  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -14040,7 +14040,7 @@ e6bacd0a2c54ce45353b06f97a6367aa  doc/ger-de/INSTALL.md
 ddbb3c2493e9b29f1d3369b5cc346376  doc/ger-de/SUPPORT.md
 35f2e2b3176ed05cb4e6cd1a8e7adf0f  doc/ger-de/UNINSTALL.md
 f368ac89a4250a82b12418d58921dabe  doc/ger-de/UPDATE.md
-474ef91e6d6b1923ea63d916b802e601  doc/ger-de/anleitungen/README.md
+7a52d82f658333428886fae1e215ecd6  doc/ger-de/anleitungen/README.md
 8c2b74f8286b5fc50efee14805b92d93  doc/ger-de/anleitungen/aktualisieren-mit-der-konsole.md
 f9600cb4c950134882245ba1380c1093  doc/ger-de/anleitungen/aktualisieren-mit-xne.md
 001c98f331e4718ed8451d4a9a715414  doc/ger-de/anleitungen/aktualisieren.md
@@ -24153,7 +24153,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 9e515575ffc50620e08b29cbb7a63894  doc/ger-de/standards/webplattform.md
-bb7bb55b1e40927f8c7f56bac3251618  doc/ger-de/uebersetzungswellen.md
+b2356307512282716cbe8625ddfaeb10  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -26252,7 +26252,7 @@ aa1e71691fee63cecbcf9a7a7e583698  kernel/classes/ezcontentlanguage.php
 8f7544be47cae4af37cb84d75fff631a  kernel/classes/ezcontentobjectoperations.php
 3e181e965109cb4dfeff2a196257e5aa  kernel/classes/ezcontentobjecttranslation.php
 289ed6141ab064a8fc009619b45d0257  kernel/classes/ezcontentobjecttrashnode.php
-bb16e6bdd56f790f265e8cbc326a501a  kernel/classes/ezcontentobjecttreenode.php
+5a10e6339e6903adc3817d9f2a8d39c0  kernel/classes/ezcontentobjecttreenode.php
 73e995e1b07be58c724e350c61038af3  kernel/classes/ezcontentobjecttreenodeoperations.php
 eb7790a3161235e3137a9d478ab5c9e2  kernel/classes/ezcontentobjectversion.php
 7acd56101c3c0f53787d312e93b9c687  kernel/classes/ezcontentupload.php
@@ -27576,7 +27576,7 @@ b4e37fbcc91595cdf04e9a1389295ec6  kernel/private/classes/ezpcontentlimitation.ph
 051c383c6ad2ec605bb3574e0e276b2e  kernel/private/classes/ezpcontentpublishingprocess.php
 cf9e1f6817fa602f4feb4c408cd08a6e  kernel/private/classes/ezpcontentpublishingqueue.php
 95481f46891edf83ac877d92fd151aa0  kernel/private/classes/ezpcontentpublishingqueueprocessor.php
-e5990d6769d6eca590a41ef90db0d982  kernel/private/classes/ezpevent.php
+129e29d01be1163de234083e987fe98d  kernel/private/classes/ezpevent.php
 22cbb610ffab19602417afa10169b2c4  kernel/private/classes/ezpextension.php
 9fdd1ffa29fa3850beb7b23330ee7bc2  kernel/private/classes/ezpformtokenrefusal.php
 e6144e472a2c4552d0be9718564e8b4c  kernel/private/classes/ezpkernel.php
@@ -27602,9 +27602,9 @@ bb22146ba89ac105febf760ff22ccecf  kernel/private/classes/ezscriptclusterpurge.ph
 46bad331fd7475453a1156decf7167a6  kernel/private/classes/ezscripttrashpurge.php
 d9e6ec4058836415bdbe003c424fd159  kernel/private/classes/global_functions.php
 bd72c374868a1e4b37e6b5b3595e8c73  kernel/private/classes/httpcache/exprenderswitch.php
-c0b12c7c4266f46fea8cf3568e3aa70c  kernel/private/classes/httpcache/ezphttpcachecontract.php
+f8ae58669be17d78178f12cbf8d528b2  kernel/private/classes/httpcache/ezphttpcachecontract.php
 92e8779fda4f87fd8fb93638822e96b1  kernel/private/classes/httpcache/ezphttpcacheearlyexit.php
-271517b780233af3a0c47695988f222f  kernel/private/classes/httpcache/ezphttpcachelistener.php
+2f264801b65d195fa37b1f3b224225e2  kernel/private/classes/httpcache/ezphttpcachelistener.php
 fd4a2dbdf56f759504388d14823bd41f  kernel/private/classes/httpcache/ezphttpcacheworkerdebug.php
 3d8d94db15749c646d6ce41b9a5333e7  kernel/private/classes/requestrules/ezprequestcontext.php
 82656be600befd671158bc8567268934  kernel/private/classes/requestrules/ezprequestrule.php
@@ -28190,7 +28190,7 @@ a456b6cd95469b00072d6d6008005d78  kernel/setup/settingsextension.php
 e1f1e3367eaa39f82acad5c70b42286e  kernel/setup/setupmenu.php
 fe14b77184ccbafe5fdbd76a0bea9428  kernel/setup/sitedata.php
 72be9314636b1a293c5be6efa675cd04  kernel/setup/staticcachestream.php
-25e243a9980856d5e5fc9de9d2be89f8  kernel/setup/steps/ezstep_create_sites.php
+a8fcd06365234b91f0ed575f9b1902cd  kernel/setup/steps/ezstep_create_sites.php
 df68e5e07841432d9e6e51b23e5ae234  kernel/setup/steps/ezstep_data.php
 e8b7dc36bcb54bcc32a3e483c4e1ecdc  kernel/setup/steps/ezstep_database_choice.php
 b8dc42a702c3dba1f852d8706fa5ae14  kernel/setup/steps/ezstep_database_init.php
@@ -29089,7 +29089,7 @@ e87b6557bf97b4e7a43f052afcca7015  settings/ezxml.ini
 fb2495206b5c7b42cdef926446b6f7c0  settings/fetchalias.ini
 5d07de6f4954ad62af07d0cbeb5b9660  settings/file.ini
 fdd41b91e2a76d8ccbcd50ad1dfb66e9  settings/graphql.ini
-486c2d06651b665aff60ec395eab8785  settings/httpcache.ini
+19779d7e1a3818109beb15a6617f59e3  settings/httpcache.ini
 7950720aa3badcf77219100657347b45  settings/i18n.ini
 23933bf2a339997bfa0b5571b5bcc123  settings/icon.ini
 5fff22cd63fa78d1e33d216b53985290  settings/image.ini
@@ -30486,7 +30486,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-236d8305a27f95826515b0fd4830160e  tests/test-map.json
+8627b85fdf4a1f724e680959738f5a1e  tests/test-map.json
 afd064bd1aec4edd6a967a1e00e11387  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -33536,3 +33536,23 @@ f98bed890516001870984bd7508d00fc  lib/ezutils/classes/expphpcompat.php
 fd3d5aeec352c5eb9281ed37daf78d2c  tests/tests/lib/ezutils/expPhpCompatTest.php
 a8b43a9ab4c8434581186b19e5540ca1  lib/ezutils/classes/expmailmultipartbody.php
 ed6e685a291cd53905dcd894d87edb37  tests/tests/lib/ezutils/eZMailMultipartSmtpTest.php
+10688ff9332bd456d8ff13a064bfa257  doc/eng-us/guides/litespeed/README.md
+ddfa3bb5e87839ce558fc6558ccffc59  doc/eng-us/guides/litespeed/emergencies.md
+53e49bf310942180afedada0c4790d03  doc/eng-us/guides/litespeed/purging.md
+86cc0eb55f257a7341cef76d4ac66230  doc/eng-us/guides/litespeed/runtimes.md
+cfe88b5c4cc35e00c08a5e2384b4abd9  doc/eng-us/guides/litespeed/security.md
+85b7eedc5f82b7af56e146e43240dcc5  doc/eng-us/guides/litespeed/setup-step-by-step.md
+c6b0308f369eddd1790d6135fe78adc8  doc/eng-us/guides/litespeed/signed-in-users.md
+fe91428763c0f610bd8ce56ded0537a1  doc/eng-us/guides/litespeed/testing.md
+9c68c74f9151bf01c59165b5f2536b16  doc/eng-us/guides/varnish/README.md
+f6bfe241347c44f377d112b333449704  doc/ger-de/anleitungen/litespeed/README.md
+9e7334eb18e5fc9ea081a5a0d4f63309  doc/ger-de/anleitungen/litespeed/angemeldete-benutzer.md
+a29ba01c8fad9269bcb74624f2b05cb4  doc/ger-de/anleitungen/litespeed/einrichtung-schritt-fuer-schritt.md
+eda5655e4659fe0cace7468c3658a5be  doc/ger-de/anleitungen/litespeed/laufzeitumgebungen.md
+6cc7153db8e02159e07273a84595cf07  doc/ger-de/anleitungen/litespeed/leeren.md
+6b6801594f08c882d34fe4e42fe911f6  doc/ger-de/anleitungen/litespeed/notfaelle.md
+5d2c66393e9727f1ca399a55558c2b60  doc/ger-de/anleitungen/litespeed/sicherheit.md
+04c81cc5848731a37b9b69003686a521  doc/ger-de/anleitungen/litespeed/testen.md
+5c2bc9ac05ece6c20f560b3da1f27369  doc/ger-de/anleitungen/varnish/README.md
+3f0cb29fa535b43e5e6558789f0e966b  kernel/private/classes/httpcache/ezplitespeedcache.php
+0bd5b3849e9ecabf965c47cb58f758c8  tests/tests/kernel/classes/httpcache/ezpLiteSpeedCacheTest.php
