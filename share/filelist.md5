@@ -26234,7 +26234,7 @@ b22e1e9f1ac79c653fdfcf5addde6d46  kernel/classes/ezconfirmorderhandler.php
 c3ff052eca276df0e552ecf9a302e364  kernel/classes/ezcontentbrowsebookmarkfolder.php
 440bbf4f67b6e0f233e44a920f631ee4  kernel/classes/ezcontentbrowserecent.php
 072f124cc4dc728959f2aba52d2a4e6c  kernel/classes/ezcontentcache.php
-7bdbcac51aa68a10a07fd9410fb0c526  kernel/classes/ezcontentcachemanager.php
+6d7739196f6273d0fe78fd5fbcd1887a  kernel/classes/ezcontentcachemanager.php
 2f82c69a02519d35831d7651676bb147  kernel/classes/ezcontentclass.php
 fb7d7c877d815cb6f5fd7f9c47dd71bd  kernel/classes/ezcontentclassattribute.php
 1104433f7ae6125061fbd743617a75dd  kernel/classes/ezcontentclassclassgroup.php
