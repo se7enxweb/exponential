@@ -15521,6 +15521,14 @@ Hiweis: D'Packagen ginn net desinstalléiert.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>All Datentypen vum Kär an den Extensiounen, a wéi d'Klassen an d'Inhalter se benotzen.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrie</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Wat dës Installatioun un install.exponential.earth mellt, de leschte Bericht an de Schalter.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Hiweis: D'Packagen ginn net desinstalléiert.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK späichert den Export a geet zréck op d'RSS-Lëscht. Ofbriechen verwirft all Ännerung zënter dem Opmaache vum Export, och derbäigesaten oder ewechgeholl Quellen, a geet zréck op d'Lëscht.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Objetsnumm</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Wielt an dëser Lëscht dat Attribut, dat als Titel vum RSS-Exportantrag exportéiert soll ginn, oder den Objetsnumm (de ganzen Numm, aus dem Klassennummmuster gebilt).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Dir musst d'Klass vum Knuet mat der Tauschfunktioun änneren.</translation>
         <source>Interface languages</source>
         <translation>Interfacesproochen</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrie</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Dir musst d'Klass vum Knuet mat der Tauschfunktioun änneren.</translation>
     <message>
         <source>Channels</source>
         <translation>Kanäl</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrie</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Wann Exponential installéiert oder aktualiséiert gëtt, mellt et dat anonym un install.exponential.earth, wou d'Gesamtzuelen ëffentlech sinn. E Bericht enthält eng zoufälleg ID fir de Laf, den Installatiounswee, d'Versioun, d'Schrëtt, d'Resultat, d'PHP-Versioun an den Datebanktyp: keng Adress, keen Hostnumm, kee Wee, kee Site-Numm, kee Benotzernumm, keng E-Mail a kee Passwuert.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Berichter un</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Berichter aus</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Un</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Aus</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Intern (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Astellung</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Duerch d'Ëmfeld ausgeschalt</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adress</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>keng (TelemetryURL ass keng https://-Adress)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Schema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Ëffentlech Gesamtzuelen</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Berichter ausschalten</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Berichter uschalten</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>De leschte Bericht vun dëser Installatioun</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>Äntwert</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>keng (net erreecht)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Vun dëser Installatioun gouf nach kee Bericht geschéckt.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Wat e Bericht genau enthält</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Als Beispill eng Installatioun vun der Kommandozeil (d'Laf-ID gëtt fir all Laf nei erstallt):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Den Installatiounsassistent mellt all Säit vum Server an nach eng Kéier vum Browser; d'Kommandozeil an d'Installateure mellen hire Start an hiert Resultat; en Update mellt d'Versioun virdrun an duerno. All Laf zielt eemol.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Berichter sinn un.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Berichter sinn aus: vun dëser Installatioun gëtt näischt geschéckt.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>D'Astellung konnt net an %file geschriwwe ginn.</translation>
     </message>
 </context>
 </TS>

@@ -15460,6 +15460,14 @@ Let wel: Die pakkette sal nie gedeïnstalleer word nie.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Elke datatipe van die kern en die uitbreidings, en hoe die klasse en inhoud dit gebruik.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrie</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Wat die installasie aan install.exponential.earth rapporteer, die laaste verslag, en die skakelaar.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19175,6 +19183,14 @@ Let wel: Die pakkette sal nie gedeïnstalleer word nie.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK stoor die uitvoer en gaan terug na die RSS-lys. Kanselleer gooi elke verandering weg wat gemaak is sedert die uitvoer geopen is, insluitend bygevoegde of verwyderde bronne, en gaan terug na die lys.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Objeknaam</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Gebruik hierdie aftreklys om die eienskap te kies wat as die titel van die RSS-uitvoerinskrywing uitgevoer moet word, of die objeknaam (die volle naam, gebou uit die klasnaampatroon).</translation>
     </message>
 </context>
 <context>
@@ -58304,6 +58320,10 @@ Die klas van die nodus moet met die ruil-funksie verander word.</translation>
         <source>Interface languages</source>
         <translation>Koppelvlaktale</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrie</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87832,6 +87852,109 @@ Die klas van die nodus moet met die ruil-funksie verander word.</translation>
     <message>
         <source>Channels</source>
         <translation>Kanale</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrie</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Wanneer Exponential geïnstalleer of opgegradeer word, rapporteer dit dit anoniem aan install.exponential.earth, waar die totale openbaar is. 'n Verslag bevat 'n ewekansige id vir die lopie, die installasiepad, die weergawe, die stappe, die uitkoms, die PHP-weergawe en die databasistipe: geen adres, gasheernaam, pad, werfnaam, gebruikersnaam, e-pos of wagwoord nie.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Verslae is aan</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Verslae is af</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Aan</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Af</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Intern (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Instelling</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Deur die omgewing afgeskakel</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adres</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>geen (TelemetryURL is nie 'n https://-adres nie)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Skema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Openbare totale</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Skakel verslae af</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Skakel verslae aan</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Die laaste verslag van hierdie installasie</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>antwoord</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>geen (nie bereik nie)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Nog geen verslag is van hierdie installasie gestuur nie.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Presies wat 'n verslag bevat</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>'n Installasie vanaf die opdragreël, as voorbeeld (die lopie-id word vir elke lopie nuut gemaak):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Die opstelassistent rapporteer elke bladsy vanaf die bediener en nog een keer vanaf die blaaier; die opdragreël en die installeerders rapporteer hul begin en hul resultaat; 'n opgradering rapporteer die weergawe voor en na. Elke lopie tel een keer.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Verslae is aan.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Verslae is af: niks word vanaf hierdie installasie gestuur nie.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Die instelling kon nie na %file geskryf word nie.</translation>
     </message>
 </context>
 </TS>

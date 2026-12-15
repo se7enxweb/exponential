@@ -15521,6 +15521,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>কর্নেল অমসুং এক্সটেন্সনশিংগী ডেটা মরীক পুম্নমক, অমসুং ক্লাস অমসুং কন্টেন্টনা মদু করম্না শিজিন্নবগে।</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>টেলিমেট্রি</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>ইনস্তলেসন অসিনা install.exponential.earth দা রিপোর্ত তৌবা, অরোইবা রিপোর্ত অমসুং স্বিচ।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>ঠিক ফোংবদা এক্সপোর্ট থম্না RSS তালিকাদা লেপ্পি. কেন্সেল তৌবদা এক্সপোর্ট ফোংদোক্পগী মখাদা তৌরবা সুধরব খুদিংমক, যোগ বা থোক্কনবা মমলশিংসু, ফাহনই অদুগা তালিকাদা লেপ্পি.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>অবজেক্তকী মমিং</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>RSS এক্সপোর্ত এন্ত্রিগী মিংথোল ওইনা এক্সপোর্ত তৌগদবা এত্রিবিউত, নত্রগা অবজেক্তকী মমিং (ক্লাস মমিংগী পেত্তর্নদগী শেমবা মমিং পুম্নমক) খনবগীদমক ড্রপ-ডাউন অসি শিজিন্নবিয়ু।</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>ইন্টারফেস লোন্শিং</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>টেলিমেট্রি</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>চেনেলশিং</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>টেলিমেট্রি</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential ইনস্তল তৌবা নত্রগা অপগ্রেদ তৌবা মতমদা, মমিং পীদনা install.exponential.earth দা রিপোর্ত তৌই, মফম অদুদা পুম্নমক্কী মশিং পব্লিক ওই। রিপোর্ত অমদা রনগীদমক রেন্দম id অমা, ইনস্তল পাথ, ভর্সন, খোংথাংশিং, মহৈ, PHP ভর্সন অমসুং দাতাবেসকী মখল লৈ: এদ্রেস, হোস্ত মমিং, পাথ, সাইত মমিং, য়ুজর মমিং, ই-মেল নত্রগা পাসৱার্দ অমত্তা লৈতে।</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>রিপোর্ত চালু</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>রিপোর্ত বন্দ</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>চালু</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>বন্দ</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>মনুংগী (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>সেত্তিং</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>এনভাইরনমেন্তনা বন্দ তৌখ্রে</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>এদ্রেস</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>লৈতে (TelemetryURL অসি https:// এদ্রেস নত্তে)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>স্কিমা</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>পব্লিক পুম্নমক</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>রিপোর্ত বন্দ তৌবা</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>রিপোর্ত চালু তৌবা</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>ইনস্তলেসন অসিগী অরোইবা রিপোর্ত</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>পাউখুম</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>লৈতে (য়ৌদ্রে)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>ইনস্তলেসন অসিদগী হৌজিক ফাওবা রিপোর্ত অমত্তা থাখিদ্রি।</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>রিপোর্ত অমদা চুম্না করি লৈবগে</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>খুদম অমা ওইনা, কমান্দ লাইনদগী ইনস্তলেসন (রন খুদিংমক্তা run id অনৌবা শেম্মি):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>সেতঅপ ৱিজার্দনা লমায় খুদিংমক সর্ভরদগী অমসুং অমুক হন্না ব্রাউজরদগী রিপোর্ত তৌই; কমান্দ লাইন অমসুং ইনস্তলরশিংনা মখোয়গী হৌরকফম অমসুং মহৈ রিপোর্ত তৌই; অপগ্রেদনা মমাংগী অমসুং মতুংগী ভর্সন রিপোর্ত তৌই। রন খুদিংমক অমুক্তং মশিং থীজৈ।</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>রিপোর্ত চালু ওই।</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>রিপোর্ত বন্দ ওই: ইনস্তলেসন অসিদগী করিসু থাদে।</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>সেত্তিং অদু %file দা ইবা ঙম্দ্রে।</translation>
     </message>
 </context>
 </TS>

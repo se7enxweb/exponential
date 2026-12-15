@@ -15521,6 +15521,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Միջուկի և ընդլայնումների բոլոր տվյալների տիպերը, և ինչպես են դասերն ու բովանդակությունն օգտագործում դրանք։</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Հեռաչափություն</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Ինչ է տեղադրումը հաղորդում install.exponential.earth կայքին, վերջին հաշվետվությունը և փոխարկիչը։</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>«Լավ»-ը պահպանում է արտահանումը և վերադառնում է RSS ցուցակ։ «Չեղարկել»-ը հրաժարվում է արտահանումը բացելուց հետո կատարված յուրաքանչյուր փոփոխությունից, ներառյալ ավելացված կամ հեռացված աղբյուրները, և վերադառնում է ցուցակ։</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Օբյեկտի անուն</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Օգտագործեք այս բացվող ցանկը՝ ընտրելու այն ատրիբուտը, որը պետք է արտահանվի որպես RSS արտահանման գրառման վերնագիր, կամ օբյեկտի անունը (ամբողջական անունը՝ կազմված դասի անվան ձևանմուշից)։</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>Միջերեսի լեզուներ</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Հեռաչափություն</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>Ալիքներ</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Հեռաչափություն</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Երբ Exponential-ը տեղադրվում կամ թարմացվում է, այն այդ մասին անանուն հաղորդում է install.exponential.earth կայքին, որտեղ ընդհանուր թվերը հրապարակային են։ Հաշվետվությունը պարունակում է գործարկման պատահական նույնացուցիչ, տեղադրման եղանակը, տարբերակը, քայլերը, արդյունքը, PHP-ի տարբերակը և տվյալների բազայի տեսակը. ոչ մի հասցե, հոսթի անուն, ուղի, կայքի անուն, օգտանուն, էլ. փոստ կամ գաղտնաբառ։</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Հաշվետվությունները միացված են</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Հաշվետվությունները անջատված են</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Միացված</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Անջատված</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Ներքին (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Կարգավորում</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Անջատված է միջավայրի կողմից</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Հասցե</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>չկա (TelemetryURL-ը https:// հասցե չէ)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Սխեմա</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Հրապարակային ընդհանուր թվեր</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Անջատել հաշվետվությունները</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Միացնել հաշվետվությունները</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Այս տեղադրման վերջին հաշվետվությունը</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>պատասխան</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>չկա (հասանելի չէր)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Այս տեղադրումից դեռ ոչ մի հաշվետվություն չի ուղարկվել։</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Ինչ է ճշգրտորեն պարունակում հաշվետվությունը</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Տեղադրում հրամանի տողից, որպես օրինակ (գործարկման նույնացուցիչը յուրաքանչյուր գործարկման համար նոր է ստեղծվում):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Տեղադրման վարպետը հաղորդում է յուրաքանչյուր էջ սերվերից և ևս մեկ անգամ դիտարկիչից. հրամանի տողը և տեղադրիչները հաղորդում են իրենց մեկնարկը և արդյունքը. թարմացումը հաղորդում է նախկին և նոր տարբերակները։ Յուրաքանչյուր գործարկում հաշվվում է մեկ անգամ։</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Հաշվետվությունները միացված են։</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Հաշվետվությունները անջատված են. այս տեղադրումից ոչինչ չի ուղարկվում։</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Չհաջողվեց կարգավորումը գրել հետևյալ ֆայլում՝ %file։</translation>
     </message>
 </context>
 </TS>

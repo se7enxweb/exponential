@@ -4350,6 +4350,58 @@
         <source>No version was removed</source>
         <translation>Hakuna toleo lililoondolewa</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>Toleo %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Sehemu hii inaonyeshwa katika mpangilio wa mfululizo pekee.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Kando kwa kando</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Sehemu</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Inashirikiwa na lugha zote</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Haipo katika toleo hili</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Sawa katika lugha zote mbili</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Lugha hizo mbili zinaonyeshwa kando kwa kando, bila kuweka alama kwenye maneno.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Huruhusiwi kusoma lugha %2 ya toleo %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Toleo %1 halina lugha %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Lugha ya toleo la zamani</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Lugha ya toleo jipya</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Kulinganisha tafsiri mbili kunapatikana katika muundo wa admin4.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/multiedit</name>
@@ -14962,6 +15014,14 @@ Kumbuka: Usakinishaji wa vifurushi hautaondolewa.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Maudhui mapya kabisa, yale yaliyozuiliwa kwa ukaguzi, na vitendo kwa uteuzi.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Njia zangu za arifa</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Mahali unapopokea kila aina ya arifa: barua pepe na zaidi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -15458,6 +15518,14 @@ Kumbuka: Usakinishaji wa vifurushi hautaondolewa.</translation>
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Kila aina ya data ya kiini cha mfumo na viendelezi, na jinsi madarasa na maudhui yanavyoitumia.</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetria</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Kile ambacho usakinishaji huripoti kwa install.exponential.earth, ripoti ya mwisho, na swichi.</translation>
     </message>
 </context>
 <context>
@@ -19174,6 +19242,14 @@ Kumbuka: Usakinishaji wa vifurushi hautaondolewa.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Sawa huhifadhi uhamishaji na kurudi kwenye orodha ya RSS. Ghairi hutupa kila badiliko lililofanywa tangu uhamishaji ulipofunguliwa, ikiwa ni pamoja na vyanzo vilivyoongezwa au kuondolewa, na kurudi kwenye orodha.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Jina la kitu</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Tumia orodha hii kunjuzi kuchagua sifa itakayohamishwa kama kichwa cha kipengee cha uhamishaji wa RSS, au jina la kitu (jina lote, lililoundwa kutoka kwa kiolezo cha jina la darasa).</translation>
     </message>
 </context>
 <context>
@@ -45094,6 +45170,10 @@ Ikiwa unataka kutuma maoni kwa mwidhinishaji au kutazama hali, tumia URL iliyo h
         <source>Toggle selection</source>
         <translation>Geuza uteuzi</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Kulinganisha tafsiri mbili kunapatikana katika muundo wa admin4.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -58279,6 +58359,10 @@ Utahitaji kubadilisha darasa la nodi kwa kutumia utendaji wa kubadilisha nafasi.
     <message>
         <source>Interface languages</source>
         <translation>Lugha za kiolesura</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetria</translation>
     </message>
 </context>
 <context>
@@ -87491,6 +87575,354 @@ Utahitaji kubadilisha darasa la nodi kwa kutumia utendaji wa kubadilisha nafasi.
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>Tengeneza pia matoleo ya WebP na AVIF baada ya kuchapisha.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Arifa</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Arifa: %count mpya</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Maudhui hayapo tena.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Huruhusiwi tena kusoma maudhui haya.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Arifa isiyojulikana</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Arifa ya aina isiyojulikana</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Fungua</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Njia</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Arifa</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Arifa zote</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Hakuna arifa mpya</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Ondoa</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Aina</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Aina zote</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Hali</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Zote</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Hazijasomwa</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Zimesomwa</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Kuanzia</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Hadi</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Tumia kichujio</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Arifa %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Weka zote kama zimesomwa</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Hali</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Kichwa</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Maandishi</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Tarehe</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Vitendo</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Mpya</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Weka kama haijasomwa</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Weka kama imesomwa</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Futa</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Ufute arifa hii?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Hakuna arifa zilizopatikana</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Hakuna kinacholingana na kichujio, au bado hujatumiwa chochote.</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Njia za arifa</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Tovuti hii huamua kila aina ya arifa inatumwa wapi. Hapa unaweza kuzima njia usizotaka kwa akaunti yako. Orodha ya arifa katika usimamizi huwashwa kila wakati.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Orodha katika usimamizi</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Barua pepe</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Taarifa ya kivinjari</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Kumbukumbu</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Gumzo</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Chaguo zako zimehifadhiwa.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Baadhi ya chaguo zako hazikuweza kuhifadhiwa. Ukurasa unaonyesha kilichohifadhiwa sasa.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Hakuna aina za arifa</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Tovuti hii haitumi arifa zozote kwa sasa.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Hakuna cha kubadilisha kwa sasa: tovuti hii hutuma kila aina ya arifa kwenye orodha pekee.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Aina ya arifa</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Njia</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Njia za %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Huwashwa kila wakati</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Haijawekwa kwenye tovuti hii</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Hifadhi chaguo zangu</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetria</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential inaposakinishwa au kusasishwa, huripoti hilo bila kutaja jina kwa install.exponential.earth, ambapo jumla ziko wazi kwa umma. Ripoti ina kitambulisho cha nasibu cha uendeshaji, njia ya usakinishaji, toleo, hatua, matokeo, toleo la PHP na aina ya hifadhidata: hakuna anwani, jina la seva, njia ya faili, jina la tovuti, jina la mtumiaji, barua pepe wala nenosiri.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Ripoti zimewashwa</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Ripoti zimezimwa</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Imewashwa</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Imezimwa</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Ndani (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Mpangilio</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Imezimwa na mazingira</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Anwani</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>hakuna (TelemetryURL si anwani ya https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Skima</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Jumla za umma</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Zima ripoti</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Washa ripoti</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Ripoti ya mwisho kutoka kwa usakinishaji huu</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>jibu</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>hakuna (haikufikiwa)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Bado hakuna ripoti iliyotumwa kutoka kwa usakinishaji huu.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Kile hasa kilichomo katika ripoti</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Usakinishaji kutoka kwa mstari wa amri, kama mfano (kitambulisho cha uendeshaji huundwa upya kwa kila uendeshaji):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Kichawi cha usanidi huripoti kila ukurasa kutoka kwa seva na mara moja zaidi kutoka kwa kivinjari; mstari wa amri na visakinishi huripoti mwanzo na matokeo yao; usasishaji huripoti toleo kabla na baada. Kila uendeshaji huhesabiwa mara moja.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Ripoti zimewashwa.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Ripoti zimezimwa: hakuna kinachotumwa kutoka kwa usakinishaji huu.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Mpangilio haukuweza kuandikwa kwenye %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name amekuwa akihariri hiki tangu %since. Kufuli kunaisha %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Vunja kufuli na uhariri</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Kufuli lako la kuhariri limevunjwa na msimamizi. Kagua kitu kabla ya kuchapisha.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name ana kufuli la kuhariri hadi %expires. Mabadiliko yako yanabaki kwenye rasimu yako.</translation>
     </message>
 </context>
 </TS>

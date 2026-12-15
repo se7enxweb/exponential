@@ -15521,6 +15521,14 @@ Noto: La pakoj ne estos malinstalitaj.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Ĉiu datumtipo de la kerno kaj la etendaĵoj, kaj kiel la klasoj kaj enhavo uzas ĝin.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrio</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Kion la instalaĵo raportas al install.exponential.earth, la lasta raporto kaj la ŝaltilo.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Noto: La pakoj ne estos malinstalitaj.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Bone konservas la eksporton kaj reiras al la RSS-listo. Nuligi forĵetas ĉiun ŝanĝon faritan ekde la malfermo de la eksporto, inkluzive de aldonitaj aŭ forprenitaj fontoj, kaj reiras al la listo.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Nomo de objekto</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Uzu ĉi tiun falmenuon por elekti la atributon, kiu estu eksportata kiel titolo de la ero de la RSS-eksporto, aŭ la nomon de la objekto (la tutan nomon, konstruitan el la nomŝablono de la klaso).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Vi devos ŝanĝi la klason de la nodo per la interŝanĝa funkcio.</translation>
         <source>Interface languages</source>
         <translation>Interfacaj lingvoj</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrio</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Vi devos ŝanĝi la klason de la nodo per la interŝanĝa funkcio.</translation>
     <message>
         <source>Channels</source>
         <translation>Kanaloj</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrio</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Kiam Exponential estas instalata aŭ ĝisdatigata, ĝi anonime raportas tion al install.exponential.earth, kie la sumoj estas publikaj. Raporto enhavas hazardan identigilon por la rulo, la instalvojon, la version, la paŝojn, la rezulton, la version de PHP kaj la tipon de datumbazo: neniun adreson, gastigan nomon, vojon, retejan nomon, uzantnomon, retpoŝtadreson aŭ pasvorton.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Raportoj estas ŝaltitaj</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Raportoj estas malŝaltitaj</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ŝaltita</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Malŝaltita</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Interna (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Agordo</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Malŝaltita de la medio</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adreso</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>neniu (TelemetryURL ne estas adreso https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Skemo</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Publikaj sumoj</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Malŝalti raportojn</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Ŝalti raportojn</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>La lasta raporto de ĉi tiu instalaĵo</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>respondo</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>neniu (ne atingita)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Ankoraŭ neniu raporto estis sendita de ĉi tiu instalaĵo.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Kion ĝuste enhavas raporto</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Instalado per la komandlinio, kiel ekzemplo (la rul-identigilo estas nove kreata por ĉiu rulo):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>La agorda asistanto raportas ĉiun paĝon de la servilo kaj ankoraŭ unu fojon de la retumilo; la komandlinio kaj la instaliloj raportas sian komencon kaj sian rezulton; ĝisdatigo raportas la version antaŭe kaj poste. Ĉiu rulo kalkuliĝas unufoje.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Raportoj estas ŝaltitaj.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Raportoj estas malŝaltitaj: nenio estas sendata de ĉi tiu instalaĵo.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>La agordo ne povis esti skribita al %file.</translation>
     </message>
 </context>
 </TS>

@@ -4350,6 +4350,58 @@
         <source>No version was removed</source>
         <translation>未删除任何版本</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>版本 %number（%language）</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>此字段仅在内联布局中显示。</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>并排</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>字段</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>所有语言共用</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>不在此版本中</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>两种语言相同</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>两种语言并排显示，不标记单词。</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>您无权阅读版本 %1 的语言 %2。</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>版本 %1 没有语言 %2。</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>旧版本的语言</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>新版本的语言</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>比较两个翻译的功能在 admin4 设计中可用。</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/multiedit</name>
@@ -14962,6 +15014,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>最新的内容、暂扣待审的内容，以及对所选内容的操作。</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>我的通知渠道</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>您接收各类通知的方式：电子邮件等。</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -15458,6 +15518,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>内核和扩展的每个数据类型，以及类和内容如何使用它。</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>遥测</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>本安装向 install.exponential.earth 报告的内容、最近一次报告以及开关。</translation>
     </message>
 </context>
 <context>
@@ -19174,6 +19242,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>“确定”会保存导出并返回 RSS 列表。“取消”会放弃自打开导出以来所做的全部更改（包括添加或移除的来源），并返回列表。</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>对象名称</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>使用此下拉列表选择应作为 RSS 导出条目标题导出的属性，或对象名称（根据类名称模式生成的完整名称）。</translation>
     </message>
 </context>
 <context>
@@ -45094,6 +45170,10 @@ If you want to send comments to the approver or view the status use the URL belo
         <source>Toggle selection</source>
         <translation>反向选择</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>比较两个翻译的功能在 admin4 设计中可用。</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -58279,6 +58359,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Interface languages</source>
         <translation>界面语言</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>遥测</translation>
     </message>
 </context>
 <context>
@@ -87491,6 +87575,354 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>发布后也生成 WebP 和 AVIF 变体。</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>通知</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>通知：%count 条新通知</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>该内容已不存在。</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>您已无权阅读此内容。</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>未知通知</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>未知类型的通知</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>渠道</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>通知</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>所有通知</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>没有新通知</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>忽略</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>所有类型</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>未读</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>已读</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>从</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>至</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>应用筛选</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count 条通知</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>全部标为已读</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>标题</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>文本</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>操作</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>新</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>标为未读</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>标为已读</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>删除此通知？</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>未找到通知</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>没有符合筛选条件的内容，或尚未向您发送任何内容。</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>通知渠道</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>本站点决定各类通知发送到何处。您可以在此为您的账户关闭不需要的渠道。管理界面中的通知列表始终开启。</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>管理界面中的列表</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>电子邮件</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>浏览器提醒</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>日志</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>聊天</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>短信</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>推送</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>您的选择已保存。</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>部分选择无法保存。页面显示当前已存储的内容。</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>没有通知类型</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>本站点目前不发送任何通知。</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>目前无可切换项：本站点仅将各类通知发送到列表。</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>通知类型</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>渠道</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind 的渠道</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>始终开启</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>本站点未设置</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>保存我的选择</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>遥测</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>安装或升级 Exponential 时，它会匿名向 install.exponential.earth 报告，汇总数据在那里公开。报告包含本次运行的随机 ID、安装方式、版本、步骤、结果、PHP 版本和数据库类型：不含地址、主机名、路径、站点名称、用户名、电子邮件或密码。</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>报告已开启</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>报告已关闭</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>开</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>关</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>内部（EXP_TELEMETRY_CHANNEL_INTERNAL=1）</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>设置</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>已被环境关闭</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>地址</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>无（TelemetryURL 不是 https:// 地址）</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>架构</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>公开汇总</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>关闭报告</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>开启报告</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>本安装的最近一次报告</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>响应</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>无（未送达）</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>本安装尚未发送任何报告。</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>报告的确切内容</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>以命令行安装为例（每次运行都会生成新的运行 ID）：</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>安装向导从服务器报告每个页面，并从浏览器再报告一次；命令行和安装程序报告其开始和结果；升级报告升级前后的版本。每次运行只计一次。</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>报告已开启。</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>报告已关闭：本安装不会发送任何内容。</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>无法将设置写入 %file。</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name 自 %since 起正在编辑此内容。锁定将于 %expires 结束。</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>解除锁定并编辑</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>您的编辑锁定已被管理员解除。发布前请检查该对象。</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name 持有编辑锁定直到 %expires。您的更改保留在您的草稿中。</translation>
     </message>
 </context>
 </TS>

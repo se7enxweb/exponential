@@ -15521,6 +15521,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>හරයේ සහ දිගුවල සෑම දත්ත වර්ගයක්ම, සහ පන්ති සහ අන්තර්ගතය එය භාවිත කරන ආකාරය.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ටෙලිමිතිය</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>ස්ථාපනය install.exponential.earth වෙත වාර්තා කරන දේ, අවසන් වාර්තාව සහ ස්විචය.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>"හරි" අපනයනය සුරකින අතර RSS ලැයිස්තුවට ආපසු යයි. "අවලංගු කරන්න" අපනයනය විවෘත කළ දා සිට කළ සෑම වෙනස්කමක්ම, එක් කළ හෝ ඉවත් කළ මූල ද ඇතුළුව, ඉවත දමා ලැයිස්තුවට ආපසු යයි.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>වස්තු නාමය</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>RSS අපනයන ඇතුළත් කිරීමේ මාතෘකාව ලෙස අපනයනය කළ යුතු ගුණාංගය හෝ වස්තු නාමය (පන්ති නාම රටාවෙන් ගොඩනගන ලද සම්පූර්ණ නාමය) තේරීමට මෙම පතන ලැයිස්තුව භාවිත කරන්න.</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>අතුරුමුහුණත් භාෂා</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ටෙලිමිතිය</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>නාලිකා</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>ටෙලිමිතිය</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential ස්ථාපනය හෝ උත්ශ්‍රේණි කරන විට, එය install.exponential.earth වෙත නිර්නාමිකව වාර්තා කරයි; එහි එකතු ප්‍රසිද්ධයි. වාර්තාවක ධාවනය සඳහා අහඹු හැඳුනුම්පතක්, ස්ථාපන ක්‍රමය, අනුවාදය, පියවර, ප්‍රතිඵලය, PHP අනුවාදය සහ දත්ත සමුදා වර්ගය අඩංගු වේ: ලිපිනයක්, ධාරක නාමයක්, මාර්ගයක්, අඩවි නාමයක්, පරිශීලක නාමයක්, විද්‍යුත් තැපෑලක් හෝ මුරපදයක් නැත.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>වාර්තා සක්‍රියයි</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>වාර්තා අක්‍රියයි</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>සක්‍රිය</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>අක්‍රිය</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>අභ්‍යන්තර (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>සැකසුම</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>පරිසරය මගින් අක්‍රිය කර ඇත</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>ලිපිනය</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>නැත (TelemetryURL යනු https:// ලිපිනයක් නොවේ)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>ක්‍රමානුරූපය</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>ප්‍රසිද්ධ එකතු</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>වාර්තා අක්‍රිය කරන්න</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>වාර්තා සක්‍රිය කරන්න</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>මෙම ස්ථාපනයෙන් අවසන් වාර්තාව</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>පිළිතුර</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>නැත (ළඟා නොවීය)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>මෙම ස්ථාපනයෙන් තවමත් කිසිදු වාර්තාවක් යවා නැත.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>වාර්තාවක හරියටම අඩංගු දේ</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>උදාහරණයක් ලෙස, විධාන රේඛාවෙන් ස්ථාපනයක් (ධාවන හැඳුනුම්පත සෑම ධාවනයකටම අලුතින් සාදනු ලැබේ):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>පිහිටුවීමේ විශාරදයා සෑම පිටුවක්ම සේවාදායකයෙන් සහ නැවත වරක් බ්‍රවුසරයෙන් වාර්තා කරයි; විධාන රේඛාව සහ ස්ථාපකයන් ඔවුන්ගේ ආරම්භය සහ ප්‍රතිඵලය වාර්තා කරයි; උත්ශ්‍රේණියක් පෙර සහ පසු අනුවාදය වාර්තා කරයි. සෑම ධාවනයක්ම එක් වරක් ගණන් කෙරේ.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>වාර්තා සක්‍රියයි.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>වාර්තා අක්‍රියයි: මෙම ස්ථාපනයෙන් කිසිවක් යවනු නොලැබේ.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>සැකසුම %file වෙත ලිවිය නොහැකි විය.</translation>
     </message>
 </context>
 </TS>

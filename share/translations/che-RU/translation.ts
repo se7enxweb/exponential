@@ -15521,6 +15521,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Бухан а, шордарийн а хӀора хаамийн тайпа, классаша а, чулацамо а иза муха лелош ду а.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Телеметри</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>ДӀахӀоттамо install.exponential.earth-на хӀун хаамаш бо, тӀаьххьара хаам а, латорг а.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>«Дика ду» экспорт Ӏалашдо а, RSS могӀаме юхадерзо а. «Юхадаккха» экспорт схьаеллачул тӀаьхьа динчу массо а хийцамаш, тӀетоьхна я дӀадаьккхина хьосташ а юкъахь, дӀатоссу а, могӀаме юхадерзо а.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Объектан цӀе</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>ХӀокху дӀасайоьллучу могӀанца харжа RSS-экспортан чуяздаран корта санна экспорт ян езаш йолу атрибут, я объектан цӀе (юьззина цӀе, классан цӀеран кепах йина).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>Интерфейсан меттанаш</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Телеметри</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>Каналаш</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Телеметри</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential дӀахӀоттош я карлайоккхуш, цо цӀе ца йоккхуш хаам бо install.exponential.earth-на, цигахь жамӀаш массарна гуш ду. Хаамехь ду: болхан ларамза id, дӀахӀотторан некъ, верси, гӀулчаш, жамӀ, PHP-н верси а, хаамийн базан тайпа а: адрес, хостан цӀе, некъ, сайтан цӀе, декъашхочун цӀе, e-mail я пароль цу чохь яц.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Хаамаш латийна бу</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Хаамаш дӀабайина бу</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Латийна</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ДӀайайина</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Чоьхьара (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Нисдар</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Гонахьо дӀайайина</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Адрес</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>яц (TelemetryURL https:// адрес яц)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Схема</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Массарна гуш долу жамӀаш</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Хаамаш дӀабайа</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Хаамаш лато</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>ХӀокху дӀахӀоттамера тӀаьххьара хаам</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>жоп</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>яц (ца кхаьчна)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>ХӀокху дӀахӀоттамера хӀинца а цхьа а хаам бахьийтина бац.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Хаамехь бакъдолуш хӀун ду</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Команда могӀанера дӀахӀоттам, масална (болхан id хӀора болхана керла йо):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>ДӀахӀотторан гӀоьнчо хӀора агӀонах хаам бо серверера а, кхин цкъа браузерера а; команда могӀано а, дӀахӀотторхоша а шайн юьххьах а, жамӀах а хаам бо; карладаккхаро хьалхара а, тӀаьхьара а верси хаам бо. ХӀора болх цкъа бен ца лору.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Хаамаш латийна бу.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Хаамаш дӀабайина бу: хӀокху дӀахӀоттамера хӀумма а ца дахьийту.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Нисдар %file-е яздан ца делира.</translation>
     </message>
 </context>
 </TS>

@@ -4350,6 +4350,58 @@
         <source>No version was removed</source>
         <translation>هیچ نسخه‌ای برداشته نشد</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>نسخه %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>این فیلد فقط در نمای درون‌خطی نمایش داده می‌شود.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>کنار هم</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>فیلد</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>مشترک میان همه زبان‌ها</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>در این نسخه نیست</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>در هر دو زبان یکسان</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>دو زبان کنار هم نمایش داده می‌شوند، بدون علامت‌گذاری واژه‌ها.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>شما اجازه خواندن زبان %2 از نسخه %1 را ندارید.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>نسخه %1 زبان %2 را ندارد.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>زبان نسخه قدیمی‌تر</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>زبان نسخه جدیدتر</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>مقایسه دو ترجمه در طرح admin4 در دسترس است.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/multiedit</name>
@@ -14962,6 +15014,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>جدیدترین محتوا، آنچه برای بازبینی نگه داشته شده و اقدام‌ها روی یک انتخاب.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>کانال‌های اعلان من</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>هر نوع اعلان را کجا دریافت می‌کنید: ایمیل و موارد دیگر.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -15458,6 +15518,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>همه انواع داده هسته و افزونه‌ها، و اینکه کلاس‌ها و محتوا چگونه از آن‌ها استفاده می‌کنند.</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>تله‌متری</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>آنچه این نصب به install.exponential.earth گزارش می‌دهد، آخرین گزارش و کلید روشن/خاموش.</translation>
     </message>
 </context>
 <context>
@@ -19174,6 +19242,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>«تأیید» برون‌بری را ذخیره می‌کند و به فهرست RSS بازمی‌گردد. «لغو» همهٔ تغییراتی را که از زمان باز کردن برون‌بری انجام شده‌اند، از جمله منابع افزوده‌شده یا برداشته‌شده، دور می‌اندازد و به فهرست بازمی‌گردد.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>نام شیء</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>با این فهرست کشویی ویژگی‌ای را انتخاب کنید که باید به‌عنوان عنوان مورد خروجی RSS صادر شود، یا نام شیء را (نام کامل، ساخته‌شده از الگوی نام کلاس).</translation>
     </message>
 </context>
 <context>
@@ -45094,6 +45170,10 @@ If you want to send comments to the approver or view the status use the URL belo
         <source>Toggle selection</source>
         <translation>تغییر وضعیت انتخاب</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>مقایسه دو ترجمه در طرح admin4 در دسترس است.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -58279,6 +58359,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Interface languages</source>
         <translation>زبان‌های رابط کاربری</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>تله‌متری</translation>
     </message>
 </context>
 <context>
@@ -87491,6 +87575,354 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>پس از انتشار گونه‌های WebP و AVIF را هم بساز.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>اعلان‌ها</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>اعلان‌ها: %count تازه</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>این محتوا دیگر وجود ندارد.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>شما دیگر اجازه خواندن این محتوا را ندارید.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>اعلان ناشناخته</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>اعلانی از نوع ناشناخته</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>باز کردن</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>کانال‌ها</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>اعلان‌ها</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>همه اعلان‌ها</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>اعلان تازه‌ای نیست</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>بستن</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>نوع</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>همه انواع</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>وضعیت</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>همه</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>خوانده‌نشده</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>خوانده‌شده</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>از</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>تا</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>اعمال فیلتر</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count اعلان</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>علامت‌گذاری همه به‌عنوان خوانده‌شده</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>وضعیت</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>عنوان</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>متن</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>تاریخ</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>اقدامات</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>تازه</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>علامت‌گذاری به‌عنوان خوانده‌نشده</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>علامت‌گذاری به‌عنوان خوانده‌شده</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>این اعلان حذف شود؟</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>اعلانی یافت نشد</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>هیچ موردی با فیلتر مطابقت ندارد، یا هنوز چیزی برای شما ارسال نشده است.</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>کانال‌های اعلان</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>این سایت تعیین می‌کند هر نوع اعلان به کجا فرستاده شود. در اینجا می‌توانید کانال‌هایی را که برای حساب خود نمی‌خواهید خاموش کنید. فهرست اعلان‌ها در بخش مدیریت همیشه روشن می‌ماند.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>فهرست در بخش مدیریت</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>ایمیل</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>اعلان مرورگر</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>گزارش‌نامه</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>گفتگو</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>پیامک</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>اعلان فوری</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>انتخاب‌های شما ذخیره شد.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>برخی از انتخاب‌های شما ذخیره نشد. صفحه آنچه اکنون ذخیره شده را نشان می‌دهد.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>هیچ نوع اعلانی نیست</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>این سایت در حال حاضر هیچ اعلانی نمی‌فرستد.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>در حال حاضر چیزی برای تغییر نیست: این سایت هر نوع اعلان را فقط به فهرست می‌فرستد.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>نوع اعلان</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>کانال‌ها</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>کانال‌ها برای %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>همیشه روشن</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>در این سایت راه‌اندازی نشده</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>ذخیره انتخاب‌های من</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>تله‌متری</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>هنگامی که Exponential نصب یا ارتقا می‌یابد، این را به‌صورت ناشناس به install.exponential.earth گزارش می‌دهد، جایی که مجموع‌ها عمومی هستند. هر گزارش شامل یک شناسه تصادفی برای اجرا، روش نصب، نسخه، مراحل، نتیجه، نسخه PHP و نوع پایگاه داده است: بدون نشانی، نام میزبان، مسیر، نام سایت، نام کاربری، ایمیل یا گذرواژه.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>گزارش‌ها روشن است</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>گزارش‌ها خاموش است</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>روشن</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>خاموش</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>داخلی (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>تنظیم</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>خاموش‌شده توسط محیط</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>نشانی</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>هیچ (TelemetryURL یک نشانی https:// نیست)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>طرح‌واره</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>مجموع‌های عمومی</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>خاموش کردن گزارش‌ها</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>روشن کردن گزارش‌ها</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>آخرین گزارش از این نصب</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>پاسخ</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>هیچ (دسترسی نشد)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>هنوز هیچ گزارشی از این نصب ارسال نشده است.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>دقیقاً آنچه یک گزارش در بر دارد</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>یک نصب از خط فرمان، به‌عنوان نمونه (شناسه اجرا برای هر اجرا از نو ساخته می‌شود):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>ویزارد نصب هر صفحه را از سرور و یک بار دیگر از مرورگر گزارش می‌دهد؛ خط فرمان و نصب‌کننده‌ها شروع و نتیجه خود را گزارش می‌دهند؛ ارتقا نسخه پیش و پس از آن را گزارش می‌دهد. هر اجرا یک بار شمرده می‌شود.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>گزارش‌ها روشن است.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>گزارش‌ها خاموش است: چیزی از این نصب ارسال نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>تنظیم در %file نوشته نشد.</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name از %since در حال ویرایش این مورد است. قفل در %expires پایان می‌یابد.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>شکستن قفل و ویرایش</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>قفل ویرایش شما توسط یک مدیر شکسته شد. پیش از انتشار، شیء را بررسی کنید.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>قفل ویرایش تا %expires در اختیار %name است. تغییرات شما در پیش‌نویس‌تان می‌ماند.</translation>
     </message>
 </context>
 </TS>

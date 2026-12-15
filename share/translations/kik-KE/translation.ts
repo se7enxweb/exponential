@@ -15521,6 +15521,14 @@ Rũmbũiya: Ikĩohe ndigaruta mũingĩrĩrie.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>O mũthemba wa data wa mũthingi na wa ikĩongerereo, na ũrĩa irathi na maũndũ maũhũthagĩra.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Kĩrĩa ũhandi ũtũmaga kũrĩ install.exponential.earth, ripoti ya mũthia, na swichi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Rũmbũiya: Ikĩohe ndigaruta mũingĩrĩrie.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Nĩ wega ĩigaga kũtũma nja na ĩgacooka mũhariinĩ wa RSS. Tiga ĩikaga mahinduka mothe marĩa mekĩtwo kuuma kũtũma nja gũthiĩ kũhingũrwo, hamwe na ikĩhumo iria ciongererũo kana ciehererũo, na ĩgacooka mũhariinĩ.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Rĩĩtwa rĩa kĩndũ</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Hũthĩra mũtaratara ũyũ wa gũcuurũrũka gũthuura attribute ĩrĩa yagĩrĩire gũtũmwo ta kĩongo kĩa ndũmĩrĩri ya RSS export, kana rĩĩtwa rĩa kĩndũ (rĩĩtwa rĩothe, rĩakĩtwo kuuma kĩrĩra kĩa rĩĩtwa rĩa class).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Nĩũgũkĩrĩrwo nĩ gũcenjia kĩrathi kĩa nodi ũhũthĩrĩte wĩra wa gũti
         <source>Interface languages</source>
         <translation>Thiomi cia kĩonereria</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Nĩũgũkĩrĩrwo nĩ gũcenjia kĩrathi kĩa nodi ũhũthĩrĩte wĩra wa gũti
     <message>
         <source>Channels</source>
         <translation>Njĩra</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Rĩrĩa Exponential ĩrahandwo kana ĩracookererio, ĩtũmaga ũhoro ũcio hatarĩ rĩĩtwa kũrĩ install.exponential.earth, kũrĩa mĩigana yothe nĩ ya andũ othe. Ripoti ĩrĩ na id ya kĩhuhanio ya mũhũthĩrĩre, njĩra ya ũhandi, version, makinya, mũthia, version ya PHP na mũthemba wa database: gũtirĩ address, rĩĩtwa rĩa host, path, rĩĩtwa rĩa site, rĩĩtwa rĩa mũhũthĩri, e-mail kana password.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Ripoti nĩ ciahingũrwo</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Ripoti nĩ ciahingwo</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ĩhingũre</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Ĩhingĩtwo</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Thĩinĩ (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Mũhaarĩrie</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Ĩhingĩtwo nĩ environment</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Anwani</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>gũtirĩ (TelemetryURL ti address ya https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Sikima</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Mĩigana ya andũ othe</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Hinga ripoti</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Hingũra ripoti</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Ripoti ya mũthia kuuma ũhandi ũyũ</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>macookio</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>gũtirĩ (ndĩakinyĩrĩirwo)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Gũtirĩ ripoti ĩrĩ yatũmwo kuuma ũhandi ũyũ.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Kĩrĩa ripoti ĩrĩ nakĩo biũ</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Ũhandi kuuma command line, ta ngerekano (id ya mũhũthĩrĩre ĩthondekagwo njerũ o hĩndĩ):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Setup wizard ĩtũmaga o rũrenda kuuma server na rĩngĩ kuuma browser; command line na installers itũmaga kwambĩrĩria na mũthia wacio; upgrade ĩtũmaga version ya mbere na ya thutha. O mũhũthĩrĩre ũtaragwo rĩmwe.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Ripoti nĩ ciahingũrwo.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Ripoti nĩ ciahingwo: gũtirĩ kĩndũ gĩgũtũmwo kuuma ũhandi ũyũ.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Mũhaarĩrie ndũngĩandĩkirwo thĩinĩ wa %file.</translation>
     </message>
 </context>
 </TS>

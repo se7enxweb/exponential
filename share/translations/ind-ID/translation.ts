@@ -15521,6 +15521,14 @@ Catatan: Paket tidak akan dicopot.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Setiap tipe data dari inti dan ekstensi, serta cara kelas dan konten memakainya.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Apa yang dilaporkan instalasi ke install.exponential.earth, laporan terakhir, dan sakelarnya.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Catatan: Paket tidak akan dicopot.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK menyimpan ekspor dan kembali ke daftar RSS. Batal membuang setiap perubahan sejak ekspor dibuka, termasuk sumber yang ditambahkan atau dihapus, dan kembali ke daftar.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Nama objek</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Gunakan menu tarik-turun ini untuk memilih atribut yang akan diekspor sebagai judul entri ekspor RSS, atau nama objek (nama lengkap, dibentuk dari pola nama kelas).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Anda perlu mengubah kelas simpul tersebut menggunakan fungsi tukar.</translation
         <source>Interface languages</source>
         <translation>Bahasa antarmuka</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Anda perlu mengubah kelas simpul tersebut menggunakan fungsi tukar.</translation
     <message>
         <source>Channels</source>
         <translation>Kanal</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Saat Exponential diinstal atau ditingkatkan, hal itu dilaporkan secara anonim ke install.exponential.earth, tempat totalnya bersifat publik. Laporan berisi id acak untuk proses tersebut, cara instalasi, versi, langkah-langkah, hasil, versi PHP, dan jenis basis data: tanpa alamat, nama host, jalur, nama situs, nama pengguna, e-mail, atau kata sandi.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Laporan aktif</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Laporan nonaktif</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Aktif</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Nonaktif</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Pengaturan</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Dimatikan oleh lingkungan</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Alamat</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>tidak ada (TelemetryURL bukan alamat https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Skema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Total publik</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Matikan laporan</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Aktifkan laporan</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Laporan terakhir dari instalasi ini</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>jawaban</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>tidak ada (tidak terjangkau)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Belum ada laporan yang dikirim dari instalasi ini.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Isi persis sebuah laporan</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Instalasi dari baris perintah, sebagai contoh (id proses dibuat baru untuk setiap proses):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Wizard penyiapan melaporkan setiap halaman dari server dan sekali lagi dari peramban; baris perintah dan pemasang melaporkan awal dan hasilnya; peningkatan melaporkan versi sebelum dan sesudahnya. Setiap proses dihitung sekali.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Laporan aktif.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Laporan nonaktif: tidak ada yang dikirim dari instalasi ini.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Pengaturan tidak dapat ditulis ke %file.</translation>
     </message>
 </context>
 </TS>

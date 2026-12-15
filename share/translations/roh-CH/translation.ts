@@ -15521,6 +15521,14 @@ Avertiment: Ils pachets na vegnan betg deinstallads.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Mintga tip da datas dal nucleus e da las extensiuns, e co che las classas ed il cuntegn al dovran.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetria</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Tge che l'installaziun rapporta a install.exponential.earth, l'ultim rapport e l'interruptur.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Avertiment: Ils pachets na vegnan betg deinstallads.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK memorisescha l'export e turna a la glista RSS. Interrumper refusa mintga midada fatga dapi che l'export è vegnì avert, er funtaunas agiuntadas u allontanadas, e turna a la glista.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Num da l'object</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Utilisescha questa glista da tscherna per tscherner l'attribut che duai vegnir exportà sco titel da l'endataziun da l'export RSS, u il num da l'object (il num cumplet, furmà tenor il model da num da la classa).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Vus stuais midar la classa dal nod cun la funcziun da barat.</translation>
         <source>Interface languages</source>
         <translation>Linguas da l'interfatscha</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetria</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Vus stuais midar la classa dal nod cun la funcziun da barat.</translation>
     <message>
         <source>Channels</source>
         <translation>Chanals</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetria</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Cura ch'Exponential vegn installà u actualisà, rapporta el quai anonimamain a install.exponential.earth, nua ch'ils totals èn publics. In rapport cuntegna in id casual per il decurs, la via d'installaziun, la versiun, ils pass, il resultat, la versiun da PHP ed il tip da la banca da datas: nagina adressa, nagin num da host, nagina via, nagin num da la website, nagin num d'utilisader, nagin e-mail e nagin pled-clav.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Rapports activads</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Rapports deactivads</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Activà</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Deactivà</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Intern (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Parameter</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Deactivà da l'ambient</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adressa</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>nagina (TelemetryURL n'è betg ina adressa https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Schema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Totals publics</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Deactivar ils rapports</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Activar ils rapports</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>L'ultim rapport da questa installaziun</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>resposta</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>nagina (betg cuntanschì)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Questa installaziun n'ha anc tramess nagin rapport.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Tge ch'in rapport cuntegna exactamain</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Ina installaziun da la lingia da cumonds, sco exempel (l'id dal decurs vegn generà da nov per mintga decurs):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>L'assistent d'installaziun rapporta mintga pagina dal server ed anc ina giada dal navigatur; la lingia da cumonds ed ils installaturs rapportan lur cumenzament e lur resultat; in'actualisaziun rapporta la versiun avant e suenter. Mintga decurs dumbra ina giada.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Ils rapports èn activads.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Ils rapports èn deactivads: nagut na vegn tramess da questa installaziun.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Il parameter n'ha betg pudì vegnir scrit en %file.</translation>
     </message>
 </context>
 </TS>

@@ -4350,6 +4350,58 @@
         <source>No version was removed</source>
         <translation>ఏ వెర్షన్ తీసివేయబడలేదు</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>వెర్షన్ %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>ఈ ఫీల్డ్ ఇన్‌లైన్ లేఅవుట్‌లో మాత్రమే చూపబడుతుంది.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>పక్కపక్కనే</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>ఫీల్డ్</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>అన్ని భాషలకు ఉమ్మడి</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>ఈ వెర్షన్‌లో లేదు</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>రెండు భాషల్లోనూ ఒకేలా ఉంది</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>రెండు భాషలు పదాలను గుర్తించకుండా పక్కపక్కనే చూపబడతాయి.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>వెర్షన్ %1 యొక్క %2 భాషను చదవడానికి మీకు అనుమతి లేదు.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>వెర్షన్ %1 లో %2 భాష లేదు.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>పాత వెర్షన్ భాష</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>కొత్త వెర్షన్ భాష</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>రెండు అనువాదాలను పోల్చడం admin4 డిజైన్‌లో అందుబాటులో ఉంది.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/multiedit</name>
@@ -14962,6 +15014,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>అత్యంత కొత్త కంటెంట్, సమీక్ష కోసం నిలిపి ఉంచినది, మరియు ఎంపికపై చర్యలు.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>నా నోటిఫికేషన్ ఛానెల్‌లు</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>ప్రతి రకమైన నోటిఫికేషన్ మీకు ఎక్కడ అందుతుంది: ఇమెయిల్ మరియు మరిన్ని.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -15458,6 +15518,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>కెర్నల్ మరియు ఎక్స్‌టెన్షన్‌ల ప్రతి డేటా రకం, మరియు క్లాస్‌లు, కంటెంట్ దానిని ఎలా ఉపయోగిస్తాయి.</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>టెలిమెట్రీ</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>ఇన్‌స్టాలేషన్ install.exponential.earth కు ఏమి నివేదిస్తుంది, చివరి నివేదిక మరియు స్విచ్.</translation>
     </message>
 </context>
 <context>
@@ -19174,6 +19242,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>సరే ఎగుమతిని సేవ్ చేసి RSS జాబితాకు వెనుకకు వెళ్తుంది. రద్దు చేయండి ఎగుమతిని తెరిచినప్పటి నుండి చేసిన ప్రతి మార్పును, జోడించిన లేదా తీసివేసిన మూలాలతో సహా, విస్మరించి జాబితాకు వెనుకకు వెళ్తుంది.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>ఆబ్జెక్ట్ పేరు</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>RSS ఎగుమతి ఎంట్రీ శీర్షికగా ఎగుమతి చేయాల్సిన లక్షణాన్ని లేదా ఆబ్జెక్ట్ పేరును (క్లాస్ పేరు నమూనా నుండి నిర్మించిన పూర్తి పేరు) ఎంచుకోవడానికి ఈ డ్రాప్-డౌన్‌ను ఉపయోగించండి.</translation>
     </message>
 </context>
 <context>
@@ -45094,6 +45170,10 @@ If you want to send comments to the approver or view the status use the URL belo
         <source>Toggle selection</source>
         <translation>ఎంపికను టాగుల్ చేయండి</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>రెండు అనువాదాలను పోల్చడం admin4 డిజైన్‌లో అందుబాటులో ఉంది.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -58279,6 +58359,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Interface languages</source>
         <translation>ఇంటర్‌ఫేస్ భాషలు</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>టెలిమెట్రీ</translation>
     </message>
 </context>
 <context>
@@ -87491,6 +87575,354 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>ప్రచురణ తర్వాత WebP, AVIF రకాలను కూడా తయారుచేయి.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>నోటిఫికేషన్‌లు</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>నోటిఫికేషన్‌లు: %count కొత్తవి</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>కంటెంట్ ఇక ఉనికిలో లేదు.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>మీరు ఇక ఈ కంటెంట్‌ను చదవలేరు.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>తెలియని నోటిఫికేషన్</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>తెలియని రకం నోటిఫికేషన్</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>తెరువు</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>ఛానెల్‌లు</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>నోటిఫికేషన్‌లు</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>అన్ని నోటిఫికేషన్‌లు</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>కొత్త నోటిఫికేషన్‌లు లేవు</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>తీసివేయి</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>రకం</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>అన్ని రకాలు</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>స్థితి</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>అన్నీ</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>చదవనివి</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>చదివినవి</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>నుండి</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>వరకు</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>ఫిల్టర్ వర్తింపజేయి</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count నోటిఫికేషన్‌లు</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>అన్నింటినీ చదివినట్లు గుర్తించు</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>స్టేటస్</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>శీర్షిక</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>వచనం</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>తేదీ</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>చర్యలు</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>కొత్తది</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>చదవనిదిగా గుర్తించు</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>చదివినదిగా గుర్తించు</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>తొలగించు</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>ఈ నోటిఫికేషన్‌ను తొలగించాలా?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>నోటిఫికేషన్‌లు ఏవీ కనుగొనబడలేదు</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>ఫిల్టర్‌కు ఏదీ సరిపోలలేదు, లేదా మీకు ఇంకా ఏమీ పంపబడలేదు.</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>నోటిఫికేషన్ ఛానెల్‌లు</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>ప్రతి రకమైన నోటిఫికేషన్ ఎక్కడికి పంపబడుతుందో ఈ సైట్ నిర్ణయిస్తుంది. మీ ఖాతాకు వద్దనుకునే ఛానెల్‌లను ఇక్కడ ఆఫ్ చేయవచ్చు. నిర్వహణలోని నోటిఫికేషన్‌ల జాబితా ఎల్లప్పుడూ ఆన్‌లో ఉంటుంది.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>నిర్వహణలో జాబితా</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>ఇమెయిల్</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>బ్రౌజర్ నోటీసు</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>లాగ్</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>చాట్</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>పుష్</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>మీ ఎంపికలు సేవ్ చేయబడ్డాయి.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>మీ ఎంపికలలో కొన్నింటిని సేవ్ చేయడం సాధ్యం కాలేదు. ఇప్పుడు నిల్వ చేయబడినది పేజీ చూపిస్తుంది.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>నోటిఫికేషన్ రకాలు లేవు</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>ఈ సైట్ ప్రస్తుతం ఏ నోటిఫికేషన్‌లనూ పంపడం లేదు.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>ప్రస్తుతం మార్చడానికి ఏమీ లేదు: ఈ సైట్ ప్రతి రకమైన నోటిఫికేషన్‌ను జాబితాకు మాత్రమే పంపుతుంది.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>నోటిఫికేషన్ రకం</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>ఛానెల్‌లు</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind కోసం ఛానెల్‌లు</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>ఎల్లప్పుడూ ఆన్</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>ఈ సైట్‌లో సెటప్ చేయబడలేదు</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>నా ఎంపికలను సేవ్ చేయి</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>టెలిమెట్రీ</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential ఇన్‌స్టాల్ లేదా అప్‌గ్రేడ్ అయినప్పుడు, అది ఆ విషయాన్ని అనామకంగా install.exponential.earth కు నివేదిస్తుంది, అక్కడ మొత్తాలు బహిరంగంగా ఉంటాయి. ఒక నివేదికలో రన్ కోసం యాదృచ్ఛిక ఐడి, ఇన్‌స్టాల్ మార్గం, వెర్షన్, దశలు, ఫలితం, PHP వెర్షన్ మరియు డేటాబేస్ రకం ఉంటాయి: చిరునామా, హోస్ట్ పేరు, పాత్, సైట్ పేరు, వినియోగదారు పేరు, ఇమెయిల్ లేదా పాస్‌వర్డ్ ఏవీ ఉండవు.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>నివేదికలు ఆన్‌లో ఉన్నాయి</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>నివేదికలు ఆఫ్‌లో ఉన్నాయి</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>ఆన్</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ఆఫ్</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>అంతర్గత (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>సెట్టింగ్</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>ఎన్విరాన్‌మెంట్ ద్వారా ఆఫ్ చేయబడింది</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>చిరునామా</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>ఏదీ లేదు (TelemetryURL ఒక https:// చిరునామా కాదు)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>స్కీమా</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>బహిరంగ మొత్తాలు</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>నివేదికలను ఆఫ్ చేయి</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>నివేదికలను ఆన్ చేయి</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>ఈ ఇన్‌స్టాలేషన్ నుండి చివరి నివేదిక</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>సమాధానం</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>ఏదీ లేదు (చేరలేదు)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>ఈ ఇన్‌స్టాలేషన్ నుండి ఇంకా ఏ నివేదికా పంపబడలేదు.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>ఒక నివేదికలో సరిగ్గా ఏమి ఉంటుంది</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>ఉదాహరణగా, కమాండ్ లైన్ నుండి ఒక ఇన్‌స్టాలేషన్ (ప్రతి రన్‌కు రన్ ఐడి కొత్తగా సృష్టించబడుతుంది):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>సెటప్ విజార్డ్ ప్రతి పేజీని సర్వర్ నుండి మరియు మరోసారి బ్రౌజర్ నుండి నివేదిస్తుంది; కమాండ్ లైన్ మరియు ఇన్‌స్టాలర్‌లు వాటి ప్రారంభాన్ని మరియు ఫలితాన్ని నివేదిస్తాయి; అప్‌గ్రేడ్ ముందు మరియు తర్వాత వెర్షన్‌ను నివేదిస్తుంది. ప్రతి రన్ ఒకసారి మాత్రమే లెక్కించబడుతుంది.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>నివేదికలు ఆన్‌లో ఉన్నాయి.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>నివేదికలు ఆఫ్‌లో ఉన్నాయి: ఈ ఇన్‌స్టాలేషన్ నుండి ఏమీ పంపబడదు.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>సెట్టింగ్‌ను %file లో రాయడం సాధ్యం కాలేదు.</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name దీనిని %since నుండి సవరిస్తున్నారు. లాక్ %expires కు ముగుస్తుంది.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>లాక్‌ను తొలగించి సవరించు</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>మీ సవరణ లాక్‌ను ఒక నిర్వాహకుడు తొలగించారు. ప్రచురించే ముందు ఆబ్జెక్ట్‌ను తనిఖీ చేయండి.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name వద్ద %expires వరకు సవరణ లాక్ ఉంది. మీ మార్పులు మీ డ్రాఫ్ట్‌లోనే ఉంటాయి.</translation>
     </message>
 </context>
 </TS>

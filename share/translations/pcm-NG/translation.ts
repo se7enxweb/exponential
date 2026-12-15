@@ -15521,6 +15521,14 @@ Note: Dem no go uninstall di packages.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Every datatype of di kernel and di extensions, and how di classes and content dey use am.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Wetin di installation dey report give install.exponential.earth, di last report, and di switch.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Note: Dem no go uninstall di packages.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK dey save di export and go back to di RSS list. Cancel dey throw away every change wey dem make since dem open di export, including sources wey dem add or comot, and go back to di list.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Object name</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Use dis drop-down take choose di attribute wey suppose comot as di title of di RSS export entry, or di object name (di full name, wey dem build from di class name pattern).</translation>
     </message>
 </context>
 <context>
@@ -58373,6 +58389,10 @@ You go need change di class of di node wit di swap functionality.</translation>
         <source>Interface languages</source>
         <translation>Interface languages</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87810,6 +87830,109 @@ You go need change di class of di node wit di swap functionality.</translation>
     <message>
         <source>Channels</source>
         <translation>Channel dem</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>When dem install or upgrade Exponential, e go report am without anybody name give install.exponential.earth, where everybody fit see di totals. One report get one random id for di run, di install path, di version, di steps, how e take end, di PHP version and di database type: no address, no host name, no path, no site name, no user name, no e-mail, no password.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Reports dey on</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Reports dey off</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>On</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Off</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Inside (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Setting</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Na di environment off am</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Address</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>nothing (TelemetryURL no be https:// address)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Schema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Total wey everybody fit see</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Off di reports</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>On di reports</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Di last report from dis installation</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>ansa</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>nothing (e no reach)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Dis installation never send any report yet.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Exactly wetin one report carry</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>One installation from di command line, as example (dem dey make new run id for every run):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Di setup wizard dey report every page from di server and one more time from di browser; di command line and di installers dey report how dem start and how e end; upgrade dey report di version before and after. Every run dey count only once.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Reports dey on.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Reports dey off: nothing dey comot from dis installation.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>E no fit write di setting enter %file.</translation>
     </message>
 </context>
 </TS>

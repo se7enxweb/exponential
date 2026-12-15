@@ -103,7 +103,8 @@
         "In AvailableDataTypes[]": "names the content.ini setting AvailableDataTypes[]; In is the same word in Afrikaans, Dutch, German, Irish, Italian and Latin",
         "Excel": "product name (Microsoft Excel)",
         "LibreOffice": "product name",
-        "MariaDB / MySQL Improved": "product names: the setup wizard's label of the PHP mysqli database"
+        "MariaDB / MySQL Improved": "product names: the setup wizard's label of the PHP mysqli database",
+        "SMS": "acronym every language keeps (Short Message Service)"
     },
     "ara-SA": {
         "#level1 - #level2": "format placeholders only",
@@ -288,7 +289,9 @@
         "Test": "a loanword spelled the same",
         "render": "Setup > Image aliases: code word or name kept as in English",
         "resync": "Setup > Image aliases: code word or name kept as in English",
-        "Original: %width x %height, %type": "Setup > Image aliases: code word or name kept as in English"
+        "Original: %width x %height, %type": "Setup > Image aliases: code word or name kept as in English",
+        "Chat": "Croatian interfaces use the loanword chat",
+        "Push": "push notifications keep the loanword push in Croatian"
     },
     "cze-CZ": {
         "Relevance": "Relevance is the Czech word for relevance, spelled the same",
@@ -437,7 +440,9 @@
         "Import %id": "Czech word 'import' spelled the same",
         "Test": "a loanword spelled the same",
         "render": "Setup > Image aliases: code word or name kept as in English",
-        "resync": "Setup > Image aliases: code word or name kept as in English"
+        "resync": "Setup > Image aliases: code word or name kept as in English",
+        "Chat": "Czech interfaces use the loanword chat",
+        "Push": "push notifications keep the loanword push in Czech"
     },
     "dan-DK": {
         "Cookie": "Danish standard term for an HTTP cookie is Cookie",
@@ -694,7 +699,10 @@
         "Job %job: %action": "Setup > Image aliases: code word or name kept as in English",
         "resync": "Setup > Image aliases: code word or name kept as in English",
         "Id": "Setup > Image aliases: code word or name kept as in English",
-        "Original: %width x %height, %type": "Setup > Image aliases: code word or name kept as in English"
+        "Original: %width x %height, %type": "Setup > Image aliases: code word or name kept as in English",
+        "Chat": "Danish word for chat is chat",
+        "Push": "push notifications are push in Danish",
+        "Version %number (%language)": "Danish for version is version"
     },
     "dut-NL": {
         "Handler": "Dutch IT usage keeps handler for the PHP session save handler",
@@ -1081,7 +1089,9 @@
         "resync": "Setup > Image aliases: code word or name kept as in English",
         "Job": "Setup > Image aliases: code word or name kept as in English",
         "Formats": "Setup > Image aliases: code word or name kept as in English",
-        "In settings/override": "Setup > Image aliases: code word or name kept as in English"
+        "In settings/override": "Setup > Image aliases: code word or name kept as in English",
+        "Chat": "Dutch word for chat is chat",
+        "Push": "push notifications are push in Dutch"
     },
     "esl-ES": {
         "Cookie": "Spanish uses the loanword cookie for HTTP cookies",
@@ -2374,7 +2384,9 @@
         "Job %job: %action": "Setup > Image aliases: code word, setting value, unit or product name kept",
         "resync": "Setup > Image aliases: code word, setting value, unit or product name kept",
         "Job": "Setup > Image aliases: code word, setting value, unit or product name kept",
-        "In settings/override": "Setup > Image aliases: code word, setting value, unit or product name kept"
+        "In settings/override": "Setup > Image aliases: code word, setting value, unit or product name kept",
+        "Chat": "Italian standard term for chat is chat",
+        "Push": "push notifications are notifiche push in Italian; the channel is push"
     },
     "kur-TR": {
         "#level1 - #level2": "format placeholders only",
@@ -2476,7 +2488,8 @@
         "Webhook": "Kurdish technical usage keeps the English term Webhook",
         "render": "Setup > Image aliases: code word, setting value, unit or product name kept",
         "on demand": "Setup > Image aliases: code word, setting value, unit or product name kept",
-        "resync": "Setup > Image aliases: code word, setting value, unit or product name kept"
+        "resync": "Setup > Image aliases: code word, setting value, unit or product name kept",
+        "Push": "push notifications keep the loanword push in Kurdish"
     },
     "lat-VA": {
         "Phases": "the Latin plural of phasis, spelled like the English",
@@ -2774,7 +2787,9 @@
         "Import %id": "Norwegian noun 'import' spelled the same",
         "render": "Setup > Image aliases: code word, setting value, unit or product name kept",
         "resync": "Setup > Image aliases: code word, setting value, unit or product name kept",
-        "Original: %width x %height, %type": "Setup > Image aliases: code word, setting value, unit or product name kept"
+        "Original: %width x %height, %type": "Setup > Image aliases: code word, setting value, unit or product name kept",
+        "Chat": "Norwegian word for chat is chat",
+        "Push": "push notifications are push in Norwegian"
     },
     "pol-PL": {
         "#level1 - #level2": "code, setting, file name, unit or placeholder text without words to translate",
@@ -2913,7 +2928,8 @@
         "Status": "Polish word spelled the same",
         "Test": "Polish uses the same word for a test",
         "render": "Setup > Image aliases: code word, setting value, unit or product name kept",
-        "resync": "Setup > Image aliases: code word, setting value, unit or product name kept"
+        "resync": "Setup > Image aliases: code word, setting value, unit or product name kept",
+        "Push": "push notifications are powiadomienia push in Polish; the channel is push"
     },
     "por-BR": {
         "Cookie": "Brazilian Portuguese uses the English loanword \"cookie\" as the standard web term",
@@ -3117,7 +3133,10 @@
         "Webhook": "Portuguese uses the English technical term webhook",
         "render": "Setup > Image aliases: code word, setting value, unit or product name kept",
         "resync": "Setup > Image aliases: code word, setting value, unit or product name kept",
-        "Original: %width x %height, %type": "Setup > Image aliases: code word, setting value, unit or product name kept"
+        "Original: %width x %height, %type": "Setup > Image aliases: code word, setting value, unit or product name kept",
+        "Chat": "Brazilian Portuguese interfaces use chat",
+        "Push": "push notifications are notificações push; the channel is push",
+        "E-mail": "Brazilian Portuguese spelling is e-mail"
     },
     "pus-AF": {
         "#level1 - #level2": "format placeholders only",
@@ -3203,7 +3222,8 @@
         "WebDAV": "protocol name",
         "render": "Setup > Image aliases: code word or name kept as in English",
         "on demand": "Setup > Image aliases: code word or name kept as in English",
-        "resync": "Setup > Image aliases: code word or name kept as in English"
+        "resync": "Setup > Image aliases: code word or name kept as in English",
+        "Push": "push notifications keep the loanword push in Pashto interfaces"
     },
     "swa-KE": {
         "Minify": "technical term kept in English",
@@ -3299,7 +3319,8 @@
         "on demand": "Setup > Image aliases: code word or name kept as in English",
         "%seconds s": "Setup > Image aliases: code word or name kept as in English",
         "resync": "Setup > Image aliases: code word or name kept as in English",
-        "%ms ms": "Setup > Image aliases: code word or name kept as in English"
+        "%ms ms": "Setup > Image aliases: code word or name kept as in English",
+        "Push": "push notifications keep the loanword push in Swahili"
     },
     "swe-SE": {
         "Cookie": "Swedish uses the word cookie for a browser cookie (Svenska datatermgruppen accepts it); the catalogue writes Cookienamn",
@@ -3505,7 +3526,9 @@
         "render": "Setup > Image aliases: code word or name kept as in English",
         "resync": "Setup > Image aliases: code word or name kept as in English",
         "Id": "Setup > Image aliases: code word or name kept as in English",
-        "Original: %width x %height, %type": "Setup > Image aliases: code word or name kept as in English"
+        "Original: %width x %height, %type": "Setup > Image aliases: code word or name kept as in English",
+        "Push": "push notifications are push in Swedish",
+        "Version %number (%language)": "Swedish for version is version"
     },
     "tlh-QO": {
         "GitHub Actions workflow": "product name kept",
@@ -7689,7 +7712,8 @@
         "+%added ~%changed -%removed": "Symbols and placeholders only; the brief keeps it unchanged",
         "Webhook": "Hausa technical usage keeps the English term Webhook",
         "render": "Setup > Image aliases: code word or name kept as in English",
-        "resync": "Setup > Image aliases: code word or name kept as in English"
+        "resync": "Setup > Image aliases: code word or name kept as in English",
+        "Push": "push notifications keep the loanword push in Hausa"
     },
     "guj-IN": {
         "GitHub Actions workflow": "the name of the GitHub product, kept in English",
@@ -8207,7 +8231,8 @@
         "Webhook": "Yoruba technical writing uses the English term Webhook; there is no established Yoruba word.",
         "render": "Setup > Image aliases: code word or name kept as in English",
         "on demand": "Setup > Image aliases: code word or name kept as in English",
-        "resync": "Setup > Image aliases: code word or name kept as in English"
+        "resync": "Setup > Image aliases: code word or name kept as in English",
+        "Push": "push notifications keep the loanword push in Yoruba"
     },
     "mal-IN": {
         "#level1 - #level2": "template code",
@@ -8780,7 +8805,8 @@
         "Webhook": "Igbo technical text uses the English term webhook",
         "render": "Setup > Image aliases: code word, setting value, unit or product name kept",
         "on demand": "Setup > Image aliases: code word, setting value, unit or product name kept",
-        "resync": "Setup > Image aliases: code word, setting value, unit or product name kept"
+        "resync": "Setup > Image aliases: code word, setting value, unit or product name kept",
+        "Push": "push notifications keep the loanword push in Igbo"
     },
     "zul-ZA": {
         "Minify": "technical term kept in English",
@@ -9133,7 +9159,8 @@
         "Webhook": "Somali uses the English technical term Webhook",
         "render": "Setup > Image aliases: code word or name kept as in English",
         "on demand": "Setup > Image aliases: code word or name kept as in English",
-        "resync": "Setup > Image aliases: code word or name kept as in English"
+        "resync": "Setup > Image aliases: code word or name kept as in English",
+        "Push": "push notifications keep the loanword push in Somali"
     },
     "xho-ZA": {
         "Minify": "technical term kept in English",
@@ -9813,7 +9840,8 @@
         "Domain": "Indonesian uses the word domain",
         "Webhook": "Indonesian uses the English term webhook",
         "render": "Setup > Image aliases: setting value kept as code word",
-        "SMS": "internationally used acronym kept by the language"
+        "SMS": "internationally used acronym kept by the language",
+        "Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)": "Indonesian for internal is internal; the rest is code"
     },
     "tha-TH": {
         "Minify": "technical term kept in English",
@@ -10678,7 +10706,8 @@
         "Webhook": "Javanese uses the English term webhook",
         "Mode": "Setup > Image aliases: same word in Javanese",
         "render": "Setup > Image aliases: setting value kept as code word",
-        "SMS": "Acronym kept unchanged in Javanese"
+        "SMS": "Acronym kept unchanged in Javanese",
+        "Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)": "Javanese interfaces use internal; the rest is code"
     },
     "sun-ID": {
         "Minify": "technical term kept in English",
@@ -10829,7 +10858,8 @@
         "Mode": "Setup > Image aliases: same word in Sundanese",
         "render": "Setup > Image aliases: setting value kept as code word",
         "%seconds s": "Setup > Image aliases: unit format",
-        "SMS": "international acronym kept as written in this language"
+        "SMS": "international acronym kept as written in this language",
+        "Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)": "Sundanese interfaces use internal; the rest is code"
     },
     "nep-NP": {
         "ID %id": "acronym with placeholder",

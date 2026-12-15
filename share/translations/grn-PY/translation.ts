@@ -15517,6 +15517,14 @@ Pakete okañýta opa árape g̃uarã.
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Opaite mba'ekuaarã mba'eichagua kernel ha jepysokue mba'éva, ha mba'éichapa klase ha tetepy oipuru chupekuéra.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetría</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Mba'e pe instalación omombe'úva install.exponential.earth-pe, momarandu ipahaitéva ha pe ñemyendyha.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19232,6 +19240,14 @@ Pakete okañýta opa árape g̃uarã.
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK oñongatu ñemondo ha ojevy RSS tysýipe. «Heja» omombo opaite ñemoambue ojejapova'ekue ñemondo ojeike guive, ypy ojembojoapýva térã oñemboguéva ndive, ha ojevy tysýipe.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Mba'e réra</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Eipuru ko lista oguejýva eiporavo hag̃ua atributo oñemondova'erã RSS ñemondo jehaipyre réra ramo, térã mba'e réra (téra pukukue, oñemopu'ãva clase réra ra'ãngágui).</translation>
     </message>
 </context>
 <context>
@@ -58353,6 +58369,10 @@ Remoambuevaerã nódo klase swap tembiapo rupive.</translation>
         <source>Interface languages</source>
         <translation>Jeiporuha ñe'ẽ</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetría</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87774,6 +87794,109 @@ Remoambuevaerã nódo klase swap tembiapo rupive.</translation>
     <message>
         <source>Channels</source>
         <translation>Canal-kuéra</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetría</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential oñemoĩ térã oñembopyahu jave, omombe'u upéva téra'ỹme install.exponential.earth-pe, upépe umi papapy guasu oĩ opavavépe g̃uarã. Peteĩ momarandu oguereko peteĩ id oñembosako'i'ỹva ñemboguatápe g̃uarã, mba'éicha oñemoĩ, versión, umi jeku'e, mba'e osẽva, PHP versión ha base de datos rehegua: ndaipóri kundaha, host réra, tape, tenda réra, puruhára réra, e-mail térã ñe'ẽñemi.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Momarandu oñemyendy</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Momarandu oñembogue</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Myendy</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Mbogue</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Hyepypegua (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Ñemboheko</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Tekoha ombogue</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Kundaha</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>mba'eve (TelemetryURL ndaha'éi kundaha https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Esquema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Papapy opavavépe g̃uarã</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Embogue momarandu</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Emyendy momarandu</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Momarandu ipahaitéva ko instalación-gui</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>mbohovái</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>mba'eve (ndojehupytýi)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Ndojeguerahaukái gueteri momarandu ko instalación-gui.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Mba'épa oguereko peteĩ momarandu</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Peteĩ instalación línea de comandos-gui, techapyrã ramo (id oñembopyahu opa ñemboguatápe):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Instalación pytyvõhára omombe'u opa kuatiarogue servidor-gui ha peteĩ jey kundahára-gui; línea de comandos ha umi instalador omombe'u iñepyrũ ha mba'e osẽva; peteĩ ñembopyahu omombe'u versión yma ha upe rire. Opa ñemboguata ojepapa peteĩ jey.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Momarandu oñemyendy.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Momarandu oñembogue: mba'eve nojeguerahaukái ko instalación-gui.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Ñemboheko ndaikatúi ojehai %file-pe.</translation>
     </message>
 </context>
 </TS>

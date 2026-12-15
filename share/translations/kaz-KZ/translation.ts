@@ -15521,6 +15521,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Ядро мен кеңейтімдердің барлық деректер түрлері және кластар мен мазмұн оларды қалай қолданатыны.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Телеметрия</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Орнатудың install.exponential.earth сайтына не хабарлайтыны, соңғы есеп және ауыстырғыш.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>«ОК» экспортты сақтап, RSS тізіміне қайтарады. «Бас тарту» экспорт ашылғаннан бері жасалған барлық өзгерістерді, қосылған немесе алып тасталған дереккөздерді қоса, тастап, тізімге қайтарады.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Объект атауы</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Бұл ашылмалы тізім арқылы RSS экспорты жазбасының тақырыбы ретінде экспортталатын атрибутты немесе объект атауын (класс атауының үлгісінен құрылған толық атау) таңдаңыз.</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>Интерфейс тілдері</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Телеметрия</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>Арналар</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Телеметрия</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential орнатылғанда немесе жаңартылғанда, бұл туралы install.exponential.earth сайтына анонимді түрде хабарланады, онда жиынтықтар жария. Есепте іске қосудың кездейсоқ идентификаторы, орнату тәсілі, нұсқа, қадамдар, нәтиже, PHP нұсқасы және дерекқор түрі болады: ешқандай мекенжай, хост атауы, жол, сайт атауы, пайдаланушы аты, e-mail немесе құпиясөз жоқ.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Есептер қосулы</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Есептер өшірулі</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Қосулы</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Өшірулі</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Ішкі (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Баптау</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Орта арқылы өшірілген</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Мекенжай</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>жоқ (TelemetryURL https:// мекенжайы емес)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Схема</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Жария жиынтықтар</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Есептерді өшіру</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Есептерді қосу</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Осы орнатудың соңғы есебі</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>жауап</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>жоқ (қол жеткізілмеді)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Осы орнатудан әлі ешқандай есеп жіберілмеген.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Есепте нақты не бар</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Мысал ретінде пәрмен жолынан орнату (іске қосу идентификаторы әр іске қосу үшін жаңадан жасалады):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Орнату шебері әр бетті серверден және тағы бір рет браузерден хабарлайды; пәрмен жолы мен орнатқыштар өздерінің басталуын және нәтижесін хабарлайды; жаңарту бұрынғы және кейінгі нұсқаны хабарлайды. Әр іске қосу бір рет есептеледі.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Есептер қосулы.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Есептер өшірулі: осы орнатудан ештеңе жіберілмейді.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Баптауды %file файлына жазу мүмкін болмады.</translation>
     </message>
 </context>
 </TS>

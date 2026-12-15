@@ -15521,6 +15521,14 @@ Eslatma: paketlar oʻchirib tashlanmaydi.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Yadro va kengaytmalarning har bir maʼlumot turi hamda sinflar va kontent undan qanday foydalanishi.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetriya</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>O‘rnatma install.exponential.earth manziliga nimalarni xabar qilishi, oxirgi hisobot va yoqish/o‘chirish tugmasi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Eslatma: paketlar oʻchirib tashlanmaydi.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK eksportni saqlaydi va RSS roʻyxatiga qaytadi. Bekor qilish eksport ochilganidan beri qilingan barcha oʻzgarishlarni, shu jumladan qoʻshilgan yoki olib tashlangan manbalarni tashlab yuboradi va roʻyxatga qaytadi.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Obyekt nomi</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>RSS eksport yozuvining sarlavhasi sifatida eksport qilinadigan atributni yoki obyekt nomini (sinf nomi shablonidan tuzilgan to‘liq nomni) tanlash uchun ushbu ochiluvchi ro‘yxatdan foydalaning.</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Tugunning sinfini almashtirish funksiyasi yordamida oʻzgartirishingiz kerak bo�
         <source>Interface languages</source>
         <translation>Interfeys tillari</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetriya</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Tugunning sinfini almashtirish funksiyasi yordamida oʻzgartirishingiz kerak bo�
     <message>
         <source>Channels</source>
         <translation>Kanallar</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetriya</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential o‘rnatilganda yoki yangilanganda, u buni anonim tarzda install.exponential.earth manziliga xabar qiladi, u yerda umumiy ko‘rsatkichlar ochiq. Hisobotda ishga tushirishning tasodifiy identifikatori, o‘rnatish usuli, versiya, qadamlar, natija, PHP versiyasi va ma’lumotlar bazasi turi bor: manzil, xost nomi, yo‘l, sayt nomi, foydalanuvchi nomi, e-pochta yoki parol yo‘q.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Hisobotlar yoqilgan</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Hisobotlar o‘chirilgan</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Yoqilgan</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>O‘chirilgan</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Ichki (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Sozlama</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Muhit tomonidan o‘chirilgan</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Manzil</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>yo‘q (TelemetryURL https:// manzili emas)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Sxema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Ochiq umumiy ko‘rsatkichlar</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Hisobotlarni o‘chirish</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Hisobotlarni yoqish</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Ushbu o‘rnatmadan oxirgi hisobot</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>javob</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>yo‘q (yetib borilmadi)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Ushbu o‘rnatmadan hali hech qanday hisobot yuborilmagan.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Hisobotda aynan nima bor</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Misol sifatida buyruq satridan o‘rnatish (ishga tushirish identifikatori har safar yangidan yaratiladi):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>O‘rnatish ustasi har bir sahifani serverdan va yana bir marta brauzerdan xabar qiladi; buyruq satri va o‘rnatuvchilar o‘z boshlanishi va natijasini xabar qiladi; yangilanish oldingi va keyingi versiyani xabar qiladi. Har bir ishga tushirish bir marta hisoblanadi.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Hisobotlar yoqilgan.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Hisobotlar o‘chirilgan: ushbu o‘rnatmadan hech narsa yuborilmaydi.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Sozlamani %file fayliga yozib bo‘lmadi.</translation>
     </message>
 </context>
 </TS>

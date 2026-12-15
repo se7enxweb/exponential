@@ -15521,6 +15521,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Цөм болон өргөтгөлүүдийн бүх өгөгдлийн төрөл, ангиуд болон агуулга тэдгээрийг хэрхэн ашигладаг нь.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Телеметр</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Суулгац install.exponential.earth руу юу мэдээлдэг, сүүлийн тайлан болон унтраалга.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>«OK» нь экспортыг хадгалаад RSS жагсаалт руу буцна. «Цуцлах» нь экспортыг нээснээс хойших бүх өөрчлөлтийг, нэмсэн эсвэл хассан эх сурвалжуудыг оруулан хаяад жагсаалт руу буцна.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Объектын нэр</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>RSS экспортын бичлэгийн гарчиг болгон экспортлох шинж чанарыг, эсвэл объектын нэрийг (ангийн нэрийн загвараас бүтээсэн бүтэн нэр) сонгохдоо энэ унждаг жагсаалтыг ашиглана уу.</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>Интерфейсийн хэлүүд</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Телеметр</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>Сувгууд</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Телеметр</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential-ийг суулгах эсвэл шинэчлэх үед энэ тухай нэргүйгээр install.exponential.earth руу мэдээлдэг бөгөөд нийт дүн нь олон нийтэд нээлттэй. Тайланд ажиллуулалтын санамсаргүй id, суулгах зам, хувилбар, алхмууд, үр дүн, PHP-ийн хувилбар болон өгөгдлийн сангийн төрөл багтана: хаяг, хостын нэр, зам, сайтын нэр, хэрэглэгчийн нэр, и-мэйл, нууц үг багтахгүй.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Тайлан идэвхтэй</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Тайлан идэвхгүй</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Асаалттай</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Унтраалттай</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Дотоод (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Тохиргоо</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Орчноор унтраагдсан</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Хаяг</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>байхгүй (TelemetryURL нь https:// хаяг биш)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Схем</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Нийтийн дүн</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Тайланг унтраах</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Тайланг асаах</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Энэ суулгацын сүүлийн тайлан</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>хариу</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>байхгүй (хүрээгүй)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Энэ суулгацаас одоогоор ямар ч тайлан илгээгдээгүй байна.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Тайланд яг юу багтдаг вэ</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Тушаалын мөрөөс хийсэн суулгац, жишээ болгон (ажиллуулалт бүрт шинэ id үүсгэнэ):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Тохируулгын шидтэн хуудас бүрийг серверээс, мөн хөтчөөс дахин нэг удаа мэдээлдэг; тушаалын мөр болон суулгагчид эхлэл, үр дүнгээ мэдээлдэг; шинэчлэл нь өмнөх болон дараах хувилбарыг мэдээлдэг. Ажиллуулалт бүр нэг удаа тоологдоно.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Тайлан идэвхтэй байна.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Тайлан идэвхгүй байна: энэ суулгацаас юу ч илгээгдэхгүй.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Тохиргоог %file руу бичиж чадсангүй.</translation>
     </message>
 </context>
 </TS>

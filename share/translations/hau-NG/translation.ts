@@ -4350,6 +4350,58 @@
         <source>No version was removed</source>
         <translation>Ba a cire kowace sigar ba</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>Siga %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Ana nuna wannan filin ne a tsarin layi ɗaya kawai.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Gefe da gefe</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Fili</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Duk harsuna suna amfani da shi</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Babu a wannan sigar</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Iri ɗaya a harsunan biyu</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Ana nuna harsunan biyu kusa da juna, ba tare da yi wa kalmomi alama ba.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Ba ka da izinin karanta harshen %2 na siga %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Siga %1 ba ta da harshen %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Harshen tsohuwar siga</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Harshen sabuwar siga</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Kwatanta fassarori biyu yana samuwa a cikin ƙirar admin4.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/multiedit</name>
@@ -14962,6 +15014,14 @@ Lura: Ba za a cire shigarwar fakitin ba.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Sababbin abubuwa, abin da aka riƙe don dubawa, da ayyuka kan abubuwan da aka zaɓa.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Hanyoyin sanarwa na</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Inda kake karɓar kowane irin sanarwa: imel da sauransu.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -15458,6 +15518,14 @@ Lura: Ba za a cire shigarwar fakitin ba.</translation>
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Kowane nau'in bayanai na kernel da na ƙari, da yadda rukunai da abubuwa ke amfani da shi.</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetiri</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Abin da shigarwar ke aikawa zuwa install.exponential.earth, rahoton ƙarshe, da maɓallin kunnawa.</translation>
     </message>
 </context>
 <context>
@@ -19174,6 +19242,14 @@ Lura: Ba za a cire shigarwar fakitin ba.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>To yana ajiye fitarwar kuma ya koma jerin RSS. Soke yana watsar da kowane canji da aka yi tun lokacin da aka buɗe fitarwar, har da tushen da aka ƙara ko cire, sannan ya koma jerin.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Sunan abu</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Yi amfani da wannan jerin zaɓi don zaɓar siffar da za a fitar a matsayin taken shigarwar fitarwar RSS, ko sunan abu (cikakken suna, wanda aka gina daga tsarin sunan aji).</translation>
     </message>
 </context>
 <context>
@@ -45094,6 +45170,10 @@ Idan ana son aika sharhi ga mai amincewa ko duba matsayi, a yi amfani da URL da 
         <source>Toggle selection</source>
         <translation>Juya zaɓi</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Kwatanta fassarori biyu yana samuwa a cikin ƙirar admin4.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -58279,6 +58359,10 @@ Za a buƙaci a canza rukunin kumburin ta amfani da aikin musanya.</translation>
     <message>
         <source>Interface languages</source>
         <translation>Harsunan mu&apos;amala</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetiri</translation>
     </message>
 </context>
 <context>
@@ -87491,6 +87575,354 @@ Za a buƙaci a canza rukunin kumburin ta amfani da aikin musanya.</translation>
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>Yi bambance-bambancen WebP da AVIF ma bayan buga.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Sanarwa</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Sanarwa: %count sababbi</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Abun ciki ba ya wanzu kuma.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Ba ka da izinin karanta wannan abun ciki kuma.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Sanarwar da ba a sani ba</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Sanarwa ta nau'in da ba a sani ba</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Buɗe</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Hanyoyi</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Sanarwa</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Duk sanarwa</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Babu sabuwar sanarwa</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Watsar</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Nau'i</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Duk nau'o'i</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Yanayi</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Duka</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Ba a karanta ba</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>An karanta</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Daga</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Zuwa</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Aiwatar da tacewa</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Sanarwa %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Yi wa duka alamar an karanta</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Matsayi</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Take</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Rubutu</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Kwanan wata</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Ayyuka</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Sabo</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Yi alamar ba a karanta ba</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Yi alamar an karanta</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Share</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>A share wannan sanarwar?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Ba a sami sanarwa ba</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Babu abin da ya dace da tacewar, ko kuma ba a aiko maka da komai ba tukuna.</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Hanyoyin sanarwa</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Wannan shafin ne ke yanke shawarar inda ake aika kowane irin sanarwa. A nan za ka iya kashe hanyoyin da ba ka so don asusunka. Jerin sanarwa a cikin gudanarwa koyaushe yana a kunne.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Jeri a cikin gudanarwa</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Imel</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Sanarwar burauza</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Rajista</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Hira</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>An adana zaɓuɓɓukanka.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Ba a iya adana wasu daga cikin zaɓuɓɓukanka ba. Shafin yana nuna abin da aka adana yanzu.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Babu nau'o'in sanarwa</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Wannan shafin ba ya aika da sanarwa a yanzu.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Babu abin da za a canza a yanzu: wannan shafin yana aika kowane irin sanarwa zuwa jerin kawai.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Irin sanarwa</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Hanyoyi</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Hanyoyi don %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Koyaushe a kunne</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Ba a saita shi a wannan shafin ba</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Adana zaɓuɓɓukana</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetiri</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Idan aka shigar ko aka sabunta Exponential, yana sanar da hakan ba tare da suna ba zuwa install.exponential.earth, inda jimillar ke a bayyane ga jama'a. Rahoto yana ƙunshe da id na bazuwar na gudu, hanyar shigarwa, siga, matakai, sakamako, sigar PHP da nau'in rumbun bayanai: babu adireshi, sunan host, hanya, sunan shafi, sunan mai amfani, imel ko kalmar sirri.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Rahotanni a kunne</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Rahotanni a kashe</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>A kunne</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>A kashe</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Na ciki (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Saiti</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Muhalli ya kashe shi</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adireshi</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>babu (TelemetryURL ba adireshin https:// ba ne)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Tsari</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Jimillar jama'a</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Kashe rahotanni</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Kunna rahotanni</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Rahoton ƙarshe daga wannan shigarwar</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>amsa</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>babu (ba a kai ba)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Ba a aika da wani rahoto daga wannan shigarwar ba tukuna.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Ainihin abin da rahoto ke ƙunshe da shi</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Shigarwa daga layin umarni, a matsayin misali (ana ƙirƙirar sabon id na gudu a kowane gudu):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Mayen saitin yana sanar da kowane shafi daga sabar, sannan sau ɗaya kuma daga burauza; layin umarni da masu shigarwa suna sanar da farkonsu da sakamakonsu; sabuntawa tana sanar da sigar kafin da bayan. Ana ƙirga kowane gudu sau ɗaya.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Rahotanni a kunne suke.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Rahotanni a kashe suke: ba a aika komai daga wannan shigarwar.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Ba a iya rubuta saitin a cikin %file ba.</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name yana gyara wannan tun %since. Kulle zai ƙare a %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Karya kulle ka gyara</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Mai gudanarwa ya karya kullen gyaranka. Duba abun kafin ka wallafa.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name yana riƙe da kullen gyara har zuwa %expires. Canje-canjenka suna nan a daftarinka.</translation>
     </message>
 </context>
 </TS>

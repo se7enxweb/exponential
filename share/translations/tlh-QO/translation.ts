@@ -15463,6 +15463,14 @@ yIqaw: &apos;aplo&apos;mey jomHa&apos;lu&apos;be&apos;.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>ngoq botlh chelwI'mey je Hoch tlhegh Segh, 'ej chay' lo' buvmey ngaSwI' je.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Hop De' ngeH</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>install.exponential.earth Daq jabbI'ID ngeHbogh jom, jabbI'ID Qav, leQ je.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19178,6 +19186,14 @@ yIqaw: &apos;aplo&apos;mey jomHa&apos;lu&apos;be&apos;.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>&quot;luq&quot; Dachu&apos;chugh, lelghach pollu&apos; &apos;ej RSS tetlhDaq bIchegh. &quot;yIqIl&quot; Dachu&apos;chugh, lelghach poSmoHlu&apos;DI&apos; DachoHbogh Hoch woDlu&apos;, chellu&apos;bogh teqlu&apos;bogh Halmey je, &apos;ej tetlhDaq bIchegh.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Doch pong</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>RSS ngeH ghItlh pongDaq ngeHnIS'bogh Doch DuH pagh Doch pong (pong naQ, Segh pong mIwvo' chenmoHlu'bogh) DawIvmeH wIvmeH tetlhvam yIlo'.</translation>
     </message>
 </context>
 <context>
@@ -58307,6 +58323,10 @@ Sor Daq buv DachoHnIS; tammeH vangghach yIlo&apos;.</translation>
         <source>Interface languages</source>
         <translation>rarmeH jIH Holmey</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Hop De' ngeH</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87835,6 +87855,109 @@ Sor Daq buv DachoHnIS; tammeH vangghach yIlo&apos;.</translation>
     <message>
         <source>Channels</source>
         <translation>Hemey</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Hop De' ngeH</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential jomlu'chugh pagh DubchoHlu'chugh, pong Hutlh install.exponential.earth Daq jabbI'ID ngeH; pa' Hoch mI'mey legh Hoch. jabbI'ID ngaS: Qap mI' Qay', jom mIw, Segh mI', mIwmey, ghot, PHP Segh mI', De'wI' qach Segh je: Daq, Hop De'wI' pong, He, Daq pong, lo'wI' pong, QIn ghItlh, mu'mey pegh ghap ngaSbe'.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>jabbI'IDmey chu'lu'</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>jabbI'IDmey chu'Ha'lu'</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>chu'</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>chu'Ha'</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>qoD (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>SeH</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Datvo' chu'Ha'lu'</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Daq</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>pagh (TelemetryURL https:// Daq ghaHbe')</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>nab</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Hoch mI'mey Hoch leghlaH</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>jabbI'IDmey yIchu'Ha'</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>jabbI'IDmey yIchu'</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>jomvam jabbI'ID Qav</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>jang</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>pagh (SIchbe'lu')</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>jomvamvo' jabbI'ID ngeHbe'lu' wej.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>jabbI'ID ngaSbogh Hoch</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>ra'wI' tlhegh jom, ghantoH (Qap Hoch chenmoHlu'DI' Qap mI' chu' chenmoHlu'):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>jom QaHwI' 'ay' Hoch jabbI'ID ngeH De'wI' ngaSwI'vo', 'ej latlh 'eSvo'; ra'wI' tlhegh jomwI'mey je bI'reS ghot je jabbI'ID ngeH; Dub Segh mI' wa'DIch Qav je jabbI'ID ngeH. Qap Hoch wa'logh togh.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>jabbI'IDmey chu'lu'.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>jabbI'IDmey chu'Ha'lu': jomvamvo' pagh ngeHlu'.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>%file Daq SeH ghItlhlaHbe'lu'.</translation>
     </message>
 </context>
 </TS>

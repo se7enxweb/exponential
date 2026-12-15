@@ -15521,6 +15521,14 @@ Ko: pakew tɛna sigili bɔ.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Kisɛ ni farafɛnw ka kunnafoni suguya bɛɛ, ani kilasiw ni kɔnɔkow b'a kɛ baara la cogo min.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Sigili in bɛ min lakali install.exponential.earth ma, laseli laban, ani a dayɛlɛli ni a datuguli.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Ko: pakew tɛna sigili bɔ.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK bɛ labɔli mara ani a bɛ segin RSS lisi la. Dabila bɛ yɛlɛma bɛɛ fili minnu kɛra kabini labɔli yɛlɛnna, sorodasi farabilenw walima bɔsilenw fana, ani a bɛ segin lisi la.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Fɛn tɔgɔ</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Nin lisi jiginni in labaara ka jogo sugandi min ka kan ka bila RSS bɔli sɛbɛn kun na, walima fɛn tɔgɔ (tɔgɔ dafalen, min dilannen don kulu tɔgɔ cogoya la).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ I ka kan ka nɔdi kilasi yɛlɛma ni falen baarakɛcogo ye.</translation>
         <source>Interface languages</source>
         <translation>Marali kanw</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ I ka kan ka nɔdi kilasi yɛlɛma ni falen baarakɛcogo ye.</translation>
     <message>
         <source>Channels</source>
         <translation>Kanaliw</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Ni Exponential sigira walima a yɛlɛmana ka kɛ kura ye, a b'o lakali tɔgɔ tɛ min na install.exponential.earth ma, jate bɛɛ bɛ yen jama ɲɛ kɔrɔ. Laseli bɛ nin ta: id min tara ni kɔnɔnɔ ye baara in kama, sigili sira, yɛlɛma hakɛ, taabolow, kuntilenna, PHP yɛlɛma hakɛ ani kunnafonimara suguya: adirɛsi tɛ, host tɔgɔ tɛ, sira tɛ, siti tɔgɔ tɛ, baarakɛla tɔgɔ tɛ, e-mail tɛ, gundosɛbɛn tɛ.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Laseliw dayɛlɛlen don</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Laseliw datugulen don</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Dayɛlɛlen</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Datugulen</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Kɔnɔnata (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Labɛn</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Sigida y'a datugu</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adirɛsi</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>foyi (TelemetryURL tɛ https:// adirɛsi ye)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Cogoya</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Jate jamana</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Laseliw datugu</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Laseliw dayɛlɛ</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Laseli laban min bɔra nin sigili in na</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>jaabi</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>foyi (ma se)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Laseli si ma ci ka bɔ nin sigili in na fɔlɔ.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Laseli bɛ min ta tigitigi</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Sigili min kɛra ci sira la, misali la (baara id bɛ dilan kura ye baara kelen-kelen bɛɛ la):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Sigili dɛmɛbaga bɛ ɲɛ kelen-kelen bɛɛ lakali ka bɔ sɛriwɛri la ani tuguni ka bɔ navigatɛri la; ci sira ni sigilikɛlanw bɛ u daminɛ ni u kuntilenna lakali; yɛlɛmali bɛ yɛlɛma hakɛ lakali a ɲɛ ni a kɔ. Baara kelen-kelen bɛɛ bɛ jate siɲɛ kelen.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Laseliw dayɛlɛlen don.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Laseliw datugulen don: foyi tɛ ci ka bɔ nin sigili in na.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Labɛn ma se ka sɛbɛn %file kɔnɔ.</translation>
     </message>
 </context>
 </TS>

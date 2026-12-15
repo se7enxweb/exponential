@@ -15521,6 +15521,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>ທຸກປະເພດຂໍ້ມູນຂອງເຄີເນລ ແລະ ສ່ວນຂະຫຍາຍ, ແລະ ວິທີທີ່ຄລາສ ແລະ ເນື້ອຫາໃຊ້ພວກມັນ.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ການວັດແທກທາງໄກ</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>ສິ່ງທີ່ການຕິດຕັ້ງນີ້ລາຍງານໄປຫາ install.exponential.earth, ລາຍງານລ່າສຸດ ແລະ ສະວິດເປີດ/ປິດ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>"ຕົກລົງ" ຈະບັນທຶກການສົ່ງອອກ ແລະກັບໄປລາຍການ RSS. "ຍົກເລີກ" ຈະປະຖິ້ມທຸກການປ່ຽນແປງທີ່ເຮັດຕັ້ງແຕ່ເປີດການສົ່ງອອກ, ລວມທັງຕົ້ນທາງທີ່ເພີ່ມ ຫຼືເອົາອອກ, ແລະກັບໄປລາຍການ.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>ຊື່ວັດຖຸ</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>ໃຊ້ລາຍການເລື່ອນລົງນີ້ເພື່ອເລືອກຄຸນສົມບັດທີ່ຈະສົ່ງອອກເປັນຫົວຂໍ້ຂອງລາຍການສົ່ງອອກ RSS, ຫຼື ຊື່ວັດຖຸ (ຊື່ເຕັມທີ່ສ້າງຈາກຮູບແບບຊື່ຄລາສ).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>ພາສາຂອງສ່ວນຕິດຕໍ່</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ການວັດແທກທາງໄກ</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>ຊ່ອງ</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>ການວັດແທກທາງໄກ</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>ເມື່ອຕິດຕັ້ງ ຫຼື ອັບເກຣດ Exponential, ມັນຈະລາຍງານເລື່ອງນັ້ນແບບບໍ່ລະບຸຕົວຕົນໄປຫາ install.exponential.earth ເຊິ່ງຍອດລວມຖືກເປີດເຜີຍຕໍ່ສາທາລະນະ. ລາຍງານປະກອບດ້ວຍ id ແບບສຸ່ມຂອງການດຳເນີນການ, ເສັ້ນທາງຕິດຕັ້ງ, ເວີຊັນ, ຂັ້ນຕອນ, ຜົນລັບ, ເວີຊັນ PHP ແລະ ປະເພດຖານຂໍ້ມູນ: ບໍ່ມີທີ່ຢູ່, ຊື່ໂຮສ, ເສັ້ນທາງ, ຊື່ເວັບໄຊ, ຊື່ຜູ້ໃຊ້, ອີເມວ ຫຼື ລະຫັດຜ່ານ.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>ເປີດການລາຍງານຢູ່</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>ປິດການລາຍງານຢູ່</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>ເປີດ</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ປິດ</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>ພາຍໃນ (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>ການຕັ້ງຄ່າ</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>ຖືກປິດໂດຍສະພາບແວດລ້ອມ</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>ທີ່ຢູ່</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>ບໍ່ມີ (TelemetryURL ບໍ່ແມ່ນທີ່ຢູ່ https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>ສະຄີມາ</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>ຍອດລວມສາທາລະນະ</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>ປິດການລາຍງານ</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>ເປີດການລາຍງານ</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>ລາຍງານລ່າສຸດຈາກການຕິດຕັ້ງນີ້</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>ຄຳຕອບ</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>ບໍ່ມີ (ເຊື່ອມຕໍ່ບໍ່ໄດ້)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>ຍັງບໍ່ມີລາຍງານໃດຖືກສົ່ງຈາກການຕິດຕັ້ງນີ້ເທື່ອ.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>ລາຍງານປະກອບດ້ວຍຫຍັງແທ້</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>ຕົວຢ່າງ: ການຕິດຕັ້ງຈາກແຖວຄຳສັ່ງ (run id ຖືກສ້າງໃໝ່ທຸກຄັ້ງທີ່ດຳເນີນການ):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>ຕົວຊ່ວຍຕິດຕັ້ງລາຍງານແຕ່ລະໜ້າຈາກເຊີບເວີ ແລະ ອີກຄັ້ງຈາກບຣາວເຊີ; ແຖວຄຳສັ່ງ ແລະ ຕົວຕິດຕັ້ງລາຍງານການເລີ່ມຕົ້ນ ແລະ ຜົນລັບ; ການອັບເກຣດລາຍງານເວີຊັນກ່ອນ ແລະ ຫຼັງ. ແຕ່ລະການດຳເນີນການນັບພຽງຄັ້ງດຽວ.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>ການລາຍງານເປີດຢູ່.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>ການລາຍງານປິດຢູ່: ບໍ່ມີຫຍັງຖືກສົ່ງຈາກການຕິດຕັ້ງນີ້.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>ບໍ່ສາມາດຂຽນການຕັ້ງຄ່າລົງໃນ %file ໄດ້.</translation>
     </message>
 </context>
 </TS>

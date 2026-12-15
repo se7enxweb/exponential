@@ -4350,6 +4350,58 @@
         <source>No version was removed</source>
         <translation>Ewepụghị ụdị ọ bụla</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>Ụdị %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>A na-egosi ubi a naanị n'ọdịdị n'ahịrị.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>N'akụkụ n'akụkụ</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Ubi</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Asụsụ niile na-ekerịta ya</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Ọ nọghị n'ụdị a</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Otu ihe n'asụsụ abụọ ahụ</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>A na-egosi asụsụ abụọ ahụ n'akụkụ ibe ha, na-akaghị okwu akara.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Ị nweghị ikike ịgụ asụsụ %2 nke ụdị %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Ụdị %1 enweghị asụsụ %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Asụsụ nke ụdị ochie</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Asụsụ nke ụdị ọhụrụ</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Ntụnyere ntụgharị abụọ dị na imewe admin4.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/multiedit</name>
@@ -14962,6 +15014,14 @@ Nzòpụta: Agaghị ewepụ nwụnye mpakị ndị a.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Ọdịnaya kachasị ọhụrụ, ihe e jidere maka nyocha, na omume na ihe ndị a họọrọ.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Ọwa ọkwa m</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Ebe ị na-anata ụdị ọkwa ọ bụla: ozi-e na ndị ọzọ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -15458,6 +15518,14 @@ Nzòpụta: Agaghị ewepụ nwụnye mpakị ndị a.</translation>
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Ụdị data niile nke kernel na ndọtị, na otu klasị na ọdịnaya si eji ha.</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Ihe ntinye a na-akọrọ install.exponential.earth, akụkọ ikpeazụ, na mgba ọkụ.</translation>
     </message>
 </context>
 <context>
@@ -19174,6 +19242,14 @@ Nzòpụta: Agaghị ewepụ nwụnye mpakị ndị a.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Ọ dị mma na-echekwa mbupụ ahụ wee laghachi na ndepụta RSS. Kagbuo na-atụfu mgbanwe niile emere kemgbe e mepere mbupụ ahụ, gụnyere isi mmalite agbakwunyere ma ọ bụ wepụrụ, wee laghachi na ndepụta ahụ.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Aha ihe</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Jiri ndepụta mgbada a họrọ njirimara a ga-ebupụ dị ka isiokwu nke ntinye mbupụ RSS, ma ọ bụ aha ihe ahụ (aha zuru ezu, e wuru site n'usoro aha klaasị).</translation>
     </message>
 </context>
 <context>
@@ -45094,6 +45170,10 @@ O ji chọọ izipụ nkọwa nye onye na-ekwenye ma ọ bụ lee ọnọdụ ya
         <source>Toggle selection</source>
         <translation>Gbanwee nhọrọ</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Ntụnyere ntụgharị abụọ dị na imewe admin4.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -58279,6 +58359,10 @@ Ichọrọ ịgbanwe klasị nke nọdụ ahụ site n&apos;iji ọrụ mgbanwe.
     <message>
         <source>Interface languages</source>
         <translation>Asụsụ ntanetị</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
     </message>
 </context>
 <context>
@@ -87491,6 +87575,354 @@ Ichọrọ ịgbanwe klasị nke nọdụ ahụ site n&apos;iji ọrụ mgbanwe.
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>Mee ụdị WebP na AVIF kwa mgbe ebipụtachara.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Ọkwa</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Ọkwa: %count ọhụrụ</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Ọdịnaya ahụ adịkwaghị.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Ị nweghịzi ikike ịgụ ọdịnaya a.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Ọkwa amaghị ama</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Ọkwa nke ụdị amaghị ama</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Mepee</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Ọwa</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Ọkwa</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Ọkwa niile</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Enweghị ọkwa ọhụrụ</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Wepụ</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Ụdị</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Ụdị niile</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Ọnọdụ</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Niile</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Agụghị</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Agụrụ</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Site na</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Ruo</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Tinye nzacha</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Ọkwa %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Kaa ha niile akara dị ka agụrụ</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Ọnọdụ</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Isiokwu</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Ederede</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Ụbọchị</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Omume</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Ọhụrụ</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Kaa akara dị ka agụghị</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Kaa akara dị ka agụrụ</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Hichapụ</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Hichapụ ọkwa a?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Ahụghị ọkwa ọ bụla</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Ọ dịghị ihe dabara na nzacha ahụ, ma ọ bụ e zitebeghị gị ihe ọ bụla.</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Ọwa ọkwa</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Saịtị a na-ekpebi ebe a na-eziga ụdị ọkwa ọ bụla. N'ebe a ị nwere ike gbanyụọ ọwa ndị ị na-achọghị maka akaụntụ gị. Ndepụta ọkwa na nchịkwa na-adị mgbe niile.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Ndepụta na nchịkwa</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>Ozi-e</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Ọkwa ihe nchọgharị</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Ndekọ</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Nkata</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>E chekwaala nhọrọ gị.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Enweghị ike ichekwa ụfọdụ nhọrọ gị. Ibe a na-egosi ihe echekwara ugbu a.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Enweghị ụdị ọkwa</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Saịtị a anaghị eziga ọkwa ọ bụla ugbu a.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Ọ dịghị ihe a ga-agbanwe ugbu a: saịtị a na-eziga ụdị ọkwa ọ bụla naanị na ndepụta ahụ.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Ụdị ọkwa</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Ọwa</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Ọwa maka %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Na-arụ ọrụ mgbe niile</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Ahazibeghị ya na saịtị a</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Chekwaa nhọrọ m</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Mgbe a wụnyere ma ọ bụ kwalite Exponential, ọ na-akọ ya n'enweghị aha na install.exponential.earth, ebe ngụkọta dị n'ihu ọha. Akụkọ nwere id na-enweghị usoro maka ọsọ ahụ, ụzọ ntinye, ụdị, nzọụkwụ, nsonaazụ, ụdị PHP na ụdị nchekwa data: enweghị adreesị, aha host, ụzọ, aha saịtị, aha onye ọrụ, ozi-e ma ọ bụ paswọọdụ.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Akụkọ na-arụ ọrụ</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Akụkọ anaghị arụ ọrụ</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Gbanye</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Gbanyụọ</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>N'ime (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Ntọala</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Gburugburu ebe ahụ gbanyụrụ ya</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adreesị</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>ọ dịghị (TelemetryURL abụghị adreesị https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Atụmatụ</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Ngụkọta ọha</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Gbanyụọ akụkọ</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Gbanye akụkọ</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Akụkọ ikpeazụ sitere na ntinye a</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>azịza</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>ọ dịghị (erughị ya)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>E zibeghị akụkọ ọ bụla site na ntinye a.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Kpọmkwem ihe akụkọ nwere</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Ntinye site n'ahịrị iwu, dị ka ihe atụ (a na-emepụta id ọsọ ọhụrụ maka ọsọ ọ bụla):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Onye ndu nhazi na-akọ ibe ọ bụla site na sava, ma ọzọ otu ugboro site na ihe nchọgharị; ahịrị iwu na ndị na-awụnye na-akọ mmalite na nsonaazụ ha; nkwalite na-akọ ụdị tupu na mgbe. A na-agụ ọsọ ọ bụla otu ugboro.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Akụkọ na-arụ ọrụ.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Akụkọ anaghị arụ ọrụ: a naghị eziga ihe ọ bụla site na ntinye a.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Enweghị ike ide ntọala ahụ na %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name na-edezi nke a kemgbe %since. Mkpọchi ahụ ga-akwụsị na %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Mebie mkpọchi ma dezie</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Onye nchịkwa mebiri mkpọchi ndezi gị. Lelee ihe ahụ tupu i bipụta.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name jidere mkpọchi ndezi ruo %expires. Mgbanwe gị ka nọ n'akwụkwọ nhazi gị.</translation>
     </message>
 </context>
 </TS>

@@ -4511,6 +4511,58 @@
         <source>No version was removed</source>
         <translation>Nijedna verzija nije uklonjena</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>Verzija %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Ovo se polje prikazuje samo u ugrađenom rasporedu.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Jedno uz drugo</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Polje</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Zajedničko svim jezicima</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Nije u ovoj verziji</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Jednako u oba jezika</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Dva se jezika prikazuju jedan uz drugi, bez označavanja riječi.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Ne smijete čitati jezik %2 verzije %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Verzija %1 nema jezik %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Jezik starije verzije</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Jezik novije verzije</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Usporedba dvaju prijevoda dostupna je u dizajnu admin4.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/pendinglist</name>
@@ -15317,6 +15369,14 @@ Napomena: paketi neće biti deinstalirani.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Najnoviji sadržaj, ono što je zadržano radi pregleda, i radnje na odabiru.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Moji kanali obavijesti</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Gdje primate pojedinu vrstu obavijesti: e-pošta i drugo.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -15817,6 +15877,14 @@ Napomena: paketi neće biti deinstalirani.</translation>
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Svaka vrsta podataka jezgre i proširenja te kako je klase i sadržaj koriste.</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrija</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Što instalacija javlja na install.exponential.earth, posljednje izvješće i prekidač.</translation>
     </message>
 </context>
 <context>
@@ -19087,6 +19155,14 @@ Napomena: paketi neće biti deinstalirani.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Gumb „U redu“ sprema izvoz i vraća na popis RSS-a. Gumb „Odustani“ odbacuje sve promjene od otvaranja izvoza, uključujući dodane ili uklonjene izvore, i vraća na popis.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Naziv objekta</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Pomoću ovog padajućeg izbornika odaberite atribut koji treba izvesti kao naslov stavke RSS izvoza ili naziv objekta (cijeli naziv, sastavljen prema uzorku naziva klase).</translation>
     </message>
 </context>
 <context>
@@ -37870,6 +37946,10 @@ Ako želite poslati komentare odobravatelju ili vidjeti status, upotrijebite URL
         <source>Toggle selection</source>
         <translation>Obrni odabir</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Usporedba dvaju prijevoda dostupna je u dizajnu admin4.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -50971,6 +51051,10 @@ Klasu čvora morat ćete promijeniti pomoću funkcije zamjene.</translation>
     <message>
         <source>Interface languages</source>
         <translation>Jezici sučelja</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrija</translation>
     </message>
 </context>
 <context>
@@ -88546,6 +88630,354 @@ Klasu čvora morat ćete promijeniti pomoću funkcije zamjene.</translation>
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>Nakon objave izradi i varijante WebP i AVIF.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Obavijesti</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Obavijesti: %count novih</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Sadržaj više ne postoji.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Ovaj sadržaj više ne smijete čitati.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Nepoznata obavijest</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Obavijest nepoznate vrste</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Otvori</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanali</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Obavijesti</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Sve obavijesti</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Nema novih obavijesti</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Odbaci</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Vrsta</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Sve vrste</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stanje</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Sve</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Nepročitano</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Pročitano</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Od</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Do</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Primijeni filtar</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Obavijesti: %count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Označi sve kao pročitano</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Naslov</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Tekst</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Datum</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Radnje</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Novo</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Označi kao nepročitano</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Označi kao pročitano</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Izbriši</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Izbrisati ovu obavijest?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Nije pronađena nijedna obavijest</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Ništa ne odgovara filtru ili vam još ništa nije poslano.</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Kanali obavijesti</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Ovo web-mjesto određuje kamo se šalje pojedina vrsta obavijesti. Ovdje možete isključiti kanale koje ne želite za svoj račun. Popis obavijesti u administraciji uvijek ostaje uključen.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Popis u administraciji</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-pošta</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Obavijest preglednika</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Zapisnik</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Vaši su odabiri spremljeni.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Neki vaši odabiri nisu se mogli spremiti. Stranica prikazuje što je sada pohranjeno.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Nema vrsta obavijesti</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Ovo web-mjesto trenutačno ne šalje obavijesti.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Trenutačno nema ništa za prebacivanje: ovo web-mjesto šalje svaku vrstu obavijesti samo na popis.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Vrsta obavijesti</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Kanali</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Kanali za %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Uvijek uključeno</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Nije postavljeno na ovom web-mjestu</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Spremi moje odabire</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrija</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Kada se Exponential instalira ili nadogradi, to anonimno javlja na install.exponential.earth, gdje su ukupni zbrojevi javni. Izvješće sadrži nasumični id pokretanja, način instalacije, verziju, korake, ishod, verziju PHP-a i vrstu baze podataka: bez adrese, naziva hosta, putanje, naziva weba, korisničkog imena, e-pošte ili lozinke.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Izvješća su uključena</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Izvješća su isključena</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Uključeno</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Isključeno</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Interno (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Postavka</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Isključeno okruženjem</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adresa</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>nema (TelemetryURL nije https:// adresa)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Shema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Javni zbrojevi</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Isključi izvješća</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Uključi izvješća</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Posljednje izvješće s ove instalacije</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>odgovor</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>nema (nije dosegnuto)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>S ove instalacije još nije poslano nijedno izvješće.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Što točno sadrži izvješće</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Instalacija iz naredbenog retka, kao primjer (id pokretanja stvara se iznova za svako pokretanje):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Čarobnjak za postavljanje javlja svaku stranicu s poslužitelja i još jednom iz preglednika; naredbeni redak i instalacijski programi javljaju svoj početak i rezultat; nadogradnja javlja verziju prije i poslije. Svako se pokretanje broji jednom.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Izvješća su uključena.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Izvješća su isključena: s ove se instalacije ništa ne šalje.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Postavka se nije mogla zapisati u %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name ovo uređuje od %since. Zaključavanje istječe %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Prekini zaključavanje i uredi</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Administrator je prekinuo vaše zaključavanje uređivanja. Provjerite objekt prije objave.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name drži zaključavanje uređivanja do %expires. Vaše promjene ostaju u vašem nacrtu.</translation>
     </message>
 </context>
 </TS>

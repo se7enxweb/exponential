@@ -4892,6 +4892,58 @@
         <source>No version was removed</source>
         <translation>Nenhuma versão foi removida</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>Versão %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Este campo é exibido somente no layout em linha.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Lado a lado</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Campo</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Compartilhado por todos os idiomas</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Não consta nesta versão</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Idêntico nos dois idiomas</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Os dois idiomas são exibidos lado a lado, sem marcação de palavras.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Você não tem permissão para ler o idioma %2 da versão %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>A versão %1 não possui o idioma %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Idioma da versão mais antiga</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Idioma da versão mais recente</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>A comparação de duas traduções está disponível no design admin4.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/multiedit</name>
@@ -16253,6 +16305,14 @@ Nota: Os pacotes não serão desinstalados.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>O conteúdo mais novo, o que está retido para revisão e ações sobre uma seleção.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Meus canais de notificação</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Onde você recebe cada tipo de notificação: e-mail e outros.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -16753,6 +16813,14 @@ Nota: Os pacotes não serão desinstalados.</translation>
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Todos os tipos de dados do kernel e das extensões, e como as classes e o conteúdo os usam.</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetria</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>O que a instalação informa a install.exponential.earth, o último relatório e a chave para ligar ou desligar.</translation>
     </message>
 </context>
 <context>
@@ -20521,6 +20589,14 @@ Nota: Os pacotes não serão desinstalados.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK salva a exportação e volta à lista de RSS. Cancelar descarta todas as alterações feitas desde que a exportação foi aberta, inclusive origens adicionadas ou removidas, e volta à lista.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Nome do objeto</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Use esta lista para selecionar o atributo que deve ser exportado como título da entrada da exportação RSS, ou o nome do objeto (o nome completo, gerado a partir do padrão de nome da classe).</translation>
     </message>
 </context>
 <context>
@@ -46760,6 +46836,10 @@ Você pode continuar editando um de seus rascunhos ou pode criar um novo rascunh
         <source>Toggle selection</source>
         <translation>Inverter seleção</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>A comparação de duas traduções está disponível no design admin4.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -60243,6 +60323,10 @@ Você precisará alterar a classe do nó usando a função de troca.</translatio
     <message>
         <source>Interface languages</source>
         <translation>Idiomas da interface</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetria</translation>
     </message>
 </context>
 <context>
@@ -89489,6 +89573,354 @@ Você precisará alterar a classe do nó usando a função de troca.</translatio
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>Criar também as variantes WebP e AVIF após a publicação.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificações</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Notificações: %count novas</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>O conteúdo não existe mais.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Você não tem mais permissão para ler este conteúdo.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Notificação desconhecida</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Notificação de tipo desconhecido</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Canais</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificações</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Todas as notificações</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Nenhuma notificação nova</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Dispensar</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Todos os tipos</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Situação</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Todas</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Não lidas</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Lidas</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>De</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Até</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Aplicar filtro</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count notificações</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Marcar todas como lidas</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Título</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Texto</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Data</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Ações</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Nova</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Marcar como não lida</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Marcar como lida</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Excluir</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Excluir esta notificação?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Nenhuma notificação encontrada</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Nada corresponde ao filtro, ou nada foi enviado a você ainda.</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Canais de notificação</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Este site decide para onde cada tipo de notificação é enviado. Aqui você pode desativar os canais que não deseja para sua conta. A lista de notificações na administração permanece sempre ativada.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Lista na administração</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Aviso no navegador</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Log</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Suas escolhas foram salvas.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Algumas das suas escolhas não puderam ser salvas. A página mostra o que está armazenado agora.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Nenhum tipo de notificação</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Este site não envia notificações no momento.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Nada para alterar no momento: este site envia todos os tipos de notificação somente para a lista.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Tipo de notificação</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Canais</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Canais para %kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Sempre ativado</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Não configurado neste site</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Salvar minhas escolhas</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetria</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Quando o Exponential é instalado ou atualizado, ele informa isso de forma anônima a install.exponential.earth, onde os totais são públicos. Um relatório contém um id aleatório da execução, o modo de instalação, a versão, as etapas, o resultado, a versão do PHP e o tipo de banco de dados: nenhum endereço, nome de host, caminho, nome de site, nome de usuário, e-mail ou senha.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Relatórios ativados</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Relatórios desativados</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ativado</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Desativado</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Interno (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Configuração</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Desativado pelo ambiente</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Endereço</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>nenhum (TelemetryURL não é um endereço https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Esquema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Totais públicos</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Desativar relatórios</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Ativar relatórios</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>O último relatório desta instalação</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>resposta</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>nenhuma (sem conexão)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Nenhum relatório foi enviado desta instalação ainda.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>O que exatamente um relatório contém</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Uma instalação pela linha de comando, como exemplo (o id da execução é gerado novamente a cada execução):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>O assistente de configuração informa cada página a partir do servidor e mais uma vez a partir do navegador; a linha de comando e os instaladores informam seu início e seu resultado; uma atualização informa a versão anterior e a posterior. Cada execução é contada uma vez.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Os relatórios estão ativados.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Os relatórios estão desativados: nada é enviado desta instalação.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Não foi possível gravar a configuração em %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name está editando isto desde %since. O bloqueio termina em %expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Quebrar o bloqueio e editar</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Seu bloqueio de edição foi quebrado por um administrador. Verifique o objeto antes de publicar.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name detém o bloqueio de edição até %expires. Suas alterações ficam no seu rascunho.</translation>
     </message>
 </context>
 </TS>

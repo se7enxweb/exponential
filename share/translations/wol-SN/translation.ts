@@ -15521,6 +15521,14 @@ Xamal ne: paket yi dootuñu ñu dindi samp.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Xeetu done bu nekk ci xol bi ak yokkute yi, ak naka la klaas yi ak ëmbit li koy jëfandikoo.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Li sampal gi di yégle ci install.exponential.earth, yégle bu mujj bi, ak buton bu koy taal walla fey.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Xamal ne: paket yi dootuñu ñu dindi samp.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK day denc génnug bi te dellu ci limu RSS bi. Neenal day sànni soppi yépp yi ñu def ba génnug bi ubbeekoo, ba ci cosaan yu ñu yokk walla dindi, te dellu ci lim bi.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Turu objet bi</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Jëfandikool lim bii ngir tànn atribu bi ñuy génne ni koj bu bind bu génneg RSS bi, walla turu objet bi (tur bu mat bi, ñu ko defar ci royuwaayu turu klaas bi).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ War nga soppi klaasu noo bi ak fonksiyoŋu wuutu bi.</translation>
         <source>Interface languages</source>
         <translation>Làkku wàllu jëfandikukat</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ War nga soppi klaasu noo bi ak fonksiyoŋu wuutu bi.</translation>
     <message>
         <source>Channels</source>
         <translation>Yoon yi</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Bu ñu sampee walla yeesalee Exponential, dafay yégle loolu ci install.exponential.earth te du wone kan la, fa lim yépp di feeñ ci ñépp. Yégle bu nekk am na ab id bu ñu tànn ci ndaw ngir doxin bi, anam sampal bi, version bi, tappi yi, ngérte gi, version PHP ak xeetu dàttub njoxe bi: amul adrees, turu host, yoon, turu site, turu jëfandikukat, e-mail walla baatu jàll.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Yégle yi taal nañu</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Yégle yi fey nañu</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Taal</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Fey</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Biir (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Tànneef</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Environnement bi moo ko fey</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adrees</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>dara (TelemetryURL du adrees https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Schéma</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Lim yu ñépp mën a gis</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Fey yégle yi</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Taal yégle yi</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Yégle bu mujj bi jóge ci sampal bii</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>tontu</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>dara (agsiwul)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Benn yégle yónnewul ci sampal bii ba tey.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Lu yégle bi am dëgg-dëgg</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Sampal bu jóge ci rëdd ndigal, ni misaal (id doxin bi dañu koy defar bu bees ci doxin bu nekk):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Ndimbalu sampal bi dafay yégle xët wu nekk ci serwëer bi, ak benn yoon ci navigatëer bi; rëdd ndigal bi ak sampkat yi dañuy yégle seen tàmbali ak seen ngérte; yeesal dafay yégle version bu jiitu ak bu topp. Doxin bu nekk benn yoon rekk lañu koy lim.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Yégle yi taal nañu.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Yégle yi fey nañu: dara du jóge ci sampal bii.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Mënuñu woon a bind tànneef bi ci %file.</translation>
     </message>
 </context>
 </TS>

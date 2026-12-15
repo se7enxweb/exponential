@@ -4350,6 +4350,58 @@
         <source>No version was removed</source>
         <translation>எந்தப் பதிப்பும் அகற்றப்படவில்லை</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>பதிப்பு %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>இந்தப் புலம் தொடர் தளவமைப்பில் மட்டுமே காட்டப்படும்.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>அருகருகே</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>புலம்</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>எல்லா மொழிகளுக்கும் பொதுவானது</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>இந்தப் பதிப்பில் இல்லை</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>இரு மொழிகளிலும் ஒரே மாதிரி</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>இரு மொழிகளும் சொற்களைக் குறிக்காமல் அருகருகே காட்டப்படுகின்றன.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>பதிப்பு %1 இன் %2 மொழியைப் படிக்க உங்களுக்கு அனுமதி இல்லை.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>பதிப்பு %1 இல் %2 மொழி இல்லை.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>பழைய பதிப்பின் மொழி</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>புதிய பதிப்பின் மொழி</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>இரண்டு மொழிபெயர்ப்புகளை ஒப்பிடுவது admin4 வடிவமைப்பில் கிடைக்கிறது.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/multiedit</name>
@@ -14962,6 +15014,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>புதிய உள்ளடக்கம், மதிப்பாய்வுக்காக நிறுத்திவைக்கப்பட்டவை, ஒரு தேர்வின் மீதான செயல்கள்.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>எனது அறிவிப்பு வழிகள்</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>ஒவ்வொரு வகை அறிவிப்பையும் நீங்கள் எங்கே பெறுகிறீர்கள்: மின்னஞ்சல் மற்றும் பல.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -15458,6 +15518,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Kernel மற்றும் நீட்சிகளின் ஒவ்வொரு தரவு வகையும், வகுப்புகளும் உள்ளடக்கமும் அதை எவ்வாறு பயன்படுத்துகின்றன என்பதும்.</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>டெலிமெட்ரி</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>நிறுவல் install.exponential.earth க்கு என்ன தெரிவிக்கிறது, கடைசி அறிக்கை மற்றும் சுவிட்ச்.</translation>
     </message>
 </context>
 <context>
@@ -19174,6 +19242,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>“சரி” ஏற்றுமதியைச் சேமித்து RSS பட்டியலுக்குத் திரும்பும். “ரத்துசெய்” ஏற்றுமதி திறக்கப்பட்டதிலிருந்து செய்த அனைத்து மாற்றங்களையும், சேர்த்த அல்லது நீக்கிய மூலங்கள் உட்பட, நிராகரித்து பட்டியலுக்குத் திரும்பும்.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>பொருளின் பெயர்</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>RSS ஏற்றுமதி உள்ளீட்டின் தலைப்பாக ஏற்றுமதி செய்ய வேண்டிய பண்புக்கூறை அல்லது பொருளின் பெயரை (வகுப்புப் பெயர் வடிவத்திலிருந்து உருவாக்கப்பட்ட முழுப் பெயர்) தேர்ந்தெடுக்க இந்தக் கீழ்தோன்றும் பட்டியலைப் பயன்படுத்தவும்.</translation>
     </message>
 </context>
 <context>
@@ -45094,6 +45170,10 @@ If you want to send comments to the approver or view the status use the URL belo
         <source>Toggle selection</source>
         <translation>தேர்வை மாற்று</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>இரண்டு மொழிபெயர்ப்புகளை ஒப்பிடுவது admin4 வடிவமைப்பில் கிடைக்கிறது.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -58279,6 +58359,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Interface languages</source>
         <translation>இடைமுக மொழிகள்</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>டெலிமெட்ரி</translation>
     </message>
 </context>
 <context>
@@ -87491,6 +87575,354 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>வெளியிட்ட பின் WebP, AVIF வகைகளையும் உருவாக்கு.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>அறிவிப்புகள்</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>அறிவிப்புகள்: %count புதியவை</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>உள்ளடக்கம் இனி இல்லை.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>இந்த உள்ளடக்கத்தை இனி படிக்க உங்களுக்கு அனுமதி இல்லை.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>அறியப்படாத அறிவிப்பு</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>அறியப்படாத வகை அறிவிப்பு</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>திற</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>வழிகள்</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>அறிவிப்புகள்</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>அனைத்து அறிவிப்புகளும்</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>புதிய அறிவிப்புகள் இல்லை</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>நிராகரி</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>வகை</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>அனைத்து வகைகளும்</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>நிலை</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>அனைத்தும்</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>படிக்காதவை</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>படித்தவை</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>முதல்</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>வரை</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>வடிகட்டியைப் பயன்படுத்து</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count அறிவிப்புகள்</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>அனைத்தையும் படித்ததாகக் குறி</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>நிலைமை</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>தலைப்பு</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>உரை</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>தேதி</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>செயல்கள்</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>புதியது</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>படிக்காததாகக் குறி</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>படித்ததாகக் குறி</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>நீக்கு</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>இந்த அறிவிப்பை நீக்கவா?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>அறிவிப்புகள் எதுவும் கிடைக்கவில்லை</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>வடிகட்டியுடன் எதுவும் பொருந்தவில்லை, அல்லது உங்களுக்கு இதுவரை எதுவும் அனுப்பப்படவில்லை.</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>அறிவிப்பு வழிகள்</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>ஒவ்வொரு வகை அறிவிப்பும் எங்கே அனுப்பப்படுகிறது என்பதை இந்தத் தளம் தீர்மானிக்கிறது. உங்கள் கணக்கிற்கு வேண்டாத வழிகளை இங்கே நிறுத்தலாம். நிர்வாகத்தில் உள்ள அறிவிப்புப் பட்டியல் எப்போதும் இயக்கத்தில் இருக்கும்.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>நிர்வாகத்தில் பட்டியல்</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>மின்னஞ்சல்</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>உலாவி அறிவிப்பு</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>பதிவு</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>அரட்டை</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>புஷ்</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>உங்கள் தேர்வுகள் சேமிக்கப்பட்டன.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>உங்கள் சில தேர்வுகளைச் சேமிக்க முடியவில்லை. இப்போது சேமிக்கப்பட்டுள்ளதைப் பக்கம் காட்டுகிறது.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>அறிவிப்பு வகைகள் இல்லை</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>இந்தத் தளம் தற்போது எந்த அறிவிப்பையும் அனுப்புவதில்லை.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>தற்போது மாற்ற எதுவும் இல்லை: இந்தத் தளம் ஒவ்வொரு வகை அறிவிப்பையும் பட்டியலுக்கு மட்டுமே அனுப்புகிறது.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>அறிவிப்பின் வகை</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>வழிகள்</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind க்கான வழிகள்</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>எப்போதும் இயக்கத்தில்</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>இந்தத் தளத்தில் அமைக்கப்படவில்லை</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>எனது தேர்வுகளைச் சேமி</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>டெலிமெட்ரி</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential நிறுவப்படும்போது அல்லது மேம்படுத்தப்படும்போது, அது அதை அநாமதேயமாக install.exponential.earth க்குத் தெரிவிக்கிறது; அங்கு மொத்தங்கள் பொதுவில் உள்ளன. ஒரு அறிக்கையில் ஓட்டத்துக்கான சீரற்ற அடையாளம், நிறுவல் வழி, பதிப்பு, படிகள், விளைவு, PHP பதிப்பு மற்றும் தரவுத்தள வகை உள்ளன: முகவரி, ஹோஸ்ட் பெயர், பாதை, தளப் பெயர், பயனர் பெயர், மின்னஞ்சல் அல்லது கடவுச்சொல் எதுவும் இல்லை.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>அறிக்கைகள் இயக்கத்தில் உள்ளன</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>அறிக்கைகள் நிறுத்தப்பட்டுள்ளன</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>இயக்கம்</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>நிறுத்தம்</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>உள் (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>அமைப்பு</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>சூழலால் நிறுத்தப்பட்டது</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>முகவரி</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>இல்லை (TelemetryURL ஒரு https:// முகவரி அல்ல)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>ஸ்கீமா</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>பொது மொத்தங்கள்</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>அறிக்கைகளை நிறுத்து</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>அறிக்கைகளை இயக்கு</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>இந்த நிறுவலின் கடைசி அறிக்கை</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>பதில்</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>இல்லை (அடையப்படவில்லை)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>இந்த நிறுவலிலிருந்து இதுவரை எந்த அறிக்கையும் அனுப்பப்படவில்லை.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>ஒரு அறிக்கையில் சரியாக என்ன உள்ளது</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>எடுத்துக்காட்டாக, கட்டளை வரியிலிருந்து ஒரு நிறுவல் (ஒவ்வொரு ஓட்டத்துக்கும் ஓட்ட அடையாளம் புதிதாக உருவாக்கப்படுகிறது):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>அமைவு வழிகாட்டி ஒவ்வொரு பக்கத்தையும் சேவையகத்திலிருந்தும் மீண்டும் ஒருமுறை உலாவியிலிருந்தும் தெரிவிக்கிறது; கட்டளை வரியும் நிறுவிகளும் தங்கள் தொடக்கத்தையும் முடிவையும் தெரிவிக்கின்றன; மேம்படுத்தல் முன்னும் பின்னும் உள்ள பதிப்பைத் தெரிவிக்கிறது. ஒவ்வொரு ஓட்டமும் ஒருமுறை மட்டுமே எண்ணப்படும்.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>அறிக்கைகள் இயக்கத்தில் உள்ளன.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>அறிக்கைகள் நிறுத்தப்பட்டுள்ளன: இந்த நிறுவலிலிருந்து எதுவும் அனுப்பப்படுவதில்லை.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>அமைப்பை %file இல் எழுத முடியவில்லை.</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name இதை %since முதல் திருத்தி வருகிறார். பூட்டு %expires இல் முடிவடையும்.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>பூட்டை உடைத்துத் திருத்து</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>உங்கள் திருத்தப் பூட்டை ஒரு நிர்வாகி உடைத்துவிட்டார். வெளியிடும் முன் பொருளைச் சரிபார்க்கவும்.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name %expires வரை திருத்தப் பூட்டை வைத்திருக்கிறார். உங்கள் மாற்றங்கள் உங்கள் வரைவில் இருக்கும்.</translation>
     </message>
 </context>
 </TS>

@@ -15521,6 +15521,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>कर्नेल आरो एक्सटेनसनफोरनि गासै डेटा रोखोम, आरो क्लास आरो आयदाफोरा बेखौ माबोरै बाहायो।</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>टेलिमेट्रि</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>इनस्टलेसनआ install.exponential.earth आव मा रिपर्ट खालामो, जोबथा रिपर्ट, आरो सुइच।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>"ठीक"आ एक्सपोर्टखौ रैखा खालामो आरो RSS तालिकाआव खेबसे थांो. "बन्द"आ एक्सपोर्ट खोलानाय सिम खालामनाय जोबोद सोलोंथायनायफोर, जोराव बा आगाय खालामनाय मुलफोरखौ गासैबो, नायजा खालामो आरो तालिकाआव खेबसे थांो.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>मुवानि मुं</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>RSS एक्सपर्ट एन्ट्रिनि बिमुं महरै एक्सपर्ट जानो गोनां एट्रिबिउटखौ, नाङा मुवानि मुंखौ (क्लास मुंनि मादिरि निफ्राय बानायनाय आबुं मुं) सायखनो बे ड्रप-डाउनखौ बाहाय।</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>इन्टारफेस रावफोर</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>टेलिमेट्रि</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>चैनेलफोर</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>टेलिमेट्रि</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Exponential इनस्टल एबा आपग्रेड जायोब्ला, बेयो बेखौ मुं गैयै install.exponential.earth आव रिपर्ट खालामो, जेराव गासै सानखौ राइजोआव दिन्थियो। मोनसे रिपर्टआव रान खालामनायनि थाखाय मोनसे रेण्डम id, इनस्टल लामा, भारसन, आथिंगावफोर, फलाफल, PHP भारसन आरो डाटाबेसनि रोखोम थायो: जायखिजाया ठिकाना, हस्ट मुं, लामा, साइट मुं, बाहायग्रा मुं, इ-मेइल एबा पासवार्ड गैया।</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>रिपर्ट खेवनाय दं</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>रिपर्ट बन्द दं</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>खेवनाय</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>बन्द</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>सिंनि (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>सेटिं</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>मोनथायजों बन्द खालामनाय</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>ठिकाना</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>गैया (TelemetryURL आ https:// ठिकाना नङा)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>स्किमा</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>राइजोनि गासै सान</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>रिपर्ट बन्द खालाम</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>रिपर्ट खेव</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>बे इनस्टलेसन निफ्राय जोबथा रिपर्ट</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>फिननाय</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>गैया (सौनो हायाखै)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>बे इनस्टलेसन निफ्राय दासिमबो जायखिजाया रिपर्ट दैथाय होनाय जायाखै।</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>मोनसे रिपर्टआव थिक मा थायो</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>कमान्ड लाइन निफ्राय मोनसे इनस्टलेसन, बिदिन्थि महरै (गासै रानआव रान id गोदान बानायजायो):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>सेटआप उइजार्डआ गासै बिलाइखौ सार्भार निफ्राय आरो मोनसेबाव ब्राउजार निफ्राय रिपर्ट खालामो; कमान्ड लाइन आरो इनस्टलारफोरा बिसोरनि जागायनाय आरो फलाफलखौ रिपर्ट खालामो; आपग्रेडआ सिगांनि आरो उननि भारसनखौ रिपर्ट खालामो। गासै रानखौ मोनसेबाननो सानजायो।</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>रिपर्ट खेवनाय दं।</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>रिपर्ट बन्द दं: बे इनस्टलेसन निफ्राय जेबो दैथाय होनाय जाया।</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>सेटिंखौ %file आव लिरनो हायाखै।</translation>
     </message>
 </context>
 </TS>

@@ -15521,6 +15521,14 @@ An aire: Cha tèid na pacaidean a dhì-stàladh.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Gach seòrsa dàta aig an eitean is aig na leudachain, agus mar a chleachdas na clasaichean is an t-susbaint e.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Teile-mheatrachd</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Na tha an stàladh ag aithris gu install.exponential.earth, an aithisg mu dheireadh agus an suidse.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ An aire: Cha tèid na pacaidean a dhì-stàladh.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Sàbhalaidh “Ceart ma-thà” an t-às-phortadh agus tillidh e gu liosta RSS. Tilgidh “Sguir dheth” air falbh gach atharrachadh a chaidh a dhèanamh on a chaidh an t-às-phortadh fhosgladh, a' gabhail a-steach tùsan a chaidh a chur ris no a thoirt air falbh, agus tillidh e dhan liosta.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Ainm an oibseict</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Cleachd an clàr-taice tuiteamach seo gus am buadh a thaghadh a bu chòir às-phortadh mar thiotal innteart às-phortadh an RSS, no ainm an oibseict (an t-ainm slàn, air a thogail o phàtran ainm a' chlas).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Feumaidh sibh clas an nòd atharrachadh leis a' ghnìomh iomlaid.</translation>
         <source>Interface languages</source>
         <translation>Cànanan na h-eadar-aghaidh</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Teile-mheatrachd</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Feumaidh sibh clas an nòd atharrachadh leis a' ghnìomh iomlaid.</translation>
     <message>
         <source>Channels</source>
         <translation>Sianalan</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Teile-mheatrachd</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Nuair a thèid Exponential a stàladh no àrdachadh, bheir e aithris air sin gun ainm gu install.exponential.earth, far a bheil na h-àireamhan iomlan poblach. Tha aithisg a' gabhail a-steach id air thuaiream airson an ruith, dòigh an stàlaidh, an tionndadh, na ceuman, a' bhuil, tionndadh PHP agus seòrsa an stòir-dhàta: gun seòladh, ainm òstair, slighe, ainm làraich, ainm-cleachdaiche, post-d no facal-faire.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Tha aithisgean air</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Tha aithisgean dheth</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Air</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Dheth</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Inntearnail (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Roghainn</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Air a chur dheth leis an àrainneachd</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Seòladh</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>chan eil gin (chan e seòladh https:// a th' ann an TelemetryURL)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Sgeama</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Àireamhan iomlan poblach</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Cuir aithisgean dheth</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Cuir aithisgean air</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>An aithisg mu dheireadh on stàladh seo</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>freagairt</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>chan eil gin (cha deach a ruigsinn)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Cha deach aithisg sam bith a chur on stàladh seo fhathast.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Dè dìreach a tha ann an aithisg</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Stàladh on loidhne-àithne, mar eisimpleir (thèid id ùr a dhèanamh airson gach ruith):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Bheir draoidh an stàlaidh aithris air gach duilleag on fhrithealaiche agus aon turas eile on bhrabhsair; bheir an loidhne-àithne agus na stàlaichean aithris air an toiseach agus am buil; bheir àrdachadh aithris air an tionndadh roimhe is às a dhèidh. Thèid gach ruith a chunntadh aon turas.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Tha aithisgean air.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Tha aithisgean dheth: cha tèid dad a chur on stàladh seo.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Cha b' urrainn dhuinn an roghainn a sgrìobhadh gu %file.</translation>
     </message>
 </context>
 </TS>

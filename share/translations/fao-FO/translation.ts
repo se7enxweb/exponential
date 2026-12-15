@@ -15521,6 +15521,14 @@ Ivasamt: Pakkarnir verða ikki avinnlagdir.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Øll dátusløg í kjarnanum og viðbótunum, og hvussu flokkarnir og innihaldið brúka tey.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Hvat innleggingin boðar til install.exponential.earth, seinasta frágreiðingin og skiftið.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Ivasamt: Pakkarnir verða ikki avinnlagdir.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Í lagi goymir útflytingina og fer aftur til RSS-listan. Ógilda sleppir øllum broytingum, sum eru gjørdar, síðani útflytingin varð opnað, eisini lagdum afturat ella burtur tiknum keldum, og fer aftur til listan.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Navn á objekti</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Nýt hendan fallilistan til at velja eginleikan, ið skal útflytast sum heiti á postinum í RSS-útflutninginum, ella navnið á objektinum (alt navnið, bygt úr navnamynstrinum hjá flokkinum).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Tú mást broyta flokkin hjá knútanum við býtisfunktiónini.</translation>
         <source>Interface languages</source>
         <translation>Markamótsmál</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Tú mást broyta flokkin hjá knútanum við býtisfunktiónini.</translation>
     <message>
         <source>Channels</source>
         <translation>Rásir</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Tá ið Exponential verður innlagt ella dagført, boðar tað dulnevnt frá til install.exponential.earth, har samanløgini eru almenn. Ein frágreiðing hevur eitt tilvildarligt id fyri koyringina, innleggingarslóðina, útgávuna, stigini, úrslitið, PHP-útgávuna og slagið av dátugrunni: onga adressu, vertsnavn, slóð, heimasíðunavn, brúkaranavn, teldupost ella loyniorð.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Frágreiðingar eru tendraðar</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Frágreiðingar eru sløktar</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Tendrað</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Sløkt</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Innanhýsis (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Stilling</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Sløkt av umhvørvinum</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adressa</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>eingin (TelemetryURL er ikki ein https:// adressa)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Skema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Almenn samanløg</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Sløkk frágreiðingar</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Tendra frágreiðingar</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Seinasta frágreiðingin frá hesi innlegging</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>svar</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>eingin (ikki náddur)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Eingin frágreiðing er send frá hesi innlegging enn.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Júst hvat ein frágreiðing hevur við sær</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Ein innlegging frá kommandolinjuni, sum dømi (koyrings-id verður gjørt nýtt fyri hvørja koyring):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Uppsetingarvegleiðarin boðar frá hvørjari síðu frá ambætaranum og einaferð afturat frá kaganum; kommandolinjan og innleggjararnir boða frá byrjan og úrsliti sínum; ein dagføring boðar frá útgávuni áðrenn og aftaná. Hvør koyring telist eina ferð.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Frágreiðingar eru tendraðar.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Frágreiðingar eru sløktar: einki verður sent frá hesi innlegging.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Stillingin kundi ikki skrivast í %file.</translation>
     </message>
 </context>
 </TS>

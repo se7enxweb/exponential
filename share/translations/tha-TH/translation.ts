@@ -15521,6 +15521,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>ชนิดข้อมูลทุกชนิดของเคอร์เนลและส่วนขยาย และวิธีที่คลาสและเนื้อหาใช้งาน</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>เทเลเมทรี</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>สิ่งที่การติดตั้งนี้รายงานไปยัง install.exponential.earth รายงานล่าสุด และสวิตช์เปิด/ปิด</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>"ตกลง" จะบันทึกการส่งออกและกลับไปยังรายการ RSS "ยกเลิก" จะละทิ้งการเปลี่ยนแปลงทั้งหมดที่ทำตั้งแต่เปิดการส่งออก รวมถึงต้นทางที่เพิ่มหรือนำออก และกลับไปยังรายการ.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>ชื่อออบเจ็กต์</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>ใช้รายการดรอปดาวน์นี้เพื่อเลือกแอตทริบิวต์ที่จะส่งออกเป็นชื่อเรื่องของรายการส่งออก RSS หรือชื่อออบเจ็กต์ (ชื่อเต็มที่สร้างจากรูปแบบชื่อคลาส)</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>ภาษาของอินเทอร์เฟซ</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>เทเลเมทรี</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>ช่องทาง</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>เทเลเมทรี</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>เมื่อมีการติดตั้งหรืออัปเกรด Exponential ระบบจะรายงานเรื่องนี้แบบไม่ระบุตัวตนไปยัง install.exponential.earth ซึ่งเผยแพร่ยอดรวมต่อสาธารณะ รายงานประกอบด้วยรหัสสุ่มของการรัน วิธีการติดตั้ง เวอร์ชัน ขั้นตอน ผลลัพธ์ เวอร์ชัน PHP และชนิดฐานข้อมูล: ไม่มีที่อยู่ ชื่อโฮสต์ พาธ ชื่อไซต์ ชื่อผู้ใช้ อีเมล หรือรหัสผ่าน</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>เปิดการรายงานอยู่</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>ปิดการรายงานอยู่</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>เปิด</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ปิด</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>ภายใน (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>การตั้งค่า</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>ถูกปิดโดยสภาพแวดล้อม</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>ที่อยู่</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>ไม่มี (TelemetryURL ไม่ใช่ที่อยู่ https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>สคีมา</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>ยอดรวมสาธารณะ</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>ปิดการรายงาน</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>เปิดการรายงาน</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>รายงานล่าสุดจากการติดตั้งนี้</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>คำตอบ</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>ไม่มี (เข้าถึงไม่ได้)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>ยังไม่มีการส่งรายงานจากการติดตั้งนี้</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>รายละเอียดทั้งหมดที่รายงานมี</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>ตัวอย่างการติดตั้งจากบรรทัดคำสั่ง (รหัสการรันจะสร้างใหม่ทุกครั้งที่รัน):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>ตัวช่วยติดตั้งรายงานแต่ละหน้าจากเซิร์ฟเวอร์และอีกครั้งจากเบราว์เซอร์ บรรทัดคำสั่งและตัวติดตั้งรายงานการเริ่มต้นและผลลัพธ์ การอัปเกรดรายงานเวอร์ชันก่อนและหลัง การรันแต่ละครั้งนับเพียงครั้งเดียว</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>เปิดการรายงานอยู่</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>ปิดการรายงานอยู่: ไม่มีการส่งข้อมูลใดจากการติดตั้งนี้</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>ไม่สามารถเขียนการตั้งค่าลงใน %file ได้</translation>
     </message>
 </context>
 </TS>

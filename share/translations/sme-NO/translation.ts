@@ -15521,6 +15521,14 @@ Muitte: Páhkaid sajáiduhttin ii sihkkojuvvo.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Juohke dáhtašládja váimmus ja lasáhusain, ja mo luohkát ja sisdoallu dan geavahit.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetriija</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Maid installašuvdna dieđiha install.exponential.earth-ii, maŋimuš raporta ja molssodat.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Muitte: Páhkaid sajáiduhttin ii sihkkojuvvo.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK vurke olggosfievrrideami ja máhccá RSS-listui. Gaskkalduhte hilgu buot rievdadusaid maid leat dahkan olggosfievrrideami rahpama rájes, maiddái lasihuvvon dahje eret váldojuvvon gálduid, ja máhccá listui.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Objeavtta namma</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Vállje dán listtus attribuhta mii galgá eksporterejuvvot RSS-eksportta merkoštusa namahussan, dahje objeavtta nama (olles namma, mii ráhkaduvvo luohká namamálle mielde).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Don fertet rievdadit čuolmma luohká molsunfunkšuvnna bokte.</translation>
         <source>Interface languages</source>
         <translation>Geavaheaddjilanjaid gielat</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetriija</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Don fertet rievdadit čuolmma luohká molsunfunkšuvnna bokte.</translation>
     <message>
         <source>Channels</source>
         <translation>Kanálat</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetriija</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Go Exponential installerejuvvo dahje ođasmahttojuvvo, de dat dieđiha dan anonymalaččat install.exponential.earth-ii, gos oktiibuvttut leat almmolaččat. Raportas lea sáhtosaš ID vuodjimii, installerenvuohki, veršuvdna, lávkkit, boađus, PHP-veršuvdna ja diehtovuođđošládja: ii makkárge čujuhus, guossoheaddji namma, bálggis, neahttabáikki namma, geavaheaddjinamma, e-poasta iige beassansátni.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Raporttat leat doaimmas</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Raporttat eai leat doaimmas</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Doaimmas</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Ii doaimmas</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Siskkáldas (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Heiveheapmi</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Birrasa bokte jaddaduvvon</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Čujuhus</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>ii mihkkege (TelemetryURL ii leat https:// čujuhus)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Skeama</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Almmolaš oktiibuvttut</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Jaddat raporttaid</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Álggat raporttaid</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Maŋimuš raporta dán installašuvnnas</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>vástádus</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>ii mihkkege (ii joksojuvvon)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Dán installašuvnnas ii leat vel sáddejuvvon makkárge raporta.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Maid raporta duođai sisttisdoallá</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Installašuvdna gohččunlinnjás, ovdamearkan (vuodjin-ID ráhkaduvvo ođđasit juohke vuodjimii):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Installerenveahkki dieđiha juohke siiddu bálvás ja vel oktii fierpmádatlohkkis; gohččunlinnjá ja installerejeaddjit dieđihit álgaset ja bohtosiiddiset; ođasmahttin dieđiha veršuvnna ovdal ja maŋŋá. Juohke vuodjin lohkkojuvvo oktii.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Raporttat leat doaimmas.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Raporttat eai leat doaimmas: dán installašuvnnas ii sáddejuvvo mihkkege.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Heiveheapmi ii sáhttán čállojuvvot fiilii %file.</translation>
     </message>
 </context>
 </TS>

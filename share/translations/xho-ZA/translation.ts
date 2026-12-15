@@ -4350,6 +4350,58 @@
         <source>No version was removed</source>
         <translation>Akukho nguqulo isusiweyo</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>Inguqulelo %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>Le ntsimi iboniswa kuphela kuyilo olungaphakathi komgca.</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Ecaleni kwenye</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Intsimi</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>Yabelwana ziilwimi zonke</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>Ayikho kule nguqulelo</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>Iyafana kwiilwimi zombini</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>Iilwimi ezimbini ziboniswa ecaleni kwenye, ngaphandle kokuphawula amagama.</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>Akuvumelekanga ukufunda ulwimi %2 lwenguqulelo %1.</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>Inguqulelo %1 ayinalo ulwimi %2.</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>Ulwimi lwenguqulelo endala</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>Ulwimi lwenguqulelo entsha</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Ukuthelekisa iinguqulelo ezimbini kuyafumaneka kuyilo lwe-admin4.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/multiedit</name>
@@ -14962,6 +15014,14 @@ Qaphela: Amapakethe akazi kukhutshwa.</translation>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>Umxholo omtsha, oko kubanjelwe uphononongo, nezenzo kwizinto ezikhethiweyo.</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>Iindlela zam zezaziso</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>Apho ufumana khona uhlobo ngalunye lwesaziso: i-imeyile nokunye.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -15458,6 +15518,14 @@ Qaphela: Amapakethe akazi kukhutshwa.</translation>
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Lonke uhlobo lwedatha lwekernel nezandiso, nendlela iiklasi nemixholo ezilusebenzisa ngayo.</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Itelemetri</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Oko ufakelo lukuxelayo kwi-install.exponential.earth, ingxelo yokugqibela, kunye neswitshi.</translation>
     </message>
 </context>
 <context>
@@ -19174,6 +19242,14 @@ Qaphela: Amapakethe akazi kukhutshwa.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>KWANDI kugcina ukuthunyelwa ngaphandle kwaye kubuyele kuluhlu lwe-RSS. Rhoxisa kulahla zonke iinguqu ezenziwe ukususela ekuvulweni kokuthunyelwa ngaphandle, kuquka imithombo eyongeziweyo okanye esusiweyo, kwaye kubuyele kuluhlu.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Igama lento</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Sebenzisa olu luhlu lokukhetha ukuze ukhethe uphawu oza kuthunyelwa njengesihloko sengeniso yokuthumela ye-RSS, okanye igama lento (igama elipheleleyo, elakhiwe ngepateni yegama leklasi).</translation>
     </message>
 </context>
 <context>
@@ -45094,6 +45170,10 @@ Ukuba ufuna ukuthumela iimpawu kumvumi okanye ukubona imeko sebenzisa i-URL enge
         <source>Toggle selection</source>
         <translation>Tshintsha ukhetho</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>Ukuthelekisa iinguqulelo ezimbini kuyafumaneka kuyilo lwe-admin4.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -58279,6 +58359,10 @@ Kuya kufuneka niyitshintshe iklasi yendawo yomthi ngokusebenzisa umsebenzi wokut
     <message>
         <source>Interface languages</source>
         <translation>Iilwimi zesikhombisi</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Itelemetri</translation>
     </message>
 </context>
 <context>
@@ -87491,6 +87575,354 @@ Kuya kufuneka niyitshintshe iklasi yendawo yomthi ngokusebenzisa umsebenzi wokut
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>Yenza neentlobo ze-WebP ne-AVIF emva kokupapasha.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Izaziso</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>Izaziso: %count ezintsha</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>Umxholo awusekho.</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>Akusavumelekanga ukufunda lo mxholo.</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>Isaziso esingaziwayo</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>Isaziso sohlobo olungaziwayo</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Vula</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Iindlela</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Izaziso</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>Zonke izaziso</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>Akukho zaziso zintsha</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Susa</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Uhlobo</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>Zonke iintlobo</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Imeko</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Zonke</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Ezingafundwanga</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Ezifundiweyo</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Ukusuka</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Ukuya</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>Sebenzisa isihluzi</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>Izaziso ezingu-%count</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Phawula zonke njengezifundiweyo</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Ubume</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Isihloko</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Umbhalo</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Umhla</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Izenzo</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Entsha</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Phawula njengengafundwanga</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Phawula njengefundiweyo</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Cima</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>Cima esi saziso?</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>Akukho zaziso zifunyenweyo</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>Akukho nto ihambelana nesihluzi, okanye akukho nto ithunyelwe kuwe okwangoku.</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>Iindlela zezaziso</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>Le sayithi igqiba apho uhlobo ngalunye lwesaziso luthunyelwa khona. Apha ungavala iindlela ongazifuniyo kwiakhawunti yakho. Uluhlu lwezaziso kulawulo luhlala luvuliwe.</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>Uluhlu kulawulo</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>I-imeyile</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>Isaziso sebhrawuza</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Ilog</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Incoko</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>I-Push</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>Ukhetho lwakho lugciniwe.</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>Olunye ukhetho lwakho aluzange lugcinwe. Iphepha libonisa okugciniweyo ngoku.</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>Akukho ntlobo zezaziso</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>Le sayithi ayithumeli zaziso okwangoku.</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>Akukho nto yokutshintsha okwangoku: le sayithi ithumela uhlobo ngalunye lwesaziso kuluhlu kuphela.</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>Uhlobo lwesaziso</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Iindlela</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>Iindlela ze-%kind</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Ihlala ivuliwe</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Ayisetwanga kule sayithi</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>Gcina ukhetho lwam</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Itelemetri</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Xa i-Exponential ifakwa okanye ihlaziywa, ikuxela oko ngaphandle kwegama kwi-install.exponential.earth, apho iitotali zivulelekileyo eluntwini. Ingxelo iqulethe isazisi esingakhethwanga sokusebenza, indlela yofakelo, inguqulelo, amanyathelo, isiphumo, inguqulelo ye-PHP kunye nohlobo lwedathabheyisi: akukho dilesi, gama lomamkeli, ndlela, gama lesayithi, gama lomsebenzisi, imeyile okanye iphasiwedi.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Iingxelo zivuliwe</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Iingxelo zivaliwe</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Vuliwe</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Valiwe</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Ngaphakathi (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Isetingi</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Ivalwe yimeko-bume</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Idilesi</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>akukho (TelemetryURL ayisiyo dilesi ye-https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Iskimu</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Iitotali zoluntu</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Vala iingxelo</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Vula iingxelo</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Ingxelo yokugqibela evela kolu fakelo</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>impendulo</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>akukho (ayifikelelwanga)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Akukabikho ngxelo ithunyelwe kolu fakelo.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Kanye oko kuqulethwe yingxelo</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Ufakelo olusuka kumgca womyalelo, njengomzekelo (isazisi sokusebenza senziwa ngokutsha kukusebenza ngakunye):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Isikhokeli sokuseta sixela iphepha ngalinye lisuka kwiseva kwaye kwakhona kanye lisuka kwibhrawuza; umgca womyalelo kunye nezifaki zixela ukuqala kwazo nesiphumo sazo; uhlaziyo luxela inguqulelo yangaphambili neyasemva. Ukusebenza ngakunye kubalwa kanye.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Iingxelo zivuliwe.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Iingxelo zivaliwe: akukho nto ithunyelwayo kolu fakelo.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Isetingi ayikwazanga ukubhalwa kwi-%file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>U-%name ebehlela oku ukususela nge-%since. Isitshixo siphela nge-%expires.</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>Qhekeza isitshixo uhlele</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>Isitshixo sakho sokuhlela siqhekezwe ngumlawuli. Jonga into ngaphambi kokupapasha.</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>U-%name ubambe isitshixo sokuhlela de kube ngu-%expires. Utshintsho lwakho luhlala kwidrafti yakho.</translation>
     </message>
 </context>
 </TS>

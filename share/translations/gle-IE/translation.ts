@@ -15460,6 +15460,14 @@ Nóta: Ní dhíshuiteálfar na pacáistí.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Gach cineál sonraí den eithne agus de na heisínteachtaí, agus conas a úsáideann na haicmí agus an t-ábhar é.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Teileamaitric</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>An méid a thuairiscíonn an tsuiteáil do install.exponential.earth, an tuairisc is déanaí agus an lasc.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19175,6 +19183,14 @@ Nóta: Ní dhíshuiteálfar na pacáistí.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Sábhálann OK an easpórtáil agus filleann sé ar liosta RSS. Caitheann “Cealaigh” uaidh gach athrú a rinneadh ó osclaíodh an easpórtáil, foinsí a cuireadh leis nó a baineadh san áireamh, agus filleann sé ar an liosta.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Ainm an oibiachta</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Úsáid an roghchlár anuas seo chun an aitreabúid a roghnú ar cheart í a easpórtáil mar theideal ar iontráil easpórtála RSS, nó ainm an oibiachta (an t-ainm iomlán, tógtha ó phatrún ainm an ranga).</translation>
     </message>
 </context>
 <context>
@@ -58304,6 +58320,10 @@ Beidh ort aicme an nóid a athrú le feidhm na babhtála.</translation>
         <source>Interface languages</source>
         <translation>Teangacha an chomhéadain</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Teileamaitric</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87832,6 +87852,109 @@ Beidh ort aicme an nóid a athrú le feidhm na babhtála.</translation>
     <message>
         <source>Channels</source>
         <translation>Cainéil</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Teileamaitric</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Nuair a shuiteáiltear nó a uasghrádaítear Exponential, tuairiscíonn sé é sin gan ainm do install.exponential.earth, áit a bhfuil na hiomláin poiblí. Bíonn i dtuairisc aitheantas randamach don rith, modh na suiteála, an leagan, na céimeanna, an toradh, leagan PHP agus cineál an bhunachair sonraí: gan seoladh, óstainm, cosán, ainm suímh, ainm úsáideora, ríomhphost ná pasfhocal.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Tá tuairiscí ar siúl</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Tá tuairiscí múchta</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ar siúl</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Múchta</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Inmheánach (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Socrú</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Múchta ag an timpeallacht</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Seoladh</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>dada (ní seoladh https:// é TelemetryURL)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Scéimre</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Iomláin phoiblí</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Múch tuairiscí</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Cuir tuairiscí ar siúl</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>An tuairisc is déanaí ón tsuiteáil seo</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>freagra</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>dada (níor sroicheadh)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Níor seoladh aon tuairisc ón tsuiteáil seo go fóill.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Go díreach cad atá i dtuairisc</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Suiteáil ón líne ordaithe, mar shampla (cruthaítear aitheantas rite nua do gach rith):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Tuairiscíonn draoi na suiteála gach leathanach ón bhfreastalaí agus uair amháin eile ón mbrabhsálaí; tuairiscíonn an líne ordaithe agus na suiteálaithe a dtús agus a dtoradh; tuairiscíonn uasghrádú an leagan roimhe agus ina dhiaidh. Comhairtear gach rith uair amháin.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Tá tuairiscí ar siúl.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Tá tuairiscí múchta: ní sheoltar aon rud ón tsuiteáil seo.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Níorbh fhéidir an socrú a scríobh chuig %file.</translation>
     </message>
 </context>
 </TS>

@@ -4350,6 +4350,58 @@
         <source>No version was removed</source>
         <translation>کوئی ورژن نہیں ہٹایا گیا</translation>
     </message>
+    <message>
+        <source>Version %number (%language)</source>
+        <translation>ورژن %number (%language)</translation>
+    </message>
+    <message>
+        <source>This field is shown in the inline layout only.</source>
+        <translation>یہ فیلڈ صرف اِن لائن لے آؤٹ میں دکھائی جاتی ہے۔</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>ساتھ ساتھ</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>فیلڈ</translation>
+    </message>
+    <message>
+        <source>Shared by all languages</source>
+        <translation>تمام زبانوں میں مشترک</translation>
+    </message>
+    <message>
+        <source>Not in this version</source>
+        <translation>اس ورژن میں موجود نہیں</translation>
+    </message>
+    <message>
+        <source>Identical in both languages</source>
+        <translation>دونوں زبانوں میں یکساں</translation>
+    </message>
+    <message>
+        <source>The two languages are shown next to each other, without marking words.</source>
+        <translation>دونوں زبانیں الفاظ کو نشان زد کیے بغیر ساتھ ساتھ دکھائی جاتی ہیں۔</translation>
+    </message>
+    <message>
+        <source>You may not read the language %2 of version %1.</source>
+        <translation>آپ ورژن %1 کی زبان %2 نہیں پڑھ سکتے۔</translation>
+    </message>
+    <message>
+        <source>Version %1 does not have the language %2.</source>
+        <translation>ورژن %1 میں زبان %2 موجود نہیں ہے۔</translation>
+    </message>
+    <message>
+        <source>Language of the older version</source>
+        <translation>پرانے ورژن کی زبان</translation>
+    </message>
+    <message>
+        <source>Language of the newer version</source>
+        <translation>نئے ورژن کی زبان</translation>
+    </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>دو ترجموں کا موازنہ admin4 ڈیزائن میں دستیاب ہے۔</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/multiedit</name>
@@ -14962,6 +15014,14 @@ Note: The packages will not be uninstalled.</source>
         <source>The newest content, what is held for review, and actions on a selection.</source>
         <translation>تازہ ترین مواد، جو جائزے کے لیے روکا گیا ہے، اور کسی انتخاب پر اقدامات۔</translation>
     </message>
+    <message>
+        <source>My notification channels</source>
+        <translation>میرے اطلاع کے چینل</translation>
+    </message>
+    <message>
+        <source>Where you get each kind of notification: e-mail and more.</source>
+        <translation>آپ کو ہر قسم کی اطلاع کہاں ملتی ہے: ای میل اور مزید۔</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/setup/menu</name>
@@ -15458,6 +15518,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>کرنل اور ایکسٹینشنز کی ہر ڈیٹا کی قسم، اور کلاسیں اور مواد اسے کیسے استعمال کرتے ہیں۔</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ٹیلی میٹری</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>تنصیب install.exponential.earth کو کیا رپورٹ کرتی ہے، آخری رپورٹ، اور سوئچ۔</translation>
     </message>
 </context>
 <context>
@@ -19174,6 +19242,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>ٹھیک ہے برآمد کو محفوظ کرتا ہے اور RSS فہرست پر واپس لے جاتا ہے۔ منسوخ کریں برآمد کھولنے کے بعد کی گئی تمام تبدیلیوں کو، بشمول شامل یا ہٹائے گئے ماخذ، ضائع کر دیتا ہے اور فہرست پر واپس لے جاتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>آبجیکٹ کا نام</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>اس ڈراپ ڈاؤن سے وہ خصوصیت منتخب کریں جو RSS ایکسپورٹ اندراج کے عنوان کے طور پر ایکسپورٹ کی جائے، یا آبجیکٹ کا نام (پورا نام، جو کلاس کے نام کے پیٹرن سے بنتا ہے)۔</translation>
     </message>
 </context>
 <context>
@@ -45094,6 +45170,10 @@ If you want to send comments to the approver or view the status use the URL belo
         <source>Toggle selection</source>
         <translation>انتخاب ٹوگل کریں</translation>
     </message>
+    <message>
+        <source>Comparing two translations is available in the admin4 design.</source>
+        <translation>دو ترجموں کا موازنہ admin4 ڈیزائن میں دستیاب ہے۔</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/newcontent</name>
@@ -58279,6 +58359,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Interface languages</source>
         <translation>انٹرفیس کی زبانیں</translation>
+    </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ٹیلی میٹری</translation>
     </message>
 </context>
 <context>
@@ -87491,6 +87575,354 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Make the WebP and AVIF variants after publishing too.</source>
         <translation>اشاعت کے بعد WebP اور AVIF اقسام بھی بنائیں۔</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>اطلاعات</translation>
+    </message>
+    <message>
+        <source>Notifications: %count new</source>
+        <translation>اطلاعات: %count نئی</translation>
+    </message>
+    <message>
+        <source>The content no longer exists.</source>
+        <translation>مواد اب موجود نہیں ہے۔</translation>
+    </message>
+    <message>
+        <source>You may no longer read this content.</source>
+        <translation>آپ اب یہ مواد نہیں پڑھ سکتے۔</translation>
+    </message>
+    <message>
+        <source>Unknown notification</source>
+        <translation>نامعلوم اطلاع</translation>
+    </message>
+    <message>
+        <source>Notification of an unknown type</source>
+        <translation>نامعلوم قسم کی اطلاع</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>کھولیں</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>چینل</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/usernotification</name>
+    <message>
+        <source>Notifications</source>
+        <translation>اطلاعات</translation>
+    </message>
+    <message>
+        <source>All notifications</source>
+        <translation>تمام اطلاعات</translation>
+    </message>
+    <message>
+        <source>No new notifications</source>
+        <translation>کوئی نئی اطلاع نہیں</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>ہٹائیں</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>قسم</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>تمام اقسام</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>حالت</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>تمام</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>غیر پڑھی</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>پڑھی ہوئی</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>سے</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>تک</translation>
+    </message>
+    <message>
+        <source>Apply filter</source>
+        <translation>فلٹر لگائیں</translation>
+    </message>
+    <message>
+        <source>%count notifications</source>
+        <translation>%count اطلاعات</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>سب کو پڑھا ہوا نشان زد کریں</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>اسٹیٹس</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>عنوان</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>متن</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>تاریخ</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>کارروائیاں</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>نئی</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>غیر پڑھا نشان زد کریں</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>پڑھا ہوا نشان زد کریں</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>حذف کریں</translation>
+    </message>
+    <message>
+        <source>Delete this notification?</source>
+        <translation>یہ اطلاع حذف کریں؟</translation>
+    </message>
+    <message>
+        <source>No notifications found</source>
+        <translation>کوئی اطلاع نہیں ملی</translation>
+    </message>
+    <message>
+        <source>Nothing matches the filter, or nothing has been sent to you yet.</source>
+        <translation>فلٹر سے کچھ میل نہیں کھاتا، یا آپ کو ابھی تک کچھ نہیں بھیجا گیا۔</translation>
+    </message>
+    <message>
+        <source>Notification channels</source>
+        <translation>اطلاع کے چینل</translation>
+    </message>
+    <message>
+        <source>This site decides where each kind of notification is sent. Here you can switch off the channels you do not want for your account. The list of notifications in the administration always stays on.</source>
+        <translation>یہ سائٹ طے کرتی ہے کہ ہر قسم کی اطلاع کہاں بھیجی جائے۔ یہاں آپ اپنے اکاؤنٹ کے لیے وہ چینل بند کر سکتے ہیں جو آپ نہیں چاہتے۔ انتظامیہ میں اطلاعات کی فہرست ہمیشہ آن رہتی ہے۔</translation>
+    </message>
+    <message>
+        <source>List in the administration</source>
+        <translation>انتظامیہ میں فہرست</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>ای میل</translation>
+    </message>
+    <message>
+        <source>Browser notice</source>
+        <translation>براؤزر اطلاع</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>لاگ</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>چیٹ</translation>
+    </message>
+    <message>
+        <source>SMS</source>
+        <translation>SMS</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>پُش</translation>
+    </message>
+    <message>
+        <source>Your choices have been saved.</source>
+        <translation>آپ کے انتخابات محفوظ ہو گئے۔</translation>
+    </message>
+    <message>
+        <source>Some of your choices could not be saved. The page shows what is stored now.</source>
+        <translation>آپ کے کچھ انتخابات محفوظ نہیں ہو سکے۔ صفحہ دکھاتا ہے کہ اب کیا محفوظ ہے۔</translation>
+    </message>
+    <message>
+        <source>No kinds of notification</source>
+        <translation>اطلاع کی کوئی اقسام نہیں</translation>
+    </message>
+    <message>
+        <source>This site sends no notifications at the moment.</source>
+        <translation>یہ سائٹ فی الحال کوئی اطلاع نہیں بھیجتی۔</translation>
+    </message>
+    <message>
+        <source>Nothing to switch at the moment: this site sends every kind of notification only to the list.</source>
+        <translation>فی الحال تبدیل کرنے کو کچھ نہیں: یہ سائٹ ہر قسم کی اطلاع صرف فہرست میں بھیجتی ہے۔</translation>
+    </message>
+    <message>
+        <source>Kind of notification</source>
+        <translation>اطلاع کی قسم</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>چینل</translation>
+    </message>
+    <message>
+        <source>Channels for %kind</source>
+        <translation>%kind کے چینل</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>ہمیشہ آن</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>اس سائٹ پر ترتیب نہیں دیا گیا</translation>
+    </message>
+    <message>
+        <source>Save my choices</source>
+        <translation>میرے انتخابات محفوظ کریں</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>ٹیلی میٹری</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>جب Exponential نصب یا اپ گریڈ ہوتا ہے تو یہ اس کی گمنام رپورٹ install.exponential.earth کو بھیجتا ہے، جہاں مجموعی اعداد عوامی ہیں۔ ایک رپورٹ میں رن کی ایک بے ترتیب شناخت، تنصیب کا راستہ، ورژن، مراحل، نتیجہ، PHP ورژن اور ڈیٹا بیس کی قسم ہوتی ہے: کوئی پتہ، ہوسٹ کا نام، راستہ، سائٹ کا نام، صارف نام، ای میل یا پاس ورڈ نہیں۔</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>رپورٹیں آن ہیں</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>رپورٹیں آف ہیں</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>آن</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>آف</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>اندرونی (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>ترتیب</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>ماحول کی طرف سے بند</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>پتہ</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>کوئی نہیں (TelemetryURL کوئی https:// پتہ نہیں ہے)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>اسکیما</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>عوامی مجموعی اعداد</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>رپورٹیں بند کریں</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>رپورٹیں آن کریں</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>اس تنصیب کی آخری رپورٹ</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>جواب</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>کوئی نہیں (رابطہ نہیں ہوا)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>اس تنصیب سے ابھی تک کوئی رپورٹ نہیں بھیجی گئی۔</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>ایک رپورٹ میں بالکل کیا ہوتا ہے</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>مثال کے طور پر کمانڈ لائن سے ایک تنصیب (رن کی شناخت ہر رن کے لیے نئی بنتی ہے):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>سیٹ اپ وزرڈ ہر صفحہ سرور سے اور ایک بار پھر براؤزر سے رپورٹ کرتا ہے؛ کمانڈ لائن اور انسٹالر اپنا آغاز اور نتیجہ رپورٹ کرتے ہیں؛ اپ گریڈ پہلے اور بعد کا ورژن رپورٹ کرتا ہے۔ ہر رن ایک بار شمار ہوتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>رپورٹیں آن ہیں۔</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>رپورٹیں آف ہیں: اس تنصیب سے کچھ نہیں بھیجا جاتا۔</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>ترتیب %file میں نہیں لکھی جا سکی۔</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/edit_locked</name>
+    <message>
+        <source>%name has been editing this since %since. The lock ends at %expires.</source>
+        <translation>%name اس میں %since سے ترمیم کر رہے ہیں۔ لاک %expires پر ختم ہوگا۔</translation>
+    </message>
+    <message>
+        <source>Break the lock and edit</source>
+        <translation>لاک توڑیں اور ترمیم کریں</translation>
+    </message>
+    <message>
+        <source>Your edit lock was broken by an administrator. Check the object before publishing.</source>
+        <translation>آپ کا ترمیمی لاک ایک منتظم نے توڑ دیا۔ شائع کرنے سے پہلے آبجیکٹ کی جانچ کریں۔</translation>
+    </message>
+    <message>
+        <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
+        <translation>%name کے پاس %expires تک ترمیمی لاک ہے۔ آپ کی تبدیلیاں آپ کے مسودے میں محفوظ رہیں گی۔</translation>
     </message>
 </context>
 </TS>

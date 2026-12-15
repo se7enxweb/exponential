@@ -15521,6 +15521,14 @@ Hinumdomi: Dili i-uninstall ang mga pakete.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Matag matang sa datos sa kinauyokan ug sa mga extension, ug giunsa kini paggamit sa mga klase ug sulod.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetriya</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Unsa ang gi-report sa instalasyon ngadto sa install.exponential.earth, ang katapusang report, ug ang switch.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Hinumdomi: Dili i-uninstall ang mga pakete.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Ang OK motipig sa export ug mobalik sa lista sa RSS. Ang Kanselaha nagisalikway sa matag pagbag-o nga gihimo sukad gibuksan ang export, lakip ang gidugang o gikuha nga mga gigikanan, ug mobalik sa lista.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Ngalan sa object</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Gamita kining drop-down aron pilion ang attribute nga i-export isip titulo sa entry sa RSS export, o ang ngalan sa object (ang tibuok ngalan, nga gihimo gikan sa pattern sa ngalan sa class).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Kinahanglan nimong usbon ang klase sa node gamit ang swap functionality.</transl
         <source>Interface languages</source>
         <translation>Mga pinulongan sa interface</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetriya</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Kinahanglan nimong usbon ang klase sa node gamit ang swap functionality.</transl
     <message>
         <source>Channels</source>
         <translation>Mga kanal</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetriya</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Kon ang Exponential ma-install o ma-upgrade, kini mo-report niini nga walay pagpaila ngadto sa install.exponential.earth, diin publiko ang mga total. Ang usa ka report adunay random nga id alang sa run, ang install path, ang bersyon, ang mga lakang, ang resulta, ang bersyon sa PHP ug ang klase sa database: walay address, host name, path, ngalan sa site, user name, e-mail o password.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Naka-on ang mga report</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Naka-off ang mga report</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Buhi</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Patay</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Sulod (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Setting</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Gi-off sa environment</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adres</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>wala (ang TelemetryURL dili usa ka https:// nga address)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Eskema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Publikong mga total</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>I-off ang mga report</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>I-on ang mga report</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Ang katapusang report gikan niini nga instalasyon</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>tubag</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>wala (wala maabot)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Wala pay report nga napadala gikan niini nga instalasyon.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Unsa gyud ang sulod sa usa ka report</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Usa ka instalasyon gikan sa command line, isip pananglitan (bag-o ang run id sa matag run):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Ang setup wizard mo-report sa matag panid gikan sa server ug usab gikan sa browser; ang command line ug ang mga installer mo-report sa ilang pagsugod ug sa ilang resulta; ang upgrade mo-report sa bersyon sa wala pa ug human. Ang matag run kausa ra maihap.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Naka-on ang mga report.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Naka-off ang mga report: walay ipadala gikan niini nga instalasyon.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Dili masulat ang setting sa %file.</translation>
     </message>
 </context>
 </TS>

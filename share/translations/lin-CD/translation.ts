@@ -15521,6 +15521,14 @@ Nkomba: Ba-paquet ekolongolama na système te.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Malolenge nyonso ya ba-données ya motema mpe ya ba-extension, mpe ndenge bakalasi mpe makambo esalelaka yango.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Makambo oyo installation oyo etindaka na install.exponential.earth, rapport ya nsuka mpe bouton ya kopelisa/kokufa.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Nkomba: Ba-paquet ekolongolama na système te.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK ebombi bobimisi mpe ezongisi na liste ya RSS. Tiká ebwaki bibongwana nyɔ́nsɔ banda bobimisi efungwamaki, mpe bandeli ebakisami to elongolami, mpe ezongisi na liste.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Nkombo ya eloko</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Salelá liste oyo mpo na kopona attribut oyo esengeli kotindama lokola motó ya likambo ya export RSS, to nkombo ya eloko (nkombo mobimba, esalemi na modèle ya nkombo ya classe).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Osengeli kobongola kalasi ya nœud na kosalela mosala ya swap.</translation>
         <source>Interface languages</source>
         <translation>Nkóta ya interface</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Osengeli kobongola kalasi ya nœud na kosalela mosala ya swap.</translation>
     <message>
         <source>Channels</source>
         <translation>Ba canal</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetri</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Ntango Exponential etiyami to ebongisami na version ya sika, etindaka sango yango kozanga nkombo na install.exponential.earth, epai wapi ba totaux ezali polele. Rapport ezali na id ya kokamwa mpo na mosala, nzela ya installation, version, ba étapes, mbano, version ya PHP mpe lolenge ya base de données: adresse te, nkombo ya hôte te, nzela te, nkombo ya site te, nkombo ya mosaleli te, e-mail te to mot de passe te.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Ba rapports epeli</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Ba rapports ekufi</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Epeli</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Ekufi</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Ya kati (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Paramètre</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Ekufisami na environnement</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adresse</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>eloko te (TelemetryURL ezali adresse https:// te)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Schéma</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Ba totaux ya polele</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Kokufisa ba rapports</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Kopelisa ba rapports</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Rapport ya nsuka ya installation oyo</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>eyano</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>eloko te (ekoki te)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Rapport moko te etindami naino uta na installation oyo.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Makambo nyonso oyo rapport ezali na yango</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Ndakisa: installation uta na ligne de commande (id ya mosala esalemaka ya sika mbala nyonso):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Assistant ya installation etindaka rapport ya lokasa moko na moko uta na serveur mpe mbala mosusu uta na navigateur; ligne de commande mpe ba installateurs etindaka ebandeli mpe mbano na bango; mise à jour etindaka version ya liboso mpe ya nsima. Mosala moko na moko etangamaka mbala moko.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Ba rapports epeli.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Ba rapports ekufi: eloko te etindamaka uta na installation oyo.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Paramètre ekokaki kokomama na %file te.</translation>
     </message>
 </context>
 </TS>

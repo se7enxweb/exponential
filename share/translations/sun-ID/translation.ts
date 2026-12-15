@@ -15521,6 +15521,14 @@ Catetan: Pakét moal dicabut pamasanganana.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Unggal tipe data tina inti jeung éksténsi, sarta kumaha kelas jeung eusi ngagunakeunana.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Télémétri</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Naon anu dilaporkeun ku pamasangan ka install.exponential.earth, laporan panungtung, jeung saklar.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Catetan: Pakét moal dicabut pamasanganana.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK nyimpen ékspor tuluy balik ka daptar RSS. Bolaykeun miceun unggal parobahan ti saprak ékspor dibuka, kaasup sumber nu ditambahkeun atanapi dikaluarkeun, tuluy balik ka daptar.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Ngaran objék</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Paké daptar turun ieu pikeun milih atribut anu kudu diékspor minangka judul éntri ékspor RSS, atawa ngaran objék (ngaran lengkep, diwangun tina pola ngaran kelas).</translation>
     </message>
 </context>
 <context>
@@ -58373,6 +58389,10 @@ Anjeun kedah ngarobih kelas simpul éta nganggo fungsi tukeur.</translation>
         <source>Interface languages</source>
         <translation>Basa antarbeungeut</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Télémétri</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87810,6 +87830,109 @@ Anjeun kedah ngarobih kelas simpul éta nganggo fungsi tukeur.</translation>
     <message>
         <source>Channels</source>
         <translation>Kanal</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Télémétri</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Nalika Exponential dipasang atawa ditingkatkeun, éta dilaporkeun sacara anonim ka install.exponential.earth, tempat jumlahna dibuka pikeun umum. Laporan ngandung ID acak pikeun jalanna, cara pamasangan, vérsi, léngkah-léngkah, hasil, vérsi PHP jeung jenis database: euweuh alamat, ngaran host, jalur, ngaran situs, ngaran pamaké, surélék atawa kecap konci.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Laporan hurung</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Laporan pareum</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Hurung</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Pareum</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Setélan</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Dipareuman ku lingkungan</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Alamat</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>euweuh (TelemetryURL lain alamat https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Skéma</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Jumlah umum</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Pareuman laporan</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Hurungkeun laporan</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Laporan panungtung ti pamasangan ieu</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>jawaban</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>euweuh (teu kahontal)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Can aya laporan anu dikirim ti pamasangan ieu.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Naon persisna eusi laporan</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Pamasangan tina baris paréntah, minangka conto (ID jalan dijieun anyar pikeun unggal jalan):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Wizard setélan ngalaporkeun unggal kaca ti server jeung sakali deui ti panyungsi; baris paréntah jeung pamasang ngalaporkeun mimiti jeung hasilna; paningkatan ngalaporkeun vérsi saméméh jeung sanggeusna. Unggal jalan diitung sakali.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Laporan hurung.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Laporan pareum: euweuh anu dikirim ti pamasangan ieu.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Setélan teu bisa ditulis ka %file.</translation>
     </message>
 </context>
 </TS>

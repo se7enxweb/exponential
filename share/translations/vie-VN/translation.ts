@@ -15521,6 +15521,14 @@ Lưu ý: Các gói sẽ không bị gỡ cài đặt.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Mọi kiểu dữ liệu của lõi và các tiện ích mở rộng, cùng cách các lớp và nội dung sử dụng chúng.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Đo từ xa</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Những gì bản cài đặt báo cáo về install.exponential.earth, báo cáo gần nhất và công tắc bật/tắt.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Lưu ý: Các gói sẽ không bị gỡ cài đặt.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>OK lưu bản xuất và quay lại danh sách RSS. Hủy sẽ bỏ mọi thay đổi đã thực hiện kể từ khi mở bản xuất, kể cả các nguồn đã thêm hoặc gỡ bỏ, và quay lại danh sách.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Tên đối tượng</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Dùng danh sách thả xuống này để chọn thuộc tính sẽ được xuất làm tiêu đề của mục xuất RSS, hoặc tên đối tượng (toàn bộ tên, được tạo từ mẫu tên lớp).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Bạn sẽ cần thay đổi lớp của nút bằng chức năng hoán đổi.<
         <source>Interface languages</source>
         <translation>Ngôn ngữ giao diện</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Đo từ xa</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Bạn sẽ cần thay đổi lớp của nút bằng chức năng hoán đổi.<
     <message>
         <source>Channels</source>
         <translation>Kênh</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Đo từ xa</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Khi Exponential được cài đặt hoặc nâng cấp, nó báo cáo điều đó một cách ẩn danh về install.exponential.earth, nơi các số liệu tổng được công khai. Một báo cáo chứa một mã ngẫu nhiên cho lần chạy, cách cài đặt, phiên bản, các bước, kết quả, phiên bản PHP và loại cơ sở dữ liệu: không có địa chỉ, tên máy chủ, đường dẫn, tên trang, tên người dùng, e-mail hay mật khẩu.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Báo cáo đang bật</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Báo cáo đang tắt</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Bật</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Tắt</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Nội bộ (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Thiết lập</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Bị tắt bởi môi trường</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Địa chỉ</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>không có (TelemetryURL không phải là địa chỉ https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Lược đồ</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Số liệu tổng công khai</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Tắt báo cáo</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Bật báo cáo</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Báo cáo gần nhất từ bản cài đặt này</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>phản hồi</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>không có (không kết nối được)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Chưa có báo cáo nào được gửi từ bản cài đặt này.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Chính xác những gì một báo cáo chứa</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Một lần cài đặt từ dòng lệnh, làm ví dụ (mã lần chạy được tạo mới cho mỗi lần chạy):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Trình hướng dẫn cài đặt báo cáo từng trang từ máy chủ và thêm một lần nữa từ trình duyệt; dòng lệnh và các trình cài đặt báo cáo lúc bắt đầu và kết quả; một lần nâng cấp báo cáo phiên bản trước và sau. Mỗi lần chạy chỉ được tính một lần.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Báo cáo đang bật.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Báo cáo đang tắt: không có gì được gửi từ bản cài đặt này.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Không thể ghi thiết lập vào %file.</translation>
     </message>
 </context>
 </TS>

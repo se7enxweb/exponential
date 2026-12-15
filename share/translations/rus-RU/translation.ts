@@ -15460,6 +15460,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Все типы данных ядра и расширений и то, как их используют классы и содержимое.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Телеметрия</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Что установка сообщает на install.exponential.earth, последний отчёт и переключатель.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19175,6 +19183,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Кнопка «ОК» сохраняет экспорт и возвращает к списку RSS. Кнопка «Отмена» отбрасывает все изменения, сделанные с момента открытия экспорта, включая добавленные и убранные источники, и возвращает к списку.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Имя объекта</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Выберите в этом списке атрибут, который будет экспортирован как заголовок записи RSS-экспорта, или имя объекта (полное имя, построенное по шаблону имени класса).</translation>
     </message>
 </context>
 <context>
@@ -58304,6 +58320,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>Языки интерфейса</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Телеметрия</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87832,6 +87852,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>Каналы</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Телеметрия</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>При установке или обновлении Exponential анонимно сообщает об этом на install.exponential.earth, где итоговые данные общедоступны. Отчёт содержит случайный идентификатор запуска, способ установки, версию, шаги, результат, версию PHP и тип базы данных: никаких адресов, имён хостов, путей, названий сайтов, имён пользователей, адресов электронной почты или паролей.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Отчёты включены</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Отчёты отключены</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Вкл.</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Выкл.</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Внутренний (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Настройка</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Отключено окружением</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Адрес</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>нет (TelemetryURL не является адресом https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Схема</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Публичные итоги</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Отключить отчёты</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Включить отчёты</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Последний отчёт этой установки</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>ответ</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>нет (недоступен)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Эта установка ещё не отправила ни одного отчёта.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Что именно содержит отчёт</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Установка из командной строки, в качестве примера (идентификатор запуска создаётся заново для каждого запуска):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Мастер установки сообщает о каждой странице с сервера и ещё раз из браузера; командная строка и установщики сообщают о своём начале и результате; обновление сообщает версию до и после. Каждый запуск учитывается один раз.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Отчёты включены.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Отчёты отключены: эта установка ничего не отправляет.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Не удалось записать настройку в %file.</translation>
     </message>
 </context>
 </TS>

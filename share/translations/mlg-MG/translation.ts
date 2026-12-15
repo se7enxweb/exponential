@@ -15521,6 +15521,14 @@ Fanamarihana: Tsy hesorina ny fametrahan'ny fonosana.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Ny karazana angona rehetra ao amin'ny fototra sy ny fanitarana, ary ny fomba fampiasan'ny kilasy sy ny votoaty azy.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetria</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Izay tatitrain'ity fametrahana ity amin'ny install.exponential.earth, ny tatitra farany ary ny bokotra fampandehanana.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Fanamarihana: Tsy hesorina ny fametrahan'ny fonosana.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Ny OK dia mitahiry ny famoahana ary miverina any amin'ny lisitra RSS. Ny Foano dia manary ny fanovana rehetra nataon'ny nanokafana ny famoahana, anisan'izany ny loharano nampiana na nesorina, ary miverina any amin'ny lisitra.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Anaran'ny zavatra</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Ampiasao ity lisitra midina ity hisafidianana ny toetra halefa ho lohatenin'ny singa fanondranana RSS, na ny anaran'ny zavatra (ny anarana feno, namboarina avy amin'ny modelin'ny anaran'ny kilasy).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ Tsy maintsy ovainao ny kilasin'ny fihaonana amin'ny alalan'ny asa fifanakalozana
         <source>Interface languages</source>
         <translation>Fiteny amin'ny interface</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetria</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ Tsy maintsy ovainao ny kilasin'ny fihaonana amin'ny alalan'ny asa fifanakalozana
     <message>
         <source>Channels</source>
         <translation>Fantsona</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetria</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Rehefa apetraka na havaozina ny Exponential, dia tatitraina tsy misy anarana any amin'ny install.exponential.earth izany, ka ampahibemaso ny fitambarany. Ny tatitra dia misy id kisendrasendra ho an'ny fandehanana, ny lalan'ny fametrahana, ny dikan-teny, ny dingana, ny vokatra, ny dikan-teny PHP ary ny karazana tahiry: tsy misy adiresy, anaran'ny host, lalana, anaran'ny tranonkala, anaran'ny mpampiasa, mailaka na teny miafina.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Mandeha ny tatitra</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Maty ny tatitra</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Mandeha</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Maty</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Anatiny (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Fandrindrana</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Novonoin'ny tontolo iasana</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adiresy</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>tsy misy (tsy adiresy https:// ny TelemetryURL)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Skema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Fitambarana ampahibemaso</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Vonoy ny tatitra</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Alefaso ny tatitra</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Ny tatitra farany avy amin'ity fametrahana ity</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>valiny</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>tsy misy (tsy tratra)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Mbola tsy nisy tatitra nalefa avy amin'ity fametrahana ity.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Izay ao anatin'ny tatitra marina</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Ohatra: fametrahana avy amin'ny tsipika baiko (vaovao isaky ny fandehanana ny id):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Ny mpanampy fametrahana dia mitatitra ny pejy tsirairay avy amin'ny mpizara ary indray mandeha avy amin'ny mpitety; ny tsipika baiko sy ny mpametraka dia mitatitra ny fiandohany sy ny vokatra; ny fanavaozana dia mitatitra ny dikan-teny teo aloha sy taorian'izay. Indray mandeha ihany no isaina ny fandehanana tsirairay.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Mandeha ny tatitra.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Maty ny tatitra: tsy misy alefa avy amin'ity fametrahana ity.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Tsy afaka nosoratana tao amin'ny %file ny fandrindrana.</translation>
     </message>
 </context>
 </TS>

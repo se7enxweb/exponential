@@ -15463,6 +15463,14 @@ Nota: institutio sarcinarum non revocabitur.</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Omnia genera datorum nuclei et extensionum, et quomodo classes et contenta ea adhibeant.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetria</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Quae haec institutio ad install.exponential.earth nuntiat, ultima relatio et commutator.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19178,6 +19186,14 @@ Nota: institutio sarcinarum non revocabitur.</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Fiat exportationem servat et ad indicem RSS redit. Abrogare omnes mutationes factas ex quo exportatio aperta est abicit, etiam origines additas aut remotas, et ad indicem redit.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Nomen obiecti</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Hoc indice delabente elige proprietatem quae ut titulus elementi exportationis RSS exportetur, aut nomen obiecti (nomen integrum, ex forma nominis classis compositum).</translation>
     </message>
 </context>
 <context>
@@ -58307,6 +58323,10 @@ Classem nodi functione permutandi mutare debebis.</translation>
         <source>Interface languages</source>
         <translation>Linguae interfaciei</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetria</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87835,6 +87855,109 @@ Classem nodi functione permutandi mutare debebis.</translation>
     <message>
         <source>Channels</source>
         <translation>Canales</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetria</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Cum Exponential instituitur aut renovatur, id sine nomine ad install.exponential.earth nuntiat, ubi summae publicae sunt. Relatio continet signum fortuitum cursus, viam institutionis, versionem, gradus, exitum, versionem PHP et genus datorum basis: nullam inscriptionem, nomen hospitis, viam, nomen situs, nomen usoris, cursum electronicum aut tesseram.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Relationes activae</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Relationes inactivae</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Activum</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Inactivum</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Internum (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Optio</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Ab ambitu exstinctum</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Inscriptio</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>nulla (TelemetryURL non est inscriptio https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Schema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Summae publicae</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Relationes exstingue</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Relationes accende</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Ultima relatio huius institutionis</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>responsum</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>nullum (non attactum)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Nulla relatio ab hac institutione adhuc missa est.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Quid relatio accurate contineat</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Exempli gratia, institutio ex linea mandatorum (signum cursus in singulis cursibus novum fit):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Ductor institutionis singulas paginas a servitore et iterum a navigatro nuntiat; linea mandatorum et institutores initium et exitum suum nuntiant; renovatio versionem priorem et posteriorem nuntiat. Quisque cursus semel numeratur.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Relationes activae sunt.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Relationes inactivae sunt: nihil ab hac institutione mittitur.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Optio in %file scribi non potuit.</translation>
     </message>
 </context>
 </TS>

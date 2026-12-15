@@ -15521,6 +15521,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>ბირთვისა და გაფართოებების ყველა მონაცემთა ტიპი და როგორ იყენებენ მათ კლასები და შიგთავსი.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ტელემეტრია</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>რას აცნობებს ინსტალაცია install.exponential.earth-ს, ბოლო ანგარიში და გადამრთველი.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19236,6 +19244,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>„კარგი“ ინახავს ექსპორტს და RSS სიაზე ბრუნდება. „გაუქმება“ უარყოფს ექსპორტის გახსნის შემდეგ შეტანილ ყველა ცვლილებას, მათ შორის დამატებულ ან მოცილებულ წყაროებს, და სიაზე ბრუნდება.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>ობიექტის სახელი</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>ამ ჩამოსაშლელი სიით აირჩიეთ ატრიბუტი, რომელიც RSS ექსპორტის ჩანაწერის სათაურად უნდა გავიდეს, ან ობიექტის სახელი (სრული სახელი, შედგენილი კლასის სახელის შაბლონიდან).</translation>
     </message>
 </context>
 <context>
@@ -58365,6 +58381,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>ინტერფეისის ენები</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ტელემეტრია</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87802,6 +87822,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>არხები</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>ტელემეტრია</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>როცა Exponential ინსტალირდება ან განახლდება, ეს ანონიმურად ეცნობება install.exponential.earth-ს, სადაც ჯამები საჯაროა. ანგარიში შეიცავს გაშვების შემთხვევით იდენტიფიკატორს, ინსტალაციის გზას, ვერსიას, ნაბიჯებს, შედეგს, PHP-ის ვერსიას და მონაცემთა ბაზის ტიპს: არანაირ მისამართს, ჰოსტის სახელს, ბილიკს, საიტის სახელს, მომხმარებლის სახელს, ელფოსტას ან პაროლს.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>ანგარიშები ჩართულია</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>ანგარიშები გამორთულია</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>ჩართული</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>გამორთული</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>შიდა (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>პარამეტრი</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>გამორთულია გარემოს მიერ</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>მისამართი</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>არცერთი (TelemetryURL არ არის https:// მისამართი)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>სქემა</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>საჯარო ჯამები</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>ანგარიშების გამორთვა</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>ანგარიშების ჩართვა</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>ამ ინსტალაციის ბოლო ანგარიში</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>პასუხი</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>არცერთი (ვერ მიაღწია)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>ამ ინსტალაციიდან ჯერ არცერთი ანგარიში არ გაგზავნილა.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>ზუსტად რას შეიცავს ანგარიში</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>ინსტალაცია ბრძანების სტრიქონიდან, მაგალითად (გაშვების იდენტიფიკატორი ყოველი გაშვებისთვის ახლიდან იქმნება):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>ინსტალაციის ოსტატი თითოეულ გვერდს აცნობებს სერვერიდან და კიდევ ერთხელ ბრაუზერიდან; ბრძანების სტრიქონი და ინსტალერები აცნობებენ თავიანთ დაწყებას და შედეგს; განახლება აცნობებს ვერსიას მანამდე და მის შემდეგ. თითოეული გაშვება ერთხელ ითვლება.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>ანგარიშები ჩართულია.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>ანგარიშები გამორთულია: ამ ინსტალაციიდან არაფერი იგზავნება.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>პარამეტრის ჩაწერა ფაილში %file ვერ მოხერხდა.</translation>
     </message>
 </context>
 </TS>

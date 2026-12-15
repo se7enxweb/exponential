@@ -15460,6 +15460,14 @@ Pastaba: paketai nebus pašalinti iš įdiegtų (neįdiegiami).</translation>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>Visi šerdies ir plėtinių duomenų tipai ir kaip juos naudoja klasės bei turinys.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrija</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>Ką ši diegimo kopija praneša install.exponential.earth, paskutinė ataskaita ir jungiklis.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19175,6 +19183,14 @@ Pastaba: paketai nebus pašalinti iš įdiegtų (neįdiegiami).</translation>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>Gerai įrašo eksportą ir grąžina į RSS sąrašą. Atšaukti atmeta visus pakeitimus, atliktus nuo eksporto atidarymo, įskaitant pridėtus ar pašalintus šaltinius, ir grąžina į sąrašą.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>Objekto pavadinimas</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>Šiame išskleidžiamajame sąraše pasirinkite atributą, kuris bus eksportuojamas kaip RSS eksporto įrašo pavadinimas, arba objekto pavadinimą (visą pavadinimą, sudarytą pagal klasės pavadinimo šabloną).</translation>
     </message>
 </context>
 <context>
@@ -58304,6 +58320,10 @@ Turesite pakeisti mazgo klasę naudodami sukeitimo funkciją.</translation>
         <source>Interface languages</source>
         <translation>Sąsajos kalbos</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrija</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87832,6 +87852,109 @@ Turesite pakeisti mazgo klasę naudodami sukeitimo funkciją.</translation>
     <message>
         <source>Channels</source>
         <translation>Kanalai</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>Telemetrija</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>Kai Exponential įdiegiama arba atnaujinama, apie tai anonimiškai pranešama install.exponential.earth, kur suvestinės yra viešos. Ataskaitoje yra atsitiktinis paleidimo ID, diegimo kelias, versija, žingsniai, rezultatas, PHP versija ir duomenų bazės tipas: jokio adreso, pagrindinio kompiuterio vardo, kelio, svetainės pavadinimo, naudotojo vardo, el. pašto ar slaptažodžio.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>Ataskaitos įjungtos</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>Ataskaitos išjungtos</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Įjungta</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Išjungta</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>Vidinis (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Nustatymas</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>Išjungta aplinkos kintamuoju</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adresas</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>nėra (TelemetryURL nėra https:// adresas)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>Schema</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>Viešos suvestinės</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>Išjungti ataskaitas</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>Įjungti ataskaitas</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>Paskutinė šios diegimo kopijos ataskaita</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>atsakymas</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>nėra (nepasiekta)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>Iš šios diegimo kopijos dar neišsiųsta jokia ataskaita.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>Ką tiksliai apima ataskaita</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>Pavyzdys: diegimas iš komandinės eilutės (paleidimo ID kiekvieną kartą sukuriamas naujas):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>Sąrankos vedlys praneša apie kiekvieną puslapį iš serverio ir dar kartą iš naršyklės; komandinė eilutė ir diegimo programos praneša savo pradžią ir rezultatą; atnaujinimas praneša versiją prieš ir po. Kiekvienas paleidimas skaičiuojamas vieną kartą.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>Ataskaitos įjungtos.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>Ataskaitos išjungtos: iš šios diegimo kopijos nieko nesiunčiama.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>Nepavyko įrašyti nustatymo į %file.</translation>
     </message>
 </context>
 </TS>

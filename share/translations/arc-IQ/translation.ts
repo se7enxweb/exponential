@@ -15522,6 +15522,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Every datatype of the kernel and the extensions, and how the classes and content use it.</source>
         <translation>כל גנסא דידעתא דעקרא ודתוספתא, ואיכנא זנא ומליותא מפלחין לה.</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ܛܠܡܛܪܝܐ</translation>
+    </message>
+    <message>
+        <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
+        <translation>ܡܐ ܕܡܘܕܥܐ ܬܪܘܨܬܐ ܠ install.exponential.earth، ܡܘܕܥܢܘܬܐ ܐܚܪܝܬܐ، ܘܡܫܚܠܦܢܐ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -19237,6 +19245,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.</source>
         <translation>„טבא” נטר למפקא והפך לרשימתא ד RSS. „בוטלא” שדא כל שוחלפא דאתעבד מן דמפקא אתפתח, עם מבועא דאתתוספו או אשתקלו, והפך לרשימתא.</translation>
+    </message>
+    <message>
+        <source>Object name</source>
+        <translation>ܫܡܐ ܕܨܒܘܬܐ</translation>
+    </message>
+    <message>
+        <source>Use this drop-down to select the attribute that should be exported as the title of the RSS export entry, or the object name (the whole name, built from the class name pattern).</source>
+        <translation>ܐܬܚܫܚ ܒܪܫܝܡܬܐ ܗܕܐ ܠܡܓܒܐ ܕܝܠܝܘܬܐ ܕܙܕܩ ܕܬܦܩ ܐܝܟ ܪܫܐ ܕܡܥܠܬܐ ܕܡܦܩܬܐ ܕ RSS، ܐܘ ܫܡܐ ܕܨܒܘܬܐ (ܫܡܐ ܓܡܝܪܐ، ܕܡܬܒܢܐ ܡܢ ܛܘܦܣܐ ܕܫܡܐ ܕܓܢܣܐ).</translation>
     </message>
 </context>
 <context>
@@ -58374,6 +58390,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Interface languages</source>
         <translation>לשנא דמצעיותא</translation>
     </message>
+    <message>
+        <source>Telemetry</source>
+        <translation>ܛܠܡܛܪܝܐ</translation>
+    </message>
 </context>
 <context>
     <name>kernel/shop</name>
@@ -87811,6 +87831,109 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>ܩܢܝܐ</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/setup/telemetry</name>
+    <message>
+        <source>Telemetry</source>
+        <translation>ܛܠܡܛܪܝܐ</translation>
+    </message>
+    <message>
+        <source>When Exponential is installed or upgraded, it reports that anonymously to install.exponential.earth, where the totals are public. A report holds a random id for the run, the install path, the version, the steps, the outcome, the PHP version and the database type: no address, host name, path, site name, user name, e-mail or password.</source>
+        <translation>ܡܐ ܕ Exponential ܡܬܬܪܨ ܐܘ ܡܬܥܠܐ، ܡܘܕܥ ܗܕܐ ܕܠܐ ܫܡܐ ܠ install.exponential.earth، ܐܝܟܐ ܕܓܘܡܪ̈ܐ ܓܠܝܢ ܠܟܠ. ܡܘܕܥܢܘܬܐ ܐܝܬ ܒܗ̇ id ܡܬܚܫܚܢܝܐ ܠܪܗܛܐ، ܫܒܝܠܐ ܕܬܪܘܨܬܐ، ܡܦܩܬܐ، ܕܪ̈ܓܐ، ܦܠܛܐ، ܡܦܩܬܐ ܕ PHP ܘܙܢܐ ܕܒܣܝܣ ܝܕ̈ܥܬܐ: ܠܐ ܡܘܢܥܐ، ܠܐ ܫܡܐ ܕܡܐܪܚܢܐ، ܠܐ ܫܒܝܠܐ، ܠܐ ܫܡܐ ܕܕܘܟܬܐ، ܠܐ ܫܡܐ ܕܡܦܠܚܢܐ، ܠܐ ܒܪܝܕܐ ܐܠܩܛܪܘܢܝܐ ܘܠܐ ܡܠܬܐ ܕܥܘܒܪܐ.</translation>
+    </message>
+    <message>
+        <source>Reports are on</source>
+        <translation>ܡܘܕܥܢܘ̈ܬܐ ܦܬܝܚܢ</translation>
+    </message>
+    <message>
+        <source>Reports are off</source>
+        <translation>ܡܘܕܥܢܘ̈ܬܐ ܐܚܝܕܢ</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>ܦܬܝܚ</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ܐܚܝܕ</translation>
+    </message>
+    <message>
+        <source>Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</source>
+        <translation>ܓܘܝܐ (EXP_TELEMETRY_CHANNEL_INTERNAL=1)</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>ܛܘܝܒܐ</translation>
+    </message>
+    <message>
+        <source>Turned off by the environment</source>
+        <translation>ܐܬܐܚܕ ܡܢ ܣܒܝܒܘܬܐ</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>ܡܘܢܥܐ</translation>
+    </message>
+    <message>
+        <source>none (TelemetryURL is not an https:// address)</source>
+        <translation>ܠܐ ܡܕܡ (TelemetryURL ܠܐ ܗܘܐ ܡܘܢܥܐ ܕ https://)</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>ܐܣܟܡܐ</translation>
+    </message>
+    <message>
+        <source>Public totals</source>
+        <translation>ܓܘܡܪ̈ܐ ܓܠܝ̈ܐ</translation>
+    </message>
+    <message>
+        <source>Turn reports off</source>
+        <translation>ܐܚܘܕ ܡܘܕܥܢܘ̈ܬܐ</translation>
+    </message>
+    <message>
+        <source>Turn reports on</source>
+        <translation>ܦܬܘܚ ܡܘܕܥܢܘ̈ܬܐ</translation>
+    </message>
+    <message>
+        <source>The last report from this installation</source>
+        <translation>ܡܘܕܥܢܘܬܐ ܐܚܪܝܬܐ ܡܢ ܬܪܘܨܬܐ ܗܕܐ</translation>
+    </message>
+    <message>
+        <source>answer</source>
+        <translation>ܦܘܢܝܐ</translation>
+    </message>
+    <message>
+        <source>none (not reached)</source>
+        <translation>ܠܐ ܡܕܡ (ܠܐ ܡܛܐ)</translation>
+    </message>
+    <message>
+        <source>No report has been sent from this installation yet.</source>
+        <translation>ܥܕܡܐ ܠܗܫܐ ܠܐ ܐܫܬܕܪܬ ܡܘܕܥܢܘܬܐ ܡܢ ܬܪܘܨܬܐ ܗܕܐ.</translation>
+    </message>
+    <message>
+        <source>Exactly what a report holds</source>
+        <translation>ܡܐ ܕܐܝܬ ܒܡܘܕܥܢܘܬܐ ܒܚܬܝܬܘܬܐ</translation>
+    </message>
+    <message>
+        <source>An installation from the command line, as an example (the run id is made new for each run):</source>
+        <translation>ܬܪܘܨܬܐ ܡܢ ܣܛܪܐ ܕܦܘܩܕܢ̈ܐ، ܐܝܟ ܦܐܬܐ (id ܕܪܗܛܐ ܡܬܥܒܕ ܚܕܬܐ ܠܟܠ ܪܗܛܐ):</translation>
+    </message>
+    <message>
+        <source>The setup wizard reports each page from the server and once more from the browser; the command line and the installers report their start and their result; an upgrade reports the version before and after. Each run counts once.</source>
+        <translation>ܡܕܒܪܢܐ ܕܛܘܝܒܐ ܡܘܕܥ ܟܠ ܦܐܬܐ ܡܢ ܬܫܡܫܬܐ ܘܙܒܢܐ ܐܚܪܢܐ ܡܢ ܡܦܬܫܢܐ؛ ܣܛܪܐ ܕܦܘܩܕܢ̈ܐ ܘܡܬܪ̈ܨܢܐ ܡܘܕܥܝܢ ܫܘܪܝܗܘܢ ܘܦܠܛܗܘܢ؛ ܥܘܠܝܐ ܡܘܕܥ ܡܦܩܬܐ ܩܕܡ ܘܒܬܪ. ܟܠ ܪܗܛܐ ܡܬܡܢܐ ܙܒܢܐ ܚܕܐ.</translation>
+    </message>
+    <message>
+        <source>Reports are on.</source>
+        <translation>ܡܘܕܥܢܘ̈ܬܐ ܦܬܝܚܢ.</translation>
+    </message>
+    <message>
+        <source>Reports are off: nothing is sent from this installation.</source>
+        <translation>ܡܘܕܥܢܘ̈ܬܐ ܐܚܝܕܢ: ܡܕܡ ܠܐ ܡܫܬܕܪ ܡܢ ܬܪܘܨܬܐ ܗܕܐ.</translation>
+    </message>
+    <message>
+        <source>The setting could not be written to %file.</source>
+        <translation>ܛܘܝܒܐ ܠܐ ܐܫܟܚ ܠܡܬܟܬܒܘ ܒ %file.</translation>
     </message>
 </context>
 </TS>
