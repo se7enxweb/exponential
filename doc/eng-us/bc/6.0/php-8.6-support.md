@@ -42,6 +42,10 @@ functions (`mb_ereg*()`, `mb_split()`), `mysqli::get_charset()`, `mysqli::stmt_i
 `SplFileObject`, the sorting methods of `ArrayIterator`, `SORT_LOCALE_STRING`, objects passed to
 `array_walk()`, `http_build_query()`, `mb_convert_variables()` or the zlib and bzip2 stream filters.
 
+PHPStan with `phpVersion: 80600` (the kernel's configuration otherwise unchanged) reports one theme only: 25
+`unset()` calls on declared properties of non-final classes ("might have hooks in a subclass"). That is an error at run
+time only if a subclass declares property hooks, which code limited to PHP 7.4 syntax cannot do; nothing to change.
+
 ## The session handler
 
 PHP 8.6 warns, as soon as the class is declared, that a class implementing `SessionHandlerInterface` lacks
