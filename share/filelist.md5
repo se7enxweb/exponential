@@ -14026,7 +14026,7 @@ c5116995edb98ed58f67c2614bdb25a3  doc/ger-de/.examples/descriptions/48-notificat
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-a1e3fb0d3fbc33a8bb071e7e82af675f  doc/ger-de/.paths.json
+f81f107e5162365f3733711e733e2699  doc/ger-de/.paths.json
 b1da09a83d9f617f5d2af8b8a5db2ac1  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 25d910b62226fc69ff96814718b5979d  doc/ger-de/DISTRIBUTIONS.md
@@ -28429,13 +28429,13 @@ cf770a21f2421d6963c230bca65552e0  lib/ezdb/classes/exptursodb.php
 b0ec48eddd6650b3be7b84dd6ebd2e7b  lib/ezdb/classes/expxpanddb.php
 f43f382da35a63493ef1772e1f3fbe0e  lib/ezdb/classes/expyugabytedb.php
 cb00203f753364ef5deb1ab8fd4b90ec  lib/ezdb/classes/ezdb.php
-9b3d39426344c8243cd4ac4f2b0c4dd7  lib/ezdb/classes/ezdbinterface.php
+84a30e81b76b5780c4a47491f843b3db  lib/ezdb/classes/ezdbinterface.php
 b049d743765da36d20bc366807a9ead2  lib/ezdb/classes/ezdbquerycache.php
 99c3359017655e38dd2900a8a09c982b  lib/ezdb/classes/ezdbtool.php
 f23bc6203fe8986719ddb0ba848d9cb6  lib/ezdb/classes/ezmysqlcharset.php
-68435499902fca913c28700f8decf1cb  lib/ezdb/classes/ezmysqlidb.php
+865a294aaa8ab5a61012c9920b5493ac  lib/ezdb/classes/ezmysqlidb.php
 1294af6ed556779b6624f3decf5476d4  lib/ezdb/classes/eznulldb.php
-1175e15d52d68b4c1495cd793a8be6bc  lib/ezdb/classes/ezpostgresqldb.php
+ed83878545577cf81c1a401a91ee4a6d  lib/ezdb/classes/ezpostgresqldb.php
 2bd6a83efe655951f798c95312dec4bf  lib/ezdb/classes/ezsqlite3db.php
 8de2833250fe99e27233516b9af41c27  lib/ezdbschema/classes/expclickhouseschema.php
 a1148e1a871658c38a4db6cf518b76e8  lib/ezdbschema/classes/expmonetdbschema.php
@@ -29118,7 +29118,7 @@ f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
 b75d6cc4813cbfb205d287d31c50890a  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
 536ebb4ea06f8573c443632e889207d9  settings/shopaccount.ini
-48c19aa45e72ce6a32e25327bcb590da  settings/site.ini
+d7a60a32f89278a66bff0babc95f70c8  settings/site.ini
 6ab42322e9bd79fffa4d3ff3e7876b61  settings/siteaccess/mysite/override.ini.append
 2f9737c378b44049bb74006cdbae6bb9  settings/siteaccess/mysite/site.ini.append
 459570c4f6e440a4f8fdc53cc37675b2  settings/siteaccess/plain/override.ini.append
@@ -32919,10 +32919,10 @@ df0a9f5046cb6496859e5d8a2769d085  update/database/postgresql/7.3/dbupdate-7.2.0-
 9190b88bd86581d43564860d5f16e7db  update/database/sqlite/6.0/dbupdate-6.0.0-6.0.15.sql
 b4fe2dd7efdfe60a2316187e32da18b9  webdav.php
 b234b604549143ceff5c1e0ed10bc652  tests/tests/lib/ezdb/eZPostgreSQLDBReadReplicaTest.php
-bab7f502aa00df92aec40d9109174b11  doc/eng-us/bc/6.0/postgresql-read-replica.md
-a51e1942e09da1d3ba89087bca54ae5e  doc/ger-de/bc/6.0/postgresql-lesereplikat.md
+4d3c0394e553dc91b6f3aa00093add3d  doc/eng-us/bc/6.0/postgresql-read-replica.md
+b7bfc077f2fedc9da1b85cd6872e3776  doc/ger-de/bc/6.0/postgresql-lesereplikat.md
 38692945924c16381cba4c961e1ab87f  tests/tests/kernel/classes/upgrade/expUpgradeBackupPostgresqlToolTest.php
-070ba4dac2995decf236eb74f92932c6  tests/tests/lib/ezdb/eZMySQLiDBReadReplicaTest.php
+69a9df3aaa31c0d92eccc59cf8435d56  tests/tests/lib/ezdb/eZMySQLiDBReadReplicaTest.php
 3d00b0a839bd26b7d085c56a1c9d5d66  tests/tests/lib/ezdb/eZSQLite3DBReadReplicaTest.php
 5bad832361a03e9276414147ced0f962  doc/eng-us/features/6.0/postgresql-18-and-19.md
 17cbcea53d872d55fcc4fe43a9b3875b  doc/eng-us/features/6.0/clustering-overview.md
@@ -33527,3 +33527,7 @@ c98a9aedf31ee9c017a3fee0a89b4553  tests/tests/kernel/private/classes/commands/ex
 95782ca7cf449b63107510fe7330ae5e  tests/tests/kernel/classes/usernotification/expUserNotificationMailLinkTest.php
 18fe34e249c55ee5cfacc06ca4efe339  tests/tests/kernel/private/classes/commands/expCleanupVersionsScopeTest.php
 8d79c0e1678ba13a20309cbc9296dc3d  tests/tests/lib/ezimage/expImageBorderFilterTest.php
+d70d124283fb134fd7456829a94c0add  doc/changelogs/6.0/unreleased/signed-in-replica.md
+5be2496059e9724527a5af7bc728b150  doc/eng-us/bc/6.0/signed-in-replica-reads.md
+f072845b09d0e80aafaa5c0de72f135b  doc/ger-de/bc/6.0/lesereplikat-angemeldete-benutzer.md
+b616093d2b48584de8b73be8a7b52583  tests/tests/lib/ezdb/eZDBSignedInReplicaReadTest.php
