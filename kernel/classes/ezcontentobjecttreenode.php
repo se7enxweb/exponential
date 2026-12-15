@@ -5535,6 +5535,11 @@ class eZContentObjectTreeNode extends eZPersistentObject
         // the GraphQL event journal: the location as it is now, for the trash or delete event that follows its removal
         if ( class_exists( 'expGraphQLEventListener' ) )
             expGraphQLEventListener::locationRemoving( $this );
+        // ezpEvent content/location/remove (node ID, object ID): the location is still there with its URL aliases, which
+        // are removed with it below; a listener that needs the page's own URLs (exp_proxy_purge: a CDN in front purges
+        // by URL) collects them here
+        if ( class_exists( 'ezpEvent' ) )
+            ezpEvent::getInstance()->notify( 'content/location/remove', array( (int)$nodeID, (int)$objectID ) );
         // Audit: the callers record the removal as a whole (removeNodeFromTree(), removeSubtrees(),
         // eZContentOperationCollection::removeNodes(); doc/eng-us/bc/6.0/audit.md, content.node.remove*)
 
