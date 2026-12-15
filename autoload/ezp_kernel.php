@@ -1730,6 +1730,7 @@ return array(
       'expMailCategoryRegistry'                                      => 'kernel/classes/mailpreferences/expmailcategoryregistry.php',
       'expMailCategoryRow'                                           => 'kernel/classes/mailpreferences/expmailcategoryrow.php',
       'expMailGate'                                                  => 'kernel/classes/mailpreferences/expmailgate.php',
+      'expMailMultipartBody'                                         => 'lib/ezutils/classes/expmailmultipartbody.php',
       'expMailPendingRow'                                            => 'kernel/classes/mailpreferences/expmailpendingrow.php',
       'expMailPreferenceRow'                                         => 'kernel/classes/mailpreferences/expmailpreferencerow.php',
       'expMailPreferences'                                           => 'kernel/classes/mailpreferences/expmailpreferences.php',

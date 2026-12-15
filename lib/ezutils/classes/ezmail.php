@@ -399,15 +399,46 @@ class eZMail
             $this->ContentType['boundary'] = $boundary;
 
         // if the body was already defined
-        if ( $this->Mail->body instanceof ezcMailText )
+        $this->applyContentTypeToBody();
+    }
+
+    /**
+     * Gives the text body of the ezcMail object (what the SMTP transport sends) the content type of this mail:
+     * text/<sub type> for a single part, and for multipart/* with a boundary an expMailMultipartBody, which sends the
+     * prepared body with "Content-Type: multipart/<sub type>; boundary=..." (an ezcMailText wrote text/<sub type>
+     * without the boundary). A body set as another ezcMailPart is left as it is.
+     */
+    protected function applyContentTypeToBody()
+    {
+        $body = $this->Mail->body;
+        if ( !$body instanceof ezcMailText )
+            return;
+        // if the content-type is in the form of e.g. 'text/plain'
+        if ( strpos( (string)$this->ContentType['type'], '/' ) === false )
+            return;
+        list( $type, $subType ) = explode( '/', (string)$this->ContentType['type'], 2 );
+        $subType = trim( $subType );
+        $boundary = isset( $this->ContentType['boundary'] ) && is_string( $this->ContentType['boundary'] )
+                  ? expMailMultipartBody::cleanBoundary( $this->ContentType['boundary'] ) : '';
+        if ( strtolower( trim( $type ) ) === 'multipart' && $boundary !== '' )
         {
-            // if the content-type is in the form of e.g. 'text/plain'
-            if ( strpos( $this->ContentType['type'] ,'/' ) !== false )
+            if ( !$body instanceof expMailMultipartBody )
             {
-                list( $type, $subType ) = explode( '/', $this->ContentType['type'] );
-                $this->Mail->body->subType = $subType;
+                $body = new expMailMultipartBody( $body->text, $subType, $boundary, $body->charset,
+                                                  isset( $this->ContentType['transfer-encoding'] ) ? $this->ContentType['transfer-encoding'] : false );
+                $this->Mail->body = $body;
             }
+            $body->subType = $subType;
+            $body->boundary = $boundary;
+            return;
         }
+        if ( $body instanceof expMailMultipartBody )
+        {
+            // no longer multipart: a single text part again
+            $body = new ezcMailText( $body->text, $body->charset );
+            $this->Mail->body = $body;
+        }
+        $body->subType = $subType;
     }
 
     /*!
@@ -772,12 +803,8 @@ class eZMail
         {
             $this->Mail->body = new ezcMailText( $newBody, $this->usedCharset() );
 
-            // if the content-type is in the form of 'text/plain'
-            if ( strpos( $this->ContentType['type'] ,'/' ) !== false )
-            {
-                list( $type, $subType ) = explode( '/', $this->ContentType['type'] );
-                $this->Mail->body->subType = $subType;
-            }
+            // text/<sub type>, or the prepared parts of a multipart/* content type with its boundary
+            $this->applyContentTypeToBody();
         }
         $newBody = preg_replace( "/\r\n|\r|\n/", eZMail::lineSeparator(), $newBody );
         $this->BodyText = $newBody;
