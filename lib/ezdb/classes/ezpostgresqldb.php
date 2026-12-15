@@ -793,8 +793,13 @@ class eZPostgreSQLDB extends eZDBInterface
             return false;
         if ( $this->ReplicaState === null )
         {
+            // a signed-in GET or HEAD reads the replica too with SignedInReadsReplica=enabled (replicaRoute()), only
+            // with a WAL position to wait for; before its session opened it reads the primary
+            $route = $this->SlaveServer ? $this->replicaRequestRoute() : 'primary';
+            if ( $route === 'wait' )
+                return false;
             $this->ReplicaState = 'off';
-            if ( !$this->SlaveServer || !self::requestMayReadReplica( $_SERVER, $_COOKIE, self::isReplicaWebProcess() ) )
+            if ( $route !== 'anonymous' && $route !== 'signed-in' )
                 return false;
             if ( !$this->ReplicaConnection || pg_connection_status( $this->ReplicaConnection ) !== PGSQL_CONNECTION_OK )
                 $this->ReplicaConnection = $this->connectReplica();
@@ -804,6 +809,8 @@ class eZPostgreSQLDB extends eZDBInterface
             // replayed (SlaveServerCatchUp), so a visitor right after an edit sees it, on any node
             $catchUp = $this->replicaSetting( 'SlaveServerCatchUp', 'enabled' ) !== 'disabled' && $this->replicaCatchUpSupported();
             $position = $catchUp ? $this->primaryWalPosition() : '';
+            if ( $route === 'signed-in' && $position === '' )
+                return false;
             $status = $this->replicaQueryValue( $this->replicaStatusQuery() );
             if ( $status !== 'streaming' && $status !== 'primary' )
             {
@@ -832,6 +839,17 @@ class eZPostgreSQLDB extends eZDBInterface
     protected function replicaCatchUpSupported()
     {
         return true;
+    }
+
+    /**
+     * Whether the standby can be waited for (replicaCatchUpSupported()), which a signed-in read needs.
+     *
+     * @return bool
+     * @since 6.0.15
+     */
+    protected function replicaCatchUpAvailable()
+    {
+        return $this->replicaCatchUpSupported();
     }
 
     /**

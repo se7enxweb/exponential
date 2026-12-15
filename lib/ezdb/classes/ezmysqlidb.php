@@ -1196,6 +1196,57 @@ class eZMySQLiDB extends eZDBInterface
     }
 
     /**
+     * What the rows of SHOW ALL REPLICAS STATUS (MariaDB multi-source replication: one row per named connection,
+     * Connection_name) say. With $name, the connection of that name decides (SlaveServerConnectionName); a name
+     * that is not there means the replica is not read. Without one, every connection must be readable
+     * (replicaStatusVerdict()). No rows: not a replica. False: the status could not be read.
+     *
+     * @param array[]|false $rows
+     * @param string $name
+     * @param int $maxLag seconds
+     * @return array( bool $usable, string $reason, bool $isReplica )
+     * @since 6.0.15
+     */
+    public static function replicaConnectionsVerdict( $rows, $name, $maxLag )
+    {
+        if ( $rows === false )
+            return array( false, 'the status of the named replication connections could not be read (SHOW ALL REPLICAS STATUS; grant REPLICA MONITOR or REPLICATION CLIENT, or set SlaveServerStatusCheck=disabled)', false );
+        if ( !$rows )
+            return array( true, 'not a replica', false );
+        $connectionName = function( array $row )
+        {
+            foreach ( array( 'Connection_name', 'Connection_Name', 'Channel_Name' ) as $key )
+                if ( array_key_exists( $key, $row ) )
+                    return (string)$row[$key];
+            return '';
+        };
+        $name = trim( (string)$name );
+        if ( $name !== '' )
+        {
+            $names = array();
+            foreach ( $rows as $row )
+            {
+                $names[] = "'" . $connectionName( $row ) . "'";
+                if ( strcasecmp( $connectionName( $row ), $name ) === 0 )
+                {
+                    list( $usable, $reason, $isReplica ) = self::replicaStatusVerdict( $row, $maxLag );
+                    return array( $usable, "connection '{$name}': {$reason}", $isReplica );
+                }
+            }
+            return array( false, "no replication connection is named '{$name}' (SlaveServerConnectionName; found " . implode( ', ', $names ) . ')', true );
+        }
+        $reasons = array();
+        foreach ( $rows as $row )
+        {
+            list( $usable, $reason ) = self::replicaStatusVerdict( $row, $maxLag );
+            if ( !$usable )
+                return array( false, "connection '" . $connectionName( $row ) . "': {$reason}", true );
+            $reasons[] = "'" . $connectionName( $row ) . "' {$reason}";
+        }
+        return array( true, implode( '; ', $reasons ), true );
+    }
+
+    /**
      * The statement that asks the replica whether it has applied the primary's GTID position (read at the start of
      * the request, before the replica): MariaDB waits up to $waitMs for it (MASTER_GTID_WAIT() answers 0 once it is
      * there, -1 after the wait), MySQL compares the sets at once (GTID_SUBSET() answers 1). Null without a position
@@ -1239,6 +1290,11 @@ class eZMySQLiDB extends eZDBInterface
      * a replica (nothing answers on the configured address) reads the primary, so one set of settings serves every
      * node of a cluster.
      *
+     * A signed-in visitor's GET or HEAD reads the replica too with SignedInReadsReplica=enabled (replicaRoute()):
+     * only with the catch-up on and a GTID position of the primary to wait for, and not within
+     * SignedInPrimaryStickySeconds after its session wrote; its statements before the session opened run on the
+     * primary.
+     *
      * @param string $sql
      * @param int|bool $server eZDBInterface::SERVER_MASTER forces the primary
      * @return mysqli|false
@@ -1252,12 +1308,21 @@ class eZMySQLiDB extends eZDBInterface
             return false;
         if ( $this->ReplicaState === null )
         {
+            $route = $this->SlaveServer ? $this->replicaRequestRoute() : 'primary';
+            if ( $route === 'wait' )
+                return false;   // a signed-in request decides once its session is open
             $this->ReplicaState = 'off';
-            if ( !$this->SlaveServer || !self::requestMayReadReplica( $_SERVER, $_COOKIE, self::isReplicaWebProcess() ) )
+            if ( $route !== 'anonymous' && $route !== 'signed-in' )
                 return false;
+            $signedIn = $route === 'signed-in';
             // the primary's position first: whatever it had committed before this request, the replica must have
             $catchUp = $this->replicaSetting( 'SlaveServerCatchUp', 'enabled' ) !== 'disabled';
             $position = $catchUp ? $this->primaryGtidPosition() : '';
+            if ( $signedIn && self::catchUpStatement( true, $position, 0 ) === null )
+            {
+                eZDebugSetting::writeDebug( 'kernel-db-mysql', 'The primary has no GTID position to wait for, a signed-in request reads from the primary', __METHOD__ );
+                return false;
+            }
             $kept = (bool)$this->ReplicaConnection;
             if ( !$kept )
                 $this->ReplicaConnection = $this->connectReplica();
@@ -1300,13 +1365,32 @@ class eZMySQLiDB extends eZDBInterface
         $isReplica = true;
         if ( $this->replicaSetting( 'SlaveServerStatusCheck', 'enabled' ) !== 'disabled' )
         {
-            $row = $this->replicaRawRow( 'SHOW REPLICA STATUS', $errno );
+            $maxLag = (int)$this->replicaSetting( 'SlaveServerMaxLag', 0 );
+            $name = trim( (string)$this->replicaSetting( 'SlaveServerConnectionName', '' ) );
+            $errno = 0;
+            $row = $name === '' ? $this->replicaRawRow( 'SHOW REPLICA STATUS', $errno ) : array();
             if ( $row === false && $errno == 1064 )
                 $row = $this->replicaRawRow( 'SHOW SLAVE STATUS', $errno );   // MySQL before 8.0.22, MariaDB before 10.5.1
-            // no privilege (1227) is an answer; anything else that failed is the connection's
-            if ( $row === false && $errno != 1227 && $errno != 1045 && $errno != 1142 )
-                $failed = true;
-            list( $usable, $reason, $isReplica ) = self::replicaStatusVerdict( $row, (int)$this->replicaSetting( 'SlaveServerMaxLag', 0 ) );
+            if ( $row === array() && ( $name !== '' || $this->isMariaDB() ) )
+            {
+                // multi-source replication. MariaDB: SHOW REPLICA STATUS shows only the default (unnamed) connection,
+                // and nothing when the replica replicates through named ones; those are in SHOW ALL REPLICAS STATUS.
+                // MySQL: SHOW REPLICA STATUS has one row per channel (Channel_Name)
+                $mariaDB = $this->isMariaDB();
+                $rows = $this->replicaRawRows( $mariaDB ? 'SHOW ALL REPLICAS STATUS' : 'SHOW REPLICA STATUS', $errno );
+                if ( $rows === false && $errno == 1064 )
+                    $rows = $this->replicaRawRows( $mariaDB ? 'SHOW ALL SLAVES STATUS' : 'SHOW SLAVE STATUS', $errno );
+                if ( $rows === false && $errno != 1227 && $errno != 1045 && $errno != 1142 )
+                    $failed = true;
+                list( $usable, $reason, $isReplica ) = self::replicaConnectionsVerdict( $rows, $name, $maxLag );
+            }
+            else
+            {
+                // no privilege (1227) is an answer; anything else that failed is the connection's
+                if ( $row === false && $errno != 1227 && $errno != 1045 && $errno != 1142 )
+                    $failed = true;
+                list( $usable, $reason, $isReplica ) = self::replicaStatusVerdict( $row, $maxLag );
+            }
             if ( !$usable )
             {
                 eZDebug::writeWarning( "The read replica {$this->SlaveServer}:{$this->SlavePort} is not read: {$reason}; reading from the primary", __METHOD__ );
@@ -1451,12 +1535,55 @@ class eZMySQLiDB extends eZDBInterface
     }
 
     /**
-     * The first row of a statement on the replica, without the fallback of replicaQuery(): an empty array for no
-     * row, false on an error ($errno says which).
+     * Every row of a statement on the replica (associative), without the fallback of replicaQuery(): an empty array
+     * for no row, false on an error ($errno says which).
      *
      * @param string $sql
      * @param int $errno
-     * @param int $mode MYSQLI_ASSOC or MYSQLI_NUM
+     * @return array[]|false
+     * @since 6.0.15
+     */
+    protected function replicaRawRows( $sql, &$errno )
+    {
+        $errno = 0;
+        $rows = false;
+        $oldHandling = eZDebug::setHandleType( eZDebug::HANDLE_EXCEPTION );
+        try {
+            $result = mysqli_query( $this->ReplicaConnection, $sql );
+            if ( $result instanceof mysqli_result )
+            {
+                $rows = array();
+                while ( is_array( $row = mysqli_fetch_assoc( $result ) ) )
+                    $rows[] = $row;
+                mysqli_free_result( $result );
+            }
+            else
+                $errno = mysqli_errno( $this->ReplicaConnection );
+        } catch ( Throwable $e ) {
+            $rows = false;
+            $errno = (int)$e->getCode();
+        }
+        eZDebug::setHandleType( $oldHandling );
+        return $rows;
+    }
+
+    /**
+     * Whether the replica can wait for the primary's GTID position (SlaveServerCatchUp): MySQL and MariaDB can.
+     *
+     * @return bool
+     * @since 6.0.15
+     */
+    protected function replicaCatchUpAvailable()
+    {
+        return true;
+    }
+
+    /**
+     * Runs a statement on the replica and returns its first row (array() for none), or false on an error ($errno).
+     *
+     * @param string $sql
+     * @param int $errno
+     * @param int $mode
      * @return array|false
      */
     protected function replicaRawRow( $sql, &$errno, $mode = MYSQLI_ASSOC )

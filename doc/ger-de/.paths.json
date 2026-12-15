@@ -223,6 +223,7 @@
     "bc/6.0/konsole.md": "bc/6.0/console.md",
     "bc/6.0/korrekturen-aus-den-legacy-forks.md": "bc/6.0/legacy-fork-fixes.md",
     "bc/6.0/layouts.md": "bc/6.0/LAYOUTS.md",
+    "bc/6.0/lesereplikat-angemeldete-benutzer.md": "bc/6.0/signed-in-replica-reads.md",
     "bc/6.0/lesezeichen-fuer-systemseiten.md": "bc/6.0/bookmarks-of-system-pages.md",
     "bc/6.0/lesezeichenordner.md": "bc/6.0/bookmark-folders.md",
     "bc/6.0/love/README.md": "bc/6.0/love/README.md",

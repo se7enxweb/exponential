@@ -105,6 +105,13 @@ class eZMySQLiDBReadReplicaTest extends PHPUnit\Framework\TestCase
                 }
                 return array( $this->answers['caughtUp'] );
             }
+            // MariaDB's named connections (SHOW ALL REPLICAS STATUS): none here
+            protected function replicaRawRows( $sql, &$errno )
+            {
+                $this->asked[] = $sql;
+                $errno = 0;
+                return array();
+            }
         };
         $db->DBConnection = false;
         $db->IsConnected = false;

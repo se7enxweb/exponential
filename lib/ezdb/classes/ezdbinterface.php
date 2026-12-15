@@ -100,6 +100,152 @@ class eZDBInterface
     }
 
     /**
+     * Where the read statements of this request go: 'anonymous' (the replica, the rule of requestMayReadReplica()),
+     * 'signed-in' (the replica for a signed-in visitor, SignedInReadsReplica), 'primary', or 'wait' (a signed-in GET
+     * or HEAD whose session is not open yet: its statements run on the primary and the decision is made at the first
+     * read after the session opened, since only the session knows whether it wrote a moment ago).
+     *
+     * A signed-in visitor (is_logged_in cookie) reads the replica only when all of these hold: SignedInReadsReplica
+     * is enabled, the replica catch-up is on ($catchUp: the replica must have applied what the primary had committed
+     * at the start of the request, else the request reads the primary), it is a GET or HEAD web request, and the
+     * session has not written to the database within the last SignedInPrimaryStickySeconds ($primaryUntil is the
+     * time until which it reads the primary). Never a POST, never a command line process.
+     *
+     * @param array $server $_SERVER
+     * @param array $cookies $_COOKIE
+     * @param bool $isWebProcess
+     * @param bool $signedInReads SignedInReadsReplica=enabled
+     * @param bool $catchUp SlaveServerCatchUp is on and the driver can wait for a position
+     * @param bool $sessionActive whether the session of the request is open
+     * @param int $primaryUntil the session's sticky primary time stamp (0: none)
+     * @param int $now
+     * @return string 'anonymous', 'signed-in', 'primary' or 'wait'
+     * @since 6.0.15
+     */
+    public static function replicaRoute( array $server, array $cookies, $isWebProcess, $signedInReads, $catchUp,
+                                         $sessionActive, $primaryUntil, $now )
+    {
+        if ( static::requestMayReadReplica( $server, $cookies, $isWebProcess ) )
+            return 'anonymous';
+        if ( !$isWebProcess || empty( $cookies['is_logged_in'] ) || !$signedInReads || !$catchUp )
+            return 'primary';
+        $method = isset( $server['REQUEST_METHOD'] ) ? strtoupper( (string)$server['REQUEST_METHOD'] ) : '';
+        if ( $method !== 'GET' && $method !== 'HEAD' )
+            return 'primary';
+        if ( !$sessionActive )
+            return 'wait';
+        if ( (int)$primaryUntil > (int)$now )
+            return 'primary';
+        return 'signed-in';
+    }
+
+    /**
+     * The route of the current request (replicaRoute()), from the settings, the request and its session.
+     *
+     * @return string
+     * @since 6.0.15
+     */
+    protected function replicaRequestRoute()
+    {
+        $signedInReads = $this->replicaSetting( 'SignedInReadsReplica', 'disabled' ) === 'enabled';
+        $catchUp = $this->replicaSetting( 'SlaveServerCatchUp', 'enabled' ) !== 'disabled' && $this->replicaCatchUpAvailable();
+        $sessionActive = false;
+        $primaryUntil = 0;
+        if ( $signedInReads && $catchUp && !empty( $_COOKIE['is_logged_in'] ) )
+            list( $sessionActive, $primaryUntil ) = $this->replicaSessionState();
+        return static::replicaRoute( $_SERVER, $_COOKIE, self::isReplicaWebProcess(), $signedInReads, $catchUp,
+                                     $sessionActive, $primaryUntil, time() );
+    }
+
+    /**
+     * Whether this driver can wait for the replica to reach the primary's position (SlaveServerCatchUp), which a
+     * signed-in visitor's read of the replica needs. The drivers that can override it.
+     *
+     * @return bool
+     * @since 6.0.15
+     */
+    protected function replicaCatchUpAvailable()
+    {
+        return false;
+    }
+
+    /**
+     * The session of the request: whether it is open, and until when it reads the primary because it wrote
+     * (REPLICA_PRIMARY_UNTIL_KEY, a time stamp in the session; no cookie).
+     *
+     * @return array( bool $active, int $primaryUntil )
+     * @since 6.0.15
+     */
+    protected function replicaSessionState()
+    {
+        if ( !self::replicaSessionLoaded() )
+            return array( false, 0 );
+        return array( true, isset( $_SESSION[self::REPLICA_PRIMARY_UNTIL_KEY] ) ? (int)$_SESSION[self::REPLICA_PRIMARY_UNTIL_KEY] : 0 );
+    }
+
+    /**
+     * Whether the session's data is loaded: PHP calls it active already while the session handler reads it (that
+     * read is a statement of the request too, and $_SESSION is still empty then), so eZSession must have finished
+     * starting it.
+     *
+     * @return bool
+     * @since 6.0.15
+     */
+    protected static function replicaSessionLoaded()
+    {
+        return session_status() === PHP_SESSION_ACTIVE && ( !class_exists( 'eZSession', false ) || eZSession::hasStarted() );
+    }
+
+    /**
+     * Records in the open session that it wrote: until $until its requests read the primary. False when no session is
+     * open (the next write tries again).
+     *
+     * @param int $until
+     * @return bool
+     * @since 6.0.15
+     */
+    protected function replicaMarkSession( $until )
+    {
+        if ( !self::replicaSessionLoaded() )
+            return false;
+        $_SESSION[self::REPLICA_PRIMARY_UNTIL_KEY] = (int)$until;
+        return true;
+    }
+
+    /**
+     * Whether a statement changes stored data that a visitor may want to see on the next page: an INSERT, REPLACE,
+     * UPDATE, DELETE, TRUNCATE or MERGE, or a schema change, except the bookkeeping every page view of a signed-in
+     * visitor writes (the session, the last visit, the audit and notification queues, temporary search tables), which
+     * would otherwise keep every session on the primary. A statement whose table cannot be read counts as a write.
+     *
+     * @param string $sql
+     * @return bool
+     * @since 6.0.15
+     */
+    public static function isSessionVisibleWrite( $sql )
+    {
+        $sql = ltrim( (string)$sql, " \t\r\n(" );
+        if ( !preg_match( '/^(insert|replace|update|delete|truncate|merge|alter|create|drop|rename)\b/i', $sql, $m ) )
+            return false;
+        $verb = strtolower( $m[1] );
+        if ( $verb === 'create' && preg_match( '/^create\s+temporary\b/i', $sql ) )
+            return false;
+        $patterns = array(
+            'insert'   => '/^insert\s+(?:(?:low_priority|delayed|high_priority|ignore)\s+)*(?:into\s+)?([`"\[\]\w.]+)/i',
+            'replace'  => '/^replace\s+(?:(?:low_priority|delayed)\s+)*(?:into\s+)?([`"\[\]\w.]+)/i',
+            'update'   => '/^update\s+(?:(?:low_priority|ignore)\s+)*([`"\[\]\w.]+)/i',
+            'delete'   => '/^delete\s+(?:(?:low_priority|quick|ignore)\s+)*from\s+([`"\[\]\w.]+)/i',
+            'truncate' => '/^truncate\s+(?:table\s+)?([`"\[\]\w.]+)/i',
+        );
+        if ( !isset( $patterns[$verb] ) || !preg_match( $patterns[$verb], $sql, $t ) )
+            return true;
+        $table = strtolower( trim( $t[1], '`"[]' ) );
+        if ( ( $dot = strrpos( $table, '.' ) ) !== false )
+            $table = trim( substr( $table, $dot + 1 ), '`"[]' );
+        return !in_array( $table, self::$ReplicaBookkeepingTables, true ) && strpos( $table, '_tmp_' ) === false;
+    }
+
+    /**
      * Whether this process answers web requests (as eZSQLite3DB::isWebProcess()): a read replica is only ever read
      * by those.
      *
@@ -121,8 +267,19 @@ class eZDBInterface
      */
     protected function notePrimaryStatement( $sql )
     {
-        if ( $this->UseSlaveServer && !$this->ReplicaPinned && !static::isReplicaReadable( $sql ) )
+        if ( !$this->UseSlaveServer )
+            return;
+        if ( !$this->ReplicaPinned && !static::isReplicaReadable( $sql ) )
             $this->ReplicaPinned = true;
+        // SignedInReadsReplica: a signed-in session that wrote reads the primary for SignedInPrimaryStickySeconds
+        // (read-your-writes on top of the catch-up); marked once per request
+        if ( !$this->ReplicaSessionMarked && $this->ReplicaPinned && !empty( $_COOKIE['is_logged_in'] )
+             && static::isSessionVisibleWrite( $sql )
+             && $this->replicaSetting( 'SignedInReadsReplica', 'disabled' ) === 'enabled' )
+        {
+            $seconds = max( 0, (int)$this->replicaSetting( 'SignedInPrimaryStickySeconds', 10 ) );
+            $this->ReplicaSessionMarked = $seconds === 0 || $this->replicaMarkSession( time() + $seconds );
+        }
     }
 
     /**
@@ -160,6 +317,7 @@ class eZDBInterface
     {
         $this->ReplicaState = null;
         $this->ReplicaPinned = false;
+        $this->ReplicaSessionMarked = false;
     }
 
     /**
@@ -249,6 +407,14 @@ class eZDBInterface
     {
         return ( defined( 'EXP_ROOT_DIR' ) && strncmp( __DIR__, 'phar://', 7 ) === 0 ? EXP_ROOT_DIR : dirname( __DIR__, 3 ) ) . '/var/tmp/' . $file;
     }
+
+    /**
+     * The session key that holds until when a signed-in session reads the primary after it wrote (SignedInReadsReplica,
+     * SignedInPrimaryStickySeconds): a Unix time stamp.
+     *
+     * @since 6.0.15
+     */
+    const REPLICA_PRIMARY_UNTIL_KEY = 'expReplicaPrimaryUntil';
 
     const BINDING_NO = 0;
     const BINDING_NAME = 1;
@@ -2427,6 +2593,23 @@ class eZDBInterface
      * @since 6.0.15
      */
     public $ReplicaSettings = array();
+
+    /**
+     * Whether this request has recorded in its session that it wrote (SignedInReadsReplica).
+     *
+     * @var bool
+     * @since 6.0.15
+     */
+    public $ReplicaSessionMarked = false;
+
+    /**
+     * The tables every page view of a signed-in visitor may write that do not change what a page shows; a write to
+     * them does not keep the session on the primary (isSessionVisibleWrite()).
+     *
+     * @var string[]
+     * @since 6.0.15
+     */
+    public static $ReplicaBookkeepingTables = array( 'ezsession', 'ezuservisit', 'eznotificationevent', 'expaudit_event' );
 
     /**
      * The transaction counter, 0 means no transaction
