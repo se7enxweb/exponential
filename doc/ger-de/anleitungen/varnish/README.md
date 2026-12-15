@@ -14,7 +14,8 @@ sendet, was Varnish aufbewahrt, wer nie aus dem Cache bedient wird und wie eine 
 einer Sekunde erreicht.
 
 [Anleitungen](../README.md) · Verwandt: [Varnish und Reverse Proxys (Hosting)](../../hilfe/hosting/leistung/varnish-und-reverse-proxys.md) ·
-[Der rollenbewusste HTTP-Cache](../../bc/6.0/httpcache.md) · [Seiten-Caching mit LiteSpeed](../seiten-cache-mit-litespeed.md)
+[Der rollenbewusste HTTP-Cache](../../bc/6.0/httpcache.md) · [Seiten-Caching mit LiteSpeed](../seiten-cache-mit-litespeed.md) ·
+[LiteSpeed statt Varnish](../litespeed/README.md)
 
 ## Kurz gesagt
 

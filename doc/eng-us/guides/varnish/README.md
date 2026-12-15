@@ -13,7 +13,8 @@ and explains every part of it: what Exponential sends, what Varnish keeps, who i
 how a publish reaches Varnish within a second.
 
 [Guides](../README.md) · Related: [Varnish and reverse proxies (hosting)](../../help/hosting/performance/varnish-and-reverse-proxies.md) ·
-[The role-aware HTTP cache](../../bc/6.0/httpcache.md) · [Page caching with LiteSpeed](../litespeed-page-cache.md)
+[The role-aware HTTP cache](../../bc/6.0/httpcache.md) · [Page caching with LiteSpeed](../litespeed-page-cache.md) ·
+[LiteSpeed instead of Varnish](../litespeed/README.md)
 
 ## In short
 

@@ -18,6 +18,8 @@ and want the shortest way to one result.
 > **On LiteSpeed or OpenLiteSpeed,** the server's own page cache can also answer anonymous visitors and crawlers without PHP: [Page caching with LiteSpeed and OpenLiteSpeed](litespeed-page-cache.md).
 >
 > **With Varnish in front,** start from the shipped reference configuration [`share/varnish/default.vcl`](../../../share/varnish/default.vcl) and the guide [Varnish in front of Exponential](varnish/README.md).
+>
+> **LiteSpeed instead of Varnish:** OpenLiteSpeed or LiteSpeed Enterprise keep pages by the kernel's own headers and are purged by `exp_proxy_purge`: [LiteSpeed Cache in front of Exponential](litespeed/README.md).
 
 A guide is a tutorial. You follow it from top to bottom and need no prior knowledge. At the end you have a working
 result: an installed site, a published page, a changed template, a site behind a real web server, a cache cleared on
@@ -143,6 +145,7 @@ Read them in this order the first time. Each one also stands on its own.
 | [User management from the console](user-management-from-the-console.md) | Accounts listed, inspected, created, changed, disabled, enabled and removed with `exp:user`; passwords reset without one on a command line; registrations approved; the same in scripts with `--format=json` | 20 minutes |
 | [Page caching with LiteSpeed and OpenLiteSpeed](litespeed-page-cache.md) | The page cache of a LiteSpeed or OpenLiteSpeed server switched on for anonymous visitors and crawlers without a plugin, from `.htaccess`, the virtual host or a control panel; a hit seen in the headers, a signed-in request seen never to be one, pages purged, the usual problems solved | 20 minutes |
 | [Varnish in front of Exponential](varnish/README.md) | Varnish 7 with xkey set up from the shipped reference VCL, the kernel's HTTP cache sending its purge tags (`TagHeader=xkey`), purges from `exp_proxy_purge`, signed-in visitors passed, hits and purges proved with curl and varnishlog; with 19 pages on the VCL, settings, purging, security, troubleshooting, Velocity, nginx, Cloudflare, Platform/DXP and migration | 30 minutes, plus the reference |
+| [LiteSpeed Cache in front of Exponential](litespeed/README.md) | LSCache of OpenLiteSpeed or LiteSpeed Enterprise driven by the kernel's headers (`X-LiteSpeed-Cache-Control`, `X-LiteSpeed-Tag`), signed-in users in the private cache, purges from `exp_proxy_purge`'s `litespeed` driver, the kill switch, hits and purges proved with curl; 8 pages | 30 minutes, plus the reference |
 | [Workflows](workflows.md) | An approval before publishing set up with its trigger, every waiting process read in words on Setup > Workflow processes, the workflow cronjob checked, a stuck process cancelled safely, the triggers and workflow groups read and a group removed knowing what goes with it | 30 minutes |
 | [Maintenance mode](maintenance-mode.md) | The site taken offline for a window with a message, an expected end and testers let through, the preview checked, the site brought back from the page and from a shell, the usual lock-outs solved | 20 minutes |
 | [Security and audit](security-and-audit.md) | The hardening checked, roles that give only what is needed, the audit trail read, debug output for your address only | 30 minutes |
