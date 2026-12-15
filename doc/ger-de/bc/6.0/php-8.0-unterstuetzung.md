@@ -128,7 +128,7 @@ ihrem [Changelog](https://github.com/se7enxweb/exponential-velocity/blob/main/CH
 - **RHEL 8**: Das Standard-PHP dort ist 7.2. Aktivieren Sie zuerst den Stream 8.0 (`dnf module enable php:8.0`) und
   installieren Sie Velocity aus dem Phar oder mit Composer; ein el8-rpm gibt es nicht.
 - **Remi oder Plesk**: Das Repository von Remi (Modul-Streams `php:remi-8.x`) und die Builds von Plesk unter
-  `/opt/plesk/php/8.x` stellen jede Version von 8.0 bis 8.5 nebeneinander bereit.
+  `/opt/plesk/php/8.x` stellen jede Version von 8.0 bis 8.6 nebeneinander bereit.
 - Erweiterungen, die die Standardpakete auslassen (`php-pecl-redis`, `php-pecl-apcu`, `oci8`), kommen aus EPEL, von
   Remi oder vom Hersteller; Exponential verwendet sie nur, wenn ihre Funktionen konfiguriert sind.
 

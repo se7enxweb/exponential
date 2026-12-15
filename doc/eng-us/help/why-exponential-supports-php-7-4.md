@@ -3,7 +3,7 @@ title: Why Exponential supports PHP 7.4
 audience: admin, developer, user, press, business
 category: getting-started
 order: 3
-summary: Supported - PHP 8.0 to 8.5; usable without support - PHP 7.4 (Exponential 6.0.15 and later). Who this is for, what works on PHP 7.4 and what needs PHP 8 (a table per feature), how one Composer metapackage picks the right packages for each PHP version, how security is kept, the honest trade-offs, and the end-of-life stance - and why bridging old PHP versions is one of the project's values.
+summary: Supported - PHP 8.0 to 8.6; usable without support - PHP 7.4 (Exponential 6.0.15 and later). Who this is for, what works on PHP 7.4 and what needs PHP 8 (a table per feature), how one Composer metapackage picks the right packages for each PHP version, how security is kept, the honest trade-offs, and the end-of-life stance - and why bridging old PHP versions is one of the project's values.
 keywords: PHP 7.4, PHP 8.0, PHP 8.5, supported PHP versions, legacy PHP, old hosting, locked-down hosting, se7enxweb/exponential-php-floor, metapackage, Composer, polyfills, symfony/polyfill-php80, symfony/polyfill-php81, end of life, security, Velocity, Layouts, upgrade path, 6.0.15
 type: help
 ---
@@ -13,11 +13,11 @@ This page is for site owners, administrators, hosting companies and developers w
 PHP 7.4, and for anyone who wonders why a project that supports PHP 8.5 on the day it appears also goes back to a
 PHP version that its makers stopped supporting in 2022.
 
-> **Supported: PHP 8.0 to 8.5. Usable without support: PHP 7.4 (Exponential 6.0.15 and later).**
+> **Supported: PHP 8.0 to 8.6. Usable without support: PHP 7.4 (Exponential 6.0.15 and later).**
 >
 > "Without support" means: the software is designed to be usable on PHP 7.4, but the project gives no bug-fix or security commitment specific to PHP 7.4, you use it at your own risk, and the features that need PHP 8 are not available there.
 
-The supported versions stay PHP 8.0 to 8.5, and the newest PHP stays fully supported; usability on PHP 7.4 is added
+The supported versions stay PHP 8.0 to 8.6, and the newest PHP stays fully supported; usability on PHP 7.4 is added
 below them, not instead of anything.
 
 ## Contents
@@ -38,7 +38,7 @@ below them, not instead of anything.
 
 | Question | Answer |
 |---|---|
-| Which PHP versions? | Supported: 8.0 to 8.5. Usable without support: 7.4. `composer.json` declares `"php": "^7.4 \|\| ^8.0 \|\| ... \|\| ^8.8"`; versions after 8.5 do not exist yet and are not tested. |
+| Which PHP versions? | Supported: 8.0 to 8.6. Usable without support: 7.4. `composer.json` declares `"php": "^7.4 \|\| ^8.0 \|\| ... \|\| ^8.8"`; versions after 8.5 do not exist yet and are not tested. |
 | What is usable on 7.4, without support? | The whole kernel: content, the admin and editor interfaces, templates, the REST API, SOAP, WebDAV, cronjobs, search, the setup wizard and `exp:install`, and the extensions bundled with the kernel. |
 | What needs PHP 8? | Exponential Velocity, Exponential Layouts and the media site (8.0), and a handful of extensions whose releases need 8.0. The [table](#what-works-on-php-74-and-what-needs-php-8) lists each one. |
 | Do I have to choose packages by hand? | No. The kernel requires the metapackage `se7enxweb/exponential-php-floor`; Composer installs the version that fits your PHP and with it the right set of packages. |
@@ -214,7 +214,7 @@ Exponential. They only add functions; they change nothing on PHP versions that a
   available on PHP 7.4. For many small and medium sites that is acceptable; for others it is the reason to move to
   PHP 8 first.
 - **Older extension releases.** Some extensions are one or a few releases behind on PHP 7.4.
-- **Less testing.** The full test suite runs on PHP 8.1 to 8.5. On PHP 7.4 the continuous integration checks the
+- **Less testing.** The full test suite runs on PHP 8.1 to 8.6. On PHP 7.4 the continuous integration checks the
   syntax of every file, a production install and the loading of every class. The project's own test runs on PHP 7.4
   use PHPUnit 9.6, the last PHPUnit for PHP 7.4, which does not read the PHP 8 attributes some tests use.
 - **Slower PHP.** PHP 8 is faster than PHP 7.4, often by a wide margin with OPcache and the JIT. A busy site gains

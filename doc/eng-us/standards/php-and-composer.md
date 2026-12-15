@@ -18,7 +18,7 @@ version numbers compare with Semantic Versioning. Each statement names the file 
 
 | Standard | Version | Status | Evidence (short) |
 |---|---|---|---|
-| Supported PHP versions | PHP 8.0 to 8.5 | **Complies** (tested) | `composer.json` `"php"`, `.github/workflows/quality.yml` job `php80`, `phpunit.yml` matrix 8.1 to 8.5 |
+| Supported PHP versions | PHP 8.0 to 8.6 | **Complies** (tested) | `composer.json` `"php"`, `.github/workflows/quality.yml` job `php80`, `phpunit.yml` matrix 8.1 to 8.6 |
 | PSR-1 Basic Coding Standard | PSR-1 | **Partly complies** | `<?php` tags, no side effects in class files; class names like `expHelpAudience` are not StudlyCaps |
 | PSR-2 / PSR-12 / PER Coding Style | PSR-12, PER-CS 2.0 | **Does not comply** (deliberately) | `phpcs.xml.dist` enforces the kernel's own style |
 | PSR-4 Autoloading | PSR-4 | **Does not comply** | no `psr-4` in `composer.json`; generated class maps `autoload/ezp_kernel.php` |
@@ -47,7 +47,7 @@ two of security fixes.
   and `symfony/polyfill-php81`, and from `lib/phpcompat.php`, which `autoload.php` loads only when
   `PHP_VERSION_ID < 80100`. Composer selects the extension packages per PHP version through the metapackage
   `se7enxweb/exponential-php-floor`.
-- Exponential Velocity, the application server, runs on PHP 8.0 to 8.5 from its release 0.0.4.54 and is in
+- Exponential Velocity, the application server, runs on PHP 8.0 to 8.6 from its release 0.0.4.54 and is in
   `require` at `~0.0.4.57` (until then it needed PHP 8.1 and was only in `suggest`).
 - Required PHP extensions in `composer.json`: `dom`, `libxml`, `mbstring`, `pcre`, `json`, `iconv`, `reflection`,
   `session`, `spl`, `simplexml`. Database and image extensions are in `suggest`.
@@ -63,7 +63,7 @@ two of security fixes.
 | PHPStan | 8.3 (analysis `phpVersion: 80100`) | `quality.yml`, `phpstan` |
 | Micro benchmark | 8.5 | `performance.yml`, `micro` |
 
-**Status: Complies** for PHP 8.0 to 8.5 (PHP 7.4 usable without support).
+**Status: Complies** for PHP 8.0 to 8.6 (PHP 7.4 usable without support).
 
 **Known gaps.**
 

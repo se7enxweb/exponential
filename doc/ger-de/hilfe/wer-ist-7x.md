@@ -318,7 +318,7 @@ beschrieben. Die Betriebssysteme sind unter [Unterstützte Betriebssysteme](betr
 
 | Schicht | Was Exponential verwendet | Quelle |
 |---|---|---|
-| Sprache | PHP 8.0 bis 8.5 (die `php`-Anforderung in `composer.json` erlaubt bis 8.8); Velocity läuft ab seinem Release 0.0.4.54 ebenfalls unter 8.0 bis 8.5 | README, „What version of PHP is required“; [composer.json](https://github.com/se7enxweb/exponential/blob/main/composer.json) |
+| Sprache | PHP 8.0 bis 8.6 (die `php`-Anforderung in `composer.json` erlaubt bis 8.8); Velocity läuft ab seinem Release 0.0.4.54 ebenfalls unter 8.0 bis 8.6 | README, „What version of PHP is required“; [composer.json](https://github.com/se7enxweb/exponential/blob/main/composer.json) |
 | Pakete | Composer: Der Kernel `se7enxweb/exponential` und seine Erweiterungen sind Composer-Pakete auf Packagist | README, „Important Notice“ |
 | Bibliotheken | Exponential Components, der Fork der Zeta Components, den 7x und die Exponential Foundation seit 6.0.15 pflegen (Archive, Cache, Datenbank, Feeds, Bildkonvertierung, Mail, WebDAV und mehr; Apache 2.0); davor die Zeta Components | composer.json; [Exponential Components](../funktionen/6.0/expcomponents.md) |
 | Installer | `se7enxweb/exponential-legacy-installer`, ein Composer-Plugin, das Erweiterungen in `extension/` ablegt | [Ökosystem](../geschichte/oekosystem.md) |

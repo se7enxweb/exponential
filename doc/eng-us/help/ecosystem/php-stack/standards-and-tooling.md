@@ -39,7 +39,7 @@ Source control and releases: [Source control and releases](../../../standards/so
 
 ## Checks
 
-The CI runs the test suite on PHP 8.1 to 8.5, checks that PHP 8.0 boots, and runs static analysis and style checks
+The CI runs the test suite on PHP 8.1 to 8.6, checks that PHP 8.0 boots, and runs static analysis and style checks
 ([Quality checks](../../../features/6.0/quality-checks.md), [CI](../../../bc/6.0/ci.md),
 [Testing and CI](../../../standards/testing-and-ci.md)).
 

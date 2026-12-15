@@ -19,7 +19,7 @@ Bearbeiten Sie `settings/setup.ini` nie selbst: Ein Update ersetzt die Datei. Sc
 
 ## MinimumVersion
 
-> Unterstützt: PHP 8.0 bis 8.5. Ohne Unterstützung nutzbar: PHP 7.4 (Exponential 6.0.15 und später).  
+> Unterstützt: PHP 8.0 bis 8.6. Ohne Unterstützung nutzbar: PHP 7.4 (Exponential 6.0.15 und später).  
 > MinimumVersion: Älteres PHP wird abgelehnt. SupportedVersion: darunter besteht die Prüfung mit einem  
 > Hinweis „nicht unterstützt“ (keine Zusage für Fehler- oder Sicherheitskorrekturen; die Funktionen, die PHP 8 brauchen, fehlen).  
 > doc/eng-us/help/why-exponential-supports-php-7-4.md  

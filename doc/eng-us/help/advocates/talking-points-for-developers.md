@@ -33,7 +33,7 @@ adjectives. Each point gives the sentence, the source, and something to try.
 |---|---|---|
 | "The content model is data, not code: content classes with attributes, defined in the administration." | [The content model and editing content](../../guides/content-model-and-editing.md) | **Setup > Classes** |
 | "Plain stack: PHP 8, Composer, a template language, INI settings, the database of your choice." | [Who is 7x?, The application stack](../who-is-7x.md#the-application-stack) | `composer show se7enxweb/exponential` |
-| "PHP 8.0 to 8.5 are supported, and CI runs the tests on 8.1 to 8.5." | [PHP versions](../who-is-the-exponential-foundation.md#php-versions), [CI](../../bc/6.0/ci.md) | Read the CI page |
+| "PHP 8.0 to 8.6 are supported, and CI runs the tests on 8.1 to 8.6." | [PHP versions](../who-is-the-exponential-foundation.md#php-versions), [CI](../../bc/6.0/ci.md) | Read the CI page |
 | "Git first: the recommended way is to install the kernel and every extension as Git clones with their full history." | [Develop with Git](../develop-with-git.md) | `git log` inside `extension/<name>` |
 | "Extensions add modules, classes, templates and settings; the RAD tools list 68 extension points and write a working extension for most of them." | [Extensions](../../guides/extensions.md), [RAD tools](../../features/6.0/rad-tools.md) | **Setup > RAD** |
 | "A REST API, versions 1 and 2, for apps and other systems." | [REST API v1 and v2](../../guides/rest-api-v1-and-v2.md) | A request in a terminal |

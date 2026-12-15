@@ -40,7 +40,7 @@ Sie enthält keinen Code der alten Erweiterung xrowmssql.
 | `kernel/clustering/dfssqlserver.php` | das Gateway, das `index_cluster.php` für `CLUSTER_STORAGE_BACKEND` `dfssqlserver` lädt |
 
 Gebraucht wird SQL Server 2017 oder neuer, oder Azure SQL Database bzw. Managed Instance, mit einer der PHP-Schichten
-des Treibers (unter Linux über Microsofts ODBC Driver 17 oder 18). PHP 7.4 ist nutzbar; PHP 8.0 bis 8.5 laufen sauber.
+des Treibers (unter Linux über Microsofts ODBC Driver 17 oder 18). PHP 7.4 ist nutzbar; PHP 8.0 bis 8.6 laufen sauber.
 Getestet mit SQL Server 2022 (Linux-Container), in der CI mit 2017, 2019, 2022 und 2025.
 
 Was SQL Server an den Tabellen ändert:

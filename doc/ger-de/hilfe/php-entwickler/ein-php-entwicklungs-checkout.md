@@ -29,7 +29,7 @@ Entwicklungswerkzeuge, die Git-Hooks und eine PHP-8.0-Binärdatei für Kompatibi
 
 | Werkzeug | Warum |
 |---|---|
-| PHP 8.0 oder neuer auf der Kommandozeile | der Kernel unterstützt 8.0 bis 8.5; PHPUnit 13 im installierten `vendor/` braucht 8.4 |
+| PHP 8.0 oder neuer auf der Kommandozeile | der Kernel unterstützt 8.0 bis 8.6; PHPUnit 13 im installierten `vendor/` braucht 8.4 |
 | Composer 2 | die Abhängigkeiten und die Entwicklungswerkzeuge |
 | Git | die Hooks und die änderungsbasierten Prüfungen vergleichen mit `origin/main` |
 | Node.js (optional) | `node --check` für geändertes JavaScript im pre-commit-Hook |

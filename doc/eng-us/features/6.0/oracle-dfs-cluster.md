@@ -43,7 +43,7 @@ later version).
 | `kernel/clustering/dfsoracle.php` | the gateway `index_cluster.php` loads for `CLUSTER_STORAGE_BACKEND` `dfsoracle` |
 
 Oracle Database 12.1 or later is needed (the lists use `OFFSET ... FETCH NEXT`), with the PHP extension `oci8` and an
-Oracle client (Instant Client). PHP 7.4 is usable; PHP 8.0 to 8.5 are clean. Tested on Oracle AI Database 26ai Free
+Oracle client (Instant Client). PHP 7.4 is usable; PHP 8.0 to 8.6 are clean. Tested on Oracle AI Database 26ai Free
 (23.26).
 
 Two things of Oracle shape the tables:
@@ -174,7 +174,7 @@ unit test 10 of 10, on PHP 8.5; the real `eZDFSFileHandler` on the backend, end 
 `exp:cluster:enable` runs them, a 2 MB file stored, fetched, copied, moved, deleted and purged, a view cache generated
 once by `processCache()` and read by the next request, kept in `ezdfsfile_cache`, expired by its name trunk; and the
 upgrade from the `ezoracle` extension's table (its old storage row read, stores and deletes on the `CHAR(1)` `expired`
-column, the old cache row gone). The backend and the gateway pass `php -l` on PHP 7.4 to 8.5.
+column, the old cache row gone). The backend and the gateway pass `php -l` on PHP 7.4 to 8.6.
 
 ## Limits
 

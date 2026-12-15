@@ -26,7 +26,7 @@ what runs, what blocks, and gives the command that reproduces each failing step 
 | Workflow | Runs | Jobs | Blocks |
 |---|---|---|---|
 | Quality (`quality.yml`) | every push to `main` and every pull request | syntax, manifest, commit messages, code style (PHP 8.3); PHPStan (8.3); code style sniff tests (8.4); PHP 8.0 syntax and boot | yes; code style is a warning, the manifest a warning on pull requests |
-| PHPUnit (`phpunit.yml`) | every push and pull request | PHPUnit without a database on PHP 8.1 to 8.5; database tests on MySQL 8.0 and PostgreSQL 15 (PHP 8.3) | yes |
+| PHPUnit (`phpunit.yml`) | every push and pull request | PHPUnit without a database on PHP 8.1 to 8.6; database tests on MySQL 8.0 and PostgreSQL 15 (PHP 8.3) | yes |
 | Performance (`performance.yml`) | changes to PHP, templates, settings or the benchmark | micro benchmark (PHP 8.5) against `tests/benchmark/baseline.json` | no |
 | CI health (`ci-health.yml`) | Mondays, and by hand | a report of pass rates and flaky tests | no |
 

@@ -41,7 +41,7 @@ Counted again on 19 October 2026 with the command in the third column; the first
 | Locale files (content languages and countries) | 368, of which 43 are right to left | [Languages](../../languages.md) |
 | Administration translations | 71, all of them complete (26 October 2026) | [Languages](../../languages.md) |
 | Supported databases | 6 | README, "Requirements" |
-| Supported PHP versions | 8.0 to 8.5 | README; [PHP versions](../who-is-the-exponential-foundation.md#php-versions) |
+| Supported PHP versions | 8.0 to 8.6 | README; [PHP versions](../who-is-the-exponential-foundation.md#php-versions) |
 
 ## The Velocity measurements
 

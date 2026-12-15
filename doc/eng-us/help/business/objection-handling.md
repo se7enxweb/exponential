@@ -65,7 +65,7 @@ not state that" over a guess.
 | "Is it still maintained?" | Fifteen 6.0.x releases from 1 January 2024 to 7 June 2026, followed by the current 6.0.15 line; CI on every push | [Who is 7x?, The 6.0.x releases](../who-is-7x.md#the-60x-releases), [CI](../../bc/6.0/ci.md) |
 | "Will it last?" | A code base kept since 1999, a company and a nonprofit behind it, and a GPL license that keeps the code available to everyone | `COPYRIGHT.md`, [Who is the Exponential Foundation?](../who-is-the-exponential-foundation.md) |
 | "Who supports us?" | Documented commitments for PHP, security fixes, releases and documentation; service contracts from 7x or any provider; community places | [The support commitment](../who-is-the-exponential-foundation.md#the-support-commitment) |
-| "Which PHP versions?" | PHP 8.0 to 8.5, Velocity included (from its release 0.0.4.54) | [PHP versions](../who-is-the-exponential-foundation.md#php-versions) |
+| "Which PHP versions?" | PHP 8.0 to 8.6, Velocity included (from its release 0.0.4.54) | [PHP versions](../who-is-the-exponential-foundation.md#php-versions) |
 | "We will be locked in." | GPL code, seven databases, almost any operating system, documented moves between databases | [Comparing Exponential factually](comparing-exponential-factually.md#no-lock-in-point-by-point) |
 | "Nobody knows this system." | The sources do not count developers; they document the stack and a lot of free learning material | [Skills](#skills-can-we-find-people-who-know-it) |
 | "Upgrades are risky." | Published versions never change; update files per database; an upgrade check in the administration | [Upgrading](../../install/11-upgrading.md), [The upgrade check](../../guides/upgrade-check.md) |
@@ -143,7 +143,7 @@ The project "does not publish one 'support policy' document"; its commitments ar
 | Kind of support | What exists | Source |
 |---|---|---|
 | Security fixes | On `main`, released with the next 6.0.x | [Security fixes](../who-is-the-exponential-foundation.md#security-fixes) |
-| PHP compatibility | 8.0 to 8.5, with CI on 8.1 to 8.5 and a boot check on 8.0 | [PHP versions](../who-is-the-exponential-foundation.md#php-versions) |
+| PHP compatibility | 8.0 to 8.6, with CI on 8.1 to 8.6 and a boot check on 8.0 | [PHP versions](../who-is-the-exponential-foundation.md#php-versions) |
 | Release discipline | Published versions never change; the last position counts on | [Releases and version numbers](../who-is-the-exponential-foundation.md#releases-and-version-numbers) |
 | Documentation | In the repository, free under the GNU FDL, shown in the administration | [Help system](../../features/6.0/help-system.md) |
 | Bug reports | The Exponential issue tracker, and the **Report an error** page of the help (`/exphelp/report`) | [When something goes wrong](../when-something-goes-wrong.md) |
@@ -157,7 +157,7 @@ report, "within one business day" (`SECURITY.md`). Service levels belong in a co
 
 | Objection | Answer | Source |
 |---|---|---|
-| "It needs an old PHP." | Supported: PHP 8.0 to 8.5. Usable without support: PHP 7.4 (Exponential 6.0.15 and later); `composer.json` allows up to 8.8. | [PHP versions](../who-is-the-exponential-foundation.md#php-versions) |
+| "It needs an old PHP." | Supported: PHP 8.0 to 8.6. Usable without support: PHP 7.4 (Exponential 6.0.15 and later); `composer.json` allows up to 8.8. | [PHP versions](../who-is-the-exponential-foundation.md#php-versions) |
 | "We run Red Hat Enterprise Linux 9 with its stock PHP." | PHP 8.0, the stock PHP of RHEL 9 and its rebuilds, runs it under Apache, PHP-FPM or Velocity (from Velocity 0.0.4.54). | `README.md`, [PHP 8.0 support](../../bc/6.0/php-8.0-support.md) |
 | "We are still on PHP 7.4." | 6.0.15 is usable on PHP 7.4 again, without support, as a bridge; 7x still recommends moving to PHP 8. | `README.md` |
 | "The interface looks dated." | admin4, with light and dark mode; jQuery 4 and TinyMCE 8 in the 6.0.15 line; AdminUI as an alternative look. | [The admin4 design](../../features/6.0/admin4-design.md), [October 2026](../../history/2026/2026-10.md), [AdminUI](../../features/6.0/exp-adminui.md) |

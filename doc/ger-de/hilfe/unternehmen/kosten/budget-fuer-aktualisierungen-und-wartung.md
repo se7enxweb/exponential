@@ -67,9 +67,9 @@ Verwenden Sie den Wartungsmodus für die Minuten, in denen die Website offline s
 
 ## PHP- und Serveraktualisierungen
 
-- Exponential unterstützt PHP 8.0 bis 8.5, ebenso Velocity ab seinem Release 0.0.4.54 (`README.md`, „What version of
+- Exponential unterstützt PHP 8.0 bis 8.6, ebenso Velocity ab seinem Release 0.0.4.54 (`README.md`, „What version of
   PHP is required“).
-- Die Testsuite läuft bei jedem Push auf PHP 8.1 bis 8.5 und prüft, dass 8.0 startet
+- Die Testsuite läuft bei jedem Push auf PHP 8.1 bis 8.6 und prüft, dass 8.0 startet
   ([Wer ist die Exponential Foundation?](../../wer-ist-die-exponential-foundation.md#die-zusage-zur-unterstützung)).
 - Die README empfiehlt, „the latest version of PHP available on your OS“ zu verwenden (die neueste auf Ihrem
   Betriebssystem verfügbare PHP-Version).

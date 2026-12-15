@@ -29,7 +29,7 @@ Schreiben Sie es in die README, als kleine Tabelle:
 | | Unterstützt |
 |---|---|
 | Exponential | 6.0.14 und später |
-| PHP | 8.0 bis 8.5 |
+| PHP | 8.0 bis 8.6 |
 | Datenbanken | SQLite, MySQL, MariaDB, PostgreSQL |
 
 und halten Sie `composer.json` im Gleichschritt ([Composer und Packagist](composer-und-packagist.md)). Benutzer können

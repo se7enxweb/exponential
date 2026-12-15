@@ -114,7 +114,7 @@ mit ihren Fork-Namen (`se7enxweb/expcomponents-base ~1.8`, nicht `zetacomponents
 - **Fork:** `se7enxweb/expcomponents-archive`, [Repository](https://github.com/se7enxweb/expcomponents-archive),
   ersetzt `zetacomponents/archive`. Vom Kernel seit 2026-11-03 verlangt (`~1.5.2`, seit 2026-11-06 `~1.5.3`). Release 1.5.2 (vom Original 1.5.1):
   keine Deprecations unter PHP 8.4 und 8.5, GNU-tar-Einträge mit langen Namen oder langen Links werden wieder
-  entpackt, Tests auf PHP 7.4 bis 8.5.
+  entpackt, Tests auf PHP 7.4 bis 8.6.
 
 ## authentication
 

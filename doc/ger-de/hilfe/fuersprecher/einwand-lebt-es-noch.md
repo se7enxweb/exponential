@@ -36,7 +36,7 @@ hat, das Projekt zu verfolgen, hat allen Grund zu fragen.
 |---|---|
 | 6.0.0 am 1. Januar 2024 bis 6.0.14 am 7. Juni 2026: fünfzehn Releases; 6.0.15 ist die aktuelle Linie | [Wer ist 7x?, Die Releases 6.0.x](../wer-ist-7x.md#die-releases-60x) |
 | „6556 Änderungen im Änderungsbuch in 53 Repositorys seit Dezember 2023“ | [Mit Einwänden umgehen, Wird es gepflegt?](../geschaeft/einwandbehandlung.md#wird-es-gepflegt) |
-| Tests laufen bei jedem Push und Pull Request, auf PHP 8.1 bis 8.5 | [CI](../../bc/6.0/ci.md), [PHP-Versionen](../wer-ist-die-exponential-foundation.md#php-versionen) |
+| Tests laufen bei jedem Push und Pull Request, auf PHP 8.1 bis 8.6 | [CI](../../bc/6.0/ci.md), [PHP-Versionen](../wer-ist-die-exponential-foundation.md#php-versionen) |
 | Was die aktuelle Linie hinzufügt: Velocity, admin4, Prüfprotokoll, Layouts, Exponential Intelligence, die Hilfe | [Änderungsprotokoll 6.0.15](../../../changelogs/6.0/6.0.15.md) |
 | Jeder Monat Arbeit wird in der Geschichte erzählt | [Die Geschichte](../../geschichte/README.md) |
 | Ein Unternehmen leitet es (7x), und eine gemeinnützige Organisation betreibt es (die Exponential Foundation, gegründet 2026) | [Die Foundation und 7x](../wer-ist-die-exponential-foundation.md#die-foundation-und-7x) |

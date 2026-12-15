@@ -83,7 +83,7 @@ a shared administrator account. Check the browser console and `var/log/csp.log` 
 
 ## The kernel's CI as a model
 
-The kernel's `phpunit.xml` has 23 suites; GitHub Actions run them on PHP 8.1 to 8.5 without a database and on MySQL
+The kernel's `phpunit.xml` has 23 suites; GitHub Actions run them on PHP 8.1 to 8.6 without a database and on MySQL
 and PostgreSQL with one, plus syntax, PHPStan, code style and a PHP 8.0 boot test. `tests/test-map.json` maps source
 files to their tests, so a change runs only its own tests before a push ([Testing and CI standard](../../standards/testing-and-ci.md),
 [Continuous integration for extensions](../creators/app-creators/ci-for-extensions.md)).

@@ -74,7 +74,7 @@ Was die Continuous Integration des Projekts bei jedem Push ausführt
 
 | Datenbank | In der CI des Projekts |
 |---|---|
-| SQLite 3 | Unit-Tests des Treibers, unter PHP 8.1 bis 8.5 |
+| SQLite 3 | Unit-Tests des Treibers, unter PHP 8.1 bis 8.6 |
 | PostgreSQL | Datenbanktests gegen PostgreSQL 15 |
 | MongoDB | Unit-Tests des Adapters ohne Server |
 | MariaDB | Nicht direkt; indirekt durch den MySQL-Job abgedeckt (derselbe Treiber) |

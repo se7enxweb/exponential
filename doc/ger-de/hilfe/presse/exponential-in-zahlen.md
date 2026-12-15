@@ -41,7 +41,7 @@ unter [Wer ist 7x?, 7x in Zahlen](../wer-ist-7x.md#7x-in-zahlen).
 | Locale-Dateien (Inhaltssprachen und Länder) | 368, davon 43 von rechts nach links | [Sprachen](../../sprachen.md) |
 | Übersetzungen der Administration | 71, alle vollständig (26. Oktober 2026) | [Sprachen](../../sprachen.md) |
 | Unterstützte Datenbanken | 6 | README, „Requirements“ |
-| Unterstützte PHP-Versionen | 8.0 bis 8.5 | README; [PHP-Versionen](../wer-ist-die-exponential-foundation.md#php-versionen) |
+| Unterstützte PHP-Versionen | 8.0 bis 8.6 | README; [PHP-Versionen](../wer-ist-die-exponential-foundation.md#php-versionen) |
 
 ## Die Velocity-Messungen
 

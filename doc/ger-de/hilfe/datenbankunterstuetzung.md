@@ -1126,7 +1126,7 @@ Verwenden Sie eine Serverversion, für die Ihr Anbieter noch Sicherheitskorrektu
 damit der Assistent einen alten Server nicht von vornherein ablehnt; sie sind kein Versprechen, dass ein Server dieses
 Alters mit den aktuellen Treibern funktioniert.
 
-**PHP.** Exponential 6.0.x läuft auf PHP 8.0 bis 8.5 (PHP 7.4 ohne Support nutzbar) (`composer.json`,
+**PHP.** Exponential 6.0.x läuft auf PHP 8.0 bis 8.6 (PHP 7.4 ohne Support nutzbar) (`composer.json`,
 `"php": "^7.4 || ... || ^8.8"`). Die Datenbanktreiber folgen diesem Bereich mit diesen Ausnahmen: Der MongoDB-Adapter
 braucht PHP 8.2 oder neuer, und Firebird braucht das `pdo_firebird` von PHP 8.4 oder neuer. Velocity, der empfohlene
 Webserver, braucht PHP 8.0. Siehe [Kapitel 2](../installation/02-voraussetzungen.md#22-php).
@@ -1432,7 +1432,7 @@ Versionen, PHP-Erweiterung, Installer, Clustering, CI und Stand jeder Datenbank 
 
 | Engine | Versionen | PHP-Erweiterung | Installer | Cluster (DFS-Metadaten) | Bei jedem Push in der CI getestet | Stand |
 |---|---|---|---|---|---|---|
-| SQLite 3 | 3.33 und neuer | `sqlite3` | Setup-Assistent (Standard), Kickstarter, `exp:install` (Standard) | nur ein Rechner (`expDFSFileHandlerSQLiteBackend`) | Treibertests auf PHP 8.1 bis 8.5; das DFS-Backend | unterstützt, der Standard; mehrere Knoten mit LiteFS ([ein Schreiber, Lesereplikate](../funktionen/6.0/sqlite-datenbank.md#mehrere-server-litefs-und-litestream)) |
+| SQLite 3 | 3.33 und neuer | `sqlite3` | Setup-Assistent (Standard), Kickstarter, `exp:install` (Standard) | nur ein Rechner (`expDFSFileHandlerSQLiteBackend`) | Treibertests auf PHP 8.1 bis 8.6; das DFS-Backend | unterstützt, der Standard; mehrere Knoten mit LiteFS ([ein Schreiber, Lesereplikate](../funktionen/6.0/sqlite-datenbank.md#mehrere-server-litefs-und-litestream)) |
 | PostgreSQL | 13 bis 19 | `pgsql` | Setup-Assistent, Kickstarter, `exp:install` | beliebig viele Server (`expDFSFileHandlerPostgresqlBackend`), Lesereplikate | 13, 15, 18 und 19 für die Site, 13 bis 19 für das DFS-Backend | unterstützt, der empfohlene Server |
 | MongoDB | 6.0 und neuer, PHP 8.2 und neuer | `mongodb` und die Bibliothek `mongodb/mongodb` | Setup-Assistent, Kickstarter, `exp:install` | beliebig viele Server, ein Server oder ein Replica Set (`expDFSFileHandlerMongoDBBackend`, 5.0 und neuer) | Adaptertests; MongoDB 7 und 8.0 in den Datenbank- und DFS-Jobs | unterstützt |
 | MariaDB | Versionen, die Ihr Anbieter noch pflegt | `mysqli` | Setup-Assistent, Kickstarter, `exp:install` | beliebig viele Server (MySQLi-Backend), Lesereplikate | eine ganze Site über ODBC auf 11.4; die Jobs für MySQL 8.0 (derselbe Treiber); 11.8 im Test des Container-Images (nächtlich) | unterstützt |

@@ -34,7 +34,7 @@ and the support commitment in [Who is the Exponential Foundation?](../../../who-
 | later 8.x | accepted by `composer.json` but not yet released or tested |
 
 Source: [2. Requirements, PHP versions](../../../../install/02-requirements.md#versions). The continuous integration
-runs the test suite on PHP 8.1 to 8.5 and checks that 8.0 still boots
+runs the test suite on PHP 8.1 to 8.6 and checks that 8.0 still boots
 ([Who is the Exponential Foundation?](../../../who-is-the-exponential-foundation.md#php-versions)).
 
 PHP itself has a published support schedule ([php.net: supported versions](https://www.php.net/supported-versions.php)).

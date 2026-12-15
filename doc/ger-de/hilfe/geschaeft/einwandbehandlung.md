@@ -68,7 +68,7 @@ Antwort. Ein Käufer, der Ihre Antwort prüft und sie zutreffend findet, vertrau
 | „Wird es noch gepflegt?“ | Fünfzehn 6.0.x-Releases vom 1. Januar 2024 bis zum 7. Juni 2026, 6.0.15 als aktuelle Linie; CI bei jedem Push | [Wer ist 7x?, Die 6.0.x-Releases](../wer-ist-7x.md#die-releases-60x), [CI](../../bc/6.0/ci.md) |
 | „Wird es Bestand haben?“ | Eine seit 1999 gepflegte Codebasis, ein Unternehmen und eine gemeinnützige Organisation dahinter und eine GPL-Lizenz, die den Code für alle verfügbar hält | `COPYRIGHT.md`, [Wer ist die Exponential Foundation?](../wer-ist-die-exponential-foundation.md) |
 | „Wer unterstützt uns?“ | Dokumentierte Zusagen zu PHP, Sicherheitskorrekturen, Releases und Dokumentation; Serviceverträge von 7x oder jedem anderen Anbieter; Orte der Community | [Die Support-Zusage](../wer-ist-die-exponential-foundation.md#die-zusage-zur-unterstützung) |
-| „Welche PHP-Versionen?“ | PHP 8.0 bis 8.5, einschließlich Velocity (ab seinem Release 0.0.4.54) | [PHP-Versionen](../wer-ist-die-exponential-foundation.md#php-versionen) |
+| „Welche PHP-Versionen?“ | PHP 8.0 bis 8.6, einschließlich Velocity (ab seinem Release 0.0.4.54) | [PHP-Versionen](../wer-ist-die-exponential-foundation.md#php-versionen) |
 | „Wir werden gebunden sein.“ | GPL-Code, sieben Datenbanken, fast jedes Betriebssystem, dokumentierte Umzüge zwischen Datenbanken | [Exponential sachlich vergleichen](exponential-sachlich-vergleichen.md#keine-herstellerbindung-punkt-für-punkt) |
 | „Niemand kennt dieses System.“ | Die Quellen zählen keine Entwickler; sie dokumentieren den Technologie-Stack und viel freies Lernmaterial | [Fachkräfte](#fachkräfte-finden-wir-leute-die-es-kennen) |
 | „Upgrades sind riskant.“ | Veröffentlichte Versionen ändern sich nie; Update-Dateien je Datenbank; eine Upgrade-Prüfung in der Administration | [Upgrade](../../installation/11-aktualisieren.md), [Die Upgrade-Prüfung](../../anleitungen/upgrade-pruefung.md) |
@@ -149,7 +149,7 @@ Stellen Sie sie als Tabelle dar:
 | Art des Supports | Was es gibt | Quelle |
 |---|---|---|
 | Sicherheitskorrekturen | Auf `main`, veröffentlicht mit der nächsten 6.0.x | [Sicherheitskorrekturen](../wer-ist-die-exponential-foundation.md#sicherheitskorrekturen) |
-| PHP-Kompatibilität | 8.0 bis 8.5, mit CI unter 8.1 bis 8.5 und einer Startprüfung unter 8.0 | [PHP-Versionen](../wer-ist-die-exponential-foundation.md#php-versionen) |
+| PHP-Kompatibilität | 8.0 bis 8.6, mit CI unter 8.1 bis 8.6 und einer Startprüfung unter 8.0 | [PHP-Versionen](../wer-ist-die-exponential-foundation.md#php-versionen) |
 | Disziplin bei Releases | Veröffentlichte Versionen ändern sich nie; die letzte Stelle zählt weiter | [Releases und Versionsnummern](../wer-ist-die-exponential-foundation.md#releases-und-versionsnummern) |
 | Dokumentation | Im Repository, frei unter der GNU FDL, in der Administration angezeigt | [Hilfesystem](../../funktionen/6.0/hilfesystem.md) |
 | Fehlermeldungen | Der Issue-Tracker von Exponential und die Seite **Fehler melden** der Hilfe (`/exphelp/report`) | [Wenn etwas schiefgeht](../wenn-etwas-schiefgeht.md) |
@@ -164,7 +164,7 @@ mit einem Anbieter.
 
 | Einwand | Antwort | Quelle |
 |---|---|---|
-| „Es braucht ein altes PHP.“ | PHP 8.0 bis 8.5 werden unterstützt; 7.4 ist ab 6.0.15 ohne Support nutzbar; `composer.json` erlaubt bis 8.8. | [PHP-Versionen](../wer-ist-die-exponential-foundation.md#php-versionen) |
+| „Es braucht ein altes PHP.“ | PHP 8.0 bis 8.6 werden unterstützt; 7.4 ist ab 6.0.15 ohne Support nutzbar; `composer.json` erlaubt bis 8.8. | [PHP-Versionen](../wer-ist-die-exponential-foundation.md#php-versionen) |
 | „Wir betreiben Red Hat Enterprise Linux 9 mit seinem mitgelieferten PHP.“ | PHP 8.0, das mitgelieferte PHP von RHEL 9 und seinen Nachbauten, betreibt es unter Apache, PHP-FPM oder Velocity (ab Velocity 0.0.4.54). | `README.md`, [Unterstützung für PHP 8.0](../../bc/6.0/php-8.0-unterstuetzung.md) |
 | „Wir sind noch auf PHP 7.4.“ | 6.0.15 ist unter PHP 7.4 wieder nutzbar, ohne Support, als Brücke; 7x empfiehlt weiterhin den Wechsel auf PHP 8. | `README.md` |
 | „Die Oberfläche wirkt veraltet.“ | admin4 mit hellem und dunklem Modus; jQuery 4 und TinyMCE 8 in der 6.0.15-Linie; AdminUI als alternatives Erscheinungsbild. | [Das Design admin4](../../funktionen/6.0/admin4-design.md), [Oktober 2026](../../geschichte/2026/2026-10.md), [AdminUI](../../funktionen/6.0/exp-adminui.md) |

@@ -174,7 +174,7 @@ Zeilen `WARNING: ...` ausgegeben; mit `--output=-` gehen sie nach stderr, damit 
 
 Das Prüfskript `bin/check.sh` ist die Freigabeprüfung der Release (Lint, Übersetzungen, doppelte
 Quellen, PHPStan Level 8, Unit-Tests, Voraussetzungen, CLI-, View- und POST-Tests);
-`.github/workflows/check.yml` führt es auf PHP 8.1 bis 8.5 aus. Es braucht
+`.github/workflows/check.yml` führt es auf PHP 8.1 bis 8.6 aus. Es braucht
 `EXPONENTIAL_ROOT`, das auf ein Exponential-Wurzelverzeichnis zeigt.
 
 ## Siehe auch

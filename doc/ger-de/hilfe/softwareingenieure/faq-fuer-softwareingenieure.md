@@ -21,8 +21,8 @@ Kurze Antworten, jeweils mit der Seite, die die Details enthält.
 
 ## Plattform
 
-**Welche PHP-Versionen?** PHP 8.0 bis 8.5. Die CI prüft jede Datei mit PHP 8.0 und startet den Kernel damit; PHPUnit
-läuft auf 8.1 bis 8.5 ([CI-Gates](ci-gates.md)).
+**Welche PHP-Versionen?** PHP 8.0 bis 8.6. Die CI prüft jede Datei mit PHP 8.0 und startet den Kernel damit; PHPUnit
+läuft auf 8.1 bis 8.6 ([CI-Gates](ci-gates.md)).
 
 **Baut es auf Symfony oder Laravel auf?** Nein. Der Kernel ist ein eigenes Framework. Die Symfony-Plattformprodukte binden
 ihn über die Legacy Bridge ein ([Symfony und die Legacy Bridge](../ersteller/anwendungsentwickler/symfony-und-die-legacy-bridge.md)).

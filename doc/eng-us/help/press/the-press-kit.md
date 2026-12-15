@@ -107,7 +107,7 @@ and later. Facts you can print, each with its source:
 | Fact | Source |
 |---|---|
 | Velocity is part of Exponential as of 6.0.15 and installed with every copy by `composer install` | [Velocity is part of Exponential 6.0.15](../velocity-is-part-of-exponential-6-0-15.md); `composer.json` |
-| Velocity runs on PHP 8.0 to 8.5, the stock PHP 8.0 of Red Hat Enterprise Linux 9 included | [PHP 8.0 support](../../bc/6.0/php-8.0-support.md) |
+| Velocity runs on PHP 8.0 to 8.6, the stock PHP 8.0 of Red Hat Enterprise Linux 9 included | [PHP 8.0 support](../../bc/6.0/php-8.0-support.md) |
 | Velocity is the recommended engine for every stage; FrankenPHP is the production-ready alternative; Apache and nginx keep working | [Velocity engines](../../bc/6.0/velocity-engines.md) |
 | The project describes it as a turning point, a cornerstone and a capstone: a new level of application system integration, with even greater features out of the box in the core product | [Velocity is part of Exponential 6.0.15](../velocity-is-part-of-exponential-6-0-15.md#why-it-is-a-turning-point) |
 | Exponential is one working stack, not just a framework: server, RAD platform, CMS, digital experience and e-commerce | [One stack, not just a framework](../velocity-is-part-of-exponential-6-0-15.md#one-stack-not-just-a-framework) |

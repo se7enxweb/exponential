@@ -50,7 +50,7 @@ Public License version 2, or any later version).
 | `kernel/clustering/dfssqlite.php` | the gateway `index_cluster.php` loads for `CLUSTER_STORAGE_BACKEND` `dfssqlite` |
 
 SQLite 3.24 or later is needed (`INSERT ... ON CONFLICT DO UPDATE`), with the PHP extension `pdo_sqlite`. PHP 7.4 is
-usable; PHP 8.0 to 8.5 are clean (on PHP 8.4 and later the driver's constants of `Pdo\Sqlite` are used, so PHP 8.5
+usable; PHP 8.0 to 8.6 are clean (on PHP 8.4 and later the driver's constants of `Pdo\Sqlite` are used, so PHP 8.5
 reports no deprecation).
 
 ## How it locks: one writer at a time

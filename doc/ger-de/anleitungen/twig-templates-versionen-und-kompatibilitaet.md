@@ -65,7 +65,7 @@ PHP 8.1 bis 8.3 auf das Kernel-Release v6.0.14 aus und fand für 3.x und 4.6.x a
 Menge. Floor 1.2.5 und 1.3.5 verlangen `twig/twig` `^3.27 || ~3.19.1`: Der Fork, der `twig/twig` 3.19.1 ersetzt,
 erfüllt die zweite Hälfte; `twig/twig` 3.19 von upstream nie, da seine Sicherheitshinweise es sperren. Ohne eine solche
 Plattform installiert Composer weiterhin `twig/twig` 3.27 oder neuer. Geprüft mit Composer 2.10.3 und eingeschalteter
-Sicherheitssperre am 31. Oktober 2026: Der Kernel allein installiert auf PHP 8.1 bis 8.5 `twig/twig` 3.30.0; 3.x auf
+Sicherheitssperre am 31. Oktober 2026: Der Kernel allein installiert auf PHP 8.1 bis 8.6 `twig/twig` 3.30.0; 3.x auf
 PHP 8.1 installiert den aktuellen Code des Kernels mit `se7enxweb/twig` 3.19.1.
 
 Die Brücke kompiliert Templates im Modus `use_yield` von Twig und kennzeichnet ihre Knoten als yield-fähig, was Twig ab

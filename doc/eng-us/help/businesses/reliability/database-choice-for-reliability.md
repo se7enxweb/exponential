@@ -72,7 +72,7 @@ What the project's continuous integration runs on every push
 
 | Database | In the project's CI |
 |---|---|
-| SQLite 3 | Driver unit tests, on PHP 8.1 to 8.5 |
+| SQLite 3 | Driver unit tests, on PHP 8.1 to 8.6 |
 | PostgreSQL | Database tests against PostgreSQL 15 |
 | MongoDB | Adapter unit tests without a server |
 | MariaDB | Not directly; covered indirectly by the MySQL job (same driver) |

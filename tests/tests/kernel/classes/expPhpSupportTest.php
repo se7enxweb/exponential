@@ -1,6 +1,6 @@
 <?php
 /**
- * expPhpSupport: supported PHP 8.0 to 8.5, PHP 7.4 usable without support, older refused; and the setup's PHP check.
+ * expPhpSupport: supported PHP 8.0 to 8.6, PHP 7.4 usable without support, older refused; and the setup's PHP check.
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -23,7 +23,7 @@ class expPhpSupportTest extends PHPUnit\Framework\TestCase
         $notice = expPhpSupport::notice( '7.4.33' );
         $this->assertStringContainsString( 'PHP 7.4.33 is not supported', $notice );
         $this->assertStringContainsString( 'without support', $notice );
-        $this->assertStringContainsString( 'Supported: PHP 8.0 to 8.5. Usable without support: PHP 7.4 (Exponential 6.0.15 and later).', $notice );
+        $this->assertStringContainsString( 'Supported: PHP 8.0 to 8.6. Usable without support: PHP 7.4 (Exponential 6.0.15 and later).', $notice );
         $this->assertSame( '', expPhpSupport::notice( '8.0.30' ) );
         $this->assertStringContainsString( 'too old', expPhpSupport::notice( '7.3.0' ) );
     }

@@ -39,8 +39,8 @@ den Einzelheiten.
 ## Plattform und Sprache
 
 **Welche PHP-Versionen muss mein Code unterstützen?**
-PHP 8.0 bis 8.5 (PHP 7.4 ohne Support nutzbar). PHP 8.0 ist die älteste, weil es das Standard-PHP von RHEL 9 ist
-([Unterstützte PHP-Versionen: 8.0 bis 8.5](unterstuetzte-php-versionen.md)).
+PHP 8.0 bis 8.6 (PHP 7.4 ohne Support nutzbar). PHP 8.0 ist die älteste, weil es das Standard-PHP von RHEL 9 ist
+([Unterstützte PHP-Versionen: 8.0 bis 8.6](unterstuetzte-php-versionen.md)).
 
 **Darf ich Enums, readonly-Eigenschaften oder `foo(...)` verwenden?**
 Nicht in Code, der mit oder für Exponential ausgeliefert wird: PHP 8.0 kann sie nicht parsen

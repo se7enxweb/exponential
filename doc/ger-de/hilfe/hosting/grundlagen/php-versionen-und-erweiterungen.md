@@ -122,7 +122,7 @@ dnf install php php-fpm php-mysqlnd php-gd php-intl php-mbstring php-xml php-pdo
 diesem mitgelieferten 8.0 (ab Release 0.0.4.54; das el9-rpm installiert sich ohne Modul-Stream). Für ein neueres PHP
 wechseln Sie auf einen anderen Modul-Stream (`dnf module reset php`, `dnf module enable php:8.3`, `dnf distro-sync`).
 Unter RHEL 8 (Standard-PHP 7.2) aktivieren Sie zuerst `php:8.0`. Das
-Remi-Repository stellt 8.0 bis 8.5 bereit; PECL-Erweiterungen und `oci8` kommen aus EPEL, von Remi oder vom Hersteller.
+Remi-Repository stellt 8.0 bis 8.6 bereit; PECL-Erweiterungen und `oci8` kommen aus EPEL, von Remi oder vom Hersteller.
 
 **Debian und Ubuntu.** Pakete heißen `php<version>-<extension>`: `php8.3-xml`, `php8.3-mbstring`, `php8.3-intl`,
 `php8.3-common`, `php8.3-sqlite3`, `php8.3-mysql`, `php8.3-pgsql`, `php8.3-gd`, `php8.3-curl`, `php8.3-opcache`;

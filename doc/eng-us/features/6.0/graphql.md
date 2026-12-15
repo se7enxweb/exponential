@@ -1953,7 +1953,7 @@ taken out on 31 October 2026):
 
 | Installation | GraphQL library it installs | The GraphQL API of the kernel |
 |---|---|---|
-| The kernel on its own (`composer create-project`, or a checkout and `composer install`), PHP 7.4 to 8.5 | `webonyx/graphql-php` 15 (through `require-dev`) | available |
+| The kernel on its own (`composer create-project`, or a checkout and `composer install`), PHP 7.4 to 8.6 | `webonyx/graphql-php` 15 (through `require-dev`) | available |
 | The kernel installed with `--no-dev` | none | unavailable until `composer require webonyx/graphql-php:^15.32.3` |
 | Exponential Platform Legacy 4.6.x on PHP 8.0 and later, Platform Legacy 5.x | `webonyx/graphql-php` 15 (the platform's) | available |
 | Exponential Platform Legacy 4.6.x on PHP 7.4 | `se7enxweb/graphql-php` 14.11 (the platform's) | unavailable: another major version |

@@ -89,7 +89,7 @@ collected on [The support commitment](../who-is-the-exponential-foundation.md#th
 | Older lines | 5.x, 4.x, 3.x and older are not supported | SECURITY.md |
 | Released 6.0.x tags | Fixed by upgrading to the newest 6.0.x | SECURITY.md |
 | Security reports | Private; "You can expect a first answer within one business day" | SECURITY.md |
-| PHP | 8.0 to 8.5 supported; 7.4 usable without support from 6.0.15; CI tests 8.1 to 8.5 and checks that 8.0 boots | [PHP versions](../who-is-the-exponential-foundation.md#php-versions) |
+| PHP | 8.0 to 8.6 supported; 7.4 usable without support from 6.0.15; CI tests 8.1 to 8.6 and checks that 8.0 boots | [PHP versions](../who-is-the-exponential-foundation.md#php-versions) |
 
 Two planning consequences:
 

@@ -303,7 +303,7 @@ Exit-Codes: 0 PASS, 1 FAIL, 2 Aufruffehler. `bin/php/tron-schema.php` gibt das S
 | | |
 |---|---|
 | Exponential | der 6.x-Kernel; erprobt auf 6.0.15 |
-| PHP | 7.4 bis 8.5, jede Version getestet |
+| PHP | 7.4 bis 8.6, jede Version getestet |
 | Datenbanken | MariaDB / MySQL, PostgreSQL und SQLite für Trons eigene Tabellen; Oracle und MongoDB sind geplant, die übrigen Datenbanken von 6.0.15 werden für Trons Tabellen noch nicht unterstützt |
 | Laufzeitumgebungen | Apache mit PHP-FPM und Velocity erprobt; nginx mit PHP-FPM sollte funktionieren |
 | MCP | 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05 |

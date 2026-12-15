@@ -24,7 +24,7 @@ Site/server: <name>        Month: <yyyy-mm>        Checked by: <name>
       [Kunden-Websites aktualisieren](../betrieb/kunden-websites-aktualisieren.md)).
 - [ ] Updates von Erweiterungen geprüft, wo Sie sie verwalten ([Automatische Updates mit ezupdate](../betrieb/automatische-updates-mit-ezupdate.md)).
 - [ ] Sicherheitsupdates von Betriebssystem und PHP eingespielt.
-- [ ] Die PHP-Version wird noch von ihren Betreuern und von Exponential unterstützt (8.0 bis 8.5).
+- [ ] Die PHP-Version wird noch von ihren Betreuern und von Exponential unterstützt (8.0 bis 8.6).
 
 ## Backups
 

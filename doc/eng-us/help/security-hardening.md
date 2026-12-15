@@ -339,7 +339,7 @@ text, one per line.
 
 **Since Exponential 6.0.15 it is part of the default installation.** The root `composer.json` requires the extension
 `exp_request_shield` (`se7enxweb/exp_request_shield`), which bundles request-shield 0.4.0 together with a PHP 7.4 build
-of the same files (PHP 7.4 to 8.5), the Exponential rules, and **Setup** > **Request shield** in the administration.
+of the same files (PHP 7.4 to 8.6), the Exponential rules, and **Setup** > **Request shield** in the administration.
 New installations run it in enforce mode from the first request. The library remains a project of JAC Systeme GmbH /
 CJW Network under the MIT license; the extension is GPL-2.0-or-later. What it does, page by page:
 [Request shield](../features/6.0/request-shield.md); the procedures: [Request shield guide](../guides/request-shield.md);

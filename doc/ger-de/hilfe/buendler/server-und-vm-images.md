@@ -28,7 +28,7 @@ nicht möglich". Bauen Sie Images auf einem System der Stufe 1 oder 2 ([Die vier
 Hinweise zu Red Hat Enterprise Linux und seinen Nachbauten, zu Debian und Ubuntu sowie zu Plesk stehen in
 [2.9 Hinweise zu Betriebssystemen](../../installation/02-voraussetzungen.md#29-hinweise-zu-betriebssystemen).
 
-PHP: Exponential 6.0.15 läuft auf PHP 8.0 bis 8.5; "Velocity, der empfohlene Webserver, braucht PHP 8.1"
+PHP: Exponential 6.0.15 läuft auf PHP 8.0 bis 8.6; "Velocity, der empfohlene Webserver, braucht PHP 8.1"
 ([Datenbankunterstützung](../datenbankunterstuetzung.md#versionen-am-code-überprüft)). Die erforderlichen
 PHP-Erweiterungen stehen in [2.3](../../installation/02-voraussetzungen.md#23-php-extensions).
 

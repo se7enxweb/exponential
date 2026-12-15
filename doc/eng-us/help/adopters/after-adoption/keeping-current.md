@@ -44,7 +44,7 @@ How updates work for owners: [How updates work](../../customers/healthy/how-upda
 ## Extensions and PHP
 
 - Each extension has its own releases ([How packages are versioned](../../ecosystem/packages/how-packages-are-versioned.md)).
-- Keep PHP on a supported version: Exponential runs on 8.0 to 8.5 (`README.md`).
+- Keep PHP on a supported version: Exponential runs on 8.0 to 8.6 (`README.md`).
 - Custom code kept in extensions makes updates easier ([Extending without forking](../../extension-development/part-5-extend-fork-contribute/extending-without-forking.md)).
 
 ## Related pages

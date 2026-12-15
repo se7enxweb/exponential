@@ -27,7 +27,7 @@ suggested it. What that changes for an existing installation:
 | | |
 |---|---|
 | What changed | `composer install` installs the Velocity package with the rest of Exponential, so the `qbix` engine is always available; `exp:velocity start --engine=qbix` no longer stops with `velocity: no server script at ...` on a fresh install. |
-| PHP | Velocity 0.0.4.54 runs on PHP 8.0 to 8.5, the same range as the kernel; it needs `ext-sockets` (`pcntl` and `openssl` recommended). |
+| PHP | Velocity 0.0.4.54 runs on PHP 8.0 to 8.6, the same range as the kernel; it needs `ext-sockets` (`pcntl` and `openssl` recommended). |
 | What does not change | The shipped default engine stays `php`; a site served by Apache, nginx or FrankenPHP keeps being served that way. Nothing starts a server on its own. |
 | How to check | `php bin/php/console exp:velocity status` reports the engine package and its version. |
 | What to do | Nothing beyond `composer install`. To use the server, set `Engine=qbix` and deploy with `exp:velocity deploy`. |
@@ -988,7 +988,7 @@ rather than assuming velocity.ini's.
 
 ## PHP 8.0 and Red Hat Enterprise Linux
 
-The `qbix` engine runs on PHP 8.0 to 8.5 from release 0.0.4.54 (20 October 2026); its `composer.json` requires
+The `qbix` engine runs on PHP 8.0 to 8.6 from release 0.0.4.54 (20 October 2026); its `composer.json` requires
 `"php": ">=8.0"` (it was `>=8.1`), and nothing extra is needed on 8.0, no polyfill package and no extension.
 Exponential's `composer.json` requires the engine at `~0.0.4.57`, so `composer install` on PHP 8.0 installs it too.
 

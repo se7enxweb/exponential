@@ -3,7 +3,7 @@ title: "Fallstudie: kleine PHP-8-Korrekturen in vielen Erweiterungen"
 audience: developer, app-creator
 category: extension-development
 order: 260
-summary: Wie dieses Projekt im Oktober 2026 mehr als zwanzig Erweiterungen auf PHP 8.0 bis 8.5 gebracht hat - immer wieder dieselben wenigen Korrekturen, ein Commit und ein Release pro Erweiterung, und wie die Arbeit geprüft wurde.
+summary: Wie dieses Projekt im Oktober 2026 mehr als zwanzig Erweiterungen auf PHP 8.0 bis 8.6 gebracht hat - immer wieder dieselben wenigen Korrekturen, ein Commit und ein Release pro Erweiterung, und wie die Arbeit geprüft wurde.
 keywords: Fallstudie, viele Erweiterungen, Konstruktoren, statische Aufrufe, Release, Upgrade, case study, PHP 8.0, PHP 8.5, many extensions, curl_close, nullable, ezinfo, constructors, static calls, composer.json, release, upgrade
 type: help
 ---

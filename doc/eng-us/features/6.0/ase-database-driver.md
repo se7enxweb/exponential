@@ -29,7 +29,7 @@ against ASE. Treat the driver as a starting point for a site that has ASE, and r
 |---|---|---|
 | ASE 16.0, 15.7 | written for, untested | `MERGE`, `int` identity columns and `hash()` need 15.7 |
 | ASE 15.5 and older | no | no `MERGE`; the driver reports them as unsupported |
-| PHP 8.0 to 8.5 with `pdo_dblib` (FreeTDS) | written for | TDS 5.0, UTF-8 |
+| PHP 8.0 to 8.6 with `pdo_dblib` (FreeTDS) | written for | TDS 5.0, UTF-8 |
 | PHP with `PDO_ODBC` and FreeTDS's ODBC driver, or SAP's ASE ODBC driver | written for | `[ASESettings] Layer=pdo_odbc` |
 
 ASE and Microsoft SQL Server share their origin and the TDS protocol, so `expASEDB` extends the

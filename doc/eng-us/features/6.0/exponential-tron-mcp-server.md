@@ -298,7 +298,7 @@ Exit codes: 0 PASS, 1 FAIL, 2 usage. `bin/php/tron-schema.php` prints the SQL pe
 | | |
 |---|---|
 | Exponential | the 6.x kernel; proven on 6.0.15 |
-| PHP | 7.4 to 8.5, each tested |
+| PHP | 7.4 to 8.6, each tested |
 | Databases | MariaDB / MySQL, PostgreSQL and SQLite for Tron's own tables; Oracle and MongoDB are planned, the other databases of 6.0.15 are not yet supported for Tron's tables |
 | Runtimes | Apache with PHP-FPM and Velocity proven; nginx with PHP-FPM expected to work |
 | MCP | 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05 |

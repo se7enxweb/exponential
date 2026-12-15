@@ -38,7 +38,7 @@ a framework to build on, or a finished site with demo content to change?
 
 | You want | Choose | Start with |
 |---|---|---|
-| A CMS in plain PHP, on any database, from PHP 8.0 to 8.5 | [Exponential 6](#3-exponential-6) | `composer create-project se7enxweb/exponential exponential` |
+| A CMS in plain PHP, on any database, from PHP 8.0 to 8.6 | [Exponential 6](#3-exponential-6) | `composer create-project se7enxweb/exponential exponential` |
 | An existing Exponential 6 site, with Symfony next to it | [Exponential Platform Legacy](#4-exponential-platform-legacy) | the line of the Symfony generation you want |
 | A finished Symfony site with Exponential Layouts and demo content | [Exponential Platform Nexus](#5-exponential-platform-nexus) | the line of the platform generation you want, always with a version |
 | A new project on Symfony only, without the Exponential 6 kernel | [Exponential Platform DXP](#6-exponential-platform-dxp) | `composer create-project se7enxweb/exponential-platform-dxp-skeleton` |
@@ -52,9 +52,9 @@ on SQLite and it runs on every database Exponential supports.
 
 | Distribution | Package (type) | Kernel | Symfony | PHP | Layouts | Demo content | Newest release |
 |---|---|---|---|---|---|---|---|
-| Exponential 6 | `se7enxweb/exponential` (`ezpublish-legacy`) | Exponential 6 | none | 8.0 to 8.5; 7.4 usable without support | yes | through the site packages | `v6.0.14` (7 June 2026); 6.0.15 in development |
-| Exponential Platform Legacy | `se7enxweb/exponential-platform-legacy` (`project`) | Symfony platform + Exponential 6 | 3.4, 5.4 or 7.4 by line | by line, 7.4 to 8.5 | on the 4.6 and 5.0 lines | platform installer | `v2.5.0.10`, `v3.3.44.14`, `v4.6.23.9`, `v5.0.3.7` |
-| Exponential Platform Nexus | `se7enxweb/exponential-platform-nexus` (`project`) | Symfony platform, + Exponential 6 on the older lines | 3.4, 5.4 or 7.4 by line | by line, 8.0 to 8.5 | yes | yes (media site) | `1.0.0.11`, `v1.1.0.14`, `v1.2.0.5`, `1.3.0.11` |
+| Exponential 6 | `se7enxweb/exponential` (`ezpublish-legacy`) | Exponential 6 | none | 8.0 to 8.6; 7.4 usable without support | yes | through the site packages | `v6.0.14` (7 June 2026); 6.0.15 in development |
+| Exponential Platform Legacy | `se7enxweb/exponential-platform-legacy` (`project`) | Symfony platform + Exponential 6 | 3.4, 5.4 or 7.4 by line | by line, 7.4 to 8.6 | on the 4.6 and 5.0 lines | platform installer | `v2.5.0.10`, `v3.3.44.14`, `v4.6.23.9`, `v5.0.3.7` |
+| Exponential Platform Nexus | `se7enxweb/exponential-platform-nexus` (`project`) | Symfony platform, + Exponential 6 on the older lines | 3.4, 5.4 or 7.4 by line | by line, 8.0 to 8.6 | yes | yes (media site) | `1.0.0.11`, `v1.1.0.14`, `v1.2.0.5`, `1.3.0.11` |
 | CJW Exponential Platform Nexus | `se7enxweb/cjw-exponential-platform-nexus` (`project`) | as Nexus 1.0.0.x | 3.4 | as Nexus 1.0.0.x | yes | yes (CJW) | `1.0.0.16` |
 | Exponential Platform DXP | `se7enxweb/exponential-platform-dxp-skeleton` (`project`) on the metapackage `se7enxweb/exponential-platform-dxp` | Symfony platform v5 | 7.4 | 8.3 or later | no editor | platform installer | skeleton `v2.0.0.4`, metapackage `v0.0.0.4` |
 | Exponential Platform 3.2.9 | `se7enxweb/exponential-platform` (`project`) | eZ Platform 3.2 kernel | 5.x | 7.3, 8.1 to 8.4 | no | platform installer | `v3.2.9` (28 September 2025) |
@@ -75,7 +75,7 @@ installation, hosting providers and agencies, and developers who build on the fr
 
 | | |
 |---|---|
-| PHP | `composer.json` accepts 7.4 to 8.8; 8.0 is the oldest supported version, 7.4 is usable without support ([Why Exponential supports PHP 7.4](help/why-exponential-supports-php-7-4.md)). The continuous integration runs the tests on PHP 8.1 to 8.5 and checks the syntax and the boot on 8.0 and 7.4. |
+| PHP | `composer.json` accepts 7.4 to 8.8; 8.0 is the oldest supported version, 7.4 is usable without support ([Why Exponential supports PHP 7.4](help/why-exponential-supports-php-7-4.md)). The continuous integration runs the tests on PHP 8.1 to 8.6 and checks the syntax and the boot on 8.0 and 7.4. |
 | Databases | SQLite, MySQL and MariaDB, PostgreSQL, MongoDB and Oracle (through the [ezoracle](https://github.com/se7enxweb/ezoracle) extension) |
 | Serving | Exponential Velocity, the PHP web server the README recommends for every stage, or Apache, nginx, LiteSpeed, Caddy or IIS with PHP-FPM ([Installing, section 8](INSTALL.md#8-serve-the-site-web-server-https-and-permissions)) |
 | Administration | the admin4 design and the others, the editor siteaccess, and the AdminUI extension |
@@ -114,7 +114,7 @@ There is one line per Symfony platform generation. You choose the line; each has
 |---|---|---|---|---|---|---|
 | 2.5 | `master` | eZ Platform 2.5 (`se7enxweb/ezpublish-kernel ~7.5`) | 3.4 LTS | `se7enxweb/legacy-bridge ^2.1` | `^7.1.3 \|\| ^8.0`; the README: 8.0 or later, 8.0 to 8.2 tested | `v2.5.0.10` |
 | 3.3 | `3.x` | eZ Platform 3.3 (`se7enxweb/oss ~3.3.0`) | 5.4 | `se7enxweb/legacy-bridge ^3.0` | `^8.0` | `v3.3.44.14` |
-| 4.6 | `4.6.x` | Ibexa Open Source 4.6 (`se7enxweb/exponential-platform-dxp` 4.6) | 5.x | `se7enxweb/legacy-bridge ^4.0` | 7.4 to 8.5; the release notes: installs on PHP 8.0 to 8.5, usable on 7.4 without support | `v4.6.23.9` |
+| 4.6 | `4.6.x` | Ibexa Open Source 4.6 (`se7enxweb/exponential-platform-dxp` 4.6) | 5.x | `se7enxweb/legacy-bridge ^4.0` | 7.4 to 8.6; the release notes: installs on PHP 8.0 to 8.6, usable on 7.4 without support | `v4.6.23.9` |
 | 5.0 | `5.x` | Platform v5 (`se7enxweb/exponential-platform-dxp`) | 7.4 | `se7enxweb/legacy-bridge ^5.0` | 8.3 or later | `v5.0.3.7` |
 
 - **Exponential Layouts.** The 4.6 line requires it (`se7enxweb/layouts-core`, `netgen/layouts-ibexa`,
@@ -176,7 +176,7 @@ project you create; it requires the metapackage
   `/adminui/`, REST, GraphQL, the HTTP cache, Solr and core search. The skeleton's description says it provides Ibexa
   DXP OSS 5.0.6. Databases (README): MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+ and SQLite 3.35+ for development and
   testing.
-- **4.6.** The branch `4.6` of the skeleton and of the metapackage: PHP 7.4 to 8.5 in `composer.json`, Symfony 5. It
+- **4.6.** The branch `4.6` of the skeleton and of the metapackage: PHP 7.4 to 8.6 in `composer.json`, Symfony 5. It
   stays on Flysystem 2 (`se7enxweb/flysystem ^2.5`), a limit of that generation.
 - **What it does not ship.** No layouts editor, no approval workflow or scheduler, and no Exponential 6 kernel. For
   Exponential 6 next to Symfony choose [Legacy](#4-exponential-platform-legacy) or [Nexus](#5-exponential-platform-nexus).

@@ -111,7 +111,7 @@ Jeder Punkt verlinkt die Seite, die ihn dokumentiert.
 
 - **Freie Software**, GPL 2 oder später, ohne kostenpflichtige Ausgabe und ohne zurückgehaltene Funktion
   ([LICENSE.md](../../../LICENSE.md)).
-- **Läuft überall, wo PHP läuft:** PHP 8.0 bis 8.5 unterstützt, 7.4 nutzbar
+- **Läuft überall, wo PHP läuft:** PHP 8.0 bis 8.6 unterstützt, 7.4 nutzbar
   ([Distributionen von Exponential](../DISTRIBUTIONS.md),
   [Warum Exponential PHP 7.4 unterstützt](../hilfe/warum-exponential-php-7-4-unterstuetzt.md)).
 - **Fünf Datenbanken:** SQLite, MySQL und MariaDB, PostgreSQL, MongoDB und Oracle

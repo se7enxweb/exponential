@@ -57,7 +57,7 @@ wählen“ ([Gesprächspunkte: Hosting](../fuersprecher/gespraechspunkte-hosting
 | Webserver | Apache, Nginx, LiteSpeed, OpenLiteSpeed, Caddy, IIS, lighttpd, H2O, Traefik davor, oder Velocity; FrankenPHP als alternative Engine | [README](https://github.com/se7enxweb/exponential/blob/main/README.md#the-traditional-options) |
 | Datenbank | SQLite 3 (Standard), PostgreSQL, MongoDB, MariaDB, Oracle, MySQL | [Datenbankunterstützung](../datenbankunterstuetzung.md#die-unterstützten-datenbanken-in-ihrer-reihenfolge) |
 | Betriebssystem | Vier Stufen, von „hier getestet“ bis „heute nicht möglich“ | [Unterstützte Betriebssysteme](../betriebssystemunterstuetzung.md#die-vier-stufen) |
-| PHP | 8.0 bis 8.5, Velocity eingeschlossen (ab seinem Release 0.0.4.54) | [README](https://github.com/se7enxweb/exponential/blob/main/README.md#what-version-of-php-is-required) |
+| PHP | 8.0 bis 8.6, Velocity eingeschlossen (ab seinem Release 0.0.4.54) | [README](https://github.com/se7enxweb/exponential/blob/main/README.md#what-version-of-php-is-required) |
 | Wo | Container, Cloud-Maschinen und Hosting-Panels sind abgedeckt | [Unterstützte Betriebssysteme](../betriebssystemunterstuetzung.md#container-cloud-und-hosting-panels) |
 
 ## Fakten, die Sie drucken können

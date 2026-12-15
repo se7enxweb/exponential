@@ -53,7 +53,7 @@ nichts gefiltert, auch nicht bei aktiver Extension.
 **Funktioniert er auf Shared Hosting?** Ja. Er braucht PHP und ein beschreibbares `var/request-shield/`; APCu ist
 optional.
 
-**Welche PHP-Versionen?** PHP 7.4 bis 8.5. Unter PHP 7.4 wird ein Build derselben Bibliotheksdateien mit älterer
+**Welche PHP-Versionen?** PHP 7.4 bis 8.6. Unter PHP 7.4 wird ein Build derselben Bibliotheksdateien mit älterer
 Syntax geladen.
 
 **Funktioniert er mit Exponential Velocity?** Ja, mit identischen Antworten, ab dem `index.php` von 6.0.15.

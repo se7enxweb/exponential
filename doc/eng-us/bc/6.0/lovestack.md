@@ -783,7 +783,7 @@ These LoveStack features were already in Exponential, the same or in Exponential
 | Object states (EZP-25089), the rich text editor on PHP 7 | yes |
 | Empty user draft values not stored (EZP-29096) | yes; a draft becomes an account only with a free login |
 | Version details in the administration | Setup > System information and Info > About |
-| PHP 8 support | PHP 8.1 to 8.5 |
+| PHP 8 support | PHP 8.1 to 8.6 |
 | Dynamic property deprecations (PHP 8.2) | handled with `#[AllowDynamicProperties]` |
 | Audit on by default | Exponential's own audit trail is on in every installation (`settings/audit.ini Audit=enabled`) |
 

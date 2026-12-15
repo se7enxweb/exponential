@@ -22,7 +22,7 @@ Which databases are supported, in which order, with which versions, settings, in
 | Standard | Version | Status | Evidence (short) |
 |---|---|---|---|
 | SQL, ISO/IEC 9075 | no edition targeted | **Partly complies** | the kernel writes a portable subset and asks the driver for what differs (`lib/ezdb/classes/ezdbinterface.php`); no conformance claim |
-| SQLite 3 dialect | SQLite 3.33 or later | **Complies** | `eZSQLite3DB` (`lib/ezdb/classes/ezsqlite3db.php`); CI: driver unit tests on PHP 8.1 to 8.5 |
+| SQLite 3 dialect | SQLite 3.33 or later | **Complies** | `eZSQLite3DB` (`lib/ezdb/classes/ezsqlite3db.php`); CI: driver unit tests on PHP 8.1 to 8.6 |
 | PostgreSQL dialect | PostgreSQL 13 or later | **Complies** | `eZPostgreSQLDB`; CI: database tests on `postgres:13`, `15`, `18` and `19` |
 | MySQL dialect | 8.0 tested | **Complies** | `eZMySQLiDB`; CI: database tests on `mysql:8.0` |
 | MariaDB dialect | 10.5 seen working; 11.4 and 11.8 in CI | **Unverified** | same driver as MySQL; CI installs whole sites on it (11.4 over ODBC, 11.8 in the nightly container image), no database test suite |
@@ -172,7 +172,7 @@ PostgreSQL 8.0, SQLite 3.0.1, MongoDB 4.0, Oracle 19.0).
   comment says the content engine folds language masks with `BIT_OR`), the rewrite of `UPDATE ... JOIN`, and a write
   queue.
 - Specification: [The SQLite3 database driver](../specifications/6.0/sqlite3-database-driver.md).
-- CI: the PHPUnit job (PHP 8.1 to 8.5) runs `tests/tests/lib/ezdb/eZSQLite3DBQueryCountTest.php`,
+- CI: the PHPUnit job (PHP 8.1 to 8.6) runs `tests/tests/lib/ezdb/eZSQLite3DBQueryCountTest.php`,
   `eZSQLite3MirrorTest.php` and `eZSQLite3TransactionWaitTest.php`. The legacy database test suite does not run on
   SQLite in CI.
 - **Status: Complies.**

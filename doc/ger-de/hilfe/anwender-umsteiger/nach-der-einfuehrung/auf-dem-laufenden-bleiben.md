@@ -46,7 +46,7 @@ einem Anbieter: [Upgrades mit Ihrem Anbieter](../../kunden/gesund-halten/upgrade
 ## Erweiterungen und PHP
 
 - Jede Erweiterung hat eigene Releases ([Wie Pakete versioniert werden](../../oekosystem/pakete/wie-pakete-versioniert-werden.md)).
-- Halten Sie PHP auf einer unterstützten Version: Exponential läuft auf 8.0 bis 8.5 (`README.md`).
+- Halten Sie PHP auf einer unterstützten Version: Exponential läuft auf 8.0 bis 8.6 (`README.md`).
 - Individueller Code in Erweiterungen erleichtert Aktualisierungen ([Erweitern ohne Fork](../../erweiterungsentwicklung/teil-5-erweitern-forken-zurueckgeben/erweitern-ohne-zu-forken.md)).
 
 ## Verwandte Seiten

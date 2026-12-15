@@ -110,7 +110,7 @@ Ihr Codegenerator (`@exponentialcms/codegen`, graphql-codegen) zeigt abgekündig
 | Komponente | Unterstützt |
 |---|---|
 | Exponential | 6.0.15 und später auf der Linie 6.0 (vor 6.0.15 gibt es die Headless-Funktionen nicht) |
-| PHP | die `composer.json` des Kernels akzeptiert PHP 7.4 und jedes 8.x; die Continuous Integration führt die Testsuiten auf PHP 8.1 bis 8.5 aus und prüft die Syntax jeder Datei mit PHP 8.0 und 7.4. Empfohlen für die Produktion: PHP 8.3 oder später |
+| PHP | die `composer.json` des Kernels akzeptiert PHP 7.4 und jedes 8.x; die Continuous Integration führt die Testsuiten auf PHP 8.1 bis 8.6 aus und prüft die Syntax jeder Datei mit PHP 8.0 und 7.4. Empfohlen für die Produktion: PHP 8.3 oder später |
 | GraphQL-Bibliothek | `webonyx/graphql-php` 15 (`^15.32.3`); Version 14 und älter werden abgelehnt (`exp:graphql:status` sagt es) |
 | Datenbanken | jede Datenbank, die der Kernel unterstützt (MySQL/MariaDB, PostgreSQL, SQLite, Oracle, MongoDB); die eigenen Tabellen der API sind die Schlüssel (`expapikey`) und die Webhook-Endpunkte (`exp_webhook_endpoint`); mehrere Funktionsbereiche nutzen Kernel-Tabellen, die ebenfalls mit 6.0.15 kamen (Benachrichtigungen, Mail-Einstellungen, Lesezeichenordner) |
 | Webserver | Apache oder nginx mit PHP-FPM, LiteSpeed, Velocity; WebSocket-Subscriptions brauchen Velocity |

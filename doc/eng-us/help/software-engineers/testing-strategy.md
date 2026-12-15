@@ -43,7 +43,7 @@ well Exponential itself is tested. The standard, with counts and known gaps, is
 | `git commit` (after `make hooks`) | syntax, manifest, code style of staged files, commit message format |
 | `git push` (after `make hooks` and `make devtools`) | PHPStan against the baseline |
 | CI, Quality | syntax, manifest, commit messages, code style (warning), PHPStan, sniff tests, PHP 8.0 lint, install and boot |
-| CI, PHPUnit | the DB-less run on PHP 8.1 to 8.5, and database tests on MySQL 8.0 and PostgreSQL 15 |
+| CI, PHPUnit | the DB-less run on PHP 8.1 to 8.6, and database tests on MySQL 8.0 and PostgreSQL 15 |
 | CI, Performance | the micro benchmark (warning) |
 
 Details: [CI gates](ci-gates.md) and [Quality checks](../../features/6.0/quality-checks.md).

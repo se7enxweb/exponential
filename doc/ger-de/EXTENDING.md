@@ -350,7 +350,7 @@ Rückgabewerte dieselben wie bei den Befehlen des Kernels. Referenz:
 
 - **Schreiben Sie Tests, die keine Datenbank brauchen.** Die Testsuite des Kernels führt die meisten Tests ohne
   Datenbank aus: einfache Arrays hinein, einfache Arrays heraus, wo nötig mit einer nachgebildeten Datenbankklasse. Die
-  CI führt sie bei jedem Push aus, auf PHP 8.1 bis 8.5, und prüft Syntax und Start auf PHP 7.4 und 8.0.
+  CI führt sie bei jedem Push aus, auf PHP 8.1 bis 8.6, und prüft Syntax und Start auf PHP 7.4 und 8.0.
 - **Prüfen Sie vor dem Push:** `php -l` für jede geänderte PHP-Datei, `xmllint --noout extension.xml`, dann die Tests
   Ihrer Extension.
 - **Die CI des Kernels**, wie Sie einen Fehler auf Ihrem Rechner nachstellen, und die Regeln für Commit-Nachrichten:

@@ -65,7 +65,7 @@ required `twig/twig` `^3.27` only, which the fork cannot meet, so Composer fell 
 require `twig/twig` `^3.27 || ~3.19.1`: the fork, which replaces `twig/twig` 3.19.1, meets the second half; upstream
 `twig/twig` 3.19 never does, as its security advisories block it. Without such a platform Composer still installs
 `twig/twig` 3.27 or later. Checked with Composer 2.10.3, security blocking on, on 31 October 2026: the kernel alone on
-PHP 8.1 to 8.5 installs `twig/twig` 3.30.0; 3.x on PHP 8.1 installs the kernel's current code with `se7enxweb/twig`
+PHP 8.1 to 8.6 installs `twig/twig` 3.30.0; 3.x on PHP 8.1 installs the kernel's current code with `se7enxweb/twig`
 3.19.1.
 
 The bridge compiles templates in Twig's `use_yield` mode and marks its nodes as yield-ready, which Twig offers from

@@ -13,7 +13,7 @@ Ein sauberes Symfony-Projekt für Exponential Platform ohne Demo-Design. `compos
 | Skeleton | Plattform | Symfony | PHP | Node.js |
 |---|---|---|---|---|
 | `exponential-platform-dxp-skeleton` | v5 | 7.4 LTS | 8.3+ (8.3 oder 8.5 empfohlen) | 20 LTS (die Anleitung sagt, nur 20 ist getestet) |
-| `exponential-platform-v4x-dxp-skeleton` | 4.6.x | 5.4 (`extra.symfony.require` ist auf `5.4.*` festgelegt, damit Flex keine unpassende Version wählen kann) | 7.4 bis 8.5 | 20 LTS |
+| `exponential-platform-v4x-dxp-skeleton` | 4.6.x | 5.4 (`extra.symfony.require` ist auf `5.4.*` festgelegt, damit Flex keine unpassende Version wählen kann) | 7.4 bis 8.6 | 20 LTS |
 
 Das Metapaket `se7enxweb/exponential-platform-dxp` wurde am 12.03.2026 angelegt, und am 21.03.2026 wurden seine Kern- und Admin-Pakete auf die Forks von se7enxweb umgestellt (Kern mit Tag `v5.0.1.0`). Im April 2026 ersetzte es außerdem `ibexa/system-info`, `ibexa/admin-ui-assets` und `ibexa/fieldtype-richtext` durch die Pakete von se7enxweb und verlangte den Fork von layouts-core. Siehe die [Paketkarte](../../spezifikationen/6.0/platform-paketzuordnung.md).
 
@@ -112,7 +112,7 @@ Die Anleitung (Abschnitt 21) beschreibt den Wechsel zwischen Engines: jede Daten
 
 ## Grenzen
 
-- Das Skeleton v5 lehnt PHP älter als 8.3 ab. Das Skeleton 4.6.x behält PHP 8.0 bis 8.5 (PHP 7.4 ohne Support nutzbar) und Symfony 5.4.
+- Das Skeleton v5 lehnt PHP älter als 8.3 ab. Das Skeleton 4.6.x behält PHP 8.0 bis 8.6 (PHP 7.4 ohne Support nutzbar) und Symfony 5.4.
 - Node.js: Die Anleitung des Skeletons v5 sagt, nur Node 20 LTS zu verwenden; der Nexus-Starter v5 verlangt Node 22. Folgen Sie der Anleitung des Projekts, das Sie installieren.
 - Ein Klon des Skeletons mit `git clone` statt `create-project` braucht `composer install --keep-vcs` und dieselben Schritte in Reihenfolge.
 

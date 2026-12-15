@@ -35,7 +35,7 @@ required, which grants the account needs, how to connect and install, and which 
   ([Database support](../database-support.md#5-oracle)); the extension's `README.md` describes a fallback path for
   11.2 and 12.1 that is covered by its unit tests only. Plan with 19c.
 - Database character set **AL32UTF8**. The driver connects in AL32UTF8; `NLS_LANG` is not needed.
-- PHP 8.0 to 8.5 with **oci8** (PECL oci8 3.4 for PHP 8.4 and 8.5, 3.2 for 8.1 to 8.3), built against an Oracle
+- PHP 8.0 to 8.6 with **oci8** (PECL oci8 3.4 for PHP 8.4 and 8.5, 3.2 for 8.1 to 8.3), built against an Oracle
   client; the Instant Client is enough ([PHP extensions per engine](php-extensions-per-engine.md#oracle-oci8-and-the-client)).
 - Oracle is not in the project's CI; Oracle-only kernel tests skip on other engines. Test upgrades on a staging copy.
 

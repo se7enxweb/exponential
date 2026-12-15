@@ -67,7 +67,7 @@ Gesundheitsprüfung.
 
 ## Voraussetzungen
 
-- **PHP 7.4 bis 8.5** auf der Kommandozeile, mit `zlib` (Archive und Sicherungen) und `json`; `curl` oder `openssl` für
+- **PHP 7.4 bis 8.6** auf der Kommandozeile, mit `zlib` (Archive und Sicherungen) und `json`; `curl` oder `openssl` für
   Downloads über HTTPS.
 - **Der PDO-Treiber der Datenbank der Installation** im PHP, das xne ausführt: `pdo_mysql`, `pdo_pgsql` oder
   `pdo_sqlite`; für MongoDB die Extension `mongodb`, für Oracle `oci8`. Fehlt er dem PHP im `PATH`, nennen Sie eines, das

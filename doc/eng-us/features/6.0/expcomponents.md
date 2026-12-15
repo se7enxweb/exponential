@@ -99,7 +99,7 @@ What this meant for the product line:
   have had no release for many years: `configuration`, `debug`, `event-log`, `image-analysis` and `signal-slot`
   have their last upstream tag from 2015. A kernel that promises a support window cannot wait for releases that may
   not come.
-- **PHP 8.x.** Exponential supports PHP 8.0 to 8.5 and runs on PHP 7.4. Every new PHP version deprecates something
+- **PHP 8.x.** Exponential supports PHP 8.0 to 8.6 and runs on PHP 7.4. Every new PHP version deprecates something
   these libraries do (implicitly nullable parameters, missing tentative return types, `null` given to string
   functions). A deprecation in a library becomes a warning in every log of every site. The forks fix them where the
   code is, and their tests run on every PHP version the kernel supports.

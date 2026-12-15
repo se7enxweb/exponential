@@ -21,7 +21,7 @@ says that a published tag is never changed: a fix arrives as the next release.
 
 | Theme version | Exponential | PHP | Status |
 |---|---|---|---|
-| 1.0.x (newest) | 6.0 | 8.0 to 8.5 | Maintained |
+| 1.0.x (newest) | 6.0 | 8.0 to 8.6 | Maintained |
 | 0.9.x | 6.0 | 8.0 to 8.4 | Fixed by upgrading to 1.0.x |
 | older | - | - | Not supported |
 

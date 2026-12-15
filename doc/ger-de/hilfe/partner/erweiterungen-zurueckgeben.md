@@ -24,7 +24,7 @@ ursprüngliche Autor genannt wird.
 
 Die meisten Upgrades sind klein: PHP-8-Kompatibilität, umbenannte Einstellungen, Anpassungen an Templates. Arbeiten Sie
 in einem Branch, halten Sie jede Änderung in einem eigenen Commit und beschreiben Sie in der Nachricht, warum
-(`Fixed: ...`, `Updated: ...`). Testen Sie auf den PHP-Versionen, die der Kernel unterstützt (8.0 bis 8.5 für 6.0.15,
+(`Fixed: ...`, `Updated: ...`). Testen Sie auf den PHP-Versionen, die der Kernel unterstützt (8.0 bis 8.6 für 6.0.15,
 `doc/eng-us/install/02-requirements.md`).
 
 ## 3. Zurückschicken

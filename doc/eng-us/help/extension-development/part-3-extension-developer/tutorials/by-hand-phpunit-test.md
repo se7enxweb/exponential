@@ -110,7 +110,7 @@ php ../../vendor/bin/phpunit
 ## 6. In CI
 
 Put the same command into the extension repository's CI (for example a GitHub Actions workflow that checks out the
-extension, installs PHP and PHPUnit with Composer, and runs it). The kernel's own CI runs PHPUnit on PHP 8.1 to 8.5
+extension, installs PHP and PHPUnit with Composer, and runs it). The kernel's own CI runs PHPUnit on PHP 8.1 to 8.6
 ([Continuous integration](../../../../bc/6.0/ci.md)); do the same for the versions your `composer.json` claims.
 
 ## Related pages

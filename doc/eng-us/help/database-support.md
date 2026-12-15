@@ -1065,7 +1065,7 @@ Three different numbers exist for each database, and they are easy to mix up:
 Use a server version your vendor still supports with security fixes. The floors exist so that the wizard does not
 refuse an old server outright; they are not a promise that a server of that age works with the current drivers.
 
-**PHP.** Exponential 6.0.x runs on PHP 8.0 to 8.5 (PHP 7.4 usable without support) (`composer.json`,
+**PHP.** Exponential 6.0.x runs on PHP 8.0 to 8.6 (PHP 7.4 usable without support) (`composer.json`,
 `"php": "^7.4 || ... || ^8.8"`). The database drivers follow that range, with these exceptions: the MongoDB adapter
 needs PHP 8.2 or later, and Firebird needs the `pdo_firebird` of PHP 8.4 or later. Velocity, the recommended web
 server, needs PHP 8.0. See [chapter 2](../install/02-requirements.md#22-php).
@@ -1351,7 +1351,7 @@ Versions, PHP extension, installers, clustering, CI and status of every database
 
 | Engine | Versions | PHP extension | Installers | Cluster (DFS metadata) | Tested in CI on every push | Status |
 |---|---|---|---|---|---|---|
-| SQLite 3 | 3.33 and later | `sqlite3` | setup wizard (the default), kickstarter, `exp:install` (the default) | one machine only (`expDFSFileHandlerSQLiteBackend`) | driver tests on PHP 8.1 to 8.5; the DFS backend | supported, the default; several nodes with LiteFS ([one writer, read replicas](../features/6.0/sqlite-database.md#several-servers-litefs-and-litestream)) |
+| SQLite 3 | 3.33 and later | `sqlite3` | setup wizard (the default), kickstarter, `exp:install` (the default) | one machine only (`expDFSFileHandlerSQLiteBackend`) | driver tests on PHP 8.1 to 8.6; the DFS backend | supported, the default; several nodes with LiteFS ([one writer, read replicas](../features/6.0/sqlite-database.md#several-servers-litefs-and-litestream)) |
 | PostgreSQL | 13 to 19 | `pgsql` | setup wizard, kickstarter, `exp:install` | any number of servers (`expDFSFileHandlerPostgresqlBackend`), read replicas | 13, 15, 18 and 19 for the site, 13 to 19 for the DFS backend | supported, the recommended server |
 | MongoDB | 6.0 and later, PHP 8.2 and later | `mongodb` and the library `mongodb/mongodb` | setup wizard, kickstarter, `exp:install` | any number of servers, one server or a replica set (`expDFSFileHandlerMongoDBBackend`, 5.0 and later) | adapter tests; MongoDB 7 and 8.0 in the database and DFS jobs | supported |
 | MariaDB | releases your vendor supports | `mysqli` | setup wizard, kickstarter, `exp:install` | any number of servers (MySQLi backend), read replicas | a whole site over ODBC on 11.4; the MySQL 8.0 jobs (the same driver); 11.8 in the container image test (nightly) | supported |

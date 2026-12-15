@@ -696,7 +696,7 @@ Knoten-IDs nimmt, funktioniert weiter.
 ### PHP-8-Prüfung und weitere Korrekturen
 
 LoveStack enthält etwa vierzig Korrekturen für PHP 7.2 bis 8.3. Jede genannte Stelle wurde unter PHP 8.5 und 8.1 als
-Regressionstest nachgestellt; die meisten waren in Exponential (das unter PHP 8.1 bis 8.5 läuft) bereits behandelt und
+Regressionstest nachgestellt; die meisten waren in Exponential (das unter PHP 8.1 bis 8.6 läuft) bereits behandelt und
 bleiben als Tests, die das dokumentieren. Die noch fehlschlagenden sind korrigiert, für jede Installation, ohne dass
 bei einem Upgrade etwas zu tun ist:
 
@@ -777,7 +777,7 @@ Diese LoveStack-Funktionen waren bereits in Exponential, gleich oder auf die eig
 | Objektzustände (EZP-25089), der Rich-Text-Editor unter PHP 7 | ja |
 | Leere Werte in Benutzerentwürfen werden nicht gespeichert (EZP-29096) | ja; ein Entwurf wird nur mit einem freien Anmeldenamen zu einem Konto |
 | Versionsdetails in der Administration | Setup > Systeminformationen und Info > Über |
-| Unterstützung für PHP 8 | PHP 8.1 bis 8.5 |
+| Unterstützung für PHP 8 | PHP 8.1 bis 8.6 |
 | Deprecations für dynamische Eigenschaften (PHP 8.2) | behandelt mit `#[AllowDynamicProperties]` |
 | Audit standardmäßig eingeschaltet | das eigene Audit-Protokoll von Exponential ist in jeder Installation eingeschaltet (`settings/audit.ini Audit=enabled`) |
 

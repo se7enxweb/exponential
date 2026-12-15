@@ -43,7 +43,7 @@ Oracle; the installers activate it for the new site.
 | Exponential | 6.0.15 or later (earlier versions do not offer Oracle in the installers) |
 | Oracle Database | **19c or later** (the wizard checks 19.0); 11g and older are not supported |
 | Character set | `AL32UTF8`; `NLS_LANG` is not needed |
-| PHP | 8.0 to 8.5 with `oci8` (PECL oci8 3.4 for PHP 8.4 and 8.5, 3.2 for 8.1 to 8.3) |
+| PHP | 8.0 to 8.6 with `oci8` (PECL oci8 3.4 for PHP 8.4 and 8.5, 3.2 for 8.1 to 8.3) |
 | Oracle client | built against by `oci8`; the Instant Client is enough, `ORACLE_HOME` is not needed |
 | Seen working | Oracle AI Database 26ai Free (23.26), oci8 3.4.1, Instant Client 23.26, PHP 8.5 |
 

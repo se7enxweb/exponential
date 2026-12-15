@@ -22,7 +22,7 @@ Quellen sind [Quellcodeverwaltung und Releases](../../../../standards/versionsve
 |---|---|
 | [Release-Richtlinie und Versionsnummern](release-richtlinie-und-versionsnummern.md) | Veröffentlichte Versionen ändern sich nie; Korrekturen kommen als nächstes Release; wo Änderungen festgehalten werden |
 | [Unterstützte Versionen](unterstuetzte-versionen.md) | 6.0.x wird gepflegt; 5.x und älter nicht; wie Sie eine unterstützte Version verlangen |
-| [Unterstützung von PHP und Plattform](php-und-plattformunterstuetzung.md) | PHP 8.0 bis 8.5, sieben Datenbanken, die Engines und die Planung von Plattform-Upgrades |
+| [Unterstützung von PHP und Plattform](php-und-plattformunterstuetzung.md) | PHP 8.0 bis 8.6, sieben Datenbanken, die Engines und die Planung von Plattform-Upgrades |
 | [Die Roadmap als öffentliche Stelle lesen](die-roadmap-lesen.md) | Die Roadmap ist eine Absicht; das Changelog ist der Nachweis; wie Sie eine Funktion anfragen oder finanzieren |
 | [Upgrades im Haushalt planen](upgrades-im-haushalt-planen.md) | Drei Arten von Upgrades, was den Aufwand treibt, eine Budgetvorlage |
 | [Sicherheitsupdates und Patch-Rhythmus](sicherheitsupdates-und-patch-rhythmus.md) | Von der Meldung zur Korrektur, was das Projekt verspricht, eine Klausel zu Patches |
@@ -46,7 +46,7 @@ Quellen sind [Quellcodeverwaltung und Releases](../../../../standards/versionsve
 - 6.0.x ist die gepflegte Linie; 5.x, 4.x, 3.x und älter werden nicht unterstützt (`SECURITY.md`).
 - Eine vertrauliche Sicherheitsmeldung erhält innerhalb eines Werktags eine erste Antwort; eine Frist für die Korrektur
   wird nicht versprochen (`SECURITY.md`).
-- PHP 8.0 bis 8.5 werden unterstützt, Velocity eingeschlossen ab seinem Release 0.0.4.54 ([2. Anforderungen](../../../../installation/02-voraussetzungen.md)).
+- PHP 8.0 bis 8.6 werden unterstützt, Velocity eingeschlossen ab seinem Release 0.0.4.54 ([2. Anforderungen](../../../../installation/02-voraussetzungen.md)).
 - Das Projekt veröffentlicht kein SLA und keine End-of-Life-Daten ([SLA-Optionen für das Hosting von Exponential](../../../hosting/geschaeft/sla-optionen-fuer-exponential-hosting.md)).
 
 ## Verwandte Seiten

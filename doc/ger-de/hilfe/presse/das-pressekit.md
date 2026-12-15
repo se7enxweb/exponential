@@ -109,7 +109,7 @@ PHP 8.0 und neuer. Fakten, die Sie drucken können, jeweils mit Quelle:
 | Fakt | Quelle |
 |---|---|
 | Velocity ist seit 6.0.15 Teil von Exponential und wird mit jeder Kopie durch `composer install` installiert | [Velocity ist Teil von Exponential 6.0.15](../velocity-ist-teil-von-exponential-6-0-15.md); `composer.json` |
-| Velocity läuft auf PHP 8.0 bis 8.5, einschließlich des Standard-PHP 8.0 von Red Hat Enterprise Linux 9 | [Unterstützung für PHP 8.0](../../bc/6.0/php-8.0-unterstuetzung.md) |
+| Velocity läuft auf PHP 8.0 bis 8.6, einschließlich des Standard-PHP 8.0 von Red Hat Enterprise Linux 9 | [Unterstützung für PHP 8.0](../../bc/6.0/php-8.0-unterstuetzung.md) |
 | Velocity ist die empfohlene Engine für jede Phase; FrankenPHP ist die produktionsreife Alternative; Apache und nginx funktionieren weiter | [Velocity-Engines](../../bc/6.0/velocity-engines.md) |
 | Das Projekt beschreibt es als Wendepunkt, Grundstein und Schlussstein: eine neue Stufe der Integration des Anwendungssystems, mit noch größerem Funktionsumfang von Haus aus im Kernprodukt | [Velocity ist Teil von Exponential 6.0.15](../velocity-ist-teil-von-exponential-6-0-15.md#warum-es-ein-wendepunkt-ist) |
 | Exponential ist ein funktionierender Stack, nicht nur ein Framework: Server, RAD-Plattform, CMS, Digital Experience und E-Commerce | [Ein Stack, nicht nur ein Framework](../velocity-ist-teil-von-exponential-6-0-15.md#ein-stack-nicht-nur-ein-framework) |

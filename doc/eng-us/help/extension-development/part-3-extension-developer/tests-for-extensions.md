@@ -123,7 +123,7 @@ templates and stylesheet and fails on inline CSS, inline scripts, hard-coded col
 ## Tests in the kernel's suite
 
 The kernel's repository also tests some extensions in `tests/tests/extension/<name>/` (for example `git_manager`,
-`ezjscore`, `ezoe`, `ezupdate`). The kernel's CI runs PHPUnit on PHP 8.1 to 8.5 without a database, plus database
+`ezjscore`, `ezoe`, `ezupdate`). The kernel's CI runs PHPUnit on PHP 8.1 to 8.6 without a database, plus database
 tests on MySQL and PostgreSQL ([Continuous integration](../../../bc/6.0/ci.md)). An extension that ships its own
 `phpunit.xml.dist` can run in its own repository's CI the same way.
 

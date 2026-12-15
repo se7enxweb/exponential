@@ -29,7 +29,7 @@ Write it in the README, as a small table:
 | | Supported |
 |---|---|
 | Exponential | 6.0.14 and later |
-| PHP | 8.0 to 8.5 |
+| PHP | 8.0 to 8.6 |
 | Databases | SQLite, MySQL, MariaDB, PostgreSQL |
 
 and keep `composer.json` in step ([Composer and Packagist](composer-and-packagist.md)). Users can then decide

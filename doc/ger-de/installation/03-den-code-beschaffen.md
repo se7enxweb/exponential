@@ -255,7 +255,7 @@ PHP-Erweiterung (Composer nennt das `ext-*`, das es braucht), ein PHP, das für 
 ## 3.3 Installation unter PHP 8.0 bis 8.3
 
 Auf der aktuellen Linie (`main`, 6.0.15) ist nichts Besonderes nötig: Ein einfaches `composer install` funktioniert
-unter jedem PHP von 8.0 bis 8.5. Die Entwicklungsanforderung `"phpunit/phpunit": "^9.6 || ^10.5 || ^11.5 || ^12.0 || ^13.4"`
+unter jedem PHP von 8.0 bis 8.6. Die Entwicklungsanforderung `"phpunit/phpunit": "^9.6 || ^10.5 || ^11.5 || ^12.0 || ^13.4"`
 lässt Composer das PHPUnit wählen, das zum verwendeten PHP passt (9.6 unter 8.0, 10.5 unter 8.1, 11.5 unter 8.2, 12
 unter 8.3, 13.4 unter 8.4 und 8.5). Dieser Bereich ist auch mit `--no-dev` wichtig: Das Repository liefert keine
 `composer.lock` aus, und ohne Lock-Datei löst Composer auch `require-dev` auf, obwohl es diese Pakete nicht

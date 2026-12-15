@@ -252,7 +252,7 @@ Auf den anderen Wegen ändert sich nichts: REST, SOAP, WebDAV und die `expservic
 
 ## 10. Wie ein Passkey geprüft wird
 
-Der Kernel prüft WebAuthn selbst (`kernel/classes/webauthn`), ohne Bibliothek, auf PHP 8.0 bis 8.5:
+Der Kernel prüft WebAuthn selbst (`kernel/classes/webauthn`), ohne Bibliothek, auf PHP 8.0 bis 8.6:
 
 - Jede Anfrage nach Optionen bekommt eine neue zufällige Challenge, in der Sitzung mit ihrem Zweck (Registrieren,
   Anmelden, Bestätigen), dem Benutzer und einem Ablauf gespeichert; die erste Antwort, die sie nennt, verbraucht sie,

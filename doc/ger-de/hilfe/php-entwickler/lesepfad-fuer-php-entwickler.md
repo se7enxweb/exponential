@@ -35,7 +35,7 @@ Danach: Sie haben einen funktionierenden Checkout und wissen, wo Code läuft.
 
 ## Stufe 2: die Regeln des Codes (2 Stunden)
 
-1. [Unterstützte PHP-Versionen: 8.0 bis 8.5](unterstuetzte-php-versionen.md)
+1. [Unterstützte PHP-Versionen: 8.0 bis 8.6](unterstuetzte-php-versionen.md)
 2. [Code schreiben, der unter PHP 8.0 läuft](code-der-unter-php-8-0-laeuft.md)
 3. [Hinweise zur PHP-8-Migration für Ihren Code](hinweise-zur-php-8-migration-fuer-ihren-code.md)
 4. [Der Coding-Standard (phpcs.xml.dist)](der-coding-standard.md)

@@ -43,7 +43,7 @@ ist, oder bewerten, wie gut Exponential selbst getestet ist. Der Standard mit Za
 | `git commit` (nach `make hooks`) | Syntax, Manifest, Codestil der gestagten Dateien, Format der Commit-Nachricht |
 | `git push` (nach `make hooks` und `make devtools`) | PHPStan gegen die Baseline |
 | CI, Quality | Syntax, Manifest, Commit-Nachrichten, Codestil (Warnung), PHPStan, Sniff-Tests, PHP-8.0-Lint, Installation und Start |
-| CI, PHPUnit | der Lauf ohne Datenbank auf PHP 8.1 bis 8.5 und Datenbanktests auf MySQL 8.0 und PostgreSQL 15 |
+| CI, PHPUnit | der Lauf ohne Datenbank auf PHP 8.1 bis 8.6 und Datenbanktests auf MySQL 8.0 und PostgreSQL 15 |
 | CI, Performance | der Micro-Benchmark (Warnung) |
 
 Details: [CI-Gates](ci-gates.md) und [Qualitätsprüfungen](../../funktionen/6.0/qualitaetspruefungen.md).

@@ -69,7 +69,7 @@ asks to be told on the [software tracker](https://github.com/se7enxweb/exponenti
 
 | Family | PHP 8 from | Notes for hosts |
 |---|---|---|
-| RHEL 9 and 10 and rebuilds | AppStream (PHP 8.0 stock in EL 9; module streams `php:8.1` to `php:8.3`), Remi (8.0 to 8.5) | the documented reference platform; Velocity ships `.rpm` packages for EL 9 and EL 10; the stock 8.0 runs Velocity (from release 0.0.4.54) |
+| RHEL 9 and 10 and rebuilds | AppStream (PHP 8.0 stock in EL 9; module streams `php:8.1` to `php:8.3`), Remi (8.0 to 8.6) | the documented reference platform; Velocity ships `.rpm` packages for EL 9 and EL 10; the stock 8.0 runs Velocity (from release 0.0.4.54) |
 | Debian 12 and 13 | the distribution (8.2, 8.4) or Ondřej Surý's repository | Velocity ships `.deb` packages |
 | Ubuntu 22.04 and 24.04 | the distribution (8.1, 8.3) or the `ondrej/php` PPA | Velocity ships `.deb` packages; the project's CI runs on Ubuntu |
 | Alpine (musl) | `apk` | Velocity's CI proves its server there; common as a container base |
@@ -79,7 +79,7 @@ and in [chapter 2.9](../../../install/02-requirements.md#29-operating-system-not
 
 ### PHP 8.0 and Red Hat Enterprise Linux
 
-Exponential Velocity runs on PHP 8.0 to 8.5 from its release 0.0.4.54 (20 October 2026); nothing extra is needed on
+Exponential Velocity runs on PHP 8.0 to 8.6 from its release 0.0.4.54 (20 October 2026); nothing extra is needed on
 8.0. For a host that means:
 
 - **RHEL 9, AlmaLinux 9, Rocky Linux 9**: the default AppStream PHP 8.0 runs Velocity. The el9 rpm

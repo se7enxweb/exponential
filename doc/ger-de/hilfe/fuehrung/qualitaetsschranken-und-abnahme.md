@@ -38,7 +38,7 @@ Das Kernel-Repository `se7enxweb/exponential` führt vier GitHub-Actions-Workflo
 | Workflow | Läuft bei | Was er prüft | Blockiert eine Änderung |
 |---|---|---|---|
 | **Quality** (`quality.yml`) | Jedem Push auf `main`, jedem Pull-Request dorthin und von Hand | PHP-Syntax geänderter Dateien (PHP 8.3), JavaScript-Syntax geänderter Skripte (Node.js 22), das Dateimanifest `share/filelist.md5`, Commit-Nachrichten, Codestil geänderter Dateien, PHPStan, die Tests der Codestil-Sniffs (PHP 8.4) sowie PHP-8.0-Syntax und -Start | Ja. Der Codestil ist eine Warnung; das Manifest ist bei einem Pull-Request eine Warnung und auf `main` blockierend |
-| **PHPUnit** (`phpunit.yml`) | Jedem Push auf `main` und jedem Pull-Request, ohne Pfadfilter | Die Testsuite auf PHP 8.1 bis 8.5 ohne Datenbank und Datenbanktests auf MySQL 8.0 und PostgreSQL 15 | Ja |
+| **PHPUnit** (`phpunit.yml`) | Jedem Push auf `main` und jedem Pull-Request, ohne Pfadfilter | Die Testsuite auf PHP 8.1 bis 8.6 ohne Datenbank und Datenbanktests auf MySQL 8.0 und PostgreSQL 15 | Ja |
 | **Performance** (`performance.yml`) | Einer Änderung an PHP, Templates, `settings/`, der deutschen Übersetzung oder `tests/benchmark/` | Ein Mikro-Benchmark auf PHP 8.5 gegen `tests/benchmark/baseline.json` | Nein, nur eine Warnung |
 | **CI health** (`ci-health.yml`) | Montags 06:17 UTC und von Hand | Ein Bericht über Erfolgsquoten, die am häufigsten fehlschlagenden Schritte und Tests sowie instabile Läufe | Nein, er berichtet nur |
 

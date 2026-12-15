@@ -44,7 +44,7 @@ Kernels geschrieben, unter derselben Lizenz (GNU General Public License Version 
 | `kernel/clustering/dfsoracle.php` | das Gateway, das `index_cluster.php` für `CLUSTER_STORAGE_BACKEND` `dfsoracle` lädt |
 
 Nötig ist Oracle Database 12.1 oder neuer (die Listen verwenden `OFFSET ... FETCH NEXT`) mit der PHP-Erweiterung
-`oci8` und einem Oracle-Client (Instant Client). PHP 7.4 ist nutzbar; PHP 8.0 bis 8.5 laufen sauber. Getestet mit
+`oci8` und einem Oracle-Client (Instant Client). PHP 7.4 ist nutzbar; PHP 8.0 bis 8.6 laufen sauber. Getestet mit
 Oracle AI Database 26ai Free (23.26).
 
 Zwei Eigenheiten von Oracle prägen die Tabellen:
@@ -178,7 +178,7 @@ Schema-Anweisungen, wie `exp:cluster:enable` sie ausführt, eine 2-MB-Datei gesp
 gelöscht und bereinigt, ein View-Cache von `processCache()` einmal erzeugt und von der nächsten Anfrage gelesen, in
 `ezdfsfile_cache` gehalten, über seinen Namensstamm abgelaufen; und die Aktualisierung von der Tabelle der Erweiterung
 `ezoracle` (ihre alte Speicherzeile gelesen, Speichern und Löschen auf der `CHAR(1)`-Spalte `expired`, die alte
-Cache-Zeile entfernt). Backend und Gateway bestehen `php -l` auf PHP 7.4 bis 8.5.
+Cache-Zeile entfernt). Backend und Gateway bestehen `php -l` auf PHP 7.4 bis 8.6.
 
 ## Grenzen
 

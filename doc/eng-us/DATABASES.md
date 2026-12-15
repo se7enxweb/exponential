@@ -96,7 +96,7 @@ servers share one site.
 
 | Database | Status | `DatabaseImplementation` | PHP extension | CI | `exp:install --db=` | DFS |
 |---|---|---|---|---|---|---|
-| [SQLite 3](features/6.0/sqlite-database.md) | default | `sqlite3` | `sqlite3` | the library of the CI images, PHP 8.1 to 8.5; a site on Windows Server 2022 and 2025 | `sqlite` (the default) | one machine only |
+| [SQLite 3](features/6.0/sqlite-database.md) | default | `sqlite3` | `sqlite3` | the library of the CI images, PHP 8.1 to 8.6; a site on Windows Server 2022 and 2025 | `sqlite` (the default) | one machine only |
 | [PostgreSQL](features/6.0/postgresql-database.md) | recommended | `ezpostgresql` (`pgsql`, `postgresql`) | `pgsql` | 13, 15, 18 and 19 (database tests); 13 to 19 (DFS backend); 17 (site over ODBC, container image) | `pgsql` | yes |
 | [MongoDB](features/6.0/mongodb-database-support.md) | supported | `mongodb` | `mongodb` and the library `mongodb/mongodb` | 7 (migration tests), 8.0 (DFS backend), 5.0 (a whole site, when the MongoDB protocol code changes) | `mongodb` | yes |
 | [MariaDB](features/6.0/mariadb-and-mysql-database.md) | supported | `ezmysqli` (`mysqli`) | `mysqli` | 11.4 (a whole site over ODBC), 11.8 (container image, nightly); the native `mysqli` suite runs on MySQL 8.0 | `mariadb` | yes |
@@ -506,7 +506,7 @@ runs nightly.
 
 | Database | Job | What runs |
 |---|---|---|
-| SQLite 3 | PHPUnit (PHP 8.1 to 8.5); Windows | driver tests; on Windows Server 2022 and 2025 a site installed with `exp:install` and its pages fetched, and xne upgrading a 6.0.14 SQLite site to main and rolling it back |
+| SQLite 3 | PHPUnit (PHP 8.1 to 8.6); Windows | driver tests; on Windows Server 2022 and 2025 a site installed with `exp:install` and its pages fetched, and xne upgrading a 6.0.14 SQLite site to main and rolling it back |
 | PostgreSQL | Database tests; DFS cluster backends | the legacy test suites on PostgreSQL 13, 15, 18 and 19 with a database per test; the DFS backend on 13 to 19 |
 | MySQL | Database tests; DFS cluster backends | the test suites and the DFS backend on MySQL 8.0 |
 | MariaDB | ODBC; container image (nightly) | a whole site over ODBC on MariaDB 11.4; a site in the container image on MariaDB 11.8 |

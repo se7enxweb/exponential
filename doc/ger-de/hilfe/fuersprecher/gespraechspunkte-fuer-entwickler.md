@@ -33,7 +33,7 @@ Commit-Historie mehr als Adjektiven. Jeder Punkt nennt den Satz, die Quelle und 
 |---|---|---|
 | „Das Inhaltsmodell besteht aus Daten, nicht aus Code: Inhaltsklassen mit Attributen, in der Administration definiert.“ | [Das Inhaltsmodell und das Bearbeiten von Inhalten](../../anleitungen/inhaltsmodell-und-bearbeitung.md) | **Setup > Klassen** |
 | „Schlichter Stack: PHP 8, Composer, eine Template-Sprache, INI-Einstellungen, die Datenbank Ihrer Wahl.“ | [Wer ist 7x?, Der Anwendungsstack](../wer-ist-7x.md#der-anwendungs-stack) | `composer show se7enxweb/exponential` |
-| „PHP 8.0 bis 8.5 werden unterstützt, und die CI führt die Tests auf 8.1 bis 8.5 aus.“ | [PHP-Versionen](../wer-ist-die-exponential-foundation.md#php-versionen), [CI](../../bc/6.0/ci.md) | Die CI-Seite lesen |
+| „PHP 8.0 bis 8.6 werden unterstützt, und die CI führt die Tests auf 8.1 bis 8.6 aus.“ | [PHP-Versionen](../wer-ist-die-exponential-foundation.md#php-versionen), [CI](../../bc/6.0/ci.md) | Die CI-Seite lesen |
 | „Git zuerst: Der empfohlene Weg ist, den Kernel und jede Erweiterung als Git-Klone mit vollständiger Historie zu installieren.“ | [Mit Git entwickeln](../mit-git-entwickeln.md) | `git log` in `extension/<name>` |
 | „Erweiterungen fügen Module, Klassen, Templates und Einstellungen hinzu; die RAD-Werkzeuge listen 68 Erweiterungspunkte und schreiben für die meisten davon eine funktionierende Erweiterung.“ | [Erweiterungen](../../anleitungen/extensions.md), [RAD-Werkzeuge](../../funktionen/6.0/rad-werkzeuge.md) | **Setup > RAD** |
 | „Eine REST-API, Versionen 1 und 2, für Apps und andere Systeme.“ | [REST-API v1 und v2](../../anleitungen/rest-api-v1-und-v2.md) | Eine Anfrage im Terminal |

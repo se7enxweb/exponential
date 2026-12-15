@@ -330,7 +330,7 @@ codes are the same as in the kernel's own commands. Reference:
 ## 11. Tests and CI
 
 - **Write tests that need no database.** The kernel's suite runs most tests without a database: plain arrays in, plain
-  arrays out, with a fake for the database class where needed. CI runs them on every push, on PHP 8.1 to 8.5, and checks the syntax and boot on PHP 7.4 and 8.0.
+  arrays out, with a fake for the database class where needed. CI runs them on every push, on PHP 8.1 to 8.6, and checks the syntax and boot on PHP 7.4 and 8.0.
 - **Check before you push:** `php -l` for every changed PHP file, `xmllint --noout extension.xml`, then the tests of
   your extension.
 - **The kernel's own CI**, how to reproduce a failure on your machine and the commit message policy:

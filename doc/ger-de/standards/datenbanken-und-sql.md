@@ -23,7 +23,7 @@ vorliegende wiederholt sie nicht.
 | Standard | Version | Status | Nachweis (kurz) |
 |---|---|---|---|
 | SQL, ISO/IEC 9075 | keine Ausgabe angestrebt | **Teilweise erfüllt** | der Kernel schreibt eine portable Teilmenge und fragt den Treiber nach dem, was sich unterscheidet (`lib/ezdb/classes/ezdbinterface.php`); kein Konformitätsanspruch |
-| SQLite-3-Dialekt | SQLite 3.33 oder neuer | **Erfüllt** | `eZSQLite3DB` (`lib/ezdb/classes/ezsqlite3db.php`); CI: Unit-Tests des Treibers auf PHP 8.1 bis 8.5 |
+| SQLite-3-Dialekt | SQLite 3.33 oder neuer | **Erfüllt** | `eZSQLite3DB` (`lib/ezdb/classes/ezsqlite3db.php`); CI: Unit-Tests des Treibers auf PHP 8.1 bis 8.6 |
 | PostgreSQL-Dialekt | PostgreSQL 13 oder neuer | **Erfüllt** | `eZPostgreSQLDB`; CI: Datenbanktests auf `postgres:13`, `15`, `18` und `19` |
 | MySQL-Dialekt | 8.0 getestet | **Erfüllt** | `eZMySQLiDB`; CI: Datenbanktests auf `mysql:8.0` |
 | MariaDB-Dialekt | 10.5 als funktionierend beobachtet; 11.4 und 11.8 in der CI | **Nicht geprüft** | derselbe Treiber wie MySQL; die CI installiert ganze Sites darauf (11.4 über ODBC, 11.8 im nächtlichen Container-Image), keine Datenbank-Testsuite |
@@ -181,7 +181,7 @@ MySQL 4.1.1, PostgreSQL 8.0, SQLite 3.0.1, MongoDB 4.0, Oracle 19.0).
   Kommentar im Treiber fasst die Content-Engine Sprachmasken mit `BIT_OR` zusammen), das Umschreiben von
   `UPDATE ... JOIN` und eine Schreibwarteschlange.
 - Spezifikation: [Der SQLite3-Datenbanktreiber](../spezifikationen/6.0/sqlite3-datenbanktreiber.md).
-- CI: Der PHPUnit-Job (PHP 8.1 bis 8.5) führt `tests/tests/lib/ezdb/eZSQLite3DBQueryCountTest.php`,
+- CI: Der PHPUnit-Job (PHP 8.1 bis 8.6) führt `tests/tests/lib/ezdb/eZSQLite3DBQueryCountTest.php`,
   `eZSQLite3MirrorTest.php` und `eZSQLite3TransactionWaitTest.php` aus. Die Legacy-Datenbanktestsuite läuft in der CI
   nicht auf SQLite.
 - **Status: Erfüllt.**

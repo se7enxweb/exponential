@@ -50,7 +50,7 @@ abgewiesene Anfrage kostet etwa 30 µs statt einer gerenderten Seite.
 
 Seit Exponential 6.0.15 hat eine neue Installation ihn. Die `composer.json` im Wurzelverzeichnis verlangt die
 Erweiterung `exp_request_shield` (`se7enxweb/exp_request_shield`, GPL-2.0-or-later), die die Bibliothek (request-shield
-0.4.0, dazu ein Build derselben Dateien für PHP 7.4; PHP 7.4 bis 8.5) und die Regeln für Exponential mitbringt. Eine
+0.4.0, dazu ein Build derselben Dateien für PHP 7.4; PHP 7.4 bis 8.6) und die Regeln für Exponential mitbringt. Eine
 Hook-Zeile in `config.php` führt ihn vor dem Kernel und vor dem frühen Ausstieg des HTTP-Caches aus, sodass auch
 zwischengespeicherte Seiten geschützt sind:
 

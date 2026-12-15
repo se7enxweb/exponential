@@ -34,7 +34,7 @@ After it: you have a working checkout and know where code runs.
 
 ## Stage 2: the rules of the code (2 hours)
 
-1. [Supported PHP versions: 8.0 to 8.5](supported-php-versions.md)
+1. [Supported PHP versions: 8.0 to 8.6](supported-php-versions.md)
 2. [Writing code that runs on PHP 8.0](writing-code-that-runs-on-php-8-0.md)
 3. [PHP 8 migration notes for your code](php-8-migration-notes-for-your-code.md)
 4. [The coding standard (phpcs.xml.dist)](the-coding-standard.md)

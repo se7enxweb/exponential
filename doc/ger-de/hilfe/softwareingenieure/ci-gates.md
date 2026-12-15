@@ -27,7 +27,7 @@ Befehle enthält.
 | Workflow | Läuft bei | Was | Blockiert |
 |---|---|---|---|
 | Quality (`quality.yml`) | jedem Push auf `main` und jedem Pull-Request dorthin | Syntax geänderter PHP- und JavaScript-Dateien, Dateimanifest, Commit-Nachrichten, Codestil, PHPStan, Sniff-Tests, PHP-8.0-Syntax, Installation und Start | ja; der Codestil warnt, das Manifest warnt bei einem Pull-Request |
-| PHPUnit (`phpunit.yml`) | jedem Push und Pull-Request, ohne Pfadfilter | PHPUnit ohne Datenbank auf PHP 8.1 bis 8.5; Datenbanktests auf MySQL 8.0 und PostgreSQL 15 (PHP 8.3) | ja |
+| PHPUnit (`phpunit.yml`) | jedem Push und Pull-Request, ohne Pfadfilter | PHPUnit ohne Datenbank auf PHP 8.1 bis 8.6; Datenbanktests auf MySQL 8.0 und PostgreSQL 15 (PHP 8.3) | ja |
 | Performance (`performance.yml`) | Änderungen an PHP, Templates, Einstellungen, der deutschen Übersetzung oder dem Benchmark | der Micro-Benchmark gegen `tests/benchmark/baseline.json` | nein |
 | CI health (`ci-health.yml`) | montags und von Hand | ein Bericht über Erfolgsquoten, fehlschlagende Schritte, fehlschlagende und wackelige Tests | nein |
 

@@ -24,7 +24,7 @@ workflows in `.github/workflows/` are a tested model ([GitHub Actions workflows]
 | Workflow | Checks |
 |---|---|
 | `quality.yml` | PHP and JavaScript syntax of changed files, the file manifest, commit messages, code style (warning), PHPStan |
-| `phpunit.yml` | PHPUnit on PHP 8.1 to 8.5, and a job with MySQL and PostgreSQL |
+| `phpunit.yml` | PHPUnit on PHP 8.1 to 8.6, and a job with MySQL and PostgreSQL |
 | `performance.yml` | a micro benchmark against a baseline (warning only) |
 | `ci-health.yml` | a weekly report of pass rates and flaky tests |
 
@@ -59,7 +59,7 @@ jobs:
       - run: vendor/bin/phpunit tests/
 ```
 
-Lint on every PHP version the kernel supports (8.0 to 8.5, [Requirements](../../../install/02-requirements.md)), because
+Lint on every PHP version the kernel supports (8.0 to 8.6, [Requirements](../../../install/02-requirements.md)), because
 installations run on all of them.
 
 ## Testing against the kernel

@@ -72,7 +72,7 @@ einen Alias eines Entwicklungs-Branches. Verlangen Sie ein getaggtes Release, od
 | Linie | PHP | Node.js (Asset-Builds) |
 |---|---|---|
 | Platform v5 (`exponential-platform-dxp`, Skeleton) | 8.3 oder neuer; der Nexus-v5-Starter 8.4 oder neuer | 20 (Anleitung zum DXP-Skeleton), 22 (Nexus-v5-Starter) |
-| Platform-4.6.x-Skeleton | 7.4 bis 8.5 | 20 |
+| Platform-4.6.x-Skeleton | 7.4 bis 8.6 | 20 |
 | Platform-3.x-Forks (`ezplatform-*`) | 7.3 bis 8.5 (Bedingung am 2026-03-25 auf `^8.5` erweitert) | je nach Projekt |
 | Nexus 1.0.0.x (Platform 2.5) | 7.1 bis 8.5 | 20 (die `cjw`-Nexus wechselte am 2026-02-12 von 14 auf 20) |
 

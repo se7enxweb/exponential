@@ -27,7 +27,7 @@ ein DFS-Cluster-Backend und Lesereplikate.
 | SAP HANA 2.0 SPS 05 bis SPS 08, die Express Edition eingeschlossen | ja | gemessen an HANA Express Edition 2.00.088 (SPS 08) |
 | SAP HANA Cloud | dafür geschrieben, ungetestet | dasselbe SQL; Verbindung mit `Encrypt=enabled` über Port 443 |
 | SAP HANA 2.0 vor SPS 05, HANA 1.0 | nein | der Treiber meldet sie als nicht unterstützt |
-| PHP 8.0 bis 8.5 mit der Erweiterung `odbc` | ja | die Standardschicht (`Layer=auto` nimmt sie zuerst) |
+| PHP 8.0 bis 8.6 mit der Erweiterung `odbc` | ja | die Standardschicht (`Layer=auto` nimmt sie zuerst) |
 | PHP nur mit `PDO_ODBC` | ja, für alles außer dem Schema | PDO liest `:name` als Parameter, und die Trigger der `auto_increment`-Spalten lesen ihre Zeile als `:new_row.id`: eine Anweisung mit `:` geht über die Erweiterung `odbc`, PDO_ODBC allein kann das Kernel-Schema also nicht anlegen |
 
 PHP hat keine eigene HANA-Erweiterung; der Treiber spricht mit SAPs HANA-ODBC-Treiber (`libodbcHDB.so` des SAP HANA

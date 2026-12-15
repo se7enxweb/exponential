@@ -1,7 +1,7 @@
 # PHP 8 review of LoveStack's fixes
 
 LoveStack carries about forty fixes for PHP 7.2 to 8.3, made by Mugo Web between 2017 and 2026.
-Exponential, which runs on PHP 8.1 to 8.5, had fixed the same areas in its own way (for example
+Exponential, which runs on PHP 8.1 to 8.6, had fixed the same areas in its own way (for example
 `#[AllowDynamicProperties]` on `eZPersistentObject` instead of declared properties, null-safe
 string handling, `count()` guards). To be sure nothing was missed, each site a LoveStack fix
 names was reproduced in Exponential as a PHPUnit test, on PHP 8.5 and 8.1, and the code was
@@ -54,7 +54,7 @@ Test paths are relative to `tests/tests/`.
 | `72009a7f46` | a class name change in the same commit | not needed in Exponential |
 | `3fa3796297` | old-style constructors in the XML handlers | Exponential has `__construct()` only |
 | `630ccdbada` | the `ezenum` datatype in `legacy_2018` | the extension is not brought over |
-| `6c5b892829`, `e546bf30d4`, `18caa668a4`, `30c1260b84`, `eaf72c6ef3` | composer constraints, Travis | Exponential has its own `composer.json` (PHP 8.1 to 8.5) and CI |
+| `6c5b892829`, `e546bf30d4`, `18caa668a4`, `30c1260b84`, `eaf72c6ef3` | composer constraints, Travis | Exponential has its own `composer.json` (PHP 8.1 to 8.6) and CI |
 
 Also reported for designs outside the kernel: the ezwebin and ezdemo designs still link to
 `shop/customerorderview` without `|rawurlencode`; the view change makes "+" work for them as well.

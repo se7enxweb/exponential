@@ -35,7 +35,7 @@
  *  - INSERT ... ON CONFLICT (name_hash) DO UPDATE for stores, as on PostgreSQL;
  *  - 64 bit integers for sizes and times (kernel/sql/sqlite/cluster_dfs_schema.sql), no 2038 limit.
  *
- * Usable on PHP 7.4, clean on PHP 8.0 to 8.5.
+ * Usable on PHP 7.4, clean on PHP 8.0 to 8.6.
  *
  * Settings: file.ini [eZDFSClusteringSettings] DBBackend=expDFSFileHandlerSQLiteBackend, DBName (the database
  * file: an absolute path, or a name in var/storage/sqlite3 as site.ini [DatabaseSettings] Database is for SQLite),

@@ -68,7 +68,7 @@ Verwenden Sie für den Datenbankschritt den Wartungsmodus ([Wartungsmodus](wartu
 
 ## PHP-Versionen
 
-Exponential 6.0.15 läuft auf PHP 8.0 bis 8.5, ebenso Velocity ab seinem Release 0.0.4.54. Verwenden Sie die neueste
+Exponential 6.0.15 läuft auf PHP 8.0 bis 8.6, ebenso Velocity ab seinem Release 0.0.4.54. Verwenden Sie die neueste
 PHP-Version, die Ihr System anbietet; ältere Versionen verlieren zuerst die Sicherheitsunterstützung
 ([2.2 PHP](../../../installation/02-voraussetzungen.md#22-php)). Testen Sie ein PHP-Upgrade wie jedes andere Update auf
 Staging.

@@ -76,7 +76,7 @@ einmal mit einer frischen Kopie, die gezogen wird, während sich die alte Websit
 1. **Den alten Code einfrieren.** Notieren Sie die genaue alte Version (14.3), die Liste der aktiven Extensions und
    jede Datei, die Sie im Kernel geändert haben. Kernel-Änderungen werden nicht übernommen; sie müssen zu Extensions
    oder Overrides werden.
-2. **Staging-Server.** PHP 8.0 bis 8.5 (auch für Exponential Velocity), die
+2. **Staging-Server.** PHP 8.0 bis 8.6 (auch für Exponential Velocity), die
    Datenbank-Engine, die Sie im Produktivbetrieb verwenden werden, und die Voraussetzungen aus
    [Kapitel 2](02-voraussetzungen.md).
 3. **Neuer Code.** Beziehen Sie Exponential wie in [Kapitel 3](03-den-code-beschaffen.md). Führen Sie **keinen**
@@ -909,7 +909,7 @@ diese Tabelle sagt, wo, und wie sich Exponential unterscheidet.
 | Datei- und Datenbankkonsistenzprüfung unter Setup > Upgrade-Prüfung | 14.4, 14.12 | dieselben Schaltflächen; die Dateiprüfung vergleicht mit `share/filelist.md5` |
 | Fünf Schritte: Dateien, Datenbank, System-Skripte, Konfiguration, Caches ([Vorgehensweise](https://ezpublishdoc.mugo.ca/eZ-Publish/Upgrading/How-to-proceed.html)) | 14.5 bis 14.8 | Datenbankskripte in zwei Phasen (14.5.4) |
 | Direktes Upgrade nur zwischen aufeinanderfolgenden stabilen Releases; sonst schrittweise | 14.5.5 | eine Kette, in einer Sitzung angewendet, Datei für Datei |
-| 4.0: PHP 5, `date.timezone`, Autoload-Arrays, Klassenkonstanten statt globaler Konstanten ([wichtige Hinweise](https://ezpublishdoc.mugo.ca/eZ-Publish/Upgrading/Upgrading-to-4.0/Important-notes.html)) | 14.9 | PHP 8.0 bis 8.5 (PHP 7.4 ohne Support nutzbar); Arrays in `autoload/` und `var/autoload/` |
+| 4.0: PHP 5, `date.timezone`, Autoload-Arrays, Klassenkonstanten statt globaler Konstanten ([wichtige Hinweise](https://ezpublishdoc.mugo.ca/eZ-Publish/Upgrading/Upgrading-to-4.0/Important-notes.html)) | 14.9 | PHP 8.0 bis 8.6 (PHP 7.4 ohne Support nutzbar); Arrays in `autoload/` und `var/autoload/` |
 | 4.0: Zeichensatzkonvertierung mit `ezconvertdbcharset.php`, InnoDB mit `ezconvertmysqltabletype.php` ([3.10 auf 4.0](https://ezpublishdoc.mugo.ca/eZ-Publish/Upgrading/Upgrading-to-4.0/from-3.10.x-to-4.0.y.html)) | 14.5.2 | dieselben Skripte; MySQL `utf8`, Standardwerte von MySQL 8 beachten |
 | 4.0: überschreibende Templates in `override/templates/` | 14.8 | unverändert; `Priority` ordnet jetzt die Override-Blöcke |
 | 4.1: `updateimagesystem.php` **vor** dem SQL; ezdhtml durch ezoe ersetzt; `$Result['path']` muss ein Array sein ([4.0 auf 4.1](https://ezpublishdoc.mugo.ca/eZ-Publish/Upgrading/Upgrading-to-4.1/4.0.x-to-4.1.y.html)) | 14.5.4, 14.7, 14.9 | nur, wenn `ezimage` Zeilen hat; ezoe mit TinyMCE 3 oder 8 |

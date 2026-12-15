@@ -163,7 +163,7 @@ session_set_save_handler(): Providing individual callbacks instead of an object 
   registriert: `session_set_save_handler( new ezpSessionHandlerAdapter( $handler ), false )`.
 - **Es wird keine Shutdown-Funktion registriert** (`false`), genau wie zuvor mit den Callbacks: eZSession und die
   persistenten Worker von Exponential Velocity schreiben und schließen die Sitzung selbst.
-- **PHP 8.0 bis 8.5:** Die Objektform funktioniert in jeder unterstützten Version. Die Methoden des Adapters tragen
+- **PHP 8.0 bis 8.6:** Die Objektform funktioniert in jeder unterstützten Version. Die Methoden des Adapters tragen
   `#[\ReturnTypeWillChange]` statt Rückgabetypen (die Schnittstelle hat seit PHP 8.1 vorläufige Rückgabetypen, und der
   Codestil von Exponential kennt keine Rückgabetypen).
 

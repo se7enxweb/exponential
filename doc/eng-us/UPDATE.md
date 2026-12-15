@@ -50,8 +50,8 @@ Every command is run from the installation root (the directory that holds `index
   for example [Changelog 6.0.15](../changelogs/6.0/6.0.15.md)). Each names the database update, the scripts to run
   once and the changes of behavior to check. The checklist per period is in
   [Upgrading, part C3](guides/upgrading.md).
-- **Moving to PHP 8.6?** Update Exponential first, on the PHP you run now, then change the PHP version. PHP 8.6
-  support is being finished: read [PHP 8.6 support](bc/6.0/php-8.6-support.md) for its state and the changes of
+- **Moving to PHP 8.6?** Update Exponential first, on the PHP you run now, then change the PHP version. Exponential 6.0.15
+  supports PHP 8.6 out of the box: read [PHP 8.6 support](bc/6.0/php-8.6-support.md) for the changes of
   behavior (sessions, the template operators `strcoll`, `metaphone` and `is_integer`). Clear the template cache
   after the switch.
 - **Try it on a copy first.** Restore the backup of step 2 on a staging machine, update there, and only then update

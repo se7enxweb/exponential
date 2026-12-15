@@ -159,7 +159,7 @@ Seiten zur Führung sind für Exponential 6 geschrieben, den Kernel, zu dem dies
 
 | Schicht | Fakten | Lesen |
 |---|---|---|
-| PHP | 8.0 bis 8.5, auch für Velocity (ab seinem Release 0.0.4.54); 7.4 ab 6.0.15 ohne Support nutzbar | [Die Support-Zusage](../wer-ist-die-exponential-foundation.md#php-versionen) |
+| PHP | 8.0 bis 8.6, auch für Velocity (ab seinem Release 0.0.4.54); 7.4 ab 6.0.15 ohne Support nutzbar | [Die Support-Zusage](../wer-ist-die-exponential-foundation.md#php-versionen) |
 | Datenbank | In der Reihenfolge der Empfehlung: SQLite 3 (der Standard), PostgreSQL, MongoDB, MariaDB, Oracle, MySQL | [Datenbankunterstützung](../datenbankunterstuetzung.md) |
 | Betriebssystem | „fast jedes, auf dem PHP 8.0 oder höher läuft“, eingeteilt in vier Stufen | [Unterstützte Betriebssysteme](../betriebssystemunterstuetzung.md) |
 | Webserver | Exponential Velocity (empfohlen; seit 6.0.15 Teil von Exponential und mit ihm installiert), FrankenPHP (produktionsreife Alternative), Apache oder nginx mit PHP-FPM und weitere | [Kapitel 8: Die Site ausliefern](../../installation/08-die-website-ausliefern.md) |
@@ -203,7 +203,7 @@ benannten Stelle festgehalten ([Die Support-Zusage](../wer-ist-die-exponential-f
   Werktags verspricht.
 - **Veröffentlichte Versionen ändern sich nie.** Eine Korrektur erreicht Sie als nächstes Release, nie als korrigierte
   Kopie eines alten (`SECURITY.md`).
-- **Aktuelles PHP.** Die Continuous Integration führt die Testsuite auf PHP 8.1 bis 8.5 aus und prüft bei jedem Push
+- **Aktuelles PHP.** Die Continuous Integration führt die Testsuite auf PHP 8.1 bis 8.6 aus und prüft bei jedem Push
   und jedem Pull-Request, dass PHP 8.0 noch startet ([CI](../../bc/6.0/ci.md)).
 - **Die Dokumentation lebt beim Code** und wird in dieser Hilfe angezeigt ([Das Hilfesystem](../../funktionen/6.0/hilfesystem.md)).
 
@@ -221,7 +221,7 @@ Nutzen Sie diese als Ausgangspunkt. Jeder Satz ist nur aus den oben genannten Qu
 
 > Exponential ist ein Open-Source-Content-Management-System in PHP mit einem Inhaltsmodell, das Sie selbst festlegen,
 > mit Versionen, Freigabe-Workflows, Multisite, vielen Sprachen und einem eingebauten Shop. Es steht unter der GPL v2
-> oder höher, wird mit Composer oder als Git-Klone installiert und läuft auf PHP 8.0 bis 8.5 (PHP 7.4 ohne Support nutzbar) mit sechs unterstützten
+> oder höher, wird mit Composer oder als Git-Klone installiert und läuft auf PHP 8.0 bis 8.6 (PHP 7.4 ohne Support nutzbar) mit sechs unterstützten
 > Datenbanken, allen voran SQLite. Das Unternehmen 7x leitet seine Entwicklung, und die gemeinnützige Exponential
 > Foundation betreibt das Projekt.
 

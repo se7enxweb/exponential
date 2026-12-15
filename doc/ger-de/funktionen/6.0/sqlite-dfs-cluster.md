@@ -50,7 +50,7 @@ geschrieben, unter derselben Lizenz (GNU General Public License Version 2 oder s
 | `kernel/clustering/dfssqlite.php` | das Gateway, das `index_cluster.php` für `CLUSTER_STORAGE_BACKEND` `dfssqlite` lädt |
 
 Nötig ist SQLite 3.24 oder neuer (`INSERT ... ON CONFLICT DO UPDATE`) mit der PHP-Erweiterung `pdo_sqlite`. PHP 7.4
-ist nutzbar; PHP 8.0 bis 8.5 laufen sauber (ab PHP 8.4 werden die Konstanten von `Pdo\Sqlite` verwendet, sodass
+ist nutzbar; PHP 8.0 bis 8.6 laufen sauber (ab PHP 8.4 werden die Konstanten von `Pdo\Sqlite` verwendet, sodass
 PHP 8.5 keine Deprecation meldet).
 
 ## Wie es sperrt: ein Schreiber zur Zeit

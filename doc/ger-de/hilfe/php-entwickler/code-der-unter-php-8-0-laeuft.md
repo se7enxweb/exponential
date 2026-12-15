@@ -136,7 +136,7 @@ Die Arbeit an 6.0.15 hat Folgendes gefunden, und dieselben Fehler sind in Erweit
 
 ## Verwandte Seiten
 
-- [Unterstützte PHP-Versionen: 8.0 bis 8.5](unterstuetzte-php-versionen.md)
+- [Unterstützte PHP-Versionen: 8.0 bis 8.6](unterstuetzte-php-versionen.md)
 - [Hinweise zur PHP-8-Migration für Ihren Code](hinweise-zur-php-8-migration-fuer-ihren-code.md)
 - [Entfernte PHP-Funktionen](../erweiterungsentwicklung/teil-4-aktualisieren/entfernte-php-funktionen.md)
 - [Freie Dokumentation](../freie-dokumentation.md): diese Seite darf unter der GNU FDL 1.3 frei kopiert, übersetzt und verbessert werden.

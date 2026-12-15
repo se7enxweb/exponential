@@ -106,7 +106,7 @@ How each group answers the criteria in general. The pages give the details per p
 Each point links to the page that documents it.
 
 - **Free software**, GPL 2 or later, with no paid edition and no feature held back ([LICENSE.md](../../../LICENSE.md)).
-- **Runs anywhere PHP runs:** PHP 8.0 to 8.5 supported, 7.4 usable ([Distributions of Exponential](../DISTRIBUTIONS.md),
+- **Runs anywhere PHP runs:** PHP 8.0 to 8.6 supported, 7.4 usable ([Distributions of Exponential](../DISTRIBUTIONS.md),
   [Why Exponential supports PHP 7.4](../help/why-exponential-supports-php-7-4.md)).
 - **Five databases:** SQLite, MySQL and MariaDB, PostgreSQL, MongoDB and Oracle
   ([SQLite](../features/6.0/sqlite-database.md), [MongoDB](../features/6.0/mongodb-database-support.md)).

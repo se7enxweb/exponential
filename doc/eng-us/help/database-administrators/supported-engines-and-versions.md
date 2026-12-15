@@ -71,7 +71,7 @@ On a running site, **Setup > System information**, card **Database**, shows the 
 
 ## PHP versions
 
-Exponential 6.0.x runs on PHP 8.0 to 8.5 (PHP 7.4 usable without support) (`composer.json`). The database drivers follow that range with one
+Exponential 6.0.x runs on PHP 8.0 to 8.6 (PHP 7.4 usable without support) (`composer.json`). The database drivers follow that range with one
 exception: the MongoDB adapter needs PHP 8.2 or later. Velocity, the recommended web server, needs PHP 8.1. For Oracle,
 PECL oci8 3.4 serves PHP 8.4 and 8.5 and oci8 3.2 serves PHP 8.1 to 8.3
 ([PHP extensions per engine](php-extensions-per-engine.md)).
@@ -80,7 +80,7 @@ PECL oci8 3.4 serves PHP 8.4 and 8.5 and oci8 3.2 serves PHP 8.1 to 8.3
 
 | Engine | In CI | How |
 |---|---|---|
-| SQLite 3 | driver unit tests | PHPUnit on PHP 8.1 to 8.5, tests in `tests/tests/lib/ezdb/` |
+| SQLite 3 | driver unit tests | PHPUnit on PHP 8.1 to 8.6, tests in `tests/tests/lib/ezdb/` |
 | PostgreSQL | database tests | job "Database tests (postgresql, PHP 8.3)" with a `postgres:15` service and `pgcrypto` |
 | MongoDB | adapter unit tests | the `mongodb` suite without a server; the `mongodb-live` group is excluded from CI |
 | MariaDB | a whole site | job `odbc`: a site installed on MariaDB 11.4 over ODBC; the nightly container image test on MariaDB 11.8 |

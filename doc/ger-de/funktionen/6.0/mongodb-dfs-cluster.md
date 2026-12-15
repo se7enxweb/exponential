@@ -40,7 +40,7 @@ des Kernels geschrieben, unter derselben Lizenz (GNU General Public License Vers
 Nötig ist MongoDB 5.0 oder neuer (das Backend markiert Dateien mit einer Update-Pipeline als gelöscht) mit der
 PHP-Erweiterung `mongodb` (`pecl install mongodb`). Das Backend verwendet nur die Treiberklassen der Erweiterung
 (`MongoDB\Driver\Manager`): Die Bibliothek `mongodb/mongodb`, die der Datenbanktreiber der Website verwendet, braucht
-der Cluster nicht. PHP 7.4 ist nutzbar; PHP 8.0 bis 8.5 laufen sauber. Getestet mit MongoDB 7.0 und 8.0 und der
+der Cluster nicht. PHP 7.4 ist nutzbar; PHP 8.0 bis 8.6 laufen sauber. Getestet mit MongoDB 7.0 und 8.0 und der
 Erweiterung 2.3.
 
 Jede Cluster-Datei ist ein Dokument. Seine `_id` ist `name_hash`, der md5-Wert des Pfads, wie auf jeder Datenbank, so
@@ -175,7 +175,7 @@ auf MongoDB 8.0 und auf MongoDB 7.0, der Unit-Test 10 von 10, alles auf PHP 8.5 
 echte `eZDFSFileHandler` auf dem Backend, von Anfang bis Ende: eine 2-MB-Datei gespeichert, geholt, kopiert,
 verschoben, gelöscht und bereinigt, ein View-Cache von `processCache()` einmal erzeugt und von der nächsten Anfrage
 gelesen, über seinen Namensstamm abgelaufen, und der Collection-Schritt von `exp:cluster:enable` (angelegt, gezählt,
-Dokumente anderer Herkunft abgelehnt, die eigenen geleert). Backend und Gateway bestehen `php -l` auf PHP 7.4 bis 8.5.
+Dokumente anderer Herkunft abgelehnt, die eigenen geleert). Backend und Gateway bestehen `php -l` auf PHP 7.4 bis 8.6.
 
 ## Grenzen
 

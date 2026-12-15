@@ -19,7 +19,7 @@ nennt die Datei, anhand derer sie geprüft wurde.
 
 | Standard | Version | Status | Nachweis (kurz) |
 |---|---|---|---|
-| Unterstützte PHP-Versionen | PHP 8.0 bis 8.5 | **Erfüllt** (getestet) | `composer.json` `"php"`, `.github/workflows/quality.yml` Job `php80`, Matrix von `phpunit.yml` 8.1 bis 8.5 |
+| Unterstützte PHP-Versionen | PHP 8.0 bis 8.6 | **Erfüllt** (getestet) | `composer.json` `"php"`, `.github/workflows/quality.yml` Job `php80`, Matrix von `phpunit.yml` 8.1 bis 8.6 |
 | PSR-1 Basic Coding Standard | PSR-1 | **Teilweise erfüllt** | `<?php`-Tags, keine Seiteneffekte in Klassendateien; Klassennamen wie `expHelpAudience` sind kein StudlyCaps |
 | PSR-2 / PSR-12 / PER Coding Style | PSR-12, PER-CS 2.0 | **Nicht erfüllt** (bewusst) | `phpcs.xml.dist` erzwingt den eigenen Stil des Kernels |
 | PSR-4 Autoloading | PSR-4 | **Nicht erfüllt** | kein `psr-4` in `composer.json`; generierte Klassenzuordnungen `autoload/ezp_kernel.php` |
@@ -48,7 +48,7 @@ zwei Jahre Sicherheitskorrekturen.
   `symfony/polyfill-php80` und `symfony/polyfill-php81` sowie aus `lib/phpcompat.php`, das `autoload.php` nur lädt,
   wenn `PHP_VERSION_ID < 80100`. Composer wählt die Erweiterungspakete pro PHP-Version über das Metapaket
   `se7enxweb/exponential-php-floor`.
-- Exponential Velocity, der Anwendungsserver, läuft ab seinem Release 0.0.4.54 auf PHP 8.0 bis 8.5 und steht mit
+- Exponential Velocity, der Anwendungsserver, läuft ab seinem Release 0.0.4.54 auf PHP 8.0 bis 8.6 und steht mit
   `~0.0.4.57` in `require` (bis dahin brauchte es PHP 8.1 und stand nur in `suggest`).
 - Erforderliche PHP-Erweiterungen in `composer.json`: `dom`, `libxml`, `mbstring`, `pcre`, `json`, `iconv`,
   `reflection`, `session`, `spl`, `simplexml`. Datenbank- und Bilderweiterungen stehen in `suggest`.
@@ -64,7 +64,7 @@ zwei Jahre Sicherheitskorrekturen.
 | PHPStan | 8.3 (Analyse `phpVersion: 80100`) | `quality.yml`, `phpstan` |
 | Micro-Benchmark | 8.5 | `performance.yml`, `micro` |
 
-**Status: Erfüllt** für PHP 8.0 bis 8.5 (PHP 7.4 ohne Support nutzbar).
+**Status: Erfüllt** für PHP 8.0 bis 8.6 (PHP 7.4 ohne Support nutzbar).
 
 **Bekannte Lücken.**
 

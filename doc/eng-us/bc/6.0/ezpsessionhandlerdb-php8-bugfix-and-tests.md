@@ -164,7 +164,7 @@ unchanged. So:
   `session_set_save_handler( new ezpSessionHandlerAdapter( $handler ), false )`.
 - **No shutdown function is registered** (`false`), exactly as with the callbacks before: eZSession and the persistent
   workers of Exponential Velocity write and close the session themselves.
-- **PHP 8.0 to 8.5:** the object form works on every supported version. The adapter's methods carry
+- **PHP 8.0 to 8.6:** the object form works on every supported version. The adapter's methods carry
   `#[\ReturnTypeWillChange]` instead of return types (the interface has tentative return types since PHP 8.1, and
   the code style of Exponential has no return types).
 

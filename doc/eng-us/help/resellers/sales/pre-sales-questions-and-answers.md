@@ -50,7 +50,7 @@ Budget and timeline
 | What does the license cost? | Nothing: "Using Exponential under the terms of the GNU GPL is free of charge"; you pay for services | `README.md`; [Licensing explained for buyers](../../business/licensing-for-buyers.md) |
 | Can we leave you later? | Yes: the code is GPL, your content is in a standard database, and we hand everything over | [Handing over](../customers/handing-over.md), [Comparing Exponential factually](../../business/comparing-exponential-factually.md#no-lock-in-point-by-point) |
 | Which databases? | SQLite 3 (the default), PostgreSQL, MongoDB, MariaDB, Oracle, MySQL, in that order of preference | [Database support](../../database-support.md) |
-| Which PHP versions? | 8.0 to 8.5 | [Requirements at a glance](../../hosting/basics/requirements-at-a-glance.md) |
+| Which PHP versions? | 8.0 to 8.6 | [Requirements at a glance](../../hosting/basics/requirements-at-a-glance.md) |
 | Can we have several sites? | Yes, as siteaccesses on one installation, sharing content and users where wanted | [Multi-site offers](../offers/multi-site-offers.md) |
 | Which languages? | 368 locale files for content; administration translations at three support levels; right to left supported | [Multilingual offers](../offers/multilingual-offers.md) |
 | Can we sell online? | Yes, a shop is built in; some things (stock, coupons, shipping labels) are not included | [E-commerce offers](../offers/e-commerce-offers.md) |

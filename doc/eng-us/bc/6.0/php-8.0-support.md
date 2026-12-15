@@ -86,7 +86,7 @@ Rules for new code:
 
 ## Exponential Velocity on PHP 8.0
 
-From release 0.0.4.54 (20 October 2026) Velocity (`vendor/se7enxweb/exponential-velocity`) runs on PHP 8.0 to 8.5:
+From release 0.0.4.54 (20 October 2026) Velocity (`vendor/se7enxweb/exponential-velocity`) runs on PHP 8.0 to 8.6:
 its `composer.json` requires `"php": ">=8.0"` (it was `>=8.1`). Nothing extra is needed on 8.0, no polyfill package
 and no extension. Until 0.0.4.54 the engine declared 8.1 as its minimum, so on PHP 8.0 a site had to be served by
 Apache or PHP-FPM; that limit is gone. So:
@@ -127,7 +127,7 @@ the kernel, the shipped extensions and the server share one minimum, PHP 8.0. Th
 - **RHEL 8**: the default PHP there is 7.2. Enable the 8.0 stream first (`dnf module enable php:8.0`) and install
   Velocity from the phar or with Composer; there is no el8 rpm.
 - **Remi or Plesk**: the Remi repository (`php:remi-8.x` module streams) and Plesk's `/opt/plesk/php/8.x` builds
-  provide every version from 8.0 to 8.5 side by side.
+  provide every version from 8.0 to 8.6 side by side.
 - Extensions the stock packages leave out (`php-pecl-redis`, `php-pecl-apcu`, `oci8`) come from EPEL, Remi or the
   vendor; Exponential uses them only when their features are configured.
 

@@ -52,7 +52,7 @@ Das Repository zum Forken, der Ordneraufbau, die Checkliste und der Pull Request
 Kunden verlassen sich jahrelang auf Erweiterungen. Veröffentlichen Sie nur, was Sie pflegen werden, oder sagen Sie
 deutlich, dass Sie es nicht tun werden.
 
-- Halten Sie sie auf den unterstützten PHP-Versionen lauffähig (8.0 bis 8.5 für 6.0.15).
+- Halten Sie sie auf den unterstützten PHP-Versionen lauffähig (8.0 bis 8.6 für 6.0.15).
 - Befolgen Sie die Release-Regeln: Version in `ezinfo.php` und `extension.xml`, nie ein veröffentlichtes Tag verschieben
   ([Erweiterungen, „Release it“](../../anleitungen/extensions.md#7-die-extension-veröffentlichen)).
 - Führen Sie ein Änderungsprotokoll und beantworten Sie Issues.

@@ -246,7 +246,7 @@ that was not allowed.
 ## 3.3 Installing on PHP 8.0 to 8.3
 
 On the current line (`main`, 6.0.15) nothing special is needed: a plain `composer install` works on every PHP from
-8.0 to 8.5. The development requirement `"phpunit/phpunit": "^9.6 || ^10.5 || ^11.5 || ^12.0 || ^13.4"` lets
+8.0 to 8.6. The development requirement `"phpunit/phpunit": "^9.6 || ^10.5 || ^11.5 || ^12.0 || ^13.4"` lets
 Composer pick the PHPUnit that fits the PHP in use (9.6 on 8.0, 10.5 on 8.1, 11.5 on 8.2, 12 on 8.3, 13.4 on 8.4
 and 8.5). That range matters even with `--no-dev`: the repository ships no `composer.lock`, and without a lock file
 Composer resolves `require-dev` too, although it does not install it. The project's own PHP 8.0 check (the job

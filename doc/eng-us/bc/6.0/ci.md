@@ -20,7 +20,7 @@ hooks, file manifest, code style, PHPStan, the tests of a change) are described 
 | Workflow | Runs on | Jobs | Blocks |
 |---|---|---|---|
 | `quality.yml` (Quality) | every push to `main` and every pull request to it, and by hand | **Syntax, manifest, commit messages, code style** (PHP 8.3, Node.js 22), **PHPStan** (PHP 8.3), **Code style sniff tests** (PHP 8.4), **PHP 8.0 (oldest supported) syntax and boot** | yes; code style is a warning, and the file manifest is a warning on a pull request (blocking on a push to `main`) |
-| `phpunit.yml` (PHPUnit) | every push to `main` and every pull request to it (no paths filter: the tests also read templates, stylesheets, scripts, translations, settings and documentation), and by hand | **PHPUnit (PHP 8.1 to 8.5)**, a matrix without a database; **Database tests** on MySQL 8.0 and PostgreSQL 15 (PHP 8.3) | yes |
+| `phpunit.yml` (PHPUnit) | every push to `main` and every pull request to it (no paths filter: the tests also read templates, stylesheets, scripts, translations, settings and documentation), and by hand | **PHPUnit (PHP 8.1 to 8.6)**, a matrix without a database; **Database tests** on MySQL 8.0 and PostgreSQL 15 (PHP 8.3) | yes |
 | `performance.yml` (Performance) | a push or pull request that changes PHP, templates, `settings/`, the German translation or `tests/benchmark/` | **Micro benchmark (PHP 8.5)** against `tests/benchmark/baseline.json`; a probe over the threshold is measured once more and only the second run counts | no (`continue-on-error`) |
 | `ci-health.yml` (CI health) | Mondays 06:17 UTC, and by hand | **CI health report** | no; it only reports |
 
@@ -116,7 +116,7 @@ How it matches CI:
 
 Differences that remain, and why:
 
-- **One PHP version for PHPUnit.** CI runs PHPUnit on PHP 8.1 to 8.5, with PHPUnit 10.5 (8.1), 11.5 (8.2, 8.3) and
+- **One PHP version for PHPUnit.** CI runs PHPUnit on PHP 8.1 to 8.6, with PHPUnit 10.5 (8.1), 11.5 (8.2, 8.3) and
   13 (8.4, 8.5) resolved fresh each run. The local gate runs PHP 8.5 against the installation's `vendor/` (PHPUnit
   13, which needs PHP 8.4). A test that only fails on an old PHPUnit's API, or on PHP 8.1 to 8.3 behaviour, is found
   in CI only. Syntax is checked with 8.0 and 8.3 locally, so a parse error is not one of them.

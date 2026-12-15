@@ -29,7 +29,7 @@
  *  - it implements eZClusterEventNotifier (cluster events) and expDFSFileHandlerDBBackendInterface;
  *  - bigint sizes and times (kernel/sql/postgresql/cluster_dfs_schema.sql), no 2038 limit.
  *
- * Usable on PHP 7.4, clean on PHP 8.0 to 8.5.
+ * Usable on PHP 7.4, clean on PHP 8.0 to 8.6.
  *
  * Settings: file.ini [eZDFSClusteringSettings] DBBackend=expDFSFileHandlerPostgresqlBackend (the earlier name
  * eZDFSFileHandlerPostgresqlBackend names this class too, unless the old extension is still installed), DBHost,

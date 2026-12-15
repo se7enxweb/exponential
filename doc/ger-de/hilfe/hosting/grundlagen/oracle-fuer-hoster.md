@@ -43,7 +43,7 @@ Oracle nutzen; die Installer aktivieren sie für die neue Website.
 | Exponential | 6.0.15 oder später (frühere Versionen bieten Oracle in den Installern nicht an) |
 | Oracle Database | **19c oder später** (der Assistent prüft 19.0); 11g und älter werden nicht unterstützt |
 | Zeichensatz | `AL32UTF8`; `NLS_LANG` ist nicht nötig |
-| PHP | 8.0 bis 8.5 mit `oci8` (PECL oci8 3.4 für PHP 8.4 und 8.5, 3.2 für 8.1 bis 8.3) |
+| PHP | 8.0 bis 8.6 mit `oci8` (PECL oci8 3.4 für PHP 8.4 und 8.5, 3.2 für 8.1 bis 8.3) |
 | Oracle-Client | gegen ihn wird `oci8` gebaut; der Instant Client genügt, `ORACLE_HOME` ist nicht nötig |
 | Funktionierend gesehen | Oracle AI Database 26ai Free (23.26), oci8 3.4.1, Instant Client 23.26, PHP 8.5 |
 

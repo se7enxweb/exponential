@@ -33,7 +33,7 @@ Plattform ist dasselbe: Seine Unterstützungsstufe ist die der Distribution, die
 
 | Distribution im Image | Stufe | PHP 8 aus (laut den Quellen) |
 |---|---|---|
-| AlmaLinux 9 | 1 (der Entwicklungsserver des Projekts) | AppStream (8.0 mitgeliefert; Modul-Streams `php:8.1` bis `php:8.3`), Remi (8.0 bis 8.5) oder das PHP von Plesk |
+| AlmaLinux 9 | 1 (der Entwicklungsserver des Projekts) | AppStream (8.0 mitgeliefert; Modul-Streams `php:8.1` bis `php:8.3`), Remi (8.0 bis 8.6) oder das PHP von Plesk |
 | Red Hat Enterprise Linux 9 und 10, Rocky Linux, Oracle Linux, CentOS Stream 9 und 10 | 2 | AppStream, Remi |
 | Debian 12 und 13 | 2 | die Distribution (8.2, 8.4) oder das Repository von Ondřej Surý |
 | Ubuntu 22.04 und 24.04 | 2 | die Distribution (8.1, 8.3) oder das PPA `ondrej/php` |
