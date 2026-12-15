@@ -90,6 +90,7 @@ von Hand.
 - [Anwendungs-Cache und Redis](anwendungs-cache-und-redis.md)
 - [Umgebungsvariablen](umgebungsvariablen.md#suche-cache-e-mail-und-der-rest)
 - [Webserver einrichten](webserver-einrichten.md)
+- [Varnish vor Exponential 6.x](../../anleitungen/varnish/README.md) und wie es sich von der DXP unterscheidet: [Hinweise zu Platform und DXP](../../anleitungen/varnish/hinweise-zu-platform-und-dxp.md)
 - [Freie Dokumentation](../freie-dokumentation.md): Diese Seite darf unter der GNU FDL 1.3 frei kopiert, übersetzt und verbessert werden.
 
 <!-- exp-partner-block:start -->

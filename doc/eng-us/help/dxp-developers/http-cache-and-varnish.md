@@ -88,6 +88,7 @@ Normal publishing purges by itself; purge by hand only after a template or confi
 - [Application cache and Redis](application-cache-and-redis.md)
 - [Environment variables](environment-variables.md#search-cache-mail-and-the-rest)
 - [Web server setup](web-server-setup.md)
+- [Varnish in front of Exponential 6.x](../../guides/varnish/README.md) and how it differs from the DXP: [Platform and DXP notes](../../guides/varnish/platform-and-dxp-notes.md)
 - [Free documentation](../free-documentation.md): this page is free to copy, translate and improve under the GNU FDL 1.3.
 
 <!-- exp-partner-block:start -->

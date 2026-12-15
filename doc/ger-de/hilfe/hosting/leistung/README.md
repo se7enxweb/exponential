@@ -64,7 +64,7 @@ das selbst; betrachten Sie sie als Beispiele dafür, was zu messen ist, nicht al
 | [Cache-Schichten](cache-schichten.md) | Jeder Cache vom Browser bis zur Datenbank, wer ihn füllt und wer ihn leert |
 | [Antwort-Cache von Velocity](antwort-cache-von-velocity.md) | Der Cache im Elternprozess von Velocity: Einstellungen, Prüfungen, Leeren |
 | [HTTP-Cache-Header](http-cache-header.md) | Was Browser, Proxys und CDNs behalten dürfen, und der rollenbewusste HTTP-Cache |
-| [Varnish und Reverse Proxys](varnish-und-reverse-proxys.md) | Zwischenspeichernde Proxys davor: Vertrauen, Leeren, was nicht zwischengespeichert werden darf |
+| [Varnish und Reverse Proxys](varnish-und-reverse-proxys.md) | Zwischenspeichernde Proxys davor: Vertrauen, Leeren, was nicht zwischengespeichert werden darf; die vollständige Einrichtung mit der mitgelieferten VCL beschreibt die Anleitung [Varnish vor Exponential](../../../anleitungen/varnish/README.md) |
 | [Seiten-Caching mit LiteSpeed und OpenLiteSpeed](../../../anleitungen/seiten-cache-mit-litespeed.md) | Der in LiteSpeed und OpenLiteSpeed eingebaute Seiten-Cache für anonyme Besucher und Crawler, ohne Plugin: einschalten, Treffer prüfen, leeren |
 | [CDN](cdn.md) | Ein Content Delivery Network vor Kunden-Websites stellen |
 | [Valkey und Redis](valkey-und-redis.md) | Die Erweiterung `sevenx_valkey_cache`: Caches in Redis oder Valkey |

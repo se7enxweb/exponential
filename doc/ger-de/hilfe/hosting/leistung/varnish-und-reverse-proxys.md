@@ -3,7 +3,7 @@ title: Varnish und Reverse Proxys
 audience: hosting, admin
 category: hosting
 order: 70
-summary: Einen Reverse Proxy oder einen zwischenspeichernden Proxy wie Varnish vor Exponential-Websites stellen - ob Sie einen brauchen, dem Proxy für HTTPS und die Adresse des Besuchers vertrauen, was zwischengespeichert werden darf und was nicht, und wie Sie leeren, wenn Exponential nichts zum Leeren sendet.
+summary: Einen Reverse Proxy oder einen zwischenspeichernden Proxy wie Varnish vor Exponential-Websites stellen - ob Sie einen brauchen, dem Proxy für HTTPS und die Adresse des Besuchers vertrauen, was zwischengespeichert werden darf und was nicht, und wie Sie ihn mit exp_proxy_purge und der mitgelieferten Referenz-VCL leeren.
 keywords: Reverse Proxy, zwischenspeichernder Proxy, Varnish, xkey, Purge, Ban, TrustedProxies, ClientIpByCustomHTTPHeader, X-Forwarded-Proto, X-Forwarded-For, X-Forwarded-Host, Q.webserver.proxy.trusted, TagHeader, Ereignis content/cache, Load Balancer, Sitzungscookie, reverse proxy, caching proxy, purge, ban, load balancer, session cookie
 type: help
 ---
@@ -11,8 +11,9 @@ type: help
 
 Diese Seite ist für Systemadministratoren bei Hosting-Anbietern, die einen Reverse Proxy, einen zwischenspeichernden Proxy wie Varnish
 oder einen Load Balancer vor Kunden-Websites betreiben. Sie beantwortet: ob Exponential überhaupt einen braucht, was der Proxy senden
-muss und wofür ihm vertraut werden muss, was ein zwischenspeichernder Proxy speichern darf und wie Sie ihn leeren. Die eigene
-Konfigurationssprache von Varnish wird hier nicht beschrieben; lesen Sie in seiner Dokumentation nach. Die Quellen sind
+muss und wofür ihm vertraut werden muss, was ein zwischenspeichernder Proxy speichern darf und wie Sie ihn leeren. Eine
+vollständige Varnish-Konfiguration liegt dem Kernel bei ([`share/varnish/default.vcl`](../../../../../share/varnish/default.vcl));
+die Anleitung [Varnish vor Exponential](../../../anleitungen/varnish/README.md) erklärt sie. Die Quellen sind
 [Kapitel 8, Abschnitt 8.8](../../../installation/08-die-website-ausliefern.md#88-hinter-einem-reverse-proxy),
 [Weitergeleiteten Headern wird nur von konfigurierten Proxys vertraut](../../../bc/6.0/vertrauenswuerdige-proxys.md) und
 [Kapitel 15, Abschnitt 15.14](../../../installation/15-migration-von-5x-legacy.md#1514-caches).
@@ -23,7 +24,7 @@ Konfigurationssprache von Varnish wird hier nicht beschrieben; lesen Sie in sein
 2. [Was der Proxy senden muss](#was-der-proxy-senden-muss)
 3. [Dem Proxy vertrauen](#dem-proxy-vertrauen)
 4. [Ein zwischenspeichernder Proxy: was gespeichert werden darf](#ein-zwischenspeichernder-proxy-was-gespeichert-werden-darf)
-5. [Leeren: Exponential sendet nichts](#leeren-exponential-sendet-nichts)
+5. [Leeren](#leeren)
 6. [Prüfungen und Symptome](#prüfungen-und-symptome)
 7. [Checkliste](#checkliste)
 
@@ -101,15 +102,20 @@ Was Exponential einem Proxy zum Arbeiten gibt:
   Velocity tut.
 - Statische Dateien tragen unter Velocity lange Lebensdauern (`StaticMaxAge`) und können frei zwischengespeichert werden.
 
-## Leeren: Exponential sendet nichts
+## Leeren
 
-Exponential sendet keine Anfragen zum Leeren oder Sperren an einen Proxy; im Kernel gibt es kein `PURGE` oder `BAN`. Ein Proxy, der
-Seiten länger als ihr `max-age` behält, liefert nach einer Bearbeitung veraltete Seiten aus. Möglichkeiten aus dem Installationsbuch:
+Der Kernel selbst sendet keine Anfragen zum Leeren oder Sperren an einen Proxy; im Kernel gibt es kein `PURGE` oder `BAN`.
+Das übernimmt die Erweiterung `exp_proxy_purge` (Paket `se7enxweb/exp_proxy_purge`): Sie hört auf die Ereignisse
+`content/cache` des Kernels und schickt Varnish (xkey-`PURGE` oder `BAN`), nginx und Cloudflare die Tags und URLs jeder
+Änderung. Ein Proxy, der Seiten ohne sie länger als ihr `max-age` behält, liefert nach einer Bearbeitung veraltete Seiten aus.
+Die Möglichkeiten:
 
-1. **Nur kurze Lebensdauern:** Lassen Sie den Proxy anonyme Seiten für das konfigurierte `max-age` behalten, und nicht länger.
-2. **Nach Tag leeren:** `httpcache.ini [HttpCacheSettings] TagHeader=xkey` nennt die Purge-Tags jeder Seite in einem Header für das
-   Modul xkey von Varnish (`Surrogate-Key` für Fastly, `Cache-Tag` für Cloudflare). Die Einstellung und die Tags gehören zum
-   rollenbewussten HTTP-Cache ([HTTP-Cache](../../../bc/6.0/httpcache.md)); testen Sie, dass Seiten sie tragen.
+1. **Nach Tag leeren mit `exp_proxy_purge`** (empfohlen): `httpcache.ini [HttpCacheSettings] TagHeader=xkey` nennt die
+   Purge-Tags jeder Seite in einem Header für das Modul xkey von Varnish (`Surrogate-Key` für Fastly, `Cache-Tag` für
+   Cloudflare), und der Varnish-Treiber der Erweiterung leert sie. Die mitgelieferte Referenzkonfiguration
+   [`share/varnish/default.vcl`](../../../../../share/varnish/default.vcl) nimmt genau diese Anfragen an; die Anleitung
+   [Varnish vor Exponential](../../../anleitungen/varnish/README.md) richtet sie Schritt für Schritt ein.
+2. **Nur kurze Lebensdauern:** Lassen Sie den Proxy anonyme Seiten für das konfigurierte `max-age` behalten, und nicht länger.
 3. **Beim Veröffentlichen selbst leeren:** Der Kernel löst bei jeder Veröffentlichung `content/cache` mit den IDs von Knoten und
    Objekten aus (`kernel/classes/ezcontentcachemanager.php`), was ein Listener in `site.ini [Event] Listeners[]` in ein Leeren umsetzen
    kann.
@@ -130,7 +136,7 @@ curl -s -o /dev/null -w '%{redirect_url}\n' -H 'X-Forwarded-Proto: https' http:/
 | jeder Besucher hat die Adresse des Proxys (Sperre bei der Anmeldung, Logs) | dem Proxy wird nicht vertraut, oder `ClientIpByCustomHTTPHeader` ist unter PHP-FPM nicht gesetzt | den Proxy aufführen; die Einstellung für den Header setzen |
 | eine Umleitungsschleife nach dem Wechsel auf HTTPS | der Server weiß nicht, dass der Besucher HTTPS genutzt hat | wie in der ersten Zeile |
 | Seiten angemeldeter Benutzer werden anderen Besuchern ausgeliefert | ein zwischenspeichernder Proxy speichert Seiten mit einem Sitzungscookie | den Cache beim Sitzungscookie und bei `is_logged_in` umgehen |
-| Seiten bleiben hinter Varnish veraltet | Exponential sendet nichts zum Leeren | eine der Möglichkeiten zum Leeren oben |
+| Seiten bleiben hinter Varnish veraltet | nichts sendet Anfragen zum Leeren | `exp_proxy_purge` oder eine andere Möglichkeit zum Leeren oben |
 
 ## Checkliste
 
@@ -146,6 +152,7 @@ curl -s -o /dev/null -w '%{redirect_url}\n' -H 'X-Forwarded-Proto: https' http:/
 - [Velocity neben Apache oder nginx](../server/velocity-neben-apache-oder-nginx.md)
 - [HTTP-Cache-Header](http-cache-header.md)
 - [CDN](cdn.md)
+- [Varnish vor Exponential (Anleitung)](../../../anleitungen/varnish/README.md)
 - [Weitergeleiteten Headern wird nur von konfigurierten Proxys vertraut](../../../bc/6.0/vertrauenswuerdige-proxys.md)
 - [Freie Dokumentation](../../freie-dokumentation.md): Diese Seite darf unter der GNU FDL 1.3 frei kopiert, übersetzt und verbessert werden.
 

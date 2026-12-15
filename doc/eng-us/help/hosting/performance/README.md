@@ -64,7 +64,7 @@ sources say so themselves; treat them as examples of what to measure, not as pro
 | [Caching layers](caching-layers.md) | Every cache from the browser to the database, who fills it and who clears it |
 | [Velocity response cache](velocity-response-cache.md) | The cache in Velocity's parent process: settings, checks, clearing |
 | [HTTP cache headers](http-cache-headers.md) | What browsers, proxies and CDNs may keep, and the role-aware HTTP cache |
-| [Varnish and reverse proxies](varnish-and-reverse-proxies.md) | Caching proxies in front: trust, purging, what not to cache |
+| [Varnish and reverse proxies](varnish-and-reverse-proxies.md) | Caching proxies in front: trust, purging, what not to cache; the full setup with the shipped VCL is the guide [Varnish in front of Exponential](../../../guides/varnish/README.md) |
 | [Page caching with LiteSpeed and OpenLiteSpeed](../../../guides/litespeed-page-cache.md) | The page cache built into LiteSpeed and OpenLiteSpeed, for anonymous visitors and crawlers, without a plugin: switching it on, checking hits, purging |
 | [CDN](cdn.md) | Putting a content delivery network in front of customer sites |
 | [Valkey and Redis](valkey-and-redis.md) | The `sevenx_valkey_cache` extension: caches in Redis or Valkey |

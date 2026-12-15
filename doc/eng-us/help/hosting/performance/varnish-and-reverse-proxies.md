@@ -3,7 +3,7 @@ title: Varnish and reverse proxies
 audience: hosting, admin
 category: hosting
 order: 70
-summary: Putting a reverse proxy or a caching proxy such as Varnish in front of Exponential sites: whether you need one, trusting the proxy for HTTPS and the visitor's address, what may and may not be cached, and how to purge when Exponential sends no purges.
+summary: Putting a reverse proxy or a caching proxy such as Varnish in front of Exponential sites: whether you need one, trusting the proxy for HTTPS and the visitor's address, what may and may not be cached, and how to purge it with exp_proxy_purge and the shipped reference VCL.
 keywords: reverse proxy, caching proxy, Varnish, xkey, purge, ban, TrustedProxies, ClientIpByCustomHTTPHeader, X-Forwarded-Proto, X-Forwarded-For, X-Forwarded-Host, Q.webserver.proxy.trusted, TagHeader, content/cache event, load balancer, session cookie
 type: help
 ---
@@ -11,8 +11,9 @@ type: help
 
 This page is for system administrators at hosting companies who run a reverse proxy, a caching proxy such as Varnish,
 or a load balancer in front of customer sites. It answers: whether Exponential needs one at all, what the proxy must
-send and be trusted for, what a caching proxy may store, and how to purge it. Varnish's own configuration language is
-not described here; check its documentation. The sources are
+send and be trusted for, what a caching proxy may store, and how to purge it. A complete Varnish configuration ships
+with the kernel ([`share/varnish/default.vcl`](../../../../../share/varnish/default.vcl)) and is explained in the guide
+[Varnish in front of Exponential](../../../guides/varnish/README.md). The sources are
 [Chapter 8, section 8.8](../../../install/08-serving-the-site.md#88-behind-a-reverse-proxy),
 [Forwarded headers are trusted only from configured proxies](../../../bc/6.0/trusted-proxies.md) and
 [Chapter 15, section 15.14](../../../install/15-migrating-from-5x-legacy.md#1514-caches).
@@ -23,7 +24,7 @@ not described here; check its documentation. The sources are
 2. [What the proxy must send](#what-the-proxy-must-send)
 3. [Trusting the proxy](#trusting-the-proxy)
 4. [A caching proxy: what may be stored](#a-caching-proxy-what-may-be-stored)
-5. [Purging: Exponential sends none](#purging-exponential-sends-none)
+5. [Purging](#purging)
 6. [Checks and symptoms](#checks-and-symptoms)
 7. [Checklist](#checklist)
 
@@ -102,15 +103,19 @@ What Exponential gives a proxy to work with:
   own response cache does.
 - Static files carry long lifetimes under Velocity (`StaticMaxAge`) and can be cached freely.
 
-## Purging: Exponential sends none
+## Purging
 
-Exponential sends no purge or ban requests to a proxy; there is no `PURGE` or `BAN` in the kernel. A proxy that keeps
-pages longer than their `max-age` will serve stale pages after an edit. Options from the installation book:
+The kernel itself sends no purge or ban requests to a proxy; there is no `PURGE` or `BAN` in the kernel. The extension
+`exp_proxy_purge` (package `se7enxweb/exp_proxy_purge`) is the part that does: it listens to the kernel's
+`content/cache` events and sends Varnish (xkey `PURGE` or `BAN`), nginx and Cloudflare the tags and URLs of every
+change. A proxy that keeps pages longer than their `max-age` without it serves stale pages after an edit. The options:
 
-1. **Short lifetimes only:** let the proxy keep anonymous pages for the `max-age` you configured, and nothing longer.
-2. **Purge by tag:** `httpcache.ini [HttpCacheSettings] TagHeader=xkey` names each page's purge tags in a header for
-   the Varnish xkey module (`Surrogate-Key` for Fastly, `Cache-Tag` for Cloudflare). The setting and the tags belong
-   to the role-aware HTTP cache ([HTTP cache](../../../bc/6.0/httpcache.md)); test that pages carry them.
+1. **Purge by tag with `exp_proxy_purge`** (recommended): `httpcache.ini [HttpCacheSettings] TagHeader=xkey` names each
+   page's purge tags in a header for the Varnish xkey module (`Surrogate-Key` for Fastly, `Cache-Tag` for Cloudflare),
+   and the extension's Varnish driver purges them. The shipped reference configuration
+   [`share/varnish/default.vcl`](../../../../../share/varnish/default.vcl) accepts exactly these purges; the guide
+   [Varnish in front of Exponential](../../../guides/varnish/README.md) sets it up step by step.
+2. **Short lifetimes only:** let the proxy keep anonymous pages for the `max-age` you configured, and nothing longer.
 3. **Purge on publish yourself:** the kernel emits `content/cache` with the node and object ids on every publish
    (`kernel/classes/ezcontentcachemanager.php`), which a listener in `site.ini [Event] Listeners[]` can turn into
    purges.
@@ -131,7 +136,7 @@ curl -s -o /dev/null -w '%{redirect_url}\n' -H 'X-Forwarded-Proto: https' http:/
 | every visitor has the proxy's address (sign-in lockout, logs) | the proxy is not trusted, or `ClientIpByCustomHTTPHeader` not set under PHP-FPM | list the proxy; set the header setting |
 | a redirect loop after switching to HTTPS | the server does not know the visitor used HTTPS | as the first row |
 | signed-in pages served to other visitors | a caching proxy stores pages with a session cookie | bypass the cache on the session cookie and `is_logged_in` |
-| pages stay stale behind Varnish | Exponential sends no purges | one of the purge options above |
+| pages stay stale behind Varnish | nothing sends purges | `exp_proxy_purge`, or another purge option above |
 
 ## Checklist
 
@@ -147,6 +152,7 @@ curl -s -o /dev/null -w '%{redirect_url}\n' -H 'X-Forwarded-Proto: https' http:/
 - [Velocity beside Apache or nginx](../servers/velocity-beside-apache-or-nginx.md)
 - [HTTP cache headers](http-cache-headers.md)
 - [CDN](cdn.md)
+- [Varnish in front of Exponential (guide)](../../../guides/varnish/README.md)
 - [Forwarded headers are trusted only from configured proxies](../../../bc/6.0/trusted-proxies.md)
 - [Free documentation](../../free-documentation.md): this page is free to copy, translate and improve under the GNU FDL 1.3.
 

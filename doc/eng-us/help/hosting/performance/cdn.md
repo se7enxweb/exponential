@@ -102,7 +102,7 @@ Exponential sends no purge requests to a CDN. Options:
 - `httpcache.ini [HttpCacheSettings] TagHeader=Cache-Tag` (Cloudflare) or `Surrogate-Key` (Fastly) names each page's
   purge tags for the CDN to purge by; off by default because the tags name internal ids;
 - a listener on the kernel's `content/cache` event, emitted with node and object ids on every publish, can call the
-  provider's purge API ([Varnish and reverse proxies](varnish-and-reverse-proxies.md#purging-exponential-sends-none)).
+  provider's purge API ([Varnish and reverse proxies](varnish-and-reverse-proxies.md#purging)).
 
 ## Certificates
 

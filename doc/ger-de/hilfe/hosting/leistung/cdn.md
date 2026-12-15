@@ -106,7 +106,7 @@ Exponential sendet keine Anfragen zum Leeren an ein CDN. Möglichkeiten:
   nach denen das CDN leeren kann; standardmäßig aus, weil die Tags interne IDs nennen;
 - ein Listener auf das Ereignis `content/cache` des Kernels, das bei jeder Veröffentlichung mit IDs von Knoten und Objekten ausgelöst
   wird, kann die Purge-API des Anbieters aufrufen
-  ([Varnish und Reverse Proxys](varnish-und-reverse-proxys.md#leeren-exponential-sendet-nichts)).
+  ([Varnish und Reverse Proxys](varnish-und-reverse-proxys.md#leeren)).
 
 ## Zertifikate
 
