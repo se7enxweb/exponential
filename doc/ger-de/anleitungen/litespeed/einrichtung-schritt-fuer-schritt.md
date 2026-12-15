@@ -24,10 +24,21 @@ sie ein. Jeder Schritt endet mit einer Prüfung.
 
 ## Was die Installer tun
 
-Die Website-Installer von Exponential schreiben `httpcache.ini [LiteSpeedSettings] Enabled=auto`: Der Kernel sendet die
-Header von LSCache nur, wenn PHP über LiteSpeed antwortet (`PHP_SAPI` `litespeed` oder `SERVER_SOFTWARE` LiteSpeed).
-Unter Apache, nginx oder dem eingebauten PHP-Server ändert sich nichts. Die Serverkonfiguration (Schritt 1) gehört in
-den virtuellen Host, den empfohlenen Ort. Bei einer bestehenden Website folgen Sie den Schritten von Hand.
+Eine neue Installation unter LiteSpeed richtet LSCache selbst ein, unabhängig vom Website-Paket. Der
+Einrichtungsassistent (und mit ihm der Kickstarter und `exp:install`) erkennt LiteSpeed an seiner eigenen Anfrage
+(`PHP_SAPI` `litespeed` oder `SERVER_SOFTWARE` LiteSpeed); auf der Kommandozeile setzen Sie `EXP_INSTALL_LITESPEED=1`.
+Er schreibt dann nach `settings/override`:
+
+- `httpcache.ini`: `[LiteSpeedSettings] Enabled=auto` und `CachedSiteAccesses[]=site`, `[HttpCacheSettings]
+  TagHeader=X-LiteSpeed-Tag`. Mit `auto` sendet der Kernel die Header von LSCache nur, solange PHP über LiteSpeed
+  antwortet; unter Apache oder nginx sendet die Website keine.
+- `exp_proxy_purge.ini`: `Enabled=enabled`, `Drivers[]=litespeed`, `SiteUrls[]` mit der Adresse der Website und
+  `[Driver_litespeed]` mit `Delivery=header` und einer `TokenFile`.
+- `settings/override/litespeed-purge.token`: ein neues Zufallstoken, Modus 0600.
+
+Anderswo installiert, wird nichts davon geschrieben. Die Serverkonfiguration (Schritt 1) gehört in den virtuellen
+Host, den empfohlenen Ort (`--config=ols` oder `--config=lsws` gibt sie aus). Bei einer bestehenden Website folgen Sie den
+Schritten von Hand.
 
 ## Schritt 1: die Serverkonfiguration
 

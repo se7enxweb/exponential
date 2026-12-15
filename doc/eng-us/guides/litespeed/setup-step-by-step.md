@@ -23,10 +23,20 @@ Velocity behind it, see [Runtimes](runtimes.md)) and switch LSCache on for it. E
 
 ## What the installers do
 
-The Exponential site installers write `httpcache.ini [LiteSpeedSettings] Enabled=auto`: the kernel sends LSCache's
-headers only when PHP answers through LiteSpeed (`PHP_SAPI` `litespeed`, or `SERVER_SOFTWARE` LiteSpeed). On
-Apache, nginx or the PHP built-in server nothing changes. The server configuration (step 1) is written into the
-virtual host, which is the recommended place. On an existing site, follow the steps by hand.
+A new installation made under LiteSpeed sets LSCache up by itself, whatever the site package. The setup wizard
+(and with it the kickstarter and `exp:install`) recognizes LiteSpeed by its own request (`PHP_SAPI` `litespeed`, or
+`SERVER_SOFTWARE` LiteSpeed); on the command line, set `EXP_INSTALL_LITESPEED=1`. It then writes to
+`settings/override`:
+
+- `httpcache.ini`: `[LiteSpeedSettings] Enabled=auto` and `CachedSiteAccesses[]=site`, `[HttpCacheSettings]
+  TagHeader=X-LiteSpeed-Tag`. With `auto` the kernel sends LSCache's headers only while PHP answers through
+  LiteSpeed; moved to Apache or nginx, the site sends none.
+- `exp_proxy_purge.ini`: `Enabled=enabled`, `Drivers[]=litespeed`, `SiteUrls[]` with the site's address, and
+  `[Driver_litespeed]` with `Delivery=header` and a `TokenFile`.
+- `settings/override/litespeed-purge.token`: a new random token, mode 0600.
+
+Installed anywhere else, nothing of this is written. The server configuration (step 1) belongs in the virtual host,
+the recommended place; the hosting tools write it there. On an existing site, follow the steps by hand.
 
 ## Step 1: the server configuration
 

@@ -107,6 +107,85 @@ class ezpLiteSpeedCache
         return $settings['enabled'] === 'auto' && self::detected( $server ?? $_SERVER );
     }
 
+    // ── A new installation ───────────────────────────────────────────────
+
+    /**
+     * Whether a new installation is made under LiteSpeed: the setup wizard's own request (detected()), or, for the
+     * kickstarter and exp:install on the command line, the environment variable EXP_INSTALL_LITESPEED=1.
+     */
+    public static function installDetected( array $server, array $env, $sapi = PHP_SAPI )
+    {
+        if ( self::detected( $server, $sapi ) )
+            return true;
+        return in_array( strtolower( (string)( $env['EXP_INSTALL_LITESPEED'] ?? '' ) ), array( '1', 'yes', 'true', 'enabled' ), true );
+    }
+
+    /**
+     * The settings a new installation under LiteSpeed gets (pure), as file => group => name => value for
+     * settings/override: the kernel's LiteSpeed headers (Enabled=auto, so they stop by themselves on any other server)
+     * with the tag header LiteSpeed reads, and exp_proxy_purge switched on with its LiteSpeed driver, which purges with
+     * the header of the publish's own response (nothing else to configure) and over HTTP from cron parts with the
+     * token in $tokenFile.
+     *
+     * @param string $siteURL the public site's address, with or without scheme
+     * @param string $siteaccess the public siteaccess
+     * @param string $tokenFile path of the purge token file (mode 0600)
+     * @return array
+     */
+    public static function installSettings( $siteURL, $siteaccess, $tokenFile )
+    {
+        $url = rtrim( trim( (string)$siteURL ), '/' );
+        if ( $url !== '' && !preg_match( '#^https?://#i', $url ) )
+            $url = 'https://' . $url;
+        // only the host: the site's URLs are purged from its root
+        $host = $url !== '' ? parse_url( $url, PHP_URL_HOST ) : '';
+        return array(
+            'httpcache.ini' => array(
+                'HttpCacheSettings' => array( 'TagHeader' => 'X-LiteSpeed-Tag' ),
+                'LiteSpeedSettings' => array( 'Enabled' => 'auto', 'CachedSiteAccesses' => array( (string)$siteaccess ) ),
+            ),
+            'exp_proxy_purge.ini' => array(
+                'GeneralSettings' => array( 'Enabled' => 'enabled', 'Drivers' => array( 'litespeed' ),
+                                            'SiteUrls' => $host ? array( ( parse_url( $url, PHP_URL_SCHEME ) ?: 'https' ) . '://' . $host ) : array() ),
+                'Driver_litespeed' => array( 'Type' => 'litespeed', 'Delivery' => 'header', 'TokenFile' => (string)$tokenFile ),
+            ),
+        );
+    }
+
+    /**
+     * Writes installSettings() to settings/override and the token file (a new random token, mode 0600), when the
+     * installation is made under LiteSpeed (installDetected()). Nothing is written otherwise, so an installation
+     * anywhere else is unchanged. Called by the setup wizard's site creation (and with it the kickstarter).
+     *
+     * @return bool whether LiteSpeed was set up
+     */
+    public static function setUpNewInstallation( $siteURL, $siteaccess, $root = '.' )
+    {
+        if ( !self::installDetected( $_SERVER, getenv() ?: array() ) )
+            return false;
+        $root = rtrim( (string)$root, '/' );
+        // in settings/override, which the web server never serves, never in var/
+        $tokenFile = $root . '/settings/override/litespeed-purge.token';
+        if ( !is_file( $tokenFile ) )
+        {
+            if ( @file_put_contents( $tokenFile, bin2hex( random_bytes( 32 ) ) . "\n" ) === false )
+                return false;
+            @chmod( $tokenFile, 0600 );
+        }
+        foreach ( self::installSettings( $siteURL, $siteaccess, realpath( $tokenFile ) ?: $tokenFile ) as $file => $groups )
+        {
+            $ini = eZINI::instance( $file, $root . '/settings/override', null, null, false, true );
+            foreach ( $groups as $group => $values )
+            {
+                foreach ( $values as $name => $value )
+                    $ini->setVariable( $group, $name, $value );
+            }
+            $ini->save( false, '.append.php', false, true, $root . '/settings/override' );
+        }
+        eZDebug::writeNotice( 'LiteSpeed detected: LSCache headers (auto) and the exp_proxy_purge LiteSpeed driver set up', __METHOD__ );
+        return true;
+    }
+
     // ── Kill switch ──────────────────────────────────────────────────────
 
     /**

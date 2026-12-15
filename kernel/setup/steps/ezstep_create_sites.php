@@ -434,6 +434,19 @@ class eZStepCreateSites extends eZStepInstaller
         {
             $saveResult = $ini->save( false, '.php', 'append', true, true, true );
             $this->setUpMailPreferences( $siteType );
+            // Under LiteSpeed (the wizard's request, or EXP_INSTALL_LITESPEED=1 for the kickstarter): LSCache headers
+            // (Enabled=auto) and exp_proxy_purge's LiteSpeed driver; nothing anywhere else
+            if ( class_exists( 'ezpLiteSpeedCache' ) )
+            {
+                try
+                {
+                    ezpLiteSpeedCache::setUpNewInstallation( isset( $siteType['url'] ) ? (string)$siteType['url'] : '', 'site' );
+                }
+                catch ( Throwable $e )
+                {
+                    eZDebug::writeError( 'LiteSpeed setup: ' . $e->getMessage(), __METHOD__ );
+                }
+            }
         }
 
         // Audit (doc/eng-us/bc/6.0/audit.md, system.install.run): an installation made (the wizard, the kickstarter,

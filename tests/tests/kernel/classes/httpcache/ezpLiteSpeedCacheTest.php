@@ -16,6 +16,7 @@
  *  LS-11 — The kernel cache's own answers: public with tags for a visitor without a session, no-cache for a personal
  *          answer and under the kill switch, nothing when LiteSpeed is not active
  *  LS-13 — Public copies only for PublicSchemes[] (https): LSCache does not key on X-Forwarded-Proto
+ *  LS-14 — A new installation under LiteSpeed (or EXP_INSTALL_LITESPEED=1) gets Enabled=auto and the purge driver
  *  LS-12 — The tag header X-LiteSpeed-Tag is comma-separated with the prefix (TagHeader=X-LiteSpeed-Tag)
  *
  * No database, no kernel: the decision is a pure function.
@@ -190,5 +191,26 @@ class ezpLiteSpeedCacheTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'p_ez-all,p_l2', ezpHttpCacheContract::tagHeaderValue( 'X-LiteSpeed-Tag', array( 'l2' ), 'p_' ) );
         $this->assertSame( 'l2 c5', ezpHttpCacheContract::tagHeaderValue( 'xkey', array( 'l2', 'c5' ), 'p_' ) );
         $this->assertSame( 'l2,c5', ezpHttpCacheContract::tagHeaderValue( 'Cache-Tag', array( 'l2', 'c5' ) ) );
+    }
+
+    public function testInstallDetection()
+    {
+        $this->assertTrue( ezpLiteSpeedCache::installDetected( array( 'SERVER_SOFTWARE' => 'LiteSpeed' ), array(), 'litespeed' ) );
+        $this->assertTrue( ezpLiteSpeedCache::installDetected( array(), array( 'EXP_INSTALL_LITESPEED' => '1' ), 'cli' ) );
+        $this->assertFalse( ezpLiteSpeedCache::installDetected( array( 'SERVER_SOFTWARE' => 'Apache' ), array(), 'fpm-fcgi' ) );
+        $this->assertFalse( ezpLiteSpeedCache::installDetected( array(), array(), 'cli' ) );
+    }
+
+    public function testInstallSettings()
+    {
+        $s = ezpLiteSpeedCache::installSettings( 'www.example.com/', 'site', '/srv/x/settings/override/litespeed-purge.token' );
+        $this->assertSame( 'auto', $s['httpcache.ini']['LiteSpeedSettings']['Enabled'] );
+        $this->assertSame( array( 'site' ), $s['httpcache.ini']['LiteSpeedSettings']['CachedSiteAccesses'] );
+        $this->assertSame( 'X-LiteSpeed-Tag', $s['httpcache.ini']['HttpCacheSettings']['TagHeader'] );
+        $this->assertSame( 'enabled', $s['exp_proxy_purge.ini']['GeneralSettings']['Enabled'] );
+        $this->assertSame( array( 'litespeed' ), $s['exp_proxy_purge.ini']['GeneralSettings']['Drivers'] );
+        $this->assertSame( array( 'https://www.example.com' ), $s['exp_proxy_purge.ini']['GeneralSettings']['SiteUrls'] );
+        $this->assertSame( 'litespeed', $s['exp_proxy_purge.ini']['Driver_litespeed']['Type'] );
+        $this->assertSame( array( 'http://intra.test' ), ezpLiteSpeedCache::installSettings( 'http://intra.test/index.php', 'site', 't' )['exp_proxy_purge.ini']['GeneralSettings']['SiteUrls'] );
     }
 }
