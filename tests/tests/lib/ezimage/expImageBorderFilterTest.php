@@ -153,9 +153,10 @@ class expImageBorderFilterTest extends PHPUnit\Framework\TestCase
             $this->assertStringNotContainsString( '-borderwidth', $filter, 'not an option of convert' );
 
         $handler = eZImageShellHandler::createFromINI( 'ImageMagick' );
-        $this->assertSame( "'-border' '3x3'", $handler->textForFilter( self::filter( 'border/width', array( 3 ) ) ) );
+        // each part quoted as the platform's shell quotes it (escapeshellarg(): '...' on POSIX, "..." on Windows)
+        $this->assertSame( escapeshellarg( '-border' ) . ' ' . escapeshellarg( '3x3' ), $handler->textForFilter( self::filter( 'border/width', array( 3 ) ) ) );
         // the parentheses are quoted: unquoted, the shell stops at them
-        $this->assertSame( "'-bordercolor' 'rgb(1,2,3)'", $handler->textForFilter( self::filter( 'border/color', array( 1, 2, 3 ) ) ) );
+        $this->assertSame( escapeshellarg( '-bordercolor' ) . ' ' . escapeshellarg( 'rgb(1,2,3)' ), $handler->textForFilter( self::filter( 'border/color', array( 1, 2, 3 ) ) ) );
     }
 
     /** BF-05 */
